@@ -12229,4 +12229,20 @@
     <string name="OpexgramRoundingResetMessage">Every category will go back to following the default shape.</string>
     <string name="OpexgramValueDp">%1$d dp</string>
     <string name="OpexgramDisabled">Disabled</string>
+    <string name="OpexgramDeleteEffect">Delete effect</string>
+    <string name="OpexgramDeleteEffectDust">Dust</string>
+    <string name="OpexgramDeleteEffectInfo">How a message you delete disappears from the chat.</string>
+    <string name="OpexgramDeleteEffectOff">The delete effect is turned off in power saving</string>
+    <string name="OpexgramDeleteEffectPortal">Portal</string>
+    <string name="OpexgramDeleteEffectShards">Shards</string>
+    <string name="OpexgramDeleteEffectTnt">TNT</string>
+    <string name="OpexgramDeleteMyMessages">Delete my messages</string>
+    <string name="OpexgramDeleteMyMessagesBusy">Messages are already being deleted</string>
+    <string name="OpexgramDeleteMyMessagesEmpty">No messages of yours were found</string>
+    <string name="OpexgramDeleteMyMessagesEveryone">All your messages will disappear for everyone</string>
+    <string name="OpexgramDeleteMyMessagesFailed">Could not load the history of these chats</string>
+    <string name="OpexgramDeleteMyMessagesForever">They can\'t be restored</string>
+    <string name="OpexgramDeleteMyMessagesInfo">In the chats you pick, for everyone, for good.</string>
+    <string name="OpexgramDeleteMyMessagesProgress">Deleting messages: %d</string>
+    <string name="OpexgramDeleteMyMessagesProgressChats">Chat %1$d of %2$d, deleted: %3$d</string>
 </resources>

@@ -36,6 +36,7 @@ import org.telegram.ui.Cells.BaseCell;
 import org.telegram.ui.Cells.ChatActionCell;
 import org.telegram.ui.Cells.ChatMessageCell;
 import org.telegram.ui.ChatActivity;
+import org.telegram.ui.Opexgram.OpexgramDeleteEffect;
 
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -109,6 +110,7 @@ public class ThanosEffect extends TextureView {
     }
 
     private Runnable whenDone;
+    public int opexgramStyle = 0;
     public ThanosEffect(@NonNull Context context, Runnable whenDoneCallback) {
         super(context);
         this.whenDone = whenDoneCallback;
@@ -120,7 +122,7 @@ public class ThanosEffect extends TextureView {
                     drawThread.kill();
                     drawThread = null;
                 }
-                drawThread = new DrawingThread(surface, ThanosEffect.this::invalidate, ThanosEffect.this::destroy, width, height);
+                drawThread = new DrawingThread(surface, ThanosEffect.this::invalidate, ThanosEffect.this::destroy, width, height, opexgramStyle);
                 drawThread.isEmulator = EmuDetector.with(getContext()).detect();
                 if (!toSet.isEmpty()) {
                     for (int i = 0; i < toSet.size(); ++i) {
@@ -278,8 +280,9 @@ public class ThanosEffect extends TextureView {
         private final Runnable invalidate;
         private Runnable destroy;
         private int width, height;
+        private int style;
 
-        public DrawingThread(SurfaceTexture surfaceTexture, Runnable invalidate, Runnable destroy, int width, int height) {
+        public DrawingThread(SurfaceTexture surfaceTexture, Runnable invalidate, Runnable destroy, int width, int height, int style) {
             super("ThanosEffect.DrawingThread", false);
 
             this.surfaceTexture = surfaceTexture;
@@ -287,6 +290,7 @@ public class ThanosEffect extends TextureView {
             this.destroy = destroy;
             this.width = width;
             this.height = height;
+            this.style = style;
 
             start();
         }
@@ -515,6 +519,22 @@ public class ThanosEffect extends TextureView {
                 return;
             }
 
+            if (OpexgramDeleteEffect.isValidStyle(style)) {
+                synchronized (OpexgramDeleteEffect.VALIDATION) {
+                    if (OpexgramDeleteEffect.VALIDATION[style] == 0) {
+                        OpexgramDeleteEffect.VALIDATION[style] = OpexgramDeleteEffect.testProgram(
+                            OpexgramDeleteEffect.vertexSource(style),
+                            OpexgramDeleteEffect.fragmentSource(style)
+                        ) ? 1 : -1;
+                    }
+                    if (OpexgramDeleteEffect.VALIDATION[style] <= 0) {
+                        style = 0;
+                    }
+                }
+            } else {
+                style = 0;
+            }
+
             int vertexShader = GLES31.glCreateShader(GLES31.GL_VERTEX_SHADER);
             int fragmentShader = GLES31.glCreateShader(GLES31.GL_FRAGMENT_SHADER);
             if (vertexShader == 0 || fragmentShader == 0) {
@@ -522,7 +542,7 @@ public class ThanosEffect extends TextureView {
                 killInternal();
                 return;
             }
-            GLES31.glShaderSource(vertexShader, AndroidUtilities.readRes(R.raw.thanos_vertex));
+            GLES31.glShaderSource(vertexShader, OpexgramDeleteEffect.vertexSource(style));
             GLES31.glCompileShader(vertexShader);
             int[] status = new int[1];
             GLES31.glGetShaderiv(vertexShader, GLES31.GL_COMPILE_STATUS, status, 0);
@@ -532,7 +552,7 @@ public class ThanosEffect extends TextureView {
                 killInternal();
                 return;
             }
-            GLES31.glShaderSource(fragmentShader, AndroidUtilities.readRes(R.raw.thanos_fragment));
+            GLES31.glShaderSource(fragmentShader, OpexgramDeleteEffect.fragmentSource(style));
             GLES31.glCompileShader(fragmentShader);
             GLES31.glGetShaderiv(fragmentShader, GLES31.GL_COMPILE_STATUS, status, 0);
             if (status[0] != GLES31.GL_TRUE) {
@@ -1300,6 +1320,10 @@ public class ThanosEffect extends TextureView {
             }
 
             public boolean isDead() {
+                int style = DrawingThread.this.style;
+                if (OpexgramDeleteEffect.isValidStyle(style)) {
+                    return time > longevity * OpexgramDeleteEffect.MULTIPLIERS[style];
+                }
                 return time > longevity + (isPhotoEditor ? 2f : .9f);
             }
 

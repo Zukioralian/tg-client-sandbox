@@ -204,6 +204,8 @@ import org.telegram.messenger.VideoEditedInfo;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.messenger.support.LongSparseIntArray;
+import org.telegram.ui.Opexgram.DeleteMyMessages;
+import org.telegram.messenger.OpexgramSettings;
 import org.telegram.messenger.utils.FBool;
 import org.telegram.messenger.utils.PhotoUtilities;
 import org.telegram.messenger.utils.RectFMergeBounding;
@@ -1689,6 +1691,7 @@ public class ChatActivity extends BaseFragment implements
     private final static int chat_menu_options = -2;
     private final static int clear_history = 15;
     private final static int delete_chat = 16;
+    private final static int delete_my_messages = 0x4e;
     private final static int share_contact = 17;
     private final static int mute = 18;
     private final static int report = 21;
@@ -3945,6 +3948,13 @@ public class ChatActivity extends BaseFragment implements
                         return;
                     }
                     showDialog(AlertsCreator.createTTLAlert(getParentActivity(), currentEncryptedChat, themeDelegate).create());
+                } else if (id == delete_my_messages) {
+                    if (getParentActivity() == null) {
+                        return;
+                    }
+                    ArrayList<Long> dialogs = new ArrayList<>();
+                    dialogs.add(getDialogId());
+                    DeleteMyMessages.start(this, dialogs);
                 } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {
                     if (getParentActivity() == null) {
                         return;
@@ -4550,6 +4560,9 @@ public class ChatActivity extends BaseFragment implements
                         headerItem.lazilyAddSubItem(delete_chat, R.drawable.msg_delete, LocaleController.getString(R.string.DeleteChatUser));
                     }
                 }
+            }
+            if (getDialogId() != 0 && !DialogObject.isEncryptedDialog(getDialogId()) && !isTopic) {
+                headerItem.lazilyAddSubItem(delete_my_messages, R.drawable.msg_chats_remove, LocaleController.getString(R.string.OpexgramDeleteMyMessages));
             }
             if (ChatObject.isMonoForum(currentChat) && ChatObject.canManageMonoForum(currentAccount, currentChat)) {
                 headerItem.lazilyAddSubItem(remove_fee, R.drawable.menu_paid_off, getString(R.string.DirectRemoveFee));
@@ -45829,6 +45842,7 @@ public class ChatActivity extends BaseFragment implements
                 AndroidUtilities.removeFromParent(effect);
             });
             thisThanosEffect[0] = chatListThanosEffect = thanosEffect;
+            thanosEffect.opexgramStyle = OpexgramSettings.getDeleteEffect();
             contentView.addView(thanosEffect, 1 + contentView.indexOfChild(chatListView), LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         }
         return chatListThanosEffect;
