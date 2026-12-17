@@ -40,6 +40,7 @@ public class OpexgramCategoryFragment extends UniversalFragment {
     private static final int ID_FOCUS_MODE = 0x76;
     private static final int ID_BACKUP_EXPORT = 0x77;
     private static final int ID_BACKUP_IMPORT = 0x78;
+    private static final int ID_QUOTE = 0x79;
 
     private final int category;
 
@@ -98,6 +99,7 @@ public class OpexgramCategoryFragment extends UniversalFragment {
 
             items.add(UItem.asCheck(ID_QUICK_REACTIONS, getString(R.string.OpexgramQuickReactions)).setChecked(OpexgramQuickReactions.isEnabled()));
             items.add(UItem.asCheck(ID_FOCUS_MODE, getString(R.string.OpexgramFocusMode)).setChecked(OpexgramFocusMode.isEnabled()));
+            items.add(UItem.asButton(ID_QUOTE, R.drawable.msg_quote, getString(R.string.OpexgramQuote)));
             items.add(UItem.asShadow(null));
         } else if (category == CATEGORY_GENERAL) {
             items.add(UItem.asButton(ID_HAPTICS, R.drawable.msg_settings, getString(R.string.OpexgramHaptics)));
@@ -161,6 +163,8 @@ public class OpexgramCategoryFragment extends UniversalFragment {
         } else if (item.id == ID_FOCUS_MODE) {
             OpexgramFocusMode.setEnabled(!OpexgramFocusMode.isEnabled());
             listView.adapter.update(true);
+        } else if (item.id == ID_QUOTE) {
+            presentFragment(new QuoteSettingsFragment());
         } else if (item.id == ID_BACKUP_EXPORT) {
             String json = OpexgramBackup.exportJson();
             if (json != null) {

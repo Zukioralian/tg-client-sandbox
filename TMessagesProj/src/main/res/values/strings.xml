@@ -12286,4 +12286,14 @@
     <string name="OpexgramBackupExported">Settings copied to clipboard</string>
     <string name="OpexgramBackupImported">Settings imported</string>
     <string name="OpexgramBackupInvalid">Invalid settings JSON in clipboard</string>
+    <string name="OpexgramQuote">Quote</string>
+    <string name="OpexgramQuoteInfo">Customize message quote image and sticker generation.</string>
+    <string name="OpexgramQuoteHideName">Hide name</string>
+    <string name="OpexgramQuoteHideAvatar">Hide avatar</string>
+    <string name="OpexgramQuoteHideMedia">Hide media</string>
+    <string name="OpexgramQuoteHideReactions">Hide reactions</string>
+    <string name="OpexgramQuoteHideTime">Hide time</string>
+    <string name="OpexgramQuoteHideStatus">Hide status</string>
+    <string name="OpexgramQuoteSelectionButton">Show in selection bar</string>
+    <string name="OpexgramQuoteEmpty">Nothing to quote</string>
 </resources>
