@@ -790,9 +790,17 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         shuffleListItem = repeatButton.addSubItem(2, R.drawable.player_new_shuffle, LocaleController.getString(R.string.ShuffleList));
         repeatButton.addColoredGap().getLayoutParams().height = dp(4);
         reverseOrderItem = repeatButton.addSubItem(1, R.drawable.player_new_order, LocaleController.getString(R.string.ReverseOrder));
+        repeatButton.addColoredGap().getLayoutParams().height = dp(4);
+        repeatButton.addSubItem(0x66, R.drawable.msg_delete, LocaleController.getString(R.string.OpexgramPlaylistDeleteAll))
+                .setColors(getThemedColor(Theme.key_text_RedBold), getThemedColor(Theme.key_text_RedBold));
         repeatButton.setShowedFromBottom(true);
 
         repeatButton.setDelegate(id -> {
+            if (id == 0x66) {
+                MediaController.getInstance().cleanupPlayer(true, true);
+                dismiss();
+                return;
+            }
             if (id == 1 || id == 2) {
                 boolean oldReversed = SharedConfig.playOrderReversed;
                 if (SharedConfig.playOrderReversed && id == 1 || SharedConfig.shuffleMusic && id == 2) {

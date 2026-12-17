@@ -41,6 +41,15 @@ public class OpexgramCategoryFragment extends UniversalFragment {
     private static final int ID_BACKUP_EXPORT = 0x77;
     private static final int ID_BACKUP_IMPORT = 0x78;
     private static final int ID_QUOTE = 0x79;
+    private static final int ID_STORIES_HIDE_LIST = 0x7a;
+    private static final int ID_STORIES_HIDE_PROFILE = 0x7b;
+    private static final int ID_STORIES_HIDE_POSTING = 0x7c;
+    private static final int ID_LOCK_ARCHIVE = 0x7d;
+    private static final int ID_LOCK_SECRET = 0x7e;
+    private static final int ID_LOCK_SAVED = 0x7f;
+    private static final int ID_CHATS_HEADER_CENTERED = 0x80;
+    private static final int ID_CHAT_HEADER_EXPRESSIVE = 0x81;
+    private static final int ID_CHAT_BOX_ENABLED = 0x82;
 
     private final int category;
 
@@ -79,6 +88,9 @@ public class OpexgramCategoryFragment extends UniversalFragment {
         if (category == CATEGORY_APPEARANCE) {
             items.add(UItem.asButton(ID_ROUNDING, R.drawable.media_crop, getString(R.string.OpexgramRounding)));
             items.add(UItem.asCheck(ID_BADGES, getString(R.string.OpexgramBadges)).setChecked(OpexgramBadges.isEnabled()));
+            items.add(UItem.asCheck(ID_CHATS_HEADER_CENTERED, getString(R.string.OpexgramChatsHeaderCentered)).setChecked(OpexgramChatsHeader.isCentered()));
+            items.add(UItem.asCheck(ID_CHAT_HEADER_EXPRESSIVE, getString(R.string.OpexgramChatHeaderExpressive)).setChecked(OpexgramChatHeader.isExpressive()));
+            items.add(UItem.asCheck(ID_CHAT_BOX_ENABLED, getString(R.string.OpexgramChatBoxEnabled)).setChecked(OpexgramChatBox.isEnabled()));
             items.add(UItem.asShadow(getString(R.string.OpexgramBadgesInfo)));
         } else if (category == CATEGORY_CHATS) {
             items.add(UItem.asButton(ID_DELETE_MY_MESSAGES, R.drawable.msg_chats_remove, getString(R.string.OpexgramDeleteMyMessages)).red());
@@ -100,6 +112,9 @@ public class OpexgramCategoryFragment extends UniversalFragment {
             items.add(UItem.asCheck(ID_QUICK_REACTIONS, getString(R.string.OpexgramQuickReactions)).setChecked(OpexgramQuickReactions.isEnabled()));
             items.add(UItem.asCheck(ID_FOCUS_MODE, getString(R.string.OpexgramFocusMode)).setChecked(OpexgramFocusMode.isEnabled()));
             items.add(UItem.asButton(ID_QUOTE, R.drawable.msg_quote, getString(R.string.OpexgramQuote)));
+            items.add(UItem.asCheck(ID_STORIES_HIDE_LIST, getString(R.string.OpexgramStoriesHideList)).setChecked(OpexgramStories.isHideList()));
+            items.add(UItem.asCheck(ID_STORIES_HIDE_PROFILE, getString(R.string.OpexgramStoriesHideProfile)).setChecked(OpexgramStories.isHideProfile()));
+            items.add(UItem.asCheck(ID_STORIES_HIDE_POSTING, getString(R.string.OpexgramStoriesHidePosting)).setChecked(OpexgramStories.isHidePosting()));
             items.add(UItem.asShadow(null));
         } else if (category == CATEGORY_GENERAL) {
             items.add(UItem.asButton(ID_HAPTICS, R.drawable.msg_settings, getString(R.string.OpexgramHaptics)));
@@ -107,6 +122,10 @@ public class OpexgramCategoryFragment extends UniversalFragment {
 
             items.add(UItem.asButton(ID_BACKUP_EXPORT, R.drawable.msg_copy, getString(R.string.OpexgramBackupExport)));
             items.add(UItem.asButton(ID_BACKUP_IMPORT, R.drawable.msg_download, getString(R.string.OpexgramBackupImport)));
+            OpexgramLock.ensureLoaded();
+            items.add(UItem.asCheck(ID_LOCK_ARCHIVE, getString(R.string.OpexgramLockArchive)).setChecked(OpexgramLock.lockArchive));
+            items.add(UItem.asCheck(ID_LOCK_SECRET, getString(R.string.OpexgramLockSecret)).setChecked(OpexgramLock.lockSecret));
+            items.add(UItem.asCheck(ID_LOCK_SAVED, getString(R.string.OpexgramLockSaved)).setChecked(OpexgramLock.lockSaved));
             items.add(UItem.asShadow(null));
         }
     }
@@ -165,6 +184,33 @@ public class OpexgramCategoryFragment extends UniversalFragment {
             listView.adapter.update(true);
         } else if (item.id == ID_QUOTE) {
             presentFragment(new QuoteSettingsFragment());
+        } else if (item.id == ID_STORIES_HIDE_LIST) {
+            OpexgramStories.setBool("hide_list", !OpexgramStories.isHideList());
+            listView.adapter.update(true);
+        } else if (item.id == ID_STORIES_HIDE_PROFILE) {
+            OpexgramStories.setBool("hide_profile", !OpexgramStories.isHideProfile());
+            listView.adapter.update(true);
+        } else if (item.id == ID_STORIES_HIDE_POSTING) {
+            OpexgramStories.setBool("hide_posting", !OpexgramStories.isHidePosting());
+            listView.adapter.update(true);
+        } else if (item.id == ID_LOCK_ARCHIVE) {
+            OpexgramLock.setBool("lock_archive", !OpexgramLock.lockArchive);
+            listView.adapter.update(true);
+        } else if (item.id == ID_LOCK_SECRET) {
+            OpexgramLock.setBool("lock_secret", !OpexgramLock.lockSecret);
+            listView.adapter.update(true);
+        } else if (item.id == ID_LOCK_SAVED) {
+            OpexgramLock.setBool("lock_saved", !OpexgramLock.lockSaved);
+            listView.adapter.update(true);
+        } else if (item.id == ID_CHATS_HEADER_CENTERED) {
+            OpexgramChatsHeader.setBool("centered", !OpexgramChatsHeader.isCentered());
+            listView.adapter.update(true);
+        } else if (item.id == ID_CHAT_HEADER_EXPRESSIVE) {
+            OpexgramChatHeader.setExpressive(!OpexgramChatHeader.isExpressive());
+            listView.adapter.update(true);
+        } else if (item.id == ID_CHAT_BOX_ENABLED) {
+            OpexgramChatBox.setEnabled(!OpexgramChatBox.isEnabled());
+            listView.adapter.update(true);
         } else if (item.id == ID_BACKUP_EXPORT) {
             String json = OpexgramBackup.exportJson();
             if (json != null) {

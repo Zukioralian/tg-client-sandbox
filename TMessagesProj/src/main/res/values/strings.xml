@@ -12299,4 +12299,13 @@
     <string name="OpexgramPlaylistDeleteAll">Delete all</string>
     <string name="OpexgramLyrics">Lyrics</string>
     <string name="OpexgramLyricsHide">Hide lyrics</string>
+    <string name="OpexgramStoriesHideList">Hide stories list</string>
+    <string name="OpexgramStoriesHideProfile">Hide stories in profile</string>
+    <string name="OpexgramStoriesHidePosting">Hide story posting button</string>
+    <string name="OpexgramLockArchive">Lock archive</string>
+    <string name="OpexgramLockSecret">Lock secret chats</string>
+    <string name="OpexgramLockSaved">Lock saved messages</string>
+    <string name="OpexgramChatsHeaderCentered">Centered chats header</string>
+    <string name="OpexgramChatHeaderExpressive">Expressive chat header</string>
+    <string name="OpexgramChatBoxEnabled">Custom chat input box</string>
 </resources>
