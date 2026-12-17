@@ -12272,4 +12272,18 @@
     <string name="OpexgramHapticEffectSuccess">Success</string>
     <string name="OpexgramHapticEffectWarning">Warning</string>
     <string name="OpexgramHapticEffectError">Error</string>
+    <string name="OpexgramDoubleTap">Double tap</string>
+    <string name="OpexgramDoubleTapReaction">Reaction</string>
+    <string name="OpexgramDoubleTapIncoming">Incoming messages</string>
+    <string name="OpexgramDoubleTapOutgoing">Outgoing messages</string>
+    <string name="OpexgramDoubleTapInfo">Choose what happens when you double tap a message.</string>
+    <string name="OpexgramBadges">Supporter badges</string>
+    <string name="OpexgramBadgesInfo">Show supporter badges next to user names.</string>
+    <string name="OpexgramQuickReactions">Quick reactions</string>
+    <string name="OpexgramFocusMode">Message focus mode</string>
+    <string name="OpexgramBackupExport">Export settings to clipboard</string>
+    <string name="OpexgramBackupImport">Import settings from clipboard</string>
+    <string name="OpexgramBackupExported">Settings copied to clipboard</string>
+    <string name="OpexgramBackupImported">Settings imported</string>
+    <string name="OpexgramBackupInvalid">Invalid settings JSON in clipboard</string>
 </resources>

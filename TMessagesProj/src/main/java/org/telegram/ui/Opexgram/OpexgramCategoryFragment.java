@@ -34,6 +34,12 @@ public class OpexgramCategoryFragment extends UniversalFragment {
     private static final int ID_DELETE_EFFECT = 0x70;
     private static final int ID_SWIPE_ACTIONS = 0x71;
     private static final int ID_HAPTICS = 0x72;
+    private static final int ID_DOUBLE_TAP = 0x73;
+    private static final int ID_BADGES = 0x74;
+    private static final int ID_QUICK_REACTIONS = 0x75;
+    private static final int ID_FOCUS_MODE = 0x76;
+    private static final int ID_BACKUP_EXPORT = 0x77;
+    private static final int ID_BACKUP_IMPORT = 0x78;
 
     private final int category;
 
@@ -71,7 +77,8 @@ public class OpexgramCategoryFragment extends UniversalFragment {
     protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         if (category == CATEGORY_APPEARANCE) {
             items.add(UItem.asButton(ID_ROUNDING, R.drawable.media_crop, getString(R.string.OpexgramRounding)));
-            items.add(UItem.asShadow(null));
+            items.add(UItem.asCheck(ID_BADGES, getString(R.string.OpexgramBadges)).setChecked(OpexgramBadges.isEnabled()));
+            items.add(UItem.asShadow(getString(R.string.OpexgramBadgesInfo)));
         } else if (category == CATEGORY_CHATS) {
             items.add(UItem.asButton(ID_DELETE_MY_MESSAGES, R.drawable.msg_chats_remove, getString(R.string.OpexgramDeleteMyMessages)).red());
             items.add(UItem.asShadow(getString(R.string.OpexgramDeleteMyMessagesInfo)));
@@ -85,9 +92,20 @@ public class OpexgramCategoryFragment extends UniversalFragment {
 
             items.add(UItem.asButton(ID_SWIPE_ACTIONS, R.drawable.menu_reply, getString(R.string.OpexgramSwipeActions)));
             items.add(UItem.asShadow(getString(R.string.OpexgramSwipeActionsInfo)));
+
+            items.add(UItem.asButton(ID_DOUBLE_TAP, R.drawable.msg_reactions2, getString(R.string.OpexgramDoubleTap)));
+            items.add(UItem.asShadow(getString(R.string.OpexgramDoubleTapInfo)));
+
+            items.add(UItem.asCheck(ID_QUICK_REACTIONS, getString(R.string.OpexgramQuickReactions)).setChecked(OpexgramQuickReactions.isEnabled()));
+            items.add(UItem.asCheck(ID_FOCUS_MODE, getString(R.string.OpexgramFocusMode)).setChecked(OpexgramFocusMode.isEnabled()));
+            items.add(UItem.asShadow(null));
         } else if (category == CATEGORY_GENERAL) {
             items.add(UItem.asButton(ID_HAPTICS, R.drawable.msg_settings, getString(R.string.OpexgramHaptics)));
             items.add(UItem.asShadow(getString(R.string.OpexgramHapticsInfo)));
+
+            items.add(UItem.asButton(ID_BACKUP_EXPORT, R.drawable.msg_copy, getString(R.string.OpexgramBackupExport)));
+            items.add(UItem.asButton(ID_BACKUP_IMPORT, R.drawable.msg_download, getString(R.string.OpexgramBackupImport)));
+            items.add(UItem.asShadow(null));
         }
     }
 
@@ -130,8 +148,33 @@ public class OpexgramCategoryFragment extends UniversalFragment {
             options.show();
         } else if (item.id == ID_SWIPE_ACTIONS) {
             presentFragment(new SwipeActionsSettingsFragment());
+        } else if (item.id == ID_DOUBLE_TAP) {
+            presentFragment(new DoubleTapSettingsFragment());
         } else if (item.id == ID_HAPTICS) {
             presentFragment(new HapticsSettingsFragment());
+        } else if (item.id == ID_BADGES) {
+            OpexgramBadges.setEnabled(!OpexgramBadges.isEnabled());
+            listView.adapter.update(true);
+        } else if (item.id == ID_QUICK_REACTIONS) {
+            OpexgramQuickReactions.setEnabled(!OpexgramQuickReactions.isEnabled());
+            listView.adapter.update(true);
+        } else if (item.id == ID_FOCUS_MODE) {
+            OpexgramFocusMode.setEnabled(!OpexgramFocusMode.isEnabled());
+            listView.adapter.update(true);
+        } else if (item.id == ID_BACKUP_EXPORT) {
+            String json = OpexgramBackup.exportJson();
+            if (json != null) {
+                org.telegram.messenger.AndroidUtilities.addToClipboard(json);
+                BulletinFactory.of(this).createSimpleBulletin(R.raw.copy, getString(R.string.OpexgramBackupExported)).show();
+            }
+        } else if (item.id == ID_BACKUP_IMPORT) {
+            android.content.ClipboardManager cm = (android.content.ClipboardManager) getParentActivity().getSystemService(Context.CLIPBOARD_SERVICE);
+            CharSequence clip = cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip().getItemCount() > 0 ? cm.getPrimaryClip().getItemAt(0).getText() : null;
+            if (clip != null && OpexgramBackup.importJson(clip.toString())) {
+                BulletinFactory.of(this).createSimpleBulletin(R.raw.ic_save_to_gallery, getString(R.string.OpexgramBackupImported)).show();
+            } else {
+                BulletinFactory.of(this).createErrorBulletin(getString(R.string.OpexgramBackupInvalid)).show();
+            }
         }
     }
 
