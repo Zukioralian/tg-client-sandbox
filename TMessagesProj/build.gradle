@@ -4,6 +4,8 @@ apply plugin: 'com.android.library'
 apply plugin: 'org.telegram.build-plugin'
 apply plugin: 'idea'
 
+def opexgramAbis = (project.findProperty("opexgramAbis") ?: "armeabi-v7a,arm64-v8a,x86,x86_64").toString().split(",").collect { it.trim() }.findAll { !it.isEmpty() }
+
 idea {
     module {
         excludeDirs += [
@@ -157,6 +159,10 @@ android {
 
     defaultConfig {
         minSdk 23
+
+        ndk {
+            abiFilters(*opexgramAbis)
+        }
 
         vectorDrawables.generatedDensities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi']
 

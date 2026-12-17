@@ -2,12 +2,18 @@ name: build
 
 on:
   workflow_dispatch:
+    inputs:
+      abis:
+        description: 'ABIs (comma-separated)'
+        required: false
+        default: 'arm64-v8a'
   push:
     branches: [ master ]
 
 env:
   ANDROID_HOME: /usr/local/lib/android/sdk
   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+  OPEXGRAM_ABIS: ${{ github.event.inputs.abis || 'arm64-v8a' }}
 
 jobs:
   apk:
@@ -39,7 +45,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build debug APK
-        run: ./gradlew :TMessagesProj_App:assembleAfatDebug --stacktrace -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g"
+        run: ./gradlew :TMessagesProj_App:assembleAfatDebug -PopexgramAbis="$OPEXGRAM_ABIS" --stacktrace -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
