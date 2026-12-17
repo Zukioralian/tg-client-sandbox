@@ -16,6 +16,14 @@ public final class OpexgramShapes {
     private OpexgramShapes() {
     }
 
+    /** Whether the avatar category currently has a non-default rounding value. Mirrors {@code eh5.c}. */
+    public static boolean isAvatarRounded() {
+        OpexgramRounding.load();
+        return OpexgramRounding.isEnabled()
+            && OpexgramRounding.getCategoryValue(OpexgramRounding.CATEGORY_AVATARS)
+                < OpexgramRounding.getMaxValue();
+    }
+
     /** Rounded radius for a circle of the given pixel radius (avatar category). */
     public static float roundCircleRadius(float radiusPx) {
         return OpexgramRounding.apply(radiusPx, OpexgramRounding.CATEGORY_AVATARS);

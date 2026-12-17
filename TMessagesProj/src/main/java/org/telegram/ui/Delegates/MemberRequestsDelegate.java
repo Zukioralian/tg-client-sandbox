@@ -729,7 +729,7 @@ public class MemberRequestsDelegate implements MemberRequestCell.OnClickListener
 
         private final int shadowPaddingTop;
         private final int shadowPaddingLeft;
-        private final Drawable pagerShadowDrawable = getContext().getResources().getDrawable(R.drawable.popup_fixed_alert2).mutate();
+        private final Drawable pagerShadowDrawable = Theme.createPopupShadowDrawable(getContext(), R.drawable.popup_fixed_alert2);
         private final TextView nameText = new TextView(getContext());
         private final TextView bioText = new TextView(getContext());
         private final ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout;

@@ -50,6 +50,7 @@ import androidx.core.math.MathUtils;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.AiTonesController;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.utils.code.highlight.CodeHighlighting;
@@ -188,7 +189,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         promptCell = new EditTextCell(context, getString(R.string.ArticleAIPrompt), true, false, MessagesController.getInstance(currentAccount).config.aicomposeTonePromptLengthMax.get(), resourcesProvider);
         promptCell.editText.setImeOptions(EditorInfo.IME_ACTION_DONE);
         promptCell.editText.setMaxLines(5);
-        ThemeBind.fillBackground(promptCell, Theme.createRoundRectDrawable(dp(20), Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider)), ThemeBind.of(Theme.key_windowBackgroundWhite), resourcesProvider);
+        ThemeBind.fillBackground(promptCell, Theme.createRoundRectDrawable(OpexgramRounding.apply(dp(20), OpexgramRounding.CATEGORY_FIELDS), Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider)), ThemeBind.of(Theme.key_windowBackgroundWhite), resourcesProvider);
         promptCell.editText.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}

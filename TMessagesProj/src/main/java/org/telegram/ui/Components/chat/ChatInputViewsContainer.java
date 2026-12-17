@@ -17,6 +17,7 @@ import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
 
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.blur3.BlurredBackgroundWithFadeDrawable;
@@ -35,6 +36,14 @@ public class ChatInputViewsContainer extends FrameLayout implements Theme.Colora
     private final View fadeView;
     private final FrameLayout inputIslandBubbleContainer;
     private final FrameLayout inAppKeyboardBubbleContainer;
+
+    public static int bubbleRadius() {
+        return OpexgramRounding.apply(dp(INPUT_BUBBLE_RADIUS), OpexgramRounding.CATEGORY_INPUT);
+    }
+
+    public static int keyboardRadius() {
+        return OpexgramRounding.apply(dp(INPUT_KEYBOARD_RADIUS), OpexgramRounding.CATEGORY_INPUT);
+    }
 
     public ChatInputViewsContainer(@NonNull Context context) {
         super(context);
@@ -89,13 +98,13 @@ public class ChatInputViewsContainer extends FrameLayout implements Theme.Colora
     public void setInputIslandBubbleDrawable(BlurredBackgroundDrawable drawable) {
         blurredBackgroundDrawable = drawable;
         blurredBackgroundDrawable.setPadding(dp(7));
-        blurredBackgroundDrawable.setRadius(dp(INPUT_BUBBLE_RADIUS));
+        blurredBackgroundDrawable.setRadius(bubbleRadius());
     }
 
     public void setUnderKeyboardBackgroundDrawable(BlurredBackgroundDrawable drawable) {
         underKeyboardBackgroundDrawable = drawable;
         underKeyboardBackgroundDrawable.enableInAppKeyboardOptimization();
-        underKeyboardBackgroundDrawable.setRadius(dp(INPUT_KEYBOARD_RADIUS), dp(INPUT_KEYBOARD_RADIUS), 0, 0);
+        underKeyboardBackgroundDrawable.setRadius(keyboardRadius(), keyboardRadius(), 0, 0);
         underKeyboardBackgroundDrawable.setThickness(dp(32));
         underKeyboardBackgroundDrawable.setIntensity(0.4f);
     }
@@ -154,7 +163,7 @@ public class ChatInputViewsContainer extends FrameLayout implements Theme.Colora
         if (currentBlurredHeight != blurredHeight || force) {
             currentBlurredHeight = blurredHeight;
 
-            final int r = dp(INPUT_KEYBOARD_RADIUS);
+            final int r = keyboardRadius();
             tmpRectF.set(0, getMeasuredHeight() - imeBottomInset, getMeasuredWidth(), getMeasuredHeight());
             underKeyboardPath.rewind();
             underKeyboardPath.addRoundRect(tmpRectF, new float[] {r, r, r, r, 0, 0, 0, 0}, Path.Direction.CW);
@@ -193,7 +202,7 @@ public class ChatInputViewsContainer extends FrameLayout implements Theme.Colora
                     rightBottomRadius = bottomRight == null ? 0 : bottomRight.getRadius();
                 }
             }
-            underKeyboardBackgroundDrawable.setRadius(dp(INPUT_KEYBOARD_RADIUS), dp(INPUT_KEYBOARD_RADIUS), rightBottomRadius, leftBottomRadius, true);
+            underKeyboardBackgroundDrawable.setRadius(keyboardRadius(), keyboardRadius(), rightBottomRadius, leftBottomRadius, true);
         }
     }
 

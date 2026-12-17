@@ -16,6 +16,7 @@ import android.widget.FrameLayout;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.R;
 import org.telegram.messenger.utils.ViewOutlineProviderImpl;
@@ -82,7 +83,7 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
 
         container = new FrameLayout(context);
         container.setClipToOutline(true);
-        container.setOutlineProvider(ViewOutlineProviderImpl.boundsWithPaddingRoundRect(0, dp(22)));
+        container.setOutlineProvider(ViewOutlineProviderImpl.boundsWithPaddingRoundRect(0, OpexgramRounding.apply(dp(22), OpexgramRounding.CATEGORY_INPUT)));
         addView(container, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 44, Gravity.CENTER_VERTICAL));
     }
 
@@ -165,7 +166,7 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
     public void setupDrawableForContainer() {
         containerDrawable = blurredBackgroundDrawableViewFactory.create(this)
             .setColorProvider(colorProvider)
-            .setRadius(dp(22))
+            .setRadius(OpexgramRounding.apply(dp(22), OpexgramRounding.CATEGORY_INPUT))
             .setPadding(dp(6));
     }
 
@@ -449,7 +450,8 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
             );
             backgroundAccentPaint.setColor(accentColor);
             backgroundAccentPaint.setAlpha(accentAlpha);
-            canvas.drawRoundRect(tmpRect, dp(19), dp(19), backgroundAccentPaint);
+            final float accentRadius = OpexgramRounding.apply(dp(19), OpexgramRounding.CATEGORY_INPUT);
+            canvas.drawRoundRect(tmpRect, accentRadius, accentRadius, backgroundAccentPaint);
         }
 
         super.dispatchDraw(canvas);

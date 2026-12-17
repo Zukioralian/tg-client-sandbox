@@ -1351,7 +1351,7 @@ public class TranslateAlert2 extends BottomSheet implements NotificationCenter.N
                 }
             };
 
-            Drawable shadowDrawable2 = ContextCompat.getDrawable(getContext(), R.drawable.popup_fixed_alert).mutate();
+            Drawable shadowDrawable2 = Theme.createPopupShadowDrawable(getContext(), R.drawable.popup_fixed_alert);
             ThemeBind.drawableColorFilter(this, shadowDrawable2, Theme.key_actionBarDefaultSubmenuBackground, TranslateAlert2.this.resourcesProvider, PorterDuff.Mode.MULTIPLY);
             layout.setBackground(shadowDrawable2);
 

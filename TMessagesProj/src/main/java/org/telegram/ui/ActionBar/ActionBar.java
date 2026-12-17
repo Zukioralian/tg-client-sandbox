@@ -57,6 +57,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.Adapters.FiltersView;
@@ -232,24 +233,26 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         glassFactory = factory;
         glassColorProvider = colorProvider;
 
+        final int radius = OpexgramRounding.apply(dp(23), OpexgramRounding.CATEGORY_HEADER);
         glassDrawable = factory.create(this)
                 .setColorProvider(colorProvider)
                 .setPadding(dp(6));
-        if (isForum) {
-            glassDrawable.setRadius(dp(18.33f), dp(23), dp(23), dp(18.33f));
+        final float leftRadius = glassLeftRadius(radius);
+        if (leftRadius < radius) {
+            glassDrawable.setRadius(leftRadius, radius, radius, leftRadius);
         } else {
-            glassDrawable.setRadius(dp(23));
+            glassDrawable.setRadius(radius);
         }
 
 
         glassDrawableBack = factory.create(this)
                 .setColorProvider(colorProvider)
-                .setRadius(dp(23))
+                .setRadius(radius)
                 .setPadding(dp(6));
 
         glassDrawableMenu = factory.create(this)
                 .setColorProvider(colorProvider)
-                .setRadius(dp(23))
+                .setRadius(radius)
                 .setPadding(dp(6));
 
         if (menu != null) {
@@ -266,6 +269,13 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
     }
 
     /* Menus in the overlay of the screen (see ActionBarMenuItem#setSubMenuOverlayProvider) */
+
+    private float glassLeftRadius(float radius) {
+        if (glassModeIsForum) {
+            return Math.min(radius, OpexgramRounding.apply(dp(18.33f), OpexgramRounding.CATEGORY_HEADER));
+        }
+        return radius;
+    }
 
     private BlurredBackgroundDrawableViewFactory glassFactory;
     private BlurredBackgroundColorProvider glassColorProvider;
@@ -300,7 +310,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         if (factory == null) {
             return null;
         }
-        return factory.create(owner).setColorProvider(glassColorProvider).setRadius(dp(23)).setPadding(dp(6));
+        return factory.create(owner).setColorProvider(glassColorProvider).setRadius(getMenuStartRadius(dp(23))).setPadding(dp(6));
     }
 
     @Override
@@ -1373,10 +1383,13 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
             searchFieldVisibleAlpha = (float) anm.getAnimatedValue();
 
             if (glassDrawable != null && glassModeIsForum) {
-                final float r1 = dp(23);
-                final float r2 = lerp(dp(18.33f), dp(23), searchFieldVisibleAlpha);
-                glassDrawable.setRadius(r2, r1, r1, r2);
-                invalidate();
+                final float radius = OpexgramRounding.apply(dp(23), OpexgramRounding.CATEGORY_HEADER);
+                final float leftRadius = glassLeftRadius(radius);
+                if (leftRadius < radius) {
+                    final float r2 = lerp(leftRadius, radius, searchFieldVisibleAlpha);
+                    glassDrawable.setRadius(r2, radius, radius, r2);
+                    invalidate();
+                }
             }
 
             if (glassMode && menu != null) {

@@ -1,5 +1,7 @@
 package org.telegram.ui.ActionBar;
 
+import org.telegram.messenger.OpexgramRounding;
+
 import android.graphics.RectF;
 import android.view.View;
 
@@ -110,6 +112,11 @@ public interface MenuOverlayHost {
     /** How far above the top of the button's glass a menu growing down out of it starts. */
     default int getMenuRise() {
         return 0;
+    }
+
+    /** Radius of the menu shape while it is still the button's pill. */
+    default float getMenuStartRadius(float startRadius) {
+        return OpexgramRounding.apply(startRadius, OpexgramRounding.CATEGORY_HEADER);
     }
 
     /**

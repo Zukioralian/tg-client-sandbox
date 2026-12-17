@@ -14,6 +14,7 @@ import android.view.animation.OvershootInterpolator;
 
 import androidx.annotation.Nullable;
 
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BotInlineKeyboard;
 import org.telegram.messenger.MessageObject;
@@ -85,12 +86,14 @@ class BotButton {
         if (s != 1) {
             canvas.scale(s, s, rect.centerX(), rect.centerY());
         }
-        Arrays.fill(radii, dp(Math.min(6.75f, SharedConfig.bubbleRadius)));
+        final float botButtonRadius = OpexgramRounding.apply(dp(Math.min(6.75f, SharedConfig.bubbleRadius)), OpexgramRounding.CATEGORY_BUTTONS);
+        final float botButtonBubbleRadius = OpexgramRounding.apply(dp(SharedConfig.bubbleRadius), OpexgramRounding.CATEGORY_BUTTONS);
+        Arrays.fill(radii, botButtonRadius);
         if (hasPositionFlag(MessageObject.POSITION_FLAG_LEFT | MessageObject.POSITION_FLAG_BOTTOM)) {
-            radii[6] = radii[7] = dp(SharedConfig.bubbleRadius);
+            radii[6] = radii[7] = botButtonBubbleRadius;
         }
         if (hasPositionFlag(MessageObject.POSITION_FLAG_RIGHT | MessageObject.POSITION_FLAG_BOTTOM)) {
-            radii[4] = radii[5] = dp(SharedConfig.bubbleRadius);
+            radii[4] = radii[5] = botButtonBubbleRadius;
         }
 
         path.rewind();

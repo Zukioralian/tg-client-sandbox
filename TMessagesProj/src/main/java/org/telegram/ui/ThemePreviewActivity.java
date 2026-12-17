@@ -1547,7 +1547,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
             }
 
             Rect paddings = new Rect();
-            sheetDrawable = context.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate();
+            sheetDrawable = Theme.createSheetShadowDrawable(context);
             sheetDrawable.getPadding(paddings);
             sheetDrawable.setColorFilter(new PorterDuffColorFilter(sheetDrawableColor = getThemedColor(Theme.key_windowBackgroundWhite), PorterDuff.Mode.MULTIPLY));
 

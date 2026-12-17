@@ -29,6 +29,8 @@ import androidx.collection.LongSparseArray;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.math.MathUtils;
 
+import org.telegram.messenger.OpexgramShapes;
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ImageLocation;
 import org.telegram.messenger.ImageReceiver;
@@ -267,23 +269,23 @@ public class EmojiTabsStrip extends ScrollableHorizontalScrollView {
                 }
 
                 path.rewind();
-                path.addRoundRect(rect,
-                    isGlassDesign ? rect.height() / 2f : r,
-                    isGlassDesign ? rect.height() / 2f : r,
-                    Path.Direction.CW);
+                final float selectorRadius = OpexgramRounding.apply(isGlassDesign ? rect.height() / 2f : r, OpexgramRounding.CATEGORY_BUTTONS);
+                path.addRoundRect(rect, selectorRadius, selectorRadius, Path.Direction.CW);
                 canvas.drawPath(path, paint);
 
                 if (forceTabsShow) {
                     path.rewind();
                     getChildBounds(1, rect);
-                    path.addRoundRect(rect, AndroidUtilities.dpf2(16), AndroidUtilities.dpf2(16), Path.Direction.CW);
+                    final float tabsRadius = OpexgramRounding.apply(AndroidUtilities.dpf2(16), OpexgramRounding.CATEGORY_BUTTONS);
+                    path.addRoundRect(rect, tabsRadius, tabsRadius, Path.Direction.CW);
                     paint.setColor(selectorColor());
                     paint.setAlpha((int) (paint.getAlpha() * .5f));
                     canvas.drawPath(path, paint);
                 }
 
                 if (emojiTabs != null) {
-                    path.addCircle(emojiTabs.getLeft() + AndroidUtilities.dp(15), (emojiTabs.getTop() + emojiTabs.getBottom()) / 2f, AndroidUtilities.dp(15), Path.Direction.CW);
+                    final float emojiTabRadius = AndroidUtilities.dp(15);
+                    OpexgramShapes.pathCircle(path, emojiTabs.getLeft() + emojiTabRadius, (emojiTabs.getTop() + emojiTabs.getBottom()) / 2f, emojiTabRadius, OpexgramRounding.apply(emojiTabRadius, OpexgramRounding.CATEGORY_BUTTONS));
                 }
 
                 super.dispatchDraw(canvas);
@@ -476,7 +478,8 @@ public class EmojiTabsStrip extends ScrollableHorizontalScrollView {
         @Override
         public void draw(@NonNull Canvas canvas) {
             rectF.set(0, 0, AndroidUtilities.dp(30), AndroidUtilities.dp(30));
-            canvas.drawRoundRect(rectF, AndroidUtilities.dpf2(8), AndroidUtilities.dpf2(8), paint);
+            final float stabRadius = OpexgramRounding.apply(AndroidUtilities.dpf2(8), OpexgramRounding.CATEGORY_BUTTONS);
+            canvas.drawRoundRect(rectF, stabRadius, stabRadius, paint);
         }
 
         @Override

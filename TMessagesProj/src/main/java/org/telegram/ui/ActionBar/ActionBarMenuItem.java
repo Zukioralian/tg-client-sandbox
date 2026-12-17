@@ -67,6 +67,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.AnimationNotificationsLocker;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.OpexgramShapes;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.Utilities;
@@ -499,7 +500,7 @@ public class ActionBarMenuItem extends FrameLayout {
         if (subMenuFactory != null) {
             popupLayout.setBackground(subMenuFactory.create(popupLayout, true)
                     .setColorProvider(subMenuProvider)
-                    .setRadius(dp(12))
+                    .setRadius(OpexgramShapes.radiusPx(dp(12)))
                     .setPadding(dp(8)));
         }
 
@@ -839,7 +840,7 @@ public class ActionBarMenuItem extends FrameLayout {
         if (popupLayout != null && subMenuFactory != null) {
             popupLayout.setBackground(subMenuFactory.create(popupLayout, true)
                     .setColorProvider(subMenuProvider)
-                    .setRadius(dp(12))
+                    .setRadius(OpexgramShapes.radiusPx(dp(12)))
                     .setPadding(dp(8)));
         }
     }
@@ -988,11 +989,11 @@ public class ActionBarMenuItem extends FrameLayout {
                 if (subMenuFactory != null) {
                     frameLayout.setBackground(subMenuFactory.create(popupLayout, true)
                         .setColorProvider(subMenuProvider)
-                        .setRadius(dp(12))
+                        .setRadius(OpexgramShapes.radiusPx(dp(12)))
                         .setPadding(dp(8))
                         .setHasPadding(true));
                 } else {
-                    Drawable drawable = ContextCompat.getDrawable(getContext(), R.drawable.popup_fixed_alert2).mutate();
+                    Drawable drawable = Theme.createPopupShadowDrawable(getContext(), R.drawable.popup_fixed_alert2);
                     drawable.setColorFilter(new PorterDuffColorFilter(popupLayout.getBackgroundColor(), PorterDuff.Mode.MULTIPLY));
                     frameLayout.setBackground(drawable);
                 }

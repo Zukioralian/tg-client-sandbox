@@ -32,6 +32,7 @@ import android.widget.TextView;
 import androidx.core.graphics.ColorUtils;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.telegram.messenger.OpexgramShapes;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.DialogObject;
@@ -663,11 +664,23 @@ public class StoriesUtilities {
 
     private static final RectF forumRect = new RectF();
 
-    private static void drawCircleInternal(Canvas canvas, View view, AvatarStoryParams params, Paint paint, boolean isForum) {
+    private static float ringCornerRadius(RectF rect, boolean isForum) {
         if (isForum) {
+            return OpexgramShapes.roundCircleRadius(dp(18));
+        }
+        final float half = rect.width() / 2f;
+        final float rounded = OpexgramShapes.roundCircleRadius(half);
+        return rounded < half ? rounded : -1f;
+    }
+
+    private static void drawCircleInternal(Canvas canvas, View view, AvatarStoryParams params, Paint paint, boolean isForum) {
+        final float cornerRadius = ringCornerRadius(rectTmp, isForum);
+        if (cornerRadius >= 0) {
             forumRect.set(rectTmp);
-            forumRect.inset(dp(0.5f), dp(0.5f));
-            canvas.drawRoundRect(forumRect, dp(18), dp(18), paint);
+            if (isForum) {
+                forumRect.inset(dp(0.5f), dp(0.5f));
+            }
+            canvas.drawRoundRect(forumRect, cornerRadius, cornerRadius, paint);
             return;
         }
         if (params.progressToArc == 0) {
@@ -683,8 +696,9 @@ public class StoriesUtilities {
     private static final Path forumSegmentPath = new Path();
 
     private static void drawSegment(Canvas canvas, RectF rectTmp, Paint paint, float startAngle, float endAngle, AvatarStoryParams params, boolean isForum) {
-        if (isForum) {
-            float r = rectTmp.height() * 0.32f;
+        final float cornerRadius = ringCornerRadius(rectTmp, isForum);
+        if (isForum || cornerRadius >= 0) {
+            float r = isForum ? rectTmp.height() * 0.32f : cornerRadius;
             float rotateAngle = (((int)(startAngle)) / 90) * 90 + 90;
             float pathAngleStart = -199 + rotateAngle;
             float percentFrom = (startAngle - pathAngleStart) / 360;

@@ -12,6 +12,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
+import org.telegram.messenger.OpexgramShapes;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
@@ -65,7 +66,8 @@ public class ChatNotificationsPopupWrapper {
                 canvas.save();
                 path.rewind();
                 AndroidUtilities.rectTmp.set(child.getLeft(), child.getTop(), child.getRight(), child.getBottom());
-                path.addRoundRect(AndroidUtilities.rectTmp, AndroidUtilities.dp(6), AndroidUtilities.dp(6), Path.Direction.CW);
+                final float childRadius = OpexgramShapes.sheetRadiusDp(6);
+                path.addRoundRect(AndroidUtilities.rectTmp, childRadius, childRadius, Path.Direction.CW);
                 canvas.clipPath(path);
                 boolean draw = super.drawChild(canvas, child, drawingTime);
                 canvas.restore();

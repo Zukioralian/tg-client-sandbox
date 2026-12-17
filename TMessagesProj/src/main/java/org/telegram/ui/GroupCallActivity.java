@@ -2422,7 +2422,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
         NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.webRtcMicAmplitudeEvent);
         NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.didEndCall);
 
-        shadowDrawable = context.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate();
+        shadowDrawable = Theme.createSheetShadowDrawable(context);
 
         bigMicDrawable = new RLottieDrawable(R.raw.voip_filled, dp(46), dp(46), true, null);
         handDrawables = new RLottieDrawable(R.raw.hand_2, dp(46), dp(46), true, null);
@@ -7840,7 +7840,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
 
         int color = AndroidUtilities.getOffsetColor(Theme.getColor(Theme.key_voipgroup_listViewBackgroundUnscrolled), Theme.getColor(Theme.key_voipgroup_listViewBackground), colorProgress, 1.0f);
         if (volumeLayout != null && !view.isSelfUser() && !participant.muted_by_you && (!participant.muted || participant.can_self_unmute)) {
-            Drawable shadowDrawable = getContext().getResources().getDrawable(R.drawable.popup_fixed_alert).mutate();
+            Drawable shadowDrawable = Theme.createPopupShadowDrawable(getContext(), R.drawable.popup_fixed_alert);
             shadowDrawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
             volumeLayout.setBackgroundDrawable(shadowDrawable);
             linearLayout.addView(volumeLayout, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 0));
@@ -7851,7 +7851,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
 
         buttonsLayout.setMinimumWidth(dp(240));
         buttonsLayout.setOrientation(LinearLayout.VERTICAL);
-        Drawable shadowDrawable = getContext().getResources().getDrawable(R.drawable.popup_fixed_alert).mutate();
+        Drawable shadowDrawable = Theme.createPopupShadowDrawable(getContext(), R.drawable.popup_fixed_alert);
         shadowDrawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
         buttonsLayout.setBackgroundDrawable(shadowDrawable);
         linearLayout.addView(buttonsLayout, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, 0, volumeSlider != null ? -8 : 0, 0, 0));

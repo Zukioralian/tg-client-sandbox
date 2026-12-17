@@ -4625,7 +4625,7 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
         popupWindow.showAtLocation(parent, gravity, x, y);
         popupWindow.startAnimation(popupLayout);
 
-        Drawable baseDrawable = getContext().getResources().getDrawable(R.drawable.popup_fixed_alert3).mutate();
+        Drawable baseDrawable = Theme.createPopupShadowDrawable(getContext(), R.drawable.popup_fixed_alert3);
         if (blurAndBounce) {
             popupLayout.setBackgroundDrawable(
                 new BlurringShader.StoryBlurDrawer(blurManager, popupLayout, BlurringShader.StoryBlurDrawer.BLUR_TYPE_MENU_BACKGROUND)

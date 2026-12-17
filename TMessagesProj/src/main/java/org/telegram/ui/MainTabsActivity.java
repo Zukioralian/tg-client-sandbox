@@ -5,6 +5,7 @@ import static org.telegram.messenger.AndroidUtilities.lerp;
 import static org.telegram.messenger.LocaleController.getString;
 import static org.telegram.ui.Components.Premium.LimitReachedBottomSheet.TYPE_ACCOUNTS;
 
+import org.telegram.messenger.OpexgramShapes;
 import org.telegram.messenger.FileLog;
 import android.animation.Animator;
 import android.content.Context;
@@ -725,11 +726,13 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             o.add(R.drawable.menu_feature_paid, "Test", () -> presentFragment(new NestedRecyclerCoordinatorTestActivity()));
         }
 
+        final ArrayList<View> accountViews = new ArrayList<>();
         if (accountNumbers.size() > 0) {
             if (o.getItemsCount() > 0) o.addGap();
             for (int acc : accountNumbers) {
                 final int account = acc;
                 final View btn = accountView(acc, currentAccount == acc);
+                accountViews.add(btn);
                 btn.setOnClickListener(v -> {
                     if (currentAccount == account) return;
                     o.dismiss();
@@ -747,10 +750,18 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         bg.getPaint().setShadowLayer(dp(6), 0, dp(1), Theme.multAlpha(0xFF000000, 0.15f));
         o.setScrimViewBackground(bg);
         o.show();
+        for (int i = 0; i < accountViews.size(); i++) {
+            roundAccountRow(accountViews.get(i), i == 0, i == accountViews.size() - 1);
+        }
 
         HintsController.Hint.AccountSwitchHint.doNotShowAgain();
 
         return true;
+    }
+
+    private void roundAccountRow(View view, boolean top, boolean bottom) {
+        final float radius = OpexgramShapes.sheetRadiusDp(12);
+        ThemeBind.selectorBackground(view, Theme.createRadSelectorDrawable(getThemedColor(Theme.key_listSelector), top ? radius : 0f, bottom ? radius : 0f), null, ThemeBind.of(Theme.key_listSelector), getResourceProvider());
     }
 
     public LinearLayout accountView(int account, boolean selected) {
@@ -771,7 +782,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
                     selectedPaint.setStyle(Paint.Style.STROKE);
                     selectedPaint.setStrokeWidth(dp(1.33f));
                     selectedPaint.setColor(getThemedColor(Theme.key_featuredStickers_addButton));
-                    canvas.drawCircle(getWidth() / 2.0f, getHeight() / 2.0f, dp(16), selectedPaint);
+                    OpexgramShapes.drawCircle(canvas, getWidth() / 2.0f, getHeight() / 2.0f, dp(16), selectedPaint);
                 }
                 super.dispatchDraw(canvas);
             }

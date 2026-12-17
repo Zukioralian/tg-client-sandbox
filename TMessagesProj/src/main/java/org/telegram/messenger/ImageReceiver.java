@@ -324,6 +324,9 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
     private boolean forceCrossfade;
     private boolean useRoundRadius = true;
     private final int[] roundRadius = new int[4];
+    private final int[] drawRoundRadius = new int[4];
+    private boolean avatarRounding;
+    private boolean shapeCutByParent;
     private int[] emptyRoundRadius;
     private boolean isRoundRect = true;
     private Object mark;
@@ -570,6 +573,7 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
     }
 
     public void setImage(ImageLocation mediaLocation, String mediaFilter, ImageLocation imageLocation, String imageFilter, ImageLocation thumbLocation, String thumbFilter, Drawable thumb, long size, String ext, Object parentObject, int cacheType) {
+        setAvatarRounding(thumb instanceof AvatarDrawable);
         if (allowLoadingOnAttachedOnly && !attachedToWindow) {
             if (setImageBackup == null) {
                 setImageBackup = new SetImageBackup();
@@ -878,6 +882,7 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
     }
 
     public void setImageBitmap(Drawable bitmap) {
+        setAvatarRounding(bitmap instanceof AvatarDrawable);
         ImageLoader.getInstance().cancelLoadingForImageReceiver(this, true);
 
         if (crossfadeWithOldImage) {
@@ -1056,6 +1061,58 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
                 }
             }
         }
+    }
+
+    private int[] getDrawRoundRadius() {
+        if (shapeCutByParent) {
+            for (int i = 0; i < drawRoundRadius.length; i++) {
+                drawRoundRadius[i] = 0;
+            }
+            return drawRoundRadius;
+        }
+        if (!avatarRounding || !OpexgramShapes.isAvatarRounded()) {
+            return roundRadius;
+        }
+        final float min = Math.min(imageW, imageH) / 2f;
+        for (int i = 0; i < roundRadius.length; i++) {
+            float r = roundRadius[i];
+            if (min > 0) {
+                r = Math.min(r, min);
+            }
+            drawRoundRadius[i] = Math.round(OpexgramShapes.roundCircleRadius(r));
+        }
+        return drawRoundRadius;
+    }
+
+    private void republishRoundRadius() {
+        if (currentImageDrawable != null && imageShader == null) {
+            updateDrawableRadius(currentImageDrawable);
+        }
+        if (currentMediaDrawable != null && mediaShader == null) {
+            updateDrawableRadius(currentMediaDrawable);
+        }
+        if (currentThumbDrawable != null) {
+            updateDrawableRadius(currentThumbDrawable);
+        }
+        if (staticThumbDrawable != null) {
+            updateDrawableRadius(staticThumbDrawable);
+        }
+    }
+
+    public void setAvatarRounding(boolean value) {
+        if (avatarRounding == value) {
+            return;
+        }
+        avatarRounding = value;
+        republishRoundRadius();
+    }
+
+    public void setShapeCutByParent(boolean value) {
+        if (shapeCutByParent == value) {
+            return;
+        }
+        shapeCutByParent = value;
+        republishRoundRadius();
     }
 
     private boolean hasRoundRadius() {
@@ -1287,7 +1344,7 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
             imageW = this.imageW;
             drawRegion = this.drawRegion;
             colorFilter = this.colorFilter;
-            roundRadius = this.roundRadius;
+            roundRadius = getDrawRoundRadius();
         }
         if (!useRoundRadius) roundRadius = emptyRoundRadius;
         if (drawable instanceof BitmapDrawable) {
@@ -1935,7 +1992,7 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
             } else {
                 animation = getAnimation();
                 lottieDrawable = getLottieAnimation();
-                roundRadius = this.roundRadius;
+                roundRadius = getDrawRoundRadius();
                 currentMediaDrawable = this.currentMediaDrawable;
                 mediaShader = this.mediaShader;
                 currentImageDrawable = this.currentImageDrawable;
@@ -2611,7 +2668,11 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
     }
 
     public int[] getRoundRadius(boolean includingEmpty) {
-        return !useRoundRadius && includingEmpty ? emptyRoundRadius : roundRadius;
+        return !useRoundRadius && includingEmpty ? emptyRoundRadius : getDrawRoundRadius();
+    }
+
+    public int[] getRoundRadiusForDrawing() {
+        return getDrawRoundRadius();
     }
 
     public Object getParentObject() {
@@ -3299,8 +3360,9 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
         holder.threadIndex = threadIndex;
         holder.animation = getAnimation();
         holder.lottieDrawable = getLottieAnimation();
+        final int[] radii = getDrawRoundRadius();
         for (int i = 0; i < 4; i++) {
-            holder.roundRadius[i] = roundRadius[i];
+            holder.roundRadius[i] = radii[i];
         }
         holder.mediaDrawable = currentMediaDrawable;
         holder.mediaShader = mediaShader;

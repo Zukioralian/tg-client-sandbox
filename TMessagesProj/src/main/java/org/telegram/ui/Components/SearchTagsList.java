@@ -40,6 +40,7 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Emoji;
 import org.telegram.messenger.LocaleController;
@@ -124,7 +125,7 @@ public class SearchTagsList extends FrameLayout implements NotificationCenter.No
         if (premiumLayout != null) {
             premiumLayout.setBackground(blurredFactory.create(premiumLayout)
                 .setColorProvider(BlurredBackgroundProviderImpl.topPanelChatActivity(resourcesProvider))
-                .setRadius(dp(9), dp(15), dp(15), dp(9))
+                .setRadius(OpexgramRounding.apply(dp(9), OpexgramRounding.CATEGORY_HEADER), OpexgramRounding.apply(dp(15), OpexgramRounding.CATEGORY_HEADER), OpexgramRounding.apply(dp(15), OpexgramRounding.CATEGORY_HEADER), OpexgramRounding.apply(dp(9), OpexgramRounding.CATEGORY_HEADER))
                 .setThickness(dp(5f))
                 .setPadding(dp(4))
             );

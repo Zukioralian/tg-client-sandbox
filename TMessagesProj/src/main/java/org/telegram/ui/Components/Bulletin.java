@@ -5,6 +5,7 @@ import static org.telegram.messenger.AndroidUtilities.dpf2;
 import static org.telegram.messenger.Utilities.dist;
 import static java.lang.annotation.RetentionPolicy.SOURCE;
 
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.FileLog;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -848,7 +849,7 @@ public class Bulletin {
 
         public void setBackground(int color, int rounding) {
             if (!hasCustomBackground) {
-                background = Theme.createRoundRectDrawable(dp(rounding), color);
+                background = Theme.createRoundRectDrawable(OpexgramRounding.apply(dp(rounding), OpexgramRounding.CATEGORY_SHEETS), color);
                 backgroundColor = color;
             }
         }

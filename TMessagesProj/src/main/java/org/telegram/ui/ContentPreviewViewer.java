@@ -53,6 +53,7 @@ import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.telegram.messenger.OpexgramShapes;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.DocumentObject;
@@ -553,7 +554,7 @@ public class ContentPreviewViewer {
             ActionBarPopupWindow.ActionBarPopupWindowLayout previewMenu = new ActionBarPopupWindow.ActionBarPopupWindowLayout(containerView.getContext(), R.drawable.popup_fixed_alert4, resourcesProvider, flags);
             previewMenu.setBackground(scrimBlur3Factory.create(previewMenu, true)
                 .setColorProvider(BlurredBackgroundProviderImpl.scrimMenuBackground(resourcesProvider))
-                .setRadius(dp(12))
+                .setRadius(OpexgramShapes.radiusPx(dp(12)))
                 .setPadding(dp(8))
                 .setHasPadding(true));
 

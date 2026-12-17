@@ -320,7 +320,7 @@ public class JoinCallAlert extends BottomSheet {
         currentType = type;
 
         int backgroundColor;
-        shadowDrawable = context.getResources().getDrawable(R.drawable.sheet_shadow_round).mutate();
+        shadowDrawable = Theme.createSheetShadowDrawable(context);
         if (type == TYPE_DISPLAY) {
             if (VoIPService.getSharedInstance() != null) {
                 long did = VoIPService.getSharedInstance().getSelfId();

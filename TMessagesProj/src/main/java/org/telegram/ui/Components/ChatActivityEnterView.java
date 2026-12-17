@@ -118,6 +118,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.AnimationNotificationsLocker;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BirthdayController;
@@ -2507,20 +2508,21 @@ public class ChatActivityEnterView extends FrameLayout implements
                 colorProvider = new BlurredBackgroundColorProviderThemed(resourcesProvider, Theme.key_chat_messagePanelVoiceLockBackground);
             }
 
+            final float controlRadius = OpexgramRounding.apply(dp(18), OpexgramRounding.CATEGORY_INPUT);
             lockBackgroundDrawable = factory.create(this, colorProvider);
-            lockBackgroundDrawable.setRadius(dp(18));
+            lockBackgroundDrawable.setRadius(controlRadius);
             lockBackgroundDrawable.setPadding(dp(3));
 
             periodBackgroundDrawable = factory.create(this, colorProvider);
-            periodBackgroundDrawable.setRadius(dp(18));
+            periodBackgroundDrawable.setRadius(controlRadius);
             periodBackgroundDrawable.setPadding(dp(3));
 
             tabsBackgroundDrawable = factory.create(this, colorProvider);
-            tabsBackgroundDrawable.setRadius(dp(18));
+            tabsBackgroundDrawable.setRadius(controlRadius);
             tabsBackgroundDrawable.setPadding(dp(3));
 
             dictTargetGlass = factory.create(this, colorProvider); // [DICTATION]
-            dictTargetGlass.setRadius(dp(18)); // = lock pill
+            dictTargetGlass.setRadius(controlRadius); // = lock pill
             dictTargetGlass.setShadowAlpha(0f); // its shadow is drawn unrotated by drawDictationTarget
             dictTargetGlass.setPadding(dp(3));
             islandGlassApplied = false;
@@ -2537,12 +2539,13 @@ public class ChatActivityEnterView extends FrameLayout implements
             final org.telegram.ui.Components.chat.ChatInputViewsContainer c = findInputViewsContainer();
             if (c == null || c.blurredBackgroundDrawable == null || c.blurredBackgroundDrawable.getColorProvider() == null) return;
             final org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorProvider p = c.blurredBackgroundDrawable.getColorProvider();
+            final float controlRadius = OpexgramRounding.apply(dp(18), OpexgramRounding.CATEGORY_INPUT);
             lockBackgroundDrawable = newVoiceGlassFactory.create(this, p);
-            lockBackgroundDrawable.setRadius(dp(18));
+            lockBackgroundDrawable.setRadius(controlRadius);
             lockBackgroundDrawable.setPadding(dp(3));
             lockBackgroundDrawable.setShadowAlpha(0f);
             periodBackgroundDrawable = newVoiceGlassFactory.create(this, p);
-            periodBackgroundDrawable.setRadius(dp(18));
+            periodBackgroundDrawable.setRadius(controlRadius);
             periodBackgroundDrawable.setPadding(dp(3));
             periodBackgroundDrawable.setShadowAlpha(0f);
             dictTargetGlass = newVoiceGlassFactory.create(this, p);
@@ -4662,7 +4665,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                         }
                     }
 
-                    final float r = dpf2(19);
+                    final float r = OpexgramRounding.apply(dpf2(19), OpexgramRounding.CATEGORY_INPUT);
                     paint.setColor(getThemedColor(Theme.key_chat_messagePanelSend));
                     final float margin = dpf2(3);
                     final float height = dpf2(38);
@@ -20141,7 +20144,8 @@ public class ChatActivityEnterView extends FrameLayout implements
             }
             // user 11-25: no halo around the send button while Always-AI rewrites (aiFx.drawGlow)
             if (isNewDesignSendButton) {
-                canvas.drawRoundRect(backgroundRect, dp(RADIUS), dp(RADIUS), backgroundPaint);
+                final float sendRadius = OpexgramRounding.apply(dp(RADIUS), OpexgramRounding.CATEGORY_INPUT);
+                canvas.drawRoundRect(backgroundRect, sendRadius, sendRadius, backgroundPaint);
             }
             if (aiFxOn) aiFx.drawUnder(canvas, backgroundRect, backgroundPaint.getColor());
 
@@ -20382,7 +20386,7 @@ public class ChatActivityEnterView extends FrameLayout implements
 
         public void setBlurredBackgroundDrawable(BlurredBackgroundDrawable blurredBackgroundDrawable) {
             this.blurredBackgroundDrawable = blurredBackgroundDrawable;
-            this.blurredBackgroundDrawable.setRadius(dp(22));
+            this.blurredBackgroundDrawable.setRadius(OpexgramRounding.apply(dp(22), OpexgramRounding.CATEGORY_INPUT));
             this.blurredBackgroundDrawable.setPadding(dp(4));
         }
 

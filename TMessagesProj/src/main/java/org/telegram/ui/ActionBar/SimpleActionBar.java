@@ -36,6 +36,7 @@ import androidx.core.content.ContextCompat;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.R;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Adapters.FiltersView;
@@ -109,6 +110,7 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
     private boolean titleGlass;
     // the glass is there while the title is a button (its menu), it fades in and out with that
     private final AnimatedFloat titleGlassAlpha = new AnimatedFloat(this, 0, DURATION, CubicBezierInterpolator.EASE_OUT_QUINT);
+    private float glassButtonRadius = -1;
     private float glassMenuRadius = -1;
     private BlurredBackgroundDrawableViewFactory glassFactory;
     private BlurredBackgroundColorProvider glassColorProvider;
@@ -174,12 +176,14 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
             return;
         }
         final BlurredBackgroundColorProvider buttonsColors = buttonsGlassColorProvider != null ? buttonsGlassColorProvider : glassColorProvider;
-        glassBack = factory.create(this).setColorProvider(buttonsColors).setRadius(dp(23)).setPadding(dp(6));
-        glassMenu = factory.create(this).setColorProvider(buttonsColors).setRadius(dp(23)).setPadding(dp(6));
-        glassDone = factory.create(this).setColorProvider(buttonsColors).setRadius(dp(23)).setPadding(dp(6));
-        glassSearchClose = factory.create(this).setColorProvider(buttonsColors).setRadius(dp(23)).setPadding(dp(6));
-        glassTitle = titleGlass ? factory.create(this).setColorProvider(buttonsColors).setRadius(dp(23)).setPadding(dp(6)) : null;
-        glassMenuRadius = dp(23);
+        final float radius = OpexgramRounding.apply(dp(23), OpexgramRounding.CATEGORY_HEADER);
+        glassBack = factory.create(this).setColorProvider(buttonsColors).setRadius(radius).setPadding(dp(6));
+        glassMenu = factory.create(this).setColorProvider(buttonsColors).setRadius(radius).setPadding(dp(6));
+        glassDone = factory.create(this).setColorProvider(buttonsColors).setRadius(radius).setPadding(dp(6));
+        glassSearchClose = factory.create(this).setColorProvider(buttonsColors).setRadius(radius).setPadding(dp(6));
+        glassTitle = titleGlass ? factory.create(this).setColorProvider(buttonsColors).setRadius(radius).setPadding(dp(6)) : null;
+        glassButtonRadius = radius;
+        glassMenuRadius = radius;
         invalidate();
     }
 
@@ -313,7 +317,7 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
         if (factory == null) {
             return null;
         }
-        return factory.create(owner).setColorProvider(glassColorProvider).setRadius(dp(23)).setPadding(dp(6));
+        return factory.create(owner).setColorProvider(glassColorProvider).setRadius(OpexgramRounding.apply(dp(23), OpexgramRounding.CATEGORY_HEADER)).setPadding(dp(6));
     }
 
     /* Menu overlay */
@@ -509,6 +513,16 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
         animationsAllowed = attached;
 
         final int p = dp(6);
+        final float radius = OpexgramRounding.apply(dp(23), OpexgramRounding.CATEGORY_HEADER);
+        if (Math.abs(radius - glassButtonRadius) > 0.5f) {
+            glassButtonRadius = radius;
+            if (glassBack != null) {
+                glassBack.setRadius(radius);
+            }
+            if (glassDone != null) {
+                glassDone.setRadius(radius);
+            }
+        }
 
         if (glassBack != null && backButton.getVisibility() == VISIBLE && backButton.getAlpha() > 0) {
             final float cx = backButton.getX() + backButton.getWidth() / 2f, cy = backButton.getY() + backButton.getHeight() / 2f;
@@ -561,10 +575,10 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
             // a menu growing out of the pill takes over its glass
             final boolean pillInOverlay = isMenuPillInOverlay();
             if (alpha > 0 && menuPillRect.width() > 0) {
-                final float radius = menuPillRect.height() / 2f;
-                if (Math.abs(radius - glassMenuRadius) > 0.5f) {
-                    glassMenuRadius = radius;
-                    glassMenu.setRadius(radius);
+                final float menuRadius = OpexgramRounding.apply(menuPillRect.height() / 2f, OpexgramRounding.CATEGORY_HEADER);
+                if (Math.abs(menuRadius - glassMenuRadius) > 0.5f) {
+                    glassMenuRadius = menuRadius;
+                    glassMenu.setRadius(menuRadius);
                 }
                 glassMenu.setBounds((int) menuPillRect.left - p, (int) menuPillRect.top - p, (int) menuPillRect.right + p, (int) menuPillRect.bottom + p);
                 glassMenu.setAlpha(getGlassAlphaUnderMenu(pillInOverlay, (int) (255 * alpha * menuPillAlpha)));

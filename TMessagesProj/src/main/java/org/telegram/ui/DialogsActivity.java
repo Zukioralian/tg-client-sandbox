@@ -97,6 +97,7 @@ import org.telegram.ui.recyclerview.LinearSmoothScrollerCustom;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.ViewPager;
 
+import org.telegram.messenger.OpexgramShapes;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.AnimationNotificationsLocker;
@@ -14249,6 +14250,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
+    private void roundAccountRow(View view, boolean top, boolean bottom) {
+        final float radius = OpexgramShapes.sheetRadiusDp(12);
+        ThemeBind.selectorBackground(view, Theme.createRadSelectorDrawable(getThemedColor(Theme.key_listSelector), top ? radius : 0f, bottom ? radius : 0f), null, ThemeBind.of(Theme.key_listSelector), getResourceProvider());
+    }
+
     public LinearLayout accountView(int account, boolean selected) {
         final LinearLayout btn = new LinearLayout(getContext());
         btn.setOrientation(LinearLayout.HORIZONTAL);
@@ -14316,11 +14322,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         });
 
         ItemOptions o = ItemOptions.makeOptions(this, view);
+        final ArrayList<View> accountViews = new ArrayList<>();
         if (accountNumbers.size() > 0) {
             if (o.getItemsCount() > 0) o.addGap();
             for (int acc : accountNumbers) {
                 final int account = acc;
                 final View btn = accountView(acc, currentAccount == acc);
+                accountViews.add(btn);
                 btn.setOnClickListener(v -> {
                     if (currentAccount == account) return;
                     o.dismiss();
@@ -14356,6 +14364,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         o.translate(0, -dp(4));
         o.setGravity(Gravity.RIGHT);
         o.show();
+        for (int i = 0; i < accountViews.size(); i++) {
+            roundAccountRow(accountViews.get(i), i == 0, i == accountViews.size() - 1);
+        }
 
         return true;
     }

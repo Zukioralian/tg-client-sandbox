@@ -31,6 +31,7 @@ import androidx.core.graphics.ColorUtils;
 
 import com.google.zxing.common.detector.MathUtils;
 
+import org.telegram.messenger.OpexgramShapes;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.DialogObject;
@@ -612,7 +613,7 @@ public class ProfileStoriesView extends View implements NotificationCenter.Notif
                     float r = rect2.height() * 0.32f;
                     canvas.drawRoundRect(rect2, r, r, paint);
                 } else {
-                    canvas.drawCircle(rect2.centerX(), rect2.centerY(), rect2.width() / 2f, paint);
+                    OpexgramShapes.drawCircle(canvas, rect2.centerX(), rect2.centerY(), rect2.width() / 2f, paint);
                 }
             } else if ((mainCircle != null || uploadingStoriesCount > 0) && segmentsAlpha > 0) {
                 rect2.set(rect1);
@@ -901,35 +902,39 @@ public class ProfileStoriesView extends View implements NotificationCenter.Notif
 
     private void drawArc(Canvas canvas, RectF oval, float startAngle, float sweepAngle, boolean useCenter, Paint paint) {
         boolean isForum = ChatObject.isForum(UserConfig.selectedAccount, dialogId);
+        final float r;
         if (isForum) {
-            float r = oval.height() * 0.32f;
-            if (Math.abs(sweepAngle) == 360) {
-                canvas.drawRoundRect(oval, r, r, paint);
-                return;
-            }
-            startAngle = startAngle + sweepAngle;
-            float endAngle = startAngle - sweepAngle;
-            float rotateAngle = (((int) (startAngle)) / 90) * 90;
-
-            float pathAngleStart = -199 + rotateAngle;
-            float percentFrom = (startAngle - pathAngleStart) / 360;
-            float percentTo = (endAngle - pathAngleStart) / 360;
-            forumRoundRectPath.rewind();
-            forumRoundRectPath.addRoundRect(oval, r, r, Path.Direction.CW);
-            forumRoundRectMatrix.reset();
-            forumRoundRectMatrix.postRotate(rotateAngle, oval.centerX(), oval.centerY());
-            forumRoundRectPath.transform(forumRoundRectMatrix);
-
-            forumRoundRectPathMeasure.setPath(forumRoundRectPath, false);
-            float length = forumRoundRectPathMeasure.getLength();
-
-            forumSegmentPath.reset();
-            forumRoundRectPathMeasure.getSegment(length * percentFrom, length * percentTo, forumSegmentPath, true);
-            forumSegmentPath.rLineTo(0, 0);
-            canvas.drawPath(forumSegmentPath, paint);
+            r = oval.height() * 0.32f;
+        } else if (OpexgramShapes.isAvatarRounded()) {
+            r = OpexgramShapes.roundCircleRadius(oval.height() / 2f);
         } else {
             canvas.drawArc(oval, startAngle, sweepAngle, useCenter, paint);
+            return;
         }
+        if (Math.abs(sweepAngle) == 360) {
+            canvas.drawRoundRect(oval, r, r, paint);
+            return;
+        }
+        startAngle = startAngle + sweepAngle;
+        float endAngle = startAngle - sweepAngle;
+        float rotateAngle = (((int) (startAngle)) / 90) * 90;
+
+        float pathAngleStart = -199 + rotateAngle;
+        float percentFrom = (startAngle - pathAngleStart) / 360;
+        float percentTo = (endAngle - pathAngleStart) / 360;
+        forumRoundRectPath.rewind();
+        forumRoundRectPath.addRoundRect(oval, r, r, Path.Direction.CW);
+        forumRoundRectMatrix.reset();
+        forumRoundRectMatrix.postRotate(rotateAngle, oval.centerX(), oval.centerY());
+        forumRoundRectPath.transform(forumRoundRectMatrix);
+
+        forumRoundRectPathMeasure.setPath(forumRoundRectPath, false);
+        float length = forumRoundRectPathMeasure.getLength();
+
+        forumSegmentPath.reset();
+        forumRoundRectPathMeasure.getSegment(length * percentFrom, length * percentTo, forumSegmentPath, true);
+        forumSegmentPath.rLineTo(0, 0);
+        canvas.drawPath(forumSegmentPath, paint);
     }
 
     private void drawArcs(Canvas canvas, StoryCircle A, StoryCircle B, StoryCircle C, Paint paint) {

@@ -23,6 +23,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.graphics.ColorUtils;
 
+import org.telegram.messenger.OpexgramShapes;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.R;
@@ -276,14 +277,19 @@ public class PullForegroundDrawable {
             }
         } else {
             float outBackgroundRadius = outRadius + (outRadius * bounceP) + (cell.getWidth() - outRadius) * (1f - outProgress);
+            final float roundedRadius = OpexgramShapes.isAvatarRounded() ? OpexgramShapes.roundCircleRadius(outBackgroundRadius) : outBackgroundRadius;
 
             if (!(accentRevalProgress == 1f || accentRevalProgressOut == 1)) {
-                canvas.drawCircle(cX, cY, outBackgroundRadius, backgroundPaint);
+                OpexgramShapes.drawCircle(canvas, cX, cY, outBackgroundRadius, backgroundPaint);
             }
 
             circleClipPath.reset();
             rectF.set(cX - outBackgroundRadius, cY - outBackgroundRadius, cX + outBackgroundRadius, cY + outBackgroundRadius);
-            circleClipPath.addOval(rectF, Path.Direction.CW);
+            if (roundedRadius < outBackgroundRadius) {
+                circleClipPath.addRoundRect(rectF, roundedRadius, roundedRadius, Path.Direction.CW);
+            } else {
+                circleClipPath.addOval(rectF, Path.Direction.CW);
+            }
             canvas.clipPath(circleClipPath);
         }
 

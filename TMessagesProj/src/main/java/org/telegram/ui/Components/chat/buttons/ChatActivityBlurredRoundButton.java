@@ -19,6 +19,7 @@ import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
@@ -176,7 +177,7 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
         button.resourcesProvider = resourcesProvider;
         button.setBlurredBackgroundDrawable(factory.create(button, colorProvider));
         button.setIconColor(color);
-        int rad = dp(22);
+        int rad = OpexgramRounding.apply(dp(22), OpexgramRounding.CATEGORY_INPUT);
         int pressedColor = Theme.multAlpha(color, .15f);
         ThemeBind.selectorBackground(button, Theme.createInsetRoundRectDrawable(pressedColor, rad, dp(6)), null, ThemeBind.multAlpha(Theme.key_glass_defaultIcon, .15f), resourcesProvider);
 
@@ -199,7 +200,7 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
         button.setBlurredBackgroundDrawable(factory.create(button, colorProvider));
         button.setIcon(res, iconSize);
         button.setIconColor(color);
-        int rad = dp(22);
+        int rad = OpexgramRounding.apply(dp(22), OpexgramRounding.CATEGORY_INPUT);
         int pressedColor = Theme.multAlpha(color, .15f);
         ThemeBind.selectorBackground(button, Theme.createInsetRoundRectDrawable(pressedColor, rad, dp(6)), null, ThemeBind.multAlpha(Theme.key_glass_defaultIcon, .15f), resourcesProvider);
 
@@ -217,7 +218,7 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
         if (imageView != null && color != appliedIconColor) {
             setIconColor(color);
         }
-        int rad = dp(22);
+        int rad = OpexgramRounding.apply(dp(22), OpexgramRounding.CATEGORY_INPUT);
         int pressedColor = Theme.multAlpha(color, .15f);
         if (getBackground() instanceof RippleDrawable) {
             Theme.setSelectorDrawableColor(getBackground(), pressedColor, true);

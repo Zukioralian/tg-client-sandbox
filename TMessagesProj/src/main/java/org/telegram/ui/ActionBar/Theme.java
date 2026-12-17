@@ -77,6 +77,8 @@ import androidx.core.math.MathUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.OpexgramRounding;
+import org.telegram.messenger.OpexgramShapes;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.Bitmaps;
 import org.telegram.messenger.BuildVars;
@@ -5189,6 +5191,16 @@ public class Theme {
         return new BaseCell.RippleDrawableSafe(colorStateList, null, maskDrawable);
     }
 
+    public static Drawable createRadSelectorDrawable(int color, float topRad, float bottomRad) {
+        maskPaint.setColor(0xffffffff);
+        Drawable maskDrawable = new RippleRadMaskDrawable(topRad, bottomRad);
+        ColorStateList colorStateList = new ColorStateList(
+            new int[][] { StateSet.WILD_CARD },
+            new int[] { color }
+        );
+        return new BaseCell.RippleDrawableSafe(colorStateList, null, maskDrawable);
+    }
+
     public static Drawable createRadSelectorDrawable(int color, int rippleColor, int topRad, int bottomRad) {
         maskPaint.setColor(0xffffffff);
         Drawable maskDrawable = new RippleRadMaskDrawable(topRad, bottomRad);
@@ -8623,6 +8635,39 @@ public class Theme {
             chat_messageBackgroundSelectedPaint.setColorFilter(null);
             chat_messageBackgroundSelectedPaint.setShader(null);
         }
+    }
+
+    public static Drawable createPopupShadowDrawable(Context context, int resId) {
+        return createShadowedSurface(context, resId, OpexgramShapes.sheetRadiusPx(), false);
+    }
+
+    private static Drawable createShadowedSurface(Context context, int resId, int radiusPx, boolean onlyTop) {
+        Drawable mutate = context.getResources().getDrawable(resId).mutate();
+        OpexgramRounding.load();
+        if (!OpexgramRounding.isEnabled()) {
+            return mutate;
+        }
+        Rect rect = new Rect();
+        mutate.getPadding(rect);
+        float f = radiusPx;
+        ShapeDrawable shapeDrawable = new ShapeDrawable(new RoundRectShape(
+            onlyTop
+                ? new float[]{f, f, f, f, 0f, 0f, 0f, 0f}
+                : new float[]{f, f, f, f, f, f, f, f},
+            null, null));
+        shapeDrawable.getPaint().setColor(-1);
+        shapeDrawable.getPaint().setShadowLayer(AndroidUtilities.dpf2(2.0f), 0f, AndroidUtilities.dpf2(0.66f), 436207616);
+        return new InsetDrawable(shapeDrawable, rect.left, rect.top, rect.right, rect.bottom);
+    }
+
+    public static Drawable createSheetShadowDrawable(Context context) {
+        int resId = R.drawable.sheet_shadow_round;
+        OpexgramRounding.load();
+        return createShadowedSurface(context, resId,
+            !OpexgramRounding.isEnabled()
+                ? AndroidUtilities.dp(12.0f)
+                : OpexgramRounding.apply(AndroidUtilities.dp(28.0f), OpexgramRounding.CATEGORY_SHEETS),
+            true);
     }
 
     public static void createProfileResources(Context context) {

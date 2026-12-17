@@ -48,6 +48,7 @@ import androidx.annotation.Nullable;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.AnimationNotificationsLocker;
 import org.telegram.messenger.FileLog;
+import org.telegram.messenger.OpexgramShapes;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.utils.ViewOutlineProviderImpl;
@@ -162,7 +163,7 @@ public class ActionBarPopupWindow extends PopupWindow {
             this.resourcesProvider = resourcesProvider = Theme.getWindowsProvider(resourcesProvider);
 
             if (resId != 0) {
-                backgroundDrawable = getResources().getDrawable(resId).mutate();
+                backgroundDrawable = Theme.createPopupShadowDrawable(context, resId);
                 setPadding(dp(8), dp(8), dp(8), dp(8));
             }
             if (backgroundDrawable != null) {
@@ -548,7 +549,8 @@ public class ActionBarPopupWindow extends PopupWindow {
                         } else {
                             path.rewind();
                         }
-                        path.addRoundRect(AndroidUtilities.rectTmp, dp(12), dp(12), Path.Direction.CW);
+                        final float radius = OpexgramShapes.radiusPx(dp(12));
+                        path.addRoundRect(AndroidUtilities.rectTmp, radius, radius, Path.Direction.CW);
                         canvas.clipPath(path);
                         for (int i = 0; i < linearLayout.getChildCount(); i++) {
                             if (linearLayout.getChildAt(i) instanceof GapView && linearLayout.getChildAt(i).getVisibility() == View.VISIBLE) {
@@ -653,9 +655,10 @@ public class ActionBarPopupWindow extends PopupWindow {
 
         public void setupRadialSelectors(int color) {
             int count = linearLayout.getChildCount();
+            final float selectorRadius = OpexgramShapes.sheetRadiusDp(6);
             for (int a = 0; a < count; a++) {
                 View child = linearLayout.getChildAt(a);
-                child.setBackground(Theme.createRadSelectorDrawable(color, a == 0 ? 6 : 0, a == count - 1 ? 6 : 0));
+                child.setBackground(Theme.createRadSelectorDrawable(color, a == 0 ? selectorRadius : 0f, a == count - 1 ? selectorRadius : 0f));
             }
         }
 

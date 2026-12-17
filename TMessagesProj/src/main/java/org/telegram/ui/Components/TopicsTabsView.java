@@ -42,6 +42,7 @@ import androidx.core.graphics.ColorUtils;
 import org.telegram.ui.recyclerview.ChatListItemAnimator;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.DialogObject;
@@ -549,7 +550,7 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
 
     public void setTopMenuBackgroundDrawable(BlurredBackgroundDrawable sideMenuBackgroundDrawable) {
         this.topMenuBackgroundDrawable = sideMenuBackgroundDrawable;
-        this.topMenuBackgroundDrawable.setRadius(dp(18));
+        this.topMenuBackgroundDrawable.setRadius(OpexgramRounding.apply(dp(18), OpexgramRounding.CATEGORY_HEADER));
         this.topMenuBackgroundDrawable.setPadding(dp(7));
     }
 

@@ -2,6 +2,7 @@ package org.telegram.ui.ActionBar;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.AndroidUtilities;
 
 import android.graphics.Rect;
@@ -61,7 +62,7 @@ public class SimpleButtonMenuHost implements MenuOverlayHost {
     @Nullable
     @Override
     public BlurredBackgroundDrawable createMenuGlass(View owner) {
-        return glass.menuFactory.create(owner).setColorProvider(colors).setRadius(dp(21)).setPadding(dp(6));
+        return glass.menuFactory.create(owner).setColorProvider(colors).setRadius(OpexgramRounding.apply(dp(21), OpexgramRounding.CATEGORY_HEADER)).setPadding(dp(6));
     }
 
     @Nullable

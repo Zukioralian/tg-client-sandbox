@@ -27,6 +27,7 @@ import androidx.annotation.NonNull;
 import androidx.collection.LongSparseArray;
 import androidx.recyclerview.widget.RecyclerView;
 
+import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Emoji;
 import org.telegram.messenger.NotificationCenter;
@@ -82,7 +83,7 @@ public class BotCommandsMenuView extends View implements Theme.Colorable {
         backDrawable.setCallback(this);
         textPaint.setTypeface(AndroidUtilities.bold());
         backDrawable.setRoundCap();
-        backgroundDrawable = Theme.createSimpleSelectorRoundRectDrawable(AndroidUtilities.dp(16), Color.TRANSPARENT, backgroundRippleColor = Theme.getColor(Theme.key_featuredStickers_addButtonPressed));
+        backgroundDrawable = Theme.createSimpleSelectorRoundRectDrawable(OpexgramRounding.apply(AndroidUtilities.dp(16), OpexgramRounding.CATEGORY_INPUT), Color.TRANSPARENT, backgroundRippleColor = Theme.getColor(Theme.key_featuredStickers_addButtonPressed));
         backgroundDrawable.setCallback(this);
         webViewAnimation.setCallback(this);
         webViewAnimation.setMasterParent(this);
@@ -185,7 +186,8 @@ public class BotCommandsMenuView extends View implements Theme.Colorable {
 
             if (drawBackgroundDrawable) {
                 rectTmp.set(0, 0, AndroidUtilities.dp(40) + (menuTextWidth + AndroidUtilities.dp(4)) * expandProgress, getMeasuredHeight());
-                canvas.drawRoundRect(rectTmp, AndroidUtilities.dp(16), AndroidUtilities.dp(16), paint);
+                final float menuRadius = OpexgramRounding.apply(AndroidUtilities.dp(16), OpexgramRounding.CATEGORY_INPUT);
+                canvas.drawRoundRect(rectTmp, menuRadius, menuRadius, paint);
                 final int rippleColor = Theme.getColor(Theme.key_featuredStickers_addButtonPressed);
                 if (rippleColor != backgroundRippleColor) {
                     // follow theme changes
