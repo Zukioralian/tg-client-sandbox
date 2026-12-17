@@ -12255,4 +12255,21 @@
     <string name="OpexgramSwipeActionsResetMessage">Are you sure you want to reset swipe actions to their default settings?</string>
     <string name="OpexgramSwipeActionsResetTitle">Reset swipe actions</string>
     <string name="OpexgramSwipeActionsThreshold">Swipe threshold</string>
+    <string name="OpexgramHaptics">Haptics</string>
+    <string name="OpexgramHapticsEnable">Enable custom haptics</string>
+    <string name="OpexgramHapticsIntensity">Intensity</string>
+    <string name="OpexgramHapticsInfo">Customize haptic feedback intensity and effects.</string>
+    <string name="OpexgramHapticEffectNone">None</string>
+    <string name="OpexgramHapticEffectSelection">Selection</string>
+    <string name="OpexgramHapticEffectTick">Tick</string>
+    <string name="OpexgramHapticEffectSoft">Soft</string>
+    <string name="OpexgramHapticEffectClick">Click</string>
+    <string name="OpexgramHapticEffectRigid">Rigid</string>
+    <string name="OpexgramHapticEffectHeavy">Heavy</string>
+    <string name="OpexgramHapticEffectDouble">Double</string>
+    <string name="OpexgramHapticEffectRise">Rise</string>
+    <string name="OpexgramHapticEffectFall">Fall</string>
+    <string name="OpexgramHapticEffectSuccess">Success</string>
+    <string name="OpexgramHapticEffectWarning">Warning</string>
+    <string name="OpexgramHapticEffectError">Error</string>
 </resources>

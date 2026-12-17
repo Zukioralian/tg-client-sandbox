@@ -33,6 +33,7 @@ public class OpexgramCategoryFragment extends UniversalFragment {
     private static final int ID_DELETE_MY_MESSAGES = 0x62;
     private static final int ID_DELETE_EFFECT = 0x70;
     private static final int ID_SWIPE_ACTIONS = 0x71;
+    private static final int ID_HAPTICS = 0x72;
 
     private final int category;
 
@@ -84,6 +85,9 @@ public class OpexgramCategoryFragment extends UniversalFragment {
 
             items.add(UItem.asButton(ID_SWIPE_ACTIONS, R.drawable.menu_reply, getString(R.string.OpexgramSwipeActions)));
             items.add(UItem.asShadow(getString(R.string.OpexgramSwipeActionsInfo)));
+        } else if (category == CATEGORY_GENERAL) {
+            items.add(UItem.asButton(ID_HAPTICS, R.drawable.msg_settings, getString(R.string.OpexgramHaptics)));
+            items.add(UItem.asShadow(getString(R.string.OpexgramHapticsInfo)));
         }
     }
 
@@ -126,6 +130,8 @@ public class OpexgramCategoryFragment extends UniversalFragment {
             options.show();
         } else if (item.id == ID_SWIPE_ACTIONS) {
             presentFragment(new SwipeActionsSettingsFragment());
+        } else if (item.id == ID_HAPTICS) {
+            presentFragment(new HapticsSettingsFragment());
         }
     }
 
