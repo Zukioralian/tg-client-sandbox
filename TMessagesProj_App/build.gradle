@@ -16,6 +16,10 @@ configurations.all {
 }
 
 def opexgramAbis = (project.findProperty("opexgramAbis") ?: "armeabi-v7a,arm64-v8a,x86,x86_64").toString().split(",").collect { it.trim() }.findAll { !it.isEmpty() }
+def opexgramCmakeArguments = ['-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-23']
+if (System.getenv("OPEXGRAM_CCACHE") == "1") {
+    opexgramCmakeArguments += ['-DCMAKE_C_COMPILER_LAUNCHER=ccache', '-DCMAKE_CXX_COMPILER_LAUNCHER=ccache']
+}
 
 dependencies {
     implementation project(':TMessagesProj')
@@ -158,7 +162,7 @@ android {
         externalNativeBuild {
             cmake {
                 version '3.22.1'
-                arguments '-DANDROID_STL=c++_static', '-DANDROID_PLATFORM=android-23' // , '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
+                arguments(*opexgramCmakeArguments) // , '-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON'
                 targets 'tmessages.49', 'twidget'
             }
         }

@@ -14,6 +14,12 @@ env:
   ANDROID_HOME: /usr/local/lib/android/sdk
   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
   OPEXGRAM_ABIS: ${{ github.event.inputs.abis || 'arm64-v8a' }}
+  OPEXGRAM_CCACHE: "1"
+  CCACHE_DIR: /home/runner/.cache/ccache
+  CCACHE_BASEDIR: ${{ github.workspace }}
+  CCACHE_NOHASHDIR: "true"
+  CCACHE_COMPILERCHECK: content
+  CCACHE_MAXSIZE: 3G
 
 jobs:
   apk:
@@ -30,6 +36,16 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Restore Android SDK components
+        uses: actions/cache@v4
+        with:
+          path: |
+            /usr/local/lib/android/sdk/ndk/27.2.12479018
+            /usr/local/lib/android/sdk/cmake/3.22.1
+            /usr/local/lib/android/sdk/platforms/android-36
+            /usr/local/lib/android/sdk/build-tools/36.0.0
+          key: android-sdk-${{ runner.os }}-platform36-bt36-ndk27.2.12479018-cmake3.22.1
+
       - name: Install SDK components
         run: |
           SDKMANAGER="$(command -v sdkmanager || echo "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager")"
@@ -41,8 +57,21 @@ jobs:
             "ndk;27.2.12479018" \
             "cmake;3.22.1"
 
+      - name: Install ccache
+        run: command -v ccache || (sudo apt-get update && sudo apt-get install -y ccache)
+
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            ccache-${{ runner.os }}-
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
 
       - name: Build debug APK
         run: ./gradlew :TMessagesProj_App:assembleAfatDebug -PopexgramAbis="$OPEXGRAM_ABIS" --stacktrace -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g"
