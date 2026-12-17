@@ -32,6 +32,7 @@ public class OpexgramCategoryFragment extends UniversalFragment {
     private static final int ID_ROUNDING = 1;
     private static final int ID_DELETE_MY_MESSAGES = 0x62;
     private static final int ID_DELETE_EFFECT = 0x70;
+    private static final int ID_SWIPE_ACTIONS = 0x71;
 
     private final int category;
 
@@ -80,6 +81,9 @@ public class OpexgramCategoryFragment extends UniversalFragment {
             effectItem.setEnabled(ThanosEffect.supports() && !LiteMode.isEnabled(0x10000));
             items.add(effectItem);
             items.add(UItem.asShadow(getString(R.string.OpexgramDeleteEffectInfo)));
+
+            items.add(UItem.asButton(ID_SWIPE_ACTIONS, R.drawable.menu_reply, getString(R.string.OpexgramSwipeActions)));
+            items.add(UItem.asShadow(getString(R.string.OpexgramSwipeActionsInfo)));
         }
     }
 
@@ -120,6 +124,8 @@ public class OpexgramCategoryFragment extends UniversalFragment {
                 });
             }
             options.show();
+        } else if (item.id == ID_SWIPE_ACTIONS) {
+            presentFragment(new SwipeActionsSettingsFragment());
         }
     }
 

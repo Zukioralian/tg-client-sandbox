@@ -77,7 +77,7 @@ public class DeleteMyMessages {
         titleView.setTypeface(AndroidUtilities.bold());
         titleView.setGravity(Gravity.CENTER);
         titleView.setTextColor(Theme.getColor(Theme.key_dialogTextBlack, resourcesProvider));
-        titleView.setText(LocaleController.getString(R.string.OpexgramDeleteMyMessagesTitle));
+        titleView.setText(LocaleController.getString(R.string.OpexgramDeleteMyMessages));
         container.addView(titleView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 8, 4, 8, 12));
 
         LinearLayout avatarRow = new LinearLayout(activity);
@@ -139,8 +139,8 @@ public class DeleteMyMessages {
         }
         container.addView(avatarRow, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 32, Gravity.CENTER_HORIZONTAL, 0, 0, 0, 16));
 
-        addInfoRow(container, activity, resourcesProvider, R.drawable.msg_groups, LocaleController.getString(R.string.OpexgramDeleteMyMessagesInfo1));
-        addInfoRow(container, activity, resourcesProvider, R.drawable.msg_block, LocaleController.getString(R.string.OpexgramDeleteMyMessagesInfo2));
+        addInfoRow(container, activity, resourcesProvider, R.drawable.msg_groups, LocaleController.getString(R.string.OpexgramDeleteMyMessagesEveryone));
+        addInfoRow(container, activity, resourcesProvider, R.drawable.msg_block, LocaleController.getString(R.string.OpexgramDeleteMyMessagesForever));
 
         BottomSheet.Builder builder = new BottomSheet.Builder(activity, false, resourcesProvider);
         builder.setCustomView(container);
@@ -297,18 +297,17 @@ public class DeleteMyMessages {
             }
             AlertDialog.Builder builder = new AlertDialog.Builder(fragment.getParentActivity(), 2, fragment.getResourceProvider());
             builder.setTopView(createStickerHeader(130, fragment));
-            builder.setTopHeight(150);
             builder.setMessage(formatProgress(job.currentIndex, job.dialogs.size(), job.deleted));
-            builder.setCanceledOnTouchOutside(true);
-            builder.setCancelable(true);
-            builder.setPositiveButton(LocaleController.getString(R.string.OpexgramDeleteMyMessagesHide), (d, w) -> dialog = null);
-            builder.setNegativeButton(LocaleController.getString(R.string.OpexgramDeleteMyMessagesStop), (d, w) -> {
+            builder.setPositiveButton(LocaleController.getString(R.string.Hide), (d, w) -> dialog = null);
+            builder.setNegativeButton(LocaleController.getString(R.string.Stop), (d, w) -> {
                 dialog = null;
                 job.cancel();
             });
             builder.setOnCancelListener(d -> dialog = null);
             AlertDialog created = builder.create();
-            dialog = fragment.showDialog(created);
+            created.setCanceledOnTouchOutside(true);
+            created.setCancelable(true);
+            dialog = (AlertDialog) fragment.showDialog(created);
             if (dialog == null) {
                 created.show();
                 dialog = created;

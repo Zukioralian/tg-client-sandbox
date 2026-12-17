@@ -3954,7 +3954,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                     ArrayList<Long> dialogs = new ArrayList<>();
                     dialogs.add(getDialogId());
-                    DeleteMyMessages.start(this, dialogs);
+                    DeleteMyMessages.start(ChatActivity.this, dialogs);
                 } else if (id == clear_history || id == delete_chat || id == auto_delete_timer) {
                     if (getParentActivity() == null) {
                         return;

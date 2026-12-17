@@ -12245,4 +12245,14 @@
     <string name="OpexgramDeleteMyMessagesInfo">In the chats you pick, for everyone, for good.</string>
     <string name="OpexgramDeleteMyMessagesProgress">Deleting messages: %d</string>
     <string name="OpexgramDeleteMyMessagesProgressChats">Chat %1$d of %2$d, deleted: %3$d</string>
+    <string name="OpexgramSwipeActions">Swipe actions</string>
+    <string name="OpexgramSwipeActionsCompact">Compact mode</string>
+    <string name="OpexgramSwipeActionsEnable">Enable swipe actions</string>
+    <string name="OpexgramSwipeActionsInfo">Swipe left on a message to quickly access actions.</string>
+    <string name="OpexgramSwipeActionsList">Actions</string>
+    <string name="OpexgramSwipeActionsListInfo">Choose which actions appear in the swipe menu.</string>
+    <string name="OpexgramSwipeActionsReset">Reset to defaults</string>
+    <string name="OpexgramSwipeActionsResetMessage">Are you sure you want to reset swipe actions to their default settings?</string>
+    <string name="OpexgramSwipeActionsResetTitle">Reset swipe actions</string>
+    <string name="OpexgramSwipeActionsThreshold">Swipe threshold</string>
 </resources>
