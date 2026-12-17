@@ -111,7 +111,7 @@ public class OpexgramCategoryFragment extends UniversalFragment {
 
             items.add(UItem.asCheck(ID_QUICK_REACTIONS, getString(R.string.OpexgramQuickReactions)).setChecked(OpexgramQuickReactions.isEnabled()));
             items.add(UItem.asCheck(ID_FOCUS_MODE, getString(R.string.OpexgramFocusMode)).setChecked(OpexgramFocusMode.isEnabled()));
-            items.add(UItem.asButton(ID_QUOTE, R.drawable.msg_quote, getString(R.string.OpexgramQuote)));
+            items.add(UItem.asButton(ID_QUOTE, R.drawable.menu_select_quote, getString(R.string.OpexgramQuote)));
             items.add(UItem.asCheck(ID_STORIES_HIDE_LIST, getString(R.string.OpexgramStoriesHideList)).setChecked(OpexgramStories.isHideList()));
             items.add(UItem.asCheck(ID_STORIES_HIDE_PROFILE, getString(R.string.OpexgramStoriesHideProfile)).setChecked(OpexgramStories.isHideProfile()));
             items.add(UItem.asCheck(ID_STORIES_HIDE_POSTING, getString(R.string.OpexgramStoriesHidePosting)).setChecked(OpexgramStories.isHidePosting()));
