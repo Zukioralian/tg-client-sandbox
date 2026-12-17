@@ -12296,4 +12296,7 @@
     <string name="OpexgramQuoteHideStatus">Hide status</string>
     <string name="OpexgramQuoteSelectionButton">Show in selection bar</string>
     <string name="OpexgramQuoteEmpty">Nothing to quote</string>
+    <string name="OpexgramPlaylistDeleteAll">Delete all</string>
+    <string name="OpexgramLyrics">Lyrics</string>
+    <string name="OpexgramLyricsHide">Hide lyrics</string>
 </resources>

@@ -205,6 +205,10 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.ui.Opexgram.DeleteMyMessages;
+import org.telegram.ui.Opexgram.OpexgramDoubleTap;
+import org.telegram.ui.Opexgram.OpexgramHapticEffect;
+import org.telegram.ui.Opexgram.OpexgramHaptics;
+import org.telegram.ui.Opexgram.QuoteBottomSheet;
 import org.telegram.messenger.OpexgramSettings;
 import org.telegram.messenger.utils.FBool;
 import org.telegram.messenger.utils.PhotoUtilities;
@@ -1972,6 +1976,10 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public boolean hasDoubleTap(View view, int position) {
+            Boolean opexgramHasDoubleTap = opexgramHasDoubleTap(view);
+            if (opexgramHasDoubleTap != null) {
+                return opexgramHasDoubleTap;
+            }
             if (isQuickRepliesOrWelcomeMessagesMode()) return false;
             // A double tap over a widget is the widget's (dblclick, docs/sdk-v1.md §5.5): the reaction is outside it.
             if (view instanceof ChatMessageCell && ((ChatMessageCell) view).isWidgetPress()) return false;
@@ -2000,6 +2008,9 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void onDoubleTap(View view, int position, float x, float y) {
+            if (opexgramOnDoubleTap(view, x, y)) {
+                return;
+            }
             if (getParentActivity() == null || isSecretChat() || isInScheduleMode() || isInPreviewMode() || isQuickRepliesOrWelcomeMessagesMode()) {
                 return;
             }
@@ -5229,9 +5240,13 @@ public class ChatActivity extends BaseFragment implements
                     } else if (startedTrackingSlidingView) {
                         if (Math.abs(dx) >= AndroidUtilities.dp(50)) {
                             if (!wasTrackingVibrate) {
-                                try {
-                                    performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
-                                } catch (Exception ignore) {}
+                                if (OpexgramHaptics.isEnabled()) {
+                                    OpexgramHaptics.perform(this, OpexgramHapticEffect.TICK);
+                                } else {
+                                    try {
+                                        performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                                    } catch (Exception ignore) {}
+                                }
                                 wasTrackingVibrate = true;
                             }
                         } else {
@@ -35008,6 +35023,12 @@ public class ChatActivity extends BaseFragment implements
         }
         boolean preserveDim = false;
         switch (option) {
+            case 0x101: {
+                ArrayList<MessageObject> list = new ArrayList<>();
+                list.add(selectedObject);
+                showDialog(new QuoteBottomSheet(this, list));
+                break;
+            }
             case OPTION_RETRY: {
                 final MessageObject object = selectedObject;
                 final MessageObject.GroupedMessages group = selectedObjectGroup;
@@ -45816,6 +45837,85 @@ public class ChatActivity extends BaseFragment implements
 
     public boolean supportsThanosEffect() {
         return ThanosEffect.supports() && LiteMode.isEnabled(LiteMode.FLAG_CHAT_THANOS);
+    }
+
+    private Boolean opexgramHasDoubleTap(View view) {
+        MessageObject messageObject = view instanceof ChatMessageCell ? ((ChatMessageCell) view).getMessageObject() : view instanceof ChatActionCell ? ((ChatActionCell) view).getMessageObject() : null;
+        if (messageObject != null) {
+            String action = OpexgramDoubleTap.getAction(messageObject.isOut());
+            if (!"reaction".equals(action)) {
+                if (messageObject.isDateObject || "none".equals(action)) {
+                    return Boolean.FALSE;
+                }
+                if (actionBar.isActionModeShowed() || isReport()) {
+                    return "select".equals(action);
+                }
+                return Boolean.TRUE;
+            }
+        }
+        return null;
+    }
+
+    private boolean opexgramOnDoubleTap(View view, float rawX, float rawY) {
+        if (!(view instanceof ChatMessageCell)) {
+            return false;
+        }
+        ChatMessageCell cell = (ChatMessageCell) view;
+        MessageObject messageObject = cell.getMessageObject();
+        MessageObject primaryObject = cell.getPrimaryMessageObject();
+        if (messageObject == null || primaryObject == null || messageObject.isDateObject || messageObject.messageOwner == null || getParentActivity() == null || chatActivityEnterView == null || isInPreviewMode()) {
+            return false;
+        }
+        String actionId = OpexgramDoubleTap.getAction(messageObject.isOut());
+        if ("reaction".equals(actionId)) {
+            return false;
+        }
+        if ("none".equals(actionId)) {
+            return true;
+        }
+        float x = rawX - view.getX();
+        float y = rawY - view.getY();
+        if ("select".equals(actionId)) {
+            if (!actionBar.isActionModeShowed() && !isReport()) {
+                createMenu(view, false, false, x, y, false);
+                return true;
+            }
+            boolean outside = !cell.isInsideBackground(x, y);
+            processRowSelect(view, outside, x, y);
+            return true;
+        }
+        OpexgramDoubleTap.Action action = OpexgramDoubleTap.ACTIONS.get(actionId);
+        int[] menuIds = action != null ? action.menuIds : new int[0];
+        if (menuIds.length == 0 || actionBar.isActionModeShowed() || isReport()) {
+            return false;
+        }
+        MessageObject prevSelected = selectedObject;
+        MessageObject.GroupedMessages prevGroup = selectedObjectGroup;
+        selectedObject = messageObject;
+        selectedObjectGroup = getValidGroupedMessage(messageObject);
+        selectedObjectToEditCaption = null;
+        int matchedId = -1;
+        try {
+            ArrayList<Integer> icons = new ArrayList<>();
+            ArrayList<CharSequence> items = new ArrayList<>();
+            ArrayList<Integer> options = new ArrayList<>();
+            fillMessageMenu(primaryObject, icons, items, options);
+            for (int id : menuIds) {
+                if (options.contains(id)) {
+                    matchedId = id;
+                    break;
+                }
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (matchedId >= 0) {
+            processSelectedOption(matchedId);
+            return true;
+        }
+        selectedObject = prevSelected;
+        selectedObjectGroup = prevGroup;
+        return false;
     }
 
     public ThanosEffect getChatThanosEffect() {
