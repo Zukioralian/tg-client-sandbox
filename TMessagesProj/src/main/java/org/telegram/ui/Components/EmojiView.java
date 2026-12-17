@@ -810,7 +810,7 @@ public class EmojiView extends FrameLayout implements
             addView(backgroundView, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, searchFieldHeight));
 
             box = new FrameLayout(context);
-            final float searchFieldRadius = OpexgramRounding.apply(dp(18), OpexgramRounding.CATEGORY_FIELDS);
+            final int searchFieldRadius = OpexgramRounding.apply(dp(18), OpexgramRounding.CATEGORY_FIELDS);
             box.setBackground(Theme.createRoundRectDrawable(searchFieldRadius, glassDesign ? getGlassIconColor(0.06f) : getThemedColor(Theme.key_chat_emojiSearchBackground)));
             box.setClipToOutline(true);
             box.setOutlineProvider(ViewOutlineProviderImpl.boundsWithPaddingRoundRect(0, searchFieldRadius));
