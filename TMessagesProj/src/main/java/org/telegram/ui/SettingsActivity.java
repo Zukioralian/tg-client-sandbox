@@ -101,6 +101,7 @@ import org.telegram.ui.ActionBar.SimpleTextView;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Cells.SettingsSearchCell;
+import org.telegram.ui.Opexgram.OpexgramSettingsFragment;
 import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
 import org.telegram.ui.Components.AvatarDrawable;
@@ -721,6 +722,15 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         }
 
         items.add(UItem.asCustomShadow(topView, 200 - 12));
+        items.add(SettingCell.Factory.of(
+            100,
+            IconBackgroundColors.PURPLE.top,
+            IconBackgroundColors.PURPLE.bottom,
+            R.drawable.opexgram_logo,
+            getString(R.string.OpexgramSettings),
+            getString(R.string.OpexgramSettingsInfo)
+        ));
+        items.add(UItem.asShadow(null));
 
         accountNumbers.clear();
         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
@@ -981,6 +991,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                 }
                 break;
             }
+            case 100:
+                presentSettingFragment(new OpexgramSettingsFragment());
+                break;
         }
     }
 
