@@ -5,6 +5,7 @@ import static org.telegram.ui.Components.Premium.GLIcon.Icon3D.TYPE_DIAMOND;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.opengl.GLES20;
+import android.opengl.GLUtils;
 import android.opengl.GLSurfaceView;
 import android.opengl.Matrix;
 
