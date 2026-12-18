@@ -184,6 +184,7 @@ import org.telegram.ui.Components.Premium.PremiumFeatureBottomSheet;
 import org.telegram.ui.Components.Premium.boosts.BoostRepository;
 import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
 import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
+import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorProvider;
 import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorProviderThemed;
 import org.telegram.ui.Components.chat.SendButtonBlockedByTypingView;
 import org.telegram.ui.Components.chat.layouts.ChatActivitySideControlsButtonsLayout;
@@ -212,6 +213,10 @@ import org.telegram.ui.bots.BotWebViewAttachedSheet;
 import org.telegram.ui.bots.BotWebViewSheet;
 import org.telegram.ui.bots.ChatActivityBotWebViewButton;
 import org.telegram.ui.bots.WebViewRequestProps;
+import org.telegram.ui.Opexgram.OpexgramChatBox;
+import org.telegram.ui.Opexgram.OpexgramChatBoxRenderer;
+import org.telegram.ui.Opexgram.OpexgramGlassColorProvider;
+import org.telegram.ui.Opexgram.OpexgramGlassSurface;
 import org.telegram.ui.iv.BlockRow;
 import org.telegram.ui.iv.RichEditor;
 import org.telegram.ui.iv.RichHtml;
@@ -740,6 +745,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     @Nullable
     private ImageView reactionsButton;
     public FrameLayout messageEditTextContainer;
+    private final OpexgramChatBoxRenderer m3ChatBox = new OpexgramChatBoxRenderer(this);
     public FrameLayout textFieldContainer;
     public FrameLayout sendButtonContainer;
     private ImageView sendOutlineView;
@@ -2991,6 +2997,10 @@ public class ChatActivityEnterView extends FrameLayout implements
 
         private float circleRadius = dpf2(41);
         private float circleRadiusAmplitude = dp(30);
+
+        public float getBaseRadius() {
+            return circleRadius;
+        }
         RectF rectF = new RectF();
 
         boolean incIdle;
@@ -4665,11 +4675,17 @@ public class ChatActivityEnterView extends FrameLayout implements
                         }
                     }
 
-                    final float r = OpexgramRounding.apply(dpf2(19), OpexgramRounding.CATEGORY_INPUT);
+                    final boolean m3Enabled = OpexgramChatBox.isEnabled();
+                    final float r;
+                    if (m3Enabled) {
+                        r = OpexgramChatBox.getStyleValue() == 0 ? dpf2(14) : dpf2(40) / 2f;
+                    } else {
+                        r = OpexgramRounding.apply(dpf2(19), OpexgramRounding.CATEGORY_INPUT);
+                    }
                     paint.setColor(getThemedColor(Theme.key_chat_messagePanelSend));
-                    final float margin = dpf2(3);
-                    final float height = dpf2(38);
-                    final float width = dpf2(38);
+                    final float margin = dpf2(m3Enabled ? 2f : 3f);
+                    final float height = dpf2(m3Enabled ? 40f : 38f);
+                    final float width = dpf2(m3Enabled ? 40f : 38f);
                     backgroundRect.set(
                             getMeasuredWidth() - width - margin,
                             getMeasuredHeight() - height - margin,
@@ -7272,6 +7288,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     @Override
     protected void onDraw(Canvas canvas) {
         drawBackground(canvas, true);
+        m3ChatBox.onDraw(canvas);
     }
 
     public void drawBackground(Canvas canvas, boolean withComposeShadowDrawable) {
@@ -13312,6 +13329,10 @@ public class ChatActivityEnterView extends FrameLayout implements
         }
         if (dictHold() && recordingAudioVideo) {
             layoutParams.rightMargin = dictCircleMargin(); // [DICT-VOICE] the text stops before the send circle (paused too)
+        } else if (OpexgramChatBox.isProminent()) {
+            layoutParams.rightMargin += dp(8);
+        } else if (OpexgramChatBox.isEnabled() && OpexgramChatBox.getStyleValue() == 0) {
+            layoutParams.rightMargin = Math.max(layoutParams.rightMargin, dp(14));
         }
         layoutParams.rightMargin = Math.max(layoutParams.rightMargin, Math.max(0, sendButton.width() - dp(DEFAULT_HEIGHT)));
         if (doneButton != null && doneButton.getVisibility() == VISIBLE) {
@@ -15003,7 +15024,33 @@ public class ChatActivityEnterView extends FrameLayout implements
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
+        if (m3ChatBox.Q == null) {
+            m3ChatBox.Q = new ViewTreeObserver.OnPreDrawListener() {
+                @Override
+                public boolean onPreDraw() {
+                    if (OpexgramChatBox.isEnabled() && m3ChatBox.c()) {
+                        invalidate();
+                    }
+                    return true;
+                }
+            };
+            getViewTreeObserver().addOnPreDrawListener(m3ChatBox.Q);
+        }
         checkIosIconVibrant(); // [INPUT-ICON-VIBRANT] the first frame already (updateColors comes only on a theme change)
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        if (m3ChatBox.Q != null) {
+            ViewTreeObserver observer = getViewTreeObserver();
+            if (observer.isAlive()) {
+                observer.removeOnPreDrawListener(m3ChatBox.Q);
+            }
+            m3ChatBox.Q = null;
+            m3ChatBox.s = false;
+            m3ChatBox.J = 0;
+        }
     }
 
     /** [INPUT-ICON-VIBRANT] Night: the layer paint the hold-state glyphs (lock, ^, slide text) are added through, as attach / emoji; null otherwise */
@@ -19358,12 +19405,61 @@ public class ChatActivityEnterView extends FrameLayout implements
         return recordCircle;
     }
 
+    public View getSlowModeButton() {
+        return slowModeButton;
+    }
+
+    public View getAiButton() {
+        return aiButton;
+    }
+
+    public View getRichButton() {
+        return richButton;
+    }
+
+    public View getTopPanelView() {
+        return topView;
+    }
+
+    public View getRecordSlideText() {
+        return slideText;
+    }
+
+    public float getAnimatedFieldHeight() {
+        return animatorInputFieldHeight.getFactor();
+    }
+
+    public Theme.ResourcesProvider getThemeResourcesProvider() {
+        return resourcesProvider;
+    }
+
+    public void setM3GlassFactory(BlurredBackgroundDrawableViewFactory factory, BlurredBackgroundColorProvider provider) {
+        if (!OpexgramChatBox.isEnabled() || factory == null || provider == null || m3ChatBox.R) {
+            return;
+        }
+        m3ChatBox.R = true;
+        OpexgramGlassColorProvider glassColorProvider = new OpexgramGlassColorProvider(provider, resourcesProvider);
+        m3ChatBox.X = OpexgramGlassSurface.create(factory, glassColorProvider, this);
+        if (OpexgramChatBox.isProminent()) {
+            m3ChatBox.T = OpexgramGlassSurface.create(factory, glassColorProvider, this);
+            m3ChatBox.W = OpexgramGlassSurface.create(factory, glassColorProvider, this);
+            for (int i = 0; i < m3ChatBox.Y.length; i++) {
+                m3ChatBox.Y[i] = OpexgramGlassSurface.create(factory, glassColorProvider, this);
+            }
+        } else {
+            m3ChatBox.S = OpexgramGlassSurface.create(factory, glassColorProvider, this);
+            m3ChatBox.U = OpexgramGlassSurface.create(factory, glassColorProvider, this);
+            m3ChatBox.V = OpexgramGlassSurface.create(factory, glassColorProvider, this);
+        }
+    }
+
     int botCommandLastPosition = -1;
     int botCommandLastTop;
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         int wasHeight = textFieldContainer.getMeasuredHeight();
+        final int chatBoxExtra = OpexgramChatBoxRenderer.h();
         if (botCommandsMenuButton != null && botCommandsMenuButton.getTag() != null) {
             botCommandsMenuButton.measure(widthMeasureSpec, heightMeasureSpec);
             ((MarginLayoutParams) emojiButton.getLayoutParams()).leftMargin = dp(10) + (botCommandsMenuButton == null ? 0 : botCommandsMenuButton.getMeasuredWidth());
@@ -19371,10 +19467,10 @@ public class ChatActivityEnterView extends FrameLayout implements
                 ((MarginLayoutParams) deleteRichDraftButton.getLayoutParams()).leftMargin = dp(10) + (botCommandsMenuButton == null ? 0 : botCommandsMenuButton.getMeasuredWidth());
             }
             if (messageEditText != null) {
-                ((MarginLayoutParams) messageEditText.getLayoutParams()).leftMargin = dp(57) + (botCommandsMenuButton == null ? 0 : botCommandsMenuButton.getMeasuredWidth());
+                ((MarginLayoutParams) messageEditText.getLayoutParams()).leftMargin = dp(57) + chatBoxExtra + (botCommandsMenuButton == null ? 0 : botCommandsMenuButton.getMeasuredWidth());
             }
             if (richDraftPreview != null) {
-                ((MarginLayoutParams) richDraftPreview.getLayoutParams()).leftMargin = dp(57) + (botCommandsMenuButton == null ? 0 : botCommandsMenuButton.getMeasuredWidth());
+                ((MarginLayoutParams) richDraftPreview.getLayoutParams()).leftMargin = dp(57) + chatBoxExtra + (botCommandsMenuButton == null ? 0 : botCommandsMenuButton.getMeasuredWidth());
             }
         } else if (senderSelectView != null && senderSelectView.getVisibility() == View.VISIBLE) {
             int width = senderSelectView.getLayoutParams().width, height = senderSelectView.getLayoutParams().height;
@@ -19384,10 +19480,10 @@ public class ChatActivityEnterView extends FrameLayout implements
                 ((MarginLayoutParams) deleteRichDraftButton.getLayoutParams()).leftMargin = dp(7) + width;
             }
             if (messageEditText != null) {
-                ((MarginLayoutParams) messageEditText.getLayoutParams()).leftMargin = dp(54) + width;
+                ((MarginLayoutParams) messageEditText.getLayoutParams()).leftMargin = dp(54) + chatBoxExtra + width;
             }
             if (richDraftPreview != null) {
-                ((MarginLayoutParams) richDraftPreview.getLayoutParams()).leftMargin = dp(54) + width;
+                ((MarginLayoutParams) richDraftPreview.getLayoutParams()).leftMargin = dp(54) + chatBoxExtra + width;
             }
         } else {
             ((MarginLayoutParams) emojiButton.getLayoutParams()).leftMargin = dp(3);
@@ -19395,11 +19491,15 @@ public class ChatActivityEnterView extends FrameLayout implements
                 ((MarginLayoutParams) deleteRichDraftButton.getLayoutParams()).leftMargin = dp(3);
             }
             if (messageEditText != null) {
-                ((MarginLayoutParams) messageEditText.getLayoutParams()).leftMargin = dp(50);
+                ((MarginLayoutParams) messageEditText.getLayoutParams()).leftMargin = dp(50) + chatBoxExtra;
             }
             if (richDraftPreview != null) {
-                ((MarginLayoutParams) richDraftPreview.getLayoutParams()).leftMargin = dp(50);
+                ((MarginLayoutParams) richDraftPreview.getLayoutParams()).leftMargin = dp(50) + chatBoxExtra;
             }
+        }
+        if (aiButton != null) {
+            ((MarginLayoutParams) aiButton.getLayoutParams()).leftMargin = OpexgramChatBox.isEnabled()
+                    ? ((MarginLayoutParams) emojiButton.getLayoutParams()).leftMargin : 0;
         }
         updateBotCommandsMenuContainerTopPadding();
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
@@ -20144,7 +20244,10 @@ public class ChatActivityEnterView extends FrameLayout implements
             }
             // user 11-25: no halo around the send button while Always-AI rewrites (aiFx.drawGlow)
             if (isNewDesignSendButton) {
-                final float sendRadius = OpexgramRounding.apply(dp(RADIUS), OpexgramRounding.CATEGORY_INPUT);
+                float sendRadius = OpexgramRounding.apply(dp(RADIUS), OpexgramRounding.CATEGORY_INPUT);
+                if (OpexgramChatBox.isEnabled()) {
+                    sendRadius = OpexgramChatBox.getStyleValue() == 0 ? dpf2(14f) : dpf2(40f) / 2f;
+                }
                 canvas.drawRoundRect(backgroundRect, sendRadius, sendRadius, backgroundPaint);
             }
             if (aiFxOn) aiFx.drawUnder(canvas, backgroundRect, backgroundPaint.getColor());
@@ -20502,10 +20605,11 @@ public class ChatActivityEnterView extends FrameLayout implements
         private static final int RADIUS = 19;
 
         private void checkBackgroundRect() {
-            final float margin = dpf2(3);
-            final float height = dpf2(38);
+            final boolean m3Enabled = OpexgramChatBox.isEnabled();
+            final float margin = dpf2(m3Enabled ? 2f : 3f);
+            final float height = dpf2(m3Enabled ? 40f : 38f);
             final float width = lerp(
-                Math.max(height, dpf2(10 + 10) + priceText.getCurrentWidth()),
+                Math.max(height, dpf2(20) + priceText.getCurrentWidth()),
                 height, sameWidthFactor);
             backgroundRect.set(
                     getMeasuredWidth() - width - margin,

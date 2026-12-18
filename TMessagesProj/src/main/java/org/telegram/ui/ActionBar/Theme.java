@@ -77,6 +77,7 @@ import androidx.core.math.MathUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.ui.Opexgram.OpexgramChatsHeader;
 import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.OpexgramShapes;
 import org.telegram.messenger.ApplicationLoader;
@@ -2083,6 +2084,7 @@ public class Theme {
     private static int dialogs_holidayDrawableOffsetX;
     private static int dialogs_holidayDrawableOffsetY;
     private static long lastHolidayCheckTime;
+    private static int lastHolidayMode;
     private static boolean canStartHolidayAnimation;
 
     public static RLottieDrawable dialogs_swipeMuteDrawable;
@@ -4274,6 +4276,13 @@ public class Theme {
     }
 
     public static Drawable getCurrentHolidayDrawable() {
+        OpexgramChatsHeader.ensureLoaded();
+        int hatMode = OpexgramChatsHeader.hat;
+        if (hatMode != lastHolidayMode) {
+            lastHolidayMode = hatMode;
+            lastHolidayCheckTime = 0;
+            dialogs_holidayDrawable = null;
+        }
         if ((System.currentTimeMillis() - lastHolidayCheckTime) >= 60 * 1000) {
             lastHolidayCheckTime = System.currentTimeMillis();
             Calendar calendar = Calendar.getInstance();
@@ -4287,11 +4296,12 @@ public class Theme {
             } else {
                 canStartHolidayAnimation = false;
             }
-            if (dialogs_holidayDrawable == null) {
-                if (monthOfYear == 11 && dayOfMonth >= (BuildVars.DEBUG_PRIVATE_VERSION ? 29 : 31) && dayOfMonth <= 31 || monthOfYear == 0 && dayOfMonth == 1) {
+            if (dialogs_holidayDrawable == null && hatMode != 0) {
+                if (hatMode == 2 || monthOfYear == 11 && dayOfMonth >= (BuildVars.DEBUG_PRIVATE_VERSION ? 29 : 31) && dayOfMonth <= 31 || monthOfYear == 0 && dayOfMonth == 1) {
                     dialogs_holidayDrawable = ApplicationLoader.applicationContext.getResources().getDrawable(R.drawable.newyear);
                     dialogs_holidayDrawableOffsetX = -dp(3);
-                    dialogs_holidayDrawableOffsetY = -dp(-7);
+                    dialogs_holidayDrawableOffsetY = dp(2);
+                    setDrawableColorByKey(dialogs_holidayDrawable, key_actionBarDefaultTitle);
                 }
             }
         }

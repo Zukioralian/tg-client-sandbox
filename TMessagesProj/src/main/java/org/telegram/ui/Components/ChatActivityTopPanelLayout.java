@@ -3,6 +3,7 @@ package org.telegram.ui.Components;
 import org.telegram.messenger.OpexgramRounding;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
+import static org.telegram.messenger.AndroidUtilities.dpf2;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -17,6 +18,7 @@ import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
 
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Opexgram.OpexgramChatHeader;
 import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
 
 import me.vkryl.android.animator.ListAnimator;
@@ -71,14 +73,16 @@ public class ChatActivityTopPanelLayout extends AnimatedLinearLayout {
         clipRectF.set(getPaddingLeft(), getPaddingTop(), getMeasuredWidth() - getPaddingRight(), getPaddingTop() + bgHeight);
 
         final float headerRadius = OpexgramRounding.apply(dp(18), OpexgramRounding.CATEGORY_HEADER);
-        final float r = Math.min(headerRadius, Math.min(clipRectF.width(), clipRectF.height()) / 2f);
+        OpexgramChatHeader.ensureLoaded();
+        final float effectiveRadius = OpexgramChatHeader.expressive ? dpf2(20.0f) : headerRadius;
+        final float r = Math.min(effectiveRadius, Math.min(clipRectF.width(), clipRectF.height()) / 2f);
         clipPath.rewind();
         clipPath.addRoundRect(clipRectF, r, r, Path.Direction.CW);
 
         if (backgroundDrawable != null) {
             backgroundDrawable.setAlpha((int) (bgAlpha * 255));
             backgroundDrawable.setBounds(getPaddingLeft() - dp(7), 0, getMeasuredWidth() - getPaddingRight() + dp(7), getPaddingTop() + getPaddingBottom() + (int) bgHeight);
-            backgroundDrawable.setRadius(Math.min(headerRadius, bgHeight / 2));
+            backgroundDrawable.setRadius(Math.min(effectiveRadius, bgHeight / 2));
         }
     }
 

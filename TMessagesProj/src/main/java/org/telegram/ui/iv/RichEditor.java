@@ -78,6 +78,7 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Cells.TextSelectionHelper;
 import org.telegram.ui.MessageSendPreview;
+import org.telegram.ui.Opexgram.OpexgramChatBox;
 import org.telegram.ui.Components.AIEditorAlert;
 import org.telegram.ui.Components.AiButtonDrawable;
 import org.telegram.ui.Components.BulletinFactory;
@@ -225,7 +226,7 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
 //                    bottomGradient.setVisibility(View.VISIBLE);
                     animateInputBackground.setRadius(dp(ChatInputViewsContainer.INPUT_BUBBLE_RADIUS));
                     animateInputBackground.setAlpha(0xFF);
-                    animateInputView.drawInputBackground = true;
+                    animateInputView.drawInputBackground = !OpexgramChatBox.isEnabled();
                     animateInputView.invalidate();
                     callback.run();
                 }

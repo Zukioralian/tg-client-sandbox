@@ -265,6 +265,8 @@ import org.telegram.ui.Stories.DialogStoriesCell;
 import org.telegram.ui.Stories.StoriesController;
 import org.telegram.ui.Stories.StoriesListPlaceProvider;
 import org.telegram.ui.Stories.UserListPoller;
+import org.telegram.ui.Opexgram.OpexgramChatsHeader;
+import org.telegram.ui.Opexgram.OpexgramStories;
 import org.telegram.ui.Stories.recorder.HintView2;
 import org.telegram.ui.Stories.recorder.StoryRecorder;
 import org.telegram.ui.community.CommunityChatType;
@@ -508,6 +510,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     private DownloadProgressIcon downloadProgressIcon;
     private boolean downloadsItemVisible;
     public ActionBarMenuItem searchItem;
+    private ActionBarMenuItem leadingSearchItem;
+    private boolean chatsHeaderTitle;
     private ActionBarMenuItem optionsItem;
     private ActionBarMenuItem speedItem;
     public static boolean switchingTheme;
@@ -760,7 +764,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     private boolean isPremiumHintUpgrade;
 
     private Long statusDrawableGiftId;
-    private Drawable logoDrawable;
     private AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable statusDrawable;
     private AnimatedStatusView animatedStatusView;
     public RightSlidingDialogContainer rightSlidingDialogContainer;
@@ -3439,14 +3442,22 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             } else {
                 statusDrawable = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(null, dp(26));
                 statusDrawable.center = true;
-                logoDrawable = context.getResources().getDrawable(R.drawable.telegram_logo_2).mutate();
-                logoDrawable.setBounds(0, dp(2), logoDrawable.getIntrinsicWidth(), dp(2) + logoDrawable.getIntrinsicHeight());
-                // a new drawable (also when the view is recreated after a theme switch made elsewhere): remember its tint, the
-                // theme hook only recolors when the color differs from the last one applied
-                logoDrawable.setColorFilter(lastLogoDrawableColor = getThemedColor(Theme.key_telegram_color_dialogsLogo), PorterDuff.Mode.MULTIPLY);
-                SpannableStringBuilder ssb = new SpannableStringBuilder(getString(R.string.AppName));
-                ssb.setSpan(new ImageSpan(logoDrawable), 0, ssb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                actionBar.setTitle(ssb, statusDrawable);
+                chatsHeaderTitle = true;
+                leadingSearchItem = null;
+                OpexgramChatsHeader.ensureLoaded();
+                if (OpexgramChatsHeader.centered && searchItem != null) {
+                    ActionBarMenuItem item = new ActionBarMenuItem(context, null, getThemedColor(Theme.key_actionBarDefaultSelector), getThemedColor(Theme.key_actionBarDefaultIcon), resourceProvider);
+                    item.setIcon(R.drawable.outline_header_search);
+                    item.setContentDescription(LocaleController.getString(R.string.Search));
+                    item.setOnClickListener(v -> searchItem.callOnClick());
+                    FragmentFloatingButton.setAnimatedVisibility(item, 0f);
+                    actionBar.setLeadingItem(item, dp(5));
+                    leadingSearchItem = item;
+                } else {
+                    actionBar.setLeadingItem(null, 0);
+                }
+                actionBar.setTitle(OpexgramChatsHeader.getTitle(), statusDrawable);
+                actionBar.setTitleCentered(OpexgramChatsHeader.centered);
                 updateStatus(UserConfig.getInstance(currentAccount).getCurrentUser(), false);
             }
             if (folderId == 0) {
@@ -3457,6 +3468,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             actionBar.setAddToContainer(false);
             actionBar.setCastShadows(false);
             actionBar.setClipContent(true);
+            OpexgramStories.ensureLoaded();
+            actionBar.setHeightOverride(OpexgramStories.isHideList() ? dp(44) : 0);
         //}
         actionBar.setTitleActionRunnable(() -> {
             if (initialDialogsType != DIALOGS_TYPE_WIDGET) {
@@ -5128,7 +5141,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                         }
                         return;
                     }
-                    filterOptions.add(R.drawable.msg_stories_add, LocaleController.getString(R.string.AddStory), Theme.key_actionBarDefaultSubmenuItemIcon, Theme.key_actionBarDefaultSubmenuItem, () -> {
+                    if (!OpexgramStories.isHidePosting()) filterOptions.add(R.drawable.msg_stories_add, LocaleController.getString(R.string.AddStory), Theme.key_actionBarDefaultSubmenuItemIcon, Theme.key_actionBarDefaultSubmenuItem, () -> {
                         dialogStoriesCell.openStoryRecorder();
                     });
                     filterOptions.add(R.drawable.msg_stories_archive, LocaleController.getString(R.string.ArchivedStories), Theme.key_actionBarDefaultSubmenuItemIcon, Theme.key_actionBarDefaultSubmenuItem, () -> {
@@ -5167,7 +5180,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                             stealthModeLockedDrawable = new CombinedDrawable(stealthDrawable, lockIcon);
                         }
                     }
-                    if (dialogId < 0 && getStoriesController().canPostStories(dialogId)) {
+                    if (!OpexgramStories.isHidePosting() && dialogId < 0 && getStoriesController().canPostStories(dialogId)) {
                         filterOptions.add(R.drawable.msg_stories_add, LocaleController.getString(R.string.AddStory), Theme.key_actionBarDefaultSubmenuItemIcon, Theme.key_actionBarDefaultSubmenuItem, () -> {
                             dialogStoriesCell.openStoryRecorder(dialogId);
                         });
@@ -5664,7 +5677,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 }
 
                 if (actionBarHeightNoSearch < scrollY && scrollY < actionBarHeight) {
-                    int h = dp(SEARCH_FIELD_HEIGHT);
+                    int h = dp(searchFieldHeight());
                     int s = scrollY - actionBarHeightNoSearch;
                     if (s < h / 2) {
                         viewPage.scroller.smoothScrollBy(-s);
@@ -5700,11 +5713,16 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
+    private static int searchFieldHeight() {
+        OpexgramChatsHeader.ensureLoaded();
+        return OpexgramChatsHeader.searchInHeader ? 0 : 48;
+    }
+
     private int getMaxScrollYOffset() {
         if (hasStories) {
-            return dp(DialogStoriesCell.HEIGHT_IN_DP) + dp(SEARCH_FIELD_HEIGHT);
+            return dp(DialogStoriesCell.HEIGHT_IN_DP) + dp(searchFieldHeight());
         } else {
-            return dp(SEARCH_FIELD_HEIGHT);
+            return dp(searchFieldHeight());
         }
     }
 
@@ -7008,9 +7026,24 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         listViews.moved();
     }
 
+    private void updateChatsHeader() {
+        if (dialogStoriesCell != null) {
+            dialogStoriesCell.updateAppName();
+        }
+        if (chatsHeaderTitle && actionBar != null) {
+            OpexgramChatsHeader.ensureLoaded();
+            String title = OpexgramChatsHeader.getTitle();
+            if (!actionBar.isTitleOverlayShown() && !TextUtils.equals(title, actionBar.getTitle())) {
+                actionBar.setTitle(title, statusDrawable);
+            }
+            actionBar.setTitleCentered(OpexgramChatsHeader.centered);
+        }
+    }
+
     @Override
     public void onResume() {
         super.onResume();
+        updateChatsHeader();
         listViewTick();
         if (dialogStoriesCell != null) {
             dialogStoriesCell.onResume();
@@ -7188,7 +7221,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     (filterTabsView != null && filterTabsView.getVisibility() == View.VISIBLE ? filterTabsView.getMeasuredHeight() : 0) +
                     (topPanelLayout != null ? topPanelLayout.getHeight() : 0) +
                     (dialogStoriesCell != null && dialogStoriesCellVisible ? (int) ((1f - dialogStoriesCell.getCollapsedProgress()) * dp(DialogStoriesCell.HEIGHT_IN_DP)) : 0) +
-                    (dp(SEARCH_FIELD_HEIGHT))
+                    dp(searchFieldHeight())
                 );
             }
 
@@ -7373,7 +7406,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 showArchiveHelp();
             }
         }
-        if (canShowStoryHint && !storyHintShown && storyHint != null && storiesEnabled) {
+        if (!OpexgramStories.isHidePosting() && canShowStoryHint && !storyHintShown && storyHint != null && storiesEnabled) {
             storyHintShown = true;
             canShowStoryHint = false;
             storyHint.show();
@@ -7574,7 +7607,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             if (searchViewPager != null) {
                 animators.add(ObjectAnimator.ofFloat(searchViewPager, View.ALPHA, show ? 1.0f : 0.0f));
                 if (hasStories) {
-                    float translationY = dp(DialogStoriesCell.HEIGHT_IN_DP) + scrollYOffset + dp(SEARCH_FIELD_HEIGHT);
+                    float translationY = dp(DialogStoriesCell.HEIGHT_IN_DP) + scrollYOffset + dp(searchFieldHeight());
                     animators.add(ObjectAnimator.ofFloat(searchViewPager, SEARCH_TRANSLATION_Y, show ? translationY : 0, show ? 0 : translationY));
                 }
                 if (!budget) {
@@ -8868,7 +8901,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             floatingButton3.setButtonVisible(isVisible, animated);
         }
         if (floatingButtonStories != null) {
-            floatingButtonStories.setButtonVisible(isVisible, animated);
+            floatingButtonStories.setButtonVisible(isVisible && !OpexgramStories.isHidePosting(), animated);
         }
     }
 
@@ -9055,7 +9088,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 viewPages[i].listView.cancelClickRunnables(true);
             }
         }
-        translateListHeight = Math.max(0, dp((hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + SEARCH_FIELD_HEIGHT) + scrollYOffset);
+        translateListHeight = Math.max(0, dp((hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + searchFieldHeight()) + scrollYOffset);
         float finalTranslateListHeight = translateListHeight;
         actionBarColorAnimator = ValueAnimator.ofFloat(progressToActionMode, 0);
         actionBarColorAnimator.addUpdateListener(valueAnimator -> {
@@ -9081,7 +9114,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 invalidateScrollY = true;
                 fixScrollYAfterArchiveOpened = true;
                 fragmentView.invalidate();
-                scrollAdditionalOffset = -(dp((hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + SEARCH_FIELD_HEIGHT) - finalTranslateListHeight);
+                scrollAdditionalOffset = -(dp((hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + searchFieldHeight()) - finalTranslateListHeight);
                 viewPages[0].setTranslationY(0);
                 for (int i = 0; i < viewPages.length; i++) {
                     if (viewPages[i] != null) {
@@ -10221,7 +10254,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     viewPages[i].listView.cancelClickRunnables(true);
                 }
             }
-            translateListHeight = Math.max(0, dp((hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + SEARCH_FIELD_HEIGHT) + scrollYOffset);
+            translateListHeight = Math.max(0, dp((hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + searchFieldHeight()) + scrollYOffset);
             if (translateListHeight != 0) {
                 actionModeAdditionalHeight = (int) translateListHeight;
                 fragmentView.requestLayout();
@@ -10248,7 +10281,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     actionBarColorAnimator = null;
                     actionModeAdditionalHeight = 0;
                     actionModeFullyShowed = true;
-                    scrollAdditionalOffset = dp((hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + SEARCH_FIELD_HEIGHT) - finalTranslateListHeight;
+                    scrollAdditionalOffset = dp((hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0) + searchFieldHeight()) - finalTranslateListHeight;
                     viewPages[0].setTranslationY(0);
                     for (int i = 0; i < viewPages.length; i++) {
                         if (viewPages[i] != null) {
@@ -12687,8 +12720,12 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             onlySelfStories = getStoriesController().hasOnlySelfStories();
         }
 
-        hasOnlySlefStories = onlySelfStories;
+        if (OpexgramStories.isHideList()) {
+            onlySelfStories = false;
+            newVisibility = false;
+        }
 
+        hasOnlySlefStories = onlySelfStories;
         boolean oldStoriesCellVisibility = dialogStoriesCellVisible;
         dialogStoriesCellVisible = onlySelfStories || newVisibility;
 
@@ -13978,7 +14015,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
         final float factor0 = isSupportSearch() ? 1 : 0;
         final float factor1 = (1f - actionModeVisible) * (1f - animatorDoneButtonVisible.getFloatValue());
-        final float factor2 = Math.max(searchFieldVisible, alphaByScrollOffset * (1f - getRightSlidingProgress()));
+        OpexgramChatsHeader.ensureLoaded();
+        final float factor2 = OpexgramChatsHeader.searchInHeader ? searchFieldVisible : Math.max(searchFieldVisible, alphaByScrollOffset * (1f - getRightSlidingProgress()));
 
         final float alpha = factor0 * factor1 * factor2;
 
@@ -14108,7 +14146,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             final int mainTabTop = mainTabBottom - dp(DialogsActivity.MAIN_TABS_HEIGHT);
 
             final int actionBarHeight = actionBar.getMeasuredHeight()
-                + dp(DialogsActivity.SEARCH_FIELD_HEIGHT)
+                + dp(searchFieldHeight())
                 + dp(hasStories ? DialogStoriesCell.HEIGHT_IN_DP : 0)
                 + (filterTabsView != null && filterTabsView.getVisibility() == View.VISIBLE ? filterTabsView.getMeasuredHeight() : 0)
                 + (topPanelLayout != null && topPanelLayout.getVisibility() == View.VISIBLE ? topPanelLayout.getSumHeightOfAllVisibleChild() : 0)
@@ -14432,7 +14470,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-    private int lastLogoDrawableColor;
     private int lastPremiumStarColor;
 
     private void updateStatusColors() {
@@ -14555,13 +14592,6 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     }
                     if (dialogStoriesCell != null) {
                         dialogStoriesCell.updateColors();
-                    }
-                    if (logoDrawable != null) {
-                        final int logoColor = getThemedColor(Theme.key_telegram_color_dialogsLogo);
-                        if (logoColor != lastLogoDrawableColor) {
-                            lastLogoDrawableColor = logoColor;
-                            logoDrawable.setColorFilter(logoColor, PorterDuff.Mode.MULTIPLY);
-                        }
                     }
                     // actionModeCloseView: colors are kept by its ThemeBind bindings
                     if (fragmentSearchField != null) {

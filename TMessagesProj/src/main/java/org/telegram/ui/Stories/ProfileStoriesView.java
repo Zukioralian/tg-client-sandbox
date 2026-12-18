@@ -51,6 +51,7 @@ import org.telegram.ui.Components.AnimatedTextView;
 import org.telegram.ui.Components.AvatarDrawable;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.RadialProgress;
+import org.telegram.ui.Opexgram.OpexgramStories;
 import org.telegram.ui.ProfileActivity;
 
 import java.util.ArrayList;
@@ -203,6 +204,9 @@ public class ProfileStoriesView extends View implements NotificationCenter.Notif
 
     private void updateStories(boolean animated, boolean asUpdate) {
         if (isTopic) {
+            return;
+        }
+        if (OpexgramStories.isHideProfile()) {
             return;
         }
         final boolean me = dialogId == UserConfig.getInstance(currentAccount).getClientUserId();
@@ -1170,6 +1174,9 @@ public class ProfileStoriesView extends View implements NotificationCenter.Notif
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
+        if (OpexgramStories.isHideProfile()) {
+            return super.onTouchEvent(event);
+        }
         boolean hit;
         if (expandProgress < .9f) {
             hit = rect2.contains(event.getX(), event.getY());

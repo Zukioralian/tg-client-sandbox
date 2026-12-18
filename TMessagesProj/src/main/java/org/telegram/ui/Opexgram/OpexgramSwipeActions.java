@@ -196,6 +196,26 @@ public final class OpexgramSwipeActions {
         return ACTIONS.size() - hidden.size();
     }
 
+    public static synchronized void setOrder(ArrayList<String> newOrder) {
+        ensureLoaded();
+        ArrayList<String> result = new ArrayList<>(ACTIONS.size());
+        for (String id : newOrder) {
+            if (ACTIONS.containsKey(id) && !result.contains(id)) {
+                result.add(id);
+            }
+        }
+        for (String id : order) {
+            if (!result.contains(id)) {
+                result.add(id);
+            }
+        }
+        if (!result.equals(order)) {
+            order.clear();
+            order.addAll(result);
+            save();
+        }
+    }
+
     public static synchronized void reset() {
         ensureLoaded();
         enabled = true;

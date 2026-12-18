@@ -14,6 +14,7 @@ import androidx.annotation.NonNull;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Opexgram.OpexgramStories;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
@@ -40,7 +41,10 @@ public class DialogsActivityStatusLayout extends View implements Theme.Colorable
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        final int h = ActionBar.getCurrentActionBarHeight();
+        int h = ActionBar.getCurrentActionBarHeight();
+        if (OpexgramStories.isHideList()) {
+            h = Math.min(h, dp(44));
+        }
         final int t = getPaddingTop();
 
         super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(t + h, MeasureSpec.EXACTLY));

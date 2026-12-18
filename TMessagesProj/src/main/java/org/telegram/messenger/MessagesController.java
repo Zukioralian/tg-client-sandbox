@@ -107,6 +107,7 @@ import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.EditWidgetActivity;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.MainTabsActivity;
+import org.telegram.ui.Opexgram.OpexgramStories;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SecretMediaViewer;
@@ -10502,7 +10503,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public void checkArchiveFolder() {
-        if (!hasArchivedChats && !getStoriesController().hasHiddenStories()) {
+        if (!hasArchivedChats && (OpexgramStories.isHideList() || !getStoriesController().hasHiddenStories())) {
             removeFolder(1);
         } else {
             boolean[] created = new boolean[]{false};

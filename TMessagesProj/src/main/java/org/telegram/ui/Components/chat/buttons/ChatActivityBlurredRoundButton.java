@@ -29,6 +29,9 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
 import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
 import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorProvider;
+import org.telegram.ui.Opexgram.OpexgramChatBox;
+import org.telegram.ui.Opexgram.OpexgramGlassColorProvider;
+import org.telegram.ui.Opexgram.OpexgramGlassSurface;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
@@ -60,6 +63,7 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
 
     @Override
     public void draw(@NonNull Canvas canvas) {
+        checkBackgroundShape();
         backgroundDrawable.draw(canvas);
         super.draw(canvas);
     }
@@ -125,10 +129,57 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
     }
 
     private BlurredBackgroundDrawable backgroundDrawable;
+    private BlurredBackgroundColorProvider colorProvider;
+    private float appliedRadius = -1;
+    private boolean m3Surface;
+
+    private boolean useM3Surface() {
+        return m3Surface && OpexgramChatBox.isEnabled();
+    }
+
+    private void checkBackgroundShape() {
+        if (backgroundDrawable != null) {
+            int padding = dp(CLICK_ZONE_MARGIN);
+            float radius = (float) OpexgramRounding.apply(dp(BUTTON_SIZE / 2f), OpexgramRounding.CATEGORY_INPUT);
+            if (useM3Surface() && OpexgramChatBox.isEnabled()) {
+                padding += dp(2);
+            }
+            backgroundDrawable.setPadding(padding);
+            if (appliedRadius != radius) {
+                appliedRadius = radius;
+                backgroundDrawable.setRadius(radius);
+            }
+        }
+    }
+
+    private void updatePressedBackground() {
+        final int color = Theme.getColor(Theme.key_glass_defaultIcon, resourcesProvider);
+        int padding = dp(CLICK_ZONE_MARGIN);
+        final float rad = (float) OpexgramRounding.apply(dp(BUTTON_SIZE / 2f), OpexgramRounding.CATEGORY_INPUT);
+        if (useM3Surface() && OpexgramChatBox.isEnabled()) {
+            padding += dp(2);
+        }
+        final int pressedColor = Theme.multAlpha(color, .15f);
+        ThemeBind.selectorBackground(this, Theme.createInsetRoundRectDrawable(pressedColor, (int) rad, padding), null, ThemeBind.multAlpha(Theme.key_glass_defaultIcon, .15f), resourcesProvider);
+    }
+
+    public void setM3Surface(boolean value) {
+        if (m3Surface == value) {
+            return;
+        }
+        m3Surface = value;
+        if (backgroundDrawable != null && colorProvider != null) {
+            backgroundDrawable.setColorProvider(value ? new OpexgramGlassColorProvider(colorProvider, resourcesProvider) : colorProvider);
+            OpexgramGlassSurface.register(backgroundDrawable);
+        }
+        updatePressedBackground();
+        invalidate();
+    }
+
     public void setBlurredBackgroundDrawable(BlurredBackgroundDrawable drawable) {
         backgroundDrawable = drawable;
         backgroundDrawable.setPadding(dp(CLICK_ZONE_MARGIN));
-        backgroundDrawable.setRadius(dp(BUTTON_SIZE / 2f));
+        backgroundDrawable.setRadius((float) OpexgramRounding.apply(dp(BUTTON_SIZE / 2f), OpexgramRounding.CATEGORY_INPUT));
     }
 
     public void showLoading(boolean loading, boolean animated) {
@@ -175,11 +226,10 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
         final int color = Theme.getColor(Theme.key_glass_defaultIcon, resourcesProvider);
         button = new ChatActivityBlurredRoundButton(context);
         button.resourcesProvider = resourcesProvider;
+        button.colorProvider = colorProvider;
         button.setBlurredBackgroundDrawable(factory.create(button, colorProvider));
         button.setIconColor(color);
-        int rad = OpexgramRounding.apply(dp(22), OpexgramRounding.CATEGORY_INPUT);
-        int pressedColor = Theme.multAlpha(color, .15f);
-        ThemeBind.selectorBackground(button, Theme.createInsetRoundRectDrawable(pressedColor, rad, dp(6)), null, ThemeBind.multAlpha(Theme.key_glass_defaultIcon, .15f), resourcesProvider);
+        button.updatePressedBackground();
 
         return button;
     }
@@ -197,12 +247,11 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
         final int color = Theme.getColor(Theme.key_glass_defaultIcon, resourcesProvider);
         button = new ChatActivityBlurredRoundButton(context);
         button.resourcesProvider = resourcesProvider;
+        button.colorProvider = colorProvider;
         button.setBlurredBackgroundDrawable(factory.create(button, colorProvider));
         button.setIcon(res, iconSize);
         button.setIconColor(color);
-        int rad = OpexgramRounding.apply(dp(22), OpexgramRounding.CATEGORY_INPUT);
-        int pressedColor = Theme.multAlpha(color, .15f);
-        ThemeBind.selectorBackground(button, Theme.createInsetRoundRectDrawable(pressedColor, rad, dp(6)), null, ThemeBind.multAlpha(Theme.key_glass_defaultIcon, .15f), resourcesProvider);
+        button.updatePressedBackground();
 
         return button;
     }
@@ -218,12 +267,11 @@ public class ChatActivityBlurredRoundButton extends FrameLayout implements Facto
         if (imageView != null && color != appliedIconColor) {
             setIconColor(color);
         }
-        int rad = OpexgramRounding.apply(dp(22), OpexgramRounding.CATEGORY_INPUT);
         int pressedColor = Theme.multAlpha(color, .15f);
         if (getBackground() instanceof RippleDrawable) {
             Theme.setSelectorDrawableColor(getBackground(), pressedColor, true);
         } else {
-            setBackground(Theme.createInsetRoundRectDrawable(pressedColor, rad, dp(6)));
+            updatePressedBackground();
         }
     }
 

@@ -1377,6 +1377,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
             private LinearGradient gradient, strokeGradient;
             private final Matrix matrix = new Matrix();
+            private int topColor, bottomColor;
+            private boolean hasColor;
 
             public Background() {
                 strokePaint.setStyle(Paint.Style.STROKE);
@@ -1385,6 +1387,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             }
 
             public void setColor(int topColor, int bottomColor) {
+                this.topColor = topColor;
+                this.bottomColor = bottomColor;
+                this.hasColor = true;
                 gradient = new LinearGradient(0, 0, 0, dp(28), new int[] { topColor, bottomColor }, new float[] { 0, 1 }, Shader.TileMode.CLAMP);
                 paint.setShader(gradient);
             }
@@ -1392,6 +1397,13 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             private boolean border;
             public void setDrawBorder(boolean drawBorder) {
                 this.border = drawBorder;
+            }
+
+            public void updateColors() {
+                if (hasColor) {
+                    gradient = new LinearGradient(0, 0, 0, dp(28), new int[] { topColor, bottomColor }, new float[] { 0, 1 }, Shader.TileMode.CLAMP);
+                    paint.setShader(gradient);
+                }
             }
 
             @Override

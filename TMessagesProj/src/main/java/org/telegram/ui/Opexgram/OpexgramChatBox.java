@@ -47,6 +47,32 @@ public final class OpexgramChatBox {
         return enabled;
     }
 
+    /** Port of xe4.a(): chat box enabled in the island/prominent style. */
+    public static boolean isProminent() {
+        ensureLoaded();
+        return enabled && style == 1;
+    }
+
+    public static boolean isAnimationsEnabled() {
+        ensureLoaded();
+        return animations;
+    }
+
+    public static int getMotion() {
+        ensureLoaded();
+        return motion;
+    }
+
+    public static int getContrast() {
+        ensureLoaded();
+        return contrast;
+    }
+
+    public static int getStyleValue() {
+        ensureLoaded();
+        return style;
+    }
+
     public static int getEffectiveStyle() {
         ensureLoaded();
         if (!enabled) {

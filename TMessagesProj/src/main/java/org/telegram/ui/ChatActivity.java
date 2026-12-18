@@ -205,9 +205,13 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.ui.Opexgram.DeleteMyMessages;
+import org.telegram.ui.Opexgram.OpexgramChatBox;
+import org.telegram.ui.Opexgram.OpexgramChatBoxRenderer;
 import org.telegram.ui.Opexgram.OpexgramDoubleTap;
 import org.telegram.ui.Opexgram.OpexgramHapticEffect;
 import org.telegram.ui.Opexgram.OpexgramHaptics;
+import org.telegram.ui.Opexgram.OpexgramSwipeActions;
+import org.telegram.ui.Opexgram.OpexgramSwipeOverlay;
 import org.telegram.ui.Opexgram.QuoteBottomSheet;
 import org.telegram.messenger.OpexgramSettings;
 import org.telegram.messenger.utils.FBool;
@@ -1117,6 +1121,10 @@ public class ChatActivity extends BaseFragment implements
     private boolean postponedScrollIsCanceled;
     private ChatActivityTextSelectionHelper textSelectionHelper;
     private View slidingView;
+    private OpexgramSwipeOverlay opexgramSwipeActions;
+    private int opexgramSwipeActionsPinnedX;
+    private boolean opexgramSwipeActionsReply;
+    private boolean opexgramSwipeActionsTried;
 
     private final float[] tmpOverlayPos = new float[2];
     private float[] computeArticleOverlayPos(View overlay) {
@@ -4675,6 +4683,10 @@ public class ChatActivity extends BaseFragment implements
             glassBackgroundDrawableFactory,
             BlurredBackgroundProviderImpl.topPanelChatActivity(themeDelegate),
             ChatObject.isForum(currentChat));
+        OpexgramChatHeader.ensureLoaded();
+        if (OpexgramChatHeader.expressive) {
+            actionBar.setGlassExpressive(BlurredBackgroundProviderImpl.topPanelChatActivity(themeDelegate));
+        }
         setupHeaderMenuOverlay(parentView);
 
         if (chatMode == MODE_PINNED) {
@@ -4692,6 +4704,7 @@ public class ChatActivity extends BaseFragment implements
         }
 
         chatInputViewsContainer = new ChatInputViewsContainer(context);
+        chatInputViewsContainer.drawInputBackground = !OpexgramChatBox.isEnabled();
         chatInputViewsContainer.setClipChildren(false);
         chatInputViewsContainer.setWindowInsetsProvider(windowInsetsStateHolder);
         chatInputViewsContainer.setInputIslandBubbleDrawable(
@@ -4977,7 +4990,7 @@ public class ChatActivity extends BaseFragment implements
                     progress = 1f;
                 }
 
-                if (progress == 1f && slidingFillProgressSpring.getSpring().getFinalPosition() != springMultiplier) {
+                if (progress == 1f && slidingFillProgressSpring.getSpring().getFinalPosition() != springMultiplier && (opexgramSwipeActions == null || !opexgramSwipeActions.j())) {
                     slidingFillProgressSpring.getSpring().setFinalPosition(springMultiplier);
                     slidingFillProgressSpring.start();
 
@@ -4998,6 +5011,18 @@ public class ChatActivity extends BaseFragment implements
                 MessageObject slidingMsg = getSlidingMessageObject();
                 float x = getMeasuredWidth() + translationX * (slidingMsg != null && slidingMsg.isOut() ? 0.5f : 1f);
                 float y = slidingView.getTop() + slidingView.getMeasuredHeight() / 2f;
+                if (opexgramSwipeActions != null) {
+                    if (!opexgramSwipeActions.k.isEmpty()) {
+                        opexgramSwipeActions.P = x;
+                        opexgramSwipeActions.Q = y;
+                    }
+                    float overlayScale = slidingBeyondMax ? fillProgress : iconProgress;
+                    opexgramSwipeActions.T = Math.max(0f, Math.min(1f, iconProgress));
+                    opexgramSwipeActions.U = Math.max(0f, overlayScale);
+                    float overlayBackground = 1f - 0.6f * (1f - progress * 0.6f);
+                    opexgramSwipeActions.V = Math.max(0f, Math.min(1f, overlayBackground));
+                    iconProgress *= 1f - opexgramSwipeActions.i();
+                }
                 float scale = slidingBeyondMax ? fillProgress : iconProgress;
 
                 float clearScale = slidingBeyondMax ? 0f : 1f - fillProgress;
@@ -5249,8 +5274,42 @@ public class ChatActivity extends BaseFragment implements
                                 }
                                 wasTrackingVibrate = true;
                             }
+                            if (!opexgramSwipeActionsTried && (opexgramSwipeActions == null || !opexgramSwipeActions.j())) {
+                                opexgramSwipeActionsTried = true;
+                                opexgramOpenSwipeActions(e.getY());
+                            }
                         } else {
                             wasTrackingVibrate = false;
+                            opexgramSwipeActionsTried = false;
+                            if (opexgramSwipeActions != null) {
+                                opexgramSwipeActions.d();
+                            }
+                        }
+                        if (opexgramSwipeActions != null) {
+                            if (!opexgramSwipeActions.s || dx <= -AndroidUtilities.dp(30)) {
+                                opexgramSwipeActions.l(e.getY());
+                            } else {
+                                opexgramSwipeActions.c(false);
+                            }
+                            if (opexgramSwipeActions.v) {
+                                opexgramSwipeActions.v = false;
+                                opexgramSwipeActionsPinnedX = dx;
+                            }
+                        }
+                        if (opexgramSwipeActions != null && opexgramSwipeActions.j()) {
+                            OpexgramSwipeOverlay swipeOverlay = opexgramSwipeActions;
+                            float k = !swipeOverlay.j() ? 0.0f
+                                    : swipeOverlay.s ? swipeOverlay.k(System.currentTimeMillis())
+                                    : swipeOverlay.u ? 1.0f
+                                    : 1.0f - CubicBezierInterpolator.EASE_OUT_QUINT.getInterpolation(
+                                            Math.max(0.0f, Math.min(1.0f, (System.currentTimeMillis() - swipeOverlay.C) / 170.0f)));
+                            if (k > 0.0f) {
+                                float lerp = AndroidUtilities.lerp(dx, Math.min(((dx - opexgramSwipeActionsPinnedX) * 0.35f) + opexgramSwipeActionsPinnedX, -AndroidUtilities.dp(50.0f)), k);
+                                if (swipeOverlay.s) {
+                                    lerp = Math.min(lerp, -AndroidUtilities.dp(50.0f));
+                                }
+                                dx = (int) lerp;
+                            }
                         }
                         slidingViewSetOffset(dx);
                         MessageObject messageObject = getSlidingMessageObject();
@@ -5263,7 +5322,7 @@ public class ChatActivity extends BaseFragment implements
                         invalidate();
                     }
                 } else if (slidingView != null && (e == null || e.getPointerId(0) == startedTrackingPointerId && (e.getAction() == MotionEvent.ACTION_CANCEL || e.getAction() == MotionEvent.ACTION_UP || e.getAction() == MotionEvent.ACTION_POINTER_UP))) {
-                    if (e != null && e.getAction() != MotionEvent.ACTION_CANCEL && Math.abs(getSlidingNonAnimationTranslationX(false)) >= AndroidUtilities.dp(50)) {
+                    if (!opexgramConsumeSwipeAction(e) && e != null && e.getAction() != MotionEvent.ACTION_CANCEL && (opexgramSwipeActionsReply || Math.abs(getSlidingNonAnimationTranslationX(false)) >= AndroidUtilities.dp(50))) {
                         MessageObject message = getSlidingMessageObject();
                         final boolean allowReplyOnOpenTopic = canSendMessageToTopic(message);
                         if (
@@ -5760,11 +5819,17 @@ public class ChatActivity extends BaseFragment implements
                     drawChatBackgroundElements(canvas);
                     super.dispatchDraw(canvas);
                     drawChatForegroundElements(canvas);
+                    if (opexgramSwipeActions != null) {
+                        opexgramSwipeActions.e(canvas, contentView.getBackgroundSizeY(), getServiceShaderListTop());
+                    }
                     canvas.restoreToCount(restoreToCount);
                 } else {
                     drawChatBackgroundElements(canvas);
                     super.dispatchDraw(canvas);
                     drawChatForegroundElements(canvas);
+                    if (opexgramSwipeActions != null) {
+                        opexgramSwipeActions.e(canvas, contentView.getBackgroundSizeY(), getServiceShaderListTop());
+                    }
                 }
                 canvas.restore();
             }
@@ -8276,6 +8341,7 @@ public class ChatActivity extends BaseFragment implements
         // contentView.addView(chatActivityEnterView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.BOTTOM));
 
         chatActivityEnterView.setViewParentForEmoji(chatInputInAppContainer);
+        chatActivityEnterView.setM3GlassFactory(glassBackgroundDrawableFactory, blurredBackgroundColorProvider);
         checkSendButtonBlockedByTyping(false);
 
         chatInputBubbleContainer.addView(chatActivityEnterView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.BOTTOM, 7, 0, 7, 0));
@@ -8564,6 +8630,7 @@ public class ChatActivity extends BaseFragment implements
         bottomOverlay.setFocusable(true);
         bottomOverlay.setFocusableInTouchMode(true);
         bottomOverlay.setClickable(true);
+        OpexgramChatBoxRenderer.a(glassBackgroundDrawableFactory, blurredBackgroundColorProvider, bottomOverlay, themeDelegate);
         chatInputBubbleContainer.addView(bottomOverlay, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 44, Gravity.BOTTOM, 7, 0, 7, 0));
 
         bottomOverlayText = new TextView(context);
@@ -8931,6 +8998,10 @@ public class ChatActivity extends BaseFragment implements
                     if (slidingView != null) {
                         slidingViewSetOffset(0);
                         slidingView = null;
+                    }
+                    if (opexgramSwipeActions != null) {
+                        opexgramSwipeActions.r = false;
+                        opexgramSwipeActions.b();
                     }
                     maybeStartTrackingSlidingView = false;
                     startedTrackingSlidingView = false;
@@ -11242,6 +11313,7 @@ public class ChatActivity extends BaseFragment implements
         };
         searchContainer.setClickable(false);
         searchContainer.setWillNotDraw(false);
+        OpexgramChatBoxRenderer.a(glassBackgroundDrawableFactory, blurredBackgroundColorProvider, searchContainer, themeDelegate);
         bottomViewsVisibilityController.setViewVisible(MESSAGE_SEARCH_CONTAINER, false, false);
         searchContainer.setClipToPadding(false);
 
@@ -17549,6 +17621,13 @@ public class ChatActivity extends BaseFragment implements
         if (progressView2 != null) {
             progressView2.invalidate();
         }
+    }
+
+    private float getServiceShaderListTop() {
+        if (chatListView == null || contentView == null) {
+            return 0.0f;
+        }
+        return actionBar.getMeasuredHeight() - contentView.getBackgroundTranslationY();
     }
 
     private float getServiceTop(View view) {
@@ -45916,6 +45995,190 @@ public class ChatActivity extends BaseFragment implements
         selectedObject = prevSelected;
         selectedObjectGroup = prevGroup;
         return false;
+    }
+
+    private boolean opexgramConsumeSwipeAction(MotionEvent e) {
+        opexgramSwipeActionsReply = false;
+        opexgramSwipeActionsTried = false;
+        OpexgramSwipeOverlay overlay = opexgramSwipeActions;
+        if (overlay != null) {
+            if (!overlay.s) {
+                overlay.d();
+                return false;
+            }
+            String actionId = null;
+            if (e != null && e.getAction() != MotionEvent.ACTION_CANCEL) {
+                int index = overlay.G;
+                if (overlay.s && index >= 0 && index < overlay.k.size()) {
+                    actionId = overlay.k.get(index).id;
+                }
+            }
+            overlay.c(actionId != null);
+            if (actionId != null) {
+                if ("reply".equals(actionId)) {
+                    opexgramSwipeActionsReply = true;
+                    return false;
+                }
+                return opexgramRunSwipeAction(actionId);
+            }
+        }
+        return false;
+    }
+
+    private void opexgramOpenSwipeActions(float y) {
+        if (!OpexgramSwipeActions.isEnabled() || getParentActivity() == null || chatListView == null || isInPreviewMode()) {
+            return;
+        }
+        View view = slidingView;
+        if (!(view instanceof ChatMessageCell)) {
+            return;
+        }
+        ChatMessageCell cell = (ChatMessageCell) view;
+        MessageObject messageObject = cell.getMessageObject();
+        MessageObject primaryMessageObject = cell.getPrimaryMessageObject();
+        if (messageObject == null || primaryMessageObject == null || messageObject.isDateObject || messageObject.messageOwner == null) {
+            return;
+        }
+        ArrayList<OpexgramSwipeActions.Action> actions = new ArrayList<>();
+        MessageObject prevSelected = selectedObject;
+        MessageObject.GroupedMessages prevGroup = selectedObjectGroup;
+        selectedObject = messageObject;
+        selectedObjectGroup = getValidGroupedMessage(messageObject);
+        try {
+            ArrayList<Integer> icons = new ArrayList<>();
+            ArrayList<CharSequence> items = new ArrayList<>();
+            ArrayList<Integer> options = new ArrayList<>();
+            fillMessageMenu(primaryMessageObject, icons, items, options);
+            boolean translateEnabled = getMessagesController().getTranslateController().isContextTranslateEnabled();
+            ArrayList<OpexgramSwipeActions.Action> enabledActions = OpexgramSwipeActions.getEnabledActions();
+            int size = enabledActions.size();
+            for (int i = 0; i < size; i++) {
+                OpexgramSwipeActions.Action action = enabledActions.get(i);
+                if ("reply".equals(action.id)) {
+                    actions.add(action);
+                } else if (!"translate".equals(action.id) || translateEnabled) {
+                    boolean found = false;
+                    int[] menuIds = action.menuIds;
+                    for (int menuId : menuIds) {
+                        if (options.contains(menuId)) {
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (found) {
+                        actions.add(action);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        selectedObject = prevSelected;
+        selectedObjectGroup = prevGroup;
+        if (actions.size() < 2) {
+            return;
+        }
+        if (opexgramSwipeActions == null) {
+            opexgramSwipeActions = new OpexgramSwipeOverlay(chatListView, themeDelegate);
+        }
+        float x = getSlidingNonAnimationTranslationX(false) * (messageObject.isOut() ? 0.5f : 1.0f) + chatListView.getMeasuredWidth();
+        float centerY = cell.getTop() + cell.getMeasuredHeight() / 2.0f;
+        float top = (chatListViewPaddingTop - chatListViewPaddingVisibleOffset) - AndroidUtilities.dp(4.0f);
+        float bottom = (((chatListView.getMeasuredHeight() - blurredViewBottomOffset) - windowInsetsStateHolder.getCurrentMaxBottomInset()) - inputIslandHeightCurrent) - AndroidUtilities.dp(9.0f);
+        OpexgramSwipeOverlay overlay = opexgramSwipeActions;
+        if (overlay.m(actions, x, centerY, top, bottom)) {
+            overlay.r = true;
+            overlay.M = y;
+            overlay.N = y;
+            overlay.a.postDelayed(overlay.q, 120L);
+        }
+    }
+
+    private boolean opexgramRunSwipeAction(String actionId) {
+        if (!(slidingView instanceof ChatMessageCell) || getParentActivity() == null || actionBar.isActionModeShowed() || isReport()) {
+            return false;
+        }
+        ChatMessageCell cell = (ChatMessageCell) slidingView;
+        MessageObject messageObject = cell.getMessageObject();
+        MessageObject primaryMessageObject = cell.getPrimaryMessageObject();
+        if (messageObject == null || primaryMessageObject == null) {
+            return false;
+        }
+        selectedObject = messageObject;
+        selectedObjectGroup = getValidGroupedMessage(messageObject);
+        selectedObjectToEditCaption = null;
+        int optionId = -1;
+        try {
+            ArrayList<Integer> icons = new ArrayList<>();
+            ArrayList<CharSequence> items = new ArrayList<>();
+            ArrayList<Integer> options = new ArrayList<>();
+            fillMessageMenu(primaryMessageObject, icons, items, options);
+            OpexgramSwipeActions.Action action = OpexgramSwipeActions.ACTIONS.get(actionId);
+            int[] menuIds = action != null ? action.menuIds : new int[0];
+            for (int menuId : menuIds) {
+                if (options.contains(menuId)) {
+                    optionId = menuId;
+                    break;
+                }
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (optionId < 0) {
+            selectedObject = null;
+            selectedObjectGroup = null;
+            selectedObjectToEditCaption = null;
+            return false;
+        }
+        if (optionId == 29) {
+            if (OpexgramHaptics.isEnabled()) {
+                OpexgramHaptics.perform(fragmentView, OpexgramHapticEffect.CLICK);
+            }
+            opexgramTranslate(messageObject, selectedObjectGroup, cell);
+            selectedObject = null;
+            selectedObjectGroup = null;
+            return true;
+        }
+        processSelectedOption(optionId);
+        return true;
+    }
+
+    private void opexgramTranslate(final MessageObject messageObject, MessageObject.GroupedMessages groupedMessages, final ChatMessageCell cell) {
+        if (messageObject.messageOwner == null) {
+            return;
+        }
+        final String currentLanguage = LocaleController.getInstance().getCurrentLocale().getLanguage();
+        final String toLanguage = TranslateAlert2.getToLanguage();
+        final int[] messageIds = {messageObject.getId()};
+        final CharSequence messageText = messageObject.getMessageTextToTranslate(groupedMessages, messageIds);
+        final boolean noforwards = isPeerNoForwards() || messageObject.messageOwner.noforwards || getDialogId() == 489000 || messageObject.type == 29;
+        final TLRPC.InputPeer inputPeer = (messageObject.isPoll() || messageObject.isVoiceTranscriptionOpen() || messageObject.isSponsored() || messageObject.scheduled || chatMode == MODE_QUICK_REPLIES) ? null : getMessagesController().getInputPeer(dialog_id);
+        final TL_iv.RichMessage richMessage = messageObject.type == 36 ? messageObject.messageOwner.rich_message : null;
+        final Utilities.CallbackReturn<URLSpan, Boolean> onLinkPress = link -> {
+            didPressMessageUrl(link, false, messageObject, cell);
+            return Boolean.TRUE;
+        };
+        final Utilities.Callback<String> showAlert = detectedLanguage -> {
+            if (getParentActivity() == null) {
+                return;
+            }
+            String targetLanguage = detectedLanguage == null || !detectedLanguage.equals(toLanguage) ? toLanguage : currentLanguage;
+            if (richMessage != null) {
+                TranslateAlert2.showAlert(getParentActivity(), this, currentAccount, inputPeer, messageIds[0], detectedLanguage, targetLanguage, richMessage, noforwards, onLinkPress, null);
+            } else if (detectedLanguage != null) {
+                TranslateAlert2.showAlert(getParentActivity(), this, currentAccount, inputPeer, messageIds[0], messageObject.summarized, detectedLanguage, targetLanguage, messageText, messageObject.messageOwner.entities, noforwards, onLinkPress, null);
+            } else {
+                TranslateAlert2.showAlert(getParentActivity(), this, currentAccount, inputPeer, messageIds[0], messageObject.summarized, "und", toLanguage, messageText, null, noforwards, onLinkPress, null);
+            }
+        };
+        String originalLanguage = messageObject.messageOwner.originalLanguage;
+        if (richMessage == null && originalLanguage == null && messageText != null && LanguageDetector.hasSupport()) {
+            LanguageDetector.detectLanguage(messageText.toString(),
+                    language -> AndroidUtilities.runOnUIThread(() -> showAlert.run(language)),
+                    exception -> AndroidUtilities.runOnUIThread(() -> showAlert.run(null)));
+        } else {
+            showAlert.run(originalLanguage);
+        }
     }
 
     public ThanosEffect getChatThanosEffect() {

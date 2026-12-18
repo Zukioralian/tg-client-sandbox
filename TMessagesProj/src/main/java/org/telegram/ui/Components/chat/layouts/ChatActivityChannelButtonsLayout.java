@@ -7,6 +7,7 @@ import static org.telegram.messenger.LocaleController.getString;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.view.Gravity;
@@ -20,6 +21,11 @@ import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.R;
 import org.telegram.messenger.utils.ViewOutlineProviderImpl;
+import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Opexgram.OpexgramChatBox;
+import org.telegram.ui.Opexgram.OpexgramChatBoxRenderer;
+import org.telegram.ui.Opexgram.OpexgramGlassColorProvider;
+import org.telegram.ui.Opexgram.OpexgramGlassSurface;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.LayoutHelper;
@@ -71,6 +77,7 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
     private final Theme.ResourcesProvider resourcesProvider;
     private final BlurredBackgroundDrawableViewFactory blurredBackgroundDrawableViewFactory;
     private final BlurredBackgroundColorProvider colorProvider;
+    private final OpexgramGlassSurface m3ContainerSurface;
 
     public ChatActivityChannelButtonsLayout(@NonNull Context context,
                                             Theme.ResourcesProvider resourcesProvider,
@@ -80,10 +87,14 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
         this.blurredBackgroundDrawableViewFactory = blurredBackgroundDrawableViewFactory;
         this.colorProvider = colorProvider;
         this.resourcesProvider = resourcesProvider;
+        m3ContainerSurface = OpexgramChatBox.isEnabled()
+            ? OpexgramGlassSurface.create(blurredBackgroundDrawableViewFactory, colorProvider != null ? new OpexgramGlassColorProvider(colorProvider, resourcesProvider) : null, this)
+            : null;
 
         container = new FrameLayout(context);
         container.setClipToOutline(true);
-        container.setOutlineProvider(ViewOutlineProviderImpl.boundsWithPaddingRoundRect(0, OpexgramRounding.apply(dp(22), OpexgramRounding.CATEGORY_INPUT)));
+        final int outlinePadding = OpexgramChatBox.isEnabled() ? dp(2) : 0;
+        container.setOutlineProvider(ViewOutlineProviderImpl.boundsWithPaddingRoundRect(outlinePadding, (float) OpexgramRounding.apply(dp(22), OpexgramRounding.CATEGORY_INPUT)));
         addView(container, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 44, Gravity.CENTER_VERTICAL));
     }
 
@@ -139,6 +150,7 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
             }
 
             ScaleStateListAnimator.apply(button, .13f, 2f);
+            button.setM3Surface(true);
             button.setVisibility(GONE);
             button.setOnClickListener(v -> {
                 if (onClickListeners[buttonId] != null) {
@@ -273,6 +285,31 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
 
     private float totalWidthLeft, totalWidthRight;
 
+    private static int buttonStep() {
+        if (OpexgramChatBox.isEnabled()) {
+            return dp(56) - 2 * surfaceInset() + dp(3);
+        }
+        return dp(54);
+    }
+
+    private static int surfaceInset() {
+        int inset = dp(6);
+        if (OpexgramChatBox.isEnabled()) {
+            inset += dp(2);
+        }
+        return inset;
+    }
+
+    private void setContainerRect() {
+        tmpRect.set(
+            totalWidthLeft + dp(1), 0,
+            getMeasuredWidth() - dp(1) - totalWidthRight,
+            getMeasuredHeight()
+        );
+        final float inset = surfaceInset();
+        tmpRect.inset(inset, inset);
+    }
+
     private void checkContainerPaddings(boolean canRequestLayout) {
         int paddingLeft = dp(7), paddingRight = dp(7);
         for (final int buttonId : buttonsOrderLeft) {
@@ -280,7 +317,7 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
             if (holder == null) {
                 continue;
             }
-            paddingLeft += Math.round(holder.visibilityAnimator.getFloatValue() * dp(44 + 10)); // [CHANNEL-BAR]
+            paddingLeft += Math.round(holder.visibilityAnimator.getFloatValue() * buttonStep()); // [CHANNEL-BAR]
         }
 
         for (final int buttonId : buttonsOrderRight) {
@@ -288,7 +325,7 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
             if (holder == null) {
                 continue;
             }
-            paddingRight += Math.round(holder.visibilityAnimator.getFloatValue() * dp(44 + 10));
+            paddingRight += Math.round(holder.visibilityAnimator.getFloatValue() * buttonStep());
         }
 
         final MarginLayoutParams lp = (MarginLayoutParams) container.getLayoutParams();
@@ -324,7 +361,7 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
                 continue;
             }
 
-            final float width = holder.visibilityAnimator.getFloatValue() * dp(44 + 10);    // width + margin
+            final float width = holder.visibilityAnimator.getFloatValue() * buttonStep();    // width + margin
             holder.button.setTranslationX(dp(1) + totalWidthLeft);
             totalWidthLeft += width;
         }
@@ -335,7 +372,7 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
                 continue;
             }
 
-            final float width = holder.visibilityAnimator.getFloatValue() * dp(44 + 10);    // width + margin
+            final float width = holder.visibilityAnimator.getFloatValue() * buttonStep();    // width + margin
             holder.button.setTranslationX(getMeasuredWidth() - holder.button.getMeasuredWidth() - dp(1) - totalWidthRight);
             totalWidthRight += width;
         }
@@ -424,15 +461,16 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
 
     @Override
     protected boolean drawChild(@NonNull Canvas canvas, View child, long drawingTime) {
-        if (child == container && containerDrawable != null && !centerMenuVisible) {
-            tmpRect.set(
-                totalWidthLeft + dp(1), 0,
-                getMeasuredWidth() - dp(1) - totalWidthRight,
-                getMeasuredHeight());
-
-            tmpRect.round(AndroidUtilities.rectTmp2);
-            containerDrawable.setBounds(AndroidUtilities.rectTmp2);
-            containerDrawable.draw(canvas);
+        if (child == container && containerDrawable != null) {
+            if (!OpexgramChatBox.isEnabled() && !centerMenuVisible) {
+                tmpRect.set(
+                    totalWidthLeft + dp(1), 0,
+                    getMeasuredWidth() - dp(1) - totalWidthRight,
+                    getMeasuredHeight());
+                tmpRect.round(AndroidUtilities.rectTmp2);
+                containerDrawable.setBounds(AndroidUtilities.rectTmp2);
+                containerDrawable.draw(canvas);
+            }
         }
 
         return super.drawChild(canvas, child, drawingTime);
@@ -440,17 +478,40 @@ public class ChatActivityChannelButtonsLayout extends FrameLayout implements Fac
 
     @Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
+        if (OpexgramChatBox.isEnabled() && container.getVisibility() == View.VISIBLE && !centerMenuVisible) {
+            setContainerRect();
+            final float wrappingAlpha = 1f - animatorWrappingButton.getFloatValue();
+            if (OpexgramChatBox.isEnabled() && !tmpRect.isEmpty() && wrappingAlpha - 0.01f > 0) {
+                OpexgramGlassSurface.updateAllColors();
+                final float radius = OpexgramChatBoxRenderer.e(tmpRect);
+                if (m3ContainerSurface != null) {
+                    m3ContainerSurface.draw(canvas, tmpRect, radius, radius, radius, radius, wrappingAlpha);
+                } else {
+                    final int color = OpexgramChatBoxRenderer.g(resourcesProvider);
+                    OpexgramChatBoxRenderer.Z.setColor(color);
+                    OpexgramChatBoxRenderer.Z.setAlpha((int) (Math.min(1f, wrappingAlpha) * Color.alpha(color)));
+                    canvas.drawRoundRect(tmpRect, radius, radius, OpexgramChatBoxRenderer.Z);
+                }
+            }
+        }
+
         final int accentAlpha = (int) (255 * totalVisibilityFactor * animatorCenterAccentBackground.getFloatValue());
         if (accentAlpha > 0 && !centerMenuVisible) {
-            tmpRect.set(
-                totalWidthLeft + dp(10),
-                dp(9),
-                getMeasuredWidth() - dp(10) - totalWidthRight,
-                getMeasuredHeight() - dp(9)
-            );
+            final float accentRadius;
+            if (OpexgramChatBox.isEnabled()) {
+                setContainerRect();
+                accentRadius = OpexgramChatBoxRenderer.e(tmpRect);
+            } else {
+                tmpRect.set(
+                    totalWidthLeft + dp(10),
+                    dp(9),
+                    getMeasuredWidth() - dp(10) - totalWidthRight,
+                    getMeasuredHeight() - dp(9)
+                );
+                accentRadius = OpexgramRounding.apply(dp(19), OpexgramRounding.CATEGORY_INPUT);
+            }
             backgroundAccentPaint.setColor(accentColor);
             backgroundAccentPaint.setAlpha(accentAlpha);
-            final float accentRadius = OpexgramRounding.apply(dp(19), OpexgramRounding.CATEGORY_INPUT);
             canvas.drawRoundRect(tmpRect, accentRadius, accentRadius, backgroundAccentPaint);
         }
 

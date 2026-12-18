@@ -56,6 +56,7 @@ import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.SimpleTextView;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
+import org.telegram.ui.Opexgram.OpexgramStories;
 import org.telegram.ui.Components.AnimatedColor;
 import org.telegram.ui.Components.AnimatedTextView;
 import org.telegram.ui.Components.AvatarDrawable;
@@ -121,6 +122,23 @@ public class StoriesUtilities {
     };
 
     public static void drawAvatarWithStory(long dialogId, Canvas canvas, ImageReceiver avatarImage, boolean hasStories, AvatarStoryParams params) {
+        if (OpexgramStories.isHideList()) {
+            params.dialogId = dialogId;
+            params.currentState = STATE_EMPTY;
+            params.prevState = STATE_EMPTY;
+            params.unreadState = 0;
+            params.prevUnreadState = 0;
+            params.progressToSate = 1f;
+            params.showProgress = false;
+            params.drawnLive = false;
+            float scale = params.buttonBounce != null ? params.buttonBounce.getScale(0.08f) : 1f;
+            avatarImage.setImageCoords(params.originalAvatarRect);
+            canvas.save();
+            canvas.scale(scale, scale, params.originalAvatarRect.centerX(), params.originalAvatarRect.centerY());
+            avatarImage.draw(canvas);
+            canvas.restore();
+            return;
+        }
         StoriesController storiesController = MessagesController.getInstance(UserConfig.selectedAccount).getStoriesController();
         boolean animated = params.animate;
         if (params.dialogId != dialogId) {
@@ -558,6 +576,9 @@ public class StoriesUtilities {
     }
 
     public static int getPredictiveUnreadState(StoriesController storiesController, long dialogId) {
+        if (OpexgramStories.isHideList()) {
+            return STATE_EMPTY;
+        }
         if (dialogId == 0) {
             return STATE_EMPTY;
         }
@@ -1320,6 +1341,8 @@ public class StoriesUtilities {
 
                 if (isAvatarClickable(dialogId, chat, user)) {
                     hasStories = true;
+                } else if (OpexgramStories.isHideList()) {
+                    hasStories = false;
                 } else if (drawHiddenStoriesAsSegments) {
                     hasStories = storiesController.hasHiddenStories();
                 } else {
