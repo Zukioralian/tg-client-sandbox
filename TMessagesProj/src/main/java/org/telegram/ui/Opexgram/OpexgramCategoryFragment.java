@@ -50,6 +50,7 @@ public class OpexgramCategoryFragment extends UniversalFragment {
     private static final int ID_CHATS_HEADER_CENTERED = 0x80;
     private static final int ID_CHAT_HEADER_EXPRESSIVE = 0x81;
     private static final int ID_CHAT_BOX_ENABLED = 0x82;
+    private static final int ID_AI_CONNECTION = 0x83;
 
     private final int category;
 
@@ -127,12 +128,30 @@ public class OpexgramCategoryFragment extends UniversalFragment {
             items.add(UItem.asCheck(ID_LOCK_SECRET, getString(R.string.OpexgramLockSecret)).setChecked(OpexgramLock.lockSecret));
             items.add(UItem.asCheck(ID_LOCK_SAVED, getString(R.string.OpexgramLockSaved)).setChecked(OpexgramLock.lockSaved));
             items.add(UItem.asShadow(null));
+        } else if (category == CATEGORY_AI) {
+            items.add(UItem.asHeader(getString(R.string.OpexgramAiConnection)));
+            String summary = p74.k()
+                    ? getString(p74.o() == 1 ? R.string.OpexgramAiProviderGemini : R.string.OpexgramAiProviderOpenAi)
+                    : getString(R.string.OpexgramAiNotConfigured);
+            items.add(UItem.asSettingsCell(ID_AI_CONNECTION, R.drawable.msg_link,
+                    getString(R.string.OpexgramAiProvider), summary));
+            items.add(UItem.asShadow(getString(R.string.OpexgramAiDirectInfo)));
+        }
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (listView != null && listView.adapter != null) {
+            listView.adapter.update(true);
         }
     }
 
     @Override
     protected void onClick(UItem item, View view, int position, float x, float y) {
-        if (item.id == ID_ROUNDING) {
+        if (item.id == ID_AI_CONNECTION) {
+            presentFragment(new j84());
+        } else if (item.id == ID_ROUNDING) {
             presentFragment(new RoundingSettingsFragment());
         } else if (item.id == ID_DELETE_MY_MESSAGES) {
             UsersSelectActivity activity = new UsersSelectActivity(false, new ArrayList<>(), 0);
