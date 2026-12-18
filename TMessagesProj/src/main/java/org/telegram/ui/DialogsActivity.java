@@ -12724,12 +12724,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             onlySelfStories = false;
             newVisibility = false;
         }
+        final boolean targetStoriesVisibility = newVisibility;
 
         hasOnlySlefStories = onlySelfStories;
         boolean oldStoriesCellVisibility = dialogStoriesCellVisible;
-        dialogStoriesCellVisible = onlySelfStories || newVisibility;
+        dialogStoriesCellVisible = onlySelfStories || targetStoriesVisibility;
 
-        if (newVisibility || dialogStoriesCellVisible) {
+        if (targetStoriesVisibility || dialogStoriesCellVisible) {
             dialogStoriesCell.updateItems(animated, dialogStoriesCellVisible != oldStoriesCellVisibility);
         }
         if (dialogStoriesCellVisible != oldStoriesCellVisibility) {
@@ -12773,19 +12774,19 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 }
             }
         }
-        if (newVisibility == animateToHasStories) {
+        if (targetStoriesVisibility == animateToHasStories) {
             return;
         }
-        animateToHasStories = newVisibility;
+        animateToHasStories = targetStoriesVisibility;
 
-        if (newVisibility) {
+        if (targetStoriesVisibility) {
             dialogStoriesCell.setProgressToCollapse(1f, false);
         }
         if (animated && !isInPreviewMode()) {
             dialogStoriesCell.setVisibility(View.VISIBLE);
             float fromScrollY = -scrollYOffset;
             float toScrollY;
-            if (!newVisibility) {
+            if (!targetStoriesVisibility) {
                 toScrollY = getMaxScrollYOffset();
             } else {
                 toScrollY = 0;
@@ -12798,7 +12799,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 @Override
                 public void onAnimationUpdate(@NonNull ValueAnimator animation) {
                     progressToShowStories = (float) animation.getAnimatedValue();
-                    if (!newVisibility) {
+                    if (!targetStoriesVisibility) {
                         progressToShowStories = 1f - progressToShowStories;
                     }
                     int newValue = (int) AndroidUtilities.lerp(fromScrollY, toScrollY, (float) animation.getAnimatedValue());
@@ -12814,11 +12815,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 @Override
                 public void onAnimationEnd(Animator animation) {
                     storiesVisibilityAnimator = null;
-                    hasStories = newVisibility;
+                    hasStories = targetStoriesVisibility;
                     if (!hasStories && !hasOnlySlefStories) {
                         dialogStoriesCell.setVisibility(View.GONE);
                     }
-                    if (!newVisibility) {
+                    if (!targetStoriesVisibility) {
                         setScrollY(0);
                         scrollAdditionalOffset = dp(DialogStoriesCell.HEIGHT_IN_DP);
                     } else {
@@ -12839,10 +12840,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             storiesVisibilityAnimator.setInterpolator(CubicBezierInterpolator.DEFAULT);
             storiesVisibilityAnimator.start();
         } else {
-            progressToShowStories = newVisibility ? 1f : 0;
-            hasStories = newVisibility;
+            progressToShowStories = targetStoriesVisibility ? 1f : 0;
+            hasStories = targetStoriesVisibility;
             dialogStoriesCell.setVisibility((hasStories || hasOnlySlefStories) && !isInPreviewMode() ? View.VISIBLE : View.GONE);
-            if (!newVisibility) {
+            if (!targetStoriesVisibility) {
                 setScrollY(0);
             } else {
                 scrollAdditionalOffset = -dp(DialogStoriesCell.HEIGHT_IN_DP);
