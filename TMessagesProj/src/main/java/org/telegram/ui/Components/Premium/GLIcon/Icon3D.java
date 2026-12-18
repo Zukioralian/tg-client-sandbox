@@ -95,6 +95,7 @@ public class Icon3D {
     public static final int TYPE_GOLDEN_STAR = 2;
     public static final int TYPE_DEAL = 3;
     public static final int TYPE_DIAMOND = 4;
+    public static final int TYPE_NUT = 5;
 
     private static final String[] starModel = new String[] {
         "models/star.binobj"
@@ -110,6 +111,9 @@ public class Icon3D {
             "models/coin_inner.binobj",
             "models/deal_logo.binobj",
             "models/coin_stars.binobj"
+    };
+    private static final String[] nutModel = new String[] {
+            "models/opexgram_nut.binobj"
     };
 
     public Icon3D(Context context, int type) {
@@ -130,6 +134,8 @@ public class Icon3D {
             modelPaths = dealModel;
         } else if (type == TYPE_STAR || type == TYPE_GOLDEN_STAR) {
             modelPaths = starModel;
+        } else if (type == TYPE_NUT) {
+            modelPaths = nutModel;
         } else {
             modelPaths = new String[0];
         }
@@ -167,10 +173,12 @@ public class Icon3D {
         String fragmentShaderSource;
         if (type == TYPE_STAR || type == TYPE_GOLDEN_STAR) {
             fragmentShaderSource = "shaders/fragment4.glsl";
+        } else if (type == TYPE_NUT) {
+            fragmentShaderSource = "shaders/fragment_opexgram_nut.glsl";
         } else {
             fragmentShaderSource = "shaders/fragment3.glsl";
         }
-        String vertexShaderSource = "shaders/vertex2.glsl";
+        String vertexShaderSource = type == TYPE_NUT ? "shaders/vertex_opexgram_nut.glsl" : "shaders/vertex2.glsl";
         vertexShader = GLIconRenderer.loadShader(GLES20.GL_VERTEX_SHADER, preprocessShader(loadFromAsset(context, vertexShaderSource)));
         fragmentShader = GLIconRenderer.loadShader(GLES20.GL_FRAGMENT_SHADER, preprocessShader(loadFromAsset(context, fragmentShaderSource)));
 
@@ -278,6 +286,8 @@ public class Icon3D {
             bitmap = getBitmapFromAsset(context, "models/coin_border.png");
         } else if (type == TYPE_DEAL) {
             bitmap = getBitmapFromAsset(context, "models/deal_border.png");
+        } else if (type == TYPE_NUT) {
+            bitmap = getBitmapFromAsset(context, "models/opexgram_nut.png");
         }
         if (bitmap != null) {
             final int[] texture = new int[1];
@@ -289,6 +299,10 @@ public class Icon3D {
 
             GLUtils.texImage2D(GLES20.GL_TEXTURE_2D, 0, bitmap, 0);
             bitmap.recycle();
+            if (type == TYPE_NUT) {
+                GLES20.glGenerateMipmap(GLES20.GL_TEXTURE_2D);
+                GLES20.glTexParameteri(GLES20.GL_TEXTURE_2D, GLES20.GL_TEXTURE_MIN_FILTER, GLES20.GL_LINEAR_MIPMAP_LINEAR);
+            }
 
             GLES20.glActiveTexture(GLES20.GL_TEXTURE0);
             GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, texture[0]);

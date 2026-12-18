@@ -5,12 +5,14 @@ import android.content.SharedPreferences;
 import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.Utilities;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.concurrent.ConcurrentHashMap;
 
 /** Read-only supporter badge fetcher/cache from badges.mk69.dev. */
@@ -34,6 +36,7 @@ public final class OpexgramBadges {
     private static final ConcurrentHashMap<Long, Badge> cache = new ConcurrentHashMap<>();
     private static final ConcurrentHashMap<Long, Boolean> inFlight = new ConcurrentHashMap<>();
     private static SharedPreferences prefs;
+    private static final ArrayList<Runnable> tierListeners = new ArrayList<>();
 
     private static synchronized SharedPreferences getPrefs() {
         if (prefs == null) {
@@ -55,6 +58,41 @@ public final class OpexgramBadges {
             return null;
         }
         return cache.get(userId);
+    }
+
+    public static synchronized void addTierListener(Runnable listener) {
+        if (listener != null && !tierListeners.contains(listener)) {
+            tierListeners.add(listener);
+        }
+    }
+
+    public static synchronized void removeTierListener(Runnable listener) {
+        tierListeners.remove(listener);
+    }
+
+    public static int getCachedTierForSelectedAccount() {
+        try {
+            long userId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
+            Badge badge = getCached(userId);
+            return badge == null ? 0 : badge.tier;
+        } catch (Throwable ignore) {
+            return 0;
+        }
+    }
+
+    private static void notifyTierListeners() {
+        ArrayList<Runnable> copy;
+        synchronized (OpexgramBadges.class) {
+            copy = new ArrayList<>(tierListeners);
+        }
+        AndroidUtilities.runOnUIThread(() -> {
+            for (Runnable listener : copy) {
+                try {
+                    listener.run();
+                } catch (Throwable ignore) {
+                }
+            }
+        });
     }
 
     public static void fetch(long userId, Runnable onLoaded) {
@@ -83,6 +121,7 @@ public final class OpexgramBadges {
                         long emojiId = json.optLong("emoji_document_id", 0L);
                         if (tier > 0 || emojiId != 0) {
                             cache.put(userId, new Badge(userId, tier, text, emojiId));
+                            notifyTierListeners();
                             if (onLoaded != null) {
                                 AndroidUtilities.runOnUIThread(onLoaded);
                             }

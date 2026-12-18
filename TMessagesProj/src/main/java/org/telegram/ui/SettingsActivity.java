@@ -101,7 +101,7 @@ import org.telegram.ui.ActionBar.SimpleTextView;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Cells.SettingsSearchCell;
-import org.telegram.ui.Opexgram.OpexgramSettingsFragment;
+import org.telegram.ui.Opexgram.gn4;
 import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
 import org.telegram.ui.Components.AvatarDrawable;
@@ -992,7 +992,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                 break;
             }
             case 100:
-                presentSettingFragment(new OpexgramSettingsFragment());
+                presentSettingFragment(new gn4());
                 break;
         }
     }
