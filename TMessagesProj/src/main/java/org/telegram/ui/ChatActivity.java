@@ -207,6 +207,7 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.ui.Opexgram.DeleteMyMessages;
 import org.telegram.ui.Opexgram.OpexgramChatBox;
 import org.telegram.ui.Opexgram.OpexgramChatBoxRenderer;
+import org.telegram.ui.Opexgram.OpexgramChatHeader;
 import org.telegram.ui.Opexgram.OpexgramDoubleTap;
 import org.telegram.ui.Opexgram.OpexgramHapticEffect;
 import org.telegram.ui.Opexgram.OpexgramHaptics;

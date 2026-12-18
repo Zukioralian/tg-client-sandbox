@@ -292,7 +292,7 @@ public final class OpexgramSwipeSettingsHelper {
         }
 
         @Override
-        public View createView(Context context, RecyclerListView listView, int currentAccount, int classGuid,
+        public SliderView createView(Context context, RecyclerListView listView, int currentAccount, int classGuid,
                                Theme.ResourcesProvider resourcesProvider) {
             return new SliderView(context, resourcesProvider);
         }
@@ -473,7 +473,7 @@ public final class OpexgramSwipeSettingsHelper {
         }
 
         @Override
-        public View createView(Context context, RecyclerListView listView, int currentAccount, int classGuid,
+        public CheckCell createView(Context context, RecyclerListView listView, int currentAccount, int classGuid,
                                Theme.ResourcesProvider resourcesProvider) {
             return new CheckCell(context, resourcesProvider);
         }

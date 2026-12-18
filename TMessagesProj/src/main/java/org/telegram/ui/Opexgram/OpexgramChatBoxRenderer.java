@@ -464,7 +464,7 @@ public final class OpexgramChatBoxRenderer {
         float qVal = q.update(H ? 1.0f : 0.0f, dt, animate);
         float rVal;
         if (I.isEmpty()) {
-            rVal = r.d;
+            rVal = r.current;
         } else {
             boolean rAnimate = animate && qVal > 0.01f;
             rVal = r.update(I.right, dt, rAnimate);
@@ -560,10 +560,10 @@ public final class OpexgramChatBoxRenderer {
                     L = true;
                 }
                 if (G) {
-                    String slide = LocaleController.getString(R.string.SlideToCancel2);
+                    String slide = LocaleController.getString(org.telegram.messenger.R.string.SlideToCancel2);
                     if (slide != a0) {
                         a0 = slide;
-                        b0 = slide != null && slide.contains(LocaleController.getString(R.string.Cancel).toUpperCase());
+                        b0 = slide != null && slide.contains(LocaleController.getString(org.telegram.messenger.R.string.Cancel).toUpperCase());
                     }
                 }
                 float extra = G ? (b0 ? AndroidUtilities.dpf2(16.0f) : 0.0f) : 0.0f;
