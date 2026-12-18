@@ -173,7 +173,7 @@ public abstract class pn4 {
         m_156.c(1245, 118, R.string.OpexgramAutoplayMusic, R.string.OpexgramAutoplayMusicInfo);
         m_156.c(1164, 18, R.string.OpexgramMediaGlow, R.string.OpexgramMediaGlowInfo);
         m_156.c(1166, 155, R.string.OpexgramMediaGlowLevel, 0);
-        on4 camHolder = m_156.c(1312, 121, R.string.OpexgramCamera, R.string.OpexgramCameraInfo);
+        on4 camHolder = m_156.c(1312, 121, R.string.OpexgramCameraHeader, 0);
         camHolder.a(1313, R.string.OpexgramCameraResolution, R.string.OpexgramCameraResolutionInfo);
         camHolder.a(1314, R.string.OpexgramCameraFps, 0);
         camHolder.a(1547, R.string.OpexgramCameraBitrate, 0);
