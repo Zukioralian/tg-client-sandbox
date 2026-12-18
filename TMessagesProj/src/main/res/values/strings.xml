@@ -12470,4 +12470,5 @@
     <string name="OpexgramAiWebSearchOpenAi">Through the OpenAI web search tool</string>
     <string name="OpexgramAiWebSearchOpenRouter">Through the OpenRouter web plugin</string>
     <string name="OpexgramAiWebSearchUnsupported">This service has no web search</string>
+    <string name="OpexgramClear">Clear</string>
 </resources>
