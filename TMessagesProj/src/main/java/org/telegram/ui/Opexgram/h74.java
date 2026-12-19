@@ -94,73 +94,50 @@ public abstract class h74 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static va0 d() {
-        byte[] bArr;
-        va0 c2;
-        va0 c3;
-        InputStream open;
-        ByteArrayOutputStream byteArrayOutputStream;
-        byte[] bArr2;
-        int read;
-        RandomAccessFile randomAccessFile;
         if (!e) {
             e = true;
             File filesDirFixed = ApplicationLoader.getFilesDirFixed("opexgram");
-            byte[] bArr3 = null;
             File file = filesDirFixed == null ? null : new File(filesDirFixed, "account_age_table.json");
-            try {
-                if (file != null && file.exists()) {
-                    try {
-                        randomAccessFile = new RandomAccessFile(file, "r");
-                    } catch (Throwable th) {
-                        FileLog.e(th, false);
-                    }
+            byte[] bArr = null;
+            if (file != null && file.exists()) {
+                try {
+                    RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r");
                     try {
                         bArr = new byte[(int) randomAccessFile.length()];
                         randomAccessFile.readFully(bArr);
-                        randomAccessFile.close();
-                        c2 = c(bArr);
-                        open = ApplicationLoader.applicationContext.getAssets().open("opexgram/account_age_table.json");
-                        byteArrayOutputStream = new ByteArrayOutputStream();
-                        bArr2 = new byte[4096];
-                        while (true) {
-                            read = open.read(bArr2);
-                            if (read != -1) {
-                                break;
-                            }
-                            byteArrayOutputStream.write(bArr2, 0, read);
-                        }
-                        byte[] byteArray = byteArrayOutputStream.toByteArray();
-                        open.close();
-                        bArr3 = byteArray;
-                        c3 = c(bArr3);
-                        if (c2 != null || (c3 != null && c2.b < c3.b)) {
-                            c2 = c3;
-                        }
-                        d = c2;
                     } finally {
+                        randomAccessFile.close();
                     }
+                } catch (Throwable th) {
+                    FileLog.e(th, false);
                 }
-                byteArrayOutputStream = new ByteArrayOutputStream();
-                bArr2 = new byte[4096];
-                while (true) {
-                    read = open.read(bArr2);
-                    if (read != -1) {
-                    }
-                    byteArrayOutputStream.write(bArr2, 0, read);
-                }
-                byte[] byteArray2 = byteArrayOutputStream.toByteArray();
-                open.close();
-                bArr3 = byteArray2;
-                c3 = c(bArr3);
-                if (c2 != null) {
-                }
-                c2 = c3;
-                d = c2;
-            } finally {
             }
-            bArr = null;
-            c2 = c(bArr);
-            open = ApplicationLoader.applicationContext.getAssets().open("opexgram/account_age_table.json");
+            va0 va0Var = c(bArr);
+            byte[] bArr2 = null;
+            try {
+                InputStream open = ApplicationLoader.applicationContext.getAssets().open("opexgram/account_age_table.json");
+                try {
+                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                    byte[] bArr3 = new byte[4096];
+                    while (true) {
+                        int read = open.read(bArr3);
+                        if (read == -1) {
+                            break;
+                        }
+                        byteArrayOutputStream.write(bArr3, 0, read);
+                    }
+                    bArr2 = byteArrayOutputStream.toByteArray();
+                } finally {
+                    open.close();
+                }
+            } catch (Throwable th2) {
+                FileLog.e(th2, false);
+            }
+            va0 va0Var2 = c(bArr2);
+            if (va0Var == null || (va0Var2 != null && va0Var.b < va0Var2.b)) {
+                va0Var = va0Var2;
+            }
+            d = va0Var;
         }
         return d;
     }

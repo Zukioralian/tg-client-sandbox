@@ -11,7 +11,7 @@ import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.Shader;
 import android.view.View;
-import androidx.recyclerview.widget.k;
+import androidx.recyclerview.widget.RecyclerView.LayoutManager;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.Theme;
@@ -81,7 +81,7 @@ public final class k73 {
             if (parent2 == parent) {
                 this.m = (translationX - actionBar.getLeft()) - actionBar.getTranslationX();
                 this.n = (translationY - actionBar.getTop()) - actionBar.getTranslationY();
-                k layoutManager = recyclerListView.getLayoutManager();
+                RecyclerView.LayoutManager layoutManager = recyclerListView.getLayoutManager();
                 float dp = AndroidUtilities.dp(40.0f);
                 int i2 = 0;
                 int i3 = 0;
