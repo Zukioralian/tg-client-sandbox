@@ -18,9 +18,9 @@ import org.telegram.ui.Stars.StarGiftSheet;
 
 public final /* synthetic */ class rm0 implements ChatAttachAlertLocationLayout.LocationActivityDelegate, AlertDialog.OnButtonClickListener, OnSuccessListener, OnFailureListener, m74, MessagesStorage.StringCallback, AlertsCreator.ScheduleDatePickerDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Utilities.Callback b;
+    public final /* synthetic */ Callback b;
 
-    public /* synthetic */ rm0(Utilities.Callback utilities$Callback, byte b) {
+    public /* synthetic */ rm0(Callback utilities$Callback, byte b) {
         this.a = b;
         this.b = utilities$Callback;
     }
@@ -29,19 +29,19 @@ public final /* synthetic */ class rm0 implements ChatAttachAlertLocationLayout.
         this.b.run(str2);
     }
 
-    @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
+    @Override // org.telegram.ui.AlertsCreator.ScheduleDatePickerDelegate
     public final void didSelectDate(boolean z, int i, int i2) {
         this.b.run(Integer.valueOf(i));
     }
 
-    @Override // org.telegram.ui.Components.ChatAttachAlertLocationLayout.LocationActivityDelegate
+    @Override // org.telegram.ui.ChatAttachAlertLocationLayout.LocationActivityDelegate
     public final void didSelectLocation(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         ChatAttachAlertPollLayout.lambda$openPollAttachMenu$24(this.b, messageMedia, i, z, i2, j);
     }
 
     public final void onClick(AlertDialog alertDialog, int i) {
         byte b = this.a;
-        Utilities.Callback utilities$Callback = this.b;
+        Callback utilities$Callback = this.b;
         switch (b) {
             case 1:
                 ChatUsersActivity.h(utilities$Callback, alertDialog, i);
@@ -64,7 +64,7 @@ public final /* synthetic */ class rm0 implements ChatAttachAlertLocationLayout.
 
     public final void onSuccess(Object obj) {
         byte b = this.a;
-        Utilities.Callback utilities$Callback = this.b;
+        Callback utilities$Callback = this.b;
         switch (b) {
             case 2:
                 FirebasePhoneNumberVerificationHelper.e(utilities$Callback, (List) obj);

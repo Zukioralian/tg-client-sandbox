@@ -118,7 +118,7 @@ public final /* synthetic */ class h66 implements Runnable {
                 TopicCreateFragment.g((TopicCreateFragment) obj);
                 break;
             case 24:
-                ((TopicSeparator.Cell) obj).lambda$new$0();
+                ((Cell) obj).lambda$new$0();
                 break;
             case 25:
                 TransactionCell.a((TransactionCell) obj);

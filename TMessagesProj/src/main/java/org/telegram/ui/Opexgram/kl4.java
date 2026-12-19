@@ -36,13 +36,13 @@ public final class kl4 extends SelectAnimatedEmojiDialog {
             int i = this.c.a;
             long longValue = l.longValue();
             int i2 = il4.a;
-            Iterator<TLRPC.TL_availableReaction> it = MediaDataController.getInstance(i).getReactionsList().iterator();
+            Iterator<TL_availableReaction> it = MediaDataController.getInstance(i).getReactionsList().iterator();
             while (true) {
                 if (!it.hasNext()) {
                     str = "animated_" + longValue;
                     break;
                 } else {
-                    TLRPC.TL_availableReaction next = it.next();
+                    TL_availableReaction next = it.next();
                     TLRPC.Document document2 = next.activate_animation;
                     if (document2 != null && document2.id == longValue) {
                         str = next.reaction;

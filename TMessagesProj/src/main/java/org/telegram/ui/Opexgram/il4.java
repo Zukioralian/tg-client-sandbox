@@ -9,7 +9,7 @@ public abstract class il4 {
     static {
     }
 
-    public static TLRPC.TL_availableReaction a(int i, String str) {
+    public static TL_availableReaction a(int i, String str) {
         if (TextUtils.isEmpty(str) || c(str)) {
             return null;
         }

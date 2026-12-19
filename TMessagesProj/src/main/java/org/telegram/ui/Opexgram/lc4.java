@@ -187,13 +187,13 @@ public final class lc4 extends UniversalFragment implements NotificationCenter.N
         this.a = jc4.d(((BaseFragment) this).currentAccount);
         jc4.e(((BaseFragment) this).currentAccount);
         getNotificationCenter().addObserver(this, NotificationCenter.botEventsUpdated);
-        return super/*org.telegram.ui.ActionBar.BaseFragment*/.onFragmentCreate();
+        return super/*org.telegram.ui.BaseFragment*/.onFragmentCreate();
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void onFragmentDestroy() {
         getNotificationCenter().removeObserver(this, NotificationCenter.botEventsUpdated);
-        super/*org.telegram.ui.ActionBar.BaseFragment*/.onFragmentDestroy();
+        super/*org.telegram.ui.BaseFragment*/.onFragmentDestroy();
     }
 
     public final boolean onLongClick(UItem uItem, View view, int i, float f, float f2) {

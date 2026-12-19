@@ -18,7 +18,7 @@ import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.LocationActivity;
 
-public final /* synthetic */ class bq2 implements GenericProvider, FlagSecureReason.FlagSecureCondition, AlertDialog.OnButtonClickListener, m01, IMapsProvider.OnMarkerClickListener, y43, RecyclerListView.SectionOffset, RecyclerListView.SectionPresence, w83, a93 {
+public final /* synthetic */ class bq2 implements GenericProvider, FlagSecureReason.FlagSecureCondition, AlertDialog.OnButtonClickListener, m01, OnMarkerClickListener, y43, RecyclerListView.SectionOffset, RecyclerListView.SectionPresence, w83, a93 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ bq2(byte b) {
@@ -105,7 +105,7 @@ public final /* synthetic */ class bq2 implements GenericProvider, FlagSecureRea
         return LaunchActivity.L2();
     }
 
-    @Override // org.telegram.messenger.IMapsProvider.OnMarkerClickListener
+    @Override // org.telegram.messenger.OnMarkerClickListener
     public final boolean onClick(IMapsProvider.IMarker iMarker) {
         return LocationActivity.W(iMarker);
     }

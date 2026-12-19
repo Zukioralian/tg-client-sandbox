@@ -241,7 +241,7 @@ public final class up4 implements NotificationCenter.NotificationCenterDelegate 
             }
             return;
         }
-        TLRPC.TL_messages_getHistory tLRPC$TL_messages_getHistory = new TLRPC.TL_messages_getHistory();
+        TL_messages_getHistory tLRPC$TL_messages_getHistory = new TL_messages_getHistory();
         tLRPC$TL_messages_getHistory.peer = inputPeer;
         tLRPC$TL_messages_getHistory.limit = 40;
         ConnectionsManager.getInstance(i).sendRequest(tLRPC$TL_messages_getHistory, new rp4(runnable, i));

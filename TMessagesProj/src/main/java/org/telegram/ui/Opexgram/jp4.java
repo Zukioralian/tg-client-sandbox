@@ -31,7 +31,7 @@ public final class jp4 implements ChatActivityEnterView.ChatActivityEnterViewDel
         return null;
     }
 
-    public final TL_stories.StoryItem getReplyToStory() {
+    public final StoryItem getReplyToStory() {
         return null;
     }
 

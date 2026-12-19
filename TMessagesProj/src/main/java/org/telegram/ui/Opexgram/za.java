@@ -35,7 +35,7 @@ public final /* synthetic */ class za implements NumberPicker.Formatter, NumberP
         throw new IOException(str + obj);
     }
 
-    @Override // org.telegram.ui.Components.NumberPicker.Formatter
+    @Override // org.telegram.ui.NumberPicker.Formatter
     public final String format(int i) {
         String lambda$createSoundFrequencyPickerDialog$185;
         String lambda$createPollCloseDatePickerDialog$167;
@@ -125,7 +125,7 @@ public final /* synthetic */ class za implements NumberPicker.Formatter, NumberP
         AndroidUtilities.v((Void) obj);
     }
 
-    @Override // org.telegram.ui.Components.NumberPicker.OnValueChangeListener
+    @Override // org.telegram.ui.NumberPicker.OnValueChangeListener
     public final void onValueChange(NumberPicker numberPicker, int i, int i2) {
         switch (this.a) {
             case 1:

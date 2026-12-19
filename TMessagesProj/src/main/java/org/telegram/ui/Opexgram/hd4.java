@@ -6,7 +6,7 @@ public abstract class hd4 {
     public static final int[] a = {1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15};
     public static final int[] b = {1, 2, 3, 4, 6, 9, 10, 11, 12, 13, 15};
 
-    public static boolean a(TLRPC.TL_chatAdminRights tLRPC$TL_chatAdminRights, int i) {
+    public static boolean a(TL_chatAdminRights tLRPC$TL_chatAdminRights, int i) {
         switch (i) {
             case 1:
                 return tLRPC$TL_chatAdminRights.change_info;

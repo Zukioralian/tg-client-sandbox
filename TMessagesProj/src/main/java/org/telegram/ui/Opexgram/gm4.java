@@ -44,7 +44,7 @@ public final class gm4 extends th4 {
     public ValueAnimator z;
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r12v8, types: [android.view.View, org.telegram.ui.Components.SeekBarView, yl4] */
+    /* JADX WARN: Type inference failed for: r12v8, types: [android.view.View, org.telegram.ui.SeekBarView, yl4] */
     public gm4(Context context, int i, Theme.ResourcesProvider resourcesProvider) {
         super(context, resourcesProvider);
         this.w = 1;

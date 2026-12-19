@@ -91,7 +91,7 @@ public final /* synthetic */ class b04 implements Runnable {
                 NewsLinks.L((NewsLinks) obj3, (MessageObject) obj2, (CharacterStyle) obj);
                 break;
             case 7:
-                NewsLinks.C((NewsLinks) obj3, (TLRPC.TL_contact) obj2, (jb2) obj);
+                NewsLinks.C((NewsLinks) obj3, (TL_contact) obj2, (jb2) obj);
                 break;
             case 8:
                 NotificationsSettingsActivity.e((NotificationsSettingsActivity) obj3, (ArrayList) obj2, (Runnable) obj);
@@ -157,10 +157,10 @@ public final /* synthetic */ class b04 implements Runnable {
                 TLObject tLObject = (TLObject) obj2;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 if (!pb4Var.c) {
-                    if (tLObject instanceof TLRPC.TL_users_userFull) {
-                        TLRPC.TL_chatAdminRights f = pb4.f(tLObject, pb4Var.a);
+                    if (tLObject instanceof TL_users_userFull) {
+                        TL_chatAdminRights f = pb4.f(tLObject, pb4Var.a);
                         if (f == null) {
-                            f = new TLRPC.TL_chatAdminRights();
+                            f = new TL_chatAdminRights();
                         }
                         pb4Var.b = f;
                         UniversalRecyclerView universalRecyclerView = pb4Var.listView;

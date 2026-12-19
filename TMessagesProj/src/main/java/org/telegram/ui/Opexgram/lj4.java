@@ -52,7 +52,7 @@ public final class lj4 implements ChatMessageCell.ChatMessageCellDelegate {
         return false;
     }
 
-    public final void didLongPressCustomBotButton(ChatMessageCell chatMessageCell, BotInlineKeyboard.ButtonCustom botInlineKeyboard$ButtonCustom) {
+    public final void didLongPressCustomBotButton(ChatMessageCell chatMessageCell, ButtonCustom botInlineKeyboard$ButtonCustom) {
     }
 
     public final boolean didLongPressPollOption(ChatMessageCell chatMessageCell, TLRPC.PollAnswer pollAnswer) {
@@ -107,7 +107,7 @@ public final class lj4 implements ChatMessageCell.ChatMessageCellDelegate {
     public final void didPressCommentButton(ChatMessageCell chatMessageCell) {
     }
 
-    public final void didPressCustomBotButton(ChatMessageCell chatMessageCell, BotInlineKeyboard.ButtonCustom botInlineKeyboard$ButtonCustom) {
+    public final void didPressCustomBotButton(ChatMessageCell chatMessageCell, ButtonCustom botInlineKeyboard$ButtonCustom) {
     }
 
     public final void didPressEffect(ChatMessageCell chatMessageCell) {

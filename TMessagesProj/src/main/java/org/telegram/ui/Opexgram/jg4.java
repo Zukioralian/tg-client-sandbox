@@ -65,7 +65,7 @@ public final class jg4 extends FrameLayout implements Theme.Colorable {
             } else {
                 int min = Math.min(5, dialogFilters.size());
                 for (int i3 = 0; i3 < min; i3++) {
-                    MessagesController.DialogFilter messagesController$DialogFilter = (MessagesController.DialogFilter) dialogFilters.get(i3);
+                    DialogFilter messagesController$DialogFilter = (DialogFilter) dialogFilters.get(i3);
                     boolean isDefault = messagesController$DialogFilter.isDefault();
                     hg4 hg4Var3 = this.d;
                     if (isDefault) {
@@ -85,7 +85,7 @@ public final class jg4 extends FrameLayout implements Theme.Colorable {
         }
     }
 
-    @Override // org.telegram.ui.ActionBar.Theme.Colorable
+    @Override // org.telegram.ui.Theme.Colorable
     public final void addColorKeys(HashSet hashSet) {
     }
 
@@ -94,7 +94,7 @@ public final class jg4 extends FrameLayout implements Theme.Colorable {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), 1073741824), View.MeasureSpec.makeMeasureSpec(AndroidUtilities.dp((g73.b() ? 48 : 50) + 16), 1073741824));
     }
 
-    @Override // org.telegram.ui.ActionBar.Theme.Colorable
+    @Override // org.telegram.ui.Theme.Colorable
     public final void updateColors() {
         hg4 hg4Var = this.d;
         if (hg4Var == null) {

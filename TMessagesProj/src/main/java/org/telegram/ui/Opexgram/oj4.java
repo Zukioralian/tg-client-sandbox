@@ -239,7 +239,7 @@ public final class oj4 extends FrameLayout implements Theme.Colorable, Notificat
             ((TLRPC.Message) tL_message).media = tL_messageMediaDocument;
             ((TLRPC.Message) tL_message).flags |= t90.AUDIO_CONTENT_BUFFER_SIZE;
         } else {
-            ((TLRPC.Message) tL_message).media = new TLRPC.TL_messageMediaEmpty();
+            ((TLRPC.Message) tL_message).media = new TL_messageMediaEmpty();
         }
         if (messageObject != null) {
             TLRPC.TL_messageReplyHeader tL_messageReplyHeader = new TLRPC.TL_messageReplyHeader();
