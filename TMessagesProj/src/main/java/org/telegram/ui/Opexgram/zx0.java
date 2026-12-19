@@ -1,5 +1,5 @@
 package org.telegram.ui.Opexgram;
-import java.util.DesugarCollections;
+import java.util.Collections;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
@@ -16,12 +16,12 @@ public final class zx0 {
     /* JADX WARN: Multi-variable type inference failed */
     public zx0(String str, Set set, Set set2, int i, int i2, jy0 jy0Var, Set set3) {
         this.a = str;
-        this.b = DesugarCollections.unmodifiableSet(set);
-        this.c = DesugarCollections.unmodifiableSet(set2);
+        this.b = Collections.unmodifiableSet(set);
+        this.c = Collections.unmodifiableSet(set2);
         this.d = i;
         this.e = i2;
         this.f = jy0Var;
-        this.g = DesugarCollections.unmodifiableSet(set3);
+        this.g = Collections.unmodifiableSet(set3);
     }
 
     public static yx0 a(p65 p65Var) {

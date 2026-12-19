@@ -7,7 +7,6 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.j;
 import java.util.ArrayList;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
@@ -61,7 +60,7 @@ public final class r75 extends FrameLayout {
         this.h = new j75(this);
         RecyclerView k75Var = new k75(this, context, resourceProvider);
         this.f = k75Var;
-        k75Var.setItemAnimator((j) null);
+        k75Var.setItemAnimator((RecyclerView.ItemAnimator) null);
         k75Var.setLayoutAnimation(null);
         k75Var.setClipChildren(false);
         k75Var.setClipToPadding(false);

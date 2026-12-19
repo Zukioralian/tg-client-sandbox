@@ -9,7 +9,7 @@ import java.util.concurrent.ExecutorService;
 import org.telegram.messenger.FlagSecureReason;
 import org.telegram.messenger.GenericProvider;
 import org.telegram.messenger.IMapsProvider;
-import org.telegram.messenger.IMapsProvider.OnMarkerClickListener;
+import org.telegram.messenger.IMapsProvider$OnMarkerClickListener;
 import org.telegram.messenger.MediaDataController;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog;
@@ -18,7 +18,7 @@ import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.LocationActivity;
 
-public final /* synthetic */ class bq2 implements GenericProvider, FlagSecureReason.FlagSecureCondition, AlertDialog.OnButtonClickListener, m01, OnMarkerClickListener, y43, RecyclerListView.SectionOffset, RecyclerListView.SectionPresence, w83, a93 {
+public final /* synthetic */ class bq2 implements GenericProvider, FlagSecureReason.FlagSecureCondition, AlertDialog.OnButtonClickListener, m01, IMapsProvider$OnMarkerClickListener, y43, RecyclerListView.SectionOffset, RecyclerListView.SectionPresence, w83, a93 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ bq2(byte b) {
@@ -105,7 +105,7 @@ public final /* synthetic */ class bq2 implements GenericProvider, FlagSecureRea
         return LaunchActivity.L2();
     }
 
-    @Override // org.telegram.messenger.OnMarkerClickListener
+    @Override // org.telegram.messenger.IMapsProvider$OnMarkerClickListener
     public final boolean onClick(IMapsProvider.IMarker iMarker) {
         return LocationActivity.W(iMarker);
     }

@@ -15,7 +15,6 @@ import android.util.Log;
 import androidx.car.app.navigation.model.Maneuver;
 import com.google.android.datatransport.cct.CctBackendFactory;
 import com.google.android.datatransport.runtime.backends.TransportBackendDiscovery;
-import java.util.DesugarCollections;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -315,7 +314,7 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
         Map map;
         map = (Map) this.c;
         if (map == null) {
-            map = DesugarCollections.unmodifiableMap(new HashMap((HashMap) this.b));
+            map = Collections.unmodifiableMap(new HashMap((HashMap) this.b));
             this.c = map;
         }
         return map;
@@ -1072,7 +1071,7 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
     public pr1(Context context, MediaSessionCompat$Token mediaSessionCompat$Token) {
         this.a = (byte) 14;
         if (mediaSessionCompat$Token != null) {
-            this.c = DesugarCollections.synchronizedSet(new HashSet());
+            this.c = Collections.synchronizedSet(new HashSet());
             if (Build.VERSION.SDK_INT >= 29) {
                 this.b = new ea3(context, mediaSessionCompat$Token);
                 return;

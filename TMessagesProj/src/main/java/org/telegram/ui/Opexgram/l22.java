@@ -11,7 +11,6 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import java.util.DesugarCollections;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.ArrayDeque;
@@ -63,15 +62,15 @@ public abstract class l22 {
     public final c22 f = new c22(this);
     public final e22 h = new e22(this);
     public final AtomicInteger i = new AtomicInteger();
-    public final Map j = DesugarCollections.synchronizedMap(new HashMap());
-    public final Map k = DesugarCollections.synchronizedMap(new HashMap());
+    public final Map j = Collections.synchronizedMap(new HashMap());
+    public final Map k = Collections.synchronizedMap(new HashMap());
 
     /* JADX WARN: Type inference failed for: r0v12, types: [d22] */
     /* JADX WARN: Type inference failed for: r0v13, types: [d22] */
     /* JADX WARN: Type inference failed for: r0v14, types: [d22] */
     /* JADX WARN: Type inference failed for: r0v15, types: [d22] */
     public l22() {
-        DesugarCollections.synchronizedMap(new HashMap());
+        Collections.synchronizedMap(new HashMap());
         this.l = new pr1(this);
         this.m = new CopyOnWriteArrayList();
         final byte b = 0;

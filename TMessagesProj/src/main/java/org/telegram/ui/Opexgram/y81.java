@@ -1,6 +1,5 @@
 package org.telegram.ui.Opexgram;
 import android.net.Uri;
-import java.util.DesugarCollections;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -29,7 +28,7 @@ public final class y81 {
         this.a = uri;
         this.b = i2;
         this.c = (bArr == null || bArr.length == 0) ? null : bArr;
-        this.d = DesugarCollections.unmodifiableMap(new HashMap(map));
+        this.d = Collections.unmodifiableMap(new HashMap(map));
         this.e = j;
         this.f = j2;
         this.g = str;
