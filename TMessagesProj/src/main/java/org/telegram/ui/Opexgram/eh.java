@@ -1,0 +1,232 @@
+package org.telegram.ui.Opexgram;
+
+import android.media.MediaCodec;
+import android.media.MediaExtractor;
+import android.media.MediaFormat;
+import android.os.Build;
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+
+public class eh {
+    public int a;
+    public int b;
+    public Object c;
+    public Object d;
+
+    public static eh d(File file, File file2) throws IOException {
+        MediaExtractor mediaExtractor = new MediaExtractor();
+        MediaCodec mediaCodec = null;
+        boolean started = false;
+        dk dkVar = null;
+        try {
+            dkVar = new dk(file2);
+            mediaExtractor.setDataSource(file.getAbsolutePath());
+            MediaFormat mediaFormat = null;
+            int track = -1;
+            for (int i = 0; i < mediaExtractor.getTrackCount(); i++) {
+                MediaFormat format = mediaExtractor.getTrackFormat(i);
+                String mime = format.getString("mime");
+                if (mime != null && mime.startsWith("audio/")) {
+                    mediaFormat = format;
+                    track = i;
+                    break;
+                }
+            }
+            if (mediaFormat == null) {
+                throw new IOException("no audio track");
+            }
+            mediaExtractor.selectTrack(track);
+            mediaCodec = MediaCodec.createDecoderByType(mediaFormat.getString("mime"));
+            mediaCodec.configure(mediaFormat, null, null, 0);
+            mediaCodec.start();
+            started = true;
+            int sampleRate = mediaFormat.containsKey("sample-rate") ? mediaFormat.getInteger("sample-rate") : 48000;
+            int channels = mediaFormat.containsKey("channel-count") ? mediaFormat.getInteger("channel-count") : 1;
+            float[] pcm = new float[4096];
+            MediaCodec.BufferInfo bufferInfo = new MediaCodec.BufferInfo();
+            boolean inputDone = false;
+            int pcmEncoding = 2;
+            int idleCount = 0;
+            ck resampler = null;
+            while (true) {
+                long timeout = 10000L;
+                if (!inputDone) {
+                    int inIdx = mediaCodec.dequeueInputBuffer(timeout);
+                    if (inIdx >= 0) {
+                        ByteBuffer inputBuffer = mediaCodec.getInputBuffer(inIdx);
+                        int size = inputBuffer == null ? -1 : mediaExtractor.readSampleData(inputBuffer, 0);
+                        if (size < 0) {
+                            mediaCodec.queueInputBuffer(inIdx, 0, 0, 0L, MediaCodec.BUFFER_FLAG_END_OF_STREAM);
+                            inputDone = true;
+                        } else {
+                            mediaCodec.queueInputBuffer(inIdx, 0, size, Math.max(0L, mediaExtractor.getSampleTime()), 0);
+                            mediaExtractor.advance();
+                        }
+                    }
+                }
+                int outIdx = mediaCodec.dequeueOutputBuffer(bufferInfo, timeout);
+                if (outIdx == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                    MediaFormat outputFormat = mediaCodec.getOutputFormat();
+                    sampleRate = outputFormat.containsKey("sample-rate") ? outputFormat.getInteger("sample-rate") : sampleRate;
+                    if (outputFormat.containsKey("channel-count")) {
+                        channels = outputFormat.getInteger("channel-count");
+                    }
+                    if (Build.VERSION.SDK_INT >= 24 && outputFormat.containsKey("pcm-encoding")) {
+                        pcmEncoding = outputFormat.getInteger("pcm-encoding");
+                    }
+                    continue;
+                }
+                if (outIdx < 0) {
+                    if (inputDone) {
+                        idleCount++;
+                        if (idleCount > 500) {
+                            break;
+                        }
+                    }
+                    continue;
+                }
+                ByteBuffer outputBuffer = mediaCodec.getOutputBuffer(outIdx);
+                if (outputBuffer != null && bufferInfo.size > 0 && channels > 0) {
+                    outputBuffer.position(bufferInfo.offset);
+                    outputBuffer.limit(bufferInfo.offset + bufferInfo.size);
+                    outputBuffer.order(ByteOrder.LITTLE_ENDIAN);
+                    boolean isFloat = pcmEncoding == 4;
+                    int bytesPerSample = (isFloat ? 4 : 2) * channels;
+                    int frames = bufferInfo.size / bytesPerSample;
+                    if (pcm.length < frames) {
+                        pcm = new float[frames];
+                    }
+                    for (int i13 = 0; i13 < frames; i13++) {
+                        float sum = 0.0f;
+                        for (int i14 = 0; i14 < channels; i14++) {
+                            if (isFloat) {
+                                sum += outputBuffer.getFloat();
+                            } else {
+                                sum += outputBuffer.getShort() / 32768.0f;
+                            }
+                        }
+                        pcm[i13] = sum / channels;
+                    }
+                    if (resampler != null && resampler.a != sampleRate) {
+                        if (!resampler.c) {
+                            int tail = resampler.e + ((int) Math.ceil(resampler.d)) + 1;
+                            resampler.a(new float[tail], tail);
+                        }
+                        resampler = new ck(sampleRate, dkVar);
+                    }
+                    if (resampler == null) {
+                        resampler = new ck(sampleRate, dkVar);
+                    }
+                    resampler.a(pcm, frames);
+                }
+                mediaCodec.releaseOutputBuffer(outIdx, false);
+                if ((bufferInfo.flags & MediaCodec.BUFFER_FLAG_END_OF_STREAM) != 0 || dkVar.l >= 28800000) {
+                    break;
+                }
+            }
+            if (resampler != null && !resampler.c) {
+                int tail = resampler.e + ((int) Math.ceil(resampler.d)) + 1;
+                resampler.a(new float[tail], tail);
+            }
+            BufferedOutputStream bufferedOutputStream = dkVar.a;
+            int i16 = dkVar.c;
+            if (i16 > 0) {
+                bufferedOutputStream.write(dkVar.b, 0, i16);
+                dkVar.c = 0;
+            }
+            bufferedOutputStream.flush();
+            eh ehVar = new eh();
+            ehVar.c = file2;
+            ehVar.a = dkVar.l;
+            ehVar.d = dkVar.f;
+            ehVar.b = dkVar.h;
+            try {
+                dkVar.close();
+                try {
+                    mediaCodec.stop();
+                } catch (Throwable unused) {
+                }
+                try {
+                    mediaCodec.release();
+                } catch (Throwable unused2) {
+                }
+                try {
+                    mediaExtractor.release();
+                } catch (Throwable unused3) {
+                }
+                return ehVar;
+            } catch (Throwable th6) {
+                if (mediaCodec != null) {
+                    try {
+                        mediaCodec.stop();
+                    } catch (Throwable unused4) {
+                    }
+                    try {
+                        mediaCodec.release();
+                    } catch (Throwable unused5) {
+                    }
+                }
+                try {
+                    mediaExtractor.release();
+                } catch (Throwable unused6) {
+                }
+                throw th6;
+            }
+        } catch (Throwable th) {
+            try {
+                if (dkVar != null) {
+                    try {
+                        dkVar.close();
+                    } catch (Throwable th2) {
+                        th.addSuppressed(th2);
+                    }
+                }
+            } finally {
+                if (mediaCodec != null) {
+                    if (started) {
+                        try {
+                            mediaCodec.stop();
+                        } catch (Throwable unused7) {
+                        }
+                    }
+                    try {
+                        mediaCodec.release();
+                    } catch (Throwable unused8) {
+                    }
+                }
+                try {
+                    mediaExtractor.release();
+                } catch (Throwable unused9) {
+                }
+            }
+            if (th instanceof IOException) {
+                throw (IOException) th;
+            }
+            if (th instanceof RuntimeException) {
+                throw (RuntimeException) th;
+            }
+            if (th instanceof Error) {
+                throw (Error) th;
+            }
+            throw new IOException(th);
+        }
+    }
+
+    public final boolean k(int i, int i2) {
+        int min = Math.min(this.b, (i2 + 159) / 160);
+        for (int max = Math.max(0, i / 160); max < min; max++) {
+            if (((float[]) this.d)[max] >= 0.004f) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public eh() {
+        this.c = new long[10];
+        this.d = new Object[10];
+    }
+}

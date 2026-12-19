@@ -86,12 +86,7 @@ public final class rl4 extends UniversalFragment {
             ItemOptions makeOptions = kh5.b(this, this.listView, view);
             for (int i2 = 0; i2 < iArr.length; i2++) {
                 int i3 = i2;
-                makeOptions.addChecked(i == i2, LocaleController.getString(iArr[i2]), () -> {
-                    be4Var.onClick(i3);
-                    if (this.listView != null && this.listView.adapter != null) {
-                        this.listView.adapter.update(true);
-                    }
-                });
+                makeOptions.addChecked(i == i2, LocaleController.getString(iArr[i2]), new ua3(this, be4Var, i3, (byte) 22));
             }
             makeOptions.show();
         }

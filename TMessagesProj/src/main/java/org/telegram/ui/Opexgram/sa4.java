@@ -56,13 +56,7 @@ public abstract class sa4 {
         }
         builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.OpexgramBackupImportText, formattedDate)));
         builder.setNeutralButton(LocaleController.getString(R.string.Cancel), null);
-        builder.setPositiveButton(LocaleController.getString(R.string.OpexgramBackupImportApply), (dialog, which) -> {
-            if (!ta4.a(backup)) {
-                b(R.string.OpexgramBackupImportFailed, fragment);
-            } else {
-                c(activity);
-            }
-        });
+        builder.setPositiveButton(LocaleController.getString(R.string.OpexgramBackupImportApply), new e94(fragment, backup, (byte) 2));
         builder.show();
     }
 
