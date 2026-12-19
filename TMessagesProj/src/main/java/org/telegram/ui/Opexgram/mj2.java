@@ -77,11 +77,6 @@ public abstract class mj2 extends AbstractCollection implements Serializable, Co
     /* renamed from: n */
     public abstract tr6 iterator();
 
-    @Override // java.util.Collection
-    public final /* synthetic */ Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
     @Override // java.util.AbstractCollection, java.util.Collection
     public final boolean remove(Object obj) {
         throw new UnsupportedOperationException();
@@ -100,16 +95,6 @@ public abstract class mj2 extends AbstractCollection implements Serializable, Co
     @Override // java.util.AbstractCollection, java.util.Collection
     public final boolean retainAll(java.util.Collection collection) {
         throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection

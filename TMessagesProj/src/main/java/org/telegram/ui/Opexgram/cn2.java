@@ -12,7 +12,6 @@ import androidx.appcompat.widget.ActionMenuView;
 import androidx.appcompat.widget.Toolbar;
 import androidx.car.app.navigation.model.Maneuver;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.q;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.Objects;
 import java.io.IOException;
@@ -69,7 +68,7 @@ public final class cn2 implements Runnable {
                 if (mn2Var.mSelected == null || !mn2Var.scrollIfNecessary()) {
                     return;
                 }
-                q qVar = mn2Var.mSelected;
+                RecyclerView.ViewHolder qVar = mn2Var.mSelected;
                 if (qVar != null) {
                     mn2Var.moveIfNecessary(qVar);
                 }

@@ -9,7 +9,6 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.ListAdapter;
 import android.widget.TextView;
-import androidx.appcompat.app.AlertController$RecycleListView;
 import androidx.car.app.navigation.model.Maneuver;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -127,7 +126,7 @@ public final class i8 implements xx, uw5 {
             y7Var.k = obtainMessage;
         }
         if (v7Var.i != null) {
-            AlertController$RecycleListView alertController$RecycleListView = (AlertController$RecycleListView) v7Var.b.inflate(y7Var.v, (ViewGroup) null);
+            android.widget.ListView alertController$RecycleListView = (android.widget.ListView) v7Var.b.inflate(y7Var.v, (ViewGroup) null);
             int i = v7Var.l ? y7Var.w : y7Var.x;
             ListAdapter listAdapter = v7Var.i;
             if (listAdapter == null) {

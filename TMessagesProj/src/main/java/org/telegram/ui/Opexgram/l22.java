@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import androidx.activity.result.ActivityResultRegistryOwner;
 import android.app.Activity;
 import android.content.Context;
 import android.content.res.Configuration;
@@ -1048,8 +1049,8 @@ public abstract class l22 {
             }
         }
         Object obj2 = this.t;
-        if (obj2 instanceof n6) {
-            m6 activityResultRegistry = ((n6) obj2).getActivityResultRegistry();
+        if (obj2 instanceof ActivityResultRegistryOwner) {
+            m6 activityResultRegistry = ((ActivityResultRegistryOwner) obj2).getActivityResultRegistry();
             String concat = "FragmentManager:".concat(m12Var != null ? w80.m(new StringBuilder(), m12Var.mWho, ":") : "");
             this.z = activityResultRegistry.c(concat.concat("StartActivityForResult"), new g6((byte) 1), new zd7(this));
             this.A = activityResultRegistry.c(concat.concat("StartIntentSenderForResult"), new g6((byte) 3), new vg5((Object) this, (byte) 21));

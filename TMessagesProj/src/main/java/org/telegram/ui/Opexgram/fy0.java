@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import androidx.activity.result.ActivityResultRegistryOwner;
 import android.app.Application;
 import android.content.Intent;
 import android.content.IntentSender;
@@ -19,7 +20,7 @@ import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public abstract class fy0 extends ey0 implements ww6, ae2, yj5, g54, n6, l54, y54, t54, u54, bm3 {
+public abstract class fy0 extends ey0 implements ww6, ae2, yj5, g54, ActivityResultRegistryOwner, l54, y54, t54, u54, bm3 {
     private final m6 mActivityResultRegistry;
     private int mContentLayoutId;
     private uw6 mDefaultFactory;

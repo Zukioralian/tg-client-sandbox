@@ -9,7 +9,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.RemoteException;
-import android.support.v4.media.session.MediaSessionCompat$Token;
+import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.a;
 import android.util.Log;
 import androidx.car.app.navigation.model.Maneuver;
@@ -1068,7 +1068,7 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
         this.c = new float[]{0.0f, 1.0f};
     }
 
-    public pr1(Context context, MediaSessionCompat$Token mediaSessionCompat$Token) {
+    public pr1(Context context, MediaSessionCompat.Token mediaSessionCompat$Token) {
         this.a = (byte) 14;
         if (mediaSessionCompat$Token != null) {
             this.c = Collections.synchronizedSet(new HashSet());

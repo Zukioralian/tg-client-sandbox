@@ -156,11 +156,6 @@ public abstract class sj2 extends mj2 implements List, RandomAccess {
         return -1;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public Iterator iterator() {
-        return listIterator(0);
-    }
-
     @Override // java.util.List
     public final int lastIndexOf(Object obj) {
         if (obj == null) {
