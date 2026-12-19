@@ -55,7 +55,7 @@ public final /* synthetic */ class xx3 implements ImageReceiver.ImageReceiverDel
     public final void a(lj3 lj3Var, String str) {
         y9 y9Var = (y9) this.b;
         String str2 = lj3Var == null ? null : (String) lj3Var.c;
-        ?? r1 = (f84) y9Var.c;
+        f84 r1 = (f84) y9Var.c;
         int i = y9Var.b;
         String str3 = (String) y9Var.d;
         ArrayList arrayList = r1.r;

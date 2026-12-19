@@ -511,7 +511,7 @@ public final class wz1 {
         int[] iArr;
         int i2;
         uz1 uz1Var;
-        ?? r3;
+        int r3 = 0;
         View[] viewArr = this.d;
         int length = viewArr.length;
         int i3 = 0;
@@ -610,7 +610,7 @@ public final class wz1 {
         }
         boolean z5 = i6 == 1;
         boolean z6 = this.t;
-        ?? r5 = this.p;
+        vz1 r5 = this.p;
         LinearLayout linearLayout = this.c;
         boolean z7 = this.b;
         ArrayList arrayList = this.r;
@@ -650,7 +650,7 @@ public final class wz1 {
                         }
                     }
                     uz1Var.b();
-                    r3 = true;
+                    r3 = 1;
                     m(uz1Var, true);
                     i2++;
                 }

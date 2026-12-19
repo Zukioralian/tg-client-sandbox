@@ -69,7 +69,7 @@ public abstract class zh4 {
     public static void e(Runnable runnable, String str) {
         yh4 yh4Var = new yh4(runnable);
         boolean z = kk4.f;
-        ?? r10 = LaunchActivity.instance;
+        LaunchActivity r10 = LaunchActivity.instance;
         if (kk4.f || r10 == 0 || r10.isFinishing()) {
             return;
         }

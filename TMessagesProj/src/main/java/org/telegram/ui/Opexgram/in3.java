@@ -122,7 +122,7 @@ public final class in3 {
         linearLayout.addView(linearLayout2, LayoutHelper.createLinear(-2, 28, 1, 0, 12, 0, 0));
         linearLayout.addView(a(parentActivity, R.msg_groups, R.OpexgramDeleteMyMessagesEveryone), LayoutHelper.createLinear(-1, -2, 8.0f, 20.0f, 8.0f, 0.0f));
         linearLayout.addView(a(parentActivity, R.msg_block, R.OpexgramDeleteMyMessagesForever), LayoutHelper.createLinear(-1, -2, 8.0f, 12.0f, 8.0f, 0.0f));
-        ?? h31Var = new h31(parentActivity, Theme.getColor(Theme.key_color_red, this.b), this.b);
+        h31 h31Var = new h31(parentActivity, Theme.getColor(Theme.key_color_red, this.b), this.b);
         this.d = h31Var;
         h31Var.setText(LocaleController.getString(R.Delete), false);
         h31Var.setOnClickListener(new e32(this, jn3Var, (byte) 26));
