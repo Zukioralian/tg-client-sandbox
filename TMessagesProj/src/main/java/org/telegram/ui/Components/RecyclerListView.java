@@ -4211,4 +4211,11 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
             return new float[]{drawFrom, drawTo, topRadius, bottomRadius, alpha};
         }
     }
+
+
+    public interface SectionOffset {
+    }
+
+    public interface SectionPresence {
+    }
 }

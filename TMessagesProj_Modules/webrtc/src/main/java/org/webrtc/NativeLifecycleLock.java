@@ -18,7 +18,7 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
  * read-lock and destruction with a write-lock, preventing Use-After-Free race conditions between
  * JNI method calls and dispose().
  */
-class NativeLifecycleLock {
+public class NativeLifecycleLock {
   public interface NativeCallable<T> {
     T call();
   }

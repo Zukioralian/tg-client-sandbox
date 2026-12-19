@@ -6,7 +6,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.view.animation.OvershootInterpolator;
 import android.widget.TextView;
-import java.util.DesugarCollections;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import org.telegram.messenger.AndroidUtilities;
@@ -139,7 +139,7 @@ public abstract /* synthetic */ class yz4 {
     }
 
     public static Map o(HashMap hashMap) {
-        return DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+        return Collections.unmodifiableMap(new HashMap(hashMap));
     }
 
     public static ConfigInt p(ConfigInt.Builder builder, int i, int i2, int i3, ConfigRegistry configRegistry) {

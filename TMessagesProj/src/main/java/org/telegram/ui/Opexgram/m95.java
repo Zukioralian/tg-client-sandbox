@@ -3,10 +3,10 @@ import android.content.Context;
 import android.graphics.Rect;
 import android.util.AttributeSet;
 import android.view.ViewGroup;
-import androidx.recyclerview.widget.q;
+import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 
 public class m95 extends ViewGroup.MarginLayoutParams {
-    public q a;
+    public ViewHolder a;
     public final Rect b;
     public boolean c;
     public boolean d;
@@ -19,7 +19,7 @@ public class m95 extends ViewGroup.MarginLayoutParams {
     }
 
     public final int a() {
-        q qVar = this.a;
+        ViewHolder qVar = this.a;
         if (qVar == null) {
             return -1;
         }
@@ -27,7 +27,7 @@ public class m95 extends ViewGroup.MarginLayoutParams {
     }
 
     public final int b() {
-        q qVar = this.a;
+        ViewHolder qVar = this.a;
         if (qVar == null) {
             return -1;
         }

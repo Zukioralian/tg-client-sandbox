@@ -4,7 +4,7 @@ import android.graphics.RectF;
 import android.os.Bundle;
 import android.text.style.CharacterStyle;
 import java.util.ArrayList;
-import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.MessageObject;
 import org.telegram.tgnet.TLObject;
@@ -52,7 +52,7 @@ public final class zo4 implements ChatMessageCell.ChatMessageCellDelegate {
         return false;
     }
 
-    public final void didLongPressCustomBotButton(ChatMessageCell chatMessageCell, BotInlineKeyboard$ButtonCustom botInlineKeyboard$ButtonCustom) {
+    public final void didLongPressCustomBotButton(ChatMessageCell chatMessageCell, BotInlineKeyboard.ButtonCustom botInlineKeyboard$ButtonCustom) {
     }
 
     public final boolean didLongPressPollOption(ChatMessageCell chatMessageCell, TLRPC.PollAnswer pollAnswer) {
@@ -107,7 +107,7 @@ public final class zo4 implements ChatMessageCell.ChatMessageCellDelegate {
     public final void didPressCommentButton(ChatMessageCell chatMessageCell) {
     }
 
-    public final void didPressCustomBotButton(ChatMessageCell chatMessageCell, BotInlineKeyboard$ButtonCustom botInlineKeyboard$ButtonCustom) {
+    public final void didPressCustomBotButton(ChatMessageCell chatMessageCell, BotInlineKeyboard.ButtonCustom botInlineKeyboard$ButtonCustom) {
     }
 
     public final void didPressEffect(ChatMessageCell chatMessageCell) {

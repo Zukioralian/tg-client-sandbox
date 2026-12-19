@@ -9,7 +9,7 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_error;
+import org.telegram.tgnet.TLRPC.TL_error;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Business.TimezoneSelector;
 import org.telegram.ui.Components.StickersAlert;
@@ -134,7 +134,7 @@ public final /* synthetic */ class ld5 implements Utilities.Callback2 {
                 SelectStoriesBottomSheet.m0((SelectStoriesBottomSheet) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 12:
-                SendMessagesHelper.M1((SendMessagesHelper) obj3, (TLRPC.Updates) obj, (TLRPC$TL_error) obj2);
+                SendMessagesHelper.M1((SendMessagesHelper) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 13:
                 SettingsActivity.m((SettingsActivity) obj3, (ArrayList) obj, (UniversalAdapter) obj2);

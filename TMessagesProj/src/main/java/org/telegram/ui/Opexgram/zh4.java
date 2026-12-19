@@ -4,7 +4,7 @@ import android.os.Bundle;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.view.View;
-import java.util.DesugarCollections;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -25,7 +25,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
 public abstract class zh4 {
-    public static final Map a = DesugarCollections.synchronizedMap(new WeakHashMap());
+    public static final Map a = Collections.synchronizedMap(new WeakHashMap());
     public static long b;
     public static long c;
 

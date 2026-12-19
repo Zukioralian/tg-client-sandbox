@@ -4,7 +4,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.util.List;
 import org.telegram.messenger.FirebasePhoneNumberVerificationHelper;
 import org.telegram.messenger.MessagesStorage;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ChatUsersActivity;
@@ -18,9 +18,9 @@ import org.telegram.ui.Stars.StarGiftSheet;
 
 public final /* synthetic */ class rm0 implements ChatAttachAlertLocationLayout.LocationActivityDelegate, AlertDialog.OnButtonClickListener, OnSuccessListener, OnFailureListener, m74, MessagesStorage.StringCallback, AlertsCreator.ScheduleDatePickerDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Utilities$Callback b;
+    public final /* synthetic */ Utilities.Callback b;
 
-    public /* synthetic */ rm0(Utilities$Callback utilities$Callback, byte b) {
+    public /* synthetic */ rm0(Utilities.Callback utilities$Callback, byte b) {
         this.a = b;
         this.b = utilities$Callback;
     }
@@ -41,7 +41,7 @@ public final /* synthetic */ class rm0 implements ChatAttachAlertLocationLayout.
 
     public final void onClick(AlertDialog alertDialog, int i) {
         byte b = this.a;
-        Utilities$Callback utilities$Callback = this.b;
+        Utilities.Callback utilities$Callback = this.b;
         switch (b) {
             case 1:
                 ChatUsersActivity.h(utilities$Callback, alertDialog, i);
@@ -64,7 +64,7 @@ public final /* synthetic */ class rm0 implements ChatAttachAlertLocationLayout.
 
     public final void onSuccess(Object obj) {
         byte b = this.a;
-        Utilities$Callback utilities$Callback = this.b;
+        Utilities.Callback utilities$Callback = this.b;
         switch (b) {
             case 2:
                 FirebasePhoneNumberVerificationHelper.e(utilities$Callback, (List) obj);

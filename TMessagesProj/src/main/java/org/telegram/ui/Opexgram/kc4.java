@@ -4,7 +4,7 @@ import android.graphics.ColorMatrix;
 import android.text.TextUtils;
 import android.view.View;
 import androidx.car.app.navigation.model.Maneuver;
-import java.util.DesugarCollections;
+import java.util.Collections;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import org.telegram.messenger.AndroidUtilities;
@@ -105,7 +105,7 @@ public final /* synthetic */ class kc4 implements Utilities.Callback {
                     sg4.b();
                     ArrayList arrayList = new ArrayList(sg4.c);
                     arrayList.add(rg4Var);
-                    sg4.c = DesugarCollections.unmodifiableList(arrayList);
+                    sg4.c = Collections.unmodifiableList(arrayList);
                     try {
                         sg4.a().apply();
                     } catch (Throwable unused) {

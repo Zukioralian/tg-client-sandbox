@@ -12,11 +12,11 @@ import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessageObject;
-import org.telegram.messenger.MessagesController$DialogFilter;
+import org.telegram.messenger.MessagesController.DialogFilter;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.PushListenerController;
 
-import org.telegram.messenger.SaveToGallerySettingsHelper$DialogException;
+import org.telegram.messenger.SaveToGallerySettingsHelper.DialogException;
 import org.telegram.messenger.TranslateController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
@@ -85,7 +85,7 @@ public final /* synthetic */ class gb2 implements View.OnClickListener {
                 LinkActionView.i((LinkActionView) obj3, (BottomSheet) obj2, (BaseFragment) obj, view);
                 break;
             case 4:
-                ((MainTabsActivity) obj3).lambda$openFoldersSelector$8((ItemOptions) obj2, (MessagesController$DialogFilter) obj, view);
+                ((MainTabsActivity) obj3).lambda$openFoldersSelector$8((ItemOptions) obj2, (MessagesController.DialogFilter) obj, view);
                 break;
             case 5:
                 MessageSuggestionOfferSheet.l0((MessageSuggestionOfferSheet) obj3, (Context) obj2, (Theme.ResourcesProvider) obj, view);
@@ -155,7 +155,7 @@ public final /* synthetic */ class gb2 implements View.OnClickListener {
                 RichCommandSuggestions.a((RichCommandSuggestions) obj3, (RichTextCell) obj2, (RichCommand) obj, view);
                 break;
             case 15:
-                ((SaveToGallerySettingsActivity) obj3).lambda$createView$4((ActionBarPopupWindow) obj2, (SaveToGallerySettingsHelper$DialogException) obj, view);
+                ((SaveToGallerySettingsActivity) obj3).lambda$createView$4((ActionBarPopupWindow) obj2, (SaveToGallerySettingsHelper.DialogException) obj, view);
                 break;
             case 16:
                 SelectorSearchCell.a((SelectorSearchCell) obj3, (HashSet) obj2, (Runnable) obj, view);

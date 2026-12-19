@@ -18,7 +18,7 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_messages_getHistory;
+import org.telegram.tgnet.TLRPC.TL_messages_getHistory;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.BackupImageView;
@@ -241,7 +241,7 @@ public final class up4 implements NotificationCenter.NotificationCenterDelegate 
             }
             return;
         }
-        TLRPC$TL_messages_getHistory tLRPC$TL_messages_getHistory = new TLRPC$TL_messages_getHistory();
+        TLRPC.TL_messages_getHistory tLRPC$TL_messages_getHistory = new TLRPC.TL_messages_getHistory();
         tLRPC$TL_messages_getHistory.peer = inputPeer;
         tLRPC$TL_messages_getHistory.limit = 40;
         ConnectionsManager.getInstance(i).sendRequest(tLRPC$TL_messages_getHistory, new rp4(runnable, i));

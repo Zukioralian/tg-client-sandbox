@@ -1,6 +1,6 @@
 package org.telegram.ui.Opexgram;
 import android.content.SharedPreferences;
-import java.util.DesugarCollections;
+import java.util.Collections;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -57,7 +57,7 @@ public abstract class sg4 {
     public static List c(String str) {
         ArrayList arrayList = new ArrayList();
         if (str == null) {
-            return DesugarCollections.unmodifiableList(arrayList);
+            return Collections.unmodifiableList(arrayList);
         }
         try {
             JSONArray jSONArray = new JSONArray(str);
@@ -69,7 +69,7 @@ public abstract class sg4 {
             }
         } catch (Throwable unused) {
         }
-        return DesugarCollections.unmodifiableList(arrayList);
+        return Collections.unmodifiableList(arrayList);
     }
 
     public static void d(String str) {

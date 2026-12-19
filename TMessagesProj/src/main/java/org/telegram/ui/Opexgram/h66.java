@@ -17,7 +17,7 @@ import org.telegram.ui.Components.SwipeGestureSettingsView;
 import org.telegram.ui.Components.TextSelectionHint;
 import org.telegram.ui.Components.ThemeSmallPreviewView;
 import org.telegram.ui.Components.Tooltip;
-import org.telegram.ui.Components.TopicSeparator$Cell;
+import org.telegram.ui.Components.TopicSeparator.Cell;
 import org.telegram.ui.Components.TranslateAlert3;
 import org.telegram.ui.Components.TranslateButton;
 import org.telegram.ui.Components.TypingDotsDrawable;
@@ -118,7 +118,7 @@ public final /* synthetic */ class h66 implements Runnable {
                 TopicCreateFragment.g((TopicCreateFragment) obj);
                 break;
             case 24:
-                ((TopicSeparator$Cell) obj).lambda$new$0();
+                ((TopicSeparator.Cell) obj).lambda$new$0();
                 break;
             case 25:
                 TransactionCell.a((TransactionCell) obj);

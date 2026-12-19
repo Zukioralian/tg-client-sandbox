@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.animation.ValueAnimator;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.f;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 

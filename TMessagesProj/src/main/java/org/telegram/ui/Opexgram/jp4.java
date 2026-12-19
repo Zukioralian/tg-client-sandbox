@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stories$StoryItem;
+import org.telegram.tgnet.tl.TL_stories.StoryItem;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
@@ -31,7 +31,7 @@ public final class jp4 implements ChatActivityEnterView.ChatActivityEnterViewDel
         return null;
     }
 
-    public final TL_stories$StoryItem getReplyToStory() {
+    public final TL_stories.StoryItem getReplyToStory() {
         return null;
     }
 

@@ -9,7 +9,7 @@ import java.util.HashSet;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
-import org.telegram.messenger.MessagesController$DialogFilter;
+import org.telegram.messenger.MessagesController.DialogFilter;
 
 import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.ActionBar.Theme;
@@ -65,7 +65,7 @@ public final class jg4 extends FrameLayout implements Theme.Colorable {
             } else {
                 int min = Math.min(5, dialogFilters.size());
                 for (int i3 = 0; i3 < min; i3++) {
-                    MessagesController$DialogFilter messagesController$DialogFilter = (MessagesController$DialogFilter) dialogFilters.get(i3);
+                    MessagesController.DialogFilter messagesController$DialogFilter = (MessagesController.DialogFilter) dialogFilters.get(i3);
                     boolean isDefault = messagesController$DialogFilter.isDefault();
                     hg4 hg4Var3 = this.d;
                     if (isDefault) {

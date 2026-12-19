@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.f;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.ActionBarLayout;
@@ -120,8 +120,8 @@ public abstract class j73 {
             if (view instanceof RecyclerView) {
                 RecyclerView recyclerView = (RecyclerView) view;
                 ViewGroup.LayoutParams layoutParams = recyclerView.getLayoutParams();
-                f layoutManager = recyclerView.getLayoutManager();
-                if ((layoutParams == null || layoutParams.height == -1) && (layoutManager instanceof f) && layoutManager.getOrientation() == 1) {
+                LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
+                if ((layoutParams == null || layoutParams.height == -1) && (layoutManager instanceof LinearLayoutManager) && layoutManager.getOrientation() == 1) {
                     return recyclerView;
                 }
                 return null;

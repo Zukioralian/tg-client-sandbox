@@ -22,9 +22,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_chatAdminRights;
-import org.telegram.tgnet.TLRPC$TL_contact;
-import org.telegram.tgnet.TLRPC$TL_users_userFull;
+import org.telegram.tgnet.TLRPC.TL_chatAdminRights;
+import org.telegram.tgnet.TLRPC.TL_contact;
+import org.telegram.tgnet.TLRPC.TL_users_userFull;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_feed;
@@ -91,7 +91,7 @@ public final /* synthetic */ class b04 implements Runnable {
                 NewsLinks.L((NewsLinks) obj3, (MessageObject) obj2, (CharacterStyle) obj);
                 break;
             case 7:
-                NewsLinks.C((NewsLinks) obj3, (TLRPC$TL_contact) obj2, (jb2) obj);
+                NewsLinks.C((NewsLinks) obj3, (TLRPC.TL_contact) obj2, (jb2) obj);
                 break;
             case 8:
                 NotificationsSettingsActivity.e((NotificationsSettingsActivity) obj3, (ArrayList) obj2, (Runnable) obj);
@@ -157,10 +157,10 @@ public final /* synthetic */ class b04 implements Runnable {
                 TLObject tLObject = (TLObject) obj2;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 if (!pb4Var.c) {
-                    if (tLObject instanceof TLRPC$TL_users_userFull) {
-                        TLRPC$TL_chatAdminRights f = pb4.f(tLObject, pb4Var.a);
+                    if (tLObject instanceof TLRPC.TL_users_userFull) {
+                        TLRPC.TL_chatAdminRights f = pb4.f(tLObject, pb4Var.a);
                         if (f == null) {
-                            f = new TLRPC$TL_chatAdminRights();
+                            f = new TLRPC.TL_chatAdminRights();
                         }
                         pb4Var.b = f;
                         UniversalRecyclerView universalRecyclerView = pb4Var.listView;
