@@ -8,7 +8,7 @@ import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-public abstract class wj2 implements Map, Serializable, java.util.Map {
+public abstract class wj2 implements Map, Serializable {
     public transient ek2 a;
     public transient ek2 b;
     public transient mj2 c;

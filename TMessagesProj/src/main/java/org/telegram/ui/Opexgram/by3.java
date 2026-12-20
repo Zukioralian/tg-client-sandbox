@@ -1,5 +1,5 @@
 package org.telegram.ui.Opexgram;
-import java.util.DesugarCollections;
+import java.util.Collections;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -34,7 +34,7 @@ public final class by3 {
             }
             linkedHashMap.put(gr4Var.a, gr4Var.b);
         }
-        Map unmodifiableMap = DesugarCollections.unmodifiableMap(linkedHashMap);
+        Map unmodifiableMap = Collections.unmodifiableMap(linkedHashMap);
         unmodifiableMap.getClass();
         return unmodifiableMap;
     }
@@ -58,7 +58,7 @@ public final class by3 {
             b();
             linkedHashMap.remove(pz4Var);
         } else if (obj instanceof Set) {
-            Set unmodifiableSet = DesugarCollections.unmodifiableSet(ov0.l((Set) obj));
+            Set unmodifiableSet = Collections.unmodifiableSet(ov0.l((Set) obj));
             unmodifiableSet.getClass();
             linkedHashMap.put(pz4Var, unmodifiableSet);
         } else if (!(obj instanceof byte[])) {

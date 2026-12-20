@@ -1,5 +1,5 @@
 package org.telegram.ui.Opexgram;
-import java.util.DesugarCollections;
+import java.util.Collections;
 import java.util.List;
 
 public abstract class xf2 implements rw1 {
@@ -9,7 +9,7 @@ public abstract class xf2 implements rw1 {
 
     public xf2(String str, List list, boolean z) {
         this.a = str;
-        this.b = DesugarCollections.unmodifiableList(list);
+        this.b = Collections.unmodifiableList(list);
         this.c = z;
     }
 }

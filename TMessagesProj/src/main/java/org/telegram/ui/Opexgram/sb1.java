@@ -8,7 +8,7 @@ import android.os.HandlerThread;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.util.Pair;
-import java.util.DesugarCollections;
+import java.util.Collections;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -58,7 +58,7 @@ public final class sb1 implements dl1 {
             this.a = null;
         } else {
             list.getClass();
-            this.a = DesugarCollections.unmodifiableList(list);
+            this.a = Collections.unmodifiableList(list);
         }
         this.g = hashMap;
         this.k = ax1Var;
@@ -176,12 +176,12 @@ public final class sb1 implements dl1 {
             synchronized (o21Var.a) {
                 ArrayList arrayList = new ArrayList(o21Var.d);
                 arrayList.add(gl1Var);
-                o21Var.d = DesugarCollections.unmodifiableList(arrayList);
+                o21Var.d = Collections.unmodifiableList(arrayList);
                 Integer num = (Integer) o21Var.b.get(gl1Var);
                 if (num == null) {
                     HashSet hashSet = new HashSet(o21Var.c);
                     hashSet.add(gl1Var);
-                    o21Var.c = DesugarCollections.unmodifiableSet(hashSet);
+                    o21Var.c = Collections.unmodifiableSet(hashSet);
                 }
                 o21Var.b.put(gl1Var, Integer.valueOf(num != null ? num.intValue() + 1 : 1));
             }

@@ -9,7 +9,7 @@ import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-public final class qi extends nv5 implements Map, java.util.Map {
+public final class qi extends nv5 implements Map {
     public mi d;
     public oi e;
     public ki f;

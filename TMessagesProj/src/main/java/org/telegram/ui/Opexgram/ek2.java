@@ -5,7 +5,7 @@ import java.util.Collection;
 import java.util.Set;
 import java.util.SortedSet;
 
-public abstract class ek2 extends mj2 implements Set, java.util.Set {
+public abstract class ek2 extends mj2 implements Set {
     public static final /* synthetic */ int c = 0;
     public transient sj2 b;
 
