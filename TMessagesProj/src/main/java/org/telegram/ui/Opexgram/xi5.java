@@ -10,19 +10,19 @@ public class xi5 implements Iterable {
     public int d = 0;
 
     /* JADX WARN: Code restructure failed: missing block: B:31:0x0047, code lost:
-    
+
         if (r1.hasNext() != false) goto L28;
      */
     /* JADX WARN: Code restructure failed: missing block: B:33:0x004f, code lost:
-    
+
         if (((ti5) r6).hasNext() != false) goto L28;
      */
     /* JADX WARN: Code restructure failed: missing block: B:34:0x0051, code lost:
-    
+
         return true;
      */
     /* JADX WARN: Code restructure failed: missing block: B:35:0x0052, code lost:
-    
+
         return false;
      */
     /*
