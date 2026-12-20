@@ -24,7 +24,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.f;
-import java.util.DesugarCollections;
 import java.util.Objects;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -273,10 +272,10 @@ public final class qg3 extends zf {
         arrayList2.clear();
         ArrayList arrayList3 = this.r;
         arrayList3.clear();
-        arrayList.addAll(DesugarCollections.unmodifiableList(this.l.v));
+        arrayList.addAll(Collections.unmodifiableList(this.l.v));
         bh3 bh3Var = this.l.a;
         eh3.b();
-        for (ch3 ch3Var : DesugarCollections.unmodifiableList(bh3Var.b)) {
+        for (ch3 ch3Var : Collections.unmodifiableList(bh3Var.b)) {
             j53 b = this.l.b(ch3Var);
             if (b != null) {
                 sg3 sg3Var = (sg3) b.b;

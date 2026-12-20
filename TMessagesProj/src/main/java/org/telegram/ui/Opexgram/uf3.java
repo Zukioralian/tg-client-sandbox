@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import java.util.Collections;
 import android.R;
 import android.content.Context;
 import android.content.res.Resources;
@@ -39,7 +40,6 @@ import android.widget.TextView;
 import androidx.mediarouter.app.MediaRouteExpandCollapseButton;
 import androidx.mediarouter.app.MediaRouteVolumeSlider;
 import androidx.mediarouter.app.OverlayListView;
-import java.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -236,7 +236,7 @@ public final class uf3 extends j8 {
 
     public final boolean l() {
         ch3 ch3Var = this.l;
-        return ch3Var.e() && DesugarCollections.unmodifiableList(ch3Var.v).size() > 1;
+        return ch3Var.e() && Collections.unmodifiableList(ch3Var.v).size() > 1;
     }
 
     public final void n(MediaSessionCompat.Token mediaSessionCompat$Token) {

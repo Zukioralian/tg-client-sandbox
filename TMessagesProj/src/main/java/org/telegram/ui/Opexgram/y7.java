@@ -12,7 +12,6 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.ListAdapter;
 import android.widget.TextView;
-import androidx.appcompat.app.AlertController$RecycleListView;
 import androidx.core.widget.NestedScrollView;
 import java.lang.ref.WeakReference;
 
@@ -21,7 +20,7 @@ public final class y7 {
     public final j8 b;
     public final Window c;
     public CharSequence d;
-    public AlertController$RecycleListView e;
+    public android.widget.ListView e;
     public View f;
     public Button h;
     public Button i;

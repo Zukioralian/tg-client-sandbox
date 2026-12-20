@@ -17,9 +17,7 @@ import android.view.View;
 import android.view.Window;
 import android.widget.TextView;
 import androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer;
-import androidx.profileinstaller.ProfileInstallReceiver;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.DesugarCollections;
 import java.util.concurrent.ConcurrentHashMap;
 import java.io.Serializable;
 import java.nio.charset.Charset;
@@ -446,7 +444,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
     public final Set R() {
         Set unmodifiableSet;
         synchronized (((HashSet) this.b)) {
-            unmodifiableSet = DesugarCollections.unmodifiableSet((HashSet) this.b);
+            unmodifiableSet = Collections.unmodifiableSet((HashSet) this.b);
         }
         return unmodifiableSet;
     }

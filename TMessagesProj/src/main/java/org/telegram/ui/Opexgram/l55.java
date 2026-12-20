@@ -1,5 +1,4 @@
 package org.telegram.ui.Opexgram;
-import java.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.UUID;
@@ -15,7 +14,7 @@ public final class l55 {
     public l55(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
         this.c = str;
         this.a = i2;
-        this.d = arrayList == null ? Collections.EMPTY_LIST : DesugarCollections.unmodifiableList(arrayList);
+        this.d = arrayList == null ? Collections.EMPTY_LIST : Collections.unmodifiableList(arrayList);
         this.b = bArr;
     }
 

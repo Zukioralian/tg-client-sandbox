@@ -17,7 +17,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListAdapter;
 import android.widget.TextView;
-import androidx.appcompat.app.AlertController$RecycleListView;
 import androidx.core.widget.NestedScrollView;
 import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
@@ -183,7 +182,7 @@ public class j8 extends zf implements DialogInterface {
                 findViewById10.setVisibility(0);
             }
         }
-        AlertController$RecycleListView alertController$RecycleListView = y7Var.e;
+        android.widget.ListView alertController$RecycleListView = y7Var.e;
         if (alertController$RecycleListView != null) {
             alertController$RecycleListView.getClass();
             if (!z3 || i == 0) {
@@ -209,7 +208,7 @@ public class j8 extends zf implements DialogInterface {
                 }
             }
         }
-        AlertController$RecycleListView alertController$RecycleListView2 = y7Var.e;
+        android.widget.ListView alertController$RecycleListView2 = y7Var.e;
         if (alertController$RecycleListView2 == null || (listAdapter = y7Var.s) == null) {
             return;
         }
