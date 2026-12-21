@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import android.support.v4.media.session.MediaSessionCompat.Token;
 import android.content.Context;
 import android.media.session.MediaController;
 import android.media.session.MediaSession;
@@ -20,7 +21,7 @@ public class a {
         MediaController mediaController = new MediaController(context, (MediaSession.Token) mediaSessionCompat$Token.b);
         this.a = mediaController;
         if (mediaSessionCompat$Token.a() == null) {
-            MediaControllerCompat$MediaControllerImplApi21$ExtraBinderRequestResultReceiver mediaControllerCompat$MediaControllerImplApi21$ExtraBinderRequestResultReceiver = new MediaControllerCompat$MediaControllerImplApi21$ExtraBinderRequestResultReceiver(null);
+            MediaControllerCompat.MediaControllerImplApi21.ExtraBinderRequestResultReceiver mediaControllerCompat$MediaControllerImplApi21$ExtraBinderRequestResultReceiver = new MediaControllerCompat.MediaControllerImplApi21.ExtraBinderRequestResultReceiver(null);
             mediaControllerCompat$MediaControllerImplApi21$ExtraBinderRequestResultReceiver.a = new WeakReference(this);
             mediaController.sendCommand("android.support.v4.media.session.command.GET_EXTRA_BINDER", null, mediaControllerCompat$MediaControllerImplApi21$ExtraBinderRequestResultReceiver);
         }

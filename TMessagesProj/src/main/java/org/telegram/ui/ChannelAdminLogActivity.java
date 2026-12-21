@@ -71,6 +71,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.collection.LongSparseArray;
 import androidx.core.content.FileProvider;
+import org.telegram.ui.Opexgram.qp4;
 import org.telegram.ui.recyclerview.ChatListItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import org.telegram.ui.recyclerview.LinearSmoothScrollerCustom;
@@ -2906,15 +2907,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
 
                     @Override
                     public void didPressAppUpdateButton() {
-                        if (ApplicationLoader.isStandaloneBuild()) {
-                            if (LaunchActivity.instance != null) {
-                                LaunchActivity.instance.checkAppUpdate(true, null);
-                            }
-                        } else if (BuildVars.isHuaweiStoreApp()) {
-                            Browser.openUrl(getContext(), BuildVars.HUAWEI_STORE_URL);
-                        } else {
-                            Browser.openUrl(getContext(), BuildVars.PLAYSTORE_APP_URL);
-                        }
+                        qp4.a(getContext());
                     }
 
                     @Override
@@ -3397,15 +3390,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
                 cell.setDelegate(new ChatMessageCell.ChatMessageCellDelegate() {
                     @Override
                     public void didPressAppUpdateButton() {
-                        if (ApplicationLoader.isStandaloneBuild()) {
-                            if (LaunchActivity.instance != null) {
-                                LaunchActivity.instance.checkAppUpdate(true, null);
-                            }
-                        } else if (BuildVars.isHuaweiStoreApp()) {
-                            Browser.openUrl(getContext(), BuildVars.HUAWEI_STORE_URL);
-                        } else {
-                            Browser.openUrl(getContext(), BuildVars.PLAYSTORE_APP_URL);
-                        }
+                        qp4.a(getContext());
                     }
                 });
                 view = cell;

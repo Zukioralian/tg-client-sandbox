@@ -1,0 +1,5 @@
+package org.telegram.ui.Opexgram;
+
+public final class pd3 extends od3 {
+    public static final pd3 r = new pd3(new nd3());
+}

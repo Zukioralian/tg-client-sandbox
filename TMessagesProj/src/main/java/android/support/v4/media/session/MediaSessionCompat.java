@@ -1,0 +1,142 @@
+package android.support.v4.media.session;
+import org.telegram.ui.Opexgram.ji3;
+import org.telegram.ui.Opexgram.ju6;
+import org.telegram.ui.Opexgram.th2;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.x93;
+import android.media.session.MediaSession;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.os.ResultReceiver;
+import android.support.v4.media.MediaDescriptionCompat;
+
+public class MediaSessionCompat {
+
+    public static final class Token implements Parcelable {
+        public static final Parcelable.Creator<Token> CREATOR = new ji3((byte) 3);
+        public final Parcelable b;
+        public th2 c;
+        public final Object a = new Object();
+        public ju6 d = null;
+
+        public Token(Parcelable parcelable, d dVar) {
+            this.b = parcelable;
+            this.c = dVar;
+        }
+
+        public final th2 a() {
+            th2 th2Var;
+            synchronized (this.a) {
+                th2Var = this.c;
+            }
+            return th2Var;
+        }
+
+        public final void b(th2 th2Var) {
+            synchronized (this.a) {
+                this.c = th2Var;
+            }
+        }
+
+        public final void c(ju6 ju6Var) {
+            synchronized (this.a) {
+                this.d = ju6Var;
+            }
+        }
+
+        @Override // android.os.Parcelable
+        public final int describeContents() {
+            return 0;
+        }
+
+        public final boolean equals(Object obj) {
+            if (this == obj) {
+                return true;
+            }
+            if (!(obj instanceof Token)) {
+                return false;
+            }
+            Parcelable parcelable = ((Token) obj).b;
+            Parcelable parcelable2 = this.b;
+            if (parcelable2 == null) {
+                return parcelable == null;
+            }
+            if (parcelable == null) {
+                return false;
+            }
+            return parcelable2.equals(parcelable);
+        }
+
+        public final int hashCode() {
+            Parcelable parcelable = this.b;
+            if (parcelable == null) {
+                return 0;
+            }
+            return parcelable.hashCode();
+        }
+
+        @Override // android.os.Parcelable
+        public final void writeToParcel(Parcel parcel, int i) {
+            parcel.writeParcelable(this.b, i);
+        }
+    }
+
+    public static final class QueueItem implements Parcelable {
+        public static final Parcelable.Creator<QueueItem> CREATOR = new ji3((byte) 1);
+        public final MediaDescriptionCompat a;
+        public final long b;
+        public MediaSession.QueueItem c;
+
+        public QueueItem(MediaSession.QueueItem queueItem, MediaDescriptionCompat mediaDescriptionCompat, long j) {
+            if (mediaDescriptionCompat == null) {
+                bq2.j("Description cannot be null");
+                throw null;
+            }
+            if (j == -1) {
+                bq2.j("Id cannot be QueueItem.UNKNOWN_ID");
+                throw null;
+            }
+            this.a = mediaDescriptionCompat;
+            this.b = j;
+            this.c = queueItem;
+        }
+
+        @Override // android.os.Parcelable
+        public final int describeContents() {
+            return 0;
+        }
+
+        public final String toString() {
+            StringBuilder sb = new StringBuilder("MediaSession.QueueItem {Description=");
+            sb.append(this.a);
+            sb.append(", Id=");
+            return x93.i(this.b, " }", sb);
+        }
+
+        @Override // android.os.Parcelable
+        public final void writeToParcel(Parcel parcel, int i) {
+            this.a.writeToParcel(parcel, i);
+            parcel.writeLong(this.b);
+        }
+
+        public QueueItem(Parcel parcel) {
+            this.a = MediaDescriptionCompat.CREATOR.createFromParcel(parcel);
+            this.b = parcel.readLong();
+        }
+    }
+
+    static final class ResultReceiverWrapper implements Parcelable {
+        public static final Parcelable.Creator<ResultReceiverWrapper> CREATOR = new e();
+        public ResultReceiver a;
+
+        @Override // android.os.Parcelable
+        public final int describeContents() {
+            return 0;
+        }
+
+        @Override // android.os.Parcelable
+        public final void writeToParcel(Parcel parcel, int i) {
+            this.a.writeToParcel(parcel, i);
+        }
+    }
+}

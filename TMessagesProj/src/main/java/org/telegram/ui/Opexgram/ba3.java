@@ -3,7 +3,7 @@ import android.os.Binder;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Parcel;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.MediaSessionCompat.QueueItem;
 import android.support.v4.media.session.PlaybackStateCompat;
 import java.lang.ref.WeakReference;
 
@@ -67,7 +67,7 @@ public final class ba3 extends Binder implements ph2 {
                 h12.d();
                 return false;
             case 5:
-                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
+                parcel.createTypedArrayList(MediaSessionCompat.QueueItem.CREATOR);
                 h12.d();
                 return false;
             case 6:

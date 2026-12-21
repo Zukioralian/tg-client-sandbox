@@ -1,0 +1,10 @@
+package org.telegram.ui.Opexgram;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+
+public final class yb1 extends b99 {
+    @Override // b99
+    public final Signature[] k(PackageManager packageManager, String str) {
+        return packageManager.getPackageInfo(str, 64).signatures;
+    }
+}

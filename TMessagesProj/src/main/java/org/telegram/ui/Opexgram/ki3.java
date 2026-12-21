@@ -1,0 +1,17 @@
+package org.telegram.ui.Opexgram;
+import android.media.MediaDescription;
+import android.media.session.MediaSession;
+
+public abstract class ki3 {
+    public static MediaSession.QueueItem a(MediaDescription mediaDescription, long j) {
+        return new MediaSession.QueueItem(mediaDescription, j);
+    }
+
+    public static MediaDescription b(MediaSession.QueueItem queueItem) {
+        return queueItem.getDescription();
+    }
+
+    public static long c(MediaSession.QueueItem queueItem) {
+        return queueItem.getQueueId();
+    }
+}

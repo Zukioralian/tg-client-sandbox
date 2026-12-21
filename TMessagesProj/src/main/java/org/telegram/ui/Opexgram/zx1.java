@@ -1,0 +1,13 @@
+package org.telegram.ui.Opexgram;
+
+public final class zx1 extends eh {
+    public static final zx1 e;
+
+    static {
+        int[] iArr = new int[32];
+        for (int i = 0; i < 32; i++) {
+            iArr[i] = 5;
+        }
+        e = new zx1(iArr);
+    }
+}

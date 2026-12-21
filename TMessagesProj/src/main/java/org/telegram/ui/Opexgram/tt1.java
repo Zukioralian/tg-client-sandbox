@@ -1,0 +1,63 @@
+package org.telegram.ui.Opexgram;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.text.TextUtils;
+import android.util.Pair;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.ExecutionException;
+import org.telegram.messenger.FeedTelemetry;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Cells.SlideIntChooseView;
+import org.telegram.ui.Components.Paint.Views.PhotoView;
+import org.telegram.ui.Stories.recorder.StoryEntry;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+
+public final /* synthetic */ class tt1 implements FeedTelemetry.Timed.Sink, Continuation, NativeLifecycleLock.NativePointerCallable, StoryEntry.DecodeBitmap, Utilities.Callback2Return {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ String b;
+
+    public /* synthetic */ tt1(wv0 wv0Var, String str) {
+        this.a = (byte) 2;
+        this.b = str;
+    }
+
+    public final Object call(long j) {
+        return PeerConnectionFactory.a(j, this.b);
+    }
+
+    public final Bitmap decode(BitmapFactory.Options options) {
+        return PhotoView.P(this.b, options);
+    }
+
+    @Override // org.telegram.messenger.Utilities.Callback2Return
+    public final Object run(Object obj, Object obj2) {
+        return SlideIntChooseView.Options.b(this.b, (Integer) obj, (Integer) obj2);
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
+        byte b = this.a;
+        String str = this.b;
+        switch (b) {
+            case 1:
+                if (!task.isSuccessful()) {
+                    throw new ExecutionException(task.getException());
+                }
+                String str2 = (String) task.getResult();
+                if (TextUtils.isEmpty(str2) || !str2.endsWith(str)) {
+                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
+                }
+                return str;
+            default:
+                return !task.isSuccessful() ? Tasks.forException(wv0.d(task)) : Tasks.forResult(new Pair((String) task.getResult(), str));
+        }
+    }
+
+    public /* synthetic */ tt1(String str, byte b) {
+        this.a = b;
+        this.b = str;
+    }
+}

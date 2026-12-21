@@ -8,7 +8,7 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.support.v4.media.MediaDescriptionCompat;
 import android.support.v4.media.MediaMetadataCompat;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.MediaSessionCompat.QueueItem;
 import android.support.v4.media.session.PlaybackStateCompat;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
@@ -70,7 +70,7 @@ public final class aa3 extends MediaController.Callback {
 
     @Override // android.media.session.MediaController.Callback
     public final void onQueueChanged(List list) {
-        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
+        MediaSessionCompat.QueueItem mediaSessionCompat$QueueItem;
         if (((rf3) this.a.get()) == null || list == null) {
             return;
         }
@@ -78,7 +78,7 @@ public final class aa3 extends MediaController.Callback {
         for (Object obj : list) {
             if (obj != null) {
                 MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
-                mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(ki3.b(queueItem)), ki3.c(queueItem));
+                mediaSessionCompat$QueueItem = new MediaSessionCompat.QueueItem(queueItem, MediaDescriptionCompat.a(ki3.b(queueItem)), ki3.c(queueItem));
             } else {
                 mediaSessionCompat$QueueItem = null;
             }

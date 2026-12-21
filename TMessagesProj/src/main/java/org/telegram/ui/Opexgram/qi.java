@@ -10,24 +10,16 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 
 public final class qi extends nv5 implements Map {
+    public qi(int i) {
+        super(i);
+    }
+
     public mi d;
     public oi e;
     public ki f;
 
-    @Override // java.util.Map
-    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
-        return Map.super.compute(this, obj, biFunction);
-    }
 
-    @Override // java.util.Map
-    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
-        return Map.super.computeIfAbsent(this, obj, function);
-    }
 
-    @Override // java.util.Map
-    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.super.computeIfPresent(this, obj, biFunction);
-    }
 
     @Override // java.util.Map
     public final Set entrySet() {
@@ -38,11 +30,6 @@ public final class qi extends nv5 implements Map {
         mi miVar2 = new mi(this, (byte) 0);
         this.d = miVar2;
         return miVar2;
-    }
-
-    @Override // java.util.Map
-    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
-        Map.super.forEach(this, biConsumer);
     }
 
     public final boolean i(Collection collection) {
@@ -85,13 +72,10 @@ public final class qi extends nv5 implements Map {
         return oiVar2;
     }
 
-    @Override // java.util.Map
-    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.super.merge(this, obj, obj2, biFunction);
-    }
 
     @Override // java.util.Map
-    public final void putAll(java.util.Map map) {
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public final void putAll(Map map) {
         int size = map.size() + this.c;
         int i = this.c;
         int[] iArr = this.a;
@@ -103,14 +87,10 @@ public final class qi extends nv5 implements Map {
             za.c();
             return;
         }
-        for (Map.Entry entry : map.entrySet()) {
+        for (Object obj : map.entrySet()) {
+            Map.Entry entry = (Map.Entry) obj;
             put(entry.getKey(), entry.getValue());
         }
-    }
-
-    @Override // java.util.Map
-    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
-        Map.super.replaceAll(this, biFunction);
     }
 
     @Override // java.util.Map

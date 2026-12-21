@@ -1,4 +1,8 @@
 package org.telegram.ui.Opexgram;
+
+import androidx.mediarouter.app.og3;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import android.support.v4.media.session.MediaSessionCompat.Token;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.media.MediaMetadata;
@@ -23,7 +27,6 @@ import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.recyclerview.widget.f;
 import java.util.Objects;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -275,7 +278,8 @@ public final class qg3 extends zf {
         arrayList.addAll(Collections.unmodifiableList(this.l.v));
         bh3 bh3Var = this.l.a;
         eh3.b();
-        for (ch3 ch3Var : Collections.unmodifiableList(bh3Var.b)) {
+        for (Object obj : Collections.unmodifiableList(bh3Var.b)) {
+            ch3 ch3Var = (ch3) obj;
             j53 b = this.l.b(ch3Var);
             if (b != null) {
                 sg3 sg3Var = (sg3) b.b;
@@ -354,7 +358,7 @@ public final class qg3 extends zf {
         RecyclerView recyclerView = (RecyclerView) findViewById(2131296526);
         this.z = recyclerView;
         recyclerView.setAdapter(this.E);
-        this.z.setLayoutManager(new f());
+        this.z.setLayoutManager(new LinearLayoutManager(this.z.getContext()));
         this.F = new pg3(this);
         this.G = new HashMap();
         this.I = new HashMap();

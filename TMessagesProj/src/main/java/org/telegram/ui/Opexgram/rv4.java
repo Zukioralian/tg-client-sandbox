@@ -1,0 +1,55 @@
+package org.telegram.ui.Opexgram;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.ChooseDownloadQualityLayout;
+import org.telegram.ui.Components.AlertsCreator;
+import org.telegram.ui.Components.PaintingOverlay;
+import org.telegram.ui.Components.VideoSeekPreviewImage;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.SpeedButtonsLayout;
+
+public final /* synthetic */ class rv4 implements SpeedButtonsLayout.Callback, AlertsCreator.ScheduleDatePickerDelegate, AlertDialog.OnButtonClickListener, PaintingOverlay.VideoPosition, ImageReceiver.ImageReceiverDelegate, ChooseDownloadQualityLayout.Callback, VideoSeekPreviewImage.VideoSeekPreviewImageDelegate, b54 {
+    public final /* synthetic */ PhotoViewer a;
+
+    public /* synthetic */ rv4(PhotoViewer photoViewer) {
+        this.a = photoViewer;
+    }
+
+    public final void a() {
+        this.a.lambda$createVideoControlsInterface$104();
+    }
+
+    public final void b(float f, boolean z, boolean z2) {
+        this.a.chooseSpeed(f, z, z2);
+    }
+
+    public final void didSelectDate(boolean z, int i, int i2) {
+        this.a.lambda$showScheduleDatePickerDialog$89(z, i, i2);
+    }
+
+    @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate
+    public final void didSetImage(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        this.a.lambda$setParentActivity$81(imageReceiver, z, z2, z3);
+    }
+
+    @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate
+    public final void didSetImageBitmap(int i, String str, Drawable drawable) {
+    }
+
+    @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate
+    public final void onAnimationReady(ImageReceiver imageReceiver) {
+    }
+
+    public final l77 onApplyWindowInsets(View view, l77 l77Var) {
+        l77 lambda$setParentActivity$7;
+        lambda$setParentActivity$7 = this.a.lambda$setParentActivity$7(view, l77Var);
+        return lambda$setParentActivity$7;
+    }
+
+    @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
+    public final void onClick(AlertDialog alertDialog, int i) {
+        this.a.lambda$switchToEditMode$118(alertDialog, i);
+    }
+}

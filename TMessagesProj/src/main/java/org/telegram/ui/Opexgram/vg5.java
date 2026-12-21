@@ -22,7 +22,7 @@ import android.view.Window;
 import android.widget.EditText;
 import android.widget.TextView;
 import androidx.car.app.navigation.model.Maneuver;
-import androidx.recyclerview.widget.i;
+import androidx.recyclerview.widget.RecyclerView;
 import java.io.EOFException;
 import java.io.IOException;
 import java.lang.reflect.ParameterizedType;
@@ -778,22 +778,22 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
 
     @Override // fx2
     public final void onChanged(int i, int i2, Object obj) {
-        ((i) this.b).notifyItemRangeChanged(i, i2, obj);
+        ((RecyclerView.Adapter) this.b).notifyItemRangeChanged(i, i2, obj);
     }
 
     @Override // fx2
     public final void onInserted(int i, int i2) {
-        ((i) this.b).notifyItemRangeInserted(i, i2);
+        ((RecyclerView.Adapter) this.b).notifyItemRangeInserted(i, i2);
     }
 
     @Override // fx2
     public final void onMoved(int i, int i2) {
-        ((i) this.b).notifyItemMoved(i, i2);
+        ((RecyclerView.Adapter) this.b).notifyItemMoved(i, i2);
     }
 
     @Override // fx2
     public final void onRemoved(int i, int i2) {
-        ((i) this.b).notifyItemRangeRemoved(i, i2);
+        ((RecyclerView.Adapter) this.b).notifyItemRangeRemoved(i, i2);
     }
 
     public final boolean p(qj3 qj3Var) {

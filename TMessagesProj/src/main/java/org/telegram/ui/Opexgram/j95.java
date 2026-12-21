@@ -8,7 +8,7 @@ import android.util.SparseArray;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
-import androidx.recyclerview.widget.k;
+import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.gms.location.LocationAvailability;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -342,7 +342,7 @@ public class j95 implements xv6, ok5, qu4, pb5, OnSuccessListener, jx2, OnComple
 
     @Override // xv6
     public final int g(View view) {
-        return ((k) this.b).getDecoratedLeft(view) - ((ViewGroup.MarginLayoutParams) ((m95) view.getLayoutParams())).leftMargin;
+        return ((RecyclerView.LayoutManager) this.b).getDecoratedLeft(view) - ((ViewGroup.MarginLayoutParams) ((m95) view.getLayoutParams())).leftMargin;
     }
 
     public final void h(int i, String str) {
@@ -392,7 +392,7 @@ public class j95 implements xv6, ok5, qu4, pb5, OnSuccessListener, jx2, OnComple
 
     @Override // xv6
     public final int k() {
-        return ((k) this.b).getPaddingLeft();
+        return ((RecyclerView.LayoutManager) this.b).getPaddingLeft();
     }
 
     public final void l(int i) {
@@ -535,7 +535,7 @@ public class j95 implements xv6, ok5, qu4, pb5, OnSuccessListener, jx2, OnComple
 
     @Override // xv6
     public final int q() {
-        k kVar = (k) this.b;
+        RecyclerView.LayoutManager kVar = (RecyclerView.LayoutManager) this.b;
         return kVar.getWidth() - kVar.getPaddingRight();
     }
 
@@ -549,12 +549,12 @@ public class j95 implements xv6, ok5, qu4, pb5, OnSuccessListener, jx2, OnComple
 
     @Override // xv6
     public final View u(int i) {
-        return ((k) this.b).getChildAt(i);
+        return ((RecyclerView.LayoutManager) this.b).getChildAt(i);
     }
 
     @Override // xv6
     public final int v(View view) {
-        return ((k) this.b).getDecoratedRight(view) + ((ViewGroup.MarginLayoutParams) ((m95) view.getLayoutParams())).rightMargin;
+        return ((RecyclerView.LayoutManager) this.b).getDecoratedRight(view) + ((ViewGroup.MarginLayoutParams) ((m95) view.getLayoutParams())).rightMargin;
     }
 
     public /* synthetic */ j95(i82 i82Var, Object obj, byte b) {
