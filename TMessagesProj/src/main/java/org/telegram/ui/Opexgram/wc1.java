@@ -1,5 +1,5 @@
-import androidx.recyclerview.widget.RecyclerView;
 package org.telegram.ui.Opexgram;
+import androidx.recyclerview.widget.RecyclerView;
 
 public final class wc1 {
     public RecyclerView.ViewHolder a;

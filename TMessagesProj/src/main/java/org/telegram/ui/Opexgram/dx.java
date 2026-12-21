@@ -3,7 +3,7 @@ import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.hardware.biometrics.BiometricPrompt.AuthenticationCallback;
 import android.hardware.fingerprint.FingerprintManager;
 import android.os.Build;
 import android.os.Bundle;
@@ -397,7 +397,7 @@ public class dx extends m12 {
                 upVar = new up(new nx(pxVar6));
                 pxVar6.f = upVar;
             }
-            BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback = upVar.a;
+            BiometricPrompt.AuthenticationCallback biometricPrompt$AuthenticationCallback = upVar.a;
             if (biometricPrompt$AuthenticationCallback == null) {
                 biometricPrompt$AuthenticationCallback = rp.a(upVar.c);
                 upVar.a = biometricPrompt$AuthenticationCallback;

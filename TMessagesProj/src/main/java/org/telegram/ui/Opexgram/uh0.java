@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.ui.ChooseQualityLayout;
 import android.app.Dialog;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.messenger.AndroidUtilities;
@@ -12,7 +13,7 @@ import org.telegram.ui.Cells.ChatMessageUnsupportedCell;
 import org.telegram.ui.Cells.CollapseTextCell;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.ChatUsersActivity;
-import org.telegram.ui.ChooseQualityLayout$QualityIcon;
+import org.telegram.ui.ChooseQualityLayout.QualityIcon;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.ChatActivityEnterViewAnimatedIconView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayoutPreview;
@@ -108,7 +109,7 @@ public final /* synthetic */ class uh0 implements Runnable {
                 ((ChatbotSheet) obj).lambda$new$0();
                 break;
             case 19:
-                ((ChooseQualityLayout$QualityIcon) obj).invalidateSelf();
+                ((ChooseQualityLayout.QualityIcon) obj).invalidateSelf();
                 break;
             case 20:
                 ((ClearHistoryAlert) obj).dismiss();

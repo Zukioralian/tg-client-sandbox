@@ -7,7 +7,7 @@ import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.tgnet.TLMethod;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_messages_allStickers;
+import org.telegram.tgnet.TLRPC.TL_messages_allStickers;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Adapters.DialogsSearchAdapter;
 import org.telegram.ui.Cells.ChatMessageCell;
@@ -53,7 +53,7 @@ public final /* synthetic */ class fi1 implements Runnable {
                 DialogsSearchAdapter.k((DialogsSearchAdapter) obj5, this.c, this.d, (TLRPC.TL_error) obj4, (String) obj3, (TLObject) obj2, (TLRPC.TL_messages_searchGlobal) obj, (ArrayList) obj6);
                 break;
             case 2:
-                ((MediaDataController) obj5).lambda$processLoadStickersResponse$73((TLObject) obj2, (ArrayList) obj6, this.c, (m33) obj4, (TLRPC.StickerSet) obj3, (TLRPC$TL_messages_allStickers) obj, this.d);
+                ((MediaDataController) obj5).lambda$processLoadStickersResponse$73((TLObject) obj2, (ArrayList) obj6, this.c, (m33) obj4, (TLRPC.StickerSet) obj3, (TLRPC.TL_messages_allStickers) obj, this.d);
                 break;
             case 3:
                 TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) obj5;
@@ -87,7 +87,7 @@ public final /* synthetic */ class fi1 implements Runnable {
         }
     }
 
-    public /* synthetic */ fi1(MediaDataController mediaDataController, TLObject tLObject, ArrayList arrayList, int i, m33 m33Var, TLRPC.StickerSet stickerSet, TLRPC$TL_messages_allStickers tLRPC$TL_messages_allStickers, int i2) {
+    public /* synthetic */ fi1(MediaDataController mediaDataController, TLObject tLObject, ArrayList arrayList, int i, m33 m33Var, TLRPC.StickerSet stickerSet, TLRPC.TL_messages_allStickers tLRPC$TL_messages_allStickers, int i2) {
         this.a = (byte) 2;
         this.b = mediaDataController;
         this.h = tLObject;

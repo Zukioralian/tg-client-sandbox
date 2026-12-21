@@ -39,7 +39,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.zip.GZIPInputStream;
 
-final class DictationModels {
+public final class DictationModels {
 
     static final String LID = "tinylid";
     static final String VAD = "silero-vad";

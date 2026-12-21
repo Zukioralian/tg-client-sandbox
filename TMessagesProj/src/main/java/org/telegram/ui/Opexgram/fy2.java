@@ -19,14 +19,14 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_messages_getHistory;
-import org.telegram.tgnet.TLRPC$TL_messages_getReplies;
-import org.telegram.tgnet.TLRPC$TL_messages_getSavedHistory;
-import org.telegram.tgnet.TLRPC$TL_messages_requestUrlAuth;
-import org.telegram.tgnet.TLRPC$TL_payments_assignPlayMarketTransaction;
+import org.telegram.tgnet.TLRPC.TL_messages_getHistory;
+import org.telegram.tgnet.TLRPC.TL_messages_getReplies;
+import org.telegram.tgnet.TLRPC.TL_messages_getSavedHistory;
+import org.telegram.tgnet.TLRPC.TL_messages_requestUrlAuth;
+import org.telegram.tgnet.TLRPC.TL_payments_assignPlayMarketTransaction;
 import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_account;
-import org.telegram.tgnet.tl.TL_account$registerPasskey;
+import org.telegram.tgnet.tl.TL_account.registerPasskey;
 import org.telegram.tgnet.tl.TL_feed;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.AlertDialog;
@@ -124,16 +124,16 @@ public final /* synthetic */ class fy2 implements Runnable {
                 ((MessagesController) this.c).lambda$loadFullUser$77((TLRPC.UserFull) this.d, (TLRPC.User) this.e, this.b);
                 return;
             case 7:
-                ((MessagesController) this.c).lambda$loadMessagesInternal$192(this.b, (TLRPC$TL_messages_getReplies) this.d, (TLRPC.TL_error) this.e);
+                ((MessagesController) this.c).lambda$loadMessagesInternal$192(this.b, (TLRPC.TL_messages_getReplies) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 8:
-                ((MessagesController) this.c).lambda$loadMessagesInternal$197(this.b, (TLRPC$TL_messages_getHistory) this.d, (TLRPC.TL_error) this.e);
+                ((MessagesController) this.c).lambda$loadMessagesInternal$197(this.b, (TLRPC.TL_messages_getHistory) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 9:
                 ((MessagesController) this.c).lambda$loadMessagesInternal$195(this.b, (TLRPC.TL_messages_getPeerDialogs) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 10:
-                ((MessagesController) this.c).lambda$loadMessagesInternal$190(this.b, (TLRPC$TL_messages_getSavedHistory) this.d, (TLRPC.TL_error) this.e);
+                ((MessagesController) this.c).lambda$loadMessagesInternal$190(this.b, (TLRPC.TL_messages_getSavedHistory) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 11:
                 ((MessagesController) this.c).lambda$processLoadedDeleteTask$99((m33) this.d, (m33) this.e, this.b);
@@ -151,7 +151,7 @@ public final /* synthetic */ class fy2 implements Runnable {
                 NotificationsCustomSettingsActivity.t((NotificationsCustomSettingsActivity) this.c, (View) this.d, (String) this.e, this.b);
                 return;
             case 16:
-                OAuthSheet.x((boolean[]) this.c, (BotWebViewContainer) this.d, (TLRPC$TL_messages_requestUrlAuth) this.e, this.b);
+                OAuthSheet.x((boolean[]) this.c, (BotWebViewContainer) this.d, (TLRPC.TL_messages_requestUrlAuth) this.e, this.b);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                 OnchainGiftSale.x((Runnable) this.c, (TL_stars.TL_starGiftUnique) this.d, (String) this.e, this.b);
@@ -321,13 +321,13 @@ public final /* synthetic */ class fy2 implements Runnable {
                 PasskeysActivity.e((PasskeysActivity) this.c, (TL_account.Passkey) this.d, (String) this.e, this.b);
                 return;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                PasskeysController.lambda$create$6((Context) this.c, this.b, (TL_account$registerPasskey) this.d, (Utilities.Callback2) this.e);
+                PasskeysController.lambda$create$6((Context) this.c, this.b, (TL_account.registerPasskey) this.d, (Utilities.Callback2) this.e);
                 return;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 PhotoViewer.Y1((PhotoViewer) this.c, (ImageReceiver.BitmapHolder) this.d, this.b, (String) this.e);
                 return;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                PremiumPreviewFragment.z(this.b, (TLRPC.TL_error) this.e, (BaseFragment) this.c, (TLRPC$TL_payments_assignPlayMarketTransaction) this.d);
+                PremiumPreviewFragment.z(this.b, (TLRPC.TL_error) this.e, (BaseFragment) this.c, (TLRPC.TL_payments_assignPlayMarketTransaction) this.d);
                 return;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
                 QrShareView.a((QrShareView) this.c, this.b, (String) this.d, (String) this.e);
@@ -354,7 +354,7 @@ public final /* synthetic */ class fy2 implements Runnable {
         this.b = i;
     }
 
-    public /* synthetic */ fy2(int i, TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC$TL_payments_assignPlayMarketTransaction tLRPC$TL_payments_assignPlayMarketTransaction) {
+    public /* synthetic */ fy2(int i, TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_payments_assignPlayMarketTransaction tLRPC$TL_payments_assignPlayMarketTransaction) {
         this.a = (byte) 27;
         this.b = i;
         this.e = tL_error;

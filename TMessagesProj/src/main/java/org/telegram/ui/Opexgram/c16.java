@@ -11,9 +11,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_error;
+import org.telegram.tgnet.TLRPC.TL_error;
 import org.telegram.tgnet.tl.TL_stories;
-import org.telegram.tgnet.tl.TL_stories$TL_stories_allStories;
+import org.telegram.tgnet.tl.TL_stories.TL_stories_allStories;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.StickerSetCell;
@@ -169,7 +169,7 @@ public final /* synthetic */ class c16 implements Runnable {
                 ((StoriesController.UploadingStory) obj2).lambda$sendUploadedRequest$4((TL_stories.TL_updateStory) obj);
                 break;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
-                ((StoriesController.UploadingStory) obj2).lambda$sendUploadedRequest$7((TLRPC$TL_error) obj);
+                ((StoriesController.UploadingStory) obj2).lambda$sendUploadedRequest$7((TLRPC.TL_error) obj);
                 break;
             case 17:
                 ((StoriesController.UploadingStory) obj2).lambda$start$2((File) obj);
@@ -184,7 +184,7 @@ public final /* synthetic */ class c16 implements Runnable {
                 ((Utilities.Callback) obj2).run((LongSparseIntArray) obj);
                 break;
             case 21:
-                ((Utilities.Callback) obj2).run((TL_stories$TL_stories_allStories) obj);
+                ((Utilities.Callback) obj2).run((TL_stories.TL_stories_allStories) obj);
                 break;
             case 22:
                 StoriesUtilities.lambda$ensureStoryFileLoaded$0((StoriesUtilities.EnsureStoryFileLoadedObject) obj2, (Runnable) obj);

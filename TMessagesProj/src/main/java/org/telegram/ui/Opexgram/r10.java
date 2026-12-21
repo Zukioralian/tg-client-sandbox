@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.messenger.ChatObject;
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
@@ -6,7 +7,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.text.TextUtils;
 import android.view.View;
 import java.util.ArrayList;
-import org.telegram.messenger.ChatObject$Call$OnParticipantsLoad;
+import org.telegram.messenger.ChatObject.Call.OnParticipantsLoad;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
@@ -28,7 +29,7 @@ import org.webrtc.AudioTrack;
 import org.webrtc.MediaStream;
 import org.webrtc.NativeLifecycleLock;
 
-public final /* synthetic */ class r10 implements TwoStepVerificationActivity.TwoStepVerificationActivityDelegate, AlertDialog.OnButtonClickListener, lx2, DictationAi.Result, NativeLifecycleLock.NativePointerCallable, m74, RecyclerListView.OnItemClickListenerExtended, li5, xb6, ChatObject$Call$OnParticipantsLoad {
+public final /* synthetic */ class r10 implements TwoStepVerificationActivity.TwoStepVerificationActivityDelegate, AlertDialog.OnButtonClickListener, lx2, DictationAi.Result, NativeLifecycleLock.NativePointerCallable, m74, RecyclerListView.OnItemClickListenerExtended, li5, xb6, ChatObject.Call.OnParticipantsLoad {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ Object c;

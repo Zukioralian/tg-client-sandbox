@@ -22,7 +22,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stats;
 import org.telegram.tgnet.tl.TL_update;
-import org.telegram.tgnet.tl.TL_update$TL_updateServiceNotification;
+import org.telegram.tgnet.tl.TL_update.TL_updateServiceNotification;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Adapters.MentionsAdapter;
@@ -193,7 +193,7 @@ public final /* synthetic */ class s23 implements Runnable {
                 ((MessagesController) obj2).lambda$processMessageIDUpdate$395((TL_update.TL_updateMessageID) obj);
                 break;
             default:
-                ((MessagesController) obj2).lambda$processUpdateArray$414((TL_update$TL_updateServiceNotification) obj);
+                ((MessagesController) obj2).lambda$processUpdateArray$414((TL_update.TL_updateServiceNotification) obj);
                 break;
         }
     }

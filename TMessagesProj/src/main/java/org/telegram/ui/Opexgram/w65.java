@@ -1,11 +1,12 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.messenger.Utilities;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.view.View;
 import java.util.ArrayList;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.SavedMessagesController;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.ringtone.RingtoneDataStore;
 import org.telegram.messenger.ringtone.RingtoneUploader;
 import org.telegram.messenger.voip.Instance;
@@ -83,7 +84,7 @@ public final /* synthetic */ class w65 implements Runnable {
                 ReportBottomSheet.z0((View[]) obj2, (TLRPC.TL_reportResultAddComment) obj);
                 break;
             case 10:
-                ResaleGiftsFragment.BalancePill.b((ResaleGiftsFragment.BalancePill) obj2, (Utilities$Callback) obj);
+                ResaleGiftsFragment.BalancePill.b((ResaleGiftsFragment.BalancePill) obj2, (Utilities.Callback) obj);
                 break;
             case 11:
                 ((eh) obj2).f((Typeface) obj);

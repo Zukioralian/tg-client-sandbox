@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.messenger.IMapsProvider;
 import android.content.Context;
 import android.net.Uri;
 import android.os.Trace;
@@ -18,8 +19,8 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.FileLog;
-import org.telegram.messenger.IMapsProvider$ICallableMethod;
-import org.telegram.messenger.IMapsProvider$ITouchInterceptor;
+import org.telegram.messenger.IMapsProvider.ICallableMethod;
+import org.telegram.messenger.IMapsProvider.ITouchInterceptor;
 import org.telegram.messenger.LanguageDetector;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
@@ -30,7 +31,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_messageEmpty;
+import org.telegram.tgnet.TLRPC.TL_messageEmpty;
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_takeout;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
@@ -62,7 +63,7 @@ import org.telegram.utils.code.highlight.PrismaHighlightingService;
 import org.telegram.utils.glass.GlassEngine;
 import org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable;
 
-public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListener, RecyclerListView.OnItemLongClickListener, AlertsCreator.ScheduleDatePickerDelegate, MessagesController.ErrorDelegate, LanguageDetector.ExceptionCallback, RecyclerAnimationScrollHelper.ScrollListener, ResultCallback, IMapsProvider$ITouchInterceptor, AvatarConstructorFragment.Delegate, RecyclerListView.OnItemClickListenerExtended, ChatAttachAlertAudioLayout.AudioSelectDelegate, MessagesStorage.LongCallback, eo0, TwoStepVerificationActivity.TwoStepVerificationActivityDelegate, ActionBarPopupWindow.onSizeChangedListener, PrismaHighlightingService.Callback, jy0 {
+public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListener, RecyclerListView.OnItemLongClickListener, AlertsCreator.ScheduleDatePickerDelegate, MessagesController.ErrorDelegate, LanguageDetector.ExceptionCallback, RecyclerAnimationScrollHelper.ScrollListener, ResultCallback, IMapsProvider.ITouchInterceptor, AvatarConstructorFragment.Delegate, RecyclerListView.OnItemClickListenerExtended, ChatAttachAlertAudioLayout.AudioSelectDelegate, MessagesStorage.LongCallback, eo0, TwoStepVerificationActivity.TwoStepVerificationActivityDelegate, ActionBarPopupWindow.onSizeChangedListener, PrismaHighlightingService.Callback, jy0 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -295,7 +296,7 @@ public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListe
                                 z4 = true;
                             }
                             for (TLRPC.Message message : list) {
-                                if (message != null && !(message instanceof TLRPC$TL_messageEmpty)) {
+                                if (message != null && !(message instanceof TLRPC.TL_messageEmpty)) {
                                     if (hashSet.add(Integer.valueOf(message.id))) {
                                         arrayList5.add(message);
                                     } else {
@@ -528,8 +529,8 @@ public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListe
     public final void onError(Throwable th) {
     }
 
-    @Override // org.telegram.messenger.IMapsProvider$ITouchInterceptor
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent, IMapsProvider$ICallableMethod iMapsProvider$ICallableMethod) {
+    @Override // org.telegram.messenger.IMapsProvider.ITouchInterceptor
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent, IMapsProvider.ICallableMethod iMapsProvider$ICallableMethod) {
         return ChatAttachAlertLocationLayout.z((ChatAttachAlertLocationLayout) this.b, (Theme.ResourcesProvider) this.c, motionEvent, iMapsProvider$ICallableMethod);
     }
 

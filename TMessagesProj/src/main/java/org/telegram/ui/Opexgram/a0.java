@@ -1,11 +1,12 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.messenger.Utilities;
 import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.view.View;
 import android.widget.FrameLayout;
 import java.util.concurrent.atomic.AtomicBoolean;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.tl.TL_account;
@@ -64,7 +65,7 @@ public final /* synthetic */ class a0 implements View.OnClickListener {
                 ((AIEditorAlert.CreateAiStyleAlert) obj2).lambda$new$8((Theme.ResourcesProvider) obj, view);
                 break;
             case 2:
-                ((Utilities$Callback) obj2).run((TL_aicompose.AiComposeTone) obj);
+                ((Utilities.Callback) obj2).run((TL_aicompose.AiComposeTone) obj);
                 break;
             case 3:
                 AcquiredGiftsSheet.m0((AcquiredGiftsSheet) obj2, (TL_stars.TL_StarGiftAuctionAcquiredGift) obj, view);
@@ -82,7 +83,7 @@ public final /* synthetic */ class a0 implements View.OnClickListener {
                 AffiliateProgramFragment.C((AffiliateProgramFragment) obj2, (Context) obj, view);
                 break;
             case 8:
-                AlertsCreator.lambda$createBirthdayPickerDialog$155((BottomSheet.Builder) obj2, (Utilities$Callback) obj, view);
+                AlertsCreator.lambda$createBirthdayPickerDialog$155((BottomSheet.Builder) obj2, (Utilities.Callback) obj, view);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
                 AlertsCreator.lambda$createScheduleDatePickerDialog$124((ActionBarMenuItem) obj2, (AlertsCreator.ScheduleDatePickerColors) obj, view);

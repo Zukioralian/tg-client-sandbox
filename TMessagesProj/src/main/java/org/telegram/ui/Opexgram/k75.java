@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.messenger.MessageObject;
 import androidx.recyclerview.widget.RecyclerView;
 import android.content.Context;
 import android.graphics.Canvas;
@@ -7,8 +8,8 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.MessageObject$GroupedMessagePosition;
-import org.telegram.messenger.MessageObject$GroupedMessages;
+import org.telegram.messenger.MessageObject.GroupedMessagePosition;
+import org.telegram.messenger.MessageObject.GroupedMessages;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.ChatActionCell;
 import org.telegram.ui.Cells.ChatMessageCell;
@@ -27,7 +28,7 @@ public final class k75 extends RecyclerListView {
     public final void dispatchDraw(Canvas canvas) {
         boolean z;
         ChatMessageCell chatMessageCell;
-        MessageObject$GroupedMessages currentMessagesGroup;
+        MessageObject.GroupedMessages currentMessagesGroup;
         r75 r75Var = this.a;
         ArrayList arrayList = r75Var.s;
         int childCount = getChildCount();
@@ -55,7 +56,7 @@ public final class k75 extends RecyclerListView {
             View childAt2 = getChildAt(i2);
             if ((childAt2 instanceof ChatMessageCell) && (currentMessagesGroup = (chatMessageCell = (ChatMessageCell) childAt2).getCurrentMessagesGroup()) != null && currentMessagesGroup.messages.size() != 1 && chatMessageCell.getCurrentPosition() != null) {
                 if (!arrayList.contains(currentMessagesGroup)) {
-                    MessageObject$GroupedMessages.TransitionParams transitionParams = currentMessagesGroup.transitionParams;
+                    MessageObject.GroupedMessages.TransitionParams transitionParams = currentMessagesGroup.transitionParams;
                     transitionParams.left = 0;
                     transitionParams.top = 0;
                     transitionParams.right = 0;
@@ -77,7 +78,7 @@ public final class k75 extends RecyclerListView {
                 if ((chatMessageCell.getCurrentPosition().flags & 8) == 0) {
                     backgroundDrawableBottom += AndroidUtilities.dp(10.0f);
                 }
-                MessageObject$GroupedMessages.TransitionParams transitionParams2 = currentMessagesGroup.transitionParams;
+                MessageObject.GroupedMessages.TransitionParams transitionParams2 = currentMessagesGroup.transitionParams;
                 int i3 = transitionParams2.top;
                 if (i3 == 0 || backgroundDrawableTop < i3) {
                     transitionParams2.top = backgroundDrawableTop;
@@ -98,19 +99,19 @@ public final class k75 extends RecyclerListView {
         }
         int i7 = 0;
         while (i7 < arrayList.size()) {
-            MessageObject$GroupedMessages messageObject$GroupedMessages = (MessageObject$GroupedMessages) arrayList.get(i7);
+            MessageObject.GroupedMessages messageObject$GroupedMessages = (MessageObject.GroupedMessages) arrayList.get(i7);
             ChatMessageCell chatMessageCell2 = messageObject$GroupedMessages.transitionParams.cell;
             float nonAnimationTranslationX = chatMessageCell2.getNonAnimationTranslationX(z);
-            MessageObject$GroupedMessages.TransitionParams transitionParams3 = messageObject$GroupedMessages.transitionParams;
+            MessageObject.GroupedMessages.TransitionParams transitionParams3 = messageObject$GroupedMessages.transitionParams;
             float f = transitionParams3.left + nonAnimationTranslationX + transitionParams3.offsetLeft;
             float translationY = chatMessageCell2.getTranslationY() + transitionParams3.top + transitionParams3.offsetTop;
-            MessageObject$GroupedMessages.TransitionParams transitionParams4 = messageObject$GroupedMessages.transitionParams;
+            MessageObject.GroupedMessages.TransitionParams transitionParams4 = messageObject$GroupedMessages.transitionParams;
             float f2 = transitionParams4.right + nonAnimationTranslationX + transitionParams4.offsetRight;
             float translationY2 = chatMessageCell2.getTranslationY() + transitionParams4.bottom + transitionParams4.offsetBottom;
-            MessageObject$GroupedMessages.TransitionParams transitionParams5 = messageObject$GroupedMessages.transitionParams;
+            MessageObject.GroupedMessages.TransitionParams transitionParams5 = messageObject$GroupedMessages.transitionParams;
             int i8 = i7;
             chatMessageCell2.drawBackground(canvas, (int) f, (int) translationY, (int) f2, (int) translationY2, transitionParams5.pinnedTop, transitionParams5.pinnedBotton, false, 0);
-            MessageObject$GroupedMessages.TransitionParams transitionParams6 = messageObject$GroupedMessages.transitionParams;
+            MessageObject.GroupedMessages.TransitionParams transitionParams6 = messageObject$GroupedMessages.transitionParams;
             transitionParams6.cell = null;
             transitionParams6.drawCaptionLayout = messageObject$GroupedMessages.hasCaption;
             i7 = i8 + 1;
@@ -145,7 +146,7 @@ public final class k75 extends RecyclerListView {
         int size3 = arrayList3.size();
         for (int i11 = 0; i11 < size3; i11++) {
             ChatMessageCell chatMessageCell5 = (ChatMessageCell) arrayList3.get(i11);
-            MessageObject$GroupedMessagePosition currentPosition = chatMessageCell5.getCurrentPosition();
+            MessageObject.GroupedMessagePosition currentPosition = chatMessageCell5.getCurrentPosition();
             boolean z2 = currentPosition != null && (currentPosition.flags & 1) == 0;
             if (chatMessageCell5.getTransitionParams().wasDraw) {
                 canvas.save();
@@ -160,7 +161,7 @@ public final class k75 extends RecyclerListView {
         int size4 = arrayList2.size();
         for (int i12 = 0; i12 < size4; i12++) {
             ChatMessageCell chatMessageCell6 = (ChatMessageCell) arrayList2.get(i12);
-            MessageObject$GroupedMessagePosition currentPosition2 = chatMessageCell6.getCurrentPosition();
+            MessageObject.GroupedMessagePosition currentPosition2 = chatMessageCell6.getCurrentPosition();
             if ((currentPosition2 == null || (currentPosition2.flags & 1) != 0) && chatMessageCell6.getTransitionParams().wasDraw) {
                 canvas.save();
                 canvas.translate(chatMessageCell6.getNonAnimationTranslationX(false) + chatMessageCell6.getLeft(), chatMessageCell6.getY());
@@ -212,7 +213,7 @@ public final class k75 extends RecyclerListView {
                 chatMessageCell.drawOutboundsContent(canvas);
                 canvas.restore();
             }
-            MessageObject$GroupedMessagePosition currentPosition = chatMessageCell.getCurrentPosition();
+            MessageObject.GroupedMessagePosition currentPosition = chatMessageCell.getCurrentPosition();
             boolean z3 = true;
             if (currentPosition != null) {
                 if (currentPosition.last) {
@@ -231,7 +232,7 @@ public final class k75 extends RecyclerListView {
             }
             ImageReceiver avatarImage = chatMessageCell.getAvatarImage();
             if (avatarImage != null) {
-                MessageObject$GroupedMessages currentMessagesGroup = chatMessageCell.getCurrentMessagesGroup();
+                MessageObject.GroupedMessages currentMessagesGroup = chatMessageCell.getCurrentMessagesGroup();
                 int y3 = (int) view.getY();
                 if (chatMessageCell.drawPinnedBottom()) {
                     RecyclerView.ViewHolder childViewHolder = getChildViewHolder(view);

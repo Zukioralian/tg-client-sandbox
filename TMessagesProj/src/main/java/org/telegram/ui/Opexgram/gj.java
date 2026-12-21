@@ -10,7 +10,7 @@ import org.telegram.messenger.ChannelBoostsController;
 import org.telegram.messenger.FileRefController;
 import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessageObject;
-import org.telegram.messenger.MessageObject$GroupedMessages;
+import org.telegram.messenger.MessageObject.GroupedMessages;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.PushListenerController;
 import org.telegram.messenger.Utilities;
@@ -78,7 +78,7 @@ public final /* synthetic */ class gj implements Utilities.Callback {
                 ChannelBoostsController.c((ChannelBoostsController.CanApplyBoost) this.b, (TL_stories.TL_premium_boostsStatus) this.c, (Utilities.Callback) this.d, (TL_stories.TL_premium_myBoosts) obj);
                 break;
             case 6:
-                ((ChatActivity) this.b).lambda$processSelectedOption$360((MessageObject$GroupedMessages) this.c, (MessageObject) this.d, (Long) obj);
+                ((ChatActivity) this.b).lambda$processSelectedOption$360((MessageObject.GroupedMessages) this.c, (MessageObject) this.d, (Long) obj);
                 break;
             case 7:
                 ((ChatActivity) this.b).lambda$didPressPhoneNumber$495((TLRPC.User) this.c, (String) this.d, (Boolean) obj);

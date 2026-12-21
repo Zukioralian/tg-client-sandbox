@@ -10,7 +10,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_messages_saveGif;
+import org.telegram.tgnet.TLRPC.TL_messages_saveGif;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_feed;
 import org.telegram.tgnet.tl.TL_stars;
@@ -91,7 +91,7 @@ public final /* synthetic */ class a02 implements RequestDelegate {
                 LoginActivity.PhoneView.a((LoginActivity.PhoneView) obj2, (HashMap) obj, tLObject, tL_error);
                 break;
             case 13:
-                ((MediaDataController) obj2).lambda$removeRecentGif$24((TLRPC$TL_messages_saveGif) obj, tLObject, tL_error);
+                ((MediaDataController) obj2).lambda$removeRecentGif$24((TLRPC.TL_messages_saveGif) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 ((MediaDataController) obj2).lambda$saveToRingtones$206((TLRPC.Document) obj, tLObject, tL_error);

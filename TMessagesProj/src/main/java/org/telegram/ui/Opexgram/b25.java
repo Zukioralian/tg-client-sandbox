@@ -1,4 +1,6 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_stories;
 import android.content.Context;
 import android.graphics.Bitmap;
 import java.io.File;
@@ -13,10 +15,10 @@ import org.telegram.messenger.UserNameResolver;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv$pageTableCell;
+import org.telegram.tgnet.tl.TL_iv.pageTableCell;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_stars$TL_starGiftCollection;
-import org.telegram.tgnet.tl.TL_stories$StoryItem;
+import org.telegram.tgnet.tl.TL_stars.TL_starGiftCollection;
+import org.telegram.tgnet.tl.TL_stories.StoryItem;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Cells.ChatMessageCell;
 import org.telegram.ui.Components.BulletinFactory;
@@ -73,7 +75,7 @@ public final /* synthetic */ class b25 implements Runnable {
                 ProfileActivity.A1((ProfileActivity) obj2, (String) obj, i);
                 break;
             case 1:
-                ((ProfileGiftsContainer) obj2).lambda$new$6(i, (TL_stars$TL_starGiftCollection) obj);
+                ((ProfileGiftsContainer) obj2).lambda$new$6(i, (TL_stars.TL_starGiftCollection) obj);
                 break;
             case 2:
                 AndroidUtilities.runOnUIThread(new b25(obj2, i, (Object) a75.e((Bitmap) obj), (byte) 3));
@@ -120,7 +122,7 @@ public final /* synthetic */ class b25 implements Runnable {
                 ReportBottomSheet.M0((Runnable) obj2, (BulletinFactory) obj, i);
                 break;
             case 6:
-                RichEditorListView.lambda$applyEditInsideTable$91((RichTableCell) obj2, (TL_iv$pageTableCell) obj, i);
+                RichEditorListView.lambda$applyEditInsideTable$91((RichTableCell) obj2, (TL_iv.pageTableCell) obj, i);
                 break;
             case 7:
                 SecretChatHelper.o((SecretChatHelper) obj2, (TLRPC.Message) obj, i);
@@ -135,7 +137,7 @@ public final /* synthetic */ class b25 implements Runnable {
                 SharedMediaLayout.A0((SharedMediaLayout) obj2, i, (RecyclerListView) obj);
                 break;
             case 11:
-                SharedMediaLayout.q((SharedMediaLayout) obj2, i, (TL_stories$StoryItem) obj);
+                SharedMediaLayout.q((SharedMediaLayout) obj2, i, (TL_stories.StoryItem) obj);
                 break;
             case 12:
                 SlotsDrawable.s((SlotsDrawable) obj2, i, (ChatMessageCell) obj);

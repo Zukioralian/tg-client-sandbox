@@ -8,7 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.MessagesController;
-import org.telegram.messenger.MessagesController$DialogFilter;
+import org.telegram.messenger.MessagesController.DialogFilter;
 
 public abstract class dg4 {
     public static final HashMap a;
@@ -62,7 +62,7 @@ public abstract class dg4 {
         return num.intValue();
     }
 
-    public static int c(MessagesController$DialogFilter messagesController$DialogFilter) {
+    public static int c(MessagesController.DialogFilter messagesController$DialogFilter) {
         String a2;
         if (messagesController$DialogFilter == null || messagesController$DialogFilter.isDefault()) {
             a2 = li7.a(-157403982206504L);

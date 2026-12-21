@@ -10,7 +10,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_config;
+import org.telegram.tgnet.TLRPC.TL_config;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Adapters.DialogsSearchAdapter;
@@ -111,7 +111,7 @@ public final /* synthetic */ class v8 implements Runnable {
                 ChatListViewPaddingsAnimator.a((ChatListViewPaddingsAnimator) obj, i);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ConnectionsManager.lambda$onUpdateConfig$22(i, (TLRPC$TL_config) obj);
+                ConnectionsManager.lambda$onUpdateConfig$22(i, (TLRPC.TL_config) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 CreateBotAlert.n((BottomSheet) obj, i);

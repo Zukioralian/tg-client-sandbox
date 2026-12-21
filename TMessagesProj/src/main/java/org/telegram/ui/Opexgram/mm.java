@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.tgnet.TLRPC;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.car.app.navigation.model.Maneuver;
 import java.io.File;
@@ -12,7 +13,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.camera.Size;
 import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC$TL_contact;
+import org.telegram.tgnet.TLRPC.TL_contact;
 import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.CacheControlActivity;
 import org.telegram.ui.ChatActivity;
@@ -87,7 +88,7 @@ public final /* synthetic */ class mm implements Comparator {
             case 21:
                 return ChatUsersActivity.r((TLObject) obj, (TLObject) obj2);
             case 22:
-                lambda$getContactsHash$26 = ContactsController.lambda$getContactsHash$26((TLRPC$TL_contact) obj, (TLRPC$TL_contact) obj2);
+                lambda$getContactsHash$26 = ContactsController.lambda$getContactsHash$26((TLRPC.TL_contact) obj, (TLRPC.TL_contact) obj2);
                 return lambda$getContactsHash$26;
             case 23:
                 return DataAutoDownloadActivity.e((DownloadController.Preset) obj, (DownloadController.Preset) obj2);

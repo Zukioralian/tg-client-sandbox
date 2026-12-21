@@ -12,7 +12,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.voip.GroupCallMessagesController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_messages_deleteScheduledMessages;
+import org.telegram.tgnet.TLRPC.TL_messages_deleteScheduledMessages;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.ChatNotificationsPopupWrapper;
 import org.telegram.ui.LaunchActivity;
@@ -71,7 +71,7 @@ public final /* synthetic */ class oo implements Runnable {
                 ((MediaDataController) obj2).lambda$loadPinnedMessages$163(this.b, this.c, (ArrayList) obj);
                 break;
             case 8:
-                ((MessagesStorage) obj2).lambda$loadPendingTasks$35(this.b, this.c, (TLRPC$TL_messages_deleteScheduledMessages) obj);
+                ((MessagesStorage) obj2).lambda$loadPendingTasks$35(this.b, this.c, (TLRPC.TL_messages_deleteScheduledMessages) obj);
                 break;
             case 9:
                 ((MessagesStorage) obj2).lambda$loadPendingTasks$27(this.b, (TLRPC.InputPeer) obj, this.c);

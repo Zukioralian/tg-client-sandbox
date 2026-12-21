@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.content.Context;
 import android.media.MediaRoute2Info;
 import android.media.MediaRouter2;
-import android.media.MediaRouter2$RouteCallback;
+import android.media.MediaRouter2.RouteCallback;
 import android.media.RouteDiscoveryPreference;
 import android.os.Build;
 import android.os.Bundle;
@@ -22,7 +22,7 @@ public final class ef3 extends vg3 {
     public final MediaRouter2 n;
     public final zd7 p;
     public final ArrayMap r;
-    public final MediaRouter2$RouteCallback s;
+    public final MediaRouter2.RouteCallback s;
     public final df3 t;
     public final ze3 v;
     public final ip w;
@@ -100,7 +100,7 @@ public final class ef3 extends vg3 {
         RouteDiscoveryPreference build;
         String str;
         int i = eh3.c == null ? 0 : eh3.c().B;
-        MediaRouter2$RouteCallback mediaRouter2$RouteCallback = this.s;
+        MediaRouter2.RouteCallback mediaRouter2$RouteCallback = this.s;
         ze3 ze3Var = this.v;
         df3 df3Var = this.t;
         if (i <= 0) {

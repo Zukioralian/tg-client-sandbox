@@ -1,9 +1,10 @@
 package org.telegram.ui.Opexgram;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.tgnet.tl.TL_aicompose;
 import org.telegram.ui.Components.AIEditorAlert;
 
-public final /* synthetic */ class j implements Utilities$Callback {
+public final /* synthetic */ class j implements Utilities.Callback {
     public final /* synthetic */ byte a;
     public final /* synthetic */ AIEditorAlert b;
 
@@ -12,7 +13,7 @@ public final /* synthetic */ class j implements Utilities$Callback {
         this.b = aIEditorAlert;
     }
 
-    @Override // org.telegram.messenger.Utilities$Callback
+    @Override // org.telegram.messenger.Utilities.Callback
     public final void run(Object obj) {
         byte b = this.a;
         AIEditorAlert aIEditorAlert = this.b;

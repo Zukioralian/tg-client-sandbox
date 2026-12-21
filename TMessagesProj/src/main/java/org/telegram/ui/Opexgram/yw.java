@@ -2,16 +2,16 @@ package org.telegram.ui.Opexgram;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.hardware.biometrics.BiometricPrompt;
-import android.hardware.biometrics.BiometricPrompt$AuthenticationCallback;
+import android.hardware.biometrics.BiometricPrompt.AuthenticationCallback;
 import android.os.CancellationSignal;
 import java.util.concurrent.Executor;
 
 public abstract class yw {
-    public static void a(BiometricPrompt biometricPrompt, BiometricPrompt.CryptoObject cryptoObject, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
+    public static void a(BiometricPrompt biometricPrompt, BiometricPrompt.CryptoObject cryptoObject, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt.AuthenticationCallback biometricPrompt$AuthenticationCallback) {
         biometricPrompt.authenticate(cryptoObject, cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
     }
 
-    public static void b(BiometricPrompt biometricPrompt, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt$AuthenticationCallback biometricPrompt$AuthenticationCallback) {
+    public static void b(BiometricPrompt biometricPrompt, CancellationSignal cancellationSignal, Executor executor, BiometricPrompt.AuthenticationCallback biometricPrompt$AuthenticationCallback) {
         biometricPrompt.authenticate(cancellationSignal, executor, biometricPrompt$AuthenticationCallback);
     }
 

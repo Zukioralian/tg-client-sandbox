@@ -1,4 +1,6 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.Utilities;
 import android.content.Context;
 import android.graphics.SurfaceTexture;
 import android.view.View;
@@ -11,8 +13,8 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.LocationController;
 import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessageObject;
-import org.telegram.messenger.NotificationCenter$NotificationCenterDelegate;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.NotificationCenter.NotificationCenterDelegate;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.messenger.voip.Instance;
@@ -83,7 +85,7 @@ public final /* synthetic */ class a4 implements Runnable {
                 ArticleViewer.s0((ArticleViewer) obj2, i, (Browser.Progress) obj);
                 break;
             case 5:
-                BotShareSheet.lambda$loadWebPagePreview$8((int[]) obj2, i, (NotificationCenter$NotificationCenterDelegate[]) obj);
+                BotShareSheet.lambda$loadWebPagePreview$8((int[]) obj2, i, (NotificationCenter.NotificationCenterDelegate[]) obj);
                 break;
             case 6:
                 BusinessLinksController.l((BusinessLinksController) obj2, i, (TL_account.TL_businessChatLink) obj);
@@ -128,7 +130,7 @@ public final /* synthetic */ class a4 implements Runnable {
                 FileLoader.c((FileLoader) obj2, (String) obj, i);
                 break;
             case 20:
-                FolderBottomSheet.lambda$showForDeletion$2(i, (BaseFragment) obj2, (Utilities$Callback) obj);
+                FolderBottomSheet.lambda$showForDeletion$2(i, (BaseFragment) obj2, (Utilities.Callback) obj);
                 break;
             case 21:
                 ((FoundEmojiPacksRecyclerView) obj2).lambda$scrollOnSelect$1((View) obj, i);

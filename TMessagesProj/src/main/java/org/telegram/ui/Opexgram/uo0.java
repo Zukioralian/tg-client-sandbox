@@ -10,8 +10,8 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_messages_getHistory;
-import org.telegram.tgnet.TLRPC$TL_messages_getReplies;
+import org.telegram.tgnet.TLRPC.TL_messages_getHistory;
+import org.telegram.tgnet.TLRPC.TL_messages_getReplies;
 import org.telegram.tgnet.tl.TL_takeout;
 
 public final class uo0 {
@@ -94,7 +94,7 @@ public final class uo0 {
         boolean z = zp0Var.c != 0;
         TLRPC.InputPeer inputPeer = zp0Var.d;
         if (z) {
-            TLRPC$TL_messages_getReplies tLRPC$TL_messages_getReplies = new TLRPC$TL_messages_getReplies();
+            TLRPC.TL_messages_getReplies tLRPC$TL_messages_getReplies = new TLRPC.TL_messages_getReplies();
             tLRPC$TL_messages_getReplies.peer = inputPeer;
             tLRPC$TL_messages_getReplies.msg_id = zp0Var.c;
             tLRPC$TL_messages_getReplies.offset_id = 0;
@@ -102,7 +102,7 @@ public final class uo0 {
             tLRPC$TL_messages_getReplies.limit = 1;
             d = fo0Var.d(tLRPC$TL_messages_getReplies);
         } else {
-            TLRPC$TL_messages_getHistory tLRPC$TL_messages_getHistory = new TLRPC$TL_messages_getHistory();
+            TLRPC.TL_messages_getHistory tLRPC$TL_messages_getHistory = new TLRPC.TL_messages_getHistory();
             tLRPC$TL_messages_getHistory.peer = inputPeer;
             tLRPC$TL_messages_getHistory.offset_id = 0;
             tLRPC$TL_messages_getHistory.add_offset = max;
@@ -312,7 +312,7 @@ public final class uo0 {
             boolean z = zp0Var.c != 0;
             TLRPC.InputPeer inputPeer = zp0Var.d;
             if (z) {
-                TLRPC$TL_messages_getReplies tLRPC$TL_messages_getReplies = new TLRPC$TL_messages_getReplies();
+                TLRPC.TL_messages_getReplies tLRPC$TL_messages_getReplies = new TLRPC.TL_messages_getReplies();
                 tLRPC$TL_messages_getReplies.peer = inputPeer;
                 tLRPC$TL_messages_getReplies.msg_id = zp0Var.c;
                 tLRPC$TL_messages_getReplies.offset_id = i4;
@@ -320,7 +320,7 @@ public final class uo0 {
                 tLRPC$TL_messages_getReplies.limit = 100;
                 d = fo0Var.d(tLRPC$TL_messages_getReplies);
             } else {
-                TLRPC$TL_messages_getHistory tLRPC$TL_messages_getHistory = new TLRPC$TL_messages_getHistory();
+                TLRPC.TL_messages_getHistory tLRPC$TL_messages_getHistory = new TLRPC.TL_messages_getHistory();
                 tLRPC$TL_messages_getHistory.peer = inputPeer;
                 tLRPC$TL_messages_getHistory.offset_id = i4;
                 tLRPC$TL_messages_getHistory.add_offset = i5;

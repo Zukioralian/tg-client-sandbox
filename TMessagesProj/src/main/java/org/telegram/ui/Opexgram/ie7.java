@@ -1,11 +1,12 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.messenger.IMapsProvider;
 import android.location.Location;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
 import org.telegram.messenger.GoogleMapsProvider;
-import org.telegram.messenger.IMapsProvider$OnCameraMoveStartedListener;
-import org.telegram.messenger.IMapsProvider$OnMarkerClickListener;
+import org.telegram.messenger.IMapsProvider.OnCameraMoveStartedListener;
+import org.telegram.messenger.IMapsProvider.OnMarkerClickListener;
 
 public final class ie7 extends o87 {
     public final /* synthetic */ byte b = 4;
@@ -34,7 +35,7 @@ public final class ie7 extends o87 {
                     }
                     fq7.a(parcel);
                     x01 x01Var = (x01) obj;
-                    lambda$setOnMarkerClickListener$1 = ((GoogleMapsProvider.GoogleMapImpl) x01Var.b).lambda$setOnMarkerClickListener$1((IMapsProvider$OnMarkerClickListener) x01Var.c, new m63(ze7Var));
+                    lambda$setOnMarkerClickListener$1 = ((GoogleMapsProvider.GoogleMapImpl) x01Var.b).lambda$setOnMarkerClickListener$1((IMapsProvider.OnMarkerClickListener) x01Var.c, new m63(ze7Var));
                     parcel2.writeNoException();
                     parcel2.writeInt(lambda$setOnMarkerClickListener$1 ? 1 : 0);
                     break;
@@ -83,7 +84,7 @@ public final class ie7 extends o87 {
                 if (i == 1) {
                     int readInt = parcel.readInt();
                     fq7.a(parcel);
-                    GoogleMapsProvider.GoogleMapImpl.lambda$setOnCameraMoveStartedListener$0((IMapsProvider$OnCameraMoveStartedListener) ((rr1) obj).b, readInt);
+                    GoogleMapsProvider.GoogleMapImpl.lambda$setOnCameraMoveStartedListener$0((IMapsProvider.OnCameraMoveStartedListener) ((rr1) obj).b, readInt);
                     parcel2.writeNoException();
                     break;
                 }

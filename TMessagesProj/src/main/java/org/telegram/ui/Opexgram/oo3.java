@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.ui.Adapters.DialogsSearchAdapter;
 import androidx.car.app.navigation.model.Maneuver;
 import java.util.Comparator;
 import org.telegram.messenger.MessageObject;
@@ -11,7 +12,7 @@ import org.telegram.messenger.SharedConfig;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.Adapters.DialogsSearchAdapter$DialogSearchResult;
+import org.telegram.ui.Adapters.DialogsSearchAdapter.DialogSearchResult;
 import org.telegram.ui.Business.OpeningHoursActivity;
 import org.telegram.ui.Business.QuickRepliesController;
 import org.telegram.ui.Components.PasscodeView;
@@ -74,7 +75,7 @@ public final /* synthetic */ class oo3 implements Comparator {
                 lambda$processLoadedFilterPeersInternal$87 = MessagesStorage.lambda$processLoadedFilterPeersInternal$87((MessagesController.DialogFilter) obj, (MessagesController.DialogFilter) obj2);
                 return lambda$processLoadedFilterPeersInternal$87;
             case 9:
-                lambda$localSearch$283 = MessagesStorage.lambda$localSearch$283((DialogsSearchAdapter$DialogSearchResult) obj, (DialogsSearchAdapter$DialogSearchResult) obj2);
+                lambda$localSearch$283 = MessagesStorage.lambda$localSearch$283((DialogsSearchAdapter.DialogSearchResult) obj, (DialogsSearchAdapter.DialogSearchResult) obj2);
                 return lambda$localSearch$283;
             case 10:
                 lambda$getMessagesInternal$180 = MessagesStorage.lambda$getMessagesInternal$180((TLRPC.Message) obj, (TLRPC.Message) obj2);

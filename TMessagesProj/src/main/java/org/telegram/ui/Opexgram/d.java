@@ -8,7 +8,7 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_error;
+import org.telegram.tgnet.TLRPC.TL_error;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog;
@@ -48,25 +48,25 @@ public final /* synthetic */ class d implements Utilities.Callback2 {
         Object obj5 = this.b;
         switch (b) {
             case 0:
-                AIEditorAlert.E0((AIEditorAlert) obj5, (SimpleTextView) obj4, this.d, (TLRPC.TL_messages_composeMessageWithAI) obj3, (TLRPC.TL_composedMessageWithAI) obj, (TLRPC$TL_error) obj2);
+                AIEditorAlert.E0((AIEditorAlert) obj5, (SimpleTextView) obj4, this.d, (TLRPC.TL_messages_composeMessageWithAI) obj3, (TLRPC.TL_composedMessageWithAI) obj, (TLRPC.TL_error) obj2);
                 break;
             case 1:
-                AIEditorAlert.n0((AIEditorAlert) obj5, (SimpleTextView) obj4, this.d, (TLRPC.TL_messages_composeRichMessageWithAI) obj3, (TLRPC.TL_composedRichMessageWithAI) obj, (TLRPC$TL_error) obj2);
+                AIEditorAlert.n0((AIEditorAlert) obj5, (SimpleTextView) obj4, this.d, (TLRPC.TL_messages_composeRichMessageWithAI) obj3, (TLRPC.TL_composedRichMessageWithAI) obj, (TLRPC.TL_error) obj2);
                 break;
             case 2:
-                ArticleViewer.V((ArticleViewer.BlockChannelCell) obj5, this.d, (TLRPC.TL_channels_joinChannel) obj4, (TLRPC.Chat) obj3, (TLRPC.ChatInviteJoinResult) obj, (TLRPC$TL_error) obj2);
+                ArticleViewer.V((ArticleViewer.BlockChannelCell) obj5, this.d, (TLRPC.TL_channels_joinChannel) obj4, (TLRPC.Chat) obj3, (TLRPC.ChatInviteJoinResult) obj, (TLRPC.TL_error) obj2);
                 break;
             case 3:
-                BotShareSheet.p0((int[]) obj5, (Utilities.Callback) obj4, (NotificationCenter.NotificationCenterDelegate[]) obj3, this.d, (TL_account.webPagePreview) obj, (TLRPC$TL_error) obj2);
+                BotShareSheet.p0((int[]) obj5, (Utilities.Callback) obj4, (NotificationCenter.NotificationCenterDelegate[]) obj3, this.d, (TL_account.webPagePreview) obj, (TLRPC.TL_error) obj2);
                 break;
             case 4:
                 CacheFetcher.b((CacheFetcher) obj5, (Pair) obj4, this.e, this.d, (Long) obj, obj2);
                 break;
             case 5:
-                CommunityUtils.f((AlertDialog[]) obj5, (BaseFragment) obj4, this.d, (TLRPC.Chat) obj3, (ArrayList) obj, (TLRPC$TL_error) obj2);
+                CommunityUtils.f((AlertDialog[]) obj5, (BaseFragment) obj4, this.d, (TLRPC.Chat) obj3, (ArrayList) obj, (TLRPC.TL_error) obj2);
                 break;
             case 6:
-                GiftOfferSheet.lambda$openOfferAcceptAlert$10(this.d, (BaseFragment) obj5, (Browser.Progress) obj4, (AlertDialog) obj3, (TLRPC.Updates) obj, (TLRPC$TL_error) obj2);
+                GiftOfferSheet.lambda$openOfferAcceptAlert$10(this.d, (BaseFragment) obj5, (Browser.Progress) obj4, (AlertDialog) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 7:
                 PasskeysActivity.f((ButtonWithCounterView) obj5, (Context) obj4, (BottomSheet) obj3, this.d, (TL_account.Passkey) obj, (String) obj2);

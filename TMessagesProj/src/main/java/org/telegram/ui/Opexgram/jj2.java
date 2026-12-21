@@ -1,5 +1,4 @@
 package org.telegram.ui.Opexgram;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.Set;
 
@@ -24,15 +23,4 @@ public abstract class jj2 extends wj2 {
         return c;
     }
 
-    @Override // wj2, java.util.Map
-    public final Collection values() {
-        fb5 fb5Var = ((fb5) this).l;
-        ek2 ek2Var = fb5Var.b;
-        if (ek2Var != null) {
-            return ek2Var;
-        }
-        jb5 c = fb5Var.c();
-        fb5Var.b = c;
-        return c;
-    }
 }

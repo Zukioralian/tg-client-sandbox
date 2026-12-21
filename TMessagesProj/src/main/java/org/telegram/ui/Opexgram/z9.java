@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.app.Activity;
 import android.content.DialogInterface;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.AiAlways;
@@ -39,7 +39,7 @@ public final /* synthetic */ class z9 implements DialogInterface.OnDismissListen
                 AlertsCreator.lambda$createSimpleTextInputAlert$16((AlertsCreator.ThemedCursorEditText) obj3, (BaseFragment) obj2, (Activity) obj, dialogInterface);
                 break;
             case 1:
-                AlertsCreator.lambda$createTimePickerDialog$115((Utilities$Callback) obj3, (NumberPicker) obj2, (NumberPicker) obj, dialogInterface);
+                AlertsCreator.lambda$createTimePickerDialog$115((Utilities.Callback) obj3, (NumberPicker) obj2, (NumberPicker) obj, dialogInterface);
                 break;
             case 2:
                 AuctionBidSheet.n0((EditTextCaption) obj3, (BaseFragment) obj2, (Activity) obj, dialogInterface);
@@ -54,7 +54,7 @@ public final /* synthetic */ class z9 implements DialogInterface.OnDismissListen
                 LoginActivity.PhoneView.o((LoginActivity.PhoneView) obj3, (AlertDialog) obj2, (boolean[]) obj, dialogInterface);
                 break;
             default:
-                SetupEmojiStatusSheet.f((boolean[]) obj3, (boolean[]) obj2, (Utilities$Callback) obj, dialogInterface);
+                SetupEmojiStatusSheet.f((boolean[]) obj3, (boolean[]) obj2, (Utilities.Callback) obj, dialogInterface);
                 break;
         }
     }

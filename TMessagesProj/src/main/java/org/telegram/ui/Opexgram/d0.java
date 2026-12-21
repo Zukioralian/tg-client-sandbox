@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.messenger.Utilities;
 import android.app.Activity;
 import android.content.Context;
 import android.view.View;
@@ -6,7 +7,7 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.MessageObject;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
@@ -134,13 +135,13 @@ public final /* synthetic */ class d0 implements View.OnClickListener {
                 ChooseDownloadQualityLayout.a((ChooseDownloadQualityLayout) obj3, (MessageObject) obj2, (VideoPlayer.Quality) obj, view);
                 break;
             case 21:
-                CommunityAddOptionsSheet.o0((CommunityAddOptionsSheet) obj3, (Utilities$Callback) obj2, (TLRPC.Chat) obj, view);
+                CommunityAddOptionsSheet.o0((CommunityAddOptionsSheet) obj3, (Utilities.Callback) obj2, (TLRPC.Chat) obj, view);
                 break;
             case 22:
                 ContactAddActivity.l((ContactAddActivity) obj3, (Context) obj2, (TLRPC.User) obj, view);
                 break;
             case 23:
-                ((CreateRtmpStreamBottomSheet) obj3).lambda$new$2((Utilities$Callback) obj2, (ButtonWithCounterView) obj, view);
+                ((CreateRtmpStreamBottomSheet) obj3).lambda$new$2((Utilities.Callback) obj2, (ButtonWithCounterView) obj, view);
                 break;
             case 24:
                 ((CreateRtmpStreamBottomSheet.TextDetailCellFactory) obj3).lambda$createView$0((Context) obj2, (TextDetailCell) obj, view);

@@ -9,7 +9,7 @@ import org.telegram.messenger.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_account_saveMusic;
+import org.telegram.tgnet.TLRPC.TL_account_saveMusic;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.BulletinFactory;
@@ -108,7 +108,7 @@ public final class n35 {
         }
         TLRPC.Document document = (TLRPC.Document) arrayList.remove(0);
         this.g.add(Long.valueOf(document.id));
-        TLRPC$TL_account_saveMusic tLRPC$TL_account_saveMusic = new TLRPC$TL_account_saveMusic();
+        TLRPC.TL_account_saveMusic tLRPC$TL_account_saveMusic = new TLRPC.TL_account_saveMusic();
         tLRPC$TL_account_saveMusic.unsave = true;
         TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
         tLRPC$TL_account_saveMusic.id = tL_inputDocument;

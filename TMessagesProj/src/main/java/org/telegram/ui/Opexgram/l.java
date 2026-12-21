@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.messenger.NotificationCenter;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.SurfaceTexture;
@@ -11,9 +12,9 @@ import java.util.concurrent.CountDownLatch;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesStorage;
-import org.telegram.messenger.NotificationCenter$NotificationCenterDelegate;
+import org.telegram.messenger.NotificationCenter.NotificationCenterDelegate;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.camera.CameraSession;
@@ -81,19 +82,19 @@ public final /* synthetic */ class l implements Runnable {
                 AlertsCreator.lambda$createScheduleDatePickerDialog$130((int[]) this.b, (int[]) this.c, (String[]) this.d, (TextView) this.e);
                 break;
             case 2:
-                AlertsCreator.lambda$showAddBrowserException$24((AlertsCreator.ThemedCursorEditText) this.b, (Utilities$Callback) this.c, (AlertDialog[]) this.d, (View) this.e);
+                AlertsCreator.lambda$showAddBrowserException$24((AlertsCreator.ThemedCursorEditText) this.b, (Utilities.Callback) this.c, (AlertDialog[]) this.d, (View) this.e);
                 break;
             case 3:
                 AndroidUtilities.g((boolean[]) this.b, (ButtonSpan.TextViewButtons[]) this.c, (ProxySettings) this.d, (Activity) this.e);
                 break;
             case 4:
-                BoostRepository.lambda$getGiveawayInfo$46((TLRPC.TL_error) this.b, (Utilities$Callback) this.c, (TLObject) this.d, (Utilities$Callback) this.e);
+                BoostRepository.lambda$getGiveawayInfo$46((TLRPC.TL_error) this.b, (Utilities.Callback) this.c, (TLObject) this.d, (Utilities.Callback) this.e);
                 break;
             case 5:
                 BotInvite.b((ArrayList) this.c, (String) this.d, (TLObject) this.b, (TLRPC.TL_error) this.e);
                 break;
             case 6:
-                BotVerifySheet.b((ButtonWithCounterView) this.b, (TLObject) this.c, (BottomSheet) this.d, (Utilities$Callback) this.e);
+                BotVerifySheet.b((ButtonWithCounterView) this.b, (TLObject) this.c, (BottomSheet) this.d, (Utilities.Callback) this.e);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
                 BusinessLinksController.m((BusinessLinksController) this.b, (TLObject) this.c, (TL_account.TL_businessChatLink) this.d, (Runnable) this.e);
@@ -122,7 +123,7 @@ public final /* synthetic */ class l implements Runnable {
                 ChatActivity.V1((ChatActivity) this.b, (BaseFragment) this.c, (MessageObject) this.d, (INavigationLayout) this.e);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
-                ChatActivity.P7((ChatActivity) this.b, (Browser.Progress) this.c, (TLObject) this.d, (Utilities$Callback) this.e);
+                ChatActivity.P7((ChatActivity) this.b, (Browser.Progress) this.c, (TLObject) this.d, (Utilities.Callback) this.e);
                 break;
             case 16:
                 ChatActivity.g4((ChatActivity) this.b, (MessageObject) this.c, (AlertDialog) this.d, (boolean[]) this.e);
@@ -178,7 +179,7 @@ public final /* synthetic */ class l implements Runnable {
         }
     }
 
-    public /* synthetic */ l(NotificationCenter$NotificationCenterDelegate notificationCenter$NotificationCenterDelegate, Context context, Object obj, Object obj2, byte b) {
+    public /* synthetic */ l(NotificationCenter.NotificationCenterDelegate notificationCenter$NotificationCenterDelegate, Context context, Object obj, Object obj2, byte b) {
         this.a = b;
         this.b = notificationCenter$NotificationCenterDelegate;
         this.d = context;

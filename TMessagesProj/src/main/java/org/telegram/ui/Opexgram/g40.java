@@ -18,7 +18,7 @@ import org.telegram.messenger.broadcast.BroadcastNetwork;
 import org.telegram.messenger.camera.CameraController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_messages_invitedUsers;
+import org.telegram.tgnet.TLRPC.TL_messages_invitedUsers;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog;
@@ -90,7 +90,7 @@ public final /* synthetic */ class g40 implements Runnable {
                 ((MessagesController) obj3).lambda$checkChatInviter$392(j, (ArrayList) obj2, (TLRPC.TL_channels_channelParticipant) obj);
                 break;
             case 11:
-                ((MessagesController) obj3).lambda$addUserToChat$315((Utilities.Callback) obj2, (TLRPC$TL_messages_invitedUsers) obj, j);
+                ((MessagesController) obj3).lambda$addUserToChat$315((Utilities.Callback) obj2, (TLRPC.TL_messages_invitedUsers) obj, j);
                 break;
             case 12:
                 ((MessagesController) obj3).lambda$updateChannelUserName$305(j, (String) obj2, (Runnable) obj);

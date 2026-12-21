@@ -13,8 +13,8 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_chatAdminRights;
-import org.telegram.tgnet.TLRPC$TL_users_userFull;
+import org.telegram.tgnet.TLRPC.TL_chatAdminRights;
+import org.telegram.tgnet.TLRPC.TL_users_userFull;
 import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_stars;
@@ -29,8 +29,8 @@ import org.telegram.ui.Stars.StarsIntroActivity;
 public final class ld4 extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
     public int a;
     public TL_bots.BotMenuButton b;
-    public TLRPC$TL_chatAdminRights c;
-    public TLRPC$TL_chatAdminRights d;
+    public TLRPC.TL_chatAdminRights c;
+    public TLRPC.TL_chatAdminRights d;
     public boolean e;
     public TL_stars.StarsAmount f;
     public long h;
@@ -115,7 +115,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
             x93.s(R.string.OpexgramBotGroupsChannels, arrayList);
             int i8 = R.drawable.msg_groups;
             String string4 = LocaleController.getString(R.string.OpexgramBotGroupRights);
-            TLRPC$TL_chatAdminRights tLRPC$TL_chatAdminRights = this.c;
+            TLRPC.TL_chatAdminRights tLRPC$TL_chatAdminRights = this.c;
             if (this.e) {
                 valueOf = null;
             } else {
@@ -134,7 +134,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
             arrayList.add(UItem.asButton(11, i8, string4, valueOf).onBind(new jd4(b)));
             int i10 = R.drawable.msg_channel;
             String string5 = LocaleController.getString(R.string.OpexgramBotChannelRights);
-            TLRPC$TL_chatAdminRights tLRPC$TL_chatAdminRights2 = this.d;
+            TLRPC.TL_chatAdminRights tLRPC$TL_chatAdminRights2 = this.d;
             if (this.e) {
                 valueOf2 = null;
             } else {
@@ -199,13 +199,13 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
         x93.s(R.string.OpexgramBotGroupsChannels, arrayList);
         int i82 = R.drawable.msg_groups;
         String string42 = LocaleController.getString(R.string.OpexgramBotGroupRights);
-        TLRPC$TL_chatAdminRights tLRPC$TL_chatAdminRights3 = this.c;
+        TLRPC.TL_chatAdminRights tLRPC$TL_chatAdminRights3 = this.c;
         if (this.e) {
         }
         arrayList.add(UItem.asButton(11, i82, string42, valueOf).onBind(new jd4(b)));
         int i102 = R.drawable.msg_channel;
         String string52 = LocaleController.getString(R.string.OpexgramBotChannelRights);
-        TLRPC$TL_chatAdminRights tLRPC$TL_chatAdminRights22 = this.d;
+        TLRPC.TL_chatAdminRights tLRPC$TL_chatAdminRights22 = this.d;
         if (this.e) {
         }
         arrayList.add(UItem.asButton(12, i102, string52, valueOf2).onBind(new jd4(b)));
@@ -297,7 +297,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -341,7 +341,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -385,7 +385,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -429,7 +429,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -490,7 +490,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -534,7 +534,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -578,7 +578,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -622,7 +622,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -683,7 +683,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -727,7 +727,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -771,7 +771,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -815,7 +815,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -887,7 +887,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -931,7 +931,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -975,7 +975,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;
@@ -1019,7 +1019,7 @@ public final class ld4 extends UniversalFragment implements NotificationCenter.N
                                         }
                                         break;
                                     case 1:
-                                        if (botMenuButton instanceof TLRPC$TL_users_userFull) {
+                                        if (botMenuButton instanceof TLRPC.TL_users_userFull) {
                                             ld4Var2.c = pb4.f(botMenuButton, false);
                                             ld4Var2.d = pb4.f(botMenuButton, true);
                                             ld4Var2.e = true;

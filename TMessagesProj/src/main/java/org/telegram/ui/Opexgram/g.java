@@ -5,7 +5,7 @@ import org.telegram.messenger.AiTonesController;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
@@ -197,9 +197,9 @@ public final /* synthetic */ class g implements Utilities.Callback2 {
                     if (mo0Var.h != 0) {
                         String string5 = LocaleController.getString(R.string.OpexgramExportSizeLimit);
                         int i8 = mo0Var.p;
-                        arrayList.add(bo4.a(230, string5, 0, 7, 1, i8, i8 != 1, new m7((byte) 5), new Utilities$Callback() { // from class: ko0
+                        arrayList.add(bo4.a(230, string5, 0, 7, 1, i8, i8 != 1, new m7((byte) 5), new Utilities.Callback() { // from class: ko0
                             /* JADX WARN: Removed duplicated region for block: B:14:0x004e  */
-                            @Override // org.telegram.messenger.Utilities$Callback
+                            @Override // org.telegram.messenger.Utilities.Callback
                             /*
                                 Code decompiled incorrectly, please refer to instructions dump.
                             */

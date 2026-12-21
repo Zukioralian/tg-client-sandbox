@@ -13,10 +13,10 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_channels_editAdmin;
-import org.telegram.tgnet.TLRPC$TL_contact;
-import org.telegram.tgnet.TLRPC$TL_messages_editChatAdmin;
-import org.telegram.tgnet.TLRPC$TL_messages_invitedUsers;
+import org.telegram.tgnet.TLRPC.TL_channels_editAdmin;
+import org.telegram.tgnet.TLRPC.TL_contact;
+import org.telegram.tgnet.TLRPC.TL_messages_editChatAdmin;
+import org.telegram.tgnet.TLRPC.TL_messages_invitedUsers;
 import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -212,10 +212,10 @@ public final /* synthetic */ class mc3 implements Runnable {
                 ((MessagesController) obj3).lambda$processDialogsUpdateRead$237((LongSparseIntArray) obj2, (LongSparseIntArray) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ((MessagesController) obj3).lambda$setUserAdminRole$115((TLRPC$TL_channels_editAdmin) obj2, (cr3) obj);
+                ((MessagesController) obj3).lambda$setUserAdminRole$115((TLRPC.TL_channels_editAdmin) obj2, (cr3) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((MessagesController) obj3).lambda$setUserAdminRole$120((TLRPC$TL_messages_editChatAdmin) obj2, (dr3) obj);
+                ((MessagesController) obj3).lambda$setUserAdminRole$120((TLRPC.TL_messages_editChatAdmin) obj2, (dr3) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 ((MessagesController) obj3).lambda$addUserToChat$324((TLRPC.Updates) obj2, (Runnable) obj);
@@ -227,7 +227,7 @@ public final /* synthetic */ class mc3 implements Runnable {
                 ((MessagesController) obj3).lambda$getDifference$371((ArrayList) obj2, (TLRPC.updates_Difference) obj);
                 break;
             case 22:
-                ((MessagesController) obj3).lambda$addUsersToChat$311((TLRPC.Chat) obj2, (TLRPC$TL_messages_invitedUsers) obj);
+                ((MessagesController) obj3).lambda$addUsersToChat$311((TLRPC.Chat) obj2, (TLRPC.TL_messages_invitedUsers) obj);
                 break;
             case 23:
                 ((MessagesController) obj3).lambda$updateChatAbout$303((TLRPC.ChatFull) obj2, (String) obj);
@@ -248,7 +248,7 @@ public final /* synthetic */ class mc3 implements Runnable {
                 ((MessagesStorage) obj3).lambda$replaceMessageIfExists$253((MessageObject) obj2, (ArrayList) obj);
                 break;
             default:
-                NewContactBottomSheet.u0((NewContactBottomSheet) obj3, (TLRPC$TL_contact) obj2, (k72) obj);
+                NewContactBottomSheet.u0((NewContactBottomSheet) obj3, (TLRPC.TL_contact) obj2, (k72) obj);
                 break;
         }
     }

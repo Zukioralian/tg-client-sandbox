@@ -17,7 +17,7 @@ import android.view.Display;
 import android.view.WindowManager;
 import androidx.car.app.hardware.info.EnergyProfile;
 import androidx.car.app.navigation.model.Maneuver;
-import java.util.DesugarTimeZone;
+import java.util.TimeZone;
 import java.util.Objects;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -503,7 +503,7 @@ public abstract class et6 {
                 i2 *= -1;
             }
         }
-        GregorianCalendar gregorianCalendar = new GregorianCalendar(DesugarTimeZone.getTimeZone("GMT"));
+        GregorianCalendar gregorianCalendar = new GregorianCalendar(TimeZone.getTimeZone("GMT"));
         gregorianCalendar.clear();
         gregorianCalendar.set(Integer.parseInt(matcher.group(1)), Integer.parseInt(matcher.group(2)) - 1, Integer.parseInt(matcher.group(3)), Integer.parseInt(matcher.group(4)), Integer.parseInt(matcher.group(5)), Integer.parseInt(matcher.group(6)));
         if (!TextUtils.isEmpty(matcher.group(8))) {

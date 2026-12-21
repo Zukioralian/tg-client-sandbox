@@ -14,7 +14,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.SecretChatHelper;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
@@ -67,7 +67,7 @@ public final /* synthetic */ class x65 implements Runnable {
             case 1:
                 i75 i75Var = (i75) obj3;
                 Bitmap bitmap = (Bitmap) obj2;
-                Utilities$Callback utilities$Callback = (Utilities$Callback) obj;
+                Utilities.Callback utilities$Callback = (Utilities.Callback) obj;
                 int[] iArr = a75.a;
                 File file = null;
                 if (bitmap != null && !bitmap.isRecycled()) {
@@ -112,7 +112,7 @@ public final /* synthetic */ class x65 implements Runnable {
                 StarsIntroActivity.I0(i, (Context) obj3, (Theme.ResourcesProvider) obj2, (TL_stars.SavedStarGift) obj);
                 return;
             case 11:
-                ((StickerMakerView) obj3).lambda$segment$8((Bitmap) obj2, i, (Utilities$Callback) obj);
+                ((StickerMakerView) obj3).lambda$segment$8((Bitmap) obj2, i, (Utilities.Callback) obj);
                 return;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
                 StoriesController.StoriesList.l((StoriesController.StoriesList) obj3, (ArrayList) obj2, (TL_stories.TL_stories_stories) obj, i);

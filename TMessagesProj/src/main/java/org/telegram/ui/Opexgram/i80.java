@@ -18,7 +18,7 @@ import org.telegram.messenger.camera.CameraController;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_messages_requestUrlAuth;
+import org.telegram.tgnet.TLRPC.TL_messages_requestUrlAuth;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
@@ -105,7 +105,7 @@ public final /* synthetic */ class i80 implements Runnable {
                 NewsLinks.F((NewsLinks) obj5, (LinkSpanDrawable.LinksTextView) obj, this.b, (String) obj4, (TLRPC.User[]) obj3, (CharacterStyle) obj2);
                 break;
             case 12:
-                ((SendMessagesHelper) obj5).lambda$requestUrlAuth$39((TLObject) obj, (TLRPC$TL_messages_requestUrlAuth) obj4, (ChatActivity) obj3, (String) obj2, this.b);
+                ((SendMessagesHelper) obj5).lambda$requestUrlAuth$39((TLObject) obj, (TLRPC.TL_messages_requestUrlAuth) obj4, (ChatActivity) obj3, (String) obj2, this.b);
                 break;
             default:
                 Utilities.Callback callback = (Utilities.Callback) obj4;

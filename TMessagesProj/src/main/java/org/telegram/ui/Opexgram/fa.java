@@ -5,7 +5,7 @@ import android.os.IBinder;
 import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.messenger.ChatObject;
-import org.telegram.messenger.ChatObject$Call$OnParticipantsLoad;
+import org.telegram.messenger.ChatObject.Call.OnParticipantsLoad;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.utils.PhotoUtilities;
 import org.telegram.tgnet.TLObject;
@@ -75,7 +75,7 @@ public final /* synthetic */ class fa implements Runnable {
                 CallLogActivity.A((TLObject) obj4, this.b, (AlertDialog) obj, (Context) obj5, (Theme.ResourcesProvider) obj2, (Runnable) obj3);
                 break;
             case 4:
-                ChatObject.Call.d((ChatObject.Call) obj5, this.b, (TLObject) obj4, (ChatObject$Call$OnParticipantsLoad) obj, (ArrayList) obj3, (HashSet) obj2);
+                ChatObject.Call.d((ChatObject.Call) obj5, this.b, (TLObject) obj4, (ChatObject.Call.OnParticipantsLoad) obj, (ArrayList) obj3, (HashSet) obj2);
                 break;
             case 5:
                 ContactAddActivity.r((ContactAddActivity) obj5, (TLRPC.FileLocation) obj4, (TLRPC.InputFile) obj, (TLObject) obj3, (TLRPC.FileLocation) obj2, this.b);

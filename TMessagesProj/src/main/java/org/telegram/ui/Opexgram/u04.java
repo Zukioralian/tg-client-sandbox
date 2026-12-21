@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.messenger.NotificationsController;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLObject;
@@ -29,7 +29,7 @@ public final /* synthetic */ class u04 implements Runnable {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ u04(EditTextBoldCursor editTextBoldCursor, boolean z, Utilities$Callback utilities$Callback, HashSet hashSet) {
+    public /* synthetic */ u04(EditTextBoldCursor editTextBoldCursor, boolean z, Utilities.Callback utilities$Callback, HashSet hashSet) {
         this.a = (byte) 0;
         this.c = editTextBoldCursor;
         this.b = z;
@@ -46,7 +46,7 @@ public final /* synthetic */ class u04 implements Runnable {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                NewsLanguageMenu.d((EditTextBoldCursor) obj3, z, (Utilities$Callback) obj2, (HashSet) obj);
+                NewsLanguageMenu.d((EditTextBoldCursor) obj3, z, (Utilities.Callback) obj2, (HashSet) obj);
                 break;
             case 1:
                 NewsLinks.A((NewsLinks) obj3, (TLObject) obj2, (Utilities.Callback2) obj, z);

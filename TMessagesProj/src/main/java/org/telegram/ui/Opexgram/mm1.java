@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import com.google.android.gms.dynamite.DynamiteModule;
 import android.content.ContentProviderClient;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
@@ -13,7 +14,7 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import android.os.SystemClock;
 import android.util.Log;
-import com.google.android.gms.dynamite.DynamiteModule$DynamiteLoaderClassLoader;
+import com.google.android.gms.dynamite.DynamiteModule.DynamiteLoaderClassLoader;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 
@@ -337,7 +338,7 @@ public final class mm1 {
                 Cursor cursor2 = null;
                 if (bool == null) {
                     try {
-                        declaredField = context.getApplicationContext().getClassLoader().loadClass(DynamiteModule$DynamiteLoaderClassLoader.class.getName()).getDeclaredField("sClassLoader");
+                        declaredField = context.getApplicationContext().getClassLoader().loadClass(DynamiteModule.DynamiteLoaderClassLoader.class.getName()).getDeclaredField("sClassLoader");
                     } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException e2) {
                         String obj = e2.toString();
                         StringBuilder sb = new StringBuilder(obj.length() + 30);

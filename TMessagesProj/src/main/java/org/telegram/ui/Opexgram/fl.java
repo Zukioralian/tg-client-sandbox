@@ -22,17 +22,17 @@ public final class fl implements t45 {
             return false;
         }
         t45 t45Var = (t45) obj;
-        return this.a == t45Var.tag() && s45.a.equals(t45Var.intEncoding());
+        return this.a == t45Var.tag() && s45.DEFAULT.equals(t45Var.intEncoding());
     }
 
     @Override // java.lang.annotation.Annotation
     public final int hashCode() {
-        return (this.a ^ 14552422) + (s45.a.hashCode() ^ 2041407134);
+        return (this.a ^ 14552422) + (s45.DEFAULT.hashCode() ^ 2041407134);
     }
 
     @Override // t45
     public final s45 intEncoding() {
-        return s45.a;
+        return s45.DEFAULT;
     }
 
     @Override // t45
@@ -42,6 +42,6 @@ public final class fl implements t45 {
 
     @Override // java.lang.annotation.Annotation
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + s45.a + ')';
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + s45.DEFAULT + ')';
     }
 }

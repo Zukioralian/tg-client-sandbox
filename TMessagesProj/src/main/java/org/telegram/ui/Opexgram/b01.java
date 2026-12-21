@@ -12,7 +12,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_messageMediaEmpty;
+import org.telegram.tgnet.TLRPC.TL_messageMediaEmpty;
 
 public final /* synthetic */ class b01 implements Runnable {
     public final /* synthetic */ byte a;
@@ -274,7 +274,7 @@ public final /* synthetic */ class b01 implements Runnable {
                                 r4 = 0;
                             }
                             if (messageAction == null && (i4 & 4) != 0 && ((messageMedia instanceof TLRPC.TL_messageMediaPhoto) || (messageMedia instanceof TLRPC.TL_messageMediaDocument) || (messageMedia instanceof TLRPC.TL_messageMediaWebPage) || (messageMedia instanceof TLRPC.TL_messageMediaPaidMedia) || (messageMedia instanceof TLRPC.TL_messageMediaStory))) {
-                                ((TLRPC.Message) tL_messageService).media = new TLRPC$TL_messageMediaEmpty();
+                                ((TLRPC.Message) tL_messageService).media = new TLRPC.TL_messageMediaEmpty();
                                 ((TLRPC.Message) tL_messageService).grouped_id = 0L;
                                 break;
                             }

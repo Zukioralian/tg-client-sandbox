@@ -25,10 +25,10 @@ import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_channels_createChannel;
-import org.telegram.tgnet.TLRPC$TL_channels_inviteToChannel;
-import org.telegram.tgnet.TLRPC$TL_messages_createChat;
-import org.telegram.tgnet.TLRPC$TL_messages_editChatAdmin;
+import org.telegram.tgnet.TLRPC.TL_channels_createChannel;
+import org.telegram.tgnet.TLRPC.TL_channels_inviteToChannel;
+import org.telegram.tgnet.TLRPC.TL_messages_createChat;
+import org.telegram.tgnet.TLRPC.TL_messages_editChatAdmin;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
@@ -431,16 +431,16 @@ public final /* synthetic */ class g33 implements Runnable {
                 ((MessagesController) this.b).lambda$getDifference$374((ArrayList) this.c, (TLRPC.updates_Difference) this.d, (m33) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ((MessagesController) this.b).lambda$createChat$273((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC$TL_channels_createChannel) this.e);
+                ((MessagesController) this.b).lambda$createChat$273((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_channels_createChannel) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((MessagesController) this.b).lambda$createChat$270((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC$TL_messages_createChat) this.e);
+                ((MessagesController) this.b).lambda$createChat$270((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_messages_createChat) this.e);
                 return;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((MessagesController) this.b).lambda$setUserAdminRole$117((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC$TL_messages_editChatAdmin) this.e);
+                ((MessagesController) this.b).lambda$setUserAdminRole$117((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_messages_editChatAdmin) this.e);
                 return;
             case 20:
-                ((MessagesController) this.b).lambda$addUsersToChannel$286((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC$TL_channels_inviteToChannel) this.e);
+                ((MessagesController) this.b).lambda$addUsersToChannel$286((TLRPC.TL_error) this.c, (BaseFragment) this.d, (TLRPC.TL_channels_inviteToChannel) this.e);
                 return;
             case 21:
                 ((MessagesController) this.b).lambda$completeDialogsReset$224((TLRPC.messages_Dialogs) this.c, (m33) this.d, (m33) this.e);

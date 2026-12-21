@@ -23,7 +23,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_factCheck;
+import org.telegram.tgnet.TLRPC.TL_factCheck;
 import org.telegram.tgnet.tl.TL_chatlists;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Cells.FeedPromptCell;
@@ -154,7 +154,7 @@ public final /* synthetic */ class uk1 implements Runnable {
                 ((FactCheckController) this.b).lambda$applyFactCheck$14((TLRPC.Updates) this.c);
                 break;
             case 11:
-                FactCheckController.lambda$saveToDatabase$6((MessagesStorage) this.b, (TLRPC$TL_factCheck) this.c);
+                FactCheckController.lambda$saveToDatabase$6((MessagesStorage) this.b, (TLRPC.TL_factCheck) this.c);
                 break;
             case 12:
                 ((mt1) this.b).a((Intent) this.c);

@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 import android.view.ViewGroup;
 import org.telegram.messenger.RichMessageLayout;
-import org.telegram.messenger.RichMessageLayout$PreviewView;
+import org.telegram.messenger.RichMessageLayout.PreviewView;
 import org.telegram.messenger.SecretChatHelper;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
@@ -78,7 +78,7 @@ public final /* synthetic */ class a85 implements Runnable {
                 RichEditorHistory.a((RichEditorHistory) obj);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                ((RichMessageLayout$PreviewView) obj).lambda$onTouchEvent$0();
+                ((RichMessageLayout.PreviewView) obj).lambda$onTouchEvent$0();
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
                 RichMessageLayout.RichButtonRowBlock.c((RichMessageLayout.RichButtonRowBlock) obj);

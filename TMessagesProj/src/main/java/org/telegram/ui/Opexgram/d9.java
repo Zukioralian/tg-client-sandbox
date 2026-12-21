@@ -17,7 +17,7 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$SuggestedPost;
+import org.telegram.tgnet.TLRPC.SuggestedPost;
 import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
@@ -118,7 +118,7 @@ public final /* synthetic */ class d9 implements ActionBarMenuItem.ActionBarMenu
                 ChatActivity.B((ChatActivity) obj3, (MessageObject.GroupedMessages) obj2, (MessageObject) obj, z, i, i2);
                 break;
             case 7:
-                ChatActivity.b2((ChatActivity) obj3, (TLRPC$SuggestedPost) obj2, (MessageObject) obj, z, i, i2);
+                ChatActivity.b2((ChatActivity) obj3, (TLRPC.SuggestedPost) obj2, (MessageObject) obj, z, i, i2);
                 break;
             case 8:
                 ChatActivity.o9((ChatActivity) obj3, (TLRPC.BotInlineResult) obj2, (Long) obj, z, i, i2);

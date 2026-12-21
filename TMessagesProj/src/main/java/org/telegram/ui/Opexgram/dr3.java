@@ -5,7 +5,7 @@ import org.telegram.messenger.browser.Browser;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_messages_editChatAdmin;
+import org.telegram.tgnet.TLRPC.TL_messages_editChatAdmin;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -20,7 +20,7 @@ public final /* synthetic */ class dr3 implements RequestDelegate {
     public final /* synthetic */ TLObject f;
     public final /* synthetic */ Object g;
 
-    public /* synthetic */ dr3(MessagesController messagesController, long j, Runnable runnable, BaseFragment baseFragment, TLRPC$TL_messages_editChatAdmin tLRPC$TL_messages_editChatAdmin, MessagesController.ErrorDelegate errorDelegate) {
+    public /* synthetic */ dr3(MessagesController messagesController, long j, Runnable runnable, BaseFragment baseFragment, TLRPC.TL_messages_editChatAdmin tLRPC$TL_messages_editChatAdmin, MessagesController.ErrorDelegate errorDelegate) {
         this.c = messagesController;
         this.b = j;
         this.d = runnable;
@@ -38,7 +38,7 @@ public final /* synthetic */ class dr3 implements RequestDelegate {
         StarGiftSheet starGiftSheet = this.c;
         switch (b) {
             case 0:
-                ((MessagesController) starGiftSheet).lambda$setUserAdminRole$119(this.b, (Runnable) obj3, (BaseFragment) obj2, (TLRPC$TL_messages_editChatAdmin) tL_starGiftUnique, (MessagesController.ErrorDelegate) obj, tLObject, tL_error);
+                ((MessagesController) starGiftSheet).lambda$setUserAdminRole$119(this.b, (Runnable) obj3, (BaseFragment) obj2, (TLRPC.TL_messages_editChatAdmin) tL_starGiftUnique, (MessagesController.ErrorDelegate) obj, tLObject, tL_error);
                 break;
             default:
                 TL_stars.TL_starGiftUnique tL_starGiftUnique2 = tL_starGiftUnique;

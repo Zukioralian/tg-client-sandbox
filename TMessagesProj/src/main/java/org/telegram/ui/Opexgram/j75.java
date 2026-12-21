@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.messenger.BotInlineKeyboard;
 import android.graphics.Canvas;
 import android.graphics.Point;
 import android.graphics.RectF;
@@ -6,7 +7,7 @@ import android.os.Bundle;
 import android.text.style.CharacterStyle;
 import java.util.ArrayList;
 import org.telegram.messenger.AndroidUtilities;
-import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
@@ -61,7 +62,7 @@ public final class j75 implements ChatMessageCell.ChatMessageCellDelegate {
         return false;
     }
 
-    public final void didLongPressCustomBotButton(ChatMessageCell chatMessageCell, BotInlineKeyboard$ButtonCustom botInlineKeyboard$ButtonCustom) {
+    public final void didLongPressCustomBotButton(ChatMessageCell chatMessageCell, BotInlineKeyboard.ButtonCustom botInlineKeyboard$ButtonCustom) {
     }
 
     public final boolean didLongPressPollOption(ChatMessageCell chatMessageCell, TLRPC.PollAnswer pollAnswer) {
@@ -116,7 +117,7 @@ public final class j75 implements ChatMessageCell.ChatMessageCellDelegate {
     public final void didPressCommentButton(ChatMessageCell chatMessageCell) {
     }
 
-    public final void didPressCustomBotButton(ChatMessageCell chatMessageCell, BotInlineKeyboard$ButtonCustom botInlineKeyboard$ButtonCustom) {
+    public final void didPressCustomBotButton(ChatMessageCell chatMessageCell, BotInlineKeyboard.ButtonCustom botInlineKeyboard$ButtonCustom) {
     }
 
     public final void didPressEffect(ChatMessageCell chatMessageCell) {

@@ -1,13 +1,13 @@
 package org.telegram.ui.Opexgram;
 import android.media.MediaRoute2Info;
 import android.media.MediaRouter2;
-import android.media.MediaRouter2$TransferCallback;
+import android.media.MediaRouter2.TransferCallback;
 import android.text.TextUtils;
 import android.util.Log;
 import java.util.ArrayList;
 import java.util.List;
 
-public final class df3 extends MediaRouter2$TransferCallback {
+public final class df3 extends MediaRouter2.TransferCallback {
     public final /* synthetic */ ef3 a;
 
     public df3(ef3 ef3Var) {

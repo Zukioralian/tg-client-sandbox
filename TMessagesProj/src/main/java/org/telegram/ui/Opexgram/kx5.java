@@ -1,8 +1,8 @@
 package org.telegram.ui.Opexgram;
 import android.media.Spatializer;
-import android.media.Spatializer$OnSpatializerStateChangedListener;
+import android.media.Spatializer.OnSpatializerStateChangedListener;
 
-public final class kx5 implements Spatializer$OnSpatializerStateChangedListener {
+public final class kx5 implements Spatializer.OnSpatializerStateChangedListener {
     public final /* synthetic */ Runnable a;
 
     public kx5(Runnable runnable) {

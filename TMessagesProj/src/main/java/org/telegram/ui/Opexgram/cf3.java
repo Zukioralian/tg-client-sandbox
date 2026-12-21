@@ -1,8 +1,9 @@
 package org.telegram.ui.Opexgram;
-import android.media.MediaRouter2$RouteCallback;
+import android.media.MediaRouter2;
+import android.media.MediaRouter2.RouteCallback;
 import java.util.List;
 
-public final class cf3 extends MediaRouter2$RouteCallback {
+public final class cf3 extends MediaRouter2.RouteCallback {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ef3 b;
 

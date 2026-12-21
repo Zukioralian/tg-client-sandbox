@@ -8,7 +8,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessageSuggestionParams;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
@@ -45,7 +45,7 @@ import org.telegram.ui.community.CommunitySheet;
 import org.telegram.ui.iv.ChatAttachAlertRichLayout;
 import org.telegram.utils.wallpaper.WallpaperBitmapHolder;
 
-public final /* synthetic */ class k0 implements Utilities$Callback {
+public final /* synthetic */ class k0 implements Utilities.Callback {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -56,7 +56,7 @@ public final /* synthetic */ class k0 implements Utilities$Callback {
         this.c = obj2;
     }
 
-    @Override // org.telegram.messenger.Utilities$Callback
+    @Override // org.telegram.messenger.Utilities.Callback
     public final void run(Object obj) {
         byte b = this.a;
         Object obj2 = this.c;
@@ -87,7 +87,7 @@ public final /* synthetic */ class k0 implements Utilities$Callback {
                 CaptionsController.a((CaptionsController) obj3, (CaptionsView) obj2, (Boolean) obj);
                 break;
             case 8:
-                ChannelBoostsController.lambda$userCanBoostChannel$3((ChannelBoostsController.CanApplyBoost) obj3, (Utilities$Callback) obj2, (TLRPC.TL_error) obj);
+                ChannelBoostsController.lambda$userCanBoostChannel$3((ChannelBoostsController.CanApplyBoost) obj3, (Utilities.Callback) obj2, (TLRPC.TL_error) obj);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
                 ChannelColorActivity.x((ChannelColorActivity) obj3, (TLRPC.Chat) obj2, (TL_stories.TL_premium_boostsStatus) obj);
@@ -114,7 +114,7 @@ public final /* synthetic */ class k0 implements Utilities$Callback {
                 ChatActivity.C8((ChatActivity) obj3, (zc0) obj2, (Boolean) obj);
                 break;
             case VoIPService.STATE_BUSY /* 17 */:
-                ((ChatActivityEnterView) obj3).lambda$openAiEditorFor$68((Utilities$Callback) obj2, (CharSequence) obj);
+                ((ChatActivityEnterView) obj3).lambda$openAiEditorFor$68((Utilities.Callback) obj2, (CharSequence) obj);
                 break;
             case 18:
                 ((ChatAttachAlert) obj3).lambda$new$28((ChatActivity) obj2, (MessageSuggestionParams) obj);

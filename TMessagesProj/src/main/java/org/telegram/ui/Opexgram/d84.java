@@ -8,13 +8,13 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_messages_getHistory;
-import org.telegram.tgnet.TLRPC$TL_messages_getReplies;
+import org.telegram.tgnet.TLRPC.TL_messages_getHistory;
+import org.telegram.tgnet.TLRPC.TL_messages_getReplies;
 
 public abstract class d84 {
     /* JADX WARN: Multi-variable type inference failed */
     public static void a(final int i, final int i2, final int i3, int i4, final long j, final yb ybVar, final b84 b84Var, final c84 c84Var, final ArrayList arrayList, final TLRPC.InputPeer inputPeer) {
-        TLRPC$TL_messages_getHistory tLRPC$TL_messages_getHistory;
+        TLRPC.TL_messages_getHistory tLRPC$TL_messages_getHistory;
         if (c84Var.c) {
             arrayList.clear();
             return;
@@ -22,14 +22,14 @@ public abstract class d84 {
         final int min = Math.min(100, Math.max(1, i3 - arrayList.size()));
         ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
         if (j != 0) {
-            TLRPC$TL_messages_getReplies tLRPC$TL_messages_getReplies = new TLRPC$TL_messages_getReplies();
+            TLRPC.TL_messages_getReplies tLRPC$TL_messages_getReplies = new TLRPC.TL_messages_getReplies();
             tLRPC$TL_messages_getReplies.peer = inputPeer;
             tLRPC$TL_messages_getReplies.msg_id = (int) j;
             tLRPC$TL_messages_getReplies.offset_id = i4;
             tLRPC$TL_messages_getReplies.limit = min;
             tLRPC$TL_messages_getHistory = tLRPC$TL_messages_getReplies;
         } else {
-            TLRPC$TL_messages_getHistory tLRPC$TL_messages_getHistory2 = new TLRPC$TL_messages_getHistory();
+            TLRPC.TL_messages_getHistory tLRPC$TL_messages_getHistory2 = new TLRPC.TL_messages_getHistory();
             tLRPC$TL_messages_getHistory2.peer = inputPeer;
             tLRPC$TL_messages_getHistory2.offset_id = i4;
             tLRPC$TL_messages_getHistory2.limit = min;

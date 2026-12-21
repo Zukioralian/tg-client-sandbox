@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import org.telegram.messenger.Utilities;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.location.Location;
@@ -17,7 +18,7 @@ import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.SendMessagesHelper;
-import org.telegram.messenger.Utilities$Callback;
+import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.utils.EphemeralMessagesHelper;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
@@ -109,7 +110,7 @@ public final /* synthetic */ class r9 implements Runnable {
                 GalleryStore.b((GalleryStore) obj4, i, (GallerySnapshot) obj3, (GalleryStore.Listener[]) obj2, (int[]) obj);
                 break;
             case 11:
-                GiftSheet.r0((GiftSheet) obj4, (Context) obj3, i, (TL_stars.StarGift) obj2, (Utilities$Callback) obj);
+                GiftSheet.r0((GiftSheet) obj4, (Context) obj3, i, (TL_stars.StarGift) obj2, (Utilities.Callback) obj);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
                 ((JoinGroupAlert) obj4).lambda$new$10((TLRPC.TL_error) obj3, (TLRPC.Updates) obj2, i, (TLRPC.TL_messages_importChatInvite) obj);
@@ -195,7 +196,7 @@ public final /* synthetic */ class r9 implements Runnable {
                 SendMessagesHelper.Y0((SendMessagesHelper) obj4, (TLRPC.TL_messages_forwardMessages) obj2, (ArrayList) obj3, (bq5) obj, i);
                 break;
             case 28:
-                SetupEmojiStatusSheet.l((TLObject) obj4, (boolean[]) obj3, (Utilities$Callback) obj2, i, (TL_account.updateEmojiStatus) obj);
+                SetupEmojiStatusSheet.l((TLObject) obj4, (boolean[]) obj3, (Utilities.Callback) obj2, i, (TL_account.updateEmojiStatus) obj);
                 break;
             default:
                 ((SlotsDrawable) obj4).lambda$setBaseDice$4((TLRPC.TL_messages_stickerSet) obj3, i, (MessageObject) obj2, (ChatMessageCell) obj);

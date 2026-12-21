@@ -5,7 +5,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.TLRPC$TL_error;
+import org.telegram.tgnet.TLRPC.TL_error;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Components.AlertsCreator;
@@ -74,7 +74,7 @@ public final /* synthetic */ class ca implements AlertDialog.OnButtonClickListen
         this.b = i;
     }
 
-    public final void onError(TLRPC$TL_error tLRPC$TL_error) {
+    public final void onError(TLRPC.TL_error tLRPC$TL_error) {
     }
 
     public /* synthetic */ ca(EditText editText, long j, int i, EditText editText2) {

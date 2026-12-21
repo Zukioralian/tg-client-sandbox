@@ -1,4 +1,6 @@
 package org.telegram.ui.Opexgram;
+import androidx.media3.exoplayer.dash.DashMediaSource;
+import androidx.media3.exoplayer.hls.HlsMediaSource;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
@@ -16,8 +18,8 @@ import android.text.SpannableStringBuilder;
 import android.util.Base64;
 import android.util.Log;
 import android.util.Pair;
-import androidx.media3.exoplayer.dash.DashMediaSource$Factory;
-import androidx.media3.exoplayer.hls.HlsMediaSource$Factory;
+import androidx.media3.exoplayer.dash.DashMediaSource.Factory;
+import androidx.media3.exoplayer.hls.HlsMediaSource.Factory;
 import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
@@ -239,7 +241,7 @@ public final class wv0 implements z45, y43, ma6 {
                         };
                     }
                 } else {
-                    final Class asSubclass = HlsMediaSource$Factory.class.asSubclass(tk3.class);
+                    final Class asSubclass = HlsMediaSource.Factory.class.asSubclass(tk3.class);
                     db6Var = new db6() { // from class: gd1
                         @Override // db6
                         public final Object get() {
@@ -281,7 +283,7 @@ public final class wv0 implements z45, y43, ma6 {
                 };
             }
         } else {
-            final Class asSubclass3 = DashMediaSource$Factory.class.asSubclass(tk3.class);
+            final Class asSubclass3 = DashMediaSource.Factory.class.asSubclass(tk3.class);
             db6Var = new db6() { // from class: gd1
                 @Override // db6
                 public final Object get() {
