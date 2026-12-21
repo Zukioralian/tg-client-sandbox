@@ -46,6 +46,7 @@ public abstract class fl4 {
                 ConnectionsManager.setProxySettings(false, null);
             }
             NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.proxySettingsChanged, new Object[0]);
+            h = false;
             return true;
         } catch (Throwable th) {
             try {

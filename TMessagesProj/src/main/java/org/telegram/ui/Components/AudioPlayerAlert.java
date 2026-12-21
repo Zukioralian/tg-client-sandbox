@@ -92,6 +92,8 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.UserConfig;
+import org.telegram.ui.Opexgram.n35;
+import org.telegram.ui.Opexgram.zh4;
 import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.audioinfo.AudioInfo;
@@ -1697,7 +1699,73 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         }
     }
 
+    private void showDeleteAllPlaylistConfirmation() {
+        final Context context = getContext();
+        final MessagesController.SavedMusicList musicList = savedMusicList;
+        if (context == null || musicList == null) {
+            return;
+        }
+        final int count = Math.max(musicList.list.size(), musicList.totalCount);
+        if (count <= 0) {
+            return;
+        }
+        final String delete = LocaleController.getString(R.string.Delete);
+        final AlertDialog dialog = new AlertDialog.Builder(context, resourcesProvider)
+                .setTitle(LocaleController.getString(R.string.OpexgramPlaylistDeleteAll))
+                .setMessage(LocaleController.getString(R.string.AreYouSure))
+                .setNeutralButton(LocaleController.getString(R.string.Cancel), null)
+                .setPositiveButton(LocaleController.formatString(R.string.OpexgramConfirmTimer, delete, "10"), (d, which) ->
+                        zh4.l(() -> {
+                            n35 operation = new n35(context, resourcesProvider, currentAccount, musicList, count,
+                                    new org.telegram.ui.Opexgram.mn(this, (byte) 0));
+                            for (Object item : musicList.list) {
+                                MessageObject message = (MessageObject) item;
+                                TLRPC.Document document = message == null ? null : message.getDocument();
+                                if (document != null) {
+                                    operation.f.add(document);
+                                }
+                            }
+                            AlertDialog progress = new AlertDialog(context, AlertDialog.ALERT_TYPE_SPINNER, resourcesProvider);
+                            operation.i = progress;
+                            progress.setCanceledOnTouchOutside(false);
+                            progress.setCancelable(false);
+                            operation.c();
+                            progress.showDelayed(250L);
+                            operation.b();
+                        }))
+                .create();
+        dialog.show();
+        final android.widget.TextView button = (android.widget.TextView) dialog.getButton(-1);
+        if (button != null) {
+            button.setEnabled(false);
+            button.setTextColor(Theme.getColor(Theme.key_text_RedBold, resourcesProvider));
+            Runnable countdown = new Runnable() {
+                int seconds = 10;
+                @Override
+                public void run() {
+                    if (!dialog.isShowing()) {
+                        return;
+                    }
+                    seconds--;
+                    if (seconds <= 0) {
+                        button.setText(delete);
+                        button.setEnabled(true);
+                    } else {
+                        button.setText(LocaleController.formatString(R.string.OpexgramConfirmTimer, delete, String.valueOf(seconds)));
+                        AndroidUtilities.runOnUIThread(this, 1000L);
+                    }
+                }
+            };
+            button.setText(LocaleController.formatString(R.string.OpexgramConfirmTimer, delete, "10"));
+            AndroidUtilities.runOnUIThread(countdown, 1000L);
+        }
+    }
+
     private void onSubItemClick(int id) {
+        if (id == 0x66) {
+            showDeleteAllPlaylistConfirmation();
+            return;
+        }
         final MessageObject messageObject = MediaController.getInstance().getPlayingMessageObject();
         if (messageObject == null || parentActivity == null) {
             return;

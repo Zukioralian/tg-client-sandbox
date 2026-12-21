@@ -28,6 +28,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
+import android.os.Bundle;
 import android.os.Parcelable;
 import android.text.Editable;
 import android.text.InputType;
@@ -68,11 +69,13 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.UserConfig;
+import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.VideoEditedInfo;
 import org.telegram.tgnet.ConnectionsManager;
@@ -98,6 +101,8 @@ import org.telegram.ui.Components.Premium.PremiumFeatureBottomSheet;
 import org.telegram.ui.ContentPreviewViewer;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.Opexgram.jk4;
+import org.telegram.ui.Opexgram.uf4;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Stories.recorder.StoryEntry;
@@ -1213,6 +1218,108 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
         adapter.notifyDataSetChanged();
     }
 
+    private void updatePackOwner() {
+        TLRPC.TL_messages_stickerSet loadedSet = stickerSet;
+        if (!uf4.i("sticker_pack_owner", true) || loadedSet == null || loadedSet.set == null) {
+            removePackOwnerView();
+            return;
+        }
+
+        TLRPC.StickerSet set = loadedSet.set;
+        CharSequence owner;
+        long ownerId = Math.max(0, set.id >> 32);
+        if (set.creator) {
+            owner = LocaleController.getString(R.string.OpexgramPackOwnerSelf);
+        } else {
+            TLRPC.User user = ownerId == 0 ? null : MessagesController.getInstance(currentAccount).getUser(Long.valueOf(ownerId));
+            if (user != null) {
+                owner = jk4.b(parentFragment == null ? null : () -> {
+                    Bundle args = new Bundle();
+                    args.putLong("user_id", ownerId);
+                    parentFragment.presentFragment(new ProfileActivity(args));
+                }, UserObject.getUserName(user));
+            } else {
+                String username = null;
+                String shortName = set.short_name;
+                if (!TextUtils.isEmpty(shortName)) {
+                    if (jk4.a == null) {
+                        jk4.a = Pattern.compile("(?:^|_)by_([a-zA-Z0-9_]{5,32})$");
+                    }
+                    Matcher matcher = jk4.a.matcher(shortName);
+                    if (matcher.find()) {
+                        username = matcher.group(1);
+                    }
+                }
+                if (username != null) {
+                    String packOwner = "@" + username;
+                    String ownerUsername = username;
+                    owner = jk4.b(parentFragment == null ? null : () -> {
+                        MessagesController.getInstance(currentAccount).openByUserName(ownerUsername, parentFragment, 1);
+                        dismiss();
+                    }, packOwner);
+                } else if (ownerId != 0) {
+                    owner = jk4.b(parentFragment == null ? null : () -> {
+                        Bundle args = new Bundle();
+                        args.putLong("user_id", ownerId);
+                        parentFragment.presentFragment(new ProfileActivity(args));
+                    }, String.valueOf(ownerId));
+                } else {
+                    owner = null;
+                }
+
+                if (ownerId != 0) {
+                    long stickerSetId = set.id;
+                    long unresolvedOwnerId = ownerId;
+                    Utilities.globalQueue.postRunnable(() -> {
+                        TLRPC.User storedUser = MessagesStorage.getInstance(currentAccount).getUserSync(unresolvedOwnerId);
+                        if (storedUser != null) {
+                            AndroidUtilities.runOnUIThread(() -> {
+                                if (descriptionTextView != null && descriptionTextView.getTag() instanceof Long && ((Long) descriptionTextView.getTag()) == stickerSetId) {
+                                    descriptionTextView.setText(jk4.b(parentFragment == null ? null : () -> {
+                                        Bundle args = new Bundle();
+                                        args.putLong("user_id", unresolvedOwnerId);
+                                        parentFragment.presentFragment(new ProfileActivity(args));
+                                    }, UserObject.getUserName(storedUser)));
+                                }
+                            });
+                        }
+                    });
+                }
+            }
+        }
+
+        if (owner == null) {
+            removePackOwnerView();
+            return;
+        }
+        if (descriptionTextView == null) {
+            descriptionTextView = new LinkSpanDrawable.LinksTextView(containerView.getContext(), resourcesProvider);
+            descriptionTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);
+            descriptionTextView.setTextColor(getThemedColor(Theme.key_chat_emojiPanelTrendingDescription));
+            descriptionTextView.setLinkTextColor(getThemedColor(Theme.key_dialogTextLink));
+            descriptionTextView.setSingleLine(true);
+            descriptionTextView.setEllipsize(TextUtils.TruncateAt.END);
+            descriptionTextView.setGravity(Gravity.CENTER_VERTICAL);
+            descriptionTextView.setPadding(dp(18), 0, dp(18), 0);
+            containerView.addView(descriptionTextView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 22, Gravity.LEFT | Gravity.TOP, 0, 42, 40, 0));
+            jk4.a(gridView, 66);
+            jk4.a(shadow[0], 66);
+            containerView.requestLayout();
+        }
+        descriptionTextView.setTag(set.id);
+        descriptionTextView.setText(owner);
+    }
+
+    private void removePackOwnerView() {
+        if (descriptionTextView != null) {
+            containerView.removeView(descriptionTextView);
+            descriptionTextView = null;
+            jk4.a(gridView, 48);
+            jk4.a(shadow[0], 48);
+            containerView.requestLayout();
+        }
+    }
+
     private void updateDescription() {
         if (containerView == null) {
             return;
@@ -1465,6 +1572,7 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
                 FileLog.e(e);
             }
             titleTextView.setText(title);
+            updatePackOwner();
 
             if (isEmoji()) {
                 int width = gridView.getMeasuredWidth();

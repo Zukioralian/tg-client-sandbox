@@ -611,20 +611,458 @@ public final class o43 extends View {
         }
     }
 
-    /*  JADX ERROR: Type inference failed
-        jadx.core.utils.exceptions.JadxOverflowException: Type inference error: updates count limit reached
-            at jadx.core.utils.ErrorsCounter.addError(ErrorsCounter.java:59)
-            at jadx.core.utils.ErrorsCounter.error(ErrorsCounter.java:31)
-            at jadx.core.dex.attributes.nodes.NotificationAttrNode.addError(NotificationAttrNode.java:19)
-            at jadx.core.dex.visitors.typeinference.TypeInferenceVisitor.visit(TypeInferenceVisitor.java:77)
-        */
     @Override // android.view.View
-    public final void onDraw(android.graphics.Canvas r66) {
-        /*
-            Method dump skipped, instructions count: 3520
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: o43.onDraw(android.graphics.Canvas):void");
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        long now = SystemClock.elapsedRealtime();
+        float frameDelta = this.q0 == 0L ? 16.0f : Math.min(64L, now - this.q0);
+        this.q0 = now;
+
+        if (this.I == 1 && this.h != null) {
+            b43 lyrics = this.G;
+            boolean available = lyrics != null && lyrics.a();
+            float lineTransition = this.L.set(1.0f, true);
+            if (available) {
+                long playback = m();
+                if (this.m0 >= 0) {
+                    if (this.m0 >= lyrics.a.size() || playback < lyrics.a.get(this.m0).a - 600L) {
+                        this.m0 = -1;
+                    }
+                }
+                int nextLine = lyrics.b(this.J, playback);
+                if (nextLine != this.J) {
+                    this.K = this.J;
+                    this.J = nextLine;
+                    this.O = -1;
+                    this.L.force(0.0f);
+                    lineTransition = this.L.set(1.0f, true);
+                }
+            }
+
+            if (this.x0.computeScrollOffset()) {
+                this.p0 = Math.max(l(), Math.min(k(), this.x0.getCurrY()));
+                t();
+                invalidate();
+            } else if (!this.s0 && !this.A0 && available && this.J >= 0 && this.l != null &&
+                    this.J < this.l.length && !this.t0 && now - this.r0 >= 4000L) {
+                float target = q(this.J);
+                float difference = target - this.p0;
+                if (Math.abs(difference) < 0.5f) {
+                    this.p0 = target;
+                } else {
+                    float easing = (float) Math.exp(-frameDelta / 130.0f);
+                    this.p0 = nv1.y(1.0f, easing, difference, this.p0);
+                    this.p0 = Math.max(l(), Math.min(k(), this.p0));
+                    invalidate();
+                }
+            }
+
+            int viewportTop = w();
+            int viewportBottom = u();
+            int width = getMeasuredWidth();
+            int titleColor = Theme.getColor(Theme.key_player_actionBarTitle, this.a);
+            int dimColor = Theme.multAlpha(titleColor, 0.42f);
+            TextPaint textPaint = available ? this.b : this.c;
+            float transition = this.L.set(1.0f, true);
+            float scale = this.E0.set(this.B0);
+            canvas.save();
+            canvas.clipRect(0, viewportTop, width, viewportBottom);
+            float visibleCenter = viewportTop + v() * 0.38f;
+            if (scale != 1.0f) {
+                canvas.scale(scale, scale, width / 2.0f, visibleCenter);
+            }
+            float visibleTop = ((viewportTop - visibleCenter) / scale) + visibleCenter + this.p0;
+            float visibleBottom = ((viewportBottom - visibleCenter) / scale) + visibleCenter + this.p0;
+            long playback = available ? m() : 0L;
+            float karaokePad = available ? AndroidUtilities.dp(6.0f) : 0.0f;
+
+            if (this.E && this.F + this.x >= visibleTop - karaokePad && this.F <= visibleBottom + karaokePad) {
+                float y = this.F + viewportTop - this.p0;
+                float old = n(-1, this.K) * karaokePad;
+                float current = n(-1, this.J) * karaokePad;
+                float shift = AndroidUtilities.lerp(old, current, transition);
+                float alpha = a(0, now);
+                if (alpha > 0.01f) {
+                    float progress = this.J < 0 ? Utilities.clamp01((float) playback / Math.max(1L, this.G.a.get(0).a)) : -1.0f;
+                    f(canvas, y + shift, alpha, dimColor, 1.0f, progress);
+                }
+            }
+
+            int row = i(visibleTop - karaokePad);
+            int drawnRows = 0;
+            for (; row < this.h.length; row++) {
+                int rowTop = this.l[row];
+                int rowHeight = this.n[row];
+                if (rowTop > visibleBottom + karaokePad) break;
+                if (rowHeight <= 0 || rowTop + rowHeight < visibleTop - karaokePad) continue;
+                StaticLayout layout = this.h[row];
+                float transitionWeight = available ? AndroidUtilities.lerp(x(row, this.K), x(row, this.J), transition) : 1.0f;
+                float movement = available ? AndroidUtilities.lerp(n(row, this.K), n(row, this.J), transition) * karaokePad : 0.0f;
+                float top = rowTop + viewportTop - this.p0 + movement;
+                float bottom = top + rowHeight;
+                float appearance = a(drawnRows++, now);
+                if (appearance <= 0.01f) {
+                    if (available && row == this.J) f(canvas, top, transitionWeight, dimColor, 1.0f, -1.0f);
+                    continue;
+                }
+                boolean edgeFade = top < viewportTop + this.L0 || bottom > viewportBottom - this.L0;
+                float opacity = edgeFade ? Utilities.clamp01(Math.min((top - viewportTop) / this.L0,
+                        (viewportBottom - bottom) / this.L0)) : 1.0f;
+                int rowColor = cw0.f(transitionWeight, dimColor, titleColor);
+                rowColor = Theme.multAlpha(rowColor, appearance * opacity);
+                boolean nearEdge = top < viewportTop + this.L0 || bottom > viewportBottom - this.L0;
+                float rowBlur = 0.0f;
+                if (nearEdge) {
+                    float center = top + rowHeight / 2.0f;
+                    float edgeVisibility = Utilities.clamp01(Math.min((center - viewportTop) / this.L0,
+                            (viewportBottom - center) / this.L0));
+                    rowBlur = AndroidUtilities.dpf2(2.5f) * (1.0f - edgeVisibility);
+                }
+                if (available) {
+                    float fromPrevious = this.K < 0 ? 1.0f : Math.abs(row - this.K) <= 1 ? 0.0f : Math.abs(row - this.K) == 2 ? 0.5f : 1.0f;
+                    float fromCurrent = this.J < 0 || Math.abs(row - this.J) <= 1 ? 0.0f : Math.abs(row - this.J) == 2 ? 0.5f : 1.0f;
+                    rowBlur = Math.max(rowBlur, AndroidUtilities.dpf2(0.8f) * AndroidUtilities.lerp(fromPrevious, fromCurrent, transition));
+                }
+                if (rowBlur > 0.2f) {
+                    rowBlur = Math.max(0.25f, Math.round(rowBlur * 4.0f) / 4.0f);
+                    BlurMaskFilter rowMask = null;
+                    for (int cacheIndex = 0; cacheIndex < this.X0.length; cacheIndex++) {
+                        if (this.X0[cacheIndex] != null && this.Y0[cacheIndex] == rowBlur) {
+                            rowMask = this.X0[cacheIndex];
+                            break;
+                        }
+                    }
+                    if (rowMask == null) {
+                        this.Z0 = (this.Z0 + 1) % this.X0.length;
+                        this.Y0[this.Z0] = rowBlur;
+                        rowMask = new BlurMaskFilter(rowBlur, BlurMaskFilter.Blur.NORMAL);
+                        this.X0[this.Z0] = rowMask;
+                    }
+                    textPaint.setMaskFilter(rowMask);
+                }
+                if (nearEdge) c(top, bottom);
+                if (layout == null) {
+                    f(canvas, top, transitionWeight, rowColor, appearance * opacity, -1.0f);
+                    continue;
+                }
+
+                canvas.save();
+                canvas.translate(0.0f, top);
+                if (available) {
+                    boolean rtlScale = layout.getLineCount() > 0 && layout.getParagraphDirection(0) == -1;
+                    float rowScale = 0.965f + 0.08f * transitionWeight;
+                    canvas.scale(rowScale, rowScale, rtlScale ? layout.getWidth() : 0.0f, rowHeight / 2.0f);
+                }
+                boolean active = available && row == this.J && this.p != null && row < this.p.length;
+                float karaokeProgress = 0.0f;
+                boolean hasWords = false;
+                if (available && this.p != null && row < this.p.length && row < this.G.a.size()) {
+                    long lineStart = this.G.a.get(row).a;
+                    long lineEnd = this.p[row];
+                    karaokeProgress = Utilities.clamp01((float) (playback - lineStart) /
+                            (float) Math.max(1L, lineEnd - lineStart));
+                }
+                if (active) {
+                    if (this.O != row || this.M == null) {
+                        this.O = row;
+                        int lines = layout.getLineCount();
+                        this.M = new float[lines + 1];
+                        for (int line = 0; line < lines; line++) this.M[line + 1] = this.M[line] + layout.getLineWidth(line);
+                        this.N = this.M[lines];
+                        this.U = 0;
+                        this.V = -1;
+                        this.e0 = 0;
+                        if (this.N > 0.0f && row < this.G.a.size()) {
+                            a43 lyricLine = this.G.a.get(row);
+                            int[] ranges = b43.c(lyricLine.c);
+                            int count = ranges.length / 2;
+                            if (count > 0) {
+                                if (this.P == null || this.P.length < count + 1) {
+                                    this.P = new float[count + 1];
+                                    this.Q = new long[count + 1];
+                                    this.R = new float[count + 1];
+                                    this.S = new float[count + 1];
+                                    this.T = new int[count + 1];
+                                }
+                                boolean rtlParagraph = lines > 0 && layout.getParagraphDirection(0) == -1;
+                                String text = lyricLine.c;
+                                if (!rtlParagraph && text.length() > 0) {
+                                    if (this.a0 == null || this.a0.length < text.length()) {
+                                        this.W = new int[text.length() << 1];
+                                        this.a0 = new float[text.length()];
+                                        this.b0 = new float[text.length()];
+                                        this.c0 = new int[text.length()];
+                                        this.d0 = new float[text.length()];
+                                    }
+                                }
+                                for (int range = 0; range < count; range++) {
+                                    int start = ranges[range << 1];
+                                    int lineIndex = layout.getLineForOffset(start);
+                                    float horizontal = layout.getPrimaryHorizontal(start);
+                                    float cumulative = this.M[lineIndex] + (rtlParagraph
+                                            ? layout.getLineRight(lineIndex) - horizontal
+                                            : horizontal - layout.getLineLeft(lineIndex));
+                                    this.P[range] = cumulative;
+                                    int end = ranges[(range << 1) + 1];
+                                    float endHorizontal = end > start && layout.getLineForOffset(end - 1) == lineIndex
+                                            ? layout.getPrimaryHorizontal(end) : horizontal;
+                                    this.R[range] = Math.max(layout.getLineLeft(lineIndex), Math.min(layout.getLineRight(lineIndex), Math.min(horizontal, endHorizontal)));
+                                    this.S[range] = Math.max(layout.getLineLeft(lineIndex), Math.min(layout.getLineRight(lineIndex), Math.max(horizontal, endHorizontal)));
+                                    this.T[range] = this.e0;
+                                    if (!rtlParagraph && endHorizontal > horizontal) {
+                                        float previousX = 0.0f;
+                                        for (int offset = start; offset < end; offset++) {
+                                            float x = layout.getPrimaryHorizontal(offset);
+                                            int index = this.e0;
+                                            if (index != this.T[range] && x <= previousX + 0.05f) {
+                                                this.W[(index << 1) - 1] = offset + 1;
+                                                continue;
+                                            }
+                                            if (index > this.T[range]) this.b0[index - 1] = x;
+                                            this.W[index << 1] = offset;
+                                            this.a0[index] = x;
+                                            this.c0[index] = lineIndex;
+                                            this.d0[index] = this.M[lineIndex] + x - layout.getLineLeft(lineIndex);
+                                            this.e0 = index + 1;
+                                            previousX = x;
+                                        }
+                                        if (this.e0 > this.T[range]) this.b0[this.e0 - 1] = endHorizontal;
+                                    }
+                                }
+                                this.T[count] = this.e0;
+                                this.P[count] = this.N;
+                                su8.b(lyricLine, this.p[row], ranges, count, this.Q);
+                                this.U = count;
+                            }
+                        }
+                    }
+                    if (this.U > 0 && this.N > 0.0f) {
+                        if (playback <= this.Q[0]) {
+                            this.V = 0;
+                            karaokeProgress = 0.0f;
+                        } else if (playback >= this.Q[this.U]) {
+                            this.V = this.U - 1;
+                            karaokeProgress = Utilities.clamp01(this.P[this.U] / this.N);
+                        }
+                        else {
+                            int index = Math.max(0, Math.min(this.V, this.U - 1));
+                            while (index > 0 && playback < this.Q[index]) index--;
+                            while (index + 1 < this.U && playback >= this.Q[index + 1]) index++;
+                            this.V = index;
+                            long wordEnd = Math.max(this.Q[index] + 1L, this.Q[index + 1]);
+                            karaokeProgress = Utilities.clamp01((float) (playback - this.Q[index]) / (float) (wordEnd - this.Q[index]));
+                            karaokeProgress = rq5.D(karaokeProgress, 2.0f, 3.0f, karaokeProgress * karaokeProgress);
+                            karaokeProgress = Utilities.clamp01(AndroidUtilities.lerp(this.P[index], this.P[index + 1], karaokeProgress) / this.N);
+                        }
+                        hasWords = true;
+                    }
+                }
+
+                if (!active || !hasWords || this.N <= 0.0f) {
+                    if (available && karaokeProgress > 0.0f && karaokeProgress < 1.0f) {
+                        c(layout.getLineTop(0), layout.getHeight());
+                    }
+                    b(textPaint, rowColor);
+                    layout.draw(canvas);
+                } else {
+                    float progressX = this.N * karaokeProgress;
+                    boolean overlapsActiveWord = this.e0 > 0 && this.V >= 0 && this.V < this.U && r(progressX, this.V);
+                    int firstWord = this.V;
+                    int lastWord = this.V;
+                    if (overlapsActiveWord) {
+                        while (firstWord > 0 && r(progressX, firstWord - 1)) firstWord--;
+                        while (lastWord + 1 < this.U && r(progressX, lastWord + 1)) lastWord++;
+                        this.f0 = firstWord;
+                        this.g0 = lastWord;
+                    }
+
+                    int highlightedColor = Theme.multAlpha(titleColor, appearance * opacity);
+                    int lineCount = layout.getLineCount();
+                    int progressLine = 0;
+                    while (progressLine + 1 < lineCount && this.M[progressLine + 1] <= progressX) progressLine++;
+
+                    int firstChar = 0;
+                    int lastChar = 0;
+                    int activeStart = 0;
+                    int activeEnd = 0;
+                    int activeFirstLine = -1;
+                    int activeLastLine = -1;
+                    float halo = 0.0f;
+                    boolean drawCharacterSpans = overlapsActiveWord && lineCount > 0 &&
+                            layout.getParagraphDirection(0) != -1;
+                    if (drawCharacterSpans) {
+                        firstChar = this.T[this.f0];
+                        lastChar = Math.min(this.e0, this.T[this.g0 + 1]);
+                        activeStart = this.T[this.V];
+                        activeEnd = this.T[this.V + 1];
+                        activeFirstLine = this.c0[firstChar];
+                        activeLastLine = this.c0[lastChar - 1];
+                        float activeStartX = this.P[this.V];
+                        float activeEndX = this.P[this.V + 1];
+                        float activeFraction = activeEndX <= activeStartX ? 1.0f
+                                : Utilities.clamp01((progressX - activeStartX) / (activeEndX - activeStartX));
+                        halo = AndroidUtilities.dp(0.07f) * Utilities.clamp01(activeFraction);
+                    }
+
+                    for (int line = 0; line < lineCount; line++) {
+                        float lineStart = this.M[line];
+                        float lineWidth = layout.getLineWidth(line);
+                        float filled = Math.max(0.0f, Math.min(lineWidth, progressX - lineStart));
+                        float left = layout.getLineLeft(line);
+                        float right = layout.getLineRight(line);
+                        int lineTop = layout.getLineTop(line);
+                        int lineBottom = layout.getLineBottom(line);
+                        boolean rtlLine = layout.getParagraphDirection(line) == -1;
+                        float boundary = rtlLine ? right - filled : left + filled;
+
+                        if (filled <= 0.0f || filled >= lineWidth) {
+                            g(canvas, layout, textPaint, filled >= lineWidth ? highlightedColor : rowColor,
+                                    left, lineTop, right, lineBottom);
+                        } else if (rtlLine) {
+                            g(canvas, layout, textPaint, rowColor, left, lineTop, boundary, lineBottom);
+                            g(canvas, layout, textPaint, highlightedColor, boundary, lineTop, right, lineBottom);
+                        } else {
+                            g(canvas, layout, textPaint, highlightedColor, left, lineTop, boundary, lineBottom);
+                            g(canvas, layout, textPaint, rowColor, boundary, lineTop, right, lineBottom);
+                        }
+
+                        if (!drawCharacterSpans || line < activeFirstLine || line > activeLastLine) continue;
+                        int spanStart = line == activeFirstLine ? firstChar : this.T[this.f0];
+                        int spanEnd = line == activeLastLine ? lastChar : this.T[this.g0 + 1];
+                        for (int character = spanStart; character < spanEnd; character++) {
+                            if (this.c0[character] != line) continue;
+                            if (character >= activeStart && character < activeEnd && this.d0[character] > progressX) continue;
+                            boolean currentCharacter = character >= activeStart && character < activeEnd;
+                            if (currentCharacter && line == progressLine) {
+                                if (this.R0 == null || this.S0 != highlightedColor || this.T0 != rowColor) {
+                                    this.S0 = highlightedColor;
+                                    this.T0 = rowColor;
+                                    this.R0 = new LinearGradient(0.0f, 0.0f, 0.0f, 1.0f,
+                                            highlightedColor, rowColor, Shader.TileMode.CLAMP);
+                                }
+                                float gradientWidth = AndroidUtilities.dp(1.0f);
+                                this.W0.setScale(gradientWidth, 1.0f);
+                                this.W0.postTranslate(boundary - gradientWidth / 2.0f, 0.0f);
+                                this.R0.setLocalMatrix(this.W0);
+                                textPaint.setShader(this.R0);
+                                textPaint.setColor(-1);
+                            } else {
+                                textPaint.setShader(null);
+                                textPaint.setColor(this.c0[character] < progressLine ? highlightedColor : rowColor);
+                            }
+                            e(canvas, layout, this.G.a.get(row).c, character, progressX, halo, textPaint);
+                        }
+                        textPaint.setShader(null);
+                    }
+
+                    if (drawCharacterSpans && karaokeProgress > 0.0f && karaokeProgress < 1.0f) {
+                        float glowWidth = AndroidUtilities.dp(0.8f);
+                        int glowColor = Theme.multAlpha(highlightedColor, 0.35f);
+                        if (this.U0 == null || this.V0 != glowColor) {
+                            this.V0 = glowColor;
+                            int dimGlow = glowColor & 0x00ffffff;
+                            this.U0 = new LinearGradient(0.0f, 0.0f, 1.0f, 0.0f,
+                                    new int[]{dimGlow, glowColor, dimGlow}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.CLAMP);
+                        }
+                        this.W0.setScale(glowWidth * 2.0f, 1.0f);
+                        this.W0.postTranslate(progressX - glowWidth, 0.0f);
+                        this.U0.setLocalMatrix(this.W0);
+                        textPaint.setShader(this.U0);
+                        textPaint.setColor(-1);
+                        if (this.a1 == null) this.a1 = new BlurMaskFilter(AndroidUtilities.dpf2(3.0f), BlurMaskFilter.Blur.NORMAL);
+                        textPaint.setMaskFilter(this.a1);
+                        for (int character = firstChar; character < lastChar; character++) {
+                            if (this.c0[character] != progressLine || this.b0[character] <= progressX - glowWidth ||
+                                    this.a0[character] >= progressX + glowWidth) continue;
+                            e(canvas, layout, this.G.a.get(row).c, character, progressX, halo, textPaint);
+                        }
+                        textPaint.setMaskFilter(null);
+                        textPaint.setShader(null);
+                    }
+                }
+                this.Q0 = false;
+                textPaint.setShader(null);
+                textPaint.setMaskFilter(null);
+                canvas.restore();
+            }
+
+            if (this.r != null && this.s <= visibleBottom + karaokePad && this.s + this.r.getHeight() >= visibleTop - karaokePad) {
+                float subtitleTop = this.s + viewportTop - this.p0 + (available ? AndroidUtilities.lerp(n(this.h.length, this.K), n(this.h.length, this.J), transition) * karaokePad : 0.0f);
+                float subtitleBottom = subtitleTop + this.r.getHeight();
+                float alpha = a(drawnRows, now);
+                if (alpha > 0.01f) {
+                    int subtitleColor = Theme.multAlpha(Theme.multAlpha(Theme.getColor(Theme.key_player_actionBarSubtitle, this.a), 0.7f), alpha);
+                    canvas.save();
+                    canvas.translate(0.0f, subtitleTop);
+                    if (subtitleTop < viewportTop + this.L0 || subtitleBottom > viewportBottom - this.L0) c(subtitleTop, subtitleBottom);
+                    b(this.f, subtitleColor);
+                    this.r.draw(canvas);
+                    this.Q0 = false;
+                    this.f.setShader(null);
+                    this.f.setMaskFilter(null);
+                    canvas.restore();
+                }
+            }
+            canvas.restore();
+            if (this.l1) {
+                if (this.i1.isDisappeared()) this.l1 = false;
+                else h(canvas);
+            }
+            if (this.o0 || this.l1 || (this.I == 1 && this.j0 && available && (this.J >= 0 || this.E) && this.p != null)) invalidate();
+            return;
+        }
+
+        if (this.I == 0) {
+            h(canvas);
+            invalidate();
+            return;
+        }
+        int availableWidth = getMeasuredWidth() - (AndroidUtilities.dp(32.0f) << 1);
+        if (availableWidth <= 0) return;
+        if (this.c1 == null || this.f1 != this.I || this.g1 != availableWidth) {
+            this.f1 = this.I;
+            this.g1 = availableWidth;
+            boolean unavailable = this.I == 3;
+            String message = LocaleController.getString(unavailable ? R.string.OpexgramLyricsUnavailable : R.string.OpexgramLyricsNotFound);
+            String hint = LocaleController.getString(unavailable ? R.string.OpexgramLyricsUnavailableHint : R.string.OpexgramLyricsNotFoundHint);
+            this.c1 = TextUtils.isEmpty(message) ? null : new StaticLayout(message, this.d, availableWidth, Layout.Alignment.ALIGN_CENTER, 1.1f, 0.0f, false);
+            this.d1 = TextUtils.isEmpty(hint) ? null : new StaticLayout(hint, this.e, availableWidth, Layout.Alignment.ALIGN_CENTER, 1.15f, 0.0f, false);
+            if (this.e1 == null) {
+                try {
+                    this.e1 = getContext().getResources().getDrawable(R.drawable.msg_text_outlined).mutate();
+                    this.h1 = 0;
+                } catch (Exception ignored) {
+                }
+            }
+        }
+        if (this.c1 == null) return;
+        int subtitleColor = Theme.getColor(Theme.key_player_actionBarSubtitle, this.a);
+        float iconSize = this.e1 == null ? 0.0f : AndroidUtilities.dp(40.0f);
+        float iconGap = this.e1 == null ? 0.0f : AndroidUtilities.dp(18.0f);
+        float hintHeight = this.d1 == null ? 0.0f : AndroidUtilities.dp(8.0f) + this.d1.getHeight();
+        float totalHeight = iconSize + iconGap + this.c1.getHeight() + hintHeight;
+        float top = xu0.l(v(), totalHeight, 2.0f, w()) - AndroidUtilities.dp(20.0f);
+        if (this.e1 != null) {
+            if (this.h1 != subtitleColor) {
+                this.h1 = subtitleColor;
+                this.e1.setColorFilter(new android.graphics.PorterDuffColorFilter(Theme.multAlpha(subtitleColor, 0.35f), android.graphics.PorterDuff.Mode.SRC_IN));
+            }
+            int left = (getMeasuredWidth() - (int) iconSize) / 2;
+            this.e1.setBounds(left, (int) top, left + (int) iconSize, (int) (top + iconSize));
+            this.e1.draw(canvas);
+            top += iconSize + iconGap;
+        }
+        this.d.setColor(subtitleColor);
+        canvas.save();
+        canvas.translate(AndroidUtilities.dp(32.0f), top);
+        this.c1.draw(canvas);
+        canvas.restore();
+        if (this.d1 != null) {
+            canvas.save();
+            canvas.translate(AndroidUtilities.dp(32.0f), top + this.c1.getHeight() + AndroidUtilities.dp(8.0f));
+            this.d1.draw(canvas);
+            canvas.restore();
+        }
     }
 
     @Override // android.view.View

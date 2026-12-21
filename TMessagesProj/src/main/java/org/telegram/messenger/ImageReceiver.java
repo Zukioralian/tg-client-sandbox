@@ -48,6 +48,9 @@ import org.telegram.ui.Components.LoadingStickerDrawable;
 import org.telegram.ui.Components.RLottieDrawable;
 import org.telegram.ui.Components.RecyclableDrawable;
 import org.telegram.ui.Components.VectorAvatarThumbDrawable;
+import org.telegram.ui.Opexgram.ca4;
+import org.telegram.ui.Opexgram.ga4;
+import org.telegram.ui.Opexgram.ia4;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -326,6 +329,7 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
     private final int[] roundRadius = new int[4];
     private final int[] drawRoundRadius = new int[4];
     private boolean avatarRounding;
+    private int avatarShapeKind = -1;
     private boolean shapeCutByParent;
     private int[] emptyRoundRadius;
     private boolean isRoundRect = true;
@@ -432,6 +436,7 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
             parentObject = object;
         }
         setUseRoundForThumbDrawable(true);
+        avatarShapeKind = object instanceof TLRPC.User || object instanceof TLRPC.Chat || object instanceof TLRPC.ChatInvite ? ia4.a(object) : -1;
         BitmapDrawable strippedBitmap = null;
         boolean hasStripped = false;
         ImageLocation videoLocation = null;
@@ -574,6 +579,7 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
 
     public void setImage(ImageLocation mediaLocation, String mediaFilter, ImageLocation imageLocation, String imageFilter, ImageLocation thumbLocation, String thumbFilter, Drawable thumb, long size, String ext, Object parentObject, int cacheType) {
         setAvatarRounding(thumb instanceof AvatarDrawable);
+        avatarShapeKind = parentObject instanceof TLRPC.User || parentObject instanceof TLRPC.Chat || parentObject instanceof TLRPC.ChatInvite ? ia4.a((TLObject) parentObject) : -1;
         if (allowLoadingOnAttachedOnly && !attachedToWindow) {
             if (setImageBackup == null) {
                 setImageBackup = new SetImageBackup();
@@ -1107,6 +1113,26 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
         republishRoundRadius();
     }
 
+    public int getAvatarShapeKind() {
+        if (avatarRounding && ga4.b()) {
+            if (avatarShapeKind >= 0) {
+                return avatarShapeKind;
+            }
+            if (staticThumbDrawable instanceof AvatarDrawable) {
+                return ((AvatarDrawable) staticThumbDrawable).getShapeKind();
+            }
+        }
+        return -1;
+    }
+
+    private boolean drawAvatarShape(Canvas canvas, RectF rect, int[] radius, BackgroundThreadDrawHolder backgroundThreadDrawHolder) {
+        if (canvas == null || backgroundThreadDrawHolder != null || radius == null || radius[0] <= 0) {
+            return false;
+        }
+        int kind = getAvatarShapeKind();
+        return kind >= 0 && ca4.f(rect) && ca4.e(canvas, rect, kind, roundPaint);
+    }
+
     public void setShapeCutByParent(boolean value) {
         if (shapeCutByParent == value) {
             return;
@@ -1466,7 +1492,7 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
                                 if (canvas != null) {
                                     if (roundRadius[0] == 0) {
                                         canvas.drawRect(roundRect, roundPaint);
-                                    } else {
+                                    } else if (!drawAvatarShape(canvas, roundRect, roundRadius, backgroundThreadDrawHolder)) {
                                         canvas.drawRoundRect(roundRect, roundRadius[0], roundRadius[0], roundPaint);
                                     }
                                 }
@@ -1582,9 +1608,9 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
                                         } else {
                                             canvas.drawRect(roundRect, roundPaint);
                                         }
-                                    } else {
-                                        canvas.drawRoundRect(roundRect, roundRadius[0], roundRadius[0], roundPaint);
-                                    }
+                                        } else if (!drawAvatarShape(canvas, roundRect, roundRadius, backgroundThreadDrawHolder)) {
+                                            canvas.drawRoundRect(roundRect, roundRadius[0], roundRadius[0], roundPaint);
+                                        }
                                 }
                             } catch (Exception e) {
                                 if (backgroundThreadDrawHolder == null) {
@@ -2015,6 +2041,9 @@ public class ImageReceiver implements NotificationCenter.NotificationCenterDeleg
 
             if (animation != null) {
                 animation.setRoundRadius(roundRadius);
+                if (!drawInBackground) {
+                    animation.setAvatarShapeKind(getAvatarShapeKind());
+                }
             }
             if ((animation != null || lottieDrawable != null) && !animationNotReady && !animationReadySent && !drawInBackground) {
                 animationReadySent = true;

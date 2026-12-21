@@ -181,10 +181,10 @@ public final class oi4 extends UniversalFragment implements NotificationCenter.N
         if (g73.e()) {
             x93.s(R.string.OpexgramMainTabsFab, items);
             items.add(UItem.asCheck(3, LocaleController.getString(R.string.OpexgramMainTabsFabInline))
-                    .setChecked(uf4.i("main_tabs_fab_inline", true)));
+                    .setChecked(uf4.i(li7.a(-142311467128360L), true)));
             items.add(UItem.asCheck(4, LocaleController.getString(R.string.OpexgramMainTabsFabShaped))
-                    .setChecked(uf4.i("main_tabs_fab_shaped", true)));
-            if (uf4.i("main_tabs_fab_shaped", true)) {
+                    .setChecked(uf4.i(li7.a(-142491855754792L), true)));
+            if (uf4.i(li7.a(-142491855754792L), true)) {
                 int p = uf4.p();
                 UItem fabItem = UItem.ofFactory(da4.class);
                 fabItem.id = 5;
@@ -223,11 +223,11 @@ public final class oi4 extends UniversalFragment implements NotificationCenter.N
                     StringBuilder sb = new StringBuilder();
                     for (int val : updated) {
                         if (sb.length() > 0) {
-                            sb.append(",");
+                            sb.append(li7.a(-167638889272872L));
                         }
                         sb.append(val);
                     }
-                    li4.e().edit().putString("order", sb.toString()).apply();
+                    li4.e().edit().putString(li7.a(-167647479207464L), sb.toString()).apply();
                 } catch (Throwable ignored) {
                 }
             }
@@ -247,19 +247,19 @@ public final class oi4 extends UniversalFragment implements NotificationCenter.N
     public final void onClick(UItem item, View view, int position, float x, float y) {
         int id = item.id;
         if (id == 3) {
-            uf4.y("main_tabs_fab_inline", !uf4.i("main_tabs_fab_inline", true));
+            uf4.y(li7.a(-142401661441576L), !uf4.i(li7.a(-142311467128360L), true));
             uf4.e();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(uf4.i("main_tabs_fab_inline", true));
+                ((TextCheckCell) view).setChecked(uf4.i(li7.a(-142311467128360L), true));
             }
             f();
             return;
         }
         if (id == 4) {
-            uf4.y("main_tabs_fab_shaped", !uf4.i("main_tabs_fab_shaped", true));
+            uf4.y(li7.a(-142582050068008L), !uf4.i(li7.a(-142491855754792L), true));
             uf4.e();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(uf4.i("main_tabs_fab_shaped", true));
+                ((TextCheckCell) view).setChecked(uf4.i(li7.a(-142491855754792L), true));
             }
             f();
             return;
@@ -323,8 +323,8 @@ public final class oi4 extends UniversalFragment implements NotificationCenter.N
     @Override
     public final boolean onLongClick(UItem item, View view, int position, float x, float y) {
         if (item.id == 1) {
-            if (of4.h(28, 0, 28, -0x7f4878721628L) != 28) {
-                uf4.z(uf4.b(28, 0, 28), "main_tabs_radius");
+            if (of4.h(28, 0, 28, -139949235115560L) != 28) {
+                uf4.z(uf4.b(28, 0, 28), li7.a(-140022249559592L));
                 uf4.e();
                 if (this.a != null) {
                     this.a.a();

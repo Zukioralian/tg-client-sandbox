@@ -45,6 +45,8 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.utils.BitmapsCache;
 import org.telegram.messenger.utils.Choreographer60FpsContent;
+import org.telegram.ui.Opexgram.ca4;
+import org.telegram.ui.Opexgram.ga4;
 import org.telegram.tgnet.TLRPC;
 
 import java.io.File;
@@ -96,6 +98,7 @@ public final class AnimatedFileDrawable extends BitmapDrawable implements Animat
     private final Object sync = new Object();
 
     private boolean invalidateParentViewWithSecond;
+    private int avatarShapeKind = -1;
 
     private long lastFrameDecodeTime;
 
@@ -979,6 +982,21 @@ public final class AnimatedFileDrawable extends BitmapDrawable implements Animat
         }
 
         if (hasRoundRadius) {
+            final RectF shapeRect = drawInBackground ? rect : actualDrawRect;
+            if (!drawInBackground && cutsAvatarShape(shapeRect)) {
+                int saveCount = ca4.b(canvas, shapeRect.left, shapeRect.top, shapeRect.right, shapeRect.bottom);
+                canvas.save();
+                drawBitmap(rect, paint, canvas, scaleX, scaleY);
+                canvas.restore();
+                Path shape = ca4.k(shapeRect, avatarShapeKind);
+                if (shape != null) {
+                    shape.setFillType(Path.FillType.INVERSE_WINDING);
+                    canvas.drawPath(shape, ca4.p);
+                    shape.setFillType(Path.FillType.WINDING);
+                }
+                canvas.restoreToCount(saveCount);
+                return;
+            }
             int index = drawInBackground ? threadIndex + 1 : 0;
             if (USE_BITMAP_SHADER) {
                 final Shader shader = renderingBuffer.getShader(index);
@@ -1033,6 +1051,14 @@ public final class AnimatedFileDrawable extends BitmapDrawable implements Animat
         } else {
             drawBitmap(rect, paint, canvas, scaleX, scaleY);
         }
+    }
+
+    private boolean cutsAvatarShape(RectF rect) {
+        return avatarShapeKind >= 0 && ga4.b() && ca4.f(rect);
+    }
+
+    public void setAvatarShapeKind(int avatarShapeKind) {
+        this.avatarShapeKind = avatarShapeKind;
     }
 
     @AnyThread

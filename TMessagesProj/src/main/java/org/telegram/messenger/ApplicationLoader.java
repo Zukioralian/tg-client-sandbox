@@ -26,6 +26,7 @@ import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Handler;
+import android.os.Looper;
 import android.os.PowerManager;
 import android.os.SystemClock;
 import android.telephony.TelephonyManager;
@@ -46,9 +47,17 @@ import org.telegram.ui.Components.ForegroundDetector;
 import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.IUpdateLayout;
 import org.telegram.ui.LauncherIconController;
+import org.telegram.ui.Opexgram.bh4;
+import org.telegram.ui.Opexgram.ng4;
+import org.telegram.ui.Opexgram.og4;
+import org.telegram.ui.Opexgram.sg4;
 
+import android.graphics.Typeface;
 import java.io.File;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.Locale;
+import java.util.Map;
 
 public class ApplicationLoader extends Application {
 
@@ -307,6 +316,7 @@ public class ApplicationLoader extends Application {
 
         // AndroidUtilities must be initialized before FileLog
         final String helloWorld = AndroidUtilities.getHelloWorld();
+        initializeOpexgramFont();
 
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d(helloWorld);
@@ -383,6 +393,122 @@ public class ApplicationLoader extends Application {
         //if (BuildConfig.DEBUG_PRIVATE_VERSION) {
         //    Choreographer60FpsContent.getInstance().addFrameCallback(debugEverySecondChecks, 1);
         //}
+    }
+
+    private static void initializeOpexgramFont() {
+        if (bh4.f) {
+            return;
+        }
+        bh4.f = true;
+        bh4.e = Typeface.DEFAULT;
+        if (Build.VERSION.SDK_INT < 26) {
+            return;
+        }
+
+        sg4.b();
+        String selectedId = sg4.b;
+        if ("system".equals(selectedId)) {
+            return;
+        }
+        og4 selected = og4.b(selectedId);
+        if (selected == null) {
+            sg4.d("system");
+            return;
+        }
+
+        SharedPreferences guard = applicationContext.getSharedPreferences("opexgram_font_guard", Context.MODE_PRIVATE);
+        int strikes = guard.getInt("strikes", 0);
+        if (strikes >= 3) {
+            sg4.d("system");
+            guard.edit().putInt("strikes", 0).commit();
+            FileLog.e("OpexgramFonts: " + selected.a + " kept crashing on launch, back to system font");
+            return;
+        }
+        guard.edit().putInt("strikes", strikes + 1).commit();
+
+        Handler handler = new Handler(Looper.getMainLooper());
+        handler.postDelayed(() -> applicationContext.getSharedPreferences("opexgram_font_guard", Context.MODE_PRIVATE)
+                .edit().putInt("strikes", 0).apply(), 3000);
+
+        try {
+            ng4 styles = selected.d(true);
+            Class<Typeface> typefaceClass = Typeface.class;
+            if (Build.VERSION.SDK_INT >= 28) {
+                try {
+                    Class<?> vmRuntime = Class.forName("dalvik.system.VMRuntime");
+                    Method getRuntime = vmRuntime.getDeclaredMethod("getRuntime");
+                    getRuntime.setAccessible(true);
+                    Object runtime = getRuntime.invoke(null);
+                    Method setHiddenApiExemptions = vmRuntime.getDeclaredMethod("setHiddenApiExemptions", String[].class);
+                    setHiddenApiExemptions.setAccessible(true);
+                    setHiddenApiExemptions.invoke(runtime, (Object) new String[]{"setDefault"});
+                } catch (Throwable ignored) {
+                }
+            }
+
+            Method setDefault = typefaceClass.getDeclaredMethod("setDefault", Typeface.class);
+            Field defaults = typefaceClass.getDeclaredField("sDefaults");
+            Field systemFontMap = typefaceClass.getDeclaredField("sSystemFontMap");
+            Field defaultTypeface = typefaceClass.getDeclaredField("DEFAULT");
+            Field defaultBoldTypeface = typefaceClass.getDeclaredField("DEFAULT_BOLD");
+            Field sansSerifTypeface = typefaceClass.getDeclaredField("SANS_SERIF");
+            setDefault.setAccessible(true);
+            defaults.setAccessible(true);
+            systemFontMap.setAccessible(true);
+            defaultTypeface.setAccessible(true);
+            defaultBoldTypeface.setAccessible(true);
+            sansSerifTypeface.setAccessible(true);
+
+            Typeface regular = styles.a[1];
+            Typeface bold = styles.a(700, false);
+            try {
+                setDefault.invoke(null, regular);
+                defaultTypeface.set(null, regular);
+                defaultBoldTypeface.set(null, bold);
+                sansSerifTypeface.set(null, regular);
+            } catch (Throwable error) {
+                FileLog.e("OpexgramFonts: default constants were not replaced", error);
+            }
+            try {
+                defaults.set(null, new Typeface[]{regular, bold, styles.a(400, true), styles.a(700, true)});
+            } catch (Throwable error) {
+                FileLog.e("OpexgramFonts: default styles were not replaced", error);
+            }
+
+            try {
+                Map<String, Typeface> fontMap = (Map<String, Typeface>) systemFontMap.get(null);
+                if (fontMap != null) {
+                    Object lock = typefaceClass;
+                    try {
+                        Field systemFontMapLock = typefaceClass.getDeclaredField("SYSTEM_FONT_MAP_LOCK");
+                        systemFontMapLock.setAccessible(true);
+                        Object reflectedLock = systemFontMapLock.get(null);
+                        if (reflectedLock != null) {
+                            lock = reflectedLock;
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                    synchronized (lock) {
+                        for (int i = 0; i < bh4.a.length; i++) {
+                            String family = bh4.a[i];
+                            if (fontMap.containsKey(family)) {
+                                fontMap.put(family, styles.a(bh4.b[i], false));
+                            }
+                        }
+                    }
+                }
+            } catch (Throwable error) {
+                FileLog.e("OpexgramFonts: system font map was not replaced", error);
+            }
+
+            bh4.c = styles;
+            bh4.d = selected;
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.d("OpexgramFonts: installed " + selected.a);
+            }
+        } catch (Throwable error) {
+            FileLog.e("OpexgramFonts: failed to load " + selected.a, error);
+        }
     }
 
     private final Runnable debugEverySecondChecks = () -> AndroidUtilities.runOnUIThread(() -> {

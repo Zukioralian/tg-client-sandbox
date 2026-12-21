@@ -636,6 +636,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int channelDividerRow;
     private int numberSectionRow;
     private int numberRow;
+    private int idRow;
     public int birthdayRow;
     private int setUsernameRow;
     private int bioRow;
@@ -5085,6 +5086,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 Bundle args = new Bundle();
                 args.putLong("chat_id", userInfo.personal_channel_id);
                 presentFragment(new ChatActivity(args));
+            } else if (position == idRow) {
+                AndroidUtilities.addToClipboard(Long.toString(userId));
+                BulletinFactory.of(ProfileActivity.this).createCopyBulletin(getString(R.string.OpexgramProfileIdCopied)).show();
             } else if (position == birthdayRow) {
                 if (birthdayEffect != null && birthdayEffect.start()) {
                     return;
@@ -5463,6 +5467,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         participant = visibleChatParticipants.get(position - membersStartRow);
                     }
                     return onMemberClick(participant, true, view);
+                } else if (position == idRow) {
+                    AndroidUtilities.addToClipboard(Long.toString(userId));
+                    BulletinFactory.of(ProfileActivity.this).createCopyBulletin(getString(R.string.OpexgramProfileIdCopied)).show();
+                    return true;
                 } else if (position == birthdayRow) {
                     if (editRow(view, position)) return true;
                     if (userInfo == null) return false;
@@ -11490,6 +11498,112 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return chatId != 0;
     }
 
+    private boolean accountAgeShown() {
+        if (userId <= 0 || !org.telegram.ui.Opexgram.h74.b()) {
+            return false;
+        }
+        org.telegram.ui.Opexgram.g74 age = (org.telegram.ui.Opexgram.g74) org.telegram.ui.Opexgram.h74.b.f(userId);
+        return age != null && age.b > 0;
+    }
+
+    private CharSequence accountAgeValue() {
+        String label = LocaleController.getString(R.string.OpexgramProfileId);
+        if (!accountAgeShown()) {
+            return label;
+        }
+        org.telegram.ui.Opexgram.g74 age = (org.telegram.ui.Opexgram.g74) org.telegram.ui.Opexgram.h74.b.f(userId);
+        String value;
+        if (age.a > 0) {
+            java.util.Calendar calendar = java.util.Calendar.getInstance();
+            calendar.clear();
+            calendar.set(age.b, Math.max(1, age.a) - 1, 1);
+            value = LocaleController.formatYearMont(calendar.getTimeInMillis() / 1000L, true);
+            if (!age.d && age.c > 0 && age.c < 100) {
+                value = String.format(java.util.Locale.US, "%s ±%d%%", value, age.c);
+            }
+        } else {
+            value = LocaleController.getString(R.string.OpexgramAccountAgeUnknown);
+        }
+        if (age.d) {
+            value = "~" + value;
+        }
+        return label + " · " + value;
+    }
+
+    private void loadAccountAge() {
+        if (userId <= 0 || !org.telegram.ui.Opexgram.h74.b()) {
+            return;
+        }
+        if (org.telegram.ui.Opexgram.h74.c.f(userId) != null) {
+            return;
+        }
+        org.telegram.ui.Opexgram.g74 cached = (org.telegram.ui.Opexgram.g74) org.telegram.ui.Opexgram.h74.b.f(userId);
+        if (cached != null && !cached.d) {
+            return;
+        }
+        org.telegram.ui.Opexgram.h74.c.k(userId, Boolean.TRUE);
+        final long requestedUserId = userId;
+        Utilities.externalNetworkQueue.postRunnable(() -> {
+            org.telegram.ui.Opexgram.k50 result = org.telegram.ui.Opexgram.h74.a(requestedUserId);
+            AndroidUtilities.runOnUIThread(() -> {
+                org.telegram.ui.Opexgram.h74.c.l(requestedUserId);
+                org.telegram.ui.Opexgram.g74 age = (org.telegram.ui.Opexgram.g74) result.c;
+                if (age != null) {
+                    org.telegram.ui.Opexgram.h74.b.k(requestedUserId, age);
+                }
+                if (userId == requestedUserId) {
+                    lambda$loadAccountAge$59(age);
+                }
+            });
+        });
+    }
+
+    private CharSequence accountAgeCreditsText(Runnable runnable) {
+        org.telegram.ui.Opexgram.g74 age = (org.telegram.ui.Opexgram.g74) org.telegram.ui.Opexgram.h74.b.f(userId);
+        String text = LocaleController.getString(age != null && age.d ? R.string.OpexgramAccountAgeEstimated : R.string.OpexgramAccountAgeCredits);
+        SpannableStringBuilder result = new SpannableStringBuilder(text);
+        for (int at = 0; (at = TextUtils.indexOf(result, "@", at)) >= 0;) {
+            int end = at + 1;
+            while (end < result.length()) {
+                char c = result.charAt(end);
+                if (!Character.isLetterOrDigit(c) && c != '_') break;
+                end++;
+            }
+            if (end - at < 3) {
+                at++;
+                continue;
+            }
+            final String username = result.subSequence(at + 1, end).toString();
+            result.setSpan(new ClickableSpan() {
+                @Override public void onClick(View view) {
+                    if (runnable != null) runnable.run();
+                    Browser.openUrl(getParentActivity(), "https://t.me/" + username);
+                }
+                @Override public void updateDrawState(TextPaint paint) {
+                    super.updateDrawState(paint);
+                    paint.setUnderlineText(false);
+                }
+            }, at, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            at = end;
+        }
+        return result;
+    }
+
+    public void showAccountAgeCredits(View view) {
+        BulletinFactory.of(this).createSimpleBulletin(R.raw.info, accountAgeCreditsText(null)).show();
+    }
+
+    private void lambda$loadAccountAge$59(org.telegram.ui.Opexgram.g74 age) {
+        if (listAdapter == null || idRow < 0) {
+            return;
+        }
+        listAdapter.notifyItemChanged(idRow);
+        if (age == null || age.b <= 0) {
+            int message = age == null ? R.string.OpexgramAccountAgeFailed : R.string.OpexgramAccountAgeUnknown;
+            BulletinFactory.of(this).createErrorBulletin(getString(message)).show();
+        }
+    }
+
     private void updateRowsIds() {
         updateNotifications(false);
 
@@ -11502,6 +11616,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         setAvatarSectionRow = -1;
         numberSectionRow = -1;
         numberRow = -1;
+        idRow = -1;
         birthdayRow = -1;
         setUsernameRow = -1;
         bioRow = -1;
@@ -11756,6 +11871,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     }
                 }
                 infoStartRow = rowCount;
+                if (userId != 0) {
+                    idRow = rowCount++;
+                }
                 if (!isBot && (hasPhone || !hasInfo)) {
                     phoneRow = rowCount++;
                 }
@@ -14324,7 +14442,18 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     TextDetailCell detailCell = (TextDetailCell) holder.itemView;
                     boolean containsQr = false;
                     boolean containsGift = false;
-                    if (position == birthdayRow) {
+                    if (position == idRow) {
+                        CharSequence value = accountAgeValue();
+                        if (!accountAgeShown() && org.telegram.ui.Opexgram.h74.b() && org.telegram.ui.Opexgram.h74.b.f(userId) == null) {
+                            SpannableStringBuilder loadingValue = new SpannableStringBuilder(value).append("  ");
+                            int start = loadingValue.length();
+                            loadingValue.append("   ");
+                            loadingValue.setSpan(new LoadingSpan(detailCell.valueTextView, dp(84), 0, resourcesProvider), start, loadingValue.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                            value = loadingValue;
+                        }
+                        detailCell.setTextAndValue(Long.toString(userId), value, false);
+                        loadAccountAge();
+                    } else if (position == birthdayRow) {
                         TLRPC.UserFull userFull = getMessagesController().getUserFull(userId);
                         if (userFull != null && userFull.birthday != null) {
                             final boolean today = BirthdayController.isToday(userFull);
@@ -14492,7 +14621,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         detailCell.setTextAndValue(text, value, true);
                         detailCell.setContentDescriptionValueFirst(true);
                     }
-                    if (containsGift) {
+                    if (position == idRow) {
+                        Drawable drawable = ContextCompat.getDrawable(detailCell.getContext(), R.drawable.msg_info);
+                        drawable.setColorFilter(new PorterDuffColorFilter(dontApplyPeerColor(getContentColor(Theme.key_actionBarDefaultIcon), false), PorterDuff.Mode.MULTIPLY));
+                        detailCell.setImage(drawable, LocaleController.getString(R.string.OpexgramAccountAge));
+                        detailCell.setImageClickListener(ProfileActivity.this::showAccountAgeCredits);
+                    } else if (containsGift) {
                         Drawable drawable = ContextCompat.getDrawable(detailCell.getContext(), R.drawable.msg_input_gift);
                         drawable.setColorFilter(new PorterDuffColorFilter(dontApplyPeerColor(getContentColor(Theme.key_switch2TrackChecked), false), PorterDuff.Mode.MULTIPLY));
                         giftRowIconDrawable = drawable;
@@ -15215,7 +15349,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (position == infoHeaderRow || position == membersHeaderRow || position == settingsSectionRow2 ||
                     position == numberSectionRow || position == helpHeaderRow || position == debugHeaderRow || position == botPermissionsHeader) {
                 return VIEW_TYPE_HEADER;
-            } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow) {
+            } else if (position == phoneRow || position == locationRow || position == numberRow || position == birthdayRow || position == idRow) {
                 return VIEW_TYPE_TEXT_DETAIL;
             } else if (position == usernameRow || position == setUsernameRow) {
                 return VIEW_TYPE_TEXT_DETAIL_MULTILINE;

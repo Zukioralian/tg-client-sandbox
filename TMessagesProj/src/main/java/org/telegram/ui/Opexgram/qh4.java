@@ -43,7 +43,7 @@ public final class qh4 extends UniversalFragment {
                 .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
                 .setPositiveButton(LocaleController.getString(R.string.Reset), (dialog, which) -> {
                     nh4.h();
-                    if (this.listView != null && this.listView.adapter != null) {
+                    if (this.listView != null) {
                         this.listView.adapter.update(true);
                     }
                 })

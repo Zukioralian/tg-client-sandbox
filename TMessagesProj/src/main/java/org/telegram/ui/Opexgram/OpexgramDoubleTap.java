@@ -61,14 +61,17 @@ public final class OpexgramDoubleTap {
         loaded = true;
         try {
             SharedPreferences p = getPrefs();
-            incomingAction = sanitize(p.getString("incoming", "reaction"));
-            outgoingAction = sanitize(p.getString("outgoing", "reaction"));
+            outgoingAction = sanitize(p.getString("out", "reaction"), true);
+            incomingAction = sanitize(p.getString("in", "reaction"), false);
         } catch (Throwable ignore) {
         }
     }
 
-    private static String sanitize(String id) {
-        return id != null && ACTIONS.containsKey(id) ? id : "reaction";
+    private static String sanitize(String id, boolean outgoing) {
+        if (id == null || !ACTIONS.containsKey(id) || (!outgoing && "edit".equals(id))) {
+            return "reaction";
+        }
+        return id;
     }
 
     public static synchronized String getAction(boolean outgoing) {
@@ -78,13 +81,13 @@ public final class OpexgramDoubleTap {
 
     public static synchronized void setAction(boolean outgoing, String id) {
         ensureLoaded();
-        String valid = sanitize(id);
+        String valid = sanitize(id, outgoing);
         if (outgoing) {
             outgoingAction = valid;
-            getPrefs().edit().putString("outgoing", valid).apply();
+            getPrefs().edit().putString("out", valid).apply();
         } else {
             incomingAction = valid;
-            getPrefs().edit().putString("incoming", valid).apply();
+            getPrefs().edit().putString("in", valid).apply();
         }
     }
 }

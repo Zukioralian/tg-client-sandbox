@@ -155,6 +155,8 @@ import org.telegram.ui.GradientHeaderActivity;
 import org.telegram.ui.ImageReceiverSpan;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.Opexgram.x46;
+import org.telegram.ui.Opexgram.y46;
 import org.telegram.ui.PostSuggestionsEditActivity;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.ProfileActivity;
@@ -175,6 +177,7 @@ import me.vkryl.android.animator.BoolAnimator;
 
 public class StarsIntroActivity extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
 
+    private y46 spendingEntry;
     private StarsBalanceView balanceView;
 
     private FrameLayout aboveTitleView;
@@ -227,6 +230,18 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         StarsController.getInstance(currentAccount).invalidateTransactions(true);
         StarsController.getInstance(currentAccount).invalidateSubscriptions(true);
         StarsController.getInstance(currentAccount).getOptions();
+        spendingEntry = new y46(currentAccount, () -> {
+            saveScrollPosition();
+            if (adapter != null) {
+                adapter.update(true);
+            }
+            applyScrolledPosition();
+        });
+        x46 spendingData = x46.a(currentAccount);
+        if (!spendingData.b.contains(spendingEntry.c)) {
+            spendingData.b.add(spendingEntry.c);
+        }
+        spendingData.c(false);
         return super.onFragmentCreate();
     }
 
@@ -848,6 +863,15 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         }
 
         items.add(UItem.asShadow(null));
+
+        if (spendingEntry != null && (c.hasTransactions() || !x46.a(spendingEntry.a).d.isEmpty())) {
+            CharSequence summary = spendingEntry.a();
+            spendingEntry.d = summary;
+            items.add(AffiliateProgramFragment.ColorfulTextCell.Factory.as(-690,
+                    Theme.getColor(Theme.key_color_orange, getResourceProvider()), R.drawable.msg_stats,
+                    getString(R.string.OpexgramStarsSpending), summary));
+            items.add(UItem.asShadow(null));
+        }
 
         if (getMessagesController().config.starrefConnectAllowed.get()) {
             items.add(AffiliateProgramFragment.ColorfulTextCell.Factory.as(BUTTON_AFFILIATE, getThemedColor(Theme.key_color_green), R.drawable.filled_earn_stars, applyNewSpan(getString(R.string.UserAffiliateProgramRowTitle)), getString(R.string.UserAffiliateProgramRowText)));
