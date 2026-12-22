@@ -13244,6 +13244,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 avatarImage.setImageCoords(photoImage.getImageX() + dp(7), photoImage.getImageY() + dp(7), dp(26) * scale, dp(26) * scale);
                 avatarImage.setAlpha(avatarAlpha);
                 avatarImage.draw(canvas);
+                if (opexgramMarks != null) {
+                    opexgramMarks.b(canvas, avatarImage);
+                }
                 avatarImage.setImageCoords(wasX, wasY, wasWidth, wasHeight);
                 avatarImage.setAlpha(wasAlpha);
                 avatarImage.setVisible(wasVisible, false);
@@ -19601,6 +19604,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 }
                 avatarImage.setAlpha(avatarAlpha);
                 avatarImage.draw(canvas);
+                if (opexgramMarks != null) {
+                    opexgramMarks.b(canvas, avatarImage);
+                }
                 avatarImage.setImageCoords(wasX, wasY, wasWidth, wasHeight);
                 avatarImage.setAlpha(wasAlpha);
                 avatarImage.setVisible(wasVisible, false);
@@ -19651,6 +19657,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     nameStatusSelector.setAlpha((int) (0xFF * nameAlpha));
                     nameStatusSelector.draw(canvas);
                 }
+            }
+            if (opexgramMarks != null) {
+                opexgramMarks.e(canvas, nameLayoutSelector, currentNameStatus != null ? nameStatusSelector : null);
             }
 
             canvas.translate(nx, ny);
@@ -19763,6 +19772,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
                 adminLayoutRect.set(ax - dp(6), ay - dp(1), ax2, ay + dp(15));
                 adminLayoutRect.inset(dp(-4), dp(-4));
+                if (opexgramMarks != null) {
+                    opexgramMarks.d(canvas, adminLayoutRect);
+                }
                 final float scale = adminLayoutBounce == null ? 1.0f : adminLayoutBounce.getScale(.05f);
                 canvas.scale(scale, scale, adminLayoutRect.centerX(), adminLayoutRect.centerY());
                 canvas.translate(ax, ay);
@@ -20055,6 +20067,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     forwardedNameLayoutLocal[a].getPaint().setAlpha(oldAlpha);
                 } else {
                     forwardedNameLayoutLocal[a].draw(canvas);
+                }
+                if (opexgramMarks != null && a == 1) {
+                    opexgramMarks.f(canvas, forwardedNameLayoutLocal[a]);
                 }
                 canvas.restore();
             }
@@ -20357,6 +20372,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     canvas.save();
                     canvas.translate(replyStartX + offsetX - replyNameOffset + offset + (needReplyImage ? replyImageSz + dp(3) : 0), replyStartY + offsetY);
                     replyNameLayout.draw(canvas);
+                    if (opexgramMarks != null) {
+                        opexgramMarks.f(canvas, replyNameLayout);
+                    }
                     canvas.restore();
                 }
                 int spoilersColor;
