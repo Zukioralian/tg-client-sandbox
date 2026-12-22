@@ -688,12 +688,12 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
                         le6.f("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    mz1 mz1Var = kz1Var.d;
+                    mz1 mz1Var3 = kz1Var.d;
                     try {
                         a09.b(obj3);
                         return kr6Var;
                     } catch (p0 failure) {
-                        if (failure.a != mz1Var) {
+                        if (failure.a != mz1Var3) {
                             return kr6Var;
                         }
                         throw failure;

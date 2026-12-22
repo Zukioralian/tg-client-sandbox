@@ -46,7 +46,11 @@ public final class bm6 {
     }
 
     public static void b(String str, String str2, String str3, int i) {
-        StringBuilder s = rq5.s("Different ", str, " combined in one TrackGroup: '", str2, "' (track 0) and '");
+        StringBuilder s = new StringBuilder("Different ");
+        s.append(str);
+        s.append(" combined in one TrackGroup: '");
+        s.append(str2);
+        s.append("' (track 0) and '");
         s.append(str3);
         s.append("' (track ");
         s.append(i);
@@ -71,7 +75,7 @@ public final class bm6 {
     public final Bundle c() {
         Bundle bundle = new Bundle();
         t02[] t02VarArr = this.d;
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(t02VarArr.length);
+        ArrayList<Parcelable> arrayList = new ArrayList<>(t02VarArr.length);
         int length = t02VarArr.length;
         int i = 0;
         while (i < length) {
@@ -82,7 +86,7 @@ public final class bm6 {
             bundle2.putString(t02.b0, t02Var.b);
             String str = t02.F0;
             sj2 sj2Var = t02Var.c;
-            ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>(sj2Var.size());
+            ArrayList<Parcelable> arrayList2 = new ArrayList<>(sj2Var.size());
             int size = sj2Var.size();
             int i2 = 0;
             while (i2 < size) {

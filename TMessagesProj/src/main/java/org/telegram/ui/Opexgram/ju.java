@@ -66,12 +66,16 @@ public abstract class ju implements j21, d31, Serializable {
                 dw3Var = dw3Var2;
             }
         }
-        if (dw3Var != dw3Var2 && (method = dw3Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = dw3Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
-            Method method3 = dw3Var.c;
-            Object invoke3 = method3 != null ? method3.invoke(invoke2, null) : null;
-            if (invoke3 instanceof String) {
-                str2 = (String) invoke3;
+        try {
+            if (dw3Var != dw3Var2 && (method = dw3Var.a) != null && (invoke = method.invoke(getClass(), null)) != null && (method2 = dw3Var.b) != null && (invoke2 = method2.invoke(invoke, null)) != null) {
+                Method method3 = dw3Var.c;
+                Object invoke3 = method3 != null ? method3.invoke(invoke2, null) : null;
+                if (invoke3 instanceof String) {
+                    str2 = (String) invoke3;
+                }
             }
+        } catch (Exception unused3) {
+            str2 = null;
         }
         if (str2 == null) {
             str = ba1Var.c();
