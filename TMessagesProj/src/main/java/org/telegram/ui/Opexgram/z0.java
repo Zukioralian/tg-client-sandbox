@@ -26,14 +26,19 @@ public abstract class z0 extends wo2 implements j21, b31 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void R(e31 e31Var, z0 z0Var, j42 j42Var) {
-        int ordinal = e31Var.ordinal();
+        e31[] modes = e31.values();
+        int ordinal = 0;
+        while (ordinal < modes.length && modes[ordinal] != e31Var) {
+            ordinal++;
+        }
         kr6 kr6Var = kr6.a;
         if (ordinal == 0) {
             try {
                 wi7.a(tr8.a(((ju) j42Var).create(z0Var, this)), kr6Var);
                 return;
-            } finally {
+            } catch (Throwable th) {
                 resumeWith(new me5(th));
+                throw th;
             }
         }
         if (ordinal != 1) {
@@ -57,6 +62,7 @@ public abstract class z0 extends wo2 implements j21, b31 {
                     qm7.a(t21Var, c);
                 }
             } catch (Throwable th) {
+                resumeWith(new me5(th));
             }
         }
     }

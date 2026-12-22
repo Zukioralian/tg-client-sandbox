@@ -1,6 +1,10 @@
 package org.telegram.ui.Opexgram;
 
 public final class xv5 extends qb6 implements j42 {
+    public xv5(int arity, j21 continuation) {
+        super(arity, continuation);
+    }
+
     @Override // ju
     public final j21 create(Object obj, j21 j21Var) {
         return new xv5(2, j21Var);

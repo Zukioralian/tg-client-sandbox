@@ -33,6 +33,14 @@ public class eg1 extends m12 implements DialogInterface.OnCancelListener, Dialog
     private q44 mObserver = new vg5((Object) this, (byte) 17);
     private boolean mDialogCreated = false;
 
+    public static Dialog access$000(eg1 fragment) {
+        return fragment.mDialog;
+    }
+
+    public static boolean access$200(eg1 fragment) {
+        return fragment.mShowsDialog;
+    }
+
     @Override // m12
     public t12 createFragmentContainer() {
         return new dg1(this, new j12(this));

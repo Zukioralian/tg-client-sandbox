@@ -125,7 +125,7 @@ public abstract class wo2 implements io2, ys0 {
             if (unsafe.compareAndSwapObject(wo2Var, j, xo1Var2, gk2Var) || unsafe.getObjectVolatile(wo2Var, j) != xo1Var2) {
                 return;
             }
-            this = wo2Var;
+
             xo1Var = xo1Var2;
         }
     }
@@ -155,10 +155,10 @@ public abstract class wo2 implements io2, ys0 {
                 if (unsafe2.getObjectVolatile(mo2Var2, j) != mo2Var2) {
                     break;
                 } else {
-                    this = wo2Var;
+
                 }
             }
-            this = wo2Var;
+
         }
         l03 g = mo2Var2.g();
         while (true) {
@@ -168,9 +168,10 @@ public abstract class wo2 implements io2, ys0 {
             if (unsafe3.compareAndSwapObject(wo2Var2, j2, mo2Var2, g) || unsafe3.getObjectVolatile(wo2Var2, j2) != mo2Var2) {
                 return;
             } else {
-                this = wo2Var2;
+
             }
         }
+
     }
 
     public final int K(Object obj) {
@@ -210,7 +211,7 @@ public abstract class wo2 implements io2, ys0 {
             if (unsafe2.getObjectVolatile(wo2Var3, j) != obj4) {
                 return -1;
             }
-            this = wo2Var3;
+
             obj = obj4;
         }
     }
@@ -279,9 +280,9 @@ public abstract class wo2 implements io2, ys0 {
                 return obj2;
             }
             if (unsafe2.getObjectVolatile(wo2Var3, j2) != hk2Var2) {
-                return zj7.c;
-            }
-            this = wo2Var3;
+            return zj7.c;
+        }
+
         }
     }
 
@@ -298,6 +299,7 @@ public abstract class wo2 implements io2, ys0 {
     @Override // io2
     public final us0 attachChild(ys0 ys0Var) {
         wo2 wo2Var;
+        Throwable r0 = null;
         vs0 vs0Var = new vs0(ys0Var);
         vs0Var.d = this;
         loop0: while (true) {
@@ -313,14 +315,14 @@ public abstract class wo2 implements io2, ys0 {
                             break loop0;
                         }
                         if (unsafe.getObjectVolatile(wo2Var, j) == v) {
-                            this = wo2Var;
+
                         }
                     }
                 } else {
                     wo2Var = this;
                     wo2Var.I(xo1Var);
                 }
-                this = wo2Var;
+
             } else {
                 wo2Var = this;
                 boolean z = v instanceof hk2;
@@ -334,7 +336,7 @@ public abstract class wo2 implements io2, ys0 {
                 p14 b2 = ((hk2) v).b();
                 if (b2 == null) {
                     wo2Var.J((mo2) v);
-                    this = wo2Var;
+
                 } else if (!b2.c(vs0Var, 7)) {
                     boolean c2 = b2.c(vs0Var, 3);
                     Object v3 = wo2Var.v();
@@ -499,11 +501,11 @@ public abstract class wo2 implements io2, ys0 {
                                     break loop1;
                                 }
                                 if (unsafe.getObjectVolatile(wo2Var, j) == hk2Var) {
-                                    this = wo2Var;
+
                                 }
                             }
                         }
-                        this = wo2Var;
+
                     } else {
                         wo2Var = this;
                         obj2 = wo2Var.N(v2, new ux0(th, false));
@@ -514,7 +516,7 @@ public abstract class wo2 implements io2, ys0 {
                         if (obj2 != zj7.c) {
                             break;
                         }
-                        this = wo2Var;
+
                     }
                 } else {
                     synchronized (v2) {
@@ -663,7 +665,7 @@ public abstract class wo2 implements io2, ys0 {
     /* JADX WARN: Type inference failed for: r0v10, types: [java.lang.Throwable] */
     /* JADX WARN: Type inference failed for: r0v6, types: [java.lang.Throwable] */
     public final Throwable o(Object obj) {
-        CancellationException cancellationException;
+        Throwable cancellationException;
         if (obj instanceof Throwable) {
             return (Throwable) obj;
         }
@@ -739,9 +741,9 @@ public abstract class wo2 implements io2, ys0 {
             po2Var3 = po2Var;
             if (unsafe.compareAndSwapObject(wo2Var, j, po2Var3, ik2Var) || unsafe.getObjectVolatile(wo2Var, j) != po2Var3) {
                 break;
-            }
-            this = wo2Var;
-            po2Var = po2Var3;
+        }
+
+        po2Var = po2Var3;
         }
         wo2Var.n(po2Var3, obj);
         return obj;
@@ -907,7 +909,7 @@ public abstract class wo2 implements io2, ys0 {
                             break loop0;
                         }
                         if (unsafe.getObjectVolatile(wo2Var, j) == v) {
-                            this = wo2Var;
+
                             mo2Var = mo2Var2;
                         }
                     }
@@ -916,7 +918,7 @@ public abstract class wo2 implements io2, ys0 {
                     mo2Var2 = mo2Var;
                     wo2Var.I(xo1Var);
                 }
-                this = wo2Var;
+
                 mo2Var = mo2Var2;
             } else {
                 wo2Var = this;
@@ -945,7 +947,7 @@ public abstract class wo2 implements io2, ys0 {
                             break;
                         }
                     }
-                    this = wo2Var;
+
                     mo2Var = mo2Var2;
                 } else if (z) {
                     Object v2 = wo2Var.v();

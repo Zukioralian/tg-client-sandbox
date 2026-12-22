@@ -57,6 +57,22 @@ public class p83 extends v83 implements l83 {
         this.hasBeenReady = false;
     }
 
+    public static boolean access$102(p83 renderer, boolean value) {
+        return renderer.hasPendingReportedSkippedSilence = value;
+    }
+
+    public static boolean access$202(p83 renderer, boolean value) {
+        return renderer.hasReportedAudioPositionAdvancing = value;
+    }
+
+    public static po access$300(p83 renderer) {
+        return renderer.eventDispatcher;
+    }
+
+    public static s33 access$700(p83 renderer) {
+        return renderer.loudnessCodecController;
+    }
+
     public static gb5 z(w83 w83Var, t02 t02Var, boolean z, yo yoVar) {
         if (t02Var.t == null) {
             qj2 qj2Var = sj2.b;

@@ -48,7 +48,6 @@ public final class fy3 extends go5 implements dy3 {
                     fy3 fy3Var2 = this;
                     fy3Var = fy3Var2;
                     if (!unsafe2.compareAndSwapInt(fy3Var2, j2, intVolatile2, 1)) {
-                        this = fy3Var;
                     }
                 }
             } else {
@@ -61,7 +60,6 @@ public final class fy3 extends go5 implements dy3 {
                     return true;
                 }
             }
-            this = fy3Var;
         }
     }
 
@@ -87,10 +85,8 @@ public final class fy3 extends go5 implements dy3 {
                         return;
                     } else {
                         if (unsafe2.getObjectVolatile(fy3Var, j) != objectVolatile) {
-                            this = fy3Var;
                             break;
                         }
-                        this = fy3Var;
                     }
                 }
             }

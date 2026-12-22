@@ -108,7 +108,7 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
     public final void A(Exception exc) {
         po poVar;
         ak7.d("MediaCodecAudioRenderer", "Audio sink error", exc);
-        poVar = ((p83) this.b).eventDispatcher;
+        poVar = p83.access$300((p83) this.b);
         Handler handler = poVar.a;
         if (handler != null) {
             handler.post(new ko(poVar, exc, (byte) 1));
@@ -202,24 +202,24 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
                 qu2 qu2Var = (qu2) obj;
                 eg1 eg1Var = (eg1) this.b;
                 if (qu2Var != null) {
-                    z = eg1Var.mShowsDialog;
+                    z = eg1.access$200(eg1Var);
                     if (z) {
                         View requireView = eg1Var.requireView();
                         if (requireView.getParent() != null) {
                             le6.f("DialogFragment can not be attached to a container view");
                             break;
                         } else {
-                            dialog = eg1Var.mDialog;
+                            dialog = eg1.access$000(eg1Var);
                             if (dialog != null) {
                                 if (l22.G(3)) {
                                     StringBuilder sb = new StringBuilder("DialogFragment ");
                                     sb.append(this);
                                     sb.append(" setting the content view on ");
-                                    dialog3 = eg1Var.mDialog;
+                                    dialog3 = eg1.access$000(eg1Var);
                                     sb.append(dialog3);
                                     Log.d("FragmentManager", sb.toString());
                                 }
-                                dialog2 = eg1Var.mDialog;
+                                dialog2 = eg1.access$000(eg1Var);
                                 dialog2.setContentView(requireView);
                                 break;
                             }
@@ -279,13 +279,13 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
         s33 s33Var2;
         p83 p83Var = (p83) this.b;
         if (Build.VERSION.SDK_INT >= 35) {
-            s33Var = p83Var.loudnessCodecController;
+            s33Var = p83.access$700(p83Var);
             if (s33Var != null) {
-                s33Var2 = p83Var.loudnessCodecController;
+                s33Var2 = p83.access$700(p83Var);
                 s33Var2.d(i);
             }
         }
-        poVar = p83Var.eventDispatcher;
+        poVar = p83.access$300(p83Var);
         Handler handler = poVar.a;
         if (handler != null) {
             handler.post(new v8((Object) poVar, i, (byte) 4));
@@ -318,7 +318,7 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
     @Override // vo
     public final void d(boolean z) {
         po poVar;
-        poVar = ((p83) this.b).eventDispatcher;
+        poVar = p83.access$300((p83) this.b);
         Handler handler = poVar.a;
         if (handler != null) {
             handler.post(new n((byte) 3, poVar, z));
@@ -349,8 +349,8 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
         po poVar;
         p83 p83Var = (p83) this.b;
         byte b = 1;
-        p83Var.hasReportedAudioPositionAdvancing = true;
-        poVar = p83Var.eventDispatcher;
+        p83.access$202(p83Var, true);
+        poVar = p83.access$300(p83Var);
         Handler handler = poVar.a;
         if (handler != null) {
             handler.post(new kj(poVar, j, b));
@@ -379,14 +379,14 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
         h71Var.c = lk1.a(new pr1((Object) nl2Var, (Object) new vg5((Object) nl2Var, (byte) 12), (byte) 19));
         nl2 nl2Var2 = h71Var.b;
         h71Var.d = new j53((Object) nl2Var2, (byte) 29);
-        z45 a = lk1.a(new pr1((Object) h71Var.d, (Object) lk1.a(new zd7(nl2Var2)), (byte) 28));
+        z45 a = lk1.a(new pr1((Object) h71Var.d, (Object) lk1.a((z45) new zd7(nl2Var2)), (byte) 28));
         h71Var.e = a;
         su0 su0Var = new su0((byte) 22);
         nl2 nl2Var3 = h71Var.b;
         pw3 pw3Var = new pw3((Object) nl2Var3, (Object) a, (Object) su0Var, (byte) 3);
         z45 z45Var = h71Var.a;
         z45 z45Var2 = h71Var.c;
-        wv0 wv0Var = new wv0();
+        wv0 wv0Var = new wv0((byte) 5);
         wv0Var.a = z45Var;
         wv0Var.b = z45Var2;
         wv0Var.c = pw3Var;
@@ -407,7 +407,7 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
     @Override // vo
     public final void j(dc9 dc9Var) {
         po poVar;
-        poVar = ((p83) this.b).eventDispatcher;
+        poVar = p83.access$300((p83) this.b);
         Handler handler = poVar.a;
         if (handler != null) {
             handler.post(new no(poVar, dc9Var, (byte) 0));
@@ -441,7 +441,7 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
 
     @Override // vo
     public final void l() {
-        ((p83) this.b).hasPendingReportedSkippedSilence = true;
+        p83.access$102((p83) this.b, true);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:237:0x033b, code lost:
@@ -946,7 +946,7 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
     @Override // vo
     public final void u(int i, long j, long j2) {
         po poVar;
-        poVar = ((p83) this.b).eventDispatcher;
+        poVar = p83.access$300((p83) this.b);
         Handler handler = poVar.a;
         if (handler != null) {
             handler.post(new mo((Object) poVar, i, j, j2, (byte) 0));
@@ -956,7 +956,7 @@ public final class vg5 implements fx2, sm3, q44, dm3, g44, z45, ty2, c02, e6, vo
     @Override // vo
     public final void w(dc9 dc9Var) {
         po poVar;
-        poVar = ((p83) this.b).eventDispatcher;
+        poVar = p83.access$300((p83) this.b);
         Handler handler = poVar.a;
         if (handler != null) {
             handler.post(new no(poVar, dc9Var, (byte) 1));
