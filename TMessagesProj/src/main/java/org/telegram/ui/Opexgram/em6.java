@@ -9,7 +9,7 @@ public final class em6 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public em6(int i, int i2, int i3, byte[] bArr) {
-        this.a = i;
+        this.a = (byte) i;
         this.b = bArr;
         this.c = i2;
         this.d = i3;

@@ -34,7 +34,7 @@ public final class c91 {
         z95 z95Var;
         ca5 ca5Var;
         z91 z91Var;
-        fy3 fy3Var;
+        fy3 fy3Var = null;
         j42 j42Var;
         dy3 dy3Var;
         dy3 dy3Var2;
@@ -110,10 +110,8 @@ public final class c91 {
                                 }
                                 return c31Var;
                             } catch (Throwable th2) {
-                                th = th2;
-                                dy3Var = dy3Var2;
-                                ((fy3) dy3Var).e(null);
-                                throw th;
+                                ((fy3) dy3Var2).e(null);
+                                throw th2;
                             }
                         }
                         z91Var = b91Var.e;
@@ -124,7 +122,7 @@ public final class c91 {
                         a09.b(obj2);
                         ca5Var = ca5Var3;
                         j42Var = j42Var2;
-                        fy3Var = r4;
+                        fy3Var = (fy3) r4;
                     }
                     if (!z95Var.a) {
                         throw new IllegalStateException("InitializerApi.updateData should not be called after initialization is complete.");
@@ -150,10 +148,10 @@ public final class c91 {
             if (!z95Var.a) {
             }
         } catch (Throwable th3) {
-            th = th3;
-            dy3Var = fy3Var;
-            ((fy3) dy3Var).e(null);
-            throw th;
+            if (fy3Var != null) {
+                fy3Var.e(null);
+            }
+            throw th3;
         }
         b91Var = new b91(this, k21Var);
         Object obj22 = b91Var.f;

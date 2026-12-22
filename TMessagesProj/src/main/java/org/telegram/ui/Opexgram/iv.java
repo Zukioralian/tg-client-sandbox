@@ -2,6 +2,10 @@ package org.telegram.ui.Opexgram;
 import java.nio.ByteBuffer;
 
 public final class iv extends la1 {
+    public iv(int i, int i2) {
+        super(i, i2);
+    }
+
     public long n;
     public int p;
     public byte r;

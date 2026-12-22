@@ -79,6 +79,10 @@ public class h93 extends v83 {
     private final uu6 videoFrameReleaseInfo;
     private tv6 videoSink;
 
+    public static g93 access$2100(h93 h93Var) {
+        return h93Var.tunnelingOnFrameRenderedListener;
+    }
+
     public h93(e93 e93Var) {
         super(e93Var.a.getApplicationContext(), 2, e93Var.d, e93Var.c, e93Var.f);
         Context applicationContext = e93Var.a.getApplicationContext();
@@ -388,7 +392,8 @@ public class h93 extends v83 {
             i2 |= 64;
         }
         if (this.changeFrameRateStrategy != Integer.MIN_VALUE && (i = Build.VERSION.SDK_INT) < 31 && ((i != 30 || Build.MODEL.startsWith("MiTV")) && f != -1.0f && f2 != -1.0f && (!s83Var.f || !z))) {
-            if (Math.abs((Math.max(f2, f) / Math.min(f2, f)) - Math.round(r10)) > 0.01f) {
+            float frameRateRatio = Math.max(f2, f) / Math.min(f2, f);
+            if (Math.abs(frameRateRatio - Math.round(frameRateRatio)) > 0.01f) {
                 i2 |= ConnectionsManager.RequestFlagFailOnServerErrorsExceptFloodWait;
             }
         }
@@ -420,8 +425,8 @@ public class h93 extends v83 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public boolean codecNeedsSetOutputSurfaceWorkaround(String str) {
-        boolean z;
-        boolean z2;
+        int z;
+        int z2;
         boolean z3 = false;
         if (str.startsWith("OMX.google")) {
             return false;
@@ -430,7 +435,7 @@ public class h93 extends v83 {
             if (!evaluatedDeviceNeedsSetOutputSurfaceWorkaround) {
                 HashSet hashSet = ae3.a;
                 int i = Build.VERSION.SDK_INT;
-                char c = 28;
+                int c = 28;
                 if (i <= 28) {
                     String str2 = Build.DEVICE;
                     str2.getClass();
@@ -496,14 +501,14 @@ public class h93 extends v83 {
                             break;
                     }
                     switch (z2) {
-                        case false:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
+                        case 0:
+                        case 1:
+                        case 2:
+                        case 3:
+                        case 4:
+                        case 5:
+                        case 6:
+                        case 7:
                             z3 = true;
                             break;
                     }
@@ -1570,15 +1575,15 @@ public class h93 extends v83 {
                                 }
                             }
                             break;
-                        case false:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
-                        case true:
+                        case 0:
+                        case 1:
+                        case 2:
+                        case 3:
+                        case 4:
+                        case 5:
+                        case 6:
+                        case 7:
+                        case 8:
                             break;
                     }
                     deviceNeedsSetOutputSurfaceWorkaround = z3;

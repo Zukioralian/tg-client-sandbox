@@ -1,6 +1,6 @@
 package org.telegram.ui.Opexgram;
 
-public final class zd7 {
+public final class zd7 implements z45 {
     public Object a;
 
     public zd7(Object obj) {
@@ -9,6 +9,14 @@ public final class zd7 {
 
     public zd7(byte state) {
         this(state == 13 ? new j56(xq6.b) : Byte.valueOf(state));
+    }
+    @Override
+    public Object get() {
+        String packageName = ((android.content.Context) ((nl2) this.a).a).getPackageName();
+        if (packageName == null) {
+            throw new NullPointerException("Cannot return null from a non-@Nullable @Provides method");
+        }
+        return packageName;
     }
 
     public h56 l() {

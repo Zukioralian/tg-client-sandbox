@@ -17,7 +17,7 @@ public final class g93 implements Handler.Callback {
         g93 g93Var;
         o83 codec;
         h93 h93Var = this.b;
-        g93Var = h93Var.tunnelingOnFrameRenderedListener;
+        g93Var = h93.access$2100(h93Var);
         if (this == g93Var) {
             codec = h93Var.getCodec();
             if (codec != null) {

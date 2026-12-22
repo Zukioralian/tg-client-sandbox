@@ -18,6 +18,6 @@ public final class oa1 {
         this.c = str2;
         this.f = i2;
         this.g = i;
-        this.h = i3;
+        this.h = (byte) i3;
     }
 }

@@ -30,6 +30,11 @@ public final class pt0 implements ot0, fq2, dq2 {
     }
 
     @Override // ot0
+    @Override // dq2
+    public final java.util.List<java.lang.annotation.Annotation> getAnnotations() {
+        return java.util.Collections.emptyList();
+    }
+
     public final Class a() {
         return this.a;
     }

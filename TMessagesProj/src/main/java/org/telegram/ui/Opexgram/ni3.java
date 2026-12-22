@@ -180,8 +180,8 @@ public class ni3 implements xx, q81, d90 {
         }
         try {
             return new ni3((Object) fileChannel, (Object) fileLock, (byte) 20);
-        } catch (IOException e4) {
-            Log.e("CrossProcessLock", "encountered error while creating and acquiring the lock, ignoring", e4);
+        } catch (Error e5) {
+            Log.e("CrossProcessLock", "encountered error while creating and acquiring the lock, ignoring", e5);
             if (fileLock != null) {
                 try {
                     fileLock.release();
@@ -195,18 +195,19 @@ public class ni3 implements xx, q81, d90 {
                 }
             }
             return null;
-        } catch (Error e5) {
-            Log.e("CrossProcessLock", "encountered error while creating and acquiring the lock, ignoring", e5);
-            if (fileLock != null) {
-            }
-            if (fileChannel != null) {
-            }
-            return null;
         } catch (OverlappingFileLockException e6) {
             Log.e("CrossProcessLock", "encountered error while creating and acquiring the lock, ignoring", e6);
             if (fileLock != null) {
+                try {
+                    fileLock.release();
+                } catch (IOException unused3) {
+                }
             }
             if (fileChannel != null) {
+                try {
+                    fileChannel.close();
+                } catch (IOException unused4) {
+                }
             }
             return null;
         }
@@ -263,8 +264,7 @@ public class ni3 implements xx, q81, d90 {
                 }
             }
         }
-        if (charAt2 == 241 || charAt2 == 242 || charAt2 == 243 || charAt2 == 244 || " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001fÿ".indexOf(charAt2) >= 0) {
-        }
+        return charAt2 == 241 || charAt2 == 242 || charAt2 == 243 || charAt2 == 244 || " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001fÿ".indexOf(charAt2) >= 0;
     }
 
     public static String f(Class cls) {
@@ -590,7 +590,7 @@ public class ni3 implements xx, q81, d90 {
                 }
                 try {
                     ((oh2) remoteCallbackList.getBroadcastItem(beginBroadcast)).i(nx4Var);
-                } catch (RemoteException | SecurityException e2) {
+                } catch (SecurityException e2) {
                     ak7.d("MediaSessionCompat", "Dead object in setPlaybackState.", e2);
                 }
                 beginBroadcast--;
@@ -994,17 +994,10 @@ public class ni3 implements xx, q81, d90 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final g44 q(kq6 kq6Var) {
-        String str;
-        g44 j01Var;
         Type type = kq6Var.b;
         Class cls = kq6Var.a;
         HashMap hashMap = (HashMap) this.b;
-        g44 g44Var = null;
-        if (hashMap.get(type) != null) {
-            be4.c();
-            return null;
-        }
-        if (hashMap.get(cls) != null) {
+        if (hashMap.get(type) != null || hashMap.get(cls) != null) {
             be4.c();
             return null;
         }
@@ -1026,10 +1019,11 @@ public class ni3 implements xx, q81, d90 {
         }
         vz8.a((ArrayList) this.c);
         byte b = 8;
+        g44 j01Var = null;
         if (!Modifier.isAbstract(cls.getModifiers())) {
             try {
                 Constructor declaredConstructor = cls.getDeclaredConstructor(null);
-                wz8 wz8Var = ka5.a;
+                String str;
                 try {
                     declaredConstructor.setAccessible(true);
                     str = null;
@@ -1039,42 +1033,35 @@ public class ni3 implements xx, q81, d90 {
                 j01Var = str != null ? new j01(str, (byte) 0) : (g44) new j53(declaredConstructor, b);
             } catch (NoSuchMethodException unused) {
             }
-            if (j01Var == null) {
-                return j01Var;
-            }
-            if (Collection.class.isAssignableFrom(cls)) {
-                byte b2 = 14;
-                g44Var = SortedSet.class.isAssignableFrom(cls) ? new dc9(b2) : Set.class.isAssignableFrom(cls) ? new kf9(b2) : Queue.class.isAssignableFrom(cls) ? new do9() : new cp9(b2);
-            } else if (Map.class.isAssignableFrom(cls)) {
-                byte b3 = 15;
-                g44Var = ConcurrentNavigableMap.class.isAssignableFrom(cls) ? new su0(b3) : ConcurrentMap.class.isAssignableFrom(cls) ? new ke2(b3) : SortedMap.class.isAssignableFrom(cls) ? (g44) new wv3(b3) : (!(type instanceof ParameterizedType) || String.class.isAssignableFrom(new kq6(((ParameterizedType) type).getActualTypeArguments()[0]).a)) ? new b99(b3) : new wf8(b3);
-            }
-            if (g44Var != null) {
-                return g44Var;
-            }
-            String f2 = f(cls);
-            return f2 != null ? new i01(f2) : new w72(cls, b);
         }
-        j01Var = null;
-        if (j01Var == null) {
+        if (j01Var != null) {
+            return j01Var;
         }
+        g44 g44Var = null;
+        if (Collection.class.isAssignableFrom(cls)) {
+            byte b2 = 14;
+            g44Var = SortedSet.class.isAssignableFrom(cls) ? new dc9(b2) : Set.class.isAssignableFrom(cls) ? new kf9(b2) : Queue.class.isAssignableFrom(cls) ? new do9() : new cp9(b2);
+        } else if (Map.class.isAssignableFrom(cls)) {
+            byte b3 = 15;
+            g44Var = ConcurrentNavigableMap.class.isAssignableFrom(cls) ? new su0(b3) : ConcurrentMap.class.isAssignableFrom(cls) ? new ke2(b3) : SortedMap.class.isAssignableFrom(cls) ? (g44) new wv3(b3) : (!(type instanceof ParameterizedType) || String.class.isAssignableFrom(new kq6(((ParameterizedType) type).getActualTypeArguments()[0]).a)) ? new b99(b3) : new wf8(b3);
+        }
+        if (g44Var != null) {
+            return g44Var;
+        }
+        String f2 = f(cls);
+        return f2 != null ? new i01(f2) : new w72(cls, b);
     }
 
     public final xs1 r(Object... objArr) {
-        Constructor a;
+        Constructor a = null;
         synchronized (((AtomicBoolean) this.c)) {
             if (!((AtomicBoolean) this.c).get()) {
                 try {
-                    try {
-                        a = ((wa1) this.b).a();
-                    } catch (Exception e2) {
-                        throw new RuntimeException("Error instantiating extension", e2);
-                    }
-                } catch (ClassNotFoundException unused) {
-                    ((AtomicBoolean) this.c).set(true);
+                    a = ((wa1) this.b).a();
+                } catch (Exception e2) {
+                    throw new RuntimeException("Error instantiating extension", e2);
                 }
             }
-            a = null;
         }
         if (a == null) {
             return null;
@@ -1103,16 +1090,12 @@ public class ni3 implements xx, q81, d90 {
     public final String toString() {
         switch (this.a) {
             case 10:
-                try {
-                    rx rxVar = (rx) this.c;
-                    if (rxVar == null) {
-                        rxVar = ((di) this.b).y();
-                        this.c = rxVar;
-                    }
-                    return rxVar.toString();
-                } catch (s14 unused) {
-                    return "";
+                rx rxVar = (rx) this.c;
+                if (rxVar == null) {
+                    rxVar = ((di) this.b).y();
+                    this.c = rxVar;
                 }
+                return rxVar.toString();
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 return ((HashMap) this.b).toString();
             default:

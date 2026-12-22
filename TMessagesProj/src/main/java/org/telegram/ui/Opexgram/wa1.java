@@ -1,4 +1,6 @@
 package org.telegram.ui.Opexgram;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 import androidx.car.app.navigation.model.Maneuver;
 import java.lang.reflect.Constructor;
@@ -6,8 +8,7 @@ import java.util.Set;
 import org.scilab.forge.jlatexmath.XMLResourceParseException;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.ThemeBind;
-import org.telegram.ui.Adapters.DialogsAdapter;
-import org.telegram.ui.DialogsActivity;
+import org.telegram.ui.Components.CombinedDrawable;
 import org.telegram.ui.Dictation.DictationGlowConfig;
 import org.telegram.ui.Dictation.DictationTranscript;
 import org.webrtc.DtmfSender;
@@ -16,6 +17,10 @@ import org.webrtc.NativeLifecycleLock;
 
 public final /* synthetic */ class wa1 implements lx2, jy0, AlertDialog.OnButtonClickListener, ThemeBind.ViewColorGetter, ThemeBind.ViewColorSetter, DictationGlowConfig.Listener, DictationTranscript.Log, il1, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeDisposer {
     public final /* synthetic */ byte a;
+
+    public wa1(byte a) {
+        this.a = a;
+    }
 
     public static /* synthetic */ void c(String str, String str2, String str3, String str4) {
         throw new XMLResourceParseException(str, str2, str3, str4);
@@ -50,15 +55,20 @@ public final /* synthetic */ class wa1 implements lx2, jy0, AlertDialog.OnButton
     }
 
     public final Object call(long j) {
-        switch (this.a) {
-            case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                return DtmfSender.b(j);
-            case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                return DtmfSender.a(j);
-            case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                return DtmfSender.c(j);
-            default:
-                return DtmfSender.e(j);
+        DtmfSender sender = new DtmfSender(j);
+        try {
+            switch (this.a) {
+                case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
+                    return sender.canInsertDtmf();
+                case Maneuver.TYPE_FORK_LEFT /* 25 */:
+                    return sender.tones();
+                case Maneuver.TYPE_FORK_RIGHT /* 26 */:
+                    return sender.duration();
+                default:
+                    return sender.interToneGap();
+            }
+        } finally {
+            sender.dispose();
         }
     }
 
@@ -67,7 +77,11 @@ public final /* synthetic */ class wa1 implements lx2, jy0, AlertDialog.OnButton
     }
 
     public final int get(View view) {
-        return DialogsAdapter.e(view);
+        Drawable background = view.getBackground();
+        if (background instanceof CombinedDrawable && ((CombinedDrawable) background).getBackgroundDrawable() instanceof ColorDrawable) {
+            return ((ColorDrawable) ((CombinedDrawable) background).getBackgroundDrawable()).getColor();
+        }
+        return 0;
     }
 
     public final void invoke(Object obj) {
@@ -107,21 +121,23 @@ public final /* synthetic */ class wa1 implements lx2, jy0, AlertDialog.OnButton
     }
 
     public final void onClick(AlertDialog alertDialog, int i) {
-        switch (this.a) {
-            case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                DialogsActivity.x0(alertDialog, i);
-                break;
-            default:
-                DialogsActivity.m2(alertDialog, i);
-                break;
-        }
+        String key = this.a == 15 ? "askedAboutMiuiLockscreen" : "askedAboutFSILockscreen";
+        org.telegram.messenger.MessagesController.getGlobalNotificationsSettings().edit().putBoolean(key, true).commit();
     }
 
     @Override // il1
     public final void release() {
     }
 
+    @Override // DictationGlowConfig.Listener
+    public final void onGlowConfigChanged() {
+    }
+
     public final void set(View view, int i) {
-        DialogsAdapter.a(i, view);
+        Drawable background = view.getBackground();
+        if (background instanceof CombinedDrawable && ((CombinedDrawable) background).getBackgroundDrawable() instanceof ColorDrawable) {
+            ((ColorDrawable) ((CombinedDrawable) background).getBackgroundDrawable()).setColor(i);
+            view.invalidate();
+        }
     }
 }

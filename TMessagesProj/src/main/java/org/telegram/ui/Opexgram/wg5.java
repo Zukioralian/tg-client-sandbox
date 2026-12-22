@@ -3,7 +3,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 public final class wg5 extends x2 {
-    public static final Parcelable.Creator<wg5> CREATOR = new ke7(17);
+    public static final Parcelable.Creator<wg5> CREATOR = new ke7((byte) 17);
     public final int a;
     public final boolean b;
     public final boolean c;

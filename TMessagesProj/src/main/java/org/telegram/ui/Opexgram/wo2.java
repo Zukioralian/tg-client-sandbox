@@ -682,7 +682,7 @@ public abstract class wo2 implements io2, ys0 {
             }
             cancellationException = null;
         }
-        CancellationException cancellationException2 = cancellationException instanceof CancellationException ? cancellationException : null;
+        CancellationException cancellationException2 = cancellationException instanceof CancellationException ? (CancellationException) cancellationException : null;
         return cancellationException2 == null ? new jo2("Parent job is ".concat(L(v)), cancellationException, wo2Var) : cancellationException2;
     }
 

@@ -155,7 +155,8 @@ public abstract class v83 extends dv {
 
     public final void applyCodecParametersToMediaFormat(MediaFormat mediaFormat) {
         if (Build.VERSION.SDK_INT >= 29) {
-            for (Map.Entry entry : this.activeCodecParameters.a.entrySet()) {
+            for (Object object : this.activeCodecParameters.a.entrySet()) {
+                Map.Entry entry = (Map.Entry) object;
                 String str = (String) entry.getKey();
                 Object value = entry.getValue();
                 if (value == null) {
@@ -288,7 +289,7 @@ public abstract class v83 extends dv {
                         w44Var.getClass();
                         la1Var2.c.getClass();
                         if (la1Var2.c.limit() - la1Var2.c.position() != 0) {
-                            if (w44Var.b == 2 && (list.size() == z || list.size() == 3)) {
+                            if (w44Var.b == 2 && (list.size() == 1 || list.size() == 3)) {
                                 bArr = (byte[]) list.get(0);
                             }
                             ByteBuffer byteBuffer2 = la1Var2.c;
@@ -616,7 +617,7 @@ public abstract class v83 extends dv {
                                     eh ehVar = k4.d;
                                     t02 t02Var2 = this.inputFormat;
                                     t02Var2.getClass();
-                                    ehVar.a(j, t02Var2);
+                                    queueAdd(ehVar, j, t02Var2);
                                     k4.g = true;
                                     this.waitingForFirstSampleInFormat = false;
                                 }
@@ -666,10 +667,10 @@ public abstract class v83 extends dv {
                                 }
                                 this.inputIndex = -1;
                                 this.buffer.c = null;
-                                this.codecReceivedBuffers = r15;
+                                this.codecReceivedBuffers = true;
                                 this.codecReconfigurationState = 0;
-                                this.decoderCounters.c += r15;
-                                return r15;
+                                this.decoderCounters.c++;
+                                return true;
                             }
                         } else {
                             this.buffer.clear();
@@ -836,7 +837,8 @@ public abstract class v83 extends dv {
                 bv0 bv0Var = this.activeCodecParameters;
                 bv0Var.getClass();
                 Bundle bundle = new Bundle();
-                for (Map.Entry entry : bv0Var.a.entrySet()) {
+                for (Object object : bv0Var.a.entrySet()) {
+                    Map.Entry entry = (Map.Entry) object;
                     String str2 = (String) entry.getKey();
                     Object value = entry.getValue();
                     if (value != null) {
@@ -1404,10 +1406,10 @@ public abstract class v83 extends dv {
             } else {
                 flushOrReinitializeCodec();
             }
-            if (this.outputStreamInfo.d.l() > 0) {
+            if (queueCount(this.outputStreamInfo.d) > 0) {
                 this.waitingForFirstSampleInFormat = true;
             }
-            this.outputStreamInfo.d.c();
+            queueClear(this.outputStreamInfo.d);
             this.outputStreamInfo.g = false;
         }
     }
@@ -1758,6 +1760,82 @@ public abstract class v83 extends dv {
         return 8;
     }
 
+    private static void queueGrow(eh queue) {
+        Object[] oldObjects = (Object[]) queue.d;
+        int oldLength = oldObjects.length;
+        long[] oldTimes = (long[]) queue.c;
+        Object[] newObjects = new Object[oldLength * 2];
+        long[] newTimes = new long[oldLength * 2];
+        int head = queue.a;
+        int tailLength = oldLength - head;
+        System.arraycopy(oldTimes, head, newTimes, 0, tailLength);
+        System.arraycopy(oldObjects, head, newObjects, 0, tailLength);
+        if (head > 0) {
+            System.arraycopy(oldTimes, 0, newTimes, tailLength, head);
+            System.arraycopy(oldObjects, 0, newObjects, tailLength, head);
+        }
+        queue.c = newTimes;
+        queue.d = newObjects;
+        queue.a = 0;
+    }
+
+    private static void queueClear(eh queue) {
+        queue.a = 0;
+        queue.b = 0;
+        Object[] objects = (Object[]) queue.d;
+        for (int i = 0; i < objects.length; i++) {
+            objects[i] = null;
+        }
+    }
+
+    private static int queueCount(eh queue) {
+        return queue.b;
+    }
+
+    private static Object queueLast(eh queue) {
+        if (queue.b == 0) {
+            return null;
+        }
+        Object[] objects = (Object[]) queue.d;
+        int index = (queue.a + queue.b - 1) % objects.length;
+        return objects[index];
+    }
+
+    private static Object queueAtOrBefore(eh queue, long timeUs) {
+        Object result = null;
+        while (queue.b > 0) {
+            long[] times = (long[]) queue.c;
+            if (timeUs - times[queue.a] < 0) {
+                break;
+            }
+            Object[] objects = (Object[]) queue.d;
+            result = objects[queue.a];
+            objects[queue.a] = null;
+            queue.a = (queue.a + 1) % objects.length;
+            queue.b--;
+        }
+        return result;
+    }
+
+    private static void queueAdd(eh queue, long timeUs, Object value) {
+        if (queue.b > 0) {
+            long[] times = (long[]) queue.c;
+            Object[] objects = (Object[]) queue.d;
+            int last = (queue.a + queue.b - 1) % objects.length;
+            if (timeUs <= times[last]) {
+                queueClear(queue);
+            }
+        }
+        if (queue.b == ((Object[]) queue.d).length) {
+            queueGrow(queue);
+        }
+        Object[] objects = (Object[]) queue.d;
+        int index = (queue.a + queue.b) % objects.length;
+        ((long[]) queue.c)[index] = timeUs;
+        objects[index] = value;
+        queue.b++;
+    }
+
     public final void t(u83 u83Var) {
         this.outputStreamInfo = u83Var;
         long j = u83Var.c;
@@ -1780,9 +1858,9 @@ public abstract class v83 extends dv {
     }
 
     public final void updateOutputFormatForTime(long j) {
-        t02 t02Var = (t02) this.outputStreamInfo.d.h(j);
+        t02 t02Var = (t02) queueAtOrBefore(this.outputStreamInfo.d, j);
         if (t02Var == null && this.needToNotifyOutputFormatChangeAfterStreamChange && this.codecOutputMediaFormat != null) {
-            t02Var = (t02) this.outputStreamInfo.d.g();
+            t02Var = (t02) queueLast(this.outputStreamInfo.d);
         }
         if (t02Var != null) {
             this.outputFormat = t02Var;

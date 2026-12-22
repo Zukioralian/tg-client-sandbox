@@ -18,20 +18,20 @@ import java.util.TreeMap;
 public class ke2 implements s21, v41, pb5, jy0, wm6, k98, g44, xr4, yz1, zs1, rk5, n83, uw6, SuccessContinuation, jr8 {
     public static ke2 w;
     public final /* synthetic */ byte a;
-    public static final /* synthetic */ ke2 b = new ke2(1);
-    public static final /* synthetic */ ke2 c = new ke2(2);
-    public static final ke2 d = new ke2(3);
-    public static final /* synthetic */ ke2 e = new ke2(4);
-    public static final ke2 f = new ke2(5);
-    public static final ke2 h = new ke2(6);
-    public static final /* synthetic */ ke2 l = new ke2(7);
-    public static final ke2 n = new ke2(8);
-    public static final ke2 p = new ke2(9);
-    public static final ke2 r = new ke2(10);
-    public static final /* synthetic */ ke2 s = new ke2(11);
-    public static final ke2 t = new ke2(12);
-    public static final /* synthetic */ ke2 v = new ke2(13);
-    public static final /* synthetic */ ke2 x = new ke2(25);
+    public static final /* synthetic */ ke2 b = new ke2((byte) 1);
+    public static final /* synthetic */ ke2 c = new ke2((byte) 2);
+    public static final ke2 d = new ke2((byte) 3);
+    public static final /* synthetic */ ke2 e = new ke2((byte) 4);
+    public static final ke2 f = new ke2((byte) 5);
+    public static final ke2 h = new ke2((byte) 6);
+    public static final /* synthetic */ ke2 l = new ke2((byte) 7);
+    public static final ke2 n = new ke2((byte) 8);
+    public static final ke2 p = new ke2((byte) 9);
+    public static final ke2 r = new ke2((byte) 10);
+    public static final /* synthetic */ ke2 s = new ke2((byte) 11);
+    public static final ke2 t = new ke2((byte) 12);
+    public static final /* synthetic */ ke2 v = new ke2((byte) 13);
+    public static final /* synthetic */ ke2 x = new ke2((byte) 25);
 
     public ke2() {
         this.a = (byte) 21;
