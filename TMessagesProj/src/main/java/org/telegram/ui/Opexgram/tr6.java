@@ -4,6 +4,11 @@ import java.util.Iterator;
 public abstract class tr6 implements Iterator {
     public final /* synthetic */ byte a;
 
+    public tr6(byte state) {
+        super();
+        this.a = state;
+    }
+
     @Override // java.util.Iterator
     public final void remove() {
         switch (this.a) {
