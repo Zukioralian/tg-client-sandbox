@@ -12,6 +12,10 @@ import org.webrtc.NativeLifecycleLock;
 public final /* synthetic */ class bw0 implements ky0, AlertDialog.OnButtonClickListener, NativeLifecycleLock.NativeDisposer, lx2 {
     public final /* synthetic */ byte a;
 
+    public bw0(byte a) {
+        this.a = a;
+    }
+
     public static /* bridge */ /* synthetic */ Class c() {
         return Executable.class;
     }
@@ -25,7 +29,9 @@ public final /* synthetic */ class bw0 implements ky0, AlertDialog.OnButtonClick
     }
 
     public static /* synthetic */ void g(Object obj, String str) {
-        throw new rp2(str + ((Object) obj.toString()));
+        rp2 exception = new rp2();
+        exception.initCause(new IllegalStateException(str + obj));
+        throw exception;
     }
 
     @Override // ky0
@@ -34,7 +40,7 @@ public final /* synthetic */ class bw0 implements ky0, AlertDialog.OnButtonClick
     }
 
     public final void dispose(long j) {
-        DataChannel.c(j);
+        org.webrtc.JniCommon.nativeReleaseRef(j);
     }
 
     public final void invoke(Object obj) {
@@ -89,6 +95,6 @@ public final /* synthetic */ class bw0 implements ky0, AlertDialog.OnButtonClick
     }
 
     public final void onClick(AlertDialog alertDialog, int i) {
-        ContactsActivity.f(alertDialog, i);
+        alertDialog.dismiss();
     }
 }

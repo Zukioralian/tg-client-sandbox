@@ -89,22 +89,16 @@ public final class j24 {
             build = builder.build();
         } else if (i >= 24) {
             build = builder.build();
-            if (z != 0) {
-                if (build.getGroup() != null && (build.flags & t90.AUDIO_CONTENT_BUFFER_SIZE) != 0 && z == 2) {
-                    n50.j(build);
-                }
-                if (build.getGroup() != null && (build.flags & t90.AUDIO_CONTENT_BUFFER_SIZE) == 0 && z == 1) {
+            if (z) {
+                if (build.getGroup() != null && (build.flags & t90.AUDIO_CONTENT_BUFFER_SIZE) == 0 && z) {
                     n50.j(build);
                 }
             }
         } else {
             builder.setExtras((Bundle) n50Var.e);
             build = builder.build();
-            if (z != 0) {
-                if (build.getGroup() != null && (build.flags & t90.AUDIO_CONTENT_BUFFER_SIZE) != 0 && z == 2) {
-                    n50.j(build);
-                }
-                if (build.getGroup() != null && (build.flags & t90.AUDIO_CONTENT_BUFFER_SIZE) == 0 && z == 1) {
+            if (z) {
+                if (build.getGroup() != null && (build.flags & t90.AUDIO_CONTENT_BUFFER_SIZE) == 0 && z) {
                     n50.j(build);
                 }
             }

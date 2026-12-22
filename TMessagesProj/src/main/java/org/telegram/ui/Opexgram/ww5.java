@@ -19,7 +19,7 @@ public final class ww5 extends Thread {
         this.a = ir5Var;
         this.b = socketFactory;
         this.c = inetSocketAddress;
-        this.d = i;
+        this.d = (short) i;
         this.e = i8Var;
         this.f = i8Var2;
     }

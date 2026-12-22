@@ -38,10 +38,4 @@ public abstract /* synthetic */ class rq5 {
     public static float z(float f, float f2, float f3, float f4) {
         return ((f + f2) * f3) + f4;
     }
-
-    public static q61 d(wa6 parser, byte[] data, int length) {
-        pj2 builder = sj2.p();
-        parser.C(data, 0, length, va6.c, new o76(builder, (byte) 4));
-        return new q61(builder.f());
-    }
 }

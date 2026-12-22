@@ -26,7 +26,7 @@ public final class y14 {
         this.a = bundle;
         this.c = qb5VarArr;
         this.d = z;
-        this.f = i;
+        this.f = (byte) i;
         this.e = z2;
     }
 
