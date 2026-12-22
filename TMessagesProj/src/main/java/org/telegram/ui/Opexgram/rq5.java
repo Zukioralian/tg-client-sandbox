@@ -1,5 +1,6 @@
 package org.telegram.ui.Opexgram;
 import android.graphics.Paint;
+import android.view.View;
 
 public abstract /* synthetic */ class rq5 {
     public static float A(float f, float f2, float f3, float f4) {
