@@ -14,42 +14,38 @@ public final class c50 extends Binder {
     }
 
     public static sj2 a(IBinder iBinder) {
-        int readInt;
         if (iBinder instanceof c50) {
             return ((c50) iBinder).a;
         }
-        pj2 p = sj2.p();
-        int i = 0;
-        int i2 = 1;
-        while (i2 != 0) {
-            Parcel obtain = Parcel.obtain();
-            Parcel obtain2 = Parcel.obtain();
+        pj2 builder = sj2.p();
+        int index = 0;
+        int more = 1;
+        while (more != 0) {
+            Parcel request = Parcel.obtain();
+            Parcel response = Parcel.obtain();
             try {
-                obtain.writeInt(i);
+                request.writeInt(index);
                 try {
-                    iBinder.transact(1, obtain, obtain2, 0);
-                    while (true) {
-                        readInt = obtain2.readInt();
-                        if (readInt == 1) {
-                            Bundle readBundle = obtain2.readBundle();
-                            readBundle.getClass();
-                            p.c(readBundle);
-                            i++;
-                        }
-                    }
-                    obtain2.recycle();
-                    obtain.recycle();
-                    i2 = readInt;
+                    iBinder.transact(1, request, response, 0);
                 } catch (RemoteException e) {
                     throw new RuntimeException(e);
                 }
-            } catch (Throwable th) {
-                obtain2.recycle();
-                obtain.recycle();
-                throw th;
+                while (true) {
+                    more = response.readInt();
+                    if (more != 1) {
+                        break;
+                    }
+                    Bundle bundle = response.readBundle();
+                    bundle.getClass();
+                    builder.c(bundle);
+                    index++;
+                }
+            } finally {
+                response.recycle();
+                request.recycle();
             }
         }
-        return p.f();
+        return builder.f();
     }
 
     @Override // android.os.Binder
