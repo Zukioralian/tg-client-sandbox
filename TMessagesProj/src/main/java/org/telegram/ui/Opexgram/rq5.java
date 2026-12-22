@@ -14,6 +14,12 @@ public abstract /* synthetic */ class rq5 {
         return (f3 - (f * f2)) * f4;
     }
 
+    public static q61 d(wa6 parser, byte[] data, int length) {
+        pj2 builder = sj2.p();
+        parser.C(data, 0, length, va6.c, new o76(builder, (byte) 4));
+        return new q61(builder.f());
+    }
+
     public static int i(int visibility) {
         if (visibility == View.VISIBLE) {
             return 2;
