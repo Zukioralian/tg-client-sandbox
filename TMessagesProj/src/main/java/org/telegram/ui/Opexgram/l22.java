@@ -1,5 +1,4 @@
 package org.telegram.ui.Opexgram;
-import androidx.activity.result.ActivityResultRegistryOwner;
 import android.app.Activity;
 import android.content.Context;
 import android.content.res.Configuration;
@@ -66,190 +65,14 @@ public abstract class l22 {
     public final Map j = Collections.synchronizedMap(new HashMap());
     public final Map k = Collections.synchronizedMap(new HashMap());
 
-    /* JADX WARN: Type inference failed for: r0v12, types: [d22] */
-    /* JADX WARN: Type inference failed for: r0v13, types: [d22] */
-    /* JADX WARN: Type inference failed for: r0v14, types: [d22] */
-    /* JADX WARN: Type inference failed for: r0v15, types: [d22] */
     public l22() {
         Collections.synchronizedMap(new HashMap());
         this.l = new pr1(this);
         this.m = new CopyOnWriteArrayList();
-        final byte b = 0;
-        this.n = new n01(this) { // from class: d22
-            public final /* synthetic */ l22 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // n01
-            public final void accept(Object obj) {
-                byte b2 = b;
-                l22 l22Var = this.b;
-                switch (b2) {
-                    case 0:
-                        Configuration configuration = (Configuration) obj;
-                        if (l22Var.I()) {
-                            l22Var.h(false, configuration);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        Integer num = (Integer) obj;
-                        if (l22Var.I() && num.intValue() == 80) {
-                            l22Var.l(false);
-                            break;
-                        }
-                        break;
-                    case 2:
-                        qx3 qx3Var = (qx3) obj;
-                        if (l22Var.I()) {
-                            l22Var.m(qx3Var.a, false);
-                            break;
-                        }
-                        break;
-                    default:
-                        lw4 lw4Var = (lw4) obj;
-                        if (l22Var.I()) {
-                            l22Var.r(lw4Var.a, false);
-                            break;
-                        }
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        this.o = new n01(this) { // from class: d22
-            public final /* synthetic */ l22 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // n01
-            public final void accept(Object obj) {
-                byte b22 = b2;
-                l22 l22Var = this.b;
-                switch (b22) {
-                    case 0:
-                        Configuration configuration = (Configuration) obj;
-                        if (l22Var.I()) {
-                            l22Var.h(false, configuration);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        Integer num = (Integer) obj;
-                        if (l22Var.I() && num.intValue() == 80) {
-                            l22Var.l(false);
-                            break;
-                        }
-                        break;
-                    case 2:
-                        qx3 qx3Var = (qx3) obj;
-                        if (l22Var.I()) {
-                            l22Var.m(qx3Var.a, false);
-                            break;
-                        }
-                        break;
-                    default:
-                        lw4 lw4Var = (lw4) obj;
-                        if (l22Var.I()) {
-                            l22Var.r(lw4Var.a, false);
-                            break;
-                        }
-                        break;
-                }
-            }
-        };
-        final byte b3 = 2;
-        this.p = new n01(this) { // from class: d22
-            public final /* synthetic */ l22 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // n01
-            public final void accept(Object obj) {
-                byte b22 = b3;
-                l22 l22Var = this.b;
-                switch (b22) {
-                    case 0:
-                        Configuration configuration = (Configuration) obj;
-                        if (l22Var.I()) {
-                            l22Var.h(false, configuration);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        Integer num = (Integer) obj;
-                        if (l22Var.I() && num.intValue() == 80) {
-                            l22Var.l(false);
-                            break;
-                        }
-                        break;
-                    case 2:
-                        qx3 qx3Var = (qx3) obj;
-                        if (l22Var.I()) {
-                            l22Var.m(qx3Var.a, false);
-                            break;
-                        }
-                        break;
-                    default:
-                        lw4 lw4Var = (lw4) obj;
-                        if (l22Var.I()) {
-                            l22Var.r(lw4Var.a, false);
-                            break;
-                        }
-                        break;
-                }
-            }
-        };
-        final byte b4 = 3;
-        this.q = new n01(this) { // from class: d22
-            public final /* synthetic */ l22 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // n01
-            public final void accept(Object obj) {
-                byte b22 = b4;
-                l22 l22Var = this.b;
-                switch (b22) {
-                    case 0:
-                        Configuration configuration = (Configuration) obj;
-                        if (l22Var.I()) {
-                            l22Var.h(false, configuration);
-                            break;
-                        }
-                        break;
-                    case 1:
-                        Integer num = (Integer) obj;
-                        if (l22Var.I() && num.intValue() == 80) {
-                            l22Var.l(false);
-                            break;
-                        }
-                        break;
-                    case 2:
-                        qx3 qx3Var = (qx3) obj;
-                        if (l22Var.I()) {
-                            l22Var.m(qx3Var.a, false);
-                            break;
-                        }
-                        break;
-                    default:
-                        lw4 lw4Var = (lw4) obj;
-                        if (l22Var.I()) {
-                            l22Var.r(lw4Var.a, false);
-                            break;
-                        }
-                        break;
-                }
-            }
-        };
+        this.n = new d22(this, (byte) 0);
+        this.o = new d22(this, (byte) 1);
+        this.p = new d22(this, (byte) 2);
+        this.q = new d22(this, (byte) 3);
         this.r = new f22(this);
         this.s = -1;
         this.x = new g22(this);
@@ -311,7 +134,8 @@ public abstract class l22 {
                 return m12Var;
             }
         }
-        for (t22 t22Var : ((HashMap) ir5Var.c).values()) {
+        for (Object stateValue : ((HashMap) ir5Var.c).values()) {
+            t22 t22Var = (t22) stateValue;
             if (t22Var != null) {
                 m12 m12Var2 = t22Var.c;
                 if (str.equals(m12Var2.mTag)) {
@@ -406,7 +230,8 @@ public abstract class l22 {
                     t22Var.j();
                 }
             }
-            for (t22 t22Var2 : hashMap.values()) {
+            for (Object stateValue : hashMap.values()) {
+                t22 t22Var2 = (t22) stateValue;
                 if (t22Var2 != null) {
                     t22Var2.j();
                     m12 m12Var = t22Var2.c;
@@ -431,7 +256,8 @@ public abstract class l22 {
             this.E = false;
             this.F = false;
             this.L.g = false;
-            for (m12 m12Var : this.c.r()) {
+            for (Object fragmentValue : this.c.r()) {
+            m12 m12Var = (m12) fragmentValue;
                 if (m12Var != null) {
                     m12Var.noteStateNotSaved();
                 }
@@ -694,7 +520,7 @@ public abstract class l22 {
                 int i8 = 0;
                 int i9 = 0;
                 while (i8 < iArr.length) {
-                    w22 w22Var = new w22();
+                    w22 w22Var = new w22(iArr[i8], null);
                     int i10 = i8 + 1;
                     int i11 = i;
                     w22Var.a = iArr[i8];
@@ -800,7 +626,8 @@ public abstract class l22 {
         ir5Var.getClass();
         HashMap hashMap = (HashMap) ir5Var.c;
         ArrayList arrayList2 = new ArrayList(hashMap.size());
-        for (t22 t22Var : hashMap.values()) {
+        for (Object stateValue : hashMap.values()) {
+            t22 t22Var = (t22) stateValue;
             if (t22Var != null) {
                 m12 m12Var = t22Var.c;
                 t22Var.m();
@@ -867,7 +694,8 @@ public abstract class l22 {
             arrayList7.addAll(this.j.values());
             n22Var.l = new ArrayList(this.C);
             bundle.putParcelable("state", n22Var);
-            for (String str : this.k.keySet()) {
+            for (Object resultKey : this.k.keySet()) {
+                String str = (String) resultKey;
                 bundle.putBundle(yz4.j("result_", str), (Bundle) this.k.get(str));
             }
             int size3 = arrayList3.size();
@@ -1005,7 +833,7 @@ public abstract class l22 {
             g54 g54Var = (g54) a22Var;
             f54 onBackPressedDispatcher = g54Var.getOnBackPressedDispatcher();
             this.g = onBackPressedDispatcher;
-            m12 m12Var2 = g54Var;
+            qu2 m12Var2 = g54Var;
             if (m12Var != null) {
                 m12Var2 = m12Var;
             }
@@ -1049,12 +877,50 @@ public abstract class l22 {
             }
         }
         Object obj2 = this.t;
-        if (obj2 instanceof ActivityResultRegistryOwner) {
-            m6 activityResultRegistry = ((ActivityResultRegistryOwner) obj2).getActivityResultRegistry();
+        if (obj2 instanceof n6) {
+            m6 activityResultRegistry = ((n6) obj2).getActivityResultRegistry();
             String concat = "FragmentManager:".concat(m12Var != null ? w80.m(new StringBuilder(), m12Var.mWho, ":") : "");
-            this.z = activityResultRegistry.c(concat.concat("StartActivityForResult"), new g6((byte) 1), new zd7(this));
+            this.z = activityResultRegistry.c(concat.concat("StartActivityForResult"), new g6((byte) 1), new e6() {
+                @Override
+                public void e(Object result) {
+                    d6 activityResult = (d6) result;
+                    i22 request = (i22) C.pollFirst();
+                    if (request == null) {
+                        Log.w("FragmentManager", "No Activities were started for result for " + this);
+                        return;
+                    }
+                    m12 fragment = c.n(request.a);
+                    if (fragment == null) {
+                        Log.w("FragmentManager", "Activity result delivered for unknown Fragment " + request.a);
+                        return;
+                    }
+                    fragment.onActivityResult(request.b, activityResult.a, activityResult.b);
+                }
+            });
             this.A = activityResultRegistry.c(concat.concat("StartIntentSenderForResult"), new g6((byte) 3), new vg5((Object) this, (byte) 21));
-            this.B = activityResultRegistry.c(concat.concat("RequestPermissions"), new g6(b), new j53((Object) this, (byte) 14));
+            this.B = activityResultRegistry.c(concat.concat("RequestPermissions"), new g6(b), new e6() {
+                @Override
+                public void e(Object result) {
+                    Map<String, Boolean> permissions = (Map<String, Boolean>) result;
+                    String[] names = permissions.keySet().toArray(new String[0]);
+                    ArrayList<Boolean> granted = new ArrayList<>(permissions.values());
+                    int[] grantResults = new int[granted.size()];
+                    for (int index = 0; index < granted.size(); index++) {
+                        grantResults[index] = granted.get(index) ? 0 : -1;
+                    }
+                    i22 request = (i22) C.pollFirst();
+                    if (request == null) {
+                        Log.w("FragmentManager", "No permissions were requested for " + this);
+                        return;
+                    }
+                    m12 fragment = c.n(request.a);
+                    if (fragment == null) {
+                        Log.w("FragmentManager", "Permission request result delivered for unknown Fragment " + request.a);
+                        return;
+                    }
+                    fragment.onRequestPermissionsResult(request.b, names, grantResults);
+                }
+            });
         }
         Object obj3 = this.t;
         if (obj3 instanceof l54) {
@@ -1206,7 +1072,8 @@ public abstract class l22 {
             b0(new IllegalStateException("Do not call dispatchConfigurationChanged() on host. Host implements OnConfigurationChangedProvider and automatically dispatches configuration changes to fragments."));
             throw null;
         }
-        for (m12 m12Var : this.c.r()) {
+        for (Object fragmentValue : this.c.r()) {
+            m12 m12Var = (m12) fragmentValue;
             if (m12Var != null) {
                 m12Var.performConfigurationChanged(configuration);
                 if (z) {
@@ -1220,7 +1087,8 @@ public abstract class l22 {
         if (this.s < 1) {
             return false;
         }
-        for (m12 m12Var : this.c.r()) {
+        for (Object fragmentValue : this.c.r()) {
+            m12 m12Var = (m12) fragmentValue;
             if (m12Var != null && m12Var.performContextItemSelected(menuItem)) {
                 return true;
             }
@@ -1234,7 +1102,8 @@ public abstract class l22 {
         }
         ArrayList arrayList = null;
         boolean z = false;
-        for (m12 m12Var : this.c.r()) {
+        for (Object fragmentValue : this.c.r()) {
+            m12 m12Var = (m12) fragmentValue;
             if (m12Var != null && m12Var.isMenuVisible() && m12Var.performCreateOptionsMenu(menu, menuInflater)) {
                 if (arrayList == null) {
                     arrayList = new ArrayList();
@@ -1339,7 +1208,8 @@ public abstract class l22 {
             b0(new IllegalStateException("Do not call dispatchLowMemory() on host. Host implements OnTrimMemoryProvider and automatically dispatches low memory callbacks to fragments."));
             throw null;
         }
-        for (m12 m12Var : this.c.r()) {
+        for (Object fragmentValue : this.c.r()) {
+            m12 m12Var = (m12) fragmentValue;
             if (m12Var != null) {
                 m12Var.performLowMemory();
                 if (z) {
@@ -1354,7 +1224,8 @@ public abstract class l22 {
             b0(new IllegalStateException("Do not call dispatchMultiWindowModeChanged() on host. Host implements OnMultiWindowModeChangedProvider and automatically dispatches multi-window mode changes to fragments."));
             throw null;
         }
-        for (m12 m12Var : this.c.r()) {
+        for (Object fragmentValue : this.c.r()) {
+            m12 m12Var = (m12) fragmentValue;
             if (m12Var != null) {
                 m12Var.performMultiWindowModeChanged(z);
                 if (z2) {
@@ -1383,7 +1254,8 @@ public abstract class l22 {
         if (this.s < 1) {
             return false;
         }
-        for (m12 m12Var : this.c.r()) {
+        for (Object fragmentValue : this.c.r()) {
+            m12 m12Var = (m12) fragmentValue;
             if (m12Var != null && m12Var.performOptionsItemSelected(menuItem)) {
                 return true;
             }
@@ -1393,7 +1265,8 @@ public abstract class l22 {
 
     public final void p(Menu menu) {
         if (this.s >= 1) {
-            for (m12 m12Var : this.c.r()) {
+            for (Object fragmentValue : this.c.r()) {
+            m12 m12Var = (m12) fragmentValue;
                 if (m12Var != null) {
                     m12Var.performOptionsMenuClosed(menu);
                 }
@@ -1414,7 +1287,8 @@ public abstract class l22 {
             b0(new IllegalStateException("Do not call dispatchPictureInPictureModeChanged() on host. Host implements OnPictureInPictureModeChangedProvider and automatically dispatches picture-in-picture mode changes to fragments."));
             throw null;
         }
-        for (m12 m12Var : this.c.r()) {
+        for (Object fragmentValue : this.c.r()) {
+            m12 m12Var = (m12) fragmentValue;
             if (m12Var != null) {
                 m12Var.performPictureInPictureModeChanged(z);
                 if (z2) {
@@ -1429,7 +1303,8 @@ public abstract class l22 {
         if (this.s < 1) {
             return false;
         }
-        for (m12 m12Var : this.c.r()) {
+        for (Object fragmentValue : this.c.r()) {
+            m12 m12Var = (m12) fragmentValue;
             if (m12Var != null && m12Var.isMenuVisible() && m12Var.performPrepareOptionsMenu(menu)) {
                 z = true;
             }
@@ -1440,7 +1315,8 @@ public abstract class l22 {
     public final void t(int i) {
         try {
             this.b = true;
-            for (t22 t22Var : ((HashMap) this.c.c).values()) {
+            for (Object stateValue : ((HashMap) this.c.c).values()) {
+                t22 t22Var = (t22) stateValue;
                 if (t22Var != null) {
                     t22Var.e = i;
                 }
@@ -1495,7 +1371,8 @@ public abstract class l22 {
         if (!hashMap.isEmpty()) {
             printWriter.print(str);
             printWriter.println("Active Fragments:");
-            for (t22 t22Var : hashMap.values()) {
+            for (Object stateValue : hashMap.values()) {
+            t22 t22Var = (t22) stateValue;
                 printWriter.print(str);
                 if (t22Var != null) {
                     m12 m12Var = t22Var.c;
@@ -1913,16 +1790,33 @@ public abstract class l22 {
                         xd1Var.k();
                         xd1Var.e = false;
                         int size7 = xd1Var.b.size() - 1;
-                        while (true) {
-                            if (size7 >= 0) {
-                                nx5 nx5Var = (nx5) xd1Var.b.get(size7);
-                                int j = rq5.j(nx5Var.c.mView);
-                                if (nx5Var.a != 2 || j == 2) {
-                                    size7--;
-                                } else {
-                                    xd1Var.e = nx5Var.c.isPostponed();
+                        while (size7 >= 0) {
+                            nx5 nx5Var = (nx5) xd1Var.b.get(size7);
+                            View postponedView = nx5Var.c.mView;
+                            int state;
+                            if (postponedView.getAlpha() == 0.0f && postponedView.getVisibility() == View.VISIBLE) {
+                                state = 4;
+                            } else {
+                                int visibility = postponedView.getVisibility();
+                                switch (visibility) {
+                                    case View.VISIBLE:
+                                        state = 2;
+                                        break;
+                                    case View.INVISIBLE:
+                                        state = 4;
+                                        break;
+                                    case View.GONE:
+                                        state = 3;
+                                        break;
+                                    default:
+                                        throw new IllegalArgumentException("Unknown visibility " + visibility);
                                 }
                             }
+                            if (nx5Var.a == 2 && state != 2) {
+                                xd1Var.e = nx5Var.c.isPostponed();
+                                break;
+                            }
+                            size7--;
                         }
                     }
                     xd1Var.d();
@@ -2098,7 +1992,8 @@ public abstract class l22 {
                 return m12Var;
             }
         }
-        for (t22 t22Var : ((HashMap) ir5Var.c).values()) {
+        for (Object stateValue : ((HashMap) ir5Var.c).values()) {
+            t22 t22Var = (t22) stateValue;
             if (t22Var != null) {
                 m12 m12Var2 = t22Var.c;
                 if (m12Var2.mFragmentId == i) {

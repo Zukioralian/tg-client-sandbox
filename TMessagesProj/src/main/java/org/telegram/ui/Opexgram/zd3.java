@@ -97,7 +97,7 @@ public final class zd3 {
                 wy8.g(z2);
                 nd3Var.b = j6;
             }
-            pd3Var = new od3(nd3Var);
+            pd3Var = new pd3(nd3Var);
         }
         od3 pd3Var2 = pd3Var;
         Bundle bundle5 = bundle.getBundle(l);
@@ -303,7 +303,8 @@ public final class zd3 {
                 if (!wj2Var.isEmpty()) {
                     String str5 = rd3.k;
                     Bundle bundle7 = new Bundle();
-                    for (Map.Entry entry : ((Map) wj2Var).entrySet()) {
+                    for (Object item : ((Map) wj2Var).entrySet()) {
+                        Map.Entry entry = (Map.Entry) item;
                         bundle7.putString((String) entry.getKey(), (String) entry.getValue());
                     }
                     bundle6.putBundle(str5, bundle7);

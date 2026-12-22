@@ -19,7 +19,17 @@ public final class kw2 implements Iterable {
         if (interpolator == null || j <= 0) {
             this.c = null;
         } else {
-            this.c = new ht1(0, new zd7(this), interpolator, j);
+            this.c = new ht1(0, new gt1() {
+                @Override
+                public void onFactorChangeFinished(int i, float f, ht1 ht1Var) {
+                    g(f);
+                }
+
+                @Override
+                public void onFactorChanged(int i, float f, float f2, ht1 ht1Var) {
+                    g(f);
+                }
+            }, interpolator, j);
         }
     }
 
@@ -253,16 +263,19 @@ public final class kw2 implements Iterable {
         }
         if (list != null && !list.isEmpty()) {
             if (arrayList.size() == list.size()) {
+                isEmpty = true;
                 for (int i2 = 0; i2 < list.size(); i2++) {
-                    if (((hw2) arrayList.get(i2)).equals(list.get(i2))) {
+                    if (!((hw2) arrayList.get(i2)).equals(list.get(i2))) {
+                        isEmpty = false;
+                        break;
                     }
                 }
-                isEmpty = true;
+            } else {
+                isEmpty = false;
             }
-            isEmpty = false;
-            break;
+        } else {
+            isEmpty = arrayList.isEmpty();
         }
-        isEmpty = arrayList.isEmpty();
         if (isEmpty) {
             return;
         }

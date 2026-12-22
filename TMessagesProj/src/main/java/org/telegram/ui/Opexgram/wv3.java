@@ -3,7 +3,7 @@ package org.telegram.ui.Opexgram;
 import androidx.core.graphics.Insets;
 import org.telegram.ui.Components.inset.WindowInsetsProvider;
 
-public final class wv3 implements WindowInsetsProvider, jl1, g44 {
+public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0 {
     public static wv3 v = new wv3((byte) 20);
     public final /* synthetic */ byte a;
 
@@ -41,6 +41,10 @@ public final class wv3 implements WindowInsetsProvider, jl1, g44 {
         return t02Var.x != null ? 1 : 0;
     }
 
+    @Override
+    public long f() {
+        return 0L;
+    }
     @Override
     public void release() {
     }

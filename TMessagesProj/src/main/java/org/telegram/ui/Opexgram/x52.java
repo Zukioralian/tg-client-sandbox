@@ -19,9 +19,9 @@ public final class x52 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public x52(int i2, int i3, int i4) {
-        this.f = i2;
-        this.e = i3;
-        this.g = i4;
+        this.f = (short) i2;
+        this.e = (short) i3;
+        this.g = i4 != 0;
         this.a = new int[i3];
         this.b = new int[i3];
         int i5 = 1;

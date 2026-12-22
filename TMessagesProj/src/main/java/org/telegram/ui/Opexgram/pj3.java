@@ -256,7 +256,7 @@ public final class pj3 extends yh3 {
         hx4 N = ky4Var.N();
         boolean z = ky4Var.f0(16) && !ky4Var.H0();
         boolean z2 = N != null || et6.d0(ky4Var, this.r);
-        Object obj = null;
+        String errorMessage = null;
         if (N != null) {
             i2 = 7;
         } else {
@@ -292,7 +292,6 @@ public final class pj3 extends yh3 {
         int i7 = 0;
         while (i7 < a.a.a.size()) {
             int a2 = a.a.a(i7);
-            Object obj2 = obj;
             if (a2 == 1) {
                 j3 = z2 ? 516L : 514L;
             } else if (a2 == 2) {
@@ -339,9 +338,7 @@ public final class pj3 extends yh3 {
             }
             j4 |= j3;
             i7++;
-            obj = obj2;
         }
-        nx4 nx4Var = obj;
         if (!this.x.isEmpty() && gw0.b(2, this.w)) {
             j4 &= -17;
         }
@@ -398,11 +395,11 @@ public final class pj3 extends yh3 {
                             bundle3.putAll(bundle2);
                         }
                         if (TextUtils.isEmpty(str3)) {
-                            bq2.j("You must specify an action to build a CustomAction");
-                            return nx4Var;
+                            bq2.j("You must specify a name to build a CustomAction");
+                            return null;
                         }
-                        bq2.j("You must specify a name to build a CustomAction");
-                        return nx4Var;
+                        bq2.j("You must specify an action to build a CustomAction");
+                        return null;
                     }
                 }
             }
@@ -448,10 +445,32 @@ public final class pj3 extends yh3 {
             i3 = i4;
             str = N.getMessage();
         } else {
-            str = nx4Var;
+            str = errorMessage;
             i3 = 0;
         }
         return new nx4(i2, j2, j6, f2, j5, i3, str, elapsedRealtime, arrayList, j, bundle);
+    }
+
+    private static final class dj3Callback implements oj3 {
+        private final pj3 owner;
+        private final Bundle bundle;
+        private final ResultReceiver receiver;
+
+        dj3Callback(pj3 owner, lr5 command, Bundle bundle, ResultReceiver receiver) {
+            this.owner = owner;
+            this.bundle = bundle;
+            this.receiver = receiver;
+        }
+
+        @Override
+        public void a(rh3 state) {
+            wi3 session = owner.i;
+            Bundle request = bundle == null ? Bundle.EMPTY : bundle;
+            hj2 operation = session.m(state);
+            if (receiver != null) {
+                operation.a(new s23(operation, receiver, (byte) 18), uj1.a);
+            }
+        }
     }
 
     public final void F(int i, oj3 oj3Var, qj3 qj3Var, boolean z) {
@@ -472,7 +491,7 @@ public final class pj3 extends yh3 {
                 public final void run() {
                     final pj3 pj3Var = pj3.this;
                     final lr5 lr5Var2 = lr5Var;
-                    final char c = i;
+                    final char c = (char) i;
                     final oj3 oj3Var2 = oj3Var;
                     pj3Var.I(qj3Var, new oj3() { // from class: hj3
                         @Override // oj3
@@ -683,28 +702,7 @@ public final class pj3 extends yh3 {
         }
         if (!str.equals("androidx.media3.session.SESSION_COMMAND_REQUEST_SESSION3_TOKEN") || resultReceiver == null) {
             final lr5 lr5Var = new lr5(str, Bundle.EMPTY);
-            G(lr5Var, 0, new oj3(lr5Var, bundle, resultReceiver) { // from class: dj3
-                public final /* synthetic */ Bundle b;
-                public final /* synthetic */ ResultReceiver c;
-
-                {
-                    this.b = bundle;
-                    this.c = resultReceiver;
-                }
-
-                @Override // oj3
-                public final void a(rh3 rh3Var) {
-                    wi3 wi3Var = pj3.this.i;
-                    if (this.b == null) {
-                        Bundle bundle2 = Bundle.EMPTY;
-                    }
-                    hj2 m = wi3Var.m(rh3Var);
-                    ResultReceiver resultReceiver2 = this.c;
-                    if (resultReceiver2 != null) {
-                        m.a(new s23((Object) m, (Object) resultReceiver2, (byte) 18), uj1.a);
-                    }
-                }
-            }, ((di3) this.o.b).c());
+            G(lr5Var, 0, new dj3Callback(this, lr5Var, bundle, resultReceiver), ((di3) this.o.b).c());
             return;
         }
         tr5 tr5Var = this.i.j;
@@ -749,7 +747,7 @@ public final class pj3 extends yh3 {
         lr5 lr5Var = new lr5(str, bundle);
         boolean i = gw0.i(str);
         ni3 ni3Var = this.o;
-        Object[] objArr = 0;
+        int zero = 0;
         if (!i) {
             G(lr5Var, 0, new aj3(this, lr5Var, bundle), ((di3) ni3Var.b).c());
             return;
@@ -772,27 +770,17 @@ public final class pj3 extends yh3 {
             wi3 wi3Var = this.i;
             wi3Var.t();
             ky4 ky4Var = wi3Var.t;
-            if (i2 == 1) {
-                if (obj != null) {
-                    z = ((Boolean) obj).booleanValue();
-                } else if (!ky4Var.k()) {
-                    z = true;
-                }
-                if (!z) {
-                    F(1, new aj3(this, (byte) 6), ((di3) ni3Var.b).c(), false);
-                    return;
-                } else if (i2 != 31) {
-                    F(i2, new fj3(this, c, objArr == true ? 1 : 0), ((di3) ni3Var.b).c(), true);
-                    return;
-                } else {
-                    obj.getClass();
-                    J((zd3) obj, false, false);
-                    return;
-                }
+            z = i2 == 1 && (obj != null ? ((Boolean) obj).booleanValue() : !ky4Var.k());
+            if (z) {
+                F(1, new aj3(this, (byte) 6), ((di3) ni3Var.b).c(), false);
+                return;
             }
-            z = false;
-            if (!z) {
+            if (i2 == 31) {
+                obj.getClass();
+                J((zd3) obj, false, false);
+                return;
             }
+            F(i2, new fj3(this, c, (byte) zero), ((di3) ni3Var.b).c(), true);
         } catch (RuntimeException e) {
             ak7.g("MediaSessionLegacyStub", "Failed to convert predefined custom command: ".concat(lr5Var.b), e);
         }

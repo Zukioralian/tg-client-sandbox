@@ -38,7 +38,7 @@ public final class kx1 {
         vy8.f(str);
         this.b = str;
         this.c = vx1Var;
-        xr xrVar = FirebaseInitProvider.a;
+        xr xrVar = startupTime();
         Trace.beginSection("Firebase");
         Trace.beginSection("ComponentDiscovery");
         ArrayList k2 = new ni3((Object) context, (Object) new vg5((Object) ComponentDiscoveryService.class, (byte) 10), (byte) 18).k();
@@ -48,13 +48,13 @@ public final class kx1 {
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
         arrayList.addAll(k2);
-        arrayList.add(new iy0(new FirebaseCommonRegistrar(), 1 == true ? 1 : 0));
-        arrayList.add(new iy0(new ExecutorsRegistrar(), 1 == true ? 1 : 0));
+        arrayList.add(new iy0(new FirebaseCommonRegistrar(), (byte) 1));
+        arrayList.add(new iy0(new ExecutorsRegistrar(), (byte) 1));
         arrayList2.add(zx0.c(context, Context.class, new Class[0]));
         arrayList2.add(zx0.c(this, kx1.class, new Class[0]));
         arrayList2.add(zx0.c(vx1Var, vx1.class, new Class[0]));
         b99 b99Var = new b99((byte) 14);
-        if ((Build.VERSION.SDK_INT >= 24 ? sv.i(context) : true) && FirebaseInitProvider.b.get()) {
+        if ((Build.VERSION.SDK_INT >= 24 ? sv.i(context) : true) && providerInitializationInProgress()) {
             arrayList2.add(zx0.c(xrVar, xr.class, new Class[0]));
         }
         ny0 ny0Var = new ny0(uq6Var, arrayList, arrayList2, b99Var);
@@ -69,6 +69,22 @@ public final class kx1 {
         }
         copyOnWriteArrayList.add(hx1Var);
         Trace.endSection();
+    }
+
+    private static xr startupTime() {
+        try {
+            return (xr) FirebaseInitProvider.class.getField("a").get(null);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private static boolean providerInitializationInProgress() {
+        try {
+            return ((AtomicBoolean) FirebaseInitProvider.class.getField("b").get(null)).get();
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     public static kx1 c() {

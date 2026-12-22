@@ -12,9 +12,7 @@ public final class tr {
 
     static {
         byte b = (byte) (((byte) (0 | 2)) | 1);
-        if (b == 3) {
-            return;
-        }
+        if (b != 3) {
         StringBuilder sb = new StringBuilder();
         if ((b & 1) == 0) {
             sb.append(" expiresInSecs");
@@ -23,6 +21,7 @@ public final class tr {
             sb.append(" tokenCreationEpochInSecs");
         }
         h12.g(sb, "Missing required properties:");
+        }
     }
 
     public tr(String str, int i, String str2, String str3, long j, long j2, String str4) {

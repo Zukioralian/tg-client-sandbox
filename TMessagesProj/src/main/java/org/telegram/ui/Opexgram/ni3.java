@@ -1008,7 +1008,19 @@ public class ni3 implements xx, q81, d90 {
             be4.c();
             return null;
         }
-        g44 zd7Var = EnumSet.class.isAssignableFrom(cls) ? (g44) new zd7(type) : cls == EnumMap.class ? (g44) new vg5((Object) type, (byte) 11) : null;
+        g44 zd7Var = EnumSet.class.isAssignableFrom(cls) ? new g44() {
+            @Override
+            public Object J() {
+                if (type instanceof ParameterizedType) {
+                    Type enumType = ((ParameterizedType) type).getActualTypeArguments()[0];
+                    if (enumType instanceof Class) {
+                        return EnumSet.noneOf((Class) enumType);
+                    }
+                }
+                bw0.g(type, "Invalid EnumSet type: ");
+                return null;
+            }
+        } : cls == EnumMap.class ? (g44) new vg5((Object) type, (byte) 11) : null;
         if (zd7Var != null) {
             return zd7Var;
         }

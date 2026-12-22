@@ -60,18 +60,7 @@ public final class a82 {
         Log.isLoggable("GlobalMediaRouter", 3);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:12:0x00bf  */
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00df  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x00f1  */
-    /* JADX WARN: Removed duplicated region for block: B:21:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00c5  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public a82(Context context) {
-        boolean z;
-        vg3 vg3Var;
-        vf1 vf1Var;
         j33 j33Var = new j33();
         j33Var.c = 0;
         j33Var.d = 3;
@@ -81,64 +70,41 @@ public final class a82 {
         this.h = context;
         this.p = ((ActivityManager) context.getSystemService("activity")).isLowRamDevice();
         int i = Build.VERSION.SDK_INT;
+        boolean z = false;
         if (i >= 30) {
             int i2 = nl3.b;
             Intent intent = new Intent(context, (Class<?>) nl3.class);
             intent.setPackage(context.getPackageName());
-            if (context.getPackageManager().queryBroadcastReceivers(intent, 0).size() > 0) {
-                z = true;
-                this.q = z;
-                int i3 = gc6.b;
-                Intent intent2 = new Intent(context, (Class<?>) gc6.class);
-                intent2.setPackage(context.getPackageName());
-                context.getPackageManager().queryBroadcastReceivers(intent2, 0).size();
-                this.r = (i >= 30 || !z) ? null : new ef3(context, new zd7(this));
-                gx4 cx4Var = i < 24 ? new cx4(context, this) : new gx4(context, this);
-                this.s = cx4Var;
-                this.t = new fh3(new m72(this, (byte) 3));
-                a(cx4Var, true);
-                vg3Var = this.r;
-                if (vg3Var != null) {
-                    a(vg3Var, true);
-                }
-                vf1Var = new vf1(context, this);
-                this.c = vf1Var;
-                Handler handler = (Handler) vf1Var.d;
-                if (vf1Var.a) {
-                    vf1Var.a = true;
-                    IntentFilter intentFilter = new IntentFilter();
-                    intentFilter.addAction("android.intent.action.PACKAGE_ADDED");
-                    intentFilter.addAction("android.intent.action.PACKAGE_REMOVED");
-                    intentFilter.addAction("android.intent.action.PACKAGE_CHANGED");
-                    intentFilter.addAction("android.intent.action.PACKAGE_REPLACED");
-                    intentFilter.addAction("android.intent.action.PACKAGE_RESTARTED");
-                    intentFilter.addDataScheme("package");
-                    ((Context) vf1Var.b).registerReceiver((ad) vf1Var.g, intentFilter, null, handler);
-                    handler.post((cn2) vf1Var.h);
-                    return;
-                }
-                return;
-            }
+            z = context.getPackageManager().queryBroadcastReceivers(intent, 0).size() > 0;
         }
-        z = false;
         this.q = z;
-        int i32 = gc6.b;
-        Intent intent22 = new Intent(context, (Class<?>) gc6.class);
-        intent22.setPackage(context.getPackageName());
-        context.getPackageManager().queryBroadcastReceivers(intent22, 0).size();
-        this.r = (i >= 30 || !z) ? null : new ef3(context, new zd7(this));
-        if (i < 24) {
-        }
-        this.s = cx4Var;
+        int i3 = gc6.b;
+        Intent intent2 = new Intent(context, (Class<?>) gc6.class);
+        intent2.setPackage(context.getPackageName());
+        context.getPackageManager().queryBroadcastReceivers(intent2, 0).size();
+        this.r = i >= 30 && z ? new ef3(context, new zd7(this)) : null;
+        gx4 gx4Var = i >= 24 ? new cx4(context, this) : new gx4(context, this);
+        this.s = gx4Var;
         this.t = new fh3(new m72(this, (byte) 3));
-        a(cx4Var, true);
-        vg3Var = this.r;
+        a(gx4Var, true);
+        vg3 vg3Var = this.r;
         if (vg3Var != null) {
+            a(vg3Var, true);
         }
-        vf1Var = new vf1(context, this);
+        vf1 vf1Var = new vf1(context, this);
         this.c = vf1Var;
-        Handler handler2 = (Handler) vf1Var.d;
-        if (vf1Var.a) {
+        Handler handler = (Handler) vf1Var.d;
+        if (!vf1Var.a) {
+            vf1Var.a = true;
+            IntentFilter intentFilter = new IntentFilter();
+            intentFilter.addAction("android.intent.action.PACKAGE_ADDED");
+            intentFilter.addAction("android.intent.action.PACKAGE_REMOVED");
+            intentFilter.addAction("android.intent.action.PACKAGE_CHANGED");
+            intentFilter.addAction("android.intent.action.PACKAGE_REPLACED");
+            intentFilter.addAction("android.intent.action.PACKAGE_RESTARTED");
+            intentFilter.addDataScheme("package");
+            ((Context) vf1Var.b).registerReceiver((ad) vf1Var.g, intentFilter, null, handler);
+            handler.post((cn2) vf1Var.h);
         }
     }
 

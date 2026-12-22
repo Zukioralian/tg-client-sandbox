@@ -17,7 +17,7 @@ public abstract class zh3 {
     wh3 mCallbackHandler;
     private boolean mMediaPlayPausePendingOnHandler;
     final Object mLock = new Object();
-    final MediaSession.Callback mCallbackFwk = new xh3(this, 0);
+    final MediaSession.Callback mCallbackFwk = new xh3(this, (byte) 0);
     WeakReference<ai3> mSessionImpl = new WeakReference<>(null);
 
     public void handleMediaPlayPauseIfPendingOnHandler(ai3 ai3Var, Handler handler) {

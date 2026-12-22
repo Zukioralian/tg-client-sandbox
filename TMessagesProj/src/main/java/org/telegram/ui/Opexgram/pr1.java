@@ -57,7 +57,8 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
         Map map = bv0Var.a;
         HashMap hashMap = new HashMap(map);
         HashSet hashSet = new HashSet(list);
-        for (String str : map.keySet()) {
+        for (Object key : map.keySet()) {
+            String str = (String) key;
             if (!hashSet.contains(str)) {
                 hashMap.remove(str);
             }
@@ -358,7 +359,8 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
     }
 
     public final void L(bv0 bv0Var) {
-        for (Map.Entry entry : new HashMap((HashMap) this.b).entrySet()) {
+        for (Object item : new HashMap((HashMap) this.b).entrySet()) {
+            Map.Entry entry = (Map.Entry) item;
             if (entry.getKey() != null) {
                 be4.c();
                 return;
@@ -683,27 +685,28 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
                                 kz1Var.d = mz1Var2;
                                 kz1Var.b = 1;
                                 return pr1Var2.g(mz1Var2, kz1Var) == c31Var ? c31Var : kr6Var;
-                            } catch (p0 e) {
-                                e = e;
-                                mz1Var = mz1Var2;
+                                } catch (p0 failure) {
+                                if (failure.a != mz1Var2) {
+                                    return kr6Var;
+                                }
+                                throw failure;
                             }
                         } else {
                             if (i2 != 1) {
                                 le6.f("call to 'resume' before 'invoke' with coroutine");
                                 return null;
                             }
-                            mz1Var = kz1Var.d;
+                            mz1 mz1Var = kz1Var.d;
                             try {
                                 a09.b(obj3);
                                 return kr6Var;
-                            } catch (p0 e2) {
-                                e = e2;
+                            } catch (p0 failure) {
+                                if (failure.a != mz1Var) {
+                                    return kr6Var;
+                                }
+                                throw failure;
                             }
                         }
-                        if (e.a != mz1Var) {
-                            return kr6Var;
-                        }
-                        throw e;
                     }
                 }
                 kz1Var = new kz1(this, j21Var);
@@ -722,8 +725,8 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 return new uu3((Context) ((nl2) this.b).a, (di) ((vg5) this.c).get());
             default:
-                wv3 wv3Var = new wv3((byte) 24);
-                dc9 dc9Var = new dc9((byte) 23);
+                pu0 wv3Var = new wv3((byte) 24);
+                pu0 dc9Var = new dc9((byte) 23);
                 Object obj = ((j53) this.b).get();
                 z45 z45Var = (z45) this.c;
                 return new ni5(wv3Var, dc9Var, ir.f, (kk5) obj, z45Var);
@@ -1074,7 +1077,7 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
         if (mediaSessionCompat$Token != null) {
             this.c = Collections.synchronizedSet(new HashSet());
             if (Build.VERSION.SDK_INT >= 29) {
-                this.b = new ea3(context, mediaSessionCompat$Token);
+                this.b = new a(context, mediaSessionCompat$Token);
                 return;
             } else {
                 this.b = new a(context, mediaSessionCompat$Token);

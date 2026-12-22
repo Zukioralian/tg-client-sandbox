@@ -9,6 +9,9 @@ public final class j33 {
     public int d = 0;
     public Serializable e;
 
+    public j33() {
+    }
+
     /* JADX WARN: Multi-variable type inference failed */
     public j33(byte[] bArr, int i, int i2) {
         this.e = bArr;

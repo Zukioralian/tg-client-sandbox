@@ -47,7 +47,6 @@ public final class ny0 implements gy0, wa6 {
         this.h = ky0Var;
         ArrayList arrayList3 = new ArrayList();
         int i = 0;
-        Object[] objArr = 0;
         arrayList3.add(zx0.c(cq1Var, cq1.class, la6.class, v55.class));
         arrayList3.add(zx0.c(this, ny0.class, new Class[0]));
         int size = arrayList2.size();
@@ -115,7 +114,7 @@ public final class ny0 implements gy0, wa6 {
                 Object obj4 = arrayList3.get(i5);
                 i5++;
                 zx0 zx0Var2 = (zx0) obj4;
-                ((HashMap) this.a).put(zx0Var2, new ut2(new my0(this, zx0Var2, objArr == true ? 1 : 0)));
+                ((HashMap) this.a).put(zx0Var2, new ut2(new my0(this, zx0Var2, (byte) 0)));
             }
             arrayList5.addAll(p(arrayList3));
             arrayList5.addAll(q());
@@ -259,7 +258,7 @@ public final class ny0 implements gy0, wa6 {
                             if (i5 == 0 || paint2 == null) {
                                 i6 = i13;
                             } else {
-                                if (bArr6 != 0) {
+                                if (bArr6 != null) {
                                     i4 = bArr6[i4];
                                 }
                                 paint2.setColor(iArr[i4]);
@@ -333,7 +332,7 @@ public final class ny0 implements gy0, wa6 {
                                 i10 = i16;
                                 i11 = i17;
                             } else {
-                                if (bArr2 != 0) {
+                                if (bArr2 != null) {
                                     i8 = bArr2[i8];
                                 }
                                 paint2.setColor(iArr[i8]);
@@ -914,8 +913,7 @@ public final class ny0 implements gy0, wa6 {
             Map.Entry entry = (Map.Entry) __obj1;
             zx0 zx0Var = (zx0) entry.getKey();
             a55 a55Var = (a55) entry.getValue();
-            boolean z2 = zx0Var.d;
-            if (z2 == 1 || (z2 == 2 && z)) {
+            if (zx0Var.d) {
                 a55Var.get();
             }
         }
@@ -971,7 +969,7 @@ public final class ny0 implements gy0, wa6 {
                 } else {
                     byte b = nf1Var.b;
                     if (b == 1) {
-                        throw new of1("Unsatisfied dependency for component " + zx0Var + ": " + nf1Var.a);
+                        throw new of1();
                     }
                     if (b != 2) {
                         HashMap hashMap2 = (HashMap) this.b;
@@ -1065,7 +1063,9 @@ public final class ny0 implements gy0, wa6 {
 
     @Override // wa6
     public final /* synthetic */ ma6 t(int i, int i2, byte[] bArr) {
-        return rq5.d(this, bArr, i2);
+        pj2 builder = sj2.p();
+        C(bArr, 0, i2, va6.c, new o76(builder, (byte) 4));
+        return new q61(builder.f());
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -1073,7 +1073,7 @@ public final class ny0 implements gy0, wa6 {
     public ny0(Set set, qi qiVar, String str, String str2, bv5 bv5Var) {
         Set unmodifiableSet = set == null ? Collections.EMPTY_SET : Collections.unmodifiableSet(set);
         this.a = unmodifiableSet;
-        qi qiVar2 = qiVar == null ? Collections.EMPTY_MAP : qiVar;
+        Map qiVar2 = qiVar == null ? Collections.EMPTY_MAP : qiVar;
         this.c = qiVar2;
         this.d = str;
         this.e = str2;

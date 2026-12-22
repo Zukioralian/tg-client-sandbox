@@ -3,6 +3,10 @@ import android.media.session.MediaSessionManager;
 import android.text.TextUtils;
 
 public class fi3 extends bi3 {
+    public fi3(android.content.Context context, String tag) {
+        super(context, tag);
+    }
+
     @Override // bi3, ai3
     public final rj3 b() {
         MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
