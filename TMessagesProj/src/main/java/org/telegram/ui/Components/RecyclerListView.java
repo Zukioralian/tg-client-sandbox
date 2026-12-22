@@ -278,6 +278,9 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
         }
     }
 
+    public interface SectionBreak {
+    }
+
     public interface OnInterceptTouchListener {
         boolean onInterceptTouchEvent(MotionEvent event);
     }

@@ -18,8 +18,6 @@ import android.text.SpannableStringBuilder;
 import android.util.Base64;
 import android.util.Log;
 import android.util.Pair;
-import androidx.media3.exoplayer.dash.DashMediaSource.Factory;
-import androidx.media3.exoplayer.hls.HlsMediaSource.Factory;
 import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;

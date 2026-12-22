@@ -11,6 +11,19 @@ import android.os.ResultReceiver;
 import java.lang.ref.WeakReference;
 
 public class MediaControllerCompat {
+    private final org.telegram.ui.Opexgram.pr1 impl;
+
+    public MediaControllerCompat(org.telegram.ui.Opexgram.pr1 pr1Var) {
+        this.impl = pr1Var;
+    }
+
+    public MediaControllerCompat(android.content.Context context, MediaSessionCompat.Token token) {
+        this.impl = new org.telegram.ui.Opexgram.pr1(context, token);
+    }
+
+    public b getTransportControls() {
+        return this.impl.I();
+    }
 
     public static class MediaControllerImplApi21 {
 

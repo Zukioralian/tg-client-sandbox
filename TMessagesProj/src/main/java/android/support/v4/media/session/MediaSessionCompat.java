@@ -4,13 +4,102 @@ import org.telegram.ui.Opexgram.ju6;
 import org.telegram.ui.Opexgram.th2;
 import org.telegram.ui.Opexgram.bq2;
 import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.oi3;
+import org.telegram.ui.Opexgram.pr1;
+import org.telegram.ui.Opexgram.zh3;
+import android.app.PendingIntent;
+import android.content.Context;
 import android.media.session.MediaSession;
+import android.os.Bundle;
+import android.os.Handler;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.os.ResultReceiver;
 import android.support.v4.media.MediaDescriptionCompat;
+import android.support.v4.media.MediaMetadataCompat;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MediaSessionCompat {
+    public static final int FLAG_HANDLES_MEDIA_BUTTONS = 1;
+    public static final int FLAG_HANDLES_TRANSPORT_CONTROLS = 2;
+
+    public static abstract class Callback extends zh3 {
+    }
+
+    private final oi3 impl;
+
+    public MediaSessionCompat(Context context, String str) {
+        this.impl = new oi3(context, str, null, null);
+    }
+
+    public void setFlags(int i) {
+        this.impl.a.a.setFlags(i);
+    }
+
+    public void setSessionActivity(PendingIntent pendingIntent) {
+        this.impl.a.a.setSessionActivity(pendingIntent);
+    }
+
+    public void setExtras(Bundle bundle) {
+        this.impl.a.a.setExtras(bundle);
+    }
+
+    public void setCallback(Callback callback) {
+        this.impl.c(callback, null);
+    }
+
+    public void setCallback(Callback callback, Handler handler) {
+        this.impl.c(callback, handler);
+    }
+
+    public void setActive(boolean z) {
+        this.impl.b(z);
+    }
+
+    public void setPlaybackState(PlaybackStateCompat playbackStateCompat) {
+        this.impl.e(playbackStateCompat);
+    }
+
+    public void setMetadata(MediaMetadataCompat mediaMetadataCompat) {
+        this.impl.d(mediaMetadataCompat);
+    }
+
+    public void setQueue(List<QueueItem> list) {
+        this.impl.f(list == null ? null : new ArrayList(list));
+    }
+
+    public void setQueueTitle(CharSequence charSequence) {
+        this.impl.a.a.setQueueTitle(charSequence);
+    }
+
+    public void setRepeatMode(int i) {
+        this.impl.g(i);
+    }
+
+    public void setShuffleMode(int i) {
+        this.impl.h(i);
+    }
+
+    public void setMediaButtonReceiver(PendingIntent pendingIntent) {
+        this.impl.a.a.setMediaButtonReceiver(pendingIntent);
+    }
+
+    public Token getSessionToken() {
+        return this.impl.a.c;
+    }
+
+    public MediaControllerCompat getController() {
+        return new MediaControllerCompat(this.impl.b);
+    }
+
+    public boolean isActive() {
+        return this.impl.a.a.isActive();
+    }
+
+    public void release() {
+        this.impl.a.a.release();
+    }
 
     public static final class Token implements Parcelable {
         public static final Parcelable.Creator<Token> CREATOR = new ji3((byte) 3);
@@ -22,6 +111,10 @@ public class MediaSessionCompat {
         public Token(Parcelable parcelable, d dVar) {
             this.b = parcelable;
             this.c = dVar;
+        }
+
+        public Object getToken() {
+            return this.b;
         }
 
         public final th2 a() {
@@ -99,6 +192,10 @@ public class MediaSessionCompat {
             this.a = mediaDescriptionCompat;
             this.b = j;
             this.c = queueItem;
+        }
+
+        public QueueItem(MediaDescriptionCompat mediaDescriptionCompat, long j) {
+            this(mediaDescriptionCompat == null ? null : new MediaSession.QueueItem(mediaDescriptionCompat.b(), j), mediaDescriptionCompat, j);
         }
 
         @Override // android.os.Parcelable

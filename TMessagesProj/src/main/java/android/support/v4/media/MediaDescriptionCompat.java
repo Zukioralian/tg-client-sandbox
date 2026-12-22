@@ -11,6 +11,60 @@ import android.os.Parcelable;
 
 /* loaded from: classes.dex */
 public final class MediaDescriptionCompat implements Parcelable {
+    public static final class Builder {
+        private String a;
+        private CharSequence b;
+        private CharSequence c;
+        private CharSequence d;
+        private Bitmap e;
+        private Uri f;
+        private Bundle h;
+        private Uri l;
+
+        public Builder setMediaId(String str) {
+            this.a = str;
+            return this;
+        }
+
+        public Builder setTitle(CharSequence charSequence) {
+            this.b = charSequence;
+            return this;
+        }
+
+        public Builder setSubtitle(CharSequence charSequence) {
+            this.c = charSequence;
+            return this;
+        }
+
+        public Builder setDescription(CharSequence charSequence) {
+            this.d = charSequence;
+            return this;
+        }
+
+        public Builder setIconBitmap(Bitmap bitmap) {
+            this.e = bitmap;
+            return this;
+        }
+
+        public Builder setIconUri(Uri uri) {
+            this.f = uri;
+            return this;
+        }
+
+        public Builder setExtras(Bundle bundle) {
+            this.h = bundle;
+            return this;
+        }
+
+        public Builder setMediaUri(Uri uri) {
+            this.l = uri;
+            return this;
+        }
+
+        public MediaDescriptionCompat build() {
+            return new MediaDescriptionCompat(this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.l);
+        }
+    }
     public static final Parcelable.Creator<MediaDescriptionCompat> CREATOR = new d50((byte) 27);
     public final String a;
     public final CharSequence b;
