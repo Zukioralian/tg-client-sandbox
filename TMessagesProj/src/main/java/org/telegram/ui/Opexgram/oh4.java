@@ -6,7 +6,6 @@ import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
 import android.view.View;
 import androidx.car.app.IOnDoneCallback;
-import androidx.car.app.utils.e;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -247,10 +246,16 @@ public final /* synthetic */ class oh4 implements Runnable {
                 String str4 = (String) this.c;
                 wb5 wb5Var = (wb5) this.e;
                 if (su2Var != null && su2Var.b.compareTo(hu2.c) >= 0) {
-                    e.c(iOnDoneCallback, str4, wb5Var);
+                    try {
+                        new pi1(iOnDoneCallback, wb5Var.a(), str4, (byte) 20).mo71call();
+                    } catch (RuntimeException e) {
+                        new pi1(iOnDoneCallback, e, str4, (byte) 21).mo71call();
+                    } catch (r50 e) {
+                        new pi1(iOnDoneCallback, e, str4, (byte) 21).mo71call();
+                    }
                     break;
                 } else {
-                    e.f(iOnDoneCallback, str4, new IllegalStateException("Lifecycle is not at least created when dispatching " + wb5Var));
+                    new pi1(iOnDoneCallback, new IllegalStateException("Lifecycle is not at least created when dispatching " + wb5Var), str4, (byte) 21).mo71call();
                     break;
                 }
                 break;

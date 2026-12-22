@@ -1,8 +1,19 @@
 package org.telegram.ui.Opexgram;
+import android.content.ContentResolver;
+import android.content.ContentValues;
 import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.text.TextUtils;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.DispatchQueue;
 import org.telegram.messenger.FileLog;
@@ -87,7 +98,8 @@ public final class uo0 {
             j();
             return;
         }
-        po0 po0Var = new po0(this);
+        po0 po0Var = new po0();
+        po0Var.a = this;
         int max = Math.max(0, i - 1);
         fo0 fo0Var = this.e;
         zp0 zp0Var = fo0Var.b;
@@ -271,13 +283,136 @@ public final class uo0 {
         this.E = true;
         try {
             h(2);
-            File h = eq0.h(this.l.a, eq0.a(this.a.e), new po0(this));
-            ip0.b(this.l.a);
+            File archive = createArchive(this.l.a, this.a.e);
+            if (archive == null) {
+                throw new IOException("Unable to create export archive");
+            }
             h(3);
-            eq0.f(h, new zd7(this));
+            Uri uri = storeArchive(archive);
+            ip0.b(this.l.a);
+            this.F = true;
+            this.e.b(true);
+            to0 completed = new to0(4, this, null, uri, archive.length(), 0);
+            this.G = completed;
+            AndroidUtilities.runOnUIThread(new tk0(this, completed, (byte) 18));
+            k();
         } catch (Throwable th) {
             FileLog.e("ChatExport: finishing failed", th);
             e(i(th));
+        }
+    }
+
+    private File createArchive(File source, String name) throws IOException {
+        File archive = new File(source.getParentFile(), name);
+        if (archive.exists() && !archive.delete()) {
+            return null;
+        }
+        ArrayList<File> files = new ArrayList<>();
+        collectFiles(source, files);
+        files.sort((first, second) -> first.getAbsolutePath().compareTo(second.getAbsolutePath()));
+        String prefix = source.getAbsolutePath() + File.separator;
+        byte[] buffer = new byte[65536];
+        try (ZipOutputStream output = new ZipOutputStream(new FileOutputStream(archive))) {
+            output.setLevel(1);
+            for (int index = 0; index < files.size(); index++) {
+                File file = files.get(index);
+                String entryName = file.getAbsolutePath().substring(prefix.length()).replace(File.separatorChar, '/');
+                output.putNextEntry(new ZipEntry(entryName));
+                try (FileInputStream input = new FileInputStream(file)) {
+                    int count;
+                    while ((count = input.read(buffer)) != -1) {
+                        output.write(buffer, 0, count);
+                    }
+                }
+                output.closeEntry();
+                this.A = index + 1;
+                this.B = files.size();
+            }
+        }
+        return archive;
+    }
+
+    private static Uri storeArchive(File archive) throws IOException {
+        String name = archive.getName();
+        if (Build.VERSION.SDK_INT >= 29) {
+            ContentResolver resolver = org.telegram.messenger.ApplicationLoader.applicationContext.getContentResolver();
+            ContentValues values = new ContentValues();
+            values.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+            values.put(MediaStore.MediaColumns.MIME_TYPE, "application/zip");
+            values.put(MediaStore.MediaColumns.RELATIVE_PATH,
+                    Environment.DIRECTORY_DOWNLOADS + File.separator + "Telegram");
+            Uri uri = resolver.insert(MediaStore.Downloads.getContentUri("external"), values);
+            if (uri == null) {
+                throw new IOException("Unable to create export download");
+            }
+            try (FileInputStream input = new FileInputStream(archive);
+                 java.io.OutputStream output = resolver.openOutputStream(uri)) {
+                if (output == null) {
+                    throw new IOException("Unable to open export download");
+                }
+                byte[] buffer = new byte[65536];
+                int count;
+                while ((count = input.read(buffer)) != -1) {
+                    output.write(buffer, 0, count);
+                }
+                output.flush();
+            } catch (IOException | RuntimeException exception) {
+                resolver.delete(uri, null, null);
+                throw exception;
+            }
+            return uri;
+        }
+
+        File directory = new File(Environment.getExternalStoragePublicDirectory(
+                Environment.DIRECTORY_DOWNLOADS), "Telegram");
+        if (!directory.exists() && !directory.mkdirs()) {
+            throw new IOException("Unable to create Telegram downloads directory");
+        }
+        String baseName = name;
+        String extension = "";
+        int dot = name.lastIndexOf('.');
+        if (dot > 0) {
+            baseName = name.substring(0, dot);
+            extension = name.substring(dot);
+        }
+        File destination = null;
+        for (int suffix = 1; suffix <= 1000; suffix++) {
+            String candidate = suffix == 1 ? name : baseName + " (" + suffix + ")" + extension;
+            destination = new File(directory, candidate);
+            if (destination.createNewFile()) {
+                break;
+            }
+            destination = null;
+        }
+        if (destination == null) {
+            throw new IOException("Unable to create unique export download");
+        }
+        try (FileInputStream input = new FileInputStream(archive);
+             FileOutputStream output = new FileOutputStream(destination)) {
+            byte[] buffer = new byte[65536];
+            int count;
+            while ((count = input.read(buffer)) != -1) {
+                output.write(buffer, 0, count);
+            }
+            output.flush();
+        } catch (IOException exception) {
+            destination.delete();
+            throw exception;
+        }
+        return Uri.fromFile(destination);
+    }
+
+    private static void collectFiles(File directory, ArrayList<File> files) {
+        File[] children = directory.listFiles();
+        if (children == null) {
+            return;
+        }
+        for (File child : children) {
+            if (child.isDirectory()) {
+                collectFiles(child, files);
+            } else {
+                files.add(child);
+            }
         }
     }
 

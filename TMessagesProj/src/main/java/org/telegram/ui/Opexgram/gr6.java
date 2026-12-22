@@ -27,7 +27,6 @@ import org.telegram.ui.WallpapersListActivity;
 import org.telegram.ui.web.WebActionBar;
 import org.telegram.ui.web.WebBrowserSettings;
 import org.telegram.utils.proxy.WebProxyTransport;
-import org.telegram.utils.proxy.b;
 import org.telegram.utils.twidget.WidgetBootRunner;
 import org.telegram.utils.twidget.WidgetSandboxSession;
 import org.telegram.utils.wallpaper.WallpaperFiles;
@@ -133,8 +132,7 @@ public final /* synthetic */ class gr6 implements Runnable {
                 WebBrowserSettings.p((WebBrowserSettings) obj);
                 break;
             case 28:
-                b bVar = (b) ((WebProxyTransport.ReadyCallback) obj);
-                bVar.a.lambda$processNext$2(bVar.b);
+                ((WebProxyTransport.ReadyCallback) obj).onReady();
                 break;
             default:
                 WidgetBootRunner.lambda$run$1((WidgetSandboxSession[]) obj);

@@ -1,10 +1,9 @@
 package org.telegram.ui.Opexgram;
-import androidx.appcompat.app.AlertController;
 import android.content.DialogInterface;
 import android.graphics.drawable.Drawable;
 import android.util.Log;
 import android.widget.ListAdapter;
-import androidx.appcompat.app.AlertController.RecycleListView;
+import android.widget.ListView;
 
 public final class ug implements ah, DialogInterface.OnClickListener {
     public j8 a;
@@ -94,9 +93,9 @@ public final class ug implements ah, DialogInterface.OnClickListener {
         v7Var.l = true;
         j8 d = i8Var.d();
         this.a = d;
-        AlertController.RecycleListView alertController$RecycleListView = d.e.e;
-        sg.d(alertController$RecycleListView, i);
-        sg.c(alertController$RecycleListView, i2);
+        ListView listView = d.getListView();
+        sg.d(listView, i);
+        sg.c(listView, i2);
         this.a.show();
     }
 

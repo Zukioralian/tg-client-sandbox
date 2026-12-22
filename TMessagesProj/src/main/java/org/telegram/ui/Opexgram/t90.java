@@ -1,5 +1,5 @@
 package org.telegram.ui.Opexgram;
-import androidx.car.app.g;
+import androidx.car.app.CarContext;
 import androidx.car.app.media.OpenMicrophoneResponse;
 
 public abstract class t90 {
@@ -9,12 +9,11 @@ public abstract class t90 {
     private static final int RECORDSTATE_RECORDING = 1;
     private static final int RECORDSTATE_REMOTE_CLOSED = 2;
     private static final int RECORDSTATE_STOPPED = 0;
-    private final g mCarContext;
     private OpenMicrophoneResponse mOpenMicrophoneResponse;
     private int mRecordingState = 0;
     private final Object mRecordingStateLock = new Object();
 
-    public static t90 create(g gVar) {
+    public static t90 create(CarContext gVar) {
         throw null;
     }
 

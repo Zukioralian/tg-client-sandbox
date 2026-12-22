@@ -350,7 +350,7 @@ public final class vp0 {
             int i6 = wo0Var.r;
             ArrayList arrayList2 = this.e;
             if (arrayList2 != null && this.f != null) {
-                TLRPC.TL_messageMediaPhoto tL_messageMediaPhoto = message.media;
+                TLRPC.MessageMedia tL_messageMediaPhoto = message.media;
                 if (tL_messageMediaPhoto instanceof TLRPC.TL_messageMediaPhoto) {
                     photo = ((TLRPC.MessageMedia) tL_messageMediaPhoto).photo;
                 } else if (tL_messageMediaPhoto instanceof TLRPC.TL_messageMediaDocument) {
@@ -405,7 +405,7 @@ public final class vp0 {
         TLRPC.MessageFwdHeader messageFwdHeader = message.fwd_from;
         byte b = 1;
         byte b2 = 0;
-        Object[] objArr = 0;
+        boolean objArr = false;
         if (messageFwdHeader != null) {
             cp0Var.f = true;
             cp0Var.j = messageFwdHeader.date;
@@ -428,9 +428,9 @@ public final class vp0 {
         }
         byte b3 = 2;
         if (message instanceof TLRPC.TL_messageService) {
-            ni3 ni3Var = new ni3((byte) 14, (boolean) (objArr == true ? 1 : 0));
+            ni3 ni3Var = new ni3((byte) 14, objArr);
             ni3Var.b = "";
-            TLRPC.TL_messageActionChatCreate tL_messageActionChatCreate = message.action;
+            TLRPC.MessageAction tL_messageActionChatCreate = message.action;
             if (tL_messageActionChatCreate != null) {
                 long j2 = cp0Var.d;
                 xp0 xp0Var = this.a;
@@ -604,7 +604,7 @@ public final class vp0 {
                     TLRPC.ReactionCount reactionCount = (TLRPC.ReactionCount) obj;
                     fp0 fp0Var = new fp0();
                     fp0Var.d = reactionCount.count;
-                    TLRPC.TL_reactionEmoji tL_reactionEmoji = reactionCount.reaction;
+                    TLRPC.Reaction tL_reactionEmoji = reactionCount.reaction;
                     if (tL_reactionEmoji instanceof TLRPC.TL_reactionEmoji) {
                         fp0Var.a = b2;
                         fp0Var.b = b(tL_reactionEmoji.emoticon);
@@ -697,7 +697,7 @@ public final class vp0 {
     }
 
     public final void f(cp0 cp0Var, TLRPC.Message message) {
-        TLRPC.TL_messageMediaPhoto tL_messageMediaPhoto = message.media;
+        TLRPC.MessageMedia tL_messageMediaPhoto = message.media;
         if (tL_messageMediaPhoto == null || (tL_messageMediaPhoto instanceof TLRPC.TL_messageMediaEmpty)) {
             return;
         }

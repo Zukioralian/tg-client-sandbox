@@ -19,7 +19,7 @@ public final class zp0 {
         this.d = inputPeer;
         this.e = str;
         this.f = str2;
-        this.g = i3;
+        this.g = (byte) i3;
         this.h = j2;
     }
 

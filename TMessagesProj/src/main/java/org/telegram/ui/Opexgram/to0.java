@@ -20,7 +20,7 @@ public final class to0 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public to0(int i, uo0 uo0Var, String str, Uri uri, long j, int i2) {
-        this.a = i;
+        this.a = (byte) i;
         this.b = uo0Var.t;
         this.c = uo0Var.u;
         this.d = uo0Var.v;

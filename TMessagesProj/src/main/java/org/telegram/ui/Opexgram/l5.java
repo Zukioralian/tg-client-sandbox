@@ -308,17 +308,6 @@ public final class l5 implements mb6 {
         return this;
     }
 
-    @Override // android.view.MenuItem
-    public final MenuItem setContentDescription(CharSequence charSequence) {
-        this.j = charSequence;
-        return this;
-    }
-
-    @Override // android.view.MenuItem
-    public final MenuItem setTooltipText(CharSequence charSequence) {
-        this.k = charSequence;
-        return this;
-    }
 
     @Override // android.view.MenuItem
     public final MenuItem setActionView(int i) {

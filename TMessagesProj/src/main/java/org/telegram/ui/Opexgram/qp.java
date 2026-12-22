@@ -8,7 +8,6 @@ import java.security.Signature;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
 
-import androidx.biometric.BiometricPrompt;
 public final class qp extends BiometricPrompt.AuthenticationCallback {
     public final /* synthetic */ tp a;
 
