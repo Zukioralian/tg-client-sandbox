@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import androidx.activity.result.ActivityResultRegistry;
 import androidx.activity.result.ActivityResultRegistryOwner;
 import android.app.Application;
 import android.content.Intent;
@@ -189,7 +190,7 @@ public abstract class fy0 extends ey0 implements ww6, ae2, yj5, g54, ActivityRes
     }
 
     @Override // n6
-    public final m6 getActivityResultRegistry() {
+    public final ActivityResultRegistry getActivityResultRegistry() {
         return this.mActivityResultRegistry;
     }
 

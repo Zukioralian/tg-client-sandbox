@@ -229,4 +229,73 @@ public class eh {
         this.c = new long[10];
         this.d = new Object[10];
     }
+
+    public final synchronized void a(long timestamp, Object value) {
+        if (this.b > 0) {
+            int lastIndex = (this.a + this.b - 1) % ((Object[]) this.d).length;
+            if (timestamp <= ((long[]) this.c)[lastIndex]) {
+                c();
+            }
+        }
+        e();
+        int index = (this.a + this.b) % ((Object[]) this.d).length;
+        ((long[]) this.c)[index] = timestamp;
+        ((Object[]) this.d)[index] = value;
+        this.b++;
+    }
+
+    public final synchronized void c() {
+        this.a = 0;
+        this.b = 0;
+        java.util.Arrays.fill((Object[]) this.d, null);
+    }
+
+    public final void e() {
+        Object[] values = (Object[]) this.d;
+        int oldLength = values.length;
+        if (this.b < oldLength) {
+            return;
+        }
+        int newLength = oldLength << 1;
+        long[] timestamps = new long[newLength];
+        Object[] newValues = new Object[newLength];
+        int head = this.a;
+        int firstLength = oldLength - head;
+        System.arraycopy((long[]) this.c, head, timestamps, 0, firstLength);
+        System.arraycopy(values, head, newValues, 0, firstLength);
+        if (head > 0) {
+            System.arraycopy((long[]) this.c, 0, timestamps, firstLength, head);
+            System.arraycopy(values, 0, newValues, firstLength, head);
+        }
+        this.c = timestamps;
+        this.d = newValues;
+        this.a = 0;
+    }
+
+    public final synchronized Object g() {
+        return this.b == 0 ? null : i();
+    }
+
+    public final synchronized Object h(long timestamp) {
+        Object value = null;
+        while (this.b > 0 && timestamp - ((long[]) this.c)[this.a] >= 0) {
+            value = i();
+        }
+        return value;
+    }
+
+    public final Object i() {
+        wy8.p(this.b > 0);
+        Object[] values = (Object[]) this.d;
+        int head = this.a;
+        Object value = values[head];
+        values[head] = null;
+        this.a = (head + 1) % values.length;
+        this.b--;
+        return value;
+    }
+
+    public final synchronized int l() {
+        return this.b;
+    }
 }

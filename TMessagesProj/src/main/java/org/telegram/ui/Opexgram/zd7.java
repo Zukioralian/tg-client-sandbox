@@ -1,6 +1,8 @@
 package org.telegram.ui.Opexgram;
 
 public final class zd7 implements z45 {
+    public static zd7 b;
+    public static final to9 d = new to9((byte) 1);
     public Object a;
 
     public zd7(Object obj) {
@@ -8,7 +10,56 @@ public final class zd7 implements z45 {
     }
 
     public zd7(byte state) {
-        this(state == 13 ? new j56(xq6.b) : Byte.valueOf(state));
+        this(state == 2 ? new bq9(to9.b, descriptorMessageInfoFactory()) : state == 13 ? new j56(xq6.b) : Byte.valueOf(state));
+    }
+
+    private static eq9 descriptorMessageInfoFactory() {
+        try {
+            Class<?> factoryClass = Class.forName("com.google.protobuf.DescriptorMessageInfoFactory");
+            java.lang.reflect.Method getInstance = factoryClass.getDeclaredMethod("getInstance");
+            return (eq9) getInstance.invoke(null);
+        } catch (Exception ignored) {
+            return d;
+        }
+    }
+
+    public static zd7 D(android.content.Context context) {
+        return F(context.getApplicationContext());
+    }
+
+    public static zd7 F(android.content.Context context) {
+        if (b == null) {
+            b = new zd7(context);
+        }
+        return b;
+    }
+
+    public static zd7 b;
+
+    public zd7(android.content.Context context) {
+        this.a = x66.a(context);
+    }
+
+    public synchronized void E() {
+        x66 preferences = (x66) this.a;
+        preferences.a.lock();
+        try {
+            preferences.b.edit().clear().apply();
+        } finally {
+            preferences.a.unlock();
+        }
+    }
+
+    public static String B(String key) {
+        return key.startsWith("gcm.n.") ? key.substring(6) : key;
+    }
+
+    public static boolean s(android.os.Bundle bundle) {
+        String enabled = bundle.getString("gcm.n.e");
+        if ("1".equals(enabled)) {
+            return true;
+        }
+        return "1".equals(bundle.getString("gcm.notification.e"));
     }
     @Override
     public Object get() {

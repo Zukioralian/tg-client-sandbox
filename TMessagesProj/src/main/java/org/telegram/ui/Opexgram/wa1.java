@@ -8,6 +8,7 @@ import java.util.Set;
 import org.scilab.forge.jlatexmath.XMLResourceParseException;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.ThemeBind;
+import org.telegram.messenger.FileLog;
 import org.telegram.ui.Components.CombinedDrawable;
 import org.telegram.ui.Dictation.DictationGlowConfig;
 import org.telegram.ui.Dictation.DictationTranscript;
@@ -127,6 +128,11 @@ public final /* synthetic */ class wa1 implements lx2, jy0, AlertDialog.OnButton
 
     @Override // il1
     public final void release() {
+    }
+
+    @Override // DictationTranscript.Log
+    public final void d(String str) {
+        FileLog.d("Dictation: " + str);
     }
 
     @Override // DictationGlowConfig.Listener

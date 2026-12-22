@@ -1,7 +1,9 @@
 package org.telegram.ui.Opexgram;
+
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 
+/* loaded from: /home/loth/projects/opexgram-foss/work/scratch/dex/classes.dex */
 public abstract class ep9 {
     public static final Charset a;
     public static final byte[] b;

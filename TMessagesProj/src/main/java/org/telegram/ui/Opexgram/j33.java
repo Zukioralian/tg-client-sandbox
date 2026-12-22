@@ -83,6 +83,7 @@ public final class j33 {
             byte[] bArr = (byte[]) this.e;
             int i5 = this.c;
             i3 |= (bArr[i5] & 255) << i4;
+            int r3 = 2;
             if (!i(i5 + 1)) {
                 r3 = 1;
             }

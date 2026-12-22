@@ -93,11 +93,9 @@ public final /* synthetic */ class bq2 implements GenericProvider, FlagSecureRea
             case 4:
                 return LaunchActivity.L(r1);
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                lambda$getEntities$182 = MediaDataController.lambda$getEntities$182(r1);
-                return lambda$getEntities$182;
+                return new TLRPC.TL_messageEntityBold();
             default:
-                lambda$getEntities$183 = MediaDataController.lambda$getEntities$183(r1);
-                return lambda$getEntities$183;
+                return new TLRPC.TL_messageEntityItalic();
         }
     }
 

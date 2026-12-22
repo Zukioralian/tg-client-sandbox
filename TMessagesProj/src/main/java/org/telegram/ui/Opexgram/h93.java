@@ -2910,7 +2910,7 @@ public class h93 extends v83 {
             wu6 wu6Var = this.videoFrameReleaseEarlyTimeForecaster;
             if (wu6Var != null) {
                 long j = la1Var.e;
-                long j2 = wu6Var.a == -9223372036854775807L ? -9223372036854775807L : (long) (((j - r6) * wu6Var.c) + wu6Var.b);
+                long j2 = wu6Var.a == -9223372036854775807L ? -9223372036854775807L : (long) (((j - wu6Var.a) * wu6Var.c) + wu6Var.b);
                 if (j2 != -9223372036854775807L && j2 < this.minEarlyUsToDropDecoderInput) {
                     z = true;
                     if ((!z3 || z) && !la1Var.hasSupplementalData()) {

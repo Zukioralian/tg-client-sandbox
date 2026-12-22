@@ -3,6 +3,13 @@ import android.graphics.Paint;
 import android.view.View;
 
 public abstract /* synthetic */ class rq5 {
+    public static sw6 a(uw6 source, pt0 type, w41 options) {
+        options.getClass();
+        Class<?> clazz = type.a();
+        clazz.getClass();
+        return source.i(clazz, options);
+    }
+
     public static float A(float f, float f2, float f3, float f4) {
         return f4 - ((f + f2) / f3);
     }
@@ -49,6 +56,15 @@ public abstract /* synthetic */ class rq5 {
         StringBuilder sb = new StringBuilder(str);
         sb.append(i);
         sb.append(str2);
+        return sb;
+    }
+
+    public static StringBuilder s(String str, String str2, String str3, String str4, String str5) {
+        StringBuilder sb = new StringBuilder(str);
+        sb.append(str2);
+        sb.append(str3);
+        sb.append(str4);
+        sb.append(str5);
         return sb;
     }
 

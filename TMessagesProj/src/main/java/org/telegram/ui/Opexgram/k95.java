@@ -116,7 +116,7 @@ public final class k95 implements xv6, ny2, pa6, u5, i57, bb7, lb7, pb5, ui7, e6
                 } catch (RemoteException e) {
                     Log.e("WalletClientImpl", "RemoteException getting payment data", e);
                     Bundle bundle = Bundle.EMPTY;
-                    cf7Var.p(Status.h, null);
+                    cf7Var.p(Status.RESULT_INTERNAL_ERROR, null);
                     return;
                 }
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
@@ -184,7 +184,7 @@ public final class k95 implements xv6, ny2, pa6, u5, i57, bb7, lb7, pb5, ui7, e6
         d6 d6Var = (d6) obj;
         Intent intent = d6Var.b;
         int i = kq7.e("ProxyBillingActivityV2", intent).a;
-        ResultReceiver resultReceiver = proxyBillingActivityV2.e;
+        ResultReceiver resultReceiver = proxyBillingActivityV2.f;
         if (resultReceiver != null) {
             resultReceiver.send(i, intent == null ? null : intent.getExtras());
         }
@@ -229,7 +229,7 @@ public final class k95 implements xv6, ny2, pa6, u5, i57, bb7, lb7, pb5, ui7, e6
         try {
             i2 = i;
             try {
-                zm7Var.a(new im7(new Status(i2, null, null, null), (byte) 2));
+                zm7Var.setResult(new im7(new Status(i2), (byte) 2));
             } catch (IllegalStateException e) {
                 e = e;
                 y03 y03Var = sb5.k;
@@ -278,20 +278,20 @@ public final class k95 implements xv6, ny2, pa6, u5, i57, bb7, lb7, pb5, ui7, e6
             my2 a = e66.a(yr4Var, j, j2);
             gg ggVar = ((e66) this.b).f;
             ggVar.getClass();
-            ggVar.m(a, 8);
+            ggVar.o(a, 8, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L);
         }
     }
 
     @Override // xv6
     public final int k() {
-        return ((RecyclerView.LayoutManager) this.b).getParentStart();
+        return ((RecyclerView.LayoutManager) this.b).getStartAfterPadding();
     }
 
     @Override // ui7
     public final void l(String str, long j, long j2, long j3) {
         zm7 zm7Var = (zm7) this.b;
         try {
-            zm7Var.a(new im7(new Status(2103, null, null, null), (byte) 1));
+            zm7Var.setResult(new im7(new Status(2103), (byte) 1));
         } catch (IllegalStateException e) {
             y03 y03Var = sb5.k;
             Log.e(y03Var.a, y03Var.d("Result already set when calling onRequestReplaced", new Object[0]), e);
@@ -554,7 +554,7 @@ public final class k95 implements xv6, ny2, pa6, u5, i57, bb7, lb7, pb5, ui7, e6
         my2 a = e66.a(yr4Var, j, j2);
         gg ggVar = e66Var.f;
         ggVar.getClass();
-        ggVar.q(a, 8, iOException, z);
+            ggVar.p(a, 8, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, iOException, z);
         return oy2Var;
     }
 

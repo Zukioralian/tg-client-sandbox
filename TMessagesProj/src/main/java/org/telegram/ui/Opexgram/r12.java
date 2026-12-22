@@ -17,50 +17,8 @@ public abstract class r12 extends fy0 {
 
     public r12() {
         getSavedStateRegistry().c("android:support:lifecycle", new n12(this, (byte) 0));
-        final byte b = 0;
-        addOnConfigurationChangedListener(new n01(this) { // from class: o12
-            public final /* synthetic */ r12 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // n01
-            public final void accept(Object obj) {
-                byte b2 = b;
-                r12 r12Var = this.b;
-                switch (b2) {
-                    case 0:
-                        r12Var.mFragments.a();
-                        break;
-                    default:
-                        r12Var.mFragments.a();
-                        break;
-                }
-            }
-        });
-        final byte b2 = 1;
-        addOnNewIntentListener(new n01(this) { // from class: o12
-            public final /* synthetic */ r12 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // n01
-            public final void accept(Object obj) {
-                byte b22 = b2;
-                r12 r12Var = this.b;
-                switch (b22) {
-                    case 0:
-                        r12Var.mFragments.a();
-                        break;
-                    default:
-                        r12Var.mFragments.a();
-                        break;
-                }
-            }
-        });
+        addOnConfigurationChangedListener(obj -> mFragments.a());
+        addOnNewIntentListener(obj -> mFragments.a());
         addOnContextAvailableListener(new p12(this, (byte) 0));
     }
 

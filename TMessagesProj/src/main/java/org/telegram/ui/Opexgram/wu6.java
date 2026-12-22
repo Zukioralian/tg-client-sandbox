@@ -21,8 +21,9 @@ public final class wu6 {
         wy8.g(j2 != -9223372036854775807L);
         long j3 = this.a;
         if (j3 != -9223372036854775807L) {
-            if (this.b != -9223372036854775807L && j != j3) {
-                doubleValue = (j2 - r4) / (j - j3);
+            long previousFrameTimeNs = this.b;
+            if (previousFrameTimeNs != -9223372036854775807L && j != j3) {
+                doubleValue = (j2 - previousFrameTimeNs) / (j - j3);
                 this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
                 this.a = j;
                 this.b = j2;

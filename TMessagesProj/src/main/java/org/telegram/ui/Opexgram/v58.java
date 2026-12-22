@@ -162,7 +162,6 @@ public final class v58 {
     }
 
     public final void o(int i) {
-        IndexOutOfBoundsException indexOutOfBoundsException;
         int i2 = this.d;
         while (true) {
             int i3 = i & (-128);
@@ -170,24 +169,24 @@ public final class v58 {
                 byte[] bArr = this.b;
                 int i4 = i2 + 1;
                 if (i3 == 0) {
-                    bArr[i2] = (byte) i;
+                    try {
+                        bArr[i2] = (byte) i;
+                    } catch (IndexOutOfBoundsException e2) {
+                        throw new iv0(i4, this.c, 1, e2);
+                    }
                     this.d = i4;
                     return;
                 }
                 try {
                     bArr[i2] = (byte) (i | ConnectionsManager.RequestFlagNeedQuickAck);
-                    i >>>= 7;
-                    i2 = i4;
-                } catch (IndexOutOfBoundsException e2) {
-                    indexOutOfBoundsException = e2;
-                    i2 = i4;
+                } catch (IndexOutOfBoundsException e3) {
+                    throw new iv0(i4, this.c, 1, e3);
                 }
-                indexOutOfBoundsException = e2;
+                i >>>= 7;
                 i2 = i4;
-            } catch (IndexOutOfBoundsException e3) {
-                indexOutOfBoundsException = e3;
+            } catch (IndexOutOfBoundsException e4) {
+                throw new iv0(i2, this.c, 1, e4);
             }
-            throw new iv0(i2, this.c, 1, indexOutOfBoundsException);
         }
     }
 
@@ -212,17 +211,15 @@ public final class v58 {
                     j2 >>>= 7;
                     i4 = i5;
                 } catch (IndexOutOfBoundsException e2) {
-                    e = e2;
                     i = i5;
-                    throw new iv0(i, i3, 1, e);
+                    throw new iv0(i, i3, 1, e2);
                 }
             }
             i = i4 + 1;
             try {
                 bArr[i4] = (byte) j2;
             } catch (IndexOutOfBoundsException e3) {
-                e = e3;
-                throw new iv0(i, i3, 1, e);
+                throw new iv0(i, i3, 1, e3);
             }
         } else {
             int i6 = i2;

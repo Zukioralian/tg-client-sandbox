@@ -1,7 +1,11 @@
 package org.telegram.ui.Opexgram;
+import android.hardware.display.DisplayManager;
 import android.view.Choreographer;
 
 public final class yu6 extends xu6 implements Choreographer.FrameCallback {
+    public yu6(Choreographer choreographer, DisplayManager displayManager) {
+        super(choreographer, displayManager);
+    }
     @Override // xu6
     public final void a() {
         long j;

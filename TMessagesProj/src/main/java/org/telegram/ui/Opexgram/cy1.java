@@ -67,7 +67,8 @@ public final class cy1 {
         float f;
         boolean a = this.a.a();
         if (a) {
-            f = (float) (1.0E9d / (this.a.e != 0 ? r1.f / r2 : 0L));
+            long frameCount = this.a.e;
+            f = (float) (1.0E9d / (frameCount != 0 ? this.a.f / frameCount : 0L));
         } else {
             f = this.f;
         }

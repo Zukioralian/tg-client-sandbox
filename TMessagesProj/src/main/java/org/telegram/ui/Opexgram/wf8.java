@@ -369,7 +369,8 @@ public final class wf8 implements jy0, wm6, g44, fr1, q81, h87, ei8, zo9, pb5 {
                                                             Charset charset2 = z4 ? null : forName;
                                                             CharsetEncoder newEncoder = charset2 == null ? null : charset2.newEncoder();
                                                             int length4 = pm1Var.length();
-                                                            for (int i18 = i10; i18 < length4; i18++) {
+                                                            int i18 = i10;
+                                                            for (; i18 < length4; i18++) {
                                                                 int i19 = i18;
                                                                 int i20 = 0;
                                                                 while (i20 < 13 && !pm1Var.b(i19) && (charAt = pm1Var.charAt(i19)) >= '0' && charAt <= '9' && (i19 = i18 + (i20 = i20 + 1)) < length4) {
@@ -485,7 +486,7 @@ public final class wf8 implements jy0, wm6, g44, fr1, q81, h87, ei8, zo9, pb5 {
                                             }
                                             int i29 = iArr2[c2];
                                             int i30 = iArr2[c3];
-                                            int i31 = (i29 * i30) - i9 > length5 + 1 ? (r6 - length5) - 1 : 0;
+                                            int i31 = (i29 * i30) - i9 > length5 + 1 ? (((i29 * i30) - i9) - length5) - 1 : 0;
                                             if (length5 + i9 + 1 > 929) {
                                                 throw new wo("Encoded message contains too many code words, message too big (" + str.length() + " bytes)");
                                             }
@@ -521,7 +522,7 @@ public final class wf8 implements jy0, wm6, g44, fr1, q81, h87, ei8, zo9, pb5 {
                                                     sb5.append(cArr[i36]);
                                                 }
                                                 String sb6 = sb5.toString();
-                                                fu fuVar = new fu();
+                                                fu fuVar = new fu((byte) 0);
                                                 fuVar.d = new i8[i30];
                                                 for (int i37 = 0; i37 < i30; i37++) {
                                                     ((i8[]) fuVar.d)[i37] = new i8(((i29 + 4) * 17) + 1, (byte) 1);

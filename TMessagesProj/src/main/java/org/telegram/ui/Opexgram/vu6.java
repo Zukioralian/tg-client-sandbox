@@ -101,7 +101,7 @@ public final class vu6 {
                     } else {
                         j7 = -9223372036854775807L;
                         i = 0;
-                        i2 = this.e;
+                        i2 = this.e ? 1 : 0;
                     }
                 } else {
                     j7 = -9223372036854775807L;
@@ -196,12 +196,12 @@ public final class vu6 {
                         uu6Var.b = j15;
                         j9 = (j15 - j8) / 1000;
                         uu6Var.a = j9;
-                        z3 = (this.i != j7 || this.j) ? i : 1;
+                        z3 = this.i != j7 || this.j;
                         if (!this.b.shouldIgnoreFrame(j9, j2, j3, z2, z3)) {
                             return 4;
                         }
                         if (this.b.shouldDropFrame(uu6Var.a, j3, z2)) {
-                            if (z3 != 0) {
+                            if (z3) {
                                 return i3;
                             }
                             return 2;
