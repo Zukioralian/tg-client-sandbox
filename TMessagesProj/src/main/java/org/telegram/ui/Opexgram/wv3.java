@@ -1,14 +1,94 @@
 package org.telegram.ui.Opexgram;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 import androidx.core.graphics.Insets;
 import org.telegram.ui.Components.inset.WindowInsetsProvider;
 
 public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0 {
+    public static final wv3 b = new wv3((byte) 1);
     public static wv3 v = new wv3((byte) 20);
     public final /* synthetic */ byte a;
 
     public /* synthetic */ wv3(byte b2) {
         this.a = b2;
+    }
+
+    public final Object n(List list, c91 collector, k21 continuation) {
+        g81 state;
+        if (continuation instanceof g81) {
+            state = (g81) continuation;
+            int label = state.e;
+            if ((label & Integer.MIN_VALUE) != 0) {
+                state.e = label - Integer.MIN_VALUE;
+            } else {
+                state = new g81(this, continuation);
+            }
+        } else {
+            state = new g81(this, continuation);
+        }
+
+        Object result = state.c;
+        c31 suspended = c31.a;
+        int label = state.e;
+        Iterator iterator;
+        ca5 failures;
+        if (label == 0) {
+            a09.b(result);
+            ArrayList callbacks = new ArrayList();
+            state.a = callbacks;
+            state.e = 1;
+            Object collectResult = collector.a(new i81(list, callbacks, null), state);
+            if (collectResult == suspended) {
+                return suspended;
+            }
+            list = callbacks;
+            failures = new ca5();
+            iterator = list.iterator();
+        } else if (label == 1) {
+            list = (List) state.a;
+            a09.b(result);
+            failures = new ca5();
+            iterator = list.iterator();
+        } else if (label == 2) {
+            iterator = state.b;
+            failures = (ca5) state.a;
+            a09.b(result);
+        } else {
+            le6.f("call to 'resume' before 'invoke' with coroutine");
+            return null;
+        }
+
+        while (iterator.hasNext()) {
+            v32 callback = (v32) iterator.next();
+            state.a = failures;
+            state.b = iterator;
+            state.e = 2;
+            try {
+                if (callback.invoke(state) == suspended) {
+                    return suspended;
+                }
+            } catch (Throwable failure) {
+                if (failures.a == null) {
+                    failures.a = failure;
+                } else {
+                    bn8.a((Throwable) failures.a, failure);
+                }
+            }
+        }
+
+        Throwable failure = (Throwable) failures.a;
+        if (failure == null) {
+            return kr6.a;
+        }
+        wv3.<RuntimeException>rethrow(failure);
+        return null;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> void rethrow(Throwable throwable) throws T {
+        throw (T) throwable;
     }
 
     @Override

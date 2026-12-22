@@ -14,6 +14,9 @@ import android.view.Window;
 
 public class eg1 extends m12 implements DialogInterface.OnCancelListener, DialogInterface.OnDismissListener {
     private boolean mCreatingDialog;
+    void dispatchOnDismiss() {
+        this.mOnDismissListener.onDismiss(this.mDialog);
+    }
     private Dialog mDialog;
     private boolean mDismissed;
     private Handler mHandler;

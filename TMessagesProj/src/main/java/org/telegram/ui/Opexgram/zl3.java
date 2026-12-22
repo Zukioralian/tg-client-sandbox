@@ -519,20 +519,20 @@ public class zl3 implements Menu {
                         fm3Var2.a.onPrepareSubMenu(fa6Var2);
                     }
                     CopyOnWriteArrayList copyOnWriteArrayList = this.u;
+                    boolean handled = tm3Var != null && tm3Var.b(fa6Var2);
                     if (!copyOnWriteArrayList.isEmpty()) {
-                        r0 = tm3Var != null ? tm3Var.b(fa6Var2) : false;
                         Iterator it = copyOnWriteArrayList.iterator();
                         while (it.hasNext()) {
                             WeakReference weakReference = (WeakReference) it.next();
                             tm3 tm3Var2 = (tm3) weakReference.get();
                             if (tm3Var2 == null) {
                                 copyOnWriteArrayList.remove(weakReference);
-                            } else if (!r0) {
-                                r0 = tm3Var2.b(fa6Var2);
+                            } else if (!handled) {
+                                handled = tm3Var2.b(fa6Var2);
                             }
                         }
                     }
-                    z |= r0;
+                    z |= handled;
                     if (!z) {
                         c(true);
                     }
@@ -704,7 +704,7 @@ public class zl3 implements Menu {
 
     public final void t(Bundle bundle) {
         int size = this.f.size();
-        SparseArray<? extends Parcelable> sparseArray = null;
+        SparseArray<Parcelable> sparseArray = null;
         for (int i = 0; i < size; i++) {
             MenuItem item = getItem(i);
             View actionView = item.getActionView();

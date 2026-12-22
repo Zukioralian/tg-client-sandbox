@@ -58,10 +58,7 @@ public final class cn2 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        DialogInterface.OnDismissListener onDismissListener;
-        Dialog dialog;
         Object obj;
-        r5 r5Var;
         ow7 ow7Var;
         zs7 zs7Var;
         switch (this.a) {
@@ -119,7 +116,7 @@ public final class cn2 implements Runnable {
                 return;
             case 2:
                 try {
-                    super/*android.app.Activity*/.onBackPressed();
+                    ((fy0) this.b).onBackPressedFromRunnable();
                     return;
                 } catch (IllegalStateException e) {
                     if (!TextUtils.equals(e.getMessage(), "Can not perform this action after onSaveInstanceState")) {
@@ -136,10 +133,7 @@ public final class cn2 implements Runnable {
                 x22.a(4, (ArrayList) this.b);
                 return;
             case 5:
-                eg1 eg1Var = (eg1) this.b;
-                onDismissListener = eg1Var.mOnDismissListener;
-                dialog = eg1Var.mDialog;
-                onDismissListener.onDismiss(dialog);
+                ((eg1) this.b).dispatchOnDismiss();
                 return;
             case 6:
                 ie ieVar = (ie) this.b;
@@ -171,7 +165,7 @@ public final class cn2 implements Runnable {
             case 9:
                 tz1 tz1Var = (tz1) this.b;
                 if (tz1Var.t.computeScrollOffset()) {
-                    tz1Var.a.l(r2.getCurrY());
+                    tz1Var.a.l(tz1Var.t.getCurrY());
                     tz1Var.postOnAnimation(this);
                     return;
                 }
@@ -195,8 +189,8 @@ public final class cn2 implements Runnable {
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 uf3 uf3Var = (uf3) this.b;
                 uf3Var.h(true);
-                uf3Var.P.requestLayout();
-                uf3Var.P.getViewTreeObserver().addOnGlobalLayoutListener(new qg(uf3Var, (byte) 3));
+                ((android.view.View) uf3Var.P).requestLayout();
+                ((android.view.View) uf3Var.P).getViewTreeObserver().addOnGlobalLayoutListener(new qg(uf3Var, (byte) 3));
                 return;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
                 uf3 uf3Var2 = ((sf3) this.b).b;
@@ -213,11 +207,7 @@ public final class cn2 implements Runnable {
                 ((vf1) this.b).c();
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ActionMenuView actionMenuView = ((Toolbar) this.b).a;
-                if (actionMenuView == null || (r5Var = actionMenuView.F) == null) {
-                    return;
-                }
-                r5Var.l();
+                ((Toolbar) this.b).hideOverflowMenu();
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 hx6 hx6Var = (hx6) this.b;
@@ -335,13 +325,13 @@ public final class cn2 implements Runnable {
                                 str = "Timed out (timeout delayed by " + abs + " ms after scheduled time)";
                             }
                         } catch (Throwable th2) {
-                            if (ot7.h.f(ky7Var, null, new zs7(new xx7(str)))) {
+                            if (ot7.h.f(ky7Var, null, new zs7(new java.util.concurrent.TimeoutException(str)))) {
                                 ky7.j(ky7Var);
                             }
                             throw th2;
                         }
                     }
-                    if (ot7.h.f(ky7Var, null, new zs7(new xx7(str + ": " + ow7Var.toString())))) {
+                    if (ot7.h.f(ky7Var, null, new zs7(new java.util.concurrent.TimeoutException(str + ": " + ow7Var.toString())))) {
                         ky7.j(ky7Var);
                     }
                     return;

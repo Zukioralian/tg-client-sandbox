@@ -18,8 +18,8 @@ public final class zx0 {
         this.a = str;
         this.b = Collections.unmodifiableSet(set);
         this.c = Collections.unmodifiableSet(set2);
-        this.d = i;
-        this.e = i2;
+        this.d = i != 0;
+        this.e = i2 != 0;
         this.f = jy0Var;
         this.g = Collections.unmodifiableSet(set3);
     }

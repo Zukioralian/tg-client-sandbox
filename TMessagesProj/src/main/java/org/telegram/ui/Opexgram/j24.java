@@ -70,7 +70,7 @@ public final class j24 {
     }
 
     public final void a(int i, PendingIntent pendingIntent, String str) {
-        this.b.add(new y14(i != 0 ? IconCompat.e(null, "", i) : null, str, pendingIntent, new Bundle(), null, true, 0, true));
+        this.b.add(new y14(i != 0 ? IconCompat.createWithResource(null, "", i) : null, str, pendingIntent, new Bundle(), null, true, 0, true));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -144,7 +144,7 @@ public final class j24 {
                     bitmap = Bitmap.createScaledBitmap(bitmap, (int) Math.ceil(bitmap.getWidth() * min), (int) Math.ceil(bitmap.getHeight() * min), true);
                 }
             }
-            c = IconCompat.c(bitmap);
+            c = IconCompat.createWithBitmap(bitmap);
         }
         this.h = c;
     }

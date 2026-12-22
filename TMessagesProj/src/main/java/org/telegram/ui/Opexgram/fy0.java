@@ -261,6 +261,10 @@ public abstract class fy0 extends ey0 implements ww6, ae2, yj5, g54, ActivityRes
         this.mOnBackPressedDispatcher.a();
     }
 
+    void onBackPressedFromRunnable() {
+        super.onBackPressed();
+    }
+
     @Override // android.app.Activity, android.content.ComponentCallbacks
     public void onConfigurationChanged(Configuration configuration) {
         super.onConfigurationChanged(configuration);

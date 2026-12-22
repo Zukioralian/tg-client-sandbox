@@ -85,7 +85,7 @@ public abstract class vu5 {
             c = new IconCompat(5);
             c.b = decodeStream;
         } else {
-            c = IconCompat.c(decodeStream);
+            c = IconCompat.createWithBitmap(decodeStream);
         }
         qu5Var.h = c;
         return true;

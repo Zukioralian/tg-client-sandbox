@@ -13520,6 +13520,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     }
 
     public boolean drawingToBitmap;
+    public org.telegram.ui.Opexgram.c75 opexgramMarks;
 
     public void drawBlurredPhoto(Canvas canvas) {
         if (currentMessageObject.isMediaSpoilersRevealed || mediaSpoilerRevealProgress == 1f) {

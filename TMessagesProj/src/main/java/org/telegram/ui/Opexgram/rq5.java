@@ -14,6 +14,20 @@ public abstract /* synthetic */ class rq5 {
         return (f3 - (f * f2)) * f4;
     }
 
+    public static int i(int visibility) {
+        if (visibility == View.VISIBLE) {
+            return 2;
+        }
+        if (visibility == View.INVISIBLE) {
+            return 4;
+        }
+        if (visibility == View.GONE) {
+            return 3;
+        }
+        bq2.j(o(visibility, "Unknown visibility "));
+        return 0;
+    }
+
     public static String o(int i, String str) {
         return str + i;
     }

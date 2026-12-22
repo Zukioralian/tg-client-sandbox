@@ -9,7 +9,7 @@ public final class nf1 {
     public nf1(p65 p65Var, int i, int i2) {
         this.a = p65Var;
         this.b = i;
-        this.c = i2;
+        this.c = i2 != 0;
     }
 
     public static nf1 a(Class cls) {
@@ -38,17 +38,7 @@ public final class nf1 {
         sb.append(b == 1 ? "required" : b == 0 ? "optional" : "set");
         sb.append(", injection=");
         boolean z = this.c;
-        if (z == 0) {
-            str = "direct";
-        } else if (z == 1) {
-            str = "provider";
-        } else {
-            if (z != 2) {
-                gk3.d(rq5.o(z ? 1 : 0, "Unsupported injection: "));
-                return null;
-            }
-            str = "deferred";
-        }
+        str = z ? "provider" : "direct";
         return w80.m(sb, str, "}");
     }
 

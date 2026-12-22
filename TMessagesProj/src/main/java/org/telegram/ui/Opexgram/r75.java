@@ -58,7 +58,7 @@ public final class r75 extends FrameLayout {
         setClipChildren(false);
         setWillNotDraw(false);
         this.h = new j75(this);
-        RecyclerView k75Var = new k75(this, context, resourceProvider);
+        k75 k75Var = new k75(this, context, resourceProvider);
         this.f = k75Var;
         k75Var.setItemAnimator((RecyclerView.ItemAnimator) null);
         k75Var.setLayoutAnimation(null);
@@ -93,7 +93,7 @@ public final class r75 extends FrameLayout {
         if (lottieAnimation != null) {
             r0 = z;
             if (lottieAnimation.hasBitmap()) {
-                r0 = (z ? 1 : 0) | 4;
+                r0 = z | 4;
             }
         }
         AnimatedFileDrawable animation = imageReceiver.getAnimation();
@@ -175,7 +175,7 @@ public final class r75 extends FrameLayout {
 
     public final int e(int i) {
         int size;
-        if (this.t == null || (size = (r0.a.size() - 1) - i) < 0 || size >= this.t.a.size()) {
+        if (this.t == null || (size = (this.t.a.size() - 1) - i) < 0 || size >= this.t.a.size()) {
             return -1;
         }
         return size;

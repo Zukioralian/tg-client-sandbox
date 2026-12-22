@@ -76,10 +76,10 @@ public final class tu5 implements Runnable {
                         IconCompat iconCompat = qu5Var2.h;
                         byte b2 = 1;
                         if (iconCompat != null) {
-                            int i3 = iconCompat.i();
+                            int i3 = iconCompat.getType();
                             if (i3 != 1) {
                                 if (i3 == 2) {
-                                    str = shortcutInfoCompatSaverImpl.a.getResources().getResourceName(iconCompat.g());
+                                    str = shortcutInfoCompatSaverImpl.a.getResources().getResourceName(iconCompat.getResId());
                                     str2 = null;
                                     qu5Var = new qu5();
                                     qu5Var.a = qu5Var2.a;

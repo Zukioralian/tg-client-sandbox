@@ -149,11 +149,11 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
         int i14 = Integer.MIN_VALUE;
         int i15 = Integer.MAX_VALUE;
         while (i12 < k75Var.getChildCount()) {
-            ChatMessageCell childAt = k75Var.getChildAt(i12);
+            View childAt = k75Var.getChildAt(i12);
             int left = childAt.getLeft();
             int right = childAt.getRight();
             if (childAt instanceof ChatMessageCell) {
-                ChatMessageCell chatMessageCell = childAt;
+                ChatMessageCell chatMessageCell = (ChatMessageCell) childAt;
                 left = Math.max(i10, chatMessageCell.getBoundsLeft()) + childAt.getLeft();
                 right = Math.min(chatMessageCell.getMeasuredWidth(), AndroidUtilities.dp(4.0f) + chatMessageCell.getBoundsRight()) + childAt.getLeft();
             } else if (childAt instanceof ChatActionCell) {
@@ -437,6 +437,7 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object D(k21 k21Var) {
+        ir5 current = this;
         ii5 ii5Var;
         int i;
         fy3 fy3Var;
@@ -455,11 +456,11 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
                     c31 c31Var = c31.a;
                     if (i != 0) {
                         a09.b(obj);
-                        if (!(((rx0) this.c).v() instanceof hk2)) {
+                        if (!(((rx0) current.c).v() instanceof hk2)) {
                             return kr6Var;
                         }
-                        fy3Var = (fy3) this.b;
-                        ii5Var.a = this;
+                        fy3Var = (fy3) current.b;
+                        ii5Var.a = current;
                         ii5Var.b = fy3Var;
                         ii5Var.e = 1;
                     } else {
@@ -485,17 +486,17 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
                         ir5 ir5Var2 = ii5Var.a;
                         a09.b(obj);
                         fy3Var = fy3Var3;
-                        this = ir5Var2;
+                        current = ir5Var2;
                     }
-                    if (((rx0) this.c).v() instanceof hk2) {
+                    if (((rx0) current.c).v() instanceof hk2) {
                         fy3Var.e(null);
                         return kr6Var;
                     }
-                    ii5Var.a = this;
+                    ii5Var.a = current;
                     ii5Var.b = fy3Var;
                     ii5Var.e = 2;
-                    if (this.j(ii5Var) != c31Var) {
-                        ir5Var = this;
+                    if (current.j(ii5Var) != c31Var) {
+                        ir5Var = current;
                         fy3Var2 = fy3Var;
                         ((rx0) ir5Var.c).B(kr6Var);
                         fy3Var2.e(null);
@@ -504,7 +505,7 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
                     return c31Var;
                 }
             }
-            if (((rx0) this.c).v() instanceof hk2) {
+            if (((rx0) current.c).v() instanceof hk2) {
             }
         } catch (Throwable th3) {
             fy3 fy3Var4 = fy3Var;
@@ -513,7 +514,7 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
             fy3Var2.e(null);
             throw th;
         }
-        ii5Var = new ii5(this, k21Var);
+        ii5Var = new ii5(current, k21Var);
         Object obj2 = ii5Var.c;
         i = ii5Var.e;
         kr6 kr6Var2 = kr6.a;
@@ -737,10 +738,11 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object j(k21 k21Var) {
+        ir5 current = this;
         a91 a91Var;
         int i;
         u71 u71Var;
-        z91 z91Var = (z91) this.e;
+        z91 z91Var = (z91) current.e;
         if (k21Var instanceof a91) {
             a91Var = (a91) k21Var;
             int i2 = a91Var.d;
@@ -750,23 +752,23 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
                 i = a91Var.d;
                 if (i != 0) {
                     a09.b(obj);
-                    List list = (List) this.d;
+                    List list = (List) current.d;
                     c31 c31Var = c31.a;
                     if (list == null || list.isEmpty()) {
-                        a91Var.a = this;
+                        a91Var.a = current;
                         a91Var.d = 1;
                         obj = z91Var.h(false, a91Var);
                     } else {
                         yv5 b = z91Var.b();
-                        d91 d91Var = new d91(z91Var, this, null);
-                        a91Var.a = this;
+                        d91 d91Var = new d91(z91Var, current, null);
+                        a91Var.a = current;
                         a91Var.d = 2;
                         obj = b.b(d91Var, a91Var);
                     }
                     return c31Var;
                 }
                 if (i == 1) {
-                    this = a91Var.a;
+                    current = a91Var.a;
                     a09.b(obj);
                     u71Var = (u71) obj;
                 } else {
@@ -774,20 +776,20 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
                         le6.f("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    this = a91Var.a;
+                    current = a91Var.a;
                     a09.b(obj);
                     u71Var = (u71) obj;
                 }
-                ((z91) this.e).l.A(u71Var);
+                ((z91) current.e).l.A(u71Var);
                 return kr6.a;
             }
         }
-        a91Var = new a91(this, k21Var);
+        a91Var = new a91(current, k21Var);
         Object obj2 = a91Var.b;
         i = a91Var.d;
         if (i != 0) {
         }
-        ((z91) this.e).l.A(u71Var);
+        ((z91) current.e).l.A(u71Var);
         return kr6.a;
     }
 
@@ -800,7 +802,7 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
     public final void l(j24 j24Var) {
         Bundle bundle = new Bundle();
         if (!((ArrayList) this.c).isEmpty()) {
-            ArrayList<? extends Parcelable> arrayList = new ArrayList<>(((ArrayList) this.c).size());
+            ArrayList arrayList = new ArrayList(((ArrayList) this.c).size());
             ArrayList arrayList2 = (ArrayList) this.c;
             int size = arrayList2.size();
             int i = 0;
@@ -1167,14 +1169,12 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
             boolean z = nf1Var.c;
             byte b = nf1Var.b;
             p65 p65Var = nf1Var.a;
-            if (z == 0) {
+            if (!z) {
                 if (b == 2) {
                     hashSet4.add(p65Var);
                 } else {
                     hashSet.add(p65Var);
                 }
-            } else if (z == 2) {
-                hashSet3.add(p65Var);
             } else if (b == 2) {
                 hashSet5.add(p65Var);
             } else {

@@ -7,8 +7,8 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.MessageObject;
 import org.telegram.ui.Cells.ChatMessageCell;
 
-public final class n75 extends i95 {
-    public final void getItemOffsets(Rect rect, View view, RecyclerView recyclerView, v95 v95Var) {
+public final class n75 extends RecyclerView.ItemDecoration {
+    public final void getItemOffsets(Rect rect, View view, RecyclerView recyclerView, RecyclerView.State state) {
         rect.bottom = 0;
         if (view instanceof ChatMessageCell) {
             ChatMessageCell chatMessageCell = (ChatMessageCell) view;

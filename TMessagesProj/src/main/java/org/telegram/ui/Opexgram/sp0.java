@@ -239,6 +239,11 @@ public final class sp0 implements NotificationCenter.NotificationCenterDelegate 
         return null;
     }
 
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> void rethrow(Throwable throwable) throws T {
+        throw (T) throwable;
+    }
+
     public static void n(File file, Bitmap bitmap, boolean z) {
         FileOutputStream fileOutputStream = null;
         try {
@@ -251,11 +256,11 @@ public final class sp0 implements NotificationCenter.NotificationCenterDelegate 
                 th = th;
                 fileOutputStream = fileOutputStream2;
                 a(fileOutputStream);
-                throw th;
+                sp0.<RuntimeException>rethrow(th);
             }
         } catch (Throwable th2) {
             a(fileOutputStream);
-            throw th2;
+            sp0.<RuntimeException>rethrow(th2);
         }
     }
 

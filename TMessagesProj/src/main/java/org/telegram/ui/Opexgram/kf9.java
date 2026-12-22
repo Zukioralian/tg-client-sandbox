@@ -490,13 +490,13 @@ public final class kf9 implements jy0, k98, wm6, h87, g44, l21, z83, j35, v41, x
                 r9 = r9;
             }
             bq2.j("Data too large for an Aztec code");
-            return rxVar3;
+            return null;
         }
         z = parseInt2 < 0;
         i7 = Math.abs(parseInt2);
         if (i7 > (z ? 4 : 32)) {
             bq2.j(nv1.j(parseInt2, "Illegal value ", " for layers"));
-            return rxVar3;
+            return null;
         }
         i4 = ((z ? 88 : 112) + (i7 << 4)) * i7;
         i6 = iArr2[i7];
@@ -505,11 +505,11 @@ public final class kf9 implements jy0, k98, wm6, h87, g44, l21, z83, j35, v41, x
         int i27 = qxVar.b;
         if (g + i27 > i26) {
             bq2.j("Data to large for user specified layer");
-            return rxVar3;
+            return null;
         }
         if (z && i27 > (i6 << 6)) {
             bq2.j("Data to large for user specified layer");
-            return rxVar3;
+            return null;
         }
         qx b8 = gj7.b(qxVar, i4, i6);
         int i28 = qxVar.b / i6;
@@ -536,7 +536,7 @@ public final class kf9 implements jy0, k98, wm6, h87, g44, l21, z83, j35, v41, x
             i8 = i29 + 1 + (((i31 - 1) / 15) << 1);
             int i32 = i8 / 2;
             for (int i33 = 0; i33 < i31; i33++) {
-                iArr3[(i31 - i33) - 1] = (i32 - r11) - 1;
+                iArr3[(i31 - i33) - 1] = (i32 - i33) - 1;
                 iArr3[i31 + i33] = (i33 / 15) + i33 + i32 + 1;
             }
         }

@@ -1,7 +1,8 @@
 package org.telegram.ui.Opexgram;
 import android.util.SparseIntArray;
+import androidx.recyclerview.widget.GridLayoutManager;
 
-public abstract class ub2 {
+public abstract class ub2 extends GridLayoutManager.SpanSizeLookup {
     final SparseIntArray mSpanIndexCache = new SparseIntArray();
     final SparseIntArray mSpanGroupIndexCache = new SparseIntArray();
     private boolean mCacheSpanIndices = false;

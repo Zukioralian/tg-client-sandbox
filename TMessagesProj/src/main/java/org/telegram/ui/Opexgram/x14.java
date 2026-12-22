@@ -15,7 +15,7 @@ public final class x14 {
     public boolean h;
 
     public x14(int i, PendingIntent pendingIntent, String str) {
-        IconCompat e = i == 0 ? null : IconCompat.e(null, "", i);
+        IconCompat e = i == 0 ? null : IconCompat.createWithResource(null, "", i);
         Bundle bundle = new Bundle();
         this.d = true;
         this.h = true;

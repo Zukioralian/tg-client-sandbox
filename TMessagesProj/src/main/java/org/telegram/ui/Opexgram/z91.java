@@ -30,9 +30,10 @@ public final class z91 implements z81 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object a(k21 k21Var) {
+        z91 current = this;
         m91 m91Var;
         int i;
-        fy3 fy3Var;
+        fy3 fy3Var = null;
         int i2;
         try {
             if (k21Var instanceof m91) {
@@ -44,8 +45,8 @@ public final class z91 implements z81 {
                     i = m91Var.e;
                     if (i != 0) {
                         a09.b(obj);
-                        m91Var.a = this;
-                        fy3Var = this.e;
+                        m91Var.a = current;
+                        fy3Var = current.e;
                         m91Var.b = fy3Var;
                         m91Var.e = 1;
                         Object c = fy3Var.c(m91Var);
@@ -60,34 +61,36 @@ public final class z91 implements z81 {
                         }
                         fy3 fy3Var2 = m91Var.b;
                         z91 z91Var = m91Var.a;
-                        a09.b(obj);
                         fy3Var = fy3Var2;
-                        this = z91Var;
+                        a09.b(obj);
+                        current = z91Var;
                     }
-                    i2 = this.f - 1;
-                    this.f = i2;
+                    i2 = current.f - 1;
+                    current.f = i2;
                     if (i2 == 0) {
-                        zy5 zy5Var = this.h;
+                        zy5 zy5Var = current.h;
                         if (zy5Var != null) {
                             zy5Var.cancel(null);
                         }
-                        this.h = null;
+                        current.h = null;
                     }
                     fy3Var.e(null);
                     return kr6.a;
                 }
             }
-            i2 = this.f - 1;
-            this.f = i2;
+            i2 = current.f - 1;
+            current.f = i2;
             if (i2 == 0) {
             }
             fy3Var.e(null);
             return kr6.a;
         } catch (Throwable th) {
-            fy3Var.e(null);
+            if (fy3Var != null) {
+                fy3Var.e(null);
+            }
             throw th;
         }
-        m91Var = new m91(this, k21Var);
+        m91Var = new m91(current, k21Var);
         Object obj2 = m91Var.c;
         i = m91Var.e;
         if (i != 0) {
@@ -151,6 +154,8 @@ public final class z91 implements z81 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object c(en3 en3Var, k21 k21Var) {
+        z91 current = this;
+        Object continuationReceiver = null;
         n91 n91Var;
         int i;
         Throwable th;
@@ -183,19 +188,19 @@ public final class z91 implements z81 {
                                 return null;
                             }
                         }
-                        this = (qx0) n91Var.a;
+                        continuationReceiver = (qx0) n91Var.a;
                         a09.b(r11);
                     } catch (Throwable th2) {
                         th = th2;
                         r11 = new me5(th);
                         a = ne5.a(r11);
-                        rx0 r92 = (rx0) this;
+                        rx0 r92 = (rx0) continuationReceiver;
                         if (a == null) {
                         }
                         return kr6.a;
                     }
                     a = ne5.a(r11);
-                    rx0 r922 = (rx0) this;
+                    rx0 r922 = (rx0) continuationReceiver;
                     if (a == null) {
                         r922.B(r11);
                     } else {
@@ -206,13 +211,13 @@ public final class z91 implements z81 {
                 a09.b(r11);
                 r11 = en3Var.b;
                 try {
-                    h56 l = this.l.l();
+                    h56 l = current.l.l();
                     if (l instanceof u71) {
                         j42 j42Var = en3Var.a;
                         t21 t21Var = en3Var.d;
                         n91Var.a = r11;
                         n91Var.f = 1;
-                        b = b().b(new v91((z91) this, t21Var, j42Var, (j21) null), n91Var);
+                        b = current.b().b(new v91(current, t21Var, j42Var, (j21) null), n91Var);
                         rx0Var2 = r11;
                     } else {
                         if (!(l instanceof r85 ? true : l instanceof xq6)) {
@@ -226,20 +231,19 @@ public final class z91 implements z81 {
                             throw ((r85) l).b;
                         }
                         n91Var.a = en3Var;
-                        n91Var.b = this;
+                        n91Var.b = current;
                         n91Var.c = r11;
                         n91Var.f = 2;
                         Object e = e(n91Var);
-                        this = this;
                         rx0Var = r11;
                     }
                     return c31Var;
                 } catch (Throwable th3) {
                     th = th3;
-                    this = r11;
+                    continuationReceiver = r11;
                     r11 = new me5(th);
                     a = ne5.a(r11);
-                    rx0 r9222 = (rx0) this;
+                    rx0 r9222 = (rx0) continuationReceiver;
                     if (a == null) {
                     }
                     return kr6.a;
@@ -254,7 +258,7 @@ public final class z91 implements z81 {
                 rx0Var2 = rx0Var;
             }
         }
-        n91Var = new n91(this, k21Var);
+        n91Var = new n91(current, k21Var);
         Object r112 = n91Var.d;
         i = n91Var.f;
         c31 c31Var2 = c31.a;
@@ -277,9 +281,10 @@ public final class z91 implements z81 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object d(k21 k21Var) {
+        z91 current = this;
         o91 o91Var;
         int i;
-        fy3 fy3Var;
+        fy3 fy3Var = null;
         int i2;
         try {
             if (k21Var instanceof o91) {
@@ -292,8 +297,8 @@ public final class z91 implements z81 {
                     j21 j21Var = null;
                     if (i != 0) {
                         a09.b(obj);
-                        o91Var.a = this;
-                        fy3Var = this.e;
+                        o91Var.a = current;
+                        fy3Var = current.e;
                         o91Var.b = fy3Var;
                         o91Var.e = 1;
                         Object c = fy3Var.c(o91Var);
@@ -310,28 +315,30 @@ public final class z91 implements z81 {
                         z91 z91Var = o91Var.a;
                         a09.b(obj);
                         fy3Var = fy3Var2;
-                        this = z91Var;
+                        current = z91Var;
                     }
-                    i2 = this.f + 1;
-                    this.f = i2;
+                    i2 = current.f + 1;
+                    current.f = i2;
                     if (i2 == 1) {
-                        this.h = nw7.b(this.c, new p91(this, j21Var, (byte) 0));
+                        current.h = nw7.b(current.c, new p91(current, j21Var, (byte) 0));
                     }
                     fy3Var.e(null);
                     return kr6.a;
                 }
             }
-            i2 = this.f + 1;
-            this.f = i2;
+            i2 = current.f + 1;
+            current.f = i2;
             if (i2 == 1) {
             }
             fy3Var.e(null);
             return kr6.a;
         } catch (Throwable th) {
-            fy3Var.e(null);
+            if (fy3Var != null) {
+                fy3Var.e(null);
+            }
             throw th;
         }
-        o91Var = new o91(this, k21Var);
+        o91Var = new o91(current, k21Var);
         Object obj2 = o91Var.c;
         i = o91Var.e;
         j21 j21Var2 = null;
@@ -357,9 +364,10 @@ public final class z91 implements z81 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object e(k21 k21Var) {
+        z91 current = this;
         q91 q91Var;
         int i;
-        int intValue;
+        int intValue = 0;
         z91 z91Var;
         int i2;
         Throwable th;
@@ -375,7 +383,7 @@ public final class z91 implements z81 {
                     if (i != 0) {
                         a09.b(obj);
                         yv5 b = b();
-                        q91Var.a = this;
+                        q91Var.a = current;
                         q91Var.e = 1;
                         obj = b.a();
                     } else {
@@ -395,28 +403,28 @@ public final class z91 implements z81 {
                                 throw th;
                             }
                         }
-                        this = q91Var.a;
+                        current = q91Var.a;
                         a09.b(obj);
                     }
                     intValue = ((Number) obj).intValue();
-                    ir5 ir5Var = this.n;
-                    q91Var.a = this;
+                    ir5 ir5Var = current.n;
+                    q91Var.a = current;
                     q91Var.b = intValue;
                     q91Var.e = 2;
                 }
             }
-            ir5 ir5Var2 = this.n;
-            q91Var.a = this;
+            ir5 ir5Var2 = current.n;
+            q91Var.a = current;
             q91Var.b = intValue;
             q91Var.e = 2;
         } catch (Throwable th3) {
-            z91Var = this;
+            z91Var = current;
             i2 = intValue;
             th = th3;
             z91Var.l.A(new r85(i2, th));
             throw th;
         }
-        q91Var = new q91(this, k21Var);
+        q91Var = new q91(current, k21Var);
         Object obj3 = q91Var.c;
         i = q91Var.e;
         Object obj22 = c31.a;
@@ -605,6 +613,7 @@ public final class z91 implements z81 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object h(boolean z, k21 k21Var) {
+        z91 current = this;
         u91 u91Var;
         int i;
         ca5 ca5Var;
@@ -635,33 +644,33 @@ public final class z91 implements z81 {
                         int i4 = 3;
                         if (!z) {
                             yv5 b3 = b();
-                            u91Var.a = this;
+                            u91Var.a = current;
                             u91Var.e = z;
                             u91Var.n = 3;
                             obj2 = b3.a();
                             break;
                         } else {
-                            u91Var.a = this;
+                            u91Var.a = current;
                             u91Var.e = z;
                             u91Var.n = 1;
-                            obj2 = ((tv1) this.p.a()).a(new i91(i4, j21Var), u91Var);
+                            obj2 = ((tv1) current.p.a()).a(new i91(i4, j21Var), u91Var);
                             break;
                         }
                         return c31Var;
                     case 1:
                         z = u91Var.e;
-                        this = (z91) u91Var.a;
+                        current = (z91) u91Var.a;
                         a09.b(obj2);
                         int hashCode = obj2 != null ? obj2.hashCode() : 0;
-                        yv5 b4 = this.b();
-                        u91Var.a = this;
+                        yv5 b4 = current.b();
+                        u91Var.a = current;
                         u91Var.b = obj2;
                         u91Var.e = z;
                         u91Var.f = hashCode;
                         u91Var.n = 2;
                         Integer a = b4.a();
                         if (a != c31Var) {
-                            z91Var2 = this;
+                            z91Var2 = current;
                             i2 = hashCode;
                             obj = obj2;
                             obj2 = a;
@@ -678,10 +687,10 @@ public final class z91 implements z81 {
                             return new u71(obj, i2, ((Number) obj2).intValue());
                         } catch (g31 e) {
                             e = e;
-                            this = z91Var2;
+                            current = z91Var2;
                             ca5Var = new ca5();
-                            j53 j53Var = this.b;
-                            u91Var.a = this;
+                            j53 j53Var = current.b;
+                            u91Var.a = current;
                             u91Var.b = e;
                             u91Var.c = ca5Var;
                             u91Var.d = ca5Var;
@@ -691,7 +700,7 @@ public final class z91 implements z81 {
                             if (invoke != c31Var) {
                                 g31Var = e;
                                 obj2 = invoke;
-                                z91Var = this;
+                                z91Var = current;
                                 z2 = z;
                                 ca5Var2 = ca5Var;
                                 ca5Var2.a = obj2;
@@ -718,12 +727,12 @@ public final class z91 implements z81 {
                         }
                     case 3:
                         z = u91Var.e;
-                        this = (z91) u91Var.a;
+                        current = (z91) u91Var.a;
                         a09.b(obj2);
                         int intValue = ((Number) obj2).intValue();
-                        yv5 b5 = this.b();
-                        t91 t91Var = new t91(this, intValue, j21Var, b2);
-                        u91Var.a = this;
+                        yv5 b5 = current.b();
+                        t91 t91Var = new t91(current, intValue, j21Var, b2);
+                        u91Var.a = current;
                         u91Var.e = z;
                         u91Var.n = 4;
                         obj2 = b5.c(t91Var, u91Var);
@@ -779,7 +788,7 @@ public final class z91 implements z81 {
                 }
             }
         }
-        u91Var = new u91(this, k21Var);
+        u91Var = new u91(current, k21Var);
         Object obj22 = u91Var.h;
         i = u91Var.n;
         byte b22 = 1;

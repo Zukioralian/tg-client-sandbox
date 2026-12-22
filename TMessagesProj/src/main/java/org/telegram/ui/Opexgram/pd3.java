@@ -6,4 +6,7 @@ public final class pd3 extends od3 {
         this(new nd3());
     }
 
+    public pd3(nd3 configuration) {
+        super(configuration);
+    }
 }

@@ -15,6 +15,10 @@ public class j53 implements vj4 {
         this.a = b;
     }
 
+    public final Object f(j42 callback, qb6 continuation) {
+        return ((z81) this.b).f(new nz4(callback, null, (byte) 0), continuation);
+    }
+
     public final void n(int i) {
         zj4 p0 = (zj4) this.b;
         if (p0.listView == null) {

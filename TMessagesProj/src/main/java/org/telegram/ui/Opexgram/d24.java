@@ -2,6 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.app.Notification;
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
 import android.os.Build;
 import androidx.core.graphics.drawable.IconCompat;
 
@@ -19,8 +20,8 @@ public final class d24 extends s24 {
         if (iconCompat != null) {
             if (Build.VERSION.SDK_INT >= 31) {
                 c24.a(bigContentTitle, lq8.a(iconCompat, context));
-            } else if (iconCompat.i() == 1) {
-                bigContentTitle = bigContentTitle.bigPicture(this.e.f());
+            } else if (iconCompat.getType() == 1) {
+                bigContentTitle = bigContentTitle.bigPicture(((BitmapDrawable) iconCompat.loadDrawable(context)).getBitmap());
             }
         }
         if (this.g) {

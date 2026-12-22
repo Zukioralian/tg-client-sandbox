@@ -6,7 +6,7 @@ public abstract class fr2 implements t42, Serializable {
 
     /* JADX WARN: Multi-variable type inference failed */
     public fr2(int i) {
-        this.a = i;
+        this.a = (byte) i;
     }
 
     @Override // t42

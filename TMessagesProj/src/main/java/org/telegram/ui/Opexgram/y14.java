@@ -18,8 +18,8 @@ public final class y14 {
     public y14(IconCompat iconCompat, CharSequence charSequence, PendingIntent pendingIntent, Bundle bundle, qb5[] qb5VarArr, boolean z, int i, boolean z2) {
         this.e = true;
         this.b = iconCompat;
-        if (iconCompat != null && iconCompat.i() == 2) {
-            this.g = iconCompat.g();
+        if (iconCompat != null && iconCompat.getType() == 2) {
+            this.g = iconCompat.getResId();
         }
         this.h = j24.c(charSequence);
         this.i = pendingIntent;
@@ -36,7 +36,7 @@ public final class y14 {
         if (iconCompat != null || (i = this.g) == 0) {
             return iconCompat;
         }
-        IconCompat e = IconCompat.e(null, "", i);
+        IconCompat e = IconCompat.createWithResource(null, "", i);
         this.b = e;
         return e;
     }

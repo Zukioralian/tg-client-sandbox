@@ -89,8 +89,8 @@ public abstract class ju implements j21, d31, Serializable {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // j21
     public final void resumeWith(Object obj) {
+        ju juVar = this;
         while (true) {
-            ju juVar = this;
             j21 j21Var = juVar.completion;
             j21Var.getClass();
             try {
@@ -106,7 +106,7 @@ public abstract class ju implements j21, d31, Serializable {
                 j21Var.resumeWith(obj);
                 return;
             }
-            this = j21Var;
+            juVar = (ju) j21Var;
         }
     }
 

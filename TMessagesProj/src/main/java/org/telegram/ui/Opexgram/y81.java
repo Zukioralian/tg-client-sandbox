@@ -26,13 +26,13 @@ public final class y81 {
         wy8.g(j2 > 0 || j2 == -1);
         uri.getClass();
         this.a = uri;
-        this.b = i2;
+        this.b = (byte) i2;
         this.c = (bArr == null || bArr.length == 0) ? null : bArr;
         this.d = Collections.unmodifiableMap(new HashMap(map));
         this.e = j;
         this.f = j2;
         this.g = str;
-        this.h = i3;
+        this.h = (byte) i3;
     }
 
     public final x81 a() {
