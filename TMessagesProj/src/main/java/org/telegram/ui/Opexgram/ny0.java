@@ -1063,9 +1063,7 @@ public final class ny0 implements gy0, wa6 {
 
     @Override // wa6
     public final /* synthetic */ ma6 t(int i, int i2, byte[] bArr) {
-        pj2 builder = sj2.p();
-        C(bArr, 0, i2, va6.c, new o76(builder, (byte) 4));
-        return new q61(builder.f());
+        return rq5.d(this, bArr, i2);
     }
 
     /* JADX WARN: Multi-variable type inference failed */

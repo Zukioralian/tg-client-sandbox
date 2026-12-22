@@ -675,46 +675,42 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
                     int i4 = kz1Var.b;
                     if ((i4 & Integer.MIN_VALUE) != 0) {
                         kz1Var.b = i4 - Integer.MIN_VALUE;
-                        Object obj3 = kz1Var.a;
-                        i2 = kz1Var.b;
-                        if (i2 != 0) {
-                            a09.b(obj3);
-                            pr1 pr1Var2 = (pr1) this.b;
-                            mz1 mz1Var2 = new mz1((g91) this.c, cz1Var);
-                            try {
-                                kz1Var.d = mz1Var2;
-                                kz1Var.b = 1;
-                                return pr1Var2.g(mz1Var2, kz1Var) == c31Var ? c31Var : kr6Var;
-                                } catch (p0 failure) {
-                                if (failure.a != mz1Var2) {
-                                    return kr6Var;
-                                }
-                                throw failure;
-                            }
-                        } else {
-                            if (i2 != 1) {
-                                le6.f("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                            mz1 mz1Var = kz1Var.d;
-                            try {
-                                a09.b(obj3);
-                                return kr6Var;
-                            } catch (p0 failure) {
-                                if (failure.a != mz1Var) {
-                                    return kr6Var;
-                                }
-                                throw failure;
-                            }
-                        }
+                    } else {
+                        kz1Var = new kz1(this, j21Var);
                     }
+                } else {
+                    kz1Var = new kz1(this, j21Var);
                 }
-                kz1Var = new kz1(this, j21Var);
-                Object obj32 = kz1Var.a;
+                Object obj3 = kz1Var.a;
                 i2 = kz1Var.b;
                 if (i2 != 0) {
+                    if (i2 != 1) {
+                        le6.f("call to 'resume' before 'invoke' with coroutine");
+                        return null;
+                    }
+                    mz1 mz1Var = kz1Var.d;
+                    try {
+                        a09.b(obj3);
+                        return kr6Var;
+                    } catch (p0 failure) {
+                        if (failure.a != mz1Var) {
+                            return kr6Var;
+                        }
+                        throw failure;
+                    }
                 }
-                if (e.a != mz1Var) {
+                a09.b(obj3);
+                pr1 pr1Var2 = (pr1) this.b;
+                mz1 mz1Var2 = new mz1((g91) this.c, cz1Var);
+                try {
+                    kz1Var.d = mz1Var2;
+                    kz1Var.b = 1;
+                    return pr1Var2.g(mz1Var2, kz1Var) == c31Var ? c31Var : kr6Var;
+                } catch (p0 failure) {
+                    if (failure.a != mz1Var2) {
+                        return kr6Var;
+                    }
+                    throw failure;
                 }
         }
     }
@@ -727,7 +723,7 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
             default:
                 pu0 wv3Var = new wv3((byte) 24);
                 pu0 dc9Var = new dc9((byte) 23);
-                Object obj = ((j53) this.b).get();
+                Object obj = ((z45) this.b).get();
                 z45 z45Var = (z45) this.c;
                 return new ni5(wv3Var, dc9Var, ir.f, (kk5) obj, z45Var);
         }

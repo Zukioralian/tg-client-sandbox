@@ -23,6 +23,10 @@ public class vx0 extends RuntimeException {
     public vx0(Throwable cause) {
         super(cause);
     }
+
+    public vx0(String message, Throwable cause) {
+        super(message, cause);
+    }
     public vx0() {
         super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }

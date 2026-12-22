@@ -998,7 +998,7 @@ public abstract class m12 implements ComponentCallbacks, View.OnCreateContextMen
             cn1.e(this, " did not call through to super.onDestroyView()");
             return;
         }
-        jx5 jx5Var = ((wy2) new k95(getViewModelStore(), wy2.d).x(wy2.class)).b;
+        jx5 jx5Var = ((wy2) new k95(getViewModelStore(), (uw6) wy2.d).x(wy2.class)).b;
         int i = jx5Var.c;
         for (int i2 = 0; i2 < i; i2++) {
             ((vy2) jx5Var.b[i2]).j();

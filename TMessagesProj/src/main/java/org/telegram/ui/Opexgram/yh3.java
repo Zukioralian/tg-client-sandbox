@@ -13,7 +13,7 @@ public abstract class yh3 {
     public boolean c;
     public bl e;
     public final Object a = new Object();
-    public final xh3 b = new xh3(this, 1);
+    public final xh3 b = new xh3(this, (byte) 1);
     public WeakReference d = new WeakReference(null);
 
     public final void C(di3 di3Var, Handler handler) {

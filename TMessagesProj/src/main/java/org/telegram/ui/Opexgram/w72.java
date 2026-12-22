@@ -953,9 +953,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
 
     @Override // wa6
     public final /* synthetic */ ma6 t(int i, int i2, byte[] bArr) {
-        pj2 builder = sj2.p();
-        C(bArr, 0, i2, va6.c, new o76(builder, (byte) 4));
-        return new q61(builder.f());
+        return rq5.d(this, bArr, i2);
     }
 
     @Override // vo
