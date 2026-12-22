@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.TreeSet;
 import org.telegram.messenger.FileLog;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
 
@@ -244,7 +245,7 @@ public final class vp0 {
     public final wo0 c(TLRPC.Document document, boolean z, TLRPC.Message message) {
         String str;
         int[] a;
-        TLRPC.Photo photo = null;
+        TLObject photo = null;
         if (document == null) {
             return null;
         }
@@ -528,7 +529,7 @@ public final class vp0 {
                         }
                         ni3Var.b = concat3;
                     } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionSetChatTheme) {
-                        TLRPC.TL_chatTheme tL_chatTheme = ((TLRPC.TL_messageActionSetChatTheme) tL_messageActionChatCreate).theme;
+                        TLRPC.ChatTheme tL_chatTheme = ((TLRPC.TL_messageActionSetChatTheme) tL_messageActionChatCreate).theme;
                         String b4 = tL_chatTheme instanceof TLRPC.TL_chatTheme ? b(tL_chatTheme.emoticon) : "";
                         if (b4.isEmpty()) {
                             str = a2.concat(" disabled the chat theme");
@@ -607,7 +608,7 @@ public final class vp0 {
                     TLRPC.Reaction tL_reactionEmoji = reactionCount.reaction;
                     if (tL_reactionEmoji instanceof TLRPC.TL_reactionEmoji) {
                         fp0Var.a = b2;
-                        fp0Var.b = b(tL_reactionEmoji.emoticon);
+                        fp0Var.b = b(((TLRPC.TL_reactionEmoji) tL_reactionEmoji).emoticon);
                     } else if (tL_reactionEmoji instanceof TLRPC.TL_reactionCustomEmoji) {
                         fp0Var.a = b;
                         fp0Var.c = String.valueOf(((TLRPC.TL_reactionCustomEmoji) tL_reactionEmoji).document_id);
@@ -624,9 +625,9 @@ public final class vp0 {
                             Object obj2 = arrayList5.get(i4);
                             i4++;
                             TLRPC.MessagePeerReaction messagePeerReaction = (TLRPC.MessagePeerReaction) obj2;
-                            TLRPC.TL_reactionEmoji tL_reactionEmoji2 = messagePeerReaction.reaction;
-                            TLRPC.TL_reactionEmoji tL_reactionEmoji3 = reactionCount.reaction;
-                            if (((tL_reactionEmoji2 instanceof TLRPC.TL_reactionEmoji) && (tL_reactionEmoji3 instanceof TLRPC.TL_reactionEmoji)) ? b(tL_reactionEmoji2.emoticon).equals(b(tL_reactionEmoji3.emoticon)) : !((tL_reactionEmoji2 instanceof TLRPC.TL_reactionCustomEmoji) && (tL_reactionEmoji3 instanceof TLRPC.TL_reactionCustomEmoji)) ? !((tL_reactionEmoji2 instanceof TLRPC.TL_reactionPaid) && (tL_reactionEmoji3 instanceof TLRPC.TL_reactionPaid)) : ((TLRPC.TL_reactionCustomEmoji) tL_reactionEmoji2).document_id != ((TLRPC.TL_reactionCustomEmoji) tL_reactionEmoji3).document_id) {
+                            TLRPC.Reaction tL_reactionEmoji2 = messagePeerReaction.reaction;
+                            TLRPC.Reaction tL_reactionEmoji3 = reactionCount.reaction;
+                            if (((tL_reactionEmoji2 instanceof TLRPC.TL_reactionEmoji) && (tL_reactionEmoji3 instanceof TLRPC.TL_reactionEmoji)) ? b(((TLRPC.TL_reactionEmoji) tL_reactionEmoji2).emoticon).equals(b(((TLRPC.TL_reactionEmoji) tL_reactionEmoji3).emoticon)) : !((tL_reactionEmoji2 instanceof TLRPC.TL_reactionCustomEmoji) && (tL_reactionEmoji3 instanceof TLRPC.TL_reactionCustomEmoji)) ? !((tL_reactionEmoji2 instanceof TLRPC.TL_reactionPaid) && (tL_reactionEmoji3 instanceof TLRPC.TL_reactionPaid)) : ((TLRPC.TL_reactionCustomEmoji) tL_reactionEmoji2).document_id != ((TLRPC.TL_reactionCustomEmoji) tL_reactionEmoji3).document_id) {
                                 fp0Var.e.add(Long.valueOf(j(messagePeerReaction.peer_id)));
                             }
                         }
@@ -637,8 +638,8 @@ public final class vp0 {
                     b3 = 2;
                 }
             }
-            TLRPC.TL_replyInlineMarkup tL_replyInlineMarkup = message.reply_markup;
-            if ((tL_replyInlineMarkup instanceof TLRPC.TL_replyInlineMarkup) && (arrayList = tL_replyInlineMarkup.rows) != null) {
+            TLRPC.ReplyMarkup tL_replyInlineMarkup = message.reply_markup;
+            if ((tL_replyInlineMarkup instanceof TLRPC.TL_replyInlineMarkup) && (arrayList = ((TLRPC.TL_replyInlineMarkup) tL_replyInlineMarkup).rows) != null) {
                 int size3 = arrayList.size();
                 int i5 = 0;
                 while (i5 < size3) {
@@ -661,7 +662,7 @@ public final class vp0 {
                             ap0Var.c = "";
                             ap0Var.d = "";
                             ap0Var.b = b(keyboardInlineButton.text);
-                            TL_keyboard.TL_inlineButtonTypeUrl tL_inlineButtonTypeUrl = keyboardInlineButton.type;
+                            TL_keyboard.InlineButtonType tL_inlineButtonTypeUrl = keyboardInlineButton.type;
                             if (tL_inlineButtonTypeUrl instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
                                 ap0Var.a = (byte) 1;
                                 ap0Var.c = b(tL_inlineButtonTypeUrl.url);
@@ -732,7 +733,7 @@ public final class vp0 {
                         rp0 rp0Var = new rp0();
                         rp0Var.a = d;
                         rp0Var.k = ((TLRPC.MessageMedia) tL_messageMediaContact).vcard.getBytes(StandardCharsets.UTF_8);
-                        xo0Var.b = r0.length;
+                        xo0Var.b = rp0Var.k.length;
                         this.e.add(rp0Var);
                     }
                 }

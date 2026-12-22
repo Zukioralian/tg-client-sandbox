@@ -104,7 +104,7 @@ public class ni3 implements xx, q81, d90 {
     public Object c;
     public static final int[] d = {R.attr.indeterminateDrawable, R.attr.progressDrawable};
     public static final Object e = new Object();
-    public static final Status h = new Status(8, "The connection to Google Play services was lost", null, null);
+    public static final Status h = new Status(8, "The connection to Google Play services was lost", null);
     public static final Object l = new Object();
 
     public ni3(Context context, String str, ComponentName componentName, PendingIntent pendingIntent, Bundle bundle) {

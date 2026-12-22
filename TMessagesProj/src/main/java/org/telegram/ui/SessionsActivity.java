@@ -97,6 +97,10 @@ import java.util.HashSet;
 import java.util.Objects;
 
 public class SessionsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void z(SessionsActivity activity) {
+        BusinessChatbotController.getInstance(activity.currentAccount).invalidate(true);
+    }
+
 
     public static final int TYPE_DEVICES = 0;
     public static final int TYPE_WEB_SESSIONS = 1;

@@ -263,6 +263,10 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
         return super.onFragmentCreate();
     }
 
+    public static void s(StatisticActivity activity) {
+        activity.tabsPinnedAnimator.setValue(activity.monetizationLayout.areTabsPinned(), activity.listTopOverlay.isAttachedToWindow());
+    }
+
     private void sortAllLoadedData() {
         recentAllSortedDataLoaded.clear();
         recentAllSortedDataLoaded.addAll(recentPostsLoaded);

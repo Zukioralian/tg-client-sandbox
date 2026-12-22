@@ -60,11 +60,11 @@ public final class sr4 {
         int i = this.b;
         this.b = i + 1;
         this.b = i + 2;
-        long j = ((bArr[i] & 255) << 24) | ((bArr[r3] & 255) << 16);
+        long j = ((bArr[i] & 255L) << 24) | ((bArr[i + 1] & 255L) << 16);
         this.b = i + 3;
-        long j2 = j | ((bArr[r8] & 255) << 8);
+        long j2 = j | ((bArr[i + 2] & 255L) << 8);
         this.b = i + 4;
-        return j2 | (bArr[r3] & 255);
+        return j2 | (bArr[i + 3] & 255L);
     }
 
     public final int D() {
@@ -138,7 +138,7 @@ public final class sr4 {
             if (((1 << i2) & j) != 0) {
                 i2--;
             } else if (i2 < 6) {
-                j &= r6 - 1;
+                j &= (1L << i2) - 1;
                 i = 7 - i2;
             } else if (i2 == 7) {
                 i = 1;
@@ -153,7 +153,7 @@ public final class sr4 {
             if ((this.a[this.b + i3] & 192) != 128) {
                 throw new NumberFormatException(x93.h(j, "Invalid UTF-8 sequence continuation byte: "));
             }
-            j = (j << 6) | (r4 & 63);
+            j = (j << 6) | (this.a[this.b + i3] & 63);
         }
         this.b += i;
         return j;
@@ -434,19 +434,19 @@ public final class sr4 {
         int i = this.b;
         this.b = i + 1;
         this.b = i + 2;
-        long j = (bArr[i] & 255) | ((bArr[r3] & 255) << 8);
+        long j = (bArr[i] & 255L) | ((bArr[i + 1] & 255L) << 8);
         this.b = i + 3;
-        long j2 = j | ((bArr[r8] & 255) << 16);
+        long j2 = j | ((bArr[i + 2] & 255L) << 16);
         this.b = i + 4;
-        long j3 = j2 | ((bArr[r3] & 255) << 24);
+        long j3 = j2 | ((bArr[i + 3] & 255L) << 24);
         this.b = i + 5;
-        long j4 = j3 | ((bArr[r8] & 255) << 32);
+        long j4 = j3 | ((bArr[i + 4] & 255L) << 32);
         this.b = i + 6;
-        long j5 = j4 | ((bArr[r3] & 255) << 40);
+        long j5 = j4 | ((bArr[i + 5] & 255L) << 40);
         this.b = i + 7;
-        long j6 = j5 | ((bArr[r8] & 255) << 48);
+        long j6 = j5 | ((bArr[i + 6] & 255L) << 48);
         this.b = i + 8;
-        return j6 | ((bArr[r3] & 255) << 56);
+        return j6 | ((bArr[i + 7] & 255L) << 56);
     }
 
     public final short q() {
@@ -466,11 +466,11 @@ public final class sr4 {
         int i = this.b;
         this.b = i + 1;
         this.b = i + 2;
-        long j = (bArr[i] & 255) | ((bArr[r3] & 255) << 8);
+        long j = (bArr[i] & 255L) | ((bArr[i + 1] & 255L) << 8);
         this.b = i + 3;
-        long j2 = j | ((bArr[r8] & 255) << 16);
+        long j2 = j | ((bArr[i + 2] & 255L) << 16);
         this.b = i + 4;
-        return j2 | ((bArr[r3] & 255) << 24);
+        return j2 | ((bArr[i + 3] & 255L) << 24);
     }
 
     public final int s() {

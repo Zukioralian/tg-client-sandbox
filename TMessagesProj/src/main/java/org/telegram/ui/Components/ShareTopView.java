@@ -315,6 +315,10 @@ public class ShareTopView extends FrameLayout implements NotificationCenter.Noti
         return true;
     }
 
+    public static void b(Layout layout) {
+        layout.setVisibility(GONE);
+    }
+
     private void switchLayouts(boolean animated) {
         final Layout tmp = layouts[0];
         layouts[0] = layouts[1];
@@ -535,6 +539,33 @@ public class ShareTopView extends FrameLayout implements NotificationCenter.Noti
             return LocaleController.formatPluralString("ShareSendToMany", recipients.size());
         }
         return namesText;
+    }
+
+    public static void a(ShareTopView view) {
+        if (view.currentMode != MODE_MEDIA) {
+            for (Layout layout : view.layouts) {
+                layout.obj.setAlpha(1f);
+                layout.obj.setScaleX(1f);
+                layout.obj.setScaleY(1f);
+                layout.objHint.setAlpha(0f);
+            }
+            view.showingHint = false;
+            AndroidUtilities.runOnUIThread(view.hintRunnable, 4000);
+            return;
+        }
+        view.showingHint = !view.showingHint;
+        for (Layout layout : view.layouts) {
+            layout.obj.setPivotX(0);
+            layout.objHint.setPivotX(0);
+            if (view.showingHint) {
+                layout.obj.animate().alpha(0f).scaleX(0.98f).scaleY(0.98f).setDuration(150).start();
+                layout.objHint.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(150).start();
+            } else {
+                layout.obj.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(150).start();
+                layout.objHint.animate().alpha(0f).scaleX(0.98f).scaleY(0.98f).setDuration(150).start();
+            }
+        }
+        AndroidUtilities.runOnUIThread(view.hintRunnable, 4000);
     }
 
     public void startHintRotation(CharSequence hintText) {

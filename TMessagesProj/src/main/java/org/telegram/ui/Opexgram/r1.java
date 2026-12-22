@@ -6,7 +6,6 @@ public abstract class r1 extends tr6 implements ListIterator {
     public int c;
 
     public r1(int i, int i2) {
-        super((byte) 0);
         wy8.m(i2, i);
         this.b = i;
         this.c = i2;

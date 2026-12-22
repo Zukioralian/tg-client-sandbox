@@ -101,6 +101,10 @@ public class SelectorCountryCell extends BaseCell {
         return sb;
     }
 
+    public static void a(SelectorCountryCell cell) {
+        cell.setCountryInternal();
+    }
+
     public TLRPC.TL_help_country getCountry() {
         return country;
     }

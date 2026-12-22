@@ -61,6 +61,10 @@ public class SellGiftEnterPriceSheet extends BottomSheet {
     private int inputAmountError;
 
 
+    public static void l0(SellGiftEnterPriceSheet sheet) {
+        AndroidUtilities.showKeyboard(sheet.starsCountEditField);
+    }
+
     public SellGiftEnterPriceSheet(
         Context context,
         Theme.ResourcesProvider resourcesProvider,

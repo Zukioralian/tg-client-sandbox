@@ -519,6 +519,10 @@ public class SizeNotifierFrameLayout extends FrameLayout implements Theme.Colora
      * the window then draws the layer. Not while the wallpaper animates, moves with the parallax, cross-fades
      * between themes or the holiday effect draws over it. An animated gift is drawn by its own view, over the layer.
      */
+    public static void c(SizeNotifierFrameLayout layout) {
+        layout.checkLayerType();
+    }
+
     private void checkLayerType() {
         if (backgroundView == null) {
             return;

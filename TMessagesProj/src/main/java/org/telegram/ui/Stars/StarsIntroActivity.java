@@ -2802,6 +2802,10 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
             NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.starBalanceUpdated);
         }
 
+        public static void m0(StarsOptionsSheet sheet) {
+            Browser.openUrl(sheet.getContext(), getString(R.string.StarsTOSLink));
+        }
+
         public StarsOptionsSheet(
             Context context,
             Theme.ResourcesProvider resourcesProvider
@@ -3012,6 +3016,10 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         public static final int TYPE_SEARCH = 15;
         public static final int TYPE_REMOVE_GIFT_DESCRIPTION = 16;
         public static final int TYPE_LIVE_COMMENTS = 17;
+
+        public static void l0(StarsNeededSheet sheet) {
+            Browser.openUrl(sheet.getContext(), getString(R.string.StarsTOSLink));
+        }
 
         public StarsNeededSheet(
             Context context,
@@ -5611,6 +5619,14 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         }, keyboardVisible ? 200 : 80);
 
         return sheet[0];
+    }
+
+    public static void P(SellGiftEnterPriceSheet[] sheets) {
+        sheets[0].dismiss();
+    }
+
+    public static void Y(GLIconTextureView view) {
+        view.setPaused(true);
     }
 
     public static BottomSheet showGiftResellPriceSheet(Context context, int currentAccount, Utilities.Callback2<AmountUtils.Amount, Runnable> whenDone, Theme.ResourcesProvider resourcesProvider) {

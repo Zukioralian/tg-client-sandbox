@@ -258,6 +258,11 @@ public class SeekSpeedDrawable extends Drawable {
         this.invalidate.run();
     };
 
+    public static void a(SeekSpeedDrawable drawable) {
+        drawable.showHint = false;
+        drawable.invalidate.run();
+    }
+
     @Override
     public void setAlpha(int alpha) {
 

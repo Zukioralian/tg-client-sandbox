@@ -733,6 +733,19 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             locationQueryCancelRunnable = null;
         }
 
+        public static void a(LocationProvider locationProvider) {
+            LocationProviderDelegate delegate = locationProvider.delegate;
+            if (delegate != null) {
+                Location location = locationProvider.lastKnownLocation;
+                if (location != null) {
+                    delegate.onLocationAcquired(location);
+                } else {
+                    delegate.onUnableLocationAcquire();
+                }
+            }
+            locationProvider.cleanup();
+        }
+
         public void start() {
             if (locationManager == null) {
                 locationManager = (LocationManager) ApplicationLoader.applicationContext.getSystemService(Context.LOCATION_SERVICE);
@@ -985,6 +998,19 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             getNotificationCenter().addObserver(SendMessagesHelper.this, NotificationCenter.fileLoaded);
             getNotificationCenter().addObserver(SendMessagesHelper.this, NotificationCenter.fileLoadFailed);
         });
+    }
+
+    public static void G(SendMessagesHelper helper) {
+        helper.getNotificationCenter().addObserver(helper, NotificationCenter.fileUploaded);
+        helper.getNotificationCenter().addObserver(helper, NotificationCenter.fileUploadProgressChanged);
+        helper.getNotificationCenter().addObserver(helper, NotificationCenter.fileUploadFailed);
+        helper.getNotificationCenter().addObserver(helper, NotificationCenter.filePreparingStarted);
+        helper.getNotificationCenter().addObserver(helper, NotificationCenter.fileNewChunkAvailable);
+        helper.getNotificationCenter().addObserver(helper, NotificationCenter.filePreparingFailed);
+        helper.getNotificationCenter().addObserver(helper, NotificationCenter.httpFileDidFailedLoad);
+        helper.getNotificationCenter().addObserver(helper, NotificationCenter.httpFileDidLoad);
+        helper.getNotificationCenter().addObserver(helper, NotificationCenter.fileLoaded);
+        helper.getNotificationCenter().addObserver(helper, NotificationCenter.fileLoadFailed);
     }
 
     public void cleanup() {
@@ -9347,6 +9373,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 }
             });
         }).start();
+    }
+
+    public static void t1(MessagesStorage.StringCallback callback) {
+        callback.run(null);
     }
 
     public void prepareImportStickers(String title, String shortName, String sofrware, ArrayList<ImportingSticker> paths, MessagesStorage.StringCallback onStartImport) {

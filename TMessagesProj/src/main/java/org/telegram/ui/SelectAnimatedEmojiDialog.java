@@ -5414,6 +5414,10 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
 
         private Runnable delayedToggle;
 
+        public static void b(SearchBox searchBox) {
+            AndroidUtilities.updateViewShow(searchBox.clear, true);
+        }
+
         private void toggleClear(boolean enabled) {
             if (enabled) {
                 if (delayedToggle == null) {

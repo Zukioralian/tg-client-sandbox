@@ -30,6 +30,10 @@ public class SmoothScroller extends LinearSmoothScroller {
 
     }
 
+    public final void runOnEnd() {
+        onEnd();
+    }
+
     public void setOffset(int offset) {
         this.offset = offset;
     }

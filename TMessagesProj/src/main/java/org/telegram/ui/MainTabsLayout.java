@@ -266,6 +266,33 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
 
 
 
+    public void setTabsOrder(View[] tabs) {
+        if (tabs.length == getChildCount()) {
+            boolean unchanged = true;
+            for (int i = 0; i < tabs.length; i++) {
+                if (getChildAt(i) != tabs[i]) {
+                    unchanged = false;
+                    break;
+                }
+            }
+            if (unchanged) {
+                return;
+            }
+        }
+
+        boolean[] visible = new boolean[tabs.length];
+        for (int i = 0; i < tabs.length; i++) {
+            visible[i] = isViewVisible(tabs[i]);
+        }
+        removeAllViews();
+        for (int i = 0; i < tabs.length; i++) {
+            addView(tabs[i]);
+            setViewVisible(tabs[i], visible[i], false);
+        }
+        skipNextLayoutAnimation();
+        requestLayout();
+    }
+
     public void setTabSelected(View tab, boolean animated) {
         for (int a = 0, N = getChildCount(); a < N; a++) {
             final View child = getChildAt(a);

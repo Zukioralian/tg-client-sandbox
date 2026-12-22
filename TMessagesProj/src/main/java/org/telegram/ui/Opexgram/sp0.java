@@ -158,7 +158,6 @@ public final class sp0 implements NotificationCenter.NotificationCenterDelegate 
                         } catch (Throwable unused) {
                         }
                     } catch (Throwable th) {
-                        th = th;
                         try {
                             FileLog.e("ChatExport: reading a frame of " + file.getName() + " failed", th);
                             if (mediaMetadataRetriever != null) {
@@ -182,8 +181,9 @@ public final class sp0 implements NotificationCenter.NotificationCenterDelegate 
                         }
                     }
                 } catch (Throwable th3) {
-                    th = th3;
+                    FileLog.e("ChatExport: reading a frame of " + file.getName() + " failed", th3);
                     mediaMetadataRetriever = null;
+                    return null;
                 }
                 if (bitmap != null) {
                     Bitmap createScaledBitmap = Bitmap.createScaledBitmap(bitmap, rp0Var.i, rp0Var.j, true);
@@ -202,8 +202,9 @@ public final class sp0 implements NotificationCenter.NotificationCenterDelegate 
                             try {
                                 bitmap2 = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
                             } catch (Throwable th4) {
-                                th = th4;
-                                bitmap2 = null;
+                                FileLog.e("ChatExport: rendering " + file.getName() + " with rlottie failed", th4);
+                                rLottieNative.recycle();
+                                return null;
                             }
                             try {
                                 int frameCount = rLottieNative.getFrameCount();
@@ -213,9 +214,8 @@ public final class sp0 implements NotificationCenter.NotificationCenterDelegate 
                                 }
                                 bitmap2.recycle();
                             } catch (Throwable th5) {
-                                th = th5;
                                 try {
-                                    FileLog.e("ChatExport: rendering " + file.getName() + " with rlottie failed", th);
+                                    FileLog.e("ChatExport: rendering " + file.getName() + " with rlottie failed", th5);
                                     if (bitmap2 != null) {
                                         bitmap2.recycle();
                                     }
@@ -230,9 +230,8 @@ public final class sp0 implements NotificationCenter.NotificationCenterDelegate 
                         rLottieNative.recycle();
                         return null;
                     } catch (Throwable th6) {
-                        th = th6;
-                        bitmap2 = null;
-                        rLottieNative = null;
+                        FileLog.e("ChatExport: rendering " + file.getName() + " with rlottie failed", th6);
+                        return null;
                     }
                 }
             }
@@ -255,7 +254,8 @@ public final class sp0 implements NotificationCenter.NotificationCenterDelegate 
                 throw th;
             }
         } catch (Throwable th2) {
-            th = th2;
+            a(fileOutputStream);
+            throw th2;
         }
     }
 
@@ -494,7 +494,7 @@ public final class sp0 implements NotificationCenter.NotificationCenterDelegate 
                             throw th;
                         }
                     } catch (Throwable th2) {
-                        th = th2;
+                        throw th2;
                     }
                 } else {
                     String attachFileName = FileLoader.getAttachFileName(rp0Var.b);

@@ -669,6 +669,14 @@ public class SelectorSearchCell extends ScrollView implements Theme.Colorable {
             requestLayout();
         }
 
+        public static void a(SpansContainer spansContainer) {
+            spansContainer.scrollToBottom();
+        }
+
+        private void scrollToBottom() {
+            SelectorSearchCell.this.fullScroll(View.FOCUS_DOWN);
+        }
+
         private void setupEndValues() {
             if (currentAnimation != null) {
                 currentAnimation.cancel();

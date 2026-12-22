@@ -225,6 +225,12 @@ public class StealthModeAlert extends BottomSheet {
         }
     };
 
+    public static void n0(StealthModeAlert alert) {
+        if (alert.isShowing()) {
+            alert.updateButton(true);
+        }
+    }
+
     private void updateButton(boolean animated) {
         StoriesController storiesController = MessagesController.getInstance(currentAccount).getStoriesController();
         TL_stories.TL_storiesStealthMode stealthMode = storiesController.getStealthMode();

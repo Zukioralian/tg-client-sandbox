@@ -98,8 +98,7 @@ public final class uo0 {
             j();
             return;
         }
-        po0 po0Var = new po0();
-        po0Var.a = this;
+        po0 po0Var = new po0(this);
         int max = Math.max(0, i - 1);
         fo0 fo0Var = this.e;
         zp0 zp0Var = fo0Var.b;

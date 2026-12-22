@@ -55,11 +55,11 @@ public final class v30 {
             return null;
         }
         Spanned spanned = (Spanned) charSequence;
-        TextStyleSpan[] textStyleSpanArr = (CharacterStyle[]) spanned.getSpans(i, i2, CharacterStyle.class);
+        CharacterStyle[] textStyleSpanArr = (CharacterStyle[]) spanned.getSpans(i, i2, CharacterStyle.class);
         int i3 = 0;
-        for (TextStyleSpan textStyleSpan : textStyleSpanArr) {
+        for (CharacterStyle textStyleSpan : textStyleSpanArr) {
             if (!(textStyleSpan instanceof ReplacementSpan) && (spanned.getSpanFlags(textStyleSpan) & FontInfo.NUMBER_OF_CHAR_CODES) == 0) {
-                if ((textStyleSpan instanceof TextStyleSpan) && textStyleSpan.isSpoiler()) {
+                if (textStyleSpan instanceof TextStyleSpan && ((TextStyleSpan) textStyleSpan).isSpoiler()) {
                     this.b = true;
                 }
                 textStyleSpanArr[i3] = textStyleSpan;

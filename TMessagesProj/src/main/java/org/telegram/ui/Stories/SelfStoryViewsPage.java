@@ -1144,7 +1144,7 @@ public class SelfStoryViewsPage extends FrameLayout implements Theme.Colorable, 
         }
     }
 
-    private void showPremiumAlert() {
+    public void showPremiumAlert() {
         PremiumFeatureBottomSheet sheet = new PremiumFeatureBottomSheet(storyViewer.fragment, PremiumPreviewFragment.PREMIUM_FEATURE_STORIES, false);
         sheet.show();
     }

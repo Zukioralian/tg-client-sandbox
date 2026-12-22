@@ -60,6 +60,7 @@ public class AvatarDrawable extends Drawable {
     private boolean isProfile;
     private boolean drawDeleted;
     private int avatarType;
+    private int shapeKind = -1;
     private float archivedAvatarProgress;
     private float scaleSize = 1f;
     private StringBuilder stringBuilder = new StringBuilder(5);
@@ -224,6 +225,7 @@ public class AvatarDrawable extends Drawable {
         if (user != null) {
             setInfo(user.id, user.first_name, user.last_name, null, user != null && user.color != null ? UserObject.getColorId(user) : null, UserObject.getPeerColorForAvatar(currentAccount, user));
             drawDeleted = UserObject.isDeleted(user);
+            shapeKind = org.telegram.ui.Opexgram.ia4.c(user);
         }
     }
 
@@ -253,6 +255,11 @@ public class AvatarDrawable extends Drawable {
 
     public void setAvatarType(int value) {
         avatarType = value;
+        if (value == AVATAR_TYPE_ARCHIVED) {
+            shapeKind = 0;
+        } else if (value != AVATAR_TYPE_NORMAL) {
+            shapeKind = -1;
+        }
         rotate45Background = false;
         hasAdvancedGradient = false;
         hasGradient = false;
@@ -381,12 +388,17 @@ public class AvatarDrawable extends Drawable {
         return avatarType;
     }
 
+    public int getShapeKind() {
+        return shapeKind;
+    }
+
     public void setInfo(TLRPC.Chat chat) {
         setInfo(UserConfig.selectedAccount, chat);
     }
     public void setInfo(int currentAccount, TLRPC.Chat chat) {
         if (chat != null) {
             setInfo(chat.id, chat.title, null, null, chat != null && chat.color != null ? ChatObject.getColorId(chat) : null, ChatObject.getPeerColorForAvatar(currentAccount, chat));
+            shapeKind = org.telegram.ui.Opexgram.ia4.b(chat);
         }
     }
 
@@ -396,6 +408,7 @@ public class AvatarDrawable extends Drawable {
     public void setInfo(int currentAccount, TLRPC.ChatInvite chat) {
         if (chat != null) {
             setInfo(0, chat.title, null, null, chat.chat != null && chat.chat.color != null ? ChatObject.getColorId(chat.chat) : null, ChatObject.getPeerColorForAvatar(currentAccount, chat.chat));
+            shapeKind = org.telegram.ui.Opexgram.ia4.a(chat);
         }
     }
 

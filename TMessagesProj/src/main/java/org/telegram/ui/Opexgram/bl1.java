@@ -8,7 +8,7 @@ import java.util.Comparator;
 import java.util.UUID;
 
 public final class bl1 implements Comparator, Parcelable {
-    public static final Parcelable.Creator<bl1> CREATOR = new d50(15);
+    public static final Parcelable.Creator<bl1> CREATOR = new d50((byte) 15);
     public final al1[] a;
     public int b;
     public final String c;

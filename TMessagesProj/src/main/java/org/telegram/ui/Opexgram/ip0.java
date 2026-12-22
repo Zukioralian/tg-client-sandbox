@@ -62,7 +62,8 @@ public final class ip0 {
         }
         StringBuilder sb = new StringBuilder();
         sb.append(j);
-        return x93.l(sb, -57734971135528L);
+        sb.append(li7.a(-57734971135528L));
+        return sb.toString();
     }
 
     public static long d() {

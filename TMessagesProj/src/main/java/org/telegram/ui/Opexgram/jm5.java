@@ -62,7 +62,7 @@ public final /* synthetic */ class jm5 implements Runnable {
                 ((SelfStoryViewsPage) obj).showPremiumAlert();
                 return;
             case 7:
-                ((SellGiftEnterPriceSheet) obj).lambda$show$3();
+                SellGiftEnterPriceSheet.l0((SellGiftEnterPriceSheet) obj);
                 return;
             case 8:
                 SendMessagesHelper.t1((MessagesStorage.StringCallback) obj);
@@ -102,7 +102,7 @@ public final /* synthetic */ class jm5 implements Runnable {
                 SizeNotifierFrameLayout.c((SizeNotifierFrameLayout) obj);
                 return;
             case 17:
-                ((SmoothScroller) obj).onEnd();
+                ((SmoothScroller) obj).runOnEnd();
                 return;
             case 18:
                 ((StarGiftPreviewSheet) obj).onBackPressed();
@@ -114,22 +114,22 @@ public final /* synthetic */ class jm5 implements Runnable {
                 ((StarGiftSheet.WalletCardDelegate) obj).toggle();
                 return;
             case 21:
-                ((StarGiftSheet.CraftTopView) obj).lambda$playAnimation$13();
+                StarGiftSheet.CraftTopView.i((StarGiftSheet.CraftTopView) obj);
                 return;
             case 22:
-                ((StarGiftSheet.TopView) obj).lambda$new$3();
+                StarGiftSheet.TopView.e((StarGiftSheet.TopView) obj);
                 return;
             case 23:
-                StarsIntroActivity.lambda$showGiftResellPriceSheet$103((SellGiftEnterPriceSheet[]) obj);
+                StarsIntroActivity.P((SellGiftEnterPriceSheet[]) obj);
                 return;
             case 24:
-                ((GLIconTextureView) obj).setPaused(true);
+                StarsIntroActivity.Y((GLIconTextureView) obj);
                 return;
             case 25:
-                ((StarsIntroActivity.StarsNeededSheet) obj).lambda$new$1();
+                StarsIntroActivity.StarsNeededSheet.l0((StarsIntroActivity.StarsNeededSheet) obj);
                 return;
             case 26:
-                ((StarsIntroActivity.StarsOptionsSheet) obj).lambda$new$1();
+                StarsIntroActivity.StarsOptionsSheet.m0((StarsIntroActivity.StarsOptionsSheet) obj);
                 return;
             case 27:
                 y46 y46Var = (y46) obj;

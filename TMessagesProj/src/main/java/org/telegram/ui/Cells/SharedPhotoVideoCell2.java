@@ -213,6 +213,10 @@ public class SharedPhotoVideoCell2 extends FrameLayout {
 
     }
 
+    public static void d(SharedPhotoVideoCell2 cell) {
+        cell.onCheckBoxPressed();
+    }
+
     private TLRPC.MessageMedia getStoryMedia(MessageObject messageObject) {
         if (messageObject == null || messageObject.storyItem == null) return null;
         return messageObject.storyItem.media;

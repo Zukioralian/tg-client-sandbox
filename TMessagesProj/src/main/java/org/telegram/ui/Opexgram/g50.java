@@ -16,8 +16,9 @@ public final class g50 {
         try {
             sharedMemory = SharedMemory.create("BundleableByteArray", bArr.length);
         } catch (Exception e) {
-            e = e;
+            ak7.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
             sharedMemory = null;
+            return null;
         }
         try {
             ByteBuffer mapReadWrite = sharedMemory.mapReadWrite();
@@ -26,8 +27,7 @@ public final class g50 {
             sharedMemory.setProtect(OsConstants.PROT_READ);
             return new g50(sharedMemory);
         } catch (Exception e2) {
-            e = e2;
-            ak7.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e);
+            ak7.g("BundleableByteArray", "Failed to allocate shared memory for byte array, size=" + bArr.length, e2);
             if (sharedMemory != null) {
                 sharedMemory.close();
             }
@@ -73,8 +73,10 @@ public final class g50 {
                 throw th;
             }
         } catch (Exception e2) {
-            e = e2;
             byteBuffer = null;
+            ak7.g("BundleableByteArray", "Failed to read byte array from shared memory", e2);
+            sharedMemory.close();
+            return null;
         } catch (Throwable th3) {
             byteBuffer = null;
             th = th3;

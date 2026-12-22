@@ -2971,6 +2971,16 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
 
         private ValueAnimator rotationAnimator;
+        public static void e(TopView view) {
+            BackupImageView imageView = view.imageView[1 + (1 - view.toggled)];
+            if (imageView.getImageReceiver().hasImageLoaded()) {
+                view.rotateAttributes();
+            } else {
+                AndroidUtilities.cancelRunOnUIThread(view.checkToRotateRunnable);
+                AndroidUtilities.runOnUIThread(view.checkToRotateRunnable, 150);
+            }
+        }
+
         private final Runnable checkToRotateRunnable = () -> {
             BackupImageView imageView = this.imageView[1 + (1 - this.toggled)];
             if (imageView.getImageReceiver().hasImageLoaded()) {
@@ -11013,6 +11023,14 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
 
         private RLottieImageView brokenGiftImage;
+
+        public static void i(CraftTopView view) {
+            view.crafting = false;
+            view.openCraftedGift = null;
+            view.failed = false;
+            view.setup();
+        }
+
         private void setupFinishFace(int face, TL_stars.StarGift gift) {
             if (gift != null) {
                 final SelectGiftView giftView = new SelectGiftView(getContext());

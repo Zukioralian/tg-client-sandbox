@@ -733,6 +733,10 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
         }));
     }
 
+    public static void y0(SelectChatUserSheet sheet) {
+        sheet.update();
+    }
+
     @Override
     public void onThemeColorsChanged() {
         try {
