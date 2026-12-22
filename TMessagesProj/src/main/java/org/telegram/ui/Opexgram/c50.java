@@ -49,7 +49,7 @@ public final class c50 extends Binder {
     }
 
     @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
         if (i != 1) {
             return super.onTransact(i, parcel, parcel2, i2);
         }
