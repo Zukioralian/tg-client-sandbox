@@ -12,8 +12,8 @@ public final class z91 implements z81 {
     public final w72 d = new w72((Object) new l91(this, null), (byte) 27);
     public final fy3 e = new fy3();
     public final zd7 l = new zd7((byte) 13);
-    public final yb6 p = new yb6(new e91(this, 1));
-    public final yb6 r = new yb6(new e91(this, 0));
+    public final yb6 p = new yb6(new e91(this, (byte) 1));
+    public final yb6 r = new yb6(new e91(this, (byte) 0));
 
     public z91(qv1 qv1Var, List list, j53 j53Var, b31 b31Var) {
         this.a = qv1Var;
@@ -218,7 +218,7 @@ public final class z91 implements z81 {
                         n91Var.a = r11;
                         n91Var.f = 1;
                         b = current.b().b(new v91(current, t21Var, j42Var, (j21) null), n91Var);
-                        rx0Var2 = r11;
+                        rx0Var2 = (rx0) r11;
                     } else {
                         if (!(l instanceof r85 ? true : l instanceof xq6)) {
                             if (l instanceof xw1) {
@@ -232,10 +232,10 @@ public final class z91 implements z81 {
                         }
                         n91Var.a = en3Var;
                         n91Var.b = current;
-                        n91Var.c = r11;
+                        n91Var.c = (rx0) r11;
                         n91Var.f = 2;
                         Object e = e(n91Var);
-                        rx0Var = r11;
+                        rx0Var = (rx0) r11;
                     }
                     return c31Var;
                 } catch (Throwable th3) {
@@ -482,7 +482,7 @@ public final class z91 implements z81 {
                     r91Var.b = l;
                     r91Var.c = z;
                     r91Var.f = 1;
-                    Integer a = b.a();
+                    Object a = b.a();
                     if (a != c31Var) {
                         z91Var = this;
                         h56Var = l;
@@ -668,7 +668,7 @@ public final class z91 implements z81 {
                         u91Var.e = z;
                         u91Var.f = hashCode;
                         u91Var.n = 2;
-                        Integer a = b4.a();
+                        Object a = b4.a();
                         if (a != c31Var) {
                             z91Var2 = current;
                             i2 = hashCode;
@@ -778,8 +778,7 @@ public final class z91 implements z81 {
                             Object obj32 = ca5Var3.a;
                             return new u71(obj32, obj32 != null ? obj32.hashCode() : 0, aa5Var.a);
                         } catch (Throwable th2) {
-                            th = th2;
-                            bn8.a(g31Var2, th);
+                            bn8.a(g31Var2, th2);
                             throw g31Var2;
                         }
                     default:
