@@ -6,13 +6,25 @@ import java.util.List;
 import androidx.core.graphics.Insets;
 import org.telegram.ui.Components.inset.WindowInsetsProvider;
 
-public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0 {
+public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6 {
     public static final wv3 b = new wv3((byte) 1);
     public static wv3 v = new wv3((byte) 20);
     public final /* synthetic */ byte a;
 
     public /* synthetic */ wv3(byte b2) {
         this.a = b2;
+    }
+
+    @Override
+    public sw6 i(Class cls, w41 creationExtras) {
+        creationExtras.getClass();
+        return new wy2();
+    }
+
+    @Override
+    public sw6 l(pt0 modelClass, w41 creationExtras) {
+        modelClass.getClass();
+        return i(modelClass.a(), creationExtras);
     }
 
     public final Object n(List list, c91 collector, k21 continuation) {
