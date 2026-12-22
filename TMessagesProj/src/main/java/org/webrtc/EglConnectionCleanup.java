@@ -6,10 +6,10 @@ public final class EglConnectionCleanup {
     }
 
     public static void releaseEgl10(EglBase.EglConnection connection) {
-        EglBase10Impl.EglConnection.b((EglBase10Impl.EglConnection) connection);
+        ((EglBase10Impl.EglConnection) connection).cleanup();
     }
 
     public static void releaseEgl14(EglBase.EglConnection connection) {
-        EglBase14Impl.EglConnection.a((EglBase14Impl.EglConnection) connection);
+        ((EglBase14Impl.EglConnection) connection).cleanup();
     }
 }

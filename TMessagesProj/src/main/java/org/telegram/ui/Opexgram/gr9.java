@@ -5,7 +5,6 @@ import java.nio.ByteOrder;
 import java.security.AccessController;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import libcore.io.Memory;
 import sun.misc.Unsafe;
 
 public abstract class gr9 {
@@ -35,7 +34,13 @@ public abstract class gr9 {
         }
         a = unsafe;
         int i = mn9.a;
-        b = Memory.class;
+        Class<?> memoryClass;
+        try {
+            memoryClass = Class.forName("libcore.io.Memory", false, gr9.class.getClassLoader());
+        } catch (ClassNotFoundException unused2) {
+            memoryClass = null;
+        }
+        b = memoryClass;
         Class<?> cls = Long.TYPE;
         boolean l = l(cls);
         Class<?> cls2 = Integer.TYPE;

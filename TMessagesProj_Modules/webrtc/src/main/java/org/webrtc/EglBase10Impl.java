@@ -107,15 +107,17 @@ class EglBase10Impl implements EglBase10 {
       eglContext = createEglContext(egl, sharedContext, eglDisplay, eglConfig, openGlesVersion);
 
       // Ref count delegate with release callback.
-      refCountDelegate = new RefCountDelegate(() -> {
-        synchronized (EglBase.lock) {
-          egl.eglMakeCurrent(
-              eglDisplay, EGL10.EGL_NO_SURFACE, EGL10.EGL_NO_SURFACE, EGL10.EGL_NO_CONTEXT);
-        }
-        egl.eglDestroyContext(eglDisplay, eglContext);
-        egl.eglTerminate(eglDisplay);
-        currentSurface = EGL10.EGL_NO_SURFACE;
-      });
+      refCountDelegate = new RefCountDelegate(this::cleanup);
+    }
+
+    void cleanup() {
+      synchronized (EglBase.lock) {
+        egl.eglMakeCurrent(
+            eglDisplay, EGL10.EGL_NO_SURFACE, EGL10.EGL_NO_SURFACE, EGL10.EGL_NO_CONTEXT);
+      }
+      egl.eglDestroyContext(eglDisplay, eglContext);
+      egl.eglTerminate(eglDisplay);
+      currentSurface = EGL10.EGL_NO_SURFACE;
     }
 
     // Returns a "null" EglConnection. Useful to represent a released instance with default values.

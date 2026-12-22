@@ -3,7 +3,6 @@ import android.content.Context;
 import android.os.Build;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
-import java.util.DateRetargetClass;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -25,7 +24,7 @@ public final class oe2 {
     }
 
     public static String c(long j) {
-        return Build.VERSION.SDK_INT >= 26 ? DateRetargetClass.toInstant(new Date(j)).atOffset(ZoneOffset.UTC).toLocalDateTime().format(DateTimeFormatter.ISO_LOCAL_DATE) : new SimpleDateFormat("yyyy-MM-dd", Locale.UK).format(new Date(j));
+        return Build.VERSION.SDK_INT >= 26 ? new Date(j).toInstant().atOffset(ZoneOffset.UTC).toLocalDateTime().format(DateTimeFormatter.ISO_LOCAL_DATE) : new SimpleDateFormat("yyyy-MM-dd", Locale.UK).format(new Date(j));
     }
 
     public static pz4 d(by3 by3Var, String str) {

@@ -2,13 +2,12 @@ package org.telegram.ui.Opexgram;
 import java.util.Map;
 import java.io.Serializable;
 import java.util.Collection;
-import java.util.Map;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-public final class dp1 implements Map, Serializable, java.util.Map {
+public final class dp1 implements Map, Serializable {
     public static final dp1 a = new dp1();
 
     @Override // java.util.Map

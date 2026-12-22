@@ -67,16 +67,18 @@ class EglBase14Impl implements EglBase14 {
       eglContext = createEglContext(sharedContext, eglDisplay, eglConfig, openGlesVersion);
 
       // Ref count delegate with release callback.
-      refCountDelegate = new RefCountDelegate(() -> {
-        synchronized (EglBase.lock) {
-          EGL14.eglMakeCurrent(
-              eglDisplay, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT);
-          EGL14.eglDestroyContext(eglDisplay, eglContext);
-        }
-        EGL14.eglReleaseThread();
-        EGL14.eglTerminate(eglDisplay);
-        currentSurface = EGL14.EGL_NO_SURFACE;
-      });
+      refCountDelegate = new RefCountDelegate(this::cleanup);
+    }
+
+    void cleanup() {
+      synchronized (EglBase.lock) {
+        EGL14.eglMakeCurrent(
+            eglDisplay, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_SURFACE, EGL14.EGL_NO_CONTEXT);
+        EGL14.eglDestroyContext(eglDisplay, eglContext);
+      }
+      EGL14.eglReleaseThread();
+      EGL14.eglTerminate(eglDisplay);
+      currentSurface = EGL14.EGL_NO_SURFACE;
     }
 
     // Returns a "null" EglConnection. Useful to represent a released instance with default values.
