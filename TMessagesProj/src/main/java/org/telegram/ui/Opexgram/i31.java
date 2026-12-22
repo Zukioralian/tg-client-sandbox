@@ -22,8 +22,7 @@ import org.telegram.ui.Stories.DialogStoriesCell;
 import org.telegram.ui.Stories.recorder.CropInlineEditor;
 import org.telegram.ui.Stories.recorder.DraftSavedHint;
 import org.webrtc.EglBase;
-import org.webrtc.EglBase10Impl;
-import org.webrtc.EglBase14Impl;
+import org.webrtc.EglConnectionCleanup;
 import org.webrtc.EglRenderer;
 
 public final /* synthetic */ class i31 implements Runnable {
@@ -139,10 +138,10 @@ public final /* synthetic */ class i31 implements Runnable {
                 ((EditWidgetActivity) obj).removeSelfFromStack();
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                EglBase10Impl.EglConnection.b((EglBase10Impl.EglConnection) obj);
+                EglConnectionCleanup.releaseEgl10((EglBase.EglConnection) obj);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                EglBase14Impl.EglConnection.a((EglBase14Impl.EglConnection) obj);
+                EglConnectionCleanup.releaseEgl14((EglBase.EglConnection) obj);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
                 EglRenderer.h((EglRenderer) obj);

@@ -8,7 +8,7 @@ import java.util.ListIterator;
 import java.util.RandomAccess;
 import java.util.function.UnaryOperator;
 
-public abstract class qo7 extends zn7 implements List, RandomAccess, java.util.List {
+public abstract class qo7 extends zn7 implements List, RandomAccess {
     public static final eo7 b = new eo7(br7.e, 0);
 
     public static br7 o(int i, Object[] objArr) {

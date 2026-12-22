@@ -3,7 +3,6 @@ import android.os.Build;
 import android.text.Spannable;
 import android.text.SpannableString;
 import java.util.stream.IntStream;
-import java.util.stream.IntStream;
 
 public final class vr6 implements Spannable {
     public boolean a = false;
@@ -27,16 +26,6 @@ public final class vr6 implements Spannable {
     @Override // java.lang.CharSequence
     public final char charAt(int i) {
         return this.b.charAt(i);
-    }
-
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ IntStream chars() {
-        return IntStream.Wrapper.convert(chars());
-    }
-
-    @Override // java.lang.CharSequence
-    public final /* synthetic */ java.util.stream.IntStream codePoints() {
-        return IntStream.Wrapper.convert(codePoints());
     }
 
     @Override // android.text.Spanned
