@@ -16,7 +16,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public final class wi3 {
     public static final rr5 B = new rr5(1);
-    public static final db6 C = n19.a(new mp(5));
+    public static final db6 C = n19.a(new mp((byte) 5));
     public final Bundle A;
     public final Object a = new Object();
     public final Uri b;

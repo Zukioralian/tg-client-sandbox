@@ -35,7 +35,7 @@ public final class zd3 {
 
     public static zd3 a(int i2, Bundle bundle) {
         td3 td3Var;
-        pd3 pd3Var;
+        od3 pd3Var;
         vd3 vd3Var;
         Map a;
         rd3 rd3Var;
@@ -97,9 +97,9 @@ public final class zd3 {
                 wy8.g(z2);
                 nd3Var.b = j6;
             }
-            pd3Var = new pd3(nd3Var);
+            pd3Var = new od3(nd3Var);
         }
-        pd3 pd3Var2 = pd3Var;
+        od3 pd3Var2 = pd3Var;
         Bundle bundle5 = bundle.getBundle(l);
         if (bundle5 == null) {
             vd3Var = vd3.d;
@@ -171,8 +171,7 @@ public final class zd3 {
             } else {
                 Uri uri2 = (Uri) bundle10.getParcelable(ld3.b);
                 uri2.getClass();
-                dq0 dq0Var = new dq0();
-                dq0Var.a = uri2;
+                dq0 dq0Var = new dq0(uri2, null);
                 ld3Var = new ld3(dq0Var);
             }
             ArrayList parcelableArrayList = bundle6.getParcelableArrayList(ud3.m);
@@ -304,7 +303,7 @@ public final class zd3 {
                 if (!wj2Var.isEmpty()) {
                     String str5 = rd3.k;
                     Bundle bundle7 = new Bundle();
-                    for (Map.Entry entry : wj2Var.entrySet()) {
+                    for (Map.Entry entry : ((Map) wj2Var).entrySet()) {
                         bundle7.putString((String) entry.getKey(), (String) entry.getValue());
                     }
                     bundle6.putBundle(str5, bundle7);

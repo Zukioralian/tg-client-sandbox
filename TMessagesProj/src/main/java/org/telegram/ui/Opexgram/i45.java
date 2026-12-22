@@ -284,16 +284,17 @@ public final class i45 implements re3, zs1, ny2, ry2, fj5 {
                 zArr3 = zArr4;
                 cm6Var = cm6Var2;
             } else {
-                wy8.p(is1Var.length() == i ? i : i3);
-                wy8.p(is1Var.j(i3) == 0 ? i : i3);
+                wy8.p(is1Var.length() == i);
+wy8.p(is1Var.j(i3) == 0);
                 int b = cm6Var2.b(is1Var.c());
                 wy8.p(!zArr4[b]);
-                boolean z3 = i;
+                boolean z3 = i != 0;
                 this.X++;
                 zArr4[b] = z3;
                 z2 |= is1Var.m().z;
                 int i10 = i3;
                 g45 g45Var = new g45(this, b, is1Var.m().z);
+                ij5 ij5Result = g45Var;
                 if (Build.VERSION.SDK_INT >= 37 && r9 == false && ev3.m(is1Var.m().t)) {
                     int i11 = i10;
                     while (i11 < cm6Var2.a) {
@@ -303,9 +304,9 @@ public final class i45 implements re3, zs1, ny2, ry2, fj5 {
                             zArr4[i11] = z3;
                             zArr3 = zArr4;
                             cm6Var = cm6Var2;
-                            dn3 dn3Var2 = new dn3(g45Var, new g45(this, i11, i10), is1Var.m());
+                            ij5 dn3Var2 = new dn3(g45Var, new g45(this, i11, i10 != 0), is1Var.m());
                             arrayList.add(dn3Var2);
-                            g45Var = dn3Var2;
+                            ij5Result = dn3Var2;
                             break;
                         }
                         i11++;
@@ -314,7 +315,7 @@ public final class i45 implements re3, zs1, ny2, ry2, fj5 {
                 }
                 zArr3 = zArr4;
                 cm6Var = cm6Var2;
-                ij5VarArr[i9] = g45Var;
+                ij5VarArr[i9] = ij5Result;
                 zArr2[i9] = z3;
                 if (!z) {
                     gj5 gj5Var = this.H[b];
@@ -850,7 +851,7 @@ public final class i45 implements re3, zs1, ny2, ry2, fj5 {
             zArr[i4] = z2;
             boolean z3 = z;
             this.L |= z2;
-            this.M = (j != -9223372036854775807L && length == 1 && ev3.k(str)) ? true : z3 ? 1 : 0;
+            this.M = (j != -9223372036854775807L && length == 1 && ev3.k(str)) || z3;
             hi2 hi2Var = this.F;
             if (hi2Var != null) {
                 int i6 = hi2Var.a;
@@ -890,7 +891,7 @@ public final class i45 implements re3, zs1, ny2, ry2, fj5 {
             bm6VarArr[i4] = new bm6(num, t02VarArr);
             this.H[i4].D(this.S);
             i4++;
-            z = z3 ? 1 : 0;
+            z = z3;
         }
         this.N = new ir5(new cm6(bm6VarArr), zArr);
         if (this.M && this.P == -9223372036854775807L) {

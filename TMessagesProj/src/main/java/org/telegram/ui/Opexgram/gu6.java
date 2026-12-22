@@ -11,7 +11,7 @@ public final class gu6 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public gu6(int i, int[] iArr, ap7... ap7VarArr) {
-        this.a = i;
+        this.a = (byte) i;
         this.b = iArr;
         this.c = ap7VarArr;
         ap7 ap7Var = ap7VarArr[0];

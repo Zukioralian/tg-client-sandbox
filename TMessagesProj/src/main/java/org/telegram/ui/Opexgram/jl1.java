@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.os.Looper;
 
 public interface jl1 {
-    public static final wv3 m = new wv3(17);
+    public static final wv3 m = new wv3((byte) 17);
 
     void a();
 

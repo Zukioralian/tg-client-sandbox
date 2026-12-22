@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.os.Looper;
 import android.text.TextUtils;
 import android.util.SparseArray;
+import com.google.firebase.FirebaseApp;
 import com.google.firebase.messaging.FirebaseMessaging;
 import java.lang.reflect.Array;
 import java.nio.charset.Charset;
@@ -357,7 +358,7 @@ public final class ax1 implements q81, zs1 {
         boolean z = this.a;
         rx rxVar = (rx) this.b;
         int i4 = i3 << 1;
-        return z ? rxVar.b(i2, i) : rxVar.b(i, i2) ? i4 | 1 : i4;
+        return (z ? rxVar.b(i2, i) : rxVar.b(i, i2)) ? i4 | 1 : i4;
     }
 
     public final di l(gu6 gu6Var) {
@@ -647,7 +648,7 @@ public final class ax1 implements q81, zs1 {
                                 }
                                 iArr2[c] = iArr2[c] + 1;
                                 i29++;
-                                z2 = z ? 1 : 0;
+                                z2 = z;
                             }
                             while (true) {
                                 int i31 = i17 + i29;
@@ -790,15 +791,13 @@ public final class ax1 implements q81, zs1 {
         Boolean bool;
         t();
         bool = (Boolean) this.c;
-        return bool != null ? bool.booleanValue() : ((FirebaseMessaging) this.d).a.h();
+        return bool != null ? bool.booleanValue() : ((FirebaseMessaging) this.d).isAutoInitEnabled();
     }
 
     public final Boolean v() {
         ApplicationInfo applicationInfo;
         Bundle bundle;
-        kx1 kx1Var = ((FirebaseMessaging) this.d).a;
-        kx1Var.a();
-        Context context = kx1Var.a;
+        Context context = FirebaseApp.getInstance().getApplicationContext();
         SharedPreferences sharedPreferences = context.getSharedPreferences("com.google.firebase.messaging", 0);
         if (sharedPreferences.contains("auto_init")) {
             return Boolean.valueOf(sharedPreferences.getBoolean("auto_init", false));

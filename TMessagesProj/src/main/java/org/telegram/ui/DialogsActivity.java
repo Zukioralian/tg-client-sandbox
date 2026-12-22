@@ -495,6 +495,21 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
+    private float opexgramHeaderBottom = -1f;
+
+    public static float j2(DialogsActivity activity, ViewPage page) {
+        float headerBottom = activity.opexgramHeaderBottom;
+        if (headerBottom < 0) {
+            return page.listView.getPaddingTop();
+        }
+        return headerBottom - page.getY() - page.listView.getY();
+    }
+
+    public static boolean w1(ViewPage page, View view) {
+        return view instanceof org.telegram.ui.Cells.DialogCell
+                && ((org.telegram.ui.Cells.DialogCell) view).isFolderCell()
+                && page.dialogsType == 2;
+    }
     private FragmentSearchField fragmentSearchField;
     private SearchTextWatcher fragmentSearchFieldWatcher;
 
@@ -1087,6 +1102,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             updateContextViewPosition();
             updateStoriesViewAlpha(storiesAlpha);
             super.dispatchDraw(canvas);
+            float headerBottom = top + actionBarHeight;
+            if (filterTabsView != null && filterTabsView.getVisibility() == View.VISIBLE) {
+                headerBottom = Math.max(headerBottom, filterTabsView.getY() + filterTabsView.getMeasuredHeight());
+            }
+            DialogsActivity.this.opexgramHeaderBottom = headerBottom;
             drawHeaderShadow(canvas, top + actionBarHeight);
 
             /*if (fragmentContextView != null && fragmentContextView.isCallStyle()) {

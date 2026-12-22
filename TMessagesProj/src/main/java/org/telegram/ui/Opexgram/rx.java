@@ -40,7 +40,7 @@ public final class rx implements Cloneable {
         int i2 = this.b;
         int i3 = this.c;
         int[] iArr = (int[]) this.d.clone();
-        rx rxVar = new rx();
+        rx rxVar = new rx(i, i2);
         rxVar.a = i;
         rxVar.b = i2;
         rxVar.c = i3;

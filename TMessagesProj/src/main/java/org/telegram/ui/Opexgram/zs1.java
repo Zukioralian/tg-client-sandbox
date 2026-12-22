@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 
 public interface zs1 {
-    public static final wv3 o = new wv3(18);
+    public static final wv3 o = new wv3((byte) 18);
 
     void endTracks();
 

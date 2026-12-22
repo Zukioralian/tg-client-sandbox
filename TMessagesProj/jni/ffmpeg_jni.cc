@@ -104,6 +104,7 @@ static const int VIDEO_DECODER_ERROR_READ_FRAME = -3;
 // LINT.ThenChange(../java/androidx/media3/decoder/ffmpeg/ExperimentalFfmpegVideoDecoder.java)
 
 static jmethodID growOutputBufferMethod;
+static jmethodID legacyGrowOutputBufferMethod;
 
 /**
  * Returns the AVCodec with the specified name, or NULL if it is not available.
@@ -127,6 +128,7 @@ struct GrowOutputBufferCallback {
     JNIEnv* env;
     jobject thiz;
     jobject decoderOutputBuffer;
+    jmethodID growMethod;
 };
 
 /**
@@ -236,14 +238,21 @@ jint ffmpegDecode(JNIEnv* env,
     const int ret =
             decodePacket(reinterpret_cast<AVCodecContext*>(context), packet,
                          outputBuffer, outputSize,
-                         GrowOutputBufferCallback{env, thiz, decoderOutputBuffer});
+                         GrowOutputBufferCallback{
+                                 env,
+                                 thiz,
+                                 decoderOutputBuffer,
+                                 env->GetMethodID(
+                                         env->GetObjectClass(thiz),
+                                         "growOutputBuffer",
+                                         "(Landroidx/media3/decoder/SimpleDecoderOutputBuffer;I)Ljava/nio/ByteBuffer;")});
     av_packet_free(&packet);
     return ret;
 }
 
 uint8_t* GrowOutputBufferCallback::operator()(int requiredSize) const {
     jobject newOutputData = env->CallObjectMethod(
-            thiz, growOutputBufferMethod, decoderOutputBuffer, requiredSize);
+            thiz, growMethod, decoderOutputBuffer, requiredSize);
     if (env->ExceptionCheck()) {
         LOGE("growOutputBuffer() failed");
         env->ExceptionDescribe();
@@ -1597,6 +1606,27 @@ extern "C" int ffmpegOnJNILoad(JavaVM *vm, JNIEnv *env) {
             sizeof(kFfmpegAudioDecoderMethods) /
             sizeof(kFfmpegAudioDecoderMethods[0])) < 0) {
         LOGE("JNI_OnLoad: RegisterNatives failed for FfmpegAudioDecoder");
+        return -1;
+    }
+
+    jclass legacyClazz =
+            env->FindClass("org/telegram/ui/Opexgram/FfmpegAudioDecoder");
+    if (!legacyClazz) {
+        LOGE("JNI_OnLoad: FindClass failed for Opexgram FfmpegAudioDecoder");
+        return -1;
+    }
+    legacyGrowOutputBufferMethod =
+            env->GetMethodID(
+                    legacyClazz,
+                    "growOutputBuffer",
+                    "(Landroidx/media3/decoder/SimpleDecoderOutputBuffer;I)Ljava/nio/ByteBuffer;");
+    if (!legacyGrowOutputBufferMethod ||
+        env->RegisterNatives(
+                legacyClazz,
+                kFfmpegAudioDecoderMethods,
+                sizeof(kFfmpegAudioDecoderMethods) /
+                sizeof(kFfmpegAudioDecoderMethods[0])) < 0) {
+        LOGE("JNI_OnLoad: RegisterNatives failed for Opexgram FfmpegAudioDecoder");
         return -1;
     }
 

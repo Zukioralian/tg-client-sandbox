@@ -497,21 +497,14 @@ public final class sr4 {
         f(8);
         byte[] bArr = this.a;
         int i = this.b;
-        this.b = i + 1;
-        this.b = i + 2;
-        long j = ((bArr[i] & 255) << 56) | ((bArr[r3] & 255) << 48);
-        this.b = i + 3;
-        long j2 = j | ((bArr[r8] & 255) << 40);
-        this.b = i + 4;
-        long j3 = j2 | ((bArr[r3] & 255) << 32);
-        this.b = i + 5;
-        long j4 = j3 | ((bArr[r8] & 255) << 24);
-        this.b = i + 6;
-        long j5 = j4 | ((bArr[r3] & 255) << 16);
-        this.b = i + 7;
-        long j6 = j5 | ((bArr[r8] & 255) << 8);
+        long j = ((bArr[i] & 255L) << 56) | ((bArr[i + 1] & 255L) << 48);
+        long j2 = j | ((bArr[i + 2] & 255L) << 40);
+        long j3 = j2 | ((bArr[i + 3] & 255L) << 32);
+        long j4 = j3 | ((bArr[i + 4] & 255L) << 24);
+        long j5 = j4 | ((bArr[i + 5] & 255L) << 16);
+        long j6 = j5 | ((bArr[i + 6] & 255L) << 8);
         this.b = i + 8;
-        return j6 | (bArr[r3] & 255);
+        return j6 | (bArr[i + 7] & 255L);
     }
 
     public final String v() {

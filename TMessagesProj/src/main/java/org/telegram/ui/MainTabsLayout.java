@@ -289,7 +289,6 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
             addView(tabs[i]);
             setViewVisible(tabs[i], visible[i], false);
         }
-        skipNextLayoutAnimation();
         requestLayout();
     }
 

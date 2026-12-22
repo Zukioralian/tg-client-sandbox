@@ -3,7 +3,7 @@ package org.telegram.ui.Opexgram;
 import androidx.core.graphics.Insets;
 import org.telegram.ui.Components.inset.WindowInsetsProvider;
 
-public final class wv3 implements WindowInsetsProvider {
+public final class wv3 implements WindowInsetsProvider, jl1, g44 {
     public static wv3 v = new wv3((byte) 20);
     public final /* synthetic */ byte a;
 
@@ -11,6 +11,39 @@ public final class wv3 implements WindowInsetsProvider {
         this.a = b2;
     }
 
+    @Override
+    public Object J() {
+        return new java.util.TreeMap();
+    }
+    @Override
+    public void a() {
+    }
+
+    @Override
+    public dl1 d(gl1 gl1Var, t02 t02Var) {
+        if (t02Var.x == null) {
+            return null;
+        }
+        return new zp1(new cl1(0x1771, new Exception()));
+    }
+
+    @Override
+    public il1 e(gl1 gl1Var, t02 t02Var) {
+        return il1.k;
+    }
+
+    @Override
+    public void g(android.os.Looper looper, ey4 ey4Var) {
+    }
+
+    @Override
+    public int h(t02 t02Var) {
+        return t02Var.x != null ? 1 : 0;
+    }
+
+    @Override
+    public void release() {
+    }
     @Override
     public float getAnimatedMaxBottomInset() {
         return 0.0f;

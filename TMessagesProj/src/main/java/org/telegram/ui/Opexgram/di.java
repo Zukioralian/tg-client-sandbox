@@ -234,10 +234,11 @@ public class di implements ty2, il2, c53, y42 {
         int width = bitmap.getWidth();
         int height = ((Bitmap) this.d).getHeight();
         int i = width * height;
-        ((Bitmap) this.d).getPixels(new int[i], 0, width, 0, 0, width, height);
+        int[] pixels = new int[i];
+        ((Bitmap) this.d).getPixels(pixels, 0, width, 0, 0, width, height);
         byte[] bArr = new byte[i];
         for (int i2 = 0; i2 < i; i2++) {
-            bArr[i2] = (byte) ((Color.blue(r1[i2]) * 0.114f) + (Color.green(r1[i2]) * 0.587f) + (Color.red(r1[i2]) * 0.299f));
+            bArr[i2] = (byte) ((Color.blue(pixels[i2]) * 0.114f) + (Color.green(pixels[i2]) * 0.587f) + (Color.red(pixels[i2]) * 0.299f));
         }
         return ByteBuffer.wrap(bArr);
     }
@@ -337,7 +338,7 @@ public class di implements ty2, il2, c53, y42 {
                     Bitmap bitmap = (Bitmap) Tasks.await(task, 5L, TimeUnit.SECONDS);
                     j24Var.g(bitmap);
                     d24 d24Var = new d24();
-                    d24Var.e = bitmap == null ? null : IconCompat.c(bitmap);
+                    d24Var.e = bitmap == null ? null : IconCompat.createWithBitmap(bitmap);
                     d24Var.f = null;
                     d24Var.g = true;
                     j24Var.j(d24Var);
@@ -501,7 +502,7 @@ public class di implements ty2, il2, c53, y42 {
             mr5 mr5Var = qz0Var.d;
             mr5Var.getClass();
             wy8.f("Use contains(Command) for custom command", i != 0);
-            Iterator<E> it = mr5Var.a.iterator();
+            Iterator<lr5> it = mr5Var.a.iterator();
             while (it.hasNext()) {
                 if (((lr5) it.next()).a == i) {
                     return true;
@@ -1013,10 +1014,9 @@ public class di implements ty2, il2, c53, y42 {
         Z();
         qz0 qz0Var = (qz0) ((qi) this.c).get(rh3Var);
         if (qz0Var != null) {
-            final vx4 vx4Var = qz0Var.g;
             qz0Var.g = vx4.b;
-            qz0Var.c.add(new pz0(rh3Var, vx4Var) { // from class: nz0
-                public final /* synthetic */ rh3 b;
+            qz0Var.c.add(new pz0() { // from class: nz0
+                public final rh3 b = rh3Var;
 
                 @Override // pz0
                 public final hx2 run() {
@@ -1040,7 +1040,7 @@ public class di implements ty2, il2, c53, y42 {
         zd3Var.b.getClass();
         rd3 rd3Var = zd3Var.b.c;
         if (rd3Var == null) {
-            return jl1.m;
+            return (jl1) jl1.m;
         }
         synchronized (this.b) {
             if (!rd3Var.equals((rd3) this.c)) {
@@ -1298,9 +1298,8 @@ public class di implements ty2, il2, c53, y42 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public di(String str) {
-        this((Object) new ob5(Executors.newSingleThreadExecutor(new xy0(r4, (byte) 1)), new bq2((byte) 9)), (byte) 2);
+        this((Object) new ob5(Executors.newSingleThreadExecutor(new xy0("ExoPlayer:Loader:".concat(str), (byte) 1)), new bq2((byte) 9)), (byte) 2);
         this.a = (byte) 2;
-        String concat = "ExoPlayer:Loader:".concat(str);
         String str2 = et6.a;
     }
 

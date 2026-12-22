@@ -110,7 +110,7 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
         int i2 = 5;
         int i3 = 4;
         int i4 = 3;
-        r03 r03Var2 = r03.d;
+        r03 r03Var2 = r03.CACHE_FULL;
         int i5 = 2;
         int i6 = 1;
         Object obj2 = this.d;
@@ -258,10 +258,10 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
                 while (cursor3.moveToNext()) {
                     String string4 = cursor3.getString(i7);
                     int i14 = cursor3.getInt(1);
-                    r03 r03Var3 = r03.b;
+                    r03 r03Var3 = r03.REASON_UNKNOWN;
                     if (i14 != 0) {
                         if (i14 == 1) {
-                            r03Var3 = r03.c;
+                            r03Var3 = r03.MESSAGE_TOO_OLD;
                         } else if (i14 == 2) {
                             r03Var = r03Var2;
                             long j2 = cursor3.getLong(2);
@@ -275,13 +275,13 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
                             i4 = 3;
                             i7 = 0;
                         } else if (i14 == i4) {
-                            r03Var3 = r03.e;
+                            r03Var3 = r03.PAYLOAD_TOO_BIG;
                         } else if (i14 == i3) {
-                            r03Var3 = r03.f;
+                            r03Var3 = r03.MAX_RETRIES_REACHED;
                         } else if (i14 == i2) {
-                            r03Var3 = r03.h;
+                            r03Var3 = r03.INVALID_PAYLOD;
                         } else if (i14 == i) {
-                            r03Var3 = r03.l;
+                            r03Var3 = r03.SERVER_ERROR;
                         } else {
                             yt8.a(Integer.valueOf(i14), "SQLiteEventStore", "%n is not valid. No matched LogEventDropped-Reason found. Treated it as REASON_UNKNOWN");
                         }

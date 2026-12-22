@@ -4,7 +4,6 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import androidx.media3.decoder.ffmpeg.ExperimentalFfmpegVideoRenderer;
-import androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer;
 import java.util.ArrayList;
 
 public class nd1 {
@@ -101,7 +100,7 @@ public class nd1 {
                                     ak7.e("DefaultRenderersFactory", "Loaded LibflacAudioRenderer.");
                                     int i5 = i4 + 1;
                                     try {
-                                        arrayList.add(i4, (cc5) FfmpegAudioRenderer.class.getConstructor(Handler.class, qo.class, yo.class).newInstance(handler, qoVar, yoVar));
+                                        arrayList.add(i4, (cc5) OpexgramFfmpegAudioRenderer.class.getConstructor(Handler.class, qo.class, yo.class).newInstance(handler, qoVar, yoVar));
                                         ak7.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
                                     } catch (ClassNotFoundException unused4) {
                                         i4 = i5;
@@ -147,7 +146,7 @@ public class nd1 {
                             ak7.e("DefaultRenderersFactory", "Loaded LibflacAudioRenderer.");
                             try {
                                 int i52 = i4 + 1;
-                                arrayList.add(i4, (cc5) FfmpegAudioRenderer.class.getConstructor(Handler.class, qo.class, yo.class).newInstance(handler, qoVar, yoVar));
+                                arrayList.add(i4, (cc5) OpexgramFfmpegAudioRenderer.class.getConstructor(Handler.class, qo.class, yo.class).newInstance(handler, qoVar, yoVar));
                                 ak7.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
                             } catch (ClassNotFoundException unused5) {
                             }
@@ -174,7 +173,7 @@ public class nd1 {
                     i3 = i4;
                     i4 = i3;
                     int i522 = i4 + 1;
-                    arrayList.add(i4, (cc5) FfmpegAudioRenderer.class.getConstructor(Handler.class, qo.class, yo.class).newInstance(handler, qoVar, yoVar));
+                    arrayList.add(i4, (cc5) OpexgramFfmpegAudioRenderer.class.getConstructor(Handler.class, qo.class, yo.class).newInstance(handler, qoVar, yoVar));
                     ak7.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
                     Class<?> cls222 = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
                     Object newInstance222 = cls222.getConstructor(yo.class).newInstance(yoVar);
@@ -189,7 +188,7 @@ public class nd1 {
                 }
                 try {
                     int i5222 = i4 + 1;
-                    arrayList.add(i4, (cc5) FfmpegAudioRenderer.class.getConstructor(Handler.class, qo.class, yo.class).newInstance(handler, qoVar, yoVar));
+                    arrayList.add(i4, (cc5) OpexgramFfmpegAudioRenderer.class.getConstructor(Handler.class, qo.class, yo.class).newInstance(handler, qoVar, yoVar));
                     ak7.e("DefaultRenderersFactory", "Loaded FfmpegAudioRenderer.");
                     Class<?> cls2222 = Class.forName("androidx.media3.decoder.iamf.IamfAudioRenderer$Builder");
                     Object newInstance2222 = cls2222.getConstructor(yo.class).newInstance(yoVar);

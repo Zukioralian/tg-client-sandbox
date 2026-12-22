@@ -15,7 +15,7 @@ public final class lv3 {
         uv3 uv3Var2 = uv3.h;
         int i4 = (uv3Var == uv3Var2 || lv3Var == null) ? i2 : lv3Var.c;
         this.c = i4;
-        this.d = i3;
+        this.d = (byte) i3;
         this.e = lv3Var;
         boolean z = false;
         int i5 = lv3Var != null ? lv3Var.f : 0;

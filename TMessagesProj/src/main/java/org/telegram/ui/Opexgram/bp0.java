@@ -35,28 +35,20 @@ public final class bp0 {
         String str2;
         Integer num;
         sk6 sk6Var;
-        final bp0 bp0Var = this;
-        final zr zrVar2 = zrVar;
+            final bp0 bp0Var = this;
+            final zr zrVar2 = zrVar;
         byte[] bArr2 = zrVar2.b;
         ni5 ni5Var = (ni5) bp0Var.f;
         ln6 a = ((uu3) bp0Var.b).a(zrVar2.a);
         long j2 = 0;
         while (true) {
-            final byte b = 0;
-            if (!((Boolean) ni5Var.f(new xb6(bp0Var) { // from class: ks6
-                public final /* synthetic */ bp0 b;
-
-                {
-                    this.b = bp0Var;
-                }
-
+            if (!((Boolean) ni5Var.f(new xb6() { // from class: ks6
                 @Override // xb6
                 public final Object b() {
                     Boolean bool;
-                    byte b2 = b;
                     zr zrVar3 = zrVar2;
-                    bp0 bp0Var2 = this.b;
-                    switch (b2) {
+                    bp0 bp0Var2 = bp0Var;
+                    switch (0) {
                         case 0:
                             ni5 ni5Var2 = (ni5) bp0Var2.c;
                             SQLiteDatabase a2 = ni5Var2.a();
@@ -91,21 +83,13 @@ public final class bp0 {
                 ni5Var.f(new r10((Object) bp0Var, (Object) zrVar2, j2, (byte) 11));
                 return;
             }
-            final byte b2 = 1;
-            Iterable iterable = (Iterable) ni5Var.f(new xb6(bp0Var) { // from class: ks6
-                public final /* synthetic */ bp0 b;
-
-                {
-                    this.b = bp0Var;
-                }
-
+            Iterable iterable = (Iterable) ni5Var.f(new xb6() { // from class: ks6
                 @Override // xb6
                 public final Object b() {
                     Boolean bool;
-                    byte b22 = b2;
                     zr zrVar3 = zrVar2;
-                    bp0 bp0Var2 = this.b;
-                    switch (b22) {
+                    bp0 bp0Var2 = bp0Var;
+                    switch (1) {
                         case 0:
                             ni5 ni5Var2 = (ni5) bp0Var2.c;
                             SQLiteDatabase a2 = ni5Var2.a();
@@ -158,7 +142,7 @@ public final class bp0 {
                         @Override // xb6
                         public final Object b() {
                             SQLiteDatabase a2;
-                            byte b3 = b;
+                            byte b3 = 0;
                             ni5 ni5Var3 = ni5Var2;
                             switch (b3) {
                                 case 0:
@@ -187,7 +171,7 @@ public final class bp0 {
                                         Cursor rawQuery = a2.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE timestamp_ms < ? GROUP BY transport_name", strArr);
                                         while (rawQuery.moveToNext()) {
                                             try {
-                                                ni5Var3.e(rawQuery.getInt(0), r03.c, rawQuery.getString(1));
+                                                ni5Var3.e(rawQuery.getInt(0), r03.MESSAGE_TOO_OLD, rawQuery.getString(1));
                                             } catch (Throwable th) {
                                                 rawQuery.close();
                                                 throw th;
@@ -238,7 +222,8 @@ public final class bp0 {
                     }
                 }
                 ArrayList arrayList3 = new ArrayList();
-                for (Map.Entry entry : hashMap.entrySet()) {
+                    for (Object entryObject : hashMap.entrySet()) {
+                        Map.Entry entry = (Map.Entry) entryObject;
                     hr hrVar2 = (hr) ((List) entry.getValue()).get(0);
                     d65 d65Var = d65.a;
                     long f = wa0Var.f.f();
@@ -252,7 +237,8 @@ public final class bp0 {
                         num = null;
                     }
                     ArrayList arrayList4 = new ArrayList();
-                    for (hr hrVar3 : (List) entry.getValue()) {
+                    for (Object hrObject : (List) entry.getValue()) {
+                        hr hrVar3 = (hr) hrObject;
                         hp1 hp1Var = hrVar3.c;
                         byte[] bArr3 = bArr2;
                         lp1 lp1Var2 = hp1Var.a;
@@ -359,8 +345,6 @@ public final class bp0 {
                 ((di) this.d).U(zrVar, i + 1, true);
                 return;
             }
-            bp0Var = this;
-            zrVar2 = zrVar;
             j2 = j;
             ni5Var.f(new or6(bp0Var, iterable, (byte) 1));
             if (i6 == 1) {

@@ -138,13 +138,13 @@ public class ni3 implements xx, q81, d90 {
         }
         int i2 = Build.VERSION.SDK_INT;
         if (i2 >= 37) {
-            di3Var = new ii3(context, str, bundle);
+            di3Var = new ii3();
             this.b = di3Var;
         } else if (i2 >= 29) {
-            di3Var = new gi3(context, str, bundle);
+            di3Var = new gi3();
             this.b = di3Var;
         } else if (i2 >= 28) {
-            di3Var = new ei3(context, str, bundle);
+            di3Var = new ei3();
             this.b = di3Var;
         } else {
             di3Var = new di3(context, str, bundle);
@@ -153,7 +153,7 @@ public class ni3 implements xx, q81, d90 {
         Looper myLooper = Looper.myLooper();
         E(new uh3(), new Handler(myLooper == null ? Looper.getMainLooper() : myLooper));
         di3Var.a.setMediaButtonReceiver(pendingIntent);
-        this.c = new zd7(context, this);
+        this.c = new zd7(this);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:18:0x0046 A[EXC_TOP_SPLITTER, SYNTHETIC] */
@@ -164,24 +164,24 @@ public class ni3 implements xx, q81, d90 {
     public static ni3 a(Context context) {
         FileChannel fileChannel;
         FileLock fileLock;
+        Throwable failure;
         try {
             fileChannel = new RandomAccessFile(new File(context.getFilesDir(), "generatefid.lock"), "rw").getChannel();
             try {
                 fileLock = fileChannel.lock();
             } catch (IOException | Error | OverlappingFileLockException e2) {
-                e = e2;
+                failure = e2;
                 fileLock = null;
             }
         } catch (IOException | Error | OverlappingFileLockException e3) {
-            e = e3;
+            failure = e3;
             fileChannel = null;
             fileLock = null;
         }
         try {
             return new ni3((Object) fileChannel, (Object) fileLock, (byte) 20);
         } catch (IOException e4) {
-            e = e4;
-            Log.e("CrossProcessLock", "encountered error while creating and acquiring the lock, ignoring", e);
+            Log.e("CrossProcessLock", "encountered error while creating and acquiring the lock, ignoring", e4);
             if (fileLock != null) {
                 try {
                     fileLock.release();
@@ -196,16 +196,14 @@ public class ni3 implements xx, q81, d90 {
             }
             return null;
         } catch (Error e5) {
-            e = e5;
-            Log.e("CrossProcessLock", "encountered error while creating and acquiring the lock, ignoring", e);
+            Log.e("CrossProcessLock", "encountered error while creating and acquiring the lock, ignoring", e5);
             if (fileLock != null) {
             }
             if (fileChannel != null) {
             }
             return null;
         } catch (OverlappingFileLockException e6) {
-            e = e6;
-            Log.e("CrossProcessLock", "encountered error while creating and acquiring the lock, ignoring", e);
+            Log.e("CrossProcessLock", "encountered error while creating and acquiring the lock, ignoring", e6);
             if (fileLock != null) {
             }
             if (fileChannel != null) {
@@ -607,7 +605,7 @@ public class ni3 implements xx, q81, d90 {
             builder.setBufferedPosition(nx4Var.c);
             builder.setActions(nx4Var.e);
             builder.setErrorMessage(nx4Var.h);
-            for (mx4 mx4Var : nx4Var.n) {
+            for (mx4 mx4Var : (List<mx4>) nx4Var.n) {
                 mx4Var.getClass();
                 PlaybackState.CustomAction.Builder builder2 = new PlaybackState.CustomAction.Builder(mx4Var.a, mx4Var.b, mx4Var.c);
                 builder2.setExtras(mx4Var.d);
@@ -732,13 +730,8 @@ public class ni3 implements xx, q81, d90 {
         boolean f2;
         Set set = (Set) this.b;
         for (BasePendingResult basePendingResult : (BasePendingResult[]) set.toArray(new BasePendingResult[0])) {
-            basePendingResult.g.set(null);
-            synchronized (basePendingResult.a) {
-                if (((n82) basePendingResult.c.get()) == null || !basePendingResult.m) {
-                    basePendingResult.c();
-                }
-                f2 = basePendingResult.f();
-            }
+            basePendingResult.cancel();
+            f2 = basePendingResult.isCanceled();
             if (f2) {
                 set.remove(basePendingResult);
             }
@@ -1015,7 +1008,7 @@ public class ni3 implements xx, q81, d90 {
             be4.c();
             return null;
         }
-        g44 zd7Var = EnumSet.class.isAssignableFrom(cls) ? new zd7(type) : cls == EnumMap.class ? new vg5((Object) type, (byte) 11) : null;
+        g44 zd7Var = EnumSet.class.isAssignableFrom(cls) ? (g44) new zd7(type) : cls == EnumMap.class ? (g44) new vg5((Object) type, (byte) 11) : null;
         if (zd7Var != null) {
             return zd7Var;
         }
@@ -1031,7 +1024,7 @@ public class ni3 implements xx, q81, d90 {
                 } catch (Exception e2) {
                     str = "Failed making constructor '" + ka5.b(declaredConstructor) + "' accessible; either increase its visibility or write a custom InstanceCreator or TypeAdapter for its declaring type: " + e2.getMessage() + ka5.e(e2);
                 }
-                j01Var = str != null ? new j01(str, (byte) 0) : new j53(declaredConstructor, b);
+                j01Var = str != null ? new j01(str, (byte) 0) : (g44) new j53(declaredConstructor, b);
             } catch (NoSuchMethodException unused) {
             }
             if (j01Var == null) {
@@ -1042,7 +1035,7 @@ public class ni3 implements xx, q81, d90 {
                 g44Var = SortedSet.class.isAssignableFrom(cls) ? new dc9(b2) : Set.class.isAssignableFrom(cls) ? new kf9(b2) : Queue.class.isAssignableFrom(cls) ? new do9() : new cp9(b2);
             } else if (Map.class.isAssignableFrom(cls)) {
                 byte b3 = 15;
-                g44Var = ConcurrentNavigableMap.class.isAssignableFrom(cls) ? new su0(b3) : ConcurrentMap.class.isAssignableFrom(cls) ? new ke2(b3) : SortedMap.class.isAssignableFrom(cls) ? new wv3(b3) : (!(type instanceof ParameterizedType) || String.class.isAssignableFrom(new kq6(((ParameterizedType) type).getActualTypeArguments()[0]).a)) ? new b99(b3) : new wf8(b3);
+                g44Var = ConcurrentNavigableMap.class.isAssignableFrom(cls) ? new su0(b3) : ConcurrentMap.class.isAssignableFrom(cls) ? new ke2(b3) : SortedMap.class.isAssignableFrom(cls) ? (g44) new wv3(b3) : (!(type instanceof ParameterizedType) || String.class.isAssignableFrom(new kq6(((ParameterizedType) type).getActualTypeArguments()[0]).a)) ? new b99(b3) : new wf8(b3);
             }
             if (g44Var != null) {
                 return g44Var;

@@ -44,7 +44,7 @@ public final class js6 implements xb6 {
                     Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE timestamp_ms < ? GROUP BY transport_name", strArr);
                     while (rawQuery.moveToNext()) {
                         try {
-                            ni5Var.e(rawQuery.getInt(0), r03.c, rawQuery.getString(1));
+                            ni5Var.e(rawQuery.getInt(0), r03.MESSAGE_TOO_OLD, rawQuery.getString(1));
                         } catch (Throwable th) {
                             rawQuery.close();
                             throw th;

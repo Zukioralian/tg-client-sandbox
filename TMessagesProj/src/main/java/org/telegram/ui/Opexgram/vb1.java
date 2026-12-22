@@ -103,9 +103,9 @@ public final class vb1 implements jl1 {
                 wf8Var.d(new j53(this, (byte) 11));
                 return;
             } catch (UnsupportedSchemeException e) {
-                throw new hs6(e);
+                throw (hs6) new hs6().initCause(e);
             } catch (Exception e2) {
-                throw new hs6(e2);
+                throw (hs6) new hs6().initCause(e2);
             }
         }
         if (this.r == -9223372036854775807L) {
@@ -172,7 +172,7 @@ public final class vb1 implements jl1 {
         if (this.G == null) {
             arrayList = j(bl1Var, this.a, false);
             if (arrayList.isEmpty()) {
-                tb1 tb1Var = new tb1("Media does not support uuid: " + this.a);
+                tb1 tb1Var = new tb1();
                 ak7.d("DefaultDrmSessionMgr", "DRM error", tb1Var);
                 if (gl1Var != null) {
                     gl1Var.d(tb1Var);

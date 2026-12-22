@@ -530,7 +530,7 @@ public final class vp0 {
                         ni3Var.b = concat3;
                     } else if (tL_messageActionChatCreate instanceof TLRPC.TL_messageActionSetChatTheme) {
                         TLRPC.ChatTheme tL_chatTheme = ((TLRPC.TL_messageActionSetChatTheme) tL_messageActionChatCreate).theme;
-                        String b4 = tL_chatTheme instanceof TLRPC.TL_chatTheme ? b(tL_chatTheme.emoticon) : "";
+                        String b4 = tL_chatTheme instanceof TLRPC.TL_chatTheme ? b(((TLRPC.TL_chatTheme) tL_chatTheme).emoticon) : "";
                         if (b4.isEmpty()) {
                             str = a2.concat(" disabled the chat theme");
                         } else {
@@ -665,7 +665,7 @@ public final class vp0 {
                             TL_keyboard.InlineButtonType tL_inlineButtonTypeUrl = keyboardInlineButton.type;
                             if (tL_inlineButtonTypeUrl instanceof TL_keyboard.TL_inlineButtonTypeUrl) {
                                 ap0Var.a = (byte) 1;
-                                ap0Var.c = b(tL_inlineButtonTypeUrl.url);
+                                ap0Var.c = b(((TL_keyboard.TL_inlineButtonTypeUrl) tL_inlineButtonTypeUrl).url);
                             } else if (tL_inlineButtonTypeUrl instanceof TL_keyboard.TL_inlineButtonTypeCallback) {
                                 ap0Var.a = (byte) 2;
                                 byte[] bArr = ((TL_keyboard.TL_inlineButtonTypeCallback) tL_inlineButtonTypeUrl).data;
@@ -705,7 +705,7 @@ public final class vp0 {
         bp0 bp0Var = cp0Var.r;
         try {
             if (tL_messageMediaPhoto instanceof TLRPC.TL_messageMediaPhoto) {
-                TLRPC.TL_messageMediaPhoto tL_messageMediaPhoto2 = tL_messageMediaPhoto;
+                TLRPC.TL_messageMediaPhoto tL_messageMediaPhoto2 = (TLRPC.TL_messageMediaPhoto) tL_messageMediaPhoto;
                 bp0Var.a = g(((TLRPC.MessageMedia) tL_messageMediaPhoto2).photo, ((TLRPC.MessageMedia) tL_messageMediaPhoto2).spoiler, message);
                 return;
             }

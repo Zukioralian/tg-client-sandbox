@@ -16,7 +16,6 @@ import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.widget.TextView;
-import androidx.media3.decoder.ffmpeg.FfmpegAudioRenderer;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.concurrent.ConcurrentHashMap;
 import java.io.Serializable;
@@ -101,7 +100,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
     @Override // vo
     public final void A(Exception exc) {
         ak7.d("DecoderAudioRenderer", "Audio sink error", exc);
-        po poVar = ((FfmpegAudioRenderer) this.b).a;
+        po poVar = ((OpexgramFfmpegAudioRenderer) this.b).a;
         Handler handler = poVar.a;
         if (handler != null) {
             handler.post(new ko(poVar, exc, (byte) 1));
@@ -110,7 +109,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
 
     @Override // vo
     public final void B() {
-        ((FfmpegAudioRenderer) this.b).z = true;
+        ((OpexgramFfmpegAudioRenderer) this.b).z = true;
     }
 
     @Override // wa6
@@ -583,7 +582,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
 
     @Override // vo
     public final void a(int i) {
-        po poVar = ((FfmpegAudioRenderer) this.b).a;
+        po poVar = ((OpexgramFfmpegAudioRenderer) this.b).a;
         Handler handler = poVar.a;
         if (handler != null) {
             handler.post(new v8((Object) poVar, i, (byte) 4));
@@ -594,7 +593,6 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
         RecyclerView recyclerView = (RecyclerView) this.b;
         View childAt = recyclerView.getChildAt(i);
         if (childAt != null) {
-            recyclerView.dispatchChildDetached(childAt);
             childAt.clearAnimation();
         }
         recyclerView.removeViewAt(i);
@@ -687,7 +685,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
     @Override // c02
     public final void close() {
         ContentProviderClient contentProviderClient = (ContentProviderClient) this.b;
-        if (contentProviderClient != 0) {
+        if (contentProviderClient != null) {
             if (contentProviderClient instanceof AutoCloseable) {
                 contentProviderClient.close();
             } else if (contentProviderClient instanceof ExecutorService) {
@@ -700,7 +698,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
 
     @Override // vo
     public final void d(boolean z) {
-        po poVar = ((FfmpegAudioRenderer) this.b).a;
+        po poVar = ((OpexgramFfmpegAudioRenderer) this.b).a;
         Handler handler = poVar.a;
         if (handler != null) {
             handler.post(new n((byte) 3, poVar, z));
@@ -746,7 +744,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
 
     @Override // vo
     public final void f(long j) {
-        FfmpegAudioRenderer ffmpegAudioRenderer = (FfmpegAudioRenderer) this.b;
+        OpexgramFfmpegAudioRenderer ffmpegAudioRenderer = (OpexgramFfmpegAudioRenderer) this.b;
         byte b = 1;
         ffmpegAudioRenderer.K = true;
         po poVar = ffmpegAudioRenderer.a;
@@ -763,6 +761,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object g(cz1 cz1Var, j21 j21Var) {
+        Throwable th = null;
         c1 c1Var;
         int i;
         pi5 pi5Var;
@@ -790,14 +789,14 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
                                 return c31Var;
                             }
                             pi5Var = pi5Var2;
-                        } catch (Throwable th) {
-                            th = th;
+                        } catch (Throwable caught) {
+                            th = caught;
                             pi5Var = pi5Var2;
                             pi5Var.releaseIntercepted();
                             throw th;
                         }
-                    } catch (Throwable th2) {
-                        th = th2;
+                    } catch (Throwable caught) {
+                        th = caught;
                     }
                 } else {
                     if (i != 1) {
@@ -807,8 +806,8 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
                     pi5Var = c1Var.a;
                     try {
                         a09.b(obj);
-                    } catch (Throwable th3) {
-                        th = th3;
+                    } catch (Throwable caught) {
+                        th = caught;
                         pi5Var.releaseIntercepted();
                         throw th;
                     }
@@ -876,7 +875,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
 
     @Override // vo
     public final void j(dc9 dc9Var) {
-        po poVar = ((FfmpegAudioRenderer) this.b).a;
+        po poVar = ((OpexgramFfmpegAudioRenderer) this.b).a;
         Handler handler = poVar.a;
         if (handler != null) {
             handler.post(new no(poVar, dc9Var, (byte) 0));
@@ -885,7 +884,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
 
     @Override // vo
     public final void l() {
-        ((FfmpegAudioRenderer) this.b).J = true;
+        ((OpexgramFfmpegAudioRenderer) this.b).J = true;
     }
 
     @Override // ma6
@@ -959,7 +958,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
 
     @Override // vo
     public final void u(int i, long j, long j2) {
-        po poVar = ((FfmpegAudioRenderer) this.b).a;
+        po poVar = ((OpexgramFfmpegAudioRenderer) this.b).a;
         Handler handler = poVar.a;
         if (handler != null) {
             handler.post(new mo((Object) poVar, i, j, j2, (byte) 0));
@@ -973,7 +972,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
 
     @Override // vo
     public final void w(dc9 dc9Var) {
-        po poVar = ((FfmpegAudioRenderer) this.b).a;
+        po poVar = ((OpexgramFfmpegAudioRenderer) this.b).a;
         Handler handler = poVar.a;
         if (handler != null) {
             handler.post(new no(poVar, dc9Var, (byte) 1));
@@ -1001,7 +1000,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
 
     @Override // vo
     public final void z() {
-        ((FfmpegAudioRenderer) this.b).onRendererCapabilitiesChanged();
+        ((OpexgramFfmpegAudioRenderer) this.b).onRendererCapabilitiesChanged();
     }
 
     @Override // t71
