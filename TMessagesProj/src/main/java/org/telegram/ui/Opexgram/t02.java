@@ -160,8 +160,6 @@ public final class t02 {
                 }
                 z = false;
                 wy8.p(z);
-                this.c = s02Var.c;
-                this.b = s02Var.b;
             }
             z = true;
             wy8.p(z);
