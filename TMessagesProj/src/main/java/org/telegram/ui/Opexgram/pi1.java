@@ -15,7 +15,6 @@ import android.view.View;
 import androidx.car.app.FailureResponse;
 import androidx.car.app.IOnDoneCallback;
 import androidx.car.app.navigation.model.Maneuver;
-import androidx.car.app.utils.e;
 import com.google.android.gms.tasks.SuccessContinuation;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
@@ -547,7 +546,7 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
                     try {
                         e50Var = new e50(obj2);
                     } catch (r50 e) {
-                        e.f(iOnDoneCallback, str, e);
+                        new pi1(iOnDoneCallback, e, str, (byte) 21).mo71call();
                         return;
                     }
                 }

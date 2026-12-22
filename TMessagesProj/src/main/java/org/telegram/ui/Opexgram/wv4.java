@@ -5,7 +5,6 @@ import android.util.Log;
 import android.view.View;
 import android.widget.FrameLayout;
 import androidx.car.app.IOnDoneCallback;
-import androidx.car.app.utils.e;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -152,14 +151,18 @@ public final /* synthetic */ class wv4 implements Runnable {
                 IOnDoneCallback iOnDoneCallback = (IOnDoneCallback) obj3;
                 String str2 = (String) obj;
                 try {
-                    e.d(str2.concat(" onSuccess"), new pi1(iOnDoneCallback, ((wb5) obj2).a(), str2, (byte) 20));
+                    String callName = str2.concat(" onSuccess");
+                    if (Log.isLoggable("CarApp", Log.DEBUG)) {
+                        Log.d("CarApp", "Dispatching call " + callName + " to host");
+                    }
+                    new pi1(iOnDoneCallback, ((wb5) obj2).a(), str2, (byte) 20).mo71call();
                     break;
                 } catch (RuntimeException e2) {
-                    e.f(iOnDoneCallback, str2, e2);
+                    new pi1(iOnDoneCallback, e2, str2, (byte) 21).mo71call();
                     le6.i(e2);
                     return;
                 } catch (r50 e3) {
-                    e.f(iOnDoneCallback, str2, e3);
+                    new pi1(iOnDoneCallback, e3, str2, (byte) 21).mo71call();
                     return;
                 }
             case 18:

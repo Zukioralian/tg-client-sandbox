@@ -795,7 +795,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         public boolean scheduled;
     }
 
-    protected class DelayedMessage {
+    public class DelayedMessage {
 
         public long peer;
         ArrayList<DelayedMessageSendAfterRequest> requests;

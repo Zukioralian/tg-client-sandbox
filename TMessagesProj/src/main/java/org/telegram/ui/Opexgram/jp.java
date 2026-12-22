@@ -1,8 +1,7 @@
 package org.telegram.ui.Opexgram;
 import android.media.AudioTrack;
-import android.media.AudioTrack$StreamEventCallback;
 
-public final class jp extends AudioTrack$StreamEventCallback {
+public final class jp extends AudioTrack.StreamEventCallback {
     public final /* synthetic */ kp a;
 
     public jp(kp kpVar) {
