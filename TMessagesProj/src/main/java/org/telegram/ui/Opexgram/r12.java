@@ -66,7 +66,8 @@ public abstract class r12 extends fy0 {
 
     public static boolean d(l22 l22Var) {
         boolean z = false;
-        for (m12 m12Var : l22Var.c.r()) {
+        for (Object __obj1 : l22Var.c.r()) {
+            m12 m12Var = (m12) __obj1;
             if (m12Var != null) {
                 if (m12Var.getHost() != null) {
                     z |= d(m12Var.getChildFragmentManager());

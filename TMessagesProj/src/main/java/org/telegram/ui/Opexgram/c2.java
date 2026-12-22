@@ -113,11 +113,6 @@ public final class c2 extends f2 implements NavigableMap {
         return d().higherKey(obj);
     }
 
-    @Override // f2, a2, java.util.AbstractMap, java.util.Map
-    public final Set keySet() {
-        return (NavigableSet) super.keySet();
-    }
-
     @Override // java.util.NavigableMap
     public final Map.Entry lastEntry() {
         Map.Entry lastEntry = d().lastEntry();

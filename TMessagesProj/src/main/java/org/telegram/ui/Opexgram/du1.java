@@ -105,4 +105,8 @@ public final class du1 extends ku {
             throw new cu1(e, 2000);
         }
     }
+
+    public du1(boolean z) {
+        super(z);
+    }
 }

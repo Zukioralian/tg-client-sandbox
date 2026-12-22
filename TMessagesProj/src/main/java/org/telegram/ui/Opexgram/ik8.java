@@ -42,7 +42,7 @@ public final class ik8 extends u18 implements RandomAccess {
         }
         this.b[i] = obj;
         this.c++;
-        ((AbstractList) this).modCount++;
+        modCount++;
     }
 
     @Override // java.util.AbstractList, java.util.List
@@ -67,7 +67,7 @@ public final class ik8 extends u18 implements RandomAccess {
             System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
         }
         this.c--;
-        ((AbstractList) this).modCount++;
+        modCount++;
         return obj;
     }
 
@@ -78,7 +78,7 @@ public final class ik8 extends u18 implements RandomAccess {
         Object[] objArr = this.b;
         Object obj2 = objArr[i];
         objArr[i] = obj;
-        ((AbstractList) this).modCount++;
+        modCount++;
         return obj2;
     }
 
@@ -109,7 +109,7 @@ public final class ik8 extends u18 implements RandomAccess {
         int i2 = this.c;
         this.c = i2 + 1;
         objArr[i2] = obj;
-        ((AbstractList) this).modCount++;
+        modCount++;
         return true;
     }
 }

@@ -1,0 +1,41 @@
+package org.telegram.ui.Opexgram;
+import android.graphics.Typeface;
+
+public final class zr4 {
+    public static final int[] J = {-10268, -15658, -20789, -288580};
+    public float A;
+    public float B;
+    public float C;
+    public float D;
+    public boolean E;
+    public float F;
+    public float G;
+    public float H;
+    public float I;
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public int l;
+    public int m;
+    public String n;
+    public Typeface o;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
+    public float t;
+    public float u;
+    public float v;
+    public float w;
+    public float x;
+    public float y;
+    public float z;
+}

@@ -46,7 +46,7 @@ public final class bc8 extends u18 implements RandomAccess, qc8 {
         }
         this.b[i] = intValue;
         this.c++;
-        ((AbstractList) this).modCount++;
+        modCount++;
     }
 
     @Override // u18, java.util.AbstractCollection, java.util.Collection, java.util.List
@@ -74,7 +74,7 @@ public final class bc8 extends u18 implements RandomAccess, qc8 {
         }
         System.arraycopy(bc8Var.b, 0, iArr, this.c, bc8Var.c);
         this.c = i3;
-        ((AbstractList) this).modCount++;
+        modCount++;
         return true;
     }
 
@@ -170,7 +170,7 @@ public final class bc8 extends u18 implements RandomAccess, qc8 {
             System.arraycopy(iArr, i + 1, iArr, i, (r2 - i) - 1);
         }
         this.c--;
-        ((AbstractList) this).modCount++;
+        modCount++;
         return Integer.valueOf(i2);
     }
 
@@ -184,7 +184,7 @@ public final class bc8 extends u18 implements RandomAccess, qc8 {
         int[] iArr = this.b;
         System.arraycopy(iArr, i2, iArr, i, this.c - i2);
         this.c -= i2 - i;
-        ((AbstractList) this).modCount++;
+        modCount++;
     }
 
     @Override // java.util.AbstractList, java.util.List

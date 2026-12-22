@@ -1,0 +1,28 @@
+package org.telegram.ui.Opexgram;
+
+public final class np7 extends am7 {
+    public final transient Object[] h;
+    public final transient boolean l;
+    public final transient boolean n;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public np7(int i, Object[] objArr) {
+        super((byte) 1);
+        this.h = objArr;
+        this.l = i;
+        this.n = true;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        ga9.a(i, this.n ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.l ? 1 : 0)];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n ? 1 : 0;
+    }
+}

@@ -1,0 +1,37 @@
+package org.telegram.ui.Opexgram;
+
+public final class ig9 extends vo9 {
+    private static final ig9 zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
+
+    static {
+        ig9 ig9Var = new ig9();
+        zzb = ig9Var;
+        vo9.e(ig9.class, ig9Var);
+    }
+
+    @Override // vo9
+    public final Object h(int i, vo9 vo9Var) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new tq9(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001င\u0000\u0002င\u0001\u0003င\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh"});
+        }
+        if (i2 == 3) {
+            return new ig9();
+        }
+        if (i2 == 4) {
+            return new oi8(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
+    }
+}

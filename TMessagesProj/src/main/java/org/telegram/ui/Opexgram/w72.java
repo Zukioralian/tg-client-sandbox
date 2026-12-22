@@ -39,7 +39,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
     public final /* synthetic */ byte a;
     public Object b;
     public static final Object d = new Object();
-    public static final wf8 f = new wf8(27);
+    public static final wf8 f = new wf8((byte) 27);
 
     public w72(byte b) {
         this.a = b;

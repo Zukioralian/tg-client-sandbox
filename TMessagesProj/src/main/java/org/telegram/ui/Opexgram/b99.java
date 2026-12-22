@@ -17,17 +17,17 @@ import org.telegram.ui.Components.RecyclerListView;
 
 public class b99 implements jy0, uw5, wm6, ky0, g44, c53, tk2, zo9 {
     public static b99 b;
-    public static final b99 c = new b99(1);
-    public static final b99 d = new b99(2);
-    public static final /* synthetic */ b99 e = new b99(4);
-    public static final b99 f = new b99(5);
-    public static final b99 h = new b99(6);
-    public static final b99 l = new b99(7);
-    public static final b99 n = new b99(8);
-    public static final /* synthetic */ b99 p = new b99(9);
-    public static final b99 r = new b99(10);
-    public static final b99 s = new b99(11);
-    public static final /* synthetic */ b99 t = new b99(12);
+    public static final b99 c = new b99((byte) 1);
+    public static final b99 d = new b99((byte) 2);
+    public static final /* synthetic */ b99 e = new b99((byte) 4);
+    public static final b99 f = new b99((byte) 5);
+    public static final b99 h = new b99((byte) 6);
+    public static final b99 l = new b99((byte) 7);
+    public static final b99 n = new b99((byte) 8);
+    public static final /* synthetic */ b99 p = new b99((byte) 9);
+    public static final b99 r = new b99((byte) 10);
+    public static final b99 s = new b99((byte) 11);
+    public static final /* synthetic */ b99 t = new b99((byte) 12);
     public final /* synthetic */ byte a;
 
     public /* synthetic */ b99(byte b2) {

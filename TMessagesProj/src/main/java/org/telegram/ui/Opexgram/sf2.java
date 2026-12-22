@@ -29,7 +29,7 @@ public final class sf2 extends xf2 {
     public sf2(int i, String str, List list, long j, boolean z, long j2, boolean z2, int i2, long j3, int i3, long j4, long j5, boolean z3, boolean z4, boolean z5, bl1 bl1Var, List list2, List list3, rf2 rf2Var, Map map, List list4, pf2 pf2Var) {
         super(str, list, z3);
         long j6;
-        this.d = i;
+        this.d = (byte) i;
         this.h = j2;
         this.g = z;
         this.i = z2;

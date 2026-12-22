@@ -44,4 +44,8 @@ public final class ax5 extends j95 {
         }
         super.e();
     }
+
+    public ax5(Object obj, byte b) {
+        super(obj, b);
+    }
 }

@@ -15,18 +15,18 @@ import java.util.Map;
 import java.util.Set;
 
 public final class wf8 implements jy0, wm6, g44, fr1, q81, h87, ei8, zo9, pb5 {
-    public static final wf8 b = new wf8(1);
-    public static final wf8 c = new wf8(2);
-    public static final /* synthetic */ wf8 d = new wf8(3);
-    public static final /* synthetic */ wf8 e = new wf8(4);
-    public static final wf8 f = new wf8(5);
-    public static final wf8 h = new wf8(6);
-    public static final wf8 l = new wf8(7);
-    public static final /* synthetic */ wf8 n = new wf8(8);
-    public static final wf8 p = new wf8(9);
-    public static final wf8 r = new wf8(10);
-    public static final wf8 s = new wf8(11);
-    public static final wf8 t = new wf8(12);
+    public static final wf8 b = new wf8((byte) 1);
+    public static final wf8 c = new wf8((byte) 2);
+    public static final /* synthetic */ wf8 d = new wf8((byte) 3);
+    public static final /* synthetic */ wf8 e = new wf8((byte) 4);
+    public static final wf8 f = new wf8((byte) 5);
+    public static final wf8 h = new wf8((byte) 6);
+    public static final wf8 l = new wf8((byte) 7);
+    public static final /* synthetic */ wf8 n = new wf8((byte) 8);
+    public static final wf8 p = new wf8((byte) 9);
+    public static final wf8 r = new wf8((byte) 10);
+    public static final wf8 s = new wf8((byte) 11);
+    public static final wf8 t = new wf8((byte) 12);
     public static wf8 v;
     public final /* synthetic */ byte a;
 

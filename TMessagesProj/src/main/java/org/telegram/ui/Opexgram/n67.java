@@ -37,8 +37,8 @@ public final class n67 implements e5 {
     public int n = 0;
     public boolean o = true;
     public boolean r = true;
-    public final l67 u = new l67(this, 0);
-    public final l67 v = new l67(this, 1);
+    public final l67 u = new l67(this, (byte) 0);
+    public final l67 v = new l67(this, (byte) 1);
     public final a76 w = new a76((Object) this, (byte) 2);
 
     public n67(Activity activity, boolean z) {

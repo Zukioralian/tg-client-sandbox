@@ -1,0 +1,76 @@
+package org.telegram.ui.Opexgram;
+import java.net.InetAddress;
+import java.net.URI;
+import java.net.URL;
+import java.util.BitSet;
+import java.util.Currency;
+import java.util.Locale;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicIntegerArray;
+
+public abstract class iq6 {
+    public static final yp6 A;
+    public static final wp6 B;
+    public static final yp6 a = new yp6(Class.class, new mp6().nullSafe(), (byte) 0);
+    public static final yp6 b = new yp6(BitSet.class, new xp6().nullSafe(), (byte) 0);
+    public static final bq6 c;
+    public static final zp6 d;
+    public static final zp6 e;
+    public static final zp6 f;
+    public static final zp6 g;
+    public static final yp6 h;
+    public static final yp6 i;
+    public static final yp6 j;
+    public static final dp6 k;
+    public static final zp6 l;
+    public static final ip6 m;
+    public static final jp6 n;
+    public static final kp6 o;
+    public static final yp6 p;
+    public static final yp6 q;
+    public static final yp6 r;
+    public static final yp6 s;
+    public static final yp6 t;
+    public static final yp6 u;
+    public static final yp6 v;
+    public static final yp6 w;
+    public static final u34 x;
+    public static final yp6 y;
+    public static final vp6 z;
+
+    static {
+        aq6 aq6Var = new aq6();
+        c = new bq6();
+        d = new zp6(Boolean.TYPE, Boolean.class, aq6Var);
+        e = new zp6(Byte.TYPE, Byte.class, new cq6());
+        f = new zp6(Short.TYPE, Short.class, new dq6());
+        g = new zp6(Integer.TYPE, Integer.class, new eq6());
+        h = new yp6(AtomicInteger.class, new fq6().nullSafe(), (byte) 0);
+        i = new yp6(AtomicBoolean.class, new gq6().nullSafe(), (byte) 0);
+        j = new yp6(AtomicIntegerArray.class, new cp6().nullSafe(), (byte) 0);
+        k = new dp6();
+        new ep6();
+        new fp6();
+        l = new zp6(Character.TYPE, Character.class, new gp6());
+        hp6 hp6Var = new hp6();
+        m = new ip6();
+        n = new jp6();
+        o = new kp6();
+        p = new yp6(String.class, hp6Var, (byte) 0);
+        q = new yp6(StringBuilder.class, new lp6(), (byte) 0);
+        r = new yp6(StringBuffer.class, new np6(), (byte) 0);
+        s = new yp6(URL.class, new op6(), (byte) 0);
+        t = new yp6(URI.class, new pp6(), (byte) 0);
+        u = new yp6(InetAddress.class, new qp6(), (byte) 1);
+        v = new yp6(UUID.class, new rp6(), (byte) 0);
+        w = new yp6(Currency.class, new sp6().nullSafe(), (byte) 0);
+        x = new u34(new tp6(), (byte) 1);
+        y = new yp6(Locale.class, new up6(), (byte) 0);
+        vp6 vp6Var = new vp6();
+        z = vp6Var;
+        A = new yp6(qp2.class, vp6Var, (byte) 1);
+        B = new wp6();
+    }
+}

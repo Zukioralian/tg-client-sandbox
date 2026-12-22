@@ -12,7 +12,7 @@ public final class sz0 extends x2 {
     public final String d;
     public final Integer e;
     public static final sz0 f = new sz0(0, null, null);
-    public static final Parcelable.Creator<sz0> CREATOR = new ke7(2);
+    public static final Parcelable.Creator<sz0> CREATOR = new ke7((byte) 2);
 
     public sz0(int i, int i2, PendingIntent pendingIntent, String str, Integer num) {
         this.a = i;

@@ -16,4 +16,8 @@ public final class nl2 implements z45, tn5 {
     public final Object get() {
         return this.a;
     }
+
+    public nl2(Object obj) {
+        this.a = obj;
+    }
 }

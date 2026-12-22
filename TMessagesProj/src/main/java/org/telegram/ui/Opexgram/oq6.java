@@ -1,0 +1,250 @@
+package org.telegram.ui.Opexgram;
+import android.content.Context;
+import android.content.res.AssetManager;
+import android.content.res.Resources;
+import android.graphics.Typeface;
+import android.graphics.fonts.FontVariationAxis;
+import android.net.Uri;
+import android.os.ParcelFileDescriptor;
+import android.util.Log;
+import java.util.Collections;
+import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.nio.ByteBuffer;
+import java.util.HashMap;
+import java.util.Map;
+
+public class oq6 extends mq6 {
+    public final Class f;
+    public final Constructor g;
+    public final Method h;
+    public final Method i;
+    public final Method j;
+    public final Method k;
+    public final Method l;
+
+    public oq6() {
+        Method method;
+        Constructor<?> constructor;
+        Method method2;
+        Method method3;
+        Method method4;
+        Method method5;
+        Class<?> cls = null;
+        try {
+            Class<?> cls2 = Class.forName("android.graphics.FontFamily");
+            constructor = cls2.getConstructor(null);
+            method2 = k(cls2);
+            Class<?> cls3 = Integer.TYPE;
+            method3 = cls2.getMethod("addFontFromBuffer", ByteBuffer.class, cls3, FontVariationAxis[].class, cls3, cls3);
+            method4 = cls2.getMethod("freeze", null);
+            method5 = cls2.getMethod("abortCreation", null);
+            method = l(cls2);
+            cls = cls2;
+        } catch (ClassNotFoundException | NoSuchMethodException e) {
+            Log.e("TypefaceCompatApi26Impl", "Unable to collect necessary methods for class ".concat(e.getClass().getName()), e);
+            method = null;
+            constructor = null;
+            method2 = null;
+            method3 = null;
+            method4 = null;
+            method5 = null;
+        }
+        this.f = cls;
+        this.g = constructor;
+        this.h = method2;
+        this.i = method3;
+        this.j = method4;
+        this.k = method5;
+        this.l = method;
+    }
+
+    public static Method k(Class cls) {
+        Class<?> cls2 = Integer.TYPE;
+        return cls.getMethod("addFontFromAssetManager", AssetManager.class, String.class, cls2, Boolean.TYPE, cls2, cls2, cls2, FontVariationAxis[].class);
+    }
+
+    @Override // mq6, c39
+    public final Typeface a(Context context, n02 n02Var, Resources resources, int i) {
+        Object obj;
+        if (this.h == null) {
+            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
+            return super.a(context, n02Var, resources, i);
+        }
+        try {
+            obj = this.g.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            o02[] o02VarArr = n02Var.a;
+            int length = o02VarArr.length;
+            int i2 = 0;
+            while (true) {
+                if (i2 < length) {
+                    o02 o02Var = o02VarArr[i2];
+                    String str = o02Var.a;
+                    int i3 = o02Var.e;
+                    int i4 = o02Var.b;
+                    boolean z = o02Var.c;
+                    FontVariationAxis[] fromFontVariationSettings = FontVariationAxis.fromFontVariationSettings(o02Var.d);
+                    oq6 oq6Var = this;
+                    Context context2 = context;
+                    if (oq6Var.h(context2, obj, str, i3, i4, z ? 1 : 0, fromFontVariationSettings)) {
+                        i2++;
+                        this = oq6Var;
+                        context = context2;
+                    } else {
+                        try {
+                            oq6Var.k.invoke(obj, null);
+                            break;
+                        } catch (IllegalAccessException | InvocationTargetException unused2) {
+                        }
+                    }
+                } else {
+                    oq6 oq6Var2 = this;
+                    if (oq6Var2.j(obj)) {
+                        return oq6Var2.i(obj);
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override // mq6, c39
+    public final Typeface b(Context context, r02[] r02VarArr, int i) {
+        Object obj;
+        Typeface i2;
+        boolean z;
+        if (r02VarArr.length >= 1) {
+            if (this.h == null) {
+                Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
+                r02 e = c39.e(r02VarArr, i);
+                try {
+                    ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(e.a, "r", null);
+                    if (openFileDescriptor != null) {
+                        try {
+                            Typeface build = new Typeface.Builder(openFileDescriptor.getFileDescriptor()).setWeight(e.c).setItalic(e.d).build();
+                            openFileDescriptor.close();
+                            return build;
+                        } finally {
+                        }
+                    } else if (openFileDescriptor != null) {
+                        openFileDescriptor.close();
+                        return null;
+                    }
+                } catch (IOException | IllegalAccessException | InvocationTargetException unused) {
+                }
+            } else {
+                HashMap hashMap = new HashMap();
+                for (r02 r02Var : r02VarArr) {
+                    if (r02Var.e == 0) {
+                        Uri uri = r02Var.a;
+                        if (!hashMap.containsKey(uri)) {
+                            hashMap.put(uri, d39.d(context, uri));
+                        }
+                    }
+                }
+                Map unmodifiableMap = Collections.unmodifiableMap(hashMap);
+                try {
+                    obj = this.g.newInstance(null);
+                } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused2) {
+                    obj = null;
+                }
+                if (obj != null) {
+                    int length = r02VarArr.length;
+                    int i3 = 0;
+                    boolean z2 = false;
+                    while (true) {
+                        Method method = this.k;
+                        if (i3 < length) {
+                            r02 r02Var2 = r02VarArr[i3];
+                            ByteBuffer byteBuffer = (ByteBuffer) unmodifiableMap.get(r02Var2.a);
+                            if (byteBuffer != null) {
+                                try {
+                                    z = ((Boolean) this.i.invoke(obj, byteBuffer, Integer.valueOf(r02Var2.b), null, Integer.valueOf(r02Var2.c), Integer.valueOf(r02Var2.d ? 1 : 0))).booleanValue();
+                                } catch (IllegalAccessException | InvocationTargetException unused3) {
+                                    z = false;
+                                }
+                                if (!z) {
+                                    method.invoke(obj, null);
+                                    break;
+                                }
+                                z2 = true;
+                            }
+                            i3++;
+                            z2 = z2;
+                        } else if (!z2) {
+                            method.invoke(obj, null);
+                        } else if (j(obj) && (i2 = i(obj)) != null) {
+                            return Typeface.create(i2, i);
+                        }
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    @Override // c39
+    public final Typeface d(Context context, Resources resources, int i, String str, int i2) {
+        Object obj;
+        if (this.h == null) {
+            Log.w("TypefaceCompatApi26Impl", "Unable to collect necessary private methods. Fallback to legacy implementation.");
+            return super.d(context, resources, i, str, i2);
+        }
+        try {
+            obj = this.g.newInstance(null);
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException unused) {
+            obj = null;
+        }
+        if (obj != null) {
+            if (!h(context, obj, str, 0, -1, -1, null)) {
+                try {
+                    this.k.invoke(obj, null);
+                } catch (IllegalAccessException | InvocationTargetException unused2) {
+                }
+            } else if (j(obj)) {
+                return i(obj);
+            }
+        }
+        return null;
+    }
+
+    public final boolean h(Context context, Object obj, String str, int i, int i2, int i3, FontVariationAxis[] fontVariationAxisArr) {
+        try {
+            return ((Boolean) this.h.invoke(obj, context.getAssets(), str, 0, Boolean.FALSE, Integer.valueOf(i), Integer.valueOf(i2), Integer.valueOf(i3), fontVariationAxisArr)).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return false;
+        }
+    }
+
+    public Typeface i(Object obj) {
+        try {
+            Object newInstance = Array.newInstance((Class<?>) this.f, 1);
+            Array.set(newInstance, 0, obj);
+            return (Typeface) this.l.invoke(null, newInstance, -1, -1);
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return null;
+        }
+    }
+
+    public final boolean j(Object obj) {
+        try {
+            return ((Boolean) this.j.invoke(obj, null)).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException unused) {
+            return false;
+        }
+    }
+
+    public Method l(Class cls) {
+        Class cls2 = Integer.TYPE;
+        Method declaredMethod = Typeface.class.getDeclaredMethod("createFromFamiliesWithDefault", Array.newInstance((Class<?>) cls, 1).getClass(), cls2, cls2);
+        declaredMethod.setAccessible(true);
+        return declaredMethod;
+    }
+}

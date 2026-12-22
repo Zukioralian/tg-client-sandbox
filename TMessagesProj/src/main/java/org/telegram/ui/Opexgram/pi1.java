@@ -71,7 +71,7 @@ import org.webrtc.RtpSender;
 import org.webrtc.RtpTransceiver;
 import org.webrtc.StatsObserver;
 
-public final /* synthetic */ class pi1 implements DictationModels.Progress, SuccessContinuation, RecyclerListView.OnItemClickListenerExtended, AlertDialog.OnButtonClickListener, vk, m01, MessagesController.NewMessageCallback, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, xb5, ChatAttachAlertLocationLayout.LocationActivityDelegate, li5, TwoStepVerificationActivity.TwoStepVerificationActivityDelegate, DialogsActivity.DialogsActivityDelegate, StoryViewer.HolderDrawAbove {
+public final /* synthetic */ class pi1 implements DictationModels.Progress, SuccessContinuation, RecyclerListView.OnItemClickListenerExtended, AlertDialog.OnButtonClickListener, m01, MessagesController.NewMessageCallback, NativeLifecycleLock.NativeCallable, NativeLifecycleLock.NativeRunnable, xb5, ChatAttachAlertLocationLayout.LocationActivityDelegate, li5, TwoStepVerificationActivity.TwoStepVerificationActivityDelegate, DialogsActivity.DialogsActivityDelegate, StoryViewer.HolderDrawAbove {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -570,8 +570,17 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
         this.d = obj3;
     }
 
-    @Override // li5
-    public final hx2 apply(Object obj) {
+    public static vk asVk(final pi1 pi1Var) {
+        return new vk() {
+            @Override
+            public hx2 apply(Object obj) {
+                return pi1Var.applyHx2(obj);
+            }
+        };
+    }
+
+    @Override // vk
+    public final hx2 applyHx2(Object obj) {
         byte b = this.a;
         byte b2 = 20;
         Object obj2 = this.d;

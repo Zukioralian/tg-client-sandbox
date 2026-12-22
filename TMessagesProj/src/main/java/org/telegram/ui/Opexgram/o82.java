@@ -279,7 +279,8 @@ public final class o82 implements Handler.Callback {
                 be4.c();
                 return false;
             case 3:
-                for (hb7 hb7Var2 : concurrentHashMap.values()) {
+                for (Object __obj1 : concurrentHashMap.values()) {
+                    hb7 hb7Var2 = (hb7) __obj1;
                     vy8.d(hb7Var2.o.t);
                     hb7Var2.m = null;
                     hb7Var2.o();

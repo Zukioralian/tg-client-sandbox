@@ -196,9 +196,9 @@ public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListe
         ok3 ok3Var = (ok3) this.b;
         switch (b) {
             case 22:
-                return wi3Var.i() ? lo8.c(new rr5(-100)) : et6.h0((hx2) ok3Var.e(wi3Var, rh3Var, i), new pi1((Object) wi3Var, (Object) rh3Var, obj, (byte) 4));
+                return wi3Var.i() ? lo8.c(new rr5(-100)) : et6.h0((hx2) ok3Var.e(wi3Var, rh3Var, i), pi1.asVk(new pi1((Object) wi3Var, (Object) rh3Var, obj, (byte) 4)));
             default:
-                return wi3Var.i() ? lo8.c(new rr5(-100)) : et6.h0((hx2) ok3Var.e(wi3Var, rh3Var, i), new pi1((Object) wi3Var, (Object) rh3Var, obj, (byte) 5));
+                return wi3Var.i() ? lo8.c(new rr5(-100)) : et6.h0((hx2) ok3Var.e(wi3Var, rh3Var, i), pi1.asVk(new pi1((Object) wi3Var, (Object) rh3Var, obj, (byte) 5)));
         }
     }
 

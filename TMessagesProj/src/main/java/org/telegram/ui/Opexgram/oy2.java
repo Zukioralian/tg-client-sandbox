@@ -6,7 +6,7 @@ public final class oy2 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public oy2(int i, long j) {
-        this.a = i;
+        this.a = (byte) i;
         this.b = j;
     }
 

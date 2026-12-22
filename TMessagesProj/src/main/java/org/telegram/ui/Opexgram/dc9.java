@@ -12,17 +12,17 @@ import java.util.logging.Logger;
 
 public final class dc9 implements jy0, ei8, g44, ag2, k83, v41, pu0, qu4, cm7, zo9 {
     public static dc9 b;
-    public static final dc9 c = new dc9(1);
-    public static final /* synthetic */ dc9 d = new dc9(3);
-    public static final dc9 e = new dc9(4);
-    public static final dc9 f = new dc9(5);
-    public static final dc9 h = new dc9(6);
-    public static final dc9 l = new dc9(7);
-    public static final dc9 n = new dc9(8);
-    public static final dc9 p = new dc9(9);
-    public static final dc9 r = new dc9(10);
-    public static final dc9 s = new dc9(11);
-    public static final dc9 t = new dc9(12);
+    public static final dc9 c = new dc9((byte) 1);
+    public static final /* synthetic */ dc9 d = new dc9((byte) 3);
+    public static final dc9 e = new dc9((byte) 4);
+    public static final dc9 f = new dc9((byte) 5);
+    public static final dc9 h = new dc9((byte) 6);
+    public static final dc9 l = new dc9((byte) 7);
+    public static final dc9 n = new dc9((byte) 8);
+    public static final dc9 p = new dc9((byte) 9);
+    public static final dc9 r = new dc9((byte) 10);
+    public static final dc9 s = new dc9((byte) 11);
+    public static final dc9 t = new dc9((byte) 12);
     public final /* synthetic */ byte a;
 
     public /* synthetic */ dc9(byte b2) {
@@ -42,7 +42,8 @@ public final class dc9 implements jy0, ei8, g44, ag2, k83, v41, pu0, qu4, cm7, z
             }
             Map l2 = o.l();
             l2.getClass();
-            for (Map.Entry entry : l2.entrySet()) {
+            for (Object __obj1 : l2.entrySet()) {
+                Map.Entry entry = (Map.Entry) __obj1;
                 String str = (String) entry.getKey();
                 zz4 zz4Var = (zz4) entry.getValue();
                 str.getClass();
@@ -109,7 +110,8 @@ public final class dc9 implements jy0, ei8, g44, ag2, k83, v41, pu0, qu4, cm7, z
         w52 a;
         Map a2 = ((by3) obj).a();
         sz4 n2 = uz4.n();
-        for (Map.Entry entry : a2.entrySet()) {
+        for (Object __obj2 : a2.entrySet()) {
+            Map.Entry entry = (Map.Entry) __obj2;
             pz4 pz4Var = (pz4) entry.getKey();
             Object value = entry.getValue();
             String str = pz4Var.a;

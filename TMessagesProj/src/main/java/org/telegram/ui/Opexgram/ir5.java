@@ -108,7 +108,8 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
 
     public static void A(long j, HashMap hashMap) {
         ArrayList arrayList = new ArrayList();
-        for (Map.Entry entry : hashMap.entrySet()) {
+        for (Object __obj1 : hashMap.entrySet()) {
+            Map.Entry entry = (Map.Entry) __obj1;
             if (((Long) entry.getValue()).longValue() <= j) {
                 arrayList.add(entry.getKey());
             }
@@ -861,7 +862,8 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
 
     public final m12 n(String str) {
         m12 findFragmentByWho;
-        for (t22 t22Var : ((HashMap) this.c).values()) {
+        for (Object __obj2 : ((HashMap) this.c).values()) {
+            t22 t22Var = (t22) __obj2;
             if (t22Var != null && (findFragmentByWho = t22Var.c.findFragmentByWho(str)) != null) {
                 return findFragmentByWho;
             }
@@ -990,7 +992,8 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
 
     public final ArrayList p() {
         ArrayList arrayList = new ArrayList();
-        for (t22 t22Var : ((HashMap) this.c).values()) {
+        for (Object __obj3 : ((HashMap) this.c).values()) {
+            t22 t22Var = (t22) __obj3;
             if (t22Var != null) {
                 arrayList.add(t22Var);
             }
@@ -1000,7 +1003,8 @@ public final class ir5 implements d90, y42, wa6, gy0, z45 {
 
     public final ArrayList q() {
         ArrayList arrayList = new ArrayList();
-        for (t22 t22Var : ((HashMap) this.c).values()) {
+        for (Object __obj4 : ((HashMap) this.c).values()) {
+            t22 t22Var = (t22) __obj4;
             if (t22Var != null) {
                 arrayList.add(t22Var.c);
             } else {

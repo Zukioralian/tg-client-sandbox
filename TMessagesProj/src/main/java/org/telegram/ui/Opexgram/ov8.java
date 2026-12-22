@@ -1,448 +1,257 @@
 package org.telegram.ui.Opexgram;
-import androidx.car.app.hardware.info.EnergyProfile;
 
-public enum ov8 implements kg7 {
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_FACE_CLOSE(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_FACE_LOAD(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_TEXT_DETECT(11),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_TEXT_CREATE(12),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_TEXT_CLOSE(13),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_TEXT_LOAD(14),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_BARCODE_DETECT(21),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_BARCODE_CREATE(22),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_BARCODE_CLOSE(23),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_BARCODE_LOAD(24),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_IMAGE_LABEL_DETECT(141),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(142),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(143),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_IMAGE_LABEL_LOAD(144),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(151),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(152),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(153),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(154),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(155),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(161),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(162),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(164),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(163),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(171),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(172),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(173),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(174),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(175),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(241),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(242),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(243),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(244),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(245),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(191),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(192),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(193),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(194),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(311),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(312),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(313),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(314),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(315),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(321),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(322),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(323),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(324),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(325),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(331),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(332),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(333),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(334),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(341),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(342),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(343),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(344),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(351),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(352),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(353),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(354),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(31),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(32),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(33),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(41),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(42),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(43),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(51),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(52),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(53),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(61),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(62),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(63),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(71),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(72),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(73),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(81),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(82),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(83),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(91),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(92),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(93),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(111),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(112),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(113),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(121),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(122),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(123),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(131),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(132),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(133),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(102),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(103),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(104),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(105),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(181),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(182),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(183),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(184),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(100),
-    /* JADX INFO: Fake field, exist only in values array */
-    MODEL_UPDATE(EnergyProfile.EVCONNECTOR_TYPE_OTHER),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(251),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(252),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(260),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(261),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(200),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(201),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(202),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(203),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(204),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(205),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(206),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(207),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(208),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(209),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(210),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(211),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(212),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(213),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(214),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(271),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(272),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(273),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(281),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(291),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(292),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(293),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_CREATE_INSTALLATION(301),
-    /* JADX INFO: Fake field, exist only in values array */
-    INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN(302),
-    INPUT_IMAGE_CONSTRUCTION(361),
-    /* JADX INFO: Fake field, exist only in values array */
-    HANDLE_LEAKED(371),
-    /* JADX INFO: Fake field, exist only in values array */
-    CAMERA_SOURCE(381),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_IMAGE_LABELING(391),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_LANGUAGE_ID(401),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_LANGUAGE_ID_CREATE(402),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_LANGUAGE_ID_INIT(403),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_LANGUAGE_ID_INFERENCE(404),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_LANGUAGE_ID_RELEASE(405),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_NLCLASSIFIER(411),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_NLCLASSIFIER_CREATE(412),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_NLCLASSIFIER_INIT(413),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_NLCLASSIFIER_INFERENCE(414),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_NLCLASSIFIER_RELEASE(415),
-    /* JADX INFO: Fake field, exist only in values array */
-    NLCLASSIFIER_CLIENT_LIBRARY(421),
-    /* JADX INFO: Fake field, exist only in values array */
-    NLCLASSIFIER_CLIENT_LIBRARY_CREATE(422),
-    /* JADX INFO: Fake field, exist only in values array */
-    NLCLASSIFIER_CLIENT_LIBRARY_CLASSIFY(423),
-    /* JADX INFO: Fake field, exist only in values array */
-    NLCLASSIFIER_CLIENT_LIBRARY_CLOSE(424),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_FACE_DETECTION(441),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_FACE_DETECTION_CREATE(461),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_FACE_DETECTION_INIT(462),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_FACE_DETECTION_INFERENCE(463),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_FACE_DETECTION_RELEASE(464),
-    /* JADX INFO: Fake field, exist only in values array */
-    ACCELERATION_ALLOWLIST_GET(431),
-    /* JADX INFO: Fake field, exist only in values array */
-    ACCELERATION_ALLOWLIST_FETCH(432),
-    /* JADX INFO: Fake field, exist only in values array */
-    ODML_IMAGE(442),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_BARCODE_DETECTION(443),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_BARCODE_DETECTION_CREATE(471),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_BARCODE_DETECTION_INIT(472),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_BARCODE_DETECTION_INFERENCE(473),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_BARCODE_DETECTION_RELEASE(474),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_BARCODE_DETECTION_INFERENCE_AFTER_RELEASE(475),
-    /* JADX INFO: Fake field, exist only in values array */
-    TOXICITY_DETECTION_CREATE_EVENT(451),
-    /* JADX INFO: Fake field, exist only in values array */
-    TOXICITY_DETECTION_LOAD_EVENT(452),
-    /* JADX INFO: Fake field, exist only in values array */
-    TOXICITY_DETECTION_INFERENCE_EVENT(453),
-    /* JADX INFO: Fake field, exist only in values array */
-    TOXICITY_DETECTION_DOWNLOAD_EVENT(454),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_CREATE(481),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_INIT(482),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_INFERENCE(483),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_RELEASE(484),
-    /* JADX INFO: Fake field, exist only in values array */
-    CODE_SCANNER_SCAN_API(491),
-    /* JADX INFO: Fake field, exist only in values array */
-    CODE_SCANNER_OPTIONAL_MODULE(492),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_EXPLICIT_CONTENT_CREATE(501),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_EXPLICIT_CONTENT_LOAD(502),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_EXPLICIT_CONTENT_DETECT(503),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_EXPLICIT_CONTENT_CLOSE(504),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_FACE_MESH_CREATE(511),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_FACE_MESH_LOAD(t90.AUDIO_CONTENT_BUFFER_SIZE),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_FACE_MESH_DETECT(513),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_FACE_MESH_CLOSE(514),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_SMART_REPLY_CREATE(521),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_SMART_REPLY_INIT(522),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_SMART_REPLY_INFERENCE(523),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_SMART_REPLY_RELEASE(524),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_TEXT_CREATE(531),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_TEXT_INIT(532),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_TEXT_INFERENCE(533),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_TEXT_RELEASE(534),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_IMAGE_QUALITY_ANALYSIS_CREATE(541),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_IMAGE_QUALITY_ANALYSIS_LOAD(542),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_IMAGE_QUALITY_ANALYSIS_DETECT(543),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_IMAGE_QUALITY_ANALYSIS_CLOSE(544),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_DOCUMENT_DETECT_CREATE(551),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_DOCUMENT_DETECT_INIT(552),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_DOCUMENT_DETECT_PROCESS(553),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_DOCUMENT_DETECT_RELEASE(554),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_DOCUMENT_CROP_CREATE(561),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_DOCUMENT_CROP_INIT(562),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_DOCUMENT_CROP_PROCESS(563),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_DOCUMENT_CROP_RELEASE(564),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_DOCUMENT_ENHANCE_CREATE(571),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_DOCUMENT_ENHANCE_INIT(572),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_DOCUMENT_ENHANCE_PROCESS(573),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_DOCUMENT_ENHANCE_RELEASE(574),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_IMAGE_QUALITY_ANALYSIS_CREATE(581),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_IMAGE_QUALITY_ANALYSIS_INIT(582),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_IMAGE_QUALITY_ANALYSIS_INFERENCE(583),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_IMAGE_QUALITY_ANALYSIS_RELEASE(584),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_IMAGE_CAPTIONING_CREATE(591),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_IMAGE_CAPTIONING_INIT(592),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_IMAGE_CAPTIONING_INFERENCE(593),
-    /* JADX INFO: Fake field, exist only in values array */
-    OPTIONAL_MODULE_IMAGE_CAPTIONING_RELEASE(594),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_IMAGE_CAPTIONING_CREATE(601),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_IMAGE_CAPTIONING_LOAD(602),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_IMAGE_CAPTIONING_INFERENCE(603),
-    /* JADX INFO: Fake field, exist only in values array */
-    ON_DEVICE_IMAGE_CAPTIONING_CLOSE(604);
+public final class ov8 implements kg7 {
+
+    private static final ov8[] c = {
+        new ov8("UNKNOWN_EVENT", 0, 0),
+        new ov8("ON_DEVICE_FACE_DETECT", 1, 1),
+        new ov8("ON_DEVICE_FACE_CREATE", 2, 2),
+        new ov8("ON_DEVICE_FACE_CLOSE", 3, 3),
+        new ov8("ON_DEVICE_FACE_LOAD", 4, 4),
+        new ov8("ON_DEVICE_TEXT_DETECT", 5, 11),
+        new ov8("ON_DEVICE_TEXT_CREATE", 6, 12),
+        new ov8("ON_DEVICE_TEXT_CLOSE", 7, 13),
+        new ov8("ON_DEVICE_TEXT_LOAD", 8, 14),
+        new ov8("ON_DEVICE_BARCODE_DETECT", 9, 21),
+        new ov8("ON_DEVICE_BARCODE_CREATE", 10, 22),
+        new ov8("ON_DEVICE_BARCODE_CLOSE", 11, 23),
+        new ov8("ON_DEVICE_BARCODE_LOAD", 12, 24),
+        new ov8("ON_DEVICE_IMAGE_LABEL_DETECT", 13, 141),
+        new ov8("ON_DEVICE_IMAGE_LABEL_CREATE", 14, 142),
+        new ov8("ON_DEVICE_IMAGE_LABEL_CLOSE", 15, 143),
+        new ov8("ON_DEVICE_IMAGE_LABEL_LOAD", 16, 144),
+        new ov8("ON_DEVICE_SMART_REPLY_DETECT", 17, 151),
+        new ov8("ON_DEVICE_SMART_REPLY_CREATE", 18, 152),
+        new ov8("ON_DEVICE_SMART_REPLY_CLOSE", 19, 153),
+        new ov8("ON_DEVICE_SMART_REPLY_BLACKLIST_UPDATE", 20, 154),
+        new ov8("ON_DEVICE_SMART_REPLY_LOAD", 21, 155),
+        new ov8("ON_DEVICE_LANGUAGE_IDENTIFICATION_DETECT", 22, 161),
+        new ov8("ON_DEVICE_LANGUAGE_IDENTIFICATION_CREATE", 23, 162),
+        new ov8("ON_DEVICE_LANGUAGE_IDENTIFICATION_LOAD", 24, 164),
+        new ov8("ON_DEVICE_LANGUAGE_IDENTIFICATION_CLOSE", 25, 163),
+        new ov8("ON_DEVICE_TRANSLATOR_TRANSLATE", 26, 171),
+        new ov8("ON_DEVICE_TRANSLATOR_CREATE", 27, 172),
+        new ov8("ON_DEVICE_TRANSLATOR_LOAD", 28, 173),
+        new ov8("ON_DEVICE_TRANSLATOR_CLOSE", 29, 174),
+        new ov8("ON_DEVICE_TRANSLATOR_DOWNLOAD", 30, 175),
+        new ov8("ON_DEVICE_ENTITY_EXTRACTION_ANNOTATE", 31, 241),
+        new ov8("ON_DEVICE_ENTITY_EXTRACTION_CREATE", 32, 242),
+        new ov8("ON_DEVICE_ENTITY_EXTRACTION_LOAD", 33, 243),
+        new ov8("ON_DEVICE_ENTITY_EXTRACTION_CLOSE", 34, 244),
+        new ov8("ON_DEVICE_ENTITY_EXTRACTION_DOWNLOAD", 35, 245),
+        new ov8("ON_DEVICE_OBJECT_CREATE", 36, 191),
+        new ov8("ON_DEVICE_OBJECT_LOAD", 37, 192),
+        new ov8("ON_DEVICE_OBJECT_INFERENCE", 38, 193),
+        new ov8("ON_DEVICE_OBJECT_CLOSE", 39, 194),
+        new ov8("ON_DEVICE_DI_CREATE", 40, 311),
+        new ov8("ON_DEVICE_DI_LOAD", 41, 312),
+        new ov8("ON_DEVICE_DI_DOWNLOAD", 42, 313),
+        new ov8("ON_DEVICE_DI_RECOGNIZE", 43, 314),
+        new ov8("ON_DEVICE_DI_CLOSE", 44, 315),
+        new ov8("ON_DEVICE_POSE_CREATE", 45, 321),
+        new ov8("ON_DEVICE_POSE_LOAD", 46, 322),
+        new ov8("ON_DEVICE_POSE_INFERENCE", 47, 323),
+        new ov8("ON_DEVICE_POSE_CLOSE", 48, 324),
+        new ov8("ON_DEVICE_POSE_PRELOAD", 49, 325),
+        new ov8("ON_DEVICE_SEGMENTATION_CREATE", 50, 331),
+        new ov8("ON_DEVICE_SEGMENTATION_LOAD", 51, 332),
+        new ov8("ON_DEVICE_SEGMENTATION_INFERENCE", 52, 333),
+        new ov8("ON_DEVICE_SEGMENTATION_CLOSE", 53, 334),
+        new ov8("CUSTOM_OBJECT_CREATE", 54, 341),
+        new ov8("CUSTOM_OBJECT_LOAD", 55, 342),
+        new ov8("CUSTOM_OBJECT_INFERENCE", 56, 343),
+        new ov8("CUSTOM_OBJECT_CLOSE", 57, 344),
+        new ov8("CUSTOM_IMAGE_LABEL_CREATE", 58, 351),
+        new ov8("CUSTOM_IMAGE_LABEL_LOAD", 59, 352),
+        new ov8("CUSTOM_IMAGE_LABEL_DETECT", 60, 353),
+        new ov8("CUSTOM_IMAGE_LABEL_CLOSE", 61, 354),
+        new ov8("CLOUD_FACE_DETECT", 62, 31),
+        new ov8("CLOUD_FACE_CREATE", 63, 32),
+        new ov8("CLOUD_FACE_CLOSE", 64, 33),
+        new ov8("CLOUD_CROP_HINTS_CREATE", 65, 41),
+        new ov8("CLOUD_CROP_HINTS_DETECT", 66, 42),
+        new ov8("CLOUD_CROP_HINTS_CLOSE", 67, 43),
+        new ov8("CLOUD_DOCUMENT_TEXT_CREATE", 68, 51),
+        new ov8("CLOUD_DOCUMENT_TEXT_DETECT", 69, 52),
+        new ov8("CLOUD_DOCUMENT_TEXT_CLOSE", 70, 53),
+        new ov8("CLOUD_IMAGE_PROPERTIES_CREATE", 71, 61),
+        new ov8("CLOUD_IMAGE_PROPERTIES_DETECT", 72, 62),
+        new ov8("CLOUD_IMAGE_PROPERTIES_CLOSE", 73, 63),
+        new ov8("CLOUD_IMAGE_LABEL_CREATE", 74, 71),
+        new ov8("CLOUD_IMAGE_LABEL_DETECT", 75, 72),
+        new ov8("CLOUD_IMAGE_LABEL_CLOSE", 76, 73),
+        new ov8("CLOUD_LANDMARK_CREATE", 77, 81),
+        new ov8("CLOUD_LANDMARK_DETECT", 78, 82),
+        new ov8("CLOUD_LANDMARK_CLOSE", 79, 83),
+        new ov8("CLOUD_LOGO_CREATE", 80, 91),
+        new ov8("CLOUD_LOGO_DETECT", 81, 92),
+        new ov8("CLOUD_LOGO_CLOSE", 82, 93),
+        new ov8("CLOUD_SAFE_SEARCH_CREATE", 83, 111),
+        new ov8("CLOUD_SAFE_SEARCH_DETECT", 84, 112),
+        new ov8("CLOUD_SAFE_SEARCH_CLOSE", 85, 113),
+        new ov8("CLOUD_TEXT_CREATE", 86, 121),
+        new ov8("CLOUD_TEXT_DETECT", 87, 122),
+        new ov8("CLOUD_TEXT_CLOSE", 88, 123),
+        new ov8("CLOUD_WEB_SEARCH_CREATE", 89, 131),
+        new ov8("CLOUD_WEB_SEARCH_DETECT", 90, 132),
+        new ov8("CLOUD_WEB_SEARCH_CLOSE", 91, 133),
+        new ov8("CUSTOM_MODEL_RUN", 92, 102),
+        new ov8("CUSTOM_MODEL_CREATE", 93, 103),
+        new ov8("CUSTOM_MODEL_CLOSE", 94, 104),
+        new ov8("CUSTOM_MODEL_LOAD", 95, 105),
+        new ov8("AUTOML_IMAGE_LABELING_RUN", 96, 181),
+        new ov8("AUTOML_IMAGE_LABELING_CREATE", 97, 182),
+        new ov8("AUTOML_IMAGE_LABELING_CLOSE", 98, 183),
+        new ov8("AUTOML_IMAGE_LABELING_LOAD", 99, 184),
+        new ov8("MODEL_DOWNLOAD", 100, 100),
+        new ov8("MODEL_UPDATE", 101, 101),
+        new ov8("REMOTE_MODEL_IS_DOWNLOADED", 102, 251),
+        new ov8("REMOTE_MODEL_DELETE_ON_DEVICE", 103, 252),
+        new ov8("ACCELERATION_ANALYTICS", 104, 260),
+        new ov8("PIPELINE_ACCELERATION_ANALYTICS", 105, 261),
+        new ov8("AGGREGATED_AUTO_ML_IMAGE_LABELING_INFERENCE", 106, 200),
+        new ov8("AGGREGATED_CUSTOM_MODEL_INFERENCE", 107, 201),
+        new ov8("AGGREGATED_ON_DEVICE_BARCODE_DETECTION", 108, 202),
+        new ov8("AGGREGATED_ON_DEVICE_FACE_DETECTION", 109, 203),
+        new ov8("AGGREGATED_ON_DEVICE_IMAGE_LABEL_DETECTION", 110, 204),
+        new ov8("AGGREGATED_ON_DEVICE_OBJECT_INFERENCE", 111, 205),
+        new ov8("AGGREGATED_ON_DEVICE_TEXT_DETECTION", 112, 206),
+        new ov8("AGGREGATED_ON_DEVICE_POSE_DETECTION", 113, 207),
+        new ov8("AGGREGATED_ON_DEVICE_SEGMENTATION", 114, 208),
+        new ov8("AGGREGATED_CUSTOM_OBJECT_INFERENCE", 115, 209),
+        new ov8("AGGREGATED_CUSTOM_IMAGE_LABEL_DETECTION", 116, 210),
+        new ov8("AGGREGATED_ON_DEVICE_EXPLICIT_CONTENT_DETECTION", 117, 211),
+        new ov8("AGGREGATED_ON_DEVICE_FACE_MESH_DETECTION", 118, 212),
+        new ov8("AGGREGATED_ON_DEVICE_IMAGE_QUALITY_ANALYSIS_DETECTION", 119, 213),
+        new ov8("AGGREGATED_ON_DEVICE_IMAGE_CAPTIONING_INFERENCE", 120, 214),
+        new ov8("REMOTE_CONFIG_FETCH", 121, 271),
+        new ov8("REMOTE_CONFIG_ACTIVATE", 122, 272),
+        new ov8("REMOTE_CONFIG_LOAD", 123, 273),
+        new ov8("REMOTE_CONFIG_FRC_FETCH", 124, 281),
+        new ov8("INSTALLATION_ID_INIT", 125, 291),
+        new ov8("INSTALLATION_ID_REGISTER_NEW_ID", 126, 292),
+        new ov8("INSTALLATION_ID_REFRESH_TEMPORARY_TOKEN", 127, 293),
+        new ov8("INSTALLATION_ID_FIS_CREATE_INSTALLATION", 128, 301),
+        new ov8("INSTALLATION_ID_FIS_GENERATE_AUTH_TOKEN", 129, 302),
+        new ov8("INPUT_IMAGE_CONSTRUCTION", 130, 361),
+        new ov8("HANDLE_LEAKED", 131, 371),
+        new ov8("CAMERA_SOURCE", 132, 381),
+        new ov8("OPTIONAL_MODULE_IMAGE_LABELING", 133, 391),
+        new ov8("OPTIONAL_MODULE_LANGUAGE_ID", 134, 401),
+        new ov8("OPTIONAL_MODULE_LANGUAGE_ID_CREATE", 135, 402),
+        new ov8("OPTIONAL_MODULE_LANGUAGE_ID_INIT", 136, 403),
+        new ov8("OPTIONAL_MODULE_LANGUAGE_ID_INFERENCE", 137, 404),
+        new ov8("OPTIONAL_MODULE_LANGUAGE_ID_RELEASE", 138, 405),
+        new ov8("OPTIONAL_MODULE_NLCLASSIFIER", 139, 411),
+        new ov8("OPTIONAL_MODULE_NLCLASSIFIER_CREATE", 140, 412),
+        new ov8("OPTIONAL_MODULE_NLCLASSIFIER_INIT", 141, 413),
+        new ov8("OPTIONAL_MODULE_NLCLASSIFIER_INFERENCE", 142, 414),
+        new ov8("OPTIONAL_MODULE_NLCLASSIFIER_RELEASE", 143, 415),
+        new ov8("NLCLASSIFIER_CLIENT_LIBRARY", 144, 421),
+        new ov8("NLCLASSIFIER_CLIENT_LIBRARY_CREATE", 145, 422),
+        new ov8("NLCLASSIFIER_CLIENT_LIBRARY_CLASSIFY", 146, 423),
+        new ov8("NLCLASSIFIER_CLIENT_LIBRARY_CLOSE", 147, 424),
+        new ov8("OPTIONAL_MODULE_FACE_DETECTION", 148, 441),
+        new ov8("OPTIONAL_MODULE_FACE_DETECTION_CREATE", 149, 461),
+        new ov8("OPTIONAL_MODULE_FACE_DETECTION_INIT", 150, 462),
+        new ov8("OPTIONAL_MODULE_FACE_DETECTION_INFERENCE", 151, 463),
+        new ov8("OPTIONAL_MODULE_FACE_DETECTION_RELEASE", 152, 464),
+        new ov8("ACCELERATION_ALLOWLIST_GET", 153, 431),
+        new ov8("ACCELERATION_ALLOWLIST_FETCH", 154, 432),
+        new ov8("ODML_IMAGE", 155, 442),
+        new ov8("OPTIONAL_MODULE_BARCODE_DETECTION", 156, 443),
+        new ov8("OPTIONAL_MODULE_BARCODE_DETECTION_CREATE", 157, 471),
+        new ov8("OPTIONAL_MODULE_BARCODE_DETECTION_INIT", 158, 472),
+        new ov8("OPTIONAL_MODULE_BARCODE_DETECTION_INFERENCE", 159, 473),
+        new ov8("OPTIONAL_MODULE_BARCODE_DETECTION_RELEASE", 160, 474),
+        new ov8("OPTIONAL_MODULE_BARCODE_DETECTION_INFERENCE_AFTER_RELEASE", 161, 475),
+        new ov8("TOXICITY_DETECTION_CREATE_EVENT", 162, 451),
+        new ov8("TOXICITY_DETECTION_LOAD_EVENT", 163, 452),
+        new ov8("TOXICITY_DETECTION_INFERENCE_EVENT", 164, 453),
+        new ov8("TOXICITY_DETECTION_DOWNLOAD_EVENT", 165, 454),
+        new ov8("OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_CREATE", 166, 481),
+        new ov8("OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_INIT", 167, 482),
+        new ov8("OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_INFERENCE", 168, 483),
+        new ov8("OPTIONAL_MODULE_CUSTOM_IMAGE_LABELING_RELEASE", 169, 484),
+        new ov8("CODE_SCANNER_SCAN_API", 170, 491),
+        new ov8("CODE_SCANNER_OPTIONAL_MODULE", 171, 492),
+        new ov8("ON_DEVICE_EXPLICIT_CONTENT_CREATE", 172, 501),
+        new ov8("ON_DEVICE_EXPLICIT_CONTENT_LOAD", 173, 502),
+        new ov8("ON_DEVICE_EXPLICIT_CONTENT_DETECT", 174, 503),
+        new ov8("ON_DEVICE_EXPLICIT_CONTENT_CLOSE", 175, 504),
+        new ov8("ON_DEVICE_FACE_MESH_CREATE", 176, 511),
+        new ov8("ON_DEVICE_FACE_MESH_LOAD", 177, 512),
+        new ov8("ON_DEVICE_FACE_MESH_DETECT", 178, 513),
+        new ov8("ON_DEVICE_FACE_MESH_CLOSE", 179, 514),
+        new ov8("OPTIONAL_MODULE_SMART_REPLY_CREATE", 180, 521),
+        new ov8("OPTIONAL_MODULE_SMART_REPLY_INIT", 181, 522),
+        new ov8("OPTIONAL_MODULE_SMART_REPLY_INFERENCE", 182, 523),
+        new ov8("OPTIONAL_MODULE_SMART_REPLY_RELEASE", 183, 524),
+        new ov8("OPTIONAL_MODULE_TEXT_CREATE", 184, 531),
+        new ov8("OPTIONAL_MODULE_TEXT_INIT", 185, 532),
+        new ov8("OPTIONAL_MODULE_TEXT_INFERENCE", 186, 533),
+        new ov8("OPTIONAL_MODULE_TEXT_RELEASE", 187, 534),
+        new ov8("ON_DEVICE_IMAGE_QUALITY_ANALYSIS_CREATE", 188, 541),
+        new ov8("ON_DEVICE_IMAGE_QUALITY_ANALYSIS_LOAD", 189, 542),
+        new ov8("ON_DEVICE_IMAGE_QUALITY_ANALYSIS_DETECT", 190, 543),
+        new ov8("ON_DEVICE_IMAGE_QUALITY_ANALYSIS_CLOSE", 191, 544),
+        new ov8("OPTIONAL_MODULE_DOCUMENT_DETECT_CREATE", 192, 551),
+        new ov8("OPTIONAL_MODULE_DOCUMENT_DETECT_INIT", 193, 552),
+        new ov8("OPTIONAL_MODULE_DOCUMENT_DETECT_PROCESS", 194, 553),
+        new ov8("OPTIONAL_MODULE_DOCUMENT_DETECT_RELEASE", 195, 554),
+        new ov8("OPTIONAL_MODULE_DOCUMENT_CROP_CREATE", 196, 561),
+        new ov8("OPTIONAL_MODULE_DOCUMENT_CROP_INIT", 197, 562),
+        new ov8("OPTIONAL_MODULE_DOCUMENT_CROP_PROCESS", 198, 563),
+        new ov8("OPTIONAL_MODULE_DOCUMENT_CROP_RELEASE", 199, 564),
+        new ov8("OPTIONAL_MODULE_DOCUMENT_ENHANCE_CREATE", 200, 571),
+        new ov8("OPTIONAL_MODULE_DOCUMENT_ENHANCE_INIT", 201, 572),
+        new ov8("OPTIONAL_MODULE_DOCUMENT_ENHANCE_PROCESS", 202, 573),
+        new ov8("OPTIONAL_MODULE_DOCUMENT_ENHANCE_RELEASE", 203, 574),
+        new ov8("OPTIONAL_MODULE_IMAGE_QUALITY_ANALYSIS_CREATE", 204, 581),
+        new ov8("OPTIONAL_MODULE_IMAGE_QUALITY_ANALYSIS_INIT", 205, 582),
+        new ov8("OPTIONAL_MODULE_IMAGE_QUALITY_ANALYSIS_INFERENCE", 206, 583),
+        new ov8("OPTIONAL_MODULE_IMAGE_QUALITY_ANALYSIS_RELEASE", 207, 584),
+        new ov8("OPTIONAL_MODULE_IMAGE_CAPTIONING_CREATE", 208, 591),
+        new ov8("OPTIONAL_MODULE_IMAGE_CAPTIONING_INIT", 209, 592),
+        new ov8("OPTIONAL_MODULE_IMAGE_CAPTIONING_INFERENCE", 210, 593),
+        new ov8("OPTIONAL_MODULE_IMAGE_CAPTIONING_RELEASE", 211, 594),
+        new ov8("ON_DEVICE_IMAGE_CAPTIONING_CREATE", 212, 601),
+        new ov8("ON_DEVICE_IMAGE_CAPTIONING_LOAD", 213, 602),
+        new ov8("ON_DEVICE_IMAGE_CAPTIONING_INFERENCE", 214, 603),
+        new ov8("ON_DEVICE_IMAGE_CAPTIONING_CLOSE", 215, 604)
+    };
+
+    public static final ov8 b = c[130];
 
     public final short a;
+    private final String name;
+    private final int ordinal;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    ov8(int i) {
-        this.a = i;
+    private ov8(String name, int ordinal, int value) {
+        this.name = name;
+        this.ordinal = ordinal;
+        this.a = (short) value;
+    }
+
+    public static ov8[] values() {
+        return c.clone();
+    }
+
+    public String name() {
+        return this.name;
+    }
+
+    public int ordinal() {
+        return this.ordinal;
     }
 
     @Override // kg7
     public final int zza() {
         return this.a;
+    }
+
+    @Override
+    public String toString() {
+        return this.name;
     }
 }

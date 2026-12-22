@@ -82,7 +82,8 @@ public final class by3 {
             if (linkedHashMap != linkedHashMap2) {
                 if (linkedHashMap.size() == linkedHashMap2.size()) {
                     if (!linkedHashMap.isEmpty()) {
-                        for (Map.Entry entry : linkedHashMap.entrySet()) {
+                        for (Object __obj1 : linkedHashMap.entrySet()) {
+                            Map.Entry entry = (Map.Entry) __obj1;
                             Object obj2 = linkedHashMap2.get(entry.getKey());
                             if (obj2 != null) {
                                 Object value = entry.getValue();

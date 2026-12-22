@@ -910,7 +910,8 @@ public final class ny0 implements gy0, wa6 {
     /* JADX WARN: Multi-variable type inference failed */
     public final void g(HashMap hashMap, boolean z) {
         ArrayDeque arrayDeque;
-        for (Map.Entry entry : hashMap.entrySet()) {
+        for (Object __obj1 : hashMap.entrySet()) {
+            Map.Entry entry = (Map.Entry) __obj1;
             zx0 zx0Var = (zx0) entry.getKey();
             a55 a55Var = (a55) entry.getValue();
             boolean z2 = zx0Var.d;
@@ -952,8 +953,10 @@ public final class ny0 implements gy0, wa6 {
     }
 
     public final void o() {
-        for (zx0 zx0Var : ((HashMap) this.a).keySet()) {
-            for (nf1 nf1Var : zx0Var.c) {
+        for (Object __obj2 : ((HashMap) this.a).keySet()) {
+            zx0 zx0Var = (zx0) __obj2;
+            for (Object __obj3 : zx0Var.c) {
+                nf1 nf1Var = (nf1) __obj3;
                 if (nf1Var.b == 2 && !((HashMap) this.c).containsKey(nf1Var.a)) {
                     HashMap hashMap = (HashMap) this.c;
                     p65 p65Var = nf1Var.a;
@@ -996,7 +999,8 @@ public final class ny0 implements gy0, wa6 {
             zx0 zx0Var = (zx0) obj;
             if (!zx0Var.e) {
                 a55 a55Var = (a55) ((HashMap) this.a).get(zx0Var);
-                for (p65 p65Var : zx0Var.b) {
+                for (Object __obj4 : zx0Var.b) {
+                    p65 p65Var = (p65) __obj4;
                     if (hashMap.containsKey(p65Var)) {
                         arrayList2.add(new js0((yp4) ((a55) hashMap.get(p65Var)), a55Var, (byte) 6));
                     } else {
@@ -1012,11 +1016,13 @@ public final class ny0 implements gy0, wa6 {
         HashMap hashMap = (HashMap) this.c;
         ArrayList arrayList = new ArrayList();
         HashMap hashMap2 = new HashMap();
-        for (Map.Entry entry : ((HashMap) this.a).entrySet()) {
+        for (Object __obj5 : ((HashMap) this.a).entrySet()) {
+            Map.Entry entry = (Map.Entry) __obj5;
             zx0 zx0Var = (zx0) entry.getKey();
             if (zx0Var.e) {
                 a55 a55Var = (a55) entry.getValue();
-                for (p65 p65Var : zx0Var.b) {
+                for (Object __obj6 : zx0Var.b) {
+                    p65 p65Var = (p65) __obj6;
                     if (!hashMap2.containsKey(p65Var)) {
                         hashMap2.put(p65Var, new HashSet());
                     }
@@ -1024,7 +1030,8 @@ public final class ny0 implements gy0, wa6 {
                 }
             }
         }
-        for (Map.Entry entry2 : hashMap2.entrySet()) {
+        for (Object __obj7 : hashMap2.entrySet()) {
+            Map.Entry entry2 = (Map.Entry) __obj7;
             if (hashMap.containsKey(entry2.getKey())) {
                 wt2 wt2Var = (wt2) hashMap.get(entry2.getKey());
                 Iterator it = ((Set) entry2.getValue()).iterator();

@@ -1,17 +1,10 @@
 package org.telegram.ui.Opexgram;
-import java.lang.Iterable;
 import java.util.Collection;
-import java.util.Spliterator;
 import java.util.Spliterators;
-import java.util.stream.Stream;
 import java.io.Serializable;
 import java.util.AbstractCollection;
 import java.util.Arrays;
 import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
 
 public abstract class mj2 extends AbstractCollection implements Serializable, Collection {
     public static final Object[] a = new Object[0];
@@ -34,11 +27,6 @@ public abstract class mj2 extends AbstractCollection implements Serializable, Co
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public boolean contains(Object obj) {
         return ((mb5) this).e.b(obj) > 0;
-    }
-
-    @Override // java.lang.Iterable
-    public final /* synthetic */ void forEach(Consumer consumer) {
-        Iterable.super.forEach(consumer);
     }
 
     public sj2 g() {
@@ -87,11 +75,6 @@ public abstract class mj2 extends AbstractCollection implements Serializable, Co
         throw new UnsupportedOperationException();
     }
 
-    @Override // java.util.Collection
-    public final /* synthetic */ boolean removeIf(Predicate predicate) {
-        return Collection.super.removeIf(predicate);
-    }
-
     @Override // java.util.AbstractCollection, java.util.Collection
     public final boolean retainAll(java.util.Collection collection) {
         throw new UnsupportedOperationException();
@@ -117,19 +100,9 @@ public abstract class mj2 extends AbstractCollection implements Serializable, Co
         return objArr;
     }
 
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream parallelStream() {
-        return Collection.super.parallelStream();
-    }
-
     @Override // java.util.Collection, java.lang.Iterable
     public final java.util.Spliterator spliterator() {
         return Spliterators.spliterator(this, 1296);
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        return Collection.super.stream();
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection
@@ -137,8 +110,4 @@ public abstract class mj2 extends AbstractCollection implements Serializable, Co
         return toArray(a);
     }
 
-    @Override // java.util.Collection
-    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
-        return Collection.super.toArray(intFunction);
-    }
 }

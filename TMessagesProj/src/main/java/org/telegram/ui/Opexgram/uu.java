@@ -83,7 +83,7 @@ public abstract class uu {
         zk zkVar;
         vy8.b((i == 4) == (iInterface != null));
         synchronized (this.l) {
-            this.s = i;
+            this.s = (byte) i;
             this.p = iInterface;
             Bundle bundle = null;
             if (i == 1) {

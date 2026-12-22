@@ -369,7 +369,7 @@ public final class li extends AbstractList implements List {
     }
 
     public final void n() {
-        ((AbstractList) this).modCount++;
+        modCount++;
     }
 
     public final Object o(int i) {

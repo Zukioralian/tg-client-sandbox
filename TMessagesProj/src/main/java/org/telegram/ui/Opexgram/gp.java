@@ -10,28 +10,12 @@ public final class gp {
     public final Handler c;
     public ep d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v0, types: [android.media.AudioRouting$OnRoutingChangedListener, ep] */
     public gp(AudioTrack audioTrack, j53 j53Var) {
         this.a = audioTrack;
         this.b = j53Var;
         Handler q = et6.q(null);
         this.c = q;
-        AudioRouting.OnRoutingChangedListener r0 = new AudioRouting.OnRoutingChangedListener() { // from class: ep
-            @Override // android.media.AudioRouting.OnRoutingChangedListener
-            public final void onRoutingChanged(final AudioRouting audioRouting) {
-                final gp gpVar = gp.this;
-                if (gpVar.d == null) {
-                    return;
-                }
-                dt.a().execute(new Runnable() { // from class: fp
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        gp.this.a(audioRouting);
-                    }
-                });
-            }
-        };
+        ep r0 = new ep(this);
         this.d = r0;
         audioTrack.addOnRoutingChangedListener((AudioRouting.OnRoutingChangedListener) r0, q);
     }

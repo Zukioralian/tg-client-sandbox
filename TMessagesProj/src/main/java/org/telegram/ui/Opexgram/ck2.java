@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import java.util.Collection;
 import java.util.Arrays;
 
-public abstract class ck2 extends mj2 implements Collection, java.util.Collection {
+public abstract class ck2 extends mj2 implements Collection {
     public static final /* synthetic */ int d = 0;
     public transient gb5 b;
     public transient ek2 c;

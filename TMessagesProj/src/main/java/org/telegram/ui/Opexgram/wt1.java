@@ -23,6 +23,10 @@ public final class wt1 extends i82 implements w42, v85, ls5 {
         super(context, q37.a, p37.a, h82Var);
     }
 
+    public wt1(Context context, ve veVar, te teVar, h82 h82Var) {
+        super(context, veVar, teVar, h82Var);
+    }
+
     public final Task f(wp4... wp4VarArr) {
         byte b = 1;
         vy8.a("Please provide at least one OptionalModuleApi.", wp4VarArr.length > 0);
