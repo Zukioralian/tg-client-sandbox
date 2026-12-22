@@ -11,6 +11,14 @@ public final class zd7 {
         this(state == 13 ? new j56(xq6.b) : Byte.valueOf(state));
     }
 
+    public h56 l() {
+        j56 flow = (j56) this.a;
+        Object state = ak.a.getObjectVolatile(flow, j56.e);
+        if (state == qk7.c) {
+            state = null;
+        }
+        return (h56) state;
+    }
     public void A(h56 update) {
         update.getClass();
         j56 flow = (j56) this.a;
