@@ -23,6 +23,7 @@ public final class zk implements n83, pb5 {
         this.c = agVar;
         kf9.q();
         this.b = i != 0;
+    }
 
     @Override // pb5
     public final void accept(Object obj, Object obj2) {
@@ -200,6 +201,7 @@ public final class zk implements n83, pb5 {
         this.c = ir5Var;
         b99.n();
         this.b = i != 0;
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
     public zk(sk6 sk6Var, int i) {
@@ -208,6 +210,7 @@ public final class zk implements n83, pb5 {
         this.c = sk6Var;
         cp9.c();
         this.b = i != 0;
+    }
 
     public zk(wk3 wk3Var) {
         this.a = (byte) 1;
