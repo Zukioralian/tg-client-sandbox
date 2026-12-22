@@ -6,6 +6,10 @@ import java.io.PrintWriter;
 import java.util.Set;
 
 public final class w97 extends f82 {
+    public w97(int i, ny0 ny0Var, l82 l82Var, m82 m82Var, android.content.Context context, android.os.Looper looper) {
+        super(i, ny0Var, l82Var, m82Var, context, looper);
+    }
+
     @Override // uu
     public final IInterface b(IBinder iBinder) {
         iBinder.getClass();

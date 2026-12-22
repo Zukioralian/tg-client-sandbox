@@ -17,7 +17,7 @@ public final class pa1 {
         this.b = t02Var;
         t02Var2.getClass();
         this.c = t02Var2;
-        this.d = i;
+        this.d = (byte) i;
         this.e = i2;
     }
 

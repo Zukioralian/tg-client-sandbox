@@ -3,6 +3,10 @@ import android.os.IBinder;
 import android.os.IInterface;
 
 public final class af9 extends f82 {
+    public af9(int i, ny0 ny0Var, l82 l82Var, m82 m82Var, android.content.Context context, android.os.Looper looper) {
+        super(i, ny0Var, l82Var, m82Var, context, looper);
+    }
+
     @Override // uu
     public final IInterface b(IBinder iBinder) {
         if (iBinder == null) {

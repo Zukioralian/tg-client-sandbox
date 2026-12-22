@@ -427,7 +427,14 @@ public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView imp
         }
     }
 
-    @Override
+    public static void m0(AlertDialog dialog, int which) {
+        dialog.dismiss();
+    }
+
+    public static void v0(AlertDialog dialog, int which) {
+        dialog.dismiss();
+    }
+
     public void onViewCreated(FrameLayout containerView) {
         super.onViewCreated(containerView);
         Context context = containerView.getContext();

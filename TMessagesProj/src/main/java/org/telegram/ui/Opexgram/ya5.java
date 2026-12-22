@@ -8,13 +8,7 @@ public class ya5 extends Handler {
         super(looper);
         switch (b) {
             case 3:
-                super(looper);
-                Looper.getMainLooper();
-                break;
             case 4:
-                super(looper);
-                Looper.getMainLooper();
-                break;
             default:
                 Looper.getMainLooper();
                 break;

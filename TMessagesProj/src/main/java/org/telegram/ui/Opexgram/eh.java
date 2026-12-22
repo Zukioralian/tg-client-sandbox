@@ -244,6 +244,14 @@ public class eh {
         this.b++;
     }
 
+    public final void b() {
+        new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
+            @Override
+            public void run() {
+            }
+        });
+    }
+
     public final synchronized void c() {
         this.a = 0;
         this.b = 0;

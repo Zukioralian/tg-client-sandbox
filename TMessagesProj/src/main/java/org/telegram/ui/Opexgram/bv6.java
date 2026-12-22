@@ -82,11 +82,11 @@ public final class bv6 {
                     se1Var.j.execute(new i51(ni3Var, uv6Var, (byte) 10));
                 }
                 long nanoTime = z ? System.nanoTime() : uu6Var.b;
-                r13 = vu6Var.f == 3 ? (byte) 0 : (byte) 1;
+                boolean isFirstFrame = vu6Var.f != 3;
                 vu6Var.f = 3;
                 ((ac6) vu6Var.l).getClass();
                 vu6Var.h = et6.T(SystemClock.elapsedRealtime());
-                if (r13 != 0 && se1Var.f != null) {
+                if (isFirstFrame && se1Var.f != null) {
                     se1Var.j.execute(new Runnable() { // from class: re1
                         @Override // java.lang.Runnable
                         public final void run() {
@@ -113,16 +113,7 @@ public final class bv6 {
                 se1Var.j.execute(new Runnable() { // from class: re1
                     @Override // java.lang.Runnable
                     public final void run() {
-                        byte b2 = r2;
-                        ni3 ni3Var2 = ni3Var;
-                        switch (b2) {
-                            case 0:
-                                ((se1) ni3Var2.c).i.onFirstFrameRendered();
-                                break;
-                            default:
-                                ((se1) ni3Var2.c).i.d();
-                                break;
-                        }
+                        ((se1) ni3Var.c).i.d();
                     }
                 });
                 d93 d93Var2 = (d93) se1Var.d.remove();

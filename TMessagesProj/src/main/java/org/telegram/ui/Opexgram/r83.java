@@ -9,7 +9,7 @@ public class r83 extends ja1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public r83(Throwable th, s83 s83Var) {
-        super(r0.toString(), th);
+        super(new StringBuilder("Decoder failed: ").append(s83Var == null ? null : s83Var.a).toString(), th);
         int i;
         StringBuilder sb = new StringBuilder("Decoder failed: ");
         sb.append(s83Var == null ? null : s83Var.a);

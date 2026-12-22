@@ -442,14 +442,14 @@ public class h93 extends v83 {
                     switch (str2.hashCode()) {
                         case -1339091551:
                             if (str2.equals("dangal")) {
-                                z2 = false;
+                                z2 = 0;
                                 break;
                             }
                             z2 = -1;
                             break;
                         case -1220081023:
                             if (str2.equals("dangalFHD")) {
-                                z2 = true;
+                                z2 = 1;
                                 break;
                             }
                             z2 = -1;
@@ -521,14 +521,14 @@ public class h93 extends v83 {
                     switch (str3.hashCode()) {
                         case -349662828:
                             if (str3.equals("AFTJMST12")) {
-                                z = false;
+                                z = 0;
                                 break;
                             }
                             z = -1;
                             break;
                         case -321033677:
                             if (str3.equals("AFTKMST12")) {
-                                z = true;
+                                z = 1;
                                 break;
                             }
                             z = -1;
@@ -3220,7 +3220,7 @@ public class h93 extends v83 {
         } else if (!zw4.b(context)) {
             z = false;
             wy8.p(z);
-            yw4Var = new yw4("ExoPlayer:PlaceholderSurface");
+            yw4Var = new yw4();
             int i2 = !z2 ? zw4.d : 0;
             yw4Var.start();
             Handler handler = new Handler(yw4Var.getLooper(), yw4Var);
@@ -3254,7 +3254,7 @@ public class h93 extends v83 {
         }
         z = true;
         wy8.p(z);
-        yw4Var = new yw4("ExoPlayer:PlaceholderSurface");
+        yw4Var = new yw4();
         if (!z2) {
         }
         yw4Var.start();

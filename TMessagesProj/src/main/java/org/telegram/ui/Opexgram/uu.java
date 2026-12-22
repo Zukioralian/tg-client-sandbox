@@ -72,7 +72,7 @@ public abstract class uu {
         vy8.i(gj9Var, "Supervisor must not be null");
         this.j = gj9Var;
         this.k = new el7(this, looper);
-        this.v = i;
+        this.v = (short) i;
         this.t = j95Var;
         this.u = k95Var;
         this.w = str;
@@ -356,14 +356,12 @@ public abstract class uu {
             el7 el7Var = this.k;
             el7Var.sendMessage(el7Var.obtainMessage(6, i2, 3));
         } catch (RemoteException e2) {
-            e = e2;
-            Log.w("GmsClient", "IGmsServiceBroker.getService failed", e);
+            Log.w("GmsClient", "IGmsServiceBroker.getService failed", e2);
             u(8, null, null, this.C.get());
         } catch (SecurityException e3) {
             throw e3;
         } catch (RuntimeException e4) {
-            e = e4;
-            Log.w("GmsClient", "IGmsServiceBroker.getService failed", e);
+            Log.w("GmsClient", "IGmsServiceBroker.getService failed", e4);
             u(8, null, null, this.C.get());
         }
     }

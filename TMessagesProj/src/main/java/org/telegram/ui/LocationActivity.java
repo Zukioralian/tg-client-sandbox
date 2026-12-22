@@ -234,6 +234,10 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
 
     private boolean checkPermission = true;
 
+    public static boolean W(IMapsProvider.IMarker marker) {
+        return true;
+    }
+
     private boolean searching;
     private boolean searchWas;
     private boolean searchInProgress;

@@ -13,7 +13,7 @@ import org.scilab.forge.jlatexmath.FontInfo;
 import org.telegram.tgnet.ConnectionsManager;
 
 public final class s83 {
-    public static final db6 m = n19.a(new mp(4));
+    public static final db6 m = n19.a(new mp((byte) 4));
     public final String a;
     public final String b;
     public final String c;
@@ -303,7 +303,7 @@ public final class s83 {
                     switch (str5.hashCode()) {
                         case -1662735862:
                             if (str5.equals("video/av01")) {
-                                c = z2;
+                                c = 0;
                                 break;
                             }
                             break;
@@ -324,10 +324,10 @@ public final class s83 {
                         case 0:
                         case 1:
                             i6 = 2;
-                            i7 = z2;
+                            i7 = 0;
                             break;
                         case 2:
-                            i7 = z2;
+                            i7 = 0;
                             i6 = 8;
                             break;
                     }
@@ -337,7 +337,7 @@ public final class s83 {
                 }
                 MediaCodecInfo.CodecCapabilities codecCapabilities = this.d;
                 if (codecCapabilities == null || (codecProfileLevelArr = codecCapabilities.profileLevels) == null) {
-                    codecProfileLevelArr = new MediaCodecInfo.CodecProfileLevel[z2];
+                    codecProfileLevelArr = new MediaCodecInfo.CodecProfileLevel[0];
                 }
                 if (str5.equals("audio/ac4") && codecProfileLevelArr.length == 0) {
                     int i8 = ((codecCapabilities == null || (audioCapabilities = codecCapabilities.getAudioCapabilities()) == null) ? 2 : audioCapabilities.getMaxInputChannelCount()) > 18 ? 16 : 8;
@@ -372,7 +372,7 @@ public final class s83 {
             }
         }
         c = 65535;
-        z2 = 0;
+        z2 = false;
         if (d != null) {
         }
     }

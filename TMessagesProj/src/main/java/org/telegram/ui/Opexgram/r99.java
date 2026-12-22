@@ -3,6 +3,10 @@ import android.os.IBinder;
 import android.os.IInterface;
 
 public final class r99 extends f82 {
+    public r99(int i, ny0 ny0Var, l82 l82Var, m82 m82Var, android.content.Context context, android.os.Looper looper) {
+        super(i, ny0Var, l82Var, m82Var, context, looper);
+    }
+
     @Override // uu
     public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
         iBinder.getClass();

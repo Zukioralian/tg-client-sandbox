@@ -17,7 +17,7 @@ public class la1 extends i40 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public la1(int i, int i2) {
-        this.h = i;
+        this.h = (byte) i;
         this.l = i2;
     }
 
@@ -30,7 +30,7 @@ public class la1 extends i40 {
             return ByteBuffer.allocateDirect(i);
         }
         ByteBuffer byteBuffer = this.c;
-        throw new ka1("Buffer too small (" + (byteBuffer == null ? 0 : byteBuffer.capacity()) + " < " + i + ")");
+        throw new ka1();
     }
 
     public final void b(int i) {

@@ -202,7 +202,7 @@ public final class se1 implements tv6 {
     }
 
     @Override // tv6
-    public final void n(j53 j53Var) {
+    public final void n(rv6 j53Var) {
         this.i = j53Var;
         this.j = uj1.a;
     }

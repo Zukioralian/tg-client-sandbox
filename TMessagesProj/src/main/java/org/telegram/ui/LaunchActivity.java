@@ -1219,6 +1219,14 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         return frameLayout;
     }
 
+    public static MainTabsActivity L(Void value) {
+        return new MainTabsActivity();
+    }
+
+    public static boolean L2() {
+        return SharedConfig.passcodeHash.length() > 0 && !SharedConfig.allowScreenCapture;
+    }
+
     private boolean switchingAccount;
     public void switchToAccount(int account, boolean removeAll) {
         switchToAccount(account, removeAll, obj -> new MainTabsActivity());

@@ -34,8 +34,6 @@ public final class zd7 implements z45 {
         return b;
     }
 
-    public static zd7 b;
-
     public zd7(android.content.Context context) {
         this.a = x66.a(context);
     }

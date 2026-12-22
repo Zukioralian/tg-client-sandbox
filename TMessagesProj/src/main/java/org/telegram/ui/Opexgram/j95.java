@@ -136,7 +136,7 @@ public class j95 implements xv6, ok5, qu4, pb5, OnSuccessListener, jx2, OnComple
                         byteBuffer.put((byte) ((charAt2 >>> '\f') | 480));
                         byteBuffer.put((byte) (((charAt2 >>> 6) & 63) | ConnectionsManager.RequestFlagNeedQuickAck));
                     }
-                    c2 = (charAt2 & '?') | ConnectionsManager.RequestFlagNeedQuickAck;
+                    c2 = (char) ((charAt2 & 63) | 128);
                 }
                 byteBuffer.put((byte) c2);
                 i2++;

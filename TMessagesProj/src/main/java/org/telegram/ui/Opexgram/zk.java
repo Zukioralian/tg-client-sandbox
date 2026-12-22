@@ -22,8 +22,7 @@ public final class zk implements n83, pb5 {
         this.d = new i29();
         this.c = agVar;
         kf9.q();
-        this.b = i;
-    }
+        this.b = i != 0;
 
     @Override // pb5
     public final void accept(Object obj, Object obj2) {
@@ -52,25 +51,16 @@ public final class zk implements n83, pb5 {
         al alVar;
         String str = m83Var.a.a;
         o83 o83Var = null;
-        try {
-            Trace.beginSection("createCodec:" + str);
-            mediaCodec = MediaCodec.createByCodecName(str);
-            try {
-                if (!this.b || Build.VERSION.SDK_INT < 36) {
-                    dlVar = new dl(mediaCodec, (HandlerThread) ((yk) this.d).get());
-                    i = 0;
-                } else {
-                    i = 4;
-                    dlVar = new vn5((Object) mediaCodec, (byte) 4);
-                }
-                alVar = new al(mediaCodec, (HandlerThread) ((yk) this.c).get(), dlVar, m83Var.f);
-            } catch (Exception e) {
-                e = e;
-            }
-        } catch (Exception e2) {
-            e = e2;
-            mediaCodec = null;
+        Trace.beginSection("createCodec:" + str);
+        mediaCodec = MediaCodec.createByCodecName(str);
+        if (!this.b || Build.VERSION.SDK_INT < 36) {
+            dlVar = new dl(mediaCodec, (HandlerThread) ((yk) this.d).get());
+            i = 0;
+        } else {
+            i = 4;
+            dlVar = new vn5((Object) mediaCodec, (byte) 4);
         }
+        alVar = new al(mediaCodec, (HandlerThread) ((yk) this.c).get(), dlVar, m83Var.f);
         try {
             Trace.endSection();
             Surface surface = m83Var.d;
@@ -80,14 +70,13 @@ public final class zk implements n83, pb5 {
             alVar.p(m83Var.b, surface, m83Var.e, i);
             return alVar;
         } catch (Exception e3) {
-            e = e3;
             o83Var = alVar;
             if (o83Var != null) {
                 o83Var.release();
             } else if (mediaCodec != null) {
                 mediaCodec.release();
             }
-            throw e;
+            throw e3;
         }
     }
 
@@ -210,8 +199,7 @@ public final class zk implements n83, pb5 {
         this.d = new i29();
         this.c = ir5Var;
         b99.n();
-        this.b = i;
-    }
+        this.b = i != 0;
 
     /* JADX WARN: Multi-variable type inference failed */
     public zk(sk6 sk6Var, int i) {
@@ -219,8 +207,7 @@ public final class zk implements n83, pb5 {
         this.d = new i29();
         this.c = sk6Var;
         cp9.c();
-        this.b = i;
-    }
+        this.b = i != 0;
 
     public zk(wk3 wk3Var) {
         this.a = (byte) 1;

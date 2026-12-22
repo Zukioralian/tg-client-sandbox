@@ -101,8 +101,7 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
         try {
             return Tasks.await(task, 30L, TimeUnit.SECONDS);
         } catch (InterruptedException e2) {
-            e = e2;
-            throw new IOException("SERVICE_NOT_AVAILABLE", e);
+            throw new IOException("SERVICE_NOT_AVAILABLE", e2);
         } catch (ExecutionException e3) {
             Throwable cause = e3.getCause();
             if (cause instanceof IOException) {
@@ -113,8 +112,7 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
             }
             throw new IOException(e3);
         } catch (TimeoutException e4) {
-            e = e4;
-            throw new IOException("SERVICE_NOT_AVAILABLE", e);
+            throw new IOException("SERVICE_NOT_AVAILABLE", e4);
         }
     }
 
@@ -328,14 +326,12 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
                             }
                             return d;
                         } catch (IOException e2) {
-                            e = e2;
-                            iOException = e;
+                            iOException = e2;
                             Log.e("ResourcesCompat", "Failed to read xml resource ".concat(charSequence2), iOException);
                             ehVar2.b();
                             return null;
                         } catch (XmlPullParserException e3) {
-                            e = e3;
-                            xmlPullParserException = e;
+                            xmlPullParserException = e3;
                             Log.e("ResourcesCompat", "Failed to parse xml resource ".concat(charSequence2), xmlPullParserException);
                             ehVar2.b();
                             return null;
@@ -346,16 +342,14 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
                         try {
                             return lq6.a(context, a, resources, resourceId, charSequence2, typedValue.assetCookie, i2, ehVar);
                         } catch (IOException e4) {
-                            e = e4;
                             ehVar2 = ehVar;
-                            iOException = e;
+                            iOException = e4;
                             Log.e("ResourcesCompat", "Failed to read xml resource ".concat(charSequence2), iOException);
                             ehVar2.b();
                             return null;
                         } catch (XmlPullParserException e5) {
-                            e = e5;
                             ehVar2 = ehVar;
-                            xmlPullParserException = e;
+                            xmlPullParserException = e5;
                             Log.e("ResourcesCompat", "Failed to parse xml resource ".concat(charSequence2), xmlPullParserException);
                             ehVar2.b();
                             return null;
@@ -379,11 +373,17 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
                         return null;
                     }
                 } catch (IOException e8) {
-                    e = e8;
                     ehVar2 = ehVar;
+                    iOException = e8;
+                    Log.e("ResourcesCompat", "Failed to read xml resource ".concat(charSequence2), iOException);
+                    ehVar2.b();
+                    return null;
                 } catch (XmlPullParserException e9) {
-                    e = e9;
                     ehVar2 = ehVar;
+                    xmlPullParserException = e9;
+                    Log.e("ResourcesCompat", "Failed to parse xml resource ".concat(charSequence2), xmlPullParserException);
+                    ehVar2.b();
+                    return null;
                 }
             }
         }
@@ -574,7 +574,7 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
             enumMap = new EnumMap(pe5.class);
             this.d = enumMap;
         }
-        enumMap.put((EnumMap) pe5Var, (pe5) serializable);
+        enumMap.put(pe5Var, serializable);
     }
 
     @Override // ma6
@@ -650,7 +650,8 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
                     if (obj2 == null || !obj2.getClass().isArray()) {
                         sb2.append(obj2);
                     } else {
-                        sb2.append((CharSequence) Arrays.deepToString(new Object[]{obj2}), 1, r1.length() - 1);
+                        String arrayString = Arrays.deepToString(new Object[]{obj2});
+                        sb2.append(arrayString, 1, arrayString.length() - 1);
                     }
                     str = ", ";
                 }
@@ -671,7 +672,8 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
                     if (obj3 == null || !obj3.getClass().isArray()) {
                         sb3.append(obj3);
                     } else {
-                        sb3.append((CharSequence) Arrays.deepToString(new Object[]{obj3}), 1, r5.length() - 1);
+                        String arrayString = Arrays.deepToString(new Object[]{obj3});
+                        sb3.append(arrayString, 1, arrayString.length() - 1);
                     }
                     pw3Var = (pw3) pw3Var.d;
                     str = ", ";
@@ -694,7 +696,8 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
                     if (obj4 == null || !obj4.getClass().isArray()) {
                         sb4.append(obj4);
                     } else {
-                        sb4.append((CharSequence) Arrays.deepToString(new Object[]{obj4}), 1, r5.length() - 1);
+                        String arrayString = Arrays.deepToString(new Object[]{obj4});
+                        sb4.append(arrayString, 1, arrayString.length() - 1);
                     }
                     pw3Var2 = (pw3) pw3Var2.d;
                     str = ", ";
@@ -717,7 +720,8 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
                     if (obj5 == null || !obj5.getClass().isArray()) {
                         sb5.append(obj5);
                     } else {
-                        sb5.append((CharSequence) Arrays.deepToString(new Object[]{obj5}), 1, r5.length() - 1);
+                        String arrayString = Arrays.deepToString(new Object[]{obj5});
+                        sb5.append(arrayString, 1, arrayString.length() - 1);
                     }
                     pw3Var3 = (pw3) pw3Var3.d;
                     str = ", ";
@@ -843,7 +847,7 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
 
     public pw3(Context context, LocationManager locationManager) {
         this.a = (byte) 8;
-        this.d = new va6();
+        this.d = new va6(-9223372036854775807L, false);
         this.b = context;
         this.c = locationManager;
     }

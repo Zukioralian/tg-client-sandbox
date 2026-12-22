@@ -10,18 +10,18 @@ import java.util.concurrent.Executors;
 
 public final class cp9 implements s21, Continuation, wm6, s60, g44, z45, dz3, uw6, ua6, rv6, jy0, OnFailureListener {
     public static cp9 b;
-    public static final cp9 c = new cp9(1);
-    public static final cp9 d = new cp9(2);
-    public static final /* synthetic */ cp9 e = new cp9(3);
-    public static final cp9 f = new cp9(4);
-    public static final cp9 h = new cp9(5);
-    public static final cp9 l = new cp9(6);
-    public static final cp9 n = new cp9(7);
-    public static final cp9 p = new cp9(8);
-    public static final cp9 r = new cp9(9);
-    public static final /* synthetic */ cp9 s = new cp9(10);
-    public static final cp9 t = new cp9(11);
-    public static final /* synthetic */ cp9 v = new cp9(12);
+    public static final cp9 c = new cp9((byte) 1);
+    public static final cp9 d = new cp9((byte) 2);
+    public static final /* synthetic */ cp9 e = new cp9((byte) 3);
+    public static final cp9 f = new cp9((byte) 4);
+    public static final cp9 h = new cp9((byte) 5);
+    public static final cp9 l = new cp9((byte) 6);
+    public static final cp9 n = new cp9((byte) 7);
+    public static final cp9 p = new cp9((byte) 8);
+    public static final cp9 r = new cp9((byte) 9);
+    public static final /* synthetic */ cp9 s = new cp9((byte) 10);
+    public static final cp9 t = new cp9((byte) 11);
+    public static final /* synthetic */ cp9 v = new cp9((byte) 12);
     public final /* synthetic */ byte a;
 
     public /* synthetic */ cp9(byte b2) {
