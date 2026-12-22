@@ -34,6 +34,11 @@ public final class ny0 implements gy0, wa6 {
     public Object e;
     public Object f;
     public Object h;
+    private com.google.firebase.components.ComponentRuntime runtime;
+
+    public ny0() {
+        super();
+    }
 
     /* JADX WARN: Multi-variable type inference failed */
     public ny0(Executor executor, ArrayList arrayList, ArrayList arrayList2, ky0 ky0Var) {
@@ -42,94 +47,70 @@ public final class ny0 implements gy0, wa6 {
         this.c = new HashMap();
         this.d = new HashSet();
         this.f = new AtomicReference();
-        cq1 cq1Var = new cq1(executor);
-        this.e = cq1Var;
+        cq1 eventBus = new cq1(executor);
+        this.e = eventBus;
         this.h = ky0Var;
-        ArrayList arrayList3 = new ArrayList();
-        int i = 0;
-        arrayList3.add(zx0.c(cq1Var, cq1.class, la6.class, v55.class));
-        arrayList3.add(zx0.c(this, ny0.class, new Class[0]));
-        int size = arrayList2.size();
-        int i2 = 0;
-        while (i2 < size) {
-            Object obj = arrayList2.get(i2);
-            i2++;
-            zx0 zx0Var = (zx0) obj;
-            if (zx0Var != null) {
-                arrayList3.add(zx0Var);
-            }
+
+        com.google.firebase.components.ComponentRuntime.Builder builder =
+                com.google.firebase.components.ComponentRuntime.builder(executor)
+                        .setProcessor(registrar -> (java.util.List<com.google.firebase.components.Component<?>>) (java.util.List<?>) ky0Var.a(registrar))
+                        .addComponent(toPublicComponent(zx0.c(eventBus, cq1.class, la6.class, v55.class)))
+                        .addComponent(toPublicComponent(zx0.c(this, ny0.class)));
+        for (Object component : arrayList2) {
+            builder.addComponent(toPublicComponent((zx0) component));
         }
-        ArrayList arrayList4 = new ArrayList();
-        int size2 = arrayList.size();
-        int i3 = 0;
-        while (i3 < size2) {
-            Object obj2 = arrayList.get(i3);
-            i3++;
-            arrayList4.add(obj2);
+        ArrayList<com.google.firebase.inject.Provider<com.google.firebase.components.ComponentRegistrar>> registrars = new ArrayList<>();
+        for (Object registrar : arrayList) {
+            a55 provider = (a55) registrar;
+            registrars.add(provider::get);
         }
-        ArrayList arrayList5 = new ArrayList();
-        synchronized (this) {
-            Iterator it = arrayList4.iterator();
-            while (it.hasNext()) {
-                try {
-                    ComponentRegistrar componentRegistrar = (ComponentRegistrar) ((a55) it.next()).get();
-                    if (componentRegistrar != null) {
-                        arrayList3.addAll(((ky0) this.h).a(componentRegistrar));
-                        it.remove();
-                    }
-                } catch (jm2 e) {
-                    it.remove();
-                    Log.w("ComponentDiscovery", "Invalid component registrar.", e);
-                }
-            }
-            Iterator it2 = arrayList3.iterator();
-            while (it2.hasNext()) {
-                Object[] array = ((zx0) it2.next()).b.toArray();
-                int length = array.length;
-                int i4 = 0;
-                while (true) {
-                    if (i4 < length) {
-                        Object obj3 = array[i4];
-                        if (obj3.toString().contains("kotlinx.coroutines.CoroutineDispatcher")) {
-                            if (((HashSet) this.d).contains(obj3.toString())) {
-                                it2.remove();
-                                break;
-                            }
-                            ((HashSet) this.d).add(obj3.toString());
-                        }
-                        i4++;
-                    }
-                }
-            }
-            if (((HashMap) this.a).isEmpty()) {
-                s28.a(arrayList3);
+        builder.addLazyComponentRegistrars(registrars);
+        this.runtime = builder.build();
+    }
+
+    private static com.google.firebase.components.Qualified<?> toQualified(p65 key) {
+        return key.a == o65.class
+                ? com.google.firebase.components.Qualified.unqualified(key.b)
+                : new com.google.firebase.components.Qualified(key.a, key.b);
+    }
+
+    private com.google.firebase.components.Component<?> toPublicComponent(zx0 component) {
+        p65 firstKey = (p65) component.b.iterator().next();
+        com.google.firebase.components.Qualified[] additionalKeys = new com.google.firebase.components.Qualified[Math.max(0, component.b.size() - 1)];
+        int keyIndex = 0;
+        for (Object key : component.b) {
+            if (!key.equals(firstKey)) additionalKeys[keyIndex++] = toQualified((p65) key);
+        }
+        com.google.firebase.components.Component.Builder builder = component.e
+                ? com.google.firebase.components.Component.intoSetBuilder(toQualified(firstKey), additionalKeys)
+                : com.google.firebase.components.Component.builder(toQualified(firstKey), additionalKeys);
+        if (component.a != null) builder.name(component.a);
+        for (Object dependency : component.c) {
+            nf1 dep = (nf1) dependency;
+            com.google.firebase.components.Qualified<?> key = toQualified(dep.a);
+            com.google.firebase.components.Dependency publicDependency;
+            if (dep.b == 2) {
+                publicDependency = dep.c
+                        ? com.google.firebase.components.Dependency.setOfProvider(key)
+                        : com.google.firebase.components.Dependency.setOf(key);
+            } else if (dep.b == 1) {
+                publicDependency = dep.c
+                        ? com.google.firebase.components.Dependency.requiredProvider(key)
+                        : com.google.firebase.components.Dependency.required(key);
             } else {
-                ArrayList arrayList6 = new ArrayList(((HashMap) this.a).keySet());
-                arrayList6.addAll(arrayList3);
-                s28.a(arrayList6);
+                publicDependency = dep.c
+                        ? com.google.firebase.components.Dependency.optionalProvider(key)
+                        : com.google.firebase.components.Dependency.optional(key);
             }
-            int size3 = arrayList3.size();
-            int i5 = 0;
-            while (i5 < size3) {
-                Object obj4 = arrayList3.get(i5);
-                i5++;
-                zx0 zx0Var2 = (zx0) obj4;
-                ((HashMap) this.a).put(zx0Var2, new ut2(new my0(this, zx0Var2, (byte) 0)));
-            }
-            arrayList5.addAll(p(arrayList3));
-            arrayList5.addAll(q());
-            o();
+            builder.add(publicDependency);
         }
-        int size4 = arrayList5.size();
-        while (i < size4) {
-            Object obj5 = arrayList5.get(i);
-            i++;
-            ((Runnable) obj5).run();
-        }
-        Boolean bool = (Boolean) ((AtomicReference) this.f).get();
-        if (bool != null) {
-            g((HashMap) this.a, bool.booleanValue());
-        }
+        if (component.d) builder.alwaysEager();
+        for (Object event : component.g) builder.publishes((Class<?>) event);
+        return builder.factory(container -> component.f.b(new ir5(component, this))).build();
+    }
+
+    private static a55 internalProvider(com.google.firebase.inject.Provider<?> provider) {
+        return provider::get;
     }
 
     public static byte[] f(int i, int i2, cb0 cb0Var) {
@@ -876,12 +857,11 @@ public final class ny0 implements gy0, wa6 {
 
     @Override // gy0
     public final Set b(p65 p65Var) {
+        if (runtime != null) return runtime.setOf(toQualified(p65Var));
         a55 a55Var;
         synchronized (this) {
             a55Var = (wt2) ((HashMap) this.c).get(p65Var);
-            if (a55Var == null) {
-                a55Var = l;
-            }
+            if (a55Var == null) a55Var = l;
         }
         return (Set) a55Var.get();
     }
@@ -894,6 +874,7 @@ public final class ny0 implements gy0, wa6 {
     @Override // gy0
     public final synchronized a55 d(p65 p65Var) {
         xy8.a(p65Var, "Null interface requested.");
+        if (runtime != null) return internalProvider(runtime.getProvider(toQualified(p65Var)));
         return (a55) ((HashMap) this.b).get(p65Var);
     }
 
@@ -936,6 +917,10 @@ public final class ny0 implements gy0, wa6 {
     }
 
     public final void k(boolean z) {
+        if (runtime != null) {
+            runtime.initializeEagerComponents(z);
+            return;
+        }
         HashMap hashMap;
         AtomicReference atomicReference = (AtomicReference) this.f;
         Boolean valueOf = Boolean.valueOf(z);

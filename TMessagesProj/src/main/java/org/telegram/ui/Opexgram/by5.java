@@ -74,7 +74,7 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
         lg7Var.u(p, 5);
         synchronized (mo7Var.t) {
             if (mo7Var.q != null) {
-                taskCompletionSource.setException(vu7.a(new Status(2001, null, null, null)));
+                taskCompletionSource.setException(vu7.a(new Status(2001)));
             } else {
                 mo7Var.q = taskCompletionSource;
             }
@@ -175,10 +175,10 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
                                             } else if ("(".equals(b)) {
                                                 int i8 = sr4Var2.b;
                                                 int i9 = sr4Var2.c;
-                                                boolean z2 = z ? 1 : 0;
-                                                while (i8 < i9 && z2 == 0) {
+                                                boolean z2 = z;
+                                                while (i8 < i9 && !z2) {
                                                     int i10 = i8 + 1;
-                                                    z2 = ((char) sr4Var2.a[i8]) == ')' ? r9 : z ? 1 : 0;
+                                                    z2 = ((char) sr4Var2.a[i8]) == ')';
                                                     i8 = i10;
                                                 }
                                                 str = sr4Var2.y((i8 - 1) - sr4Var2.b, StandardCharsets.UTF_8).trim();
@@ -224,18 +224,18 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
                                                     }
                                                     if (split.length > r9) {
                                                         int length = split.length;
-                                                        wy8.g(length <= split.length ? r9 : z ? 1 : 0);
+                                                        wy8.g(length <= split.length);
                                                         k57Var.c = new HashSet(Arrays.asList((String[]) Arrays.copyOfRange(split, (int) r9, length)));
                                                     }
                                                 }
-                                                boolean z3 = z ? 1 : 0;
+                                                boolean z3 = z;
                                                 String str5 = str2;
-                                                boolean z4 = r9;
-                                                while (z3 == 0) {
+                                                int z4 = r9;
+                                                while (!z3) {
                                                     int i11 = sr4Var2.b;
                                                     str5 = j57.b(sr4Var2, sb2);
-                                                    boolean z5 = (str5 == null || "}".equals(str5)) ? z4 : z;
-                                                    if (z5 == 0) {
+                                                    boolean z5 = (str5 == null || "}".equals(str5)) ? z4 != 0 : z;
+                                                    if (!z5) {
                                                         sr4Var2.N(i11);
                                                         j57.c(sr4Var2);
                                                         String a = j57.a(sr4Var2, sb2);
@@ -373,11 +373,11 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
                                                     z3 = z5;
                                                     z = false;
                                                 }
-                                                boolean z7 = z4;
+                                                boolean z7 = z4 != 0;
                                                 if ("}".equals(str5)) {
                                                     arrayList3.add(k57Var);
                                                 }
-                                                r9 = z7;
+                                                r9 = z7 ? 1 : 0;
                                                 z = false;
                                                 i4 = -1;
                                                 str2 = null;
@@ -524,31 +524,24 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
                         uc9Var.t(p, 88);
                     } else {
                         uc9 uc9Var2 = (uc9) gx7Var.k();
-                        int i3 = locationRequest.a;
-                        long j2 = locationRequest.b;
-                        long j3 = locationRequest.c;
-                        long j4 = locationRequest.d;
-                        long j5 = locationRequest.e;
-                        int i4 = locationRequest.f;
-                        float f = locationRequest.h;
-                        boolean z2 = locationRequest.l;
-                        long j6 = locationRequest.n;
-                        int i5 = locationRequest.p;
-                        int i6 = locationRequest.r;
-                        String str2 = locationRequest.s;
-                        boolean z3 = locationRequest.t;
-                        WorkSource workSource = locationRequest.v;
-                        rw7 rw7Var = locationRequest.w;
-                        String str3 = Build.VERSION.SDK_INT < 30 ? null : str2;
-                        if (j3 == -1) {
-                            j = j2;
-                        } else {
-                            if (i3 != 105) {
-                                j3 = Math.min(j3, j2);
-                            }
-                            j = j3;
+                        int i3 = locationRequest.getPriority();
+                        long j2 = locationRequest.getIntervalMillis();
+                        long minUpdateInterval = locationRequest.getMinUpdateIntervalMillis();
+                        long maxUpdateDelay = locationRequest.getMaxUpdateDelayMillis();
+                        long maxUpdateAge = locationRequest.getMaxUpdateAgeMillis();
+                        if (minUpdateInterval == -1) {
+                            minUpdateInterval = j2;
+                        } else if (i3 != 105) {
+                            minUpdateInterval = Math.min(minUpdateInterval, j2);
                         }
-                        ly7 ly7Var = new ly7(1, new ay7(new LocationRequest(i3, j2, j, Math.max(j4, j2), Long.MAX_VALUE, j5, i4, f, z2, j6 == -1 ? j2 : j6, i5, i6, str3, z3, new WorkSource(workSource), rw7Var), null, false, false, null, false, false, null, Long.MAX_VALUE), null, tv7Var, null, new ku7(taskCompletionSource, tv7Var), sb2);
+                        if (maxUpdateAge == -1) {
+                            maxUpdateAge = j2;
+                        }
+                        LocationRequest.Builder requestBuilder = new LocationRequest.Builder(locationRequest)
+                                .setMinUpdateIntervalMillis(minUpdateInterval)
+                                .setMaxUpdateDelayMillis(Math.max(maxUpdateDelay, j2))
+                                .setMaxUpdateAgeMillis(maxUpdateAge);
+                        ly7 ly7Var = new ly7(1, new ay7(requestBuilder.build(), null, false, false, null, false, false, null, Long.MAX_VALUE), null, tv7Var, null, new ku7(taskCompletionSource, tv7Var), sb2);
                         Parcel p2 = uc9Var2.p();
                         eq7.c(p2, ly7Var);
                         uc9Var2.t(p2, 59);
@@ -709,12 +702,12 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
         synchronized (map2) {
             hashMap2 = new HashMap(map2);
         }
-        for (Map.Entry entry : hashMap.entrySet()) {
+        for (Map.Entry<?, ?> entry : ((Map<?, ?>) hashMap).entrySet()) {
             if (z || ((Boolean) entry.getValue()).booleanValue()) {
-                ((BasePendingResult) entry.getKey()).e(status);
+                ((BasePendingResult) entry.getKey()).forceFailureUnlessReady(status);
             }
         }
-        for (Map.Entry entry2 : hashMap2.entrySet()) {
+        for (Map.Entry<?, ?> entry2 : ((Map<?, ?>) hashMap2).entrySet()) {
             if (z || ((Boolean) entry2.getValue()).booleanValue()) {
                 ((TaskCompletionSource) entry2.getKey()).trySetException(new we(status));
             }
@@ -965,7 +958,7 @@ public final class by5 implements hm5, b54, wa6, OnCompleteListener, wh7, pb5, r
         uf7 uf7Var = (uf7) this.b;
         gf7 gf7Var = (gf7) this.c;
         gf7Var.getClass();
-        Map a = uf7.e() ? ((Boolean) uf7.c(new k01("gms:phenotype:phenotype_flag:debug_disable_caching"))).booleanValue() : false ? gf7Var.a() : gf7Var.e;
+        Map a = uf7.e() && ((Boolean) uf7.c(new k01("gms:phenotype:phenotype_flag:debug_disable_caching"))).booleanValue() ? gf7Var.a() : gf7Var.e;
         if (a == null) {
             synchronized (gf7Var.d) {
                 HashMap hashMap = gf7Var.e;

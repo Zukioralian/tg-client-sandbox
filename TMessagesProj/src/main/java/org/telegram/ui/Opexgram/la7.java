@@ -8,15 +8,10 @@ public abstract class la7 extends o87 implements IInterface {
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public la7(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
+        super(b == 1
+                ? "com.google.android.gms.signin.internal.ISignInCallbacks"
+                : "com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
         this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                break;
-            default:
-                break;
-        }
     }
 
     @Override // o87
@@ -37,13 +32,16 @@ public abstract class la7 extends o87 implements IInterface {
                     break;
                 } else {
                     if (i == 3) {
+                        rb7.a(parcel, Status.CREATOR);
+                        rb7.a(parcel, bw3.CREATOR);
                         rb7.d(parcel);
                         f67.c();
                     } else if (i == 4) {
+                        rb7.a(parcel, Status.CREATOR);
                         rb7.d(parcel);
                         f67.c();
                     }
-                    break;
+                    return false;
                 }
             default:
                 switch (i) {

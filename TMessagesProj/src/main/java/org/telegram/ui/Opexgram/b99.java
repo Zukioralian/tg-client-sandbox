@@ -2,6 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
 import android.os.Parcel;
+import android.os.Trace;
 import android.util.Base64;
 import android.view.View;
 import com.google.android.gms.tasks.TaskCompletionSource;
@@ -15,7 +16,7 @@ import java.util.UUID;
 import java.util.concurrent.Executor;
 import org.telegram.ui.Components.RecyclerListView;
 
-public class b99 implements jy0, uw5, wm6, ky0, g44, c53, tk2, zo9 {
+public class b99 implements jy0, uw5, wm6, ky0, com.google.firebase.components.ComponentRegistrarProcessor, g44, c53, tk2, zo9 {
     public static b99 b;
     public static final b99 c = new b99((byte) 1);
     public static final b99 d = new b99((byte) 2);
@@ -54,7 +55,8 @@ public class b99 implements jy0, uw5, wm6, ky0, g44, c53, tk2, zo9 {
                 if (kh8Var.isEmpty()) {
                     kh8Var = new kh8();
                 } else {
-                    kh8 kh8Var3 = new kh8(kh8Var);
+                    kh8 kh8Var3 = new kh8();
+                    kh8Var3.putAll(kh8Var);
                     kh8Var3.a = true;
                     kh8Var = kh8Var3;
                 }
@@ -129,22 +131,28 @@ public class b99 implements jy0, uw5, wm6, ky0, g44, c53, tk2, zo9 {
         return new fw2(true);
     }
 
+    private static <T> com.google.firebase.components.Component<T> withTrace(
+            com.google.firebase.components.Component<T> component) {
+        String name = component.getName();
+        com.google.firebase.components.ComponentFactory<T> factory = component.getFactory();
+        return component.withFactory(container -> {
+            Trace.beginSection(name);
+            try {
+                return factory.create(container);
+            } finally {
+                Trace.endSection();
+            }
+        });
+    }
+
     @Override // ky0
     public final List a(ComponentRegistrar componentRegistrar) {
-        ArrayList arrayList = new ArrayList();
-        for (zx0 zx0Var : componentRegistrar.getComponents()) {
-            String str = zx0Var.a;
-            if (str != null) {
-                ub0 ub0Var = new ub0(str, zx0Var);
-                Set set = zx0Var.b;
-                Set set2 = zx0Var.c;
-                boolean z = zx0Var.d;
-                boolean z2 = zx0Var.e;
-                zx0Var = new zx0(str, set, set2, z ? 1 : 0, z2 ? 1 : 0, ub0Var, zx0Var.g);
-            }
-            arrayList.add(zx0Var);
+        ArrayList<com.google.firebase.components.Component<?>> components = new ArrayList<>();
+        for (com.google.firebase.components.Component<?> component : componentRegistrar.getComponents()) {
+            String name = component.getName();
+            components.add(name == null ? component : withTrace(component));
         }
-        return arrayList;
+        return components;
     }
 
     @Override // wm6
