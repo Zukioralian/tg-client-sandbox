@@ -14,7 +14,7 @@ public abstract class sd6 {
             z2 = true;
         }
         this.b = z2;
-        this.c = i;
+        this.c = (char) i;
     }
 
     public static rd6 b() {

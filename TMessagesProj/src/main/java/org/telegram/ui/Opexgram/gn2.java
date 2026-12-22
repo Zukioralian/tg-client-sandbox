@@ -4,6 +4,10 @@ import android.view.animation.Interpolator;
 public final class gn2 implements Interpolator {
     public final /* synthetic */ byte a;
 
+    public gn2(byte a) {
+        this.a = a;
+    }
+
     @Override // android.animation.TimeInterpolator
     public final float getInterpolation(float f) {
         switch (this.a) {

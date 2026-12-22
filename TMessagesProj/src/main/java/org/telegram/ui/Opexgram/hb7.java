@@ -89,12 +89,10 @@ public final class hb7 implements l82, m82 {
                     onConnectionSuspended(3);
                     f82Var.d("DeadObjectException thrown while calling register listener method.");
                 } catch (RemoteException e) {
-                    e = e;
                     Log.e("GoogleApiManager", "Failed to register listener on re-connection.", e);
                     it.remove();
                 } catch (RuntimeException e2) {
-                    e = e2;
-                    Log.e("GoogleApiManager", "Failed to register listener on re-connection.", e);
+                    Log.e("GoogleApiManager", "Failed to register listener on re-connection.", e2);
                     it.remove();
                 }
             }
@@ -120,7 +118,7 @@ public final class hb7 implements l82, m82 {
             sb.append(" Last reason for disconnect: ");
             sb.append(str);
         }
-        by5Var.j(new Status(20, sb.toString(), null, null), true);
+        by5Var.j(new Status(20, sb.toString()), true);
         cf cfVar = this.c;
         o82 o82Var = this.o;
         ya5 ya5Var = o82Var.t;

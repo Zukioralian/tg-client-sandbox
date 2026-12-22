@@ -197,10 +197,10 @@ public final class bp0 {
                     x45 x45Var = q45.a;
                     x45Var.getClass();
                     ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-                    try {
-                        x45Var.b(ju0Var, byteArrayOutputStream);
-                    } catch (IOException unused) {
-                    }
+                        try {
+                            writeMetrics(x45Var, ju0Var, byteArrayOutputStream);
+                        } catch (IOException unused) {
+                        }
                     agVar.c = new hp1(lp1Var, byteArrayOutputStream.toByteArray());
                     arrayList.add(((wa0) a).a(agVar.d()));
                 }
@@ -259,6 +259,7 @@ public final class bp0 {
                             }
                             bArr2 = bArr3;
                             j2 = j3;
+                            continue;
                         }
                         sk6Var.a = Long.valueOf(hrVar3.d);
                         sk6Var.c = Long.valueOf(hrVar3.e);
@@ -291,6 +292,7 @@ public final class bp0 {
                 j = j2;
                 dr drVar = new dr(arrayList3);
                 URL url = wa0Var.d;
+                boolean invalidUrl = false;
                 if (bArr != null) {
                     try {
                         w60 a2 = w60.a(bArr);
@@ -301,17 +303,22 @@ public final class bp0 {
                         url = wa0.b(a2.a);
                     } catch (IllegalArgumentException unused3) {
                         crVar = new cr(3, -1L);
+                        invalidUrl = true;
+                        str = null;
                     }
                 } else {
                     str = null;
                 }
+                if (invalidUrl) {
+                    crVar2 = crVar;
+                } else {
                 try {
                     byte b3 = 9;
                     di diVar = new di(url, drVar, str, b3);
                     d10 d10Var = new d10(wa0Var, (byte) 12);
                     int i4 = 5;
                     do {
-                        c = d10Var.c(diVar);
+                        c = request(d10Var, diVar);
                         URL url2 = (URL) c.c;
                         if (url2 != null) {
                             yt8.a(url2, "CctTransportBackend", "Following redirect to: %s");
@@ -336,6 +343,7 @@ public final class bp0 {
                     yt8.b("CctTransportBackend", "Could not make request to the backend", e);
                     i2 = 2;
                     crVar2 = new cr(2, -1L);
+                }
                 }
             }
             i2 = 2;
@@ -367,5 +375,13 @@ public final class bp0 {
             }
             bArr2 = bArr;
         }
+    }
+
+    private static void writeMetrics(x45 encoder, ju0 metrics, ByteArrayOutputStream output) throws IOException {
+        encoder.b(metrics, output);
+    }
+
+    private static va0 request(d10 requester, di request) throws IOException {
+        return requester.c(request);
     }
 }

@@ -49,4 +49,9 @@ public final class vb7 extends la7 implements l82, m82 {
     public final void s(rc7 rc7Var) {
         this.d.post(new z42(this, rc7Var, false, (byte) 13));
     }
+
+    @Override // o87
+    public final void n(com.google.android.gms.common.api.Status status, pk2 pk2Var) {
+        throw new AbstractMethodError();
+    }
 }

@@ -27,8 +27,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public final class o82 implements Handler.Callback {
-    public static final Status w = new Status(4, "Sign-out occurred while this API call was in progress.", null, null);
-    public static final Status x = new Status(4, "The user must be signed in to make this API call.", null, null);
+    public static final Status w = new Status(4, "Sign-out occurred while this API call was in progress.");
+    public static final Status x = new Status(4, "The user must be signed in to make this API call.");
     public static final Object y = new Object();
     public static o82 z;
     public int a;
@@ -92,7 +92,7 @@ public final class o82 implements Handler.Callback {
         sb.append(str);
         sb.append(" is not available on this device. Connection failed with: ");
         sb.append(valueOf);
-        return new Status(17, sb.toString(), sz0Var.c, sz0Var);
+        return new Status(new com.google.android.gms.common.ConnectionResult(sz0Var.b, sz0Var.c), sb.toString());
     }
 
     public static o82 e(Context context) {
@@ -218,7 +218,7 @@ public final class o82 implements Handler.Callback {
                 }
             }
             if (pendingIntent != null) {
-                int i3 = GoogleApiActivity.b;
+                int i3 = 0;
                 Intent intent = new Intent(context, (Class<?>) GoogleApiActivity.class);
                 intent.putExtra("pending_intent", pendingIntent);
                 intent.putExtra("failing_client_id", i);
@@ -338,7 +338,7 @@ public final class o82 implements Handler.Callback {
                 sb2.append(d);
                 sb2.append(": ");
                 sb2.append(str);
-                hb7Var.g(new Status(17, sb2.toString(), null, null));
+                hb7Var.g(new Status(17, sb2.toString()));
                 return true;
             case 6:
                 if (context.getApplicationContext() instanceof Application) {
@@ -406,7 +406,7 @@ public final class o82 implements Handler.Callback {
                             o82Var2.t.removeMessages(9, cfVar);
                             hb7Var6.k = false;
                         }
-                        hb7Var6.g(o82Var.f.c(o82Var.e, k82.a) == 18 ? new Status(21, "Connection timed out waiting for Google Play services update to complete.", null, null) : new Status(22, "API failed to connect while resuming due to an unknown error.", null, null));
+                        hb7Var6.g(o82Var.f.c(o82Var.e, k82.a) == 18 ? new Status(21, "Connection timed out waiting for Google Play services update to complete.") : new Status(22, "API failed to connect while resuming due to an unknown error."));
                         hb7Var6.b.d("Timing out connection while resuming.");
                         return true;
                     }

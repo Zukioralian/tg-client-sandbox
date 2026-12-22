@@ -90,7 +90,7 @@ public class hx6 extends ViewGroup {
     private int mTouchSlop;
     private VelocityTracker mVelocityTracker;
     static final int[] LAYOUT_ATTRS = {R.attr.layout_gravity};
-    private static final Comparator<yw6> COMPARATOR = new hf3(12);
+    private static final Comparator<yw6> COMPARATOR = new hf3((byte) 12);
     private static final Interpolator sInterpolator = new gn2((byte) 3);
     private static final gx6 sPositionComparator = new gx6();
 
@@ -960,7 +960,7 @@ public class hx6 extends ViewGroup {
             } else {
                 i2 = scrollX;
             }
-            if (f > i2 + r2) {
+            if (f > i2 + width) {
                 return;
             }
             i4++;
@@ -1313,7 +1313,7 @@ public class hx6 extends ViewGroup {
             for (int i8 = 0; i8 < childCount2; i8++) {
                 View childAt2 = getChildAt(i8);
                 if (!((zw6) childAt2.getLayoutParams()).a) {
-                    StoriesViewPager.n((StoriesViewPager) this.mPageTransformer.b, childAt2, (childAt2.getLeft() - scrollX2) / getClientWidth());
+                    StoriesViewPager.n((StoriesViewPager) ((bx6) this.mPageTransformer).a, childAt2, (childAt2.getLeft() - scrollX2) / getClientWidth());
                 }
             }
         }

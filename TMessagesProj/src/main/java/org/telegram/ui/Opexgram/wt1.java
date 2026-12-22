@@ -8,16 +8,16 @@ import com.google.android.gms.tasks.Tasks;
 import java.util.Arrays;
 
 public final class wt1 extends i82 implements w42, v85, ls5 {
-    public static final ve l = new ve("Fido.FIDO2_API", new bm2(22), new ue());
-    public static final ve m = new ve("IdentityCredentials.API", new bm2(0), new ue());
-    public static final ve n = new ve("ClientNotification.API", new bm2(5), new ue());
-    public static final ve o = new ve("ClientTelemetry.API", new bm2(6), new ue());
-    public static final ve p = new ve("ModuleInstall.API", new bm2(4), new ue());
-    public static final ve q = new ve("SmsRetriever.API", new bm2(11), new ue());
-    public static final ve r = new ve("LocationServices.API", new bm2(14), new ue());
-    public static final ve s = new ve("RecaptchaBase.API", new bm2(19), new ue());
-    public static final ve t = new ve("CloudMessaging.API", new bm2(17), new ue());
-    public static final ve u = new ve("CastApi.API", new bm2(20), new ue());
+    public static final ve l = new ve("Fido.FIDO2_API", new bm2((byte) 22), new ue());
+    public static final ve m = new ve("IdentityCredentials.API", new bm2((byte) 0), new ue());
+    public static final ve n = new ve("ClientNotification.API", new bm2((byte) 5), new ue());
+    public static final ve o = new ve("ClientTelemetry.API", new bm2((byte) 6), new ue());
+    public static final ve p = new ve("ModuleInstall.API", new bm2((byte) 4), new ue());
+    public static final ve q = new ve("SmsRetriever.API", new bm2((byte) 11), new ue());
+    public static final ve r = new ve("LocationServices.API", new bm2((byte) 14), new ue());
+    public static final ve s = new ve("RecaptchaBase.API", new bm2((byte) 19), new ue());
+    public static final ve t = new ve("CloudMessaging.API", new bm2((byte) 17), new ue());
+    public static final ve u = new ve("CastApi.API", new bm2((byte) 20), new ue());
 
     public wt1(Context context, h82 h82Var) {
         super(context, q37.a, p37.a, h82Var);

@@ -3,7 +3,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 public final class nt4 extends x2 {
-    public static final Parcelable.Creator<nt4> CREATOR = new ke7(13);
+    public static final Parcelable.Creator<nt4> CREATOR = new ke7((byte) 13);
     public int a;
     public String b;
 

@@ -103,7 +103,7 @@ public abstract class o87 extends Binder implements IInterface {
                         throw new BadParcelableException(rq5.o(dataAvail, "Parcel data not fully consumed, unread size: "));
                     }
                     createFromParcel2.getClass();
-                    if (!createFromParcel2.b() || createFromParcel3 == null) {
+                    if (!createFromParcel2.isSuccess() || createFromParcel3 == null) {
                         w03 w03Var = n87.l;
                         Log.w(w03Var.b, w03Var.b("Failed to get verification support info. Status: " + createFromParcel2, new Object[0]));
                     } else {
@@ -192,7 +192,7 @@ public abstract class o87 extends Binder implements IInterface {
                 or8 or8Var = (or8) this;
                 switch (i) {
                     case 1:
-                        or8Var.b.a((Status) xp7.a(parcel, Status.CREATOR));
+                        or8Var.b.o((Status) xp7.a(parcel, Status.CREATOR));
                         return true;
                     case 2:
                         f67.c();

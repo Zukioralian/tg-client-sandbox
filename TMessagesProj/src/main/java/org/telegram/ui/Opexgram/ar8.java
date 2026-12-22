@@ -23,7 +23,7 @@ public final class ar8 extends wb8 {
         ar8 ar8Var = zzb;
         int length = bArr.length;
         if (length != 0) {
-            wb8 r2 = (wb8) ar8Var.d(4);
+            ar8 r2 = (ar8) ar8Var.d(4);
             try {
                 uk8 a = ck8.c.a(r2.getClass());
                 j87 j87Var = new j87();

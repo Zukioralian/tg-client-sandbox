@@ -7,11 +7,11 @@ public abstract class mc7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public mc7(int i) {
-        this.a = i;
+        this.a = (byte) i;
     }
 
     public static Status e(RemoteException remoteException) {
-        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage(), null, null);
+        return new Status(19, remoteException.getClass().getSimpleName() + ": " + remoteException.getLocalizedMessage());
     }
 
     public abstract void a(Status status);

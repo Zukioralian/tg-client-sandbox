@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import com.google.android.gms.identity.intents.model.UserAddress;
 
 public final class dt4 extends x2 {
-    public static final Parcelable.Creator<dt4> CREATOR = new ke7(4);
+    public static final Parcelable.Creator<dt4> CREATOR = new ke7((byte) 4);
     public String a;
     public ga0 b;
     public UserAddress c;

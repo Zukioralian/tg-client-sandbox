@@ -8,7 +8,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 public final class d47 extends x2 {
-    public static final Parcelable.Creator<d47> CREATOR = new na7(9);
+    public static final Parcelable.Creator<d47> CREATOR = new na7((byte) 9);
     public final int a;
     public final Uri b;
     public final int c;
@@ -19,14 +19,18 @@ public final class d47 extends x2 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public d47(JSONObject jSONObject) {
-        this(r0, jSONObject.optInt("width", 0), jSONObject.optInt("height", 0));
+        this(jsonUri(jSONObject), jSONObject.optInt("width", 0), jSONObject.optInt("height", 0));
+    }
+
+    private static Uri jsonUri(JSONObject jsonObject) {
         Uri uri = Uri.EMPTY;
-        if (jSONObject.has("url")) {
+        if (jsonObject.has("url")) {
             try {
-                uri = Uri.parse(jSONObject.getString("url"));
+                uri = Uri.parse(jsonObject.getString("url"));
             } catch (JSONException unused) {
             }
         }
+        return uri;
     }
 
     public final boolean equals(Object obj) {

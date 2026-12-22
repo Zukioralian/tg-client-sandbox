@@ -87,7 +87,6 @@ public abstract class i82 {
     }
 
     public final void d(int i, wu wuVar) {
-        wuVar.l();
         o82 o82Var = this.k;
         o82Var.getClass();
         sb7 sb7Var = new sb7(new bc7(i, wuVar), o82Var.n.get(), this);

@@ -11,7 +11,7 @@ public final class bo6 {
     public bo6(int i, int i2, int i3) {
         this.a = i != Integer.MIN_VALUE ? xu0.q(i, "/") : "";
         this.b = i2;
-        this.c = i3;
+        this.c = (short) i3;
         this.d = Integer.MIN_VALUE;
         this.e = "";
     }
