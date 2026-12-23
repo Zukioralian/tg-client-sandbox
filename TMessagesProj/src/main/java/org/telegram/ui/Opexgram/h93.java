@@ -2454,7 +2454,7 @@ public class h93 extends v83 {
         C();
     }
 
-    public void onProcessedTunneledBuffer(long j) {
+    public void onProcessedTunneledBuffer(long j) throws gr1 {
         Surface surface;
         updateOutputFormatForTime(j);
         uv6 uv6Var = this.decodedVideoSize;

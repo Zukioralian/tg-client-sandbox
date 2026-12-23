@@ -673,7 +673,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
         throw (T) throwable;
     }
 
-    public final void c0(xf4 xf4Var, TreeMap treeMap) {
+    public final void c0(xf4 xf4Var, TreeMap treeMap) throws t47 {
         String str;
         List list = (List) treeMap.get("Sec-WebSocket-Protocol");
         if (list == null || (str = (String) list.get(0)) == null || str.length() == 0) {
@@ -681,7 +681,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
         }
         synchronized (((q47) this.b).c) {
         }
-        throw w72.<RuntimeException>throwUnchecked(new d74(19, "The protocol contained in the Sec-WebSocket-Protocol header is not supported: ".concat(str), xf4Var));
+        throw new d74(19, "The protocol contained in the Sec-WebSocket-Protocol header is not supported: ".concat(str), xf4Var);
     }
 
     /* JADX WARN: Multi-variable type inference failed */

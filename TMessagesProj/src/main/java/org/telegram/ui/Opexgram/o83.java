@@ -30,7 +30,7 @@ public interface o83 {
 
     MediaFormat getOutputFormat();
 
-    void h(xf6 xf6Var);
+    <E extends Exception> void h(xf6<E> xf6Var) throws E;
 
     void i(int i);
 

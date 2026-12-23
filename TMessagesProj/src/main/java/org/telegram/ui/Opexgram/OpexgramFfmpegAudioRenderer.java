@@ -75,7 +75,7 @@ public final class OpexgramFfmpegAudioRenderer extends dv implements l83, fa1 {
         }
     }
 
-    public final ga1 d(t02 t02Var) {
+    public final ga1 d(t02 t02Var) throws ja1 {
         Trace.beginSection("createFfmpegAudioDecoder");
         int i = t02Var.u;
         int i2 = t02Var.P;
@@ -94,7 +94,7 @@ public final class OpexgramFfmpegAudioRenderer extends dv implements l83, fa1 {
         return ffmpegAudioDecoder;
     }
 
-    public final boolean e() {
+    public final boolean e() throws ja1, to, uo, xo, gr1 {
         if (this.r == null) {
             SimpleDecoderOutputBuffer simpleDecoderOutputBuffer = (SimpleDecoderOutputBuffer) this.n.c();
             this.r = simpleDecoderOutputBuffer;
@@ -184,7 +184,7 @@ public final class OpexgramFfmpegAudioRenderer extends dv implements l83, fa1 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean f() {
+    public final boolean f() throws ja1, gr1 {
         FfmpegAudioDecoder ffmpegAudioDecoder = this.n;
         if (ffmpegAudioDecoder != null && this.v != 2 && !this.E) {
             la1 la1Var = this.p;
@@ -250,7 +250,7 @@ public final class OpexgramFfmpegAudioRenderer extends dv implements l83, fa1 {
         return false;
     }
 
-    public final void g() {
+    public final void g() throws gr1 {
         po poVar = this.a;
         if (this.n == null) {
             dl1 dl1Var = this.t;
@@ -325,7 +325,7 @@ public final class OpexgramFfmpegAudioRenderer extends dv implements l83, fa1 {
         return this.y;
     }
 
-    public final void h(v02 v02Var) {
+    public final void h(v02 v02Var) throws gr1 {
         t02 t02Var = v02Var.b;
         t02Var.getClass();
         dl1 dl1Var = v02Var.a;
@@ -580,7 +580,7 @@ public final class OpexgramFfmpegAudioRenderer extends dv implements l83, fa1 {
     }
 
     @Override // defpackage.dv
-    public final void onPositionReset(long j, boolean z, boolean z2) {
+    public final void onPositionReset(long j, boolean z, boolean z2) throws gr1 {
         ((eb1) this.b).f();
         this.y = j;
         this.O = -9223372036854775807L;
@@ -645,7 +645,7 @@ public final class OpexgramFfmpegAudioRenderer extends dv implements l83, fa1 {
     }
 
     @Override // defpackage.cc5
-    public final void render(long j, long j2) {
+    public final void render(long j, long j2) throws gr1 {
         if (this.F) {
             try {
                 ((eb1) this.b).t();

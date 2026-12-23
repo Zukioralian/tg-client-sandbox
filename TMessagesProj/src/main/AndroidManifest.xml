@@ -316,7 +316,7 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:mimeType="*/*"/>
             </intent-filter>
-            <meta-data android:name="android.service.chooser.chooser_target_service" android:value="androidx.sharetarget.ChooserTargetServiceCompat" />
+            <meta-data android:name="android.service.chooser.chooser_target_service" android:value="org.telegram.ui.Opexgram.OpexgramChooserTargetService" />
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
             <meta-data
                 android:name="com.google.mlkit.vision.DEPENDENCIES"
@@ -684,6 +684,15 @@
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
         </receiver>
+
+        <service android:name="androidx.sharetarget.ChooserTargetServiceCompat" tools:node="remove" />
+        <service android:name="org.telegram.ui.Opexgram.OpexgramChooserTargetService"
+            android:exported="true"
+            android:permission="android.permission.BIND_CHOOSER_TARGET_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.chooser.ChooserTargetService" />
+            </intent-filter>
+        </service>
 
         <service
             android:name=".ChatsWidgetService"

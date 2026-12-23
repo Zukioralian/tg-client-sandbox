@@ -23,8 +23,7 @@ public abstract class u09 {
         wu5 c;
         qi qiVar = new qi(0);
         try {
-            FileInputStream fileInputStream = new FileInputStream(file);
-            try {
+            try (FileInputStream fileInputStream = new FileInputStream(file)) {
                 if (file.exists()) {
                     XmlPullParser newPullParser = Xml.newPullParser();
                     newPullParser.setInput(fileInputStream, "UTF_8");
@@ -38,9 +37,7 @@ public abstract class u09 {
                         }
                     }
                 }
-                fileInputStream.close();
                 return qiVar;
-            } finally {
             }
         } catch (Exception e) {
             file.delete();
@@ -49,7 +46,7 @@ public abstract class u09 {
         }
     }
 
-    public static wu5 c(XmlPullParser xmlPullParser, Context context) {
+    public static wu5 c(XmlPullParser xmlPullParser, Context context) throws java.io.IOException, org.xmlpull.v1.XmlPullParserException {
         wu5 wu5Var;
         Intent intent;
         if (!xmlPullParser.getName().equals("target")) {
@@ -140,14 +137,14 @@ public abstract class u09 {
         return wu5Var;
     }
 
-    public static void d(XmlSerializer xmlSerializer, String str, String str2) {
+    public static void d(XmlSerializer xmlSerializer, String str, String str2) throws java.io.IOException {
         if (TextUtils.isEmpty(str2)) {
             return;
         }
         xmlSerializer.attribute(null, str, str2);
     }
 
-    public static void e(XmlSerializer xmlSerializer, wu5 wu5Var) {
+    public static void e(XmlSerializer xmlSerializer, wu5 wu5Var) throws java.io.IOException {
         xmlSerializer.startTag(null, "target");
         qu5 qu5Var = wu5Var.c;
         String str = wu5Var.b;
@@ -181,7 +178,8 @@ public abstract class u09 {
             }
             xmlSerializer.endTag(null, "intent");
         }
-        for (String str3 : qu5Var.j) {
+        for (Object category : qu5Var.j) {
+            String str3 = (String) category;
             if (!TextUtils.isEmpty(str3)) {
                 xmlSerializer.startTag(null, "categories");
                 d(xmlSerializer, "name", str3);

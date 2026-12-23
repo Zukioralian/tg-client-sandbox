@@ -189,7 +189,7 @@ public abstract class v83 extends dv {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean d(long j, long j2) {
+    public final boolean d(long j, long j2) throws gr1 {
         int i;
         int i2;
         boolean z = true;
@@ -395,7 +395,7 @@ public abstract class v83 extends dv {
         this.experimentalEnableProcessedStreamChangedAtStart = true;
     }
 
-    public final boolean f(long j, long j2) {
+    public final boolean f(long j, long j2) throws gr1 {
         o83 o83Var = this.codec;
         o83Var.getClass();
         if (this.outputIndex < 0) {
@@ -502,7 +502,7 @@ public abstract class v83 extends dv {
     /* JADX WARN: Type inference failed for: r15v1 */
     /* JADX WARN: Type inference failed for: r15v2, types: [boolean, int] */
     /* JADX WARN: Type inference failed for: r15v3 */
-    public final boolean g() {
+    public final boolean g() throws gr1 {
         int i;
         int r15;
         o83 o83Var;
@@ -1389,7 +1389,7 @@ public abstract class v83 extends dv {
         }
     }
 
-    public abstract void onOutputFormatChanged(t02 t02Var, MediaFormat mediaFormat);
+    public abstract void onOutputFormatChanged(t02 t02Var, MediaFormat mediaFormat) throws gr1;
 
     @Override // dv
     public void onPositionReset(long j, boolean z, boolean z2) {
@@ -1481,7 +1481,7 @@ public abstract class v83 extends dv {
         k().e = getStreamEndPositionUs();
     }
 
-    public final void p() {
+    public final void p() throws gr1 {
         int i = this.codecDrainAction;
         if (i == 1) {
             h();
@@ -1499,9 +1499,9 @@ public abstract class v83 extends dv {
         }
     }
 
-    public abstract boolean processOutputBuffer(long j, long j2, o83 o83Var, ByteBuffer byteBuffer, int i, int i2, int i3, long j3, boolean z, boolean z2, t02 t02Var);
+    public abstract boolean processOutputBuffer(long j, long j2, o83 o83Var, ByteBuffer byteBuffer, int i, int i2, int i3, long j3, boolean z, boolean z2, t02 t02Var) throws gr1;
 
-    public final boolean q(int i) {
+    public final boolean q(int i) throws gr1 {
         v02 formatHolder = getFormatHolder();
         this.noDataBuffer.clear();
         int readSource = readSource(formatHolder, this.noDataBuffer, i | 4);
@@ -1571,7 +1571,7 @@ public abstract class v83 extends dv {
     }
 
     @Override // cc5
-    public void render(long j, long j2) {
+    public void render(long j, long j2) throws gr1 {
         boolean z = false;
         if (this.pendingOutputEndOfStream) {
             this.pendingOutputEndOfStream = false;
@@ -1632,7 +1632,7 @@ public abstract class v83 extends dv {
         }
     }
 
-    public abstract void renderToEndOfStream();
+    public abstract void renderToEndOfStream() throws gr1;
 
     public void resetCodecStateForFlush() {
         this.inputIndex = -1;
@@ -1857,7 +1857,7 @@ public abstract class v83 extends dv {
         v(this.codecInputFormat);
     }
 
-    public final void updateOutputFormatForTime(long j) {
+    public final void updateOutputFormatForTime(long j) throws gr1 {
         t02 t02Var = (t02) queueAtOrBefore(this.outputStreamInfo.d, j);
         if (t02Var == null && this.needToNotifyOutputFormatChangeAfterStreamChange && this.codecOutputMediaFormat != null) {
             t02Var = (t02) queueLast(this.outputStreamInfo.d);

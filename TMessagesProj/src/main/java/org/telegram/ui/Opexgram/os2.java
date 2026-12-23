@@ -29,7 +29,7 @@ import org.telegram.ui.LocationActivity;
 import org.telegram.ui.LoginActivity;
 import org.telegram.ui.NotificationsCustomSettingsActivity;
 
-public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListener, SharingLocationsAlert.SharingLocationsAlertDelegate, jy0, RecyclerListView.OnItemLongClickListener, ImageReceiver.ImageReceiverDelegate, AlertsCreator.ScheduleDatePickerDelegate, ProximitySheet.onRadiusPickerChange, LocationActivity.LocationActivityDelegate, OnCompleteListener, xf6, a93, vk, m01, ok3, MessagesController.ErrorDelegate, RecyclerListView.OnItemClickListenerExtended {
+public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListener, SharingLocationsAlert.SharingLocationsAlertDelegate, jy0, RecyclerListView.OnItemLongClickListener, ImageReceiver.ImageReceiverDelegate, AlertsCreator.ScheduleDatePickerDelegate, ProximitySheet.onRadiusPickerChange, LocationActivity.LocationActivityDelegate, OnCompleteListener, xf6<RuntimeException>, a93, vk, m01, ok3, MessagesController.ErrorDelegate, RecyclerListView.OnItemClickListenerExtended {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;

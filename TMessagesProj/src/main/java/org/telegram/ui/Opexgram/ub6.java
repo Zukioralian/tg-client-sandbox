@@ -6,14 +6,15 @@ import android.content.IntentFilter;
 import android.net.Uri;
 import android.os.Build;
 import android.util.Log;
-import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.firebase.messaging.OpexgramFirebaseMessagingBridge;
 
 public final class ub6 extends BroadcastReceiver {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a;
     public Context b;
     public Object c;
 
     public ub6(e49 e49Var) {
+        this.a = (byte) 1;
         this.c = e49Var;
     }
 
@@ -24,7 +25,7 @@ public final class ub6 extends BroadcastReceiver {
         IntentFilter intentFilter = new IntentFilter("android.net.conn.CONNECTIVITY_CHANGE");
         vb6 vb6Var = (vb6) this.c;
         if (vb6Var != null) {
-            Context context = vb6Var.c.b;
+            Context context = OpexgramFirebaseMessagingBridge.getApplicationContext(vb6Var.c);
             this.b = context;
             context.registerReceiver(this, intentFilter);
         }
@@ -48,8 +49,7 @@ public final class ub6 extends BroadcastReceiver {
                         Log.d("FirebaseMessaging", "Connectivity changed. Starting background sync.");
                     }
                     vb6 vb6Var2 = (vb6) this.c;
-                    FirebaseMessaging firebaseMessaging = vb6Var2.c;
-                    FirebaseMessaging.b(vb6Var2, 0L);
+                    OpexgramFirebaseMessagingBridge.enqueue(vb6Var2.c, vb6Var2, 0L);
                     Context context2 = this.b;
                     if (context2 != null) {
                         context2.unregisterReceiver(this);
@@ -70,5 +70,6 @@ public final class ub6 extends BroadcastReceiver {
     }
 
     public /* synthetic */ ub6() {
+        this.a = (byte) 0;
     }
 }

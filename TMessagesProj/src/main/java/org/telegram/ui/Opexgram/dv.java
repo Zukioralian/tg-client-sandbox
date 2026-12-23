@@ -94,7 +94,7 @@ public abstract class dv implements cc5, ec5 {
     }
 
     @Override // cc5
-    public final void enable(fc5 fc5Var, t02[] t02VarArr, ij5 ij5Var, long j, boolean z, boolean z2, long j2, long j3, uk3 uk3Var) {
+    public final void enable(fc5 fc5Var, t02[] t02VarArr, ij5 ij5Var, long j, boolean z, boolean z2, long j2, long j3, uk3 uk3Var) throws gr1 {
         wy8.p(this.state == 0);
         this.configuration = fc5Var;
         this.mediaPeriodId = uk3Var;
@@ -240,7 +240,7 @@ public abstract class dv implements cc5, ec5 {
 
     public abstract void onDisabled();
 
-    public abstract void onPositionReset(long j, boolean z, boolean z2);
+    public abstract void onPositionReset(long j, boolean z, boolean z2) throws gr1;
 
     public final void onRendererCapabilitiesChanged() {
         dc5 dc5Var;
@@ -313,7 +313,7 @@ public abstract class dv implements cc5, ec5 {
     }
 
     @Override // cc5
-    public final void resetPosition(long j, boolean z) {
+    public final void resetPosition(long j, boolean z) throws gr1 {
         this.streamIsFinal = false;
         this.lastResetPositionUs = j;
         this.readingPositionUs = j;

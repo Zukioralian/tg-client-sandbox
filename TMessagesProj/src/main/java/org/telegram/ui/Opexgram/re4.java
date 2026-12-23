@@ -33,7 +33,7 @@ public final /* synthetic */ class re4 implements Utilities.Callback {
         t43.a();
         if (we4Var.listView != null) {
             for (int i = 0; i < we4Var.listView.getChildCount(); i++) {
-                ze4 childAt = we4Var.listView.getChildAt(i);
+                View childAt = we4Var.listView.getChildAt(i);
                 if (childAt instanceof ze4) {
                     childAt.invalidate();
                 }
@@ -50,15 +50,15 @@ public final /* synthetic */ class re4 implements Utilities.Callback {
                 return;
             case 1:
                 we4 we4Var = this.b;
-                TextSettingsCell textSettingsCell = (View) obj;
+                View view = (View) obj;
                 if (we4Var.a) {
                     i = Theme.key_windowBackgroundWhiteValueText;
                 } else {
                     SharedPreferences sharedPreferences = p74.a;
                     i = !TextUtils.isEmpty(p74.x("test_error".concat(p74.y(p74.o())), "")) ? Theme.key_text_RedRegular : p74.z() ? Theme.key_windowBackgroundWhiteGreenText : Theme.key_windowBackgroundWhiteValueText;
                 }
-                if (textSettingsCell instanceof TextSettingsCell) {
-                    textSettingsCell.setTextValueColor(Theme.getColor(i, we4Var.getResourceProvider()));
+                if (view instanceof TextSettingsCell) {
+                    ((TextSettingsCell) view).setTextValueColor(Theme.getColor(i, we4Var.getResourceProvider()));
                     return;
                 }
                 return;
@@ -96,9 +96,8 @@ public final /* synthetic */ class re4 implements Utilities.Callback {
                 if (intValue2 == 0) {
                     ga4.d(false);
                 } else {
-                    while (r4 < 5) {
-                        ga4.f(r4, intValue2);
-                        r4++;
+                    for (int index = 0; index < 5; index++) {
+                        ga4.f(index, intValue2);
                     }
                     ga4.d(true);
                 }

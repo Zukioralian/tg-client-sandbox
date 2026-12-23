@@ -9,7 +9,6 @@ import android.os.PersistableBundle;
 import android.os.Process;
 import android.os.RemoteException;
 import android.text.TextUtils;
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -48,7 +47,7 @@ public final class yv3 implements Callable {
                 }
             case 1:
                 ArrayList arrayList = new ArrayList();
-                Iterator it = ((ki) ((ShortcutInfoCompatSaverImpl) this.b).b.values()).iterator();
+                Iterator it = ((ki) ((OpexgramShortcutInfoCompatSaver) this.b).b.values()).iterator();
                 while (true) {
                     ni niVar = (ni) it;
                     if (!niVar.hasNext()) {
@@ -84,12 +83,12 @@ public final class yv3 implements Callable {
                         return null;
                     }
                     Intent[] intentArr2 = qu5Var2.c;
-                    if (intentArr2 != null && intentArr2.length != 0) {
-                        arrayList.add(qu5Var2);
+                    if (intentArr2 == null || intentArr2.length == 0) {
+                        bq2.j("Shortcut must have an intent");
+                        return null;
                     }
+                    arrayList.add(qu5Var2);
                 }
-                bq2.j("Shortcut must have an intent");
-                return null;
             case 2:
                 return BitmapFactory.decodeFile(((wu5) this.b).b);
             case 3:

@@ -5,7 +5,7 @@ import org.telegram.tgnet.ConnectionsManager;
 public abstract class ve1 {
     public static final j01 a = new j01("RESUME_TOKEN", (byte) 1);
 
-    public static void a(i8 i8Var, i8 i8Var2) {
+    public static void a(i8 i8Var, i8 i8Var2) throws wo {
         boolean j;
         int[] iArr = {0};
         do {
@@ -42,7 +42,7 @@ public abstract class ve1 {
         } while (!j);
     }
 
-    public static void b(i8 i8Var, int[] iArr, i8 i8Var2, eh ehVar, eh ehVar2) {
+    public static void b(i8 i8Var, int[] iArr, i8 i8Var2, eh ehVar, eh ehVar2) throws wo {
         while (true) {
             int j = ehVar.j(i8Var, iArr);
             if (j == 256) {

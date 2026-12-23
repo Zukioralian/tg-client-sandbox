@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 import android.os.SystemClock;
 
-public final class t30 implements z44 {
+public final class t30<E extends Exception> implements z44 {
     public long a;
     public long b;
     public Object c;
@@ -24,7 +24,8 @@ public final class t30 implements z44 {
         return j2;
     }
 
-    public final void b(Exception exc) {
+    @SuppressWarnings("unchecked")
+    public final void b(E exc) throws E {
         boolean z;
         long elapsedRealtime = SystemClock.elapsedRealtime();
         if (((Exception) this.c) == null) {
@@ -48,7 +49,7 @@ public final class t30 implements z44 {
         if (exc2 != exc) {
             exc2.addSuppressed(exc);
         }
-        Exception exc3 = (Exception) this.c;
+        E exc3 = (E) this.c;
         this.c = null;
         this.a = -9223372036854775807L;
         this.b = -9223372036854775807L;

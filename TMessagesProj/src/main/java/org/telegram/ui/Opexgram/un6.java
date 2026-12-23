@@ -59,7 +59,7 @@ public final class un6 extends gu {
     }
 
     @Override // gu
-    public final ao g(ao aoVar) {
+    public final ao g(ao aoVar) throws eo {
         if (!et6.N(aoVar.c)) {
             throw new eo(aoVar);
         }

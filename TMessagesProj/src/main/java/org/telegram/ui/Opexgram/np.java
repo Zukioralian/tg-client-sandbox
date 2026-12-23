@@ -39,7 +39,7 @@ public final class np implements fn {
         this.f = qu0.a;
     }
 
-    public final lp a(en enVar) {
+    public final lp a(en enVar) throws cn {
         Context context;
         Context context2;
         try {
@@ -127,12 +127,11 @@ public final class np implements fn {
         return bnVar2;
     }
 
-    public final en c(an anVar) {
+    public final en c(an anVar) throws zm {
         int intValue;
         char c;
         int i;
         boolean z;
-        boolean z2;
         int b;
         int i2;
         t02 t02Var = anVar.a;
@@ -192,20 +191,19 @@ public final class np implements fn {
         if (Objects.equals(str, "audio/vnd.dts.hd;profile=lbr") && i7 == -1) {
             i7 = 768000;
         }
-        wy8.p(AudioTrack.getMinBufferSize(i5, intValue, i6) != -2);
+        int minimumBufferSize = AudioTrack.getMinBufferSize(i5, intValue, i6);
+        wy8.p(minimumBufferSize != -2);
         if (i == -1) {
             i = 1;
         }
         double d = z4 ? 8.0d : 1.0d;
         this.b.getClass();
         if (c == 0) {
-            z2 = true;
-            b = wr8.b(((500000 * i5) * i) / 1000000);
+            b = wr8.b(((500000L * i5) * i) / 1000000);
         } else if (c == 1) {
-            z2 = true;
             int b2 = gn8.b(i6);
             wy8.p(b2 != -2147483647);
-            b = wr8.b((50000000 * b2) / 1000000);
+            b = wr8.b((50000000L * b2) / 1000000);
         } else {
             if (c != 2) {
                 eu4.f();
@@ -220,10 +218,9 @@ public final class np implements fn {
                 wy8.p(b3 != -2147483647);
                 i2 = b3;
             }
-            z2 = true;
-            b = wr8.b((i8 * i2) / 1000000);
+            b = wr8.b(((long) i8 * i2) / 1000000);
         }
-        int max = (((Math.max(r6, (int) (b * d)) + i) - 1) / i) * i;
+        int max = (((Math.max(minimumBufferSize, (int) (b * d)) + i) - 1) / i) * i;
         dn dnVar = new dn();
         fm fmVar2 = fm.i;
         dnVar.i = -1;
@@ -233,8 +230,7 @@ public final class np implements fn {
         dnVar.f = max;
         dnVar.h = anVar.g;
         dnVar.g = fmVar;
-        boolean z6 = z2;
-        dnVar.e = c == z6 ? z6 : false;
+        dnVar.e = c == 1;
         dnVar.d = anVar.i;
         dnVar.j = z4;
         dnVar.k = z;

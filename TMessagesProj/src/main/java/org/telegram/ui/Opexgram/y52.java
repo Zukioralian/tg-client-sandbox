@@ -79,7 +79,7 @@ public final class y52 {
     }
 
     public final int c(int i) {
-        return this.b[(r1.length - 1) - i];
+        return this.b[(this.b.length - 1) - i];
     }
 
     public final int d() {

@@ -37778,75 +37778,76 @@ public class ChatActivity extends BaseFragment implements
         }
         final int guid1 = ++commentLoadingGuid;
         commentRequestId = getConnectionsManager().sendRequest(req, (response, error) -> {
-            Runnable runnable = () -> {
-                if (guid1 != commentLoadingGuid) {
-                    return;
-                }
-                int maxReadId1 = maxReadId;
-                long linkedChatId1 = linkedChatId;
-                commentRequestId = -1;
-                if (response instanceof TLRPC.TL_messages_discussionMessage) {
-                    savedDiscussionMessage = (TLRPC.TL_messages_discussionMessage) response;
-                    getMessagesController().putUsers(savedDiscussionMessage.users, false);
-                    getMessagesController().putChats(savedDiscussionMessage.chats, false);
-                } else {
-                    savedNoDiscussion = true;
-                }
-
-                ArrayList<TLRPC.Message> msgs = new ArrayList<>();
-                if (savedDiscussionMessage != null && savedDiscussionMessage.messages != null) {
-                    for (int i = 0; i < savedDiscussionMessage.messages.size(); ++i) {
-                        TLRPC.Message message = savedDiscussionMessage.messages.get(i);
-                        if (message instanceof TLRPC.TL_messageEmpty) {
-                            continue;
-                        }
-                        msgs.add(message);
-                    }
-                }
-                if (msgs.size() > 0) {
-                    TLRPC.Message message = msgs.get(0);
-                    TLRPC.TL_messages_getReplies getReplies = new TLRPC.TL_messages_getReplies();
-                    getReplies.peer = getMessagesController().getInputPeer(message.peer_id);
-                    getReplies.msg_id = message.id;
-                    getReplies.offset_date = 0;
-                    getReplies.limit = 30;
-                    if (highlightMsgId > 0) {
-                        getReplies.offset_id = highlightMsgId;
-                        getReplies.add_offset = -getReplies.limit / 2;
-                    } else {
-                        getReplies.offset_id = maxReadId1 == 0 ? 1 : maxReadId1;
-                        getReplies.add_offset = -getReplies.limit + 10;
-                    }
-                    final int guid2 = ++commentMessagesLoadingGuid;
-                    commentMessagesRequestId = getConnectionsManager().sendRequest(getReplies, (response2, error2) -> {
-                        AndroidUtilities.runOnUIThread(() -> doOnIdle(() -> {
-                            if (guid2 != commentMessagesLoadingGuid) {
-                                return;
-                            }
-                            commentMessagesRequestId = -1;
-                            if (response2 != null) {
-                                savedHistory = (TLRPC.messages_Messages) response2;
-                            } else {
-                                if ("CHANNEL_PRIVATE".equals(error2.text)) {
-                                    MessagesController.showCantOpenAlert(this, LocaleController.getString(R.string.ChannelCantOpenBannedByAdmin));
-                                    commentLoadingMessageId = 0;
-                                    hideCommentLoading = false;
-                                    chatListView.invalidateViews();
-                                    return;
-                                }
-                                savedNoHistory = true;
-                            }
-                            processLoadedDiscussionMessage(savedNoDiscussion, savedDiscussionMessage, savedNoHistory, savedHistory, maxReadId1, fallbackMessage, req, chat, highlightMsgId, originalMessage);
-                        }));
-                    });
-                } else {
-                    savedNoHistory = true;
-                    processLoadedDiscussionMessage(savedNoDiscussion, savedDiscussionMessage, savedNoHistory, savedHistory, maxReadId1, fallbackMessage, req, chat, highlightMsgId, originalMessage);
-                }
-            };
+            Runnable runnable = () -> opexDiscussionMessageLoaded(guid1, maxReadId, linkedChatId, response, highlightMsgId, fallbackMessage, req, chat, originalMessage);
             AndroidUtilities.runOnUIThread(() -> doOnIdle(runnable));
         });
         getConnectionsManager().bindRequestToGuid(commentRequestId, classGuid);
+    }
+
+    public void opexDiscussionMessageLoaded(int guid1, int maxReadId, long linkedChatId, TLObject response, int highlightMsgId, MessageObject fallbackMessage, TLRPC.TL_messages_getDiscussionMessage req, TLRPC.Chat chat, MessageObject originalMessage) {
+        if (guid1 != commentLoadingGuid) {
+            return;
+        }
+        int maxReadId1 = maxReadId;
+        commentRequestId = -1;
+        if (response instanceof TLRPC.TL_messages_discussionMessage) {
+            savedDiscussionMessage = (TLRPC.TL_messages_discussionMessage) response;
+            getMessagesController().putUsers(savedDiscussionMessage.users, false);
+            getMessagesController().putChats(savedDiscussionMessage.chats, false);
+        } else {
+            savedNoDiscussion = true;
+        }
+
+        ArrayList<TLRPC.Message> msgs = new ArrayList<>();
+        if (savedDiscussionMessage != null && savedDiscussionMessage.messages != null) {
+            for (int i = 0; i < savedDiscussionMessage.messages.size(); ++i) {
+                TLRPC.Message message = savedDiscussionMessage.messages.get(i);
+                if (message instanceof TLRPC.TL_messageEmpty) {
+                    continue;
+                }
+                msgs.add(message);
+            }
+        }
+        if (msgs.size() > 0) {
+            TLRPC.Message message = msgs.get(0);
+            TLRPC.TL_messages_getReplies getReplies = new TLRPC.TL_messages_getReplies();
+            getReplies.peer = getMessagesController().getInputPeer(message.peer_id);
+            getReplies.msg_id = message.id;
+            getReplies.offset_date = 0;
+            getReplies.limit = 30;
+            if (highlightMsgId > 0) {
+                getReplies.offset_id = highlightMsgId;
+                getReplies.add_offset = -getReplies.limit / 2;
+            } else {
+                getReplies.offset_id = maxReadId1 == 0 ? 1 : maxReadId1;
+                getReplies.add_offset = -getReplies.limit + 10;
+            }
+            final int guid2 = ++commentMessagesLoadingGuid;
+            commentMessagesRequestId = getConnectionsManager().sendRequest(getReplies, (response2, error2) -> {
+                AndroidUtilities.runOnUIThread(() -> doOnIdle(() -> {
+                    if (guid2 != commentMessagesLoadingGuid) {
+                        return;
+                    }
+                    commentMessagesRequestId = -1;
+                    if (response2 != null) {
+                        savedHistory = (TLRPC.messages_Messages) response2;
+                    } else {
+                        if ("CHANNEL_PRIVATE".equals(error2.text)) {
+                            MessagesController.showCantOpenAlert(this, LocaleController.getString(R.string.ChannelCantOpenBannedByAdmin));
+                            commentLoadingMessageId = 0;
+                            hideCommentLoading = false;
+                            chatListView.invalidateViews();
+                            return;
+                        }
+                        savedNoHistory = true;
+                    }
+                    processLoadedDiscussionMessage(savedNoDiscussion, savedDiscussionMessage, savedNoHistory, savedHistory, maxReadId1, fallbackMessage, req, chat, highlightMsgId, originalMessage);
+                }));
+            });
+        } else {
+            savedNoHistory = true;
+            processLoadedDiscussionMessage(savedNoDiscussion, savedDiscussionMessage, savedNoHistory, savedHistory, maxReadId1, fallbackMessage, req, chat, highlightMsgId, originalMessage);
+        }
     }
 
     private void openMessageInOriginalDialog(MessageObject messageObject) {

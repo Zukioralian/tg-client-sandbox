@@ -158,7 +158,7 @@ public final class al implements o83 {
     }
 
     @Override // o83
-    public final void h(xf6 xf6Var) {
+    public final <E extends Exception> void h(xf6<E> xf6Var) throws E {
         el elVar = this.b;
         synchronized (elVar.a) {
             elVar.b();

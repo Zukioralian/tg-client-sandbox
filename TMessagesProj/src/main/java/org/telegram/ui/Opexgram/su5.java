@@ -7,7 +7,7 @@ public abstract class su5 {
         return null;
     }
 
-    public List b() {
+    public List b() throws java.util.concurrent.ExecutionException, InterruptedException {
         return new ArrayList();
     }
 

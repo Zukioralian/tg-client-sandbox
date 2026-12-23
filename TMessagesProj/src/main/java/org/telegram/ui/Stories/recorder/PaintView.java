@@ -4707,12 +4707,14 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
         view.setScaleX(scaleX * .5f);
         view.setScaleY(scaleY * .5f);
         view.setAlpha(0f);
-        view.animate().scaleX(scaleX).scaleY(scaleY).alpha(1f).setInterpolator(new OvershootInterpolator(3f)).setDuration(240).withEndAction(() -> {
-            if (view instanceof EntityView) {
-                ((EntityView) view).updateSelectionView();
-                selectEntity((EntityView) view);
-            }
-        }).start();
+        view.animate().scaleX(scaleX).scaleY(scaleY).alpha(1f).setInterpolator(new OvershootInterpolator(3f)).setDuration(240).withEndAction(() -> opexEntityAppeared(view)).start();
+    }
+
+    public void opexEntityAppeared(View view) {
+        if (view instanceof EntityView) {
+            ((EntityView) view).updateSelectionView();
+            selectEntity((EntityView) view);
+        }
     }
 
     private PointF centerPositionForEntity() {

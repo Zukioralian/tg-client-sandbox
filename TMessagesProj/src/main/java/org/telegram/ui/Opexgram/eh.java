@@ -230,6 +230,52 @@ public class eh {
         this.d = new Object[10];
     }
 
+    public eh(int[] lengths) {
+        java.security.SecureRandom unused = nv3.a;
+        int min = Integer.MAX_VALUE;
+        for (int length : lengths) {
+            if (length < min) {
+                min = length;
+            }
+        }
+        this.a = Math.max(min, 1);
+        int max = Integer.MIN_VALUE;
+        for (int length : lengths) {
+            if (length > max) {
+                max = length;
+            }
+        }
+        this.b = max;
+        int[] counts = new int[max + 1];
+        for (int length : lengths) {
+            counts[length]++;
+        }
+        int[] limits = new int[max + 1];
+        for (int i = 0; i < limits.length; i++) {
+            limits[i] = -1;
+        }
+        counts[0] = 0;
+        int[] nextCodes = new int[max + 1];
+        int code = 0;
+        int lastCode = 0;
+        for (int length = 1; length < max + 1; length++) {
+            code = (code + counts[length - 1]) << 1;
+            nextCodes[length] = code;
+            lastCode = code + counts[length] - 1;
+            limits[length] = lastCode;
+        }
+        this.c = limits;
+        int[] symbols = new int[lastCode + 1];
+        for (int symbol = 0; symbol < lengths.length; symbol++) {
+            int length = lengths[symbol];
+            if (length != 0) {
+                int next = nextCodes[length]++;
+                symbols[next] = symbol;
+            }
+        }
+        this.d = symbols;
+    }
+
     public final synchronized void a(long timestamp, Object value) {
         if (this.b > 0) {
             int lastIndex = (this.a + this.b - 1) % ((Object[]) this.d).length;
@@ -301,6 +347,30 @@ public class eh {
         this.a = (head + 1) % values.length;
         this.b--;
         return value;
+    }
+
+    public final int j(i8 input, int[] bitIndex) throws wo {
+        for (int length = this.a; length <= this.b; length++) {
+            int limit = ((int[]) this.c)[length];
+            if (limit < 0) {
+                continue;
+            }
+            int start = bitIndex[0];
+            int weight = 1;
+            int code = 0;
+            for (int bit = length - 1; bit >= 0; bit--) {
+                if (input.j(start + bit)) {
+                    code += weight;
+                }
+                weight <<= 1;
+            }
+            if (limit >= code) {
+                int symbol = ((int[]) this.d)[code];
+                bitIndex[0] += length;
+                return symbol;
+            }
+        }
+        throw new wo(String.format("[%s] Bad code at the bit index '%d'.", getClass().getSimpleName(), Integer.valueOf(bitIndex[0])));
     }
 
     public final synchronized int l() {

@@ -6,7 +6,6 @@ import android.os.RemoteException;
 import android.util.Log;
 import android.util.SparseArray;
 import androidx.car.app.navigation.model.Maneuver;
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -256,7 +255,7 @@ public final class z42 implements Runnable {
                     return;
                 }
             case 10:
-                ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = (ShortcutInfoCompatSaverImpl) this.c;
+                OpexgramShortcutInfoCompatSaver shortcutInfoCompatSaverImpl = (OpexgramShortcutInfoCompatSaver) this.c;
                 shortcutInfoCompatSaverImpl.b.clear();
                 qi qiVar = shortcutInfoCompatSaverImpl.c;
                 Iterator it = ((ki) qiVar.values()).iterator();

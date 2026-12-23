@@ -20,17 +20,10 @@ public final class w33 {
         this.a = i2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x004b, code lost:
-
-        if (r0.isEmpty() == false) goto L23;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final synchronized int a() {
-        byte b = this.b;
-        if (b != 0) {
-            return b;
+        byte implementation = this.b;
+        if (implementation != 0) {
+            return implementation;
         }
         Context context = (Context) this.c;
         PackageManager packageManager = context.getPackageManager();
@@ -41,22 +34,23 @@ public final class w33 {
         if (!sy8.a()) {
             Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
             intent.setPackage("com.google.android.gms");
-            List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
-            if (queryIntentServices != null) {
+            List<ResolveInfo> services = packageManager.queryIntentServices(intent, 0);
+            if (services != null && !services.isEmpty()) {
+                this.b = 1;
+                return 1;
             }
         }
-        Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
-        intent2.setPackage("com.google.android.gms");
-        List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
-        if (queryBroadcastReceivers != null && !queryBroadcastReceivers.isEmpty()) {
-            r2 = 2;
-            this.b = r2;
-            return r2;
+        Intent intent = new Intent("com.google.iid.TOKEN_REQUEST");
+        intent.setPackage("com.google.android.gms");
+        List<ResolveInfo> receivers = packageManager.queryBroadcastReceivers(intent, 0);
+        if (receivers != null && !receivers.isEmpty()) {
+            this.b = 2;
+            return 2;
         }
         Log.w("Metadata", "Failed to resolve IID implementation package, falling back");
-        r2 = true == sy8.a() ? (byte) 2 : (byte) 1;
-        this.b = r2;
-        return r2;
+        implementation = sy8.a() ? (byte) 2 : (byte) 1;
+        this.b = implementation;
+        return implementation;
     }
 
     public final synchronized int b() {

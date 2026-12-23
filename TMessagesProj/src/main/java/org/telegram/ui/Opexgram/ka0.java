@@ -235,7 +235,7 @@ public final class ka0 implements Runnable {
                     ef9.a(eb9.CAST_TRANSFER_TO_LOCAL_USED);
                     b = 1;
                 } else {
-                    b = CastDevice.b(ch3Var2.s) == null ? (byte) 3 : (byte) 2;
+                    b = CastDevice.getFromBundle(ch3Var2.s) == null ? (byte) 3 : (byte) 2;
                 }
                 kn7Var.e = b;
                 kn7Var.g = a80Var;

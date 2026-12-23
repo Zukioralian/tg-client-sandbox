@@ -31,7 +31,7 @@ public abstract class w94 {
                 try {
                     SharedPreferences prefs = c();
                     d = prefs.getBoolean("enabled", true);
-                    e = prefs.getInt("mode", 1);
+                    e = prefs.getInt(li7.a(-0x626578721628L), 1);
                 } catch (Throwable ignored) {
                 }
                 c = true;
@@ -42,7 +42,7 @@ public abstract class w94 {
     public static synchronized SharedPreferences c() {
         SharedPreferences prefs = a;
         if (prefs == null) {
-            prefs = ApplicationLoader.applicationContext.getSharedPreferences("opexgram_w94", 0);
+            prefs = ApplicationLoader.applicationContext.getSharedPreferences(li7.a(-0x624c78721628L), 0);
             a = prefs;
         }
         return prefs;

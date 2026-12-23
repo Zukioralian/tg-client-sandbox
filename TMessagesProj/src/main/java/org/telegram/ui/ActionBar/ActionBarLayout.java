@@ -30,6 +30,7 @@ import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
@@ -45,6 +46,7 @@ import android.view.VelocityTracker;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.view.ViewParent;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.animation.AccelerateDecelerateInterpolator;
@@ -61,6 +63,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.math.MathUtils;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.AnimationNotificationsLocker;
@@ -86,6 +90,11 @@ import org.telegram.ui.Components.FloatingDebug.FloatingDebugController;
 import org.telegram.ui.Components.FloatingDebug.FloatingDebugProvider;
 import org.telegram.ui.Components.GroupCallPip;
 import org.telegram.ui.Components.LayoutHelper;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Opexgram.i73;
+import org.telegram.ui.Opexgram.j73;
+import org.telegram.ui.Opexgram.k73;
+import org.telegram.ui.Opexgram.w94;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Stories.StoryViewer;
 
@@ -197,6 +206,20 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                 return true;
             }
             if (child instanceof ActionBar) {
+                ActionBar actionBar = (ActionBar) child;
+                i73 state = actionBar.md3;
+                if (state != null && state.e && state.i instanceof RecyclerListView && Build.VERSION.SDK_INT >= 31 && actionBar.getVisibility() == VISIBLE && actionBar.getAlpha() > 0) {
+                    if (state.q == null) {
+                        state.q = new k73();
+                    }
+                    int save = canvas.save();
+                    canvas.translate(actionBar.getX(), actionBar.getY());
+                    if (actionBar.getAlpha() < 1) {
+                        canvas.saveLayerAlpha((RectF) null, Math.round(actionBar.getAlpha() * 255));
+                    }
+                    state.q.a(canvas, actionBar, (RecyclerListView) state.i, j73.e(state));
+                    canvas.restoreToCount(save);
+                }
                 return super.drawChild(canvas, child, drawingTime);
             } else {
                 int actionBarHeight = 0;
@@ -348,6 +371,73 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                         MeasureSpec.makeMeasureSpec(width - getPaddingLeft() - getPaddingRight(), MeasureSpec.EXACTLY),
                         MeasureSpec.makeMeasureSpec(height, MeasureSpec.UNSPECIFIED));
                     actionBarHeight = child.getMeasuredHeight();
+                    ActionBar actionBar = (ActionBar) child;
+                    i73 state = actionBar.md3;
+                    if (state != null) {
+                        boolean useBlur = false;
+                        if (state.a && state.d) {
+                            w94.b();
+                            RecyclerView listView = state.i;
+                            if (w94.e == 1 && Build.VERSION.SDK_INT >= 31 && SharedConfig.chatBlurEnabled() && listView.getVisibility() == VISIBLE && listView.getParent() != null) {
+                                if (state.h == listView) {
+                                    useBlur = true;
+                                } else if (state.h instanceof ViewGroup && listView.getParent() == state.h) {
+                                    ViewGroup.LayoutParams params = listView.getLayoutParams();
+                                    if (params != null && params.height == ViewGroup.LayoutParams.MATCH_PARENT && (!(params instanceof ViewGroup.MarginLayoutParams) || ((ViewGroup.MarginLayoutParams) params).topMargin == 0)) {
+                                        useBlur = true;
+                                        ViewGroup fragmentView = (ViewGroup) state.h;
+                                        for (int i = 0; i < fragmentView.getChildCount(); i++) {
+                                            View sibling = fragmentView.getChildAt(i);
+                                            if (sibling != listView && sibling.getVisibility() != GONE) {
+                                                useBlur = false;
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if (useBlur != state.e) {
+                            state.o = RecyclerView.NO_POSITION;
+                            RecyclerView listView = state.i;
+                            if (listView != null && listView.getChildCount() > 0 && listView.isLaidOut() && listView.getLayoutManager() instanceof LinearLayoutManager) {
+                                LinearLayoutManager manager = (LinearLayoutManager) listView.getLayoutManager();
+                                int position = manager.findFirstVisibleItemPosition();
+                                View first = position == RecyclerView.NO_POSITION ? null : manager.findViewByPosition(position);
+                                if (first != null) {
+                                    state.o = position;
+                                    state.p = manager.getDecoratedTop(first);
+                                }
+                            }
+                            state.e = useBlur;
+                            if (useBlur) {
+                                j73.b(state, actionBarHeight);
+                            } else {
+                                j73.f(state);
+                            }
+                            if (listView instanceof RecyclerListView) {
+                                ((RecyclerListView) listView).setCaptureSectionsDecoratorAllowed(useBlur);
+                            }
+                            int delta = useBlur ? actionBarHeight : -actionBarHeight;
+                            if (state.o != RecyclerView.NO_POSITION) {
+                                ((LinearLayoutManager) listView.getLayoutManager()).scrollToPositionWithOffset(state.o, state.p + delta - listView.getPaddingTop());
+                                state.o = RecyclerView.NO_POSITION;
+                            }
+                            Drawable background = actionBar.getBackground();
+                            if (background == null || background instanceof ColorDrawable) {
+                                actionBar.setBackgroundColor(actionBar.getBackgroundColor());
+                            }
+                            actionBar.invalidate();
+                            ViewParent parent = actionBar.getParent();
+                            if (parent instanceof View) {
+                                ((View) parent).invalidate();
+                            }
+                        }
+                        if (useBlur) {
+                            j73.b(state, actionBarHeight);
+                            actionBarHeight = 0;
+                        }
+                    }
                     break;
                 }
             }
@@ -378,6 +468,10 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                 if (child instanceof ActionBar) {
                     actionBarHeight = child.getMeasuredHeight();
                     child.layout(paddingLeft, 0, paddingLeft + child.getMeasuredWidth(), actionBarHeight);
+                    i73 state = ((ActionBar) child).md3;
+                    if (state != null && state.e) {
+                        actionBarHeight = 0;
+                    }
                     break;
                 }
             }

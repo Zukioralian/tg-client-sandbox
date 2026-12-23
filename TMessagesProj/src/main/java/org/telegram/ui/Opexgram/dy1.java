@@ -3,6 +3,10 @@ package org.telegram.ui.Opexgram;
 public final class dy1 extends eh {
     public static final dy1 e;
 
+    public dy1(int[] lengths) {
+        super(lengths);
+    }
+
     static {
         int[] iArr = new int[288];
         int i = 0;

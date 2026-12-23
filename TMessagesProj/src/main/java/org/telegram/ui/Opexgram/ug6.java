@@ -216,7 +216,7 @@ public final class ug6 extends gu {
     }
 
     @Override // gu
-    public final ao g(ao aoVar) {
+    public final ao g(ao aoVar) throws eo {
         switch (this.i) {
             case 0:
                 int i = aoVar.c;

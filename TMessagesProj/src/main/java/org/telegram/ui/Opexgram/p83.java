@@ -88,7 +88,7 @@ public class p83 extends v83 implements l83 {
         return b93.g(w83Var, t02Var, z, false);
     }
 
-    public final /* synthetic */ void A(long j, int i, ByteBuffer byteBuffer) {
+    public final /* synthetic */ void A(long j, int i, ByteBuffer byteBuffer) throws uo, xo {
         this.processOutputBufferResultHolder.set(((eb1) this.audioSink).m(j, i, byteBuffer));
     }
 
@@ -611,7 +611,7 @@ public class p83 extends v83 implements l83 {
     }
 
     @Override // v83
-    public void onOutputFormatChanged(t02 t02Var, MediaFormat mediaFormat) {
+    public void onOutputFormatChanged(t02 t02Var, MediaFormat mediaFormat) throws gr1 {
         int integer;
         t02 t02Var2 = this.decryptOnlyCodecFormat;
         oj2 oj2Var = null;
@@ -791,8 +791,7 @@ public class p83 extends v83 implements l83 {
     }
 
     @Override // v83
-    public boolean processOutputBuffer(long j, long j2, o83 o83Var, ByteBuffer byteBuffer, int i, int i2, int i3, long j3, boolean z, boolean z2, t02 t02Var) {
-        p83 p83Var;
+    public boolean processOutputBuffer(long j, long j2, o83 o83Var, ByteBuffer byteBuffer, int i, int i2, int i3, long j3, boolean z, boolean z2, t02 t02Var) throws gr1 {
         byteBuffer.getClass();
         this.nextBufferToWritePresentationTimeUs = -9223372036854775807L;
         if (this.decryptOnlyCodecFormat != null && (i2 & 2) != 0) {
@@ -809,50 +808,37 @@ public class p83 extends v83 implements l83 {
             return true;
         }
         try {
-            try {
-                p83Var = this;
-                try {
-                    ca caVar = new ca(p83Var, byteBuffer, j3, i3);
-                    if (o83Var != null) {
-                        o83Var.h(caVar);
-                    } else {
-                        caVar.run();
-                    }
-                    if (!p83Var.processOutputBufferResultHolder.get()) {
-                        p83Var.nextBufferToWritePresentationTimeUs = j3;
-                        return false;
-                    }
-                    if (o83Var != null) {
-                        o83Var.c(i);
-                    }
-                    p83Var.decoderCounters.e += i3;
-                    return true;
-                } catch (uo e) {
-                    e = e;
-                    uo uoVar = e;
-                    throw p83Var.createRendererException(uoVar, p83Var.inputFormat, uoVar.a, (!p83Var.isBypassEnabled() || p83Var.getConfiguration().a == 0) ? 5001 : 5004);
-                } catch (xo e2) {
-                    e = e2;
-                    xo xoVar = e;
-                    throw p83Var.createRendererException(xoVar, t02Var, xoVar.b, (!p83Var.isBypassEnabled() || p83Var.getConfiguration().a == 0) ? 5002 : 5003);
-                }
-            } catch (RuntimeException e3) {
-                throw e3;
-            } catch (Exception e4) {
-                fi5.e(e4);
-                return false;
+            ca callback = new ca(this, byteBuffer, j3, i3);
+            if (o83Var != null) {
+                o83Var.h(callback);
+            } else {
+                callback.run();
             }
-        } catch (uo e5) {
-            e = e5;
-            p83Var = this;
-        } catch (xo e6) {
-            e = e6;
-            p83Var = this;
+        } catch (uo error) {
+            throw createRendererException(error, this.inputFormat, error.a,
+                    isBypassEnabled() && getConfiguration().a != 0 ? 5004 : 5001);
+        } catch (xo error) {
+            throw createRendererException(error, t02Var, error.b,
+                    isBypassEnabled() && getConfiguration().a != 0 ? 5003 : 5002);
+        } catch (RuntimeException error) {
+            throw error;
+        } catch (Exception error) {
+            fi5.e(error);
+            return false;
         }
+        if (!this.processOutputBufferResultHolder.get()) {
+            this.nextBufferToWritePresentationTimeUs = j3;
+            return false;
+        }
+        if (o83Var != null) {
+            o83Var.c(i);
+        }
+        this.decoderCounters.e += i3;
+        return true;
     }
 
     @Override // v83
-    public void renderToEndOfStream() {
+    public void renderToEndOfStream() throws gr1 {
         try {
             ((eb1) this.audioSink).t();
             if (getLastBufferInStreamPresentationTimeUs() != -9223372036854775807L) {

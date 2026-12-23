@@ -125,6 +125,11 @@ public abstract /* synthetic */ class x93 {
         sb.append(li7.a(j));
     }
 
+    public static String l(StringBuilder sb, long j) {
+        sb.append(li7.a(j));
+        return sb.toString();
+    }
+
     public static ArrayList m(long j, m33 m33Var) {
         ArrayList arrayList = new ArrayList();
         m33Var.k(j, arrayList);

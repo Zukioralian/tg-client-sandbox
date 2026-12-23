@@ -184,13 +184,7 @@ public abstract class vu5 {
 
     public static su5 j(Context context) {
         if (a == null) {
-            try {
-                a = (su5) Class.forName("androidx.sharetarget.ShortcutInfoCompatSaverImpl", false, vu5.class.getClassLoader()).getMethod("getInstance", Context.class).invoke(null, context);
-            } catch (Exception unused) {
-            }
-            if (a == null) {
-                a = new ru5();
-            }
+            a = OpexgramShortcutInfoCompatSaver.getInstance(context);
         }
         return a;
     }

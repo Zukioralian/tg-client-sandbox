@@ -129,55 +129,41 @@ public abstract class we1 {
         return null;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0052 A[LOOP:1: B:16:0x0050->B:17:0x0052, LOOP_END] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void f(i8 i8Var, int[] iArr, int[] iArr2, eh ehVar) {
-        int i;
-        int p;
-        int p2;
-        int i2;
-        int i3 = 0;
-        while (i3 < iArr2.length) {
-            int j = ehVar.j(i8Var, iArr);
-            if (j < 0 || j > 15) {
-                switch (j) {
+    public static void f(i8 input, int[] bitIndex, int[] lengths, eh table) throws wo {
+        int index = 0;
+        while (index < lengths.length) {
+            int symbol = table.j(input, bitIndex);
+            if (symbol >= 0 && symbol <= 15) {
+                lengths[index] = symbol;
+            } else {
+                int value;
+                int count;
+                switch (symbol) {
                     case 16:
-                        i = iArr2[i3 - 1];
-                        p = i8Var.p(2, iArr) + 3;
-                        for (i2 = 0; i2 < p; i2++) {
-                            iArr2[i3 + i2] = i;
-                        }
-                        i3 += p - 1;
+                        value = lengths[index - 1];
+                        count = input.p(2, bitIndex) + 3;
                         break;
-                    case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                        p2 = i8Var.p(3, iArr) + 3;
-                        p = p2;
-                        i = 0;
-                        while (i2 < p) {
-                        }
-                        i3 += p - 1;
+                    case 17:
+                        value = 0;
+                        count = input.p(3, bitIndex) + 3;
                         break;
-                    case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                        p2 = i8Var.p(7, iArr) + 11;
-                        p = p2;
-                        i = 0;
-                        while (i2 < p) {
-                        }
-                        i3 += p - 1;
+                    case 18:
+                        value = 0;
+                        count = input.p(7, bitIndex) + 11;
                         break;
                     default:
-                        throw new wo(String.format("[%s] Bad code length '%d' at the bit index '%d'.", we1.class.getSimpleName(), Integer.valueOf(j), iArr));
+                        throw new wo(String.format("[%s] Bad code length '%d' at the bit index '%d'.", we1.class.getSimpleName(), Integer.valueOf(symbol), bitIndex));
                 }
-            } else {
-                iArr2[i3] = j;
+                for (int i = 0; i < count; i++) {
+                    lengths[index + i] = value;
+                }
+                index += count - 1;
             }
-            i3++;
+            index++;
         }
     }
 
-    public static int g(i8 i8Var, int[] iArr, eh ehVar) {
+    public static int g(i8 i8Var, int[] iArr, eh ehVar) throws wo {
         int i;
         int j = ehVar.j(i8Var, iArr);
         int i2 = 2;
@@ -296,7 +282,7 @@ public abstract class we1 {
         }
     }
 
-    public static void h(i8 i8Var, int[] iArr, eh[] ehVarArr) {
+    public static void h(i8 i8Var, int[] iArr, eh[] ehVarArr) throws wo {
         int p = i8Var.p(5, iArr) + 257;
         int p2 = i8Var.p(5, iArr) + 1;
         int p3 = i8Var.p(4, iArr) + 4;
@@ -315,7 +301,7 @@ public abstract class we1 {
         ehVarArr[1] = ehVar3;
     }
 
-    public static int i(i8 i8Var, int[] iArr, int i) {
+    public static int i(i8 i8Var, int[] iArr, int i) throws wo {
         int i2;
         int i3 = 1;
         switch (i) {

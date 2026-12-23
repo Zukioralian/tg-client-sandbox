@@ -1,4 +1,5 @@
 import org.gradle.nativeplatform.platform.internal.DefaultNativePlatform
+import org.telegram.tasks.GenerateOpexgramSignInBridgeTask
 
 apply plugin: 'com.android.library'
 apply plugin: 'org.telegram.build-plugin'
@@ -51,7 +52,12 @@ configurations.all {
     exclude group: 'androidx.recyclerview', module: 'recyclerview'
 }
 
+def generateOpexgramSignInBridge = tasks.register('generateOpexgramSignInBridge', GenerateOpexgramSignInBridgeTask) {
+    outputJar.set(layout.buildDirectory.file('generated/opexgramSignInBridge/bridge.jar'))
+}
+
 dependencies {
+    implementation files(generateOpexgramSignInBridge.flatMap { it.outputJar })
     testImplementation 'junit:junit:4.13.2'
     implementation 'androidx.core:core:1.16.0'
     implementation 'androidx.appcompat:appcompat:1.7.0'
@@ -87,7 +93,12 @@ dependencies {
     compileOnly 'org.checkerframework:checker-compat-qual:2.5.0'
 
     implementation 'com.google.android.gms:play-services-maps:18.1.0'
-    implementation 'com.google.android.gms:play-services-auth:20.4.0'
+    // The generated SignIn result bridge invokes this version's synthetic accessors.
+    implementation('com.google.android.gms:play-services-auth:20.4.0') {
+        version {
+            strictly '20.4.0'
+        }
+    }
     implementation 'com.google.android.gms:play-services-vision:20.1.3'
     implementation 'com.google.android.gms:play-services-wearable:18.0.0'
     implementation 'com.google.android.gms:play-services-location:21.0.1'

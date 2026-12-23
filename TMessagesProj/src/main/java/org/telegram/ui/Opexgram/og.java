@@ -52,9 +52,10 @@ public final class og extends ni3 {
                 int i = intrinsicWidth >= 0 ? intrinsicWidth / 2 : 1;
                 int i2 = intrinsicHeight >= 0 ? intrinsicHeight / 2 : 1;
                 this.r.setBounds(-i, -i2, i, i2);
-                float width = ((r0.getWidth() - r0.getPaddingLeft()) - r0.getPaddingRight()) / max;
+                ng ngVar = this.p;
+                float width = (float) ((ngVar.getWidth() - ngVar.getPaddingLeft()) - ngVar.getPaddingRight()) / max;
                 int save = canvas.save();
-                canvas.translate(r0.getPaddingLeft(), r0.getHeight() / 2);
+                canvas.translate(ngVar.getPaddingLeft(), ngVar.getHeight() / 2);
                 for (int i3 = 0; i3 <= max; i3++) {
                     this.r.draw(canvas);
                     canvas.translate(width, 0.0f);

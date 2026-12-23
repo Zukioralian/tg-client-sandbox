@@ -16,7 +16,7 @@ import org.telegram.ui.TopicsFragment;
 import org.telegram.ui.bots.BotVerifySheet;
 import org.telegram.ui.bots.BotWebViewSheet;
 
-public final /* synthetic */ class ca implements AlertDialog.OnButtonClickListener, DialogsActivity.DialogsActivityDelegate, xf6, ResultCallback {
+public final /* synthetic */ class ca implements AlertDialog.OnButtonClickListener, DialogsActivity.DialogsActivityDelegate, xf6<Exception>, ResultCallback {
     public final /* synthetic */ byte a = 2;
     public final /* synthetic */ int b;
     public final /* synthetic */ long c;
@@ -63,7 +63,7 @@ public final /* synthetic */ class ca implements AlertDialog.OnButtonClickListen
     public final void onError(Throwable th) {
     }
 
-    public final void run() {
+    public final void run() throws uo, xo {
         ((p83) this.d).A(this.c, this.b, (ByteBuffer) this.e);
     }
 

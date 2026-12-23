@@ -5,6 +5,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import org.telegram.messenger.AndroidUtilities;
@@ -14,7 +15,6 @@ import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.UniversalFragment;
-import org.telegram.ui.Components.UniversalRecyclerView;
 import org.telegram.ui.Components.ViewPagerFixed;
 
 public abstract class j73 {
@@ -44,7 +44,7 @@ public abstract class j73 {
     }
 
     public static void c(ActionBar actionBar, BaseFragment baseFragment) {
-        UniversalRecyclerView d;
+        RecyclerView d;
         Drawable background;
         w94.b();
         boolean z = false;
@@ -120,8 +120,8 @@ public abstract class j73 {
             if (view instanceof RecyclerView) {
                 RecyclerView recyclerView = (RecyclerView) view;
                 ViewGroup.LayoutParams layoutParams = recyclerView.getLayoutParams();
-                LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
-                if ((layoutParams == null || layoutParams.height == -1) && (layoutManager instanceof LinearLayoutManager) && layoutManager.getOrientation() == 1) {
+                RecyclerView.LayoutManager layoutManager = recyclerView.getLayoutManager();
+                if ((layoutParams == null || layoutParams.height == -1) && (layoutManager instanceof LinearLayoutManager) && ((LinearLayoutManager) layoutManager).getOrientation() == 1) {
                     return recyclerView;
                 }
                 return null;
@@ -152,7 +152,7 @@ public abstract class j73 {
             if (view == i73Var.h) {
                 return 0;
             }
-            RecyclerView parent = view.getParent();
+            ViewParent parent = view.getParent();
             view = parent instanceof View ? (View) parent : null;
         }
         return 0;

@@ -65,13 +65,13 @@ public final class ra4 implements Runnable {
     public final void run() {
         switch (this.a) {
             case 0:
-                PasscodeActivity.u((PasscodeActivity) this.c, (Runnable) this.b);
+                ((PasscodeActivity) this.c).opexFinishSuccessAnimation((Runnable) this.b);
                 return;
             case 1:
-                Painting.o((Painting) this.c, (Shape) this.b);
+                ((Painting) this.c).opexUpdateHelperShape((Shape) this.b);
                 return;
             case 2:
-                PaintView.X((PaintView) this.c, (View) this.b);
+                ((PaintView) this.c).opexEntityAppeared((View) this.b);
                 return;
             case 3:
                 ((nn4) this.c).g.run((BaseFragment) this.b);
@@ -104,7 +104,7 @@ public final class ra4 implements Runnable {
             }
             case 7: {
                 ah4 ah4Var = (ah4) this.c;
-                Log4 log4Var = (Log4) this.b;
+                og4 log4Var = (og4) this.b;
                 if (ah4Var.getContext() != null) {
                     new AlertDialog.Builder(ah4Var.getContext(), ah4Var.getResourceProvider())
                         .setTitle(LocaleController.getString(R.string.OpexgramFontDeleteTitle))
@@ -147,7 +147,7 @@ public final class ra4 implements Runnable {
                                 name = resolved;
                             }
                             String key = "custom_" + Long.toString(System.currentTimeMillis(), 36);
-                            File outFile = Log4.a(key);
+                            File outFile = og4.a(key);
                             try {
                                 File dir = new File(ApplicationLoader.applicationContext.getFilesDir(), "opexgram_fonts");
                                 if (!dir.isDirectory() && !dir.mkdirs()) {
@@ -157,7 +157,7 @@ public final class ra4 implements Runnable {
                                     fos.write(bytes);
                                 }
                                 rg4 fontInfo = new rg4(key, TextUtils.isEmpty(name) ? key : name, parsed.a, parsed.b);
-                                new Log4(fontInfo).d(false);
+                                new og4(fontInfo).d(false);
                                 result = new vg4(0, fontInfo, parsed.c);
                             } catch (Throwable th) {
                                 FileLog.e("OpexgramFontImport: the font does not load", th);
@@ -383,7 +383,7 @@ public final class ra4 implements Runnable {
                 return;
             }
             default:
-                PasskeysActivity.h((PasskeysActivity) this.c, (TL_account.Passkey) this.b);
+                ((PasskeysActivity) this.c).added((TL_account.Passkey) this.b);
                 return;
         }
     }

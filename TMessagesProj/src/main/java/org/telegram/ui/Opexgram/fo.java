@@ -11,7 +11,7 @@ public interface fo {
 
     void c(ByteBuffer byteBuffer);
 
-    ao d(ao aoVar);
+    ao d(ao aoVar) throws eo;
 
     void e();
 

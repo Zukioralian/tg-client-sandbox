@@ -96,7 +96,7 @@ public final class fx5 implements fo {
     }
 
     @Override // fo
-    public final ao d(ao aoVar) {
+    public final ao d(ao aoVar) throws eo {
         int i = aoVar.c;
         if (i != 2 && i != 4) {
             throw new eo(aoVar);

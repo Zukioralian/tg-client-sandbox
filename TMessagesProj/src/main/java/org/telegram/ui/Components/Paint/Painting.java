@@ -188,56 +188,58 @@ public class Painting {
         if (helperApplyAnimator != null) {
             return;
         }
-        renderView.performInContext(() -> {
-            if (shape != null && helperTexture == 0) {
-                helperTexture = Texture.generateTexture(size);
+        renderView.performInContext(() -> opexUpdateHelperShape(shape));
+    }
+
+    public void opexUpdateHelperShape(Shape shape) {
+        if (shape != null && helperTexture == 0) {
+            helperTexture = Texture.generateTexture(size);
+        }
+
+        if (helperShown != (shape != null)) {
+            helperShown = shape != null;
+            if (helperAnimator != null) {
+                helperAnimator.cancel();
+                helperAnimator = null;
             }
 
-            if (helperShown != (shape != null)) {
-                helperShown = shape != null;
-                if (helperAnimator != null) {
-                    helperAnimator.cancel();
+            helperAnimator = ValueAnimator.ofFloat(helperAlpha, helperShown ? 1f : 0f);
+            helperAnimator.addUpdateListener(anm -> {
+                renderView.performInContext(() -> {
+                    helperAlpha = (float) anm.getAnimatedValue();
+                    if (delegate != null) {
+                        delegate.contentChanged();
+                    }
+                });
+            });
+            helperAnimator.addListener(new AnimatorListenerAdapter() {
+                @Override
+                public void onAnimationEnd(Animator animation) {
                     helperAnimator = null;
-                }
-
-                helperAnimator = ValueAnimator.ofFloat(helperAlpha, helperShown ? 1f : 0f);
-                helperAnimator.addUpdateListener(anm -> {
                     renderView.performInContext(() -> {
-                        helperAlpha = (float) anm.getAnimatedValue();
                         if (delegate != null) {
                             delegate.contentChanged();
                         }
                     });
-                });
-                helperAnimator.addListener(new AnimatorListenerAdapter() {
-                    @Override
-                    public void onAnimationEnd(Animator animation) {
-                        helperAnimator = null;
-                        renderView.performInContext(() -> {
-                            if (delegate != null) {
-                                delegate.contentChanged();
-                            }
-                        });
-                    }
-                });
-                helperAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
-                helperAnimator.start();
+                }
+            });
+            helperAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
+            helperAnimator.start();
 
-                helperShape = shape;
-                if (delegate != null) {
-                    delegate.contentChanged();
-                }
-
-                if (helperShown) {
-                    BotWebViewVibrationEffect.SELECTION_CHANGE.vibrate();
-                }
-            } else if (shape != helperShape) {
-                helperShape = shape;
-                if (delegate != null) {
-                    delegate.contentChanged();
-                }
+            helperShape = shape;
+            if (delegate != null) {
+                delegate.contentChanged();
             }
-        });
+
+            if (helperShown) {
+                BotWebViewVibrationEffect.SELECTION_CHANGE.vibrate();
+            }
+        } else if (shape != helperShape) {
+            helperShape = shape;
+            if (delegate != null) {
+                delegate.contentChanged();
+            }
+        }
     }
 
     public boolean applyHelperShape() {

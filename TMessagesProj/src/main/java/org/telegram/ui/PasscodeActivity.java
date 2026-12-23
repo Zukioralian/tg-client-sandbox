@@ -772,12 +772,14 @@ public class PasscodeActivity extends BaseFragment implements NotificationCenter
             CodeNumberField field = codeFieldContainer.codeField[i];
             field.postDelayed(()-> field.animateSuccessProgress(1f), i * 75L);
         }
-        codeFieldContainer.postDelayed(() -> {
-            for (CodeNumberField f : codeFieldContainer.codeField) {
-                f.animateSuccessProgress(0f);
-            }
-            callback.run();
-        }, codeFieldContainer.codeField.length * 75L + 350L);
+        codeFieldContainer.postDelayed(() -> opexFinishSuccessAnimation(callback), codeFieldContainer.codeField.length * 75L + 350L);
+    }
+
+    public void opexFinishSuccessAnimation(Runnable callback) {
+        for (CodeNumberField f : codeFieldContainer.codeField) {
+            f.animateSuccessProgress(0f);
+        }
+        callback.run();
     }
 
     @Override

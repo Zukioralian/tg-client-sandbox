@@ -66,7 +66,7 @@ public final class fd0 extends gu {
     }
 
     @Override // gu
-    public final ao g(ao aoVar) {
+    public final ao g(ao aoVar) throws eo {
         int i = aoVar.c;
         oj2 oj2Var = this.i;
         if (oj2Var == null) {

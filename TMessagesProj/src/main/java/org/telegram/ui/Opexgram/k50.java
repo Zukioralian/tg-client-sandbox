@@ -4,6 +4,7 @@ import android.media.MediaCodecList;
 import android.util.SparseBooleanArray;
 import androidx.car.app.navigation.model.Maneuver;
 import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import com.google.android.gms.auth.api.signin.internal.OpexgramSignInHubActivityBridge;
 
 public final class k50 implements q44, z83 {
     public final /* synthetic */ byte a;
@@ -18,9 +19,10 @@ public final class k50 implements q44, z83 {
     @Override // q44
     public final void L(Object obj) {
         this.b = true;
-        SignInHubActivity signInHubActivity = (SignInHubActivity) ((k95) this.c).b;
-        signInHubActivity.setResult(signInHubActivity.d, signInHubActivity.e);
-        signInHubActivity.finish();
+        k95 callback = (k95) this.c;
+        Void result = (Void) obj;
+        SignInHubActivity signInHubActivity = (SignInHubActivity) callback.b;
+        OpexgramSignInHubActivityBridge.finish(signInHubActivity);
     }
 
     @Override // z83

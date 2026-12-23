@@ -61,6 +61,8 @@ import org.telegram.messenger.OpexgramRounding;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.Opexgram.OpexgramChatsHeader;
+import org.telegram.ui.Opexgram.i73;
+import org.telegram.ui.Opexgram.j73;
 import org.telegram.ui.Adapters.FiltersView;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
 import org.telegram.ui.Components.BackupImageView;
@@ -94,6 +96,12 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         public boolean canOpenMenu() {
             return true;
         }
+    }
+
+    public i73 md3;
+
+    public boolean isGlassMode() {
+        return glassMode;
     }
 
     private BlurredBackgroundDrawable glassDrawable;
@@ -773,6 +781,9 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
 
     public int currentActionBarHeight() {
         int h = getCurrentActionBarHeight();
+        if (j73.a(this) && AndroidUtilities.displaySize.x <= AndroidUtilities.displaySize.y) {
+            h = dp(64);
+        }
         if (heightOverride > 0) {
             h = Math.min(h, heightOverride);
         }
@@ -819,18 +830,18 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
     private int getTitleLeft() {
         int textLeft;
         if (backButtonImageView != null && backButtonImageView.getVisibility() != GONE) {
-            textLeft = glassMode ? dp(76) : dp(AndroidUtilities.isTablet() ? 80 : 72);
+            textLeft = glassMode ? dp(76) : j73.g(this, dp(AndroidUtilities.isTablet() ? 80 : 72), true);
         } else {
-            textLeft = glassMode ? dp(24) : dp(AndroidUtilities.isTablet() ? 26 : 18);
+            textLeft = glassMode ? dp(24) : j73.g(this, dp(AndroidUtilities.isTablet() ? 26 : 18), false);
         }
         return textLeft + additionalTextLeft;
     }
 
     private float getCenteredTitleLeft(SimpleTextView title) {
-        float titleWidth = title.getTextWidth();
+        float titleWidth = title.getDrawnWidth();
         float left = Math.max(getTitleLeft(), getLeadingOccupiedWidth());
         float right = getMeasuredWidth() - getMenuOccupiedWidth();
-        if (glassMode) {
+        if (glassMode || j73.a(this)) {
             right -= dp(4);
         }
         right -= titleWidth;
@@ -853,7 +864,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
             for (SimpleTextView title : titleTextView) {
                 centerTitleView(title);
             }
-            if (glassMode) {
+            if (glassMode || j73.a(this)) {
                 centerTitleView(subtitleTextView);
                 centerTitleView(additionalSubtitleTextView);
             }
@@ -1500,7 +1511,18 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
     public void setBackgroundColor(int color) {
         actionBarColor = color;
         if (!blurredBackground) {
-            super.setBackgroundColor(actionBarColor);
+            int backgroundColor = color;
+            if (md3 != null && md3.a) {
+                if (md3.e) {
+                    backgroundColor = Color.TRANSPARENT;
+                } else if (md3.i != null && color == Theme.getColor(Theme.key_actionBarDefault, md3.j)) {
+                    int listColor = j73.e(md3);
+                    if (listColor != 0) {
+                        backgroundColor = ColorUtils.blendARGB(listColor, color, md3.g);
+                    }
+                }
+            }
+            super.setBackgroundColor(backgroundColor);
         }
         if (backButtonImageView != null) {
             Drawable drawable = backButtonImageView.getDrawable();
@@ -1771,10 +1793,10 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
 
         int textLeft;
         if (backButtonImageView != null && backButtonImageView.getVisibility() != GONE) {
-            backButtonImageView.measure(MeasureSpec.makeMeasureSpec(dp(54), MeasureSpec.EXACTLY), actionBarHeightSpec);
-            textLeft = dp(AndroidUtilities.isTablet() ? 80 : 72);
+            backButtonImageView.measure(MeasureSpec.makeMeasureSpec(dp(j73.a(this) ? 48 : 54), MeasureSpec.EXACTLY), actionBarHeightSpec);
+            textLeft = j73.g(this, dp(AndroidUtilities.isTablet() ? 80 : 72), true);
         } else {
-            textLeft = dp(AndroidUtilities.isTablet() ? 26 : 18);
+            textLeft = j73.g(this, dp(AndroidUtilities.isTablet() ? 26 : 18), false);
         }
         // textLeft += additionalTextLeft;
 
@@ -1848,6 +1870,17 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
                 }
 
                 if (titleTextView[i] != null && titleTextView[i].getVisibility() != GONE) {
+                    if (md3 != null) {
+                        if (md3.a) {
+                            titleTextView[i].setTypeface(null);
+                            if (AndroidUtilities.displaySize.x <= AndroidUtilities.displaySize.y) {
+                                titleTextView[i].setTextSize(subtitleTextView != null && subtitleTextView.getVisibility() != GONE ? 20 : 22);
+                            }
+                            md3.c = true;
+                        } else if (md3.c) {
+                            titleTextView[i].setTypeface(AndroidUtilities.bold());
+                        }
+                    }
                     titleTextView[i].measure(MeasureSpec.makeMeasureSpec(availableWidth, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(dp(24) + titleTextView[i].getPaddingTop() + titleTextView[i].getPaddingBottom(), MeasureSpec.AT_MOST));
                     if (centerScale) {
                         CharSequence text = titleTextView[i].getText();
@@ -1901,17 +1934,14 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
             checkAvatarContainerWidth(animatorAvatarContainerWidth.isAnimating());
         }
 
-        int textLeft;
         if (backButtonImageView != null && backButtonImageView.getVisibility() != GONE) {
-            backButtonImageView.layout(0, additionalTop, backButtonImageView.getMeasuredWidth(), additionalTop + backButtonImageView.getMeasuredHeight());
-            textLeft = glassMode ? dp(76) : dp(AndroidUtilities.isTablet() ? 80 : 72);
-        } else {
-            textLeft = glassMode ? dp(24) : dp(AndroidUtilities.isTablet() ? 26 : 18);
+            int backLeft = j73.a(this) ? dp(4) : 0;
+            backButtonImageView.layout(backLeft, additionalTop, backLeft + backButtonImageView.getMeasuredWidth(), additionalTop + backButtonImageView.getMeasuredHeight());
         }
-        textLeft += additionalTextLeft;
+        int textLeft = getTitleLeft();
 
         if (menu != null && menu.getVisibility() != GONE) {
-            int menuLeft = menu.searchFieldVisible() ? dp(menuOccupyBack ? 0 : AndroidUtilities.isTablet() ? 74 : 66) : (getMeasuredWidth()) - menu.getMeasuredWidth();
+            int menuLeft = menu.searchFieldVisible() ? dp(menuOccupyBack ? 0 : AndroidUtilities.isTablet() ? 74 : 66) : getMeasuredWidth() - menu.getMeasuredWidth() - (j73.a(this) ? dp(4) : 0);
             menu.layout(menuLeft, additionalTop, menuLeft + menu.getMeasuredWidth(), additionalTop + menu.getMeasuredHeight());
         }
 
@@ -2269,7 +2299,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
     }
 
     public boolean getCastShadows() {
-        return castShadows;
+        return castShadows && !j73.a(this);
     }
 
     @Override
@@ -2406,6 +2436,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
+        j73.c(this, parentFragment);
         attached = true;
         updateAttachState();
         if (actionModeVisible) {

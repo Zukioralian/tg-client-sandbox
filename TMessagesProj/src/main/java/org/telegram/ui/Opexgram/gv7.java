@@ -9,7 +9,6 @@ import android.util.Log;
 import android.util.Xml;
 import android.view.View;
 import androidx.car.app.navigation.model.Maneuver;
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
 import com.google.android.gms.common.data.DataHolder;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.io.BufferedOutputStream;
@@ -187,19 +186,15 @@ public final class gv7 implements Runnable {
                 ((c90) this.c).C((sq1) this.b);
                 return;
             case 10:
-                ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = (ShortcutInfoCompatSaverImpl) this.c;
+                OpexgramShortcutInfoCompatSaver shortcutInfoCompatSaverImpl = (OpexgramShortcutInfoCompatSaver) this.c;
                 ArrayList arrayList3 = (ArrayList) this.b;
                 shortcutInfoCompatSaverImpl.e(arrayList3);
                 File file = shortcutInfoCompatSaverImpl.f;
                 di diVar = new di(file);
                 File file2 = (File) diVar.c;
+                fileOutputStream = null;
                 try {
                     fileOutputStream = diVar.X();
-                } catch (Exception e2) {
-                    e = e2;
-                    fileOutputStream = null;
-                }
-                try {
                     BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(fileOutputStream);
                     XmlSerializer newSerializer = Xml.newSerializer();
                     newSerializer.setOutput(bufferedOutputStream, "UTF_8");
@@ -233,8 +228,7 @@ public final class gv7 implements Runnable {
                     di.T(file2, file);
                     return;
                 } catch (Exception e4) {
-                    e = e4;
-                    Exception exc = e;
+                    Exception exc = e4;
                     Log.e("ShortcutInfoCompatSaver", "Failed to write to file " + file, exc);
                     if (fileOutputStream != null) {
                         try {
@@ -255,11 +249,11 @@ public final class gv7 implements Runnable {
                     return;
                 }
             case 11:
-                ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl2 = (ShortcutInfoCompatSaverImpl) this.c;
+                OpexgramShortcutInfoCompatSaver shortcutInfoCompatSaverImpl2 = (OpexgramShortcutInfoCompatSaver) this.c;
                 qi qiVar = shortcutInfoCompatSaverImpl2.b;
                 try {
-                    ShortcutInfoCompatSaverImpl.f((File) this.b);
-                    ShortcutInfoCompatSaverImpl.f(shortcutInfoCompatSaverImpl2.g);
+                    OpexgramShortcutInfoCompatSaver.f((File) this.b);
+                    OpexgramShortcutInfoCompatSaver.f(shortcutInfoCompatSaverImpl2.g);
                     qiVar.putAll(u09.b(shortcutInfoCompatSaverImpl2.f, shortcutInfoCompatSaverImpl2.a));
                     shortcutInfoCompatSaverImpl2.e(new ArrayList(qiVar.values()));
                     return;
@@ -274,17 +268,12 @@ public final class gv7 implements Runnable {
                     bq2.j("path is empty");
                     return;
                 }
-                try {
-                    FileOutputStream fileOutputStream2 = new FileOutputStream(new File(str));
-                    try {
-                        if (bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream2)) {
-                            fileOutputStream2.close();
-                            return;
-                        }
-                        Log.wtf("ShortcutInfoCompatSaver", "Unable to compress bitmap");
-                        throw new RuntimeException("Unable to compress bitmap for saving " + str);
-                    } finally {
+                try (FileOutputStream fileOutputStream2 = new FileOutputStream(new File(str))) {
+                    if (bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream2)) {
+                        return;
                     }
+                    Log.wtf("ShortcutInfoCompatSaver", "Unable to compress bitmap");
+                    throw new RuntimeException("Unable to compress bitmap for saving " + str);
                 } catch (IOException | OutOfMemoryError | RuntimeException e7) {
                     Log.wtf("ShortcutInfoCompatSaver", "Unable to write bitmap to file", e7);
                     le6.g(yz4.j("Unable to write bitmap to file ", str), e7);

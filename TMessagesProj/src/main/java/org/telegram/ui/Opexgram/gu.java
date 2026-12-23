@@ -39,7 +39,7 @@ public abstract class gu implements fo {
     }
 
     @Override // fo
-    public final ao d(ao aoVar) {
+    public final ao d(ao aoVar) throws eo {
         this.d = aoVar;
         this.e = g(aoVar);
         return isActive() ? this.e : ao.e;
@@ -56,7 +56,7 @@ public abstract class gu implements fo {
         return j;
     }
 
-    public ao g(ao aoVar) {
+    public ao g(ao aoVar) throws eo {
         if (aoVar.c == 2) {
             return aoVar.a == -1 ? ao.e : aoVar;
         }

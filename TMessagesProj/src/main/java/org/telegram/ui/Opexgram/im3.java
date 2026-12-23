@@ -26,6 +26,21 @@ public final class im3 extends vd1 implements MenuItem {
         }
     }
 
+    @Override
+    public final android.content.IntentFilter e() {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public final int f() {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public final void i() {
+        throw new AbstractMethodError();
+    }
+
     @Override // android.view.MenuItem
     public final boolean collapseActionView() {
         return this.c.collapseActionView();

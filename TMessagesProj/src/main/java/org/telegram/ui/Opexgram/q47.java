@@ -69,7 +69,7 @@ public final class q47 {
         }
     }
 
-    public final void b() {
+    public final void b() throws t47 {
         z47 z47Var;
         synchronized (this.b) {
             i8 i8Var = this.b;
@@ -84,31 +84,6 @@ public final class q47 {
             vw5 vw5Var = this.a;
             try {
                 vw5Var.a();
-                this.l = h(vw5Var.g);
-                ArrayList arrayList = this.m;
-                ru4 ru4Var = null;
-                if (arrayList != null) {
-                    int size = arrayList.size();
-                    int i = 0;
-                    while (true) {
-                        if (i >= size) {
-                            break;
-                        }
-                        Object obj = arrayList.get(i);
-                        i++;
-                        u47 u47Var = (u47) obj;
-                        if (u47Var instanceof ru4) {
-                            ru4Var = (ru4) u47Var;
-                            break;
-                        }
-                    }
-                }
-                this.v = ru4Var;
-                i8 i8Var2 = this.b;
-                z47 z47Var2 = z47.c;
-                i8Var2.c = z47Var2;
-                this.d.f(z47Var2);
-                i();
             } catch (t47 e) {
                 Socket socket = vw5Var.g;
                 if (socket != null) {
@@ -119,6 +94,7 @@ public final class q47 {
                 }
                 throw e;
             }
+            this.l = h(vw5Var.g);
         } catch (t47 e2) {
             Socket socket2 = this.a.g;
             if (socket2 != null) {
@@ -133,6 +109,27 @@ public final class q47 {
             this.d.f(z47Var3);
             throw e2;
         }
+        ArrayList arrayList = this.m;
+        ru4 ru4Var = null;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList.get(i);
+                i++;
+                u47 u47Var = (u47) obj;
+                if (u47Var instanceof ru4) {
+                    ru4Var = (ru4) u47Var;
+                    break;
+                }
+            }
+        }
+        this.v = ru4Var;
+        i8 i8Var2 = this.b;
+        z47 z47Var2 = z47.c;
+        i8Var2.c = z47Var2;
+        this.d.f(z47Var2);
+        i();
     }
 
     public final void c() {
@@ -219,7 +216,7 @@ public final class q47 {
         this.f.e();
     }
 
-    public final void finalize() {
+    public final void finalize() throws Throwable {
         boolean z;
         z47 z47Var = z47.a;
         synchronized (this.b) {
@@ -251,16 +248,24 @@ public final class q47 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final TreeMap h(Socket socket) {
+    public final TreeMap h(Socket socket) throws t47 {
         int i;
         int i2;
         u47 u47Var;
         u47 u47Var2;
         String str;
+        x47 x47Var;
         try {
-            x47 x47Var = new x47(new BufferedInputStream(socket.getInputStream()));
-            try {
-                y47 y47Var = new y47(new BufferedOutputStream(socket.getOutputStream()));
+            x47Var = new x47(new BufferedInputStream(socket.getInputStream()));
+        } catch (IOException failure) {
+            throw new t47(2, "Failed to get the input stream of the raw socket: " + failure.getMessage(), failure);
+        }
+        y47 y47Var;
+        try {
+            y47Var = new y47(new BufferedOutputStream(socket.getOutputStream()));
+        } catch (IOException failure) {
+            throw new t47(3, "Failed to get the output stream from the raw socket: " + failure.getMessage(), failure);
+        }
                 byte[] bArr = new byte[16];
                 nv3.a.nextBytes(bArr);
                 String a = a81.a(bArr);
@@ -313,33 +318,45 @@ public final class q47 {
                 try {
                     y47Var.write(nv3.a(sb));
                     y47Var.flush();
-                    w72 w72Var = new w72((Object) this, (byte) 17);
-                    try {
-                        String b = nv3.b(x47Var);
-                        if (b == null || b.length() == 0) {
-                            throw new t47(6, "The status line of the opening handshake response is empty.");
-                        }
-                        try {
-                            xf4 xf4Var = new xf4(b, (byte) 2);
+                } catch (IOException failure) {
+                    throw new t47(4, "Failed to send an opening handshake request to the server: " + failure.getMessage(), failure);
+                }
+                w72 w72Var = new w72((Object) this, (byte) 17);
+                String b;
+                try {
+                    b = nv3.b(x47Var);
+                } catch (IOException failure) {
+                    throw new t47(5, "Failed to read an opening handshake response from the server: " + failure.getMessage(), failure);
+                }
+                if (b == null || b.length() == 0) {
+                    throw new t47(6, "The status line of the opening handshake response is empty.");
+                }
+                xf4 xf4Var;
+                try {
+                    xf4Var = new xf4(b, (byte) 2);
+                } catch (Exception failure) {
+                    throw new t47(7, "The status line of the opening handshake response is badly formatted. The status line is: ".concat(b));
+                }
                             TreeMap treeMap = new TreeMap(String.CASE_INSENSITIVE_ORDER);
                             StringBuilder sb2 = null;
                             while (true) {
+                                String b2;
                                 try {
-                                    String b2 = nv3.b(x47Var);
-                                    if (b2 == null || b2.length() == 0) {
-                                        break;
-                                    }
-                                    char charAt = b2.charAt(0);
-                                    if (charAt != ' ' && charAt != '\t') {
-                                        if (sb2 != null) {
-                                            w72.T(sb2.toString(), treeMap);
-                                        }
-                                        sb2 = new StringBuilder(b2);
-                                    } else if (sb2 != null) {
-                                        sb2.append(b2.replaceAll("^[ \t]+", " "));
-                                    }
+                                    b2 = nv3.b(x47Var);
                                 } catch (IOException e) {
                                     throw new t47(9, "An error occurred while HTTP header section was being read: " + e.getMessage(), e);
+                                }
+                                if (b2 == null || b2.length() == 0) {
+                                    break;
+                                }
+                                char charAt = b2.charAt(0);
+                                if (charAt != ' ' && charAt != '\t') {
+                                    if (sb2 != null) {
+                                        w72.T(sb2.toString(), treeMap);
+                                    }
+                                    sb2 = new StringBuilder(b2);
+                                } else if (sb2 != null) {
+                                    sb2.append(b2.replaceAll("^[ \t]+", " "));
                                 }
                             }
                             if (sb2 != null) {
@@ -385,11 +402,18 @@ public final class q47 {
                                                     if (list3 == null) {
                                                         throw new d74(14, "The opening handshake response does not contain 'Sec-WebSocket-Accept' header.", xf4Var);
                                                     }
-                                                    try {
-                                                        if (!a81.a(MessageDigest.getInstance("SHA-1").digest(nv3.a(nv1.k(a, "258EAFA5-E914-47DA-95CA-C5AB0DC85B11")))).equals((String) list3.get(0))) {
+                                                    acceptValidation: {
+                                                        String receivedAccept = (String) list3.get(0);
+                                                        String acceptInput = nv1.k(a, "258EAFA5-E914-47DA-95CA-C5AB0DC85B11");
+                                                        String expectedAccept;
+                                                        try {
+                                                            expectedAccept = a81.a(MessageDigest.getInstance("SHA-1").digest(nv3.a(acceptInput)));
+                                                        } catch (Exception ignored) {
+                                                            break acceptValidation;
+                                                        }
+                                                        if (!expectedAccept.equals(receivedAccept)) {
                                                             throw new d74(15, "The value of 'Sec-WebSocket-Accept' header is different from the expected one.", xf4Var);
                                                         }
-                                                    } catch (Exception unused3) {
                                                     }
                                                     List list4 = (List) treeMap.get("Sec-WebSocket-Extensions");
                                                     if (list4 != null && list4.size() != 0) {
@@ -510,21 +534,6 @@ public final class q47 {
                                 }
                             }
                             throw new d74(11, "'websocket' was not found in 'Upgrade' header.", xf4Var);
-                        } catch (Exception unused4) {
-                            throw new t47(7, "The status line of the opening handshake response is badly formatted. The status line is: ".concat(b));
-                        }
-                    } catch (IOException e2) {
-                        throw new t47(5, "Failed to read an opening handshake response from the server: " + e2.getMessage(), e2);
-                    }
-                } catch (IOException e3) {
-                    throw new t47(4, "Failed to send an opening handshake request to the server: " + e3.getMessage(), e3);
-                }
-            } catch (IOException e4) {
-                throw new t47(3, "Failed to get the output stream from the raw socket: " + e4.getMessage(), e4);
-            }
-        } catch (IOException e5) {
-            throw new t47(2, "Failed to get the input stream of the raw socket: " + e5.getMessage(), e5);
-        }
     }
 
     public final void i() {

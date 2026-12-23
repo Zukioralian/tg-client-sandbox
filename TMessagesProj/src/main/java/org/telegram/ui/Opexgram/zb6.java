@@ -81,7 +81,7 @@ public final class zb6 implements o83 {
     }
 
     @Override // o83
-    public final void h(xf6 xf6Var) {
+    public final <E extends Exception> void h(xf6<E> xf6Var) throws E {
         xf6Var.run();
     }
 

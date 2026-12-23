@@ -39,7 +39,8 @@ public final class qu5 {
     }
 
     public final Intent b() {
-        return this.c[r1.length - 1];
+        Intent[] intents = this.c;
+        return intents[intents.length - 1];
     }
 
     public final ShortcutInfo c() {

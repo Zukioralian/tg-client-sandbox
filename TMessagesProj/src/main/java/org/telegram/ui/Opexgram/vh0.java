@@ -31,6 +31,6 @@ public final class vh0 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        ChatActivity.z4(this.a, this.b, this.c, this.d, this.e, this.f, this.h, this.l, this.n, this.p);
+        this.a.opexDiscussionMessageLoaded(this.b, this.c, this.d, this.e, this.f, this.h, this.l, this.n, this.p);
     }
 }

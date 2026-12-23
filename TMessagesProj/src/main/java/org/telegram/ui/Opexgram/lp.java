@@ -53,343 +53,184 @@ public final class lp {
             this.d = new gp(audioTrack, j53Var);
         }
         this.h = c() ? new kp(this) : null;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0306  */
-    /* JADX WARN: Removed duplicated region for block: B:118:0x02c1  */
-    /* JADX WARN: Removed duplicated region for block: B:132:0x0237  */
-    /* JADX WARN: Removed duplicated region for block: B:135:0x015b  */
-    /* JADX WARN: Removed duplicated region for block: B:136:0x00f0  */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x030d  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0339  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0341  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x032c  */
-    /* JADX WARN: Removed duplicated region for block: B:42:0x0308  */
-    /* JADX WARN: Removed duplicated region for block: B:72:0x00ed  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0126  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x0161  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x0244  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final long a() {
-        long j;
-        op opVar;
-        qu0 qu0Var;
-        int i;
-        AudioTrack audioTrack;
-        long j2;
-        boolean z;
-        long b;
-        long j3;
-        long Z;
-        byte b2;
-        String str;
-        long j4;
-        boolean z2;
-        bp bpVar;
-        bp bpVar2;
-        boolean timestamp;
-        boolean z3;
-        long j5;
-        AudioTimestamp audioTimestamp;
-        bp bpVar3;
-        byte b3;
-        byte b4;
-        Method method;
-        Method method2;
-        long intValue;
-        long b5 = b();
-        op opVar2 = this.e;
-        qu0 qu0Var2 = opVar2.b;
-        int i2 = opVar2.e;
-        cp cpVar = opVar2.h;
-        AudioTrack audioTrack2 = opVar2.d;
-        if (audioTrack2.getPlayState() == 3) {
-            long[] jArr = opVar2.c;
-            ((ac6) qu0Var2).getClass();
-            j2 = 1000;
-            long nanoTime = System.nanoTime() / 1000;
-            if (nanoTime - opVar2.l >= 30000) {
-                long Z2 = et6.Z(i2, opVar2.a());
-                if (Z2 != 0) {
-                    jArr[opVar2.s] = et6.H(opVar2.i, Z2) - nanoTime;
-                    opVar2.s = (opVar2.s + 1) % 10;
-                    int i3 = opVar2.t;
-                    if (i3 < 10) {
-                        opVar2.t = i3 + 1;
-                    }
-                    opVar2.l = nanoTime;
-                    opVar2.k = 0L;
-                    int i4 = 0;
-                    while (true) {
-                        int i5 = opVar2.t;
-                        if (i4 >= i5) {
-                            break;
-                        }
-                        opVar2.k = (jArr[i4] / i5) + opVar2.k;
-                        i4++;
-                    }
+    }    public final long a() {
+        long writtenFrames = b();
+        op tracker = this.e;
+        qu0 clock = tracker.b;
+        int sampleRate = tracker.e;
+        cp poller = tracker.h;
+        AudioTrack track = tracker.d;
+        if (track.getPlayState() == 3) {
+            ((ac6) clock).getClass();
+            long nowUs = System.nanoTime() / 1000;
+            boolean skipPoll = false;
+            if (nowUs - tracker.l >= 30000) {
+                long playbackUs = et6.Z(sampleRate, tracker.a());
+                if (playbackUs == 0) {
+                    skipPoll = true;
                 } else {
-                    j = b5;
-                    opVar = opVar2;
-                    qu0Var = qu0Var2;
-                    i = i2;
-                    audioTrack = audioTrack2;
+                    tracker.c[tracker.s] = et6.H(tracker.i, playbackUs) - nowUs;
+                    tracker.s = (tracker.s + 1) % 10;
+                    if (tracker.t < 10) {
+                        tracker.t++;
+                    }
+                    tracker.l = nowUs;
+                    tracker.k = 0L;
+                    for (int index = 0; index < tracker.t; index++) {
+                        tracker.k += tracker.c[index] / tracker.t;
+                    }
                 }
             }
-            long j6 = opVar2.n;
-            if (!opVar2.g || (method = opVar2.m) == null) {
-                str = "AudioTrackAudioOutput";
-                j4 = 500000;
-            } else {
-                j4 = 500000;
-                if (nanoTime - opVar2.o >= 500000) {
+            if (!skipPoll) {
+                long previousLatency = tracker.n;
+                Method latencyMethod = tracker.m;
+                if (tracker.g && latencyMethod != null && nowUs - tracker.o >= 500000) {
                     try {
-                        Integer num = (Integer) method.invoke(audioTrack2, null);
-                        String str2 = et6.a;
-                        try {
-                            intValue = (num.intValue() * 1000) - opVar2.f;
-                            opVar2.n = intValue;
-                            str = "AudioTrackAudioOutput";
-                        } catch (Exception unused) {
-                            str = "AudioTrackAudioOutput";
+                        Integer latencyMs = (Integer) latencyMethod.invoke(track, (Object[]) null);
+                        String unused = et6.a;
+                        tracker.n = Math.max((long) latencyMs.intValue() * 1000 - tracker.f, 0L);
+                        if (tracker.n > 10000000) {
+                            ak7.f("AudioTrackAudioOutput", "Ignoring impossibly large audio latency: " + tracker.n);
+                            tracker.n = 0L;
                         }
-                    } catch (Exception unused2) {
-                        str = "AudioTrackAudioOutput";
-                        method2 = null;
+                    } catch (Exception ignored) {
+                        tracker.m = null;
                     }
-                    try {
-                        long max = Math.max(intValue, 0L);
-                        opVar2.n = max;
-                        if (max > 10000000) {
-                            ak7.f(str, "Ignoring impossibly large audio latency: " + max);
-                            opVar2.n = 0L;
-                        }
-                    } catch (Exception unused3) {
-                        method2 = null;
-                        opVar2.m = method2;
-                        opVar2.o = nanoTime;
-                        if (j6 == opVar2.n) {
-                        }
-                        float f = opVar2.i;
-                        long b6 = opVar2.b(nanoTime);
-                        bpVar = cpVar.a;
-                        bpVar2 = cpVar.a;
-                        qu0Var = qu0Var2;
-                        int i6 = cpVar.b;
-                        audioTrack = audioTrack2;
-                        if (z2) {
-                        }
-                        cpVar.g = nanoTime;
-                        AudioTrack audioTrack3 = bpVar.a;
-                        AudioTimestamp audioTimestamp2 = bpVar.b;
-                        timestamp = audioTrack3.getTimestamp(audioTimestamp2);
-                        j = b5;
-                        if (timestamp) {
-                        }
-                        if (z3) {
-                        }
-                        bpVar3 = bpVar2;
-                        b3 = 4;
-                        b4 = cpVar.d;
-                        if (b4 == 0) {
-                        }
-                        ((ac6) qu0Var).getClass();
-                        long nanoTime2 = System.nanoTime() / j2;
-                        if (cpVar.d != 2) {
-                        }
-                        op opVar3 = opVar;
-                        if (z) {
-                        }
-                        j3 = b;
-                        Z = et6.Z(i, j);
-                        if (j3 < Z) {
-                        }
-                    }
-                    opVar2.o = nanoTime;
-                } else {
-                    str = "AudioTrackAudioOutput";
+                    tracker.o = nowUs;
                 }
-            }
-            z2 = j6 == opVar2.n;
-            float f2 = opVar2.i;
-            long b62 = opVar2.b(nanoTime);
-            bpVar = cpVar.a;
-            bpVar2 = cpVar.a;
-            qu0Var = qu0Var2;
-            int i62 = cpVar.b;
-            audioTrack = audioTrack2;
-            if (!z2 || nanoTime - cpVar.g >= cpVar.f) {
-                cpVar.g = nanoTime;
-                AudioTrack audioTrack32 = bpVar.a;
-                AudioTimestamp audioTimestamp22 = bpVar.b;
-                timestamp = audioTrack32.getTimestamp(audioTimestamp22);
-                j = b5;
-                if (timestamp) {
-                    z3 = timestamp;
-                    j5 = b62;
-                } else {
-                    long j7 = audioTimestamp22.framePosition;
-                    j5 = b62;
-                    long j8 = bpVar.d;
-                    if (j8 > j7) {
-                        z3 = timestamp;
-                        if (bpVar.f) {
-                            bpVar.g += j8;
-                            bpVar.f = false;
-                        } else {
-                            bpVar.c++;
-                        }
-                    } else {
-                        z3 = timestamp;
-                    }
-                    bpVar.d = j7;
-                    bpVar.e = j7 + bpVar.g + (bpVar.c << 32);
-                }
-                if (z3) {
-                    opVar = opVar2;
-                    i = i2;
-                    audioTimestamp = audioTimestamp22;
-                } else {
-                    w72 w72Var = cpVar.c;
-                    long j9 = audioTimestamp22.nanoTime / 1000;
-                    audioTimestamp = audioTimestamp22;
-                    long Z3 = et6.Z(i62, bpVar2.e) + et6.D(f2, nanoTime - (bpVar2.b.nanoTime / 1000));
-                    if (Math.abs(j9 - nanoTime) > 5000000) {
-                        long j10 = bpVar.e;
-                        w72Var.getClass();
-                        i = i2;
-                        String str3 = "Spurious audio timestamp (system clock mismatch): " + j10 + ", " + j9 + ", " + nanoTime + ", " + j5 + ", " + ((lp) w72Var.b).b();
-                        HashSet hashSet = ae3.a;
-                        ak7.f(str, str3);
-                        cpVar.a(4);
-                        opVar = opVar2;
-                    } else {
-                        long j11 = j5;
-                        i = i2;
-                        if (Math.abs(Z3 - j11) > 5000000) {
-                            long j12 = bpVar.e;
-                            w72Var.getClass();
-                            opVar = opVar2;
-                            bpVar3 = bpVar2;
-                            String str4 = "Spurious audio timestamp (frame position mismatch): " + j12 + ", " + j9 + ", " + nanoTime + ", " + j11 + ", " + ((lp) w72Var.b).b();
-                            HashSet hashSet2 = ae3.a;
-                            ak7.f(str, str4);
-                            b3 = 4;
-                            cpVar.a(4);
-                        } else {
-                            opVar = opVar2;
-                            bpVar3 = bpVar2;
-                            b3 = 4;
-                            if (cpVar.d == 4) {
-                                cpVar.a(0);
-                            }
-                        }
-                        b4 = cpVar.d;
-                        if (b4 == 0) {
-                            AudioTimestamp audioTimestamp3 = audioTimestamp;
-                            if (z3) {
-                                long j13 = audioTimestamp3.nanoTime;
-                                if (j13 / 1000 >= cpVar.e) {
-                                    cpVar.h = bpVar.e;
-                                    cpVar.i = j13 / 1000;
-                                    cpVar.a(1);
-                                }
-                            } else if (nanoTime - cpVar.e > j4) {
-                                cpVar.a(3);
-                            }
-                        } else if (b4 != 1) {
-                            if (b4 != 2) {
-                                if (b4 != 3) {
-                                    if (b4 != b3) {
-                                        le6.d();
-                                        return 0L;
-                                    }
-                                } else if (z3) {
-                                    cpVar.a(0);
-                                }
-                            } else if (!z3) {
-                                cpVar.a(0);
-                            }
-                        } else if (z3) {
-                            long j14 = bpVar.e;
-                            long j15 = cpVar.h;
-                            if (j14 > j15) {
-                                bp bpVar4 = bpVar3;
-                                if (Math.abs((et6.D(f2, nanoTime - (bpVar4.b.nanoTime / 1000)) + et6.Z(i62, bpVar4.e)) - (et6.D(f2, nanoTime - cpVar.i) + et6.Z(i62, j15))) < 1000) {
-                                    cpVar.a(2);
-                                }
-                            }
-                            if (nanoTime - cpVar.e > 2000000) {
-                                cpVar.a(3);
+                float speed = tracker.i;
+                long playbackUs = tracker.b(nowUs);
+                bp timestampTracker = poller.a;
+                if (previousLatency != tracker.n || nowUs - poller.g >= poller.f) {
+                    poller.g = nowUs;
+                    AudioTimestamp timestamp = timestampTracker.b;
+                    boolean updated = timestampTracker.a.getTimestamp(timestamp);
+                    if (updated) {
+                        long framePosition = timestamp.framePosition;
+                        if (timestampTracker.d > framePosition) {
+                            if (timestampTracker.f) {
+                                timestampTracker.g += timestampTracker.d;
+                                timestampTracker.f = false;
                             } else {
-                                cpVar.h = bpVar.e;
-                                cpVar.i = audioTimestamp.nanoTime / 1000;
+                                timestampTracker.c++;
                             }
-                        } else {
-                            cpVar.a(0);
+                        }
+                        timestampTracker.d = framePosition;
+                        timestampTracker.e = framePosition + timestampTracker.g + (timestampTracker.c << 32);
+                        w72 listener = poller.c;
+                        long timestampUs = timestamp.nanoTime / 1000;
+                        long timestampPositionUs = et6.Z(poller.b, timestampTracker.e)
+                                + et6.D(speed, nowUs - timestampUs);
+                        if (Math.abs(timestampUs - nowUs) > 5000000) {
+                            listener.getClass();
+                            String warning = "Spurious audio timestamp (system clock mismatch): "
+                                    + timestampTracker.e + ", " + timestampUs + ", " + nowUs + ", "
+                                    + playbackUs + ", " + ((lp) listener.b).b();
+                            HashSet unused = ae3.a;
+                            ak7.f("AudioTrackAudioOutput", warning);
+                            poller.a(4);
+                        } else if (Math.abs(timestampPositionUs - playbackUs) > 5000000) {
+                            listener.getClass();
+                            String warning = "Spurious audio timestamp (frame position mismatch): "
+                                    + timestampTracker.e + ", " + timestampUs + ", " + nowUs + ", "
+                                    + playbackUs + ", " + ((lp) listener.b).b();
+                            HashSet unused = ae3.a;
+                            ak7.f("AudioTrackAudioOutput", warning);
+                            poller.a(4);
+                        } else if (poller.d == 4) {
+                            poller.a(0);
                         }
                     }
+                    switch (poller.d) {
+                        case 0:
+                            if (updated) {
+                                long timestampUs = timestamp.nanoTime / 1000;
+                                if (timestampUs >= poller.e) {
+                                    poller.h = timestampTracker.e;
+                                    poller.i = timestampUs;
+                                    poller.a(1);
+                                }
+                            } else if (nowUs - poller.e > 500000) {
+                                poller.a(3);
+                            }
+                            break;
+                        case 1:
+                            if (!updated) {
+                                poller.a(0);
+                                break;
+                            }
+                            if (timestampTracker.e > poller.h) {
+                                long previousUs = et6.Z(poller.b, poller.h) + et6.D(speed, nowUs - poller.i);
+                                long currentUs = et6.Z(poller.b, timestampTracker.e)
+                                        + et6.D(speed, nowUs - timestampTracker.b.nanoTime / 1000);
+                                if (Math.abs(currentUs - previousUs) < 1000) {
+                                    poller.a(2);
+                                    break;
+                                }
+                            }
+                            if (nowUs - poller.e > 2000000) {
+                                poller.a(3);
+                            } else {
+                                poller.h = timestampTracker.e;
+                                poller.i = timestamp.nanoTime / 1000;
+                            }
+                            break;
+                        case 2:
+                            if (!updated) {
+                                poller.a(0);
+                            }
+                            break;
+                        case 3:
+                            if (updated) {
+                                poller.a(0);
+                            }
+                            break;
+                        case 4:
+                            break;
+                        default:
+                            le6.d();
+                            return 0L;
+                    }
                 }
-                bpVar3 = bpVar2;
-                b3 = 4;
-                b4 = cpVar.d;
-                if (b4 == 0) {
-                }
-            } else {
-                j = b5;
-                opVar = opVar2;
-                i = i2;
             }
+        }
+        ((ac6) clock).getClass();
+        long nowUs = System.nanoTime() / 1000;
+        boolean useTimestamp = poller.d == 2;
+        long positionUs;
+        if (useTimestamp) {
+            bp timestampTracker = poller.a;
+            positionUs = et6.Z(poller.b, timestampTracker.e)
+                    + et6.D(tracker.i, nowUs - timestampTracker.b.nanoTime / 1000);
         } else {
-            j = b5;
-            opVar = opVar2;
-            qu0Var = qu0Var2;
-            i = i2;
-            audioTrack = audioTrack2;
-            j2 = 1000;
+            positionUs = tracker.b(nowUs);
         }
-        ((ac6) qu0Var).getClass();
-        long nanoTime22 = System.nanoTime() / j2;
-        z = cpVar.d != 2;
-        op opVar32 = opVar;
-        if (z) {
-            b = opVar32.b(nanoTime22);
-        } else {
-            float f3 = opVar32.i;
-            bp bpVar5 = cpVar.a;
-            b = et6.D(f3, nanoTime22 - (bpVar5.b.nanoTime / j2)) + et6.Z(cpVar.b, bpVar5.e);
+        long writtenUs = et6.Z(sampleRate, writtenFrames);
+        if (positionUs >= writtenUs) {
+            tracker.e();
+            poller.a(0);
+            return writtenUs;
         }
-        j3 = b;
-        Z = et6.Z(i, j);
-        if (j3 < Z) {
-            opVar32.e();
-            cpVar.a(0);
-            return Z;
-        }
-        int playState = audioTrack.getPlayState();
+        int playState = track.getPlayState();
         if (playState == 3) {
-            if (z || ((b2 = cpVar.d) != 0 && b2 != 1)) {
-                opVar32.d(j3);
+            if (useTimestamp || (poller.d != 0 && poller.d != 1)) {
+                tracker.d(positionUs);
             }
-            long j16 = opVar32.z;
-            if (j16 != -9223372036854775807L) {
-                long j17 = j3 - opVar32.y;
-                long D = et6.D(opVar32.i, nanoTime22 - j16);
-                long j18 = opVar32.y + D;
-                long abs = Math.abs(j18 - j3);
-                if (j17 != 0 && abs < 1000000) {
-                    long j19 = (D * 10) / 100;
-                    j3 = et6.j(j3, j18 - j19, j18 + j19);
+            if (tracker.z != -9223372036854775807L) {
+                long positionDelta = positionUs - tracker.y;
+                long elapsedPosition = et6.D(tracker.i, nowUs - tracker.z);
+                long predictedUs = tracker.y + elapsedPosition;
+                if (positionDelta != 0 && Math.abs(predictedUs - positionUs) < 1000000) {
+                    long toleranceUs = elapsedPosition * 10 / 100;
+                    positionUs = et6.j(positionUs, predictedUs - toleranceUs, predictedUs + toleranceUs);
                 }
             }
-            opVar32.z = nanoTime22;
-            opVar32.y = j3;
+            tracker.z = nowUs;
+            tracker.y = positionUs;
         } else if (playState == 1) {
-            opVar32.d(j3);
+            tracker.d(positionUs);
         }
-        return j3;
+        return positionUs;
     }
 
     public final long b() {
@@ -436,7 +277,7 @@ public final class lp {
         }
     }
 
-    public final boolean g(long j, int i, ByteBuffer byteBuffer) {
+    public final boolean g(long j, int i, ByteBuffer byteBuffer) throws ym {
         AudioTrack audioTrack;
         int write;
         boolean z;
@@ -486,35 +327,7 @@ public final class lp {
             if (Build.VERSION.SDK_INT >= 26) {
                 write = audioTrack.write(byteBuffer, remaining2, 1, j2 * 1000);
             } else {
-                AudioTrack audioTrack3 = audioTrack;
-                if (this.n == null) {
-                    ByteBuffer allocate = ByteBuffer.allocate(16);
-                    this.n = allocate;
-                    allocate.order(ByteOrder.BIG_ENDIAN);
-                    this.n.putInt(1431633921);
-                }
-                if (this.o == 0) {
-                    this.n.putInt(4, remaining2);
-                    this.n.putLong(8, j2 * 1000);
-                    this.n.position(0);
-                    this.o = remaining2;
-                }
-                int remaining3 = this.n.remaining();
-                if (remaining3 > 0) {
-                    int write2 = audioTrack3.write(this.n, remaining3, 1);
-                    if (write2 < 0) {
-                        this.o = 0;
-                        write = write2;
-                    } else if (write2 < remaining3) {
-                        write = 0;
-                    }
-                }
-                write = audioTrack3.write(byteBuffer, remaining2, 1);
-                if (write < 0) {
-                    this.o = 0;
-                } else {
-                    this.o -= write;
-                }
+                write = writeAvSync(byteBuffer, remaining2, j2);
             }
         } else {
             write = audioTrack.write(byteBuffer, byteBuffer.remaining(), 1);
@@ -526,7 +339,7 @@ public final class lp {
                 return z;
             }
             if (z) {
-                this.l = (this.p * i) + this.l;
+                this.l = ((long) this.p * i) + this.l;
             }
             return z;
         }
@@ -537,5 +350,36 @@ public final class lp {
             lmVar.b(imVar);
         }
         throw new ym(write, z);
+    }
+
+    private int writeAvSync(ByteBuffer buffer, int size, long timestampUs) {
+        if (this.n == null) {
+            this.n = ByteBuffer.allocate(16).order(ByteOrder.BIG_ENDIAN);
+            this.n.putInt(1431633921);
+        }
+        if (this.o == 0) {
+            this.n.putInt(4, size);
+            this.n.putLong(8, timestampUs * 1000);
+            this.n.position(0);
+            this.o = size;
+        }
+        int headerRemaining = this.n.remaining();
+        if (headerRemaining > 0) {
+            int written = this.a.write(this.n, headerRemaining, 1);
+            if (written < 0) {
+                this.o = 0;
+                return written;
+            }
+            if (written < headerRemaining) {
+                return 0;
+            }
+        }
+        int written = this.a.write(buffer, size, 1);
+        if (written < 0) {
+            this.o = 0;
+        } else {
+            this.o -= written;
+        }
+        return written;
     }
 }

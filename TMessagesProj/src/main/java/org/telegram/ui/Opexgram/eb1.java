@@ -64,8 +64,8 @@ public final class eb1 implements yo {
     public final boolean j;
     public byte k;
     public ab1 l;
-    public final t30 m;
-    public final t30 n;
+    public final t30<uo> m;
+    public final t30<xo> n;
     public ey4 o;
     public vo p;
     public cb1 q;
@@ -105,30 +105,15 @@ public final class eb1 implements yo {
         this.z = jx4Var;
         this.A = false;
         this.i = new ArrayDeque();
-        this.m = new t30(this);
-        this.n = new t30(this);
+        this.m = new t30<>(this);
+        this.n = new t30<>(this);
         int i = -1;
         if (Build.VERSION.SDK_INT >= 34 && context != null && (deviceId = context.getDeviceId()) != 0 && deviceId != -1) {
             i = deviceId;
         }
         this.Z = i;
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:59:0x00e6 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x00e7  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int k(int i, ByteBuffer byteBuffer) {
+    }    public static int k(int i, ByteBuffer byteBuffer) {
         int i2;
-        int i3;
-        byte b;
-        int i4;
-        byte b2;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
         if (i == 20) {
             if ((byteBuffer.get(5) & 2) == 0) {
                 i2 = 0;
@@ -148,127 +133,97 @@ public final class eb1 implements yo {
             int i13 = byteBuffer.get(i2 + 26) + 27 + i2;
             return (int) ((jy8.b(byteBuffer.get(i13), byteBuffer.limit() - i13 > 1 ? byteBuffer.get(i13 + 1) : (byte) 0) * 48000) / 1000000);
         }
-        if (i != 30) {
-            switch (i) {
-                case 5:
-                case 6:
-                    break;
-                case 7:
-                case 8:
-                    break;
-                case 9:
-                    int position = byteBuffer.position();
-                    String str = et6.a;
-                    int i14 = byteBuffer.getInt(position);
+        int position = byteBuffer.position();
+        switch (i) {
+            case 5:
+            case 6:
+            case 18:
+                if (((byteBuffer.get(position + 5) & 248) >> 3) > 10) {
+                    int blocks = (byteBuffer.get(position + 4) & 192) >> 6;
+                    if (blocks != 3) {
+                        blocks = (byteBuffer.get(position + 4) & 48) >> 4;
+                    }
+                    return p30.a[blocks] << 8;
+                }
+                return 1536;
+            case 7:
+            case 8:
+            case 30:
+                if (byteBuffer.getInt(0) == -233094848 || byteBuffer.getInt(0) == -398277519) {
+                    return 1024;
+                }
+                if (byteBuffer.getInt(0) == 622876772) {
+                    return 4096;
+                }
+                int first = byteBuffer.get(position);
+                int high;
+                int low;
+                if (first == -2) {
+                    high = (byteBuffer.get(position + 5) & 1) << 6;
+                    low = byteBuffer.get(position + 4) & 252;
+                } else if (first == -1) {
+                    high = (byteBuffer.get(position + 4) & 7) << 4;
+                    low = byteBuffer.get(position + 7) & 60;
+                } else if (first == 31) {
+                    high = (byteBuffer.get(position + 5) & 7) << 4;
+                    low = byteBuffer.get(position + 6) & 60;
+                } else {
+                    high = (byteBuffer.get(position + 4) & 1) << 6;
+                    low = byteBuffer.get(position + 5) & 252;
+                }
+                return ((high | (low >> 2)) + 1) << 5;
+            case 9:
+                int header = byteBuffer.getInt(position);
+                if (byteBuffer.order() != ByteOrder.BIG_ENDIAN) {
+                    header = Integer.reverseBytes(header);
+                }
+                int version = (header >>> 19) & 3;
+                int layer = (header >>> 17) & 3;
+                int bitrate = (header >>> 12) & 15;
+                int sampleRate = (header >>> 10) & 3;
+                if ((header & -2097152) == -2097152 && version != 1 && layer != 0
+                        && bitrate != 0 && bitrate != 15 && sampleRate != 3) {
+                    if (layer == 3) {
+                        return 384;
+                    }
+                    return layer == 1 && version != 3 ? 576 : 1152;
+                }
+                eu4.f();
+                return 0;
+            case 10:
+            case 16:
+                return 1024;
+            case 11:
+            case 12:
+                return 2048;
+            case 14:
+                int offset = -1;
+                for (int index = position; index <= byteBuffer.limit() - 10; index++) {
+                    int sync = byteBuffer.getInt(index + 4);
                     if (byteBuffer.order() != ByteOrder.BIG_ENDIAN) {
-                        i14 = Integer.reverseBytes(i14);
+                        sync = Integer.reverseBytes(sync);
                     }
-                    if ((i14 & (-2097152)) == -2097152 && (i6 = (i14 >>> 19) & 3) != 1 && (i7 = (i14 >>> 17) & 3) != 0) {
-                        int i15 = (i14 >>> 12) & 15;
-                        int i16 = (i14 >>> 10) & 3;
-                        if (i15 != 0 && i15 != 15 && i16 != 3) {
-                            i5 = 1152;
-                            if (i7 != 1) {
-                                if (i7 != 2) {
-                                    if (i7 != 3) {
-                                        eu4.f();
-                                        return 0;
-                                    }
-                                    i5 = 384;
-                                }
-                            } else if (i6 != 3) {
-                                i5 = 576;
-                            }
-                            if (i5 == -1) {
-                                return i5;
-                            }
-                            eu4.f();
-                            return 0;
-                        }
+                    if ((sync & -2) == -126718022) {
+                        offset = index - position;
+                        break;
                     }
-                    i5 = -1;
-                    if (i5 == -1) {
-                    }
-                    break;
-                case 10:
-                    return ConnectionsManager.RequestFlagDoNotWaitFloodWait;
-                case 11:
-                case 12:
-                    return ConnectionsManager.RequestFlagListenAfterCancel;
-                default:
-                    switch (i) {
-                        case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                            int position2 = byteBuffer.position();
-                            int limit = byteBuffer.limit() - 10;
-                            int i17 = position2;
-                            while (true) {
-                                if (i17 <= limit) {
-                                    String str2 = et6.a;
-                                    int i18 = byteBuffer.getInt(i17 + 4);
-                                    if (byteBuffer.order() != ByteOrder.BIG_ENDIAN) {
-                                        i18 = Integer.reverseBytes(i18);
-                                    }
-                                    if ((i18 & (-2)) == -126718022) {
-                                        i8 = i17 - position2;
-                                    } else {
-                                        i17++;
-                                    }
-                                } else {
-                                    i8 = -1;
-                                }
-                            }
-                            if (i8 == -1) {
-                                return 0;
-                            }
-                            return (40 << ((byteBuffer.get((byteBuffer.position() + i8) + (((byteBuffer.get((byteBuffer.position() + i8) + 7) & 255) == 187 ? (byte) 1 : (byte) 0) != 0 ? 9 : 8)) >> 4) & 7)) << 4;
-                        case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                            return t90.AUDIO_CONTENT_BUFFER_SIZE;
-                        case 16:
-                            return ConnectionsManager.RequestFlagDoNotWaitFloodWait;
-                        case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                            byte[] bArr = new byte[16];
-                            int position3 = byteBuffer.position();
-                            byteBuffer.get(bArr);
-                            byteBuffer.position(position3);
-                            return b50.c(new cb0(bArr, 16)).c;
-                        case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                            break;
-                        default:
-                            le6.f(rq5.o(i, "Unexpected audio encoding: "));
-                            return 0;
-                    }
-            }
-            if (((byteBuffer.get(byteBuffer.position() + 5) & 248) >> 3) > 10) {
-                return p30.a[((byteBuffer.get(byteBuffer.position() + 4) & 192) >> 6) != 3 ? (byteBuffer.get(byteBuffer.position() + 4) & 48) >> 4 : 3] << 8;
-            }
-            return 1536;
+                }
+                if (offset == -1) {
+                    return 0;
+                }
+                int sampleCountOffset = (byteBuffer.get(position + offset + 7) & 255) == 187 ? 9 : 8;
+                return (40 << ((byteBuffer.get(position + offset + sampleCountOffset) >> 4) & 7)) << 4;
+            case 15:
+                return 512;
+            case 17:
+                byte[] headerBytes = new byte[16];
+                byteBuffer.get(headerBytes);
+                byteBuffer.position(position);
+                return b50.c(new cb0(headerBytes, 16)).c;
+            default:
+                le6.f(rq5.o(i, "Unexpected audio encoding: "));
+                return 0;
         }
-        if (byteBuffer.getInt(0) == -233094848 || byteBuffer.getInt(0) == -398277519) {
-            return ConnectionsManager.RequestFlagDoNotWaitFloodWait;
-        }
-        if (byteBuffer.getInt(0) == 622876772) {
-            return 4096;
-        }
-        int position4 = byteBuffer.position();
-        byte b5 = byteBuffer.get(position4);
-        if (b5 != -2) {
-            if (b5 == -1) {
-                i3 = (byteBuffer.get(position4 + 4) & 7) << 4;
-                b2 = byteBuffer.get(position4 + 7);
-            } else if (b5 != 31) {
-                i3 = (byteBuffer.get(position4 + 4) & 1) << 6;
-                b = byteBuffer.get(position4 + 5);
-            } else {
-                i3 = (byteBuffer.get(position4 + 5) & 7) << 4;
-                b2 = byteBuffer.get(position4 + 6);
-            }
-            i4 = b2 & 60;
-            return ((i3 | (i4 >> 2)) + 1) << 5;
-        }
-        i3 = (byteBuffer.get(position4 + 5) & 1) << 6;
-        b = byteBuffer.get(position4 + 4);
-        i4 = b & 252;
-        return ((i3 | (i4 >> 2)) + 1) << 5;
     }
 
     public final void A(bs bsVar) {
@@ -280,183 +235,129 @@ public final class eb1 implements yo {
             this.X.getClass();
         }
         this.X = bsVar;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:100:0x00e5, code lost:
-
-        if (r9 < 0.0d) goto L45;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x017f, code lost:
-
-        if (r9 < 0.0f) goto L57;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:34:0x00ba, code lost:
-
-        if (r9 < 0.0d) goto L45;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x00ed, code lost:
-
-        r9 = r9 * 2.147483647E9d;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:90:0x00e7, code lost:
-
-        r9 = (-r9) * (-2.147483648E9d);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:95:0x00d3, code lost:
-
-        if (r9 < 0.0f) goto L57;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:96:0x0186, code lost:
-
-        r9 = r9 * 2.1474836E9f;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:98:0x0181, code lost:
-
-        r9 = (-r9) * (-2.1474836E9f);
-     */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x01a9  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x02a4 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x005c A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:89:0x0290  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void B(ByteBuffer byteBuffer) {
-        ByteBuffer byteBuffer2;
-        int i;
-        byte b;
-        int i2;
-        int i3;
-        float h;
-        float f;
-        double max;
-        double d;
+    }    public final void B(ByteBuffer input) {
         wy8.p(this.P == null);
-        if (byteBuffer.hasRemaining()) {
-            if (this.r.b()) {
-                int b0 = (int) et6.b0(et6.T(20L), this.r.e.b, 1000000L, RoundingMode.UP);
-                long l = l();
-                long j = b0;
-                if (l < j) {
-                    cb1 cb1Var = this.r;
-                    int i4 = cb1Var.e.a;
-                    int i5 = cb1Var.d;
-                    int i6 = (int) l;
-                    byteBuffer2 = ByteBuffer.allocateDirect(byteBuffer.remaining()).order(ByteOrder.nativeOrder());
-                    int position = byteBuffer.position();
-                    while (byteBuffer.hasRemaining() && i6 < b0) {
-                        if (i4 != 2) {
-                            if (i4 != 3) {
-                                if (i4 == 4) {
-                                    h = et6.h(byteBuffer.getFloat(), -1.0f, 1.0f);
-                                } else if (i4 == 21) {
-                                    i = ((byteBuffer.get() & 255) << 8) | ((byteBuffer.get() & 255) << 16);
-                                    b = byteBuffer.get();
-                                } else if (i4 != 22) {
-                                    if (i4 == 268435456) {
-                                        i = (byteBuffer.get() & 255) << 24;
-                                        i2 = (byteBuffer.get() & 255) << 16;
-                                    } else if (i4 == 1342177280) {
-                                        i = ((byteBuffer.get() & 255) << 24) | ((byteBuffer.get() & 255) << 16);
-                                        i2 = (byteBuffer.get() & 255) << 8;
-                                    } else if (i4 != 1610612736) {
-                                        if (i4 == 1879048192) {
-                                            max = Math.max(-1.0d, Math.min(byteBuffer.getDouble(), 1.0d));
-                                        } else if (i4 == 1895825408) {
-                                            h = et6.h(Float.intBitsToFloat(Integer.reverseBytes(byteBuffer.getInt())), -1.0f, 1.0f);
-                                        } else {
-                                            if (i4 != 1912602624) {
-                                                le6.d();
-                                                return;
-                                            }
-                                            max = Math.max(-1.0d, Math.min(Double.longBitsToDouble(Long.reverseBytes(byteBuffer.getLong())), 1.0d));
-                                        }
-                                        i3 = (int) d;
-                                    } else {
-                                        i = ((byteBuffer.get() & 255) << 24) | ((byteBuffer.get() & 255) << 16) | ((byteBuffer.get() & 255) << 8);
-                                        i2 = byteBuffer.get() & 255;
-                                    }
-                                    i3 = i | i2;
-                                } else {
-                                    i = (byteBuffer.get() & 255) | ((byteBuffer.get() & 255) << 8) | ((byteBuffer.get() & 255) << 16);
-                                    b = byteBuffer.get();
-                                }
-                                i3 = (int) f;
-                            } else {
-                                i3 = ((byteBuffer.get() & 255) - 128) << 24;
-                            }
-                            int i7 = (int) ((i3 * i6) / j);
-                            if (i4 != 2) {
-                                byteBuffer2.put((byte) (i7 >> 16));
-                                byteBuffer2.put((byte) (i7 >> 24));
-                            } else if (i4 == 3) {
-                                byteBuffer2.put((byte) ((i7 >> 24) + ConnectionsManager.RequestFlagNeedQuickAck));
-                            } else if (i4 != 4) {
-                                if (i4 == 21) {
-                                    byteBuffer2.put((byte) (i7 >> 8));
-                                    byteBuffer2.put((byte) (i7 >> 16));
-                                    byteBuffer2.put((byte) (i7 >> 24));
-                                } else if (i4 == 22) {
-                                    byteBuffer2.put((byte) i7);
-                                    byteBuffer2.put((byte) (i7 >> 8));
-                                    byteBuffer2.put((byte) (i7 >> 16));
-                                    byteBuffer2.put((byte) (i7 >> 24));
-                                } else if (i4 == 268435456) {
-                                    byteBuffer2.put((byte) (i7 >> 24));
-                                    byteBuffer2.put((byte) (i7 >> 16));
-                                } else if (i4 == 1342177280) {
-                                    byteBuffer2.put((byte) (i7 >> 24));
-                                    byteBuffer2.put((byte) (i7 >> 16));
-                                    byteBuffer2.put((byte) (i7 >> 8));
-                                } else if (i4 == 1610612736) {
-                                    byteBuffer2.put((byte) (i7 >> 24));
-                                    byteBuffer2.put((byte) (i7 >> 16));
-                                    byteBuffer2.put((byte) (i7 >> 8));
-                                    byteBuffer2.put((byte) i7);
-                                } else if (i4 != 1879048192) {
-                                    if (i4 == 1895825408) {
-                                        byteBuffer2.putInt(Integer.reverseBytes(Float.floatToIntBits(i7 < 0 ? (-i7) / (-2.1474836E9f) : i7 / 2.1474836E9f)));
-                                    } else {
-                                        if (i4 != 1912602624) {
-                                            le6.d();
-                                            return;
-                                        }
-                                        byteBuffer2.putLong(Long.reverseBytes(Double.doubleToLongBits(i7 < 0 ? (-i7) / (-2.147483648E9d) : i7 / 2.147483647E9d)));
-                                    }
-                                } else if (i7 < 0) {
-                                    byteBuffer2.putDouble((-i7) / (-2.147483648E9d));
-                                } else {
-                                    byteBuffer2.putDouble(i7 / 2.147483647E9d);
-                                }
-                            } else if (i7 < 0) {
-                                byteBuffer2.putFloat((-i7) / (-2.1474836E9f));
-                            } else {
-                                byteBuffer2.putFloat(i7 / 2.1474836E9f);
-                            }
-                            if (byteBuffer.position() != position + i5) {
-                                i6++;
-                                position = byteBuffer.position();
-                            }
-                        } else {
-                            i = (byteBuffer.get() & 255) << 16;
-                            b = byteBuffer.get();
-                        }
-                        i2 = (b & 255) << 24;
-                        i3 = i | i2;
-                        int i72 = (int) ((i3 * i6) / j);
-                        if (i4 != 2) {
-                        }
-                        if (byteBuffer.position() != position + i5) {
-                        }
-                    }
-                    byteBuffer2.put(byteBuffer);
-                    byteBuffer2.flip();
-                    this.P = byteBuffer2;
-                }
-            }
-            byteBuffer2 = byteBuffer;
-            this.P = byteBuffer2;
+        if (!input.hasRemaining()) {
+            return;
         }
+        if (!this.r.b()) {
+            this.P = input;
+            return;
+        }
+        int fadeFrames = (int) et6.b0(et6.T(20L), this.r.e.b, 1000000L, RoundingMode.UP);
+        long writtenFrames = l();
+        if (writtenFrames >= fadeFrames) {
+            this.P = input;
+            return;
+        }
+        int encoding = this.r.e.a;
+        int bytesPerFrame = this.r.d;
+        int frame = (int) writtenFrames;
+        ByteBuffer output = ByteBuffer.allocateDirect(input.remaining()).order(ByteOrder.nativeOrder());
+        int frameStart = input.position();
+        while (input.hasRemaining() && frame < fadeFrames) {
+            int sample;
+            switch (encoding) {
+                case 2:
+                    sample = ((input.get() & 255) << 16) | ((input.get() & 255) << 24);
+                    break;
+                case 3:
+                    sample = ((input.get() & 255) - 128) << 24;
+                    break;
+                case 4:
+                case 1895825408:
+                    float floatSample = encoding == 4 ? input.getFloat()
+                            : Float.intBitsToFloat(Integer.reverseBytes(input.getInt()));
+                    floatSample = et6.h(floatSample, -1.0f, 1.0f);
+                    sample = (int) (floatSample < 0.0f
+                            ? -floatSample * -2147483648.0f : floatSample * 2147483648.0f);
+                    break;
+                case 21:
+                    sample = ((input.get() & 255) << 8) | ((input.get() & 255) << 16)
+                            | ((input.get() & 255) << 24);
+                    break;
+                case 22:
+                    sample = (input.get() & 255) | ((input.get() & 255) << 8)
+                            | ((input.get() & 255) << 16) | ((input.get() & 255) << 24);
+                    break;
+                case 268435456:
+                    sample = ((input.get() & 255) << 24) | ((input.get() & 255) << 16);
+                    break;
+                case 1342177280:
+                    sample = ((input.get() & 255) << 24) | ((input.get() & 255) << 16)
+                            | ((input.get() & 255) << 8);
+                    break;
+                case 1610612736:
+                    sample = ((input.get() & 255) << 24) | ((input.get() & 255) << 16)
+                            | ((input.get() & 255) << 8) | (input.get() & 255);
+                    break;
+                case 1879048192:
+                case 1912602624:
+                    double doubleSample = encoding == 1879048192 ? input.getDouble()
+                            : Double.longBitsToDouble(Long.reverseBytes(input.getLong()));
+                    doubleSample = Math.max(-1.0d, Math.min(doubleSample, 1.0d));
+                    sample = (int) (doubleSample < 0.0d
+                            ? -doubleSample * -2147483648.0d : doubleSample * 2147483647.0d);
+                    break;
+                default:
+                    le6.d();
+                    return;
+            }
+            sample = (int) (((long) sample * frame) / fadeFrames);
+            switch (encoding) {
+                case 2:
+                    output.put((byte) (sample >> 16)).put((byte) (sample >> 24));
+                    break;
+                case 3:
+                    output.put((byte) ((sample >> 24) + 128));
+                    break;
+                case 4:
+                    output.putFloat(sample < 0 ? -(float) sample / -2147483648.0f
+                            : (float) sample / 2147483648.0f);
+                    break;
+                case 21:
+                    output.put((byte) (sample >> 8)).put((byte) (sample >> 16)).put((byte) (sample >> 24));
+                    break;
+                case 22:
+                    output.put((byte) sample).put((byte) (sample >> 8))
+                            .put((byte) (sample >> 16)).put((byte) (sample >> 24));
+                    break;
+                case 268435456:
+                    output.put((byte) (sample >> 24)).put((byte) (sample >> 16));
+                    break;
+                case 1342177280:
+                    output.put((byte) (sample >> 24)).put((byte) (sample >> 16)).put((byte) (sample >> 8));
+                    break;
+                case 1610612736:
+                    output.put((byte) (sample >> 24)).put((byte) (sample >> 16))
+                            .put((byte) (sample >> 8)).put((byte) sample);
+                    break;
+                case 1879048192:
+                    output.putDouble(sample < 0 ? -(double) sample / -2147483648.0d
+                            : (double) sample / 2147483647.0d);
+                    break;
+                case 1895825408:
+                    float floatSample = sample < 0 ? -(float) sample / -2147483648.0f
+                            : (float) sample / 2147483648.0f;
+                    output.putInt(Integer.reverseBytes(Float.floatToIntBits(floatSample)));
+                    break;
+                case 1912602624:
+                    double doubleSample = sample < 0 ? -(double) sample / -2147483648.0d
+                            : (double) sample / 2147483647.0d;
+                    output.putLong(Long.reverseBytes(Double.doubleToLongBits(doubleSample)));
+                    break;
+                default:
+                    le6.d();
+                    return;
+            }
+            if (input.position() == frameStart + bytesPerFrame) {
+                frame++;
+                frameStart = input.position();
+            }
+        }
+        output.put(input);
+        output.flip();
+        this.P = output;
     }
 
     public final void C(jx4 jx4Var) {
@@ -576,7 +477,7 @@ public final class eb1 implements yo {
         }
     }
 
-    public final lp b(en enVar) {
+    public final lp b(en enVar) throws uo {
         try {
             return ((np) this.t).a(enVar);
         } catch (cn e) {
@@ -590,7 +491,7 @@ public final class eb1 implements yo {
         }
     }
 
-    public final void c(so soVar) {
+    public final void c(so soVar) throws to {
         int i;
         zn znVar;
         t02 t02Var;
@@ -696,19 +597,11 @@ public final class eb1 implements yo {
         } catch (zm e2) {
             throw new to(e2, t02Var2);
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:76:0x0119  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x011e  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0122  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void d(long j) {
+    }    public final void d(long j) throws xo {
         vo voVar;
         vo voVar2;
         boolean z;
-        t30 t30Var = this.n;
+        t30<xo> t30Var = this.n;
         if (this.P == null) {
             return;
         }
@@ -744,7 +637,7 @@ public final class eb1 implements yo {
             if (g) {
                 if (!cb1Var.b()) {
                     wy8.p(this.P == this.N);
-                    this.E = ((this.F * this.O) - this.H) + this.E;
+                    this.E = (((long) this.F * this.O) - this.H) + this.E;
                     this.H = 0L;
                 }
                 this.P = null;
@@ -754,59 +647,44 @@ public final class eb1 implements yo {
                 return;
             }
             wy8.p(this.G > 0);
-            long b0 = et6.b0(this.G - this.P.remaining(), this.O * this.F, this.G, RoundingMode.CEILING);
+            long b0 = et6.b0(this.G - this.P.remaining(), (long) this.O * this.F, this.G, RoundingMode.CEILING);
             this.E += b0 - this.H;
             this.H = b0;
         } catch (ym e) {
-            boolean z2 = e.b;
-            if (z2) {
-                if (l() <= 0) {
-                    if (this.v.c()) {
-                        if (this.r.e.e) {
-                            this.c0 = true;
-                        }
+            boolean recoverable = e.b;
+            boolean offload = false;
+            if (recoverable) {
+                if (l() > 0) {
+                    offload = true;
+                } else if (this.v.c()) {
+                    offload = true;
+                    if (this.r.e.e) {
+                        this.c0 = true;
                     }
                 }
-                xo xoVar = new xo(e.a, this.r.a, r2);
-                voVar = this.p;
-                if (voVar != null) {
-                    voVar.A(xoVar);
-                }
-                if (!z2) {
-                    throw xoVar;
-                }
-                t30Var.b(xoVar);
-                return;
             }
-            r2 = false;
-            xo xoVar2 = new xo(e.a, this.r.a, r2);
+            xo error = new xo(e.a, this.r.a, offload);
             voVar = this.p;
             if (voVar != null) {
+                voVar.A(error);
             }
-            if (!z2) {
+            if (recoverable) {
+                throw error;
             }
+            t30Var.b(error);
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:5:0x0043 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:7:0x0042 A[RETURN] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean e() {
-        ByteBuffer byteBuffer;
+    }    public final boolean e() throws xo {
         if (!this.s.c()) {
             d(Long.MIN_VALUE);
             return this.P == null;
         }
-        zn znVar = this.s;
-        if (znVar.c() && !znVar.d) {
-            znVar.d = true;
-            ((fo) znVar.b.get(0)).e();
+        zn pipeline = this.s;
+        if (pipeline.c() && !pipeline.d) {
+            pipeline.d = true;
+            ((fo) pipeline.b.get(0)).e();
         }
         u(Long.MIN_VALUE);
-        if (!this.s.b() || ((byteBuffer = this.P) != null && byteBuffer.hasRemaining())) {
-        }
+        return this.s.b() && (this.P == null || !this.P.hasRemaining());
     }
 
     public final void f() {
@@ -866,11 +744,11 @@ public final class eb1 implements yo {
             }
             this.v = null;
         }
-        t30 t30Var = this.n;
+        t30<xo> t30Var = this.n;
         t30Var.c = null;
         t30Var.a = -9223372036854775807L;
         t30Var.b = -9223372036854775807L;
-        t30 t30Var2 = this.m;
+        t30<uo> t30Var2 = this.m;
         t30Var2.c = null;
         t30Var2.a = -9223372036854775807L;
         t30Var2.b = -9223372036854775807L;
@@ -920,7 +798,8 @@ public final class eb1 implements yo {
                 if (fx5Var.m >= 1024) {
                     long j3 = fx5Var.l;
                     fx5Var.i.getClass();
-                    long o = j3 - (r8.i.o() * (r8.j * r8.b));
+                    ex5 ex5Var = fx5Var.i;
+                    long o = j3 - (ex5Var.i.o() * (ex5Var.j * ex5Var.b));
                     int i = fx5Var.g.a;
                     int i2 = fx5Var.f.a;
                     long j4 = fx5Var.m;
@@ -1008,142 +887,125 @@ public final class eb1 implements yo {
         long j = this.D;
         long j2 = this.r.d;
         return ((j + j2) - 1) / j2;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:48:0x00ee, code lost:
-
-        if (r5 == 0) goto L59;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:97:0x0082, code lost:
-
-        if (o() == false) goto L104;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean m(long j, int i, ByteBuffer byteBuffer) {
-        long j2;
-        ByteBuffer byteBuffer2 = this.N;
-        wy8.g(byteBuffer2 == null || byteBuffer == byteBuffer2);
+    }    public final boolean m(long timestampUs, int bufferCount, ByteBuffer buffer) throws uo, xo {
+        wy8.g(this.N == null || buffer == this.N);
         if (this.q != null) {
-            if (e()) {
-                if (this.v != null) {
-                    en enVar = this.r.e;
-                    i(this.q.b);
-                    if (!this.q.e.equals(enVar)) {
-                        s();
-                        if (!n()) {
-                            f();
-                            a(j);
-                        }
-                    }
+            if (!e()) {
+                return false;
+            }
+            boolean replaceOutput = false;
+            if (this.v != null) {
+                en outputConfig = this.r.e;
+                i(this.q.b);
+                replaceOutput = !this.q.e.equals(outputConfig);
+            }
+            if (replaceOutput) {
+                s();
+                if (n()) {
+                    return false;
                 }
+                f();
+            } else {
                 this.r = this.q;
                 this.q = null;
-                lp lpVar = this.v;
-                if (lpVar != null && lpVar.c() && this.r.e.k) {
+                if (this.v != null && this.v.c() && this.r.e.k) {
                     this.v.e();
-                    lp lpVar2 = this.v;
-                    t02 t02Var = this.r.a;
-                    lpVar2.d(t02Var.R, t02Var.S);
+                    this.v.d(this.r.a.R, this.r.a.S);
                     this.d0 = true;
                 }
-                a(j);
             }
-            return false;
+            a(timestampUs);
         }
-        boolean p = p();
-        t30 t30Var = this.m;
-        if (!p) {
+        t30<uo> pendingError = this.m;
+        if (!p()) {
             try {
-            } catch (uo e) {
-                if (e.a) {
-                    throw e;
+                if (!o()) {
+                    return false;
                 }
-                t30Var.b(e);
+            } catch (uo error) {
+                if (error.a) {
+                    throw error;
+                }
+                pendingError.b(error);
                 return false;
             }
         }
-        t30Var.c = null;
-        t30Var.a = -9223372036854775807L;
-        t30Var.b = -9223372036854775807L;
+        pendingError.c = null;
+        pendingError.a = -9223372036854775807L;
+        pendingError.b = -9223372036854775807L;
         if (this.J) {
-            this.K = Math.max(0L, j);
+            this.K = Math.max(0L, timestampUs);
             this.I = false;
             this.J = false;
             if (F()) {
                 x();
             }
-            a(j);
+            a(timestampUs);
             if (this.T) {
                 r();
             }
         }
         if (this.N == null) {
-            wy8.g(byteBuffer.order() == ByteOrder.LITTLE_ENDIAN);
-            if (byteBuffer.hasRemaining()) {
-                if (!this.r.b() && this.F == 0) {
-                    int k = k(this.r.e.a, byteBuffer);
-                    this.F = k;
-                }
-                if (this.x != null) {
-                    if (e()) {
-                        a(j);
-                        this.x = null;
-                    }
-                    return false;
-                }
-                long j3 = this.K;
-                cb1 cb1Var = this.r;
-                j2 = -9223372036854775807L;
-                long Z = et6.Z(cb1Var.a.P, (cb1Var.b() ? this.B / this.r.c : this.C) - this.e.o) + j3;
-                if (!this.I && Math.abs(Z - j) > 200000) {
-                    vo voVar = this.p;
-                    if (voVar != null) {
-                        StringBuilder k2 = yz4.k(Z, "Unexpected audio track timestamp discontinuity: expected ", ", got ");
-                        k2.append(j);
-                        voVar.A(new wo(k2.toString()));
-                    }
-                    this.I = true;
-                }
-                if (this.I) {
-                    if (e()) {
-                        long j4 = j - Z;
-                        this.K += j4;
-                        this.I = false;
-                        a(j);
-                        vo voVar2 = this.p;
-                        if (voVar2 != null && j4 != 0) {
-                            voVar2.B();
-                        }
-                    }
-                    return false;
-                }
-                if (this.r.b()) {
-                    this.B += byteBuffer.remaining();
-                } else {
-                    this.C = (this.F * i) + this.C;
-                }
-                this.N = byteBuffer;
-                this.O = i;
-                this.G = byteBuffer.remaining();
-                this.H = 0L;
+            wy8.g(buffer.order() == ByteOrder.LITTLE_ENDIAN);
+            if (!buffer.hasRemaining()) {
+                return true;
             }
-            return true;
+            if (!this.r.b() && this.F == 0) {
+                this.F = k(this.r.e.a, buffer);
+                if (this.F == 0) {
+                    return true;
+                }
+            }
+            if (this.x != null) {
+                if (!e()) {
+                    return false;
+                }
+                a(timestampUs);
+                this.x = null;
+            }
+            cb1 config = this.r;
+            long expectedUs = this.K + et6.Z(config.a.P,
+                    (config.b() ? this.B / config.c : this.C) - this.e.o);
+            if (!this.I && Math.abs(expectedUs - timestampUs) > 200000) {
+                if (this.p != null) {
+                    this.p.A(new wo("Unexpected audio track timestamp discontinuity: expected "
+                            + expectedUs + ", got " + timestampUs));
+                }
+                this.I = true;
+            }
+            if (this.I) {
+                if (!e()) {
+                    return false;
+                }
+                long adjustmentUs = timestampUs - expectedUs;
+                this.K += adjustmentUs;
+                this.I = false;
+                a(timestampUs);
+                if (this.p != null && adjustmentUs != 0) {
+                    this.p.B();
+                }
+            }
+            if (this.r.b()) {
+                this.B += buffer.remaining();
+            } else {
+                this.C += (long) this.F * bufferCount;
+            }
+            this.N = buffer;
+            this.O = bufferCount;
+            this.G = buffer.remaining();
+            this.H = 0L;
         }
-        j2 = -9223372036854775807L;
-        u(j);
+        u(timestampUs);
         if (!this.N.hasRemaining()) {
             this.N = null;
             this.O = 0;
             return true;
         }
-        lp lpVar3 = this.v;
-        op opVar = lpVar3.e;
-        long b = lpVar3.b();
-        if (opVar.v != j2 && b > 0) {
-            ((ac6) opVar.b).getClass();
-            if (SystemClock.elapsedRealtime() - opVar.v >= 200) {
+        lp output = this.v;
+        op tracker = output.e;
+        if (tracker.v != -9223372036854775807L && output.b() > 0) {
+            ((ac6) tracker.b).getClass();
+            if (SystemClock.elapsedRealtime() - tracker.v >= 200) {
                 ak7.f("DefaultAudioSink", "Resetting stalled audio output");
                 f();
                 return true;
@@ -1166,69 +1028,19 @@ public final class eb1 implements yo {
         return l > et6.b0(a, (long) lpVar.a.getSampleRate(), 1000000L, RoundingMode.UP);
     }
 
-    public final boolean o() {
-        int b;
-        lp lpVar;
-        boolean z;
-        t30 t30Var = this.m;
-        if (((Exception) t30Var.c) != null) {
-            ((np) ((eb1) t30Var.d).t).getClass();
+    public final boolean o() throws uo {
+        t30<uo> pendingError = this.m;
+        if (pendingError.c != null) {
+            ((np) ((eb1) pendingError.d).t).getClass();
+            boolean releasing;
             synchronized (lp.s) {
-                z = lp.u > 0;
+                releasing = lp.u > 0;
             }
-            if (z || SystemClock.elapsedRealtime() < t30Var.b) {
+            if (releasing || SystemClock.elapsedRealtime() < pendingError.b) {
                 return false;
             }
         }
-        try {
-            lpVar = b(this.r.e);
-        } catch (uo e) {
-            en enVar = this.r.e;
-            int i = enVar.f;
-            boolean N = et6.N(enVar.a);
-            cb1 cb1Var = this.r;
-            if (N) {
-                b = cb1Var.e.b * cb1Var.d;
-            } else {
-                int i2 = cb1Var.a.k;
-                if (i2 != -1) {
-                    b = i2 / 8;
-                } else {
-                    b = gn8.b(cb1Var.e.a);
-                    if (b == -2147483647) {
-                        b = 1000000;
-                    }
-                }
-            }
-            en enVar2 = this.r.e;
-            int max = Math.max(b, AudioTrack.getMinBufferSize(enVar2.b, enVar2.c, enVar2.a));
-            int i3 = this.r.d;
-            if (i3 == -1) {
-                i3 = 1;
-            }
-            while (i > max) {
-                i = Math.max(max, i / 2);
-                int i4 = i % i3;
-                if (i4 != 0) {
-                    i = (i3 - i4) + i;
-                }
-                dn a = this.r.e.a();
-                a.f = i;
-                en enVar3 = new en(a);
-                try {
-                    lp b2 = b(enVar3);
-                    this.r = this.r.a(enVar3);
-                    lpVar = b2;
-                } catch (uo e2) {
-                    e.addSuppressed(e2);
-                }
-            }
-            if (!this.r.e.e) {
-                throw e;
-            }
-            this.c0 = true;
-            throw e;
-        }
+        lp lpVar = createAudioOutput();
         this.v = lpVar;
         ab1 ab1Var = new ab1(this, this.r.e);
         this.l = ab1Var;
@@ -1277,6 +1089,51 @@ public final class eb1 implements yo {
             }
         }
         return true;
+    }
+
+    private lp createAudioOutput() throws uo {
+        try {
+            return b(this.r.e);
+        } catch (uo original) {
+            cb1 config = this.r;
+            en outputConfig = config.e;
+            int bufferSize = outputConfig.f;
+            int bytesPerSecond;
+            if (et6.N(outputConfig.a)) {
+                bytesPerSecond = outputConfig.b * config.d;
+            } else if (config.a.k != -1) {
+                bytesPerSecond = config.a.k / 8;
+            } else {
+                bytesPerSecond = gn8.b(outputConfig.a);
+                if (bytesPerSecond == -2147483647) {
+                    bytesPerSecond = 1000000;
+                }
+            }
+            int minimum = Math.max(bytesPerSecond,
+                    AudioTrack.getMinBufferSize(outputConfig.b, outputConfig.c, outputConfig.a));
+            int alignment = config.d == -1 ? 1 : config.d;
+            while (bufferSize > minimum) {
+                bufferSize = Math.max(minimum, bufferSize / 2);
+                int remainder = bufferSize % alignment;
+                if (remainder != 0) {
+                    bufferSize += alignment - remainder;
+                }
+                dn builder = this.r.e.a();
+                builder.f = bufferSize;
+                en retryConfig = new en(builder);
+                try {
+                    lp output = b(retryConfig);
+                    this.r = this.r.a(retryConfig);
+                    return output;
+                } catch (uo retryError) {
+                    original.addSuppressed(retryError);
+                }
+            }
+            if (this.r.e.e) {
+                this.c0 = true;
+            }
+            throw original;
+        }
     }
 
     public final boolean p() {
@@ -1339,56 +1196,50 @@ public final class eb1 implements yo {
         lpVar.o = 0;
     }
 
-    public final void t() {
+    public final void t() throws xo {
         if (!this.Q && p() && e()) {
             s();
             this.Q = true;
         }
     }
 
-    public final void u(long j) {
-        ByteBuffer byteBuffer;
-        d(j);
-        if (this.P == null) {
-            if (!this.s.c()) {
-                ByteBuffer byteBuffer2 = this.N;
-                if (byteBuffer2 != null) {
-                    B(byteBuffer2);
-                    d(j);
+    public final void u(long timestampUs) throws xo {
+        d(timestampUs);
+        if (this.P != null) {
+            return;
+        }
+        if (!this.s.c()) {
+            if (this.N != null) {
+                B(this.N);
+                d(timestampUs);
+            }
+            return;
+        }
+        while (!this.s.b()) {
+            ByteBuffer output;
+            zn pipeline = this.s;
+            if (pipeline.c()) {
+                output = pipeline.c[pipeline.a()];
+                if (!output.hasRemaining()) {
+                    pipeline.d(fo.a);
+                    output = pipeline.c[pipeline.a()];
+                }
+            } else {
+                output = fo.a;
+            }
+            if (output.hasRemaining()) {
+                B(output);
+                d(timestampUs);
+                if (this.P != null) {
                     return;
                 }
-                return;
-            }
-            while (!this.s.b()) {
-                do {
-                    zn znVar = this.s;
-                    if (znVar.c()) {
-                        ByteBuffer byteBuffer3 = znVar.c[znVar.a()];
-                        if (byteBuffer3.hasRemaining()) {
-                            byteBuffer = byteBuffer3;
-                        } else {
-                            znVar.d(fo.a);
-                            byteBuffer = znVar.c[znVar.a()];
-                        }
-                    } else {
-                        byteBuffer = fo.a;
-                    }
-                    if (byteBuffer.hasRemaining()) {
-                        B(byteBuffer);
-                        d(j);
-                    } else {
-                        ByteBuffer byteBuffer4 = this.N;
-                        if (byteBuffer4 == null || !byteBuffer4.hasRemaining()) {
-                            return;
-                        }
-                        zn znVar2 = this.s;
-                        ByteBuffer byteBuffer5 = this.N;
-                        if (znVar2.c() && !znVar2.d) {
-                            znVar2.d(byteBuffer5);
-                        }
-                    }
-                } while (this.P == null);
-                return;
+            } else {
+                if (this.N == null || !this.N.hasRemaining()) {
+                    return;
+                }
+                if (pipeline.c() && !pipeline.d) {
+                    pipeline.d(this.N);
+                }
             }
         }
     }
