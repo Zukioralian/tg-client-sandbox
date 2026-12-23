@@ -246,7 +246,7 @@ public final /* synthetic */ class d10 implements b54, b57, PasscodeView.Passcod
                 ChatActivity.i7((rg0) obj, alertDialog, i);
                 break;
             case 23:
-                ChatActivityEnterView.ControlsView.b((Runnable) obj, alertDialog, i);
+                ((Runnable) obj).run();
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 yp0 yp0Var = (yp0) obj;

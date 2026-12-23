@@ -33,6 +33,11 @@ public final class cb5 extends vg3 implements ServiceConnection {
         this.p = new ya5(android.os.Looper.getMainLooper(), (byte) 0);
     }
 
+    @Override
+    public final Object i(mm1 mm1Var, Context context) {
+        return null;
+    }
+
     @Override // vg3
     public final tg3 c(String str) {
         if (str == null) {

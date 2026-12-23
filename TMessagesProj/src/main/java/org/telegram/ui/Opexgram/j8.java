@@ -186,7 +186,7 @@ public class j8 extends zf implements DialogInterface {
         }
         androidx.appcompat.app.AlertController$RecycleListView alertController$RecycleListView = (androidx.appcompat.app.AlertController$RecycleListView) y7Var.e;
         if (alertController$RecycleListView != null) {
-            alertController$RecycleListView.setPadding(alertController$RecycleListView.getPaddingLeft(), alertController$RecycleListView.getPaddingTop(), alertController$RecycleListView.getPaddingRight(), alertController$RecycleListView.getPaddingBottom());
+            alertController$RecycleListView.invalidate();
         }
         if (!z2) {
             View view2 = y7Var.e;

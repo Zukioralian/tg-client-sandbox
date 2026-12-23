@@ -30,8 +30,8 @@ public final class mm1 {
     public static final ThreadLocal i = new ThreadLocal();
     public static final aa4 j = new aa4((byte) 8);
     public static final kf9 k = new kf9(26);
-    public static final wv3 b = new wv3(27);
-    public static final wv3 c = new wv3(28);
+    public static final wv3 b = new wv3((byte) 27);
+    public static final wv3 c = new wv3((byte) 28);
 
     public mm1(Context context) {
         this.a = context;
