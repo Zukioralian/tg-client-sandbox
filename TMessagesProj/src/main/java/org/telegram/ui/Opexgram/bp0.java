@@ -341,6 +341,8 @@ public final class bp0 {
                     i2 = 2;
                     crVar2 = new cr(2, -1L);
                 }
+                } else {
+                    crVar2 = new cr(3, -1L);
                 }
             }
             i2 = 2;
