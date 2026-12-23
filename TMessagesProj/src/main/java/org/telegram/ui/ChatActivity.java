@@ -36942,7 +36942,9 @@ public class ChatActivity extends BaseFragment implements
     public static void F3(ChatActivity activity) { activity.dimBehindView(false); }
     public static void X7(ChatActivity activity) { activity.dimBehindView(false); }
     public static void v0(ChatActivity activity) { activity.dimBehindView(false); }
-    public static void G(ChatActivity activity) { activity.opexgramPageUp(); }
+    public static void G(ChatActivity activity) {
+        if (activity.chatListView != null) activity.chatListView.scrollToPosition(0);
+    }
     public static void F5(ChatActivity activity) { activity.dimBehindView(false); }
     public static void t0(ChatActivity activity) { activity.dimBehindView(false); }
     public static void G4(ChatActivity activity) { activity.dimBehindView(false); }

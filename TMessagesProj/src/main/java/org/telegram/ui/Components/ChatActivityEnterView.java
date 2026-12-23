@@ -8059,6 +8059,12 @@ public class ChatActivityEnterView extends FrameLayout implements
             MessagesController.getGlobalMainSettings().edit().putBoolean("trimvoicehint", false).apply();
         }
 
+        public static void b(org.telegram.ui.Opexgram.zc0 runnable, AlertDialog dialog, int which) {
+            runnable.run();
+            MessagesController.getGlobalMainSettings().edit().putBoolean("trimvoicehint", false).apply();
+        }
+
+
         private boolean handleFormattingShortcut(KeyEvent event) {
             final boolean shift = event.isShiftPressed();
             int flag = 0;
