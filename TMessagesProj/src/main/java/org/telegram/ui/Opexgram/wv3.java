@@ -6,7 +6,7 @@ import java.util.List;
 import androidx.core.graphics.Insets;
 import org.telegram.ui.Components.inset.WindowInsetsProvider;
 
-public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6 {
+public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6, zs1 {
     public static final wv3 b = new wv3((byte) 1);
     public static wv3 v = new wv3((byte) 20);
     public final /* synthetic */ byte a;
@@ -143,6 +143,21 @@ public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6 {
     @Override
     public float getAnimatedMaxBottomInset() {
         return 0.0f;
+    }
+
+    @Override
+    public void endTracks() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void seekMap(lm5 lm5Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public fm6 track(int i, int i2) {
+        throw new UnsupportedOperationException();
     }
 
     @Override
