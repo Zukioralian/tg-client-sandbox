@@ -12,6 +12,10 @@ public abstract class mi7 extends AbstractCollection implements Serializable {
     public static final Object[] e = new Object[0];
     public final /* synthetic */ byte a;
 
+    public mi7(byte kind) {
+        this.a = kind;
+    }
+
     @Override // java.util.AbstractCollection, java.util.Collection
     public final boolean add(Object obj) {
         switch (this.a) {

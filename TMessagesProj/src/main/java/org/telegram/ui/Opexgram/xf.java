@@ -688,13 +688,13 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
             this.p = actionBarOverlayLayout;
             actionBarOverlayLayout.setWindowCallback(this.f.getCallback());
             if (this.L) {
-                this.p.setSystemUiVisibility(109);
+                this.p.initFeature(109);
             }
             if (this.I) {
-                this.p.setSystemUiVisibility(2);
+                this.p.initFeature(2);
             }
             if (this.J) {
-                this.p.setSystemUiVisibility(5);
+                this.p.initFeature(5);
             }
         } else {
             viewGroup = null;
@@ -744,6 +744,26 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
 
             @Override
             public void onDetachedFromWindow() {
+                if (p != null) {
+                    p.dismissPopups();
+                }
+                if (w != null) {
+                    f.getDecorView().removeCallbacks(x);
+                    if (w.isShowing()) {
+                        try {
+                            w.dismiss();
+                        } catch (IllegalArgumentException ignored) {
+                        }
+                    }
+                    w = null;
+                }
+                if (y != null) {
+                    y.b();
+                }
+                zl3 menu = q(0).h;
+                if (menu != null) {
+                    menu.c(true);
+                }
             }
         });
         this.F = viewGroup;

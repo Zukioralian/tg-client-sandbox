@@ -2,6 +2,10 @@ package org.telegram.ui.Opexgram;
 import android.os.Parcel;
 
 public final class mp9 extends p87 {
+    public mp9(android.os.IBinder binder, String descriptor, byte kind) {
+        super(binder, descriptor, kind);
+    }
+
     public final vp9 x(p44 p44Var, fp9 fp9Var) {
         Parcel obtain = Parcel.obtain();
         obtain.writeInterfaceToken(this.c);

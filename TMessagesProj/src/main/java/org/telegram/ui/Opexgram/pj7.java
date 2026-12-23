@@ -8,6 +8,10 @@ import java.util.RandomAccess;
 public abstract class pj7 extends mi7 implements List, RandomAccess {
     public static final zi7 f = new zi7(gn7.n, 0);
 
+    public pj7(byte kind) {
+        super(kind);
+    }
+
     public static gn7 m(int i, Object[] objArr) {
         return i == 0 ? gn7.n : new gn7(i, objArr);
     }

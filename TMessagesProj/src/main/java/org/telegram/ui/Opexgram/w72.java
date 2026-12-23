@@ -350,7 +350,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
         y52 y52Var7 = y52Var2;
         while ((y52Var6.d() << 1) >= i) {
             if (y52Var6.e()) {
-                throw new y95("r_{i-1} was zero");
+                throw w72.<RuntimeException>throwUnchecked(new y95("r_{i-1} was zero"));
             }
             int b = x52Var.b(y52Var6.c(y52Var6.d()));
             y52 y52Var8 = y52Var2;
@@ -372,7 +372,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
         }
         int c3 = y52Var3.c(0);
         if (c3 == 0) {
-            throw new y95("sigmaTilde(0) was zero");
+            throw w72.<RuntimeException>throwUnchecked(new y95("sigmaTilde(0) was zero"));
         }
         int b2 = x52Var.b(c3);
         y52[] y52VarArr = {y52Var3.f(b2), y52Var6.f(b2)};
@@ -391,7 +391,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
                 }
             }
             if (i10 != d3) {
-                throw new y95("Error locator degree does not match number of roots");
+                throw w72.<RuntimeException>throwUnchecked(new y95("Error locator degree does not match number of roots"));
             }
             iArr3 = iArr6;
         }
@@ -421,7 +421,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
             }
             int i17 = length4 - x52Var.b[i16];
             if (i17 < 0) {
-                throw new y95("Bad error location");
+                throw w72.<RuntimeException>throwUnchecked(new y95("Bad error location"));
             }
             iArr[i17] = iArr[i17] ^ iArr7[i15];
         }
@@ -495,7 +495,6 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
     }
 
     public final void W(String str, h85 h85Var) {
-        Rating rating;
         float f2 = h85Var.b;
         Integer num = (Integer) ie3.c.get(str);
         if (num != null && num.intValue() != 3) {
@@ -531,16 +530,15 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
                         h85Var.c = rating2;
                         break;
                     default:
-                        rating = null;
-                        break;
+                        bundle.putParcelable(str, null);
+                        return;
                 }
-                bundle.putParcelable(str, rating);
+            } else {
+                rating2 = Rating.newUnratedRating(i);
+                h85Var.c = rating2;
             }
-            rating2 = Rating.newUnratedRating(i);
-            h85Var.c = rating2;
         }
-        rating = rating2;
-        bundle.putParcelable(str, rating);
+        bundle.putParcelable(str, rating2);
     }
 
     public final void X(String str, String str2) {
@@ -649,12 +647,13 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
                 while (true) {
                     if (i >= length) {
                         wfVar = null;
-                    } else {
-                        wfVar = wfVarArr[i];
-                        if (wfVar == null || wfVar.h != zl3Var) {
-                            i++;
-                        }
+                        break;
                     }
+                    wfVar = wfVarArr[i];
+                    if (wfVar != null && wfVar.h == zl3Var) {
+                        break;
+                    }
+                    i++;
                 }
                 if (wfVar != null) {
                     if (!z2) {
@@ -670,6 +669,10 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
         }
     }
 
+    private static <T extends Throwable> RuntimeException throwUnchecked(Throwable throwable) throws T {
+        throw (T) throwable;
+    }
+
     public final void c0(xf4 xf4Var, TreeMap treeMap) {
         String str;
         List list = (List) treeMap.get("Sec-WebSocket-Protocol");
@@ -678,7 +681,7 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
         }
         synchronized (((q47) this.b).c) {
         }
-        throw new d74(19, "The protocol contained in the Sec-WebSocket-Protocol header is not supported: ".concat(str), xf4Var);
+        throw w72.<RuntimeException>throwUnchecked(new d74(19, "The protocol contained in the Sec-WebSocket-Protocol header is not supported: ".concat(str), xf4Var));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -761,69 +764,41 @@ public final class w72 implements sm3, ma6, g44, a51, vo, q44, c02, wa6, j35, bz
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object g(cz1 cz1Var, j21 j21Var) {
-        Throwable th = null;
-        c1 c1Var;
-        int i;
-        pi5 pi5Var;
-        if (j21Var instanceof c1) {
-            c1Var = (c1) j21Var;
-            int i2 = c1Var.d;
-            if ((i2 & Integer.MIN_VALUE) != 0) {
-                c1Var.d = i2 - Integer.MIN_VALUE;
-                Object obj = c1Var.b;
-                i = c1Var.d;
-                kr6 kr6Var = kr6.a;
-                if (i != 0) {
-                    a09.b(obj);
-                    pi5 pi5Var2 = new pi5(cz1Var, c1Var.getContext());
-                    try {
-                        c1Var.a = pi5Var2;
-                        c1Var.d = 1;
-                        try {
-                            Object invoke = ((j42) this.b).invoke(pi5Var2, c1Var);
-                            c31 c31Var = c31.a;
-                            if (invoke != c31Var) {
-                                invoke = kr6Var;
-                            }
-                            if (invoke == c31Var) {
-                                return c31Var;
-                            }
-                            pi5Var = pi5Var2;
-                        } catch (Throwable caught) {
-                            th = caught;
-                            pi5Var = pi5Var2;
-                            pi5Var.releaseIntercepted();
-                            throw th;
-                        }
-                    } catch (Throwable caught) {
-                        th = caught;
-                    }
-                } else {
-                    if (i != 1) {
-                        le6.f("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    pi5Var = c1Var.a;
-                    try {
-                        a09.b(obj);
-                    } catch (Throwable caught) {
-                        th = caught;
-                        pi5Var.releaseIntercepted();
-                        throw th;
-                    }
+        c1 continuation;
+        if (j21Var instanceof c1 && (((c1) j21Var).d & Integer.MIN_VALUE) != 0) {
+            continuation = (c1) j21Var;
+            continuation.d -= Integer.MIN_VALUE;
+        } else {
+            continuation = new c1(this, j21Var);
+        }
+        pi5 collector;
+        if (continuation.d == 0) {
+            a09.b(continuation.b);
+            collector = new pi5(cz1Var, continuation.getContext());
+            try {
+                continuation.a = collector;
+                continuation.d = 1;
+                if (((j42) this.b).invoke(collector, continuation) == c31.a) {
+                    return c31.a;
                 }
-                pi5Var.releaseIntercepted();
-                return kr6Var;
+            } catch (Throwable throwable) {
+                collector.releaseIntercepted();
+                throw w72.<RuntimeException>throwUnchecked(throwable);
             }
+        } else if (continuation.d == 1) {
+            collector = continuation.a;
+            try {
+                a09.b(continuation.b);
+            } catch (Throwable throwable) {
+                collector.releaseIntercepted();
+                throw w72.<RuntimeException>throwUnchecked(throwable);
+            }
+        } else {
+            le6.f("call to 'resume' before 'invoke' with coroutine");
+            return null;
         }
-        c1Var = new c1(this, j21Var);
-        Object obj2 = c1Var.b;
-        i = c1Var.d;
-        kr6 kr6Var2 = kr6.a;
-        if (i != 0) {
-        }
-        pi5Var.releaseIntercepted();
-        return kr6Var2;
+        collector.releaseIntercepted();
+        return kr6.a;
     }
 
     @Override // j35

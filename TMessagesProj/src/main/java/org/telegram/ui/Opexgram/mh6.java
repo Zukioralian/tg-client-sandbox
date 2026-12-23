@@ -4,7 +4,7 @@ import android.os.Parcelable;
 import java.util.Arrays;
 
 public final class mh6 extends x2 {
-    public static final Parcelable.Creator<mh6> CREATOR = new yi7(9);
+    public static final Parcelable.Creator<mh6> CREATOR = new yi7((byte) 9);
     public final kh6 a;
     public final String b;
 

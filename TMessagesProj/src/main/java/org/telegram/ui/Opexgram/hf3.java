@@ -10,12 +10,12 @@ import java.util.Comparator;
 import java.util.Map;
 
 public final class hf3 implements Comparator {
-    public static final hf3 b = new hf3(0);
-    public static final hf3 c = new hf3(1);
-    public static final hf3 d = new hf3(2);
-    public static final /* synthetic */ hf3 e = new hf3(3);
-    public static final /* synthetic */ hf3 f = new hf3(13);
-    public static final /* synthetic */ hf3 h = new hf3(14);
+    public static final hf3 b = new hf3((byte) 0);
+    public static final hf3 c = new hf3((byte) 1);
+    public static final hf3 d = new hf3((byte) 2);
+    public static final /* synthetic */ hf3 e = new hf3((byte) 3);
+    public static final /* synthetic */ hf3 f = new hf3((byte) 13);
+    public static final /* synthetic */ hf3 h = new hf3((byte) 14);
     public final /* synthetic */ byte a;
 
     public /* synthetic */ hf3(byte b2) {
@@ -83,13 +83,13 @@ public final class hf3 implements Comparator {
             case 12:
                 return ((yw6) obj).b - ((yw6) obj2).b;
             case 13:
-                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+                return ((Scope) obj).toString().compareTo(((Scope) obj2).toString());
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 nt1 nt1Var = (nt1) obj2;
                 nt1 nt1Var2 = (nt1) obj;
                 return !nt1Var2.a.equals(nt1Var.a) ? nt1Var2.a.compareTo(nt1Var.a) : Long.compare(nt1Var2.b(), nt1Var.b());
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+                return ((Scope) obj).toString().compareTo(((Scope) obj2).toString());
             default:
                 Map.Entry entry = (Map.Entry) obj;
                 Map.Entry entry2 = (Map.Entry) obj2;

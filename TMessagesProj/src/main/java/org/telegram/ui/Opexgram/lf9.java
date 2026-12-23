@@ -297,7 +297,7 @@ public enum lf9 implements hr7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     lf9(int i) {
-        this.a = i;
+        this.a = (short) i;
     }
 
     @Override // hr7
