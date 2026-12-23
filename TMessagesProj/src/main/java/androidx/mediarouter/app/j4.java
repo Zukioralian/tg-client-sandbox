@@ -198,25 +198,7 @@ public final class j4 implements View.OnClickListener {
                 }
                 break;
             case 6:
-                MediaRouteExpandCollapseButton mediaRouteExpandCollapseButton = (MediaRouteExpandCollapseButton) obj;
-                AnimationDrawable animationDrawable = mediaRouteExpandCollapseButton.d;
-                AnimationDrawable animationDrawable2 = mediaRouteExpandCollapseButton.e;
-                boolean z5 = mediaRouteExpandCollapseButton.l;
-                mediaRouteExpandCollapseButton.l = !z5;
-                if (z5) {
-                    mediaRouteExpandCollapseButton.setImageDrawable(animationDrawable);
-                    animationDrawable.start();
-                    mediaRouteExpandCollapseButton.setContentDescription(mediaRouteExpandCollapseButton.h);
-                } else {
-                    mediaRouteExpandCollapseButton.setImageDrawable(animationDrawable2);
-                    animationDrawable2.start();
-                    mediaRouteExpandCollapseButton.setContentDescription(mediaRouteExpandCollapseButton.f);
-                }
-                View.OnClickListener onClickListener = mediaRouteExpandCollapseButton.n;
-                if (onClickListener != null) {
-                    onClickListener.onClick(view);
-                    break;
-                }
+                ((MediaRouteExpandCollapseButton) obj).performClick();
                 break;
             default:
                 ((Toolbar) obj).collapseActionView();

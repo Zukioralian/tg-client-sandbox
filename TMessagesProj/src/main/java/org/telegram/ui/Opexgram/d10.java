@@ -68,6 +68,17 @@ public final /* synthetic */ class d10 implements b54, b57, PasscodeView.Passcod
         this.b = obj;
     }
 
+    @Override
+    public final void didPressUrl(String url) {
+        if (url == null) {
+            return;
+        }
+        Object target = this.b;
+        if (target instanceof org.telegram.ui.ChatActivity) {
+            org.telegram.messenger.browser.Browser.openUrl(((org.telegram.ui.ChatActivity) target).getParentActivity(), url);
+        }
+    }
+
     @Override // b57
     public final void a(WebView webView, j47 j47Var, Uri uri, boolean z, fo2 fo2Var) {
         BotWebViewContainer.k0((BotWebViewContainer.MyWebView) this.b, webView, j47Var, uri, z, fo2Var);
