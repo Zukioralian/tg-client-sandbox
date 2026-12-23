@@ -1313,7 +1313,7 @@ public class hx6 extends ViewGroup {
             for (int i8 = 0; i8 < childCount2; i8++) {
                 View childAt2 = getChildAt(i8);
                 if (!((zw6) childAt2.getLayoutParams()).a) {
-                    StoriesViewPager.n((StoriesViewPager) ((bx6) this.mPageTransformer).a, childAt2, (childAt2.getLeft() - scrollX2) / getClientWidth());
+                    StoriesViewPager.n((StoriesViewPager) ((o76) this.mPageTransformer).b, childAt2, (childAt2.getLeft() - scrollX2) / getClientWidth());
                 }
             }
         }
@@ -1368,8 +1368,8 @@ public class hx6 extends ViewGroup {
 
     @Override // android.view.View
     public Parcelable onSaveInstanceState() {
-        ex6 ex6Var = new ex6(super.onSaveInstanceState());
-        ex6Var.c = this.mCurItem;
+        ex6 ex6Var = new ex6(new u0(super.onSaveInstanceState()), null);
+        ex6 ex6Var.c = this.mCurItem;
         jq4 jq4Var = this.mAdapter;
         if (jq4Var != null) {
             ex6Var.d = jq4Var.saveState();

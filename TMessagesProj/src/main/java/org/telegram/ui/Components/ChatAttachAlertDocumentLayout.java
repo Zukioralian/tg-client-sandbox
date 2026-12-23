@@ -824,6 +824,12 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
         });
     }
 
+    public static boolean e(ChatAttachAlertDocumentLayout layout, View view, int position) {
+        androidx.recyclerview.widget.RecyclerView.Adapter adapter = layout.listView.getAdapter();
+        ListAdapter listAdapter = layout.listAdapter;
+        return layout.onItemClick(view, adapter == listAdapter ? listAdapter.getItem(position) : layout.searchAdapter.getItem(position));
+    }
+
     private boolean onItemClick(View view, Object object) {
         boolean add;
         if (object instanceof ListItem) {

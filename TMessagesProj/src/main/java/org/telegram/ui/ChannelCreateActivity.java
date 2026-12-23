@@ -297,6 +297,17 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
         cancelDialog = builder.show();
     }
 
+    public static void t(ChannelCreateActivity activity, AlertDialog dialog, int which) {
+        activity.donePressed = false;
+        activity.createAfterUpload = false;
+        if (activity.doneRequestId != null) {
+            ConnectionsManager.getInstance(activity.currentAccount).cancelRequest(activity.doneRequestId, true);
+            activity.doneRequestId = null;
+        }
+        activity.updateDoneProgress(false);
+        dialog.dismiss();
+    }
+
     private Runnable enableDoneLoading = () -> updateDoneProgress(true);
     private ValueAnimator doneButtonDrawableAnimator;
     private void updateDoneProgress(boolean loading) {

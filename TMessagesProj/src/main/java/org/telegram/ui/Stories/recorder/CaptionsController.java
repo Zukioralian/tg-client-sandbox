@@ -18,6 +18,7 @@ import org.telegram.ui.Components.Bulletin;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.Paint.Views.CaptionsView;
+import org.telegram.ui.Opexgram.d10;
 import org.telegram.ui.Components.Paint.Views.EditTextOutline;
 import org.telegram.ui.Components.Paint.Views.EntityView;
 import org.telegram.ui.Dictation.DictationAsr;
@@ -114,7 +115,7 @@ public class CaptionsController {
         final CaptionsView view = host.createCaptionsView();
         view.setLoading(true);
         // "…" wherever the video is until that part's captions are made (they're made there first, see StoryCaptions)
-        view.setPendingProvider(captions::isPendingAt);
+        view.setPendingProvider(new d10(captions, (byte) 0));
         host.appearAnimation(view);
         captions.stop();
         captions.setPosition(host::getVideoPosition);

@@ -7699,16 +7699,17 @@ public class RichMessageLayout {
             radialProgress.setProgressRect(buttonX, buttonY, buttonX + size, buttonY + size);
 
             seekBar = new SeekBar(null);
-            seekBar.setDelegate(progress -> {
-                if (currentMessageObject == null) return;
-                currentMessageObject.audioProgress = progress;
-                MediaController.getInstance().seekToProgress(currentMessageObject, progress);
-            });
+            seekBar.setDelegate(progress -> c(this, progress));
 
             layoutInner();
             updateButtonState(false);
         }
 
+        public static void c(RichAudioBlock block, float progress) {
+            if (block.currentMessageObject == null) return;
+            block.currentMessageObject.audioProgress = progress;
+            MediaController.getInstance().seekToProgress(block.currentMessageObject, progress);
+        }
         private void layoutInner() {
             layoutWidth = this.maxWidth + root.padLeft + root.padRight;
             layoutHasOptions = canShowOptions();

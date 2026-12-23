@@ -1489,12 +1489,31 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
         }
     }
 
+    public static void k0(MyWebView sourceWebView, WebView view, org.telegram.ui.Opexgram.j47 message,
+            Uri sourceOrigin, boolean ignoredIsMainFrame, org.telegram.ui.Opexgram.fo2 ignoredReplyProxy) {
+        final BotWebViewContainer container = sourceWebView.botWebViewContainer;
+        if (view == sourceWebView && container != null) {
+            container.onBotWebMessage(view, message, sourceOrigin);
+        }
+    }
+
     private void onBotWebMessage(WebView sourceWebView, WebMessageCompat message, Uri sourceOrigin) {
         if (sourceWebView != webView || message == null || message.getType() != WebMessageCompat.TYPE_STRING) {
             d("onBotWebMessage ignored: invalid source or payload");
             return;
         }
+        onBotWebMessage(sourceWebView, message.getData(), sourceOrigin);
+    }
 
+    private void onBotWebMessage(WebView sourceWebView, org.telegram.ui.Opexgram.j47 message, Uri sourceOrigin) {
+        if (sourceWebView != webView || message == null || message.c) {
+            d("onBotWebMessage ignored: invalid source or payload");
+            return;
+        }
+        onBotWebMessage(sourceWebView, message.a, sourceOrigin);
+    }
+
+    private void onBotWebMessage(WebView sourceWebView, String payload, Uri sourceOrigin) {
         final String normalizedSourceOrigin = getOriginHost(sourceOrigin == null ? null : sourceOrigin.toString());
         if (restrictBridgeToOrigin
                 && (TextUtils.isEmpty(trustedOrigin)
@@ -1506,7 +1525,6 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
 
         final WebRequestContext requestContext = createRequestContext();
         try {
-            final String payload = message.getData();
             if (payload == null || payload.length() > MAX_BOT_WEB_MESSAGE_LENGTH) {
                 d("onBotWebMessage ignored: invalid payload length");
                 return;

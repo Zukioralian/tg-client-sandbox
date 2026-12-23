@@ -837,6 +837,31 @@ public class CameraScanActivity extends BaseFragment {
         useRecognizedBoundsAnimator.start();
     }
 
+    public static void m(CameraScanActivity activity) {
+        activity.startRecognizing();
+        if (activity.isQr()) {
+            if (activity.qrAppearing != null) {
+                activity.qrAppearing.cancel();
+                activity.qrAppearing = null;
+            }
+            activity.qrAppearing = new SpringAnimation(new FloatValueHolder(0));
+            activity.qrAppearing.addUpdateListener((animation, value, velocity) -> {
+                activity.qrAppearingValue = value / 500f;
+                activity.fragmentView.invalidate();
+            });
+            activity.qrAppearing.addEndListener((animation, canceled, value, velocity) -> {
+                if (activity.qrAppearing != null) {
+                    activity.qrAppearing.cancel();
+                    activity.qrAppearing = null;
+                }
+            });
+            activity.qrAppearing.setSpring(new SpringForce(500f));
+            activity.qrAppearing.getSpring().setDampingRatio(0.8f);
+            activity.qrAppearing.getSpring().setStiffness(250.0f);
+            activity.qrAppearing.start();
+        }
+    }
+
     private void initCameraView() {
         if (fragmentView == null || !CameraView.isCameraAllowed()) {
             return;

@@ -722,6 +722,10 @@ public class CaptionStory extends CaptionContainerView {
         }
     }
 
+    public static void v(CaptionStory story, AlertDialog dialog, int which) {
+        story.removeRound();
+    }
+
     public void removeRound() {
         // Override
     }

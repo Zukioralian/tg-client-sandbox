@@ -22,21 +22,8 @@ public abstract class zf extends hy0 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public zf(ContextThemeWrapper contextThemeWrapper, int i) {
-        super(contextThemeWrapper, r2);
-        int i2;
-        if (i == 0) {
-            TypedValue typedValue = new TypedValue();
-            contextThemeWrapper.getTheme().resolveAttribute(2130968755, typedValue, true);
-            i2 = typedValue.resourceId;
-        } else {
-            i2 = i;
-        }
-        this.d = new kq2() { // from class: yf
-            @Override // kq2
-            public final boolean superDispatchKeyEvent(KeyEvent keyEvent) {
-                return zf.this.d(keyEvent);
-            }
-        };
+        super(contextThemeWrapper, a(contextThemeWrapper, i));
+        this.d = new yf(this);
         mf c = c();
         if (i == 0) {
             TypedValue typedValue2 = new TypedValue();
@@ -45,6 +32,15 @@ public abstract class zf extends hy0 {
         }
         ((xf) c).Y = i;
         c.b();
+    }
+
+    private static int a(ContextThemeWrapper context, int theme) {
+        if (theme != 0) {
+            return theme;
+        }
+        TypedValue value = new TypedValue();
+        context.getTheme().resolveAttribute(2130968755, value, true);
+        return value.resourceId;
     }
 
     @Override // hy0, android.app.Dialog

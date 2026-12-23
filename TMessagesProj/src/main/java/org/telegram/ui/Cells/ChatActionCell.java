@@ -488,7 +488,13 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
     private int giftPremiumAdditionalHeight;
     private boolean forceWasUnread;
     private RectF backgroundRect;
-    private ImageReceiver.ImageReceiverDelegate giftStickerDelegate = (imageReceiver1, set, thumb, memCache) -> {
+    private ImageReceiver.ImageReceiverDelegate giftStickerDelegate = this::onGiftStickerImageReceived;
+
+    public static void t(ChatActionCell cell, ImageReceiver receiver, boolean set, boolean thumb, boolean memCache) {
+        cell.onGiftStickerImageReceived(receiver, set, thumb, memCache);
+    }
+
+    private void onGiftStickerImageReceived(ImageReceiver imageReceiver1, boolean set, boolean thumb, boolean memCache) {
         if (set) {
             RLottieDrawable drawable = imageReceiver.getLottieAnimation();
             if (drawable != null) {
@@ -519,7 +525,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
                 }
             }
         }
-    };
+    }
 
     private boolean giftRibbonPaintFilterDark;
     private ColorMatrixColorFilter giftRibbonPaintFilter;

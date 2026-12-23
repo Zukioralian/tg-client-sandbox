@@ -20,7 +20,7 @@ public class hy0 extends Dialog implements qu2, g54 {
     }
 
     public static final void b(hy0 hy0Var) {
-        super.onBackPressed();
+        hy0Var.onBackPressed();
     }
 
     public final void a() {

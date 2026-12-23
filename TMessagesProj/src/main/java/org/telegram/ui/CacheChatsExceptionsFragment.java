@@ -44,6 +44,7 @@ public class CacheChatsExceptionsFragment extends BaseFragment {
     Adapter adapter;
 
     RecyclerListView recyclerListView;
+    private RecyclerListView.OnItemClickListenerExtended onItemClickListener;
 
     ArrayList<Item> items = new ArrayList<>();
     ArrayList<CacheByChatsController.KeepMediaException> exceptionsDialogs = new ArrayList<>();
@@ -84,7 +85,7 @@ public class CacheChatsExceptionsFragment extends BaseFragment {
         recyclerListView.setItemAnimator(defaultItemAnimator);
         recyclerListView.setLayoutManager(new LinearLayoutManager(context));
         recyclerListView.setAdapter(adapter = new Adapter());
-        recyclerListView.setOnItemClickListener((view, position, x, y) -> {
+        onItemClickListener = (view, position, x, y) -> {
             if (items.get(position).viewType == VIEW_TYPE_ADD_EXCEPTION) {
                 Bundle args = new Bundle();
                 args.putBoolean("onlySelect", true);
@@ -168,9 +169,14 @@ public class CacheChatsExceptionsFragment extends BaseFragment {
                 alertDialog.redPositive();
             }
         });
+        recyclerListView.setOnItemClickListener(onItemClickListener);
         frameLayout.addView(recyclerListView);
         updateRows();
         return fragmentView;
+    }
+
+    public static void e(CacheChatsExceptionsFragment fragment, View view, int position, float x, float y) {
+        fragment.onItemClickListener.onItemClick(view, position, x, y);
     }
 
     public void showPopupFor(CacheByChatsController.KeepMediaException newException) {

@@ -8,7 +8,7 @@ public final class nf1 {
     /* JADX WARN: Multi-variable type inference failed */
     public nf1(p65 p65Var, int i, int i2) {
         this.a = p65Var;
-        this.b = i;
+        this.b = (byte) i;
         this.c = i2 != 0;
     }
 

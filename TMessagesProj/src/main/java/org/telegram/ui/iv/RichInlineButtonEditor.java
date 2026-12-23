@@ -23,6 +23,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.DialogsActivity;
+import org.telegram.ui.Opexgram.u04;
 
 /** Dialog and picker flow shared by inline and block buttons in both rich-editor surfaces. */
 public final class RichInlineButtonEditor {
@@ -241,7 +242,7 @@ public final class RichInlineButtonEditor {
         final int deleteButton;
         if (editing) {
             builder
-                .setNeutralButton(getString(R.string.RichEditorChangeUser), (dialog, which) -> chooseUser.run())
+                .setNeutralButton(getString(R.string.RichEditorChangeUser), (dialog, which) -> RichInlineButtonEditor.e(chooseUser, dialog, which))
                 .setButton(AlertDialog.BUTTON_NEGATIVE_2, getString(R.string.Delete), (dialog, which) -> edit.delete())
                 .setNegativeButton(getString(R.string.Cancel), null)
                 .twoRowsButtonsWhenNeeded();
@@ -251,6 +252,14 @@ public final class RichInlineButtonEditor {
             deleteButton = 0;
         }
         showInputDialog(builder, labelField, deleteButton, resourcesProvider);
+    }
+
+    public static void e(u04 action, AlertDialog dialog, int which) {
+        action.run();
+    }
+
+    public static void e(Runnable action, AlertDialog dialog, int which) {
+        action.run();
     }
 
     private static AlertDialog.Builder createInputDialogBuilder(Context context,

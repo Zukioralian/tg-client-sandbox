@@ -12,6 +12,13 @@ public class gg {
         this.c = bArr;
         this.d = str;
     }
+    public gg(int i, qg6 qg6Var) {
+        this.a = (byte) 10;
+        this.b = i;
+        this.c = qg6Var;
+        this.d = new sr4();
+    }
+
 
     public final void g(int i, t02 t02Var, int i2, Object obj, long j) {
         de3 de3Var = new de3(1, i, t02Var, i2, obj, et6.i0(j), -9223372036854775807L);

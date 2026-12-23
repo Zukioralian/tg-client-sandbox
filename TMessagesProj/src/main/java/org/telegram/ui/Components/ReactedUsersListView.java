@@ -150,18 +150,7 @@ public class ReactedUsersListView extends FrameLayout {
                 return CUSTOM_EMOJI_VIEW_TYPE;
             }
         });
-        listView.setOnItemClickListener((view, position) -> {
-            int itemViewType = adapter.getItemViewType(position);
-            if (itemViewType == USER_VIEW_TYPE) {
-                if (onProfileSelectedListener != null) {
-                    onProfileSelectedListener.onProfileSelected(this, MessageObject.getPeerId(userReactions.get(position).peer_id), userReactions.get(position));
-                }
-            } else if (itemViewType == CUSTOM_EMOJI_VIEW_TYPE) {
-                if (onCustomEmojiSelectedListener != null) {
-                    onCustomEmojiSelectedListener.showCustomEmojiAlert(this, customEmojiStickerSets);
-                }
-            }
-        });
+        listView.setOnItemClickListener(this::h);
         listView.setOnItemLongClickListener((view, position) -> {
             int itemViewType = adapter.getItemViewType(position);
             if (itemViewType == USER_VIEW_TYPE) {
@@ -258,6 +247,20 @@ public class ReactedUsersListView extends FrameLayout {
         if (!isLoaded && !isLoading) {
             load();
         }
+    }
+
+    public static boolean h(ReactedUsersListView list, View view, int position) {
+        int itemViewType = list.adapter.getItemViewType(position);
+        if (itemViewType == USER_VIEW_TYPE) {
+            if (list.onProfileSelectedListener != null) {
+                list.onProfileSelectedListener.onProfileSelected(list, MessageObject.getPeerId(list.userReactions.get(position).peer_id), list.userReactions.get(position));
+            }
+        } else if (itemViewType == CUSTOM_EMOJI_VIEW_TYPE) {
+            if (list.onCustomEmojiSelectedListener != null) {
+                list.onCustomEmojiSelectedListener.showCustomEmojiAlert(list, list.customEmojiStickerSets);
+            }
+        }
+        return true;
     }
 
     @SuppressLint("NotifyDataSetChanged")

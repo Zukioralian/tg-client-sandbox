@@ -10630,14 +10630,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             Activity activity = AndroidUtilities.findActivity(getContext());
             Window window = activity == null ? null : activity.getWindow();
             if (window != null) {
-                flagSecure = new FlagSecureReason(window, () ->
-                    currentMessageObject != null && currentMessageObject.messageOwner != null && (
-                        currentMessageObject.type == MessageObject.TYPE_PAID_MEDIA && (groupMedia == null || !groupMedia.hidden) ||
-                        currentMessageObject.messageOwner.noforwards && !currentMessageObject.isEphemeral() ||
-                        currentMessageObject.isVoiceOnce() ||
-                        currentMessageObject.hasRevealedExtendedMedia()
-                    )
-                );
+                flagSecure = new FlagSecureReason(window, this::isFlagSecureRequired);
                 if (attachedToWindow) {
                     flagSecure.attach();
                 }
@@ -10646,6 +10639,19 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         if (flagSecure != null) {
             flagSecure.invalidate();
         }
+    }
+
+    public static boolean m(ChatMessageCell cell) {
+        return cell.isFlagSecureRequired();
+    }
+
+    private boolean isFlagSecureRequired() {
+        return currentMessageObject != null && currentMessageObject.messageOwner != null && (
+            currentMessageObject.type == MessageObject.TYPE_PAID_MEDIA && (groupMedia == null || !groupMedia.hidden) ||
+            currentMessageObject.messageOwner.noforwards && !currentMessageObject.isEphemeral() ||
+            currentMessageObject.isVoiceOnce() ||
+            currentMessageObject.hasRevealedExtendedMedia()
+        );
     }
 
     public void checkVideoPlayback(boolean allowStart, Bitmap thumb) {

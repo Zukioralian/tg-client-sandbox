@@ -13,7 +13,7 @@ public final class l55 {
     /* JADX WARN: Multi-variable type inference failed */
     public l55(int i, String str, int i2, ArrayList arrayList, byte[] bArr) {
         this.c = str;
-        this.a = i2;
+        this.a = (short) i2;
         this.d = arrayList == null ? Collections.EMPTY_LIST : Collections.unmodifiableList(arrayList);
         this.b = bArr;
     }
@@ -32,7 +32,7 @@ public final class l55 {
     /* JADX WARN: Multi-variable type inference failed */
     public l55(UUID uuid, int i, byte[] bArr, UUID[] uuidArr) {
         this.c = uuid;
-        this.a = i;
+        this.a = (short) i;
         this.b = bArr;
         this.d = uuidArr;
     }

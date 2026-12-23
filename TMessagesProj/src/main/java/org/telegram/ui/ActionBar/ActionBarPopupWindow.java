@@ -292,6 +292,10 @@ public class ActionBarPopupWindow extends PopupWindow {
             return backgroundColor;
         }
 
+        public int getSurfaceColor() {
+            return backgroundColor;
+        }
+
         public void setBackgroundColor(int color) {
             if (backgroundColor != color && backgroundDrawable != null) {
                 backgroundDrawable.setColorFilter(new PorterDuffColorFilter(backgroundColor = color, PorterDuff.Mode.MULTIPLY));

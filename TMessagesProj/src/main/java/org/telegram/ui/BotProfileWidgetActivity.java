@@ -454,6 +454,12 @@ public class BotProfileWidgetActivity extends BaseFragment implements Notificati
     // ── the transition from the bot's chat header ──
 
     /** Where the chat's header pill, its avatar and its texts are, in this screen's coordinates. */
+    public static org.telegram.ui.Opexgram.l77 l(BotProfileWidgetActivity activity, View view, org.telegram.ui.Opexgram.l77 insets) {
+        org.telegram.ui.Opexgram.ml2 bars = org.telegram.messenger.AndroidUtilities.getDefaultWindowInsets(insets, false);
+        activity.page.setInsets(bars.a, bars.b, bars.c, bars.d);
+        return org.telegram.ui.Opexgram.l77.b;
+    }
+
     private static final class From {
         final RectF pill = new RectF(), avatar = new RectF(), title = new RectF(), subtitle = new RectF();
         ChatActivity chat;

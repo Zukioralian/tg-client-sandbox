@@ -312,23 +312,7 @@ public class PasscodeActivity extends BaseFragment implements NotificationCenter
                                 .setTitle(LocaleController.getString(R.string.DisablePasscode))
                                 .setMessage(LocaleController.getString(R.string.DisablePasscodeConfirmMessage))
                                 .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
-                                .setPositiveButton(LocaleController.getString(R.string.DisablePasscodeTurnOff), (dialog, which) -> {
-                                    SharedConfig.passcodeHash = "";
-                                    SharedConfig.appLocked = false;
-                                    SharedConfig.saveConfig();
-                                    getMediaDataController().buildShortcuts();
-                                    int count = listView.getChildCount();
-                                    for (int a = 0; a < count; a++) {
-                                        View child = listView.getChildAt(a);
-                                        if (child instanceof TextSettingsCell) {
-                                            TextSettingsCell textCell = (TextSettingsCell) child;
-                                            ThemeBind.textColor(textCell.getTextView(), Theme.key_windowBackgroundWhiteGrayText7);
-                                            break;
-                                        }
-                                    }
-                                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetPasscode);
-                                    finishFragment();
-                                }).create();
+                                .setPositiveButton(LocaleController.getString(R.string.DisablePasscodeTurnOff), (dialog, which) -> PasscodeActivity.h(this, dialog, which)).create();
                         alertDialog.show();
                         ThemeBind.textColor((TextView)alertDialog.getButton(Dialog.BUTTON_POSITIVE), Theme.key_text_RedBold);
                     } else if (position == changePasscodeRow) {
@@ -904,6 +888,24 @@ public class PasscodeActivity extends BaseFragment implements NotificationCenter
             passwordEditText.requestFocus();
             AndroidUtilities.showKeyboard(passwordEditText);
         }
+    }
+
+    public static void h(PasscodeActivity activity, AlertDialog dialog, int which) {
+        SharedConfig.passcodeHash = "";
+        SharedConfig.appLocked = false;
+        SharedConfig.saveConfig();
+        activity.getMediaDataController().buildShortcuts();
+        int count = activity.listView.getChildCount();
+        for (int a = 0; a < count; a++) {
+            View child = activity.listView.getChildAt(a);
+            if (child instanceof TextSettingsCell) {
+                TextSettingsCell textCell = (TextSettingsCell) child;
+                ThemeBind.textColor(textCell.getTextView(), Theme.key_windowBackgroundWhiteGrayText7);
+                break;
+            }
+        }
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetPasscode);
+        activity.finishFragment();
     }
 
     private void updateFields() {

@@ -31,7 +31,7 @@ public final class zn6 implements xs1 {
     /* JADX WARN: Multi-variable type inference failed */
     public zn6(int i, int i2, ua6 ua6Var, qg6 qg6Var, i8 i8Var) {
         this.f = i8Var;
-        this.a = i;
+        this.a = (byte) i;
         this.b = i2;
         this.g = ua6Var;
         if (i == 1 || i == 2) {
@@ -49,7 +49,7 @@ public final class zn6 implements xs1 {
         this.h = sparseArray;
         this.e = new SparseIntArray();
         this.k = new i55((byte) 1);
-        this.m = zs1.o;
+        this.m = (zs1) zs1.o;
         this.t = -1;
         sparseBooleanArray.clear();
         sparseArray.clear();
@@ -207,7 +207,7 @@ public final class zn6 implements xs1 {
                     b = 1;
                     z = false;
                     b2 = b5;
-                    fy1 fy1Var = new fy1(new do9(), new gg(this.t, i55Var.b), j5, j5 + 1, 0L, length, 188L, 940);
+                    fy1 fy1Var = new fy1(new do9(), new gg(this.t, null, null), j5, j5 + 1, 0L, length, 188L, 940);
                     this.l = fy1Var;
                     this.m.seekMap(fy1Var.a);
                 } else {
@@ -283,7 +283,7 @@ public final class zn6 implements xs1 {
                 }
                 int i16 = (4194304 & m) != 0 ? 1 : r1;
                 int i17 = (2096896 & m) >> 8;
-                boolean z3 = (m & 32) != 0 ? true : r1;
+                boolean z3 = (m & 32) != 0;
                 co6 co6Var = (m & 16) != 0 ? (co6) sparseArray.get(i17) : null;
                 if (co6Var == null) {
                     sr4Var2.N(i13);
@@ -308,7 +308,7 @@ public final class zn6 implements xs1 {
                     sr4Var2.O(A - 1);
                 }
                 boolean z4 = this.o;
-                if (b3 == b4 || z4 || !this.j.get(i17, r1)) {
+                if (b3 == b4 || z4 || !this.j.get(i17, false)) {
                     sr4Var2.M(i13);
                     co6Var.a(sr4Var2, i16);
                     sr4Var2.M(i15);
@@ -327,7 +327,7 @@ public final class zn6 implements xs1 {
                     co6 co6Var2 = (co6) sparseArray.valueAt(i21);
                     if (co6Var2 instanceof zu4) {
                         zu4 zu4Var = (zu4) co6Var2;
-                        byte b6 = (!z2 || zu4Var.e()) ? b : r1;
+                        byte b6 = (!z2 || zu4Var.e()) ? (byte) b : (byte) r1;
                         byte b7 = zu4Var.c;
                         if (((b7 == 3 && zu4Var.j == -1) || b7 == b) && ((!z2 || !(zu4Var.a instanceof hd2)) && b6 != 0)) {
                             zu4Var.a(new sr4(), 1);

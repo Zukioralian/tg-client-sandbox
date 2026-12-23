@@ -2619,6 +2619,18 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
     }
 
 
+    public static org.telegram.ui.Opexgram.l77 x(PremiumPreviewFragment fragment, View view, org.telegram.ui.Opexgram.l77 insetsCompat) {
+        org.telegram.ui.Opexgram.ml2 bars = AndroidUtilities.getDefaultWindowInsets(insetsCompat, false);
+        fragment.insets = Insets.of(bars.a, bars.b, bars.c, bars.d);
+        fragment.listView.setPadding(0, bars.b, 0, dp(48) + bars.d);
+        AndroidUtilities.setViewLayoutMargins(fragment.listView, bars.a, 0, bars.c, 0);
+        fragment.backgroundView.setPadding(bars.a, 0, bars.c, 0);
+        if (fragment.buttonContainer != null) {
+            fragment.buttonContainer.setPadding(bars.a, dp(14), bars.c, bars.d);
+        }
+        return org.telegram.ui.Opexgram.l77.b;
+    }
+
     private BlurredBackgroundWithFadeDrawable navbarProtectionDrawable;
     private final @Nullable DownscaleScrollableNoiseSuppressor scrollableViewNoiseSuppressor;
     private final @Nullable GlassSourceRenderNode iBlur3SourceGlassFrosted;

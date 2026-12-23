@@ -53,16 +53,22 @@ public final class ny0 implements gy0, wa6 {
 
         com.google.firebase.components.ComponentRuntime.Builder builder =
                 com.google.firebase.components.ComponentRuntime.builder(executor)
-                        .setProcessor(registrar -> (java.util.List<com.google.firebase.components.Component<?>>) (java.util.List<?>) ky0Var.a(registrar))
-                        .addComponent(toPublicComponent(zx0.c(eventBus, cq1.class, la6.class, v55.class)))
-                        .addComponent(toPublicComponent(zx0.c(this, ny0.class)));
+                        .setProcessor(registrar -> (java.util.List<com.google.firebase.components.Component<?>>) (java.util.List<?>) ky0Var.a(registrar));
+        for (com.google.firebase.components.Component<?> component : toPublicComponents(zx0.c(eventBus, cq1.class, la6.class, v55.class))) {
+            builder.addComponent(component);
+        }
+        for (com.google.firebase.components.Component<?> component : toPublicComponents(zx0.c(this, ny0.class))) {
+            builder.addComponent(component);
+        }
         for (Object component : arrayList2) {
-            builder.addComponent(toPublicComponent((zx0) component));
+            for (com.google.firebase.components.Component<?> publicComponent : toPublicComponents((zx0) component)) {
+                builder.addComponent(publicComponent);
+            }
         }
         ArrayList<com.google.firebase.inject.Provider<com.google.firebase.components.ComponentRegistrar>> registrars = new ArrayList<>();
         for (Object registrar : arrayList) {
             a55 provider = (a55) registrar;
-            registrars.add(provider::get);
+            registrars.add(() -> (com.google.firebase.components.ComponentRegistrar) provider.get());
         }
         builder.addLazyComponentRegistrars(registrars);
         this.runtime = builder.build();
@@ -74,15 +80,32 @@ public final class ny0 implements gy0, wa6 {
                 : new com.google.firebase.components.Qualified(key.a, key.b);
     }
 
-    private com.google.firebase.components.Component<?> toPublicComponent(zx0 component) {
-        p65 firstKey = (p65) component.b.iterator().next();
-        com.google.firebase.components.Qualified[] additionalKeys = new com.google.firebase.components.Qualified[Math.max(0, component.b.size() - 1)];
-        int keyIndex = 0;
+    private java.util.List<com.google.firebase.components.Component<?>> toPublicComponents(zx0 component) {
+        java.util.ArrayList<com.google.firebase.components.Component<?>> result = new java.util.ArrayList<>();
+        if (!component.e) {
+            result.add(toPublicComponent(component, null, null));
+            return result;
+        }
+        Object[] cachedValue = component.b.size() > 1 ? new Object[2] : null;
         for (Object key : component.b) {
-            if (!key.equals(firstKey)) additionalKeys[keyIndex++] = toQualified((p65) key);
+            result.add(toPublicComponent(component, (p65) key, cachedValue));
+        }
+        return result;
+    }
+
+    private com.google.firebase.components.Component<?> toPublicComponent(zx0 component, p65 setKey, Object[] cachedValue) {
+        p65 firstKey = setKey == null ? (p65) component.b.iterator().next() : setKey;
+        com.google.firebase.components.Qualified[] additionalKeys = setKey == null
+                ? new com.google.firebase.components.Qualified[Math.max(0, component.b.size() - 1)]
+                : new com.google.firebase.components.Qualified[0];
+        int keyIndex = 0;
+        if (setKey == null) {
+            for (Object key : component.b) {
+                if (!key.equals(firstKey)) additionalKeys[keyIndex++] = toQualified((p65) key);
+            }
         }
         com.google.firebase.components.Component.Builder builder = component.e
-                ? com.google.firebase.components.Component.intoSetBuilder(toQualified(firstKey), additionalKeys)
+                ? com.google.firebase.components.Component.intoSetBuilder(toQualified(firstKey))
                 : com.google.firebase.components.Component.builder(toQualified(firstKey), additionalKeys);
         if (component.a != null) builder.name(component.a);
         for (Object dependency : component.c) {
@@ -98,15 +121,27 @@ public final class ny0 implements gy0, wa6 {
                         ? com.google.firebase.components.Dependency.requiredProvider(key)
                         : com.google.firebase.components.Dependency.required(key);
             } else {
+                if (dep.a.a != o65.class && !dep.c) {
+                    throw new IllegalArgumentException("Firebase Components 19.0.0 cannot represent a qualified optional direct dependency.");
+                }
                 publicDependency = dep.c
                         ? com.google.firebase.components.Dependency.optionalProvider(key)
-                        : com.google.firebase.components.Dependency.optional(key);
+                        : com.google.firebase.components.Dependency.optional(dep.a.b);
             }
             builder.add(publicDependency);
         }
         if (component.d) builder.alwaysEager();
         for (Object event : component.g) builder.publishes((Class<?>) event);
-        return builder.factory(container -> component.f.b(new ir5(component, this))).build();
+        return builder.factory(container -> {
+            if (cachedValue == null) return component.f.b(new ir5(component, this));
+            synchronized (cachedValue) {
+                if (!Boolean.TRUE.equals(cachedValue[1])) {
+                    cachedValue[0] = component.f.b(new ir5(component, this));
+                    cachedValue[1] = Boolean.TRUE;
+                }
+                return cachedValue[0];
+            }
+        }).build();
     }
 
     private static a55 internalProvider(com.google.firebase.inject.Provider<?> provider) {

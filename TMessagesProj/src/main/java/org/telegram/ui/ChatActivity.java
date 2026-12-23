@@ -38912,6 +38912,28 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+        public static void b(ChatActivityAdapter adapter, String value) {
+            adapter.onCreateViewHolderLink(value);
+        }
+
+        private void onCreateViewHolderLink(String value) {
+            ChatActivity chatActivity = ChatActivity.this;
+            if (value.startsWith("@")) {
+                chatActivity.getMessagesController().openByUserName(value.substring(1), chatActivity, 0);
+            } else if (value.startsWith("#") || value.startsWith("$")) {
+                DialogsActivity dialogsActivity = new DialogsActivity(null);
+                dialogsActivity.setSearchString(value);
+                chatActivity.presentFragment(dialogsActivity);
+            } else if (value.startsWith("/")) {
+                chatActivity.chatActivityEnterView.setCommand(null, value, false, false);
+                if (chatActivity.chatActivityEnterView.getFieldText() == null) {
+                    chatActivity.hideFieldPanel(false);
+                }
+            } else {
+                chatActivity.processExternalUrl(0, value, null, null, false, false);
+            }
+        }
+
             View view = null;
             if (viewType == 0) {
                 view = new ChatMessageCell(mContext, currentAccount, true, sharedResources, themeDelegate);
@@ -44955,6 +44977,14 @@ public class ChatActivity extends BaseFragment implements
             } else {
                 AndroidUtilities.runOnUIThread(() -> NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewTheme, false, true, true));
             }
+        }
+
+        public int getThemeColor(int key) {
+            return getColor(key);
+        }
+
+        public static int j(ThemeDelegate delegate, int key) {
+            return delegate.getThemeColor(key);
         }
 
         @Override

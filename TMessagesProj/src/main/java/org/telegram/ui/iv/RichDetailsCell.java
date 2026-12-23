@@ -152,18 +152,19 @@ public class RichDetailsCell extends FrameLayout implements Theme.Colorable, Tex
                 });
             }
         });
-        editText.setDelegate(() -> {
-            rememberAutoBoldState();
-            if (currentRow != null && currentRow.block instanceof TL_iv.pageBlockDetails) {
-                ((TL_iv.pageBlockDetails) currentRow.block).title = RichTextStyle.fromSpannable(editText.getText());
-            }
-            if (delegate != null && currentRow != null) delegate.onSpansChanged(currentRow);
-        });
+        editText.setDelegate(() -> b(this));
         addView(editText, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP, 53, 0, 16, 0));
 
         updateColors();
     }
 
+    public static void b(RichDetailsCell cell) {
+        cell.rememberAutoBoldState();
+        if (cell.currentRow != null && cell.currentRow.block instanceof TL_iv.pageBlockDetails) {
+            ((TL_iv.pageBlockDetails) cell.currentRow.block).title = RichTextStyle.fromSpannable(cell.editText.getText());
+        }
+        if (cell.delegate != null && cell.currentRow != null) cell.delegate.onSpansChanged(cell.currentRow);
+    }
     public void bind(BlockRow row, Delegate delegate) {
         final boolean rowChanged = currentRow != row;
         this.currentRow = row;

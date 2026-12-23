@@ -30,7 +30,7 @@ public final class cb5 extends vg3 implements ServiceConnection {
         super(context, new vg5((Object) componentName, (byte) 26));
         this.r = new ArrayList();
         this.n = componentName;
-        this.p = new ya5();
+        this.p = new ya5(android.os.Looper.getMainLooper(), (byte) 0);
     }
 
     @Override // vg3
@@ -89,6 +89,11 @@ public final class cb5 extends vg3 implements ServiceConnection {
             wa5Var.b(10, i, 0, zf3Var != null ? zf3Var.a : null, null);
         }
         r();
+    }
+
+    @Override // vg3
+    public final void j() {
+        throw new AbstractMethodError();
     }
 
     public final void n() {

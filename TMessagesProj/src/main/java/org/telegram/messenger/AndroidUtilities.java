@@ -6936,6 +6936,15 @@ public class AndroidUtilities {
         return systemInsets;
     }
 
+    public static org.telegram.ui.Opexgram.ml2 getDefaultWindowInsets(org.telegram.ui.Opexgram.l77 insets, boolean withIme) {
+        org.telegram.ui.Opexgram.i77 compat = insets.a;
+        org.telegram.ui.Opexgram.ml2 systemInsets = org.telegram.ui.Opexgram.ml2.a(
+                compat.g(0x287), compat.f(0x287));
+        return withIme
+                ? org.telegram.ui.Opexgram.ml2.a(systemInsets, compat.f(8))
+                : systemInsets;
+    }
+
     public static void setViewLayoutMargins(View v, int l, int t, int r, int b) {
         if (v == null) {
             return;

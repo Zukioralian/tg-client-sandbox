@@ -145,6 +145,11 @@ public class b99 implements jy0, uw5, wm6, ky0, com.google.firebase.components.C
         });
     }
 
+    @Override
+    public final List<com.google.firebase.components.Component<?>> processRegistrar(ComponentRegistrar componentRegistrar) {
+        return (List<com.google.firebase.components.Component<?>>) (List<?>) a(componentRegistrar);
+    }
+
     @Override // ky0
     public final List a(ComponentRegistrar componentRegistrar) {
         ArrayList<com.google.firebase.components.Component<?>> components = new ArrayList<>();

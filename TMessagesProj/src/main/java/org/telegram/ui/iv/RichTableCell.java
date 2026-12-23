@@ -133,11 +133,7 @@ public class RichTableCell extends RichBlockCell implements Theme.Colorable, Tex
                 });
             }
         });
-        titleEditText.setDelegate(() -> {
-            rememberTitleAutoBoldState();
-            persistTitle();
-            if (delegate != null && currentRow != null) delegate.onSpansChanged(currentRow);
-        });
+        titleEditText.setDelegate(() -> c(this));
         addView(titleEditText);
 
         scrollView = new HorizontalScrollView(context) {
@@ -396,6 +392,11 @@ public class RichTableCell extends RichBlockCell implements Theme.Colorable, Tex
         notifyCellSelectionChanged();
     }
 
+    public static void c(RichTableCell cell) {
+        cell.rememberTitleAutoBoldState();
+        cell.persistTitle();
+        if (cell.delegate != null && cell.currentRow != null) cell.delegate.onSpansChanged(cell.currentRow);
+    }
     public void setCellSelectionListener(CellSelectionListener l) {
         this.cellSelectionListener = l;
     }

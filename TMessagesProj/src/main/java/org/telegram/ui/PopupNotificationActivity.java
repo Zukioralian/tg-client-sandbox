@@ -565,17 +565,19 @@ public class PopupNotificationActivity extends Activity implements NotificationC
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setTitle(LocaleController.getString(R.string.AppName));
             builder.setMessage(LocaleController.getString(R.string.PermissionNoAudioWithHint));
-            builder.setNegativeButton(LocaleController.getString(R.string.PermissionOpenSettings), (dialog, which) -> {
-                try {
-                    Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                    intent.setData(Uri.parse("package:" + ApplicationLoader.applicationContext.getPackageName()));
-                    startActivity(intent);
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
-            });
+            builder.setNegativeButton(LocaleController.getString(R.string.PermissionOpenSettings), (dialog, which) -> PopupNotificationActivity.d(this, dialog, which));
             builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
             builder.show();
+        }
+    }
+
+    public static void d(PopupNotificationActivity activity, AlertDialog dialog, int which) {
+        try {
+            Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            intent.setData(Uri.parse("package:" + ApplicationLoader.applicationContext.getPackageName()));
+            activity.startActivity(intent);
+        } catch (Exception e) {
+            FileLog.e(e);
         }
     }
 

@@ -3,6 +3,10 @@ import android.os.Handler;
 import android.os.Looper;
 
 public class ya5 extends Handler {
+    public ya5() {
+        super();
+    }
+
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ya5(Looper looper, byte b) {
         super(looper);

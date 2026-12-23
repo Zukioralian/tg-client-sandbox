@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.text.TextUtils;
+import android.util.Pair;
 import android.util.LongSparseArray;
 
 import androidx.annotation.Nullable;
@@ -418,6 +419,12 @@ public class ChatThemeController extends BaseController {
         }
     }
 
+
+    public static void a(ChatThemeController controller, Pair<Long, Bitmap> result) {
+        if (result != null) {
+            controller.themeIdWallpaperThumbMap.put(result.first, result.second);
+        }
+    }
 
     public void clearWallpaperThumbImages() {
         themeIdWallpaperThumbMap.clear();

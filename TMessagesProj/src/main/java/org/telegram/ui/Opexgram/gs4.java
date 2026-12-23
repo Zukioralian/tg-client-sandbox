@@ -84,6 +84,12 @@ public final /* synthetic */ class gs4 implements AlertDialog.OnButtonClickListe
         return true;
     }
 
+    @Override
+    @SuppressWarnings("unchecked")
+    public final boolean isSelected(org.telegram.tgnet.tl.TL_iv.pageTableCell cell) {
+        return ((java.util.Set<org.telegram.tgnet.tl.TL_iv.pageTableCell>) this.b).contains(cell);
+    }
+
     public final l77 onApplyWindowInsets(View view, l77 l77Var) {
         l77 onApplyWindowInsets;
         byte b = this.a;

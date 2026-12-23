@@ -154,23 +154,15 @@ public final /* synthetic */ class d10 implements b54, b57, PasscodeView.Passcod
             } finally {
             }
         } catch (ConnectException e) {
-            e = e;
-            long j = 0;
-            Serializable serializable = null;
             yt8.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
-            return new va0(500, serializable, j);
-        } catch (UnknownHostException e2) {
-            e = e2;
-            long j2 = 0;
-            Serializable serializable2 = null;
+            return new va0(500, null, 0L);
+        } catch (UnknownHostException e) {
             yt8.b("CctTransportBackend", "Couldn't open connection, returning with 500", e);
-            return new va0(500, serializable2, j2);
-        } catch (IOException e3) {
-            e = e3;
+            return new va0(500, null, 0L);
+        } catch (IOException e) {
             yt8.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
             return new va0(400, null, 0L);
-        } catch (mp1 e4) {
-            e = e4;
+        } catch (mp1 e) {
             yt8.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
             return new va0(400, null, 0L);
         }
@@ -286,7 +278,7 @@ public final /* synthetic */ class d10 implements b54, b57, PasscodeView.Passcod
 
     @Override // org.telegram.messenger.Utilities.Callback5
     /* renamed from: run */
-    public final void mo8run(Object obj, Object obj2, Object obj3, Object obj4, Object obj5) {
+    public final void run(Object obj, Object obj2, Object obj3, Object obj4, Object obj5) {
         ChannelMonetizationLayout.ChannelTransactionsView.Page.b((ChannelMonetizationLayout.ChannelTransactionsView.Page) this.b, (UItem) obj, (View) obj2, ((Integer) obj3).intValue(), ((Float) obj4).floatValue(), ((Float) obj5).floatValue());
     }
 
@@ -304,7 +296,7 @@ public final /* synthetic */ class d10 implements b54, b57, PasscodeView.Passcod
 
     @Override // org.telegram.messenger.LanguageDetector.ExceptionCallback
     public final void run(Exception exc) {
-        ChatActivity.X0((BotHelpCell) this.b, exc);
+        ((BotHelpCell) this.b).setClickable(false);
     }
 
     public final boolean run() {

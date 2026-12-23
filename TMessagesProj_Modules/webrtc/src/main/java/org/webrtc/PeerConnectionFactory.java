@@ -502,6 +502,11 @@ public class PeerConnectionFactory {
             PeerConnectionFactoryJni.get().createAudioSource(factory, constraints)));
   }
 
+  public static AudioSource c(MediaConstraints constraints, long nativeFactory) {
+    return new AudioSource(
+        PeerConnectionFactoryJni.get().createAudioSource(nativeFactory, constraints));
+  }
+
   public AudioTrack createAudioTrack(String id, AudioSource source) {
     return lifecycleLock.call(
         factory ->

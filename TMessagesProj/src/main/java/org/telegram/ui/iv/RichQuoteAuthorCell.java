@@ -76,7 +76,7 @@ public class RichQuoteAuthorCell extends RichBlockCell
             @Override public void onEnterPressed(RichEditText et) {
                 if (delegate != null && currentRow != null) delegate.onQuoteAuthorEnter(currentRow);
             }
-            @Override public void onTextChanged(RichEditText et, Editable text) { persist(); }
+            @Override public void onTextChanged(RichEditText et, Editable text) { b(RichQuoteAuthorCell.this); }
             @Override public void onRequestWindowFocusable(RichEditText et, boolean showKeyboard) {
                 if (delegate != null) delegate.onRequestWindowFocusable(et, showKeyboard);
             }
@@ -120,8 +120,12 @@ public class RichQuoteAuthorCell extends RichBlockCell
     }
 
     private void persist() {
-        if (delegate == null || currentRow == null) return;
-        delegate.setQuoteAuthor(currentRow.authorQuoteId, RichTextStyle.fromSpannable(authorEditText.getText()));
+        b(this);
+    }
+
+    public static void b(RichQuoteAuthorCell cell) {
+        if (cell.delegate == null || cell.currentRow == null) return;
+        cell.delegate.setQuoteAuthor(cell.currentRow.authorQuoteId, RichTextStyle.fromSpannable(cell.authorEditText.getText()));
     }
 
     public BlockRow getRow() {

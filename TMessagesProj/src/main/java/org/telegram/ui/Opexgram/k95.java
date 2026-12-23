@@ -16,6 +16,7 @@ import androidx.car.app.navigation.model.Maneuver;
 import androidx.recyclerview.widget.RecyclerView.LayoutManager;
 import com.android.billingclient.api.ProxyBillingActivityV2;
 import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.Result;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.TaskCompletionSource;
@@ -236,7 +237,7 @@ public final class k95 implements xv6, ny2, pa6, u5, i57, bb7, lb7, pb5, ui7, e6
         try {
             i2 = i;
             try {
-                zm7Var.setResult(new im7(new Status(i2), (byte) 2));
+                zm7Var.setResult((Result) new im7(new Status(i2), (byte) 2));
             } catch (IllegalStateException e) {
                 y03 y03Var = sb5.k;
                 Log.e(y03Var.a, y03Var.d("Result already set when calling onRequestCompleted", new Object[0]), e);
@@ -296,7 +297,7 @@ public final class k95 implements xv6, ny2, pa6, u5, i57, bb7, lb7, pb5, ui7, e6
     public final void l(String str, long j, long j2, long j3) {
         zm7 zm7Var = (zm7) this.b;
         try {
-            zm7Var.setResult(new im7(new Status(2103), (byte) 1));
+            zm7Var.setResult((Result) new im7(new Status(2103), (byte) 1));
         } catch (IllegalStateException e) {
             y03 y03Var = sb5.k;
             Log.e(y03Var.a, y03Var.d("Result already set when calling onRequestReplaced", new Object[0]), e);

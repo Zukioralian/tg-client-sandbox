@@ -596,6 +596,12 @@ public class BottomSheetTabsOverlay extends View {
     private BitmapShader blurBitmapShader;
     private Paint blurBitmapPaint;
     private Matrix blurMatrix;
+    public static org.telegram.ui.Opexgram.l77 h(BottomSheetTabsOverlay overlay, View view, org.telegram.ui.Opexgram.l77 insets) {
+        overlay.navigationBarInset = insets.a.f(2).d;
+        overlay.invalidate();
+        return org.telegram.ui.Opexgram.l77.b;
+    }
+
     private void prepareBlur(View view) {
         AndroidUtilities.makingGlobalBlurBitmap = true;
         blurBitmap = AndroidUtilities.makeBlurBitmap(view, 14, 14);

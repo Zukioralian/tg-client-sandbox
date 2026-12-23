@@ -82,7 +82,7 @@ public final class wt1 extends i82 implements w42, v85, ls5 {
 
     public final Task j(String[] strArr) {
         rd6 b = sd6.b();
-        b.a = new b07(this, strArr);
+        b.a = new b07(strArr);
         b.c = new nt1[]{qn7.b};
         b.b = false;
         b.d = (char) 8425;

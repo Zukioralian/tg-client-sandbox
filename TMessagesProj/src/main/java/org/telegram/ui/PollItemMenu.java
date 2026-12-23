@@ -835,6 +835,9 @@ public class PollItemMenu extends Dialog {
         }
         hasTranslation = true;
     }
+    public static void a(PollItemMenu menu) {
+        menu.updateTranslation();
+    }
     private void updateTranslation() {
         final float t = viewPager.getPositionAnimated();
 

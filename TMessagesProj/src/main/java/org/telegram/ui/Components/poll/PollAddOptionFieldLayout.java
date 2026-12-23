@@ -389,6 +389,16 @@ public class PollAddOptionFieldLayout extends FrameLayout implements ViewTreeObs
         limitTextView.setTextColor(color);
     }
 
+    public static void a(PollAddOptionFieldLayout layout, int id, float factor, float fraction, org.telegram.ui.Opexgram.ht1 animator) {
+        FragmentFloatingButton.setAnimatedVisibility(layout.limitTextView, layout.animatorTextWarnVisibility.getFloatValue());
+        final int color = ColorUtils.blendARGB(
+            Theme.getColor(Theme.key_windowBackgroundWhiteGrayText3, layout.fragment.getResourceProvider()),
+            Theme.getColor(Theme.key_text_RedRegular, layout.fragment.getResourceProvider()),
+            layout.animatorTextErrorVisibility.getFloatValue()
+        );
+        layout.limitTextView.setTextColor(color);
+    }
+
     @Override
     public void updateColors() {
         try {

@@ -302,16 +302,14 @@ public final class bp0 {
                         }
                         url = wa0.b(a2.a);
                     } catch (IllegalArgumentException unused3) {
-                        crVar = new cr(3, -1L);
+                        crVar2 = new cr(3, -1L);
                         invalidUrl = true;
                         str = null;
                     }
                 } else {
                     str = null;
                 }
-                if (invalidUrl) {
-                    crVar2 = crVar;
-                } else {
+                if (!invalidUrl) {
                 try {
                     byte b3 = 9;
                     di diVar = new di(url, drVar, str, b3);
@@ -336,8 +334,7 @@ public final class bp0 {
                     if (i5 == 200) {
                         crVar2 = new cr(1, c.b);
                     } else {
-                        crVar = (i5 >= 500 || i5 == 404) ? new cr(2, -1L) : i5 == 400 ? new cr(4, -1L) : new cr(3, -1L);
-                        crVar2 = crVar;
+                        crVar2 = (i5 >= 500 || i5 == 404) ? new cr(2, -1L) : i5 == 400 ? new cr(4, -1L) : new cr(3, -1L);
                     }
                 } catch (IOException e) {
                     yt8.b("CctTransportBackend", "Could not make request to the backend", e);

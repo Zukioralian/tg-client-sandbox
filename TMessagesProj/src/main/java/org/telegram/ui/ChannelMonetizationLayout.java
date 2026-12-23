@@ -2083,6 +2083,10 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
                 }
             }
 
+            public static void b(Page page, UItem item, View view, int position, float x, float y) {
+                page.onClick(item, view, position, x, y);
+            }
+
         }
 
     }

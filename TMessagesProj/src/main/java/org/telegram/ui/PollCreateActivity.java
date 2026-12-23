@@ -1039,11 +1039,15 @@ public class PollCreateActivity extends BaseFragment implements NotificationCent
             final AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
             builder.setTitle(getString(todo ? R.string.CancelTodoAlertTitle : R.string.CancelPollAlertTitle));
             builder.setMessage(getString(todo ? R.string.CancelTodoAlertText : R.string.CancelPollAlertText));
-            builder.setPositiveButton(getString(R.string.PassportDiscard), (dialogInterface, i) -> finishFragment());
+            builder.setPositiveButton(getString(R.string.PassportDiscard), (dialogInterface, i) -> PollCreateActivity.i(this, dialogInterface, i));
             builder.setNegativeButton(getString(R.string.Cancel), null);
             showDialog(builder.create());
         }
         return allowDiscard;
+    }
+
+    public static void i(PollCreateActivity activity, AlertDialog dialog, int which) {
+        activity.finishFragment();
     }
 
     public void setDelegate(PollCreateActivityDelegate pollCreateActivityDelegate) {

@@ -127,16 +127,21 @@ public class BubbleActivity extends BasePermissionsActivity implements INavigati
         }
         passcodeView.onShow(true, false);
         SharedConfig.isWaitingForPasscodeEnter = true;
-        passcodeView.setDelegate(view -> {
-            SharedConfig.isWaitingForPasscodeEnter = false;
-            if (passcodeSaveIntent != null) {
-                handleIntent(passcodeSaveIntent, passcodeSaveIntentIsNew, passcodeSaveIntentIsRestore, true, passcodeSaveIntentAccount, passcodeSaveIntentState);
-                passcodeSaveIntent = null;
-            }
-            actionBarLayout.showLastFragment();
+        passcodeView.setDelegate(this::onPasscodeDismissed);
+    }
 
-            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.passcodeDismissed, view);
-        });
+    private void onPasscodeDismissed(PasscodeView view) {
+        SharedConfig.isWaitingForPasscodeEnter = false;
+        if (passcodeSaveIntent != null) {
+            handleIntent(passcodeSaveIntent, passcodeSaveIntentIsNew, passcodeSaveIntentIsRestore, true, passcodeSaveIntentAccount, passcodeSaveIntentState);
+            passcodeSaveIntent = null;
+        }
+        actionBarLayout.showLastFragment();
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.passcodeDismissed, view);
+    }
+
+    public static void f(BubbleActivity activity, PasscodeView view) {
+        activity.onPasscodeDismissed(view);
     }
 
     private boolean handleIntent(final Intent intent, final boolean isNew, final boolean restore, final boolean fromPassword, final int intentAccount, int state) {

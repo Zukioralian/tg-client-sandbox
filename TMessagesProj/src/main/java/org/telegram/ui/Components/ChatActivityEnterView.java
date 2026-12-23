@@ -8054,6 +8054,11 @@ public class ChatActivityEnterView extends FrameLayout implements
             return super.dispatchKeyEvent(event);
         }
 
+        public static void b(Runnable runnable, AlertDialog dialog, int which) {
+            runnable.run();
+            MessagesController.getGlobalMainSettings().edit().putBoolean("trimvoicehint", false).apply();
+        }
+
         private boolean handleFormattingShortcut(KeyEvent event) {
             final boolean shift = event.isShiftPressed();
             int flag = 0;

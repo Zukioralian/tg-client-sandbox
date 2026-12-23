@@ -36,6 +36,7 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RectOld;
 import org.telegram.ui.Components.Size;
 import org.telegram.ui.Stories.recorder.StoryEntry;
+import org.telegram.ui.Opexgram.ha6;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -171,12 +172,7 @@ public class PhotoView extends EntityView {
         segmentingLoading = true;
         InputImage inputImage = InputImage.fromBitmap(source, orientation);
         segmenter.process(inputImage)
-            .addOnSuccessListener(result -> {
-                segmentingLoaded = true;
-                segmentingLoading = false;
-//                segmentedImage = result.getForegroundBitmap();
-//                highlightSegmented();
-            })
+            .addOnSuccessListener(result -> onSegmentImageSuccess())
             .addOnFailureListener(error -> {
                 segmentingLoading = false;
                 FileLog.e(error);
@@ -188,6 +184,14 @@ public class PhotoView extends EntityView {
             });
     }
 
+    public static void O(PhotoView view, ha6 result) {
+        view.onSegmentImageSuccess();
+    }
+
+    private void onSegmentImageSuccess() {
+        segmentingLoaded = true;
+        segmentingLoading = false;
+    }
     public boolean hasSegmentedImage() {
         return segmentedImage != null;
     }

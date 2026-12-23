@@ -69,6 +69,7 @@ public final class j4 implements View.OnClickListener {
                 qg3Var.H = ig3Var.a;
                 boolean isActivated = view.isActivated();
                 boolean z = !isActivated;
+                int r6 = 0;
                 if (isActivated) {
                     Integer num = (Integer) qg3Var.I.get(ig3Var.a.c);
                     r6 = num == null ? 1 : Math.max(1, num.intValue());
@@ -97,11 +98,11 @@ public final class j4 implements View.OnClickListener {
                         jg3Var.c.setVisibility(0);
                         break;
                     } else {
-                        le6.f("There is no currently selected dynamic group route.");
+                        throw new IllegalStateException("There is no currently selected dynamic group route.");
                         break;
                     }
                 } else {
-                    f67.j("route must not be null");
+                    throw new NullPointerException("route must not be null");
                     break;
                 }
                 break;
@@ -116,13 +117,13 @@ public final class j4 implements View.OnClickListener {
                     ch3 ch3Var2 = ng3Var.a;
                     eh3Var2.getClass();
                     if (ch3Var2 == null) {
-                        f67.j("route must not be null");
+                        throw new NullPointerException("route must not be null");
                         break;
                     } else {
                         eh3.b();
                         a82 c3 = eh3.c();
                         if (!(c3.e instanceof tg3)) {
-                            le6.f("There is no currently selected dynamic group route.");
+                            throw new IllegalStateException("There is no currently selected dynamic group route.");
                             break;
                         } else {
                             j53 b3 = c3.d.b(ch3Var2);
@@ -138,13 +139,13 @@ public final class j4 implements View.OnClickListener {
                     ch3 ch3Var3 = ng3Var.a;
                     eh3Var3.getClass();
                     if (ch3Var3 == null) {
-                        f67.j("route must not be null");
+                        throw new NullPointerException("route must not be null");
                         break;
                     } else {
                         eh3.b();
                         a82 c4 = eh3.c();
                         if (!(c4.e instanceof tg3)) {
-                            le6.f("There is no currently selected dynamic group route.");
+                            throw new IllegalStateException("There is no currently selected dynamic group route.");
                             break;
                         } else {
                             j53 b4 = c4.d.b(ch3Var3);
@@ -161,7 +162,8 @@ public final class j4 implements View.OnClickListener {
                 ng3Var.d(z2, !e);
                 if (e) {
                     List unmodifiableList = Collections.unmodifiableList(og3Var.p.l.v);
-                    for (ch3 ch3Var4 : Collections.unmodifiableList(ng3Var.a.v)) {
+                    for (Object route : Collections.unmodifiableList(ng3Var.a.v)) {
+                        ch3 ch3Var4 = (ch3) route;
                         if (unmodifiableList.contains(ch3Var4) != z2) {
                             ig3 ig3Var2 = (ig3) og3Var.p.G.get(ch3Var4.c);
                             if (ig3Var2 instanceof ng3) {
@@ -197,27 +199,27 @@ public final class j4 implements View.OnClickListener {
                 break;
             case 6:
                 MediaRouteExpandCollapseButton mediaRouteExpandCollapseButton = (MediaRouteExpandCollapseButton) obj;
-                AnimationDrawable animationDrawable = mediaRouteExpandCollapseButton.e;
-                AnimationDrawable animationDrawable2 = mediaRouteExpandCollapseButton.d;
-                boolean z5 = mediaRouteExpandCollapseButton.l;
-                mediaRouteExpandCollapseButton.l = !z5;
+                AnimationDrawable animationDrawable = mediaRouteExpandCollapseButton.getExpandAnimation();
+                AnimationDrawable animationDrawable2 = mediaRouteExpandCollapseButton.getCollapseAnimation();
+                boolean z5 = mediaRouteExpandCollapseButton.isExpanded();
+                mediaRouteExpandCollapseButton.setExpanded(!z5);
                 if (z5) {
                     mediaRouteExpandCollapseButton.setImageDrawable(animationDrawable);
                     animationDrawable.start();
-                    mediaRouteExpandCollapseButton.setContentDescription(mediaRouteExpandCollapseButton.f);
+                    mediaRouteExpandCollapseButton.setContentDescription(mediaRouteExpandCollapseButton.getCollapseContentDescription());
                 } else {
                     mediaRouteExpandCollapseButton.setImageDrawable(animationDrawable2);
                     animationDrawable2.start();
-                    mediaRouteExpandCollapseButton.setContentDescription(mediaRouteExpandCollapseButton.h);
+                    mediaRouteExpandCollapseButton.setContentDescription(mediaRouteExpandCollapseButton.getExpandContentDescription());
                 }
-                View.OnClickListener onClickListener = mediaRouteExpandCollapseButton.n;
+                View.OnClickListener onClickListener = mediaRouteExpandCollapseButton.getOnClickListener();
                 if (onClickListener != null) {
                     onClickListener.onClick(view);
                     break;
                 }
                 break;
             default:
-                jk6 jk6Var = ((Toolbar) obj).a0;
+                jk6 jk6Var = ((Toolbar) obj).getMenu();
                 em3 em3Var = jk6Var != null ? jk6Var.b : null;
                 if (em3Var != null) {
                     em3Var.collapseActionView();

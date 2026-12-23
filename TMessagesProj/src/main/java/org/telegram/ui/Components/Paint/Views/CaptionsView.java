@@ -17,6 +17,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.VideoEditedInfo;
 import org.telegram.ui.Components.Paint.Swatch;
+import org.telegram.ui.Opexgram.d10;
 import org.telegram.ui.Stories.recorder.StoryCaptions;
 
 import java.util.ArrayList;
@@ -104,8 +105,6 @@ public class CaptionsView extends TextPaintView {
     }
 
     public interface PendingProvider {
-        /** The captions at {@code ms} of the video are still being made. */
-        boolean isPendingAt(long ms);
     }
 
     /** While the captions of the video's current moment are being made, the placeholder is shown in their place. */
@@ -240,8 +239,9 @@ public class CaptionsView extends TextPaintView {
                 break;
             }
         }
-        if (pendingProvider != null) {
-            setLoading(now == null && pendingProvider.isPendingAt(ms));
+        if (pendingProvider instanceof d10 && now == null) {
+            StoryCaptions captions = (StoryCaptions) ((d10) pendingProvider).b;
+            setLoading(captions.isPendingAt(ms));
         }
         final CharSequence text = now == null || now.text == null ? "" : now.text;
         if (now != current || !TextUtils.equals(text, getText())) {

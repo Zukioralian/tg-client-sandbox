@@ -1816,25 +1816,27 @@ public class PushListenerController {
                     SharedConfig.pushStringGetTimeStart = SystemClock.elapsedRealtime();
                     FirebaseApp.initializeApp(ApplicationLoader.applicationContext);
                     FirebaseMessaging.getInstance().getToken()
-                            .addOnCompleteListener(task -> {
-                                SharedConfig.pushStringGetTimeEnd = SystemClock.elapsedRealtime();
-                                if (!task.isSuccessful()) {
-                                    if (BuildVars.LOGS_ENABLED) {
-                                        FileLog.d("Failed to get regid");
-                                    }
-                                    SharedConfig.pushStringStatus = "__FIREBASE_FAILED__";
-                                    PushListenerController.sendRegistrationToServer(getPushType(), null);
-                                    return;
-                                }
-                                String token = task.getResult();
-                                if (!TextUtils.isEmpty(token)) {
-                                    PushListenerController.sendRegistrationToServer(getPushType(), token);
-                                }
-                            });
+                            .addOnCompleteListener(task -> a(this, task));
                 } catch (Throwable e) {
                     FileLog.e(e);
                 }
             });
+        }
+
+        public static void a(GooglePushListenerServiceProvider provider, com.google.android.gms.tasks.Task task) {
+            SharedConfig.pushStringGetTimeEnd = SystemClock.elapsedRealtime();
+            if (!task.isSuccessful()) {
+                if (BuildVars.LOGS_ENABLED) {
+                    FileLog.d("Failed to get regid");
+                }
+                SharedConfig.pushStringStatus = "__FIREBASE_FAILED__";
+                PushListenerController.sendRegistrationToServer(provider.getPushType(), null);
+                return;
+            }
+            String token = (String) task.getResult();
+            if (!TextUtils.isEmpty(token)) {
+                PushListenerController.sendRegistrationToServer(provider.getPushType(), token);
+            }
         }
 
         @Override

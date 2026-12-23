@@ -294,6 +294,13 @@ public class ProfileWalletCardDialog extends Dialog {
         root.addView(publicNote, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
     }
 
+    public static org.telegram.ui.Opexgram.l77 b(ProfileWalletCardDialog dialog, View view, org.telegram.ui.Opexgram.l77 windowInsets) {
+        org.telegram.ui.Opexgram.ml2 bars = AndroidUtilities.getDefaultWindowInsets(windowInsets, false);
+        dialog.insets = Insets.of(bars.a, bars.b, bars.c, bars.d);
+        dialog.root.requestLayout();
+        return org.telegram.ui.Opexgram.l77.b;
+    }
+
     /** Picks black or white note text by the brightness of the blur under it. */
     private void updateNoteColor() {
         boolean dark = Theme.isCurrentThemeDark();

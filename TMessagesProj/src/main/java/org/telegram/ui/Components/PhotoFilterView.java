@@ -1227,6 +1227,38 @@ public class PhotoFilterView extends FrameLayout implements FilterShaders.Filter
             mContext = context;
         }
 
+        public void b(int tool, int progress) {
+            if (tool == enhanceTool) {
+                enhanceValue = progress;
+            } else if (tool == highlightsTool) {
+                highlightsValue = progress;
+            } else if (tool == contrastTool) {
+                contrastValue = progress;
+            } else if (tool == exposureTool) {
+                exposureValue = progress;
+            } else if (tool == warmthTool) {
+                warmthValue = progress;
+            } else if (tool == saturationTool) {
+                saturationValue = progress;
+            } else if (tool == vignetteTool) {
+                vignetteValue = progress;
+            } else if (tool == shadowsTool) {
+                shadowsValue = progress;
+            } else if (tool == grainTool) {
+                grainValue = progress;
+            } else if (tool == sharpenTool) {
+                sharpenValue = progress;
+            } else if (tool == fadeTool) {
+                fadeValue = progress;
+            } else if (tool == softenSkinTool) {
+                softenSkinValue = progress;
+            }
+            if (eglThread != null) {
+                eglThread.requestRender(true);
+            }
+            updateFiltersEmpty();
+        }
+
         @Override
         public int getItemCount() {
             return rowsCount;
@@ -1243,37 +1275,7 @@ public class PhotoFilterView extends FrameLayout implements FilterShaders.Filter
             if (i == 0) {
                 PhotoEditToolCell cell = new PhotoEditToolCell(mContext, resourcesProvider);
                 view = cell;
-                cell.setSeekBarDelegate((i1, progress) -> {
-                    if (i1 == enhanceTool) {
-                        enhanceValue = progress;
-                    } else if (i1 == highlightsTool) {
-                        highlightsValue = progress;
-                    } else if (i1 == contrastTool) {
-                        contrastValue = progress;
-                    } else if (i1 == exposureTool) {
-                        exposureValue = progress;
-                    } else if (i1 == warmthTool) {
-                        warmthValue = progress;
-                    } else if (i1 == saturationTool) {
-                        saturationValue = progress;
-                    } else if (i1 == vignetteTool) {
-                        vignetteValue = progress;
-                    } else if (i1 == shadowsTool) {
-                        shadowsValue = progress;
-                    } else if (i1 == grainTool) {
-                        grainValue = progress;
-                    } else if (i1 == sharpenTool) {
-                        sharpenValue = progress;
-                    } else if (i1 == fadeTool) {
-                        fadeValue = progress;
-                    } else if (i1 == softenSkinTool) {
-                        softenSkinValue = progress;
-                    }
-                    if (eglThread != null) {
-                        eglThread.requestRender(true);
-                    }
-                    updateFiltersEmpty();
-                });
+                cell.setSeekBarDelegate(this::b);
             } else {
                 view = new PhotoEditRadioCell(mContext);
                 view.setOnClickListener(v -> {

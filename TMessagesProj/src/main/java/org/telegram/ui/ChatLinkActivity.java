@@ -302,6 +302,22 @@ public class ChatLinkActivity extends BaseFragment implements NotificationCenter
         }
     }
 
+    public static void h(ChatLinkActivity activity, AlertDialog dialog, int which) {
+        if (activity.isChannel && activity.info.linked_chat_id == 0) {
+            return;
+        }
+        AlertDialog[] dialogs = {new AlertDialog(activity.getParentActivity(), 3)};
+        TLRPC.TL_channels_setDiscussionGroup request = new TLRPC.TL_channels_setDiscussionGroup();
+        if (activity.isChannel) {
+            request.broadcast = MessagesController.getInputChannel(activity.currentChat);
+            request.group = new TLRPC.TL_inputChannelEmpty();
+        } else {
+            request.broadcast = new TLRPC.TL_inputChannelEmpty();
+            request.group = MessagesController.getInputChannel(activity.currentChat);
+        }
+        AndroidUtilities.runOnUIThread(() -> activity.getConnectionsManager().sendRequest(request, new org.telegram.ui.Opexgram.wd(activity, dialogs, (byte) 18)), 500L);
+    }
+
     @Override
     protected boolean useSimpleActionBar() {
         return true;

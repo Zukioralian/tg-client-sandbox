@@ -56,11 +56,13 @@ public class PillBulletinLayout extends Bulletin.Layout {
         textView.setText(text);
         content.addView(textView, LayoutHelper.createLinear(0, LayoutHelper.MATCH_PARENT, 1f, 12, 0, 0, 0));
         addView(content, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.CENTER));
-        blurredContent = new BlurVisibilityDrawable((canvas, alpha) -> {
-            int save = canvas.saveLayerAlpha(0, 0, getWidth(), getHeight(), alpha);
-            drawChild(canvas, content, getDrawingTime());
-            canvas.restoreToCount(save);
-        });
+        blurredContent = new BlurVisibilityDrawable((canvas, alpha) -> PillBulletinLayout.g(this, canvas, alpha));
+    }
+
+    public static void g(PillBulletinLayout layout, Canvas canvas, int alpha) {
+        int save = canvas.saveLayerAlpha(0, 0, layout.getWidth(), layout.getHeight(), alpha);
+        layout.drawChild(canvas, layout.content, layout.getDrawingTime());
+        canvas.restoreToCount(save);
     }
 
     public PillBulletinLayout(Context context, Theme.ResourcesProvider resourcesProvider, int iconRawId, CharSequence text) {

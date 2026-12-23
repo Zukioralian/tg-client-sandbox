@@ -1287,7 +1287,7 @@ public class Bulletin {
             dispatchDrawImpl(canvas, false, 255);
         }
 
-        protected void dispatchDrawImplBlur(Canvas canvas, int alpha) {
+        public void dispatchDrawImplBlur(Canvas canvas, int alpha) {
             dispatchDrawImpl(canvas, true, alpha);
         }
 
@@ -2555,6 +2555,12 @@ public class Bulletin {
 
         public static BulletinWindowLayout make(Context context, Delegate delegate) {
             return new BulletinWindow(context, delegate).container;
+        }
+
+        public static org.telegram.ui.Opexgram.l77 a(BulletinWindow window, View view, org.telegram.ui.Opexgram.l77 insets) {
+            window.applyInsets(org.telegram.messenger.AndroidUtilities.getDefaultWindowInsets(insets, false));
+            view.requestLayout();
+            return org.telegram.ui.Opexgram.l77.b;
         }
 
         public static BulletinWindowLayout make(Context context) {
