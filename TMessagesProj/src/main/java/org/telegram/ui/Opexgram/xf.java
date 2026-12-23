@@ -470,21 +470,20 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
             if (callback == null || this.V) {
                 return;
             }
-                if (this.d0 && (this.e0 & 1) != 0) {
-                    View decorView = this.f.getDecorView();
-                    nf nfVar = this.f0;
-                    decorView.removeCallbacks(nfVar);
-                    nfVar.run();
-                }
-                wf q = q(0);
-                zl3 zl3Var2 = q.h;
-                if (zl3Var2 == null || q.o || !callback.onPreparePanel(0, q.g, zl3Var2)) {
-                    return;
-                }
-                callback.onMenuOpened(108, q.h);
-                toolbar.showOverflowMenu();
+            if (this.d0 && (this.e0 & 1) != 0) {
+                View decorView = this.f.getDecorView();
+                nf nfVar = this.f0;
+                decorView.removeCallbacks(nfVar);
+                nfVar.run();
+            }
+            wf q = q(0);
+            zl3 zl3Var2 = q.h;
+            if (zl3Var2 == null || q.o || !callback.onPreparePanel(0, q.g, zl3Var2)) {
                 return;
             }
+            callback.onMenuOpened(108, q.h);
+            toolbar.showOverflowMenu();
+            return;
         }
         wf q2 = q(0);
         q2.n = true;
