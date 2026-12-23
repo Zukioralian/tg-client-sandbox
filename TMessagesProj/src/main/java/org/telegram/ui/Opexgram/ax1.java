@@ -402,6 +402,7 @@ public final class ax1 implements q81, zs1 {
             return new di(this, gu6Var, lv3VarArr[length][i5][i7]);
         }
         ax1.<RuntimeException>throwUnchecked(new wo(x93.j("Internal error: failed to encode \"", str, "\"")));
+        return null;
     }
 
     public final id3 m(UUID uuid, dr1 dr1Var) {
@@ -414,6 +415,7 @@ public final class ax1 implements q81, zs1 {
             Uri uri = Uri.EMPTY;
             wy8.l(uri, "The uri must be set.");
             ax1.<RuntimeException>throwUnchecked(new jd3(new y81(uri, 1, null, map, 0L, -1L, null, 0), uri, lb5.h, 0L, new IllegalStateException("No license URL")));
+        return null;
         }
         HashMap hashMap = new HashMap();
         UUID uuid2 = u60.f;
@@ -851,6 +853,7 @@ public final class ax1 implements q81, zs1 {
             return a;
         }
         ax1.<RuntimeException>throwUnchecked(u02.a());
+        return null;
     }
 
     public final gu6 x() {

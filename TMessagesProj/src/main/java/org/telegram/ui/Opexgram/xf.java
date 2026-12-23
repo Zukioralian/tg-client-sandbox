@@ -48,7 +48,7 @@ import org.telegram.tgnet.ConnectionsManager;
 
 public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
     public static final nv5 m0 = new nv5(0);
-    public static final int[] n0 = {R.attr.windowBackground};
+    public static final int[] n0 = {android.R.attr.windowBackground};
     public static final boolean o0 = !"robolectric".equals(Build.FINGERPRINT);
     public boolean E;
     public ViewGroup F;
