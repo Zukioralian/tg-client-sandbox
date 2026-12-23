@@ -1368,7 +1368,7 @@ public class hx6 extends ViewGroup {
 
     @Override // android.view.View
     public Parcelable onSaveInstanceState() {
-        ex6 ex6Var = new ex6(new u0(super.onSaveInstanceState()), null);
+        ex6 ex6Var = new ex6(super.onSaveInstanceState());
         ex6Var.c = this.mCurItem;
         jq4 jq4Var = this.mAdapter;
         if (jq4Var != null) {

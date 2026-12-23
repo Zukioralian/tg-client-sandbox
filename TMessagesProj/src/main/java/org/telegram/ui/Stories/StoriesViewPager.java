@@ -320,6 +320,28 @@ public class StoriesViewPager extends ViewPager {
         }
         return true;
     }
+    public static void n(StoriesViewPager pager, View page, float position) {
+        PageLayout pageLayout = (PageLayout) page;
+        if (Math.abs(position) >= 1f) {
+            pageLayout.setVisible(false);
+            AndroidUtilities.runOnUIThread(() -> {
+                if (pageLayout.day != null) pageLayout.peerStoryView.day = pageLayout.day;
+                pageLayout.peerStoryView.preloadMainImage(pageLayout.dialogId);
+            }, 16);
+            return;
+        }
+        if (!pageLayout.isVisible) {
+            pageLayout.setVisible(true);
+            if (pager.days != null) pageLayout.peerStoryView.setDay(pageLayout.dialogId, pageLayout.day, -1);
+            else pageLayout.peerStoryView.setDialogId(pageLayout.dialogId, -1);
+        }
+        pageLayout.peerStoryView.setOffset(position);
+        page.setCameraDistance(page.getWidth() * 15);
+        page.setPivotX(position < 0f ? page.getWidth() : 0f);
+        page.setPivotY(page.getHeight() * 0.5f);
+        page.setRotationY(90f * position);
+    }
+
     public static boolean eq(ArrayList<Integer> a, ArrayList<Integer> b) {
         if (a == null && b == null) return true;
         if (a == null || b == null) return false;

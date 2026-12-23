@@ -10,6 +10,16 @@ public abstract /* synthetic */ class rq5 {
         return source.i(clazz, options);
     }
 
+    public static void e(androidx.recyclerview.widget.RecyclerView recyclerView) {
+        recyclerView.stopScroll();
+        androidx.recyclerview.widget.k layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager instanceof androidx.recyclerview.widget.f) {
+            ((androidx.recyclerview.widget.f) layoutManager).scrollToPositionWithOffset(0, 0);
+        } else {
+            recyclerView.scrollToPosition(0);
+        }
+    }
+
     public static float A(float f, float f2, float f3, float f4) {
         return f4 - ((f + f2) / f3);
     }

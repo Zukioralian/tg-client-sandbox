@@ -51,6 +51,11 @@ public final class vb7 extends la7 implements l82, m82 {
     }
 
     @Override // o87
+    public final boolean e(android.os.Parcel parcel, int code) {
+        return false;
+    }
+
+    @Override // o87
     public final void f(com.google.android.gms.common.api.Status status, qq1 qq1Var) {
         throw new AbstractMethodError();
     }

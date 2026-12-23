@@ -36918,6 +36918,10 @@ public class ChatActivity extends BaseFragment implements
         }).start();
     }
 
+    public static void i7(org.telegram.ui.Opexgram.rg0 runnable, AlertDialog dialog, int which) {
+        runnable.run();
+    }
+
     public void openSearchWithText(String text) {
         boolean delay = false;
         if (savedMessagesHint != null && savedMessagesHint.shown()) {

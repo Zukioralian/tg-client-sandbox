@@ -4,6 +4,11 @@ import android.os.Parcelable;
 
 public final class ex6 extends u0 {
     public static final Parcelable.Creator<ex6> CREATOR = new t0((byte) 4);
+
+    public ex6(Parcelable parcelable) {
+        super(parcelable);
+        this.e = ex6.class.getClassLoader();
+    }
     public int c;
     public Parcelable d;
     public final ClassLoader e;
