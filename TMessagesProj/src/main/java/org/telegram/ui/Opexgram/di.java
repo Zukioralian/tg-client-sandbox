@@ -388,7 +388,13 @@ public class di implements ty2, il2, c53, y42 {
                 return true;
             }
             do {
-                String readLine = ((BufferedReader) this.b).readLine();
+                String readLine;
+                try {
+                    readLine = ((BufferedReader) this.b).readLine();
+                } catch (IOException exception) {
+                    di.<RuntimeException>throwUnchecked(exception);
+                    return false;
+                }
                 this.d = readLine;
                 if (readLine == null) {
                     return false;
@@ -441,9 +447,6 @@ public class di implements ty2, il2, c53, y42 {
                 }
                 xs1 xs1Var2 = b[i];
                 try {
-                } catch (EOFException unused) {
-                    if (((xs1) this.c) == null) {
-                    }
                 } catch (Throwable th) {
                     if (((xs1) this.c) == null && bc1Var.d != j) {
                         z = false;
@@ -469,7 +472,7 @@ public class di implements ty2, il2, c53, y42 {
             if (xs1Var3 == null) {
                 String str = "None of the available extractors (" + new gp2(", ", (byte) 0).d(ut8.b(sj2.r(b), new m50(b2))) + ") could read the stream.";
                 uri.getClass();
-                throw new wr6(str, pj2Var.f());
+                di.<RuntimeException>throwUnchecked(new wr6(str, pj2Var.f()));
             }
             xs1Var = xs1Var3;
         }
@@ -689,7 +692,7 @@ public class di implements ty2, il2, c53, y42 {
         py2Var.b();
     }
 
-    public final FileOutputStream X() {
+    public final FileOutputStream X() throws IOException {
         File file = (File) this.c;
         File file2 = (File) this.d;
         if (file2.exists()) {
@@ -729,14 +732,14 @@ public class di implements ty2, il2, c53, y42 {
     public final void b() {
         IOException iOException = (IOException) this.d;
         if (iOException != null) {
-            throw iOException;
+            di.<RuntimeException>throwUnchecked(iOException);
         }
         py2 py2Var = (py2) this.c;
         if (py2Var != null) {
             int i = py2Var.a;
             IOException iOException2 = py2Var.e;
             if (iOException2 != null && py2Var.f > i) {
-                throw iOException2;
+                di.<RuntimeException>throwUnchecked(iOException2);
             }
         }
     }
@@ -863,11 +866,7 @@ public class di implements ty2, il2, c53, y42 {
         if (list != null) {
             Iterator it = list.iterator();
             while (it.hasNext()) {
-                try {
-                    ((oj3) it.next()).a((rh3) this.c);
-                } catch (RemoteException e2) {
-                    ak7.g("MediaSessionLegacyStub", "Exception in " + ((rh3) this.c), e2);
-                }
+                ((oj3) it.next()).a((rh3) this.c);
             }
         }
     }
@@ -1110,7 +1109,7 @@ public class di implements ty2, il2, c53, y42 {
             i13 = i18;
         }
         if (i10 - i13 <= length / 16) {
-            throw s14.a();
+            di.<RuntimeException>throwUnchecked(s14.a());
         }
         int i19 = i10 - 1;
         int i20 = -1;
@@ -1298,6 +1297,11 @@ public class di implements ty2, il2, c53, y42 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> void throwUnchecked(Throwable throwable) throws T {
+        throw (T) throwable;
+    }
+
     public di(String str) {
         this((Object) new ob5(Executors.newSingleThreadExecutor(new xy0("ExoPlayer:Loader:".concat(str), (byte) 1)), new bq2((byte) 9)), (byte) 2);
         String str2 = et6.a;

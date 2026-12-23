@@ -160,6 +160,31 @@ public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6, zs1 
         throw new UnsupportedOperationException();
     }
 
+    public ls o(android.content.Context context, String module, lm1 policy) {
+        int local;
+        int remote;
+        int selection;
+        if (this.a != 27) {
+            local = policy.d(context, module);
+            remote = policy.c(context, module, true);
+            selection = local == 0 && remote == 0 ? 0 : (remote >= local ? 1 : -1);
+        } else {
+            remote = policy.c(context, module, true);
+            if (remote != 0) {
+                local = 0;
+                selection = 1;
+            } else {
+                local = policy.d(context, module);
+                selection = local == 0 ? 0 : -1;
+            }
+        }
+        ls result = new ls();
+        result.a = local;
+        result.b = remote;
+        result.c = selection;
+        return result;
+    }
+
     @Override
     public float getAnimatedImeBottomInset() {
         return 0.0f;
