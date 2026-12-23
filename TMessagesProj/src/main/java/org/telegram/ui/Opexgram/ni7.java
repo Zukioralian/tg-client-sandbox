@@ -104,7 +104,7 @@ public final class ni7 {
     }
 
     public static wf8 c(JSONObject jSONObject) {
-        MediaError.b(jSONObject);
+        CastSdkAdapter.mediaError(jSONObject);
         wf8 wf8Var = new wf8((byte) 25);
         Pattern pattern = ua0.a;
         if (jSONObject.has("customData")) {
@@ -322,6 +322,7 @@ public final class ni7 {
     }
 
     public final long o() {
+        long r3 = 0L;
         ce3 ce3Var;
         jl3 jl3Var = this.f;
         MediaInfo mediaInfo = jl3Var == null ? null : jl3Var.a;
@@ -340,11 +341,11 @@ public final class ni7 {
                         return Math.min(longValue, r3);
                     }
                     MediaInfo mediaInfo2 = jl3Var2 == null ? null : jl3Var2.a;
-                    if ((mediaInfo2 != null ? mediaInfo2.e : 0L) >= 0) {
+                    if ((mediaInfo2 != null ? mediaInfo2.getStreamDuration() : 0L) >= 0) {
                         long longValue2 = l.longValue();
                         jl3 jl3Var4 = this.f;
                         MediaInfo mediaInfo3 = jl3Var4 != null ? jl3Var4.a : null;
-                        return Math.min(longValue2, mediaInfo3 != null ? mediaInfo3.e : 0L);
+                        return Math.min(longValue2, mediaInfo3 != null ? mediaInfo3.getStreamDuration() : 0L);
                     }
                 }
                 return l.longValue();
@@ -354,7 +355,7 @@ public final class ni7 {
                 r3 = jl3Var.h;
                 int i = jl3Var.e;
                 if (d != 0.0d && i == 2) {
-                    return b(r3, d, mediaInfo.e);
+                    return b(r3, d, mediaInfo.getStreamDuration());
                 }
             }
         }

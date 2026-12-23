@@ -19,13 +19,13 @@ public final class kd7 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         w03 w03Var = c;
-        Status status = Status.h;
+        Status status = Status.RESULT_INTERNAL_ERROR;
         try {
             HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://accounts.google.com/o/oauth2/revoke?token=".concat(this.a)).openConnection();
             httpURLConnection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
             int responseCode = httpURLConnection.getResponseCode();
             if (responseCode == 200) {
-                status = Status.e;
+                status = Status.RESULT_SUCCESS;
             } else {
                 Log.e(w03Var.b, w03Var.b("Unable to revoke access!", new Object[0]));
             }
@@ -35,6 +35,6 @@ public final class kd7 implements Runnable {
         } catch (Exception e2) {
             Log.e(w03Var.b, w03Var.b("Exception when revoking access: ".concat(String.valueOf(e2.toString())), new Object[0]));
         }
-        this.b.a(status);
+        this.b.setResult(status);
     }
 }

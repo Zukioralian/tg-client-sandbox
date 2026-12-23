@@ -191,14 +191,7 @@ public final class a76 implements xl3, pb5, lb7, OnFailureListener, jx2, OnCompl
 
     @Override // xl3
     public final void i(zl3 zl3Var) {
-        Toolbar toolbar = (Toolbar) this.b;
-        r5 r5Var = toolbar.a.F;
-        if (r5Var == null || !r5Var.k()) {
-            Iterator it = toolbar.S.b.iterator();
-            while (it.hasNext()) {
-                ((f22) ((um3) it.next())).a.s(zl3Var);
-            }
-        }
+        androidx.appcompat.widget.OpexgramToolbarBridge.prepareMenu((Toolbar) this.b, zl3Var);
     }
 
     @Override // lb7

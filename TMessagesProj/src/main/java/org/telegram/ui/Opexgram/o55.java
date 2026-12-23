@@ -77,37 +77,11 @@ public final class o55 extends x2 {
         this.s = null;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:101:0x0283  */
-    /* JADX WARN: Removed duplicated region for block: B:104:0x029f  */
-    /* JADX WARN: Removed duplicated region for block: B:107:0x02bc  */
-    /* JADX WARN: Removed duplicated region for block: B:110:0x02d8  */
-    /* JADX WARN: Removed duplicated region for block: B:113:0x02f3  */
-    /* JADX WARN: Removed duplicated region for block: B:116:0x030f  */
-    /* JADX WARN: Removed duplicated region for block: B:119:0x032b  */
-    /* JADX WARN: Removed duplicated region for block: B:136:0x0337  */
-    /* JADX WARN: Removed duplicated region for block: B:137:0x0321  */
-    /* JADX WARN: Removed duplicated region for block: B:138:0x0305  */
-    /* JADX WARN: Removed duplicated region for block: B:139:0x02e9  */
-    /* JADX WARN: Removed duplicated region for block: B:140:0x02ce  */
-    /* JADX WARN: Removed duplicated region for block: B:141:0x02b2  */
-    /* JADX WARN: Removed duplicated region for block: B:142:0x0295  */
-    /* JADX WARN: Removed duplicated region for block: B:143:0x0279  */
-    /* JADX WARN: Removed duplicated region for block: B:144:0x025d  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x020f  */
-    /* JADX WARN: Removed duplicated region for block: B:98:0x0267  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static o55 b(JSONObject jSONObject) {
+    public static o55 b(JSONObject jSONObject) throws JSONException {
         ArrayList arrayList;
         dq dqVar;
         wp wpVar;
         ml mlVar;
-        int i;
-        lh7 lh7Var;
-        lh7 b;
-        xm9 xm9Var;
-        ip9 ip9Var;
         JSONArray jSONArray;
         String str;
         ArrayList arrayList2;
@@ -160,8 +134,13 @@ public final class o55 extends x2 {
                         } else {
                             str2 = str3;
                             try {
-                                hashSet.add(Transport.a(string2));
-                            } catch (jn6 unused2) {
+                                if (string2.equals("hybrid")) {
+                                    vq8 flags = (vq8) gq8.b.a.a;
+                                    vq8.a.a();
+                                    throw null;
+                                }
+                                hashSet.add(Transport.fromString(string2));
+                            } catch (Transport.UnsupportedTransportException unused2) {
                                 Log.w("Transport", "Ignoring unrecognized transport ".concat(string2));
                             }
                         }
@@ -193,58 +172,37 @@ public final class o55 extends x2 {
             if (jSONObject7.has("appid")) {
                 xt1Var = new xt1(jSONObject7.getString("appid"));
             }
-            xt1 xt1Var2 = xt1Var;
-            if (!jSONObject7.has("prf")) {
-                i = 0;
-                if (jSONObject7.has("prfAlreadyHashed")) {
-                    b = lh7.b(jSONObject7.getJSONObject("prfAlreadyHashed"), true);
-                } else {
-                    lh7Var = null;
-                    if (jSONObject7.has("cableAuthenticationExtension")) {
-                        xm9Var = null;
-                    } else {
-                        JSONArray jSONArray5 = jSONObject7.getJSONArray("cableAuthenticationExtension");
-                        ArrayList arrayList5 = new ArrayList();
-                        while (i < jSONArray5.length()) {
-                            JSONObject jSONObject8 = jSONArray5.getJSONObject(i);
-                            arrayList5.add(new ij9(jSONObject8.getLong("version"), Base64.decode(jSONObject8.getString("clientEid"), 11), Base64.decode(jSONObject8.getString("authenticatorEid"), 11), Base64.decode(jSONObject8.getString("sessionPreKey"), 11)));
-                            i++;
-                        }
-                        xm9Var = new xm9(arrayList5);
-                    }
-                    xs6 xs6Var = !jSONObject7.has("userVerificationMethodExtension") ? new xs6(jSONObject7.getJSONObject("userVerificationMethodExtension").getBoolean("uvm")) : null;
-                    wr9 wr9Var = !jSONObject7.has("google_multiAssertionExtension") ? new wr9(jSONObject7.getJSONObject("google_multiAssertionExtension").getBoolean("requestForMultiAssertion")) : null;
-                    ef7 ef7Var = !jSONObject7.has("google_sessionIdExtension") ? new ef7(jSONObject7.getJSONObject("google_sessionIdExtension").getInt("sessionId")) : null;
-                    pf7 pf7Var = !jSONObject7.has("google_silentVerificationExtension") ? new pf7(jSONObject7.getJSONObject("google_silentVerificationExtension").getBoolean("silentVerification")) : null;
-                    if (jSONObject7.has("devicePublicKeyExtension")) {
-                        ip9Var = null;
-                    } else {
-                        jSONObject7.getJSONObject("devicePublicKeyExtension").getBoolean("devicePublicKey");
-                        ip9Var = new ip9();
-                    }
-                    wpVar = new wp(xt1Var2, xm9Var, xs6Var, wr9Var, ef7Var, pf7Var, ip9Var, !jSONObject7.has("google_tunnelServerIdExtension") ? new gg7(jSONObject7.getJSONObject("google_tunnelServerIdExtension").getString("tunnelServerId")) : null, !jSONObject7.has("google_thirdPartyPaymentExtension") ? new b92(jSONObject7.getJSONObject("google_thirdPartyPaymentExtension").getBoolean("thirdPartyPayment")) : null, lh7Var, !jSONObject7.has("txAuthSimple") ? new wj7(jSONObject7.getString("txAuthSimple")) : null, null);
-                }
-            } else {
+            lh7 lh7Var;
+            if (jSONObject7.has("prf")) {
                 if (jSONObject7.has("prfAlreadyHashed")) {
                     throw new JSONException("both prf and prfAlreadyHashed extensions found");
                 }
-                i = 0;
-                b = lh7.b(jSONObject7.getJSONObject("prf"), false);
+                lh7Var = lh7.b(jSONObject7.getJSONObject("prf"), false);
+            } else if (jSONObject7.has("prfAlreadyHashed")) {
+                lh7Var = lh7.b(jSONObject7.getJSONObject("prfAlreadyHashed"), true);
+            } else {
+                lh7Var = null;
             }
-            lh7Var = b;
+            xm9 xm9Var = null;
             if (jSONObject7.has("cableAuthenticationExtension")) {
+                JSONArray entries = jSONObject7.getJSONArray("cableAuthenticationExtension");
+                ArrayList values = new ArrayList();
+                for (int index = 0; index < entries.length(); index++) {
+                    JSONObject entry = entries.getJSONObject(index);
+                    values.add(new ij9(entry.getLong("version"), Base64.decode(entry.getString("clientEid"), 11), Base64.decode(entry.getString("authenticatorEid"), 11), Base64.decode(entry.getString("sessionPreKey"), 11)));
+                }
+                xm9Var = new xm9(values);
             }
-            if (!jSONObject7.has("userVerificationMethodExtension")) {
-            }
-            if (!jSONObject7.has("google_multiAssertionExtension")) {
-            }
-            if (!jSONObject7.has("google_sessionIdExtension")) {
-            }
-            if (!jSONObject7.has("google_silentVerificationExtension")) {
-            }
+            xs6 xs6Var = jSONObject7.has("userVerificationMethodExtension") ? new xs6(jSONObject7.getJSONObject("userVerificationMethodExtension").getBoolean("uvm")) : null;
+            wr9 wr9Var = jSONObject7.has("google_multiAssertionExtension") ? new wr9(jSONObject7.getJSONObject("google_multiAssertionExtension").getBoolean("requestForMultiAssertion")) : null;
+            ef7 ef7Var = jSONObject7.has("google_sessionIdExtension") ? new ef7(jSONObject7.getJSONObject("google_sessionIdExtension").getInt("sessionId")) : null;
+            pf7 pf7Var = jSONObject7.has("google_silentVerificationExtension") ? new pf7(jSONObject7.getJSONObject("google_silentVerificationExtension").getBoolean("silentVerification")) : null;
+            ip9 ip9Var = null;
             if (jSONObject7.has("devicePublicKeyExtension")) {
+                jSONObject7.getJSONObject("devicePublicKeyExtension").getBoolean("devicePublicKey");
+                ip9Var = new ip9();
             }
-            wpVar = new wp(xt1Var2, xm9Var, xs6Var, wr9Var, ef7Var, pf7Var, ip9Var, !jSONObject7.has("google_tunnelServerIdExtension") ? new gg7(jSONObject7.getJSONObject("google_tunnelServerIdExtension").getString("tunnelServerId")) : null, !jSONObject7.has("google_thirdPartyPaymentExtension") ? new b92(jSONObject7.getJSONObject("google_thirdPartyPaymentExtension").getBoolean("thirdPartyPayment")) : null, lh7Var, !jSONObject7.has("txAuthSimple") ? new wj7(jSONObject7.getString("txAuthSimple")) : null, null);
+            wpVar = new wp(xt1Var, xm9Var, xs6Var, wr9Var, ef7Var, pf7Var, ip9Var, jSONObject7.has("google_tunnelServerIdExtension") ? new gg7(jSONObject7.getJSONObject("google_tunnelServerIdExtension").getString("tunnelServerId")) : null, jSONObject7.has("google_thirdPartyPaymentExtension") ? new b92(jSONObject7.getJSONObject("google_thirdPartyPaymentExtension").getBoolean("thirdPartyPayment")) : null, lh7Var, jSONObject7.has("txAuthSimple") ? new wj7(jSONObject7.getString("txAuthSimple")) : null, null);
         } else {
             wpVar = null;
         }

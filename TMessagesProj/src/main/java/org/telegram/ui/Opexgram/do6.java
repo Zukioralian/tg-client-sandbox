@@ -408,7 +408,8 @@ public final class do6 {
             return;
         }
         if (f(j)) {
-            for (Map.Entry entry : treeMap.entrySet()) {
+            for (Object item : treeMap.entrySet()) {
+                Map.Entry entry = (Map.Entry) item;
                 String str6 = (String) entry.getKey();
                 CharSequence charSequence = ((l61) entry.getValue()).a;
                 charSequence.getClass();
@@ -427,12 +428,16 @@ public final class do6 {
                     }
                     if (e2.charAt(length) == ' ') {
                         length--;
-                    } else if (e2.charAt(length) != '\n') {
-                        e2.append('\n');
+                    } else {
+                        if (e2.charAt(length) != '\n') {
+                            e2.append('\n');
+                        }
+                        break;
                     }
                 }
             }
-            for (Map.Entry entry2 : treeMap.entrySet()) {
+            for (Object item : treeMap.entrySet()) {
+                Map.Entry entry2 = (Map.Entry) item;
                 String str7 = (String) entry2.getKey();
                 CharSequence charSequence2 = ((l61) entry2.getValue()).a;
                 charSequence2.getClass();

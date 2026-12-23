@@ -9,6 +9,31 @@ public final class zd7 implements z45 {
         this.a = obj;
     }
 
+    public zd7(org.json.JSONObject json) throws org.json.JSONException {
+        this.a = new ye3(json);
+    }
+
+    public final ye3 g() {
+        ye3 item = (ye3) this.a;
+        if (item.a == null) {
+            bq2.j("media cannot be null.");
+            return null;
+        }
+        if (!Double.isNaN(item.d) && item.d < 0.0d) {
+            bq2.j("startTime cannot be negative or NaN.");
+            return null;
+        }
+        if (Double.isNaN(item.e)) {
+            bq2.j("playbackDuration cannot be NaN.");
+            return null;
+        }
+        if (Double.isNaN(item.f) || item.f < 0.0d) {
+            bq2.j("preloadTime cannot be negative or Nan.");
+            return null;
+        }
+        return item;
+    }
+
     public zd7(byte state) {
         this(state == 2 ? new bq9(to9.b, descriptorMessageInfoFactory()) : state == 13 ? new j56(xq6.b) : Byte.valueOf(state));
     }

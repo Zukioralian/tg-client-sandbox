@@ -22,7 +22,7 @@ public final class af7 {
                 Parcel p = jh7Var.p();
                 int i = wp7.a;
                 p.writeInt(0);
-                jh7Var.t(p, 1);
+                CastSdkAdapter.call(jh7Var, p, 1);
             } catch (RemoteException e) {
                 sa0.m.a(e, "Unable to call %s on %s.", "onConnected", vh7.class.getSimpleName());
             }

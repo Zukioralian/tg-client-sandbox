@@ -38,7 +38,7 @@ public final /* synthetic */ class pn7 implements Runnable {
                         jh7 jh7Var = (jh7) vh7Var;
                         Parcel p = jh7Var.p();
                         wp7.c(p, sz0Var);
-                        jh7Var.t(p, 3);
+                        CastSdkAdapter.call(jh7Var, p, 3);
                     } catch (RemoteException e) {
                         sa0.m.a(e, "Unable to call %s on %s.", "onDisconnected", vh7.class.getSimpleName());
                     }
@@ -79,7 +79,7 @@ public final /* synthetic */ class pn7 implements Runnable {
                         jh7 jh7Var = (jh7) vh7Var;
                         Parcel p = jh7Var.p();
                         wp7.c(p, sz0Var);
-                        jh7Var.t(p, 3);
+                        CastSdkAdapter.call(jh7Var, p, 3);
                     } catch (RemoteException e) {
                         sa0.m.a(e, "Unable to call %s on %s.", "onConnectionFailed", vh7.class.getSimpleName());
                     }
@@ -115,7 +115,7 @@ public final /* synthetic */ class pn7 implements Runnable {
                                 jh7 jh7Var = (jh7) vh7Var;
                                 Parcel p = jh7Var.p();
                                 p.writeInt(i);
-                                jh7Var.t(p, 2);
+                                CastSdkAdapter.call(jh7Var, p, 2);
                             } catch (RemoteException e) {
                                 sa0.m.a(e, "Unable to call %s on %s.", "onConnectionSuspended", vh7.class.getSimpleName());
                             }

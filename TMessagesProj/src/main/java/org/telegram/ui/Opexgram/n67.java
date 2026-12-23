@@ -11,17 +11,19 @@ import androidx.appcompat.widget.ActionBarContainer;
 import androidx.appcompat.widget.ActionBarContextView;
 import androidx.appcompat.widget.ActionBarOverlayLayout;
 import androidx.appcompat.widget.Toolbar;
+import androidx.appcompat.widget.DecorToolbar;
+import androidx.core.view.ViewPropertyAnimatorCompat;
 import java.util.ArrayList;
 import java.util.WeakHashMap;
 
-public final class n67 implements e5 {
+public final class n67 implements e5, ActionBarOverlayLayout.ActionBarVisibilityCallback {
     public static final AccelerateInterpolator x = new AccelerateInterpolator();
     public static final DecelerateInterpolator y = new DecelerateInterpolator();
     public Context a;
     public Context b;
     public ActionBarOverlayLayout c;
     public ActionBarContainer d;
-    public sa1 e;
+    public DecorToolbar e;
     public ActionBarContextView f;
     public final View g;
     public boolean h;
@@ -44,15 +46,12 @@ public final class n67 implements e5 {
     public n67(Activity activity, boolean z) {
         View decorView = activity.getWindow().getDecorView();
         b(decorView);
-        if (z) {
-            return;
-        }
-        this.g = decorView.findViewById(R.id.content);
+        this.g = z ? null : decorView.findViewById(R.id.content);
     }
 
     public final void a(boolean z) {
-        kx6 i;
-        kx6 kx6Var;
+        ViewPropertyAnimatorCompat first;
+        ViewPropertyAnimatorCompat second;
         boolean z2 = this.q;
         if (z) {
             if (!z2) {
@@ -74,57 +73,34 @@ public final class n67 implements e5 {
         ActionBarContainer actionBarContainer = this.d;
         WeakHashMap weakHashMap = mw6.a;
         boolean isLaidOut = actionBarContainer.isLaidOut();
-        sa1 sa1Var = this.e;
+        DecorToolbar toolbar = this.e;
         if (!isLaidOut) {
-            if (z) {
-                ((ok6) sa1Var).a.setVisibility(4);
-                this.f.setVisibility(0);
-                return;
-            } else {
-                ((ok6) sa1Var).a.setVisibility(0);
-                this.f.setVisibility(8);
-                return;
-            }
+            toolbar.setVisibility(z ? View.INVISIBLE : View.VISIBLE);
+            this.f.setVisibility(z ? View.VISIBLE : View.GONE);
+            return;
         }
         if (z) {
-            ok6 ok6Var = (ok6) sa1Var;
-            i = mw6.a(ok6Var.a);
-            i.a(0.0f);
-            i.c(100L);
-            i.d(new nk6(ok6Var, 4));
-            kx6Var = this.f.i(0, 200L);
+            first = toolbar.setupAnimatorToVisibility(View.INVISIBLE, 100L);
+            second = this.f.setupAnimatorToVisibility(View.VISIBLE, 200L);
         } else {
-            ok6 ok6Var2 = (ok6) sa1Var;
-            kx6 a = mw6.a(ok6Var2.a);
-            a.a(1.0f);
-            a.c(200L);
-            a.d(new nk6(ok6Var2, 0));
-            i = this.f.i(8, 100L);
-            kx6Var = a;
+            first = this.f.setupAnimatorToVisibility(View.GONE, 100L);
+            second = toolbar.setupAnimatorToVisibility(View.VISIBLE, 200L);
         }
-        mx6 mx6Var = new mx6();
-        ArrayList arrayList = (ArrayList) mx6Var.c;
-        arrayList.add(i);
-        View view = (View) i.a.get();
-        long duration = view != null ? view.animate().getDuration() : 0L;
-        View view2 = (View) kx6Var.a.get();
-        if (view2 != null) {
-            view2.animate().setStartDelay(duration);
-        }
-        arrayList.add(kx6Var);
-        mx6Var.b();
+        second.setStartDelay(first.getDuration());
+        first.start();
+        second.start();
     }
 
     public final void b(View view) {
-        sa1 wrapper;
+        DecorToolbar wrapper;
         ActionBarOverlayLayout actionBarOverlayLayout = (ActionBarOverlayLayout) view.findViewById(2131296413);
         this.c = actionBarOverlayLayout;
         if (actionBarOverlayLayout != null) {
             actionBarOverlayLayout.setActionBarVisibilityCallback(this);
         }
         KeyEvent.Callback findViewById = view.findViewById(2131296305);
-        if (findViewById instanceof sa1) {
-            wrapper = (sa1) findViewById;
+        if (findViewById instanceof DecorToolbar) {
+            wrapper = (DecorToolbar) findViewById;
         } else {
             if (!(findViewById instanceof Toolbar)) {
                 throw new IllegalStateException("Can't make a decor toolbar out of ".concat(findViewById != null ? findViewById.getClass().getSimpleName() : "null"));
@@ -135,32 +111,30 @@ public final class n67 implements e5 {
         this.f = (ActionBarContextView) view.findViewById(2131296313);
         ActionBarContainer actionBarContainer = (ActionBarContainer) view.findViewById(2131296307);
         this.d = actionBarContainer;
-        sa1 sa1Var = this.e;
-        if (sa1Var == null || this.f == null || actionBarContainer == null) {
+        DecorToolbar toolbar = this.e;
+        if (toolbar == null || this.f == null || actionBarContainer == null) {
             le6.f(n67.class.getSimpleName().concat(" can only be used with a compatible window decor layout"));
             return;
         }
-        Context context = ((ok6) sa1Var).a.getContext();
+        Context context = toolbar.getContext();
         this.a = context;
-        if ((((ok6) this.e).b & 4) != 0) {
+        if ((this.e.getDisplayOptions() & 4) != 0) {
             this.h = true;
         }
         int i = context.getApplicationInfo().targetSdkVersion;
-        this.e.getClass();
         if (context.getResources().getBoolean(2131034112)) {
             this.d.setTabContainer(null);
-            ((ok6) this.e).getClass();
+            this.e.setEmbeddedTabView(null);
         } else {
-            ((ok6) this.e).getClass();
+            this.e.setEmbeddedTabView(null);
             this.d.setTabContainer(null);
         }
-        this.e.getClass();
-        ((ok6) this.e).a.setCollapsible(false);
+        this.e.setCollapsible(false);
         this.c.setHasNonEmbeddedTabs(false);
         TypedArray obtainStyledAttributes = this.a.obtainStyledAttributes(null, w75.a, 2130968581, 0);
         if (obtainStyledAttributes.getBoolean(14, false)) {
             ActionBarOverlayLayout actionBarOverlayLayout2 = this.c;
-            if (!actionBarOverlayLayout2.l) {
+            if (!actionBarOverlayLayout2.isInOverlayMode()) {
                 le6.f("Action bar must be in overlay mode (Window.FEATURE_OVERLAY_ACTION_BAR) to enable hide on content scroll");
                 return;
             } else {
@@ -182,10 +156,9 @@ public final class n67 implements e5 {
             return;
         }
         int i = z ? 4 : 0;
-        ok6 ok6Var = (ok6) this.e;
-        int i2 = ok6Var.b;
+        int i2 = this.e.getDisplayOptions();
         this.h = true;
-        ok6Var.a((i & 4) | (i2 & (-5)));
+        this.e.setDisplayOptions((i & 4) | (i2 & (-5)));
     }
 
     public final void d(boolean z) {
@@ -212,8 +185,9 @@ public final class n67 implements e5 {
                 ArrayList arrayList = (ArrayList) mx6Var2.c;
                 float f = -this.d.getHeight();
                 if (z) {
-                    this.d.getLocationInWindow(new int[]{0, 0});
-                    f -= r13[1];
+                    int[] location = new int[]{0, 0};
+                    this.d.getLocationInWindow(location);
+                    f -= location[1];
                 }
                 kx6 a = mw6.a(this.d);
                 a.e(f);
@@ -262,8 +236,9 @@ public final class n67 implements e5 {
             this.d.setTranslationY(0.0f);
             float f2 = -this.d.getHeight();
             if (z) {
-                this.d.getLocationInWindow(new int[]{0, 0});
-                f2 -= r13[1];
+                int[] location = new int[]{0, 0};
+                this.d.getLocationInWindow(location);
+                f2 -= location[1];
             }
             this.d.setTranslationY(f2);
             mx6 mx6Var4 = new mx6();
@@ -312,7 +287,41 @@ public final class n67 implements e5 {
         }
     }
 
+    @Override public void onWindowVisibilityChanged(int visibility) {
+        this.n = visibility;
+    }
+
+    @Override public void showForSystem() {
+        if (this.p) {
+            this.p = false;
+            d(true);
+        }
+    }
+
+    @Override public void hideForSystem() {
+        if (!this.p) {
+            this.p = true;
+            d(true);
+        }
+    }
+
+    @Override public void enableContentAnimations(boolean enabled) {
+        this.o = enabled;
+    }
+
+    @Override public void onContentScrollStarted() {
+        if (this.s != null) {
+            this.s.a();
+            this.s = null;
+        }
+    }
+
+    @Override public void onContentScrollStopped() {
+        // The DEX overlay has no action-bar callback on scroll completion.
+    }
+
     public n67(zf zfVar) {
+        this.g = null;
         b(zfVar.getWindow().getDecorView());
     }
 }

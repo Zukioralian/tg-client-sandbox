@@ -6,4 +6,8 @@ public final class sm {
     public sm() {
         this.a = (byte) 3;
     }
+
+    public sm(int value) {
+        this.a = (byte) value;
+    }
 }

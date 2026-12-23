@@ -46,7 +46,7 @@ public final class t85 extends TimerTask {
                         basePendingResult = sb5.t();
                     }
                     ve3Var.k = basePendingResult;
-                    basePendingResult.i(new gf9(ve3Var, (byte) 1));
+                    basePendingResult.setResultCallback(new gf9(ve3Var, (byte) 1));
                     arrayDeque.clear();
                     break;
                 }

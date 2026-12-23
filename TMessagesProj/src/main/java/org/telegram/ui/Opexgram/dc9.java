@@ -445,7 +445,7 @@ public final class dc9 implements jy0, ei8, g44, ag2, k83, v41, pu0, qu4, cm7, z
     }
 
     @Override // qu4
-    public final /* bridge */ /* synthetic */ Object j(oe5 oe5Var) {
+    public final /* bridge */ /* synthetic */ Object j(com.google.android.gms.common.api.Result oe5Var) {
         return null;
     }
 

@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.util.Log;
 import com.google.android.gms.common.api.Status;
 
-public final /* synthetic */ class gf9 {
+public final /* synthetic */ class gf9 implements com.google.android.gms.common.api.ResultCallback<com.google.android.gms.common.api.Result> {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ve3 b;
 
@@ -11,17 +11,18 @@ public final /* synthetic */ class gf9 {
         this.b = ve3Var;
     }
 
-    public final void a(oe5 oe5Var) {
+    @Override
+    public final void onResult(com.google.android.gms.common.api.Result oe5Var) {
         byte b = this.a;
         ve3 ve3Var = this.b;
         im7 im7Var = (im7) oe5Var;
         switch (b) {
             case 0:
                 Status g = im7Var.g();
-                int i = g.a;
+                int i = g.getStatusCode();
                 if (i != 0) {
                     y03 y03Var = ve3Var.a;
-                    Log.w(y03Var.a, y03Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + g.b, new Object[0]));
+                    Log.w(y03Var.a, y03Var.d("Error fetching queue item ids, statusCode=" + i + ", statusMessage=" + g.getStatusMessage(), new Object[0]));
                 }
                 ve3Var.l = null;
                 if (!ve3Var.h.isEmpty()) {
@@ -34,10 +35,10 @@ public final /* synthetic */ class gf9 {
                 break;
             default:
                 Status g2 = im7Var.g();
-                int i2 = g2.a;
+                int i2 = g2.getStatusCode();
                 if (i2 != 0) {
                     y03 y03Var2 = ve3Var.a;
-                    Log.w(y03Var2.a, y03Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + g2.b, new Object[0]));
+                    Log.w(y03Var2.a, y03Var2.d("Error fetching queue items, statusCode=" + i2 + ", statusMessage=" + g2.getStatusMessage(), new Object[0]));
                 }
                 ve3Var.k = null;
                 if (!ve3Var.h.isEmpty()) {

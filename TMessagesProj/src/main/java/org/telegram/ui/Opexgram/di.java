@@ -845,6 +845,7 @@ public class di implements ty2, il2, c53, y42 {
     @Override // y42
     public final void onSuccess(Object obj) {
         ph3 ph3Var = (ph3) obj;
+        ((pj3) this.d).g.remove((qj3) this.b);
         List list = (List) ((pj3) this.d).h.remove((qj3) this.b);
         if (((pj3) this.d).i.i() || ph3Var == null) {
             return;
@@ -866,7 +867,12 @@ public class di implements ty2, il2, c53, y42 {
         if (list != null) {
             Iterator it = list.iterator();
             while (it.hasNext()) {
-                ((oj3) it.next()).a((rh3) this.c);
+                oj3 callback = (oj3) it.next();
+                try {
+                    callback.a((rh3) this.c);
+                } catch (android.os.RemoteException exception) {
+                    ak7.g("MediaSessionLegacyStub", "Exception in " + this.c, exception);
+                }
             }
         }
     }

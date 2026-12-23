@@ -21,7 +21,7 @@ public final class or5 {
             um7 um7Var = new um7(pr5Var);
             Parcel p = ck7Var.p();
             wp7.d(p, um7Var);
-            ck7Var.t(p, 2);
+            CastSdkAdapter.call(ck7Var, p, 2);
         } catch (RemoteException e) {
             c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", ck7.class.getSimpleName());
         }
@@ -37,7 +37,7 @@ public final class or5 {
             int i = wp7.a;
             p.writeInt(1);
             p.writeInt(z ? 1 : 0);
-            ck7Var.t(p, 6);
+            CastSdkAdapter.call(ck7Var, p, 6);
         } catch (RemoteException e) {
             y03Var.a(e, "Unable to call %s on %s.", "endCurrentSession", ck7.class.getSimpleName());
         }
@@ -56,7 +56,7 @@ public final class or5 {
         vy8.e("Must be called from the main thread.");
         try {
             ck7 ck7Var = this.a;
-            Parcel r = ck7Var.r(ck7Var.p(), 1);
+            Parcel r = CastSdkAdapter.query(ck7Var, ck7Var.p(), 1);
             xh2 r2 = p44.r(r.readStrongBinder());
             r.recycle();
             return (jr5) p44.s(r2);

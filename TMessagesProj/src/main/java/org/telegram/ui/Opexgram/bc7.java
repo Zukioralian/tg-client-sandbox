@@ -39,7 +39,7 @@ public final class bc7 extends mc7 {
         Map map = (Map) by5Var.b;
         wu wuVar = this.b;
         map.put(wuVar, valueOf);
-        wuVar.b(new dd7(by5Var, wuVar));
+        wuVar.addStatusListener(new dd7(by5Var, wuVar));
     }
 
     @Override // mc7

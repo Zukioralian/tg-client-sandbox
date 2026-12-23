@@ -41,7 +41,7 @@ public final class x82 extends i82 {
         kb7 kb7Var = this.i;
         if (z) {
             BasePendingResult z56Var = new z56(kb7Var, b);
-            z56Var.a(Status.e);
+            z56Var.setResult(Status.RESULT_SUCCESS);
             basePendingResult = z56Var;
         } else {
             wd7 wd7Var = new wd7(kb7Var, (byte) 0);

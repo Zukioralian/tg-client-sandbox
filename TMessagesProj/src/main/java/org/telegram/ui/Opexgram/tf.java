@@ -274,16 +274,8 @@ public final class tf implements Window.Callback {
         this.a.onWindowFocusChanged(z);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:60:0x017d  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x01b8  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0195  */
     @Override // android.view.Window.Callback
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final ActionMode onWindowStartingActionMode(ActionMode.Callback callback, int i) {
-        boolean z;
-        ViewGroup viewGroup;
         xf xfVar = this.e;
         Context context = xfVar.e;
         if (!xfVar.z || i != 0) {
@@ -303,23 +295,25 @@ public final class tf implements Window.Callback {
                 m67Var.b();
             }
             r.c.setHideOnContentScrollEnabled(false);
-            r.f.e();
+            r.f.killMode();
             m67 m67Var2 = new m67(r, r.f.getContext(), ni3Var);
             zl3 zl3Var = m67Var2.d;
             zl3Var.w();
+            boolean created;
             try {
-                if (((ir5) m67Var2.e.b).z(m67Var2, zl3Var)) {
-                    r.i = m67Var2;
-                    m67Var2.h();
-                    r.f.c(m67Var2);
-                    r.a(true);
-                } else {
-                    m67Var2 = null;
-                }
-                xfVar.t = m67Var2;
+                created = ((ir5) m67Var2.e.b).z(m67Var2, zl3Var);
             } finally {
                 zl3Var.v();
             }
+            if (created) {
+                r.i = m67Var2;
+                m67Var2.h();
+                r.f.initForMode(new AppCompatActionModeBridge(m67Var2));
+                r.a(true);
+            } else {
+                m67Var2 = null;
+            }
+            xfVar.t = m67Var2;
         }
         if (xfVar.t == null) {
             kx6 kx6Var = xfVar.y;
@@ -357,7 +351,7 @@ public final class tf implements Window.Callback {
                     ViewStubCompat viewStubCompat = (ViewStubCompat) xfVar.F.findViewById(2131296319);
                     if (viewStubCompat != null) {
                         viewStubCompat.setLayoutInflater(LayoutInflater.from(xfVar.o()));
-                        xfVar.v = (ActionBarContextView) viewStubCompat.a();
+                        xfVar.v = (ActionBarContextView) viewStubCompat.inflate();
                     }
                 }
             }
@@ -366,7 +360,7 @@ public final class tf implements Window.Callback {
                 if (kx6Var2 != null) {
                     kx6Var2.b();
                 }
-                xfVar.v.e();
+                xfVar.v.killMode();
                 Context context2 = xfVar.v.getContext();
                 ActionBarContextView actionBarContextView = xfVar.v;
                 yy5 yy5Var = new yy5();
@@ -379,38 +373,23 @@ public final class tf implements Window.Callback {
                 zl3Var2.e = yy5Var;
                 if (ir5Var.z(yy5Var, zl3Var2)) {
                     yy5Var.h();
-                    xfVar.v.c(yy5Var);
+                    xfVar.v.initForMode(new AppCompatActionModeBridge(yy5Var));
                     xfVar.t = yy5Var;
-                    if (xfVar.E && (viewGroup = xfVar.F) != null) {
-                        WeakHashMap weakHashMap = mw6.a;
-                        if (viewGroup.isLaidOut()) {
-                            z = true;
-                            ActionBarContextView actionBarContextView2 = xfVar.v;
-                            if (z) {
-                                actionBarContextView2.setAlpha(1.0f);
-                                xfVar.v.setVisibility(0);
-                                if (xfVar.v.getParent() instanceof View) {
-                                    View view = (View) xfVar.v.getParent();
-                                    WeakHashMap weakHashMap2 = mw6.a;
-                                    cw6.c(view);
-                                }
-                            } else {
-                                actionBarContextView2.setAlpha(0.0f);
-                                kx6 a = mw6.a(xfVar.v);
-                                a.a(1.0f);
-                                xfVar.y = a;
-                                a.d(new of(xfVar, b));
-                            }
-                            if (xfVar.w != null) {
-                                xfVar.f.getDecorView().post(xfVar.x);
-                            }
+                    if (xfVar.E && xfVar.F != null && xfVar.F.isLaidOut()) {
+                        xfVar.v.setAlpha(0.0f);
+                        kx6 animation = mw6.a(xfVar.v);
+                        animation.a(1.0f);
+                        xfVar.y = animation;
+                        animation.d(new of(xfVar, b));
+                    } else {
+                        xfVar.v.setAlpha(1.0f);
+                        xfVar.v.setVisibility(0);
+                        if (xfVar.v.getParent() instanceof View) {
+                            cw6.c((View) xfVar.v.getParent());
                         }
                     }
-                    z = false;
-                    ActionBarContextView actionBarContextView22 = xfVar.v;
-                    if (z) {
-                    }
                     if (xfVar.w != null) {
+                        xfVar.f.getDecorView().post(xfVar.x);
                     }
                 } else {
                     xfVar.t = null;

@@ -58,7 +58,9 @@ public abstract class vd1 {
 
     public final boolean h() {
         nx5 nx5Var = (nx5) this.a;
-        int j = rq5.j(nx5Var.c.mView);
+        android.view.View view = nx5Var.c.mView;
+        int j = view.getAlpha() == 0.0f && view.getVisibility() == android.view.View.VISIBLE
+                ? 4 : rq5.i(view.getVisibility());
         int i = nx5Var.a;
         if (j != i) {
             return (j == 2 || i == 2) ? false : true;

@@ -47,7 +47,7 @@ public final class sb5 {
 
     public static z56 t() {
         z56 z56Var = new z56(null, (byte) 1);
-        z56Var.a(new im7(new Status(17, null, null, null), (byte) 0));
+        z56Var.setResult(new im7(new Status(17), (byte) 0));
         return z56Var;
     }
 
@@ -57,7 +57,7 @@ public final class sb5 {
         } catch (IllegalArgumentException e) {
             throw e;
         } catch (Throwable unused) {
-            zm7Var.a(new im7(new Status(2100, null, null, null), (byte) 1));
+            zm7Var.setResult(new im7(new Status(2100), (byte) 1));
         }
     }
 
@@ -128,7 +128,7 @@ public final class sb5 {
             vy8.e("Must be called from the main thread.");
             jl3 jl3Var = this.c.f;
             MediaInfo mediaInfo = jl3Var == null ? null : jl3Var.a;
-            j = mediaInfo != null ? mediaInfo.e : 0L;
+            j = mediaInfo != null ? mediaInfo.getStreamDuration() : 0L;
         }
         return j;
     }
@@ -152,7 +152,7 @@ public final class sb5 {
     public final boolean j() {
         vy8.e("Must be called from the main thread.");
         MediaInfo d = d();
-        return d != null && d.b == 2;
+        return d != null && d.getStreamType() == 2;
     }
 
     public final boolean k() {
@@ -253,7 +253,7 @@ public final class sb5 {
                                 ((jj7) it3.next()).b(optLong, 2100, ni7.c(jSONObject));
                             }
                             if (ni7Var.h != null) {
-                                MediaError b = MediaError.b(jSONObject);
+                                MediaError b = CastSdkAdapter.mediaError(jSONObject);
                                 Iterator it4 = ((sb5) ni7Var.h.b).i.iterator();
                                 while (it4.hasNext()) {
                                     ((rb5) it4.next()).onMediaError(b);
@@ -426,15 +426,10 @@ public final class sb5 {
                         break;
                 }
             } catch (JSONException e) {
-                e = e;
-                Object[] objArr = new Object[2];
-                objArr[0] = e.getMessage();
-                objArr[c] = str;
-                Log.w(str2, y03Var.d("Message is malformed (%s); ignoring: %s", objArr));
+                Log.w(str2, y03Var.d("Message is malformed (%s); ignoring: %s", e.getMessage(), str));
             }
-        } catch (JSONException e2) {
-            e = e2;
-            c = 1;
+        } catch (JSONException e) {
+            Log.w(str2, y03Var.d("Message is malformed (%s); ignoring: %s", e.getMessage(), str));
         }
     }
 

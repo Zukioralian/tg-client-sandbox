@@ -3,20 +3,19 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.common.api.internal.BasePendingResult;
 import java.util.Iterator;
 
-public abstract class zm7 extends BasePendingResult {
+public abstract class zm7 extends BasePendingResult<com.google.android.gms.common.api.Result> {
     public k95 o;
     public final boolean p;
     public final /* synthetic */ sb5 q;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public zm7(sb5 sb5Var, boolean z) {
-        super(null);
+        super((com.google.android.gms.common.api.GoogleApiClient) null);
         this.q = sb5Var;
         this.p = z;
     }
 
     @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* synthetic */ oe5 d(Status status) {
+    public final im7 createFailedResult(Status status) {
         return new im7(status, (byte) 1);
     }
 
@@ -51,7 +50,7 @@ public abstract class zm7 extends BasePendingResult {
                 n();
             }
         } catch (ci7 unused) {
-            a(new im7(new Status(2100, null, null, null), (byte) 1));
+            setResult(new im7(new Status(2100), (byte) 1));
         }
     }
 }

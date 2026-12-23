@@ -14,20 +14,20 @@ public final class dj9 extends sd6 implements xu {
     }
 
     @Override // xu
-    public final void a(oe5 oe5Var) {
+    public final void a(com.google.android.gms.common.api.Result oe5Var) {
         Exception lx1Var;
         Status status = (Status) oe5Var;
-        boolean b = status.b();
+        boolean b = status.isSuccess();
         TaskCompletionSource taskCompletionSource = this.d;
         if (b) {
             taskCompletionSource.setResult(null);
             return;
         }
-        String str = status.b;
+        String str = status.getStatusMessage();
         if (str == null || str.isEmpty()) {
             str = "User Action indexing error, please try again.";
         }
-        switch (status.a) {
+        switch (status.getStatusCode()) {
             case 17510:
                 lx1Var = new lx1(str);
                 break;

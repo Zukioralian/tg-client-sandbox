@@ -30,6 +30,8 @@ public final class bm7 extends o87 implements IInterface {
         int i2 = Build.VERSION.SDK_INT;
         y03 y03Var = i;
         if (i2 <= 32) {
+            this.e = null;
+            this.f = false;
             Log.i(y03Var.a, y03Var.d("Don't need to set MediaRouterParams for Android S v2 or below", new Object[0]));
             return;
         }
@@ -43,6 +45,31 @@ public final class bm7 extends o87 implements IInterface {
             ef9.a(eb9.CAST_OUTPUT_SWITCHER_ENABLED);
         }
         wt1Var.j(new String[]{"com.google.android.gms.cast.FLAG_OUTPUT_SWITCHER_ENABLED"}).addOnCompleteListener(new by5(this, ra0Var, (byte) 16));
+    }
+
+    @Override
+    public boolean b(int code, Parcel data, Parcel reply) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public boolean c(int code, Parcel data, Parcel reply) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public boolean e(Parcel data, int code) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public void f(com.google.android.gms.common.api.Status status, qq1 result) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public void n(com.google.android.gms.common.api.Status status, pk2 result) {
+        throw new AbstractMethodError();
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -109,17 +136,21 @@ public final class bm7 extends o87 implements IInterface {
                     a82 c = eh3.c();
                     ArrayList arrayList = c.j;
                     if (!b4.d()) {
-                        if ((readInt2 & 2) != 0 || !c.p) {
+                        if ((readInt2 & 2) == 0 && c.p) {
+                            i3 = 1;
+                        } else {
                             hh3 hh3Var = c.u;
-                            Object[] objArr = hh3Var != null && hh3Var.c && c.f();
+                            boolean restrictProvider = hh3Var != null && hh3Var.c && c.f();
                             int size = arrayList.size();
                             for (int i4 = 0; i4 < size; i4++) {
                                 ch3 ch3Var = (ch3) arrayList.get(i4);
-                                if (((readInt2 & 1) != 0 && ch3Var.d()) || ((objArr != false && !ch3Var.d() && ch3Var.c() != c.r) || !ch3Var.h(b4))) {
+                                if (((readInt2 & 1) != 0 && ch3Var.d()) || (restrictProvider && !ch3Var.d() && ch3Var.c() != c.r) || !ch3Var.h(b4)) {
+                                    continue;
                                 }
+                                i3 = 1;
+                                break;
                             }
                         }
-                        i3 = 1;
                     }
                 }
                 parcel2.writeNoException();
@@ -135,16 +166,13 @@ public final class bm7 extends o87 implements IInterface {
                 ArrayList arrayList2 = eh3.c().j;
                 int size2 = arrayList2.size();
                 int i5 = 0;
-                while (true) {
-                    if (i5 < size2) {
-                        Object obj = arrayList2.get(i5);
-                        i5++;
-                        ch3 ch3Var2 = (ch3) obj;
-                        if (ch3Var2.c.equals(readString)) {
-                            y03Var.b("media route is found and selected", new Object[0]);
-                            eh3.b();
-                            eh3.c().i(ch3Var2, 3);
-                        }
+                while (i5 < size2) {
+                    ch3 ch3Var2 = (ch3) arrayList2.get(i5++);
+                    if (ch3Var2.c.equals(readString)) {
+                        y03Var.b("media route is found and selected", new Object[0]);
+                        eh3.b();
+                        eh3.c().i(ch3Var2, 3);
+                        break;
                     }
                 }
                 parcel2.writeNoException();
@@ -182,14 +210,11 @@ public final class bm7 extends o87 implements IInterface {
                 ArrayList arrayList3 = eh3.c().j;
                 int size3 = arrayList3.size();
                 int i7 = 0;
-                while (true) {
-                    if (i7 < size3) {
-                        Object obj2 = arrayList3.get(i7);
-                        i7++;
-                        ch3 ch3Var5 = (ch3) obj2;
-                        if (ch3Var5.c.equals(readString2)) {
-                            bundle = ch3Var5.s;
-                        }
+                while (i7 < size3) {
+                    ch3 ch3Var5 = (ch3) arrayList3.get(i7++);
+                    if (ch3Var5.c.equals(readString2)) {
+                        bundle = ch3Var5.s;
+                        break;
                     }
                 }
                 parcel2.writeNoException();

@@ -1,5 +1,5 @@
 package org.telegram.ui.Opexgram;
 
 public interface qu4 {
-    Object j(oe5 oe5Var);
+    Object j(com.google.android.gms.common.api.Result result);
 }

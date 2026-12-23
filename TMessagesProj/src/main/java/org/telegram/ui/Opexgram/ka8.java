@@ -22,20 +22,13 @@ public final class ka8 extends wu {
         this.t = new aj9(this);
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult, xu
-    public final /* bridge */ /* synthetic */ void a(oe5 oe5Var) {
-        switch (this.q) {
-            case 0:
-                a(oe5Var);
-                break;
-            default:
-                a(oe5Var);
-                break;
-        }
+    @Override // xu
+    public final void a(com.google.android.gms.common.api.Result result) {
+        setResult(result);
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* bridge */ /* synthetic */ oe5 d(Status status) {
+    @Override
+    protected final com.google.android.gms.common.api.Result createFailedResult(Status status) {
         switch (this.q) {
             case 0:
                 return new gc8(status, -1);
@@ -45,7 +38,7 @@ public final class ka8 extends wu {
     }
 
     @Override // wu
-    public final void n(f82 f82Var) {
+    public final void n(f82 f82Var) throws android.os.RemoteException {
         Parcel obtain;
         Parcel obtain2;
         ApplicationInfo applicationInfo;

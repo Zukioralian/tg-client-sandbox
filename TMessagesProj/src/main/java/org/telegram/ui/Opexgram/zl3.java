@@ -473,82 +473,73 @@ public class zl3 implements Menu {
         return q;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0054  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x005f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final boolean q(MenuItem menuItem, tm3 tm3Var, int i) {
-        boolean z;
-        em3 em3Var = (em3) menuItem;
-        if (em3Var == null || !em3Var.isEnabled()) {
+        em3 item = (em3) menuItem;
+        if (item == null || !item.isEnabled()) {
             return false;
         }
-        zl3 zl3Var = em3Var.n;
-        MenuItem.OnMenuItemClickListener onMenuItemClickListener = em3Var.p;
-        if ((onMenuItemClickListener == null || !onMenuItemClickListener.onMenuItemClick(em3Var)) && !zl3Var.e(zl3Var, em3Var)) {
-            Intent intent = em3Var.g;
+        zl3 owner = item.n;
+        boolean invoked = item.p != null && item.p.onMenuItemClick(item);
+        if (!invoked) {
+            invoked = owner.e(owner, item);
+        }
+        if (!invoked) {
+            Intent intent = item.g;
             if (intent != null) {
                 try {
-                    zl3Var.a.startActivity(intent);
-                } catch (ActivityNotFoundException e) {
-                    Log.e("MenuItemImpl", "Can't find activity to handle intent; ignoring", e);
+                    owner.a.startActivity(intent);
+                    invoked = true;
+                } catch (ActivityNotFoundException exception) {
+                    Log.e("MenuItemImpl", "Can't find activity to handle intent; ignoring", exception);
                 }
             }
-            fm3 fm3Var = em3Var.A;
-            if (fm3Var == null || !fm3Var.a.onPerformDefaultAction()) {
-                z = false;
-                fm3 fm3Var2 = em3Var.A;
-                boolean z2 = fm3Var2 == null && fm3Var2.a.hasSubMenu();
-                if (!em3Var.e()) {
-                    z |= em3Var.expandActionView();
-                    if (z) {
-                        c(true);
-                    }
-                } else if (em3Var.hasSubMenu() || z2) {
-                    if ((i & 4) == 0) {
-                        c(false);
-                    }
-                    if (!em3Var.hasSubMenu()) {
-                        fa6 fa6Var = new fa6(this.a, this, em3Var);
-                        em3Var.o = fa6Var;
-                        fa6Var.setHeaderTitle(em3Var.e);
-                    }
-                    fa6 fa6Var2 = em3Var.o;
-                    if (z2) {
-                        fm3Var2.a.onPrepareSubMenu(fa6Var2);
-                    }
-                    CopyOnWriteArrayList copyOnWriteArrayList = this.u;
-                    boolean handled = tm3Var != null && tm3Var.b(fa6Var2);
-                    if (!copyOnWriteArrayList.isEmpty()) {
-                        Iterator it = copyOnWriteArrayList.iterator();
-                        while (it.hasNext()) {
-                            WeakReference weakReference = (WeakReference) it.next();
-                            tm3 tm3Var2 = (tm3) weakReference.get();
-                            if (tm3Var2 == null) {
-                                copyOnWriteArrayList.remove(weakReference);
-                            } else if (!handled) {
-                                handled = tm3Var2.b(fa6Var2);
-                            }
-                        }
-                    }
-                    z |= handled;
-                    if (!z) {
-                        c(true);
-                    }
-                } else if ((i & 1) == 0) {
-                    c(true);
-                }
-                return z;
+            if (!invoked && item.A != null) {
+                invoked = item.A.a.onPerformDefaultAction();
             }
         }
-        z = true;
-        fm3 fm3Var22 = em3Var.A;
-        if (fm3Var22 == null) {
+        fm3 provider = item.A;
+        boolean providerHasSubMenu = provider != null && provider.a.hasSubMenu();
+        if (item.e()) {
+            invoked |= item.expandActionView();
+            if (invoked) {
+                c(true);
+            }
+        } else if (item.hasSubMenu() || providerHasSubMenu) {
+            if ((i & 4) == 0) {
+                c(false);
+            }
+            if (!item.hasSubMenu()) {
+                fa6 subMenu = new fa6(this.a, this, item);
+                item.o = subMenu;
+                subMenu.setHeaderTitle(item.e);
+            }
+            fa6 subMenu = item.o;
+            if (providerHasSubMenu) {
+                provider.a.onPrepareSubMenu(subMenu);
+            }
+            boolean handled = false;
+            CopyOnWriteArrayList presenters = this.u;
+            if (!presenters.isEmpty()) {
+                handled = tm3Var != null && tm3Var.b(subMenu);
+                Iterator iterator = presenters.iterator();
+                while (iterator.hasNext()) {
+                    WeakReference reference = (WeakReference) iterator.next();
+                    tm3 presenter = (tm3) reference.get();
+                    if (presenter == null) {
+                        presenters.remove(reference);
+                    } else if (!handled) {
+                        handled = presenter.b(subMenu);
+                    }
+                }
+            }
+            invoked |= handled;
+            if (!invoked) {
+                c(true);
+            }
+        } else if ((i & 1) == 0) {
+            c(true);
         }
-        if (!em3Var.e()) {
-        }
-        return z;
+        return invoked;
     }
 
     public final void r(tm3 tm3Var) {

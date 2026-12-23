@@ -55,10 +55,10 @@ public final class mr9 {
         }
         this.j = sa0Var;
         String str = this.l;
-        String str2 = castDevice.s;
+        String str2 = CastSdkAdapter.sessionDeviceId(castDevice);
         if (str == null) {
             this.l = str2;
-            this.m = castDevice.e;
+            this.m = castDevice.getModelName();
             sa0Var.e();
         } else {
             if (TextUtils.equals(str, str2)) {

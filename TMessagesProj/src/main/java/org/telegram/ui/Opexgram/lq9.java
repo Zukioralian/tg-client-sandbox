@@ -18,6 +18,8 @@ import android.text.TextUtils;
 import android.util.Log;
 import com.google.android.gms.cast.CastDevice;
 import com.google.android.gms.cast.MediaInfo;
+import java.util.List;
+import com.google.android.gms.common.images.WebImage;
 import com.google.android.gms.cast.framework.ReconnectionService;
 import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
 import java.util.ArrayList;
@@ -120,9 +122,9 @@ public final class lq9 {
             this.p = oi3Var;
             j(0, null);
             CastDevice castDevice2 = this.o;
-            if (castDevice2 != null && !TextUtils.isEmpty(castDevice2.d)) {
+            if (castDevice2 != null && !TextUtils.isEmpty(castDevice2.getFriendlyName())) {
                 Bundle bundle = new Bundle();
-                String string = context.getResources().getString(2131689513, this.o.d);
+                String string = context.getResources().getString(2131689513, this.o.getFriendlyName());
                 qi qiVar = MediaMetadataCompat.d;
                 if (qiVar.containsKey("android.media.metadata.ALBUM_ARTIST") && ((Integer) qiVar.get("android.media.metadata.ALBUM_ARTIST")).intValue() != 1) {
                     bq2.j("The android.media.metadata.ALBUM_ARTIST key cannot be used to put a String");
@@ -140,139 +142,79 @@ public final class lq9 {
         b();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:44:0x00a1  */
-    /* JADX WARN: Removed duplicated region for block: B:47:0x00d4  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x00fd  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0116  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x00a4  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void b() {
-        MediaInfo d;
-        ge3 ge3Var;
-        boolean z;
-        boolean z2;
-        u99 u99Var;
-        Uri uri;
-        by5 by5Var;
-        ye3 c;
-        MediaInfo mediaInfo;
-        sb5 sb5Var = this.n;
-        if (sb5Var != null) {
-            int s = sb5Var.s();
-            MediaInfo d2 = sb5Var.d();
-            if (sb5Var.k() && (c = sb5Var.c()) != null && (mediaInfo = c.a) != null) {
-                d2 = mediaInfo;
+        sb5 client = this.n;
+        if (client == null) {
+            return;
+        }
+        int state = client.s();
+        MediaInfo info = client.d();
+        if (client.k()) {
+            ye3 item = client.c();
+            if (item != null && item.a != null) {
+                info = item.a;
             }
-            j(s, d2);
-            if (!sb5Var.h()) {
-                h();
-                i();
-                return;
-            }
-            if (s != 0) {
-                xe9 xe9Var = this.j;
-                if (xe9Var != null) {
-                    boolean z3 = false;
-                    v.b("Update media notification.", new Object[0]);
-                    CastDevice castDevice = this.o;
-                    sb5 sb5Var2 = this.n;
-                    oi3 oi3Var = this.p;
-                    if (castDevice != null && sb5Var2 != null && oi3Var != null && (d = sb5Var2.d()) != null && (ge3Var = d.d) != null) {
-                        ArrayList arrayList = ge3Var.a;
-                        jl3 e = sb5Var2.e();
-                        if (e != null) {
-                            int i = e.x;
-                            if (i == 1 || i == 2 || i == 3) {
-                                z = true;
-                                z2 = z;
-                                boolean z4 = sb5Var2.f() == 2;
-                                int i2 = d.b;
-                                ge3.c(1, "com.google.android.gms.cast.metadata.TITLE");
-                                String string = ge3Var.b.getString("com.google.android.gms.cast.metadata.TITLE");
-                                String str = castDevice.d;
-                                u99 u99Var2 = new u99(z4, i2, string, str, oi3Var.a.c, z, z2);
-                                boolean z5 = z4;
-                                boolean z6 = z;
-                                boolean z7 = z2;
-                                u99Var = xe9Var.k;
-                                if (u99Var != null || z5 != u99Var.b || i2 != u99Var.c || !ua0.d(string, u99Var.d) || !ua0.d(str, u99Var.e) || z6 != u99Var.f || z7 != u99Var.g) {
-                                    xe9Var.k = u99Var2;
-                                    xe9Var.b();
-                                }
-                                by5 by5Var2 = new by5((arrayList != null || arrayList.isEmpty()) ? null : (d47) arrayList.get(0));
-                                uri = (Uri) by5Var2.b;
-                                by5Var = xe9Var.l;
-                                if (by5Var != null || !ua0.d(uri, (Uri) by5Var.b)) {
-                                    wv0 wv0Var = xe9Var.i;
-                                    wv0Var.e = new by5(xe9Var, by5Var2, z3, (byte) 24);
-                                    wv0Var.p(uri);
-                                }
-                            } else {
-                                Integer num = (Integer) e.J.get(e.c);
-                                if (num != null) {
-                                    boolean z8 = num.intValue() > 0;
-                                    z = num.intValue() < e.y.size() + (-1);
-                                    z2 = z8;
-                                    if (sb5Var2.f() == 2) {
-                                    }
-                                    int i22 = d.b;
-                                    ge3.c(1, "com.google.android.gms.cast.metadata.TITLE");
-                                    String string2 = ge3Var.b.getString("com.google.android.gms.cast.metadata.TITLE");
-                                    String str2 = castDevice.d;
-                                    u99 u99Var22 = new u99(z4, i22, string2, str2, oi3Var.a.c, z, z2);
-                                    boolean z52 = z4;
-                                    boolean z62 = z;
-                                    boolean z72 = z2;
-                                    u99Var = xe9Var.k;
-                                    if (u99Var != null) {
-                                    }
-                                    xe9Var.k = u99Var22;
-                                    xe9Var.b();
-                                    by5 by5Var22 = new by5((arrayList != null || arrayList.isEmpty()) ? null : (d47) arrayList.get(0));
-                                    uri = (Uri) by5Var22.b;
-                                    by5Var = xe9Var.l;
-                                    if (by5Var != null) {
-                                    }
-                                    wv0 wv0Var2 = xe9Var.i;
-                                    wv0Var2.e = new by5(xe9Var, by5Var22, z3, (byte) 24);
-                                    wv0Var2.p(uri);
-                                }
+        }
+        j(state, info);
+        if (!client.h()) {
+            h();
+            i();
+            return;
+        }
+        if (state == 0) {
+            return;
+        }
+        xe9 notification = this.j;
+        if (notification != null) {
+            v.b("Update media notification.", new Object[0]);
+            CastDevice device = this.o;
+            sb5 currentClient = this.n;
+            oi3 session = this.p;
+            if (device != null && currentClient != null && session != null) {
+                MediaInfo currentInfo = currentClient.d();
+                com.google.android.gms.cast.MediaMetadata metadata = currentInfo == null ? null : currentInfo.getMetadata();
+                if (metadata != null) {
+                    List<WebImage> images = metadata.getImages();
+                    boolean next = false;
+                    boolean previous = false;
+                    jl3 status = currentClient.e();
+                    if (status != null) {
+                        int repeat = status.x;
+                        if (repeat == 1 || repeat == 2 || repeat == 3) {
+                            next = true;
+                            previous = true;
+                        } else {
+                            Integer index = (Integer) status.J.get(status.c);
+                            if (index != null) {
+                                previous = index.intValue() > 0;
+                                next = index.intValue() < status.y.size() - 1;
                             }
                         }
-                        z = false;
-                        z2 = z;
-                        if (sb5Var2.f() == 2) {
-                        }
-                        int i222 = d.b;
-                        ge3.c(1, "com.google.android.gms.cast.metadata.TITLE");
-                        String string22 = ge3Var.b.getString("com.google.android.gms.cast.metadata.TITLE");
-                        String str22 = castDevice.d;
-                        u99 u99Var222 = new u99(z4, i222, string22, str22, oi3Var.a.c, z, z2);
-                        boolean z522 = z4;
-                        boolean z622 = z;
-                        boolean z722 = z2;
-                        u99Var = xe9Var.k;
-                        if (u99Var != null) {
-                        }
-                        xe9Var.k = u99Var222;
-                        xe9Var.b();
-                        by5 by5Var222 = new by5((arrayList != null || arrayList.isEmpty()) ? null : (d47) arrayList.get(0));
-                        uri = (Uri) by5Var222.b;
-                        by5Var = xe9Var.l;
-                        if (by5Var != null) {
-                        }
-                        wv0 wv0Var22 = xe9Var.i;
-                        wv0Var22.e = new by5(xe9Var, by5Var222, z3, (byte) 24);
-                        wv0Var22.p(uri);
+                    }
+                    boolean playing = currentClient.f() == 2;
+                    int streamType = currentInfo.getStreamType();
+                    String title = metadata.getString("com.google.android.gms.cast.metadata.TITLE");
+                    String name = device.getFriendlyName();
+                    u99 update = new u99(playing, streamType, title, name, session.a.c, next, previous);
+                    u99 old = notification.k;
+                    if (old == null || playing != old.b || streamType != old.c || !ua0.d(title, old.d) || !ua0.d(name, old.e) || next != old.f || previous != old.g) {
+                        notification.k = update;
+                        notification.b();
+                    }
+                    by5 image = new by5((d47) null);
+                    image.b = images == null || images.isEmpty() ? null : images.get(0).getUrl();
+                    Uri uri = (Uri) image.b;
+                    by5 oldImage = notification.l;
+                    if (oldImage == null || !ua0.d(uri, (Uri) oldImage.b)) {
+                        wv0 loader = notification.i;
+                        loader.e = new by5(notification, image, false, (byte) 24);
+                        loader.p(uri);
                     }
                 }
-                if (sb5Var.k()) {
-                    return;
-                }
-                g(true);
             }
+        }
+        if (!client.k()) {
+            g(true);
         }
     }
 
@@ -328,17 +270,14 @@ public final class lq9 {
         return 0L;
     }
 
-    public final Uri d(ge3 ge3Var) {
+    public final Uri d(com.google.android.gms.cast.MediaMetadata metadata) {
         qa0 qa0Var = this.b.f;
         if (qa0Var != null) {
             qa0Var.b();
         }
-        ArrayList arrayList = ge3Var.a;
-        d47 d47Var = (arrayList == null || arrayList.isEmpty()) ? null : (d47) ge3Var.a.get(0);
-        if (d47Var == null) {
-            return null;
-        }
-        return d47Var.b;
+        List<WebImage> images = metadata.getImages();
+        WebImage image = images == null || images.isEmpty() ? null : images.get(0);
+        return image == null ? null : image.getUrl();
     }
 
     public final void e(Bitmap bitmap, int i) {
@@ -609,7 +548,7 @@ public final class lq9 {
     public final void j(int i, MediaInfo mediaInfo) {
         PlaybackStateCompat b;
         oi3 oi3Var;
-        ge3 ge3Var;
+        com.google.android.gms.cast.MediaMetadata ge3Var;
         MediaMetadataCompat mediaMetadataCompat;
         Bitmap bitmap;
         MediaMetadata metadata;
@@ -705,15 +644,12 @@ public final class lq9 {
                 }
             }
             sb5 sb5Var3 = this.n;
-            if (sb5Var3 == null || (oi3Var = this.p) == null || mediaInfo == null || (ge3Var = mediaInfo.d) == null) {
+            if (sb5Var3 == null || (oi3Var = this.p) == null || mediaInfo == null || (ge3Var = mediaInfo.getMetadata()) == null) {
                 return;
             }
-            Bundle bundle2 = ge3Var.b;
-            long j2 = sb5Var3.j() ? 0L : mediaInfo.e;
-            ge3.c(1, "com.google.android.gms.cast.metadata.TITLE");
-            String string = bundle2.getString("com.google.android.gms.cast.metadata.TITLE");
-            ge3.c(1, "com.google.android.gms.cast.metadata.SUBTITLE");
-            String string2 = bundle2.getString("com.google.android.gms.cast.metadata.SUBTITLE");
+            long j2 = sb5Var3.j() ? 0L : mediaInfo.getStreamDuration();
+            String string = ge3Var.getString("com.google.android.gms.cast.metadata.TITLE");
+            String string2 = ge3Var.getString("com.google.android.gms.cast.metadata.SUBTITLE");
             oi3 oi3Var3 = this.p;
             if (oi3Var3 == null || (metadata = ((a) oi3Var3.b.b).a.getMetadata()) == null) {
                 mediaMetadataCompat = null;

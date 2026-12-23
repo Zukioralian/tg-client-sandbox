@@ -78,7 +78,7 @@ public final class pa0 {
             this.b = a;
             try {
                 rg7 rg7Var = (rg7) a;
-                Parcel r = rg7Var.r(rg7Var.p(), 6);
+                Parcel r = CastSdkAdapter.query(rg7Var, rg7Var.p(), 6);
                 IBinder readStrongBinder = r.readStrongBinder();
                 if (readStrongBinder == null) {
                     gi7Var = null;
@@ -90,7 +90,7 @@ public final class pa0 {
                 this.d = new nf7(gi7Var);
                 try {
                     rg7 rg7Var2 = (rg7) a;
-                    Parcel r2 = rg7Var2.r(rg7Var2.p(), 5);
+                    Parcel r2 = CastSdkAdapter.query(rg7Var2, rg7Var2.p(), 5);
                     IBinder readStrongBinder2 = r2.readStrongBinder();
                     if (readStrongBinder2 == null) {
                         ck7Var = null;
@@ -126,7 +126,7 @@ public final class pa0 {
                         rg7 rg7Var3 = (rg7) a;
                         Parcel p = rg7Var3.p();
                         wp7.d(p, dg7Var);
-                        rg7Var3.t(p, 3);
+                        CastSdkAdapter.call(rg7Var3, p, 3);
                         dg7Var.b.add(this.h.a);
                         if (!Collections.unmodifiableList(ra0Var.s).isEmpty()) {
                             y03 y03Var = l;
@@ -191,7 +191,7 @@ public final class pa0 {
                 if (n == null) {
                     Context applicationContext = context.getApplicationContext();
                     ChromecastOptionsProvider d = d(applicationContext);
-                    ra0 castOptions = d.getCastOptions(applicationContext);
+                    ra0 castOptions = CastSdkAdapter.options(d.getCastOptions(applicationContext));
                     wt1 wt1Var = new wt1(applicationContext, wt1.u, te.g, h82.c);
                     try {
                         n = new pa0(applicationContext, castOptions, d.getAdditionalSessionProviders(applicationContext), new bm7(applicationContext, eh3.d(applicationContext), castOptions, wt1Var), wt1Var);
@@ -226,7 +226,7 @@ public final class pa0 {
         vy8.e("Must be called from the main thread.");
         try {
             rg7 rg7Var = (rg7) this.b;
-            Parcel r = rg7Var.r(rg7Var.p(), 1);
+            Parcel r = CastSdkAdapter.query(rg7Var, rg7Var.p(), 1);
             Bundle bundle = (Bundle) wp7.a(r, Bundle.CREATOR);
             r.recycle();
             return wg3.b(bundle);

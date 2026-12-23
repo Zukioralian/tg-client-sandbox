@@ -24,7 +24,7 @@ public abstract class jr5 {
         if (vj7Var != null) {
             try {
                 ij7 ij7Var = (ij7) vj7Var;
-                Parcel r = ij7Var.r(ij7Var.p(), 3);
+                Parcel r = CastSdkAdapter.query(ij7Var, ij7Var.p(), 3);
                 String readString = r.readString();
                 r.recycle();
                 return readString;
@@ -41,7 +41,7 @@ public abstract class jr5 {
         if (vj7Var != null) {
             try {
                 ij7 ij7Var = (ij7) vj7Var;
-                Parcel r = ij7Var.r(ij7Var.p(), 5);
+                Parcel r = CastSdkAdapter.query(ij7Var, ij7Var.p(), 5);
                 int i = wp7.a;
                 boolean z = r.readInt() != 0;
                 r.recycle();
@@ -59,7 +59,7 @@ public abstract class jr5 {
         if (vj7Var != null) {
             try {
                 ij7 ij7Var = (ij7) vj7Var;
-                Parcel r = ij7Var.r(ij7Var.p(), 6);
+                Parcel r = CastSdkAdapter.query(ij7Var, ij7Var.p(), 6);
                 int i = wp7.a;
                 boolean z = r.readInt() != 0;
                 r.recycle();
@@ -80,7 +80,7 @@ public abstract class jr5 {
             ij7 ij7Var = (ij7) vj7Var;
             Parcel p = ij7Var.p();
             p.writeInt(i);
-            ij7Var.t(p, 13);
+            CastSdkAdapter.call(ij7Var, p, 13);
         } catch (RemoteException e) {
             b.a(e, "Unable to call %s on %s.", "notifySessionEnded", vj7.class.getSimpleName());
         }
@@ -92,12 +92,12 @@ public abstract class jr5 {
         if (vj7Var != null) {
             try {
                 ij7 ij7Var = (ij7) vj7Var;
-                Parcel r = ij7Var.r(ij7Var.p(), 17);
+                Parcel r = CastSdkAdapter.query(ij7Var, ij7Var.p(), 17);
                 int readInt = r.readInt();
                 r.recycle();
                 if (readInt >= 211100000) {
                     ij7 ij7Var2 = (ij7) vj7Var;
-                    Parcel r2 = ij7Var2.r(ij7Var2.p(), 18);
+                    Parcel r2 = CastSdkAdapter.query(ij7Var2, ij7Var2.p(), 18);
                     int readInt2 = r2.readInt();
                     r2.recycle();
                     return readInt2;
@@ -114,7 +114,7 @@ public abstract class jr5 {
         if (vj7Var != null) {
             try {
                 ij7 ij7Var = (ij7) vj7Var;
-                Parcel r = ij7Var.r(ij7Var.p(), 1);
+                Parcel r = CastSdkAdapter.query(ij7Var, ij7Var.p(), 1);
                 xh2 r2 = p44.r(r.readStrongBinder());
                 r.recycle();
                 return r2;

@@ -7,15 +7,40 @@ import android.util.Log;
 import com.google.android.gms.cast.CastDevice;
 import java.util.HashSet;
 import java.util.Iterator;
-import org.telegram.messenger.chromecast.ChromecastController;
 
 public final class if7 extends o87 {
-    public final /* synthetic */ byte b = 1;
+    public final /* synthetic */ byte b;
     public final Object c;
 
     public if7(s80 s80Var) {
         super("com.google.android.gms.cast.framework.ICastStateListener", (byte) 4);
+        this.b = 0;
         this.c = s80Var;
+    }
+
+    @Override
+    public boolean b(int code, Parcel data, Parcel reply) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public boolean c(int code, Parcel data, Parcel reply) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public boolean e(Parcel data, int code) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public void f(com.google.android.gms.common.api.Status status, qq1 result) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public void n(com.google.android.gms.common.api.Status status, pk2 result) {
+        throw new AbstractMethodError();
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -38,7 +63,7 @@ public final class if7 extends o87 {
                     int readInt = parcel.readInt();
                     wp7.b(parcel);
                     s80Var.getClass();
-                    ChromecastController.lambda$new$0(readInt);
+                    Log.d("CAST_STATE", "onCastStateChanged " + readInt);
                     parcel2.writeNoException();
                     break;
                 } else if (i == 3) {
@@ -46,7 +71,7 @@ public final class if7 extends o87 {
                     parcel2.writeInt(12451000);
                     break;
                 } else {
-                    break;
+                    return false;
                 }
             case 1:
                 jr5 jr5Var = (jr5) obj;
@@ -80,7 +105,7 @@ public final class if7 extends o87 {
                                 Parcel p = jh7Var.p();
                                 p.writeInt(i3);
                                 p.writeInt(0);
-                                jh7Var.t(p, 6);
+                                CastSdkAdapter.call(jh7Var, p, 6);
                             } catch (RemoteException e) {
                                 sa0.m.a(e, "Unable to call %s on %s.", "disconnectFromDevice", vh7.class.getSimpleName());
                             }
@@ -103,27 +128,27 @@ public final class if7 extends o87 {
                     case 7:
                         Bundle bundle3 = (Bundle) wp7.a(parcel, Bundle.CREATOR);
                         wp7.b(parcel);
-                        ((sa0) jr5Var).k = CastDevice.b(bundle3);
+                        ((sa0) jr5Var).k = CastDevice.getFromBundle(bundle3);
                         parcel2.writeNoException();
                         break;
                     case 8:
                         Bundle bundle4 = (Bundle) wp7.a(parcel, Bundle.CREATOR);
                         wp7.b(parcel);
-                        ((sa0) jr5Var).k = CastDevice.b(bundle4);
+                        ((sa0) jr5Var).k = CastDevice.getFromBundle(bundle4);
                         parcel2.writeNoException();
                         break;
                     case 9:
                         Bundle bundle5 = (Bundle) wp7.a(parcel, Bundle.CREATOR);
                         wp7.b(parcel);
                         sa0 sa0Var3 = (sa0) jr5Var;
-                        CastDevice b3 = CastDevice.b(bundle5);
+                        CastDevice b3 = CastDevice.getFromBundle(bundle5);
                         if (b3 != null) {
-                            String str = b3.d;
+                            String str = b3.getFriendlyName();
                             if (!b3.equals(sa0Var3.k)) {
-                                Object[] objArr = !TextUtils.isEmpty(str) && ((castDevice2 = sa0Var3.k) == null || !TextUtils.equals(castDevice2.d, str));
+                                boolean nameChanged = !TextUtils.isEmpty(str) && ((castDevice2 = sa0Var3.k) == null || !TextUtils.equals(castDevice2.getFriendlyName(), str));
                                 sa0Var3.k = b3;
-                                sa0.m.b("update to device (%s) with name %s", b3, true != objArr ? "unchanged" : "changed");
-                                if (objArr != false && (castDevice = sa0Var3.k) != null) {
+                                sa0.m.b("update to device (%s) with name %s", b3, nameChanged ? "changed" : "unchanged");
+                                if (nameChanged && (castDevice = sa0Var3.k) != null) {
                                     lq9 lq9Var = sa0Var3.h;
                                     if (lq9Var != null) {
                                         y03 y03Var = lq9.v;
@@ -140,7 +165,10 @@ public final class if7 extends o87 {
                         }
                         parcel2.writeNoException();
                         break;
+                    default:
+                        return false;
                 }
+                return true;
             case 2:
                 tg7 tg7Var = (tg7) obj;
                 ra0 ra0Var = tg7Var.d;
@@ -167,14 +195,14 @@ public final class if7 extends o87 {
                     parcel2.writeInt(12451000);
                     break;
                 } else {
-                    break;
+                    return false;
                 }
             case 3:
                 if (i == 1) {
                     long readLong = parcel.readLong();
                     long readLong2 = parcel.readLong();
                     wp7.b(parcel);
-                    ((r88) obj).publishProgress(Long.valueOf(readLong), Long.valueOf(readLong2));
+                    r88.a((r88) obj, new Long[]{Long.valueOf(readLong), Long.valueOf(readLong2)});
                     parcel2.writeNoException();
                     break;
                 } else if (i == 2) {
@@ -182,7 +210,7 @@ public final class if7 extends o87 {
                     parcel2.writeInt(12451000);
                     break;
                 } else {
-                    break;
+                    return false;
                 }
             default:
                 sa0 sa0Var4 = (sa0) obj;
@@ -236,9 +264,8 @@ public final class if7 extends o87 {
                     parcel2.writeInt(12451000);
                     break;
                 } else {
-                    break;
+                    return false;
                 }
-                break;
         }
         return true;
     }
@@ -246,24 +273,28 @@ public final class if7 extends o87 {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public if7(sa0 sa0Var) {
         super("com.google.android.gms.cast.framework.ICastConnectionController", (byte) 4);
+        this.b = 4;
         this.c = sa0Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public if7(jr5 jr5Var) {
         super("com.google.android.gms.cast.framework.ISessionProxy", (byte) 4);
+        this.b = 1;
         this.c = jr5Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public if7(tg7 tg7Var) {
         super("com.google.android.gms.cast.framework.ISessionProvider", (byte) 4);
+        this.b = 2;
         this.c = tg7Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public if7(r88 r88Var) {
         super("com.google.android.gms.cast.framework.media.internal.IFetchBitmapTaskProgressPublisher", (byte) 4);
+        this.b = 3;
         this.c = r88Var;
     }
 }

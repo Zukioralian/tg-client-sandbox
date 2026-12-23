@@ -31,6 +31,10 @@ public final class r88 extends AsyncTask {
         this.a = rr8Var;
     }
 
+    public static void a(r88 task, Object[] progress) {
+        task.publishProgress(progress);
+    }
+
     @Override // android.os.AsyncTask
     public final Object doInBackground(Object[] objArr) {
         Uri uri;
@@ -41,7 +45,7 @@ public final class r88 extends AsyncTask {
                 vf8 vf8Var = (vf8) rr8Var;
                 Parcel p = vf8Var.p();
                 wp7.c(p, uri);
-                Parcel r = vf8Var.r(p, 1);
+                Parcel r = CastSdkAdapter.query(vf8Var, p, 1);
                 Bitmap bitmap = (Bitmap) wp7.a(r, Bitmap.CREATOR);
                 r.recycle();
                 return bitmap;

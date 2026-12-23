@@ -3,6 +3,35 @@ import com.google.android.gms.common.api.Status;
 import com.google.android.gms.tasks.TaskCompletionSource;
 
 public final class fo7 extends zf7 {
+    @Override
+    public boolean b(int code, android.os.Parcel data, android.os.Parcel reply) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public boolean c(int code, android.os.Parcel data, android.os.Parcel reply) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public boolean e(android.os.Parcel data, int code) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public void f(com.google.android.gms.common.api.Status status, qq1 result) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public void n(com.google.android.gms.common.api.Status status, pk2 result) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public void s(android.os.Bundle bundle) {
+        throw new AbstractMethodError();
+    }
     public final /* synthetic */ mo7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -47,7 +76,7 @@ public final class fo7 extends zf7 {
         mo7 mo7Var = this.c;
         mo7Var.u = giVar;
         mo7Var.v = str;
-        ej9 ej9Var = new ej9(new Status(0, null, null, null), giVar, str, str2, z);
+        ej9 ej9Var = new ej9(new Status(0), giVar, str, str2, z);
         synchronized (mo7Var.s) {
             TaskCompletionSource taskCompletionSource = mo7Var.p;
             if (taskCompletionSource != null) {

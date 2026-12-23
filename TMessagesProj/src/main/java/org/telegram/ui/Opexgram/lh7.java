@@ -31,7 +31,7 @@ public final class lh7 extends x2 {
         this.a = bArr;
     }
 
-    public static lh7 b(JSONObject jSONObject, boolean z) {
+    public static lh7 b(JSONObject jSONObject, boolean z) throws JSONException {
         ArrayList arrayList = new ArrayList();
         try {
             if (jSONObject.has("eval")) {
@@ -61,7 +61,7 @@ public final class lh7 extends x2 {
         }
     }
 
-    public static JSONObject c(byte[] bArr) {
+    public static JSONObject c(byte[] bArr) throws JSONException {
         JSONObject jSONObject = new JSONObject();
         if (bArr.length == 32) {
             jSONObject.put("first", Base64.encodeToString(bArr, 11));
@@ -72,11 +72,6 @@ public final class lh7 extends x2 {
         return jSONObject;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0036  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public static byte[] d(byte[] bArr) {
         int ignored = ve8.a;
         bg8 function = ue8.a;
@@ -120,7 +115,7 @@ public final class lh7 extends x2 {
         return result.b.clone();
     }
 
-    public static byte[] e(JSONObject jSONObject) {
+    public static byte[] e(JSONObject jSONObject) throws JSONException {
         byte[] a = xv7.a(jSONObject.getString("first"));
         if (a.length != 32) {
             throw new JSONException("hashed PRF value with wrong length");
@@ -135,7 +130,7 @@ public final class lh7 extends x2 {
         throw new JSONException("hashed PRF value with wrong length");
     }
 
-    public static byte[] f(JSONObject jSONObject) {
+    public static byte[] f(JSONObject jSONObject) throws JSONException {
         byte[] d = d(xv7.a(jSONObject.getString("first")));
         return !jSONObject.has("second") ? d : j89.a(d, d(xv7.a(jSONObject.getString("second"))));
     }

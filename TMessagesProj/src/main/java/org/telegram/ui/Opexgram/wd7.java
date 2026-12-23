@@ -12,19 +12,18 @@ public final class wd7 extends wu {
         this.q = b;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult, xu
-    public final /* bridge */ /* synthetic */ void a(oe5 oe5Var) {
-        a(oe5Var);
+    @Override // xu
+    public final void a(com.google.android.gms.common.api.Result result) {
+        setResult(result);
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* bridge */ /* synthetic */ oe5 d(Status status) {
-        byte b = this.q;
+    @Override
+    protected final Status createFailedResult(Status status) {
         return status;
     }
 
     @Override // wu
-    public final void n(f82 f82Var) {
+    public final void n(f82 f82Var) throws android.os.RemoteException {
         switch (this.q) {
             case 0:
                 qd7 qd7Var = (qd7) f82Var;

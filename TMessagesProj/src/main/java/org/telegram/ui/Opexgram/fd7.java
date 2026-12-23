@@ -20,6 +20,26 @@ public final class fd7 extends o87 {
         this.c = revocationBoundService;
     }
 
+    @Override
+    public boolean b(int code, Parcel data, Parcel reply) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public boolean e(Parcel data, int code) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public void f(Status status, qq1 value) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public void n(Status status, pk2 value) {
+        throw new AbstractMethodError();
+    }
+
     @Override // o87
     public final boolean c(int i, Parcel parcel, Parcel parcel2) {
         BasePendingResult basePendingResult;
@@ -68,9 +88,9 @@ public final class fd7 extends o87 {
                         } else if (e3 == null) {
                             w03 w03Var = kd7.c;
                             Status status2 = new Status(4, null, null, null);
-                            vy8.a("Status code must not be SUCCESS", !status2.b());
+                            vy8.a("Status code must not be SUCCESS", !status2.isSuccess());
                             basePendingResult = new zb7(status2);
-                            basePendingResult.a(status2);
+                            basePendingResult.setResult(status2);
                         } else {
                             kd7 kd7Var = new kd7(e3);
                             new Thread(kd7Var).start();

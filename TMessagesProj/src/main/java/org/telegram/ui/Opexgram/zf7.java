@@ -6,17 +6,9 @@ import androidx.car.app.navigation.model.Maneuver;
 public abstract class zf7 extends o87 {
     public final /* synthetic */ byte b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public zf7(byte b) {
-        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
+        super(b == 1 ? "com.google.android.gms.cast.internal.ICastDeviceControllerListener" : "com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
         this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
-                break;
-            default:
-                break;
-        }
     }
 
     public abstract void A(df7 df7Var);
@@ -41,9 +33,9 @@ public abstract class zf7 extends o87 {
                     Bundle bundle = (Bundle) wp7.a(parcel, Bundle.CREATOR);
                     wp7.b(parcel);
                     s(bundle);
-                    break;
+                    return true;
                 }
-                break;
+                return false;
             default:
                 switch (i) {
                     case 1:
@@ -132,6 +124,8 @@ public abstract class zf7 extends o87 {
                         wp7.b(parcel);
                         F(readInt8);
                         break;
+                    default:
+                        return false;
                 }
                 break;
         }

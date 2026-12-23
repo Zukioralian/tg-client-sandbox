@@ -165,18 +165,7 @@ public abstract class zf extends hy0 {
             }
             return;
         }
-        ok6 ok6Var = (ok6) n67Var.e;
-        if (ok6Var.g) {
-            return;
-        }
-        Toolbar toolbar = ok6Var.a;
-        ok6Var.h = string;
-        if ((ok6Var.b & 8) != 0) {
-            toolbar.setTitle(string);
-            if (ok6Var.g) {
-                mw6.m(toolbar.getRootView(), string);
-            }
-        }
+        n67Var.e.setWindowTitle(string);
     }
 
     @Override // hy0, android.app.Dialog
@@ -211,20 +200,7 @@ public abstract class zf extends hy0 {
         }
         n67 n67Var = xfVar.l;
         if (n67Var != null) {
-            ok6 ok6Var = (ok6) n67Var.e;
-            if (ok6Var.g) {
-                return;
-            }
-            Toolbar toolbar = ok6Var.a;
-            ok6Var.h = charSequence;
-            if ((ok6Var.b & 8) != 0) {
-                toolbar.setTitle(charSequence);
-                if (ok6Var.g) {
-                    mw6.m(toolbar.getRootView(), charSequence);
-                    return;
-                }
-                return;
-            }
+            n67Var.e.setWindowTitle(charSequence);
             return;
         }
         TextView textView = xfVar.G;

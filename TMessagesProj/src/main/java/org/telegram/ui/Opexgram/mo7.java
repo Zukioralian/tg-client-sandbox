@@ -13,7 +13,7 @@ import org.telegram.tgnet.ConnectionsManager;
 
 public final class mo7 extends i82 {
     public static final y03 H = new y03("CastClient", null);
-    public static final ve I = new ve("Cast.API_CXLESS", new bm2(13), kh7.a);
+    public static final ve I = new ve("Cast.API_CXLESS", new bm2((byte) 13), kh7.a);
     public qj7 A;
     public final CastDevice B;
     public final HashMap C;
@@ -64,7 +64,7 @@ public final class mo7 extends i82 {
             if (i == 0) {
                 taskCompletionSource.setResult(null);
             } else {
-                taskCompletionSource.setException(vu7.a(new Status(i, null, null, null)));
+                taskCompletionSource.setException(vu7.a(new Status(i)));
             }
         }
     }
@@ -76,9 +76,9 @@ public final class mo7 extends i82 {
                 return;
             }
             if (i == 0) {
-                taskCompletionSource.setResult(new Status(0, null, null, null));
+                taskCompletionSource.setResult(new Status(0));
             } else {
-                taskCompletionSource.setException(vu7.a(new Status(i, null, null, null)));
+                taskCompletionSource.setException(vu7.a(new Status(i)));
             }
             mo7Var.q = null;
         }
@@ -105,7 +105,7 @@ public final class mo7 extends i82 {
         synchronized (this.s) {
             TaskCompletionSource taskCompletionSource = this.p;
             if (taskCompletionSource != null) {
-                taskCompletionSource.setException(vu7.a(new Status(i, null, null, null)));
+                taskCompletionSource.setException(vu7.a(new Status(i)));
             }
             this.p = null;
         }
@@ -113,9 +113,9 @@ public final class mo7 extends i82 {
 
     public final void j() {
         CastDevice castDevice = this.B;
-        if (castDevice.c(ConnectionsManager.RequestFlagListenAfterCancel) || !castDevice.c(4) || castDevice.c(1)) {
+        if (castDevice.hasCapability(ConnectionsManager.RequestFlagListenAfterCancel) || !castDevice.hasCapability(4) || castDevice.hasCapability(1)) {
             return;
         }
-        "Chromecast Audio".equals(castDevice.e);
+        "Chromecast Audio".equals(castDevice.getModelName());
     }
 }

@@ -180,8 +180,8 @@ public final class ya7 extends n82 implements lb7 {
             set.clear();
             LinkedList<wu> linkedList = this.l;
             for (wu wuVar : linkedList) {
-                wuVar.g.set(null);
-                wuVar.c();
+                wuVar.zan(null);
+                wuVar.cancel();
             }
             linkedList.clear();
             if (this.d != null) {
@@ -424,7 +424,7 @@ public final class ya7 extends n82 implements lb7 {
             i = 1;
         }
         for (BasePendingResult basePendingResult : (BasePendingResult[]) ((Set) this.I.b).toArray(new BasePendingResult[0])) {
-            basePendingResult.e(ni3.h);
+            basePendingResult.forceFailureUnlessReady(ni3.h);
         }
         sc7 sc7Var = this.c;
         ya5 ya5Var = sc7Var.l;
@@ -521,9 +521,8 @@ public final class ya7 extends n82 implements lb7 {
                     while (!linkedList2.isEmpty()) {
                         wu wuVar2 = (wu) linkedList2.remove();
                         ni3 ni3Var = this.I;
-                        ((Set) ni3Var.b).add(wuVar2);
-                        wuVar2.g.set((xb7) ni3Var.c);
-                        wuVar2.o(Status.h);
+                        ((xb7) ni3Var.c).a(wuVar2);
+                        wuVar2.o(Status.RESULT_INTERNAL_ERROR);
                     }
                     reentrantLock.unlock();
                 } else {

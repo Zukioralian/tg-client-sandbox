@@ -141,25 +141,25 @@ public final class sa0 extends jr5 {
                     jh7 jh7Var = (jh7) vh7Var;
                     Parcel p = jh7Var.p();
                     p.writeInt(2476);
-                    jh7Var.t(p, 5);
+                    CastSdkAdapter.call(jh7Var, p, 5);
                     return;
                 }
                 int statusCode = ((we) exception).getStatusCode();
                 jh7 jh7Var2 = (jh7) vh7Var;
                 Parcel p2 = jh7Var2.p();
                 p2.writeInt(statusCode);
-                jh7Var2.t(p2, 5);
+                CastSdkAdapter.call(jh7Var2, p2, 5);
                 return;
             }
             ej9 ej9Var = (ej9) task.getResult();
             Status status = ej9Var.a;
-            if (!status.b()) {
+            if (!status.isSuccess()) {
                 y03Var.b("%s() -> failure result", str);
-                int i = status.a;
+                int i = status.getStatusCode();
                 jh7 jh7Var3 = (jh7) vh7Var;
                 Parcel p3 = jh7Var3.p();
                 p3.writeInt(i);
-                jh7Var3.t(p3, 5);
+                CastSdkAdapter.call(jh7Var3, p3, 5);
                 return;
             }
             y03Var.b("%s() -> success result", str);
@@ -184,7 +184,7 @@ public final class sa0 extends jr5 {
             p4.writeString(str2);
             p4.writeString(str3);
             p4.writeInt(z ? 1 : 0);
-            jh7Var4.t(p4, 4);
+            CastSdkAdapter.call(jh7Var4, p4, 4);
         } catch (RemoteException e) {
             y03Var.a(e, "Unable to call %s on %s.", "methods", vh7.class.getSimpleName());
         }
@@ -199,7 +199,7 @@ public final class sa0 extends jr5 {
         boolean z;
         vj7 vj7Var = this.a;
         y03 y03Var = jr5.b;
-        CastDevice b = CastDevice.b(bundle);
+        CastDevice b = CastDevice.getFromBundle(bundle);
         this.k = b;
         if (b != null) {
             mo7 mo7Var = this.i;
@@ -247,47 +247,24 @@ public final class sa0 extends jr5 {
             return;
         }
         vy8.e("Must be called from the main thread.");
-        if (vj7Var != null) {
-            try {
-                ij7 ij7Var = (ij7) vj7Var;
-                Parcel r = ij7Var.r(ij7Var.p(), 9);
-                int i3 = wp7.a;
-                z = r.readInt() != 0;
-                r.recycle();
-            } catch (RemoteException e) {
-                y03Var.a(e, "Unable to call %s on %s.", "isResuming", vj7.class.getSimpleName());
-            }
-            if (z) {
-                if (vj7Var != null) {
-                    try {
-                        ij7 ij7Var2 = (ij7) vj7Var;
-                        Parcel p = ij7Var2.p();
-                        p.writeInt(2151);
-                        ij7Var2.t(p, 12);
-                        return;
-                    } catch (RemoteException e2) {
-                        y03Var.a(e2, "Unable to call %s on %s.", "notifyFailedToStartSession", vj7.class.getSimpleName());
-                        return;
-                    }
-                }
-                return;
-            }
-            if (vj7Var != null) {
-                try {
-                    ij7 ij7Var3 = (ij7) vj7Var;
-                    Parcel p2 = ij7Var3.p();
-                    p2.writeInt(2153);
-                    ij7Var3.t(p2, 15);
-                    return;
-                } catch (RemoteException e3) {
-                    y03Var.a(e3, "Unable to call %s on %s.", "notifyFailedToResumeSession", vj7.class.getSimpleName());
-                    return;
-                }
-            }
-            return;
-        }
         z = false;
-        if (z) {
+        if (vj7Var != null) {
+            ij7 proxy = (ij7) vj7Var;
+            try {
+                Parcel reply = CastSdkAdapter.query(proxy, proxy.p(), 9);
+                int ignored = wp7.a;
+                z = reply.readInt() != 0;
+                reply.recycle();
+            } catch (RemoteException failure) {
+                y03Var.a(failure, "Unable to call %s on %s.", "isResuming", vj7.class.getSimpleName());
+            }
+            try {
+                Parcel data = proxy.p();
+                data.writeInt(z ? 2153 : 2151);
+                CastSdkAdapter.call(proxy, data, z ? 15 : 12);
+            } catch (RemoteException failure) {
+                y03Var.a(failure, "Unable to call %s on %s.", z ? "notifyFailedToResumeSession" : "notifyFailedToStartSession", vj7.class.getSimpleName());
+            }
         }
     }
 }

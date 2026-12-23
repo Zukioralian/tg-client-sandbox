@@ -384,7 +384,7 @@ public class j95 implements xv6, ok5, qu4, pb5, OnSuccessListener, jx2, OnComple
     }
 
     @Override // qu4
-    public final Object j(oe5 oe5Var) {
+    public final Object j(com.google.android.gms.common.api.Result oe5Var) {
         bj5 bj5Var = (bj5) this.b;
         bj5Var.a = oe5Var;
         return bj5Var;

@@ -64,15 +64,12 @@ public final class yy5 extends v5 implements xl3 {
     @Override // xl3
     public final void i(zl3 zl3Var) {
         h();
-        r5 r5Var = this.d.d;
-        if (r5Var != null) {
-            r5Var.l();
-        }
+        this.d.showOverflowMenu();
     }
 
     @Override // v5
     public final boolean j() {
-        return this.d.E;
+        return this.d.isTitleOptional();
     }
 
     @Override // v5

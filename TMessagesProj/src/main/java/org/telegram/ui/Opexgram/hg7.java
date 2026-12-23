@@ -8,7 +8,7 @@ import java.util.HashMap;
 public abstract class hg7 {
     public static final y03 a = new y03("CastDynamiteModule", null);
 
-    public static bh7 a(Context context, ra0 ra0Var, bm7 bm7Var, HashMap hashMap) {
+    public static bh7 a(Context context, ra0 ra0Var, bm7 bm7Var, HashMap hashMap) throws android.os.RemoteException {
         bh7 rg7Var;
         dh7 b = b(context);
         p44 p44Var = new p44(context.getApplicationContext());

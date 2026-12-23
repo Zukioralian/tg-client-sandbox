@@ -54,12 +54,12 @@ public final class ve3 {
         this.h.clear();
         BasePendingResult basePendingResult = this.l;
         if (basePendingResult != null) {
-            basePendingResult.c();
+            basePendingResult.cancel();
             this.l = null;
         }
         BasePendingResult basePendingResult2 = this.k;
         if (basePendingResult2 != null) {
-            basePendingResult2.c();
+            basePendingResult2.cancel();
             this.k = null;
         }
         f();
@@ -74,12 +74,12 @@ public final class ve3 {
             return;
         }
         if (basePendingResult != null) {
-            basePendingResult.c();
+            basePendingResult.cancel();
             this.l = null;
         }
         BasePendingResult basePendingResult3 = this.k;
         if (basePendingResult3 != null) {
-            basePendingResult3.c();
+            basePendingResult3.cancel();
             this.k = null;
         }
         sb5 sb5Var = this.c;
@@ -93,7 +93,7 @@ public final class ve3 {
             basePendingResult2 = sb5.t();
         }
         this.l = basePendingResult2;
-        basePendingResult2.i(new gf9(this, (byte) 0));
+        basePendingResult2.setResultCallback(new gf9(this, (byte) 0));
     }
 
     public final long d() {

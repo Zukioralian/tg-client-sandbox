@@ -3,7 +3,6 @@ import android.os.Bundle;
 import android.os.DeadObjectException;
 import android.os.RemoteException;
 import com.google.android.gms.common.api.Status;
-import java.util.Set;
 
 public final class pa7 implements bb7 {
     public final db7 a;
@@ -18,22 +17,21 @@ public final class pa7 implements bb7 {
         try {
             ya7 ya7Var = db7Var.o;
             ni3 ni3Var = ya7Var.I;
-            ((Set) ni3Var.b).add(wuVar);
-            wuVar.g.set((xb7) ni3Var.c);
+            ((xb7) ni3Var.c).a(wuVar);
             ue ueVar = wuVar.o;
             f82 f82Var = (f82) ya7Var.w.get(ueVar);
             vy8.i(f82Var, "Appropriate Api was not requested.");
             if (!f82Var.q() && db7Var.i.containsKey(ueVar)) {
-                wuVar.o(new Status(17, null, null, null));
+                wuVar.o(new Status(17));
                 return wuVar;
             }
             try {
                 wuVar.n(f82Var);
             } catch (DeadObjectException e) {
-                wuVar.o(new Status(8, e.getLocalizedMessage(), null, null));
+                wuVar.o(new Status(8, e.getLocalizedMessage()));
                 throw e;
             } catch (RemoteException e2) {
-                wuVar.o(new Status(8, e2.getLocalizedMessage(), null, null));
+                wuVar.o(new Status(8, e2.getLocalizedMessage()));
             }
             return wuVar;
         } catch (DeadObjectException unused) {

@@ -47,6 +47,44 @@ public class j53 implements vj4, b54 {
 
     public j53(byte b) {
         this.a = b;
+        if (b == 21) {
+            this.b = new android.os.Bundle();
+        }
+    }
+
+    public j53(android.support.v4.media.MediaMetadataCompat metadata) {
+        this.a = 21;
+        android.os.Bundle bundle = new android.os.Bundle(metadata.a);
+        this.b = bundle;
+        oi3.a(bundle);
+    }
+
+    public final void q(String key, android.graphics.Bitmap bitmap) {
+        qi types = android.support.v4.media.MediaMetadataCompat.d;
+        if (types.containsKey(key) && ((Integer) types.get(key)).intValue() != 2) {
+            bq2.j("The " + key + " key cannot be used to put a Bitmap");
+            return;
+        }
+        ((android.os.Bundle) this.b).putParcelable(key, bitmap);
+    }
+
+    public final void r(long duration) {
+        String key = "android.media.metadata.DURATION";
+        qi types = android.support.v4.media.MediaMetadataCompat.d;
+        if (types.containsKey(key) && ((Integer) types.get(key)).intValue() != 0) {
+            bq2.j("The android.media.metadata.DURATION key cannot be used to put a long");
+            return;
+        }
+        ((android.os.Bundle) this.b).putLong(key, duration);
+    }
+
+    public final void s(String key, String value) {
+        qi types = android.support.v4.media.MediaMetadataCompat.d;
+        if (types.containsKey(key) && ((Integer) types.get(key)).intValue() != 1) {
+            bq2.j("The " + key + " key cannot be used to put a String");
+            return;
+        }
+        ((android.os.Bundle) this.b).putCharSequence(key, value);
     }
 
     public final Object f(j42 callback, qb6 continuation) {

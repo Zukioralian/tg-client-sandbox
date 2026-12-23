@@ -45,10 +45,7 @@ public final class m67 extends v5 implements xl3 {
         }
         this.e = null;
         n67Var.a(false);
-        ActionBarContextView actionBarContextView = n67Var.f;
-        if (actionBarContextView.r == null) {
-            actionBarContextView.e();
-        }
+        n67Var.f.closeMode();
         n67Var.c.setHideOnContentScrollEnabled(n67Var.t);
         n67Var.i = null;
     }
@@ -100,16 +97,13 @@ public final class m67 extends v5 implements xl3 {
     public final void i(zl3 zl3Var) {
         if (this.e != null) {
             h();
-            r5 r5Var = this.h.f.d;
-            if (r5Var != null) {
-                r5Var.l();
-            }
+            this.h.f.showOverflowMenu();
         }
     }
 
     @Override // v5
     public final boolean j() {
-        return this.h.f.E;
+        return this.h.f.isTitleOptional();
     }
 
     @Override // v5

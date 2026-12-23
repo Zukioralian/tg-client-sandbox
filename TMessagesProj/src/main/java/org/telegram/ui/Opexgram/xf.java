@@ -775,17 +775,7 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
             } else {
                 n67 n67Var = this.l;
                 if (n67Var != null) {
-                    ok6 ok6Var = (ok6) n67Var.e;
-                    if (!ok6Var.g) {
-                        Toolbar toolbar = ok6Var.a;
-                        ok6Var.h = charSequence;
-                        if ((ok6Var.b & 8) != 0) {
-                            toolbar.setTitle(charSequence);
-                            if (ok6Var.g) {
-                                mw6.m(toolbar.getRootView(), charSequence);
-                            }
-                        }
-                    }
+                    n67Var.e.setWindowTitle(charSequence);
                 } else {
                     TextView textView = this.G;
                     if (textView != null) {
@@ -1181,7 +1171,7 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
     }
 
     public final boolean t() {
-        sa1 sa1Var;
+        androidx.appcompat.widget.DecorToolbar toolbar;
         jk6 jk6Var;
         boolean z = this.S;
         this.S = false;
@@ -1193,10 +1183,9 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
                 return true;
             }
             n67 r = r();
-            if (r == null || (sa1Var = r.e) == null) {
+            if (r == null || (toolbar = r.e) == null) {
                 return false;
             }
-            Toolbar toolbar = ((ok6) sa1Var).a;
             if (!toolbar.hasExpandedActionView()) {
                 return false;
             }
@@ -1379,132 +1368,110 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
         return false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:27:0x0047, code lost:
-
-        if (r13.o != false) goto L55;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:77:0x00c7, code lost:
-
-        if (r6 != null) goto L55;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean w(wf wfVar, KeyEvent keyEvent) {
-        Resources.Theme theme;
-        ActionBarOverlayLayout actionBarOverlayLayout;
-        ActionBarOverlayLayout actionBarOverlayLayout2;
-        ActionBarOverlayLayout actionBarOverlayLayout3;
-        ActionBarOverlayLayout actionBarOverlayLayout4;
-        if (!this.V) {
-            boolean z = wfVar.k;
-            int i = wfVar.a;
-            if (z) {
-                return true;
-            }
-            wf wfVar2 = this.R;
-            if (wfVar2 != null && wfVar2 != wfVar) {
-                j(wfVar2, false);
-            }
-            Window.Callback callback = this.f.getCallback();
-            if (callback != null) {
-                wfVar.g = callback.onCreatePanelView(i);
-            }
-            boolean z2 = i == 0 || i == 108;
-            if (z2 && (actionBarOverlayLayout4 = this.p) != null) {
-                actionBarOverlayLayout4.e();
-                ((ok6) actionBarOverlayLayout4.e).l = true;
-            }
-            if (wfVar.g == null) {
-                zl3 zl3Var = wfVar.h;
-                if (zl3Var == null) {
-                    Context context = this.e;
-                    if ((i == 0 || i == 108) && this.p != null) {
-                        TypedValue typedValue = new TypedValue();
-                        Resources.Theme theme2 = context.getTheme();
-                        theme2.resolveAttribute(2130968585, typedValue, true);
-                        if (typedValue.resourceId != 0) {
-                            theme = context.getResources().newTheme();
-                            theme.setTo(theme2);
-                            theme.applyStyle(typedValue.resourceId, true);
-                            theme.resolveAttribute(2130968586, typedValue, true);
-                        } else {
-                            theme2.resolveAttribute(2130968586, typedValue, true);
-                            theme = null;
-                        }
-                        if (typedValue.resourceId != 0) {
-                            if (theme == null) {
-                                theme = context.getResources().newTheme();
-                                theme.setTo(theme2);
-                            }
-                            theme.applyStyle(typedValue.resourceId, true);
-                        }
-                        if (theme != null) {
-                            i21 i21Var = new i21(context, 0);
-                            i21Var.getTheme().setTo(theme);
-                            context = i21Var;
-                        }
-                    }
-                    zl3 zl3Var2 = new zl3(context);
-                    zl3Var2.e = this;
-                    zl3 zl3Var3 = wfVar.h;
-                    if (zl3Var2 != zl3Var3) {
-                        if (zl3Var3 != null) {
-                            zl3Var3.r(wfVar.i);
-                        }
-                        wfVar.h = zl3Var2;
-                        vw2 vw2Var = wfVar.i;
-                        if (vw2Var != null) {
-                            zl3Var2.b(vw2Var, zl3Var2.a);
-                        }
-                    }
-                    zl3Var = wfVar.h;
-                }
-                if (z2 && (actionBarOverlayLayout2 = this.p) != null) {
-                    vg5 vg5Var = this.r;
-                    if (vg5Var == null) {
-                        vg5Var = new vg5((Object) this, (byte) 4);
-                        this.r = vg5Var;
-                    }
-                    actionBarOverlayLayout2.f(zl3Var, vg5Var);
-                }
-                wfVar.h.w();
-                if (callback.onCreatePanelMenu(i, wfVar.h)) {
-                    wfVar.o = false;
-                    wfVar.h.w();
-                    Bundle bundle = wfVar.p;
-                    if (bundle != null) {
-                        wfVar.h.s(bundle);
-                        wfVar.p = null;
-                    }
-                    if (!callback.onPreparePanel(0, wfVar.g, wfVar.h)) {
-                        if (z2 && (actionBarOverlayLayout3 = this.p) != null) {
-                            actionBarOverlayLayout3.f(null, this.r);
-                        }
-                        wfVar.h.v();
-                        return false;
-                    }
-                    wfVar.h.setQwertyMode(KeyCharacterMap.load(keyEvent != null ? keyEvent.getDeviceId() : -1).getKeyboardType() != 1);
-                    wfVar.h.v();
-                } else {
-                    zl3 zl3Var4 = wfVar.h;
-                    if (zl3Var4 != null) {
-                        if (zl3Var4 != null) {
-                            zl3Var4.r(wfVar.i);
-                        }
-                        wfVar.h = null;
-                    }
-                    if (z2 && (actionBarOverlayLayout = this.p) != null) {
-                        actionBarOverlayLayout.f(null, this.r);
-                    }
-                }
-            }
-            wfVar.k = true;
-            wfVar.l = false;
-            this.R = wfVar;
+    public final boolean w(wf panel, KeyEvent event) {
+        if (this.V) {
+            return false;
+        }
+        if (panel.k) {
             return true;
         }
-        return false;
+        if (this.R != null && this.R != panel) {
+            j(this.R, false);
+        }
+        int feature = panel.a;
+        Window.Callback callback = this.f.getCallback();
+        if (callback != null) {
+            panel.g = callback.onCreatePanelView(feature);
+        }
+        boolean actionBarMenu = feature == 0 || feature == 108;
+        if (actionBarMenu && this.p != null) {
+            this.p.setMenuPrepared();
+        }
+        if (panel.g == null) {
+            if (panel.h == null || panel.o) {
+                if (panel.h == null) {
+                    Context context = this.e;
+                    if (actionBarMenu && this.p != null) {
+                        TypedValue value = new TypedValue();
+                        Resources.Theme base = context.getTheme();
+                        Resources.Theme theme = null;
+                        base.resolveAttribute(2130968585, value, true);
+                        if (value.resourceId != 0) {
+                            theme = context.getResources().newTheme();
+                            theme.setTo(base);
+                            theme.applyStyle(value.resourceId, true);
+                            theme.resolveAttribute(2130968586, value, true);
+                        } else {
+                            base.resolveAttribute(2130968586, value, true);
+                        }
+                        if (value.resourceId != 0) {
+                            if (theme == null) {
+                                theme = context.getResources().newTheme();
+                                theme.setTo(base);
+                            }
+                            theme.applyStyle(value.resourceId, true);
+                        }
+                        if (theme != null) {
+                            i21 themed = new i21(context, 0);
+                            themed.getTheme().setTo(theme);
+                            context = themed;
+                        }
+                    }
+                    zl3 menu = new zl3(context);
+                    menu.e = this;
+                    zl3 previous = panel.h;
+                    if (previous != menu) {
+                        if (previous != null) {
+                            previous.r(panel.i);
+                        }
+                        panel.h = menu;
+                        if (panel.i != null) {
+                            menu.b(panel.i, menu.a);
+                        }
+                    }
+                    if (panel.h == null) {
+                        return false;
+                    }
+                }
+                if (actionBarMenu && this.p != null) {
+                    if (this.r == null) {
+                        this.r = new vg5((Object) this, (byte) 4);
+                    }
+                    AppCompatWidgetBridge.setMenu(this.p, panel.h, this.r);
+                }
+                panel.h.w();
+                if (!callback.onCreatePanelMenu(feature, panel.h)) {
+                    if (panel.h != null) {
+                        panel.h.r(panel.i);
+                        panel.h = null;
+                    }
+                    if (actionBarMenu && this.p != null) {
+                        AppCompatWidgetBridge.setMenu(this.p, null, this.r);
+                    }
+                    return false;
+                }
+                panel.o = false;
+            }
+            panel.h.w();
+            if (panel.p != null) {
+                panel.h.s(panel.p);
+                panel.p = null;
+            }
+            if (!callback.onPreparePanel(0, panel.g, panel.h)) {
+                if (actionBarMenu && this.p != null) {
+                    AppCompatWidgetBridge.setMenu(this.p, null, this.r);
+                }
+                panel.h.v();
+                return false;
+            }
+            int device = event != null ? event.getDeviceId() : -1;
+            panel.h.setQwertyMode(KeyCharacterMap.load(device).getKeyboardType() != 1);
+            panel.h.v();
+        }
+        panel.k = true;
+        panel.l = false;
+        this.R = panel;
+        return true;
     }
 
     public final void x() {

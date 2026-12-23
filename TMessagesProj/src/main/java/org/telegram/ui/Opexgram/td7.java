@@ -15,12 +15,33 @@ public final class td7 extends o87 implements IInterface {
         this.c = wd7Var;
     }
 
+    @Override
+    public boolean b(int i, Parcel request, Parcel reply) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public boolean e(Parcel request, int i) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public void f(Status status, qq1 value) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public void n(Status status, pk2 value) {
+        throw new AbstractMethodError();
+    }
     @Override // o87
     public final boolean c(int i, Parcel parcel, Parcel parcel2) {
         wd7 wd7Var = this.c;
         byte b = this.b;
         switch (i) {
             case EnergyProfile.EVCONNECTOR_TYPE_OTHER /* 101 */:
+                nd7.a(parcel, com.google.android.gms.auth.api.signin.GoogleSignInAccount.CREATOR);
+                nd7.a(parcel, Status.CREATOR);
                 nd7.b(parcel);
                 f67.c();
                 return false;
@@ -34,6 +55,7 @@ public final class td7 extends o87 implements IInterface {
                     default:
                         throw new UnsupportedOperationException();
                 }
+                break;
             case 103:
                 Status status2 = (Status) nd7.a(parcel, Status.CREATOR);
                 nd7.b(parcel);
@@ -44,6 +66,7 @@ public final class td7 extends o87 implements IInterface {
                     default:
                         throw new UnsupportedOperationException();
                 }
+                break;
             default:
                 return false;
         }

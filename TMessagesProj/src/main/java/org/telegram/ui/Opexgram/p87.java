@@ -2,6 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
+import android.os.RemoteException;
 
 public abstract class p87 implements IInterface {
     public final /* synthetic */ byte a;
@@ -12,6 +13,19 @@ public abstract class p87 implements IInterface {
         this.a = b;
         this.b = iBinder;
         this.c = str;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> RuntimeException throwUnchecked(Throwable throwable) throws T {
+        throw (T) throwable;
+    }
+
+    private static void transact(IBinder binder, int code, Parcel data, Parcel reply, int flags) {
+        try {
+            binder.transact(code, data, reply, flags);
+        } catch (RemoteException failure) {
+            throw p87.<RuntimeException>throwUnchecked(failure);
+        }
     }
 
     public final Parcel a() {
@@ -28,7 +42,7 @@ public abstract class p87 implements IInterface {
 
     public final void b(Parcel parcel, int i) {
         try {
-            this.b.transact(i, parcel, null, 1);
+            transact(this.b, i, parcel, null, 1);
         } finally {
             parcel.recycle();
         }
@@ -43,7 +57,7 @@ public abstract class p87 implements IInterface {
     public final void d(Parcel parcel, int i) {
         Parcel obtain = Parcel.obtain();
         try {
-            this.b.transact(i, parcel, obtain, 0);
+            transact(this.b, i, parcel, obtain, 0);
             obtain.readException();
         } finally {
             parcel.recycle();
@@ -60,7 +74,7 @@ public abstract class p87 implements IInterface {
     public final void f(Parcel parcel, int i) {
         Parcel obtain = Parcel.obtain();
         try {
-            this.b.transact(i, parcel, obtain, 0);
+            transact(this.b, i, parcel, obtain, 0);
             obtain.readException();
         } finally {
             parcel.recycle();
@@ -72,7 +86,7 @@ public abstract class p87 implements IInterface {
         Parcel obtain = Parcel.obtain();
         try {
             try {
-                this.b.transact(i, parcel, obtain, 0);
+                transact(this.b, i, parcel, obtain, 0);
                 obtain.readException();
                 return obtain;
             } catch (RuntimeException e) {
@@ -88,7 +102,7 @@ public abstract class p87 implements IInterface {
         Parcel obtain = Parcel.obtain();
         try {
             try {
-                this.b.transact(i, parcel, obtain, 0);
+                transact(this.b, i, parcel, obtain, 0);
                 obtain.readException();
                 return obtain;
             } catch (RuntimeException e) {
@@ -131,7 +145,7 @@ public abstract class p87 implements IInterface {
         Parcel obtain = Parcel.obtain();
         try {
             try {
-                this.b.transact(i, parcel, obtain, 0);
+                transact(this.b, i, parcel, obtain, 0);
                 obtain.readException();
                 return obtain;
             } catch (RuntimeException e) {
@@ -144,55 +158,25 @@ public abstract class p87 implements IInterface {
     }
 
     public final Parcel r(Parcel parcel, int i) {
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                Parcel obtain = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain, 0);
-                        obtain.readException();
-                        return obtain;
-                    } catch (RuntimeException e) {
-                        obtain.recycle();
-                        throw e;
-                    }
-                } finally {
-                }
-            case 7:
-                Parcel obtain2 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain2, 0);
-                        obtain2.readException();
-                        return obtain2;
-                    } catch (RuntimeException e2) {
-                        obtain2.recycle();
-                        throw e2;
-                    }
-                } finally {
-                }
-            default:
-                Parcel obtain3 = Parcel.obtain();
-                try {
-                    try {
-                        iBinder.transact(i, parcel, obtain3, 0);
-                        obtain3.readException();
-                        return obtain3;
-                    } catch (RuntimeException e3) {
-                        obtain3.recycle();
-                        throw e3;
-                    }
-                } finally {
-                }
+        Parcel reply = Parcel.obtain();
+        try {
+            try {
+                transact(this.b, i, parcel, reply, 0);
+                reply.readException();
+                return reply;
+            } catch (RuntimeException failure) {
+                reply.recycle();
+                throw failure;
+            }
+        } finally {
+            parcel.recycle();
         }
     }
 
     public final void s(Parcel parcel) {
         Parcel obtain = Parcel.obtain();
         try {
-            this.b.transact(3, parcel, obtain, 0);
+            transact(this.b, 3, parcel, obtain, 0);
             obtain.readException();
         } finally {
             parcel.recycle();
@@ -201,57 +185,19 @@ public abstract class p87 implements IInterface {
     }
 
     public final void t(Parcel parcel, int i) {
-        Parcel obtain;
-        byte b = this.a;
-        IBinder iBinder = this.b;
-        switch (b) {
-            case 3:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 4:
-            default:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 5:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 6:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
-            case 7:
-                obtain = Parcel.obtain();
-                try {
-                    iBinder.transact(i, parcel, obtain, 0);
-                    obtain.readException();
-                    return;
-                } finally {
-                }
+        Parcel reply = Parcel.obtain();
+        try {
+            transact(this.b, i, parcel, reply, 0);
+            reply.readException();
+        } finally {
+            parcel.recycle();
+            reply.recycle();
         }
     }
 
     public final void u(Parcel parcel, int i) {
         try {
-            this.b.transact(i, parcel, null, 1);
+            transact(this.b, i, parcel, null, 1);
         } finally {
             parcel.recycle();
         }
@@ -267,7 +213,7 @@ public abstract class p87 implements IInterface {
         Parcel obtain = Parcel.obtain();
         try {
             try {
-                this.b.transact(i, parcel, obtain, 0);
+                transact(this.b, i, parcel, obtain, 0);
                 obtain.readException();
                 return obtain;
             } catch (RuntimeException e) {

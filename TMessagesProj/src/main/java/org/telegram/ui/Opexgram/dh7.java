@@ -4,7 +4,11 @@ import android.os.IInterface;
 import android.os.Parcel;
 
 public final class dh7 extends p87 {
-    public final rr8 A(p44 p44Var, if7 if7Var, int i, int i2) {
+    public dh7(IBinder binder, String descriptor, byte kind) {
+        super(binder, descriptor, kind);
+    }
+
+    public final rr8 A(p44 p44Var, if7 if7Var, int i, int i2) throws android.os.RemoteException {
         rr8 vf8Var;
         Parcel p = p();
         wp7.d(p, p44Var);
@@ -29,7 +33,7 @@ public final class dh7 extends p87 {
         return vf8Var;
     }
 
-    public final rr8 B(p44 p44Var, p44 p44Var2, if7 if7Var, int i, int i2) {
+    public final rr8 B(p44 p44Var, p44 p44Var2, if7 if7Var, int i, int i2) throws android.os.RemoteException {
         rr8 vf8Var;
         Parcel p = p();
         wp7.d(p, p44Var);
@@ -55,7 +59,7 @@ public final class dh7 extends p87 {
         return vf8Var;
     }
 
-    public final vh7 x(ra0 ra0Var, xh2 xh2Var, if7 if7Var) {
+    public final vh7 x(ra0 ra0Var, xh2 xh2Var, if7 if7Var) throws android.os.RemoteException {
         vh7 jh7Var;
         Parcel p = p();
         wp7.c(p, ra0Var);
@@ -74,7 +78,7 @@ public final class dh7 extends p87 {
         return jh7Var;
     }
 
-    public final cj7 y(p44 p44Var, xh2 xh2Var, xh2 xh2Var2) {
+    public final cj7 y(p44 p44Var, xh2 xh2Var, xh2 xh2Var2) throws android.os.RemoteException {
         cj7 ri7Var;
         Parcel p = p();
         wp7.d(p, p44Var);
@@ -93,7 +97,7 @@ public final class dh7 extends p87 {
         return ri7Var;
     }
 
-    public final vj7 z(String str, String str2, if7 if7Var) {
+    public final vj7 z(String str, String str2, if7 if7Var) throws android.os.RemoteException {
         vj7 ij7Var;
         Parcel p = p();
         p.writeString(str);

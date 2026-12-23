@@ -25,7 +25,7 @@ public final class ej7 extends xg3 {
             Parcel p = ai7Var.p();
             p.writeString(str);
             wp7.c(p, bundle);
-            ai7Var.t(p, 1);
+            CastSdkAdapter.call(ai7Var, p, 1);
         } catch (RemoteException e) {
             b.a(e, "Unable to call %s on %s.", "onRouteAdded", ai7.class.getSimpleName());
         }
@@ -40,7 +40,7 @@ public final class ej7 extends xg3 {
             Parcel p = ai7Var.p();
             p.writeString(str);
             wp7.c(p, bundle);
-            ai7Var.t(p, 2);
+            CastSdkAdapter.call(ai7Var, p, 2);
         } catch (RemoteException e) {
             b.a(e, "Unable to call %s on %s.", "onRouteChanged", ai7.class.getSimpleName());
         }
@@ -55,7 +55,7 @@ public final class ej7 extends xg3 {
             Parcel p = ai7Var.p();
             p.writeString(str);
             wp7.c(p, bundle);
-            ai7Var.t(p, 3);
+            CastSdkAdapter.call(ai7Var, p, 3);
         } catch (RemoteException e) {
             b.a(e, "Unable to call %s on %s.", "onRouteRemoved", ai7.class.getSimpleName());
         }
@@ -63,67 +63,54 @@ public final class ej7 extends xg3 {
 
     @Override // xg3
     public final void h(eh3 eh3Var, ch3 ch3Var, int i) {
-        CastDevice b2;
-        String str;
-        CastDevice b3;
-        ai7 ai7Var = this.a;
-        Integer valueOf = Integer.valueOf(i);
-        String str2 = ch3Var.c;
-        y03 y03Var = b;
-        Log.i(y03Var.a, y03Var.d("onRouteSelected with reason = %d, routeId = %s", valueOf, str2));
+        ai7 proxy = this.a;
+        String routeId = ch3Var.c;
+        y03 logger = b;
+        Log.i(logger.a, logger.d("onRouteSelected with reason = %d, routeId = %s", Integer.valueOf(i), routeId));
         if (ch3Var.l != 1) {
             return;
         }
-        if (str2 != null) {
-            try {
-                if (str2.endsWith("-groupRoute") && (b2 = CastDevice.b(ch3Var.s)) != null) {
-                    String str3 = b2.a;
-                    if (str3.startsWith("__cast_nearby__")) {
-                        str3 = str3.substring(16);
-                    }
-                    eh3.b();
-                    ArrayList arrayList = eh3.c().j;
-                    int size = arrayList.size();
-                    int i2 = 0;
-                    while (i2 < size) {
-                        Object obj = arrayList.get(i2);
-                        i2++;
-                        ch3 ch3Var2 = (ch3) obj;
-                        str = ch3Var2.c;
-                        if (str != null && !str.endsWith("-groupRoute") && (b3 = CastDevice.b(ch3Var2.s)) != null) {
-                            String str4 = b3.a;
-                            if (str4.startsWith("__cast_nearby__")) {
-                                str4 = str4.substring(16);
-                            }
-                            if (TextUtils.equals(str4, str3)) {
-                                y03Var.b("routeId is changed from %s to %s", str2, str);
-                                break;
-                            }
+        try {
+            String selectedId = routeId;
+            CastDevice group;
+            if (routeId != null && routeId.endsWith("-groupRoute") && (group = CastDevice.getFromBundle(ch3Var.s)) != null) {
+                String deviceId = group.getDeviceId();
+                if (deviceId.startsWith("__cast_nearby__")) {
+                    deviceId = deviceId.substring(16);
+                }
+                eh3.b();
+                ArrayList routes = eh3.c().j;
+                int size = routes.size();
+                for (int index = 0; index < size; index++) {
+                    ch3 route = (ch3) routes.get(index);
+                    String candidateId = route.c;
+                    CastDevice candidate;
+                    if (candidateId != null && !candidateId.endsWith("-groupRoute") && (candidate = CastDevice.getFromBundle(route.s)) != null) {
+                        String candidateDeviceId = candidate.getDeviceId();
+                        if (candidateDeviceId.startsWith("__cast_nearby__")) {
+                            candidateDeviceId = candidateDeviceId.substring(16);
+                        }
+                        if (TextUtils.equals(candidateDeviceId, deviceId)) {
+                            logger.b("routeId is changed from %s to %s", routeId, candidateId);
+                            selectedId = candidateId;
+                            break;
                         }
                     }
                 }
-            } catch (RemoteException e) {
-                y03Var.a(e, "Unable to call %s on %s.", "onRouteSelected", ai7.class.getSimpleName());
-                return;
             }
+            Parcel reply = CastSdkAdapter.query(proxy, proxy.p(), 7);
+            int version = reply.readInt();
+            reply.recycle();
+            Parcel data = proxy.p();
+            data.writeString(selectedId);
+            if (version >= 220400000) {
+                data.writeString(routeId);
+            }
+            wp7.c(data, ch3Var.s);
+            CastSdkAdapter.call(proxy, data, version >= 220400000 ? 8 : 4);
+        } catch (RemoteException failure) {
+            logger.a(failure, "Unable to call %s on %s.", "onRouteSelected", ai7.class.getSimpleName());
         }
-        str = str2;
-        Parcel r = ai7Var.r(ai7Var.p(), 7);
-        int readInt = r.readInt();
-        r.recycle();
-        Bundle bundle = ch3Var.s;
-        if (readInt < 220400000) {
-            Parcel p = ai7Var.p();
-            p.writeString(str);
-            wp7.c(p, bundle);
-            ai7Var.t(p, 4);
-            return;
-        }
-        Parcel p2 = ai7Var.p();
-        p2.writeString(str);
-        p2.writeString(str2);
-        wp7.c(p2, bundle);
-        ai7Var.t(p2, 8);
     }
 
     @Override // xg3
@@ -143,7 +130,7 @@ public final class ej7 extends xg3 {
             p.writeString(str);
             wp7.c(p, bundle);
             p.writeInt(i);
-            ai7Var.t(p, 6);
+            CastSdkAdapter.call(ai7Var, p, 6);
         } catch (RemoteException e) {
             y03Var.a(e, "Unable to call %s on %s.", "onRouteUnselected", ai7.class.getSimpleName());
         }

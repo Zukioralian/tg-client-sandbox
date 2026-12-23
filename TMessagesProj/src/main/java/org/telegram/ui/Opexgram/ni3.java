@@ -57,7 +57,6 @@ import android.widget.AbsSeekBar;
 import android.widget.EditText;
 import androidx.car.app.navigation.model.Maneuver;
 import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
 import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.Tasks;
 import java.util.Collections;
@@ -727,15 +726,7 @@ public class ni3 implements xx, q81, d90 {
     }
 
     public final void M() {
-        boolean f2;
-        Set set = (Set) this.b;
-        for (BasePendingResult basePendingResult : (BasePendingResult[]) set.toArray(new BasePendingResult[0])) {
-            basePendingResult.cancel();
-            f2 = basePendingResult.isCanceled();
-            if (f2) {
-                set.remove(basePendingResult);
-            }
-        }
+        ((xb7) this.c).c();
     }
 
     public final int N(int i) {
@@ -1271,8 +1262,9 @@ public class ni3 implements xx, q81, d90 {
                 this.c = new DataOutputStream(byteArrayOutputStream);
                 break;
             default:
-                this.b = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
-                this.c = new xb7(this);
+                xb7 xb7Var = new xb7();
+                this.b = xb7Var.b();
+                this.c = xb7Var;
                 break;
         }
     }

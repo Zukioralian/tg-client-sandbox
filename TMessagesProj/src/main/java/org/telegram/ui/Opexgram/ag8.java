@@ -24,14 +24,8 @@ public final class ag8 {
 
     public final void a(final ud9 ud9Var, final int i2) {
         this.f.execute(new Runnable() { // from class: q88
-            /* JADX WARN: Removed duplicated region for block: B:13:0x0075  */
-            /* JADX WARN: Removed duplicated region for block: B:16:? A[RETURN, SYNTHETIC] */
             @Override // java.lang.Runnable
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-            */
             public final void run() {
-                gr grVar;
                 on6 on6Var;
                 sd9 n = ud9.n(ud9Var);
                 ag8 ag8Var = ag8.this;
@@ -53,26 +47,17 @@ public final class ag8 {
                 if (b == 0) {
                     throw null;
                 }
-                short s = i2;
-                if (i3 != 0) {
-                    if (i3 == 1) {
-                        grVar = new gr(Integer.valueOf(s - 1), ud9Var2, o05.a, null);
-                    }
-                    ag8.i.b("analytics event: %s", grVar2);
-                    vy8.h(grVar2);
-                    on6Var = ag8Var.g;
-                    if (on6Var == null) {
-                        on6Var.a(grVar2);
-                        return;
-                    }
-                    return;
+                short s = (short) i2;
+                if (i3 == 0) {
+                    grVar2 = new gr(Integer.valueOf(s - 1), ud9Var2, o05.b, null);
+                } else if (i3 == 1) {
+                    grVar2 = new gr(Integer.valueOf(s - 1), ud9Var2, o05.a, null);
                 }
-                grVar = new gr(Integer.valueOf(s - 1), ud9Var2, o05.b, null);
-                grVar2 = grVar;
                 ag8.i.b("analytics event: %s", grVar2);
                 vy8.h(grVar2);
                 on6Var = ag8Var.g;
-                if (on6Var == null) {
+                if (on6Var != null) {
+                    on6Var.a(grVar2);
                 }
             }
         });

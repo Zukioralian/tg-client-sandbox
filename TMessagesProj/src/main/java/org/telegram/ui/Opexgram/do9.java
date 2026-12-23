@@ -276,7 +276,7 @@ public final class do9 implements jy0, pb5, qu4, wm6, ow, g44, ua6, uw6, j35, v4
     }
 
     @Override // qu4
-    public final Object j(oe5 oe5Var) {
+    public final Object j(com.google.android.gms.common.api.Result oe5Var) {
         return Integer.valueOf(((gc8) oe5Var).b);
     }
 

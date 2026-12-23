@@ -11,8 +11,18 @@ public final class ul8 extends wu {
         this.q = f38Var;
     }
 
+    @Override // xu
+    public void a(com.google.android.gms.common.api.Result result) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    protected com.google.android.gms.common.api.Result createFailedResult(Status status) {
+        throw new AbstractMethodError();
+    }
+
     @Override // wu
-    public final void n(f82 f82Var) {
+    public final void n(f82 f82Var) throws android.os.RemoteException {
         f38 f38Var = this.q;
         tw8 tw8Var = (tw8) f82Var;
         or8 or8Var = new or8(this);
