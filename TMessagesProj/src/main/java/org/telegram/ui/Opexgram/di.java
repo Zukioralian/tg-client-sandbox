@@ -80,7 +80,7 @@ public class di implements ty2, il2, c53, y42 {
 
     public di(ax1 ax1Var, gu6 gu6Var, lv3 lv3Var) {
         uv3 uv3Var;
-        int i;
+        int i = 0;
         int i2;
         this.a = (byte) 29;
         this.d = ax1Var;
@@ -123,7 +123,6 @@ public class di implements ty2, il2, c53, y42 {
             }
             ((ArrayList) this.b).add(((mv3) ((ArrayList) this.b).get(0)).a == uv3Var ? 1 : 0, new mv3(this, uv3.p, 0, 0, 0));
         }
-        int i = 0;
         int i9 = gu6Var.a;
         int i10 = 26;
         int E = yz4.E(i9 <= 9 ? 1 : i9 <= 26 ? 2 : 3);
@@ -294,7 +293,7 @@ public class di implements ty2, il2, c53, y42 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean G() {
-        ti2 ti2Var;
+        ti2 ti2Var = null;
         if (((zd7) this.d).k("gcm.n.noui")) {
             return true;
         }
@@ -319,7 +318,7 @@ public class di implements ty2, il2, c53, y42 {
         }
         String q = ((zd7) this.d).q("gcm.n.image");
         if (!TextUtils.isEmpty(q)) {
-            ti2 ti2Var = null;
+            ti2Var = null;
             try {
                 ti2Var = new ti2(new URL(q));
             } catch (MalformedURLException unused) {

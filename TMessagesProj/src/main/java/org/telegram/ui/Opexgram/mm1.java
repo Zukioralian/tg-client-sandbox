@@ -99,7 +99,7 @@ public final class mm1 {
         tc9 tc9Var = (tc9) threadLocal.get();
         tc9 tc9Var2 = new tc9();
         threadLocal.set(tc9Var2);
-        ThreadLocal r7 = j;
+        aa4 r7 = j;
         Long l2 = (Long) r7.get();
         long longValue = l2.longValue();
         try {
@@ -150,24 +150,21 @@ public final class mm1 {
                         try {
                             i3 = o.b;
                         } catch (km1 e2) {
-                            e = e2;
-                            String message = e.getMessage();
+                            String message = e2.getMessage();
                             StringBuilder sb3 = new StringBuilder(String.valueOf(message).length() + 30);
                             sb3.append("Failed to load remote module: ");
                             sb3.append(message);
                             Log.w("DynamiteModule", sb3.toString());
                             i2 = o.a;
-                            if (i2 != 0 || wv3Var.o(r7, str, new ly3(i2)).c != -1) {
-                                throw new km1("Remote load failed. No local fallback found.", e);
+                            if (i2 != 0 || wv3Var.o(context, str, new ly3(i2)).c != -1) {
+                                throw new km1("Remote load failed. No local fallback found.", e2);
                             }
                             Log.i("DynamiteModule", "Selected local version of ".concat(str));
                             mm1Var = new mm1(applicationContext);
                             return mm1Var;
                         }
                     } catch (km1 e3) {
-                        e = e3;
-                        r7 = context;
-                        String message2 = e.getMessage();
+                        String message2 = e3.getMessage();
                         StringBuilder sb32 = new StringBuilder(String.valueOf(message2).length() + 30);
                         sb32.append("Failed to load remote module: ");
                         sb32.append(message2);
@@ -175,7 +172,7 @@ public final class mm1 {
                         i2 = o.a;
                         if (i2 != 0) {
                         }
-                        throw new km1("Remote load failed. No local fallback found.", e);
+                        throw new km1("Remote load failed. No local fallback found.", e3);
                     }
                     try {
                         try {
