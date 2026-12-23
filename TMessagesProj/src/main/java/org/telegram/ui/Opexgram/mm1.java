@@ -33,6 +33,11 @@ public final class mm1 {
     public static final wv3 b = new wv3((byte) 27);
     public static final wv3 c = new wv3((byte) 28);
 
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> void throwUnchecked(Throwable throwable) throws T {
+        throw (T) throwable;
+    }
+
     public mm1(Context context) {
         this.a = context;
     }
@@ -262,30 +267,25 @@ public final class mm1 {
                                         }
                                         return mm1Var;
                                     } catch (Throwable th) {
-                                        th = th;
-                                        throw th;
+                                        mm1.<RuntimeException>throwUnchecked(th);
                                     }
                                 }
                             } catch (Throwable th2) {
-                                th = th2;
+                                mm1.<RuntimeException>throwUnchecked(th2);
                             }
                         } catch (RemoteException e4) {
-                            e = e4;
-                            throw new km1("Failed to load remote module.", e);
+                            throw new km1("Failed to load remote module.", e4);
                         } catch (km1 e5) {
                             throw e5;
                         } catch (Throwable th3) {
-                            th = th3;
-                            throw new km1("Failed to load remote module.", th);
+                            throw new km1("Failed to load remote module.", th3);
                         }
                     } catch (RemoteException e6) {
-                        e = e6;
-                        throw new km1("Failed to load remote module.", e);
+                        throw new km1("Failed to load remote module.", e6);
                     } catch (km1 e7) {
                         throw e7;
                     } catch (Throwable th4) {
-                        th = th4;
-                        throw new km1("Failed to load remote module.", th);
+                        throw new km1("Failed to load remote module.", th4);
                     }
                 }
             }

@@ -20,7 +20,7 @@ public final class va0 {
     }
 
     public final synchronized boolean b() {
-        boolean z;
+        boolean z = true;
         if (this.a != 0) {
             ((ft6) this.c).a.getClass();
             z = System.currentTimeMillis() > this.b;
