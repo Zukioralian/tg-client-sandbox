@@ -123,6 +123,7 @@ public class di implements ty2, il2, c53, y42 {
             }
             ((ArrayList) this.b).add(((mv3) ((ArrayList) this.b).get(0)).a == uv3Var ? 1 : 0, new mv3(this, uv3.p, 0, 0, 0));
         }
+        int i = 0;
         int i9 = gu6Var.a;
         int i10 = 26;
         int E = yz4.E(i9 <= 9 ? 1 : i9 <= 26 ? 2 : 3);
@@ -318,6 +319,7 @@ public class di implements ty2, il2, c53, y42 {
         }
         String q = ((zd7) this.d).q("gcm.n.image");
         if (!TextUtils.isEmpty(q)) {
+            ti2 ti2Var = null;
             try {
                 ti2Var = new ti2(new URL(q));
             } catch (MalformedURLException unused) {
@@ -1299,7 +1301,6 @@ public class di implements ty2, il2, c53, y42 {
     */
     public di(String str) {
         this((Object) new ob5(Executors.newSingleThreadExecutor(new xy0("ExoPlayer:Loader:".concat(str), (byte) 1)), new bq2((byte) 9)), (byte) 2);
-        this.a = (byte) 2;
         String str2 = et6.a;
     }
 
