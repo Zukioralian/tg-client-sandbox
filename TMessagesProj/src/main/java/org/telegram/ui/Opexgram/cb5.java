@@ -35,7 +35,7 @@ public final class cb5 extends vg3 implements ServiceConnection {
 
     @Override
     public final Object i(mm1 mm1Var, Context context) {
-        return null;
+        throw new AbstractMethodError();
     }
 
     @Override // vg3
