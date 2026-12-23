@@ -184,10 +184,6 @@ public class j8 extends zf implements DialogInterface {
                 findViewById10.setVisibility(0);
             }
         }
-        androidx.appcompat.app.AlertController$RecycleListView alertController$RecycleListView = (androidx.appcompat.app.AlertController$RecycleListView) y7Var.e;
-        if (alertController$RecycleListView != null) {
-            alertController$RecycleListView.invalidate();
-        }
         if (!z2) {
             View view2 = y7Var.e;
             if (view2 == null) {

@@ -99,12 +99,12 @@ public final /* synthetic */ class d10 implements b54, b57, PasscodeView.Passcod
         if (Log.isLoggable(c, 4)) {
             Log.i(c, String.format("Making request to: %s", url));
         }
-        HttpURLConnection httpURLConnection = (HttpURLConnection) url.openConnection();
+        HttpURLConnection httpURLConnection = openConnection(url);
         httpURLConnection.setConnectTimeout(30000);
         httpURLConnection.setReadTimeout(130000);
         httpURLConnection.setDoOutput(true);
         httpURLConnection.setInstanceFollowRedirects(false);
-        httpURLConnection.setRequestMethod("POST");
+        setRequestMethod(httpURLConnection, "POST");
         httpURLConnection.setRequestProperty("User-Agent", "datatransport/3.1.9 android/");
         httpURLConnection.setRequestProperty("Content-Encoding", "gzip");
         httpURLConnection.setRequestProperty("Content-Type", "application/json");
@@ -176,6 +176,22 @@ public final /* synthetic */ class d10 implements b54, b57, PasscodeView.Passcod
         } catch (mp1 e) {
             yt8.b("CctTransportBackend", "Couldn't encode request, returning with 400", e);
             return new va0(400, null, 0L);
+        }
+    }
+
+    private static HttpURLConnection openConnection(URL url) {
+        try {
+            return (HttpURLConnection) url.openConnection();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private static void setRequestMethod(HttpURLConnection connection, String method) {
+        try {
+            connection.setRequestMethod(method);
+        } catch (java.net.ProtocolException e) {
+            throw new RuntimeException(e);
         }
     }
 
