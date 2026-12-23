@@ -96,107 +96,67 @@ public final class pj3 extends yh3 {
         this.s = 300000;
         this.l = new bl(wi3Var.l.getLooper(), diVar);
         int i = Build.VERSION.SDK_INT;
-        if (i >= 33) {
-            String str = et6.a;
-            if (!context.getPackageManager().hasSystemFeature("android.hardware.type.automotive")) {
-                String str2 = Build.MANUFACTURER;
-                if (str2.equals("Google") || str2.equals("motorola") || str2.equals("vivo") || str2.equals("Sony") || str2.equals("Nothing") || str2.equals("unknown")) {
-                    z = true;
-                    this.m = z;
-                    if (!gb5Var2.isEmpty()) {
-                        N();
-                    }
-                    PackageManager packageManager = context.getPackageManager();
-                    Intent intent = new Intent("android.intent.action.MEDIA_BUTTON");
-                    intent.setPackage(context.getPackageName());
-                    queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent, 0);
-                    if (queryBroadcastReceivers.size() != 1) {
-                        ActivityInfo activityInfo = queryBroadcastReceivers.get(0).activityInfo;
-                        componentName = new ComponentName(activityInfo.packageName, activityInfo.name);
-                    } else {
-                        if (queryBroadcastReceivers.size() > 1) {
-                            ak7.f("MediaSessionLegacyStub", "Expected 1 broadcast receiver that handles android.intent.action.MEDIA_BUTTON, found " + queryBroadcastReceivers.size() + ". Using runtime media button receiver instead.");
-                        }
-                        componentName = null;
-                    }
-                    this.q = componentName;
-                    if (componentName != null || i < 31) {
-                        H = H(context, "androidx.media3.session.MediaLibraryService");
-                        H = H == null ? H(context, "androidx.media3.session.MediaSessionService") : H;
-                        if (H != null) {
-                        }
-                    } else {
-                        H = componentName;
-                    }
-                    z2 = false;
-                    Intent intent2 = new Intent("android.intent.action.MEDIA_BUTTON", uri);
-                    if (H != null) {
-                        ad adVar = new ad(this, (byte) 4);
-                        this.p = adVar;
-                        IntentFilter intentFilter = new IntentFilter("android.intent.action.MEDIA_BUTTON");
-                        String scheme = uri.getScheme();
-                        String str3 = et6.a;
-                        intentFilter.addDataScheme(scheme);
-                        if (i < 33) {
-                            context.registerReceiver(adVar, intentFilter);
-                        } else {
-                            context.registerReceiver(adVar, intentFilter, 4);
-                        }
-                        intent2.setPackage(context.getPackageName());
-                        foregroundService = PendingIntent.getBroadcast(context, 0, intent2, A);
-                        H = new ComponentName(context, context.getClass());
-                    } else {
-                        intent2.setComponent(H);
-                        int i2 = A;
-                        foregroundService = z2 ? i >= 26 ? PendingIntent.getForegroundService(context, 0, intent2, i2) : PendingIntent.getService(context, 0, intent2, i2) : PendingIntent.getBroadcast(context, 0, intent2, i2);
-                        this.p = null;
-                    }
-                    String join = TextUtils.join(".", new String[]{"androidx.media3.session.id", wi3Var.i});
-                    if (i >= 31) {
-                        pendingIntent = foregroundService;
-                        componentName2 = H;
-                    } else {
-                        componentName2 = null;
-                        pendingIntent = null;
-                    }
-                    ni3Var = new ni3(context, join, componentName2, pendingIntent, bundle);
-                    this.o = ni3Var;
-                    if (i >= 31 && componentName != null) {
-                        om.i(ni3Var, componentName);
-                    }
-                    ni3Var.E(this, handler);
-                    this.n = z ? new bd(context, new xi3(this, (byte) 0)) : null;
-                }
-            }
-        }
-        z = false;
+        String manufacturer = Build.MANUFACTURER;
+        z = i >= 33
+                && !context.getPackageManager().hasSystemFeature("android.hardware.type.automotive")
+                && (manufacturer.equals("Google") || manufacturer.equals("motorola")
+                || manufacturer.equals("vivo") || manufacturer.equals("Sony")
+                || manufacturer.equals("Nothing") || manufacturer.equals("unknown"));
         this.m = z;
         if (!gb5Var2.isEmpty()) {
+            N();
         }
-        PackageManager packageManager2 = context.getPackageManager();
-        Intent intent3 = new Intent("android.intent.action.MEDIA_BUTTON");
-        intent3.setPackage(context.getPackageName());
-        queryBroadcastReceivers = packageManager2.queryBroadcastReceivers(intent3, 0);
-        if (queryBroadcastReceivers.size() != 1) {
+        Intent mediaButtonIntent = new Intent("android.intent.action.MEDIA_BUTTON");
+        mediaButtonIntent.setPackage(context.getPackageName());
+        queryBroadcastReceivers = context.getPackageManager().queryBroadcastReceivers(mediaButtonIntent, 0);
+        if (queryBroadcastReceivers.size() == 1) {
+            ActivityInfo info = queryBroadcastReceivers.get(0).activityInfo;
+            componentName = new ComponentName(info.packageName, info.name);
+        } else {
+            if (queryBroadcastReceivers.size() > 1) {
+                ak7.f("MediaSessionLegacyStub", "Expected 1 broadcast receiver that handles android.intent.action.MEDIA_BUTTON, found " + queryBroadcastReceivers.size() + ". Using runtime media button receiver instead.");
+            }
+            componentName = null;
         }
         this.q = componentName;
-        if (componentName != null) {
+        if (componentName != null && i >= 31) {
+            H = componentName;
+            z2 = false;
+        } else {
+            H = H(context, "androidx.media3.session.MediaLibraryService");
+            if (H == null) {
+                H = H(context, "androidx.media3.session.MediaSessionService");
+            }
+            z2 = H != null && !H.equals(componentName);
         }
-        H = H(context, "androidx.media3.session.MediaLibraryService");
+        Intent intent = new Intent("android.intent.action.MEDIA_BUTTON", uri);
         if (H == null) {
+            ad receiver = new ad(this, (byte) 4);
+            this.p = receiver;
+            IntentFilter filter = new IntentFilter("android.intent.action.MEDIA_BUTTON");
+            filter.addDataScheme(uri.getScheme());
+            if (i < 33) {
+                context.registerReceiver(receiver, filter);
+            } else {
+                context.registerReceiver(receiver, filter, 4);
+            }
+            intent.setPackage(context.getPackageName());
+            foregroundService = PendingIntent.getBroadcast(context, 0, intent, A);
+            H = new ComponentName(context, context.getClass());
+        } else {
+            intent.setComponent(H);
+            foregroundService = z2
+                    ? i >= 26 ? PendingIntent.getForegroundService(context, 0, intent, A)
+                    : PendingIntent.getService(context, 0, intent, A)
+                    : PendingIntent.getBroadcast(context, 0, intent, A);
+            this.p = null;
         }
-        if (H != null) {
-        }
-        z2 = false;
-        Intent intent22 = new Intent("android.intent.action.MEDIA_BUTTON", uri);
-        if (H != null) {
-        }
-        String join2 = TextUtils.join(".", new String[]{"androidx.media3.session.id", wi3Var.i});
-        if (i >= 31) {
-        }
-        ni3Var = new ni3(context, join2, componentName2, pendingIntent, bundle);
+        String tag = TextUtils.join(".", new String[]{"androidx.media3.session.id", wi3Var.i});
+        componentName2 = i < 31 ? H : null;
+        pendingIntent = i < 31 ? foregroundService : null;
+        ni3Var = new ni3(context, tag, componentName2, pendingIntent, bundle);
         this.o = ni3Var;
-        if (i >= 31) {
+        if (i >= 31 && componentName != null) {
             om.i(ni3Var, componentName);
         }
         ni3Var.E(this, handler);

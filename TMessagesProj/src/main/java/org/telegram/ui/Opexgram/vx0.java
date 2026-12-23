@@ -20,6 +20,10 @@ public class vx0 extends RuntimeException {
         return sb.toString();
     }
 
+    public vx0(String message) {
+        super(message);
+    }
+
     public vx0(Throwable cause) {
         super(cause);
     }
