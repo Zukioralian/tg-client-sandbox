@@ -493,15 +493,10 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
 
     public final void j(wf wfVar, boolean z) {
         vf vfVar;
-        ActionBarOverlayLayout actionBarOverlayLayout;
-        r5 r5Var;
-        if (z && wfVar.a == 0 && (actionBarOverlayLayout = this.p) != null) {
-            actionBarOverlayLayout.e();
-            ActionMenuView actionMenuView = ((ok6) actionBarOverlayLayout.e).a.a;
-            if (actionMenuView != null && (r5Var = actionMenuView.F) != null && r5Var.k()) {
-                h(wfVar.h);
-                return;
-            }
+        Toolbar toolbar = this.p == null ? null : (Toolbar) this.p.findViewById(androidx.appcompat.R.id.action_bar);
+        if (z && wfVar.a == 0 && toolbar != null && toolbar.isOverflowMenuShowing()) {
+            h(wfVar.h);
+            return;
         }
         WindowManager windowManager = (WindowManager) this.e.getSystemService("window");
         if (windowManager != null && wfVar.m && (vfVar = wfVar.e) != null) {
@@ -578,47 +573,20 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
                 if (keyCode == 82) {
                     if (this.t == null) {
                         wf q2 = q(0);
-                        ActionBarOverlayLayout actionBarOverlayLayout = this.p;
                         Context context = this.e;
-                        if (actionBarOverlayLayout != null) {
-                            actionBarOverlayLayout.e();
-                            Toolbar toolbar = ((ok6) actionBarOverlayLayout.e).a;
-                            if (toolbar.getVisibility() == 0 && (actionMenuView = toolbar.a) != null && actionMenuView.E && !ViewConfiguration.get(context).hasPermanentMenuKey()) {
-                                ActionBarOverlayLayout actionBarOverlayLayout2 = this.p;
-                                actionBarOverlayLayout2.e();
-                                ActionMenuView actionMenuView2 = ((ok6) actionBarOverlayLayout2.e).a.a;
-                                if (actionMenuView2 == null || (r5Var = actionMenuView2.F) == null || !r5Var.k()) {
-                                    if (!this.V && w(q2, keyEvent)) {
-                                        ActionBarOverlayLayout actionBarOverlayLayout3 = this.p;
-                                        actionBarOverlayLayout3.e();
-                                        ActionMenuView actionMenuView3 = ((ok6) actionBarOverlayLayout3.e).a.a;
-                                        if (actionMenuView3 != null) {
-                                            r5 r5Var2 = actionMenuView3.F;
-                                            if (r5Var2 != null) {
-                                            }
-                                        }
-                                    }
-                                    z = false;
-                                } else {
-                                    ActionBarOverlayLayout actionBarOverlayLayout4 = this.p;
-                                    actionBarOverlayLayout4.e();
-                                    ActionMenuView actionMenuView4 = ((ok6) actionBarOverlayLayout4.e).a.a;
-                                    if (actionMenuView4 != null) {
-                                        r5 r5Var3 = actionMenuView4.F;
-                                        if (r5Var3 != null) {
-                                        }
-                                    }
-                                    z = false;
-                                }
-                                if (z) {
-                                    AudioManager audioManager = (AudioManager) context.getApplicationContext().getSystemService("audio");
-                                    if (audioManager != null) {
-                                        audioManager.playSoundEffect(0);
-                                        return true;
-                                    }
-                                    Log.w("AppCompatDelegate", "Couldn't get audio manager");
+                        Toolbar toolbar = this.p == null ? null : (Toolbar) this.p.findViewById(androidx.appcompat.R.id.action_bar);
+                        if (toolbar != null && toolbar.getVisibility() == 0 && !ViewConfiguration.get(context).hasPermanentMenuKey()) {
+                            z = toolbar.isOverflowMenuShowing()
+                                    ? toolbar.hideOverflowMenu()
+                                    : !this.V && w(q2, keyEvent) && toolbar.showOverflowMenu();
+                            if (z) {
+                                AudioManager audioManager = (AudioManager) context.getApplicationContext().getSystemService("audio");
+                                if (audioManager != null) {
+                                    audioManager.playSoundEffect(0);
                                     return true;
                                 }
+                                Log.w("AppCompatDelegate", "Couldn't get audio manager");
+                                return true;
                             }
                         }
                         boolean z3 = q2.m;

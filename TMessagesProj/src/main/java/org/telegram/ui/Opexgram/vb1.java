@@ -80,6 +80,10 @@ public final class vb1 implements jl1 {
         return arrayList;
     }
 
+    private static <T extends Throwable> void throwUnchecked(Throwable throwable) throws T {
+        throw (T) throwable;
+    }
+
     @Override // jl1
     public final void a() {
         fr1 wf8Var;
@@ -103,9 +107,11 @@ public final class vb1 implements jl1 {
                 wf8Var.d(new j53(this, (byte) 11));
                 return;
             } catch (UnsupportedSchemeException e) {
-                throw (hs6) new hs6().initCause(e);
+                vb1.<RuntimeException>throwUnchecked(new hs6().initCause(e));
+                return;
             } catch (Exception e2) {
-                throw (hs6) new hs6().initCause(e2);
+                vb1.<RuntimeException>throwUnchecked(new hs6().initCause(e2));
+                return;
             }
         }
         if (this.r == -9223372036854775807L) {
