@@ -370,10 +370,9 @@ public final class mm1 {
                                         ClassLoader a = qk7.a();
                                         if (a == null) {
                                             if (Build.VERSION.SDK_INT >= 29) {
-                                                jm1.b();
                                                 String str3 = e;
                                                 vy8.h(str3);
-                                                a = jm1.a(ClassLoader.getSystemClassLoader(), str3);
+                                                a = new dalvik.system.DelegateLastClassLoader(str3, ClassLoader.getSystemClassLoader());
                                             } else {
                                                 String str4 = e;
                                                 vy8.h(str4);

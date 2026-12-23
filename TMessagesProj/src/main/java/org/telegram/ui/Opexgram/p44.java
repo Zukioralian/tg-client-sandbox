@@ -11,6 +11,11 @@ public final class p44 extends o87 implements xh2 {
         this.b = obj;
     }
 
+    @Override
+    public void n(com.google.android.gms.common.api.Status status, pk2 callback) {
+        throw new AbstractMethodError();
+    }
+
     public static xh2 r(IBinder iBinder) {
         if (iBinder == null) {
             return null;

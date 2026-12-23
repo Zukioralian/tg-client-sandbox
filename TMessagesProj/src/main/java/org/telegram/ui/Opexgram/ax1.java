@@ -28,6 +28,11 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.tgnet.ConnectionsManager;
 
 public final class ax1 implements q81, zs1 {
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> void throwUnchecked(Throwable throwable) throws T {
+        throw (T) throwable;
+    }
+
     public static final zw1 e = new zw1();
     public boolean a;
     public final Object b;
@@ -39,7 +44,7 @@ public final class ax1 implements q81, zs1 {
             case 2:
                 int i = rxVar.b;
                 if (i < 21 || (i & 3) != 1) {
-                    throw u02.a();
+                    ax1.<RuntimeException>throwUnchecked(u02.a());
                 }
                 this.b = rxVar;
                 return;
@@ -185,6 +190,8 @@ public final class ax1 implements q81, zs1 {
         CharsetEncoder[] charsetEncoderArr = om1Var.a;
         int length = charsetEncoderArr.length;
         int i5 = om1Var.b;
+        i2 = length;
+        i3 = 0;
         if (i5 >= 0) {
             if (charsetEncoderArr[i5].canEncode(String.valueOf(str.charAt(i)))) {
                 length = i5 + 1;
@@ -394,7 +401,7 @@ public final class ax1 implements q81, zs1 {
         if (i5 >= 0) {
             return new di(this, gu6Var, lv3VarArr[length][i5][i7]);
         }
-        throw new wo(x93.j("Internal error: failed to encode \"", str, "\""));
+        ax1.<RuntimeException>throwUnchecked(new wo(x93.j("Internal error: failed to encode \"", str, "\"")));
     }
 
     public final id3 m(UUID uuid, dr1 dr1Var) {
@@ -406,7 +413,7 @@ public final class ax1 implements q81, zs1 {
             Map map = Collections.EMPTY_MAP;
             Uri uri = Uri.EMPTY;
             wy8.l(uri, "The uri must be set.");
-            throw new jd3(new y81(uri, 1, null, map, 0L, -1L, null, 0), uri, lb5.h, 0L, new IllegalStateException("No license URL"));
+            ax1.<RuntimeException>throwUnchecked(new jd3(new y81(uri, 1, null, map, 0L, -1L, null, 0), uri, lb5.h, 0L, new IllegalStateException("No license URL")));
         }
         HashMap hashMap = new HashMap();
         UUID uuid2 = u60.f;
@@ -843,7 +850,7 @@ public final class ax1 implements q81, zs1 {
         if (a != null) {
             return a;
         }
-        throw u02.a();
+        ax1.<RuntimeException>throwUnchecked(u02.a());
     }
 
     public final gu6 x() {
@@ -876,7 +883,7 @@ public final class ax1 implements q81, zs1 {
         }
         gu6 b2 = gu6.b(i4);
         if (b2 == null || (b2.a << 2) + 17 != i) {
-            throw u02.a();
+            ax1.<RuntimeException>throwUnchecked(u02.a());
         }
         this.c = b2;
         return b2;
