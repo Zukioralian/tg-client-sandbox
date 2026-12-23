@@ -14,6 +14,9 @@ public final class fj9 implements Continuation {
     public Object a;
     public Object b;
 
+    public fj9() {
+    }
+
     public fj9(IBinder iBinder) {
         String interfaceDescriptor = iBinder.getInterfaceDescriptor();
         if (Objects.equals(interfaceDescriptor, "android.os.IMessenger")) {

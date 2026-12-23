@@ -9,9 +9,6 @@ public class jk8 implements Iterable, Serializable {
     public int a = 0;
     public final byte[] b;
 
-    static {
-        int i = ui8.a;
-    }
 
     public jk8(byte[] bArr) {
         bArr.getClass();

@@ -6,8 +6,20 @@ import java.util.List;
 import androidx.core.graphics.Insets;
 import org.telegram.ui.Components.inset.WindowInsetsProvider;
 
-public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6, zs1 {
+public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6, zs1, com.google.android.gms.tasks.Continuation {
     public static final wv3 b = new wv3((byte) 1);
+    public static final wv3 w = new wv3((byte) 25);
+
+    @Override
+    public Object then(com.google.android.gms.tasks.Task task) throws java.io.IOException {
+        if (task.isSuccessful()) {
+            return (android.os.Bundle) task.getResult();
+        }
+        if (android.util.Log.isLoggable("Rpc", 3)) {
+            android.util.Log.d("Rpc", "Error making request: " + task.getException());
+        }
+        throw new java.io.IOException("SERVICE_NOT_AVAILABLE", task.getException());
+    }
     public static wv3 v = new wv3((byte) 20);
     public final /* synthetic */ byte a;
 

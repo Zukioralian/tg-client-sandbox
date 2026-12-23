@@ -49,14 +49,13 @@ public final class pw8 extends i53 {
                 xp4.b(this.d, k);
                 this.i = true;
             }
-            f(if9.OPTIONAL_MODULE_NOT_AVAILABLE, elapsedRealtime);
+            f(if9.c, elapsedRealtime);
             throw new pv3("Waiting for the subject segmentation optional module to be downloaded. Please wait.", 14);
         }
         try {
             mp9 mp9Var = this.j;
             if (mp9Var == null) {
                 IBinder b = mm1.c(this.d, mm1.b, "com.google.android.gms.mlkit_subject_segmentation").b("com.google.android.gms.mlkit.segmentation.subject.SubjectSegmenterCreator");
-                int i = pp9.a;
                 if (b == null) {
                     op9Var = null;
                 } else {
@@ -74,13 +73,13 @@ public final class pw8 extends i53 {
                 Parcel obtain = Parcel.obtain();
                 obtain.writeInterfaceToken(mp9Var.c);
                 mp9Var.t(obtain, 1);
-                f(if9.NO_ERROR, elapsedRealtime);
+                f(if9.b, elapsedRealtime);
             } catch (RemoteException e2) {
-                f(if9.OPTIONAL_MODULE_INIT_ERROR, elapsedRealtime);
+                f(if9.d, elapsedRealtime);
                 throw new pv3("Failed to init module subject segmenter", e2);
             }
         } catch (Exception e3) {
-            f(if9.OPTIONAL_MODULE_CREATE_ERROR, elapsedRealtime);
+            f(if9.f, elapsedRealtime);
             throw new pv3("Failed to load subject segmentation module", e3);
         }
     }
@@ -145,7 +144,7 @@ public final class pw8 extends i53 {
                         arrayList.add(new ga6(sp9Var.b, sp9Var.c, sp9Var.d, sp9Var.e, sp9Var.f));
                     }
                 }
-                g(if9.NO_ERROR, elapsedRealtime, this.h, kl2Var, x);
+                g(if9.b, elapsedRealtime, this.h, kl2Var, x);
                 this.h = false;
                 float[] fArr2 = x.b;
                 if (fArr2 != null) {
@@ -155,7 +154,7 @@ public final class pw8 extends i53 {
                 }
                 ha6Var = new ha6(arrayList);
             } catch (RemoteException e) {
-                g(if9.OPTIONAL_MODULE_INFERENCE_ERROR, elapsedRealtime, this.h, kl2Var, null);
+                g(if9.e, elapsedRealtime, this.h, kl2Var, null);
                 throw new pv3("Failed to run thin subject segmenter.", e);
             }
         }

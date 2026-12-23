@@ -85,98 +85,53 @@ public final class dd1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final boolean c(iy2 iy2Var) {
-        boolean z;
-        long j;
-        long j2;
-        float f;
-        long max;
-        long j3;
-        boolean z2;
-        boolean z3;
-        int i;
-        ey4 ey4Var = iy2Var.a;
-        cd1 cd1Var = (cd1) this.o.get(ey4Var);
-        cd1Var.getClass();
-        int b = b(ey4Var);
-        cd1 cd1Var2 = (cd1) this.o.get(ey4Var);
-        cd1Var2.getClass();
-        boolean z4 = b >= cd1Var2.c;
-        if (ey4Var.equals(ey4.c)) {
-            return !z4;
+        ey4 player = iy2Var.a;
+        cd1 state = (cd1) this.o.get(player);
+        state.getClass();
+        int allocatedBytes = b(player);
+        cd1 targetState = (cd1) this.o.get(player);
+        targetState.getClass();
+        boolean targetReached = allocatedBytes >= targetState.c;
+        if (player.equals(ey4.c)) {
+            return !targetReached;
         }
-        kg6 kg6Var = iy2Var.b;
-        ud3 ud3Var = kg6Var.m(kg6Var.g(iy2Var.c.a, this.b).c, this.a, 0L).b.b;
-        if (ud3Var != null) {
-            String scheme = ud3Var.a.getScheme();
-            if (TextUtils.isEmpty(scheme) || q.contains(scheme)) {
-                z = true;
-                if (z) {
-                    j = this.d;
-                    j2 = this.f;
-                } else {
-                    j = this.e;
-                    j2 = this.g;
+        kg6 timeline = iy2Var.b;
+        ud3 media = timeline.m(timeline.g(iy2Var.c.a, this.b).c, this.a, 0L).b.b;
+        boolean local = false;
+        if (media != null) {
+            String scheme = media.a.getScheme();
+            local = TextUtils.isEmpty(scheme) || q.contains(scheme);
+        }
+        long minBuffer = local ? this.e : this.d;
+        long maxBuffer = local ? this.g : this.f;
+        if (iy2Var.e > 1.0f) {
+            minBuffer = Math.min(et6.D(iy2Var.e, minBuffer), maxBuffer);
+        }
+        minBuffer = Math.max(minBuffer, 500000L);
+        if (iy2Var.d < minBuffer) {
+            boolean prioritizeTime = local && this.l;
+            Runtime runtime = Runtime.getRuntime();
+            long maxMemory = runtime.maxMemory();
+            boolean enoughMemory = true;
+            if (runtime.totalMemory() >= maxMemory) {
+                long freeMemory = runtime.freeMemory();
+                int allocatorBytes;
+                synchronized (this.c) {
+                    allocatorBytes = this.c.c << 16;
                 }
-                f = iy2Var.e;
-                if (f > 1.0f) {
-                    j = Math.min(et6.D(f, j), j2);
-                }
-                max = Math.max(j, 500000L);
-                j3 = iy2Var.d;
-                if (j3 >= max) {
-                    boolean z5 = z ? this.l : false;
-                    Runtime runtime = Runtime.getRuntime();
-                    long maxMemory = runtime.maxMemory();
-                    if (runtime.totalMemory() >= maxMemory) {
-                        long freeMemory = runtime.freeMemory();
-                        fu fuVar = this.c;
-                        synchronized (fuVar) {
-                            i = fuVar.c << 16;
-                        }
-                        if (freeMemory + i < maxMemory / 25) {
-                            z2 = false;
-                            z3 = (z5 && z2) || !z4;
-                            cd1Var.b = z3;
-                            if (!z3 && z5 && !z2) {
-                                ak7.e("DefaultLoadControl", "Stopped loading before minBufferUs reached due to memory pressure, despite prioritizeTimeOverSizeThresholds=true.");
-                            }
-                            if (!cd1Var.b && iy2Var.d < 500000) {
-                                ak7.f("DefaultLoadControl", "Target buffer size reached with less than 500ms of buffered media data.");
-                            }
-                        }
-                    }
-                    z2 = true;
-                    if (z5) {
-                        cd1Var.b = z3;
-                        if (!z3) {
-                            ak7.e("DefaultLoadControl", "Stopped loading before minBufferUs reached due to memory pressure, despite prioritizeTimeOverSizeThresholds=true.");
-                        }
-                        if (!cd1Var.b) {
-                            ak7.f("DefaultLoadControl", "Target buffer size reached with less than 500ms of buffered media data.");
-                        }
-                    }
-                    cd1Var.b = z3;
-                    if (!z3) {
-                    }
-                    if (!cd1Var.b) {
-                    }
-                } else if (j3 >= j2 || z4) {
-                    cd1Var.b = false;
-                }
-                return cd1Var.b;
+                enoughMemory = freeMemory + allocatorBytes >= maxMemory / 25;
             }
+            state.b = (prioritizeTime && enoughMemory) || !targetReached;
+            if (!state.b && prioritizeTime && !enoughMemory) {
+                ak7.e("DefaultLoadControl", "Stopped loading before minBufferUs reached due to memory pressure, despite prioritizeTimeOverSizeThresholds=true.");
+            }
+            if (!state.b && iy2Var.d < 500000L) {
+                ak7.f("DefaultLoadControl", "Target buffer size reached with less than 500ms of buffered media data.");
+            }
+        } else if (iy2Var.d >= maxBuffer || targetReached) {
+            state.b = false;
         }
-        z = false;
-        if (z) {
-        }
-        f = iy2Var.e;
-        if (f > 1.0f) {
-        }
-        max = Math.max(j, 500000L);
-        j3 = iy2Var.d;
-        if (j3 >= max) {
-        }
-        return cd1Var.b;
+        return state.b;
     }
 
     public final void d() {

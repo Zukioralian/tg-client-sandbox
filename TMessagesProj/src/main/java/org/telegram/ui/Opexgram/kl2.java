@@ -35,7 +35,7 @@ public final class kl2 {
             a = ub9.a(new da9());
         }
         long elapsedRealtime2 = SystemClock.elapsedRealtime() - elapsedRealtime;
-        ov8 ov8Var = ov8.INPUT_IMAGE_CONSTRUCTION;
+        ov8 ov8Var = ov8.b;
         Task task = a.e;
         long elapsedRealtime3 = SystemClock.elapsedRealtime();
         HashMap hashMap = a.i;

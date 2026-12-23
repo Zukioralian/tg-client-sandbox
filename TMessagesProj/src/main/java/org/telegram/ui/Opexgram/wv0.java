@@ -41,12 +41,15 @@ import org.telegram.messenger.SharedConfig;
 import org.telegram.tgnet.ConnectionsManager;
 
 public final class wv0 implements z45, y43, ma6 {
-    public static final hf3 f = new hf3(4);
+    public static final hf3 f = new hf3((byte) 4);
     public Object a;
     public Object b;
     public Object c;
     public Object d;
     public Object e;
+
+    public wv0() {
+    }
 
     public wv0(byte b) {
         switch (b) {
@@ -360,18 +363,14 @@ public final class wv0 implements z45, y43, ma6 {
         if (g && ((lk) this.e).c() >= 261200000) {
             final ExecutorService newSingleThreadExecutor = Executors.newSingleThreadExecutor(new w34("Firebase-Messaging-Network-Io"));
             final byte b2 = 0;
-            return ((ox1) ((px1) this.c)).f().continueWithTask(newSingleThreadExecutor, new Continuation(this) { // from class: g82
-                public final /* synthetic */ wv0 b;
-
-                {
-                    this.b = this;
-                }
+            return ((ox1) ((px1) this.c)).f().continueWithTask(newSingleThreadExecutor, new Continuation() { // from class: g82
+                public final wv0 owner = wv0.this;
 
                 @Override // com.google.android.gms.tasks.Continuation
                 public final Object then(Task task) {
                     byte b3 = b;
                     ExecutorService executorService = newSingleThreadExecutor;
-                    wv0 wv0Var = this.b;
+                    wv0 wv0Var = this.owner;
                     switch (b3) {
                         case 0:
                             if (!task.isSuccessful()) {
@@ -395,18 +394,14 @@ public final class wv0 implements z45, y43, ma6 {
                             return !task.isSuccessful() ? Tasks.forException(wv0.d(task)) : ((ox1) ((px1) wv0Var.c)).e().continueWithTask(executorService, new tt1(wv0Var, ((lr) task.getResult()).a));
                     }
                 }
-            }).continueWithTask(newSingleThreadExecutor, new Continuation(this) { // from class: g82
-                public final /* synthetic */ wv0 b;
-
-                {
-                    this.b = this;
-                }
+            }).continueWithTask(newSingleThreadExecutor, new Continuation() { // from class: g82
+                public final wv0 owner = wv0.this;
 
                 @Override // com.google.android.gms.tasks.Continuation
                 public final Object then(Task task) {
                     byte b3 = b2;
                     ExecutorService executorService = newSingleThreadExecutor;
-                    wv0 wv0Var = this.b;
+                    wv0 wv0Var = this.owner;
                     switch (b3) {
                         case 0:
                             if (!task.isSuccessful()) {
@@ -554,7 +549,8 @@ public final class wv0 implements z45, y43, ma6 {
                 arrayList2.add(new m61(null, null, null, decodeByteArray, go6Var.c, 0, go6Var.e, go6Var.b, 0, Integer.MIN_VALUE, -3.4028235E38f, go6Var.f, go6Var.g, false, -16777216, go6Var.j, 0.0f, 0));
             }
         }
-        for (Map.Entry entry : treeMap.entrySet()) {
+        for (Object entryObject : treeMap.entrySet()) {
+            Map.Entry entry = (Map.Entry) entryObject;
             go6 go6Var2 = (go6) hashMap.get(entry.getKey());
             go6Var2.getClass();
             l61 l61Var = (l61) entry.getValue();
@@ -932,7 +928,8 @@ public final class wv0 implements z45, y43, ma6 {
             }
             if (!map.isEmpty()) {
                 ArrayList arrayList4 = new ArrayList();
-                for (qf7 qf7Var : map.values()) {
+                for (Object value : map.values()) {
+                    qf7 qf7Var = (qf7) value;
                     qf7Var.getClass();
                     je9 l7 = le9.l();
                     byte b3 = qf7Var.e;

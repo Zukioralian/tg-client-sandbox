@@ -78,52 +78,46 @@ public final class lh7 extends x2 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static byte[] d(byte[] bArr) {
-        mt6 mt6Var;
-        int i = ve8.a;
-        bg8 bg8Var = ue8.a;
-        int i2 = bg8Var.b;
-        MessageDigest messageDigest = bg8Var.a;
-        try {
-            if (bg8Var.c) {
-                try {
-                    mt6Var = new mt6((MessageDigest) messageDigest.clone(), i2);
-                } catch (CloneNotSupportedException unused) {
-                }
-                MessageDigest messageDigest2 = (MessageDigest) mt6Var.c;
-                byte[] bArr2 = b;
-                bArr2.getClass();
-                int length = bArr2.length;
-                if (!mt6Var.b) {
-                    le6.f("Cannot re-use a Hasher after calling hash() on it");
-                    return null;
-                }
-                messageDigest2.update(bArr2, 0, length);
-                bArr.getClass();
-                int length2 = bArr.length;
-                if (mt6Var.b) {
-                    le6.f("Cannot re-use a Hasher after calling hash() on it");
-                    return null;
-                }
-                messageDigest2.update(bArr, 0, length2);
-                if (mt6Var.b) {
-                    le6.f("Cannot re-use a Hasher after calling hash() on it");
-                    return null;
-                }
-                mt6Var.b = true;
-                int i3 = mt6Var.a;
-                return (byte[]) (i3 == messageDigest2.getDigestLength() ? new vd8(messageDigest2.digest()) : new vd8(Arrays.copyOf(messageDigest2.digest(), i3))).b.clone();
+        int ignored = ve8.a;
+        bg8 function = ue8.a;
+        MessageDigest prototype = function.a;
+        mt6 hasher = null;
+        if (function.c) {
+            try {
+                hasher = new mt6((MessageDigest) prototype.clone(), function.b);
+            } catch (CloneNotSupportedException ignoredClone) {
             }
-            mt6Var = new mt6(MessageDigest.getInstance(messageDigest.getAlgorithm()), i2);
-            MessageDigest messageDigest22 = (MessageDigest) mt6Var.c;
-            byte[] bArr22 = b;
-            bArr22.getClass();
-            int length3 = bArr22.length;
-            if (!mt6Var.b) {
+        }
+        if (hasher == null) {
+            try {
+                hasher = new mt6(MessageDigest.getInstance(prototype.getAlgorithm()), function.b);
+            } catch (NoSuchAlgorithmException exception) {
+                gk3.d(exception);
+                return null;
             }
-        } catch (NoSuchAlgorithmException e) {
-            gk3.d(e);
+        }
+        MessageDigest digest = (MessageDigest) hasher.c;
+        b.getClass();
+        if (hasher.b) {
+            le6.f("Cannot re-use a Hasher after calling hash() on it");
             return null;
         }
+        digest.update(b, 0, b.length);
+        bArr.getClass();
+        if (hasher.b) {
+            le6.f("Cannot re-use a Hasher after calling hash() on it");
+            return null;
+        }
+        digest.update(bArr, 0, bArr.length);
+        if (hasher.b) {
+            le6.f("Cannot re-use a Hasher after calling hash() on it");
+            return null;
+        }
+        hasher.b = true;
+        vd8 result = hasher.a == digest.getDigestLength()
+                ? new vd8(digest.digest())
+                : new vd8(Arrays.copyOf(digest.digest(), hasher.a));
+        return result.b.clone();
     }
 
     public static byte[] e(JSONObject jSONObject) {

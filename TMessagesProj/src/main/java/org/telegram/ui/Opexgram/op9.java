@@ -4,6 +4,10 @@ import android.os.IInterface;
 import android.os.Parcel;
 
 public final class op9 extends p87 implements qp9 {
+    public op9(IBinder binder, String descriptor, byte kind) {
+        super(binder, descriptor, kind);
+    }
+
     public final mp9 x(p44 p44Var, xp9 xp9Var) {
         mp9 mp9Var;
         Parcel obtain = Parcel.obtain();

@@ -7,6 +7,40 @@ public final class lk {
     public String d;
     public Object e;
 
+    public static String b(kx1 app) {
+        app.a();
+        vx1 options = app.c;
+        if (options.e != null) {
+            return options.e;
+        }
+        app.a();
+        String applicationId = options.b;
+        if (!applicationId.startsWith("1:")) {
+            return applicationId;
+        }
+        String[] parts = applicationId.split(":");
+        return parts.length < 2 || parts[1].isEmpty() ? null : parts[1];
+    }
+
+    public final synchronized int c() {
+        if (this.a == 0) {
+            android.content.pm.PackageInfo info = d("com.google.android.gms");
+            if (info != null) {
+                this.a = info.versionCode;
+            }
+        }
+        return this.a;
+    }
+
+    public final android.content.pm.PackageInfo d(String packageName) {
+        try {
+            return ((android.content.Context) this.e).getPackageManager().getPackageInfo(packageName, 0);
+        } catch (android.content.pm.PackageManager.NameNotFoundException exception) {
+            android.util.Log.w("FirebaseMessaging", "Failed to find package " + exception);
+            return null;
+        }
+    }
+
     public lk() {
         this.b = 0x2a;
         this.c = "";

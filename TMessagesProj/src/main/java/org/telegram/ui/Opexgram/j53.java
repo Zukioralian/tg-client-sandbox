@@ -12,6 +12,31 @@ import androidx.appcompat.widget.ActionBarContextView;
 import java.lang.reflect.Method;
 
 public class j53 implements vj4, b54 {
+    public static final Object c = new Object();
+    public static j53 d;
+
+    public j53(android.os.Looper looper) {
+        this.a = 0;
+        this.b = new ya5(looper, (byte) 0);
+    }
+
+    public static j53 m() {
+        synchronized (c) {
+            if (d == null) {
+                android.os.HandlerThread thread = new android.os.HandlerThread("MLHandler", 9);
+                thread.start();
+                d = new j53(thread.getLooper());
+            }
+            return d;
+        }
+    }
+
+    public static com.google.android.gms.tasks.Task t(java.util.concurrent.Callable callable) {
+        com.google.android.gms.tasks.TaskCompletionSource source = new com.google.android.gms.tasks.TaskCompletionSource();
+        s47.a(1, new gv7(callable, source, (byte) 19));
+        return source.getTask();
+    }
+
     public final /* synthetic */ byte a;
     public Object b;
 
