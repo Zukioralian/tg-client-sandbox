@@ -159,6 +159,10 @@ public final class wi3 {
         return true;
     }
 
+    private static <T extends Throwable> void throwUnchecked(Throwable throwable) throws T {
+        throw (T) throwable;
+    }
+
     public final hx2 b(rh3 rh3Var, hr2 hr2Var) {
         int i;
         hx2 hx2Var;
@@ -183,12 +187,17 @@ public final class wi3 {
                 qh3Var.a(i, lr5Var);
             }
             return hx2Var;
-        } catch (DeadObjectException unused) {
-            rk3Var.b.S(rh3Var);
-            return lo8.c(new rr5(-100));
-        } catch (RemoteException e) {
-            ak7.g("MediaSessionImpl", "Exception in " + rh3Var, e);
-            return lo8.c(new rr5(-1));
+        } catch (Exception e) {
+            if (e instanceof DeadObjectException) {
+                rk3Var.b.S(rh3Var);
+                return lo8.c(new rr5(-100));
+            }
+            if (e instanceof RemoteException) {
+                ak7.g("MediaSessionImpl", "Exception in " + rh3Var, e);
+                return lo8.c(new rr5(-1));
+            }
+            wi3.<RuntimeException>throwUnchecked(e);
+            return null;
         }
     }
 
@@ -208,10 +217,14 @@ public final class wi3 {
             if (qh3Var != null) {
                 vi3Var.a(qh3Var, i);
             }
-        } catch (DeadObjectException unused) {
-            rk3Var.b.S(rh3Var);
-        } catch (RemoteException e) {
-            ak7.g("MediaSessionImpl", "Exception in " + rh3Var, e);
+        } catch (Exception e) {
+            if (e instanceof DeadObjectException) {
+                rk3Var.b.S(rh3Var);
+            } else if (e instanceof RemoteException) {
+                ak7.g("MediaSessionImpl", "Exception in " + rh3Var, e);
+            } else {
+                wi3.<RuntimeException>throwUnchecked(e);
+            }
         }
     }
 
@@ -222,8 +235,12 @@ public final class wi3 {
         }
         try {
             vi3Var.a(this.h.k, 0);
-        } catch (RemoteException e) {
-            ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
+        } catch (Exception e) {
+            if (e instanceof RemoteException) {
+                ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
+            } else {
+                wi3.<RuntimeException>throwUnchecked(e);
+            }
         }
     }
 
@@ -246,8 +263,12 @@ public final class wi3 {
             nj3 nj3Var = this.h.k;
             tf1 tf1Var = this.s.s;
             nj3Var.j();
-        } catch (RemoteException e) {
-            ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
+        } catch (Exception e) {
+            if (e instanceof RemoteException) {
+                ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
+            } else {
+                wi3.<RuntimeException>throwUnchecked(e);
+            }
         }
     }
 
@@ -367,26 +388,26 @@ public final class wi3 {
             this.l.removeCallbacksAndMessages(null);
             AtomicBoolean atomicBoolean = new AtomicBoolean(false);
             try {
+                if (this.l.getLooper().getThread().isAlive()) {
+                    CountDownLatch countDownLatch = new CountDownLatch(1);
+                    et6.X(this.l, new mc3((Object) this, (Object) atomicBoolean, (Object) countDownLatch, (byte) 3));
+                    z = countDownLatch.await(1000L, TimeUnit.MILLISECONDS);
+                } else {
+                    z = false;
+                }
             } catch (Exception e) {
                 ak7.g("MediaSessionImpl", "Exception thrown while closing", e);
+                z = false;
             }
-            if (this.l.getLooper().getThread().isAlive()) {
-                CountDownLatch countDownLatch = new CountDownLatch(1);
-                et6.X(this.l, new mc3((Object) this, (Object) atomicBoolean, (Object) countDownLatch, (byte) 3));
-                z = countDownLatch.await(1000L, TimeUnit.MILLISECONDS);
-                if (z && atomicBoolean.compareAndSet(false, true)) {
-                    try {
-                        this.h.M();
-                        this.g.r();
-                        return;
-                    } catch (RuntimeException e2) {
-                        ak7.g("MediaSessionImpl", "Exception thrown during emergency main thread release fallback", e2);
-                        return;
-                    }
+            if (!z && atomicBoolean.compareAndSet(false, true)) {
+                try {
+                    this.h.M();
+                    this.g.r();
+                    return;
+                } catch (RuntimeException e2) {
+                    ak7.g("MediaSessionImpl", "Exception thrown during emergency main thread release fallback", e2);
+                    return;
                 }
-            }
-            z = false;
-            if (z) {
             }
         }
     }

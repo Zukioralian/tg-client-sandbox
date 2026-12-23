@@ -774,9 +774,9 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
                 }
             }
         }
-        ContentFrameLayout contentFrameLayout2 = (ContentFrameLayout) this.F.findViewById(R.id.content);
+        ContentFrameLayout contentFrameLayout2 = (ContentFrameLayout) this.F.findViewById(android.R.id.content);
         View decorView = this.f.getDecorView();
-        contentFrameLayout2.h.set(decorView.getPaddingLeft(), decorView.getPaddingTop(), decorView.getPaddingRight(), decorView.getPaddingBottom());
+        contentFrameLayout2.setDecorPadding(decorView.getPaddingLeft(), decorView.getPaddingTop(), decorView.getPaddingRight(), decorView.getPaddingBottom());
         WeakHashMap weakHashMap2 = mw6.a;
         if (contentFrameLayout2.isLaidOut()) {
             contentFrameLayout2.requestLayout();
@@ -1173,14 +1173,14 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
                 return true;
             }
             n67 r = r();
-            if (r == null || (sa1Var = r.e) == null || (jk6Var = ((ok6) sa1Var).a.a0) == null || jk6Var.b == null) {
+            if (r == null || (sa1Var = r.e) == null) {
                 return false;
             }
-            jk6 jk6Var2 = ((ok6) sa1Var).a.a0;
-            em3 em3Var = jk6Var2 == null ? null : jk6Var2.b;
-            if (em3Var != null) {
-                em3Var.collapseActionView();
+            Toolbar toolbar = ((ok6) sa1Var).a;
+            if (!toolbar.hasExpandedActionView()) {
+                return false;
             }
+            toolbar.collapseActionView();
         } else if (!z) {
             j(q, true);
             return true;
