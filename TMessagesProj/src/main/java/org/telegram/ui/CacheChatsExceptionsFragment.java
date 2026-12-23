@@ -168,7 +168,7 @@ public class CacheChatsExceptionsFragment extends BaseFragment {
                 alertDialog.show();
                 alertDialog.redPositive();
             }
-        });
+        };
         recyclerListView.setOnItemClickListener(onItemClickListener);
         frameLayout.addView(recyclerListView);
         updateRows();
