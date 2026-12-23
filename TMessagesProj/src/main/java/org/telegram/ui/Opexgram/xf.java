@@ -433,20 +433,13 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
     }
 
     public final void h(zl3 zl3Var) {
-        r5 r5Var;
         if (this.P) {
             return;
         }
         this.P = true;
-        ActionBarOverlayLayout actionBarOverlayLayout = this.p;
-        actionBarOverlayLayout.e();
-        ActionMenuView actionMenuView = ((ok6) actionBarOverlayLayout.e).a.a;
-        if (actionMenuView != null && (r5Var = actionMenuView.F) != null) {
-            r5Var.e();
-            o5 o5Var = r5Var.F;
-            if (o5Var != null && o5Var.b()) {
-                o5Var.i.dismiss();
-            }
+        Toolbar toolbar = this.p == null ? null : (Toolbar) this.p.findViewById(androidx.appcompat.R.id.action_bar);
+        if (toolbar != null) {
+            toolbar.dismissPopupMenus();
         }
         Window.Callback callback = this.f.getCallback();
         if (callback != null && !this.V) {
@@ -464,47 +457,19 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void i(zl3 zl3Var) {
-        ActionMenuView actionMenuView;
-        r5 r5Var;
-        r5 r5Var2;
-        r5 r5Var3;
-        ActionBarOverlayLayout actionBarOverlayLayout = this.p;
-        if (actionBarOverlayLayout != null) {
-            actionBarOverlayLayout.e();
-            Toolbar toolbar = ((ok6) actionBarOverlayLayout.e).a;
-            if (toolbar.getVisibility() == 0 && (actionMenuView = toolbar.a) != null && actionMenuView.E) {
-                if (ViewConfiguration.get(this.e).hasPermanentMenuKey()) {
-                    ActionBarOverlayLayout actionBarOverlayLayout2 = this.p;
-                    actionBarOverlayLayout2.e();
-                    ActionMenuView actionMenuView2 = ((ok6) actionBarOverlayLayout2.e).a.a;
-                    if (actionMenuView2 != null) {
-                        r5 r5Var4 = actionMenuView2.F;
-                        if (r5Var4 != null) {
-                            if (r5Var4.G == null) {
-                            }
-                        }
-                    }
-                }
-                Window.Callback callback = this.f.getCallback();
-                ActionBarOverlayLayout actionBarOverlayLayout3 = this.p;
-                actionBarOverlayLayout3.e();
-                ActionMenuView actionMenuView3 = ((ok6) actionBarOverlayLayout3.e).a.a;
-                if (actionMenuView3 != null && (r5Var2 = actionMenuView3.F) != null && r5Var2.k()) {
-                    ActionBarOverlayLayout actionBarOverlayLayout4 = this.p;
-                    actionBarOverlayLayout4.e();
-                    ActionMenuView actionMenuView4 = ((ok6) actionBarOverlayLayout4.e).a.a;
-                    if (actionMenuView4 != null && (r5Var3 = actionMenuView4.F) != null) {
-                        r5Var3.e();
-                    }
-                    if (this.V) {
-                        return;
-                    }
+        Toolbar toolbar = this.p == null ? null : (Toolbar) this.p.findViewById(androidx.appcompat.R.id.action_bar);
+        if (toolbar != null && toolbar.getVisibility() == 0) {
+            Window.Callback callback = this.f.getCallback();
+            if (toolbar.isOverflowMenuShowing()) {
+                toolbar.hideOverflowMenu();
+                if (callback != null && !this.V) {
                     callback.onPanelClosed(108, q(0).h);
-                    return;
                 }
-                if (callback == null || this.V) {
-                    return;
-                }
+                return;
+            }
+            if (callback == null || this.V) {
+                return;
+            }
                 if (this.d0 && (this.e0 & 1) != 0) {
                     View decorView = this.f.getDecorView();
                     nf nfVar = this.f0;
@@ -517,13 +482,7 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
                     return;
                 }
                 callback.onMenuOpened(108, q.h);
-                ActionBarOverlayLayout actionBarOverlayLayout5 = this.p;
-                actionBarOverlayLayout5.e();
-                ActionMenuView actionMenuView5 = ((ok6) actionBarOverlayLayout5.e).a.a;
-                if (actionMenuView5 == null || (r5Var = actionMenuView5.F) == null) {
-                    return;
-                }
-                r5Var.l();
+                toolbar.showOverflowMenu();
                 return;
             }
         }

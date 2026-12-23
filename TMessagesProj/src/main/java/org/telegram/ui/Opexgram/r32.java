@@ -24,7 +24,7 @@ public final class r32 implements fr1 {
     public final MediaDrm b;
     public int c;
 
-    public r32(UUID uuid) {
+    public r32(UUID uuid) throws hs6, android.media.UnsupportedSchemeException {
         uuid.getClass();
         UUID uuid2 = u60.c;
         wy8.f("Use C.CLEARKEY_UUID instead", !uuid2.equals(uuid));
