@@ -2,6 +2,7 @@ package org.telegram.ui.Opexgram;
 import java.util.Objects;
 import java.io.Closeable;
 import java.io.Flushable;
+import java.io.IOException;
 import java.io.Writer;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -71,7 +72,7 @@ public class cq2 implements Closeable, Flushable {
         k(x02.d);
     }
 
-    public final void a() {
+    public final void a() throws IOException {
         int j = j();
         if (j == 1) {
             this.b[this.c - 1] = 2;
@@ -101,7 +102,7 @@ public class cq2 implements Closeable, Flushable {
         this.b[this.c - 1] = 7;
     }
 
-    public void b() {
+    public void b() throws IOException {
         t();
         a();
         int i = this.c;
@@ -116,7 +117,7 @@ public class cq2 implements Closeable, Flushable {
         this.a.write(91);
     }
 
-    public void c() {
+    public void c() throws IOException {
         t();
         a();
         int i = this.c;
@@ -132,7 +133,7 @@ public class cq2 implements Closeable, Flushable {
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
-    public void close() {
+    public void close() throws IOException {
         this.a.close();
         int i = this.c;
         if (i > 1 || (i == 1 && this.b[i - 1] != 7)) {
@@ -142,7 +143,7 @@ public class cq2 implements Closeable, Flushable {
         }
     }
 
-    public final void d(char c, int i, int i2) {
+    public final void d(char c, int i, int i2) throws IOException {
         int j = j();
         if (j != i2 && j != i) {
             le6.f("Nesting problem.");
@@ -159,16 +160,16 @@ public class cq2 implements Closeable, Flushable {
         this.a.write(c);
     }
 
-    public void e() {
+    public void e() throws IOException {
         d(']', 1, 2);
     }
 
-    public void f() {
+    public void f() throws IOException {
         d('}', 3, 5);
     }
 
     @Override // java.io.Flushable
-    public void flush() {
+    public void flush() throws IOException {
         if (this.c != 0) {
             this.a.flush();
         } else {
@@ -190,7 +191,7 @@ public class cq2 implements Closeable, Flushable {
         }
     }
 
-    public final void h() {
+    public final void h() throws IOException {
         if (this.h) {
             return;
         }
@@ -203,7 +204,7 @@ public class cq2 implements Closeable, Flushable {
         }
     }
 
-    public cq2 i() {
+    public cq2 i() throws IOException {
         if (this.p != null) {
             if (!this.r) {
                 this.p = null;
@@ -247,47 +248,40 @@ public class cq2 implements Closeable, Flushable {
         this.l = i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x0034  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void m(String str) {
-        int i;
-        String str2;
-        String[] strArr = this.n ? v : t;
+    public final void m(String str) throws IOException {
+        String[] replacements = this.n ? v : t;
         Writer writer = this.a;
         writer.write(34);
         int length = str.length();
-        int i2 = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt < 128) {
-                str2 = strArr[charAt];
-                i = str2 == null ? i + 1 : 0;
-                if (i2 < i) {
-                    writer.write(str, i2, i - i2);
+        int last = 0;
+        for (int index = 0; index < length; index++) {
+            char value = str.charAt(index);
+            String replacement;
+            if (value < 128) {
+                replacement = replacements[value];
+                if (replacement == null) {
+                    continue;
                 }
-                writer.write(str2);
-                i2 = i + 1;
+            } else if (value == 8232) {
+                replacement = "\\u2028";
+            } else if (value == 8233) {
+                replacement = "\\u2029";
             } else {
-                if (charAt == 8232) {
-                    str2 = "\\u2028";
-                } else if (charAt == 8233) {
-                    str2 = "\\u2029";
-                }
-                if (i2 < i) {
-                }
-                writer.write(str2);
-                i2 = i + 1;
+                continue;
             }
+            if (last < index) {
+                writer.write(str, last, index - last);
+            }
+            writer.write(replacement);
+            last = index + 1;
         }
-        if (i2 < length) {
-            writer.write(str, i2, length - i2);
+        if (last < length) {
+            writer.write(str, last, length - last);
         }
         writer.write(34);
     }
 
-    public void n(double d) {
+    public void n(double d) throws IOException {
         t();
         if (this.l != 1 && (Double.isNaN(d) || Double.isInfinite(d))) {
             bq2.k("Numeric values must be finite, but was ", d);
@@ -297,13 +291,13 @@ public class cq2 implements Closeable, Flushable {
         }
     }
 
-    public void o(long j) {
+    public void o(long j) throws IOException {
         t();
         a();
         this.a.write(Long.toString(j));
     }
 
-    public void p(Boolean bool) {
+    public void p(Boolean bool) throws IOException {
         if (bool == null) {
             i();
             return;
@@ -313,7 +307,7 @@ public class cq2 implements Closeable, Flushable {
         this.a.write(bool.booleanValue() ? "true" : "false");
     }
 
-    public void q(Number number) {
+    public void q(Number number) throws IOException {
         if (number == null) {
             i();
             return;
@@ -334,7 +328,7 @@ public class cq2 implements Closeable, Flushable {
         this.a.append((CharSequence) obj);
     }
 
-    public void r(String str) {
+    public void r(String str) throws IOException {
         if (str == null) {
             i();
             return;
@@ -344,13 +338,13 @@ public class cq2 implements Closeable, Flushable {
         m(str);
     }
 
-    public void s(boolean z) {
+    public void s(boolean z) throws IOException {
         t();
         a();
         this.a.write(z ? "true" : "false");
     }
 
-    public final void t() {
+    public final void t() throws IOException {
         if (this.p != null) {
             int j = j();
             if (j == 5) {

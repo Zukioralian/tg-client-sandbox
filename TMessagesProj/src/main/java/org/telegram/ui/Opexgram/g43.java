@@ -32,7 +32,7 @@ public abstract class g43 {
     public static String[] b(String str) {
         StringBuilder sb = new StringBuilder(" ");
         sb.append(e(str).toLowerCase(Locale.ROOT).replace('&', ','));
-        String l = x93.l(sb, -203884118283816L);
+        String l = sb.append(li7.a(-203884118283816L)).toString();
         int i = 0;
         while (true) {
             String[] strArr = d;

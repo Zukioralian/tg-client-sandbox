@@ -56,6 +56,37 @@ import java.util.List;
 import java.util.Map;
 
 public class MultiContactsSelectorBottomSheet extends BottomSheetWithRecyclerListView {
+
+    public void onAdditionalContactsLoaded(HashSet<Long> foundUserIds, List<TLRPC.User> newUsers) {
+        if (newUsers != null) {
+            for (TLRPC.User user : newUsers) {
+                if (user != null && !foundUserIds.contains(user.id) && filter(user)) {
+                    foundUsers.add(user);
+                    foundUserIds.add(user.id);
+                }
+            }
+        }
+        updateList(true, true);
+    }
+
+    public void onContactsLoaded(String query, List<TLRPC.User> users) {
+        HashSet<Long> foundUserIds = new HashSet<>();
+        foundUsers.clear();
+        if (users != null) {
+            for (TLRPC.User user : users) {
+                if (user != null && !foundUserIds.contains(user.id) && filter(user)) {
+                    foundUsers.add(user);
+                    foundUserIds.add(user.id);
+                }
+            }
+        }
+        if (filterBots != null && filterBots) {
+            lastRequestId = BoostRepository.searchContacts(query, true, newUsers -> onAdditionalContactsLoaded(foundUserIds, newUsers));
+        } else {
+            updateList(true, true);
+        }
+    }
+
     private static MultiContactsSelectorBottomSheet instance;
 
     public interface SelectorListener {
@@ -128,33 +159,7 @@ public class MultiContactsSelectorBottomSheet extends BottomSheetWithRecyclerLis
             ConnectionsManager.getInstance(currentAccount).cancelRequest(lastRequestId, true);
             lastRequestId = -1;
         }
-        BoostRepository.searchContactsLocally(query, filterBots != null && filterBots, users -> {
-            HashSet<Long> foundUserIds = new HashSet<>();
-            foundUsers.clear();
-            if (users != null) {
-                for (TLRPC.User user : users) {
-                    if (user != null && !foundUserIds.contains(user.id) && filter(user)) {
-                        foundUsers.add(user);
-                        foundUserIds.add(user.id);
-                    }
-                }
-            }
-            if (filterBots != null && filterBots) {
-                lastRequestId = BoostRepository.searchContacts(query, true, newUsers -> {
-                    if (newUsers != null) {
-                        for (TLRPC.User user : newUsers) {
-                            if (user != null && !foundUserIds.contains(user.id) && filter(user)) {
-                                foundUsers.add(user);
-                                foundUserIds.add(user.id);
-                            }
-                        }
-                    }
-                    updateList(true, true);
-                });
-            } else {
-                updateList(true, true);
-            }
-        });
+        BoostRepository.searchContactsLocally(query, filterBots != null && filterBots, users -> onContactsLoaded(query, users));
     }
 
     private void createRecipientsBtnSpaceSpan() {

@@ -9,14 +9,20 @@ public final class rm3 extends cx2 implements dm3 {
     public static final Method P;
     public vg5 O;
 
+    public rm3(Context context, android.util.AttributeSet attributes, int style) {
+        super(context, attributes, style);
+    }
+
     static {
+        Method touchModal = null;
         try {
             if (Build.VERSION.SDK_INT <= 28) {
-                P = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
+                touchModal = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
             }
         } catch (NoSuchMethodException unused) {
             Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
         }
+        P = touchModal;
     }
 
     @Override // dm3

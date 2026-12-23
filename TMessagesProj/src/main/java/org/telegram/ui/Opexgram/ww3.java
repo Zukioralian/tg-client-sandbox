@@ -44,7 +44,7 @@ public final class ww3 implements xs1 {
         this.q = -1L;
     }
 
-    public final g01 a(ys1 ys1Var) {
+    public final g01 a(ys1 ys1Var) throws java.io.IOException {
         sr4 sr4Var = this.c;
         ys1Var.a(0, 4, sr4Var.a);
         sr4Var.N(0);
@@ -79,7 +79,7 @@ public final class ww3 implements xs1 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean c(ys1 ys1Var) {
+    public final boolean c(ys1 ys1Var) throws java.io.IOException {
         pm5 pm5Var = this.s;
         if (pm5Var != null) {
             long a = pm5Var.a();
@@ -93,7 +93,7 @@ public final class ww3 implements xs1 {
         }
     }
 
-    public final boolean d(ys1 ys1Var, boolean z) {
+    public final boolean d(ys1 ys1Var, boolean z) throws java.io.IOException {
         int i;
         int i2;
         int a;
@@ -225,7 +225,7 @@ public final class ww3 implements xs1 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int read(ys1 ys1Var, zy4 zy4Var) {
+    public final int read(ys1 ys1Var, zy4 zy4Var) throws java.io.IOException {
         int i;
         int i2;
         long j;
@@ -1025,7 +1025,7 @@ public final class ww3 implements xs1 {
     }
 
     @Override // xs1
-    public final boolean sniff(ys1 ys1Var) {
+    public final boolean sniff(ys1 ys1Var) throws java.io.IOException {
         return d(ys1Var, true);
     }
 

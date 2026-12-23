@@ -145,25 +145,25 @@ public class QuickShareSelectorDrawable extends Drawable implements Animator.Ani
         closeAnimation.setInterpolator(Interpolators.LINEAR_INTERPOLATOR);
         closeAnimation.addListener(this);
 
-        AndroidUtilities.makeGlobalBlurBitmap((b) -> {
-            if (isDestroyed) {
-                globalBlurBitmap.recycle();
-                return;
-            }
-            globalBlurBitmap = b;
-            bitmapShader = new BitmapShader(globalBlurBitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
-            globalBlurBitmapPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
-            globalBlurBitmapPaint.setShader(bitmapShader);
+        AndroidUtilities.makeGlobalBlurBitmap(this::opexBlurBitmapReady, 15);
+    }
 
-            ColorMatrix colorMatrix = new ColorMatrix();
-            AndroidUtilities.adjustSaturationColorMatrix(colorMatrix, Theme.isCurrentThemeDark() ? .08f : +1.25f);
-            AndroidUtilities.adjustBrightnessColorMatrix(colorMatrix, Theme.isCurrentThemeDark() ? +.02f : -.15f);
-            globalBlurBitmapPaint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-
-            bitmapMatrix.reset();
-            bitmapMatrix.setScale(15, 15);
-            bitmapShader.setLocalMatrix(bitmapMatrix);
-        }, 15);
+    public void opexBlurBitmapReady(Bitmap b) {
+        if (isDestroyed) {
+            globalBlurBitmap.recycle();
+            return;
+        }
+        globalBlurBitmap = b;
+        bitmapShader = new BitmapShader(globalBlurBitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+        globalBlurBitmapPaint = new Paint(Paint.FILTER_BITMAP_FLAG);
+        globalBlurBitmapPaint.setShader(bitmapShader);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        AndroidUtilities.adjustSaturationColorMatrix(colorMatrix, Theme.isCurrentThemeDark() ? .08f : +1.25f);
+        AndroidUtilities.adjustBrightnessColorMatrix(colorMatrix, Theme.isCurrentThemeDark() ? +.02f : -.15f);
+        globalBlurBitmapPaint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        bitmapMatrix.reset();
+        bitmapMatrix.setScale(15, 15);
+        bitmapShader.setLocalMatrix(bitmapMatrix);
     }
 
     public boolean applyBlurBitmapShader (float x, float y) {

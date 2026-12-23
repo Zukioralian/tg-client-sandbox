@@ -23,7 +23,7 @@ public final class y56 implements s81 {
     }
 
     @Override // s81
-    public final void close() {
+    public final void close() throws java.io.IOException {
         this.a.close();
     }
 
@@ -38,7 +38,7 @@ public final class y56 implements s81 {
     }
 
     @Override // s81
-    public final long open(y81 y81Var) {
+    public final long open(y81 y81Var) throws java.io.IOException {
         s81 s81Var = this.a;
         this.c = y81Var.a;
         this.d = Collections.EMPTY_MAP;
@@ -54,7 +54,7 @@ public final class y56 implements s81 {
     }
 
     @Override // j81
-    public final int read(byte[] bArr, int i, int i2) {
+    public final int read(byte[] bArr, int i, int i2) throws java.io.IOException {
         int read = this.a.read(bArr, i, i2);
         if (read != -1) {
             this.b += read;

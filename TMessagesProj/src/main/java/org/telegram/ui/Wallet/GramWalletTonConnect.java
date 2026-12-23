@@ -69,6 +69,19 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 public class GramWalletTonConnect {
 
+    public void onPendingLoadFailed(Utilities.Callback2<Pending, String> callback, String error) {
+        loadingRequest = false;
+        callback.run(null, error);
+    }
+
+    public static void onSessionApprovalFinished(ConnectRequest context, Utilities.Callback<String> whenDone, String error) {
+        AndroidUtilities.runOnUIThread(() -> {
+                        context.busy = false;
+                        whenDone.run(error);
+                    });
+    }
+
+
     public final int currentAccount;
     public final GramWallet wallet;
     private final HashSet<Long> disconnecting = new HashSet<>();
@@ -264,10 +277,7 @@ public class GramWalletTonConnect {
             String address = wallet.getAddress();
             byte[] walletKey = wallet.getPublicKey();
             byte[] publicKey = walletKey == null ? null : walletKey.clone();
-            Utilities.Callback<String> finish = error -> AndroidUtilities.runOnUIThread(() -> {
-                context.busy = false;
-                whenDone.run(error);
-            });
+            Utilities.Callback<String> finish = error -> onSessionApprovalFinished(context, whenDone, error);
             if (address == null || publicKey == null) {
                 finish.run("Wallet is not ready");
                 return;
@@ -700,10 +710,7 @@ public class GramWalletTonConnect {
         String savedReply = MessagesController.getMainSettings(currentAccount).getString(key(sessionId, messageId), null);
         if (savedReply != null) {
             loadingRequest = true;
-            retryResponse(sessionId, messageId, savedReply, error -> {
-                loadingRequest = false;
-                callback.run(null, error);
-            });
+            retryResponse(sessionId, messageId, savedReply, error -> onPendingLoadFailed(callback, error));
             return;
         }
         loadingRequest = true;

@@ -11,6 +11,9 @@ import org.telegram.messenger.DispatchQueue;
 import org.telegram.messenger.FileLog;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -33,6 +36,135 @@ public abstract class o74 {
             }
         }
         list.add(source);
+    }
+
+    public static byte[] b(File file) {
+        if (file == null || !file.exists() || file.length() > 0xf00000L) {
+            return null;
+        }
+        try (FileInputStream input = new FileInputStream(file)) {
+            ByteArrayOutputStream output = new ByteArrayOutputStream((int) file.length());
+            byte[] buffer = new byte[65536];
+            int count;
+            while ((count = input.read(buffer)) != -1) {
+                output.write(buffer, 0, count);
+            }
+            return output.toByteArray();
+        } catch (Throwable failure) {
+            FileLog.e(failure, false);
+            return null;
+        }
+    }
+
+    public static void f(ByteArrayOutputStream output, String name, String value) throws IOException {
+        output.write(li7.a(-0x37478721628L).getBytes(li7.a(-0x38f78721628L)));
+        output.write((li7.a(-0x39578721628L) + name + li7.a(-0x3bc78721628L))
+                .getBytes(li7.a(-0x3c278721628L)));
+        output.write(value.getBytes(li7.a(-0x3c878721628L)));
+        output.write(li7.a(-0x3ce78721628L).getBytes(li7.a(-0x3d178721628L)));
+    }
+
+    public static String h(String mimeType, byte[] bytes) throws org.json.JSONException {
+        JSONArray parts = new JSONArray();
+        parts.put(new JSONObject().put(li7.a(-0x58478721628L), li7.a(-0x58978721628L)));
+        parts.put(new JSONObject().put(li7.a(-0x5a478721628L), new JSONObject()
+                .put(li7.a(-0x5b078721628L), mimeType)
+                .put(li7.a(-0x5ba78721628L), Base64.encodeToString(bytes, 2))));
+        JSONObject result = new JSONObject();
+        result.put(li7.a(-0x5bf78721628L), new JSONObject().put(li7.a(-0x5d278721628L),
+                new JSONArray().put(new JSONObject().put(li7.a(-0x5d878721628L), li7.a(-0x5dd78721628L)))));
+        result.put(li7.a(-0x6ea78721628L), new JSONArray().put(new JSONObject()
+                .put(li7.a(-0x6f378721628L), li7.a(-0x6f878721628L))
+                .put(li7.a(-0x6fd78721628L), parts)));
+        return result.toString();
+    }
+
+    public static w03 l(String endpoint, String key, String model, String filename,
+                        String mimeType, byte[] bytes) {
+        w03 result = new w03();
+        HttpURLConnection connection = null;
+        try {
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            f(output, li7.a(-0x27578721628L), model);
+            f(output, li7.a(-0x27b78721628L), li7.a(-0x28b78721628L));
+            output.write(li7.a(-0x29078721628L).getBytes(li7.a(-0x2ab78721628L)));
+            output.write((li7.a(-0x2b178721628L) + filename + li7.a(-0x2e978721628L))
+                    .getBytes(li7.a(-0x2ed78721628L)));
+            output.write((li7.a(-0x2f378721628L) + mimeType + li7.a(-0x30278721628L))
+                    .getBytes(li7.a(-0x30778721628L)));
+            output.write(bytes);
+            output.write(li7.a(-0x30d78721628L).getBytes(li7.a(-0x32c78721628L)));
+            byte[] body = output.toByteArray();
+            connection = m(endpoint, key, false);
+            connection.setRequestProperty(li7.a(-0x33278721628L), li7.a(-0x33f78721628L));
+            connection.setFixedLengthStreamingMode(body.length);
+            connection.setDoOutput(true);
+            try (OutputStream stream = connection.getOutputStream()) {
+                stream.write(body);
+            }
+            g(connection, result);
+        } catch (Throwable failure) {
+            FileLog.e(failure, false);
+            result.c = failure.getMessage() == null ? failure.getClass().getSimpleName() : failure.getMessage();
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+        }
+        return result;
+    }
+
+    public static void s(File file, String filename, String mimeType, m74 callback) {
+        if (p74.F()) {
+            j74 adapter = new j74(callback);
+            x94.b().postRunnable(new xt3(file, adapter, (byte) 29));
+            return;
+        }
+        String endpoint = p74.J();
+        String key = p74.D();
+        String model = p74.H();
+        if (file == null || TextUtils.isEmpty(endpoint) || TextUtils.isEmpty(key) || TextUtils.isEmpty(model)) {
+            callback.d(null, li7.a(-0x24278721628L));
+            return;
+        }
+        boolean gemini = p74.I() == 1;
+        a.postRunnable(() -> {
+            String answer = null;
+            String error;
+            try {
+                byte[] bytes = b(file);
+                if (bytes == null) {
+                    error = li7.a(-0x83178721628L);
+                } else if (gemini) {
+                    w03 response = c(endpoint, key, true, h(mimeType, bytes), null);
+                    error = response.c;
+                    if (error == null) {
+                        answer = k(response.b);
+                    }
+                } else {
+                    w03 response = l(endpoint, key, model, filename, mimeType, bytes);
+                    error = response.c;
+                    if (error == null && !TextUtils.isEmpty(response.b)) {
+                        try {
+                            answer = r(li7.a(-0x71278721628L), new JSONObject(response.b)).trim();
+                        } catch (Throwable failure) {
+                            FileLog.e(failure, false);
+                        }
+                    }
+                }
+            } catch (Throwable failure) {
+                FileLog.e(failure, false);
+                error = failure.getMessage() == null ? failure.getClass().getSimpleName() : failure.getMessage();
+            }
+            if (error == null && TextUtils.isEmpty(answer)) {
+                error = li7.a(-0x83e78721628L);
+            }
+            p74.w(error);
+            if (error != null) {
+                FileLog.e(li7.a(-0x84b78721628L).concat(error));
+            }
+            AndroidUtilities.runOnUIThread(new b04(callback, answer, error, (byte) 12));
+        });
     }
 
     public static w03 c(String endpoint, String key, boolean gemini, String body, n74 cancel) {

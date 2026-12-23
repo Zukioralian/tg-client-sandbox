@@ -1,20 +1,22 @@
 package org.telegram.ui.Opexgram;
+import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.Collection;
 import java.util.Iterator;
 import java.util.Map;
 
 public final class mv0 extends zo6 {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a;
     public final Object b;
 
     public mv0(nv0 nv0Var, fd2 fd2Var, Type type, zo6 zo6Var, Type type2, zo6 zo6Var2) {
+        this.a = (byte) 1;
         new bp6(fd2Var, zo6Var, type);
         this.b = new bp6(fd2Var, zo6Var2, type2);
     }
 
     @Override // zo6
-    public final void write(cq2 cq2Var, Object obj) {
+    public final void write(cq2 cq2Var, Object obj) throws IOException {
         byte b = this.a;
         Object obj2 = this.b;
         switch (b) {
@@ -40,7 +42,8 @@ public final class mv0 extends zo6 {
                     break;
                 } else {
                     cq2Var.c();
-                    for (Map.Entry entry : map.entrySet()) {
+                    for (Object item : map.entrySet()) {
+                        Map.Entry entry = (Map.Entry) item;
                         cq2Var.g(String.valueOf(entry.getKey()));
                         bp6Var.write(cq2Var, entry.getValue());
                     }
@@ -54,10 +57,12 @@ public final class mv0 extends zo6 {
     }
 
     public mv0(fd2 fd2Var, zo6 zo6Var, Type type) {
+        this.a = (byte) 0;
         this.b = new bp6(fd2Var, zo6Var, type);
     }
 
     public mv0(yp6 yp6Var) {
+        this.a = (byte) 2;
         this.b = yp6Var;
     }
 }

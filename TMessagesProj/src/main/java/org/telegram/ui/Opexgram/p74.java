@@ -16,6 +16,14 @@ public abstract class p74 {
         }
     }
 
+    public static boolean B() {
+        if (F()) {
+            mk model = x94.f();
+            return model != null && rk.f(model.f) && rk.g(pk.b());
+        }
+        return !TextUtils.isEmpty(J()) && !TextUtils.isEmpty(D()) && !TextUtils.isEmpty(H());
+    }
+
     public static String C() {
         int I = I();
         String x = x("transcribe_endpoint" + y(I), "");

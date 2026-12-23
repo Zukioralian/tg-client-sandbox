@@ -160,6 +160,13 @@ import me.vkryl.android.animator.BoolAnimator;
 
 public class GiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
+    public static void onGiftListUpdated(StarsController.GiftsList list, Runnable setSubtitle, Object[] args) {
+        if (args[1] == list) {
+            setSubtitle.run();
+        }
+    }
+
+
     private final int currentAccount;
     private UniversalAdapter adapter;
     private List<TLRPC.TL_premiumGiftCodeOption> options;
@@ -431,11 +438,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             if (list.gifts.size() < 3) {
                 list.load();
             }
-            NotificationCenter.getInstance(currentAccount).listen(subtitleStarsView, NotificationCenter.starUserGiftsLoaded, args -> {
-                if (args[1] == list) {
-                    setSubtitle.run();
-                }
-            });
+            NotificationCenter.getInstance(currentAccount).listen(subtitleStarsView, NotificationCenter.starUserGiftsLoaded, args -> onGiftListUpdated(list, setSubtitle, args));
         }
 
         layoutManager = new ExtendedGridLayoutManager(context, 3);

@@ -26,10 +26,16 @@ import org.telegram.ui.ActionBar.Theme;
 
 public class SenderSelectView extends View implements Theme.Colorable {
     private final static float SPRING_MULTIPLIER = 100f;
-    private final static FloatPropertyCompat<SenderSelectView> MENU_PROGRESS = new SimpleFloatPropertyCompat<SenderSelectView>("menuProgress", obj -> obj.menuProgress, (obj, value) -> {
-        obj.menuProgress = value;
-        obj.invalidate();
-    }).setMultiplier(SPRING_MULTIPLIER);
+    private final static FloatPropertyCompat<SenderSelectView> MENU_PROGRESS = new SimpleFloatPropertyCompat<SenderSelectView>("menuProgress", SenderSelectView::opexGetMenuProgress, SenderSelectView::opexSetMenuProgress).setMultiplier(SPRING_MULTIPLIER);
+
+    public static float opexGetMenuProgress(SenderSelectView view) {
+        return view.menuProgress;
+    }
+
+    public static void opexSetMenuProgress(SenderSelectView view, float value) {
+        view.menuProgress = value;
+        view.invalidate();
+    }
 
     private ImageReceiver avatarImage = new ImageReceiver(this);
     private AvatarDrawable avatarDrawable = new AvatarDrawable();

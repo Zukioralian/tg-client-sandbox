@@ -19,7 +19,7 @@ public final class yr4 implements qy2 {
     }
 
     @Override // qy2
-    public final void load() {
+    public final void load() throws IOException {
         this.d.b = 0L;
         w81 w81Var = new w81(this.d, this.b);
         try {
@@ -49,7 +49,7 @@ public final class yr4 implements qy2 {
     public yr4(s81 s81Var, y81 y81Var, int i, xr4 xr4Var) {
         this.d = new y56(s81Var);
         this.b = y81Var;
-        this.c = i;
+        this.c = (byte) i;
         this.e = xr4Var;
         this.a = my2.h.getAndIncrement();
     }

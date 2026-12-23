@@ -164,6 +164,69 @@ import java.util.List;
 import java.util.HashSet;
 
 public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPaintView, PaintToolsView.Delegate, EntityView.EntityViewDelegate, PaintTextOptionsView.Delegate, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, StoryRecorder.Touchable {
+
+    public void onStoryLinkPreviewSelected(LinkView editingLinkView, LinkPreview.WebPagePreview media) {
+        if (editingLinkView != null) {
+            editingLinkView.setLink(currentAccount, media, null);
+            appearAnimation(editingLinkView);
+        } else {
+            appearAnimation(createLinkSticker(media, null, false));
+        }
+    }
+
+    public void onWeatherStickerSelected(EmojiBottomSheet alert, Weather.State weather) {
+        if (weather != null) {
+            alert.dismiss();
+            onOpenCloseStickersAlert(false);
+            appearAnimation(createWeatherView(weather, false));
+        }
+    }
+
+    public void onEditorKeyboardHeightChanged(StoryRecorder.WindowView parent, Integer keyboardHeight) {
+        keyboardHeight = Math.max(keyboardHeight - parent.getBottomPadding2(), emojiPadding - parent.getPaddingUnderContainer());
+        keyboardHeight = Math.max(0, keyboardHeight);
+
+        notifyHeightChanged();
+        final boolean keyboardVisible = keyboardHeight > 0 && currentEntityView instanceof TextPaintView && ((TextPaintView) currentEntityView).getEditText().isFocused();
+
+        if (keyboardAnimator != null) {
+            keyboardAnimator.cancel();
+        }
+        keyboardAnimator = new AnimatorSet();
+        final ArrayList<Animator> animators = new ArrayList<>();
+        animators.add(ObjectAnimator.ofFloat(weightChooserView, View.TRANSLATION_Y, keyboardHeight > 0 ? Math.min(0, -keyboardHeight / 2f - dp(8)) : 0));
+        animators.add(ObjectAnimator.ofFloat(bottomLayout, View.TRANSLATION_Y, (keyboardHeight > 0 ? Math.min(0, -keyboardHeight + dp(40)) : 0)/* - (isColorListShown && keyboardVisible ? AndroidUtilities.dp(39) : 0)*/));
+        animators.add(ObjectAnimator.ofFloat(tabsLayout, View.ALPHA, keyboardVisible ? 0f : 1f));
+        animators.add(ObjectAnimator.ofFloat(doneButton, View.ALPHA, keyboardVisible && !isColorListShown ? 0f : 1f));
+        animators.add(ObjectAnimator.ofFloat(cancelButton, View.ALPHA, keyboardVisible && !isColorListShown ? 0f : 1f));
+        updatePreviewViewTranslationY();
+
+        keyboardAnimator.playTogether(animators);
+        if (keyboardVisible) {
+            keyboardAnimator.setDuration(AdjustPanLayoutHelper.keyboardDuration);
+            keyboardAnimator.setInterpolator(AdjustPanLayoutHelper.keyboardInterpolator);
+        } else {
+            keyboardAnimator.setDuration(350);
+            keyboardAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
+        }
+        keyboardAnimator.start();
+
+        for (int i = 0; i < animators.size(); ++i) {
+            animators.get(i).setDuration(keyboardVisible ? 350 : AdjustPanLayoutHelper.keyboardDuration);
+            animators.get(i).setInterpolator(keyboardVisible ? CubicBezierInterpolator.EASE_OUT_QUINT : AdjustPanLayoutHelper.keyboardInterpolator);
+            animators.get(i).start();
+        }
+
+        if (!keyboardVisible) {
+            showTypefaceMenu(false);
+        }
+
+        if (wasKeyboardVisible != keyboardVisible) {
+            checkEntitiesIsVideo();
+        }
+        wasKeyboardVisible = keyboardVisible;
+    }
+
     private PaintCancelView cancelButton;
     private PaintDoneView doneButton;
     private float offsetTranslationY;
@@ -1093,50 +1156,7 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
             setSystemGestureExclusionRects(Arrays.asList(new Rect(0, (int) (AndroidUtilities.displaySize.y * .35f), dp(100), (int) (AndroidUtilities.displaySize.y * .65))));
         }
 
-        keyboardNotifier = new KeyboardNotifier(parent, keyboardHeight -> {
-            keyboardHeight = Math.max(keyboardHeight - parent.getBottomPadding2(), emojiPadding - parent.getPaddingUnderContainer());
-            keyboardHeight = Math.max(0, keyboardHeight);
-
-            notifyHeightChanged();
-            final boolean keyboardVisible = keyboardHeight > 0 && currentEntityView instanceof TextPaintView && ((TextPaintView) currentEntityView).getEditText().isFocused();
-
-            if (keyboardAnimator != null) {
-                keyboardAnimator.cancel();
-            }
-            keyboardAnimator = new AnimatorSet();
-            final ArrayList<Animator> animators = new ArrayList<>();
-            animators.add(ObjectAnimator.ofFloat(weightChooserView, View.TRANSLATION_Y, keyboardHeight > 0 ? Math.min(0, -keyboardHeight / 2f - dp(8)) : 0));
-            animators.add(ObjectAnimator.ofFloat(bottomLayout, View.TRANSLATION_Y, (keyboardHeight > 0 ? Math.min(0, -keyboardHeight + dp(40)) : 0)/* - (isColorListShown && keyboardVisible ? AndroidUtilities.dp(39) : 0)*/));
-            animators.add(ObjectAnimator.ofFloat(tabsLayout, View.ALPHA, keyboardVisible ? 0f : 1f));
-            animators.add(ObjectAnimator.ofFloat(doneButton, View.ALPHA, keyboardVisible && !isColorListShown ? 0f : 1f));
-            animators.add(ObjectAnimator.ofFloat(cancelButton, View.ALPHA, keyboardVisible && !isColorListShown ? 0f : 1f));
-            updatePreviewViewTranslationY();
-
-            keyboardAnimator.playTogether(animators);
-            if (keyboardVisible) {
-                keyboardAnimator.setDuration(AdjustPanLayoutHelper.keyboardDuration);
-                keyboardAnimator.setInterpolator(AdjustPanLayoutHelper.keyboardInterpolator);
-            } else {
-                keyboardAnimator.setDuration(350);
-                keyboardAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
-            }
-            keyboardAnimator.start();
-
-            for (int i = 0; i < animators.size(); ++i) {
-                animators.get(i).setDuration(keyboardVisible ? 350 : AdjustPanLayoutHelper.keyboardDuration);
-                animators.get(i).setInterpolator(keyboardVisible ? CubicBezierInterpolator.EASE_OUT_QUINT : AdjustPanLayoutHelper.keyboardInterpolator);
-                animators.get(i).start();
-            }
-
-            if (!keyboardVisible) {
-                showTypefaceMenu(false);
-            }
-
-            if (wasKeyboardVisible != keyboardVisible) {
-                checkEntitiesIsVideo();
-            }
-            wasKeyboardVisible = keyboardVisible;
-        }) {
+        keyboardNotifier = new KeyboardNotifier(parent, keyboardHeight -> onEditorKeyboardHeightChanged(parent, keyboardHeight)) {
             @Override
             public void ignore(boolean ignore) {
                 super.ignore(ignore);
@@ -2151,13 +2171,7 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
                 return true;
             } else if (widgetId == EmojiBottomSheet.WIDGET_WEATHER) {
                 closing[0] = false;
-                Weather.fetch(true, weather -> {
-                    if (weather != null) {
-                        alert.dismiss();
-                        onOpenCloseStickersAlert(false);
-                        appearAnimation(createWeatherView(weather, false));
-                    }
-                });
+                Weather.fetch(true, weather -> onWeatherStickerSelected(alert, weather));
                 return false;
             } else if (widgetId == EmojiBottomSheet.WIDGET_CAPTIONS) {
                 if (captions != null) {
@@ -2170,7 +2184,7 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
                 return true;
             } else if (widgetId == EmojiBottomSheet.WIDGET_AUDIO) {
                 closing[0] = false;
-                showAudioAlert(this::onAudioSelect);
+                showAudioAlert(this::opexAudioSelected);
                 return true;
             } else if (widgetId == EmojiBottomSheet.WIDGET_REACTION) {
                 forceChanges = true;
@@ -2249,14 +2263,7 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
     }
 
     private void showLinkAlert(LinkView editingLinkView) {
-        StoryLinkSheet sheet = new StoryLinkSheet(getContext(), resourcesProvider, previewView, media -> {
-            if (editingLinkView != null) {
-                editingLinkView.setLink(currentAccount, media, null);
-                appearAnimation(editingLinkView);
-            } else {
-                appearAnimation(createLinkSticker(media, null, false));
-            }
-        });
+        StoryLinkSheet sheet = new StoryLinkSheet(getContext(), resourcesProvider, previewView, media -> onStoryLinkPreviewSelected(editingLinkView, media));
         if (editingLinkView != null) {
             sheet.set(editingLinkView.link);
         }
@@ -2425,6 +2432,10 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
 //        audioAlert[0].setStoryAudioPicker();
 //        audioAlert[0].init();
 //        audioAlert[0].show();
+    }
+
+    public void opexAudioSelected(MessageObject document) {
+        onAudioSelect(document);
     }
 
     protected void onAudioSelect(MessageObject document) {}

@@ -63,34 +63,34 @@ public final /* synthetic */ class wv4 implements Runnable {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((PhotoViewer) obj3).lambda$detectFaces$112((ImageReceiver.BitmapHolder) obj2, (String) obj);
+                ((PhotoViewer) obj3).onFaceDetected((ImageReceiver.BitmapHolder) obj2, (String) obj);
                 break;
             case 1:
-                ((PhotoViewer) obj3).lambda$switchToPip$100((boolean[]) obj2, (gw4) obj);
+                ((PhotoViewer) obj3).startPipAnimationOnce((boolean[]) obj2, (Runnable) obj);
                 break;
             case 2:
-                ((PollItemMenu) obj3).lambda$setCell$5((ChatActivity) obj2, (TLRPC.PollAnswer) obj);
+                ((PollItemMenu) obj3).quotePollAnswer((ChatActivity) obj2, (TLRPC.PollAnswer) obj);
                 break;
             case 3:
-                ((PremiumPreviewFragment) obj3).lambda$createView$2((TLRPC.TL_error) obj2, (TLObject) obj);
+                ((PremiumPreviewFragment) obj3).onPremiumContactSettingUpdated((TLRPC.TL_error) obj2, (TLObject) obj);
                 break;
             case 4:
-                ((ProfileActivity) obj3).lambda$openAddMember$102((ArrayList) obj2, (HashSet) obj);
+                ((ProfileActivity) obj3).onMembersAdded((ArrayList) obj2, (HashSet) obj);
                 break;
             case 5:
-                ((ProfileActivity) obj3).lambda$editRow$139((String) obj, (String) obj2);
+                ((ProfileActivity) obj3).copyProfileValue((String) obj, (String) obj2);
                 break;
             case 6:
-                ((ProfileActivity) obj3).lambda$onCustomTransitionAnimation$109((ChatAvatarContainer) obj2, (ChatActivity) obj);
+                ((ProfileActivity) obj3).restoreAvatarTransitionPosition((ChatAvatarContainer) obj2, (BaseFragment) obj);
                 break;
             case 7:
-                ProfileGiftsContainer.i((ProfileGiftsContainer) obj3, (TLRPC.TL_error) obj2, (BaseFragment) obj);
+                ((ProfileGiftsContainer) obj3).onGiftSettingsUpdated((TLRPC.TL_error) obj2, (BaseFragment) obj);
                 break;
             case 8:
-                ProfileGiftsContainer.Page.k((ProfileGiftsContainer.Page) obj3, (TL_stars.SavedStarGift) obj2, (GiftSheet.GiftCell) obj);
+                ((ProfileGiftsContainer.Page) obj3).toggleGiftSaved((TL_stars.SavedStarGift) obj2, (GiftSheet.GiftCell) obj);
                 break;
             case 9:
-                ProfileGiftsContainer.Page.p((ProfileGiftsContainer.Page) obj3, (TL_stars.SavedStarGift) obj2, (ItemOptions) obj);
+                ((ProfileGiftsContainer.Page) obj3).removeGiftFromCollection((TL_stars.SavedStarGift) obj2, (ItemOptions) obj);
                 break;
             case 10:
                 n35 n35Var = (n35) obj3;
@@ -106,10 +106,10 @@ public final /* synthetic */ class wv4 implements Runnable {
                 n35Var.b();
                 break;
             case 11:
-                ProfileWalletCardDialog.e((ProfileWalletCardDialog) obj3, (BaseFragment) obj2, (TL_wallet.card) obj);
+                ((ProfileWalletCardDialog) obj3).onSendToProfileWallet((BaseFragment) obj2, (TL_wallet.card) obj);
                 break;
             case 12:
-                QrShareActivity.k((QrShareActivity) obj3, (QrBackdrops) obj2, (List) obj);
+                ((QrShareActivity) obj3).onBackdropPaletteLoaded((QrBackdrops) obj2, (List) obj);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
                 Bitmap bitmap = (Bitmap) obj2;
@@ -132,12 +132,12 @@ public final /* synthetic */ class wv4 implements Runnable {
                     break;
                 }
             case 16:
-                su2 su2Var = (iu2) obj3;
+                iu2 lifecycle = (iu2) obj3;
                 wb5 wb5Var = (wb5) obj2;
                 String str = (String) obj;
-                if (su2Var != null) {
+                if (lifecycle != null) {
                     try {
-                        if (su2Var.b.compareTo(hu2.c) >= 0) {
+                        if (((su2) lifecycle).b.compareTo(hu2.c) >= 0) {
                             wb5Var.a();
                             break;
                         }
@@ -147,6 +147,7 @@ public final /* synthetic */ class wv4 implements Runnable {
                     }
                 }
                 Log.w("CarApp.Dispatch", "Lifecycle is not at least created when dispatching " + wb5Var);
+                return;
             case 17:
                 IOnDoneCallback iOnDoneCallback = (IOnDoneCallback) obj3;
                 String str2 = (String) obj;
@@ -166,25 +167,25 @@ public final /* synthetic */ class wv4 implements Runnable {
                     return;
                 }
             case 18:
-                ResaleGiftsFragment.z((ResaleGiftsFragment) obj3, (ResaleGiftsFragment.BalancePill) obj2, (ItemOptions) obj);
+                ((ResaleGiftsFragment) obj3).showBalancePillMenu((ResaleGiftsFragment.BalancePill) obj2, (ItemOptions) obj);
                 break;
             case 19:
-                ResaleGiftsFragment.ResaleGiftsList.b((ResaleGiftsFragment.ResaleGiftsList) obj3, (TLObject) obj2, (String) obj);
+                ((ResaleGiftsFragment.ResaleGiftsList) obj3).onResaleGiftsLoaded((TLObject) obj2, (String) obj);
                 break;
             case 20:
-                ((RevenueSharingAdsInfoBottomSheet) obj3).lambda$new$5((float[]) obj2, (FrameLayout) obj);
+                ((RevenueSharingAdsInfoBottomSheet) obj3).updateButtonFade((float[]) obj2, (FrameLayout) obj);
                 break;
             case 21:
-                RichEditorListView.a2((RichEditorListView) obj3, (ItemOptions) obj2, (RichTableCell) obj);
+                ((RichEditorListView) obj3).onTableCellMenuDismissed((ItemOptions) obj2, (RichTableCell) obj);
                 break;
             case 22:
-                RichEditorListView.u1((RichEditorListView) obj3, (BlockRow) obj2, (BlockRow) obj);
+                ((RichEditorListView) obj3).restoreQuotedRowSelection((BlockRow) obj2, (BlockRow) obj);
                 break;
             case 23:
-                RichEditorListView.H0((RichEditorListView) obj3, (BlockRow) obj2, (String) obj);
+                ((RichEditorListView) obj3).onCodeLanguageSelected((BlockRow) obj2, (String) obj);
                 break;
             case 24:
-                RingtoneUploader.c((RingtoneUploader) obj3, (TLObject) obj2, (TLRPC.TL_error) obj);
+                ((RingtoneUploader) obj3).onRingtoneUploaded((TLObject) obj2, (TLRPC.TL_error) obj);
                 break;
             case 25:
                 View view = (View) obj3;
@@ -195,16 +196,16 @@ public final /* synthetic */ class wv4 implements Runnable {
                 }
                 break;
             case 26:
-                ((RtmpStreamActivity) obj3).lambda$getLink$20((TLObject) obj2, (String) obj);
+                ((RtmpStreamActivity) obj3).onGroupCallInviteExported((TLObject) obj2, (String) obj);
                 break;
             case 27:
-                ((RtmpStreamActivity) obj3).lambda$getLink$22((TLObject) obj2, (TLRPC.ChatFull) obj);
+                ((RtmpStreamActivity) obj3).onChatInviteExported((TLObject) obj2, (TLRPC.ChatFull) obj);
                 break;
             case 28:
-                RtmpStreamPlayer.f((RtmpStreamPlayer) obj3, (RtmpStreamPlayer.VideoOutput) obj2, (Runnable) obj);
+                ((RtmpStreamPlayer) obj3).applyVideoOutput((RtmpStreamPlayer.VideoOutput) obj2, (Runnable) obj);
                 break;
             default:
-                SavedMessagesController.n((SavedMessagesController) obj3, (MessagesStorage) obj2, (ArrayList) obj);
+                ((SavedMessagesController) obj3).saveDialogsCache((MessagesStorage) obj2, (ArrayList) obj);
                 break;
         }
     }

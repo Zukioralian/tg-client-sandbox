@@ -35,30 +35,38 @@ import org.telegram.ui.Components.SimpleFloatPropertyCompat;
 
 public class CodeNumberField extends EditTextBoldCursor {
     private final static float SPRING_MULTIPLIER = 100f;
-    private final static FloatPropertyCompat<CodeNumberField> FOCUSED_PROGRESS = new SimpleFloatPropertyCompat<CodeNumberField>("focusedProgress", obj -> obj.focusedProgress, (obj, value) -> {
+    private final static FloatPropertyCompat<CodeNumberField> FOCUSED_PROGRESS = new SimpleFloatPropertyCompat<CodeNumberField>("focusedProgress", CodeNumberField::getFocusedProgress, CodeNumberField::opexSetFocusedProgress).setMultiplier(SPRING_MULTIPLIER);
+
+    public static void opexSetFocusedProgress(CodeNumberField obj, float value) {
         obj.focusedProgress = value;
         if (obj.getParent() != null) {
             ((View) obj.getParent()).invalidate();
         }
-    }).setMultiplier(SPRING_MULTIPLIER);
-    private final static FloatPropertyCompat<CodeNumberField> ERROR_PROGRESS = new SimpleFloatPropertyCompat<CodeNumberField>("errorProgress", obj -> obj.errorProgress, (obj, value) -> {
+    }
+    private final static FloatPropertyCompat<CodeNumberField> ERROR_PROGRESS = new SimpleFloatPropertyCompat<CodeNumberField>("errorProgress", CodeNumberField::getErrorProgress, CodeNumberField::opexSetErrorProgress).setMultiplier(SPRING_MULTIPLIER);
+
+    public static void opexSetErrorProgress(CodeNumberField obj, float value) {
         obj.errorProgress = value;
         if (obj.getParent() != null) {
             ((View) obj.getParent()).invalidate();
         }
-    }).setMultiplier(SPRING_MULTIPLIER);
-    private final static FloatPropertyCompat<CodeNumberField> SUCCESS_PROGRESS = new SimpleFloatPropertyCompat<CodeNumberField>("successProgress", obj -> obj.successProgress, (obj, value) -> {
+    }
+    private final static FloatPropertyCompat<CodeNumberField> SUCCESS_PROGRESS = new SimpleFloatPropertyCompat<CodeNumberField>("successProgress", CodeNumberField::getSuccessProgress, CodeNumberField::opexSetSuccessProgress).setMultiplier(SPRING_MULTIPLIER);
+
+    public static void opexSetSuccessProgress(CodeNumberField obj, float value) {
         obj.successProgress = value;
         if (obj.getParent() != null) {
             ((View) obj.getParent()).invalidate();
         }
-    }).setMultiplier(SPRING_MULTIPLIER);
-    private final static FloatPropertyCompat<CodeNumberField> SUCCESS_SCALE_PROGRESS = new SimpleFloatPropertyCompat<CodeNumberField>("successScaleProgress", obj -> obj.successScaleProgress, (obj, value) -> {
+    }
+    private final static FloatPropertyCompat<CodeNumberField> SUCCESS_SCALE_PROGRESS = new SimpleFloatPropertyCompat<CodeNumberField>("successScaleProgress", CodeNumberField::getSuccessScaleProgress, CodeNumberField::opexSetSuccessScaleProgress).setMultiplier(SPRING_MULTIPLIER);
+
+    public static void opexSetSuccessScaleProgress(CodeNumberField obj, float value) {
         obj.successScaleProgress = value;
         if (obj.getParent() != null) {
             ((View) obj.getParent()).invalidate();
         }
-    }).setMultiplier(SPRING_MULTIPLIER);
+    }
 
     private float focusedProgress, errorProgress, successProgress, successScaleProgress = 1f;
     private SpringAnimation focusedSpringAnimation = new SpringAnimation(this, FOCUSED_PROGRESS);

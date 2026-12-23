@@ -1,5 +1,6 @@
 package org.telegram.ui.Opexgram;
 import java.io.EOFException;
+import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.util.Arrays;
 import org.telegram.tgnet.ConnectionsManager;
@@ -24,7 +25,7 @@ public final class bc1 implements ys1 {
     }
 
     @Override // ys1
-    public final void a(int i, int i2, byte[] bArr) {
+    public final void a(int i, int i2, byte[] bArr) throws IOException {
         f(bArr, i, i2, false);
     }
 
@@ -37,7 +38,7 @@ public final class bc1 implements ys1 {
     }
 
     @Override // ys1
-    public final boolean c(byte[] bArr, int i, int i2, boolean z) {
+    public final boolean c(byte[] bArr, int i, int i2, boolean z) throws IOException {
         int min;
         int i3 = this.h;
         if (i3 == 0) {
@@ -58,7 +59,7 @@ public final class bc1 implements ys1 {
     }
 
     @Override // ys1
-    public final int d(int i, int i2, byte[] bArr) {
+    public final int d(int i, int i2, byte[] bArr) throws IOException {
         bc1 bc1Var;
         int min;
         b(i2);
@@ -82,7 +83,7 @@ public final class bc1 implements ys1 {
     }
 
     @Override // ys1
-    public final boolean e(int i, boolean z) {
+    public final boolean e(int i, boolean z) throws IOException {
         int min = Math.min(this.h, i);
         m(min);
         int i2 = min;
@@ -97,7 +98,7 @@ public final class bc1 implements ys1 {
     }
 
     @Override // ys1
-    public final boolean f(byte[] bArr, int i, int i2, boolean z) {
+    public final boolean f(byte[] bArr, int i, int i2, boolean z) throws IOException {
         if (!l(i2, z)) {
             return false;
         }
@@ -121,11 +122,11 @@ public final class bc1 implements ys1 {
     }
 
     @Override // ys1
-    public final void h(int i) {
+    public final void h(int i) throws IOException {
         l(i, false);
     }
 
-    public final int i(byte[] bArr, int i, int i2, int i3, boolean z) {
+    public final int i(byte[] bArr, int i, int i2, int i3, boolean z) throws IOException {
         if (Thread.interrupted()) {
             throw new InterruptedIOException();
         }
@@ -145,12 +146,12 @@ public final class bc1 implements ys1 {
     }
 
     @Override // ys1
-    public final void k(int i) {
+    public final void k(int i) throws IOException {
         e(i, false);
     }
 
     @Override // ys1
-    public final boolean l(int i, boolean z) {
+    public final boolean l(int i, boolean z) throws IOException {
         b(i);
         int i2 = this.h - this.f;
         while (i2 < i) {
@@ -175,7 +176,7 @@ public final class bc1 implements ys1 {
     }
 
     @Override // j81
-    public final int read(byte[] bArr, int i, int i2) {
+    public final int read(byte[] bArr, int i, int i2) throws IOException {
         bc1 bc1Var;
         int i3 = this.h;
         int i4 = 0;
@@ -198,12 +199,12 @@ public final class bc1 implements ys1 {
     }
 
     @Override // ys1
-    public final void readFully(byte[] bArr, int i, int i2) {
+    public final void readFully(byte[] bArr, int i, int i2) throws IOException {
         c(bArr, i, i2, false);
     }
 
     @Override // ys1
-    public final int skip(int i) {
+    public final int skip(int i) throws IOException {
         bc1 bc1Var;
         int min = Math.min(this.h, i);
         m(min);

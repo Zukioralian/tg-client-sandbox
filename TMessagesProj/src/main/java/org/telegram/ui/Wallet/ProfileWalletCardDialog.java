@@ -61,6 +61,12 @@ import java.math.BigDecimal;
 
 /** A read-only view of the card published on a user's profile. */
 public class ProfileWalletCardDialog extends Dialog {
+
+    public void onSendToProfileWallet(BaseFragment fragment, TL_wallet.card profileCard) {
+        afterDismiss = () -> fragment.presentFragment(new WalletSendEnterAmount(fragment.getCurrentAccount(), profileCard.address));
+        dismiss();
+    }
+
     private final BaseFragment fragment;
     private final ProfileBalanceView anchor;
     private final TL_wallet.card profileCard;
@@ -213,10 +219,7 @@ public class ProfileWalletCardDialog extends Dialog {
             if (isSelf) {
                 WalletActivity.openWalletQRAlert(getContext(), fragment.getCurrentAccount(), fragment.getResourceProvider());
             } else if (!TextUtils.isEmpty(profileCard.address)) {
-                WalletActivity.openWalletQRAlert(getContext(), fragment.getCurrentAccount(), profileCard.address, false, !showSendMoney ? null : () -> {
-                    afterDismiss = () -> fragment.presentFragment(new WalletSendEnterAmount(fragment.getCurrentAccount(), profileCard.address));
-                    dismiss();
-                }, fragment.getResourceProvider());
+                WalletActivity.openWalletQRAlert(getContext(), fragment.getCurrentAccount(), profileCard.address, false, !showSendMoney ? null : () -> onSendToProfileWallet(fragment, profileCard), fragment.getResourceProvider());
             }
         });
         card.setOnClickListener(v -> { });

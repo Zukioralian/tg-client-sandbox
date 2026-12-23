@@ -7,35 +7,30 @@ import org.telegram.messenger.GalleryPhotoPool;
 import org.telegram.messenger.GenericProvider;
 import org.telegram.messenger.IMapsProvider;
 import org.telegram.messenger.MediaController;
-import org.telegram.messenger.chromecast.ChromecastFileServer;
+import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.voip.Instance;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ChannelMonetizationLayout;
-import org.telegram.ui.ChatActivity;
 import org.telegram.ui.CodeNumberField;
-import org.telegram.ui.Components.ChatAttachAlertDocumentLayout;
-import org.telegram.ui.Components.ChatAttachAlertGramLayout;
-import org.telegram.ui.Components.ChatAttachAlertLocationLayout;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.CheckBoxBase;
-import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.SiblingRecyclerPagerLayout;
 import org.telegram.ui.Components.SimpleFloatPropertyCompat;
 import org.telegram.ui.Components.chat.ViewPositionWatcher;
 import org.telegram.ui.bots.ChatActivityBotWebViewButton;
 import org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout;
-import org.telegram.utils.code.highlight.PrismaHighlightingService;
 
-public final /* synthetic */ class s80 implements xb5, SiblingRecyclerPagerLayout.Pages, ViewPositionWatcher.OnChangedListener, RecyclerListView.OnInterceptTouchListener, SimpleFloatPropertyCompat.Getter, SimpleFloatPropertyCompat.Setter, GenericProvider, GalleryPhotoPool.Keep, AlertDialog.OnButtonClickListener, IMapsProvider.OnMarkerClickListener, q81, PrismaHighlightingService.Factory, PrismaHighlightingService.FailureHandler {
+public final /* synthetic */ class s80 implements xb5, SiblingRecyclerPagerLayout.Pages, ViewPositionWatcher.OnChangedListener, SimpleFloatPropertyCompat.Getter, SimpleFloatPropertyCompat.Setter, GenericProvider, GalleryPhotoPool.Keep, AlertDialog.OnButtonClickListener, IMapsProvider.OnMarkerClickListener, q81 {
     public final /* synthetic */ byte a;
 
-    public final void call() {
+    @Override
+    public final void mo71call() {
         throw null;
     }
 
     public final s81 createDataSource() {
-        return ChromecastFileServer.b();
+        return new tk(ApplicationLoader.applicationContext);
     }
 
     @Override // org.telegram.ui.Components.SimpleFloatPropertyCompat.Getter
@@ -43,20 +38,20 @@ public final /* synthetic */ class s80 implements xb5, SiblingRecyclerPagerLayou
         float f;
         switch (this.a) {
             case 5:
-                f = ((ChatActivityBotWebViewButton) obj).progress;
+                f = ((ChatActivityBotWebViewButton) obj).getProgress();
                 return f;
             case 8:
-                return ChatAttachAlertBotWebViewLayout.WebProgressView.a((ChatAttachAlertBotWebViewLayout.WebProgressView) obj);
+                return ((ChatAttachAlertBotWebViewLayout.WebProgressView) obj).getLoadProgress();
             case 10:
                 return ((ChatAttachAlertBotWebViewLayout.WebViewSwipeContainer) obj).getSwipeOffsetY();
             case 22:
-                return CodeNumberField.p((CodeNumberField) obj);
+                return ((CodeNumberField) obj).getFocusedProgress();
             case 24:
-                return CodeNumberField.q((CodeNumberField) obj);
+                return ((CodeNumberField) obj).getErrorProgress();
             case 26:
-                return CodeNumberField.r((CodeNumberField) obj);
+                return ((CodeNumberField) obj).getSuccessProgress();
             default:
-                return CodeNumberField.s((CodeNumberField) obj);
+                return ((CodeNumberField) obj).getSuccessScaleProgress();
         }
     }
 
@@ -65,23 +60,21 @@ public final /* synthetic */ class s80 implements xb5, SiblingRecyclerPagerLayou
         boolean lambda$applyGallery$18;
         switch (this.a) {
             case VoIPService.STATE_WAITING /* 13 */:
-                lambda$new$1 = ChatAttachAlertDocumentLayout.lambda$new$1(photoEntry);
+                lambda$new$1 = false;
                 return lambda$new$1;
             default:
-                lambda$applyGallery$18 = ChatAttachAlertPhotoLayout.lambda$applyGallery$18(photoEntry);
+                lambda$applyGallery$18 = ChatAttachAlertPhotoLayout.selectedPhotos.containsValue(photoEntry);
                 return lambda$applyGallery$18;
         }
     }
 
     public final boolean onClick(IMapsProvider.IMarker iMarker) {
-        boolean lambda$onMapInit$25;
-        lambda$onMapInit$25 = ChatAttachAlertLocationLayout.lambda$onMapInit$25(iMarker);
-        return lambda$onMapInit$25;
+        return true;
     }
 
     @Override // org.telegram.ui.Components.chat.ViewPositionWatcher.OnChangedListener
     public final void onPositionChanged(View view, RectF rectF) {
-        ChatActivity.e(view, rectF);
+        view.invalidate();
     }
 
     public final Object provide(Object obj) {
@@ -89,16 +82,16 @@ public final /* synthetic */ class s80 implements xb5, SiblingRecyclerPagerLayou
         Void r1 = (Void) obj;
         switch (this.a) {
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                return ChatAttachAlertBotWebViewLayout.WebViewSwipeContainer.a(r1);
+                return Boolean.FALSE;
             default:
-                lambda$new$0 = CheckBoxBase.lambda$new$0(r1);
+                lambda$new$0 = CheckBoxBase.opexCirclePaint(r1);
                 return lambda$new$0;
         }
     }
 
     @Override // org.telegram.ui.Components.SiblingRecyclerPagerLayout.Pages
     public final RecyclerView recyclerView(View view) {
-        return ChannelMonetizationLayout.X(view);
+        return ((ChannelMonetizationLayout.ChannelTransactionsView.Page) view).listView;
     }
 
     @Override // org.telegram.ui.Components.SiblingRecyclerPagerLayout.Pages
@@ -124,16 +117,16 @@ public final /* synthetic */ class s80 implements xb5, SiblingRecyclerPagerLayou
                 ((ChatAttachAlertBotWebViewLayout.WebViewSwipeContainer) obj).setSwipeOffsetY(f);
                 break;
             case 23:
-                CodeNumberField.t((CodeNumberField) obj, f);
+                CodeNumberField.opexSetFocusedProgress((CodeNumberField) obj, f);
                 break;
             case 25:
-                CodeNumberField.o((CodeNumberField) obj, f);
+                CodeNumberField.opexSetErrorProgress((CodeNumberField) obj, f);
                 break;
             case 27:
-                CodeNumberField.v((CodeNumberField) obj, f);
+                CodeNumberField.opexSetSuccessProgress((CodeNumberField) obj, f);
                 break;
             default:
-                CodeNumberField.w((CodeNumberField) obj, f);
+                CodeNumberField.opexSetSuccessScaleProgress((CodeNumberField) obj, f);
                 break;
         }
     }
@@ -143,6 +136,6 @@ public final /* synthetic */ class s80 implements xb5, SiblingRecyclerPagerLayou
     }
 
     public final void onClick(AlertDialog alertDialog, int i) {
-        ChatAttachAlertGramLayout.d(alertDialog, i);
+        alertDialog.dismiss();
     }
 }

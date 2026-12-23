@@ -93,6 +93,43 @@ public class LiteModeSettingsActivity extends BaseFragment {
         return true;
     }
 
+    public void opexItemClicked(View view, int position, float x, float y) {
+        if (view == null || position < 0 || position >= items.size()) {
+            return;
+        }
+        final Item item = items.get(position);
+
+        if (item.viewType == VIEW_TYPE_SWITCH || item.viewType == VIEW_TYPE_CHECKBOX) {
+            if (LiteMode.isPowerSaverApplied()) {
+                restrictBulletin = BulletinFactory.of(this).createSimpleBulletin(new BatteryDrawable(.1f, Color.WHITE, Theme.getColor(Theme.key_dialogSwipeRemove), 1.3f), LocaleController.getString(R.string.LiteBatteryRestricted)).show();
+                return;
+            }
+            if (item.viewType == VIEW_TYPE_SWITCH && item.getFlagsCount() > 1 && (LocaleController.isRTL ? x > dp(19 + 37 + 19) : x < view.getMeasuredWidth() - dp(19 + 37 + 19))) {
+                int index = getExpandedIndex(item.flags);
+                if (index != -1) {
+                    expanded[index] = !expanded[index];
+                    updateValues();
+                    updateItems();
+                    return;
+                }
+            }
+            boolean value = LiteMode.isEnabledSetting(item.flags);
+            LiteMode.toggleFlag(item.flags, !value);
+            updateValues();
+        } else if (item.viewType == VIEW_TYPE_SWITCH2) {
+            if (item.type == SWITCH_TYPE_SMOOTH_TRANSITIONS) {
+                SharedPreferences preferences = MessagesController.getGlobalMainSettings();
+                boolean animations = preferences.getBoolean("view_animations", true);
+                SharedPreferences.Editor editor = preferences.edit();
+                editor.putBoolean("view_animations", !animations);
+                SharedConfig.setAnimationsEnabled(!animations);
+                editor.commit();
+                ((TextCell) view).setChecked(!animations);
+            }
+        }
+        GlassEngine.getCurrentGlassSettings();
+    }
+
     @Override
     public View createView(Context context) {
         setHasOwnBackground(true);
@@ -124,42 +161,7 @@ public class LiteModeSettingsActivity extends BaseFragment {
         itemAnimator.setSupportsChangeAnimations(false);
         listView.setItemAnimator(itemAnimator);
         contentView.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
-        listView.setOnItemClickListener((view, position, x, y) -> {
-            if (view == null || position < 0 || position >= items.size()) {
-                return;
-            }
-            final Item item = items.get(position);
-
-            if (item.viewType == VIEW_TYPE_SWITCH || item.viewType == VIEW_TYPE_CHECKBOX) {
-                if (LiteMode.isPowerSaverApplied()) {
-                    restrictBulletin = BulletinFactory.of(this).createSimpleBulletin(new BatteryDrawable(.1f, Color.WHITE, Theme.getColor(Theme.key_dialogSwipeRemove), 1.3f), LocaleController.getString(R.string.LiteBatteryRestricted)).show();
-                    return;
-                }
-                if (item.viewType == VIEW_TYPE_SWITCH && item.getFlagsCount() > 1 && (LocaleController.isRTL ? x > dp(19 + 37 + 19) : x < view.getMeasuredWidth() - dp(19 + 37 + 19))) {
-                    int index = getExpandedIndex(item.flags);
-                    if (index != -1) {
-                        expanded[index] = !expanded[index];
-                        updateValues();
-                        updateItems();
-                        return;
-                    }
-                }
-                boolean value = LiteMode.isEnabledSetting(item.flags);
-                LiteMode.toggleFlag(item.flags, !value);
-                updateValues();
-            } else if (item.viewType == VIEW_TYPE_SWITCH2) {
-                if (item.type == SWITCH_TYPE_SMOOTH_TRANSITIONS) {
-                    SharedPreferences preferences = MessagesController.getGlobalMainSettings();
-                    boolean animations = preferences.getBoolean("view_animations", true);
-                    SharedPreferences.Editor editor = preferences.edit();
-                    editor.putBoolean("view_animations", !animations);
-                    SharedConfig.setAnimationsEnabled(!animations);
-                    editor.commit();
-                    ((TextCell) view).setChecked(!animations);
-                }
-            }
-            GlassEngine.getCurrentGlassSettings();
-        });
+        listView.setOnItemClickListener(this::opexItemClicked);
 
         fragmentView = contentView;
         FLAGS_CHAT = AndroidUtilities.isTablet() ? (LiteMode.FLAGS_CHAT & ~LiteMode.FLAG_CHAT_FORUM_TWOCOLUMN) : LiteMode.FLAGS_CHAT;

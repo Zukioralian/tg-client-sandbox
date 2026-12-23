@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import java.io.IOException;
 
 public final class mq1 extends zo6 {
     public volatile zo6 a;
@@ -15,7 +16,7 @@ public final class mq1 extends zo6 {
     }
 
     @Override // zo6
-    public final void write(cq2 cq2Var, Object obj) {
+    public final void write(cq2 cq2Var, Object obj) throws IOException {
         if (this.b) {
             cq2Var.i();
             return;

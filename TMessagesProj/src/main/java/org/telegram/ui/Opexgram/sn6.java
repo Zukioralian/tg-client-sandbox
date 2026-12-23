@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import java.io.IOException;
 
 public final class sn6 extends gr5 {
     public final wp2 a;
@@ -32,7 +33,7 @@ public final class sn6 extends gr5 {
     }
 
     @Override // zo6
-    public final void write(cq2 cq2Var, Object obj) {
+    public final void write(cq2 cq2Var, Object obj) throws IOException {
         wp2 wp2Var = this.a;
         if (wp2Var == null) {
             zo6 zo6Var = this.g;

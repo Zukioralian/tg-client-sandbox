@@ -91,7 +91,7 @@ public final class sv8 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public sv8(String str, int i, int i2, int i3, kz8 kz8Var) {
-        this.a = i2;
+        this.a = (byte) i2;
         int i4 = cw8.a[yz4.E(i3)];
         if (i4 == 1) {
             Class cls = kz8Var.a;

@@ -101,7 +101,11 @@ public class GroupCallMessageCell extends ViewGroup
         setWillNotDraw(false);
     }
 
-    private final Runnable onMessageStateUpdateListener = () -> onMessageStateUpdate(true);
+    public void opexMessageStateUpdated() {
+        onMessageStateUpdate(true);
+    }
+
+    private final Runnable onMessageStateUpdateListener = this::opexMessageStateUpdated;
     private void onMessageStateUpdate(boolean animated) {
         if (groupCallMessage != null) {
             isSendDelayedAnimator.setValue(groupCallMessage.isSendDelayed(), animated);

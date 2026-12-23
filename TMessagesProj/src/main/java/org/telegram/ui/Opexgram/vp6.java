@@ -1,10 +1,11 @@
 package org.telegram.ui.Opexgram;
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Iterator;
 
 public class vp6 extends zo6 {
-    public static void a(qp2 qp2Var, cq2 cq2Var) {
+    public static void a(qp2 qp2Var, cq2 cq2Var) throws IOException {
         if (qp2Var == null || (qp2Var instanceof sp2)) {
             cq2Var.i();
             return;
@@ -51,7 +52,7 @@ public class vp6 extends zo6 {
     }
 
     @Override // zo6
-    public final /* bridge */ /* synthetic */ void write(cq2 cq2Var, Object obj) {
+    public final /* bridge */ /* synthetic */ void write(cq2 cq2Var, Object obj) throws IOException {
         a((qp2) obj, cq2Var);
     }
 }

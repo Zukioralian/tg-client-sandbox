@@ -73,14 +73,14 @@ public final /* synthetic */ class kc4 implements Utilities.Callback {
         switch (this.a) {
             case 0:
                 ic4 ic4Var = (ic4) this.b;
-                TextCell textCell = (View) obj;
+                View textCell = (View) obj;
                 String str = ic4Var.f;
                 if (TextUtils.isEmpty(str)) {
                     int i = ic4Var.e;
                     str = i != 0 ? LocaleController.formatString(R.string.OpexgramBotEventMessage, Integer.valueOf(i)) : null;
                 }
                 if (textCell instanceof TextCell) {
-                    TextCell textCell2 = textCell;
+                    TextCell textCell2 = (TextCell) textCell;
                     textCell2.setPrioritizeTitleOverValue(true);
                     textCell2.setSubtitle(str);
                     return;
@@ -165,19 +165,19 @@ public final /* synthetic */ class kc4 implements Utilities.Callback {
                 a(obj);
                 return;
             case 7:
-                ((PaintView) this.b).onAudioSelect((MessageObject) obj);
+                ((PaintView) this.b).opexAudioSelected((MessageObject) obj);
                 return;
             case 8:
-                PasscodeView.a((PasscodeView) this.b, (Integer) obj);
+                ((PasscodeView) this.b).opexKeyboardHeightChanged((Integer) obj);
                 return;
             case 9:
-                PeerColorActivity.Page.EmptyView.a((PeerColorActivity.Page.EmptyView) this.b, (Boolean) obj);
+                PeerColorActivity.opexEmptyGiftListUpdated(this.b, (Boolean) obj);
                 return;
             case 10:
-                PhonebookShareAlert.m0((PhonebookShareAlert) this.b, (Long) obj);
+                ((PhonebookShareAlert) this.b).opexConfirmPaidContact((Long) obj);
                 return;
             case 11:
-                PollAddOptionFieldLayout.e((PollAddOptionFieldLayout) this.b, (PollAttachedMedia) obj);
+                ((PollAddOptionFieldLayout) this.b).opexSetAttachedMedia((PollAttachedMedia) obj);
                 return;
             case 12:
                 ((ViewPagerFixed) this.b).scrollToPosition(((Integer) obj).intValue());
@@ -200,52 +200,53 @@ public final /* synthetic */ class kc4 implements Utilities.Callback {
                 }
                 return;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                PostSuggestionsEditActivity.h((PostSuggestionsEditActivity) this.b, (Integer) obj);
+                ((PostSuggestionsEditActivity) this.b).opexStarsCountChanged((Integer) obj);
                 return;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                PreviewView.l((PreviewView) this.b, (StoryEntry.HDRInfo) obj);
+                ((PreviewView) this.b).opexSetHDRInfo((StoryEntry.HDRInfo) obj);
                 return;
             case 16:
-                PrivacySettingsActivity.e((PrivacySettingsActivity) this.b, (ArrayList) obj);
+                ((PrivacySettingsActivity) this.b).opexBiometryBotsLoaded((ArrayList) obj);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ProfileActivity.M((LinkSpanDrawable.LinksTextView[]) this.b, (Boolean) obj);
+                ProfileActivity.opexUpdateRatingPreview((LinkSpanDrawable.LinksTextView[]) this.b, (Boolean) obj);
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                QrEmojiPanel.d((QrEmojiPanel) this.b, (TLRPC.TL_messages_stickerSet) obj);
+                ((QrEmojiPanel) this.b).opexPresetsLoaded((TLRPC.TL_messages_stickerSet) obj);
                 return;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                QrShareView.r((QrShareView) this.b, (TLRPC.TL_messages_stickerSet) obj);
+                ((QrShareView) this.b).opexDogStickerSetLoaded((TLRPC.TL_messages_stickerSet) obj);
                 return;
             case 20:
-                QuickRepliesActivity.l((QuickRepliesActivity) this.b, (String) obj);
+                ((QuickRepliesActivity) this.b).opexOpenNewReply((String) obj);
                 return;
             case 21:
-                QuickRepliesActivity.s((EditTextBoldCursor) this.b, (Runnable) obj);
+                AndroidUtilities.hideKeyboard((EditTextBoldCursor) this.b);
+                AndroidUtilities.runOnUIThread((Runnable) obj, 80);
                 return;
             case 22:
-                QuickShareSelectorDrawable.c((QuickShareSelectorDrawable) this.b, (Bitmap) obj);
+                ((QuickShareSelectorDrawable) this.b).opexBlurBitmapReady((Bitmap) obj);
                 return;
             case 23:
-                ReactionsContainerLayout.e((ReactionsContainerLayout) this.b, (View) obj);
+                ((ReactionsContainerLayout) this.b).opexResetReactionView((View) obj);
                 return;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                ReassignBoostBottomSheet.m0((ReassignBoostBottomSheet) this.b, (TLRPC.TL_error) obj);
+                ((ReassignBoostBottomSheet) this.b).opexBoostFailed((TLRPC.TL_error) obj);
                 return;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ResaleGiftsFragment.SelectGiftSheet.State.a((ResaleGiftsFragment.SelectGiftSheet.State) this.b, ((Boolean) obj).booleanValue());
+                ((ResaleGiftsFragment.SelectGiftSheet.State) this.b).opexNotifyUpdated(((Boolean) obj).booleanValue());
                 return;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                RichEditor.V((RichEditor) this.b, (TL_iv.RichMessage) obj);
+                ((RichEditor) this.b).opexAddRichMessage((TL_iv.RichMessage) obj);
                 return;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                RichEditorListView.U1((RichEditorListView) this.b, (String) obj);
+                ((RichEditorListView) this.b).opexAddLatex((String) obj);
                 return;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
                 ((gh5) this.b).f(((Integer) obj).intValue());
                 return;
             default:
-                RtcLivePlayer.u((RtcLivePlayer) this.b, (Boolean) obj);
+                ((RtcLivePlayer) this.b).opexContinueStreaming((Boolean) obj);
                 return;
         }
     }

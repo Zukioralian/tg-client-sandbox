@@ -14,7 +14,7 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.UserObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog;
-import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.Cells.TextCell;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
@@ -23,6 +23,14 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 
 public final class lc4 extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
     public List a;
+
+    private static void bindEventAction(View view) {
+        if (view instanceof TextCell) {
+            TextCell cell = (TextCell) view;
+            cell.setPrioritizeTitleOverValue(true);
+            cell.setSubtitle((CharSequence) null);
+        }
+    }
 
     public static Bundle f(long j) {
         Bundle bundle = new Bundle();
@@ -43,8 +51,8 @@ public final class lc4 extends UniversalFragment implements NotificationCenter.N
     /* JADX WARN: Multi-variable type inference failed */
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         if (i == NotificationCenter.botEventsUpdated) {
-            this.a = jc4.d(((BaseFragment) this).currentAccount);
-            jc4.e(((BaseFragment) this).currentAccount);
+            this.a = jc4.d(this.currentAccount);
+            jc4.e(this.currentAccount);
             UniversalRecyclerView universalRecyclerView = ((UniversalFragment) this).listView;
             if (universalRecyclerView != null) {
                 universalRecyclerView.adapter.update(true);
@@ -60,7 +68,7 @@ public final class lc4 extends UniversalFragment implements NotificationCenter.N
         TLRPC.User user;
         x93.s(R.string.OpexgramBotEventsLog, arrayList);
         if (this.a.isEmpty()) {
-            arrayList.add(UItem.asButton(-1, LocaleController.getString(R.string.OpexgramBotEventsEmpty)).onBind(new zy((byte) 27)));
+            arrayList.add(UItem.asButton(-1, LocaleController.getString(R.string.OpexgramBotEventsEmpty)).onBind(lc4::bindEventAction));
             w80.q(R.string.OpexgramBotEventsInfo, arrayList);
             return;
         }
@@ -133,7 +141,7 @@ public final class lc4 extends UniversalFragment implements NotificationCenter.N
                     string = LocaleController.getString(R.string.OpexgramBotEventSubscription);
                     break;
             }
-            if (j != 0 && (user = MessagesController.getInstance(((BaseFragment) this).currentAccount).getUser(Long.valueOf(j))) != null) {
+            if (j != 0 && (user = MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(j))) != null) {
                 StringBuilder n = nv1.n(string);
                 n.append(" \u00b7 ");
                 n.append(UserObject.getFirstName(user));
@@ -142,13 +150,13 @@ public final class lc4 extends UniversalFragment implements NotificationCenter.N
             arrayList.add(UItem.asButton(i3, i, string, LocaleController.getInstance().getFormatterDay().format(ic4Var.b * 1000)).onBind(new kc4(this, ic4Var)));
         }
         w80.q(R.string.OpexgramBotEventsInfo, arrayList);
-        arrayList.add(UItem.asButton(-2, R.drawable.msg_delete, LocaleController.getString(R.string.OpexgramBotEventsClear)).red().onBind(new zy((byte) 28)));
+        arrayList.add(UItem.asButton(-2, R.drawable.msg_delete, LocaleController.getString(R.string.OpexgramBotEventsClear)).red().onBind(lc4::bindEventAction));
         arrayList.add(UItem.asShadow((CharSequence) null));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void g() {
-        int i = ((BaseFragment) this).currentAccount;
+        int i = this.currentAccount;
         if (jc4.c(i)) {
             return;
         }
@@ -184,8 +192,8 @@ public final class lc4 extends UniversalFragment implements NotificationCenter.N
 
     /* JADX WARN: Multi-variable type inference failed */
     public final boolean onFragmentCreate() {
-        this.a = jc4.d(((BaseFragment) this).currentAccount);
-        jc4.e(((BaseFragment) this).currentAccount);
+        this.a = jc4.d(this.currentAccount);
+        jc4.e(this.currentAccount);
         getNotificationCenter().addObserver(this, NotificationCenter.botEventsUpdated);
         return super/*org.telegram.ui.BaseFragment*/.onFragmentCreate();
     }

@@ -56,6 +56,26 @@ import java.util.Arrays;
  */
 public final class RtmpStreamPlayer implements BroadcastController.Host {
 
+    public void applyVideoOutput(VideoOutput output, Runnable onDetached) {
+        if (videoOutput != output) {
+            videoOutput = output;
+            if (player != null) {
+                // blocks until the renderer has let go of the old surface
+                player.setVideoSurface(videoEnabled && output != null ? output.getSurface() : null);
+                if (output != null) {
+                    final VideoSize size = player.getVideoSize();
+                    if (size.width > 0 && size.height > 0) {
+                        output.onVideoSizeChanged(size.width, size.height, 0);
+                    }
+                }
+            }
+        }
+        if (onDetached != null) {
+            onDetached.run();
+        }
+    }
+
+
     public interface Listener {
         /** Every getGroupCallStreamChannels answer, on the player's thread. */
         void onStreamChannels(ArrayList<TL_phone.TL_groupCallStreamChannel> channels);
@@ -161,24 +181,7 @@ public final class RtmpStreamPlayer implements BroadcastController.Host {
      * once on the caller's after release.
      */
     public void setVideoOutput(VideoOutput output, Runnable onDetached) {
-        postOrRun(onDetached, () -> {
-            if (videoOutput != output) {
-                videoOutput = output;
-                if (player != null) {
-                    // blocks until the renderer has let go of the old surface
-                    player.setVideoSurface(videoEnabled && output != null ? output.getSurface() : null);
-                    if (output != null) {
-                        final VideoSize size = player.getVideoSize();
-                        if (size.width > 0 && size.height > 0) {
-                            output.onVideoSizeChanged(size.width, size.height, size.unappliedRotationDegrees);
-                        }
-                    }
-                }
-            }
-            if (onDetached != null) {
-                onDetached.run();
-            }
-        });
+        postOrRun(onDetached, () -> applyVideoOutput(output, onDetached));
     }
 
     /** Stops the stream; onReleased (may be null) runs once nothing draws into the output any more. */
@@ -203,7 +206,7 @@ public final class RtmpStreamPlayer implements BroadcastController.Host {
 
     // endregion
 
-    private void post(Runnable runnable) {
+    public void post(Runnable runnable) {
         handler.post(runnable);
     }
 

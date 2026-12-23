@@ -24,6 +24,51 @@ import java.util.Objects;
 
 public class SavedMessagesController {
 
+    public void saveDialogsCache(MessagesStorage messagesStorage, ArrayList<SavedDialog> dialogsToSave) {
+        SQLiteDatabase db = messagesStorage.getDatabase();
+        SQLitePreparedStatement state = null;
+        try {
+            SQLitePreparedStatement state2 = db.executeFast("DELETE FROM saved_dialogs WHERE forumChatId = ?");
+            state2.requery();
+            state2.bindLong(1, 0);
+            state2.step();
+            state2.dispose();
+
+            state = db.executeFast("REPLACE INTO saved_dialogs VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            for (int i = 0; i < dialogsToSave.size(); ++i) {
+                SavedDialog d = dialogsToSave.get(i);
+                state.requery();
+                state.bindLong(1, d.dialogId);
+                state.bindInteger(2, d.getDate());
+                state.bindInteger(3, d.top_message_id);
+                state.bindInteger(4, d.pinned ? i : 999);
+                state.bindInteger(5, d.messagesCountLoaded ? 1 : 0);
+                state.bindInteger(6, 0);
+                state.bindInteger(7, 0);
+                state.bindInteger(8, d.messagesCount);
+                state.bindLong(9, 0);
+                state.bindLong(10, d.unreadCount);
+                state.bindLong(11, d.readInboxMaxId);
+                state.bindLong(12, d.readOutboxMaxId);
+
+                state.step();
+            }
+            state.dispose();
+
+        } catch (Exception e) {
+            FileLog.e(e);
+        } finally {
+            if (state != null) {
+                state.dispose();
+                state = null;
+            }
+        }
+        AndroidUtilities.runOnUIThread(() -> {
+            saving = false;
+        });
+    }
+
+
     private final int currentAccount;
     public boolean unsupported;
 
@@ -975,49 +1020,7 @@ public class SavedMessagesController {
         saving = true;
         ArrayList<SavedDialog> dialogsToSave = new ArrayList(allDialogs);
         MessagesStorage messagesStorage = MessagesStorage.getInstance(currentAccount);
-        messagesStorage.getStorageQueue().postRunnable(() -> {
-            SQLiteDatabase db = messagesStorage.getDatabase();
-            SQLitePreparedStatement state = null;
-            try {
-                SQLitePreparedStatement state2 = db.executeFast("DELETE FROM saved_dialogs WHERE forumChatId = ?");
-                state2.requery();
-                state2.bindLong(1, 0);
-                state2.step();
-                state2.dispose();
-
-                state = db.executeFast("REPLACE INTO saved_dialogs VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-                for (int i = 0; i < dialogsToSave.size(); ++i) {
-                    SavedDialog d = dialogsToSave.get(i);
-                    state.requery();
-                    state.bindLong(1, d.dialogId);
-                    state.bindInteger(2, d.getDate());
-                    state.bindInteger(3, d.top_message_id);
-                    state.bindInteger(4, d.pinned ? i : 999);
-                    state.bindInteger(5, d.messagesCountLoaded ? 1 : 0);
-                    state.bindInteger(6, 0);
-                    state.bindInteger(7, 0);
-                    state.bindInteger(8, d.messagesCount);
-                    state.bindLong(9, 0);
-                    state.bindLong(10, d.unreadCount);
-                    state.bindLong(11, d.readInboxMaxId);
-                    state.bindLong(12, d.readOutboxMaxId);
-
-                    state.step();
-                }
-                state.dispose();
-
-            } catch (Exception e) {
-                FileLog.e(e);
-            } finally {
-                if (state != null) {
-                    state.dispose();
-                    state = null;
-                }
-            }
-            AndroidUtilities.runOnUIThread(() -> {
-                saving = false;
-            });
-        });
+        messagesStorage.getStorageQueue().postRunnable(() -> saveDialogsCache(messagesStorage, dialogsToSave));
     }
     private void deleteCache() {
         if (saving) {

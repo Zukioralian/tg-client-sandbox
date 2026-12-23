@@ -7,8 +7,8 @@ public final class xw3 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public xw3(int i, int i2, float f) {
-        this.a = i;
-        this.b = i2;
+        this.a = (byte) i;
+        this.b = (byte) i2;
         this.c = f;
     }
 

@@ -65,6 +65,11 @@ import java.util.Locale;
 
 public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubscriber {
 
+    public static void onSecretPhraseBackupFinished(Utilities.Callback<String> whenDone, String error2, SecretPhrase value) {
+        whenDone.run(error2);
+    }
+
+
     public final int currentAccount;
     private WalletEngine2 engine;
 
@@ -2547,7 +2552,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
                     UserConfig.getInstance(currentAccount).getClientUserId(),
                     state.public_key,
                     phrase,
-                    error2 -> SecretPhrase.deliver(result, value -> whenDone.run(error2))
+                    error2 -> SecretPhrase.deliver(result, value -> onSecretPhraseBackupFinished(whenDone, error2, value))
                 );
             });
         });

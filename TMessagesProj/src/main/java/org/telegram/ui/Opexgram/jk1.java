@@ -19,7 +19,7 @@ public final class jk1 {
     public final tk2 j;
     public final ArrayList k;
     public final ik1 l;
-    public final ArrayList n;
+    public final ArrayList<v0> n;
     public final LinkedHashSet o;
     public int b = 0;
     public int c = 0;
@@ -41,7 +41,7 @@ public final class jk1 {
     }
 
     public jk1(ArrayList arrayList, tk2 tk2Var, ArrayList arrayList2) {
-        ArrayList arrayList3 = new ArrayList();
+        ArrayList<v0> arrayList3 = new ArrayList<>();
         this.n = arrayList3;
         LinkedHashSet linkedHashSet = new LinkedHashSet();
         this.o = linkedHashSet;
@@ -246,7 +246,7 @@ public final class jk1 {
         this.b = 0;
         this.c = 0;
         this.d = false;
-        ArrayList arrayList = this.n;
+        ArrayList<v0> arrayList = this.n;
         int i16 = 1;
         for (v0 v0Var2 : arrayList.subList(1, arrayList.size())) {
             g();
@@ -618,7 +618,10 @@ public final class jk1 {
                                                                 tw2 tw2Var = new tw2(i52 - this.c);
                                                                 if (v0Var4 instanceof nw2) {
                                                                     lw2 lw2Var3 = ((nw2) v0Var4).a;
-                                                                    if ((((lw2Var3 instanceof q40) && (lw2Var2 instanceof q40)) ? Character.valueOf(((q40) lw2Var3).f).equals(Character.valueOf(((q40) lw2Var2).f)) : ((lw2Var3 instanceof bq4) && (lw2Var2 instanceof bq4)) ? Character.valueOf(((bq4) lw2Var3).g).equals(Character.valueOf(((bq4) lw2Var2).g)) : i) != 0) {
+                                                                    if (lw2Var3 instanceof q40 && lw2Var2 instanceof q40
+                                                                            ? ((q40) lw2Var3).f == ((q40) lw2Var2).f
+                                                                            : lw2Var3 instanceof bq4 && lw2Var2 instanceof bq4
+                                                                                    && ((bq4) lw2Var3).g == ((bq4) lw2Var2).g) {
                                                                         v0[] v0VarArr8 = new v0[1];
                                                                         v0VarArr8[i] = tw2Var;
                                                                         gd2 gd2Var3 = new gd2(v0VarArr8);

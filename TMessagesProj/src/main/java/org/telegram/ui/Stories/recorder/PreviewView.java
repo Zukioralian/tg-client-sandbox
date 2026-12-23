@@ -81,6 +81,12 @@ public class PreviewView extends FrameLayout {
     private StoryEntry entry;
     private VideoPlayer videoPlayer;
     private int videoWidth, videoHeight;
+    public void opexSetHDRInfo(StoryEntry.HDRInfo hdrInfo) {
+        if (textureView != null) {
+            textureView.setHDRInfo(hdrInfo);
+        }
+    }
+
     private VideoEditTextureView textureView;
     public TextureView filterTextureView;
     private PhotoFilterView photoFilterView;
@@ -916,11 +922,7 @@ public class PreviewView extends FrameLayout {
                 addView(textureView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT));
             }
 
-            entry.detectHDR((hdrInfo) -> {
-                if (textureView != null) {
-                    textureView.setHDRInfo(hdrInfo);
-                }
-            });
+            entry.detectHDR(this::opexSetHDRInfo);
 
             Uri uri = Uri.fromFile(entry.getOriginalFile());
             videoPlayer.preparePlayer(uri, "other");

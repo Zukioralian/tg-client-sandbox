@@ -9,6 +9,37 @@ public final class zd7 implements z45 {
         this.a = obj;
     }
 
+    public final void b(ar5 stream) {
+        jg2 wrapper = (jg2) stream;
+        jf2 period = (jf2) this.a;
+        period.y.b(period);
+    }
+
+    public final void t() {
+        jf2 period = (jf2) this.a;
+        period.z--;
+        if (period.z > 0) {
+            return;
+        }
+        int count = 0;
+        for (jg2 wrapper : period.F) {
+            wrapper.b();
+            count += wrapper.U.a;
+        }
+        bm6[] groups = new bm6[count];
+        int index = 0;
+        for (jg2 wrapper : period.F) {
+            wrapper.b();
+            int wrapperCount = wrapper.U.a;
+            for (int group = 0; group < wrapperCount; group++) {
+                wrapper.b();
+                groups[index++] = wrapper.U.a(group);
+            }
+        }
+        period.E = new cm6(groups);
+        period.y.a(period);
+    }
+
     public zd7(com.google.android.gms.cast.MediaInfo mediaInfo) {
         ye3 item = new ye3(mediaInfo, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
         if (mediaInfo == null) {

@@ -35,10 +35,10 @@ public final class nv0 implements ap6 {
                 }
                 nt7.a(Collection.class.isAssignableFrom(cls2));
                 Type j = we1.j(type, cls2, we1.d(type, cls2, Collection.class), new HashMap());
-                cls = j instanceof ParameterizedType ? ((ParameterizedType) j).getActualTypeArguments()[0] : Object.class;
-                zo6 b2 = fd2Var.b(new kq6(cls));
+                Type elementType = j instanceof ParameterizedType ? ((ParameterizedType) j).getActualTypeArguments()[0] : Object.class;
+                zo6 b2 = fd2Var.b(new kq6(elementType));
                 ni3Var.q(kq6Var);
-                return new mv0(fd2Var, b2, cls);
+                return new mv0(fd2Var, b2, elementType);
             default:
                 Type type2 = kq6Var.b;
                 Class cls3 = kq6Var.a;

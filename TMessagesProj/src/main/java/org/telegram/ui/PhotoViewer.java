@@ -349,6 +349,29 @@ import me.vkryl.core.reference.ReferenceList;
 @OptIn(markerClass = UnstableApi.class)
 public class PhotoViewer implements NotificationCenter.NotificationCenterDelegate, GestureDetector2.OnGestureListener, GestureDetector2.OnDoubleTapListener, FactorAnimator.Target {
 
+    public void startPipAnimationOnce(boolean[] started, Runnable start) {
+        if (!started[0]) {
+            if (textureImageView != null) {
+                textureImageView.setVisibility(View.VISIBLE);
+            }
+            if (videoSurfaceView != null) {
+                videoSurfaceView.setVisibility(View.INVISIBLE);
+            }
+            started[0] = true;
+            start.run();
+        }
+    }
+
+    public void onFaceDetected(ImageReceiver.BitmapHolder bitmap, String key) {
+        bitmap.release();
+        String imageKey = centerImage.getImageKey();
+        if (key.equals(imageKey)) {
+            currentImageHasFace = 2;
+            currentImageFaceKey = key;
+        }
+    }
+
+
     private static final int ANIMATOR_ID_POLL_ATTACH_BUTTONS_VISIBLE = 0;
     private final BoolAnimator animatorPollAttachButtonsVisibility = new BoolAnimator(ANIMATOR_ID_POLL_ATTACH_BUTTONS_VISIBLE, this, CubicBezierInterpolator.EASE_OUT_QUINT, 380);
 
@@ -9214,18 +9237,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                         }
                     }
                 });
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (!started[0]) {
-                        if (textureImageView != null) {
-                            textureImageView.setVisibility(View.VISIBLE);
-                        }
-                        if (videoSurfaceView != null) {
-                            videoSurfaceView.setVisibility(View.INVISIBLE);
-                        }
-                        started[0] = true;
-                        start.run();
-                    }
-                }, 600);
+                AndroidUtilities.runOnUIThread(() -> startPipAnimationOnce(started, start), 600);
             } else {
                 textureImageView.setVisibility(View.VISIBLE);
                 videoSurfaceView.setVisibility(View.INVISIBLE);
@@ -11966,14 +11978,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                     if (BuildVars.LOGS_ENABLED) {
                         FileLog.e("face detection is not operational");
                     }
-                    AndroidUtilities.runOnUIThread(() -> {
-                        bitmap.release();
-                        String imageKey = centerImage.getImageKey();
-                        if (key.equals(imageKey)) {
-                            currentImageHasFace = 2;
-                            currentImageFaceKey = key;
-                        }
-                    });
+                    AndroidUtilities.runOnUIThread(() -> onFaceDetected(bitmap, key));
                 }
             } catch (Exception e) {
                 FileLog.e(e);

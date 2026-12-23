@@ -54,7 +54,7 @@ public final class h73 extends q95 {
                 break;
             default:
                 od4 od4Var = (od4) obj;
-                if ((recyclerView.getLayoutManager() instanceof f) && ((f) recyclerView.getLayoutManager()).findLastVisibleItemPosition() >= od4Var.listView.adapter.getItemCount() - 6) {
+                if ((recyclerView.getLayoutManager() instanceof LinearLayoutManager) && ((LinearLayoutManager) recyclerView.getLayoutManager()).findLastVisibleItemPosition() >= od4Var.listView.adapter.getItemCount() - 6) {
                     od4Var.i();
                     break;
                 }

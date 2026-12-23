@@ -1,7 +1,5 @@
 package org.telegram.ui.Opexgram;
 import android.os.IBinder;
-import android.os.RemoteException;
-import android.util.Log;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -27,15 +25,12 @@ public final class vb5 {
                 iBinder.queryLocalInterface("com.google.android.gms.wearable.internal.IWearableService");
             }
             new as8();
-            for (Map.Entry entry : this.a.entrySet()) {
+            for (Object value : this.a.entrySet()) {
+                Map.Entry entry = (Map.Entry) value;
                 if (entry.getValue() != null) {
                     throw new ClassCastException();
                 }
-                try {
-                    throw null;
-                } catch (RemoteException unused) {
-                    Log.w("WearableClient", "onPostInitHandler: Didn't add: " + String.valueOf(entry.getKey()) + "/null");
-                }
+                throw null;
             }
         }
     }

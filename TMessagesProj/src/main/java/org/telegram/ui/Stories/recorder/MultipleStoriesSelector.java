@@ -83,7 +83,7 @@ public class MultipleStoriesSelector extends FrameLayout {
 
         setPadding(dp(12), dp(12), dp(12), dp(10 + 30 + 4));
 
-        listView = new UniversalRecyclerView(context, UserConfig.selectedAccount, 0, false, this::fillItems, this::onItemClick, null, resourcesProvider, UItem.MAX_SPAN_COUNT, LinearLayoutManager.HORIZONTAL) {
+        listView = new UniversalRecyclerView(context, UserConfig.selectedAccount, 0, false, this::fillItems, this::opexItemClicked, null, resourcesProvider, UItem.MAX_SPAN_COUNT, LinearLayoutManager.HORIZONTAL) {
             @Override
             public Integer getSelectorColor(int position) {
                 return 0;
@@ -171,7 +171,7 @@ public class MultipleStoriesSelector extends FrameLayout {
         adapter.reorderSectionEnd();
     }
 
-    private void onItemClick(UItem item, View view, int position, float x, float y) {
+    public void opexItemClicked(UItem item, View view, int position, float x, float y) {
         onSwitchToStory(item.id, (StoryEntry) item.object);
     }
 

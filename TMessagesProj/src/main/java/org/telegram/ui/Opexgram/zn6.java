@@ -86,7 +86,7 @@ public final class zn6 implements xs1 {
     /* JADX WARN: Type inference failed for: r1v11 */
     /* JADX WARN: Type inference failed for: r1v2, types: [boolean, int] */
     @Override // xs1
-    public final int read(ys1 ys1Var, zy4 zy4Var) {
+    public final int read(ys1 ys1Var, zy4 zy4Var) throws java.io.IOException {
         ys1 ys1Var2;
         int r1;
         byte b;
@@ -386,7 +386,7 @@ public final class zn6 implements xs1 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean sniff(ys1 ys1Var) {
+    public final boolean sniff(ys1 ys1Var) throws java.io.IOException {
         byte[] bArr = this.d.a;
         ys1Var.a(0, 940, bArr);
         int i = 0;

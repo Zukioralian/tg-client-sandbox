@@ -94,6 +94,23 @@ import java.util.concurrent.TimeUnit;
 
 public class PollItemMenu extends Dialog {
 
+    public void quotePollAnswer(ChatActivity chatActivity, TLRPC.PollAnswer task) {
+        chatActivity.showFieldPanelForReplyQuote(messageObject, ChatActivity.ReplyQuote.fromPollOption(messageObject, task.option));
+        dismiss(false);
+    }
+
+    public void openPollAnswerProfile(BaseFragment fragment, Long did) {
+        Bundle args = new Bundle();
+        if (did >= 0) {
+            args.putLong("user_id", did);
+        } else {
+            args.putLong("chat_id", -did);
+        }
+        fragment.presentFragment(new ProfileActivity(args));
+        dismiss(false);
+    }
+
+
     public final Context context;
     public final Theme.ResourcesProvider resourcesProvider;
 
@@ -492,16 +509,7 @@ public class PollItemMenu extends Dialog {
                 swb.setBlurBackgroundForSwipeback(iBlur3Factory, BlurredBackgroundProviderImpl.scrimMenuBackground(resourcesProvider), false);
                 swb.add(R.drawable.ic_ab_back, getString(R.string.Back), taskOptions::closeSwipeback);
                 swb.addGap();
-                swb.addView(item.createListView(fragment, messageObject.getDialogId(), messageObject.getId(), taskId, voters.voters, did -> {
-                    Bundle args = new Bundle();
-                    if (did >= 0) {
-                        args.putLong("user_id", did);
-                    } else {
-                        args.putLong("chat_id", -did);
-                    }
-                    fragment.presentFragment(new ProfileActivity(args));
-                    dismiss(false);
-                }));
+                swb.addView(item.createListView(fragment, messageObject.getDialogId(), messageObject.getId(), taskId, voters.voters, did -> openPollAnswerProfile(fragment, did)));
                 
                 item.setMinimumHeight(dp(48));
                 item.setText(LocaleController.formatPluralString("PollVotesCount", voters.voters));
@@ -541,10 +549,7 @@ public class PollItemMenu extends Dialog {
 
 
             if (chatActivity != null && chatActivity.canSendMessage()) {
-                taskOptions.add(R.drawable.menu_reply, getString(R.string.PollItemQuote), () -> {
-                    chatActivity.showFieldPanelForReplyQuote(messageObject, ChatActivity.ReplyQuote.fromPollOption(messageObject, task.option));
-                    dismiss(false);
-                });
+                taskOptions.add(R.drawable.menu_reply, getString(R.string.PollItemQuote), () -> quotePollAnswer(chatActivity, task));
             }
             if (messageObject.getDialogId() < 0 && task.option != null) {
                 final MessagesController messagesController = MessagesController.getInstance(messageObject.currentAccount);

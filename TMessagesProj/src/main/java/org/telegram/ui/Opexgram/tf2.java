@@ -15,7 +15,7 @@ public final class tf2 extends bv {
     public final jl1 l;
     public final kf9 m;
     public final boolean n;
-    public final boolean o;
+    public final int o;
     public final lc1 p;
     public final long q;
     public td3 r;
@@ -98,7 +98,7 @@ public final class tf2 extends bv {
         um6 um6Var = this.s;
         ey4 ey4Var = this.g;
         ey4Var.getClass();
-        return new jf2(this.i, this.p, this.j, um6Var, this.l, gl1Var, this.m, i, diVar, this.k, this.n, this.o ? 1 : 0, ey4Var);
+        return new jf2(this.i, this.p, this.j, um6Var, this.l, gl1Var, this.m, i, diVar, this.k, this.n, this.o, ey4Var);
     }
 
     @Override // wk3

@@ -25,6 +25,13 @@ import org.telegram.tgnet.tl.TL_wallet;
  */
 public class GramWalletStaking {
 
+    public void onStakingPreparationFailed(Utilities.Callback<String> sent, String error) {
+        preparing = false;
+        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.walletStakingUpdate);
+        sent.run(error);
+    }
+
+
     /** The pool stakes the attached amount less this; the rest is its gas reserve, returned. */
     public static final long STAKE_GAS_RESERVE = 1_000_000_000L;
     /** What stake_all leaves in the wallet (the deposit's own fee, then enough for an unstake-all). */
@@ -319,11 +326,7 @@ public class GramWalletStaking {
             preparing = true;
             NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.walletStakingUpdate);
         }
-        final Utilities.Callback<String> whenSent = error -> {
-            preparing = false;
-            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.walletStakingUpdate);
-            sent.run(error);
-        };
+        final Utilities.Callback<String> whenSent = error -> onStakingPreparationFailed(sent, error);
         ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (prepared, err) -> {
             if (err != null || prepared == null) {
                 final String error = err != null ? err.text : "NULL_RESPONSE";

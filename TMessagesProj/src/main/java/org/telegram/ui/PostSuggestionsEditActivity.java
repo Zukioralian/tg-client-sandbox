@@ -79,6 +79,17 @@ public class PostSuggestionsEditActivity extends BaseFragment {
         suggestionsStarsCount = initialSuggestionsStarsCount;
     }
 
+    public void opexStarsCountChanged(Integer newValue) {
+        suggestionsStarsCount = newValue;
+        final View view = listView.findViewByItemId(4);
+        if (view instanceof TextInfoPrivacyCell && ((TextInfoPrivacyCell) view).getFixedSize() <= 0 && suggestionsStarsCount > 0) {
+            ((TextInfoPrivacyCell) view).setText(getIncomeInfo());
+        } else {
+            listView.adapter.update(true);
+        }
+        checkDone(true);
+    }
+
     @Override
     protected boolean useSimpleActionBar() {
         return true;
@@ -138,16 +149,7 @@ public class PostSuggestionsEditActivity extends BaseFragment {
                 }
                 return LocaleController.formatNumber(val, ',');
             });
-            slideView.set((int) Utilities.clamp(suggestionsStarsCount, 10000, 0), options, newValue -> {
-                suggestionsStarsCount = newValue;
-                final View view = listView.findViewByItemId(4);
-                if (view instanceof TextInfoPrivacyCell && ((TextInfoPrivacyCell) view).getFixedSize() <= 0 && suggestionsStarsCount > 0) {
-                    ((TextInfoPrivacyCell) view).setText(getIncomeInfo());
-                } else {
-                    listView.adapter.update(true);
-                }
-                checkDone(true);
-            });
+            slideView.set((int) Utilities.clamp(suggestionsStarsCount, 10000, 0), options, this::opexStarsCountChanged);
             items.add(UItem.asCustom(3, slideView));
             items.add(UItem.asShadow(4, suggestionsStarsCount > 0 ? getIncomeInfo() : null));
 

@@ -326,9 +326,10 @@ public class km6 {
         bundle.putBoolean(o0, this.E);
         bundle.putBoolean(e0, this.F);
         bundle.putBoolean(f0, this.G);
-        mj2<hm6> values = this.H.values();
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(values.size());
-        for (hm6 hm6Var : values) {
+        mj2 values = this.H.values();
+        ArrayList<Bundle> arrayList = new ArrayList<>(values.size());
+        for (Object value : values) {
+            hm6 hm6Var = (hm6) value;
             hm6Var.getClass();
             Bundle bundle3 = new Bundle();
             bundle3.putBundle(hm6.c, hm6Var.a.c());

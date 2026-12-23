@@ -311,21 +311,22 @@ public class QrEmojiPanel extends FrameLayout implements NotificationCenter.Noti
     }
 
     /** The presets; empty placeholders (id 0) until the animated emoji set has come. */
+    public void opexPresetsLoaded(TLRPC.TL_messages_stickerSet set) {
+        if (presetSet != null) return;
+        if (set == null || set.documents == null) {
+            presetsFailed = true;
+        } else {
+            presetSet = set;
+        }
+        reload();
+    }
+
     private ArrayList<TLRPC.Document> presets() {
         if (presetSet == null && !presetsRequested) {
             presetsRequested = true;
             final TLRPC.TL_inputStickerSetShortName input = new TLRPC.TL_inputStickerSetShortName();
             input.short_name = PRESETS_SET;
-            final TLRPC.TL_messages_stickerSet cached = MediaDataController.getInstance(account).getStickerSet(input, null, false, true, set -> {
-                if (presetSet != null) return;
-                if (set == null || set.documents == null) {
-                    // no set (e.g. another server): the presets come one by one from the custom emoji, or not at all
-                    presetsFailed = true;
-                } else {
-                    presetSet = set;
-                }
-                reload();
-            });
+            final TLRPC.TL_messages_stickerSet cached = MediaDataController.getInstance(account).getStickerSet(input, null, false, true, this::opexPresetsLoaded);
             if (cached != null && cached.documents != null && !cached.documents.isEmpty()) presetSet = cached;
         }
         final ArrayList<TLRPC.Document> docs = new ArrayList<>(PRESETS.length);

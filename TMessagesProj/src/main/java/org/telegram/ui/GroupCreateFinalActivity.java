@@ -98,6 +98,20 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
 
     private TLRPC.FileLocation avatar;
     private TLRPC.FileLocation avatarBig;
+
+    public void opexRemoveAvatar() {
+        avatar = null;
+        avatarBig = null;
+        inputPhoto = null;
+        inputVideo = null;
+        inputVideoPath = null;
+        inputEmojiMarkup = null;
+        videoTimestamp = 0;
+        showAvatarProgress(false, true);
+        avatarImage.setImage(null, null, avatarDrawable, null);
+        avatarEditor.setAnimation(cameraDrawable);
+        cameraDrawable.setCurrentFrame(0);
+    }
     private TLRPC.InputFile inputPhoto;
     private TLRPC.InputFile inputVideo;
     private TLRPC.VideoSize inputEmojiMarkup;
@@ -521,19 +535,7 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
         };
         editTextContainer.addView(avatarOverlay, LayoutHelper.createFrame(64, 64, Gravity.TOP | (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT), LocaleController.isRTL ? 0 : 16, 16, LocaleController.isRTL ? 16 : 0, 16));
         avatarOverlay.setOnClickListener(view -> {
-            imageUpdater.openMenu(avatar != null, () -> {
-                avatar = null;
-                avatarBig = null;
-                inputPhoto = null;
-                inputVideo = null;
-                inputVideoPath = null;
-                inputEmojiMarkup = null;
-                videoTimestamp = 0;
-                showAvatarProgress(false, true);
-                avatarImage.setImage(null, null, avatarDrawable, null);
-                avatarEditor.setAnimation(cameraDrawable);
-                cameraDrawable.setCurrentFrame(0);
-            }, dialog -> {
+            imageUpdater.openMenu(avatar != null, this::opexRemoveAvatar, dialog -> {
                 if (!imageUpdater.isUploadingImage()) {
                     cameraDrawable.setCustomEndFrame(86);
                     avatarEditor.playAnimation();

@@ -47,6 +47,12 @@ import java.util.Collections;
 
 public class OpeningHoursActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
+    public void onTimezoneSelected(View view, String id) {
+        ((TextCell) view).setValue(TimezonesController.getInstance(currentAccount).getTimezoneName(timezoneId = id, false), true);
+        checkDone(true);
+    }
+
+
     public static final int PERIODS_COUNT_LIMIT = 28;
 
     private UniversalRecyclerView listView;
@@ -545,10 +551,7 @@ public class OpeningHoursActivity extends BaseFragment implements NotificationCe
             listView.adapter.update(true);
             checkDone(true);
         } else if (item.id == BUTTON_TIMEZONE) {
-            presentFragment(new TimezoneSelector().setValue(timezoneId).whenSelected(id -> {
-                ((TextCell) view).setValue(TimezonesController.getInstance(currentAccount).getTimezoneName(timezoneId = id, false), true);
-                checkDone(true);
-            }));
+            presentFragment(new TimezoneSelector().setValue(timezoneId).whenSelected(id -> onTimezoneSelected(view, id)));
         } else if (item.viewType == UniversalAdapter.VIEW_TYPE_TEXT_CHECK && item.id >= 0 && item.id < value.length) {
             final boolean checkClick = LocaleController.isRTL ? x <= dp(76) : x >= view.getMeasuredWidth() - dp(76);
             if (checkClick) {

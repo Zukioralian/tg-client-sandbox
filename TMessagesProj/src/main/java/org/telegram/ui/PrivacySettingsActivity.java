@@ -168,6 +168,12 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
     private int secretDetailRow;
     private int rowCount;
 
+    public void opexBiometryBotsLoaded(ArrayList<BotBiometry.Bot> bots) {
+        biometryBots.clear();
+        biometryBots.addAll(bots);
+        updateRows(true);
+    }
+
     private final ArrayList<BotBiometry.Bot> biometryBots = new ArrayList<>();
 
     private boolean deleteAccountUpdate;
@@ -671,11 +677,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
             }
         });
 
-        BotBiometry.getBots(getContext(), currentAccount, bots -> {
-            biometryBots.clear();
-            biometryBots.addAll(bots);
-            updateRows(true);
-        });
+        BotBiometry.getBots(getContext(), currentAccount, this::opexBiometryBotsLoaded);
 
         return fragmentView;
     }

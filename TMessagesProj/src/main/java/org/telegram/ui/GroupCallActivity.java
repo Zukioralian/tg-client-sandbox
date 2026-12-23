@@ -9688,6 +9688,10 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
             }
         }
 
+        public void opexInvalidate() {
+            invalidate();
+        }
+
         private View parentView;
         public void setParentView(View parentView) {
             this.parentView = parentView;

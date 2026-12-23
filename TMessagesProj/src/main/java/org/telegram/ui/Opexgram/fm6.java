@@ -5,9 +5,9 @@ public interface fm6 {
 
     void format(t02 t02Var);
 
-    int sampleData(j81 j81Var, int i, boolean z);
+    int sampleData(j81 j81Var, int i, boolean z) throws java.io.IOException;
 
-    int sampleData(j81 j81Var, int i, boolean z, int i2);
+    int sampleData(j81 j81Var, int i, boolean z, int i2) throws java.io.IOException;
 
     void sampleData(sr4 sr4Var, int i);
 

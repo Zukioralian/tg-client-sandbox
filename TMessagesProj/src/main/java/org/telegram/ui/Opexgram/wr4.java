@@ -9,7 +9,7 @@ public class wr4 extends IOException {
     public wr4(String str, Exception exc, boolean z, int i) {
         super(str, exc);
         this.a = z;
-        this.b = i;
+        this.b = (byte) i;
     }
 
     public static wr4 a(String str, Exception exc) {

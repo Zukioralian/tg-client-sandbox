@@ -12,6 +12,7 @@ import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -25,6 +26,8 @@ import androidx.annotation.RawRes;
 import androidx.annotation.StringRes;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.math.MathUtils;
+import androidx.dynamicanimation.animation.SpringAnimation;
+import androidx.dynamicanimation.animation.SpringForce;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ContactsController;
@@ -46,6 +49,8 @@ import org.telegram.ui.Components.Premium.PremiumGradient;
 import org.telegram.ui.Components.RLottieDrawable;
 import org.telegram.ui.Components.RLottieImageView;
 import org.telegram.ui.Components.ScaleStateListAnimator;
+import org.telegram.ui.Components.SimpleFloatPropertyCompat;
+import org.telegram.ui.Opexgram.g73;
 import org.telegram.ui.MainTabsLayout;
 
 import me.vkryl.android.AnimatorUtils;
@@ -71,6 +76,132 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
     private int colorSelectedText;
     private int colorDefault;
     private boolean usePremiumCounter;
+
+    private boolean md3Navigation;
+    private boolean md3Horizontal;
+    private boolean md3Floating;
+    private int colorIndicator;
+    private float pressFactor;
+    private long pressStartTime;
+    private final SpringAnimation pressAnimation = new SpringAnimation(this,
+        new SimpleFloatPropertyCompat<GlassTabView>("pressFactor", view -> view.pressFactor, (view, value) -> {
+            view.pressFactor = value;
+            view.invalidate();
+        }).setMultiplier(100f));
+    private final Runnable delayedRelease = this::opexReleasePress;
+
+    private boolean hasPressAnimation() {
+        return md3Floating;
+    }
+
+    private void animatePress(boolean pressed) {
+        pressAnimation.cancel();
+        pressAnimation.setSpring(new SpringForce(pressed ? 100f : 0f)
+            .setStiffness(pressed ? 1600f : 420f)
+            .setDampingRatio(pressed ? 1f : 0.55f));
+        pressAnimation.start();
+    }
+
+    public void opexReleasePress() {
+        animatePress(false);
+    }
+
+    @Override
+    public void setPressed(boolean pressed) {
+        final boolean changed = isPressed() != pressed;
+        super.setPressed(pressed);
+        if (changed && hasPressAnimation()) {
+            AndroidUtilities.cancelRunOnUIThread(delayedRelease);
+            if (pressed) {
+                pressStartTime = SystemClock.elapsedRealtime();
+                animatePress(true);
+                return;
+            }
+            final long elapsed = SystemClock.elapsedRealtime() - pressStartTime;
+            if (elapsed < 120) {
+                AndroidUtilities.runOnUIThread(delayedRelease, 120 - elapsed);
+                return;
+            }
+            animatePress(false);
+        }
+    }
+
+    @Override
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        AndroidUtilities.cancelRunOnUIThread(delayedRelease);
+        pressAnimation.cancel();
+        pressFactor = 0f;
+    }
+
+    @Override
+    public void drawableStateChanged() {
+        super.drawableStateChanged();
+        if (md3Navigation) {
+            invalidate();
+        }
+    }
+
+    public void setMainNavigationStyle(int style, boolean horizontal) {
+        final boolean navigation = style != 0;
+        final boolean floating = style == 2;
+        horizontal = style == 1 && horizontal;
+        if (md3Navigation == navigation && md3Horizontal == horizontal && md3Floating == floating) {
+            return;
+        }
+        md3Navigation = navigation;
+        md3Horizontal = horizontal;
+        md3Floating = floating;
+        setClipChildren(!floating);
+        if (!floating) {
+            textView.setAlpha(1f);
+            textView.setTranslationX(0f);
+            imageView.setTranslationX(0f);
+            if (backupImageView != null) {
+                backupImageView.setTranslationX(0f);
+            }
+        }
+        if (navigation) {
+            textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, floating || horizontal ? 14f : 12f);
+            textView.setTypeface(AndroidUtilities.bold());
+            textView.setGravity(Gravity.CENTER);
+            textView.setPadding(0, 0, 0, 0);
+            setContentDescription(textView.getText());
+            setFocusable(true);
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_YES);
+            if (backupImageView != null) {
+                backupImageView.setRoundRadius(dp(12));
+            }
+            updateMainNavigationColors();
+        }
+        requestLayout();
+        invalidate();
+    }
+
+    private void updateMainNavigationColors() {
+        colorDefault = Theme.getColor(Theme.key_glass_tabUnselected, resourcesProvider);
+        colorSelected = Theme.getColor(Theme.key_glass_tabSelected, resourcesProvider);
+        colorSelectedText = colorSelected;
+        colorIndicator = g73.f(resourcesProvider);
+        applyColors();
+    }
+
+    private void setMd3IndicatorRect(RectF rect, float width) {
+        if (md3Floating) {
+            final float height = Math.min(getHeight(), dp(48));
+            final float inset = Math.min(dp(4), width / 4f);
+            rect.set(inset, (getHeight() - height) / 2f, width - inset, (getHeight() + height) / 2f);
+        } else if (md3Horizontal) {
+            final float indicatorWidth = Math.min(Math.max(0f, width - dp(4)), dp(28) + textView.getMeasuredWidth() + dp(32));
+            final float height = dp(40);
+            rect.set((width - indicatorWidth) / 2f, (getHeight() - height) / 2f, (width + indicatorWidth) / 2f, (getHeight() + height) / 2f);
+        } else {
+            final float indicatorWidth = dp(56);
+            final float height = dp(32);
+            final float top = dp(6);
+            rect.set((width - indicatorWidth) / 2f, top, (width + indicatorWidth) / 2f, top + height);
+        }
+    }
 
     private TabAnimation tabAnimation;
     private TLRPC.TL_attachMenuBot tabAnimationBot;
@@ -150,18 +281,37 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
     @Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
         final float viewWidth = hasVisualWidth ? visualWidth : getWidth();
-        final float selectedFactor = hasGestureSelectedOverride ? gestureSelectedOverride : isSelectedAnimator.getFloatValue();
+        final float pressScale = hasPressAnimation() ? lerp(1f, 0.92f, pressFactor) : 1f;
+        final boolean scaleForPress = Math.abs(pressScale - 1f) > 1e-4f;
+        if (scaleForPress) {
+            canvas.save();
+            canvas.scale(pressScale, pressScale, viewWidth / 2f, getHeight() / 2f);
+        }
+        final float selectedFactor = md3Floating ? isSelectedAnimator.getFloatValue() : hasGestureSelectedOverride ? gestureSelectedOverride : isSelectedAnimator.getFloatValue();
         if (selectedFactor > 0 && !skipDrawSelector) {
-            final float alpha = AnimatorUtils.DECELERATE_INTERPOLATOR.getInterpolation(selectedFactor);
+            final float alpha = md3Floating ? selectedFactor : AnimatorUtils.DECELERATE_INTERPOLATOR.getInterpolation(selectedFactor);
 
-            paintCounterBackground.setColor(Theme.multAlpha(colorSelected, 0.09f * alpha));
-            tmpRectF.set(0, 0, viewWidth, getHeight());
+            if (md3Navigation) {
+                setMd3IndicatorRect(tmpRectF, viewWidth);
+                paintCounterBackground.setColor(ColorUtils.setAlphaComponent(colorIndicator, Math.round(Color.alpha(colorIndicator) * alpha)));
+            } else {
+                paintCounterBackground.setColor(Theme.multAlpha(colorSelected, 0.09f * alpha));
+                tmpRectF.set(0, 0, viewWidth, getHeight());
+            }
             final float r = Math.min(tmpRectF.width(), tmpRectF.height()) / 2f;
-            final float s = lerp(0.6f, 1, selectedFactor) * MathUtils.clamp(attachScale, 0, 1);
+            final float s = md3Floating ? MathUtils.clamp(attachScale, 0, 1) : lerp(md3Navigation ? 0.8f : 0.6f, 1, selectedFactor) * MathUtils.clamp(attachScale, 0, 1);
             canvas.save();
             canvas.scale(s, s, tmpRectF.centerX(), tmpRectF.centerY());
             canvas.drawRoundRect(tmpRectF, r, r, paintCounterBackground);
             canvas.restore();
+        }
+
+        final float pressedFactor = hasPressAnimation() ? MathUtils.clamp(pressFactor, 0f, 1f) : md3Navigation && isPressed() ? 1f : 0f;
+        if (pressedFactor > 0f && !skipDrawSelector) {
+            setMd3IndicatorRect(tmpRectF, viewWidth);
+            paintCounterBackground.setColor(Theme.multAlpha(colorSelected, 0.12f * pressedFactor));
+            final float radius = Math.min(tmpRectF.width(), tmpRectF.height()) / 2f;
+            canvas.drawRoundRect(tmpRectF, radius, radius, paintCounterBackground);
         }
 
         final float hasCounter = (usePremiumCounter ? 1f : isHasCounterAnimator.getFloatValue()) * attachScale;
@@ -216,6 +366,9 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
         if (saveLayer) {
             canvas.restore();
         }
+        if (scaleForPress) {
+            canvas.restore();
+        }
     }
 
     private Drawable premiumStarDrawable;
@@ -234,7 +387,7 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
         isSelectedAnimator.setValue(selected, animated);
         checkPlayAnimation(animated);
 
-        textView.setTypeface(selected ? AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_EXTRA_BOLD) : AndroidUtilities.bold());
+        textView.setTypeface(md3Navigation ? AndroidUtilities.bold() : selected ? AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_EXTRA_BOLD) : AndroidUtilities.bold());
     }
 
     public boolean isTabSelected() {
@@ -269,7 +422,8 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
         // every theme frame: applyColors allocates a color filter, so only when a color changed
         if (colorDefault != Theme.getColor(Theme.key_glass_tabUnselected, resourcesProvider) ||
             colorSelected != Theme.getColor(Theme.key_glass_tabSelected, resourcesProvider) ||
-            colorSelectedText != Theme.getColor(Theme.key_glass_tabSelectedText, resourcesProvider)) {
+            colorSelectedText != Theme.getColor(md3Navigation ? Theme.key_glass_tabSelected : Theme.key_glass_tabSelectedText, resourcesProvider) ||
+            md3Navigation && colorIndicator != g73.f(resourcesProvider)) {
             updateColorsLottie();
         }
     }
@@ -282,6 +436,11 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
     }
 
     public void updateColorsLottie() {
+        if (md3Navigation) {
+            updateMainNavigationColors();
+            invalidate();
+            return;
+        }
         colorDefault = Theme.getColor(Theme.key_glass_tabUnselected, resourcesProvider);
         colorSelected = Theme.getColor(Theme.key_glass_tabSelected, resourcesProvider);
         colorSelectedText = Theme.getColor(Theme.key_glass_tabSelectedText, resourcesProvider);

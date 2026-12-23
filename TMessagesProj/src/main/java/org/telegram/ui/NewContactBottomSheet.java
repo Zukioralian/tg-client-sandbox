@@ -113,6 +113,41 @@ import java.util.Objects;
 
 public class NewContactBottomSheet extends BottomSheet implements AdapterView.OnItemSelectedListener {
 
+    public void loadContactPhoneUser(TLRPC.TL_contact contact, Utilities.Callback<TLRPC.User> onUser) {
+        final TLRPC.User user2 = MessagesStorage.getInstance(currentAccount).getUser(contact.user_id);
+        AndroidUtilities.runOnUIThread(() -> onUser.run(user2));
+    }
+
+    public void onPhoneUserResolved(String phone, TLRPC.User user) {
+        if (user == null) {
+            phoneStatusView.setImageDrawable(null);
+            underPhoneTextView.setText(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(getString(R.string.NewContactPhoneNotOnTelegram), () -> {
+                final Intent intent = new Intent(Intent.ACTION_VIEW);
+                intent.setData(Uri.parse("sms:+" + phone));
+                intent.putExtra("sms_body", LocaleController.formatString(R.string.InviteText2, "https://telegram.org/dl"));
+                getContext().startActivity(intent);
+            }), true, dp(8f / 3f), dp(1)));
+        } else {
+            Drawable drawable = getContext().getResources().getDrawable(R.drawable.msg_text_check).mutate();
+            ThemeBind.drawableColorFilter(phoneStatusView, drawable, Theme.key_windowBackgroundWhiteBlueIcon, resourcesProvider, PorterDuff.Mode.SRC_IN);
+            phoneStatusView.setImageDrawable(drawable);
+            if (user.contact) {
+                underPhoneTextView.setText(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(getString(R.string.NewContactPhoneInContacts), () -> {
+                    dismiss();
+
+                    final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+                    if (lastFragment != null) {
+                        lastFragment.presentFragment(ProfileActivity.of(user.id));
+                    }
+                }), true, dp(8f / 3f), dp(1)));
+            } else {
+                underPhoneTextView.setText(getString(R.string.NewContactPhoneOnTelegram));
+            }
+        }
+        updateBottomTranslation(false);
+    }
+
+
     private LinearLayout contentLayout;
     private ContextProgressView editDoneItemProgress;
     private OutlineEditText firstNameField;
@@ -950,34 +985,7 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
         underPhoneTextView.setText("");
         updateBottomTranslation(true);
 
-        final Utilities.Callback<TLRPC.User> onUser = user -> {
-            if (user == null) {
-                phoneStatusView.setImageDrawable(null);
-                underPhoneTextView.setText(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(getString(R.string.NewContactPhoneNotOnTelegram), () -> {
-                    final Intent intent = new Intent(Intent.ACTION_VIEW);
-                    intent.setData(Uri.parse("sms:+" + phone));
-                    intent.putExtra("sms_body", LocaleController.formatString(R.string.InviteText2, "https://telegram.org/dl"));
-                    getContext().startActivity(intent);
-                }), true, dp(8f / 3f), dp(1)));
-            } else {
-                Drawable drawable = getContext().getResources().getDrawable(R.drawable.msg_text_check).mutate();
-                ThemeBind.drawableColorFilter(phoneStatusView, drawable, Theme.key_windowBackgroundWhiteBlueIcon, resourcesProvider, PorterDuff.Mode.SRC_IN);
-                phoneStatusView.setImageDrawable(drawable);
-                if (user.contact) {
-                    underPhoneTextView.setText(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(getString(R.string.NewContactPhoneInContacts), () -> {
-                        dismiss();
-
-                        final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                        if (lastFragment != null) {
-                            lastFragment.presentFragment(ProfileActivity.of(user.id));
-                        }
-                    }), true, dp(8f / 3f), dp(1)));
-                } else {
-                    underPhoneTextView.setText(getString(R.string.NewContactPhoneOnTelegram));
-                }
-            }
-            updateBottomTranslation(false);
-        };
+        final Utilities.Callback<TLRPC.User> onUser = user -> onPhoneUserResolved(phone, user);
 
         final TLRPC.TL_contact contact = ContactsController.getInstance(currentAccount).contactsByPhone.get(PhoneFormat.stripExceptNumbers(phone));
         if (contact != null) {
@@ -985,10 +993,7 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
             if (user != null) {
                 onUser.run(user);
             } else {
-                MessagesStorage.getInstance(currentAccount).getStorageQueue().postRunnable(() -> {
-                    final TLRPC.User user2 = MessagesStorage.getInstance(currentAccount).getUser(contact.user_id);
-                    AndroidUtilities.runOnUIThread(() -> onUser.run(user2));
-                });
+                MessagesStorage.getInstance(currentAccount).getStorageQueue().postRunnable(() -> loadContactPhoneUser(contact, onUser));
             }
         } else {
             final TLRPC.TL_contacts_resolvePhone req = new TLRPC.TL_contacts_resolvePhone();

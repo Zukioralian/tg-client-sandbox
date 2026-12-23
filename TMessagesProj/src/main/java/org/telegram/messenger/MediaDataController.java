@@ -117,6 +117,70 @@ import java.util.regex.Pattern;
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {
 
+    public void onPremiumPreviewStickersLoaded(TLRPC.TL_error error, TLObject response) {
+        if (error != null) {
+            return;
+        }
+        previewStickersLoading = false;
+        TLRPC.TL_messages_stickers res = (TLRPC.TL_messages_stickers) response;
+        premiumPreviewStickers.clear();
+        premiumPreviewStickers.addAll(res.stickers);
+        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.premiumStickersPreviewLoaded);
+    }
+
+    public void storeEmojiKeywords(TLRPC.TL_emojiKeywordsDifference res, String lang) {
+        try {
+            if (!res.keywords.isEmpty()) {
+                SQLitePreparedStatement insertState = getMessagesStorage().getDatabase().executeFast("REPLACE INTO emoji_keywords_v2 VALUES(?, ?, ?)");
+                SQLitePreparedStatement deleteState = getMessagesStorage().getDatabase().executeFast("DELETE FROM emoji_keywords_v2 WHERE lang = ? AND keyword = ? AND emoji = ?");
+                getMessagesStorage().getDatabase().beginTransaction();
+                for (int a = 0, N = res.keywords.size(); a < N; a++) {
+                    TLRPC.EmojiKeyword keyword = res.keywords.get(a);
+                    if (keyword instanceof TLRPC.TL_emojiKeyword) {
+                        TLRPC.TL_emojiKeyword emojiKeyword = (TLRPC.TL_emojiKeyword) keyword;
+                        String key = emojiKeyword.keyword.toLowerCase();
+                        for (int b = 0, N2 = emojiKeyword.emoticons.size(); b < N2; b++) {
+                            insertState.requery();
+                            insertState.bindString(1, res.lang_code);
+                            insertState.bindString(2, key);
+                            insertState.bindString(3, emojiKeyword.emoticons.get(b));
+                            insertState.step();
+                        }
+                    } else if (keyword instanceof TLRPC.TL_emojiKeywordDeleted) {
+                        TLRPC.TL_emojiKeywordDeleted keywordDeleted = (TLRPC.TL_emojiKeywordDeleted) keyword;
+                        String key = keywordDeleted.keyword.toLowerCase();
+                        for (int b = 0, N2 = keywordDeleted.emoticons.size(); b < N2; b++) {
+                            deleteState.requery();
+                            deleteState.bindString(1, res.lang_code);
+                            deleteState.bindString(2, key);
+                            deleteState.bindString(3, keywordDeleted.emoticons.get(b));
+                            deleteState.step();
+                        }
+                    }
+                }
+                getMessagesStorage().getDatabase().commitTransaction();
+                insertState.dispose();
+                deleteState.dispose();
+            }
+
+            SQLitePreparedStatement infoState = getMessagesStorage().getDatabase().executeFast("REPLACE INTO emoji_keywords_info_v2 VALUES(?, ?, ?, ?)");
+            infoState.bindString(1, lang);
+            infoState.bindString(2, res.lang_code);
+            infoState.bindInteger(3, res.version);
+            infoState.bindLong(4, System.currentTimeMillis());
+            infoState.step();
+            infoState.dispose();
+
+            AndroidUtilities.runOnUIThread(() -> {
+                currentFetchingEmoji.remove(lang);
+                getNotificationCenter().postNotificationName(NotificationCenter.newEmojiSuggestionsAvailable, lang);
+            });
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
     public static void showRecentGifReplacement(TLRPC.Document document) {
         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_STICKER, document, StickerSetBulletinLayout.TYPE_REPLACED_TO_FAVORITES_GIFS);
     }
@@ -8963,16 +9027,7 @@ public class MediaDataController extends BaseController {
         req2.emoticon = Emoji.fixEmoji("⭐") + Emoji.fixEmoji("⭐");
         req2.hash = 0;
         previewStickersLoading = true;
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (error != null) {
-                return;
-            }
-            previewStickersLoading = false;
-            TLRPC.TL_messages_stickers res = (TLRPC.TL_messages_stickers) response;
-            premiumPreviewStickers.clear();
-            premiumPreviewStickers.addAll(res.stickers);
-            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.premiumStickersPreviewLoaded);
-        }));
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (response, error) -> AndroidUtilities.runOnUIThread(() -> onPremiumPreviewStickersLoaded(error, response)));
     }
 
     public void checkAllMedia(boolean force) {
@@ -9161,57 +9216,7 @@ public class MediaDataController extends BaseController {
         if (res == null) {
             return;
         }
-        getMessagesStorage().getStorageQueue().postRunnable(() -> {
-            try {
-                if (!res.keywords.isEmpty()) {
-                    SQLitePreparedStatement insertState = getMessagesStorage().getDatabase().executeFast("REPLACE INTO emoji_keywords_v2 VALUES(?, ?, ?)");
-                    SQLitePreparedStatement deleteState = getMessagesStorage().getDatabase().executeFast("DELETE FROM emoji_keywords_v2 WHERE lang = ? AND keyword = ? AND emoji = ?");
-                    getMessagesStorage().getDatabase().beginTransaction();
-                    for (int a = 0, N = res.keywords.size(); a < N; a++) {
-                        TLRPC.EmojiKeyword keyword = res.keywords.get(a);
-                        if (keyword instanceof TLRPC.TL_emojiKeyword) {
-                            TLRPC.TL_emojiKeyword emojiKeyword = (TLRPC.TL_emojiKeyword) keyword;
-                            String key = emojiKeyword.keyword.toLowerCase();
-                            for (int b = 0, N2 = emojiKeyword.emoticons.size(); b < N2; b++) {
-                                insertState.requery();
-                                insertState.bindString(1, res.lang_code);
-                                insertState.bindString(2, key);
-                                insertState.bindString(3, emojiKeyword.emoticons.get(b));
-                                insertState.step();
-                            }
-                        } else if (keyword instanceof TLRPC.TL_emojiKeywordDeleted) {
-                            TLRPC.TL_emojiKeywordDeleted keywordDeleted = (TLRPC.TL_emojiKeywordDeleted) keyword;
-                            String key = keywordDeleted.keyword.toLowerCase();
-                            for (int b = 0, N2 = keywordDeleted.emoticons.size(); b < N2; b++) {
-                                deleteState.requery();
-                                deleteState.bindString(1, res.lang_code);
-                                deleteState.bindString(2, key);
-                                deleteState.bindString(3, keywordDeleted.emoticons.get(b));
-                                deleteState.step();
-                            }
-                        }
-                    }
-                    getMessagesStorage().getDatabase().commitTransaction();
-                    insertState.dispose();
-                    deleteState.dispose();
-                }
-
-                SQLitePreparedStatement infoState = getMessagesStorage().getDatabase().executeFast("REPLACE INTO emoji_keywords_info_v2 VALUES(?, ?, ?, ?)");
-                infoState.bindString(1, lang);
-                infoState.bindString(2, res.lang_code);
-                infoState.bindInteger(3, res.version);
-                infoState.bindLong(4, System.currentTimeMillis());
-                infoState.step();
-                infoState.dispose();
-
-                AndroidUtilities.runOnUIThread(() -> {
-                    currentFetchingEmoji.remove(lang);
-                    getNotificationCenter().postNotificationName(NotificationCenter.newEmojiSuggestionsAvailable, lang);
-                });
-            } catch (Exception e) {
-                FileLog.e(e);
-            }
-        });
+        getMessagesStorage().getStorageQueue().postRunnable(() -> storeEmojiKeywords(res, lang));
     }
 
     public void getAnimatedEmojiByKeywords(String query, Utilities.Callback<ArrayList<Long>> onResult) {

@@ -5,6 +5,10 @@ public final class bu2 extends OutputStream {
     public final /* synthetic */ byte a;
     public long b;
 
+    public bu2(byte discriminator) {
+        this.a = discriminator;
+    }
+
     @Override // java.io.OutputStream
     public final void write(byte[] bArr, int i, int i2) {
         int i3;

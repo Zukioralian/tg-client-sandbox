@@ -49,6 +49,38 @@ import java.util.Date;
 
 public class MessagePrivateSeenView extends FrameLayout {
 
+    public void onReadDateResponse(TLRPC.TL_error err, TLObject res) {
+        if (err != null) {
+            if ("USER_PRIVACY_RESTRICTED".equals(err.text)) {
+                valueTextView.setText(LocaleController.getString(R.string.PmReadUnknown));
+                premiumTextView.setVisibility(View.GONE);
+            } else if ("YOUR_PRIVACY_RESTRICTED".equals(err.text)) {
+                isPremiumLocked = true;
+                valueTextView.setText(LocaleController.getString(R.string.PmRead));
+                premiumTextView.setText(LocaleController.getString(R.string.PmReadShowWhen));
+            } else {
+                valueTextView.setText(LocaleController.getString("UnknownError"));
+                premiumTextView.setVisibility(View.GONE);
+                BulletinFactory.of(Bulletin.BulletinWindow.make(getContext()), resourcesProvider).showForError(err);
+            }
+        } else if (res instanceof TLRPC.TL_outboxReadDate) {
+            TLRPC.TL_outboxReadDate r = (TLRPC.TL_outboxReadDate) res;
+            valueTextView.setText(LocaleController.formatPmSeenDate(r.date));
+            premiumTextView.setVisibility(View.GONE);
+        }
+        valueLayout.animate().alpha(1f).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320).start();
+        loadingView.animate().alpha(0f).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320).start();
+
+        if (isPremiumLocked) {
+            ThemeBind.selectorBackground(this, Theme.createRadSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourcesProvider), 6, 0), null, ThemeBind.of(Theme.key_listSelector), resourcesProvider);
+            setOnClickListener(v -> showSheet(getContext(), currentAccount, dialogId, false, dismiss, this::request, resourcesProvider));
+        } else {
+            setBackground(null);
+            setOnClickListener(null);
+        }
+    }
+
+
     public static final int TYPE_SEEN = 0;
     public static final int TYPE_EDIT = 1;
     public static final int TYPE_FORWARD = 2;
@@ -156,36 +188,7 @@ public class MessagePrivateSeenView extends FrameLayout {
         TLRPC.TL_messages_getOutboxReadDate req = new TLRPC.TL_messages_getOutboxReadDate();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
         req.msg_id = messageId;
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-            if (err != null) {
-                if ("USER_PRIVACY_RESTRICTED".equals(err.text)) {
-                    valueTextView.setText(LocaleController.getString(R.string.PmReadUnknown));
-                    premiumTextView.setVisibility(View.GONE);
-                } else if ("YOUR_PRIVACY_RESTRICTED".equals(err.text)) {
-                    isPremiumLocked = true;
-                    valueTextView.setText(LocaleController.getString(R.string.PmRead));
-                    premiumTextView.setText(LocaleController.getString(R.string.PmReadShowWhen));
-                } else {
-                    valueTextView.setText(LocaleController.getString("UnknownError"));
-                    premiumTextView.setVisibility(View.GONE);
-                    BulletinFactory.of(Bulletin.BulletinWindow.make(getContext()), resourcesProvider).showForError(err);
-                }
-            } else if (res instanceof TLRPC.TL_outboxReadDate) {
-                TLRPC.TL_outboxReadDate r = (TLRPC.TL_outboxReadDate) res;
-                valueTextView.setText(LocaleController.formatPmSeenDate(r.date));
-                premiumTextView.setVisibility(View.GONE);
-            }
-            valueLayout.animate().alpha(1f).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320).start();
-            loadingView.animate().alpha(0f).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320).start();
-
-            if (isPremiumLocked) {
-                ThemeBind.selectorBackground(this, Theme.createRadSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourcesProvider), 6, 0), null, ThemeBind.of(Theme.key_listSelector), resourcesProvider);
-                setOnClickListener(v -> showSheet(getContext(), currentAccount, dialogId, false, dismiss, this::request, resourcesProvider));
-            } else {
-                setBackground(null);
-                setOnClickListener(null);
-            }
-        }));
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> onReadDateResponse(err, res)));
     }
 
     public boolean isPremiumLocked = false;

@@ -4,6 +4,10 @@ import java.util.Map;
 public final /* synthetic */ class mc1 implements gz4 {
     public final /* synthetic */ byte a;
 
+    public mc1(byte discriminator) {
+        this.a = discriminator;
+    }
+
     @Override // gz4
     public final boolean apply(Object obj) {
         switch (this.a) {

@@ -182,6 +182,18 @@ public class UniversalRecyclerView extends RecyclerListView {
         setItemAnimator(itemAnimator);
     }
 
+    public void updateColors() {
+        syncSectionsDecoration();
+        for (int i = 0; i < getChildCount(); i++) {
+            final View child = getChildAt(i);
+            final int position = getChildAdapterPosition(child);
+            if (position != NO_POSITION) {
+                adapter.applyBackground(child, adapter.getItemViewType(position));
+            }
+        }
+        invalidateItemDecorations();
+    }
+
     protected void onLayoutUpdate() {
 
     }
@@ -427,14 +439,28 @@ public class UniversalRecyclerView extends RecyclerListView {
         }
     }
 
+    public boolean isSectionViewType(int viewType) {
+        if (UniversalAdapter.isShadow(viewType)) {
+            return false;
+        }
+        if (!splitSections()) {
+            return true;
+        }
+        if (UniversalAdapter.isHeader(viewType)) {
+            return false;
+        }
+        return viewType < UItem.factoryViewTypeStartsWith
+                || !(UItem.findFactory(viewType) instanceof org.telegram.ui.Opexgram.op4);
+    }
+
     public void setSections(int padding, float roundRadius, boolean topPadding) {
         super.setSections(
             view -> {
                 if (view.getParent() != this) return false;
                 final ViewHolder viewHolder = getChildViewHolder(view);
-                return !UniversalAdapter.isShadow(viewHolder.getItemViewType());
+                return isSectionViewType(viewHolder.getItemViewType());
             },
-            UniversalAdapter::isShadow,
+            this::isSectionViewType,
             padding, roundRadius,
             topPadding
         );

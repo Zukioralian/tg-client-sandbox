@@ -367,6 +367,101 @@ import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.core.reference.ReferenceList;
 
 public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate {
+
+    public void restoreAvatarTransitionPosition(ChatAvatarContainer avatarContainer, BaseFragment previousFragment) {
+        prevAvatarTranslation = ViewPositionWatcher.computeXCoordinateInParent(avatarContainer.avatarImageView, (ViewGroup) previousFragment.fragmentView);
+        fixAvatarImageInCenter();
+    }
+
+    public void copyProfileValue(String text, String copied) {
+        if (AndroidUtilities.addToClipboard(text)) {
+            BulletinFactory.of(ProfileActivity.this).createCopyBulletin(copied).show();
+        }
+    }
+
+    public void onMembersAdded(ArrayList<TLRPC.User> addedUsers, HashSet<Long> currentParticipants) {
+        int N = addedUsers.size();
+        for (int a = 0; a < N; a++) {
+            TLRPC.User user = addedUsers.get(a);
+            if (!currentParticipants.contains(user.id)) {
+                if (chatInfo.participants == null) {
+                    chatInfo.participants = new TLRPC.TL_chatParticipants();
+                }
+                if (ChatObject.isChannel(currentChat)) {
+                    TLRPC.TL_chatChannelParticipant channelParticipant1 = new TLRPC.TL_chatChannelParticipant();
+                    channelParticipant1.channelParticipant = new TLRPC.TL_channelParticipant();
+                    channelParticipant1.channelParticipant.inviter_id = getUserConfig().getClientUserId();
+                    channelParticipant1.channelParticipant.peer = new TLRPC.TL_peerUser();
+                    channelParticipant1.channelParticipant.peer.user_id = user.id;
+                    channelParticipant1.channelParticipant.date = getConnectionsManager().getCurrentTime();
+                    channelParticipant1.user_id = user.id;
+                    chatInfo.participants.participants.add(channelParticipant1);
+                } else {
+                    TLRPC.ChatParticipant participant = new TLRPC.TL_chatParticipant();
+                    participant.user_id = user.id;
+                    participant.inviter_id = getAccountInstance().getUserConfig().clientUserId;
+                    chatInfo.participants.participants.add(participant);
+                }
+                chatInfo.participants_count++;
+                getMessagesController().putUser(user, false);
+            }
+        }
+        updateListAnimated(true);
+    }
+
+    public void onStoryRecorderAllowed(AlertDialog progressDialog, Boolean aBoolean) {
+        progressDialog.dismiss();
+        if (aBoolean) {
+            StoryRecorder.getInstance(getParentActivity(), getCurrentAccount())
+                .selectedPeerId(getDialogId())
+                .open(null);
+        }
+    }
+
+    public void updateProfileBirthday(TLRPC.UserFull userFull, TL_account.TL_birthday birthday) {
+        TL_account.updateBirthday req = new TL_account.updateBirthday();
+        req.flags |= 1;
+        req.birthday = birthday;
+        TL_account.TL_birthday oldBirthday = userFull != null ? userFull.birthday : null;
+        if (userFull != null) {
+            userFull.flags2 |= 32;
+            userFull.birthday = birthday;
+        }
+        getMessagesController().invalidateContentSettings();
+        getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
+            if (res instanceof TLRPC.TL_boolTrue) {
+                BulletinFactory.of(ProfileActivity.this)
+                    .createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.PrivacyBirthdaySetDone))
+                    .setDuration(Bulletin.DURATION_PROLONG).show();
+            } else {
+                if (userFull != null) {
+                    if (oldBirthday == null) {
+                        userFull.flags2 &= ~32;
+                    } else {
+                        userFull.flags2 |= 32;
+                    }
+                    userFull.birthday = oldBirthday;
+                    getMessagesStorage().updateUserInfo(userFull, false);
+                }
+                if (err != null && err.text != null && err.text.startsWith("FLOOD_WAIT_")) {
+                    if (getContext() != null) {
+                        showDialog(
+                                new AlertDialog.Builder(getContext(), resourceProvider)
+                                        .setTitle(getString(R.string.PrivacyBirthdayTooOftenTitle))
+                                        .setMessage(getString(R.string.PrivacyBirthdayTooOftenMessage))
+                                        .setPositiveButton(getString(R.string.OK), null)
+                                        .create()
+                        );
+                    }
+                } else {
+                    BulletinFactory.of(ProfileActivity.this)
+                            .createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.UnknownError))
+                            .show();
+                }
+            }
+        }), ConnectionsManager.RequestFlagDoNotWaitFloodWait);
+    }
+
     private RecyclerListView listView;
     private RecyclerListView searchListView;
     private LinearLayoutManager layoutManager;
@@ -4391,14 +4486,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         getMessagesController().getMainSettings().edit().putBoolean("story_keep", true).apply();
                         final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER, resourcesProvider);
                         progressDialog.showDelayed(200);
-                        MessagesController.getInstance(currentAccount).getStoriesController().canSendStoryFor(getDialogId(), aBoolean -> {
-                            progressDialog.dismiss();
-                            if (aBoolean) {
-                                StoryRecorder.getInstance(getParentActivity(), getCurrentAccount())
-                                    .selectedPeerId(getDialogId())
-                                    .open(null);
-                            }
-                        }, true, resourcesProvider);
+                        MessagesController.getInstance(currentAccount).getStoriesController().canSendStoryFor(getDialogId(), aBoolean -> onStoryRecorderAllowed(progressDialog, aBoolean), true, resourcesProvider);
                         break;
                     case ProfileActionsView.KEY_STOP:
                         onBlockContactClicked(true);
@@ -8902,36 +8990,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         break;
                     }
                 }
-            }, () -> {
-                int N = addedUsers.size();
-                int[] finished = new int[1];
-                for (int a = 0; a < N; a++) {
-                    TLRPC.User user = addedUsers.get(a);
-                    if (!currentParticipants.contains(user.id)) {
-                        if (chatInfo.participants == null) {
-                            chatInfo.participants = new TLRPC.TL_chatParticipants();
-                        }
-                        if (ChatObject.isChannel(currentChat)) {
-                            TLRPC.TL_chatChannelParticipant channelParticipant1 = new TLRPC.TL_chatChannelParticipant();
-                            channelParticipant1.channelParticipant = new TLRPC.TL_channelParticipant();
-                            channelParticipant1.channelParticipant.inviter_id = getUserConfig().getClientUserId();
-                            channelParticipant1.channelParticipant.peer = new TLRPC.TL_peerUser();
-                            channelParticipant1.channelParticipant.peer.user_id = user.id;
-                            channelParticipant1.channelParticipant.date = getConnectionsManager().getCurrentTime();
-                            channelParticipant1.user_id = user.id;
-                            chatInfo.participants.participants.add(channelParticipant1);
-                        } else {
-                            TLRPC.ChatParticipant participant = new TLRPC.TL_chatParticipant();
-                            participant.user_id = user.id;
-                            participant.inviter_id = getAccountInstance().getUserConfig().clientUserId;
-                            chatInfo.participants.participants.add(participant);
-                        }
-                        chatInfo.participants_count++;
-                        getMessagesController().putUser(user, false);
-                    }
-                }
-                updateListAnimated(true);
-            });
+            }, () -> onMembersAdded(addedUsers, currentParticipants));
 
         });
         presentFragment(fragment);
@@ -11143,10 +11202,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             BaseFragment previousFragment = parentLayout.getFragmentStack().size() > 1 ? parentLayout.getFragmentStack().get(parentLayout.getFragmentStack().size() - 2) : null;
             if (previousFragment instanceof ChatActivity) {
                 ChatAvatarContainer avatarContainer = ((ChatActivity) previousFragment).getAvatarContainer();
-                AndroidUtilities.doOnPreDraw(avatarContainer, () -> {
-                    prevAvatarTranslation = ViewPositionWatcher.computeXCoordinateInParent(avatarContainer.avatarImageView, (ViewGroup) previousFragment.fragmentView);
-                    fixAvatarImageInCenter();
-                });
+                AndroidUtilities.doOnPreDraw(avatarContainer, () -> restoreAvatarTransitionPosition(avatarContainer, previousFragment));
                 View subtitleTextView = avatarContainer.getSubtitleTextView();
                 if (subtitleTextView instanceof SimpleTextView && ((SimpleTextView) subtitleTextView).getLeftDrawable() != null || avatarContainer.statusMadeShorter[0] || isPreviousTopicsSubtitleDifferent(avatarContainer)) {
                     transitionOnlineText = avatarContainer.getSubtitleTextView();
@@ -17353,11 +17409,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (textToCopy != null) {
             final String text = textToCopy;
             final String copied = copiedText;
-            itemOptions.add(R.drawable.msg_copy, copyButton, () -> {
-                if (AndroidUtilities.addToClipboard(text)) {
-                    BulletinFactory.of(ProfileActivity.this).createCopyBulletin(copied).show();
-                }
-            });
+            itemOptions.add(R.drawable.msg_copy, copyButton, () -> copyProfileValue(text, copied));
         }
 
         if (position == bizHoursRow) {
@@ -17430,49 +17482,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             });
         } else if (position == birthdayRow) {
             itemOptions.add(R.drawable.msg_edit, getString(R.string.ProfileBirthdayChange), () -> {
-                showDialog(AlertsCreator.createBirthdayPickerDialog(getContext(), getString(R.string.EditProfileBirthdayTitle), getString(R.string.EditProfileBirthdayButton), userFull.birthday, birthday -> {
-                    TL_account.updateBirthday req = new TL_account.updateBirthday();
-                    req.flags |= 1;
-                    req.birthday = birthday;
-                    TL_account.TL_birthday oldBirthday = userFull != null ? userFull.birthday : null;
-                    if (userFull != null) {
-                        userFull.flags2 |= 32;
-                        userFull.birthday = birthday;
-                    }
-                    getMessagesController().invalidateContentSettings();
-                    getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                        if (res instanceof TLRPC.TL_boolTrue) {
-                            BulletinFactory.of(ProfileActivity.this)
-                                .createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.PrivacyBirthdaySetDone))
-                                .setDuration(Bulletin.DURATION_PROLONG).show();
-                        } else {
-                            if (userFull != null) {
-                                if (oldBirthday == null) {
-                                    userFull.flags2 &= ~32;
-                                } else {
-                                    userFull.flags2 |= 32;
-                                }
-                                userFull.birthday = oldBirthday;
-                                getMessagesStorage().updateUserInfo(userFull, false);
-                            }
-                            if (err != null && err.text != null && err.text.startsWith("FLOOD_WAIT_")) {
-                                if (getContext() != null) {
-                                    showDialog(
-                                            new AlertDialog.Builder(getContext(), resourceProvider)
-                                                    .setTitle(getString(R.string.PrivacyBirthdayTooOftenTitle))
-                                                    .setMessage(getString(R.string.PrivacyBirthdayTooOftenMessage))
-                                                    .setPositiveButton(getString(R.string.OK), null)
-                                                    .create()
-                                    );
-                                }
-                            } else {
-                                BulletinFactory.of(ProfileActivity.this)
-                                        .createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.UnknownError))
-                                        .show();
-                            }
-                        }
-                    }), ConnectionsManager.RequestFlagDoNotWaitFloodWait);
-                }, () -> {
+                showDialog(AlertsCreator.createBirthdayPickerDialog(getContext(), getString(R.string.EditProfileBirthdayTitle), getString(R.string.EditProfileBirthdayButton), userFull.birthday, birthday -> updateProfileBirthday(userFull, birthday), () -> {
                     BaseFragment.BottomSheetParams params = new BaseFragment.BottomSheetParams();
                     params.transitionFromLeft = true;
                     params.allowNestedScroll = false;
@@ -17673,6 +17683,23 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
+    public static void opexUpdateRatingPreview(org.telegram.ui.Components.LinkSpanDrawable.LinksTextView[] textView, Boolean preview) {
+        textView[0].animate()
+            .alpha(preview ? 0.0f : 1.0f)
+            .scaleX(preview ? 0.8f : 1.0f)
+            .scaleY(preview ? 0.8f : 1.0f)
+            .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)
+            .setDuration(600)
+            .start();
+        textView[1].animate()
+            .alpha(!preview ? 0.0f : 1.0f)
+            .scaleX(!preview ? 0.8f : 1.0f)
+            .scaleY(!preview ? 0.8f : 1.0f)
+            .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)
+            .setDuration(600)
+            .start();
+    }
+
     private void showStarRatingBottomSheet(View ignoreView) {
         final Context context = getContext();
         final TLRPC.UserFull userFull = getUserInfo();
@@ -17721,22 +17748,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 textView[i].setScaleY(i == 0 ? 1.0f : 0.8f);
             }
 
-            final Utilities.Callback<Boolean> update = preview -> {
-                textView[0].animate()
-                    .alpha(preview ? 0.0f : 1.0f)
-                    .scaleX(preview ? 0.8f : 1.0f)
-                    .scaleY(preview ? 0.8f : 1.0f)
-                    .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)
-                    .setDuration(600)
-                    .start();
-                textView[1].animate()
-                    .alpha(!preview ? 0.0f : 1.0f)
-                    .scaleX(!preview ? 0.8f : 1.0f)
-                    .scaleY(!preview ? 0.8f : 1.0f)
-                    .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)
-                    .setDuration(600)
-                    .start();
-            };
+            final Utilities.Callback<Boolean> update = preview -> opexUpdateRatingPreview(textView, preview);
 
             final boolean isSelf = getDialogId() == UserConfig.getInstance(currentAccount).getClientUserId();
 

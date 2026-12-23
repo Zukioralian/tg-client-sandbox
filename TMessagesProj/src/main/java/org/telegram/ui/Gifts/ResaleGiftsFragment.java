@@ -121,6 +121,11 @@ import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 
 public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.Target {
+
+    public void showBalancePillMenu(BalancePill balanceView, ItemOptions options) {
+        showPillMenu(balanceView, balanceView.getContent(), false, options);
+    }
+
     private static final int ANIMATOR_ID_CLEAR_FILTERS_BUTTON_VISIBLE = 0;
 
             private final BoolAnimator animatorClearFiltersButtonVisible = new BoolAnimator(
@@ -305,7 +310,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
         balanceView.setOnClickListener(v -> {
             if (simpleActionBar.isSearchFieldVisible()) return;
             final ItemOptions options = ItemOptions.makeOptions(this, balanceView);
-            balanceView.open(options, this::presentFragment, () -> showPillMenu(balanceView, balanceView.getContent(), false, options));
+            balanceView.open(options, this::presentFragment, () -> showBalancePillMenu(balanceView, options));
         });
         balanceView.setOnWidthChanged(width -> simpleActionBar.setTitleMinSideInset(width + dp(6)));
         simpleActionBar.addView(balanceView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 46 + BalancePill.GLASS_PADDING_DP * 2, Gravity.RIGHT));
@@ -1395,6 +1400,70 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
     }
 
     public static class ResaleGiftsList implements StarsController.IGiftsList {
+
+        public void onResaleGiftsLoaded(TLObject res, String offset) {
+            reqId = -1;
+
+            if (res instanceof TL_stars.resaleStarGifts) {
+                final TL_stars.resaleStarGifts r = (TL_stars.resaleStarGifts) res;
+                MessagesController.getInstance(account).putUsers(r.users, false);
+                MessagesController.getInstance(account).putChats(r.chats, false);
+
+                boolean first = false;
+                if (TextUtils.isEmpty(offset)) {
+                    first = true;
+                    gifts.clear();
+                    hiddenOnchainCount = 0;
+                }
+                for (TL_stars.StarGift starGift : r.gifts) {
+                    if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        final TL_stars.TL_starGiftUnique gift = (TL_stars.TL_starGiftUnique) starGift;
+                        // without Fragment resale (appConfig) the user never sees Fragment lots, whatever comes
+                        // the color picker and crafting buy through the invoice flow: no on-chain lots there
+                        if (StarGiftSheet.isHiddenOnchainLot(account, gift) || (offchainOnly || for_craft) && OnchainGiftSale.isOnchainLot(gift)) {
+                            hiddenOnchainCount++;
+                            continue;
+                        }
+                        gifts.add(gift);
+                    }
+                }
+                totalCount = Math.max(gifts.size(), r.count - hiddenOnchainCount);
+                endReached = gifts.size() >= totalCount || TextUtils.isEmpty(r.next_offset);
+                last_offset = r.next_offset;
+                loading = false;
+                if (r.attributes != null && !r.attributes.isEmpty()) {
+                    modelAttributes.clear();
+                    backdropAttributes.clear();
+                    patternAttributes.clear();
+
+                    modelAttributes.addAll(findAttributes(r.attributes, TL_stars.starGiftAttributeModel.class));
+                    backdropAttributes.addAll(findAttributes(r.attributes, TL_stars.starGiftAttributeBackdrop.class));
+                    patternAttributes.addAll(findAttributes(r.attributes, TL_stars.starGiftAttributePattern.class));
+                    attributes_hash = r.attributes_hash;
+                }
+                // a first page replaces the counters even when empty: an explicitly picked source that is off
+                // comes with none, and the previous source's counts must not stay
+                if (!r.counters.isEmpty() || TextUtils.isEmpty(offset)) {
+                    backdropAttributesCounter.clear();
+                    patternAttributesCounter.clear();
+                    modelAttributesCounter.clear();
+                    for (final TL_stars.starGiftAttributeCounter counter : r.counters) {
+                        if (counter.attribute instanceof TL_stars.starGiftAttributeIdBackdrop) {
+                            backdropAttributesCounter.put(counter.attribute.backdrop_id, counter.count);
+                        } else if (counter.attribute instanceof TL_stars.starGiftAttributeIdPattern) {
+                            patternAttributesCounter.put(counter.attribute.document_id, counter.count);
+                        } else if (counter.attribute instanceof TL_stars.starGiftAttributeIdModel) {
+                            modelAttributesCounter.put(counter.attribute.document_id, counter.count);
+                        }
+                    }
+                }
+
+                if (onUpdate != null) {
+                    onUpdate.run(first);
+                }
+            }
+        }
+
         private final int account;
         /**
          * The collections searched, the one the catalog opened with first. Several of them, or a text query, go
@@ -1710,68 +1779,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             loading = true;
             final String offset = last_offset == null ? "" : last_offset;
             final TLObject req = isMerged() && !for_craft && !offchainOnly ? buildMergedRequest(offset) : buildRequest(offset);
-            reqId = ConnectionsManager.getInstance(account).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                reqId = -1;
-
-                if (res instanceof TL_stars.resaleStarGifts) {
-                    final TL_stars.resaleStarGifts r = (TL_stars.resaleStarGifts) res;
-                    MessagesController.getInstance(account).putUsers(r.users, false);
-                    MessagesController.getInstance(account).putChats(r.chats, false);
-
-                    boolean first = false;
-                    if (TextUtils.isEmpty(offset)) {
-                        first = true;
-                        gifts.clear();
-                        hiddenOnchainCount = 0;
-                    }
-                    for (TL_stars.StarGift starGift : r.gifts) {
-                        if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                            final TL_stars.TL_starGiftUnique gift = (TL_stars.TL_starGiftUnique) starGift;
-                            // without Fragment resale (appConfig) the user never sees Fragment lots, whatever comes
-                            // the color picker and crafting buy through the invoice flow: no on-chain lots there
-                            if (StarGiftSheet.isHiddenOnchainLot(account, gift) || (offchainOnly || for_craft) && OnchainGiftSale.isOnchainLot(gift)) {
-                                hiddenOnchainCount++;
-                                continue;
-                            }
-                            gifts.add(gift);
-                        }
-                    }
-                    totalCount = Math.max(gifts.size(), r.count - hiddenOnchainCount);
-                    endReached = gifts.size() >= totalCount || TextUtils.isEmpty(r.next_offset);
-                    last_offset = r.next_offset;
-                    loading = false;
-                    if (r.attributes != null && !r.attributes.isEmpty()) {
-                        modelAttributes.clear();
-                        backdropAttributes.clear();
-                        patternAttributes.clear();
-
-                        modelAttributes.addAll(findAttributes(r.attributes, TL_stars.starGiftAttributeModel.class));
-                        backdropAttributes.addAll(findAttributes(r.attributes, TL_stars.starGiftAttributeBackdrop.class));
-                        patternAttributes.addAll(findAttributes(r.attributes, TL_stars.starGiftAttributePattern.class));
-                        attributes_hash = r.attributes_hash;
-                    }
-                    // a first page replaces the counters even when empty: an explicitly picked source that is off
-                    // comes with none, and the previous source's counts must not stay
-                    if (!r.counters.isEmpty() || TextUtils.isEmpty(offset)) {
-                        backdropAttributesCounter.clear();
-                        patternAttributesCounter.clear();
-                        modelAttributesCounter.clear();
-                        for (final TL_stars.starGiftAttributeCounter counter : r.counters) {
-                            if (counter.attribute instanceof TL_stars.starGiftAttributeIdBackdrop) {
-                                backdropAttributesCounter.put(counter.attribute.backdrop_id, counter.count);
-                            } else if (counter.attribute instanceof TL_stars.starGiftAttributeIdPattern) {
-                                patternAttributesCounter.put(counter.attribute.document_id, counter.count);
-                            } else if (counter.attribute instanceof TL_stars.starGiftAttributeIdModel) {
-                                modelAttributesCounter.put(counter.attribute.document_id, counter.count);
-                            }
-                        }
-                    }
-
-                    if (onUpdate != null) {
-                        onUpdate.run(first);
-                    }
-                }
-            }));
+            reqId = ConnectionsManager.getInstance(account).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> onResaleGiftsLoaded(res, offset)));
         }
 
         private TL_stars.getResaleStarGifts buildRequest(String offset) {
@@ -2670,6 +2678,9 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                 if (currentListener != null) {
                     currentListener.run();
                 }
+            }
+            public void opexNotifyUpdated(boolean first) {
+                update(first);
             }
             private Runnable currentListener;
             public void listen(Runnable listener) {

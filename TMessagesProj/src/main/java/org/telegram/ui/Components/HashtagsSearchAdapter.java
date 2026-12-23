@@ -44,9 +44,7 @@ public class HashtagsSearchAdapter extends UniversalAdapter {
             items.add(UItem.asFlicker(-4, FlickerLoadingView.DIALOG_TYPE));
         }
         if (!hadStories && hasStories) {
-            AndroidUtilities.runOnUIThread(() -> {
-                scrollToTop(true);
-            });
+            AndroidUtilities.runOnUIThread(this::opexScrollToTop);
         }
     }
 
@@ -195,6 +193,10 @@ public class HashtagsSearchAdapter extends UniversalAdapter {
             }
         }
         return false;
+    }
+
+    public void opexScrollToTop() {
+        scrollToTop(true);
     }
 
     protected void scrollToTop(boolean ifAtTop) {

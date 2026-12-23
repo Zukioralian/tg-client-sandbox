@@ -149,6 +149,15 @@ import java.util.Locale;
 import java.util.Objects;
 
 public class PremiumPreviewFragment extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+
+    public void onPremiumContactSettingUpdated(TLRPC.TL_error err, TLObject res) {
+        if (err != null) {
+            BulletinFactory.showError(err);
+        } else if (!(res instanceof TLRPC.TL_boolTrue)) {
+            BulletinFactory.of(PremiumPreviewFragment.this).createErrorBulletin(getString(R.string.UnknownError)).show();
+        }
+    }
+
     public final static String TRANSACTION_PATTERN = "^(.*?)(?:\\.\\.\\d*|)$";
     private final static boolean IS_PREMIUM_TIERS_UNAVAILABLE = false;
 
@@ -850,13 +859,7 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
 
                 TL_account.toggleSponsoredMessages req = new TL_account.toggleSponsoredMessages();
                 req.enabled = userFull.sponsored_enabled;
-                getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (err != null) {
-                        BulletinFactory.showError(err);
-                    } else if (!(res instanceof TLRPC.TL_boolTrue)) {
-                        BulletinFactory.of(PremiumPreviewFragment.this).createErrorBulletin(getString(R.string.UnknownError)).show();
-                    }
-                }));
+                getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> onPremiumContactSettingUpdated(err, res)));
 
                 getMessagesStorage().updateUserInfo(userFull, false);
                 return;

@@ -1354,6 +1354,11 @@ public class GroupCallRenderersContainer extends FrameLayout {
     }
 
     long lastUpdateTooltipTime;
+
+    public void opexUpdateVisibleParticipant() {
+        updateTooltipRunnbale = null;
+        setVisibleParticipant(true);
+    }
     Runnable updateTooltipRunnbale;
 
     public void setVisibleParticipant(boolean animated) {
@@ -1368,10 +1373,7 @@ public class GroupCallRenderersContainer extends FrameLayout {
         int currenAccount = groupCallActivity.getCurrentAccount();
         if (System.currentTimeMillis() - lastUpdateTooltipTime < 500) {
             if (updateTooltipRunnbale == null) {
-                AndroidUtilities.runOnUIThread(updateTooltipRunnbale = () -> {
-                    updateTooltipRunnbale = null;
-                    setVisibleParticipant(true);
-                }, System.currentTimeMillis() - lastUpdateTooltipTime + 50);
+                AndroidUtilities.runOnUIThread(updateTooltipRunnbale = this::opexUpdateVisibleParticipant, System.currentTimeMillis() - lastUpdateTooltipTime + 50);
             }
             return;
         }

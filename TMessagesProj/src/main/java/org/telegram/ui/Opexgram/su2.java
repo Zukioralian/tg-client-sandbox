@@ -46,9 +46,9 @@ public final class su2 extends iu2 {
         byte b = 2;
         Object obj2 = null;
         if (z && z2) {
-            ad1Var = new ad1((tn1) pu2Var, (nu2) pu2Var, r6);
+            ad1Var = new ad1((tn1) pu2Var, (nu2) pu2Var, (byte) 0);
         } else if (z2) {
-            ad1Var = new ad1((tn1) pu2Var, obj2, r6);
+            ad1Var = new ad1((tn1) pu2Var, obj2, (byte) 0);
         } else if (z) {
             ad1Var = (nu2) pu2Var;
         } else {
@@ -97,7 +97,7 @@ public final class su2 extends iu2 {
         if (((ru2) obj) != null || (qu2Var = (qu2) this.c.get()) == null) {
             return;
         }
-        r6 = (this.d != 0 || this.e) ? (byte) 1 : (byte) 0;
+        boolean reentrant = this.d != 0 || this.e;
         hu2 c = c(pu2Var);
         this.d++;
         while (ru2Var.a.compareTo(c) < 0 && this.a.e.containsKey(pu2Var)) {
@@ -119,7 +119,7 @@ public final class su2 extends iu2 {
                 c = c(pu2Var);
             }
         }
-        if (r6 == 0) {
+        if (!reentrant) {
             g();
         }
         this.d--;

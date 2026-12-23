@@ -73,7 +73,7 @@ public final class op {
         if (elapsedRealtime - this.p >= 5) {
             int playState = this.d.getPlayState();
             if (playState != 1) {
-                long playbackHeadPosition = r4.getPlaybackHeadPosition() & 4294967295L;
+                long playbackHeadPosition = this.d.getPlaybackHeadPosition() & 4294967295L;
                 if (Build.VERSION.SDK_INT <= 29) {
                     if (playbackHeadPosition != 0 || this.q <= 0 || playState != 3) {
                         this.v = -9223372036854775807L;

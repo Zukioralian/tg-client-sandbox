@@ -61,6 +61,12 @@ public class PollAddOptionFieldLayout extends FrameLayout implements ViewTreeObs
     private final FrameLayout.LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT);
     private final SimpleTextView limitTextView;
 
+    public void opexSetAttachedMedia(PollAttachedMedia media) {
+        attachedMedia = media;
+        attachButton.setAttachedMedia(media, true);
+        AndroidUtilities.runOnUIThread(() -> AndroidUtilities.showKeyboard(textView), 200);
+    }
+
     private PollAttachedMedia attachedMedia;
     public ChatMessageCell cellToWatch;
     private int messageIdToWatch;
@@ -190,13 +196,7 @@ public class PollAddOptionFieldLayout extends FrameLayout implements ViewTreeObs
         ThemeBind.selectorBackground(attachButton, Theme.createSelectorDrawable(Theme.getColor(Theme.key_stickers_menuSelector, resourcesProvider)), null, ThemeBind.of(Theme.key_stickers_menuSelector), resourcesProvider);
         attachButton.setOnClickListener(v -> ChatAttachAlertPollLayout.openPollAttachMenu(fragment,
             ChatAttachAlertPollLayout.getStartLayoutForMedia(attachedMedia),
-            ChatAttachAlertPollLayout.getAllowedLayoutsForIndex(0), media -> {
-                attachedMedia = media;
-                attachButton.setAttachedMedia(media, true);
-                AndroidUtilities.runOnUIThread(() -> {
-                    AndroidUtilities.showKeyboard(textView);
-                }, 200);
-            }, null));
+            ChatAttachAlertPollLayout.getAllowedLayoutsForIndex(0), this::opexSetAttachedMedia, null));
         ScaleStateListAnimator.apply(attachButton);
 
         limitTextView = new SimpleTextView(getContext());

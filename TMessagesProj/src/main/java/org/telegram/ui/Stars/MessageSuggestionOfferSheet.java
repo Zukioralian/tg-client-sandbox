@@ -236,11 +236,7 @@ public class MessageSuggestionOfferSheet extends BottomSheet {
             publishingTimeOutline.attachEditText(publishingTimeField);
             publishingTimeOutline.addView(publishingTimeField, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP, 0, 0, 48, 0));
             ScaleStateListAnimator.apply(publishingTimeOutline, .02f, 1.2f);
-            publishingTimeOutline.setOnClickListener(v -> AlertsCreator.createSuggestedMessageDatePickerDialog(context, selectedTime, (notify, scheduleDate, scheduleRepeatPeriod) -> {
-                if (notify) {
-                    setSelectedTime(scheduleDate, true);
-                }
-            }, resourcesProvider, AlertsCreator.SUGGEST_DATE_PICKER_MODE_EDIT).show());
+            publishingTimeOutline.setOnClickListener(v -> AlertsCreator.createSuggestedMessageDatePickerDialog(context, selectedTime, this::opexScheduleSelected, resourcesProvider, AlertsCreator.SUGGEST_DATE_PICKER_MODE_EDIT).show());
             bodyLayout.addView(publishingTimeOutline, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 58, 18, 24, 18, 0));
 
             ImageView iconArrow = new ImageView(context);
@@ -332,6 +328,12 @@ public class MessageSuggestionOfferSheet extends BottomSheet {
                 starsCountEditOutline.animateSelection(starsCountEditField.isFocused(), !TextUtils.isEmpty(starsCountEditField.getText()));
             }
         });
+    }
+
+    public void opexScheduleSelected(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+        if (notify) {
+            setSelectedTime(scheduleDate, true);
+        }
     }
 
     private void setSelectedTime(long selectedTime, boolean animated) {

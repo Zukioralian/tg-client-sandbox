@@ -711,7 +711,7 @@ public final class we4 extends UniversalFragment {
             }
             xe4.d();
             int contrast = xe4.g;
-            items.add(bo4.a(73, LocaleController.getString(R.string.OpexgramChatBoxContrast), 5, 100, contrast, contrast != 40, new m7((byte) 12), new re4(this, (byte) 0), new se4(this, (byte) 0)));
+            items.add(bo4.a(73, LocaleController.getString(R.string.OpexgramChatBoxContrast), 5, 100, 1, contrast, contrast != 40, new m7((byte) 12), new re4(this, (byte) 0), new se4(this, (byte) 0)));
         }
         x93.r(R.string.OpexgramChatBoxInfo, -16, items);
 
@@ -719,11 +719,11 @@ public final class we4 extends UniversalFragment {
         items.add(y(43, R.string.OpexgramSwipeHidesKeyboard, uf4.i("swipe_hide_keyboard", false)));
         items.add(UItem.asButton(56, dp4.b(LocaleController.getString(R.string.OpexgramSwipeActions)), u()));
 
-        ag4 outAction = bg4.b.get(bg4.a(true));
+        ag4 outAction = (ag4) bg4.b.get(bg4.a(true));
         String outVal = outAction == null ? "" : LocaleController.getString(outAction.b);
         items.add(UItem.asButton(30, LocaleController.getString(R.string.OpexgramDoubleTapOutgoing), outVal));
 
-        ag4 inAction = bg4.b.get(bg4.a(false));
+        ag4 inAction = (ag4) bg4.b.get(bg4.a(false));
         String inVal = inAction == null ? "" : LocaleController.getString(inAction.b);
         items.add(UItem.asButton(31, LocaleController.getString(R.string.OpexgramDoubleTapIncoming), inVal));
 
@@ -735,7 +735,7 @@ public final class we4 extends UniversalFragment {
         items.add(y(104, R.string.OpexgramSelectionFast, uf4.d()));
         if (uf4.d()) {
             int speed = of4.h(4, 2, 8, -0x851078721628L);
-            items.add(bo4.a(153, LocaleController.getString(R.string.OpexgramSelectionSpeed), 2, 8, speed, speed != 4, new m7((byte) 17), new jd4((byte) 10), new se4(this, (byte) 14)));
+            items.add(bo4.a(153, LocaleController.getString(R.string.OpexgramSelectionSpeed), 2, 8, 1, speed, speed != 4, new m7((byte) 17), new jd4((byte) 10), new se4(this, (byte) 14)));
         }
         items.add(UItem.asShadow(-33, null));
 
@@ -868,7 +868,8 @@ public final class we4 extends UniversalFragment {
         } else {
             nh4.d();
             int activeCount = 0;
-            for (lh4 effect : nh4.b.values()) {
+            for (Object value : nh4.b.values()) {
+                lh4 effect = (lh4) value;
                 int idx = effect.f;
                 if (nh4.j[idx] && !nh4.k[idx].a()) {
                     activeCount++;
@@ -1724,7 +1725,8 @@ public final class we4 extends UniversalFragment {
             ArrayList<ag4> list;
             synchronized (bg4.class) {
                 list = new ArrayList<>(bg4.b.size());
-                for (ag4 action : bg4.b.values()) {
+                for (Object value : bg4.b.values()) {
+                    ag4 action = (ag4) value;
                     if (outgoing || !"edit".equals(action.a)) {
                         list.add(action);
                     }

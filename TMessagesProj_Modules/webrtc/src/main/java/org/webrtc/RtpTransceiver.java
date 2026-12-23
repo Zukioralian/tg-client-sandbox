@@ -120,9 +120,37 @@ public class RtpTransceiver {
     cachedReceiver = RtpTransceiverJni.get().getReceiver(nativeRtpTransceiver);
   }
 
+  public static MediaStreamTrack.MediaType opexGetMediaType(long transceiver) {
+    return RtpTransceiverJni.get().getMediaType(transceiver);
+  }
+
+  public static String opexGetMid(long transceiver) {
+    return RtpTransceiverJni.get().getMid(transceiver);
+  }
+
+  public static Boolean opexIsStopped(long transceiver) {
+    return RtpTransceiverJni.get().stopped(transceiver);
+  }
+
+  public static RtpTransceiverDirection opexGetDirection(long transceiver) {
+    return RtpTransceiverJni.get().direction(transceiver);
+  }
+
+  public static RtpTransceiverDirection opexGetCurrentDirection(long transceiver) {
+    return RtpTransceiverJni.get().currentDirection(transceiver);
+  }
+
+  public static void opexStopInternal(long transceiver) {
+    RtpTransceiverJni.get().stopInternal(transceiver);
+  }
+
+  public static void opexStopStandard(long transceiver) {
+    RtpTransceiverJni.get().stopStandard(transceiver);
+  }
+
   /** Media type of the transceiver. Any sender(s)/receiver(s) will have this type as well. */
   public MediaStreamTrack.MediaType getMediaType() {
-    return lifecycleLock.call(transceiver -> RtpTransceiverJni.get().getMediaType(transceiver));
+    return lifecycleLock.call(RtpTransceiver::opexGetMediaType);
   }
 
   /**
@@ -132,7 +160,7 @@ public class RtpTransceiver {
    * https://w3c.github.io/webrtc-pc/#dom-rtcrtptransceiver-mid
    */
   public String getMid() {
-    return lifecycleLock.call(transceiver -> RtpTransceiverJni.get().getMid(transceiver));
+    return lifecycleLock.call(RtpTransceiver::opexGetMid);
   }
 
   /**
@@ -162,7 +190,7 @@ public class RtpTransceiver {
    * https://w3c.github.io/webrtc-pc/#dom-rtcrtptransceiver-stopped
    */
   public boolean isStopped() {
-    return lifecycleLock.call(transceiver -> RtpTransceiverJni.get().stopped(transceiver));
+    return lifecycleLock.call(RtpTransceiver::opexIsStopped);
   }
 
   /**
@@ -171,7 +199,7 @@ public class RtpTransceiver {
    * https://w3c.github.io/webrtc-pc/#dom-rtcrtptransceiver-direction
    */
   public RtpTransceiverDirection getDirection() {
-    return lifecycleLock.call(transceiver -> RtpTransceiverJni.get().direction(transceiver));
+    return lifecycleLock.call(RtpTransceiver::opexGetDirection);
   }
 
   /**
@@ -181,7 +209,7 @@ public class RtpTransceiver {
    * https://w3c.github.io/webrtc-pc/#dom-rtcrtptransceiver-currentdirection
    */
   public RtpTransceiverDirection getCurrentDirection() {
-    return lifecycleLock.call(transceiver -> RtpTransceiverJni.get().currentDirection(transceiver));
+    return lifecycleLock.call(RtpTransceiver::opexGetCurrentDirection);
   }
 
   /**
@@ -200,7 +228,7 @@ public class RtpTransceiver {
    * procedure, stop() will be equivalent to StopStandard.
    */
   public void stop() {
-    lifecycleLock.run(transceiver -> RtpTransceiverJni.get().stopInternal(transceiver));
+    lifecycleLock.run(RtpTransceiver::opexStopInternal);
   }
 
   public RtcError setCodecPreferences(List<RtpCapabilities.CodecCapability> codecs) {
@@ -213,7 +241,7 @@ public class RtpTransceiver {
    * state.
    */
   public void stopInternal() {
-    lifecycleLock.run(transceiver -> RtpTransceiverJni.get().stopInternal(transceiver));
+    lifecycleLock.run(RtpTransceiver::opexStopInternal);
   }
 
   /**
@@ -224,7 +252,7 @@ public class RtpTransceiver {
    * https://w3c.github.io/webrtc-pc/#dom-rtcrtptransceiver-stop
    */
   public void stopStandard() {
-    lifecycleLock.run(transceiver -> RtpTransceiverJni.get().stopStandard(transceiver));
+    lifecycleLock.run(RtpTransceiver::opexStopStandard);
   }
 
   @CalledByNative

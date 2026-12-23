@@ -77,6 +77,26 @@ import java.util.Set;
 
 public class RichEditorListView extends UniversalRecyclerView {
 
+    public void onCodeLanguageSelected(BlockRow row, String lng) {
+        updateLanguageOf(row, lng)
+                    ;
+    }
+
+    public void restoreQuotedRowSelection(BlockRow fromRow, BlockRow toRow) {
+        reselectRowRange(fromRow, toRow);
+    }
+
+    public void onTableCellMenuDismissed(ItemOptions o, RichTableCell table) {
+        if (tableCellMenu != o) return;
+        tableCellMenu = null;
+        if (clearDraggedMultiCellSelectionOnMenuDismiss
+                && activeCellSelectionTable == table
+                && table.hasCellSelection()) {
+            exitCellSelectionMode();
+        }
+    }
+
+
     public interface Delegate {
         ItemOptions makeMenu(View anchor);
         void onSelectionChanged();
@@ -3372,15 +3392,7 @@ public class RichEditorListView extends UniversalRecyclerView {
             });
             tableStyleItems[1] = o.getLast();
         }
-        o.setOnDismiss(() -> {
-            if (tableCellMenu != o) return;
-            tableCellMenu = null;
-            if (clearDraggedMultiCellSelectionOnMenuDismiss
-                    && activeCellSelectionTable == table
-                    && table.hasCellSelection()) {
-                exitCellSelectionMode();
-            }
-        });
+        o.setOnDismiss(() -> onTableCellMenuDismissed(o, table));
         tableCellMenu = o;
         o.show();
     }
@@ -3561,13 +3573,15 @@ public class RichEditorListView extends UniversalRecyclerView {
         }
     }
 
+    public void opexAddLatex(String source) {
+        if (TextUtils.isEmpty(source)) return;
+        final TL_iv.pageBlockMath newMath = new TL_iv.pageBlockMath();
+        newMath.source = source;
+        addBlock(newMath);
+    }
+
     private void openLatexEditorAndAdd() {
-        ChatAttachAlertRichLayout.showEditLatexSheet(getContext(), "", source -> {
-            if (TextUtils.isEmpty(source)) return;
-            final TL_iv.pageBlockMath newMath = new TL_iv.pageBlockMath();
-            newMath.source = source;
-            addBlock(newMath);
-        }, resourcesProvider);
+        ChatAttachAlertRichLayout.showEditLatexSheet(getContext(), "", this::opexAddLatex, resourcesProvider);
     }
 
     private final RichEditorHistory.Delegate historyDelegate = new RichEditorHistory.Delegate() {
@@ -5475,8 +5489,7 @@ public class RichEditorListView extends UniversalRecyclerView {
             o.addChecked(
                 TextUtils.equals(lng, pre.language),
                 MessageObject.TextLayoutBlock.capitalizeLanguage(lng),
-                () -> updateLanguageOf(row, lng)
-            );
+                () -> onCodeLanguageSelected(row, lng));
         }
         o.show();
     }
@@ -5606,7 +5619,7 @@ public class RichEditorListView extends UniversalRecyclerView {
         adapter.update(false);
         if (history != null) history.record();
         if (wasSelecting) {
-            post(() -> reselectRowRange(fromRow, toRow));
+            post(() -> restoreQuotedRowSelection(fromRow, toRow));
         } else {
             post(() -> focusRow(fromRow));
         }

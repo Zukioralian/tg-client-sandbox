@@ -70,6 +70,47 @@ import java.util.Collections;
 
 public class OAuthSheet {
 
+    public static void onMatchCodeSelected(String[] selectedMatchCode, Runnable accept, String code) {
+        selectedMatchCode[0] = code;
+        accept.run();
+    }
+
+    public static void onMatchCodeStickersLoaded(ArrayList<String> match_codes, BackupImageView[] buttons, TLRPC.TL_messages_stickerSet set) {
+        if (set == null || set.set == null) return;
+        for (int i = 0; i < match_codes.size(); ++i) {
+            final String code = match_codes.get(i);
+
+            TLRPC.Document document = null;
+            for (int k = 0; k < set.packs.size(); ++k) {
+                if (!set.packs.get(k).documents.isEmpty() && TextUtils.equals(set.packs.get(k).emoticon, code)) {
+                    long documentId = set.packs.get(k).documents.get(0);
+                    for (int j = 0; j < set.documents.size(); ++j) {
+                        if (set.documents.get(j).id == documentId) {
+                            document = set.documents.get(j);
+                            break;
+                        }
+                    }
+                    break;
+                }
+            }
+
+            if (document != null) {
+                final int size = 40;
+                final Drawable thumb = Emoji.getEmojiBigDrawable(code);
+                final TLRPC.PhotoSize photoSize = FileLoader.getClosestPhotoSizeWithSize(document.thumbs, size);
+                buttons[i].setImage(
+                    ImageLocation.getForDocument(document),
+                    size + "_" + size,
+                    ImageLocation.getForDocument(photoSize, document),
+                    size + "_" + size,
+                    thumb,
+                    null
+                );
+            }
+        }
+    }
+
+
     private static BottomSheet showing;
 
     public static void handle(boolean external, int currentAccount, TLRPC.TL_messages_requestUrlAuth request, TLRPC.UrlAuthResult result) {
@@ -466,10 +507,7 @@ public class OAuthSheet {
         };
         final Runnable beforeAccept = () -> {
             if (!r.match_codes.isEmpty() && TextUtils.isEmpty(selectedMatchCode[0])) {
-                showMatchCodeSheet(context, currentAccount, r.match_codes, r.domain, code -> {
-                    selectedMatchCode[0] = code;
-                    accept.run();
-                }, true, () -> {}, fragment.getResourceProvider());
+                showMatchCodeSheet(context, currentAccount, r.match_codes, r.domain, code -> onMatchCodeSelected(selectedMatchCode, accept, code), true, () -> {}, fragment.getResourceProvider());
             } else {
                 accept.run();
             }
@@ -673,40 +711,7 @@ public class OAuthSheet {
         }
         final TLRPC.TL_inputStickerSetShortName inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
         inputStickerSetShortName.short_name = "RestrictedEmoji";
-        MediaDataController.getInstance(accountForEmoji).getStickerSet(inputStickerSetShortName, null, false, set -> {
-            if (set == null || set.set == null) return;
-            for (int i = 0; i < match_codes.size(); ++i) {
-                final String code = match_codes.get(i);
-
-                TLRPC.Document document = null;
-                for (int k = 0; k < set.packs.size(); ++k) {
-                    if (!set.packs.get(k).documents.isEmpty() && TextUtils.equals(set.packs.get(k).emoticon, code)) {
-                        long documentId = set.packs.get(k).documents.get(0);
-                        for (int j = 0; j < set.documents.size(); ++j) {
-                            if (set.documents.get(j).id == documentId) {
-                                document = set.documents.get(j);
-                                break;
-                            }
-                        }
-                        break;
-                    }
-                }
-
-                if (document != null) {
-                    final int size = 40;
-                    final Drawable thumb = Emoji.getEmojiBigDrawable(code);
-                    final TLRPC.PhotoSize photoSize = FileLoader.getClosestPhotoSizeWithSize(document.thumbs, size);
-                    buttons[i].setImage(
-                        ImageLocation.getForDocument(document),
-                        size + "_" + size,
-                        ImageLocation.getForDocument(photoSize, document),
-                        size + "_" + size,
-                        thumb,
-                        null
-                    );
-                }
-            }
-        });
+        MediaDataController.getInstance(accountForEmoji).getStickerSet(inputStickerSetShortName, null, false, set -> onMatchCodeStickersLoaded(match_codes, buttons, set));
 
         titleView.setText(getString(emojis ? R.string.BotAuthSelectEmoji : R.string.BotAuthSelectCode));
 

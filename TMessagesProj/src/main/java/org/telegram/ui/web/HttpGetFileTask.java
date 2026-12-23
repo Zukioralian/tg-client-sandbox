@@ -150,7 +150,7 @@ public class HttpGetFileTask extends AsyncTask<String, Void, File> {
                     }
 
                     if (progressCallback != null) {
-                        AndroidUtilities.runOnUIThread(() -> progressCallback.run(1.0f));
+                        AndroidUtilities.runOnUIThread(this::opexReportCompleteProgress);
                     }
                 }
 
@@ -168,6 +168,10 @@ public class HttpGetFileTask extends AsyncTask<String, Void, File> {
         }
         this.exception = new RuntimeException("too many retries");
         return null;
+    }
+
+    public void opexReportCompleteProgress() {
+        progressCallback.run(1.0f);
     }
 
     @Override

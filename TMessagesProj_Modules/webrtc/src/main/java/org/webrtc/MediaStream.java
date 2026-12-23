@@ -96,25 +96,26 @@ public class MediaStream {
 
   @CalledByNative
   public void dispose() {
-    lifecycleLock.dispose(
-        nativeStream -> {
-          // Remove and release previously added audio and video tracks.
-          while (!audioTracks.isEmpty()) {
-            AudioTrack track = audioTracks.get(0 /* index */);
-            removeTrack(track);
-            track.dispose();
-          }
-          while (!videoTracks.isEmpty()) {
-            VideoTrack track = videoTracks.get(0 /* index */);
-            removeTrack(track);
-            track.dispose();
-          }
-          // Remove, but do not release preserved video tracks.
-          while (!preservedVideoTracks.isEmpty()) {
-            removeTrack(preservedVideoTracks.get(0 /* index */));
-          }
-          JniCommon.nativeReleaseRef(nativeStream);
-        });
+    lifecycleLock.dispose(this::opexDisposeStream);
+  }
+
+  public void opexDisposeStream(long nativeStream) {
+    // Remove and release previously added audio and video tracks.
+    while (!audioTracks.isEmpty()) {
+      AudioTrack track = audioTracks.get(0 /* index */);
+      removeTrack(track);
+      track.dispose();
+    }
+    while (!videoTracks.isEmpty()) {
+      VideoTrack track = videoTracks.get(0 /* index */);
+      removeTrack(track);
+      track.dispose();
+    }
+    // Remove, but do not release preserved video tracks.
+    while (!preservedVideoTracks.isEmpty()) {
+      removeTrack(preservedVideoTracks.get(0 /* index */));
+    }
+    JniCommon.nativeReleaseRef(nativeStream);
   }
 
   public String getId() {

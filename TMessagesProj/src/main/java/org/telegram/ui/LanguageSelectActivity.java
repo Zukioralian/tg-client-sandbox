@@ -122,6 +122,60 @@ public class LanguageSelectActivity extends BaseFragment implements Notification
         return true;
     }
 
+    public boolean opexLanguageLongClicked(View view, int position) {
+        try {
+            if (getParentActivity() == null || parentLayout == null || !(view instanceof TextRadioCell)) {
+                return false;
+            }
+            boolean search = listView.getAdapter() == searchListViewAdapter;
+            if (!search) {
+                position -= languagesStartsPosition; // (7 - (!(getChatValue() || getContextValue()) ? 1 : 0) - (getMessagesController().premiumFeaturesBlocked() ? 1 : 0));
+            }
+            LocaleController.LocaleInfo localeInfo;
+            if (search) {
+                localeInfo = searchResult.get(position);
+            } else if (!unofficialLanguages.isEmpty() && position >= 0 && position < unofficialLanguages.size()) {
+                localeInfo = unofficialLanguages.get(position);
+            } else {
+                if (!unofficialLanguages.isEmpty()) {
+                    position -= unofficialLanguages.size() + 1;
+                }
+                localeInfo = sortedLanguages.get(position);
+            }
+            if (localeInfo == null || localeInfo.pathToFile == null || localeInfo.isRemote() && localeInfo.serverIndex != Integer.MAX_VALUE) {
+                return false;
+            }
+            final LocaleController.LocaleInfo finalLocaleInfo = localeInfo;
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setTitle(LocaleController.getString(R.string.DeleteLocalizationTitle));
+            builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString("DeleteLocalizationText", R.string.DeleteLocalizationText, localeInfo.name)));
+            builder.setPositiveButton(LocaleController.getString(R.string.Delete), (dialogInterface, i) -> {
+                if (LocaleController.getInstance().deleteLanguage(finalLocaleInfo, currentAccount)) {
+                    fillLanguages();
+                    if (searchResult != null) {
+                        searchResult.remove(finalLocaleInfo);
+                    }
+                    if (listAdapter != null) {
+                        listAdapter.notifyDataSetChanged();
+                    }
+                    if (searchListViewAdapter != null) {
+                        searchListViewAdapter.notifyDataSetChanged();
+                    }
+                }
+            });
+            builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+            AlertDialog alertDialog = builder.create();
+            showDialog(alertDialog);
+            TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (button != null) {
+                ThemeBind.textColor(button, Theme.key_text_RedBold);
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        return true;
+    }
+
     @Override
     public View createView(Context context) {
         setHasOwnBackground(true);
@@ -362,59 +416,7 @@ public class LanguageSelectActivity extends BaseFragment implements Notification
             }
         });
 
-        listView.setOnItemLongClickListener((view, position) -> {
-            try {
-                if (getParentActivity() == null || parentLayout == null || !(view instanceof TextRadioCell)) {
-                    return false;
-                }
-                boolean search = listView.getAdapter() == searchListViewAdapter;
-                if (!search) {
-                    position -= languagesStartsPosition; // (7 - (!(getChatValue() || getContextValue()) ? 1 : 0) - (getMessagesController().premiumFeaturesBlocked() ? 1 : 0));
-                }
-                LocaleController.LocaleInfo localeInfo;
-                if (search) {
-                    localeInfo = searchResult.get(position);
-                } else if (!unofficialLanguages.isEmpty() && position >= 0 && position < unofficialLanguages.size()) {
-                    localeInfo = unofficialLanguages.get(position);
-                } else {
-                    if (!unofficialLanguages.isEmpty()) {
-                        position -= unofficialLanguages.size() + 1;
-                    }
-                    localeInfo = sortedLanguages.get(position);
-                }
-                if (localeInfo == null || localeInfo.pathToFile == null || localeInfo.isRemote() && localeInfo.serverIndex != Integer.MAX_VALUE) {
-                    return false;
-                }
-                final LocaleController.LocaleInfo finalLocaleInfo = localeInfo;
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setTitle(LocaleController.getString(R.string.DeleteLocalizationTitle));
-                builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString("DeleteLocalizationText", R.string.DeleteLocalizationText, localeInfo.name)));
-                builder.setPositiveButton(LocaleController.getString(R.string.Delete), (dialogInterface, i) -> {
-                    if (LocaleController.getInstance().deleteLanguage(finalLocaleInfo, currentAccount)) {
-                        fillLanguages();
-                        if (searchResult != null) {
-                            searchResult.remove(finalLocaleInfo);
-                        }
-                        if (listAdapter != null) {
-                            listAdapter.notifyDataSetChanged();
-                        }
-                        if (searchListViewAdapter != null) {
-                            searchListViewAdapter.notifyDataSetChanged();
-                        }
-                    }
-                });
-                builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-                AlertDialog alertDialog = builder.create();
-                showDialog(alertDialog);
-                TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                if (button != null) {
-                    ThemeBind.textColor(button, Theme.key_text_RedBold);
-                }
-            } catch (Exception e) {
-                FileLog.e(e);
-            }
-            return true;
-        });
+        listView.setOnItemLongClickListener(this::opexLanguageLongClicked);
 
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override

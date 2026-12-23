@@ -5732,6 +5732,11 @@ public class QrShareView extends View {
     private long giftOpenAt; // the gifts layer's opening (the empty-state dog's pop-in) // when the real dog first had a frame (crossfade from the bundled fallback)
 
     /** The empty-state dog: the first custom emoji of the "Redo_edc21keMa" pack (null while loading / offline). */
+    public void opexDogStickerSetLoaded(TLRPC.TL_messages_stickerSet set) {
+        if (set != null && set.documents != null && !set.documents.isEmpty()) dogDoc = set.documents.get(0);
+        invalidate();
+    }
+
     private TLRPC.Document emptyDogDocument() {
         if (dogDoc != null) return dogDoc;
         if (dogInput == null) {
@@ -5740,10 +5745,7 @@ public class QrShareView extends View {
         }
         if (dogSetRequested) return null; // one request; the callback fills dogDoc (offline: the Lottie fallback stays)
         dogSetRequested = true;
-        final TLRPC.TL_messages_stickerSet set = org.telegram.messenger.MediaDataController.getInstance(currentAccount).getStickerSet(dogInput, null, false, r -> {
-            if (r != null && r.documents != null && !r.documents.isEmpty()) dogDoc = r.documents.get(0);
-            invalidate();
-        });
+        final TLRPC.TL_messages_stickerSet set = org.telegram.messenger.MediaDataController.getInstance(currentAccount).getStickerSet(dogInput, null, false, this::opexDogStickerSetLoaded);
         if (set != null && set.documents != null && !set.documents.isEmpty()) dogDoc = set.documents.get(0);
         return dogDoc;
     }

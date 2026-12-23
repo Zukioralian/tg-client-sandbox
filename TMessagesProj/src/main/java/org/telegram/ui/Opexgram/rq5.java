@@ -3,6 +3,25 @@ import android.graphics.Paint;
 import android.view.View;
 
 public abstract /* synthetic */ class rq5 {
+    public static String F(int state) {
+        switch (state) {
+            case 1: return "NONE";
+            case 2: return "ADDING";
+            case 3: return "REMOVING";
+            default: return "null";
+        }
+    }
+
+    public static String G(int state) {
+        switch (state) {
+            case 1: return "REMOVED";
+            case 2: return "VISIBLE";
+            case 3: return "GONE";
+            case 4: return "INVISIBLE";
+            default: return "null";
+        }
+    }
+
     public static sw6 a(uw6 source, pt0 type, w41 options) {
         options.getClass();
         Class<?> clazz = type.a();
@@ -38,7 +57,7 @@ public abstract /* synthetic */ class rq5 {
         return new q61(builder.f());
     }
 
-    public static int f(fm6 output, j81 input, int length, boolean allowEndOfInput) {
+    public static int f(fm6 output, j81 input, int length, boolean allowEndOfInput) throws java.io.IOException {
         return output.sampleData(input, length, allowEndOfInput, 0);
     }
 

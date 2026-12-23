@@ -1306,6 +1306,16 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
         AndroidUtilities.cancelRunOnUIThread(checkRunnable);
     }
 
+    public void opexKeyboardHeightChanged(Integer keyboardHeight) {
+        if (getContext() == null) return;
+        final boolean landscape = getContext().getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+        keyboardHeight -= AndroidUtilities.navigationBarHeight;
+        if (SharedConfig.passcodeType == SharedConfig.PASSCODE_TYPE_PASSWORD) {
+            passwordFrameLayout.animate().translationY(keyboardHeight <= dp(20) ? 0 : (getHeight() - keyboardHeight) / 2f - passwordFrameLayout.getHeight() / (landscape ? 1f : 2f) - passwordFrameLayout.getTop()).setDuration(320).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).start();
+            imageView.animate().alpha(keyboardHeight <= dp(20) ? 1f : 0f).setDuration(320).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
+        }
+    }
+
     private KeyboardNotifier keyboardNotifier;
     @Override
     protected void onAttachedToWindow() {
@@ -1317,15 +1327,7 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
         }
 
         if (keyboardNotifier == null && getParent() instanceof View) {
-            keyboardNotifier = new KeyboardNotifier((View) getParent(), keyboardHeight -> {
-                if (getContext() == null) return;
-                final boolean landscape = getContext().getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
-                keyboardHeight -= AndroidUtilities.navigationBarHeight;
-                if (SharedConfig.passcodeType == SharedConfig.PASSCODE_TYPE_PASSWORD) {
-                    passwordFrameLayout.animate().translationY(keyboardHeight <= dp(20) ? 0 : (getHeight() - keyboardHeight) / 2f - passwordFrameLayout.getHeight() / (landscape ? 1f : 2f) - passwordFrameLayout.getTop()).setDuration(320).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).start();
-                    imageView.animate().alpha(keyboardHeight <= dp(20) ? 1f : 0f).setDuration(320).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
-                }
-            });
+            keyboardNotifier = new KeyboardNotifier((View) getParent(), this::opexKeyboardHeightChanged);
         }
     }
 

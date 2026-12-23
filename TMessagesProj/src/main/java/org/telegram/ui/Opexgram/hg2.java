@@ -47,7 +47,7 @@ public final class hg2 implements fm6 {
     }
 
     @Override // fm6
-    public final int sampleData(j81 j81Var, int i, boolean z, int i2) {
+    public final int sampleData(j81 j81Var, int i, boolean z, int i2) throws java.io.IOException {
         int i3 = this.e + i;
         byte[] bArr = this.d;
         if (bArr.length < i3) {
@@ -104,7 +104,7 @@ public final class hg2 implements fm6 {
     }
 
     @Override // fm6
-    public final /* synthetic */ int sampleData(j81 j81Var, int i, boolean z) {
+    public final /* synthetic */ int sampleData(j81 j81Var, int i, boolean z) throws java.io.IOException {
         return rq5.f(this, j81Var, i, z);
     }
 

@@ -273,6 +273,48 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
         return false;
     }
 
+    public boolean opexMessageLongClicked(View view, int position) {
+        if (position >= startRow && position < endRow) {
+            try {
+                view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+            } catch (Exception ignore) {}
+            MessageObject message = messages.get(position - startRow);
+            final long did = MessageObject.getDialogId(message.messageOwner);
+            final boolean isDialog = DialogObject.isUserDialog(did);
+            final ArrayList<String> items = new ArrayList<>();
+            final ArrayList<Integer> actions = new ArrayList<>();
+            final ArrayList<Integer> icons = new ArrayList<>();
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), getResourceProvider());
+            if (message.isStory()) {
+                items.add(isDialog ? LocaleController.getString(R.string.OpenProfile) : LocaleController.getString(R.string.OpenChannel2));
+                icons.add(isDialog ? R.drawable.msg_openprofile : R.drawable.msg_channel);
+            } else {
+                items.add(LocaleController.getString(R.string.ViewMessage));
+                icons.add(R.drawable.msg_msgbubble3);
+            }
+            actions.add(0);
+            builder.setItems(items.toArray(new CharSequence[actions.size()]), AndroidUtilities.toIntArray(icons), (dialogInterface, i) -> {
+                if (message.isStory()) {
+                    presentFragment(isDialog ? ProfileActivity.of(did) : ChatActivity.of(did));
+                } else {
+                    Bundle args = new Bundle();
+                    if (isDialog) {
+                        args.putLong("user_id", did);
+                    } else {
+                        args.putLong("chat_id", -did);
+                    }
+                    args.putInt("message_id", message.getId());
+                    args.putBoolean("need_remove_previous_same_chat_activity", false);
+                    if (getMessagesController().checkCanOpenChat(args, this)) {
+                        presentFragment(new ChatActivity(args));
+                    }
+                }
+            });
+            showDialog(builder.create());
+        }
+        return false;
+    }
+
     @Override
     public View createView(Context context) {
         actionBar.setBackButtonImage(R.drawable.ic_ab_back);
@@ -347,47 +389,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
                 }
             }
         });
-        listView.setOnItemLongClickListener((view, position) -> {
-            if (position >= startRow && position < endRow) {
-                try {
-                    view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
-                } catch (Exception ignore) {}
-                MessageObject message = messages.get(position - startRow);
-                final long did = MessageObject.getDialogId(message.messageOwner);
-                final boolean isDialog = DialogObject.isUserDialog(did);
-                final ArrayList<String> items = new ArrayList<>();
-                final ArrayList<Integer> actions = new ArrayList<>();
-                final ArrayList<Integer> icons = new ArrayList<>();
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), getResourceProvider());
-                if (message.isStory()) {
-                    items.add(isDialog ? LocaleController.getString(R.string.OpenProfile) : LocaleController.getString(R.string.OpenChannel2));
-                    icons.add(isDialog ? R.drawable.msg_openprofile : R.drawable.msg_channel);
-                } else {
-                    items.add(LocaleController.getString(R.string.ViewMessage));
-                    icons.add(R.drawable.msg_msgbubble3);
-                }
-                actions.add(0);
-                builder.setItems(items.toArray(new CharSequence[actions.size()]), AndroidUtilities.toIntArray(icons), (dialogInterface, i) -> {
-                    if (message.isStory()) {
-                        presentFragment(isDialog ? ProfileActivity.of(did) : ChatActivity.of(did));
-                    } else {
-                        Bundle args = new Bundle();
-                        if (isDialog) {
-                            args.putLong("user_id", did);
-                        } else {
-                            args.putLong("chat_id", -did);
-                        }
-                        args.putInt("message_id", message.getId());
-                        args.putBoolean("need_remove_previous_same_chat_activity", false);
-                        if (getMessagesController().checkCanOpenChat(args, this)) {
-                            presentFragment(new ChatActivity(args));
-                        }
-                    }
-                });
-                showDialog(builder.create());
-            }
-            return false;
-        });
+        listView.setOnItemLongClickListener(this::opexMessageLongClicked);
 
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override

@@ -346,6 +346,22 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
         compactTextCells = compact;
     }
 
+    private boolean isFloatingHeader(View view) {
+        return listView != null && listView.floatsAboveSections(view);
+    }
+
+    public void applyBackground(View view, int viewType) {
+        if (!shouldApplyBackground(viewType)) {
+            return;
+        }
+        if (isFloatingHeader(view)) {
+            ThemeBind.clear(view);
+            view.setBackground(null);
+            return;
+        }
+        ThemeBind.backgroundColor(view, dialog ? Theme.key_dialogBackground : Theme.key_windowBackgroundWhite, themedColors);
+    }
+
     public boolean shouldApplyBackground(int viewType) {
         if (!applyBackground) return false;
         if (listView != null && listView.hasSections() && listView.getSectionsDrawBackground()) {
@@ -405,7 +421,6 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view;
-        final int key_background = dialog ? Theme.key_dialogBackground : Theme.key_windowBackgroundWhite;
         if (viewType >= UItem.factoryViewTypeStartsWith) {
             UItem.UItemFactory<?> factory = UItem.findFactory(viewType);
             if (factory != null) {
@@ -602,9 +617,7 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
                 view = new TextCheckCell2(context);
                 break;
         }
-        if (shouldApplyBackground(viewType)) {
-            ThemeBind.backgroundColor(view, key_background, themedColors);
-        }
+        applyBackground(view, viewType);
         return new RecyclerListView.Holder(view);
     }
 
@@ -619,6 +632,11 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
         UItem item = getItem(position);
         UItem nextItem = getItem(position + 1);
         return item != null && !item.hideDivider && nextItem != null && isShadow(nextItem.viewType) == isShadow(item.viewType);
+    }
+
+    public static boolean isHeader(int viewType) {
+        return viewType == VIEW_TYPE_HEADER || viewType == VIEW_TYPE_ANIMATED_HEADER
+                || viewType == VIEW_TYPE_BLACK_HEADER || viewType == VIEW_TYPE_LARGE_HEADER;
     }
 
     public static boolean isShadow(int viewType) {
@@ -1160,10 +1178,11 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
             final Object tag = holder.itemView.getTag(R.id.theme_generation);
             final int generation = ThemeBind.generation();
             if (shouldApplyBackground(holder.getItemViewType()) && (!(tag instanceof Integer) || (Integer) tag != generation)) {
-                final int key_background = dialog ? Theme.key_dialogBackground : Theme.key_windowBackgroundWhite;
-                holder.itemView.setBackgroundColor(getThemedColor(key_background));
+                applyBackground(holder.itemView, holder.getItemViewType());
             }
             holder.itemView.setTag(R.id.theme_generation, generation);
+        } else {
+            applyBackground(holder.itemView, holder.getItemViewType());
         }
     }
 

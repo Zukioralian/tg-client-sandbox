@@ -84,6 +84,131 @@ import me.vkryl.core.BitwiseUtils;
 
 public class MessagesStorage extends BaseController {
 
+    public void loadNextDeleteTask(LongSparseArray<ArrayList<Integer>> oldTask, LongSparseArray<ArrayList<Integer>> oldTaskMedia) {
+        loadNextDeleteTask(oldTask, oldTaskMedia, null, null);
+    }
+
+    public void loadNextDeleteTask(org.telegram.ui.Opexgram.m33 oldTask, org.telegram.ui.Opexgram.m33 oldTaskMedia) {
+        loadNextDeleteTask(null, null, oldTask, oldTaskMedia);
+    }
+
+    private void loadNextDeleteTask(LongSparseArray<ArrayList<Integer>> oldTask, LongSparseArray<ArrayList<Integer>> oldTaskMedia,
+            org.telegram.ui.Opexgram.m33 legacyTask, org.telegram.ui.Opexgram.m33 legacyTaskMedia) {
+        SQLiteCursor cursor = null;
+        try {
+            if (oldTask != null) {
+                for (int a = 0, N = oldTask.size(); a < N; a++) {
+                    database.executeFast(String.format(Locale.US, "DELETE FROM enc_tasks_v4 WHERE mid IN(%s) AND uid = %d AND media = 0", TextUtils.join(",", oldTask.valueAt(a)), oldTask.keyAt(a))).stepThis().dispose();
+                }
+            }
+            if (oldTaskMedia != null) {
+                for (int a = 0, N = oldTaskMedia.size(); a < N; a++) {
+                    database.executeFast(String.format(Locale.US, "DELETE FROM enc_tasks_v4 WHERE mid IN(%s) AND uid = %d AND media = 1", TextUtils.join(",", oldTaskMedia.valueAt(a)), oldTaskMedia.keyAt(a))).stepThis().dispose();
+                }
+            }
+            if (legacyTask != null) {
+                for (int i = 0, size = legacyTask.m(); i < size; i++) {
+                    database.executeFast(String.format(Locale.US, "DELETE FROM enc_tasks_v4 WHERE mid IN(%s) AND uid = %d AND media = 0", TextUtils.join(",", (Iterable<?>) legacyTask.n(i)), legacyTask.j(i))).stepThis().dispose();
+                }
+            }
+            if (legacyTaskMedia != null) {
+                for (int i = 0, size = legacyTaskMedia.m(); i < size; i++) {
+                    database.executeFast(String.format(Locale.US, "DELETE FROM enc_tasks_v4 WHERE mid IN(%s) AND uid = %d AND media = 1", TextUtils.join(",", (Iterable<?>) legacyTaskMedia.n(i)), legacyTaskMedia.j(i))).stepThis().dispose();
+                }
+            }
+            int date = 0;
+            LongSparseArray<ArrayList<Integer>> newTask = null;
+            LongSparseArray<ArrayList<Integer>> newTaskMedia = null;
+            cursor = database.queryFinalized("SELECT mid, date, media, uid FROM enc_tasks_v4 WHERE date = (SELECT min(date) FROM enc_tasks_v4)");
+            while (cursor.next()) {
+                int mid = cursor.intValue(0);
+                date = cursor.intValue(1);
+                int isMedia = cursor.intValue(2);
+                long uid = cursor.longValue(3);
+                boolean media;
+                if (isMedia == -1) {
+                    media = mid > 0;
+                } else {
+                    media = isMedia != 0;
+                }
+                LongSparseArray<ArrayList<Integer>> task;
+                if (media) {
+                    if (newTaskMedia == null) {
+                        newTaskMedia = new LongSparseArray<>();
+                    }
+                    task = newTaskMedia;
+                } else {
+                    if (newTask == null) {
+                        newTask = new LongSparseArray<>();
+                    }
+                    task = newTask;
+                }
+                ArrayList<Integer> arr = task.get(uid);
+                if (arr == null) {
+                    arr = new ArrayList<>();
+                    task.put(uid, arr);
+                }
+                arr.add(mid);
+            }
+            cursor.dispose();
+            cursor = null;
+            getMessagesController().processLoadedDeleteTask(date, newTask, newTaskMedia);
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (cursor != null) {
+                cursor.dispose();
+            }
+        }
+    }
+
+
+    public void notifyReplacedMessageObjects(MessageObject messageObject, ArrayList<MessageObject> arrayList) {
+        getNotificationCenter().postNotificationName(NotificationCenter.replaceMessagesObjects, messageObject.getDialogId(), arrayList);
+    }
+
+    public void saveBotCacheResult(TLObject result, String key) {
+        SQLitePreparedStatement state = null;
+        try {
+            int currentDate = getConnectionsManager().getCurrentTime();
+            if (result instanceof TLRPC.TL_messages_botCallbackAnswer) {
+                currentDate += ((TLRPC.TL_messages_botCallbackAnswer) result).cache_time;
+            } else if (result instanceof TLRPC.TL_messages_botResults) {
+                currentDate += ((TLRPC.TL_messages_botResults) result).cache_time;
+            }
+            state = database.executeFast("REPLACE INTO botcache VALUES(?, ?, ?)");
+            NativeByteBuffer data = new NativeByteBuffer(result.getObjectSize());
+            result.serializeToStream(data);
+            state.bindString(1, key);
+            state.bindInteger(2, currentDate);
+            state.bindByteBuffer(3, data);
+            state.step();
+            state.dispose();
+            state = null;
+            data.reuse();
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (state !=  null) {
+                state.dispose();
+            }
+        }
+    }
+
+    public void applyPhoneBookUpdateRows(String adds, String deletes) {
+        try {
+            if (adds.length() != 0) {
+                database.executeFast(String.format(Locale.US, "UPDATE user_phones_v7 SET deleted = 0 WHERE sphone IN(%s)", adds)).stepThis().dispose();
+            }
+            if (deletes.length() != 0) {
+                database.executeFast(String.format(Locale.US, "UPDATE user_phones_v7 SET deleted = 1 WHERE sphone IN(%s)", deletes)).stepThis().dispose();
+            }
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+    }
+
+
     private DispatchQueue2 storageQueue;
     private SQLiteDatabase database;
     private File cacheFile;
@@ -6618,64 +6743,7 @@ public class MessagesStorage extends BaseController {
     }
 
     public void getNewTask(LongSparseArray<ArrayList<Integer>> oldTask, LongSparseArray<ArrayList<Integer>> oldTaskMedia) {
-        storageQueue.postRunnable(() -> {
-            SQLiteCursor cursor = null;
-            try {
-                if (oldTask != null) {
-                    for (int a = 0, N = oldTask.size(); a < N; a++) {
-                        database.executeFast(String.format(Locale.US, "DELETE FROM enc_tasks_v4 WHERE mid IN(%s) AND uid = %d AND media = 0", TextUtils.join(",", oldTask.valueAt(a)), oldTask.keyAt(a))).stepThis().dispose();
-                    }
-                }
-                if (oldTaskMedia != null) {
-                    for (int a = 0, N = oldTaskMedia.size(); a < N; a++) {
-                        database.executeFast(String.format(Locale.US, "DELETE FROM enc_tasks_v4 WHERE mid IN(%s) AND uid = %d AND media = 1", TextUtils.join(",", oldTaskMedia.valueAt(a)), oldTaskMedia.keyAt(a))).stepThis().dispose();
-                    }
-                }
-                int date = 0;
-                LongSparseArray<ArrayList<Integer>> newTask = null;
-                LongSparseArray<ArrayList<Integer>> newTaskMedia = null;
-                cursor = database.queryFinalized("SELECT mid, date, media, uid FROM enc_tasks_v4 WHERE date = (SELECT min(date) FROM enc_tasks_v4)");
-                while (cursor.next()) {
-                    int mid = cursor.intValue(0);
-                    date = cursor.intValue(1);
-                    int isMedia = cursor.intValue(2);
-                    long uid = cursor.longValue(3);
-                    boolean media;
-                    if (isMedia == -1) {
-                        media = mid > 0;
-                    } else {
-                        media = isMedia != 0;
-                    }
-                    LongSparseArray<ArrayList<Integer>> task;
-                    if (media) {
-                        if (newTaskMedia == null) {
-                            newTaskMedia = new LongSparseArray<>();
-                        }
-                        task = newTaskMedia;
-                    } else {
-                        if (newTask == null) {
-                            newTask = new LongSparseArray<>();
-                        }
-                        task = newTask;
-                    }
-                    ArrayList<Integer> arr = task.get(uid);
-                    if (arr == null) {
-                        arr = new ArrayList<>();
-                        task.put(uid, arr);
-                    }
-                    arr.add(mid);
-                }
-                cursor.dispose();
-                cursor = null;
-                getMessagesController().processLoadedDeleteTask(date, newTask, newTaskMedia);
-            } catch (Exception e) {
-                checkSQLException(e);
-            } finally {
-                if (cursor != null) {
-                    cursor.dispose();
-                }
-            }
-        });
+        storageQueue.postRunnable(() -> loadNextDeleteTask(oldTask, oldTaskMedia));
     }
 
     public void markMentionMessageAsRead(long dialogId, int messageId, long did) {
@@ -8048,33 +8116,7 @@ public class MessagesStorage extends BaseController {
         if (result == null || TextUtils.isEmpty(key)) {
             return;
         }
-        storageQueue.postRunnable(() -> {
-            SQLitePreparedStatement state = null;
-            try {
-                int currentDate = getConnectionsManager().getCurrentTime();
-                if (result instanceof TLRPC.TL_messages_botCallbackAnswer) {
-                    currentDate += ((TLRPC.TL_messages_botCallbackAnswer) result).cache_time;
-                } else if (result instanceof TLRPC.TL_messages_botResults) {
-                    currentDate += ((TLRPC.TL_messages_botResults) result).cache_time;
-                }
-                state = database.executeFast("REPLACE INTO botcache VALUES(?, ?, ?)");
-                NativeByteBuffer data = new NativeByteBuffer(result.getObjectSize());
-                result.serializeToStream(data);
-                state.bindString(1, key);
-                state.bindInteger(2, currentDate);
-                state.bindByteBuffer(3, data);
-                state.step();
-                state.dispose();
-                state = null;
-                data.reuse();
-            } catch (Exception e) {
-                checkSQLException(e);
-            } finally {
-                if (state !=  null) {
-                    state.dispose();
-                }
-            }
-        });
+        storageQueue.postRunnable(() -> saveBotCacheResult(result, key));
     }
 
     public void getBotCache(String key, RequestDelegate requestDelegate) {
@@ -9267,18 +9309,7 @@ public class MessagesStorage extends BaseController {
         if (TextUtils.isEmpty(adds)) {
             return;
         }
-        storageQueue.postRunnable(() -> {
-            try {
-                if (adds.length() != 0) {
-                    database.executeFast(String.format(Locale.US, "UPDATE user_phones_v7 SET deleted = 0 WHERE sphone IN(%s)", adds)).stepThis().dispose();
-                }
-                if (deletes.length() != 0) {
-                    database.executeFast(String.format(Locale.US, "UPDATE user_phones_v7 SET deleted = 1 WHERE sphone IN(%s)", deletes)).stepThis().dispose();
-                }
-            } catch (Exception e) {
-                checkSQLException(e);
-            }
-        });
+        storageQueue.postRunnable(() -> applyPhoneBookUpdateRows(adds, deletes));
     }
 
     public void putCachedPhoneBook(HashMap<String, ContactsController.Contact> contactHashMap, boolean migrate, boolean delete) {
@@ -16971,7 +17002,7 @@ public class MessagesStorage extends BaseController {
                     MessageObject messageObject = new MessageObject(currentAccount, message, userHashMap, chatHashMap, true, true);
                     ArrayList<MessageObject> arrayList = new ArrayList<>();
                     arrayList.add(messageObject);
-                    AndroidUtilities.runOnUIThread(() -> getNotificationCenter().postNotificationName(NotificationCenter.replaceMessagesObjects, messageObject.getDialogId(), arrayList));
+                    AndroidUtilities.runOnUIThread(() -> notifyReplacedMessageObjects(messageObject, arrayList));
                 }
                 if (changedSavedMessages != null) {
                     final ArrayList<TLRPC.Message> finalChangedSavedMessages = changedSavedMessages;

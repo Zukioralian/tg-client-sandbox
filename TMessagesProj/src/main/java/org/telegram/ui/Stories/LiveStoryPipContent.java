@@ -48,6 +48,18 @@ import org.webrtc.VideoSink;
  * is released only once the player no longer draws into it.
  */
 public class LiveStoryPipContent implements PipContent {
+
+    public static void releaseFloatingVideoOutput(PipEglRenderer renderer, LiveStreamPipOutput output, SurfaceTexture texture) {
+        if (renderer != null) {
+            renderer.release();
+        }
+        if (output != null) {
+            output.release(texture);
+        } else if (texture != null) {
+            texture.release();
+        }
+    }
+
     private static @Nullable LiveStoryPipContent instance;
 
     private @Nullable PipSession session;
@@ -277,16 +289,7 @@ public class LiveStoryPipContent implements PipContent {
         final LiveStreamPipOutput output = streamOutput;
         streamOutput = null;
         // the viewer takes the stream's picture meanwhile; the texture goes once nothing draws into it
-        session.completeExpand(texture -> {
-            if (renderer != null) {
-                renderer.release();
-            }
-            if (output != null) {
-                output.release(texture);
-            } else if (texture != null) {
-                texture.release();
-            }
-        });
+        session.completeExpand(texture -> releaseFloatingVideoOutput(renderer, output, texture));
     }
 
     /**

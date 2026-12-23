@@ -78,27 +78,23 @@ public class RtcLivePlayer extends LivePlayer implements AudioManager.OnAudioFoc
     }
 
     @Override
+    public void opexContinueStreaming(Boolean granted) {
+        if (!granted || destroyed) return;
+        outgoing = true;
+        isFront = true;
+        setPolling(false);
+        LivePlayer.recording = this;
+        recordingVideoCapturer = NativeInstance.createVideoCapturer(instanceSink, isFront ? 1 : 0);
+        stopGroupInstance();
+        configureAudio();
+        init();
+        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.liveStoryUpdated, inputCall.id);
+    }
+
     public void continueStreaming() {
         if (outgoing) return;
 
-        PermissionRequest.ensureAllPermissions(R.raw.permission_request_camera, R.string.PermissionNoCameraMicVideo, new String[] { Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO }, granted -> {
-            if (!granted) return;
-
-            if (destroyed) return;
-
-            outgoing = true;
-            isFront = true;
-            setPolling(false);
-
-            LivePlayer.recording = this;
-
-            recordingVideoCapturer = NativeInstance.createVideoCapturer(instanceSink, isFront ? 1 : 0);
-            stopGroupInstance();
-            configureAudio();
-            init();
-
-            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.liveStoryUpdated, inputCall.id);
-        });
+        PermissionRequest.ensureAllPermissions(R.raw.permission_request_camera, R.string.PermissionNoCameraMicVideo, new String[] { Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO }, this::opexContinueStreaming);
     }
 
     private NativeInstance instance;

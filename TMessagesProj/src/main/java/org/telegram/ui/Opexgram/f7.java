@@ -25,7 +25,7 @@ public final class f7 implements xs1 {
         this.e = new cb0(bArr, bArr.length);
     }
 
-    public final int a(ys1 ys1Var) {
+    public final int a(ys1 ys1Var) throws java.io.IOException {
         int i = 0;
         while (true) {
             sr4 sr4Var = this.d;
@@ -71,7 +71,7 @@ public final class f7 implements xs1 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int read(ys1 ys1Var, zy4 zy4Var) {
+    public final int read(ys1 ys1Var, zy4 zy4Var) throws java.io.IOException {
         int i;
         int i2;
         g7 g7Var;
@@ -189,7 +189,7 @@ public final class f7 implements xs1 {
     }
 
     @Override // xs1
-    public final boolean sniff(ys1 ys1Var) {
+    public final boolean sniff(ys1 ys1Var) throws java.io.IOException {
         int a = a(ys1Var);
         int i = a;
         int i2 = 0;

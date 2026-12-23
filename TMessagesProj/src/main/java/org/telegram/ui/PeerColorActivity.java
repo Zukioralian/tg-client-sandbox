@@ -180,6 +180,10 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         private CharSequence subText;
     }
 
+    public static void opexEmptyGiftListUpdated(Object view, Boolean first) {
+        ((Page.EmptyView) view).opexReloadGiftPage();
+    }
+
     private class Page extends FrameLayout {
 
         private ProfilePreview profilePreview;
@@ -826,6 +830,10 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         }
 
         public class EmptyView extends LinearLayout implements Theme.Colorable {
+
+            private void opexReloadGiftPage() {
+                Page.this.update();
+            }
 
             private final BackupImageView imageView;
             private final TextView title;

@@ -930,10 +930,14 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             }
         }
 
+        public Bitmap opexDecodePhoto(BitmapFactory.Options options) {
+            return BitmapFactory.decodeFile(filterPath != null ? filterPath : path, options);
+        }
+
         public void rebuildPhoto(boolean highQuality) {
             final Pair<Integer, Integer> orientation = AndroidUtilities.getImageOrientation(filterPath != null ? filterPath : path);
             final Bitmap.CompressFormat compressFormat = Bitmap.CompressFormat.JPEG;
-            final Bitmap bitmap = StoryEntry.getScaledBitmap(opts -> BitmapFactory.decodeFile(filterPath != null ? filterPath : path, opts), AndroidUtilities.getPhotoSize(highQuality), AndroidUtilities.getPhotoSize(highQuality), false, true);
+            final Bitmap bitmap = StoryEntry.getScaledBitmap(this::opexDecodePhoto, AndroidUtilities.getPhotoSize(highQuality), AndroidUtilities.getPhotoSize(highQuality), false, true);
             if (imagePath != null) {
                 new File(imagePath).delete(); imagePath = null;
             }

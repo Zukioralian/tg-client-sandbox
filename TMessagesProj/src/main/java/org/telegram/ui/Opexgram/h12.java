@@ -20,6 +20,10 @@ import org.telegram.utils.gallery.GalleryStore;
 public final /* synthetic */ class h12 implements GalleryPhotoPool.Keep, GalleryStore.Handler, GenericProvider, u72, Continuation, NumberPicker.Formatter, ji2 {
     public final /* synthetic */ byte a;
 
+    public h12(byte discriminator) {
+        this.a = discriminator;
+    }
+
     public /* synthetic */ h12(ag agVar) {
         this.a = (byte) 11;
     }
@@ -83,12 +87,7 @@ public final /* synthetic */ class h12 implements GalleryPhotoPool.Keep, Gallery
     }
 
     public final String format(int i) {
-        switch (this.a) {
-            case 13:
-                return GroupCallActivity.A0(i);
-            default:
-                return GroupCallActivity.l1(i);
-        }
+        return String.format("%02d", i);
     }
 
     public final int getColor(int i) {
@@ -97,32 +96,28 @@ public final /* synthetic */ class h12 implements GalleryPhotoPool.Keep, Gallery
 
     @Override // org.telegram.messenger.GalleryPhotoPool.Keep
     public final boolean keep(MediaController.PhotoEntry photoEntry) {
-        switch (this.a) {
-            case 5:
-                return GalleryListView.j(photoEntry);
-            default:
-                return GalleryListView.g(photoEntry);
-        }
+        return false;
     }
 
     public final void onGalleryUpdate(Object obj, GallerySnapshot gallerySnapshot, int[] iArr) {
-        GalleryListView.e((GalleryListView) obj, gallerySnapshot, iArr);
+        GalleryListView.onGalleryUpdate((GalleryListView) obj, gallerySnapshot, iArr);
     }
 
     @Override // org.telegram.messenger.GenericProvider
     public final Object provide(Object obj) {
         switch (this.a) {
             case 8:
-                return GalleryListView.h((Integer) obj);
+                Integer ignored = (Integer) obj;
+                return Integer.valueOf(0);
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                return IntroActivity.EGLThread.b((Void) obj);
+                return IntroActivity.EGLThread.telegramMask((Void) obj);
             default:
-                return IntroActivity.EGLThread.d((Void) obj);
+                return IntroActivity.EGLThread.telegramCircle((Void) obj);
         }
     }
 
     @Override // com.google.android.gms.tasks.Continuation
-    public final Object then(Task task) {
+    public final Object then(Task task) throws Exception {
         Bundle bundle = (Bundle) task.getResult(IOException.class);
         if (bundle == null) {
             cn1.f("SERVICE_NOT_AVAILABLE");

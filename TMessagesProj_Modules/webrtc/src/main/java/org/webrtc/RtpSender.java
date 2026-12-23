@@ -80,8 +80,16 @@ public class RtpSender {
     lifecycleLock.run(sender -> RtpSenderJni.get().setStreams(sender, streamIds));
   }
 
+  public static List<String> opexGetStreams(long sender) {
+    return RtpSenderJni.get().getStreams(sender);
+  }
+
+  public static RtpParameters opexGetParameters(long sender) {
+    return RtpSenderJni.get().getParameters(sender);
+  }
+
   public List<String> getStreams() {
-    return lifecycleLock.call(sender -> RtpSenderJni.get().getStreams(sender));
+    return lifecycleLock.call(RtpSender::opexGetStreams);
   }
 
   public boolean setParameters(RtpParameters parameters) {
@@ -89,7 +97,7 @@ public class RtpSender {
   }
 
   public RtpParameters getParameters() {
-    return lifecycleLock.call(sender -> RtpSenderJni.get().getParameters(sender));
+    return lifecycleLock.call(RtpSender::opexGetParameters);
   }
 
   public String id() {

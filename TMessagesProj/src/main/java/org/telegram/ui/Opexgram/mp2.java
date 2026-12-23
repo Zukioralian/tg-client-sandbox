@@ -4,6 +4,10 @@ import java.util.Map;
 public final /* synthetic */ class mp2 implements l44 {
     public final /* synthetic */ byte a;
 
+    public mp2(byte discriminator) {
+        this.a = discriminator;
+    }
+
     @Override // jp1
     public final void a(Object obj, Object obj2) {
         switch (this.a) {

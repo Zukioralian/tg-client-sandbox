@@ -382,7 +382,6 @@ public final class a82 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void k() {
-        zf3 zf3Var;
         int i;
         boolean z;
         int i2;
@@ -414,20 +413,19 @@ public final class a82 {
                 wg3 N = z2 ? w72Var.N() : wg3.c;
                 wg3 N2 = w72Var.N();
                 if (f()) {
-                    zf3 zf3Var2 = this.A;
-                    if (zf3Var2 != null) {
-                        zf3Var2.a();
-                        if (zf3Var2.b.equals(N2)) {
+                    zf3 previous = this.A;
+                    if (previous != null) {
+                        previous.a();
+                    }
+                    if (previous == null || !previous.b.equals(N2) || previous.b() != z4) {
+                        if (!N2.d() || z4) {
+                            this.A = new zf3(N2, z4);
+                            this.r.h(this.A);
+                        } else if (previous != null) {
+                            this.A = null;
+                            this.r.h(null);
                         }
                     }
-                    if (!N2.d() || z4) {
-                        zf3Var = new zf3(N2, z4);
-                        this.A = zf3Var;
-                    } else if (this.A != null) {
-                        this.A = null;
-                        zf3Var = null;
-                    }
-                    this.r.h(zf3Var);
                 }
                 zf3 zf3Var3 = this.z;
                 if (zf3Var3 != null) {
@@ -595,8 +593,6 @@ public final class a82 {
     public final void m(bh3 bh3Var, q02 q02Var) {
         boolean z;
         int i;
-        int size;
-        int size2;
         Iterator it;
         boolean z2;
         q02 q02Var2 = bh3Var.e;
@@ -605,14 +601,19 @@ public final class a82 {
             bh3Var.e = q02Var;
             ArrayList arrayList2 = this.j;
             x72 x72Var = this.a;
-            if (q02Var != null) {
+            boolean valid = q02Var != null;
+            if (valid) {
                 List list = q02Var.b;
-                int size3 = list.size();
-                for (int i2 = 0; i2 < size3; i2++) {
-                    xf3 xf3Var = (xf3) list.get(i2);
-                    if (xf3Var != null && xf3Var.e()) {
+                for (int index = 0; index < list.size(); index++) {
+                    xf3 descriptor = (xf3) list.get(index);
+                    if (descriptor == null || !descriptor.e()) {
+                        valid = q02Var == (q02) this.s.l;
+                        break;
                     }
                 }
+            }
+            if (valid) {
+                List list = q02Var.b;
                 ArrayList arrayList3 = new ArrayList();
                 ArrayList arrayList4 = new ArrayList();
                 Iterator it2 = list.iterator();
@@ -699,24 +700,19 @@ public final class a82 {
                 }
                 z = z5;
                 i = i3;
-                for (size = arrayList.size() - 1; size >= i; size--) {
-                    ch3 ch3Var5 = (ch3) arrayList.get(size);
-                    ch3Var5.i(null);
-                    arrayList2.remove(ch3Var5);
-                }
-                o(z);
-                for (size2 = arrayList.size() - 1; size2 >= i; size2--) {
-                    x72Var.b(258, (ch3) arrayList.remove(size2));
-                }
-                x72Var.b(515, bh3Var);
+            } else {
+                z = false;
+                Log.w("GlobalMediaRouter", "Ignoring invalid provider descriptor: " + q02Var);
+                i = 0;
             }
-            z = false;
-            Log.w("GlobalMediaRouter", "Ignoring invalid provider descriptor: " + q02Var);
-            i = 0;
-            while (size >= i) {
+            for (int index = arrayList.size() - 1; index >= i; index--) {
+                ch3 route = (ch3) arrayList.get(index);
+                route.i(null);
+                arrayList2.remove(route);
             }
             o(z);
-            while (size2 >= i) {
+            for (int index = arrayList.size() - 1; index >= i; index--) {
+                x72Var.b(258, (ch3) arrayList.remove(index));
             }
             x72Var.b(515, bh3Var);
         }

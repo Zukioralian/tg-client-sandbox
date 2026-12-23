@@ -659,7 +659,9 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         private float maxRefreshRate;
         private long lastDrawFrame;
 
-        private final GenericProvider<Void, Bitmap> telegramMaskProvider = v -> {
+        private final GenericProvider<Void, Bitmap> telegramMaskProvider = EGLThread::telegramMask;
+
+        public static Bitmap telegramMask(Void unused) {
             int size = dp(ICON_HEIGHT_DP);
             Bitmap bm = Bitmap.createBitmap(dp(ICON_WIDTH_DP), size, Bitmap.Config.ARGB_8888);
             Canvas c = new Canvas(bm);
@@ -668,7 +670,17 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
             c.drawCircle(bm.getWidth() / 2f, bm.getHeight() / 2f, size / 2f, paint);
             return bm;
-        };
+        }
+
+        public static Bitmap telegramCircle(Void unused) {
+            Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            paint.setColor(ThemeColors.TELEGRAM_COLOR);
+            int size = dp(ICON_HEIGHT_DP);
+            Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bitmap);
+            canvas.drawCircle(size / 2f, size / 2f, size / 2f, paint);
+            return bitmap;
+        }
 
         public EGLThread(SurfaceTexture surface) {
             super("EGLThread");
@@ -793,15 +805,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             loadTexture(R.drawable.intro_private_door, 19);
             loadTexture(R.drawable.intro_private_screw, 20);
             loadTexture(R.drawable.intro_tg_plane, 21);
-            loadTexture(v -> {
-                Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                paint.setColor(ThemeColors.TELEGRAM_COLOR); // It's logo color, it should not be colored by the theme
-                int size = dp(ICON_HEIGHT_DP);
-                Bitmap bm = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
-                Canvas c = new Canvas(bm);
-                c.drawCircle(size / 2f, size / 2f, size / 2f, paint);
-                return bm;
-            }, 22);
+            loadTexture(EGLThread::telegramCircle, 22);
             loadTexture(telegramMaskProvider, 23);
 
             updateTelegramTextures();
@@ -934,14 +938,16 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             }
         }
 
+        public void opexFinishShutdown() {
+            finish();
+            Looper looper = Looper.myLooper();
+            if (looper != null) {
+                looper.quit();
+            }
+        }
+
         public void shutdown() {
-            postRunnable(() -> {
-                finish();
-                Looper looper = Looper.myLooper();
-                if (looper != null) {
-                    looper.quit();
-                }
-            });
+            postRunnable(this::opexFinishShutdown);
         }
 
         public void setSurfaceTextureSize(int width, int height) {
@@ -962,6 +968,14 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                 Theme.key_featuredStickers_buttonText, Theme.key_windowBackgroundWhiteBlackText);
     }
 
+    public void opexUpdateThemeTextures() {
+        eglThread.loadTexture(R.drawable.intro_powerful_mask, 17, Theme.getColor(Theme.key_windowBackgroundWhite), true);
+        eglThread.updatePowerfulTextures();
+        eglThread.loadTexture(eglThread.telegramMaskProvider, 23, true);
+        eglThread.updateTelegramTextures();
+        Intro.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+    }
+
     private void updateColors(boolean fromTheme) {
         startMessagingButtonBackground.setColors(new int[]{getThemedColor(Theme.key_featuredStickers_addButton), getThemedColor(Theme.key_featuredStickers_addButton2)});
         logoDrawable.setColorFilter(Theme.multAlpha(getThemedColor(Theme.key_actionBarDefaultTitle), 0.9f), PorterDuff.Mode.MULTIPLY);
@@ -974,15 +988,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         glTexturesColor = Theme.getColor(Theme.key_windowBackgroundWhite);
         if (fromTheme) {
             if (eglThread != null) {
-                eglThread.postRunnable(()->{
-                    eglThread.loadTexture(R.drawable.intro_powerful_mask, 17, Theme.getColor(Theme.key_windowBackgroundWhite), true);
-                    eglThread.updatePowerfulTextures();
-
-                    eglThread.loadTexture(eglThread.telegramMaskProvider, 23, true);
-                    eglThread.updateTelegramTextures();
-
-                    Intro.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
-                });
+                eglThread.postRunnable(this::opexUpdateThemeTextures);
             }
             for (int i = 0; i < viewPager.getChildCount(); i++) {
                 View ch = viewPager.getChildAt(i);

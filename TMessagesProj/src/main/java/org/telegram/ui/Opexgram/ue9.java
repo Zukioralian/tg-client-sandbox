@@ -22,14 +22,14 @@ public class ue9 implements ow7 {
 
     static {
         t69 c69Var;
+        Throwable th2;
         try {
             c69Var = new lw8(AtomicReferenceFieldUpdater.newUpdater(q99.class, Thread.class, "a"), AtomicReferenceFieldUpdater.newUpdater(q99.class, q99.class, "b"), AtomicReferenceFieldUpdater.newUpdater(ue9.class, q99.class, "c"), AtomicReferenceFieldUpdater.newUpdater(ue9.class, zl8.class, "b"), AtomicReferenceFieldUpdater.newUpdater(ue9.class, Object.class, "a"));
-            th = null;
-        } catch (Throwable th) {
-            th = th;
+            th2 = null;
+        } catch (Throwable failure) {
+            th2 = failure;
             c69Var = new c69();
         }
-        Throwable th2 = th;
         f = c69Var;
         if (th2 != null) {
             e.logp(Level.SEVERE, "com.android.billingclient.util.concurrent.AbstractResolvableFuture", "<clinit>", "SafeAtomicHelper is broken!", th2);

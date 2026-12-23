@@ -30,27 +30,27 @@ public final class tm7 {
         String str;
         long a = this.b ? (this.a.a() - this.d) + this.c : this.c;
         TimeUnit timeUnit = a / 86400000000000L > 0 ? TimeUnit.DAYS : a / 3600000000000L > 0 ? TimeUnit.HOURS : a / 60000000000L > 0 ? TimeUnit.MINUTES : a / 1000000000 > 0 ? TimeUnit.SECONDS : a / 1000000 > 0 ? TimeUnit.MILLISECONDS : a / 1000 > 0 ? TimeUnit.MICROSECONDS : TimeUnit.NANOSECONDS;
-        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf(a / r2.convert(1L, timeUnit)));
-        switch (om7.a[timeUnit.ordinal()]) {
-            case 1:
+        String format = String.format(Locale.ROOT, "%.4g", Double.valueOf((double) a / TimeUnit.NANOSECONDS.convert(1L, timeUnit)));
+        switch (timeUnit) {
+            case NANOSECONDS:
                 str = "ns";
                 break;
-            case 2:
+            case MICROSECONDS:
                 str = "μs";
                 break;
-            case 3:
+            case MILLISECONDS:
                 str = "ms";
                 break;
-            case 4:
+            case SECONDS:
                 str = "s";
                 break;
-            case 5:
+            case MINUTES:
                 str = "min";
                 break;
-            case 6:
+            case HOURS:
                 str = "h";
                 break;
-            case 7:
+            case DAYS:
                 str = "d";
                 break;
             default:

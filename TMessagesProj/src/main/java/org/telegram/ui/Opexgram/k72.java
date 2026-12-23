@@ -59,49 +59,49 @@ public final /* synthetic */ class k72 implements Utilities.Callback {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                GiftSheet.E0((StarsController.GiftsList) obj3, (z10) obj2, (Object[]) obj);
+                GiftSheet.onGiftListUpdated((StarsController.GiftsList) obj3, (Runnable) obj2, (Object[]) obj);
                 break;
             case 1:
-                GramWallet.H((Utilities.Callback) obj3, (String) obj2, (GramWallet.SecretPhrase) obj);
+                GramWallet.onSecretPhraseBackupFinished((Utilities.Callback) obj3, (String) obj2, (GramWallet.SecretPhrase) obj);
                 break;
             case 2:
-                GramWalletStaking.c((GramWalletStaking) obj3, (Utilities.Callback) obj2, (String) obj);
+                ((GramWalletStaking) obj3).onStakingPreparationFailed((Utilities.Callback) obj2, (String) obj);
                 break;
             case 3:
-                GramWalletTonConnect.k((GramWalletTonConnect.ConnectRequest) obj3, (Utilities.Callback) obj2, (String) obj);
+                GramWalletTonConnect.onSessionApprovalFinished((GramWalletTonConnect.ConnectRequest) obj3, (Utilities.Callback) obj2, (String) obj);
                 break;
             case 4:
-                GramWalletTonConnect.J0((GramWalletTonConnect) obj3, (Utilities.Callback2) obj2, (String) obj);
+                ((GramWalletTonConnect) obj3).onPendingLoadFailed((Utilities.Callback2) obj2, (String) obj);
                 break;
             case 5:
-                ((LinkManager) obj3).lambda$handleNewBot$19((TLRPC.User[]) obj2, (TLRPC.User) obj);
+                ((LinkManager) obj3).onManagedBotCreated((TLRPC.User[]) obj2, (TLRPC.User) obj);
                 break;
             case 6:
-                LiveStoryPipContent.a((PipEglRenderer) obj3, (LiveStreamPipOutput) obj2, (SurfaceTexture) obj);
+                LiveStoryPipContent.releaseFloatingVideoOutput((PipEglRenderer) obj3, (LiveStreamPipOutput) obj2, (SurfaceTexture) obj);
                 break;
             case 7:
-                ((MentionsAdapter) obj3).lambda$scheduleUsernameResolve$11((String) obj2, (Long) obj);
+                ((MentionsAdapter) obj3).onUsernameResolved((String) obj2, (Long) obj);
                 break;
             case 8:
-                ((MultiContactsSelectorBottomSheet) obj3).lambda$loadData$1((String) obj2, (List) obj);
+                ((MultiContactsSelectorBottomSheet) obj3).onContactsLoaded((String) obj2, (List) obj);
                 break;
             case 9:
-                ((MultiContactsSelectorBottomSheet) obj3).lambda$loadData$0((HashSet) obj2, (List) obj);
+                ((MultiContactsSelectorBottomSheet) obj3).onAdditionalContactsLoaded((HashSet) obj2, (List) obj);
                 break;
             case 10:
-                ((NewContactBottomSheet) obj3).lambda$updatedPhone$16((String) obj2, (TLRPC.User) obj);
+                ((NewContactBottomSheet) obj3).onPhoneUserResolved((String) obj2, (TLRPC.User) obj);
                 break;
             case 11:
-                OAuthSheet.lambda$showMatchCodeSheet$26((ArrayList) obj3, (BackupImageView[]) obj2, (TLRPC.TL_messages_stickerSet) obj);
+                OAuthSheet.onMatchCodeStickersLoaded((ArrayList) obj3, (BackupImageView[]) obj2, (TLRPC.TL_messages_stickerSet) obj);
                 break;
             case 12:
-                OAuthSheet.lambda$handle$12((String[]) obj3, (Runnable) obj2, (String) obj);
+                OAuthSheet.onMatchCodeSelected((String[]) obj3, (Runnable) obj2, (String) obj);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                OnchainGiftSale.G((TL_stars.TL_starGiftUnique) obj3, (String) obj2, (Boolean) obj);
+                OnchainGiftSale.onGiftUnlisted((TL_stars.TL_starGiftUnique) obj3, (String) obj2, (Boolean) obj);
                 break;
             case 14:
-                ((OpeningHoursActivity) obj3).lambda$onClick$3((View) obj2, (String) obj);
+                ((OpeningHoursActivity) obj3).onTimezoneSelected((View) obj2, (String) obj);
                 break;
             case 15:
                 ((Utilities.Callback) obj2).run((String) obj);
@@ -119,31 +119,31 @@ public final /* synthetic */ class k72 implements Utilities.Callback {
                 ((kj4) obj3).h();
                 break;
             case 19:
-                PaintView.U((PaintView) obj3, (StoryRecorder.WindowView) obj2, (Integer) obj);
+                ((PaintView) obj3).onEditorKeyboardHeightChanged((StoryRecorder.WindowView) obj2, (Integer) obj);
                 break;
             case 20:
-                PaintView.w0((PaintView) obj3, (EmojiBottomSheet) obj2, (Weather.State) obj);
+                ((PaintView) obj3).onWeatherStickerSelected((EmojiBottomSheet) obj2, (Weather.State) obj);
                 break;
             case 21:
-                PaintView.u0((PaintView) obj3, (LinkView) obj2, (LinkPreview.WebPagePreview) obj);
+                ((PaintView) obj3).onStoryLinkPreviewSelected((LinkView) obj2, (LinkPreview.WebPagePreview) obj);
                 break;
             case 22:
-                PeerStoriesView.V((PeerStoriesView) obj3, (TL_stories.TL_premium_boostsStatus) obj2, (ChannelBoostsController.CanApplyBoost) obj);
+                ((PeerStoriesView) obj3).onStoryBoostEligibilityLoaded((TL_stories.TL_premium_boostsStatus) obj2, (ChannelBoostsController.CanApplyBoost) obj);
                 break;
             case 23:
-                ((PollItemMenu) obj3).lambda$setCell$1((BaseFragment) obj2, (Long) obj);
+                ((PollItemMenu) obj3).openPollAnswerProfile((BaseFragment) obj2, (Long) obj);
                 break;
             case 24:
-                ((ProfileActivity) obj3).lambda$editRow$155((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj);
+                ((ProfileActivity) obj3).updateProfileBirthday((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj);
                 break;
             case 25:
-                ((ProfileActivity) obj3).lambda$createView$15((AlertDialog) obj2, (Boolean) obj);
+                ((ProfileActivity) obj3).onStoryRecorderAllowed((AlertDialog) obj2, (Boolean) obj);
                 break;
             case 26:
-                ((ProfileBirthdayEffect.BirthdayEffectFetcher) obj3).lambda$new$3((String) obj2, (TLRPC.TL_messages_stickerSet) obj);
+                ((ProfileBirthdayEffect.BirthdayEffectFetcher) obj3).onInteractionStickerSetLoaded((String) obj2, (TLRPC.TL_messages_stickerSet) obj);
                 break;
             case 27:
-                ProfileGiftsContainer.s((ProfileGiftsContainer) obj3, (TL_stars.TL_starGiftCollection) obj2, (String) obj);
+                ((ProfileGiftsContainer) obj3).renameGiftCollection((TL_stars.TL_starGiftCollection) obj2, (String) obj);
                 break;
             case 28:
                 i75 i75Var = (i75) obj3;

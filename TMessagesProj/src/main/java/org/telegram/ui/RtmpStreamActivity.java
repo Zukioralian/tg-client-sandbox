@@ -116,6 +116,25 @@ import org.telegram.utils.glass.source.GlassSourceColor;
  */
 public class RtmpStreamActivity extends Dialog implements NotificationCenter.NotificationCenterDelegate, VoIPService.StateListener {
 
+    public void onChatInviteExported(TLObject response, TLRPC.ChatFull chatFull) {
+        if (response instanceof TLRPC.TL_chatInviteExported) {
+            final TLRPC.TL_chatInviteExported invite = (TLRPC.TL_chatInviteExported) response;
+            if (chatFull != null) {
+                chatFull.exported_invite = invite;
+            }
+            openShareAlert(invite.link, true);
+        }
+    }
+
+    public void onGroupCallInviteExported(TLObject response, String chatLink) {
+        if (response instanceof TL_phone.exportedGroupCallInvite && !TextUtils.isEmpty(((TL_phone.exportedGroupCallInvite) response).link)) {
+            openShareAlert(((TL_phone.exportedGroupCallInvite) response).link, false);
+        } else {
+            openShareAlert(chatLink, true);
+        }
+    }
+
+
     public static RtmpStreamActivity instance;
 
     private static final int ITEM_PIP = 1;
@@ -1968,13 +1987,7 @@ public class RtmpStreamActivity extends Dialog implements NotificationCenter.Not
             final String chatLink = TextUtils.isEmpty(username) ? null : controller.linkPrefix + "/" + username;
             final TL_phone.exportGroupCallInvite req = new TL_phone.exportGroupCallInvite();
             req.call = call.getInputGroupCall();
-            accountInstance.getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                if (response instanceof TL_phone.exportedGroupCallInvite && !TextUtils.isEmpty(((TL_phone.exportedGroupCallInvite) response).link)) {
-                    openShareAlert(((TL_phone.exportedGroupCallInvite) response).link, false);
-                } else {
-                    openShareAlert(chatLink, true);
-                }
-            }));
+            accountInstance.getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> onGroupCallInviteExported(response, chatLink)));
             return;
         }
         if (!TextUtils.isEmpty(username)) {
@@ -1988,15 +2001,7 @@ public class RtmpStreamActivity extends Dialog implements NotificationCenter.Not
         }
         final TLRPC.TL_messages_exportChatInvite req = new TLRPC.TL_messages_exportChatInvite();
         req.peer = MessagesController.getInputPeer(chat);
-        accountInstance.getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (response instanceof TLRPC.TL_chatInviteExported) {
-                final TLRPC.TL_chatInviteExported invite = (TLRPC.TL_chatInviteExported) response;
-                if (chatFull != null) {
-                    chatFull.exported_invite = invite;
-                }
-                openShareAlert(invite.link, true);
-            }
-        }));
+        accountInstance.getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> onChatInviteExported(response, chatFull)));
     }
 
     private void openShareAlert(String url, boolean withMessage) {

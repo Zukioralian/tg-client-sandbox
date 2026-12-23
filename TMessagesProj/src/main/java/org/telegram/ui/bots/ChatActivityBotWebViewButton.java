@@ -25,11 +25,15 @@ import org.telegram.ui.web.BotWebViewContainer;
 import java.util.HashSet;
 
 public class ChatActivityBotWebViewButton extends FrameLayout implements Theme.Colorable {
-    public final static SimpleFloatPropertyCompat<ChatActivityBotWebViewButton> PROGRESS_PROPERTY = new SimpleFloatPropertyCompat<>("progress", obj -> obj.progress, ChatActivityBotWebViewButton::setProgress)
+    public final static SimpleFloatPropertyCompat<ChatActivityBotWebViewButton> PROGRESS_PROPERTY = new SimpleFloatPropertyCompat<>("progress", ChatActivityBotWebViewButton::getProgress, ChatActivityBotWebViewButton::setProgress)
             .setMultiplier(100f);
 
     private Path path = new Path();
     private float progress;
+
+    public float getProgress() {
+        return progress;
+    }
     private int buttonColor = Theme.getColor(Theme.key_featuredStickers_addButton);
     private boolean buttonColorThemed = true;
     private int backgroundColor;

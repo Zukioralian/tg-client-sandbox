@@ -1691,6 +1691,20 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
         fragment = lastFragment;
     }
 
+    public void opexResetReactionView(View view) {
+        if (view instanceof ReactionHolderView) {
+            ReactionHolderView reactionHolderView = (ReactionHolderView) view;
+            reactionHolderView.pressed = false;
+            reactionHolderView.loopImageView.setAlpha(1f);
+            if (skipEnterAnimation) {
+                reactionHolderView.loopImageView.setScaleX(reactionHolderView.enterScale * (reactionHolderView.selected ? 0.76f : 1f));
+                reactionHolderView.loopImageView.setScaleY(reactionHolderView.enterScale * (reactionHolderView.selected ? 0.76f : 1f));
+            } else {
+                reactionHolderView.resetAnimation();
+            }
+        }
+    }
+
     public void reset() {
         isHiddenNextReaction = true;
         pressedReactionPosition = 0;
@@ -1698,20 +1712,7 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
         pullingLeftOffset = 0;
         pressedReaction = null;
         clicked = false;
-        AndroidUtilities.forEachViews(recyclerListView, view -> {
-            if (view instanceof ReactionHolderView) {
-                ReactionHolderView reactionHolderView = (ReactionHolderView) view;
-                reactionHolderView.pressed = false;
-                reactionHolderView.loopImageView.setAlpha(1f);
-                if (skipEnterAnimation) {
-                    reactionHolderView.loopImageView.setScaleX(reactionHolderView.enterScale * (reactionHolderView.selected ? 0.76f : 1f));
-                    reactionHolderView.loopImageView.setScaleY(reactionHolderView.enterScale * (reactionHolderView.selected ? 0.76f : 1f));
-                } else {
-                    reactionHolderView.resetAnimation();
-                }
-            }
-
-        });
+        AndroidUtilities.forEachViews(recyclerListView, this::opexResetReactionView);
         lastVisibleViews.clear();
         recyclerListView.invalidate();
         if (customReactionsContainer != null) {

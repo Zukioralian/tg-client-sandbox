@@ -74,6 +74,36 @@ import java.util.regex.Pattern;
 
 public class LinkManager {
 
+    public void onManagedBotCreated(TLRPC.User[] manager, TLRPC.User newBot) {
+        done();
+        if (newBot == null) {
+            return;
+        }
+        final long managerId = manager[0].id;
+        final Bundle args = new Bundle();
+        args.putLong("user_id", newBot.id);
+        final ChatActivity chatActivity = new ChatActivity(args) {
+            private boolean shownToast;
+            @Override
+            public void onBecomeFullyVisible() {
+                super.onBecomeFullyVisible();
+                if (!shownToast) {
+                    shownToast = true;
+                    BulletinFactory.of(this).createSimpleBulletin(
+                        R.raw.contact_check,
+                        formatString(R.string.CreateManagedBotCreatedTitle, UserObject.getUserName(newBot)),
+                        AndroidUtilities.replaceSingleTag(
+                            formatString(R.string.CreateManagedBotCreatedText, UserObject.getUserName(manager[0])),
+                            () -> presentFragment(ChatActivity.of(managerId))
+                        )
+                    ).show();
+                }
+            }
+        };
+        presentFragment(chatActivity);
+    }
+
+
     private final LaunchActivity activity;
     private final int currentAccount;
     private final Browser.Progress progress;
@@ -1390,34 +1420,7 @@ public class LinkManager {
         init();
         final TLRPC.User[] manager = new TLRPC.User[] { null /* MessagesController.getInstance(currentAccount).getUser(managerUsername) */ };
         final Runnable open = () -> {
-            CreateBotAlert.show(fragment.getContext(), currentAccount, manager[0], peer_type, true, newBot -> {
-                done();
-                if (newBot == null) {
-                    return;
-                }
-                final long managerId = manager[0].id;
-                final Bundle args = new Bundle();
-                args.putLong("user_id", newBot.id);
-                final ChatActivity chatActivity = new ChatActivity(args) {
-                    private boolean shownToast;
-                    @Override
-                    public void onBecomeFullyVisible() {
-                        super.onBecomeFullyVisible();
-                        if (!shownToast) {
-                            shownToast = true;
-                            BulletinFactory.of(this).createSimpleBulletin(
-                                R.raw.contact_check,
-                                formatString(R.string.CreateManagedBotCreatedTitle, UserObject.getUserName(newBot)),
-                                AndroidUtilities.replaceSingleTag(
-                                    formatString(R.string.CreateManagedBotCreatedText, UserObject.getUserName(manager[0])),
-                                    () -> presentFragment(ChatActivity.of(managerId))
-                                )
-                            ).show();
-                        }
-                    }
-                };
-                presentFragment(chatActivity);
-            }, fragment.getResourceProvider(), getBulletinFactory(), false);
+            CreateBotAlert.show(fragment.getContext(), currentAccount, manager[0], peer_type, true, newBot -> onManagedBotCreated(manager, newBot), fragment.getResourceProvider(), getBulletinFactory(), false);
         };
 //        if (manager[0] == null) {
             MessagesController.getInstance(currentAccount).getUserNameResolver().resolve(managerUsername, id -> {

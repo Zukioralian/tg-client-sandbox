@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import java.io.IOException;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicLongArray;
 
@@ -12,7 +13,7 @@ public final class dd2 extends zo6 {
     }
 
     @Override // zo6
-    public final void write(cq2 cq2Var, Object obj) {
+    public final void write(cq2 cq2Var, Object obj) throws IOException {
         byte b = this.a;
         zo6 zo6Var = this.b;
         switch (b) {

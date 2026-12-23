@@ -5,6 +5,10 @@ import org.telegram.tgnet.TLObject;
 public final class rb4 extends TLObject {
     public final /* synthetic */ byte a;
 
+    public rb4(byte discriminator) {
+        this.a = discriminator;
+    }
+
     public final void serializeToStream(OutputSerializedData outputSerializedData) {
         switch (this.a) {
             case 0:

@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -17,7 +18,7 @@ public final class la5 {
         field.getName();
     }
 
-    public final void a(cq2 cq2Var, Object obj) {
+    public final void a(cq2 cq2Var, Object obj) throws IOException, IllegalAccessException {
         Object obj2;
         Method method = this.c;
         if (method != null) {

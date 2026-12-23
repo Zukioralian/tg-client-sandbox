@@ -52,6 +52,11 @@ import org.telegram.ui.Wallet.WalletActivity;
  */
 public class OnchainGiftSale {
 
+    public static void onGiftUnlisted(TL_stars.TL_starGiftUnique gift, String name, Boolean success) {
+        showGlobalBulletin(gift, formatString(success ? R.string.GiftOnchainUnlisted : R.string.GiftOnchainFailed, name));
+    }
+
+
     /** Left in the wallet for the network fee when Gram Earnings are moved there to buy a lot. */
     private static final long EARNINGS_FEE_RESERVE = 100_000_000L;
 
@@ -562,7 +567,7 @@ public class OnchainGiftSale {
                     if (onSent != null) onSent.run();
                     showGlobalBulletin(gift, formatString(R.string.GiftOnchainUnlistSent, name));
                     syncGiftState(currentAccount, gift.slug, false, 0);
-                }, success -> showGlobalBulletin(gift, formatString(success ? R.string.GiftOnchainUnlisted : R.string.GiftOnchainFailed, name)),
+                }, success -> onGiftUnlisted(gift, name, success),
                     error -> showError(context, currentAccount, resourcesProvider, sheet.getBulletinFactory(), error, fixed))
                 .show();
         });

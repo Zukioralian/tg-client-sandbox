@@ -221,6 +221,29 @@ public class ProfileBirthdayEffect extends View {
     }
 
     public static class BirthdayEffectFetcher {
+
+        public void onInteractionStickerSetLoaded(String interaction, TLRPC.TL_messages_stickerSet set) {
+            TLRPC.Document document = SelectAnimatedEmojiDialog.findSticker(set, interaction);
+
+            if (document == null) {
+                FileLog.e("couldn't find " + interaction + " sticker in " + interactionsPack);
+                return;
+            }
+
+            interactionAsset = new ImageReceiverAsset();
+            allAssets.add(interactionAsset);
+            final int w = EmojiAnimationsOverlay.getFilterWidth();
+            interactionAsset.setAutoRepeat(0);
+            interactionAsset.setEmoji(document, w + "_" + w + "_precache", set, () -> {
+                loadedAssets.add(interactionAsset);
+                checkWhenLoaded();
+            });
+            interactionAsset.onAttachedToWindow();
+
+            setsLoaded[1] = true;
+            checkWhenLoaded();
+        }
+
         public static BirthdayEffectFetcher of(int currentAccount, TLRPC.UserFull userInfo) {
             return of(currentAccount, userInfo, null);
         }
@@ -322,27 +345,7 @@ public class ProfileBirthdayEffect extends View {
 
             TLRPC.TL_inputStickerSetShortName inputStickerSetShortName2 = new TLRPC.TL_inputStickerSetShortName();
             inputStickerSetShortName2.short_name = interactionsPack;
-            MediaDataController.getInstance(currentAccount).getStickerSet(inputStickerSetShortName2, 0, false, set -> {
-                TLRPC.Document document = SelectAnimatedEmojiDialog.findSticker(set, interaction);
-
-                if (document == null) {
-                    FileLog.e("couldn't find " + interaction + " sticker in " + interactionsPack);
-                    return;
-                }
-
-                interactionAsset = new ImageReceiverAsset();
-                allAssets.add(interactionAsset);
-                final int w = EmojiAnimationsOverlay.getFilterWidth();
-                interactionAsset.setAutoRepeat(0);
-                interactionAsset.setEmoji(document, w + "_" + w + "_precache", set, () -> {
-                    loadedAssets.add(interactionAsset);
-                    checkWhenLoaded();
-                });
-                interactionAsset.onAttachedToWindow();
-
-                setsLoaded[1] = true;
-                checkWhenLoaded();
-            });
+            MediaDataController.getInstance(currentAccount).getStickerSet(inputStickerSetShortName2, 0, false, set -> onInteractionStickerSetLoaded(interaction, set));
         }
 
         private ArrayList<Runnable> callbacks = new ArrayList<>();

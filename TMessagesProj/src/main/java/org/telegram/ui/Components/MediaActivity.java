@@ -322,7 +322,7 @@ public class MediaActivity extends BaseFragment implements SharedMediaLayout.Sha
         buttonContainer.setVisibility(View.INVISIBLE);
         frameLayout.addView(buttonContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, DialogsActivity.MAIN_TABS_HEIGHT_WITH_MARGINS, Gravity.BOTTOM));
 
-        actionModeBottomAnimator = new BoolAnimator(0, (id, factor, fraction, callee) -> checkStoriesBottom(), CubicBezierInterpolator.EASE_OUT_QUINT, 320);
+        actionModeBottomAnimator = new BoolAnimator(0, (id, factor, fraction, callee) -> opexStoriesBottomChanged(), CubicBezierInterpolator.EASE_OUT_QUINT, 320);
 
         Bulletin.addDelegate(this, new Bulletin.Delegate() {
             @Override
@@ -333,6 +333,10 @@ public class MediaActivity extends BaseFragment implements SharedMediaLayout.Sha
     }
 
     /** The tabs go down and the button of the selection comes up from below. */
+    public void opexStoriesBottomChanged() {
+        checkStoriesBottom();
+    }
+
     private void checkStoriesBottom() {
         if (storiesTabsView == null) {
             return;

@@ -84,6 +84,177 @@ import java.util.LinkedHashMap;
 
 public class MentionsAdapter extends RecyclerListView.SelectionAdapter implements NotificationCenter.NotificationCenterDelegate {
 
+    private Runnable cancelResolveUsername;
+    private Runnable resolveUsernameRunnable;
+    private TLObject resolvedSearchPeer;
+    private long resolvedSearchPeerId;
+    private String resolvingUsername;
+
+    public void onDelayedUsernameResults(ArrayList<TLObject> newResult, LongSparseArray<TLObject> newMap) {
+        cancelDelayRunnable = null;
+        showUsersResult(newResult, newMap, true);
+    }
+
+    public void onDelayedUsernameResults(ArrayList<TLObject> newResult, org.telegram.ui.Opexgram.m33 newMap) {
+        LongSparseArray<TLObject> resultMap = new LongSparseArray<>(newMap.m());
+        for (int i = 0, size = newMap.m(); i < size; i++) {
+            resultMap.put(newMap.j(i), (TLObject) newMap.n(i));
+        }
+        onDelayedUsernameResults(newResult, resultMap);
+    }
+
+    private void cancelUsernameResolve() {
+        if (resolveUsernameRunnable != null) {
+            AndroidUtilities.cancelRunOnUIThread(resolveUsernameRunnable);
+            resolveUsernameRunnable = null;
+        }
+        if (cancelResolveUsername != null) {
+            cancelResolveUsername.run();
+            cancelResolveUsername = null;
+        }
+        resolvingUsername = null;
+        resolvedSearchPeer = null;
+        resolvedSearchPeerId = 0;
+    }
+
+    public void onUsernameResolved(String username, Long peerId) {
+        cancelResolveUsername = null;
+        if (TextUtils.equals(resolvingUsername, username)
+                && peerId != null && peerId != 0 && peerId != Long.MAX_VALUE) {
+            addResolvedPeer(peerId);
+        }
+    }
+
+    private void scheduleUsernameResolve(String username) {
+        if (!isUsernameLike(username)) {
+            return;
+        }
+        final String normalizedUsername = username.toLowerCase();
+        resolveUsernameRunnable = () -> resolveUsernameIfMissing(normalizedUsername);
+        AndroidUtilities.runOnUIThread(resolveUsernameRunnable, 500);
+    }
+
+    private void resolveUsernameIfMissing(String username) {
+        resolveUsernameRunnable = null;
+        if (hasResultWithUsername(username)) {
+            return;
+        }
+        resolvingUsername = username;
+        cancelResolveUsername = MessagesController.getInstance(currentAccount).getUserNameResolver()
+                .resolve(username, peerId -> onUsernameResolved(username, peerId));
+    }
+
+    private static boolean isUsernameLike(String username) {
+        if (username == null || username.length() < 4 || username.length() > 32) {
+            return false;
+        }
+        for (int i = 0; i < username.length(); i++) {
+            char ch = username.charAt(i);
+            boolean letter = ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z';
+            if (i == 0 && !letter) {
+                return false;
+            }
+            if (!letter && (ch < '0' || ch > '9') && ch != '_') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean hasResultWithUsername(String username) {
+        if (searchResultUsernames == null) {
+            return false;
+        }
+        for (int i = 0; i < searchResultUsernames.size(); i++) {
+            TLObject peer = searchResultUsernames.get(i);
+            String resultUsername;
+            if (peer instanceof TLRPC.User) {
+                resultUsername = UserObject.getPublicUsername((TLRPC.User) peer);
+            } else if (peer instanceof TLRPC.Chat) {
+                resultUsername = ChatObject.getPublicUsername((TLRPC.Chat) peer);
+            } else {
+                continue;
+            }
+            if (resultUsername != null && resultUsername.equalsIgnoreCase(username)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void addResolvedPeer(long peerId) {
+        MessagesController controller = MessagesController.getInstance(currentAccount);
+        TLObject peer;
+        if (peerId > 0) {
+            TLRPC.User user = controller.getUser(peerId);
+            if (user == null || user.deleted || !allowBots && (user.bot || UserObject.isService(user.id))) {
+                return;
+            }
+            peer = user;
+        } else {
+            if (!allowChats) {
+                return;
+            }
+            TLRPC.Chat chat = controller.getChat(-peerId);
+            if (chat == null) {
+                return;
+            }
+            peer = chat;
+        }
+        resolvedSearchPeer = peer;
+        resolvedSearchPeerId = peerId;
+        if (applyResolvedPeer()) {
+            notifyDataSetChanged();
+            delegate.needChangePanelVisibility(!searchResultUsernames.isEmpty());
+        }
+    }
+
+    private boolean applyResolvedPeer() {
+        if (resolvedSearchPeer == null || searchResultUsernames == null || searchResultUsernamesMap == null
+                || searchResultUsernamesMap.indexOfKey(resolvedSearchPeerId) >= 0) {
+            return false;
+        }
+        for (int i = 0; i < searchResultUsernames.size(); i++) {
+            TLObject peer = searchResultUsernames.get(i);
+            long peerId;
+            if (peer instanceof TLRPC.User) {
+                peerId = ((TLRPC.User) peer).id;
+            } else if (peer instanceof TLRPC.Chat) {
+                peerId = -((TLRPC.Chat) peer).id;
+            } else {
+                continue;
+            }
+            if (peerId == resolvedSearchPeerId) {
+                return false;
+            }
+        }
+        searchResultUsernames.add(0, resolvedSearchPeer);
+        searchResultUsernamesMap.put(resolvedSearchPeerId, resolvedSearchPeer);
+        return true;
+    }
+
+
+    public void onServerStickersLoaded(String emoji, TLObject response) {
+        lastReqId = 0;
+        if (!emoji.equals(lastSticker) || !(response instanceof TLRPC.TL_messages_stickers)) {
+            return;
+        }
+        delayLocalResults = false;
+        TLRPC.TL_messages_stickers res = (TLRPC.TL_messages_stickers) response;
+        int oldCount = stickers != null ? stickers.size() : 0;
+        addStickersToResult(res.stickers, "sticker_search_" + emoji);
+        int newCount = stickers != null ? stickers.size() : 0;
+        if (!visibleByStickersSearch && stickers != null && !stickers.isEmpty()) {
+            checkStickerFilesExistAndDownload();
+            delegate.needChangePanelVisibility(getItemCountInternal() > 0);
+            visibleByStickersSearch = true;
+        }
+        if (oldCount != newCount) {
+            notifyDataSetChanged();
+        }
+    }
+
+
     private boolean allowStickers = true;
     private boolean allowBots = true;
     private boolean allowChats = true;
@@ -361,25 +532,7 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
         TLRPC.TL_messages_getStickers req = new TLRPC.TL_messages_getStickers();
         req.emoticon = originalEmoji;
         req.hash = 0;
-        lastReqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            lastReqId = 0;
-            if (!emoji.equals(lastSticker) || !(response instanceof TLRPC.TL_messages_stickers)) {
-                return;
-            }
-            delayLocalResults = false;
-            TLRPC.TL_messages_stickers res = (TLRPC.TL_messages_stickers) response;
-            int oldCount = stickers != null ? stickers.size() : 0;
-            addStickersToResult(res.stickers, "sticker_search_" + emoji);
-            int newCount = stickers != null ? stickers.size() : 0;
-            if (!visibleByStickersSearch && stickers != null && !stickers.isEmpty()) {
-                checkStickerFilesExistAndDownload();
-                delegate.needChangePanelVisibility(getItemCountInternal() > 0);
-                visibleByStickersSearch = true;
-            }
-            if (oldCount != newCount) {
-                notifyDataSetChanged();
-            }
-        }));
+        lastReqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> onServerStickersLoaded(emoji, response)));
     }
 
     private Object[] lastData;
@@ -467,6 +620,7 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
         if (locationProvider != null) {
             locationProvider.stop();
         }
+        cancelUsernameResolve();
         if (contextQueryRunnable != null) {
             AndroidUtilities.cancelRunOnUIThread(contextQueryRunnable);
             contextQueryRunnable = null;
@@ -975,6 +1129,7 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
             AndroidUtilities.cancelRunOnUIThread(checkAgainRunnable);
             checkAgainRunnable = null;
         }
+        cancelUsernameResolve();
         if (TextUtils.isEmpty(text) || text.length() > MessagesController.getInstance(currentAccount).getMaxMessageLength()) {
             searchForContextBot(null, null);
             delegate.needChangePanelVisibility(false);
@@ -1460,12 +1615,12 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
             searchResultCommandsHelp = null;
             searchResultCommandsUsers = null;
             searchResultSuggestions = null;
+            if (usernameOnly && forSearch) {
+                scheduleUsernameResolve(usernameString);
+            }
             if ((chat != null && chat.megagroup || searchInDialogs) && usernameString.length() > 0) {
                 if (newResult.size() < 5) {
-                    AndroidUtilities.runOnUIThread(cancelDelayRunnable = () -> {
-                        cancelDelayRunnable = null;
-                        showUsersResult(newResult, newMap, true);
-                    }, 1000);
+                    AndroidUtilities.runOnUIThread(cancelDelayRunnable = () -> onDelayedUsernameResults(newResult, newMap), 1000);
                 } else {
                     showUsersResult(newResult, newMap, true);
                 }
@@ -1664,6 +1819,7 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
             }
         }
         searchResultUsernamesMap = newMap;
+        applyResolvedPeer();
         if (cancelDelayRunnable != null) {
             AndroidUtilities.cancelRunOnUIThread(cancelDelayRunnable);
             cancelDelayRunnable = null;

@@ -83,7 +83,7 @@ public final class un6 extends gu {
     public final void i() {
         if (this.k) {
             if (this.n > 0) {
-                this.o += r0 / this.b.d;
+                this.o += this.n / this.b.d;
             }
             this.n = 0;
         }

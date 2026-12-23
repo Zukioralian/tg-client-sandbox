@@ -45,24 +45,16 @@ public abstract class q94 {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x001d, code lost:
-
-        if (r1.length() > 0) goto L9;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public static File c(int i, MessageObject messageObject) {
-        File file;
-        File pathToMessage;
-        String str = messageObject.messageOwner.attachPath;
-        if (!TextUtils.isEmpty(str)) {
-            file = new File(str);
-            if (file.exists()) {
+        String path = messageObject.messageOwner.attachPath;
+        if (!TextUtils.isEmpty(path)) {
+            File file = new File(path);
+            if (file.exists() && file.length() > 0) {
+                return file;
             }
         }
-        file = null;
-        return (file != null || (pathToMessage = FileLoader.getInstance(i).getPathToMessage(messageObject.messageOwner)) == null || !pathToMessage.exists() || pathToMessage.length() <= 0) ? file : pathToMessage;
+        File file = FileLoader.getInstance(i).getPathToMessage(messageObject.messageOwner);
+        return file != null && file.exists() && file.length() > 0 ? file : null;
     }
 
     public static boolean d(MessageObject messageObject) {

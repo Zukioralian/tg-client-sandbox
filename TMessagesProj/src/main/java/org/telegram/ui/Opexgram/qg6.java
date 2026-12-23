@@ -1,5 +1,6 @@
 package org.telegram.ui.Opexgram;
 import java.math.RoundingMode;
+import java.util.concurrent.TimeoutException;
 
 public final class qg6 {
     public long a;
@@ -88,7 +89,7 @@ public final class qg6 {
         this.c = -9223372036854775807L;
     }
 
-    public final synchronized void h(long j, boolean z) {
+    public final synchronized void h(long j, boolean z) throws InterruptedException, TimeoutException {
         wy8.p(this.a == 9223372036854775806L);
         if (f()) {
             return;

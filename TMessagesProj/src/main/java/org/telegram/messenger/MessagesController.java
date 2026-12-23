@@ -147,6 +147,177 @@ import me.vkryl.core.BitwiseUtils;
 
 public class MessagesController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
+    public void applyChatAboutUpdate(TLRPC.ChatFull info, String about) {
+        info.about = about;
+        getMessagesStorage().updateChatInfo(info, false);
+        getNotificationCenter().postNotificationName(NotificationCenter.chatInfoDidLoad, info, 0, false, false);
+    }
+
+    public void showRestrictedInviteUsers(TLRPC.Chat currentChat, TLRPC.TL_messages_invitedUsers totalInvitedUsers) {
+        AlertsCreator.checkRestrictedInviteUsers(currentAccount, currentChat, totalInvitedUsers);
+    }
+
+    public void notifyDifferenceMessages(ArrayList<MessageObject> pushMessages, TLRPC.updates_Difference res) {
+        getNotificationsController().processNewMessages(pushMessages, !(res instanceof TLRPC.TL_updates_differenceSlice), false, null);
+    }
+
+    public void storeChannelDifferenceMessages(ArrayList<MessageObject> pushMessages, TLRPC.updates_ChannelDifference res) {
+        if (!pushMessages.isEmpty()) {
+            AndroidUtilities.runOnUIThread(() -> getNotificationsController().processNewMessages(pushMessages, true, false, null));
+        }
+        getMessagesStorage().putMessages(res.new_messages, true, false, false, getDownloadController().getAutodownloadMask(), 0, 0);
+    }
+
+    public void completeChatJoin(TLRPC.Updates updates, Runnable onFinishRunnable) {
+        // Completion must see the peers returned by this join, even when update processing is queued.
+        putUsers(updates.users, false);
+        putChats(updates.chats, false);
+        onFinishRunnable.run();
+    }
+
+    public void sendBasicGroupAdminUpdate(TLRPC.TL_messages_editChatAdmin req, org.telegram.tgnet.RequestDelegate requestDelegate) {
+        getConnectionsManager().sendRequest(req, requestDelegate);
+    }
+
+    public void sendChannelAdminUpdate(TLRPC.TL_channels_editAdmin req, org.telegram.tgnet.RequestDelegate requestDelegate) {
+        getConnectionsManager().sendRequest(req, requestDelegate);
+    }
+
+    public void applyDialogsReadUpdate(LongSparseIntArray dialogsToUpdate, LongSparseIntArray dialogsMentionsToUpdate) {
+        boolean filterDialogsChanged = false;
+        if (dialogsToUpdate != null) {
+            for (int a = 0; a < dialogsToUpdate.size(); a++) {
+                long dialogId = dialogsToUpdate.keyAt(a);
+                TLRPC.Dialog currentDialog = dialogs_dict.get(dialogId);
+                if (currentDialog == null) {
+                    for (int i = 0; i < allDialogs.size(); i++) {
+                        if (allDialogs.get(i).id == dialogId) {
+                            dialogs_dict.put(dialogId, allDialogs.get(i));
+                            currentDialog = allDialogs.get(i);
+                            break;
+                        }
+                    }
+                }
+                if (currentDialog == null) {
+                    if (BuildVars.DEBUG_PRIVATE_VERSION) {
+                        FileLog.d("can't update dialog " + dialogId + " with new unread " + dialogsToUpdate.valueAt(a));
+                    }
+                    pendingUnreadCounter.put(dialogId, dialogsToUpdate.valueAt(a));
+                }
+                if (currentDialog != null) {
+                    int prevCount = currentDialog.unread_count;
+                    currentDialog.unread_count = dialogsToUpdate.valueAt(a);
+                    if (BuildVars.DEBUG_PRIVATE_VERSION) {
+                        FileLog.d("update dialog " + dialogId + " with new unread " + currentDialog.unread_count);
+                    }
+                    if (prevCount != 0 && currentDialog.unread_count == 0) {
+                        if (!isDialogMuted(dialogId, 0)) {
+                            unreadUnmutedDialogs--;
+                        }
+                        if (!filterDialogsChanged) {
+                            filterDialogsChanged = dialogsListsHideRead();
+                        }
+                    } else if (prevCount == 0 && !currentDialog.unread_mark && currentDialog.unread_count != 0) {
+                        if (!isDialogMuted(dialogId, 0)) {
+                            unreadUnmutedDialogs++;
+                        }
+                        if (!filterDialogsChanged) {
+                            filterDialogsChanged = dialogsListsHideRead();
+                        }
+                    }
+                }
+            }
+        }
+        if (dialogsMentionsToUpdate != null) {
+            for (int a = 0; a < dialogsMentionsToUpdate.size(); a++) {
+                long dialogId = dialogsMentionsToUpdate.keyAt(a);
+                TLRPC.Dialog currentDialog = dialogs_dict.get(dialogId);
+                if (currentDialog != null) {
+                    currentDialog.unread_mentions_count = dialogsMentionsToUpdate.valueAt(a);
+                    if (createdDialogMainThreadIds.contains(currentDialog.id)) {
+                        getNotificationCenter().postNotificationName(NotificationCenter.updateMentionsCount, currentDialog.id, 0L, currentDialog.unread_mentions_count);
+                    }
+                    if (!filterDialogsChanged) {
+                        for (int b = 0; b < selectedDialogFilter.length; b++) {
+                            if (selectedDialogFilter[b] != null && (selectedDialogFilter[b].flags & DIALOG_FILTER_FLAG_EXCLUDE_MUTED) != 0) {
+                                filterDialogsChanged = true;
+                                break;
+                            }
+                        }
+                        if (!filterDialogsChanged) {
+                            filterDialogsChanged = dialogsListsHideRead();
+                        }
+                    }
+                }
+            }
+        }
+        if (filterDialogsChanged) {
+            sortDialogs(null);
+            getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+        }
+        getNotificationCenter().postNotificationName(NotificationCenter.updateInterfaces, UPDATE_MASK_READ_DIALOG_MESSAGE);
+        if (dialogsToUpdate != null) {
+            getNotificationsController().processDialogsUpdateRead(dialogsToUpdate);
+        }
+    }
+
+    public static void showUsernameLookupProgress(AlertDialog[] progressDialog, boolean[] canceled, BaseFragment fragment) {
+        if (progressDialog[0] == null) {
+            return;
+        }
+        progressDialog[0].setOnCancelListener(dialog -> canceled[0] = true);
+        fragment.showDialog(progressDialog[0]);
+    }
+
+    public void notifyThemeUploadError(Theme.ThemeInfo themeInfo, Theme.ThemeAccent accent) {
+        getNotificationCenter().postNotificationName(NotificationCenter.themeUploadError, themeInfo, accent);
+    }
+
+    public void notifyMessageIdUpdated(long[] ids, TL_update.TL_updateMessageID update) {
+        final int oldId = (int) ids[1];
+        getSendMessagesHelper().processSentMessage(oldId);
+        getSendMessagesHelper().removeFromSendingMessages(oldId, false);
+        getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByServer,
+                oldId, update.id, null, ids[0], 0L, -1, false);
+        getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByServer2,
+                oldId, update.id, null, ids[0], 0L, -1, false);
+    }
+
+    public void applyContactRequirements(TLObject res, ArrayList<Long> ids) {
+        boolean changed = false;
+        if (res instanceof Vector) {
+            final ArrayList<Object> objects = ((Vector) res).objects;
+            for (int i = 0; i < Math.min(ids.size(), objects.size()); ++i) {
+                final long userId = ids.get(i);
+                if (!(objects.get(i) instanceof TL_account.RequirementToContact)) continue;
+                final TL_account.RequirementToContact r = (TL_account.RequirementToContact) objects.get(i);
+
+                final TL_account.RequirementToContact cached = cachedIsUserContactBlocked.get(userId);
+                if (!UserObject.eq(cached, r)) {
+                    if (r == null || r instanceof TL_account.requirementToContactEmpty) {
+                        cachedIsUserContactBlocked.remove(userId);
+                    } else {
+                        cachedIsUserContactBlocked.put(userId, r);
+                    }
+                    changed = true;
+                }
+
+                final TLRPC.UserFull userFull = getUserFull(userId);
+                if (userFull != null && UserObject.applyRequirementToContact(userFull, r)) {
+                    getMessagesStorage().updateUserInfo(userFull, true);
+                    changed = true;
+                } else if (userFull == null) {
+                    getMessagesStorage().updateUserInfoContactBlocked(userId, r);
+                    changed = true;
+                }
+            }
+        }
+        if (changed) {
+            getNotificationCenter().postNotificationName(NotificationCenter.userIsPremiumBlockedUpadted);
+        }
+    }
+
+
     public int lastKnownSessionsCount;
     private final ConcurrentHashMap<Long, TLRPC.Chat> chats = new ConcurrentHashMap<>(100, 1.0f, 2);
     private final ConcurrentHashMap<Integer, TLRPC.EncryptedChat> encryptedChats = new ConcurrentHashMap<>(10, 1.0f, 2);
@@ -4291,7 +4462,7 @@ public class MessagesController extends BaseController implements NotificationCe
                                 }));
                             }
                         } else {
-                            AndroidUtilities.runOnUIThread(() -> getNotificationCenter().postNotificationName(NotificationCenter.themeUploadError, themeInfo, accent));
+                            AndroidUtilities.runOnUIThread(() -> notifyThemeUploadError(themeInfo, accent));
                         }
                     });
                 }
@@ -12024,83 +12195,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public void processDialogsUpdateRead(final LongSparseIntArray dialogsToUpdate, LongSparseIntArray dialogsMentionsToUpdate) {
-        AndroidUtilities.runOnUIThread(() -> {
-            boolean filterDialogsChanged = false;
-            if (dialogsToUpdate != null) {
-                for (int a = 0; a < dialogsToUpdate.size(); a++) {
-                    long dialogId = dialogsToUpdate.keyAt(a);
-                    TLRPC.Dialog currentDialog = dialogs_dict.get(dialogId);
-                    if (currentDialog == null) {
-                        for (int i = 0; i < allDialogs.size(); i++) {
-                            if (allDialogs.get(i).id == dialogId) {
-                                dialogs_dict.put(dialogId, allDialogs.get(i));
-                                currentDialog = allDialogs.get(i);
-                                break;
-                            }
-                        }
-                    }
-                    if (currentDialog == null) {
-                        if (BuildVars.DEBUG_PRIVATE_VERSION) {
-                            FileLog.d("can't update dialog " + dialogId + " with new unread " + dialogsToUpdate.valueAt(a));
-                        }
-                        pendingUnreadCounter.put(dialogId, dialogsToUpdate.valueAt(a));
-                    }
-                    if (currentDialog != null) {
-                        int prevCount = currentDialog.unread_count;
-                        currentDialog.unread_count = dialogsToUpdate.valueAt(a);
-                        if (BuildVars.DEBUG_PRIVATE_VERSION) {
-                            FileLog.d("update dialog " + dialogId + " with new unread " + currentDialog.unread_count);
-                        }
-                        if (prevCount != 0 && currentDialog.unread_count == 0) {
-                            if (!isDialogMuted(dialogId, 0)) {
-                                unreadUnmutedDialogs--;
-                            }
-                            if (!filterDialogsChanged) {
-                                filterDialogsChanged = dialogsListsHideRead();
-                            }
-                        } else if (prevCount == 0 && !currentDialog.unread_mark && currentDialog.unread_count != 0) {
-                            if (!isDialogMuted(dialogId, 0)) {
-                                unreadUnmutedDialogs++;
-                            }
-                            if (!filterDialogsChanged) {
-                                filterDialogsChanged = dialogsListsHideRead();
-                            }
-                        }
-                    }
-                }
-            }
-            if (dialogsMentionsToUpdate != null) {
-                for (int a = 0; a < dialogsMentionsToUpdate.size(); a++) {
-                    long dialogId = dialogsMentionsToUpdate.keyAt(a);
-                    TLRPC.Dialog currentDialog = dialogs_dict.get(dialogId);
-                    if (currentDialog != null) {
-                        currentDialog.unread_mentions_count = dialogsMentionsToUpdate.valueAt(a);
-                        if (createdDialogMainThreadIds.contains(currentDialog.id)) {
-                            getNotificationCenter().postNotificationName(NotificationCenter.updateMentionsCount, currentDialog.id, 0L, currentDialog.unread_mentions_count);
-                        }
-                        if (!filterDialogsChanged) {
-                            for (int b = 0; b < selectedDialogFilter.length; b++) {
-                                if (selectedDialogFilter[b] != null && (selectedDialogFilter[b].flags & DIALOG_FILTER_FLAG_EXCLUDE_MUTED) != 0) {
-                                    filterDialogsChanged = true;
-                                    break;
-                                }
-                            }
-                            if (!filterDialogsChanged) {
-                                filterDialogsChanged = dialogsListsHideRead();
-                            }
-                        }
-                    }
-                }
-            }
-            if (filterDialogsChanged) {
-                sortDialogs(null);
-                getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
-            }
-            getNotificationCenter().postNotificationName(NotificationCenter.updateInterfaces, UPDATE_MASK_READ_DIALOG_MESSAGE);
-            if (dialogsToUpdate != null) {
-                getNotificationsController().processDialogsUpdateRead(dialogsToUpdate);
-            }
-        });
+        AndroidUtilities.runOnUIThread(() -> applyDialogsReadUpdate(dialogsToUpdate, dialogsMentionsToUpdate));
     }
 
     protected void checkLastDialogMessage(TLRPC.Dialog dialog, TLRPC.InputPeer peer, long taskId) {
@@ -13642,11 +13737,7 @@ public class MessagesController extends BaseController implements NotificationCe
         req.about = about;
         getConnectionsManager().sendRequest(req, (response, error) -> {
             if (response instanceof TLRPC.TL_boolTrue && info != null) {
-                AndroidUtilities.runOnUIThread(() -> {
-                    info.about = about;
-                    getMessagesStorage().updateChatInfo(info, false);
-                    getNotificationCenter().postNotificationName(NotificationCenter.chatInfoDidLoad, info, 0, false, false);
-                });
+                AndroidUtilities.runOnUIThread(() -> applyChatAboutUpdate(info, about));
             }
         }, ConnectionsManager.RequestFlagInvokeAfter);
     }
@@ -13758,9 +13849,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 processed[0]++;
                 if (processed[0] >= count) {
                     if (!totalInvitedUsers.missing_invitees.isEmpty()) {
-                        AndroidUtilities.runOnUIThread(() -> {
-                            AlertsCreator.checkRestrictedInviteUsers(currentAccount, currentChat, totalInvitedUsers);
-                        });
+                        AndroidUtilities.runOnUIThread(() -> showRestrictedInviteUsers(currentChat, totalInvitedUsers));
                     }
                     if (onComplete != null) {
                         onComplete.run();
@@ -13987,12 +14076,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 getMessagesStorage().updateDialogsWithDeletedMessages(-chatId, chatId, new ArrayList<>(), null);
             }
             if (onFinishRunnable != null) {
-                AndroidUtilities.runOnUIThread(() -> {
-                    // Completion must see the peers returned by this join, even when update processing is queued.
-                    putUsers(updates.users, false);
-                    putChats(updates.chats, false);
-                    onFinishRunnable.run();
-                });
+                AndroidUtilities.runOnUIThread(() -> completeChatJoin(updates, onFinishRunnable));
             }
             if (processInvitedUsers != null) {
                 AndroidUtilities.runOnUIThread(() -> processInvitedUsers.run(null));
@@ -14963,12 +15047,7 @@ public class MessagesController extends BaseController implements NotificationCe
                                     }
                                     getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
                                 });
-                                getMessagesStorage().getStorageQueue().postRunnable(() -> {
-                                    if (!pushMessages.isEmpty()) {
-                                        AndroidUtilities.runOnUIThread(() -> getNotificationsController().processNewMessages(pushMessages, true, false, null));
-                                    }
-                                    getMessagesStorage().putMessages(res.new_messages, true, false, false, getDownloadController().getAutodownloadMask(), 0, 0);
-                                });
+                                getMessagesStorage().getStorageQueue().postRunnable(() -> storeChannelDifferenceMessages(pushMessages, res));
                             }
 
                             if (!res.other_updates.isEmpty()) {
@@ -15236,7 +15315,7 @@ public class MessagesController extends BaseController implements NotificationCe
 
                                 getMessagesStorage().getStorageQueue().postRunnable(() -> {
                                     if (!pushMessages.isEmpty()) {
-                                        AndroidUtilities.runOnUIThread(() -> getNotificationsController().processNewMessages(pushMessages, !(res instanceof TLRPC.TL_updates_differenceSlice), false, null));
+                                        AndroidUtilities.runOnUIThread(() -> notifyDifferenceMessages(pushMessages, res));
                                     }
                                     getMessagesStorage().putMessages(res.new_messages, true, false, false, getDownloadController().getAutodownloadMask(), 0, 0);
 
@@ -16047,15 +16126,7 @@ public class MessagesController extends BaseController implements NotificationCe
             long[] ids = getMessagesStorage().updateMessageStateAndId(
                     update.random_id, 0, null, update.id, 0, false, -1, 0);
             if (ids == null) return;
-            AndroidUtilities.runOnUIThread(() -> {
-                final int oldId = (int) ids[1];
-                getSendMessagesHelper().processSentMessage(oldId);
-                getSendMessagesHelper().removeFromSendingMessages(oldId, false);
-                getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByServer,
-                        oldId, update.id, null, ids[0], 0L, -1, false);
-                getNotificationCenter().postNotificationName(NotificationCenter.messageReceivedByServer2,
-                        oldId, update.id, null, ids[0], 0L, -1, false);
-            });
+            AndroidUtilities.runOnUIThread(() -> notifyMessageIdUpdated(ids, update));
         });
     }
 
@@ -21336,13 +21407,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 progress.onCancel(() -> canceled[0] = true);
                 progress.init();
             } else {
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (progressDialog[0] == null) {
-                        return;
-                    }
-                    progressDialog[0].setOnCancelListener(dialog -> canceled[0] = true);
-                    fragment.showDialog(progressDialog[0]);
-                }, 500);
+                AndroidUtilities.runOnUIThread(() -> showUsernameLookupProgress(progressDialog, canceled, fragment), 500);
             }
         }
     }
@@ -22681,39 +22746,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (req.id.isEmpty()) {
             return;
         }
-        getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-            boolean changed = false;
-            if (res instanceof Vector) {
-                final ArrayList<Object> objects = ((Vector) res).objects;
-                for (int i = 0; i < Math.min(ids.size(), objects.size()); ++i) {
-                    final long userId = ids.get(i);
-                    if (!(objects.get(i) instanceof TL_account.RequirementToContact)) continue;
-                    final TL_account.RequirementToContact r = (TL_account.RequirementToContact) objects.get(i);
-
-                    final TL_account.RequirementToContact cached = cachedIsUserContactBlocked.get(userId);
-                    if (!UserObject.eq(cached, r)) {
-                        if (r == null || r instanceof TL_account.requirementToContactEmpty) {
-                            cachedIsUserContactBlocked.remove(userId);
-                        } else {
-                            cachedIsUserContactBlocked.put(userId, r);
-                        }
-                        changed = true;
-                    }
-
-                    final TLRPC.UserFull userFull = getUserFull(userId);
-                    if (userFull != null && UserObject.applyRequirementToContact(userFull, r)) {
-                        getMessagesStorage().updateUserInfo(userFull, true);
-                        changed = true;
-                    } else if (userFull == null) {
-                        getMessagesStorage().updateUserInfoContactBlocked(userId, r);
-                        changed = true;
-                    }
-                }
-            }
-            if (changed) {
-                getNotificationCenter().postNotificationName(NotificationCenter.userIsPremiumBlockedUpadted);
-            }
-        }));
+        getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> applyContactRequirements(res, ids)));
     }
 
     public void disableAds(boolean send) {
@@ -23373,6 +23406,26 @@ public class MessagesController extends BaseController implements NotificationCe
 
     public static class SavedMusicList {
 
+        public void onSavedMusicLoaded(TLObject res, ArrayList<MessageObject> messageObjects) {
+            if (res instanceof TLRPC.TL_savedMusic) {
+                final TLRPC.TL_savedMusic r = (TLRPC.TL_savedMusic) res;
+                if (totalCount <= 0 && list.size() == 1) {
+                    if (list.get(0).getDocument() != null && !messageObjects.isEmpty() && messageObjects.get(0).getDocument() != null && list.get(0).getDocument().id == messageObjects.get(0).getDocument().id) {
+                        messageObjects.remove(0);
+                    } else {
+                        list.clear();
+                    }
+                }
+                totalCount = r.count;
+                list.addAll(messageObjects);
+                endReached = list.size() >= totalCount;
+            }
+
+            loading = false;
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.musicListLoaded, this);
+        }
+
+
         public final int currentAccount;
         public final long dialogId;
 
@@ -23421,24 +23474,7 @@ public class MessagesController extends BaseController implements NotificationCe
                         messageObjects.add(this.toMessageObject(document));
                     }
                 }
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (res instanceof TLRPC.TL_savedMusic) {
-                        final TLRPC.TL_savedMusic r = (TLRPC.TL_savedMusic) res;
-                        if (totalCount <= 0 && list.size() == 1) {
-                            if (list.get(0).getDocument() != null && !messageObjects.isEmpty() && messageObjects.get(0).getDocument() != null && list.get(0).getDocument().id == messageObjects.get(0).getDocument().id) {
-                                messageObjects.remove(0);
-                            } else {
-                                list.clear();
-                            }
-                        }
-                        totalCount = r.count;
-                        list.addAll(messageObjects);
-                        endReached = list.size() >= totalCount;
-                    }
-
-                    loading = false;
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.musicListLoaded, this);
-                });
+                AndroidUtilities.runOnUIThread(() -> onSavedMusicLoaded(res, messageObjects));
             });
         }
 

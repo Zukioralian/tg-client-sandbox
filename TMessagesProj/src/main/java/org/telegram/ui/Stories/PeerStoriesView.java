@@ -222,6 +222,15 @@ import java.util.concurrent.CountDownLatch;
 
 public class PeerStoriesView extends SizeNotifierFrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
+    public void onStoryBoostEligibilityLoaded(TL_stories.TL_premium_boostsStatus boostsStatus, ChannelBoostsController.CanApplyBoost canApplyBoost) {
+        this.canApplyBoost = canApplyBoost;
+        LimitReachedBottomSheet.openBoostsForRemoveRestrictions(fragmentForLimit(), boostsStatus, canApplyBoost, dialogId, true);
+        if (storyViewer != null) {
+            storyViewer.setOverlayVisible(false);
+        }
+    }
+
+
     public static boolean DISABLE_STORY_REPOSTING = false;
     public static final float SHARE_BUTTON_OFFSET = 46;
     private final static long IMAGE_LIVE_TIME = 10_000;
@@ -2973,13 +2982,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                     return;
                 }
                 this.boostsStatus = boostsStatus;
-                MessagesController.getInstance(currentAccount).getBoostsController().userCanBoostChannel(dialogId, boostsStatus, canApplyBoost -> {
-                    this.canApplyBoost = canApplyBoost;
-                    LimitReachedBottomSheet.openBoostsForRemoveRestrictions(fragmentForLimit(), boostsStatus, canApplyBoost, dialogId, true);
-                    if (storyViewer != null) {
-                        storyViewer.setOverlayVisible(false);
-                    }
-                });
+                MessagesController.getInstance(currentAccount).getBoostsController().userCanBoostChannel(dialogId, boostsStatus, canApplyBoost -> onStoryBoostEligibilityLoaded(boostsStatus, canApplyBoost));
             });
             return;
         }

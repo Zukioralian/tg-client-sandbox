@@ -16,5 +16,5 @@ public abstract class zo6 {
         }
     }
 
-    public abstract void write(cq2 cq2Var, Object obj);
+    public abstract void write(cq2 cq2Var, Object obj) throws IOException;
 }

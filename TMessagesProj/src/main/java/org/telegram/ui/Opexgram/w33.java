@@ -14,9 +14,8 @@ public final class w33 {
     public byte b;
     public final Object c;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public w33(int i, c43 c43Var, int i2) {
-        this.b = i;
+        this.b = (byte) i;
         this.c = c43Var;
         this.a = i2;
     }

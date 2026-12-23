@@ -40,7 +40,11 @@ public class MediaSource {
   }
 
   public void dispose() {
-    lifecycleLock.dispose(nativeSource -> refCountDelegate.release());
+    lifecycleLock.dispose(this::opexDisposeSource);
+  }
+
+  public void opexDisposeSource(long nativeSource) {
+    refCountDelegate.release();
   }
 
   /** Returns a pointer to webrtc::MediaSourceInterface. */

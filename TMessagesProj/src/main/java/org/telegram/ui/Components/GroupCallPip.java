@@ -341,7 +341,7 @@ public class GroupCallPip implements NotificationCenter.NotificationCenterDelega
         avatarsImageView.setStyle(5);
         avatarsImageView.setCentered(true);
         avatarsImageView.setVisibility(View.GONE);
-        avatarsImageView.setDelegate(() -> updateAvatars(true));
+        avatarsImageView.setDelegate(this::opexUpdateAvatars);
         updateAvatars(false);
         windowView.addView(avatarsImageView, LayoutHelper.createFrame(108, 36, Gravity.CENTER_HORIZONTAL | Gravity.TOP));
 
@@ -1011,6 +1011,10 @@ public class GroupCallPip implements NotificationCenter.NotificationCenterDelega
         point[1] = y / (height - AndroidUtilities.dp(105));
         point[0] = Math.min(1f, Math.max(0, point[0]));
         point[1] = Math.min(1f, Math.max(0, point[1]));
+    }
+
+    public void opexUpdateAvatars() {
+        updateAvatars(true);
     }
 
     public static void updateVisibility(Context context) {

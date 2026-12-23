@@ -271,31 +271,25 @@ public final class my4 extends kg6 {
         return this.k[i];
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public my4(ArrayList arrayList, yu5 yu5Var) {
-        this(r0, r1, yu5Var);
-        kg6[] kg6VarArr = new kg6[arrayList.size()];
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        while (i3 < size) {
-            Object obj = arrayList.get(i3);
-            i3++;
-            kg6VarArr[i2] = ((al3) obj).b();
-            i2++;
+        this(timelines(arrayList), identifiers(arrayList), yu5Var);
+    }
+
+    private static kg6[] timelines(ArrayList holders) {
+        kg6[] timelines = new kg6[holders.size()];
+        int size = holders.size();
+        for (int index = 0; index < size; index++) {
+            timelines[index] = ((al3) holders.get(index)).b();
         }
-        Object[] objArr = new Object[arrayList.size()];
-        int size2 = arrayList.size();
-        int i4 = 0;
-        while (i4 < size2) {
-            Object obj2 = arrayList.get(i4);
-            i4++;
-            objArr[i] = ((al3) obj2).a();
-            i++;
+        return timelines;
+    }
+
+    private static Object[] identifiers(ArrayList holders) {
+        Object[] identifiers = new Object[holders.size()];
+        int size = holders.size();
+        for (int index = 0; index < size; index++) {
+            identifiers[index] = ((al3) holders.get(index)).a();
         }
+        return identifiers;
     }
 }

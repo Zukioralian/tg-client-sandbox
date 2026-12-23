@@ -1817,7 +1817,7 @@ public class GalleryListView extends FrameLayout implements NotificationCenter.N
         }
     }
 
-    private static void onGalleryUpdate(GalleryListView view, GallerySnapshot current, int[] guids) {
+    public static void onGalleryUpdate(GalleryListView view, GallerySnapshot current, int[] guids) {
         if (!view.galleryAlbums.update(current, entry -> false)) {
             return;
         }

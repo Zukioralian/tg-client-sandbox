@@ -305,6 +305,10 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
     }
 
     private SizeNotifierFrameLayout container;
+    public void opexAddRichMessage(org.telegram.tgnet.tl.TL_iv.RichMessage richMessage) {
+        listView.addRichMessage(richMessage);
+    }
+
     private RichEditorListView listView;
 
     private View topGradient, bottomGradient;
@@ -630,7 +634,7 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
             if (listView.isInSelectionMode()) {
                 onAiStyleSelection();
             } else {
-                new RichAIComposeSheet(getContext(), currentAccount, getResourceProvider(), richMessage -> listView.addRichMessage(richMessage)).show();
+                new RichAIComposeSheet(getContext(), currentAccount, getResourceProvider(), this::opexAddRichMessage).show();
             }
         });
 

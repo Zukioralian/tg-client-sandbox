@@ -16,6 +16,16 @@ import java.io.File;
 
 public class RingtoneUploader implements NotificationCenter.NotificationCenterDelegate {
 
+    public void onRingtoneUploaded(TLObject response, TLRPC.TL_error error) {
+        if (response != null) {
+            onComplete((TLRPC.Document) response);
+        } else {
+            error(error);
+        }
+        unsubscribe();
+    }
+
+
     private int currentAccount;
     public final String filePath;
     private boolean canceled;
@@ -46,14 +56,7 @@ public class RingtoneUploader implements NotificationCenter.NotificationCenterDe
                     req.mime_type = "audio/mpeg";
                 }
                 ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (response != null) {
-                            onComplete((TLRPC.Document) response);
-                        } else {
-                            error(error);
-                        }
-                        unsubscribe();
-                    });
+                    AndroidUtilities.runOnUIThread(() -> onRingtoneUploaded(response, error));
                 });
             }
         }

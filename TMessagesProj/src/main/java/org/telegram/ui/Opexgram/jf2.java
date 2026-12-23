@@ -31,7 +31,7 @@ public final class jf2 implements re3, bg2 {
     public final j95 r;
     public final wf8 s;
     public final boolean t;
-    public final boolean v;
+    public final int v;
     public final ey4 w;
     public final zd7 x = new zd7(this);
     public qe3 y;
@@ -263,7 +263,7 @@ public final class jf2 implements re3, bg2 {
     */
     public final jg2 c(String str, int i, eg2[] eg2VarArr, t02[] t02VarArr, t02 t02Var, List list, Map map, long j) {
         boolean z;
-        jg2 jg2Var = new jg2(str, i, this.x, new gf2(this.a, this.b, eg2VarArr, t02VarArr, this.c, this.d, this.r, list, this.w), map, this.n, j, t02Var, this.e, this.f, this.h, this.l, this.v ? 1 : 0, null);
+        jg2 jg2Var = new jg2(str, i, this.x, new gf2(this.a, this.b, eg2VarArr, t02VarArr, this.c, this.d, this.r, list, this.w), map, this.n, j, t02Var, this.e, this.f, this.h, this.l, this.v, null);
         boolean z2 = jg2Var.f0;
         long j2 = this.J;
         if (z2) {

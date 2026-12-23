@@ -55,6 +55,16 @@ import java.util.ArrayList;
 
 public class RevenueSharingAdsInfoBottomSheet extends BottomSheetWithRecyclerListView {
 
+    public void updateButtonFade(float[] fadeAlpha, FrameLayout buttonContainer) {
+        int left = recyclerListView.computeVerticalScrollRange() - recyclerListView.computeVerticalScrollExtent() - recyclerListView.computeVerticalScrollOffset();
+        float alpha = Math.max(0f, Math.min(1f, left / (float) dp(24)));
+        if (fadeAlpha[0] != alpha) {
+            fadeAlpha[0] = alpha;
+            buttonContainer.invalidate();
+        }
+    }
+
+
     private static final int ITEM_HORIZONTAL_PADDING = 24; // [ADS-SHEET-COMPACT] icons and texts 2dp further left
     private static final int ITEM_TEXT_RIGHT = 12; // [ADS-SHEET-COMPACT] wider text column ("with" stays on the first line)
     private static final int ICON_SIZE = 24;
@@ -206,14 +216,7 @@ public class RevenueSharingAdsInfoBottomSheet extends BottomSheetWithRecyclerLis
         containerView.addView(buttonContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 60 + 24, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL));
         recyclerListView.setPadding(recyclerListView.getPaddingLeft(), recyclerListView.getPaddingTop(), recyclerListView.getPaddingRight(), dp(60 + 16));
         recyclerListView.setClipToPadding(false);
-        Runnable updateFade = () -> {
-            int left = recyclerListView.computeVerticalScrollRange() - recyclerListView.computeVerticalScrollExtent() - recyclerListView.computeVerticalScrollOffset();
-            float alpha = Math.max(0f, Math.min(1f, left / (float) dp(24)));
-            if (fadeAlpha[0] != alpha) {
-                fadeAlpha[0] = alpha;
-                buttonContainer.invalidate();
-            }
-        };
+        Runnable updateFade = () -> updateButtonFade(fadeAlpha, buttonContainer);
         recyclerListView.addOnScrollListener(new androidx.recyclerview.widget.RecyclerView.OnScrollListener() {
             @Override public void onScrolled(@androidx.annotation.NonNull androidx.recyclerview.widget.RecyclerView recyclerView, int dx, int dy) {
                 updateFade.run();

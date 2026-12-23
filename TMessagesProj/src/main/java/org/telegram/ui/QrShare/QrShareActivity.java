@@ -42,6 +42,14 @@ import org.telegram.ui.ProfileActivity;
  */
 public class QrShareActivity extends BaseFragment {
 
+    public void onBackdropPaletteLoaded(QrBackdrops backdrops, java.util.List<TLRPC.TL_shareThemeBackdropOption> shownPalette) {
+        final java.util.List<TLRPC.TL_shareThemeBackdropOption> list = backdrops.getList();
+        if (list == null || list == shownPalette || view == null || isFinished) return;
+        view.replacePalette(list);
+        if (server != null) server.onPaletteChanged();
+    }
+
+
     private long userId, chatId;
     private @Nullable OrientationController.Request portraitRequest;
     private QrShareView view;
@@ -92,12 +100,7 @@ public class QrShareActivity extends BaseFragment {
         Backdrops.apply(backdrops.getList());
         final java.util.List<TLRPC.TL_shareThemeBackdropOption> shownPalette = backdrops.getList();
         // a changed palette (or the first one ever) is applied at once
-        backdrops.load(() -> {
-            final java.util.List<TLRPC.TL_shareThemeBackdropOption> list = backdrops.getList();
-            if (list == null || list == shownPalette || view == null || isFinished) return;
-            view.replacePalette(list);
-            if (server != null) server.onPaletteChanged();
-        });
+        backdrops.load(() -> onBackdropPaletteLoaded(backdrops, shownPalette));
         lockPortrait();
         final QrShareServer.Link link = QrShareServer.resolveLink(currentAccount, userId, chatId);
         frame = new FrameLayout(context);

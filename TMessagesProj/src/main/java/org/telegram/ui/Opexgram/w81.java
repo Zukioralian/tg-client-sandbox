@@ -14,7 +14,7 @@ public final class w81 extends InputStream {
     }
 
     @Override // java.io.InputStream, java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
+    public final void close() throws java.io.IOException {
         if (this.e) {
             return;
         }
@@ -23,7 +23,7 @@ public final class w81 extends InputStream {
     }
 
     @Override // java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
+    public final int read(byte[] bArr, int i, int i2) throws java.io.IOException {
         wy8.p(!this.e);
         boolean z = this.d;
         s81 s81Var = this.a;
@@ -39,12 +39,12 @@ public final class w81 extends InputStream {
     }
 
     @Override // java.io.InputStream
-    public final int read(byte[] bArr) {
+    public final int read(byte[] bArr) throws java.io.IOException {
         return read(bArr, 0, bArr.length);
     }
 
     @Override // java.io.InputStream
-    public final int read() {
+    public final int read() throws java.io.IOException {
         byte[] bArr = this.c;
         if (read(bArr, 0, bArr.length) == -1) {
             return -1;

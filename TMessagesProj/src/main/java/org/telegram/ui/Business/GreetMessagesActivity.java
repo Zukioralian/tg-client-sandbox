@@ -83,10 +83,7 @@ public class GreetMessagesActivity extends BaseFragment implements NotificationC
 
         FrameLayout contentView = new FrameLayout(context);
 
-        recipientsHelper = new BusinessRecipientsHelper(this, () -> {
-            listView.adapter.update(true);
-            checkDone(true);
-        });
+        recipientsHelper = new BusinessRecipientsHelper(this, this::opexRecipientsChanged);
         recipientsHelper.doNotExcludeNewChats();
         recipientsHelper.setValue(currentValue == null ? null : currentValue.recipients);
 
@@ -99,6 +96,11 @@ public class GreetMessagesActivity extends BaseFragment implements NotificationC
         setValue();
 
         return fragmentView = contentView;
+    }
+
+    public void opexRecipientsChanged() {
+        listView.adapter.update(true);
+        checkDone(true);
     }
 
     private boolean valueSet;

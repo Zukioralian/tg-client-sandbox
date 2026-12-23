@@ -6,13 +6,8 @@ import android.util.Base64;
 import java.util.ArrayList;
 import java.util.List;
 import org.telegram.messenger.GenericProvider;
-import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.ActionBar.AlertDialog;
-import org.telegram.ui.Components.SearchTagsList;
-import org.telegram.ui.Components.SearchViewPager;
 import org.telegram.ui.Components.SenderSelectView;
-import org.telegram.ui.Components.ShareAlert;
-import org.telegram.ui.Components.SharedMediaLayout;
 import org.telegram.ui.Components.SimpleFloatPropertyCompat;
 import org.webrtc.MediaStreamTrack;
 import org.webrtc.NativeLifecycleLock;
@@ -76,86 +71,62 @@ public final /* synthetic */ class fi5 implements NativeLifecycleLock.NativePoin
         MediaStreamTrack.MediaType lambda$getMediaType$0;
         switch (this.a) {
             case 0:
-                lambda$getParameters$5 = RtpSender.lambda$getParameters$5(j);
+                lambda$getParameters$5 = RtpSender.opexGetParameters(j);
                 return lambda$getParameters$5;
             case 1:
-                lambda$getStreams$3 = RtpSender.lambda$getStreams$3(j);
+                lambda$getStreams$3 = RtpSender.opexGetStreams(j);
                 return lambda$getStreams$3;
             case 2:
-                lambda$getCurrentDirection$4 = RtpTransceiver.lambda$getCurrentDirection$4(j);
+                lambda$getCurrentDirection$4 = RtpTransceiver.opexGetCurrentDirection(j);
                 return lambda$getCurrentDirection$4;
             case 3:
             case 6:
             default:
-                lambda$getMediaType$0 = RtpTransceiver.lambda$getMediaType$0(j);
+                lambda$getMediaType$0 = RtpTransceiver.opexGetMediaType(j);
                 return lambda$getMediaType$0;
             case 4:
-                lambda$getMid$1 = RtpTransceiver.lambda$getMid$1(j);
+                lambda$getMid$1 = RtpTransceiver.opexGetMid(j);
                 return lambda$getMid$1;
             case 5:
-                lambda$isStopped$2 = RtpTransceiver.lambda$isStopped$2(j);
+                lambda$isStopped$2 = RtpTransceiver.opexIsStopped(j);
                 return lambda$isStopped$2;
             case 7:
-                lambda$getDirection$3 = RtpTransceiver.lambda$getDirection$3(j);
+                lambda$getDirection$3 = RtpTransceiver.opexGetDirection(j);
                 return lambda$getDirection$3;
         }
     }
 
     public final float get(Object obj) {
-        return SenderSelectView.b((SenderSelectView) obj);
+        return SenderSelectView.opexGetMenuProgress((SenderSelectView) obj);
     }
 
     public final void onClick(AlertDialog alertDialog, int i) {
-        switch (this.a) {
-            case 13:
-                SearchTagsList.d(alertDialog, i);
-                break;
-            case 14:
-                SearchViewPager.v(alertDialog, i);
-                break;
-            case 21:
-                SharedConfig.e(alertDialog, i);
-                break;
-            case 22:
-                SharedMediaLayout.A(alertDialog, i);
-                break;
-            case 23:
-                SharedMediaLayout.j(alertDialog, i);
-                break;
-            default:
-                SharedMediaLayout.n(alertDialog, i);
-                break;
+        if (this.a != 21) {
+            alertDialog.dismiss();
         }
     }
 
     public final Object provide(Object obj) {
         Integer num = (Integer) obj;
-        switch (this.a) {
-            case 17:
-                return ShareAlert.z0(num);
-            case 18:
-                return ShareAlert.O0(num);
-            default:
-                return ShareAlert.P0(num);
-        }
+        return Integer.valueOf(0);
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
     public final void run(long j) {
         switch (this.a) {
             case 3:
-                RtpTransceiver.lambda$stop$6(j);
+                RtpTransceiver.opexStopInternal(j);
                 break;
             case 6:
-                RtpTransceiver.lambda$stopInternal$8(j);
+                RtpTransceiver.opexStopInternal(j);
                 break;
             default:
-                RtpTransceiver.lambda$stopStandard$9(j);
+                RtpTransceiver.opexStopStandard(j);
                 break;
         }
     }
 
     public final void set(Object obj, float f) {
-        SenderSelectView.a((SenderSelectView) obj, f);
+        SenderSelectView.opexSetMenuProgress((SenderSelectView) obj, f);
     }
 }

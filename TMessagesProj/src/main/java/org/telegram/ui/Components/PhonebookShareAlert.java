@@ -958,13 +958,15 @@ public class PhonebookShareAlert extends BottomSheet {
                     if (parentFragment instanceof ChatActivity) {
                         dialogId = ((ChatActivity) parentFragment).getDialogId();
                     }
-                    AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialogId, 1, payStars -> {
-                        delegate.didSelectContact(currentUser, true, 0, 0, false, payStars);
-                        dismiss();
-                    });
+                    AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialogId, 1, this::opexConfirmPaidContact);
                 }
             }
         });
+    }
+
+    public void opexConfirmPaidContact(Long payStars) {
+        delegate.didSelectContact(currentUser, true, 0, 0, false, payStars);
+        dismiss();
     }
 
     @Override

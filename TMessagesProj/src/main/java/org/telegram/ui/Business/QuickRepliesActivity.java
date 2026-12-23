@@ -198,17 +198,19 @@ public class QuickRepliesActivity extends BaseFragment implements NotificationCe
         }
     }
 
+    public void opexOpenNewReply(String name) {
+        Bundle args = new Bundle();
+        args.putInt("chatMode", ChatActivity.MODE_QUICK_REPLIES);
+        args.putLong("user_id", getUserConfig().getClientUserId());
+        args.putString("quick_reply", name);
+        ChatActivity chatActivity = new ChatActivity(args);
+        chatActivity.forceEmptyHistory();
+        presentFragment(chatActivity);
+    }
+
     private void onClick(UItem item, View view, int position, float x, float y) {
         if (item.id == BUTTON_ADD) {
-            openRenameReplyAlert(getContext(), currentAccount, null, null, getResourceProvider(), false, name -> {
-                Bundle args = new Bundle();
-                args.putInt("chatMode", ChatActivity.MODE_QUICK_REPLIES);
-                args.putLong("user_id", getUserConfig().getClientUserId());
-                args.putString("quick_reply", name);
-                ChatActivity chatActivity = new ChatActivity(args);
-                chatActivity.forceEmptyHistory();
-                presentFragment(chatActivity);
-            });
+            openRenameReplyAlert(getContext(), currentAccount, null, null, getResourceProvider(), false, this::opexOpenNewReply);
         } else if (item.viewType == UniversalAdapter.VIEW_TYPE_QUICK_REPLY && item.object instanceof QuickRepliesController.QuickReply) {
             if (!selected.isEmpty()) {
                 updateSelect(item, view);

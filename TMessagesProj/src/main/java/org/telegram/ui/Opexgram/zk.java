@@ -16,6 +16,10 @@ public final class zk implements n83, pb5 {
     public Object c;
     public Object d;
 
+    public zk() {
+        this.a = 2;
+    }
+
     /* JADX WARN: Multi-variable type inference failed */
     public zk(ag agVar, int i) {
         this.a = (byte) 5;

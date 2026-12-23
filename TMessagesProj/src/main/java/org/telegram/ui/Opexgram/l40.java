@@ -627,7 +627,9 @@ public class l40 implements lb0 {
         l40 l40Var = this;
         Unsafe unsafe = ak.a;
         long j = 1152921504606846975L;
-        boolean z = l40Var.r(unsafe.getLongVolatile(l40Var, w), false) ? false : !l40Var.b(r2 & 1152921504606846975L);
+        final long sendersAndCloseStatus = unsafe.getLongVolatile(l40Var, w);
+        boolean z = !l40Var.r(sendersAndCloseStatus, false)
+                && !l40Var.b(sendersAndCloseStatus & 1152921504606846975L);
         td0 td0Var = em2.a;
         if (z) {
             return td0Var;
@@ -819,35 +821,30 @@ public class l40 implements lb0 {
     }
 
     public final void f(long j) {
-        ud0 ud0Var = (ud0) ak.a.getObjectVolatile(this, s);
+        ud0 segment = (ud0) ak.a.getObjectVolatile(this, s);
         while (true) {
-            Unsafe unsafe = ak.a;
-            long j2 = t;
-            long longVolatile = unsafe.getLongVolatile(this, j2);
-            if (j < Math.max(this.a + longVolatile, this.j())) {
+            final Unsafe unsafe = ak.a;
+            final long receiversOffset = t;
+            final long receivers = unsafe.getLongVolatile(this, receiversOffset);
+            if (j < Math.max(this.a + receivers, j())) {
                 return;
             }
-            l40 l40Var = this;
-            if (unsafe.compareAndSwapLong(l40Var, j2, longVolatile, 1 + longVolatile)) {
-                long j3 = n40.b;
-                long j4 = longVolatile / j3;
-                int i = (int) (longVolatile % j3);
-                if (ud0Var.d != j4) {
-                    ud0 h2 = l40Var.h(j4, ud0Var);
-                    if (h2 != null) {
-                        ud0Var = h2;
-                    }
-                }
-                ud0 ud0Var2 = ud0Var;
-                if (l40Var.C(ud0Var2, i, longVolatile, null) != n40.o) {
-                    ud0Var2.b();
-                } else if (longVolatile < l40Var.o()) {
-                    ud0Var2.b();
-                }
-                this = l40Var;
-                ud0Var = ud0Var2;
+            if (!unsafe.compareAndSwapLong(this, receiversOffset, receivers, receivers + 1)) {
+                continue;
             }
-            this = l40Var;
+            final long segmentSize = n40.b;
+            final long segmentId = receivers / segmentSize;
+            final int index = (int) (receivers % segmentSize);
+            if (segment.d != segmentId) {
+                final ud0 next = h(segmentId, segment);
+                if (next == null) {
+                    continue;
+                }
+                segment = next;
+            }
+            if (C(segment, index, receivers, null) != n40.o || receivers < o()) {
+                segment.b();
+            }
         }
     }
 
@@ -1444,46 +1441,41 @@ public class l40 implements lb0 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void w(long j, ud0 ud0Var) {
-        l40 l40Var;
-        ud0 ud0Var2;
-        ud0 ud0Var3;
-        while (ud0Var.d < j && (ud0Var3 = (ud0) ud0Var.c()) != null) {
-            ud0Var = ud0Var3;
+    public final void w(long j, ud0 segment) {
+        ud0 next;
+        while (segment.d < j && (next = (ud0) segment.c()) != null) {
+            segment = next;
         }
         while (true) {
-            ud0 ud0Var4 = ud0Var;
-            while (ud0Var4.d() && (ud0Var2 = (ud0) ud0Var4.c()) != null) {
-                ud0Var4 = ud0Var2;
+            while (segment.d() && (next = (ud0) segment.c()) != null) {
+                segment = next;
             }
             while (true) {
-                Unsafe unsafe = ak.a;
-                long j2 = n;
-                sm5 sm5Var = (sm5) unsafe.getObjectVolatile(this, j2);
-                if (sm5Var.d >= ud0Var4.d) {
+                final Unsafe unsafe = ak.a;
+                final long bufferEndSegmentOffset = n;
+                final sm5 current = (sm5) unsafe.getObjectVolatile(this, bufferEndSegmentOffset);
+                if (current.d >= segment.d) {
                     return;
                 }
-                if (!ud0Var4.j()) {
+                if (!segment.j()) {
                     break;
                 }
                 while (true) {
-                    Unsafe unsafe2 = ak.a;
-                    l40Var = this;
-                    if (unsafe2.compareAndSwapObject(l40Var, n, sm5Var, ud0Var4)) {
-                        if (sm5Var.f()) {
-                            sm5Var.e();
-                            return;
+                    final Unsafe casUnsafe = ak.a;
+                    if (casUnsafe.compareAndSwapObject(this, n, current, segment)) {
+                        if (current.f()) {
+                            current.e();
                         }
                         return;
-                    } else if (unsafe2.getObjectVolatile(l40Var, j2) != sm5Var) {
+                    }
+                    if (casUnsafe.getObjectVolatile(this, bufferEndSegmentOffset) != current) {
+                        if (segment.f()) {
+                            segment.e();
+                        }
                         break;
-                    } else {
-                        this = l40Var;
                     }
                 }
-                this = l40Var;
             }
-            ud0Var = ud0Var4;
         }
     }
 

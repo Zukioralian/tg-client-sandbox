@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Type;
 import java.lang.reflect.TypeVariable;
@@ -38,42 +39,37 @@ public final class bp6 extends zo6 {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:28:0x0054, code lost:
-    
-        if ((r1 instanceof ma5) != false) goto L29;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r1v1, types: [java.lang.reflect.Type] */
     @Override // zo6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void write(cq2 cq2Var, Object obj) {
-        zo6 a;
-        byte b = this.a;
-        Object obj2 = this.d;
-        switch (b) {
-            case 0:
-                zo6 zo6Var = (zo6) this.c;
-                Type r1 = (Type) obj2;
-                Class<?> cls = (obj == null || !((r1 instanceof Class) || (r1 instanceof TypeVariable))) ? r1 : obj.getClass();
-                if (cls != r1) {
-                    zo6 b2 = ((fd2) this.b).b(new kq6(cls));
-                    if (b2 instanceof ma5) {
-                        zo6 zo6Var2 = zo6Var;
-                        while ((zo6Var2 instanceof gr5) && (a = ((gr5) zo6Var2).a()) != zo6Var2) {
-                            zo6Var2 = a;
+    public final void write(cq2 writer, Object value) throws IOException {
+        byte role = this.a;
+        Object declared = this.d;
+        if (role == 0) {
+            zo6 adapter = (zo6) this.c;
+            Type declaredType = (Type) declared;
+            Type runtimeType = value != null && (declaredType instanceof Class || declaredType instanceof TypeVariable)
+                    ? value.getClass() : declaredType;
+            if (runtimeType != declaredType) {
+                zo6 runtimeAdapter = ((fd2) this.b).b(new kq6(runtimeType));
+                if (runtimeAdapter instanceof ma5) {
+                    zo6 delegate = adapter;
+                    while (delegate instanceof gr5) {
+                        zo6 next = ((gr5) delegate).a();
+                        if (next == delegate) {
+                            break;
                         }
-                        break;
+                        delegate = next;
                     }
-                    zo6Var = b2;
+                    if (delegate instanceof ma5) {
+                        adapter = runtimeAdapter;
+                    }
+                } else {
+                    adapter = runtimeAdapter;
                 }
-                zo6Var.write(cq2Var, obj);
-                break;
-            default:
-                Enum r5 = (Enum) obj;
-                cq2Var.r(r5 == null ? null : (String) ((HashMap) obj2).get(r5));
-                break;
+            }
+            adapter.write(writer, value);
+        } else {
+            Enum enumValue = (Enum) value;
+            writer.r(enumValue == null ? null : (String) ((HashMap) declared).get(enumValue));
         }
     }
 

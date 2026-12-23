@@ -9,7 +9,6 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;
@@ -91,122 +90,110 @@ public final class fd2 {
         }
     }
 
-    public final zo6 b(kq6 kq6Var) {
-        boolean z;
-        Objects.requireNonNull(kq6Var, "type must not be null");
-        ConcurrentHashMap concurrentHashMap = this.b;
-        zo6 zo6Var = (zo6) concurrentHashMap.get(kq6Var);
-        if (zo6Var != null) {
-            return zo6Var;
+    public final zo6 b(kq6 type) {
+        Objects.requireNonNull(type, "type must not be null");
+        ConcurrentHashMap cache = this.b;
+        zo6 cached = (zo6) cache.get(type);
+        if (cached != null) {
+            return cached;
         }
-        ThreadLocal threadLocal = this.a;
-        Map map = (Map) threadLocal.get();
-        if (map == null) {
-            map = new HashMap();
-            threadLocal.set(map);
-            z = true;
+        ThreadLocal calls = this.a;
+        Map ongoing = (Map) calls.get();
+        boolean outermost;
+        if (ongoing == null) {
+            ongoing = new HashMap();
+            calls.set(ongoing);
+            outermost = true;
         } else {
-            zo6 zo6Var2 = (zo6) map.get(kq6Var);
-            if (zo6Var2 != null) {
-                return zo6Var2;
+            zo6 recursive = (zo6) ongoing.get(type);
+            if (recursive != null) {
+                return recursive;
             }
-            z = false;
+            outermost = false;
         }
+        zo6 adapter = null;
         try {
-            ed2 ed2Var = new ed2();
-            map.put(kq6Var, ed2Var);
-            Iterator it = this.e.iterator();
-            zo6 zo6Var3 = null;
-            while (true) {
-                if (!it.hasNext()) {
-                    break;
-                }
-                zo6Var3 = ((ap6) it.next()).create(this, kq6Var);
-                if (zo6Var3 != null) {
-                    if (ed2Var.a != null) {
+            ed2 future = new ed2();
+            ongoing.put(type, future);
+            for (Object entry : this.e) {
+                adapter = ((ap6) entry).create(this, type);
+                if (adapter != null) {
+                    if (future.a != null) {
                         throw new AssertionError("Delegate is already set");
                     }
-                    ed2Var.a = zo6Var3;
-                    map.put(kq6Var, zo6Var3);
+                    future.a = adapter;
+                    ongoing.put(type, adapter);
+                    break;
                 }
             }
-            if (zo6Var3 == null) {
-                h12.m(kq6Var, "GSON (2.11.0) cannot handle ");
-                return null;
-            }
-            if (z) {
-                concurrentHashMap.putAll(map);
-            }
-            return zo6Var3;
         } finally {
-            if (z) {
-                threadLocal.remove();
+            if (outermost) {
+                calls.remove();
             }
         }
+        if (adapter != null) {
+            if (outermost) {
+                cache.putAll(ongoing);
+            }
+            return adapter;
+        }
+        h12.m(type, "GSON (2.11.0) cannot handle ");
+        return null;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x004f, code lost:
-
-        if (r3 == r7) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:5:0x001c, code lost:
-
-        if (r3 == r7) goto L16;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x0074  */
-    /* JADX WARN: Removed duplicated region for block: B:29:0x0079  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x005f  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final zo6 c(ap6 ap6Var, kq6 kq6Var) {
-        boolean z;
-        Objects.requireNonNull(ap6Var, "skipPast must not be null");
-        Objects.requireNonNull(kq6Var, "type must not be null");
-        kp2 kp2Var = this.d;
-        ConcurrentHashMap concurrentHashMap = kp2Var.b;
-        if (ap6Var != kp2.c) {
-            Class cls = kq6Var.a;
-            ap6 ap6Var2 = (ap6) concurrentHashMap.get(cls);
-            if (ap6Var2 == null) {
-                ip2 ip2Var = (ip2) cls.getAnnotation(ip2.class);
-                if (ip2Var != null) {
-                    Class value = ip2Var.value();
-                    if (ap6.class.isAssignableFrom(value)) {
-                        ap6 ap6Var3 = (ap6) kp2Var.a.q(new kq6(value)).J();
-                        ap6 ap6Var4 = (ap6) concurrentHashMap.putIfAbsent(cls, ap6Var3);
-                        if (ap6Var4 != null) {
-                            ap6Var3 = ap6Var4;
+    public final zo6 c(ap6 skipPast, kq6 type) {
+        Objects.requireNonNull(skipPast, "skipPast must not be null");
+        Objects.requireNonNull(type, "type must not be null");
+        kp2 annotationFactory = this.d;
+        ConcurrentHashMap annotationCache = annotationFactory.b;
+        if (skipPast == kp2.c) {
+            skipPast = annotationFactory;
+        } else {
+            Class rawType = type.a;
+            ap6 cached = (ap6) annotationCache.get(rawType);
+            if (cached != null) {
+                if (cached == skipPast) {
+                    skipPast = annotationFactory;
+                }
+            } else {
+                ip2 annotation = (ip2) rawType.getAnnotation(ip2.class);
+                if (annotation != null) {
+                    Class adapterType = annotation.value();
+                    if (ap6.class.isAssignableFrom(adapterType)) {
+                        ap6 created = (ap6) annotationFactory.a.q(new kq6(adapterType)).J();
+                        ap6 existing = (ap6) annotationCache.putIfAbsent(rawType, created);
+                        if (existing != null) {
+                            created = existing;
+                        }
+                        if (created == skipPast) {
+                            skipPast = annotationFactory;
                         }
                     }
                 }
             }
-            z = false;
-            for (ap6 ap6Var5 : this.e) {
-                if (z) {
-                    zo6 create = ap6Var5.create(this, kq6Var);
-                    if (create != null) {
-                        return create;
-                    }
-                } else if (ap6Var5 == ap6Var) {
-                    z = true;
+        }
+        boolean found = false;
+        for (Object entry : this.e) {
+            ap6 factory = (ap6) entry;
+            if (!found) {
+                if (factory == skipPast) {
+                    found = true;
+                }
+            } else {
+                zo6 adapter = factory.create(this, type);
+                if (adapter != null) {
+                    return adapter;
                 }
             }
-            if (z) {
-                return b(kq6Var);
-            }
-            h12.m(kq6Var, "GSON cannot serialize or deserialize ");
-            return null;
         }
-        ap6Var = kp2Var;
-        z = false;
-        while (r0.hasNext()) {
+        if (!found) {
+            return b(type);
         }
-        if (z) {
-        }
+        h12.m(type, "GSON cannot serialize or deserialize ");
+        return null;
     }
 
-    public final cq2 d(Writer writer) {
+    public final cq2 d(Writer writer) throws IOException {
         cq2 cq2Var = new cq2(writer);
         cq2Var.k(this.f);
         cq2Var.n = true;
@@ -271,15 +258,11 @@ public final class fd2 {
         cq2Var.n = true;
         cq2Var.r = false;
         try {
-            try {
-                try {
-                    b.write(cq2Var, obj);
-                } catch (IOException e) {
-                    throw new rp2(e);
-                }
-            } catch (AssertionError e2) {
-                throw new AssertionError("AssertionError (GSON 2.11.0): " + e2.getMessage(), e2);
-            }
+            b.write(cq2Var, obj);
+        } catch (IOException e) {
+            throw new rp2(e);
+        } catch (AssertionError e2) {
+            throw new AssertionError("AssertionError (GSON 2.11.0): " + e2.getMessage(), e2);
         } finally {
             cq2Var.l(i2);
             cq2Var.n = z;

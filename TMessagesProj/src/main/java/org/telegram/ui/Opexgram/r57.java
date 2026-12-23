@@ -59,7 +59,7 @@ public final class r57 implements xs1 {
     }
 
     @Override // xs1
-    public final int read(ys1 ys1Var, zy4 zy4Var) {
+    public final int read(ys1 ys1Var, zy4 zy4Var) throws java.io.IOException {
         String n;
         this.f.getClass();
         int length = (int) ys1Var.getLength();
@@ -151,7 +151,7 @@ public final class r57 implements xs1 {
     }
 
     @Override // xs1
-    public final boolean sniff(ys1 ys1Var) {
+    public final boolean sniff(ys1 ys1Var) throws java.io.IOException {
         ys1Var.f(this.g, 0, 6, false);
         byte[] bArr = this.g;
         sr4 sr4Var = this.c;

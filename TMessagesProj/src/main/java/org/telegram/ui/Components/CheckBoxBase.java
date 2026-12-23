@@ -101,7 +101,11 @@ public class CheckBoxBase {
     private MessageDrawable messageDrawable;
     private Theme.ResourcesProvider resourcesProvider;
 
-    private GenericProvider<Void, Paint> circlePaintProvider = obj -> paint;
+    public static Paint opexCirclePaint(Void ignored) {
+        return paint;
+    }
+
+    private GenericProvider<Void, Paint> circlePaintProvider = CheckBoxBase::opexCirclePaint;
 
     public interface ProgressDelegate {
         void setProgress(float progress);

@@ -84,6 +84,11 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
     private final TLRPC.Chat currentChat;
 
     private final SelectorBtnCell buttonContainer;
+    public void opexBoostFailed(TLRPC.TL_error error) {
+        actionButton.setLoading(false);
+        BoostDialogs.showToastError(getContext(), error);
+    }
+
     private final ButtonWithCounterView actionButton;
     private TopCell topCell;
     private CountDownTimer timer;
@@ -127,10 +132,7 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
                     dismiss();
                     NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.boostedChannelByUser, result, slots.size(), uniqueChannelIds.size(), tlPremiumBoostsStatus);
                 });
-            }, error -> {
-                actionButton.setLoading(false);
-                BoostDialogs.showToastError(getContext(), error);
-            });
+            }, this::opexBoostFailed);
         });
 
         buttonContainer.addView(actionButton, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL));

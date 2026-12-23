@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public final class rw7 extends x2 {
-    public static final Parcelable.Creator<rw7> CREATOR = new py7(16);
+    public static final Parcelable.Creator<rw7> CREATOR = new py7((byte) 16);
     public final int a;
     public final int b;
     public final String c;

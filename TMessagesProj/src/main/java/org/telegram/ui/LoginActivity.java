@@ -5593,6 +5593,16 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
 
     public class LoginActivityPasswordView extends SlideView {
 
+        public void opexFocusPassword() {
+            if (codeField != null) {
+                codeField.requestFocus();
+                codeField.setSelection(codeField.length());
+                showKeyboard(codeField);
+                lockImageView.getAnimatedDrawable().setCurrentFrame(0, false);
+                lockImageView.playAnimation();
+            }
+        }
+
         private EditTextBoldCursor codeField;
         private TextView confirmTextView;
         private TextView cancelButton;
@@ -5608,6 +5618,10 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         private String phoneCode;
 
         private OutlineTextContainerView outlineCodeField;
+
+        public void opexResetAccount(AlertDialog dialog, int which) {
+            tryResetAccount(requestPhone, phoneHash, phoneCode);
+        }
 
         public LoginActivityPasswordView(Context context) {
             super(context);
@@ -5739,7 +5753,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                             .setTitle(getString(R.string.RestorePasswordNoEmailTitle))
                             .setMessage(getString(R.string.RestorePasswordNoEmailText))
                             .setPositiveButton(getString(R.string.Close), null)
-                            .setNegativeButton(getString(R.string.ResetAccount), (dialog, which) -> tryResetAccount(requestPhone, phoneHash, phoneCode))
+                            .setNegativeButton(getString(R.string.ResetAccount), this::opexResetAccount)
                             .show();
                 }
             });
@@ -5905,15 +5919,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         @Override
         public void onShow() {
             super.onShow();
-            AndroidUtilities.runOnUIThread(() -> {
-                if (codeField != null) {
-                    codeField.requestFocus();
-                    codeField.setSelection(codeField.length());
-                    showKeyboard(codeField);
-                    lockImageView.getAnimatedDrawable().setCurrentFrame(0, false);
-                    lockImageView.playAnimation();
-                }
-            }, SHOW_DELAY);
+            AndroidUtilities.runOnUIThread(this::opexFocusPassword, SHOW_DELAY);
         }
 
         @Override
@@ -5958,6 +5964,33 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         private int waitTime;
 
         private Boolean wasResetButtonActive;
+
+        public void opexConfirmResetAccount(AlertDialog dialogInterface, int i) {
+            needShowProgress(0);
+            TL_account.deleteAccount req = new TL_account.deleteAccount();
+            req.reason = "Forgot password";
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                needHideProgress(false);
+                if (error == null) {
+                    if (requestPhone == null || phoneHash == null || phoneCode == null) {
+                        setPage(VIEW_PHONE_INPUT, true, null, true);
+                        return;
+                    }
+
+                    Bundle params = new Bundle();
+                    params.putString("phoneFormated", requestPhone);
+                    params.putString("phoneHash", phoneHash);
+                    params.putString("code", phoneCode);
+                    setPage(VIEW_REGISTER, true, params, false);
+                } else {
+                    if (error.text.equals("2FA_RECENT_CONFIRM")) {
+                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("ResetAccountCancelledAlert", R.string.ResetAccountCancelledAlert));
+                    } else {
+                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), error.text);
+                    }
+                }
+            }), ConnectionsManager.RequestFlagWithoutLogin | ConnectionsManager.RequestFlagFailOnServerErrors);
+        }
 
         public LoginActivityResetWaitView(Context context) {
             super(context);
@@ -6022,32 +6055,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 showDialog(new AlertDialog.Builder(getParentActivity())
                         .setTitle(getString("ResetMyAccountWarning", R.string.ResetMyAccountWarning))
                         .setMessage(getString("ResetMyAccountWarningText", R.string.ResetMyAccountWarningText))
-                        .setPositiveButton(getString("ResetMyAccountWarningReset", R.string.ResetMyAccountWarningReset), (dialogInterface, i) -> {
-                            needShowProgress(0);
-                            TL_account.deleteAccount req = new TL_account.deleteAccount();
-                            req.reason = "Forgot password";
-                            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                                needHideProgress(false);
-                                if (error == null) {
-                                    if (requestPhone == null || phoneHash == null || phoneCode == null) {
-                                        setPage(VIEW_PHONE_INPUT, true, null, true);
-                                        return;
-                                    }
-
-                                    Bundle params = new Bundle();
-                                    params.putString("phoneFormated", requestPhone);
-                                    params.putString("phoneHash", phoneHash);
-                                    params.putString("code", phoneCode);
-                                    setPage(VIEW_REGISTER, true, params, false);
-                                } else {
-                                    if (error.text.equals("2FA_RECENT_CONFIRM")) {
-                                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("ResetAccountCancelledAlert", R.string.ResetAccountCancelledAlert));
-                                    } else {
-                                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), error.text);
-                                    }
-                                }
-                            }), ConnectionsManager.RequestFlagWithoutLogin | ConnectionsManager.RequestFlagFailOnServerErrors);
-                        })
+                        .setPositiveButton(getString("ResetMyAccountWarningReset", R.string.ResetMyAccountWarningReset), this::opexConfirmResetAccount)
                         .setNegativeButton(getString("Cancel", R.string.Cancel), null).create());
             });
         }
@@ -6542,6 +6550,35 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         private Runnable resendCodeTimeout = () -> showResendCodeView(true);
         private Runnable updateResetPendingDateCallback = this::updateResetPendingDate;
 
+        public void opexConfirmResetEmail(AlertDialog dialog, int which) {
+            Bundle params = new Bundle();
+            params.putString("phone", phone);
+            params.putString("ephone", emailPhone);
+            params.putString("phoneFormated", requestPhone);
+
+            TLRPC.TL_auth_resetLoginEmail req = new TLRPC.TL_auth_resetLoginEmail();
+            req.phone_number = requestPhone;
+            req.phone_code_hash = phoneHash;
+            getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                if (response instanceof TLRPC.TL_auth_sentCode) {
+                    TLRPC.TL_auth_sentCode sentCode = (TLRPC.TL_auth_sentCode) response;
+                    if (sentCode.type instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
+                        sentCode.type.email_pattern = currentParams.getString("emailPattern");
+                        resetRequestPending = true;
+                    }
+                    fillNextCodeParams(params, sentCode);
+                } else if (error != null && error.text != null) {
+                    if (error.text.contains("PHONE_CODE_EXPIRED")) {
+                        onBackPressed(true);
+                        setPage(VIEW_PHONE_INPUT, true, null, true);
+                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("CodeExpired", R.string.CodeExpired));
+                    } else {
+                        AlertsCreator.processError(currentAccount, error, LoginActivity.this, req);
+                    }
+                }
+            }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
+        }
+
         public LoginActivityEmailCodeView(Context context, boolean setup) {
             super(context);
             isSetup = setup;
@@ -6667,34 +6704,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 new AlertDialog.Builder(context)
                         .setTitle(getString(R.string.LoginEmailResetTitle))
                         .setMessage(AndroidUtilities.formatSpannable(AndroidUtilities.replaceTags(getString(R.string.LoginEmailResetMessage)), email, getTimePattern(resetAvailablePeriod)))
-                        .setPositiveButton(getString(R.string.LoginEmailResetButton), (dialog, which) -> {
-                            Bundle params = new Bundle();
-                            params.putString("phone", phone);
-                            params.putString("ephone", emailPhone);
-                            params.putString("phoneFormated", requestPhone);
-
-                            TLRPC.TL_auth_resetLoginEmail req = new TLRPC.TL_auth_resetLoginEmail();
-                            req.phone_number = requestPhone;
-                            req.phone_code_hash = phoneHash;
-                            getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                                if (response instanceof TLRPC.TL_auth_sentCode) {
-                                    TLRPC.TL_auth_sentCode sentCode = (TLRPC.TL_auth_sentCode) response;
-                                    if (sentCode.type instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
-                                        sentCode.type.email_pattern = currentParams.getString("emailPattern");
-                                        resetRequestPending = true;
-                                    }
-                                    fillNextCodeParams(params, sentCode);
-                                } else if (error != null && error.text != null) {
-                                    if (error.text.contains("PHONE_CODE_EXPIRED")) {
-                                        onBackPressed(true);
-                                        setPage(VIEW_PHONE_INPUT, true, null, true);
-                                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("CodeExpired", R.string.CodeExpired));
-                                    } else {
-                                        AlertsCreator.processError(currentAccount, error, LoginActivity.this, req);
-                                    }
-                                }
-                            }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
-                        })
+                        .setPositiveButton(getString(R.string.LoginEmailResetButton), this::opexConfirmResetEmail)
                         .setNegativeButton(getString(R.string.Cancel), null)
                         .show();
             });
@@ -7627,6 +7637,14 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
 
     public class LoginActivityNewPasswordView extends SlideView {
 
+        public void opexFocusNewPassword() {
+            if (codeField != null) {
+                codeField[0].requestFocus();
+                codeField[0].setSelection(codeField[0].length());
+                AndroidUtilities.showKeyboard(codeField[0]);
+            }
+        }
+
         private OutlineTextContainerView[] outlineFields;
         private EditTextBoldCursor[] codeField;
         private TextView titleTextView;
@@ -7970,13 +7988,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         @Override
         public void onShow() {
             super.onShow();
-            AndroidUtilities.runOnUIThread(() -> {
-                if (codeField != null) {
-                    codeField[0].requestFocus();
-                    codeField[0].setSelection(codeField[0].length());
-                    AndroidUtilities.showKeyboard(codeField[0]);
-                }
-            }, SHOW_DELAY);
+            AndroidUtilities.runOnUIThread(this::opexFocusNewPassword, SHOW_DELAY);
         }
 
         @Override

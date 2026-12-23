@@ -112,14 +112,16 @@ public class ImportingAlert extends BottomSheet implements NotificationCenter.No
         }
     }
 
-    @SuppressWarnings("FieldCanBeLocal")
-    private final Runnable onFinishCallback = () -> {
+    public void opexFinishAnimation() {
         if (completed) {
             imageView.getAnimatedDrawable().setAutoRepeat(0);
             imageView.setAnimation(completedDrawable);
             imageView.playAnimation();
         }
-    };
+    }
+
+    @SuppressWarnings("FieldCanBeLocal")
+    private final Runnable onFinishCallback = this::opexFinishAnimation;
 
     public ImportingAlert(final Context context, String shortName, ChatActivity chatActivity, Theme.ResourcesProvider resourcesProvider) {
         super(context, false, resourcesProvider);

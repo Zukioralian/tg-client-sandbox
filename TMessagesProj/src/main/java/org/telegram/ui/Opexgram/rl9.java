@@ -374,9 +374,9 @@ public abstract class rl9 implements hx2 {
             try {
                 concat = c();
                 int i = c88.a;
-                if (concat != null) {
+                if (concat == null || concat.isEmpty()) {
+                    concat = null;
                 }
-                concat = null;
             } catch (RuntimeException | StackOverflowError e2) {
                 concat = "Exception thrown from implementation: ".concat(String.valueOf(e2.getClass()));
             }

@@ -1,5 +1,6 @@
 package org.telegram.ui.Opexgram;
 import androidx.appcompat.widget.ActionBarContextView;
+import androidx.appcompat.widget.OpexgramActionBarContextViewBridge;
 import java.util.ArrayList;
 
 public final class hc1 implements nx6 {
@@ -7,6 +8,14 @@ public final class hc1 implements nx6 {
     public boolean a;
     public byte b;
     public Object c;
+    private OpexgramActionBarContextViewBridge visibilityListener;
+
+    private OpexgramActionBarContextViewBridge visibilityListener() {
+        if (this.visibilityListener == null) {
+            this.visibilityListener = new OpexgramActionBarContextViewBridge((ActionBarContextView) this.c);
+        }
+        return this.visibilityListener;
+    }
 
     public static void c(int i, ArrayList arrayList) {
         int i2 = 0;
@@ -29,11 +38,14 @@ public final class hc1 implements nx6 {
     @Override // nx6
     public final void a() {
         this.a = true;
+        if (this.visibilityListener != null) {
+            this.visibilityListener.cancel();
+        }
     }
 
     @Override // nx6
     public final void b() {
-        super/*android.view.ViewGroup*/.setVisibility(0);
+        visibilityListener().start(this.b);
         this.a = false;
     }
 
@@ -58,8 +70,6 @@ public final class hc1 implements nx6 {
         if (this.a) {
             return;
         }
-        ActionBarContextView actionBarContextView = (ActionBarContextView) this.c;
-        actionBarContextView.f = null;
-        super/*android.view.ViewGroup*/.setVisibility(this.b);
+        visibilityListener().end(this.b);
     }
 }

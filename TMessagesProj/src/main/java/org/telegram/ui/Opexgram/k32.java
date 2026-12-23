@@ -1489,7 +1489,7 @@ public final class k32 implements xs1 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int read(ys1 ys1Var, zy4 zy4Var) {
+    public final int read(ys1 ys1Var, zy4 zy4Var) throws java.io.IOException {
         char c;
         boolean z;
         char c2;
@@ -2029,7 +2029,7 @@ public final class k32 implements xs1 {
     }
 
     @Override // xs1
-    public final boolean sniff(ys1 ys1Var) {
+    public final boolean sniff(ys1 ys1Var) throws java.io.IOException {
         gb5 gb5Var;
         uw5 a = jm7.a(ys1Var, true);
         if (a != null) {

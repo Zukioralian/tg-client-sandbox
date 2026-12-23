@@ -1,7 +1,8 @@
 package org.telegram.ui.Opexgram;
+import java.io.IOException;
 
 public final class v34 extends zo6 {
-    public static final u34 b = new u34(new v34(0), (byte) 0);
+    public static final u34 b = new u34(new v34((byte) 0), (byte) 0);
     public final /* synthetic */ byte a;
 
     public /* synthetic */ v34(byte b2) {
@@ -18,7 +19,7 @@ public final class v34 extends zo6 {
     }
 
     @Override // zo6
-    public final void write(cq2 cq2Var, Object obj) {
+    public final void write(cq2 cq2Var, Object obj) throws IOException {
         switch (this.a) {
             case 0:
                 cq2Var.q((Number) obj);

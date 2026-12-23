@@ -48,10 +48,10 @@ public final /* synthetic */ class mc3 implements Runnable {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((MediaDataController) obj3).lambda$putEmojiKeywords$217((TLRPC.TL_emojiKeywordsDifference) obj2, (String) obj);
+                ((MediaDataController) obj3).storeEmojiKeywords((TLRPC.TL_emojiKeywordsDifference) obj2, (String) obj);
                 break;
             case 1:
-                ((MediaDataController) obj3).lambda$preloadPremiumPreviewStickers$207((TLRPC.TL_error) obj2, (TLObject) obj);
+                ((MediaDataController) obj3).onPremiumPreviewStickersLoaded((TLRPC.TL_error) obj2, (TLObject) obj);
                 break;
             case 2:
                 uk3 uk3Var = (uk3) obj;
@@ -119,19 +119,19 @@ public final /* synthetic */ class mc3 implements Runnable {
                 ((fl3) obj3).b.i.g(((Integer) pair2.first).intValue(), (uk3) pair2.second, (Exception) obj);
                 break;
             case 8:
-                MentionsAdapter.n((MentionsAdapter) obj3, (String) obj, (TLObject) obj2);
+                ((MentionsAdapter) obj3).onServerStickersLoaded((String) obj, (TLObject) obj2);
                 break;
             case 9:
-                MentionsAdapter.k((MentionsAdapter) obj3, (m33) obj, (ArrayList) obj2);
+                ((MentionsAdapter) obj3).onDelayedUsernameResults((ArrayList) obj2, (m33) obj);
                 break;
             case 10:
                 hn3 hn3Var = (hn3) obj3;
-                TLRPC.messages_Messages messages_messages = (TLObject) obj2;
+                TLObject messages_messages = (TLObject) obj2;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj;
                 hn3Var.i = 0;
                 if (!hn3Var.g) {
                     if (messages_messages instanceof TLRPC.messages_Messages) {
-                        TLRPC.messages_Messages messages_messages2 = messages_messages;
+                        TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) messages_messages;
                         ArrayList arrayList = messages_messages2.messages;
                         if (arrayList != null && !arrayList.isEmpty()) {
                             if (hn3Var.n < 0) {
@@ -194,61 +194,61 @@ public final /* synthetic */ class mc3 implements Runnable {
                 }
                 break;
             case 11:
-                MessagePrivateSeenView.j((TLObject) obj, (TLRPC.TL_error) obj2, (MessagePrivateSeenView) obj3);
+                ((MessagePrivateSeenView) obj3).onReadDateResponse((TLRPC.TL_error) obj2, (TLObject) obj);
                 break;
             case 12:
-                ((MessagesController) obj3).lambda$requestIsUserContactBlocked$518((TLObject) obj2, (ArrayList) obj);
+                ((MessagesController) obj3).applyContactRequirements((TLObject) obj2, (ArrayList) obj);
                 break;
             case 13:
-                ((MessagesController) obj3).lambda$processMessageIDUpdate$394((long[]) obj2, (TL_update.TL_updateMessageID) obj);
+                ((MessagesController) obj3).notifyMessageIdUpdated((long[]) obj2, (TL_update.TL_updateMessageID) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                ((MessagesController) obj3).lambda$didReceivedNotification$56((Theme.ThemeInfo) obj2, (Theme.ThemeAccent) obj);
+                ((MessagesController) obj3).notifyThemeUploadError((Theme.ThemeInfo) obj2, (Theme.ThemeAccent) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                MessagesController.lambda$openByUserName$482((AlertDialog[]) obj3, (boolean[]) obj2, (BaseFragment) obj);
+                MessagesController.showUsernameLookupProgress((AlertDialog[]) obj3, (boolean[]) obj2, (BaseFragment) obj);
                 break;
             case 16:
-                ((MessagesController) obj3).lambda$processDialogsUpdateRead$237((LongSparseIntArray) obj2, (LongSparseIntArray) obj);
+                ((MessagesController) obj3).applyDialogsReadUpdate((LongSparseIntArray) obj2, (LongSparseIntArray) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                ((MessagesController) obj3).lambda$setUserAdminRole$115((TLRPC.TL_channels_editAdmin) obj2, (cr3) obj);
+                ((MessagesController) obj3).sendChannelAdminUpdate((TLRPC.TL_channels_editAdmin) obj2, (cr3) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((MessagesController) obj3).lambda$setUserAdminRole$120((TLRPC.TL_messages_editChatAdmin) obj2, (dr3) obj);
+                ((MessagesController) obj3).sendBasicGroupAdminUpdate((TLRPC.TL_messages_editChatAdmin) obj2, (dr3) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                ((MessagesController) obj3).lambda$addUserToChat$324((TLRPC.Updates) obj2, (Runnable) obj);
+                ((MessagesController) obj3).completeChatJoin((TLRPC.Updates) obj2, (Runnable) obj);
                 break;
             case 20:
-                ((MessagesController) obj3).lambda$getChannelDifference$360((ArrayList) obj2, (TLRPC.updates_ChannelDifference) obj);
+                ((MessagesController) obj3).storeChannelDifferenceMessages((ArrayList) obj2, (TLRPC.updates_ChannelDifference) obj);
                 break;
             case 21:
-                ((MessagesController) obj3).lambda$getDifference$371((ArrayList) obj2, (TLRPC.updates_Difference) obj);
+                ((MessagesController) obj3).notifyDifferenceMessages((ArrayList) obj2, (TLRPC.updates_Difference) obj);
                 break;
             case 22:
-                ((MessagesController) obj3).lambda$addUsersToChat$311((TLRPC.Chat) obj2, (TLRPC.TL_messages_invitedUsers) obj);
+                ((MessagesController) obj3).showRestrictedInviteUsers((TLRPC.Chat) obj2, (TLRPC.TL_messages_invitedUsers) obj);
                 break;
             case 23:
-                ((MessagesController) obj3).lambda$updateChatAbout$303((TLRPC.ChatFull) obj2, (String) obj);
+                ((MessagesController) obj3).applyChatAboutUpdate((TLRPC.ChatFull) obj2, (String) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                MessagesController.SavedMusicList.a((MessagesController.SavedMusicList) obj3, (TLObject) obj2, (ArrayList) obj);
+                ((MessagesController.SavedMusicList) obj3).onSavedMusicLoaded((TLObject) obj2, (ArrayList) obj);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((MessagesStorage) obj3).lambda$getNewTask$131((m33) obj2, (m33) obj);
+                ((MessagesStorage) obj3).loadNextDeleteTask((m33) obj2, (m33) obj);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((MessagesStorage) obj3).lambda$applyPhoneBookUpdates$169((String) obj, (String) obj2);
+                ((MessagesStorage) obj3).applyPhoneBookUpdateRows((String) obj, (String) obj2);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                ((MessagesStorage) obj3).lambda$saveBotCache$146((TLObject) obj2, (String) obj);
+                ((MessagesStorage) obj3).saveBotCacheResult((TLObject) obj2, (String) obj);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((MessagesStorage) obj3).lambda$replaceMessageIfExists$253((MessageObject) obj2, (ArrayList) obj);
+                ((MessagesStorage) obj3).notifyReplacedMessageObjects((MessageObject) obj2, (ArrayList) obj);
                 break;
             default:
-                NewContactBottomSheet.u0((NewContactBottomSheet) obj3, (TLRPC.TL_contact) obj2, (k72) obj);
+                ((NewContactBottomSheet) obj3).loadContactPhoneUser((TLRPC.TL_contact) obj2, (k72) obj);
                 break;
         }
     }

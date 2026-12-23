@@ -11,6 +11,7 @@ import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import java.util.Collection;
 import java.util.List;
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LanguageDetector;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.TelegramMediaSession;
@@ -21,7 +22,6 @@ import org.telegram.ui.Components.MediaActivity;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.LanguageSelectActivity;
-import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.LiteModeSettingsActivity;
 import org.telegram.ui.LoginActivity;
 import org.telegram.ui.MainTabsLayout;
@@ -86,13 +86,11 @@ public final /* synthetic */ class hr2 implements OnSuccessListener, OnFailureLi
     }
 
     public final Bitmap decode(BitmapFactory.Options options) {
-        Bitmap lambda$rebuildPhoto$0;
-        lambda$rebuildPhoto$0 = ((MediaController.PhotoEntry) this.b).lambda$rebuildPhoto$0(options);
-        return lambda$rebuildPhoto$0;
+        return ((MediaController.PhotoEntry) this.b).opexDecodePhoto(options);
     }
 
     public final void didSelectDate(boolean z, int i, int i2) {
-        MessageSuggestionOfferSheet.m0((MessageSuggestionOfferSheet) this.b, z, i, i2);
+        ((MessageSuggestionOfferSheet) this.b).opexScheduleSelected(z, i, i2);
     }
 
     public final void dispose(long j) {
@@ -100,10 +98,10 @@ public final /* synthetic */ class hr2 implements OnSuccessListener, OnFailureLi
         Object obj = this.b;
         switch (b) {
             case 20:
-                MediaSource.b((MediaSource) obj, j);
+                ((MediaSource) obj).opexDisposeSource(j);
                 break;
             default:
-                MediaStream.j((MediaStream) obj, j);
+                ((MediaStream) obj).opexDisposeStream(j);
                 break;
         }
     }
@@ -162,7 +160,8 @@ public final /* synthetic */ class hr2 implements OnSuccessListener, OnFailureLi
         return false;
     }
 
-    public final void i(List list) {
+    @Override
+    public final void onResult(List list) {
         ((MediaBrowserService.Result) this.b).sendResult(list);
     }
 
@@ -171,7 +170,7 @@ public final /* synthetic */ class hr2 implements OnSuccessListener, OnFailureLi
         Object obj = this.b;
         switch (b) {
             case 3:
-                LaunchActivity.f1((StringBuilder) obj, alertDialog, i);
+                AndroidUtilities.addToClipboard((StringBuilder) obj);
                 break;
             case 4:
             default:
@@ -188,13 +187,13 @@ public final /* synthetic */ class hr2 implements OnSuccessListener, OnFailureLi
                 }
                 break;
             case 5:
-                LoginActivity.LoginActivityEmailCodeView.e((LoginActivity.LoginActivityEmailCodeView) obj, alertDialog, i);
+                ((LoginActivity.LoginActivityEmailCodeView) obj).opexConfirmResetEmail(alertDialog, i);
                 break;
             case 6:
-                LoginActivity.LoginActivityPasswordView.k((LoginActivity.LoginActivityPasswordView) obj, alertDialog, i);
+                ((LoginActivity.LoginActivityPasswordView) obj).opexResetAccount(alertDialog, i);
                 break;
             case 7:
-                LoginActivity.LoginActivityResetWaitView.a((LoginActivity.LoginActivityResetWaitView) obj, alertDialog, i);
+                ((LoginActivity.LoginActivityResetWaitView) obj).opexConfirmResetAccount(alertDialog, i);
                 break;
         }
     }
@@ -213,17 +212,20 @@ public final /* synthetic */ class hr2 implements OnSuccessListener, OnFailureLi
         Object obj = this.b;
         switch (b) {
             case 9:
-                MainTabsLayout.e((MainTabsLayout) obj, i, f, f2, ht1Var);
+                ((MainTabsLayout) obj).opexSetScaleFactor(f);
                 break;
             default:
-                MediaActivity.g((MediaActivity) obj, i, f, f2, ht1Var);
+                ((MediaActivity) obj).opexStoriesBottomChanged();
                 break;
         }
     }
 
     @Override // com.google.android.gms.tasks.OnFailureListener
     public final void onFailure(Exception exc) {
-        LanguageDetector.lambda$detectLanguage$1((LanguageDetector.ExceptionCallback) this.b, exc);
+        LanguageDetector.ExceptionCallback callback = (LanguageDetector.ExceptionCallback) this.b;
+        if (callback != null) {
+            callback.run(exc);
+        }
     }
 
     public final boolean onItemClick(View view, int i) {
@@ -231,21 +233,24 @@ public final /* synthetic */ class hr2 implements OnSuccessListener, OnFailureLi
         Object obj = this.b;
         switch (b) {
             case 2:
-                return LanguageSelectActivity.j((LanguageSelectActivity) obj, view, i);
+                return ((LanguageSelectActivity) obj).opexLanguageLongClicked(view, i);
             default:
-                return MessageStatisticActivity.f((MessageStatisticActivity) obj, view, i);
+                return ((MessageStatisticActivity) obj).opexMessageLongClicked(view, i);
         }
     }
 
     @Override // com.google.android.gms.tasks.OnSuccessListener
     public final void onSuccess(Object obj) {
-        LanguageDetector.lambda$detectLanguage$0((LanguageDetector.StringCallback) this.b, (String) obj);
+        LanguageDetector.StringCallback callback = (LanguageDetector.StringCallback) this.b;
+        String language = (String) obj;
+        if (callback != null) {
+            callback.run(language);
+        }
     }
 
     @Override // org.telegram.messenger.Utilities.Callback5
-    /* renamed from: run */
-    public final void mo8run(Object obj, Object obj2, Object obj3, Object obj4, Object obj5) {
-        MultipleStoriesSelector.d((MultipleStoriesSelector) this.b, (UItem) obj, (View) obj2, ((Integer) obj3).intValue(), ((Float) obj4).floatValue(), ((Float) obj5).floatValue());
+    public final void run(Object obj, Object obj2, Object obj3, Object obj4, Object obj5) {
+        ((MultipleStoriesSelector) this.b).opexItemClicked((UItem) obj, (View) obj2, ((Integer) obj3).intValue(), ((Float) obj4).floatValue(), ((Float) obj5).floatValue());
     }
 
     public /* synthetic */ hr2(Object obj, byte b) {
@@ -254,6 +259,6 @@ public final /* synthetic */ class hr2 implements OnSuccessListener, OnFailureLi
     }
 
     public final void onItemClick(View view, int i, float f, float f2) {
-        LiteModeSettingsActivity.f((LiteModeSettingsActivity) this.b, view, i, f, f2);
+        ((LiteModeSettingsActivity) this.b).opexItemClicked(view, i, f, f2);
     }
 }

@@ -131,13 +131,15 @@ public class LiveCaptionsView extends LinearLayout {
         removeView(c);
     }
 
-    private final Runnable cleanup = () -> {
+    public void opexCleanup() {
         final long now = SystemClock.uptimeMillis();
         for (CaptionCell c : new ArrayList<>(cells)) {
             if (c.ended && now - c.updated > KEEP_ENDED) removeCell(c);
         }
         scheduleCleanup();
-    };
+    }
+
+    private final Runnable cleanup = this::opexCleanup;
 
     private void scheduleCleanup() {
         removeCallbacks(cleanup);

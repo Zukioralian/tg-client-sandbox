@@ -63,6 +63,30 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
     private static final int[] PASS_PADDINGS_DP = {16, 8, 4};
 
     private int maxWidthPx;
+    private int md3Style;
+    private boolean md3Horizontal;
+
+    public void setMainNavigationStyle(int style, boolean horizontal) {
+        horizontal = style == 1 && horizontal;
+        if (md3Style == style && md3Horizontal == horizontal) {
+            return;
+        }
+        md3Style = style;
+        md3Horizontal = horizontal;
+        if (style != 0 && style != 2) {
+            setMaxWidth(0);
+            super.setPadding(0, 0, 0, 0);
+        }
+        for (int i = 0; i < getChildCount(); i++) {
+            View child = getChildAt(i);
+            if (child instanceof GlassTabView) {
+                ((GlassTabView) child).setMainNavigationStyle(style, horizontal);
+            }
+        }
+        skipNextLayoutAnimation();
+        requestLayout();
+        invalidate();
+    }
 
     public void setMaxWidth(int maxWidthPx) {
         if (this.maxWidthPx != maxWidthPx) {
@@ -475,10 +499,12 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
         tabsWithIgnoreClick.add(v);
     }
 
-    private final BoolAnimator animatorIsScaled = new BoolAnimator(0, (a, factor, c, g) -> {
+    public void opexSetScaleFactor(float factor) {
         setScaleX(lerp(1, 1.019f, factor));
         setScaleY(lerp(1, 1.019f, factor));
-    }, CubicBezierInterpolator.EASE_OUT_QUINT, 380);
+    }
+
+    private final BoolAnimator animatorIsScaled = new BoolAnimator(0, (a, factor, c, g) -> opexSetScaleFactor(factor), CubicBezierInterpolator.EASE_OUT_QUINT, 380);
 
     private final ClickHelper clickHelper = new ClickHelper(new ClickHelper.Delegate() {
         @Override

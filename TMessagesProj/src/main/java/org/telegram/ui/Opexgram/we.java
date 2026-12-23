@@ -6,20 +6,20 @@ public class we extends Exception {
     @Deprecated
     protected final Status mStatus;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public we(Status status) {
-        super(r4.toString());
-        int i = status.a;
-        String str = status.b;
-        str = str == null ? "" : str;
-        StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 2 + String.valueOf(str).length());
-        sb.append(i);
-        sb.append(": ");
-        sb.append(str);
+        super(message(status));
         this.mStatus = status;
+    }
+
+    private static String message(Status status) {
+        int code = status.getStatusCode();
+        String text = status.getStatusMessage();
+        text = text == null ? "" : text;
+        StringBuilder builder = new StringBuilder(String.valueOf(code).length() + 2 + String.valueOf(text).length());
+        builder.append(code);
+        builder.append(": ");
+        builder.append(text);
+        return builder.toString();
     }
 
     public Status getStatus() {
@@ -27,11 +27,11 @@ public class we extends Exception {
     }
 
     public int getStatusCode() {
-        return this.mStatus.a;
+        return this.mStatus.getStatusCode();
     }
 
     @Deprecated
     public String getStatusMessage() {
-        return this.mStatus.b;
+        return this.mStatus.getStatusMessage();
     }
 }
