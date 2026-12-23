@@ -29,7 +29,7 @@ public final class bp0 {
         long j;
         cr crVar;
         String str;
-        cr crVar2;
+        cr crVar2 = null;
         int i2;
         va0 c;
         String str2;
