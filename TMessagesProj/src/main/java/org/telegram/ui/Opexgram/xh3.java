@@ -15,6 +15,7 @@ import android.support.v4.media.session.MediaSessionCompat;
 import android.text.TextUtils;
 import android.util.Log;
 import androidx.versionedparcelable.ParcelImpl;
+import androidx.versionedparcelable.VersionedParcelable;
 import java.util.ArrayList;
 
 public final class xh3 extends MediaSession.Callback {
@@ -27,7 +28,7 @@ public final class xh3 extends MediaSession.Callback {
     }
 
     private final void c(String str, Bundle bundle, ResultReceiver resultReceiver) {
-        ju6 ju6Var;
+        VersionedParcelable ju6Var;
         bi3 a = a();
         if (a == null) {
             return;
@@ -137,7 +138,7 @@ public final class xh3 extends MediaSession.Callback {
 
     @Override // android.media.session.MediaSession.Callback
     public final void onCommand(String str, Bundle bundle, ResultReceiver resultReceiver) {
-        ju6 ju6Var;
+        VersionedParcelable ju6Var;
         switch (this.a) {
             case 0:
                 c(str, bundle, resultReceiver);
@@ -697,150 +698,137 @@ public final class xh3 extends MediaSession.Callback {
 
     @Override // android.media.session.MediaSession.Callback
     public final void onSetRating(Rating rating) {
-        RatingCompat ratingCompat;
-        float f;
-        h85 h85Var;
-        h85 h85Var2;
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                bi3 a = a();
-                if (a != null) {
-                    d(a);
-                    zh3 zh3Var = (zh3) obj;
-                    if (rating != null) {
-                        int b2 = g85.b(rating);
-                        if (g85.e(rating)) {
-                            switch (b2) {
-                                case 1:
-                                    ratingCompat = new RatingCompat(1, g85.d(rating) ? 1.0f : 0.0f);
-                                    ratingCompat.getClass();
-                                    break;
-                                case 2:
-                                    ratingCompat = new RatingCompat(2, g85.f(rating) ? 1.0f : 0.0f);
-                                    ratingCompat.getClass();
-                                    break;
-                                case 3:
-                                case 4:
-                                case 5:
-                                    float c = g85.c(rating);
-                                    if (b2 == 3) {
-                                        f = 3.0f;
-                                    } else if (b2 == 4) {
-                                        f = 4.0f;
-                                    } else if (b2 != 5) {
-                                        Log.e("Rating", "Invalid rating style (" + b2 + ") for a star rating");
-                                        ratingCompat = null;
-                                        ratingCompat.getClass();
-                                        break;
-                                    } else {
-                                        f = 5.0f;
-                                    }
-                                    if (c < 0.0f || c > f) {
-                                        Log.e("Rating", "Trying to set out of range star-based rating");
-                                        ratingCompat = null;
-                                        ratingCompat.getClass();
-                                    } else {
-                                        ratingCompat = new RatingCompat(b2, c);
-                                        ratingCompat.getClass();
-                                    }
-                                    break;
-                                case 6:
-                                    float a2 = g85.a(rating);
-                                    if (a2 < 0.0f || a2 > 100.0f) {
-                                        Log.e("Rating", "Invalid percentage-based rating value");
-                                        ratingCompat = null;
-                                        ratingCompat.getClass();
-                                        break;
-                                    } else {
-                                        ratingCompat = new RatingCompat(6, a2);
-                                        ratingCompat.getClass();
-                                    }
-                                    break;
-                            }
-                            zh3Var.onSetRating(ratingCompat);
-                            a.a(null);
-                            break;
-                        } else {
-                            switch (b2) {
-                                case 1:
-                                case 2:
-                                case 3:
-                                case 4:
-                                case 5:
-                                case 6:
-                                    ratingCompat = new RatingCompat(b2, -1.0f);
-                                    break;
-                                default:
-                                    ratingCompat = null;
-                                    break;
-                            }
-                            ratingCompat.getClass();
-                            zh3Var.onSetRating(ratingCompat);
-                            a.a(null);
-                        }
-                    }
-                    ratingCompat = null;
-                    zh3Var.onSetRating(ratingCompat);
-                    a.a(null);
+                bi3 session = a();
+                if (session != null) {
+                    d(session);
+                    ((zh3) this.b).onSetRating(toRatingCompat(rating));
+                    session.a(null);
                 }
-                break;
+                return;
             default:
-                di3 b3 = b();
-                if (b3 != null) {
-                    e(b3);
-                    yh3 yh3Var = (yh3) obj;
-                    if (rating != null) {
-                        int ratingStyle = rating.getRatingStyle();
-                        if (!rating.isRated()) {
-                            switch (ratingStyle) {
-                                case 1:
-                                case 2:
-                                case 3:
-                                case 4:
-                                case 5:
-                                case 6:
-                                    h85Var = new h85(ratingStyle, -1.0f);
-                                    break;
-                                default:
-                                    h85Var = null;
-                                    break;
-                            }
-                        } else {
-                            switch (ratingStyle) {
-                                case 1:
-                                    h85Var2 = new h85(1, rating.hasHeart() ? 1.0f : 0.0f);
-                                    h85Var = h85Var2;
-                                    break;
-                                case 2:
-                                    h85Var2 = new h85(2, rating.isThumbUp() ? 1.0f : 0.0f);
-                                    h85Var = h85Var2;
-                                    break;
-                                case 3:
-                                case 4:
-                                case 5:
-                                    h85Var = h85.d(rating.getStarRating(), ratingStyle);
-                                    break;
-                                case 6:
-                                    h85Var = h85.c(rating.getPercentRating());
-                                    break;
-                            }
-                            yh3Var.u(h85Var);
-                            b3.d(null);
-                            break;
-                        }
-                        h85Var.getClass();
-                        h85Var.c = rating;
-                        yh3Var.u(h85Var);
-                        b3.d(null);
-                    }
-                    h85Var = null;
-                    yh3Var.u(h85Var);
-                    b3.d(null);
+                di3 localSession = b();
+                if (localSession != null) {
+                    e(localSession);
+                    ((yh3) this.b).u(toLocalRating(rating));
+                    localSession.d(null);
                 }
-                break;
+                return;
         }
+    }
+
+    private static RatingCompat toRatingCompat(Rating rating) {
+        if (rating == null) {
+            return null;
+        }
+        int style = rating.getRatingStyle();
+        RatingCompat converted;
+        if (rating.isRated()) {
+            switch (style) {
+                case 1:
+                    converted = new RatingCompat(1, rating.hasHeart() ? 1.0f : 0.0f);
+                    break;
+                case 2:
+                    converted = new RatingCompat(2, rating.isThumbUp() ? 1.0f : 0.0f);
+                    break;
+                case 3:
+                case 4:
+                case 5:
+                    float stars = rating.getStarRating();
+                    float maxStars;
+                    if (style == 3) {
+                        maxStars = 3.0f;
+                    } else if (style == 4) {
+                        maxStars = 4.0f;
+                    } else if (style != 5) {
+                        Log.e("Rating", "Invalid rating style (" + style + ") for a star rating");
+                        converted = null;
+                        break;
+                    } else {
+                        maxStars = 5.0f;
+                    }
+                    if (stars >= 0.0f && stars <= maxStars) {
+                        converted = new RatingCompat(style, stars);
+                    } else {
+                        Log.e("Rating", "Trying to set out of range star-based rating");
+                        converted = null;
+                    }
+                    break;
+                case 6:
+                    float percent = rating.getPercentRating();
+                    if (percent >= 0.0f && percent <= 100.0f) {
+                        converted = new RatingCompat(6, percent);
+                    } else {
+                        Log.e("Rating", "Invalid percentage-based rating value");
+                        converted = null;
+                    }
+                    break;
+                default:
+                    return null;
+            }
+        } else {
+            switch (style) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                    converted = new RatingCompat(style, -1.0f);
+                    break;
+                default:
+                    converted = null;
+                    break;
+            }
+        }
+        converted.getClass();
+        return converted;
+    }
+
+    private static h85 toLocalRating(Rating rating) {
+        if (rating == null) {
+            return null;
+        }
+        int style = rating.getRatingStyle();
+        h85 converted;
+        if (rating.isRated()) {
+            switch (style) {
+                case 1:
+                    converted = new h85(1, rating.hasHeart() ? 1.0f : 0.0f);
+                    break;
+                case 2:
+                    converted = new h85(2, rating.isThumbUp() ? 1.0f : 0.0f);
+                    break;
+                case 3:
+                case 4:
+                case 5:
+                    converted = h85.d(rating.getStarRating(), style);
+                    break;
+                case 6:
+                    converted = h85.c(rating.getPercentRating());
+                    break;
+                default:
+                    return null;
+            }
+        } else {
+            switch (style) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                    converted = new h85(style, -1.0f);
+                    break;
+                default:
+                    converted = null;
+                    break;
+            }
+        }
+        converted.getClass();
+        converted.c = rating;
+        return converted;
     }
 
     @Override // android.media.session.MediaSession.Callback

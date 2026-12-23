@@ -53,7 +53,7 @@ public final class c34 extends x2 {
         for (int i = 0; i < 2; i++) {
             if (objArr[i] == null) {
                 f67.j(rq5.o(i, "at index "));
-                return;
+                throw null;
             }
         }
         U = od8.z(2, objArr);

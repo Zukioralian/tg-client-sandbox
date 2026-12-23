@@ -100,182 +100,118 @@ public final class xr1 implements jr1, zx4 {
         ae3.a("media3.exoplayer");
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r0v13, types: [int, short] */
-    /* JADX WARN: Type inference failed for: r1v0, types: [java.lang.Object, xr1] */
-    /* JADX WARN: Type inference failed for: r1v12, types: [xr1] */
-    /* JADX WARN: Type inference failed for: r4v12, types: [int, short] */
-    /* JADX WARN: Type inference failed for: r4v6, types: [int, short] */
-    /* JADX WARN: Type inference failed for: r4v9, types: [int, short] */
     public xr1(hr1 hr1Var) {
-        int i;
-        byte b;
-        xr1 xr1Var;
-        byte b2 = 0;
-        xr1 obj = new Object();
-        obj.a = new jg6();
-        obj.t0 = new ArrayList();
-        obj.d = new az0();
+        this.a = new jg6();
+        this.t0 = new ArrayList();
+        this.d = new az0();
         try {
-            ak7.e("ExoPlayerImpl", "Init " + Integer.toHexString(System.identityHashCode(obj)) + " [AndroidXMedia3/1.11.1] [" + et6.a + "]");
+            ak7.e("ExoPlayerImpl", "Init " + Integer.toHexString(System.identityHashCode(this)) + " [AndroidXMedia3/1.11.1] [" + et6.a + "]");
             Context context = hr1Var.a;
             ac6 ac6Var = hr1Var.b;
-            obj.e = context.getApplicationContext();
+            this.e = context.getApplicationContext();
             hr1Var.h.getClass();
-            obj.s = new xa1(ac6Var);
-            obj.h0 = hr1Var.j;
-            obj.a0 = hr1Var.k;
-            obj.Y = hr1Var.l;
-            obj.d0 = false;
-            obj.B = hr1Var.u;
-            sr1 sr1Var = new sr1(obj);
-            obj.w = sr1Var;
-            obj.x = new tr1();
+            this.s = new xa1(ac6Var);
+            this.h0 = hr1Var.j;
+            this.a0 = hr1Var.k;
+            this.Y = hr1Var.l;
+            this.d0 = false;
+            this.B = hr1Var.u;
+            this.w = new sr1(this);
+            this.x = new tr1();
             Handler handler = new Handler(hr1Var.i);
-            nd1 nd1Var = (nd1) hr1Var.c.get();
-            Handler handler2 = handler;
-            cc5[] createRenderers = nd1Var.createRenderers(handler2, sr1Var, sr1Var, sr1Var, sr1Var);
-            obj.g = createRenderers;
-            wy8.p(createRenderers.length > 0);
-            obj.h = new cc5[createRenderers.length];
-            int i2 = 0;
-            while (true) {
-                cc5[] cc5VarArr = obj.h;
-                if (i2 >= cc5VarArr.length) {
-                    break;
-                }
-                cc5 cc5Var = obj.g[i2];
-                sr1 sr1Var2 = obj.w;
-                Handler handler3 = handler2;
-                handler2 = handler3;
-                cc5VarArr[i2] = nd1Var.createSecondaryRenderer(cc5Var, handler3, sr1Var2, sr1Var2, sr1Var2, sr1Var2);
-                i2++;
+            nd1 renderersFactory = (nd1) hr1Var.c.get();
+            this.g = renderersFactory.createRenderers(handler, this.w, this.w, this.w, this.w);
+            wy8.p(this.g.length > 0);
+            this.h = new cc5[this.g.length];
+            for (int index = 0; index < this.h.length; index++) {
+                this.h[index] = renderersFactory.createSecondaryRenderer(this.g[index], handler, this.w, this.w, this.w, this.w);
             }
             d63 d63Var = (d63) hr1Var.e.get();
-            obj.i = d63Var;
-            obj.r = (tk3) hr1Var.d.get();
-            gb1 d = gb1.d(hr1Var.g.b);
-            obj.u = d;
-            obj.q = hr1Var.m;
-            obj.N = hr1Var.n;
-            obj.l0 = hr1Var.p;
-            obj.m0 = hr1Var.q;
-            obj.n0 = hr1Var.r;
-            obj.M = hr1Var.o;
+            this.i = d63Var;
+            this.r = (tk3) hr1Var.d.get();
+            gb1 bandwidthMeter = gb1.d(hr1Var.g.b);
+            this.u = bandwidthMeter;
+            this.q = hr1Var.m;
+            this.N = hr1Var.n;
+            this.l0 = hr1Var.p;
+            this.m0 = hr1Var.q;
+            this.n0 = hr1Var.r;
+            this.M = hr1Var.o;
             Looper looper = hr1Var.i;
-            obj.t = looper;
-            obj.v = ac6Var;
-            obj.f = obj;
-            obj.m = new ox2(new CopyOnWriteArraySet(), looper, looper.getThread(), ac6Var, new cn1((xr1) obj), true);
-            CopyOnWriteArraySet copyOnWriteArraySet = new CopyOnWriteArraySet();
-            obj.n = copyOnWriteArraySet;
-            obj.p = new ArrayList();
-            obj.O = new yu5();
-            cc5[] cc5VarArr2 = obj.g;
-            lm6 lm6Var = new lm6(new fc5[cc5VarArr2.length], new is1[cc5VarArr2.length], nm6.b, null);
-            obj.b = lm6Var;
-            obj.o = new hg6();
+            this.t = looper;
+            this.v = ac6Var;
+            this.f = this;
+            this.m = new ox2(new CopyOnWriteArraySet(), looper, looper.getThread(), ac6Var, new cn1(this), true);
+            this.n = new CopyOnWriteArraySet();
+            this.p = new ArrayList();
+            this.O = new yu5();
+            lm6 lm6Var = new lm6(new fc5[this.g.length], new is1[this.g.length], nm6.b, null);
+            this.b = lm6Var;
+            this.o = new hg6();
             ux4 ux4Var = new ux4();
             ux4Var.a.d(1, 2, 3, 13, 14, 15, 16, 17, 18, 19, 31, 20, 30, 21, 35, 22, 24, 27, 28, 32);
             d63Var.getClass();
             ux4Var.a(29, true);
-            vx4 b3 = ux4Var.b();
-            obj.c = b3;
+            this.c = ux4Var.b();
             ux4 ux4Var2 = new ux4();
-            k50 k50Var = ux4Var2.a;
-            k50Var.c(b3.a);
-            k50Var.b(4);
-            k50Var.b(10);
-            obj.P = ux4Var2.b();
-            obj.j = ac6Var.a(looper, null);
-            mr1 mr1Var = new mr1(obj, b2);
-            obj.k = mr1Var;
-            obj.p0 = ix4.k(lm6Var);
-            obj.s.M(obj, looper);
+            ux4Var2.a.c(this.c.a);
+            ux4Var2.a.b(4);
+            ux4Var2.a.b(10);
+            this.P = ux4Var2.b();
+            this.j = ac6Var.a(looper, null);
+            this.k = new mr1(this, (byte) 0);
+            this.p0 = ix4.k(lm6Var);
+            this.s.M(this, looper);
             ey4 ey4Var = new ey4(hr1Var.B);
-            gs1 gs1Var = new gs1(obj.e, obj.g, obj.h, d63Var, lm6Var, (dd1) hr1Var.f.get(), d, obj.H, obj.I, obj.s, obj.N, hr1Var.s, hr1Var.t, hr1Var.C, looper, ac6Var, mr1Var, ey4Var, obj.x, hr1Var.D);
+            gs1 gs1Var = new gs1(this.e, this.g, this.h, d63Var, lm6Var, (dd1) hr1Var.f.get(), bandwidthMeter, this.H, this.I, this.s, this.N, hr1Var.s, hr1Var.t, hr1Var.C, looper, ac6Var, this.k, ey4Var, this.x, hr1Var.D);
             cc6 cc6Var = gs1Var.h;
-            obj.l = gs1Var;
-            Looper looper2 = gs1Var.n;
-            obj.b0 = 1.0f;
-            obj.H = 0;
-            he3 he3Var = he3.M;
-            obj.Q = he3Var;
-            obj.R = he3Var;
-            obj.o0 = he3Var;
-            obj.q0 = -1;
-            obj.e0 = n61.d;
-            obj.f0 = true;
-            obj.q(obj.s);
-            d.a(new Handler(looper), obj.s);
-            copyOnWriteArraySet.add(obj.w);
-            int i3 = Build.VERSION.SDK_INT;
-            if (i3 >= 31) {
-                try {
-                    Context context2 = obj.e;
-                    boolean z = hr1Var.z;
-                    cc6 a = ac6Var.a(gs1Var.n, null);
-                    i = i3;
-                    b = 1;
-                    b9 b9Var = new b9((Object) context2, z, (Object) obj, (Object) ey4Var, (byte) 14);
-                    xr1Var = obj;
-                    a.e(b9Var);
-                } catch (Throwable th) {
-                    th = th;
-                    obj = obj;
-                    obj.d.e();
-                    throw th;
-                }
-            } else {
-                i = i3;
-                b = 1;
-                xr1Var = obj;
+            this.l = gs1Var;
+            Looper playbackLooper = gs1Var.n;
+            this.b0 = 1.0f;
+            this.H = 0;
+            this.Q = he3.M;
+            this.R = he3.M;
+            this.o0 = he3.M;
+            this.q0 = -1;
+            this.e0 = n61.d;
+            this.f0 = true;
+            this.q(this.s);
+            bandwidthMeter.a(new Handler(looper), this.s);
+            this.n.add(this.w);
+            int sdk = Build.VERSION.SDK_INT;
+            if (sdk >= 31) {
+                ac6Var.a(playbackLooper, null).e(new b9((Object) this.e, hr1Var.z, (Object) this, (Object) ey4Var, (byte) 14));
             }
-            xr1 xr1Var2 = xr1Var;
-            try {
-                gf gfVar = new gf((Object) 0, looper2, looper, ac6Var, new mr1(xr1Var, b));
-                xr1Var2.C = gfVar;
-                gfVar.i(new mn1(xr1Var2, b));
-                ax1 ax1Var = new ax1(hr1Var.a, looper2, hr1Var.i, xr1Var2.w, ac6Var);
-                xr1Var2.y = ax1Var;
-                ax1Var.z();
-                boolean z2 = (hr1Var.v == Integer.MAX_VALUE || hr1Var.w == Integer.MAX_VALUE || hr1Var.x == Integer.MAX_VALUE || hr1Var.y == Integer.MAX_VALUE) ? 0 : b;
-                h07 h07Var = new h07(context, looper2, ac6Var);
-                xr1Var2.z = h07Var;
-                if (h07Var.a != z2) {
-                    h07Var.a = z2;
-                    h07Var.b(z2, h07Var.b);
-                }
-                xr1Var2.A = new jk2(context, looper2, ac6Var);
-                xr1Var2.j0 = tf1.c;
-                xr1Var2.k0 = uv6.d;
-                xr1Var2.Z = ew5.c;
-                xr1Var2.E = i >= 34 ? new wr1(xr1Var2, context) : null;
-                xr1Var2.F = new pr1((byte) 0);
-                xr1Var2.G = new pr1((byte) 0);
-                obj = xr1Var2;
-                obj.D = new da6(obj, xr1Var2.w, xr1Var2.v, hr1Var.v, hr1Var.w, hr1Var.x, hr1Var.y);
-                cc6Var.c(38, obj.M).b();
-                fm fmVar = obj.a0;
-                cc6Var.getClass();
-                bc6 d2 = cc6.d();
-                d2.a = cc6Var.a.obtainMessage(31, 0, 0, fmVar);
-                d2.b();
-                obj.e1(b, 3, obj.a0);
-                obj.e1(2, 4, Integer.valueOf(obj.Y ? 1 : 0));
-                obj.e1(2, 5, 0);
-                obj.e1(b, 9, Boolean.valueOf(obj.d0));
-                obj.e1(6, 8, obj.x);
-                obj.e1(-1, 16, Integer.valueOf(obj.h0));
-                obj.d.e();
-            } catch (Throwable th2) {
-                th = th2;
-                obj = xr1Var2;
-                obj.d.e();
-                throw th;
+            this.C = new gf((Object) 0, playbackLooper, looper, ac6Var, new mr1(this, (byte) 1));
+            this.C.i(new mn1(this, (byte) 1));
+            this.y = new ax1(hr1Var.a, playbackLooper, hr1Var.i, this.w, ac6Var);
+            this.y.z();
+            boolean keepAwake = hr1Var.v != Integer.MAX_VALUE && hr1Var.w != Integer.MAX_VALUE && hr1Var.x != Integer.MAX_VALUE && hr1Var.y != Integer.MAX_VALUE;
+            this.z = new h07(context, playbackLooper, ac6Var);
+            if (this.z.a != keepAwake) {
+                this.z.a = keepAwake;
+                this.z.b(keepAwake, this.z.b);
             }
-        } catch (Throwable th3) {
-            th = th3;
+            this.A = new jk2(context, playbackLooper, ac6Var);
+            this.j0 = tf1.c;
+            this.k0 = uv6.d;
+            this.Z = ew5.c;
+            this.E = sdk >= 34 ? new wr1(this, context) : null;
+            this.F = new pr1((byte) 0);
+            this.G = new pr1((byte) 0);
+            this.D = new da6(this, this.w, this.v, hr1Var.v, hr1Var.w, hr1Var.x, hr1Var.y);
+            cc6Var.c(38, this.M).b();
+            bc6 message = cc6.d();
+            message.a = cc6Var.a.obtainMessage(31, 0, 0, this.a0);
+            message.b();
+            this.e1(1, 3, this.a0);
+            this.e1(2, 4, Integer.valueOf(this.Y ? 1 : 0));
+            this.e1(2, 5, 0);
+            this.e1(1, 9, Boolean.valueOf(this.d0));
+            this.e1(6, 8, this.x);
+            this.e1(-1, 16, Integer.valueOf(this.h0));
+        } finally {
+            this.d.e();
         }
     }
 
@@ -1393,7 +1329,7 @@ public final class xr1 implements jr1, zx4 {
             if (i == -1 || cc5Var.getTrackType() == i) {
                 iy4 M0 = M0(cc5Var);
                 wy8.p(!M0.f);
-                M0.c = i2;
+                M0.c = (byte) i2;
                 wy8.p(!M0.f);
                 M0.d = obj;
                 M0.b();
@@ -1403,7 +1339,7 @@ public final class xr1 implements jr1, zx4 {
             if (cc5Var2 != null && (i == -1 || cc5Var2.getTrackType() == i)) {
                 iy4 M02 = M0(cc5Var2);
                 wy8.p(!M02.f);
-                M02.c = i2;
+                M02.c = (byte) i2;
                 wy8.p(!M02.f);
                 M02.d = obj;
                 M02.b();

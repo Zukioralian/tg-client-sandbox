@@ -9,7 +9,7 @@ public final class o84 {
     public static void a(AutoCloseable autoCloseable) {
         if (autoCloseable != null) {
             try {
-                rq5.w(autoCloseable);
+                autoCloseable.close();
             } catch (Exception e) {
                 le6.i(e);
             }

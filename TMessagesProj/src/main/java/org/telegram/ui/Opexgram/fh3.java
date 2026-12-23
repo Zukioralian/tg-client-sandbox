@@ -45,7 +45,8 @@ public final class fh3 implements l83 {
         }
         ((ac6) this.d).getClass();
         long elapsedRealtime = SystemClock.elapsedRealtime() - this.c;
-        return (((jx4) this.e).a == 1.0f ? et6.T(elapsedRealtime) : elapsedRealtime * r6.c) + j;
+        jx4 parameters = (jx4) this.e;
+        return (parameters.a == 1.0f ? et6.T(elapsedRealtime) : elapsedRealtime * parameters.c) + j;
     }
 
     @Override // l83

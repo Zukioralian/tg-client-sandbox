@@ -22,68 +22,62 @@ public abstract class w2 implements hx2 {
 
     static {
         eu7 u2Var;
+        Throwable failure = null;
         try {
             u2Var = new s2(AtomicReferenceFieldUpdater.newUpdater(v2.class, Thread.class, "a"), AtomicReferenceFieldUpdater.newUpdater(v2.class, v2.class, "b"), AtomicReferenceFieldUpdater.newUpdater(w2.class, v2.class, "c"), AtomicReferenceFieldUpdater.newUpdater(w2.class, r2.class, "b"), AtomicReferenceFieldUpdater.newUpdater(w2.class, Object.class, "a"));
-            th = null;
         } catch (Throwable th) {
-            th = th;
+            failure = th;
             u2Var = new u2();
         }
         f = u2Var;
-        if (th != null) {
-            e.log(Level.SEVERE, "SafeAtomicHelper is broken!", th);
+        if (failure != null) {
+            e.log(Level.SEVERE, "SafeAtomicHelper is broken!", failure);
         }
         h = new Object();
     }
 
-    public static void e(w2 w2Var) {
-        r2 r2Var;
-        r2 r2Var2;
-        r2 r2Var3 = null;
+    public static void e(w2 current) {
+        r2 remaining = null;
+        completion:
         while (true) {
-            v2 v2Var = w2Var.c;
-            if (f.c(w2Var, v2Var, v2.c)) {
-                while (v2Var != null) {
-                    Thread thread = v2Var.a;
-                    if (thread != null) {
-                        v2Var.a = null;
-                        LockSupport.unpark(thread);
-                    }
-                    v2Var = v2Var.b;
+            v2 waiters;
+            do {
+                waiters = current.c;
+            } while (!f.c(current, waiters, v2.c));
+            while (waiters != null) {
+                Thread thread = waiters.a;
+                if (thread != null) {
+                    waiters.a = null;
+                    LockSupport.unpark(thread);
                 }
-                w2Var.d();
-                do {
-                    r2Var = w2Var.b;
-                } while (!f.a(w2Var, r2Var, r2.d));
-                while (true) {
-                    r2Var2 = r2Var3;
-                    r2Var3 = r2Var;
-                    if (r2Var3 == null) {
-                        break;
-                    }
-                    r2Var = r2Var3.c;
-                    r2Var3.c = r2Var2;
-                }
-                while (r2Var2 != null) {
-                    r2Var3 = r2Var2.c;
-                    Runnable runnable = r2Var2.a;
-                    if (runnable instanceof t2) {
-                        t2 t2Var = (t2) runnable;
-                        w2Var = t2Var.a;
-                        if (w2Var.a == t2Var) {
-                            if (f.b(w2Var, t2Var, h(t2Var.b))) {
-                                break;
-                            }
-                        } else {
-                            continue;
-                        }
-                    } else {
-                        f(runnable, r2Var2.b);
-                    }
-                    r2Var2 = r2Var3;
-                }
-                return;
+                waiters = waiters.b;
             }
+            current.d();
+            r2 listeners;
+            do {
+                listeners = current.b;
+            } while (!f.a(current, listeners, r2.d));
+            while (listeners != null) {
+                r2 next = listeners.c;
+                listeners.c = remaining;
+                remaining = listeners;
+                listeners = next;
+            }
+            while (remaining != null) {
+                r2 listener = remaining;
+                remaining = listener.c;
+                Runnable runnable = listener.a;
+                if (runnable instanceof t2) {
+                    t2 forwarding = (t2) runnable;
+                    current = forwarding.a;
+                    if (current.a == forwarding && f.b(current, forwarding, h(forwarding.b))) {
+                        continue completion;
+                    }
+                } else {
+                    f(runnable, listener.b);
+                }
+            }
+            return;
         }
     }
 
@@ -95,7 +89,7 @@ public abstract class w2 implements hx2 {
         }
     }
 
-    public static Object g(Object obj) {
+    public static Object g(Object obj) throws ExecutionException {
         if (obj instanceof p2) {
             CancellationException cancellationException = ((p2) obj).b;
             CancellationException cancellationException2 = new CancellationException("Task was cancelled.");
@@ -217,15 +211,16 @@ public abstract class w2 implements hx2 {
 
     @Override // java.util.concurrent.Future
     public final boolean cancel(boolean z) {
-        Object obj = this.a;
+        w2 current = this;
+        Object obj = current.a;
         if (!(obj == null) && !(obj instanceof t2)) {
             return false;
         }
         p2 p2Var = d ? new p2(z, new CancellationException("Future.cancel() was called.")) : z ? p2.c : p2.d;
         boolean z2 = false;
         while (true) {
-            if (f.b(this, obj, p2Var)) {
-                e(this);
+            if (f.b(current, obj, p2Var)) {
+                e(current);
                 if (!(obj instanceof t2)) {
                     break;
                 }
@@ -234,14 +229,14 @@ public abstract class w2 implements hx2 {
                     hx2Var.cancel(z);
                     break;
                 }
-                this = (w2) hx2Var;
-                obj = this.a;
+                current = (w2) hx2Var;
+                obj = current.a;
                 if (!(obj == null) && !(obj instanceof t2)) {
                     break;
                 }
                 z2 = true;
             } else {
-                obj = this.a;
+                obj = current.a;
                 if (!(obj instanceof t2)) {
                     return z2;
                 }
@@ -250,102 +245,86 @@ public abstract class w2 implements hx2 {
         return true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:41:0x0096  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x00bd  */
-    /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:45:0x00b0 -> B:33:0x0078). Please report as a decompilation issue!!! */
     @Override // java.util.concurrent.Future
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(long j, TimeUnit timeUnit) {
-        boolean z;
-        long nanoTime;
-        v2 v2Var = v2.c;
-        long nanos = timeUnit.toNanos(j);
+    public final Object get(long duration, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
+        long remaining = unit.toNanos(duration);
         if (Thread.interrupted()) {
             throw new InterruptedException();
         }
-        Object obj = this.a;
-        if ((obj != null) && (!(obj instanceof t2))) {
-            return g(obj);
+        Object state = this.a;
+        if (state != null && !(state instanceof t2)) {
+            return g(state);
         }
-        long nanoTime2 = nanos > 0 ? System.nanoTime() + nanos : 0L;
-        if (nanos >= 1000) {
-            v2 v2Var2 = this.c;
-            if (v2Var2 != v2Var) {
-                v2 v2Var3 = new v2();
-                z = true;
-                do {
-                    eu7 eu7Var = f;
-                    eu7Var.d(v2Var3, v2Var2);
-                    if (eu7Var.c(this, v2Var2, v2Var3)) {
+        long deadline = remaining > 0 ? System.nanoTime() + remaining : 0L;
+        if (remaining >= 1000) {
+            v2 head = this.c;
+            if (head != v2.c) {
+                v2 waiter = new v2();
+                while (true) {
+                    f.d(waiter, head);
+                    if (f.c(this, head, waiter)) {
                         while (true) {
-                            LockSupport.parkNanos(this, nanos);
+                            LockSupport.parkNanos(this, remaining);
                             if (Thread.interrupted()) {
-                                j(v2Var3);
+                                j(waiter);
                                 throw new InterruptedException();
                             }
-                            Object obj2 = this.a;
-                            if ((obj2 != null) && (!(obj2 instanceof t2))) {
-                                return g(obj2);
+                            state = this.a;
+                            if (state != null && !(state instanceof t2)) {
+                                return g(state);
                             }
-                            nanoTime = nanoTime2 - System.nanoTime();
-                            if (nanoTime < 1000) {
-                                j(v2Var3);
+                            remaining = deadline - System.nanoTime();
+                            if (remaining < 1000) {
+                                j(waiter);
                                 break;
                             }
-                            nanos = nanoTime;
                         }
-                    } else {
-                        v2Var2 = this.c;
+                        break;
                     }
-                } while (v2Var2 != v2Var);
-            }
-            return g(this.a);
-        }
-        z = true;
-        if (nanos <= 0) {
-            String w2Var = toString();
-            String obj3 = timeUnit.toString();
-            Locale locale = Locale.ROOT;
-            String lowerCase = obj3.toLowerCase(locale);
-            StringBuilder k = yz4.k(j, "Waited ", " ");
-            k.append(timeUnit.toString().toLowerCase(locale));
-            String sb = k.toString();
-            if (nanos + 1000 < 0) {
-                String concat = sb.concat(" (plus ");
-                long j2 = -nanos;
-                long convert = timeUnit.convert(j2, TimeUnit.NANOSECONDS);
-                long nanos2 = j2 - timeUnit.toNanos(convert);
-                boolean z2 = (convert == 0 || nanos2 > 1000) ? z : false;
-                if (convert > 0) {
-                    String str = concat + convert + " " + lowerCase;
-                    if (z2) {
-                        str = str.concat(",");
+                    head = this.c;
+                    if (head == v2.c) {
+                        return g(this.a);
                     }
-                    concat = str.concat(" ");
                 }
-                if (z2) {
-                    concat = yz4.i(nanos2, concat, " nanoseconds ");
+            } else {
+                return g(this.a);
+            }
+        }
+        while (remaining > 0) {
+            state = this.a;
+            if (state != null && !(state instanceof t2)) {
+                return g(state);
+            }
+            if (Thread.interrupted()) {
+                throw new InterruptedException();
+            }
+            remaining = deadline - System.nanoTime();
+        }
+        String future = toString();
+        String unitName = unit.toString().toLowerCase(Locale.ROOT);
+        String message = "Waited " + duration + " " + unitName;
+        if (remaining + 1000 < 0) {
+            message += " (plus ";
+            long overrun = -remaining;
+            long converted = unit.convert(overrun, TimeUnit.NANOSECONDS);
+            long leftover = overrun - unit.toNanos(converted);
+            boolean showNanos = converted == 0 || leftover > 1000;
+            if (converted > 0) {
+                message += converted + " " + unitName;
+                if (showNanos) {
+                    message += ",";
                 }
-                sb = concat.concat("delay)");
+                message += " ";
             }
-            if (isDone()) {
-                throw new TimeoutException(sb.concat(" but future completed as timeout expired"));
+            if (showNanos) {
+                message += leftover + " nanoseconds ";
             }
-            throw new TimeoutException(x93.j(sb, " for ", w2Var));
+            message += "delay)";
         }
-        Object obj4 = this.a;
-        if ((obj4 != null ? z : false) && (!(obj4 instanceof t2))) {
-            return g(obj4);
+        if (isDone()) {
+            throw new TimeoutException(message + " but future completed as timeout expired");
         }
-        if (Thread.interrupted()) {
-            throw new InterruptedException();
-        }
-        nanoTime = nanoTime2 - System.nanoTime();
-        nanos = nanoTime;
-        if (nanos <= 0) {
-        }
+        throw new TimeoutException(message + " for " + future);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -369,7 +348,8 @@ public abstract class w2 implements hx2 {
 
     @Override // java.util.concurrent.Future
     public final boolean isDone() {
-        return (this.a != null) & (!(r2 instanceof t2));
+        Object state = this.a;
+        return (state != null) & (!(state instanceof t2));
     }
 
     public final void j(v2 v2Var) {
@@ -449,7 +429,7 @@ public abstract class w2 implements hx2 {
     }
 
     @Override // java.util.concurrent.Future
-    public final Object get() {
+    public final Object get() throws InterruptedException, ExecutionException {
         Object obj;
         v2 v2Var = v2.c;
         if (!Thread.interrupted()) {

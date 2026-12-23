@@ -9,10 +9,6 @@ public class wn9 implements Iterable, Serializable {
     public int a = 0;
     public final byte[] b;
 
-    static {
-        int i = mn9.a;
-    }
-
     public wn9(byte[] bArr) {
         bArr.getClass();
         this.b = bArr;

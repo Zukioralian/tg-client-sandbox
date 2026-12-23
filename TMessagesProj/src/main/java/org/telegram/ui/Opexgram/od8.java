@@ -10,6 +10,10 @@ import java.util.function.UnaryOperator;
 public abstract class od8 extends w87 implements List, RandomAccess {
     public static final cd8 l = new cd8(cf8.r, 0);
 
+    public od8(byte discriminator) {
+        super(discriminator);
+    }
+
     public static cf8 z(int i, Object[] objArr) {
         return i == 0 ? cf8.r : new cf8(i, objArr);
     }

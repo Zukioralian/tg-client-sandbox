@@ -11,7 +11,7 @@ public final class de3 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public de3(int i, int i2, t02 t02Var, int i3, Object obj, long j, long j2) {
-        this.a = i;
+        this.a = (byte) i;
         this.b = i2;
         this.c = t02Var;
         this.d = i3;

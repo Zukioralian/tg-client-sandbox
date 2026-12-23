@@ -2,9 +2,14 @@ package org.telegram.ui.Opexgram;
 import android.os.IBinder;
 import android.os.IInterface;
 import android.os.Parcel;
+import android.os.RemoteException;
 
 public final class z28 extends p87 implements sf8 {
-    public final sw7 x(p44 p44Var, kw8 kw8Var) {
+    public z28(IBinder binder, String descriptor, byte discriminator) {
+        super(binder, descriptor, discriminator);
+    }
+
+    public final sw7 x(p44 p44Var, kw8 kw8Var) throws RemoteException {
         sw7 sw7Var;
         Parcel p = p();
         int i = iq7.a;

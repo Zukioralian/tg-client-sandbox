@@ -1,6 +1,6 @@
 package android.support.v4.media.session;
 import org.telegram.ui.Opexgram.ji3;
-import org.telegram.ui.Opexgram.ju6;
+import androidx.versionedparcelable.VersionedParcelable;
 import org.telegram.ui.Opexgram.th2;
 import org.telegram.ui.Opexgram.bq2;
 import org.telegram.ui.Opexgram.x93;
@@ -106,7 +106,7 @@ public class MediaSessionCompat {
         public final Parcelable b;
         public th2 c;
         public final Object a = new Object();
-        public ju6 d = null;
+        public VersionedParcelable d = null;
 
         public Token(Parcelable parcelable, d dVar) {
             this.b = parcelable;
@@ -131,9 +131,9 @@ public class MediaSessionCompat {
             }
         }
 
-        public final void c(ju6 ju6Var) {
+        public final void c(VersionedParcelable token2) {
             synchronized (this.a) {
-                this.d = ju6Var;
+                this.d = token2;
             }
         }
 

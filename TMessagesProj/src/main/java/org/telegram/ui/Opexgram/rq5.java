@@ -38,6 +38,14 @@ public abstract /* synthetic */ class rq5 {
         return new q61(builder.f());
     }
 
+    public static int f(fm6 output, j81 input, int length, boolean allowEndOfInput) {
+        return output.sampleData(input, length, allowEndOfInput, 0);
+    }
+
+    public static void g(fm6 output, sr4 data, int length) {
+        output.sampleData(data, length, 0);
+    }
+
     public static int i(int visibility) {
         if (visibility == View.VISIBLE) {
             return 2;

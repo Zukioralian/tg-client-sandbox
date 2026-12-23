@@ -6,11 +6,10 @@ public final class hi7 extends fg7 {
     public final transient boolean p;
     public final transient int r;
 
-    /* JADX WARN: Multi-variable type inference failed */
     public hi7(int i, int i2, Object[] objArr) {
         super((byte) 2);
         this.n = objArr;
-        this.p = i;
+        this.p = i != 0;
         this.r = i2;
     }
 

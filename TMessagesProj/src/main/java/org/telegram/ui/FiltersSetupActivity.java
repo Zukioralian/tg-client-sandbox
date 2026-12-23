@@ -637,6 +637,10 @@ public class FiltersSetupActivity extends BaseFragment implements NotificationCe
     private int filtersSectionStart = -1, filtersSectionEnd = -1;
     private int folderTagsPosition;
 
+    public int getFolderTagsPosition() {
+        return folderTagsPosition;
+    }
+
     private void updateRows(boolean animated) {
         showTagsRow = -1;
 
@@ -833,7 +837,7 @@ public class FiltersSetupActivity extends BaseFragment implements NotificationCe
             highlightTags = false;
             listView.scrollToPosition(adapter.getItemCount() - 1);
             AndroidUtilities.runOnUIThread(() -> {
-                listView.highlightRow(() -> folderTagsPosition);
+                listView.highlightRow(this::getFolderTagsPosition);
             }, 200);
         }
 

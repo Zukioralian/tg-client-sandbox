@@ -2,6 +2,10 @@ package org.telegram.ui.Opexgram;
 import java.util.Set;
 
 public final class ij2 extends gg {
+    public ij2(int initialCapacity) {
+        super(initialCapacity);
+    }
+
     public final void A(Set set) {
         super.v(set);
     }

@@ -20,7 +20,7 @@ public final class vw5 {
     public vw5(SocketFactory socketFactory, z6 z6Var, int i, gz8 gz8Var, SSLSocketFactory sSLSocketFactory) {
         this.a = socketFactory;
         this.b = z6Var;
-        this.c = i;
+        this.c = (short) i;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:34:0x00aa  */

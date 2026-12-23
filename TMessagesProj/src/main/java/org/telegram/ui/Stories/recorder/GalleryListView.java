@@ -100,6 +100,43 @@ import java.util.HashMap;
 
 public class GalleryListView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
+    public boolean onGalleryItemLongClick(View view, int position) {
+        if (position < 2 || onSelectListener == null || !(view instanceof Cell)) {
+            return false;
+        }
+        int index = position - 2;
+        if (containsDraftFolder) {
+            if (index == 0) {
+                return false;
+            }
+            index--;
+        } else if (containsDrafts) {
+            if (index >= 0 && index < drafts.size()) {
+                return false;
+            }
+            index -= drafts.size();
+        }
+        if (index >= 0 && index < photos.size()) {
+            MediaController.PhotoEntry entry = photos.get(index);
+            if (selectedPhotos.isEmpty() && !multipleOnClick) {
+                if (selectedPhotos.contains(entry)) {
+                    selectedPhotos.remove(entry);
+                } else {
+                    if (selectedPhotos.size() + 1 > maxCount) {
+                        AndroidUtilities.shakeViewSpring(view, shiftDp = -shiftDp);
+                        BotWebViewVibrationEffect.APP_ERROR.vibrate();
+                        return true;
+                    }
+                    selectedPhotos.add(entry);
+                }
+                AndroidUtilities.updateVisibleRows(listView);
+                updateSelectButtonVisible();
+                return true;
+            }
+        }
+        return false;
+    }
+
     private final int currentAccount;
     private final Theme.ResourcesProvider resourcesProvider;
     private final Paint backgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -251,43 +288,7 @@ public class GalleryListView extends FrameLayout implements NotificationCenter.N
                 }
             }
         });
-        listView.setOnItemLongClickListener((view, position) -> {
-            if (position < 2 || onSelectListener == null || !(view instanceof Cell)) {
-                return false;
-            }
-            int index = position - 2;
-            if (containsDraftFolder) {
-                if (index == 0) {
-                    return false;
-                }
-                index--;
-            } else if (containsDrafts) {
-                if (index >= 0 && index < drafts.size()) {
-                    return false;
-                }
-                index -= drafts.size();
-            }
-
-            if (index >= 0 && index < photos.size()) {
-                MediaController.PhotoEntry entry = photos.get(index);
-                if (selectedPhotos.isEmpty() && !multipleOnClick) {
-                    if (selectedPhotos.contains(entry)) {
-                        selectedPhotos.remove(entry);
-                    } else {
-                        if (selectedPhotos.size() + 1 > maxCount) {
-                            AndroidUtilities.shakeViewSpring(view, shiftDp = -shiftDp);
-                            BotWebViewVibrationEffect.APP_ERROR.vibrate();
-                            return true;
-                        }
-                        selectedPhotos.add(entry);
-                    }
-                    AndroidUtilities.updateVisibleRows(listView);
-                    updateSelectButtonVisible();
-                    return true;
-                }
-            }
-            return false;
-        });
+        listView.setOnItemLongClickListener(this::onGalleryItemLongClick);
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {

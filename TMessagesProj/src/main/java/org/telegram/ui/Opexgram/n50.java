@@ -16,6 +16,8 @@ import androidx.core.graphics.drawable.IconCompat;
 import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -46,11 +48,6 @@ public final class n50 implements cl7 {
     public n50(j24 j24Var) {
         Notification.Builder builder;
         String str;
-        int i;
-        Notification.BubbleMetadata bubbleMetadata;
-        int i2;
-        Notification.BubbleMetadata bubbleMetadata2;
-        p03 p03Var;
         Bundle[] bundleArr;
         ArrayList arrayList;
         int i3;
@@ -70,7 +67,6 @@ public final class n50 implements cl7 {
             this.c = builder;
         }
         Notification notification = j24Var.F;
-        Context context2 = null;
         builder.setWhen(notification.when).setSmallIcon(notification.icon, notification.iconLevel).setContent(notification.contentView).setTicker(notification.tickerText, null).setVibrate(notification.vibrate).setLights(notification.ledARGB, notification.ledOnMS, notification.ledOffMS).setOngoing((notification.flags & 2) != 0).setOnlyAlertOnce((notification.flags & 8) != 0).setAutoCancel((notification.flags & 16) != 0).setDefaults(notification.defaults).setContentTitle(j24Var.e).setContentText(j24Var.f).setContentInfo(null).setContentIntent(j24Var.g).setDeleteIntent(notification.deleteIntent).setFullScreenIntent(null, (notification.flags & ConnectionsManager.RequestFlagNeedQuickAck) != 0).setNumber(j24Var.i).setProgress(j24Var.n, j24Var.o, j24Var.p);
         IconCompat iconCompat = j24Var.h;
         builder.setLargeIcon(iconCompat == null ? null : lq8.a(iconCompat, context));
@@ -92,7 +88,7 @@ public final class n50 implements cl7 {
             Bundle bundle = y14Var.a;
             ArrayList arrayList7 = arrayList6;
             int i5 = size;
-            Notification.Action.Builder builder2 = new Notification.Action.Builder(a != null ? lq8.a(a, context2) : context2, y14Var.h, y14Var.i);
+            Notification.Action.Builder builder2 = new Notification.Action.Builder(a != null ? lq8.a(a, null) : null, y14Var.h, y14Var.i);
             qb5[] qb5VarArr = y14Var.c;
             if (qb5VarArr != null) {
                 RemoteInput[] a2 = qb5.a(qb5VarArr);
@@ -126,7 +122,6 @@ public final class n50 implements cl7 {
             ((Notification.Builder) this.c).addAction(builder2.build());
             arrayList6 = arrayList7;
             size = i5;
-            context2 = null;
         }
         Bundle bundle3 = j24Var.v;
         if (bundle3 != null) {
@@ -203,7 +198,7 @@ public final class n50 implements cl7 {
                 Bundle bundle8 = new Bundle();
                 IconCompat a3 = y14Var2.a();
                 Bundle bundle9 = y14Var2.a;
-                bundle8.putInt("icon", a3 != null ? a3.g() : 0);
+                bundle8.putInt("icon", a3 != null ? a3.getResId() : 0);
                 bundle8.putCharSequence("title", y14Var2.h);
                 bundle8.putParcelable("actionIntent", y14Var2.i);
                 Bundle bundle10 = new Bundle(bundle9);
@@ -279,56 +274,45 @@ public final class n50 implements cl7 {
             ol2.l((Notification.Builder) this.c, j24Var.B);
             ol2.i((Notification.Builder) this.c, j24Var.C ? 1 : 0);
             if (!TextUtils.isEmpty(j24Var.y)) {
-                bubbleMetadata = null;
-                i = 0;
                 ((Notification.Builder) this.c).setSound(null).setDefaults(0).setLights(0, 0, 0).setVibrate(null);
-                if (i13 >= 28) {
-                    int size4 = arrayList4.size();
-                    int i14 = i;
-                    while (i14 < size4) {
-                        Object obj4 = arrayList4.get(i14);
-                        i14++;
-                        xu4 xu4Var2 = (xu4) obj4;
-                        Notification.Builder builder3 = (Notification.Builder) this.c;
-                        xu4Var2.getClass();
-                        bf.a(builder3, bf.u(xu4Var2));
-                    }
-                }
-                i2 = Build.VERSION.SDK_INT;
-                if (i2 >= 29) {
-                    return;
-                }
-                fi.o((Notification.Builder) this.c, j24Var.D);
-                Notification.Builder builder4 = (Notification.Builder) this.c;
-                h24 h24Var = j24Var.E;
-                if (h24Var != null) {
-                    if (i2 >= 30) {
-                        bubbleMetadata2 = g24.a(h24Var);
-                    } else if (i2 == 29) {
-                        bubbleMetadata2 = f24.a(h24Var);
-                    }
-                    fi.q(builder4, bubbleMetadata2);
-                    p03Var = j24Var.A;
-                    if (p03Var == null) {
-                        fi.u((Notification.Builder) this.c, p03Var.b);
-                        return;
-                    }
-                    return;
-                }
-                bubbleMetadata2 = bubbleMetadata;
-                fi.q(builder4, bubbleMetadata2);
-                p03Var = j24Var.A;
-                if (p03Var == null) {
-                }
             }
         }
-        i = 0;
-        bubbleMetadata = null;
         if (i13 >= 28) {
+            int size4 = arrayList4.size();
+            int personIndex = 0;
+            while (personIndex < size4) {
+                Object person = arrayList4.get(personIndex);
+                personIndex++;
+                xu4 xu4Var2 = (xu4) person;
+                Notification.Builder builder3 = (Notification.Builder) this.c;
+                xu4Var2.getClass();
+                bf.a(builder3, bf.u(xu4Var2));
+            }
         }
-        i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 29) {
+        int sdk = Build.VERSION.SDK_INT;
+        if (sdk >= 29) {
+            fi.o((Notification.Builder) this.c, j24Var.D);
+            Notification.Builder builder4 = (Notification.Builder) this.c;
+            h24 h24Var = j24Var.E;
+            Notification.BubbleMetadata bubbleMetadata = null;
+            if (h24Var != null) {
+                if (sdk >= 30) {
+                    bubbleMetadata = g24.a(h24Var);
+                } else if (sdk == 29) {
+                    bubbleMetadata = f24.a(h24Var);
+                }
+            }
+            fi.q(builder4, bubbleMetadata);
+            p03 locus = j24Var.A;
+            if (locus != null) {
+                fi.u((Notification.Builder) this.c, locus.b);
+            }
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T extends Throwable> RuntimeException throwUnchecked(Throwable failure) throws T {
+        throw (T) failure;
     }
 
     public static String c(String str) {
@@ -349,7 +333,7 @@ public final class n50 implements cl7 {
             zzb();
         }
         if (((sw7) this.e) == null) {
-            throw new pv3("Waiting for the image labeling module to be downloaded. Please wait.", 14);
+            throw n50.<RuntimeException>throwUnchecked(new pv3("Waiting for the image labeling module to be downloaded. Please wait.", 14));
         }
         Bitmap bitmap = kl2Var.a;
         vy8.h(bitmap);
@@ -375,7 +359,7 @@ public final class n50 implements cl7 {
             d09.q(p, 2, 4);
             p.writeInt(-1);
             d09.s(p, r);
-            Parcel r2 = sw7Var.r(p, 1);
+            Parcel r2 = sw7Var.label(p);
             wl8[] wl8VarArr = (wl8[]) r2.createTypedArray(wl8.CREATOR);
             r2.recycle();
             ArrayList arrayList = new ArrayList();
@@ -384,7 +368,7 @@ public final class n50 implements cl7 {
             }
             return arrayList;
         } catch (RemoteException e) {
-            throw new pv3("Failed to run legacy image labeler.", e);
+            throw n50.<RuntimeException>throwUnchecked(new pv3("Failed to run legacy image labeler.", e));
         }
     }
 
@@ -413,7 +397,7 @@ public final class n50 implements cl7 {
             } catch (Throwable th3) {
                 FileLog.e("ChatExport: closing " + file + " failed", th3);
             }
-            throw th2;
+            throw n50.<RuntimeException>throwUnchecked(th2);
         }
     }
 
@@ -476,7 +460,8 @@ public final class n50 implements cl7 {
         lp0Var.a = str;
         StringBuilder sb = new StringBuilder();
         boolean z = false;
-        for (Map.Entry entry : treeMap.entrySet()) {
+        for (Object entryObject : treeMap.entrySet()) {
+            Map.Entry entry = (Map.Entry) entryObject;
             String str2 = (String) entry.getKey();
             if ("inline".equals(str2)) {
                 lp0Var.b = false;
@@ -529,7 +514,11 @@ public final class n50 implements cl7 {
         if (str.isEmpty()) {
             return;
         }
-        ((BufferedOutputStream) this.c).write(str.getBytes(StandardCharsets.UTF_8));
+        try {
+            ((BufferedOutputStream) this.c).write(str.getBytes(StandardCharsets.UTF_8));
+        } catch (IOException failure) {
+            throw n50.<RuntimeException>throwUnchecked(failure);
+        }
     }
 
     @Override // cl7
@@ -557,10 +546,10 @@ public final class n50 implements cl7 {
                 xp4.a(context);
                 this.a = true;
             } catch (RemoteException e) {
-                throw new pv3("Failed to create legacy image labeler.", e);
+                throw n50.<RuntimeException>throwUnchecked(new pv3("Failed to create legacy image labeler.", e));
             } catch (km1 e2) {
                 if (str.equals("com.google.android.gms.vision.dynamite")) {
-                    throw new pv3("Failed to load deprecated vision dynamite module.", e2);
+                    throw n50.<RuntimeException>throwUnchecked(new pv3("Failed to load deprecated vision dynamite module.", e2));
                 }
                 if (this.a) {
                     return;
@@ -577,7 +566,7 @@ public final class n50 implements cl7 {
         sw7 sw7Var = (sw7) this.e;
         if (sw7Var != null) {
             try {
-                sw7Var.t(sw7Var.p(), 2);
+                sw7Var.release();
             } catch (RemoteException e) {
                 Log.e("LegacyLabelDelegate", "Failed to release legacy image labeler.", e);
             }
@@ -605,7 +594,11 @@ public final class n50 implements cl7 {
         this.e = mp0Var;
         this.d = new ArrayList();
         this.b = file;
-        this.c = new BufferedOutputStream(new FileOutputStream(file), ConnectionsManager.RequestFlagFailOnServerErrorsExceptFloodWait);
+        try {
+            this.c = new BufferedOutputStream(new FileOutputStream(file), ConnectionsManager.RequestFlagFailOnServerErrorsExceptFloodWait);
+        } catch (FileNotFoundException failure) {
+            throw n50.<RuntimeException>throwUnchecked(failure);
+        }
         k("<!DOCTYPE html>" + h("html", mp0.e(new String[0])) + h("head", mp0.e(new String[0])) + h("meta", mp0.e("charset", "utf-8", "empty", "")) + h("title", mp0.e("inline", "")) + "Exported Data" + e() + h("meta", mp0.e("content", "width=device-width, initial-scale=1.0", "name", "viewport", "empty", "")) + h("link", mp0.e("href", "css/style.css", "rel", "stylesheet", "empty", "")) + h("script", mp0.e("src", "js/script.js", "type", "text/javascript")) + e() + e() + h("body", mp0.e("onload", "CheckLocation();")) + f("page_wrap"));
     }
 }

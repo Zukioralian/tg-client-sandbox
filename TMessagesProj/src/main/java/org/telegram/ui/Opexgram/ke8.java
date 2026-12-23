@@ -4,6 +4,46 @@ import java.util.Iterator;
 import java.util.Set;
 
 public abstract class ke8 extends w87 implements Set {
+
+    public ke8(byte discriminator) {
+        super(discriminator);
+    }
+
+    @Override
+    public int g(Object[] values) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public Object[] k() {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public int l(Object[] values) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public int m() {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public Object[] o() {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public tr6 u() {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public int w(Object[] values) {
+        throw new AbstractMethodError();
+    }
+
     public static final /* synthetic */ int n = 0;
     public transient od8 l;
 

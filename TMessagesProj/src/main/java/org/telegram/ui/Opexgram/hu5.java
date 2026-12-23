@@ -10,6 +10,10 @@ public final class hu5 extends qb6 implements l42 {
     public /* synthetic */ ku5 a;
     public /* synthetic */ by3 b;
 
+    public hu5(int arity, j21 completion) {
+        super(arity, completion);
+    }
+
     @Override // l42
     public final Object a(Object obj, Object obj2, Object obj3) {
         hu5 hu5Var = new hu5(3, (j21) obj3);
@@ -32,7 +36,7 @@ public final class hu5 extends qb6 implements l42 {
         Map<String, ?> all = ku5Var.a.getAll();
         all.getClass();
         LinkedHashMap linkedHashMap = new LinkedHashMap();
-        Iterator<Map.Entry<String, ?>> it2 = all.entrySet().iterator();
+        Iterator<? extends Map.Entry<String, ?>> it2 = all.entrySet().iterator();
         while (true) {
             if (!it2.hasNext()) {
                 break;
@@ -45,7 +49,8 @@ public final class hu5 extends qb6 implements l42 {
             }
         }
         LinkedHashMap linkedHashMap2 = new LinkedHashMap(l63.a(linkedHashMap.size()));
-        for (Map.Entry entry : linkedHashMap.entrySet()) {
+        for (Object element : linkedHashMap.entrySet()) {
+            Map.Entry entry = (Map.Entry) element;
             Object key2 = entry.getKey();
             Object value = entry.getValue();
             if (value instanceof Set) {
@@ -54,13 +59,15 @@ public final class hu5 extends qb6 implements l42 {
             linkedHashMap2.put(key2, value);
         }
         LinkedHashMap linkedHashMap3 = new LinkedHashMap();
-        for (Map.Entry entry2 : linkedHashMap2.entrySet()) {
+        for (Object element : linkedHashMap2.entrySet()) {
+            Map.Entry entry2 = (Map.Entry) element;
             if (!arrayList.contains((String) entry2.getKey())) {
                 linkedHashMap3.put(entry2.getKey(), entry2.getValue());
             }
         }
         by3 by3Var2 = new by3(new LinkedHashMap(by3Var.a()), false);
-        for (Map.Entry entry3 : linkedHashMap3.entrySet()) {
+        for (Object element : linkedHashMap3.entrySet()) {
+            Map.Entry entry3 = (Map.Entry) element;
             String str = (String) entry3.getKey();
             Object value2 = entry3.getValue();
             if (value2 instanceof Boolean) {

@@ -23,6 +23,34 @@ public final /* synthetic */ class wa1 implements lx2, jy0, AlertDialog.OnButton
         this.a = a;
     }
 
+    public wa1(wc wcVar) {
+        this.a = (byte) 2;
+    }
+
+    public wa1(wc wcVar, float f) {
+        this.a = (byte) 9;
+    }
+
+    public wa1(wc wcVar, int i) {
+        this.a = (byte) 7;
+    }
+
+    public wa1(wc wcVar, long j) {
+        this.a = (byte) 0;
+    }
+
+    public wa1(wc wcVar, Object obj, byte b) {
+        this.a = b;
+    }
+
+    public wa1(wc wcVar, zd3 zd3Var, int i) {
+        this.a = (byte) 8;
+    }
+
+    public wa1(wc wcVar, boolean z) {
+        this.a = (byte) 4;
+    }
+
     public static /* synthetic */ void c(String str, String str2, String str3, String str4) {
         throw new XMLResourceParseException(str, str2, str3, str4);
     }

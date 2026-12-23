@@ -23,7 +23,7 @@ public final class af3 extends tg3 {
     public final /* synthetic */ ef3 p;
     public final SparseArray j = new SparseArray();
     public final AtomicInteger l = new AtomicInteger(1);
-    public final j43 m = new j43(this, 7);
+    public final j43 m = new j43(this, (byte) 7);
     public int n = -1;
 
     public af3(ef3 ef3Var, MediaRouter2.RoutingController routingController, String str) {

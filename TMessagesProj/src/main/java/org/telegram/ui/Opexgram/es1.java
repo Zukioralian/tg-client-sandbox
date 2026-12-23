@@ -21,6 +21,6 @@ public final class es1 {
         this.f = z3;
         this.g = z4;
         this.h = z5;
-        this.i = i;
+        this.i = (byte) i;
     }
 }

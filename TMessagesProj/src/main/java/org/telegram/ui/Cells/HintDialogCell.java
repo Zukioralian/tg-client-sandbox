@@ -111,16 +111,18 @@ public class HintDialogCell extends FrameLayout implements Theme.Colorable {
             checkBox.setColor(Theme.key_dialogRoundCheckBox, Theme.key_dialogBackground, Theme.key_dialogRoundCheckBoxCheck);
             checkBox.setDrawUnchecked(false);
             checkBox.setDrawBackgroundAsArc(4);
-            checkBox.setProgressDelegate(progress -> {
-                float scale = 1.0f - (1.0f - 0.857f) * checkBox.getProgress();
-                imageView.setScaleX(scale);
-                imageView.setScaleY(scale);
-                invalidate();
-            });
+            checkBox.setProgressDelegate(this::onSelectionProgressChanged);
             addView(checkBox, LayoutHelper.createFrame(24, 24, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 19, 42, 0, 0));
             checkBox.setChecked(false, false);
             setWillNotDraw(false);
         }
+    }
+
+    public void onSelectionProgressChanged(float progress) {
+        float scale = 1.0f - 0.143f * checkBox.getProgress();
+        imageView.setScaleX(scale);
+        imageView.setScaleY(scale);
+        invalidate();
     }
 
     public void showPremiumBlocked() {

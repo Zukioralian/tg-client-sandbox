@@ -2,6 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.os.Bundle;
 import android.os.Parcelable;
 import androidx.versionedparcelable.ParcelImpl;
+import androidx.versionedparcelable.VersionedParcelable;
 import sun.misc.Unsafe;
 
 public abstract class qr4 {
@@ -39,7 +40,7 @@ public abstract class qr4 {
         }
     }
 
-    public static ju6 b(Bundle bundle) {
+    public static VersionedParcelable b(Bundle bundle) {
         try {
             Bundle bundle2 = (Bundle) bundle.getParcelable("android.support.v4.media.session.SESSION_TOKEN2");
             if (bundle2 == null) {
@@ -48,7 +49,7 @@ public abstract class qr4 {
             bundle2.setClassLoader(qr4.class.getClassLoader());
             Parcelable parcelable = bundle2.getParcelable("a");
             if (parcelable instanceof ParcelImpl) {
-                return ((ParcelImpl) parcelable).a;
+                return ((ParcelImpl) parcelable).getVersionedParcel();
             }
             throw new IllegalArgumentException("Invalid parcel");
         } catch (RuntimeException unused) {

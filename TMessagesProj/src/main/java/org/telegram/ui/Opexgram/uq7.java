@@ -29,14 +29,16 @@ public final class uq7 {
     public final void b(Bundle bundle) {
         this.a = (byte) 1;
         this.c = bundle;
-        for (Map.Entry entry : ((Map) this.b).entrySet()) {
+        for (Object value : ((Map) this.b).entrySet()) {
+            Map.Entry entry = (Map.Entry) value;
             ((ku2) entry.getValue()).onCreate(bundle != null ? bundle.getBundle((String) entry.getKey()) : null);
         }
     }
 
     public final void c(Bundle bundle) {
         if (bundle != null) {
-            for (Map.Entry entry : ((Map) this.b).entrySet()) {
+            for (Object value : ((Map) this.b).entrySet()) {
+                Map.Entry entry = (Map.Entry) value;
                 Bundle bundle2 = new Bundle();
                 ((ku2) entry.getValue()).onSaveInstanceState(bundle2);
                 bundle.putBundle((String) entry.getKey(), bundle2);
@@ -46,6 +48,6 @@ public final class uq7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public uq7(int i) {
-        this.a = i;
+        this.a = (byte) i;
     }
 }

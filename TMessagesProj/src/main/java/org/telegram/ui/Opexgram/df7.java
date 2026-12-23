@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Locale;
 
 public final class df7 extends x2 {
-    public static final Parcelable.Creator<df7> CREATOR = new ke7(10);
+    public static final Parcelable.Creator<df7> CREATOR = new ke7((byte) 10);
     public double a;
     public boolean b;
     public int c;

@@ -9,6 +9,15 @@ public final class zd7 implements z45 {
         this.a = obj;
     }
 
+    public zd7(com.google.android.gms.cast.MediaInfo mediaInfo) {
+        ye3 item = new ye3(mediaInfo, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
+        if (mediaInfo == null) {
+            bq2.j("media cannot be null.");
+            throw null;
+        }
+        this.a = item;
+    }
+
     public zd7(org.json.JSONObject json) throws org.json.JSONException {
         this.a = new ye3(json);
     }

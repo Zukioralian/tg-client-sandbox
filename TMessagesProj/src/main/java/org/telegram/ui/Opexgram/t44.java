@@ -139,19 +139,21 @@ public final class t44 {
         } else if (b2 != 1 || b3 != 13 || b != 0) {
             cb0Var.m();
             int i3 = this.g;
+            boolean subsampling;
             if (i3 == 0) {
-                r1 = true;
+                subsampling = true;
             } else if (i3 == 1) {
+                subsampling = false;
                 z2 = false;
             } else if (e5) {
                 boolean e7 = cb0Var.e();
                 z2 = e7 ? cb0Var.e() : false;
-                r1 = e7;
+                subsampling = e7;
             } else {
                 z2 = false;
-                r1 = true;
+                subsampling = true;
             }
-            if (r1 && z2) {
+            if (subsampling && z2) {
                 cb0Var.f(2);
             }
         }

@@ -31,14 +31,13 @@ public final class ci3 extends Binder implements sh2 {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r5v8, types: [oh2] */
     @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws android.os.RemoteException {
         int i3;
         Bundle bundle;
         oh2 oh2Var = null;
-        r5 = null;
         Bundle bundle2 = null;
         nx4 nx4Var = null;
-        mh2 mh2Var = null;
+        oh2 mh2Var = null;
         if (i == 3) {
             parcel.enforceInterface("android.support.v4.media.session.IMediaSession");
             IBinder readStrongBinder = parcel.readStrongBinder();

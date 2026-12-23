@@ -5,6 +5,10 @@ import android.view.ViewOutlineProvider;
 import org.telegram.messenger.AndroidUtilities;
 
 public final class u73 extends ViewOutlineProvider {
+    public u73(byte discriminator) {
+        this.a = discriminator;
+    }
+
     public final /* synthetic */ byte a;
 
     @Override // android.view.ViewOutlineProvider

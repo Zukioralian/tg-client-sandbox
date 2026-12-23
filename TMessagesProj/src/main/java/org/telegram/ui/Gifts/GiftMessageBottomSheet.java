@@ -496,6 +496,11 @@ public class GiftMessageBottomSheet extends BottomSheet {
         }
     }
 
+    public org.telegram.ui.Opexgram.l77 onApplyWindowInsetsCompat(View view, org.telegram.ui.Opexgram.l77 insets) {
+        onApplyWindowInsets(view, WindowInsetsCompat.toWindowInsetsCompat(insets.g(), view));
+        return org.telegram.ui.Opexgram.l77.b;
+    }
+
     @NonNull
     private WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
         windowInsetsStateHolder.setInsets(insets);

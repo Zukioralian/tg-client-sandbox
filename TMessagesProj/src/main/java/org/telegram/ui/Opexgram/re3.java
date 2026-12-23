@@ -7,7 +7,7 @@ public interface re3 extends ar5 {
 
     long h(long j, mm5 mm5Var);
 
-    void i();
+    void i() throws java.io.IOException;
 
     long k(long j);
 

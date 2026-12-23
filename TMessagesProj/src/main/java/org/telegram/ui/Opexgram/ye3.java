@@ -2,13 +2,14 @@ package org.telegram.ui.Opexgram;
 import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.cast.MediaInfoJsonAdapter;
 import java.util.Arrays;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
 public final class ye3 extends x2 {
-    public static final Parcelable.Creator<ye3> CREATOR = new vp7(15);
+    public static final Parcelable.Creator<ye3> CREATOR = new vp7((byte) 15);
     public MediaInfo a;
     public int b;
     public boolean c;
@@ -40,14 +41,14 @@ public final class ye3 extends x2 {
         }
     }
 
-    public final boolean b(JSONObject jSONObject) {
+    public final boolean b(JSONObject jSONObject) throws JSONException {
         boolean z;
         long[] jArr;
         boolean z2;
         int i;
         boolean z3 = false;
         if (jSONObject.has("media")) {
-            this.a = new MediaInfo(jSONObject.getJSONObject("media"));
+            this.a = MediaInfoJsonAdapter.fromJson(jSONObject.getJSONObject("media"));
             z = true;
         } else {
             z = false;
@@ -89,12 +90,14 @@ public final class ye3 extends x2 {
             long[] jArr2 = this.h;
             if (jArr2 != null && jArr2.length == length) {
                 for (int i3 = 0; i3 < length; i3++) {
-                    if (this.h[i3] == jArr[i3]) {
+                    if (this.h[i3] != jArr[i3]) {
+                        z3 = true;
+                        break;
                     }
                 }
+            } else {
+                z3 = true;
             }
-            z3 = true;
-            break;
         } else {
             jArr = null;
         }
@@ -114,7 +117,7 @@ public final class ye3 extends x2 {
         try {
             MediaInfo mediaInfo = this.a;
             if (mediaInfo != null) {
-                jSONObject.put("media", mediaInfo.b());
+                jSONObject.put("media", MediaInfoJsonAdapter.toJson(mediaInfo));
             }
             int i = this.b;
             if (i != 0) {
@@ -192,7 +195,7 @@ public final class ye3 extends x2 {
         d09.s(parcel, r);
     }
 
-    public ye3(JSONObject jSONObject) {
+    public ye3(JSONObject jSONObject) throws JSONException {
         this(null, 0, true, Double.NaN, Double.POSITIVE_INFINITY, 0.0d, null, null);
         b(jSONObject);
     }

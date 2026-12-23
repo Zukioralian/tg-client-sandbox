@@ -216,19 +216,20 @@ public class ExternalActionActivity extends Activity implements INavigationLayou
         }
         passcodeView.onShow(true, false);
         SharedConfig.isWaitingForPasscodeEnter = true;
-        passcodeView.setDelegate(view -> {
-            SharedConfig.isWaitingForPasscodeEnter = false;
-            if (passcodeSaveIntent != null) {
-                handleIntent(passcodeSaveIntent, passcodeSaveIntentIsNew, passcodeSaveIntentIsRestore, true, passcodeSaveIntentAccount, passcodeSaveIntentState);
-                passcodeSaveIntent = null;
-            }
-            actionBarLayout.showLastFragment();
-            if (AndroidUtilities.isTablet()) {
-                layersActionBarLayout.showLastFragment();
-            }
+        passcodeView.setDelegate(this::onPasscodeAccepted);
+    }
 
-            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.passcodeDismissed, view);
-        });
+    public void onPasscodeAccepted(PasscodeView view) {
+        SharedConfig.isWaitingForPasscodeEnter = false;
+        if (passcodeSaveIntent != null) {
+            handleIntent(passcodeSaveIntent, passcodeSaveIntentIsNew, passcodeSaveIntentIsRestore, true, passcodeSaveIntentAccount, passcodeSaveIntentState);
+            passcodeSaveIntent = null;
+        }
+        actionBarLayout.showLastFragment();
+        if (AndroidUtilities.isTablet()) {
+            layersActionBarLayout.showLastFragment();
+        }
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.passcodeDismissed, view);
     }
 
     public void onFinishLogin() {

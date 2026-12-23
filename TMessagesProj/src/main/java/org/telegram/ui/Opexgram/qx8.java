@@ -6,7 +6,7 @@ import java.util.Collection;
 import java.util.RandomAccess;
 import org.telegram.tgnet.ConnectionsManager;
 
-public final class qx8 extends io8 implements r59, RandomAccess {
+public final class qx8 extends io8 implements uy8, r59, RandomAccess {
     public static final qx8 d;
     public int[] b;
     public int c;

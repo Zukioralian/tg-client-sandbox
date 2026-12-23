@@ -20,6 +20,10 @@ public final class yw4 extends HandlerThread implements Handler.Callback {
     public RuntimeException d;
     public zw4 e;
 
+    public yw4(String name) {
+        super(name);
+    }
+
     public final void a(int i) {
         EGLSurface eglCreatePbufferSurface;
         this.a.getClass();

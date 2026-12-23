@@ -1,6 +1,9 @@
 package org.telegram.ui.Opexgram;
 
 public final class n0 {
+    public n0() {
+    }
+
     public int a;
     public int b;
     public String c;

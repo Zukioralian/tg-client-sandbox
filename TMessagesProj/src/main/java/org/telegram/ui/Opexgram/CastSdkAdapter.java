@@ -4,6 +4,9 @@ import android.os.Parcel;
 import com.google.android.gms.cast.CastDevice;
 import com.google.android.gms.cast.MediaError;
 import com.google.android.gms.common.internal.safeparcel.SafeParcelReader;
+import java.util.ArrayList;
+import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 final class CastSdkAdapter {
@@ -48,6 +51,39 @@ final class CastSdkAdapter {
             return id;
         } finally {
             parcel.recycle();
+        }
+    }
+
+    static JSONArray imagesToJson(ArrayList images) {
+        images.getClass();
+        JSONArray json = new JSONArray();
+        int size = images.size();
+        for (int i = 0; i < size; i++) {
+            d47 image = (d47) images.get(i);
+            image.getClass();
+            JSONObject object = new JSONObject();
+            try {
+                object.put("url", image.b.toString());
+                object.put("width", image.c);
+                object.put("height", image.d);
+            } catch (JSONException unused) {
+            }
+            json.put(object);
+        }
+        return json;
+    }
+
+    static void imagesFromJson(ArrayList images, JSONArray json) {
+        try {
+            images.clear();
+            for (int i = 0; i < json.length(); i++) {
+                JSONObject object = json.getJSONObject(i);
+                try {
+                    images.add(new d47(object));
+                } catch (IllegalArgumentException unused) {
+                }
+            }
+        } catch (JSONException unused) {
         }
     }
 

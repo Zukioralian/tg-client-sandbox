@@ -224,85 +224,34 @@ public final class al implements o83 {
         this.f = (byte) 1;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:37:0x0051, code lost:
-
-        if (r1 != null) goto L51;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:38:0x0081, code lost:
-
-        r1.c(r7.a);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x007f, code lost:
-
-        if (r1 != null) goto L51;
-     */
     @Override // o83
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void release() {
-        s33 s33Var;
-        s33 s33Var2;
-        s33 s33Var3;
         try {
             if (this.f == 1) {
                 this.c.shutdown();
                 el elVar = this.b;
                 synchronized (elVar.a) {
-                    try {
-                        elVar.m = true;
-                        elVar.b.quit();
-                        elVar.a();
-                    } finally {
-                    }
+                    elVar.m = true;
+                    elVar.b.quit();
+                    elVar.a();
                 }
             }
             this.f = (byte) 2;
-            if (this.e) {
-                return;
-            }
-            try {
-                int i = Build.VERSION.SDK_INT;
-                if (i >= 30 && i < 33) {
-                    this.a.stop();
-                }
-                if (i >= 35 && (s33Var3 = this.d) != null) {
-                    s33Var3.c(this.a);
-                }
-                this.a.release();
-                this.e = true;
-            } catch (Throwable th) {
-                th = th;
-                if (Build.VERSION.SDK_INT >= 35) {
-                    s33Var = this.d;
-                }
-                this.a.release();
-                this.e = true;
-                throw th;
-            }
-        } catch (Throwable th2) {
+        } finally {
             if (!this.e) {
                 try {
-                    int i2 = Build.VERSION.SDK_INT;
-                    if (i2 >= 30 && i2 < 33) {
+                    int i = Build.VERSION.SDK_INT;
+                    if (i >= 30 && i < 33) {
                         this.a.stop();
                     }
-                    if (i2 >= 35 && (s33Var2 = this.d) != null) {
-                        s33Var2.c(this.a);
+                } finally {
+                    if (Build.VERSION.SDK_INT >= 35 && this.d != null) {
+                        this.d.c(this.a);
                     }
                     this.a.release();
                     this.e = true;
-                } catch (Throwable th3) {
-                    th = th3;
-                    if (Build.VERSION.SDK_INT >= 35) {
-                        s33Var = this.d;
-                    }
-                    this.a.release();
-                    this.e = true;
-                    throw th;
                 }
             }
-            throw th2;
         }
     }
 

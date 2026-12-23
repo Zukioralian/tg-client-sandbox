@@ -13,12 +13,11 @@ public final class rt2 extends x2 {
     public final boolean c;
     public final a61 d;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public rt2() {
-        this(false, r1.toString(), false, null);
+        this(false, defaultLanguage(), false, null);
+    }
+
+    private static String defaultLanguage() {
         Locale locale = Locale.getDefault();
         Pattern pattern = ua0.a;
         StringBuilder sb = new StringBuilder(20);
@@ -33,6 +32,7 @@ public final class rt2 extends x2 {
             sb.append('-');
             sb.append(variant);
         }
+        return sb.toString();
     }
 
     public final boolean equals(Object obj) {

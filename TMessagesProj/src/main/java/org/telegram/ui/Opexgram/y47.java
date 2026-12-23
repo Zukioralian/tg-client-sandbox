@@ -1,9 +1,15 @@
 package org.telegram.ui.Opexgram;
 import java.io.BufferedOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
 import org.telegram.tgnet.ConnectionsManager;
 
 public final class y47 extends BufferedOutputStream {
-    public final void a(w47 w47Var) {
+    public y47(OutputStream output) {
+        super(output);
+    }
+
+    public final void a(w47 w47Var) throws IOException {
         byte[] bArr;
         write((w47Var.a ? 128 : 0) | (w47Var.b ? 64 : 0) | (w47Var.c ? 32 : 0) | (w47Var.d ? 16 : 0) | (w47Var.e & 15));
         byte[] bArr2 = w47Var.g;

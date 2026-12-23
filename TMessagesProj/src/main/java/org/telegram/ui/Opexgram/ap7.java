@@ -7,7 +7,7 @@ public final /* synthetic */ class ap7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ ap7(int i, Object obj) {
-        this.a = i;
+        this.a = (byte) i;
         this.b = obj;
     }
 
@@ -47,6 +47,6 @@ public final /* synthetic */ class ap7 {
     /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ ap7(zr7 zr7Var, int i) {
         this.b = zr7Var;
-        this.a = i;
+        this.a = (byte) i;
     }
 }

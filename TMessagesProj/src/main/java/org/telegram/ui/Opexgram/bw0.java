@@ -16,6 +16,30 @@ public final /* synthetic */ class bw0 implements ky0, AlertDialog.OnButtonClick
         this.a = a;
     }
 
+    public bw0(wc wcVar, int i, byte b) {
+        this.a = b;
+    }
+
+    public bw0(wc wcVar, int i, int i2, boolean z) {
+        this.a = (byte) 27;
+    }
+
+    public bw0(wc wcVar, Object obj, byte b) {
+        this.a = b;
+    }
+
+    public bw0(wc wcVar, String str, long j, long j2) {
+        this.a = (byte) 21;
+    }
+
+    public bw0(wc wcVar, boolean z) {
+        this.a = (byte) 20;
+    }
+
+    public bw0(wc wcVar, boolean z, int i, byte b) {
+        this.a = b;
+    }
+
     public static /* bridge */ /* synthetic */ Class c() {
         return Executable.class;
     }

@@ -7,7 +7,7 @@ public final class fc5 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public fc5(int i, boolean z) {
-        this.a = i;
+        this.a = (byte) i;
         this.b = z;
     }
 

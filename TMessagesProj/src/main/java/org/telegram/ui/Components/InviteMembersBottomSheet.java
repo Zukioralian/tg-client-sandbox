@@ -288,7 +288,7 @@ public class InviteMembersBottomSheet extends UsersAlertBase implements Notifica
                 } else {
                     builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString("AddMembersAlertNamesText", R.string.AddMembersAlertNamesText, stringBuilder, chat.title)));
                 }
-                builder.setPositiveButton(LocaleController.getString(R.string.Add), (dialogInterface, i) -> onAddToGroupDone(0));
+                builder.setPositiveButton(LocaleController.getString(R.string.Add), this::onAddMembersConfirmed);
                 builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
                 builder.create();
                 builder.show();
@@ -302,6 +302,10 @@ public class InviteMembersBottomSheet extends UsersAlertBase implements Notifica
         ((ViewGroup.MarginLayoutParams) emptyView.getLayoutParams()).topMargin = AndroidUtilities.dp(20);
         ((ViewGroup.MarginLayoutParams) emptyView.getLayoutParams()).leftMargin = AndroidUtilities.dp(4);
         ((ViewGroup.MarginLayoutParams) emptyView.getLayoutParams()).rightMargin = AndroidUtilities.dp(4);
+    }
+
+    public void onAddMembersConfirmed(AlertDialog dialog, int which) {
+        onAddToGroupDone(0);
     }
 
     private void onAddToGroupDone(int i) {

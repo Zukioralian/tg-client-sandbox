@@ -241,6 +241,10 @@ public class GiftRecipientSheet extends BottomSheetWithRecyclerListView implemen
 
     private final Runnable searchRunnable = () -> search(query);
 
+    public int getGlassBackgroundColor() {
+        return getThemedColor(Theme.key_windowBackgroundGray);
+    }
+
     public GiftRecipientSheet(Context context, int currentAccount, boolean stars, BirthdayController.BirthdayState birthdays, Theme.ResourcesProvider resourcesProvider) {
         this(context, currentAccount, stars, birthdays, null, null, resourcesProvider);
     }
@@ -261,7 +265,7 @@ public class GiftRecipientSheet extends BottomSheetWithRecyclerListView implemen
         AndroidUtilities.removeFromParent(actionBar);
         showShadow = false;
 
-        final BaseFragmentSimpleGlass glass = new BaseFragmentSimpleGlass(glassEngine, () -> getThemedColor(Theme.key_windowBackgroundGray));
+        final BaseFragmentSimpleGlass glass = new BaseFragmentSimpleGlass(glassEngine, this::getGlassBackgroundColor);
 
         recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, 0);
         recyclerListView.setSections();

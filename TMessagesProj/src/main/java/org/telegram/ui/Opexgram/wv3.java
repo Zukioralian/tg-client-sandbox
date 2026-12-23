@@ -8,6 +8,12 @@ import org.telegram.ui.Components.inset.WindowInsetsProvider;
 
 public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6, zs1, com.google.android.gms.tasks.Continuation {
     public static final wv3 b = new wv3((byte) 1);
+    public static final wv3 f = new wv3((byte) 5);
+    public static final wv3 l = new wv3((byte) 7);
+    public static final wv3 n = new wv3((byte) 8);
+    public static final wv3 p = new wv3((byte) 9);
+    public static final wv3 r = new wv3((byte) 10);
+    public static final wv3 s = new wv3((byte) 11);
     public static final wv3 w = new wv3((byte) 25);
 
     @Override

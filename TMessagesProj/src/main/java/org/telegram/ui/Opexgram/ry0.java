@@ -18,14 +18,16 @@ public abstract class ry0 extends bv {
 
     @Override // bv
     public final void k() {
-        for (qy0 qy0Var : this.i.values()) {
+        for (Object value : this.i.values()) {
+            qy0 qy0Var = (qy0) value;
             ((bv) qy0Var.a).j(qy0Var.b);
         }
     }
 
     @Override // bv
     public final void m() {
-        for (qy0 qy0Var : this.i.values()) {
+        for (Object value : this.i.values()) {
+            qy0 qy0Var = (qy0) value;
             ((bv) qy0Var.a).l(qy0Var.b);
         }
     }
@@ -33,7 +35,8 @@ public abstract class ry0 extends bv {
     @Override // bv
     public void r() {
         HashMap hashMap = this.i;
-        for (qy0 qy0Var : hashMap.values()) {
+        for (Object value : hashMap.values()) {
+            qy0 qy0Var = (qy0) value;
             wk3 wk3Var = qy0Var.a;
             py0 py0Var = qy0Var.c;
             ((bv) wk3Var).q(qy0Var.b);
@@ -53,12 +56,7 @@ public abstract class ry0 extends bv {
     public final void y(final Integer num, wk3 wk3Var) {
         HashMap hashMap = this.i;
         wy8.g(!hashMap.containsKey(num));
-        vk3 r1 = new vk3() { // from class: oy0
-            @Override // vk3
-            public final void a(bv bvVar, kg6 kg6Var) {
-                ry0.this.x(num, bvVar, kg6Var);
-            }
-        };
+        oy0 r1 = new oy0(this, num);
         py0 py0Var = new py0(this, num);
         hashMap.put(num, new qy0(wk3Var, r1, py0Var));
         Handler handler = this.j;

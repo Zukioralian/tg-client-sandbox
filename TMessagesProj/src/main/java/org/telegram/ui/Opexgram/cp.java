@@ -21,7 +21,7 @@ public final class cp {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void a(int i) {
-        this.d = i;
+        this.d = (byte) i;
         if (i == 0) {
             this.g = 0L;
             this.h = -1L;

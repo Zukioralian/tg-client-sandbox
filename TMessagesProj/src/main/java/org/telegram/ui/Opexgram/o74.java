@@ -156,7 +156,7 @@ public abstract class o74 {
 
     public static String i(ed1 request, int searchMode) {
         try {
-            ArrayList<k84> messages = request.d;
+            ArrayList<k84> messages = (ArrayList<k84>) request.d;
             JSONArray contents = new JSONArray();
             for (int i = 0; i < messages.size(); i++) {
                 k84 message = messages.get(i);
@@ -166,7 +166,7 @@ public abstract class o74 {
                     JSONObject inline = new JSONObject();
                     inline.put("inline_data", new JSONObject()
                             .put("mime_type", request.f)
-                            .put("data", Base64.encodeToString(request.e, Base64.NO_WRAP)));
+                            .put("data", Base64.encodeToString((byte[]) request.e, Base64.NO_WRAP)));
                     parts.put(inline);
                 }
                 JSONObject content = new JSONObject();
@@ -175,7 +175,7 @@ public abstract class o74 {
                 contents.put(content);
             }
             JSONObject root = new JSONObject();
-            if (!TextUtils.isEmpty(request.c)) {
+            if (!TextUtils.isEmpty((String) request.c)) {
                 root.put("system_instruction", new JSONObject().put("parts",
                         new JSONArray().put(new JSONObject().put("text", request.c))));
             }
@@ -238,11 +238,12 @@ public abstract class o74 {
     public static String n(String model, ed1 request, int searchMode) {
         try {
             JSONArray messages = new JSONArray();
-            if (!TextUtils.isEmpty(request.c)) {
+            if (!TextUtils.isEmpty((String) request.c)) {
                 messages.put(new JSONObject().put("role", "system").put("content", request.c));
             }
-            for (int i = 0; i < request.d.size(); i++) {
-                k84 message = request.d.get(i);
+            ArrayList<k84> requestMessages = (ArrayList<k84>) request.d;
+            for (int i = 0; i < requestMessages.size(); i++) {
+                k84 message = requestMessages.get(i);
                 JSONObject item = new JSONObject();
                 item.put("role", message.a ? "user" : "assistant");
                 if (message.a && i == 0 && request.e != null) {
@@ -251,7 +252,7 @@ public abstract class o74 {
                     content.put(new JSONObject()
                             .put("type", "image_url")
                             .put("image_url", new JSONObject().put("url",
-                                    "data:" + request.f + ";base64," + Base64.encodeToString(request.e, Base64.NO_WRAP))));
+                                    "data:" + request.f + ";base64," + Base64.encodeToString((byte[]) request.e, Base64.NO_WRAP))));
                     item.put("content", content);
                 } else {
                     item.put("content", message.b);

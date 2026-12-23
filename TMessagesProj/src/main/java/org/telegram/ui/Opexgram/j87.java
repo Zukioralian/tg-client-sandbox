@@ -15,7 +15,7 @@ public final class j87 {
         jx3 jx3Var = (jx3) this.d;
         long j2 = j * jx3Var.g;
         if (this.a != -1 && (i = this.c) != -1) {
-            j2 -= r5 + i;
+            j2 -= this.a + i;
         }
         if (j2 > 0) {
             return et6.Z(jx3Var.d, j2 - 1);

@@ -9,6 +9,10 @@ public final class ru4 extends u47 {
     public int c;
     public i8 d;
 
+    public ru4(String name) {
+        super(name);
+    }
+
     /* JADX WARN: Removed duplicated region for block: B:25:0x00ba  */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -117,7 +121,7 @@ public final class ru4 extends u47 {
         }
     }
 
-    public final byte[] c(byte[] bArr) {
+    public final byte[] c(byte[] bArr) throws t47 {
         i8 i8Var = new i8(bArr.length + 4, (byte) 3);
         i8Var.o(bArr);
         i8Var.o(e);

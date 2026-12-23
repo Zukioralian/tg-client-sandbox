@@ -8,7 +8,7 @@ public final class x47 extends FilterInputStream {
         super(bufferedInputStream);
     }
 
-    public final void a(int i, byte[] bArr) {
+    public final void a(int i, byte[] bArr) throws IOException, sl2 {
         int i2 = 0;
         while (i2 < i) {
             int read = read(bArr, i2, i - i2);
@@ -19,7 +19,7 @@ public final class x47 extends FilterInputStream {
         }
     }
 
-    public final w47 b() {
+    public final w47 b() throws IOException, t47 {
         byte[] bArr;
         byte[] bArr2 = new byte[8];
         try {

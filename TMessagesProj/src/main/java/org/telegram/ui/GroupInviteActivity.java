@@ -160,7 +160,7 @@ public class GroupInviteActivity extends BaseFragment implements NotificationCen
                 AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
                 builder.setMessage(LocaleController.getString(R.string.RevokeAlert));
                 builder.setTitle(LocaleController.getString(R.string.RevokeLink));
-                builder.setPositiveButton(LocaleController.getString(R.string.RevokeButton), (dialogInterface, i) -> generateLink(true));
+                builder.setPositiveButton(LocaleController.getString(R.string.RevokeButton), this::onRevokeLinkConfirmed);
                 builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
                 showDialog(builder.create());
             }
@@ -194,6 +194,10 @@ public class GroupInviteActivity extends BaseFragment implements NotificationCen
         if (listAdapter != null) {
             listAdapter.notifyDataSetChanged();
         }
+    }
+
+    public void onRevokeLinkConfirmed(AlertDialog dialog, int which) {
+        generateLink(true);
     }
 
     private void generateLink(final boolean newRequest) {

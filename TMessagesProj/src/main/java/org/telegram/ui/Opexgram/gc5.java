@@ -28,7 +28,7 @@ public final class gc5 {
         }
     }
 
-    public final void a(cc5 cc5Var, ed1 ed1Var) {
+    public final void a(cc5 cc5Var, ed1 ed1Var) throws gr1 {
         wy8.p(this.a == cc5Var || this.c == cc5Var);
         if (j(cc5Var)) {
             if (cc5Var == ((cc5) ed1Var.e)) {
@@ -147,44 +147,42 @@ public final class gc5 {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final int l(cc5 cc5Var, se3 se3Var, lm6 lm6Var, ed1 ed1Var) {
-        cc5 cc5Var2;
-        byte b;
-        byte b2;
-        ij5[] ij5VarArr = se3Var.c;
-        if (cc5Var == null || cc5Var.getState() == 0 || (cc5Var == (cc5Var2 = this.a) && ((b2 = this.d) == 2 || b2 == 5))) {
+    public final int l(cc5 renderer, se3 period, lm6 selection, ed1 clock) throws gr1 {
+        if (renderer == null || renderer.getState() == 0) {
             return 1;
         }
-        if (cc5Var == this.c && ((b = this.d) == 3 || b == 4)) {
+        cc5 primary = this.a;
+        if (renderer == primary && (this.d == 2 || this.d == 5)) {
             return 1;
         }
-        ij5 stream = cc5Var.getStream();
-        int i = this.b;
-        Object[] objArr = stream != ij5VarArr[i];
-        boolean d = lm6Var.d(i);
-        if (!d || objArr != false) {
-            if (!cc5Var.isCurrentStreamFinal()) {
-                is1 is1Var = ((is1[]) lm6Var.d)[i];
-                int length = is1Var != null ? is1Var.length() : 0;
-                t02[] t02VarArr = new t02[length];
-                for (int i2 = 0; i2 < length; i2++) {
-                    is1Var.getClass();
-                    t02VarArr[i2] = is1Var.i(i2);
-                }
-                ij5 ij5Var = ij5VarArr[i];
-                ij5Var.getClass();
-                cc5Var.replaceStream(t02VarArr, ij5Var, se3Var.e(), se3Var.p, se3Var.g.a);
-                return 3;
+        if (renderer == this.c && (this.d == 3 || this.d == 4)) {
+            return 1;
+        }
+        int index = this.b;
+        ij5 stream = period.c[index];
+        boolean streamChanged = renderer.getStream() != stream;
+        boolean selected = selection.d(index);
+        if (selected && !streamChanged) {
+            return 1;
+        }
+        if (!renderer.isCurrentStreamFinal()) {
+            is1 track = ((is1[]) selection.d)[index];
+            int length = track == null ? 0 : track.length();
+            t02[] formats = new t02[length];
+            for (int i = 0; i < length; i++) {
+                track.getClass();
+                formats[i] = track.i(i);
             }
-            if (!cc5Var.isEnded()) {
-                return 0;
-            }
-            a(cc5Var, ed1Var);
-            if (!d || f()) {
-                k(cc5Var == cc5Var2);
-                return 1;
-            }
+            stream.getClass();
+            renderer.replaceStream(formats, stream, period.e(), period.p, period.g.a);
+            return 3;
+        }
+        if (!renderer.isEnded()) {
+            return 0;
+        }
+        a(renderer, clock);
+        if (!selected || f()) {
+            k(renderer == primary);
         }
         return 1;
     }
@@ -200,7 +198,7 @@ public final class gc5 {
         k(false);
     }
 
-    public final void o() {
+    public final void o() throws gr1 {
         cc5 cc5Var = this.a;
         if (cc5Var.getState() == 1 && this.d != 5) {
             cc5Var.start();

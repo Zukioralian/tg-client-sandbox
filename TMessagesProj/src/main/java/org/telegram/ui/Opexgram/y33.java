@@ -14,7 +14,7 @@ public class y33 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public y33(int i) {
-        this.a = i;
+        this.a = (byte) i;
         if (i <= 0) {
             bq2.j("maxSize <= 0");
             throw null;

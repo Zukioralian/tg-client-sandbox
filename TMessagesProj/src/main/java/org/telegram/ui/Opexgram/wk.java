@@ -12,7 +12,7 @@ public final class wk implements Runnable {
     public volatile int b = 1;
     public final AtomicBoolean c = new AtomicBoolean();
     public final AtomicBoolean d = new AtomicBoolean();
-    public final zv3 a = new zv3(this, new yv3(this, 0));
+    public final zv3 a = new zv3(this, new yv3(this, (byte) 0));
 
     public wk(md7 md7Var) {
         this.e = md7Var;

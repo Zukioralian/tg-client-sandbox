@@ -15,7 +15,7 @@ public final class um {
 
     /* JADX WARN: Multi-variable type inference failed */
     public um(int i, AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener, Handler handler, fm fmVar, boolean z, boolean z2) {
-        this.a = i;
+        this.a = (byte) i;
         this.c = handler;
         this.d = fmVar;
         this.e = z;

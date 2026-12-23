@@ -81,7 +81,7 @@ public final class zr7 extends yv {
             D = ky7Var;
         }
         kx kxVar = new kx();
-        kxVar.c = i;
+        kxVar.c = (byte) i;
         kxVar.a = n01Var;
         kxVar.b = runnable;
         kxVar.d = this;

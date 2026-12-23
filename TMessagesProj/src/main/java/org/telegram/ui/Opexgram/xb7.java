@@ -2,11 +2,11 @@ package org.telegram.ui.Opexgram;
 
 import com.google.android.gms.common.api.internal.BasePendingResult;
 import com.google.android.gms.common.api.internal.OpexPendingResultTrackerAccess;
-import com.google.android.gms.common.api.internal.zadc;
+import com.google.android.gms.common.api.internal.zacu;
 import java.util.Set;
 
 public final class xb7 {
-    private final zadc a = new zadc();
+    private final zacu a = new zacu();
 
     public final void a(BasePendingResult pendingResult) {
         OpexPendingResultTrackerAccess.track(this.a, pendingResult);

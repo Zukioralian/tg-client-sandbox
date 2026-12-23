@@ -20,7 +20,7 @@ public final class ee3 extends x2 {
     public final String s;
     public final long t;
     public static final y03 v = new y03("MediaLoadRequestData", null);
-    public static final Parcelable.Creator<ee3> CREATOR = new vp7(9);
+    public static final Parcelable.Creator<ee3> CREATOR = new vp7((byte) 9);
 
     public ee3(MediaInfo mediaInfo, xe3 xe3Var, Boolean bool, long j, double d, long[] jArr, JSONObject jSONObject, String str, String str2, String str3, String str4, long j2) {
         this.a = mediaInfo;

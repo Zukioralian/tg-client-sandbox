@@ -7,6 +7,21 @@ public final class lk {
     public String d;
     public Object e;
 
+    public final synchronized String a() {
+        if (this.c == null) {
+            f();
+        }
+        return this.c;
+    }
+
+    public final synchronized void f() {
+        android.content.pm.PackageInfo info = d(((android.content.Context) this.e).getPackageName());
+        if (info != null) {
+            this.c = Integer.toString(info.versionCode);
+            this.d = info.versionName;
+        }
+    }
+
     public static String b(kx1 app) {
         app.a();
         vx1 options = app.c;

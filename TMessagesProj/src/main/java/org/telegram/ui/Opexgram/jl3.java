@@ -4,6 +4,7 @@ import android.os.Parcelable;
 import android.util.Log;
 import android.util.SparseArray;
 import com.google.android.gms.cast.MediaInfo;
+import com.google.android.gms.cast.MediaInfoJsonAdapter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -11,7 +12,6 @@ import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.telegram.tgnet.ConnectionsManager;
 
 public final class jl3 extends x2 {
     public static final Parcelable.Creator<jl3> CREATOR;
@@ -86,936 +86,414 @@ public final class jl3 extends x2 {
         this.I = z3;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Code restructure failed: missing block: B:122:0x023b, code lost:
-
-        if (r13 != 3) goto L147;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:327:0x023e, code lost:
-
-        if (r3 != 2) goto L147;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:328:0x0241, code lost:
-
-        if (r2 == 0) goto L147;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:377:0x01ac, code lost:
-
-        if (r2 != null) goto L108;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:111:0x020b  */
-    /* JADX WARN: Removed duplicated region for block: B:114:0x0219  */
-    /* JADX WARN: Removed duplicated region for block: B:117:0x0223  */
-    /* JADX WARN: Removed duplicated region for block: B:120:0x0237  */
-    /* JADX WARN: Removed duplicated region for block: B:128:0x034f  */
-    /* JADX WARN: Removed duplicated region for block: B:135:0x0385 A[Catch: JSONException -> 0x0390, TryCatch #5 {JSONException -> 0x0390, blocks: (B:133:0x035f, B:135:0x0385, B:136:0x0386), top: B:132:0x035f }] */
-    /* JADX WARN: Removed duplicated region for block: B:140:0x03a6 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:142:0x03b1  */
-    /* JADX WARN: Removed duplicated region for block: B:151:0x03cd  */
-    /* JADX WARN: Removed duplicated region for block: B:155:0x0453 A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:159:0x0468  */
-    /* JADX WARN: Removed duplicated region for block: B:164:0x047d  */
-    /* JADX WARN: Removed duplicated region for block: B:172:0x064d  */
-    /* JADX WARN: Removed duplicated region for block: B:187:0x06a6  */
-    /* JADX WARN: Removed duplicated region for block: B:209:0x0554  */
-    /* JADX WARN: Removed duplicated region for block: B:223:0x058f  */
-    /* JADX WARN: Removed duplicated region for block: B:250:0x0598  */
-    /* JADX WARN: Removed duplicated region for block: B:251:0x0583  */
-    /* JADX WARN: Removed duplicated region for block: B:282:0x0641  */
-    /* JADX WARN: Removed duplicated region for block: B:283:0x0456  */
-    /* JADX WARN: Removed duplicated region for block: B:285:0x03d2 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:319:0x03a9  */
-    /* JADX WARN: Removed duplicated region for block: B:331:0x026c  */
-    /* JADX WARN: Removed duplicated region for block: B:339:0x028c  */
-    /* JADX WARN: Removed duplicated region for block: B:369:0x0340  */
-    /* JADX WARN: Removed duplicated region for block: B:371:0x033a  */
-    /* JADX WARN: Removed duplicated region for block: B:374:0x0225  */
-    /* JADX WARN: Removed duplicated region for block: B:375:0x021e  */
-    /* JADX WARN: Removed duplicated region for block: B:377:0x01ac  */
-    /* JADX WARN: Removed duplicated region for block: B:378:0x017b  */
-    /* JADX WARN: Removed duplicated region for block: B:383:0x0174  */
-    /* JADX WARN: Removed duplicated region for block: B:385:0x0061  */
-    /* JADX WARN: Removed duplicated region for block: B:49:0x00f2  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x010d  */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0129  */
-    /* JADX WARN: Removed duplicated region for block: B:6:0x005d  */
-    /* JADX WARN: Removed duplicated region for block: B:74:0x016f  */
-    /* JADX WARN: Removed duplicated region for block: B:77:0x0179  */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0195  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x01ba  */
-    /* JADX WARN: Removed duplicated region for block: B:96:0x01cc  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x006c  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int b(int i, JSONObject jSONObject) {
-        JSONObject jSONObject2;
-        long j;
-        int i2;
-        double d;
-        JSONArray jSONArray;
-        long[] jArr;
-        int optInt;
-        int optInt2;
-        int i3;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        MediaInfo mediaInfo;
-        int i8;
-        JSONObject optJSONObject;
-        q6 q6Var;
-        q6 q6Var2;
-        JSONObject optJSONObject2;
-        int i9;
-        int i10;
-        cv6 cv6Var;
-        cv6 cv6Var2;
-        int i11;
-        int i12;
-        ce3 ce3Var;
-        int i13;
-        String a;
-        String str;
-        String str2;
-        int i14;
-        we3 we3Var;
-        ArrayList arrayList;
-        int i15;
-        boolean optBoolean;
-        ArrayList arrayList2;
-        String str3;
-        int i16;
-        String str4;
-        int i17;
-        JSONArray optJSONArray;
-        ArrayList arrayList3;
-        JSONArray optJSONArray2;
-        ArrayList arrayList4;
-        String str5;
-        MediaInfo mediaInfo2;
-        long optLong;
-        int i18;
-        JSONObject optJSONObject3 = jSONObject.optJSONObject("extendedStatus");
-        if (optJSONObject3 != null) {
+    public final int b(int i, JSONObject json) throws JSONException {
+        JSONObject status = json;
+        JSONObject extendedStatus = json.optJSONObject("extendedStatus");
+        if (extendedStatus != null) {
             try {
-                ArrayList arrayList5 = new ArrayList();
-                Iterator<String> keys = jSONObject.keys();
+                ArrayList<String> names = new ArrayList<>();
+                Iterator<String> keys = json.keys();
                 while (keys.hasNext()) {
-                    arrayList5.add(keys.next());
+                    names.add(keys.next());
                 }
-                jSONObject2 = new JSONObject(jSONObject, (String[]) arrayList5.toArray(new String[0]));
-                Iterator<String> keys2 = optJSONObject3.keys();
-                while (keys2.hasNext()) {
-                    String next = keys2.next();
-                    jSONObject2.put(next, optJSONObject3.get(next));
+                JSONObject merged = new JSONObject(json, names.toArray(new String[0]));
+                Iterator<String> extendedKeys = extendedStatus.keys();
+                while (extendedKeys.hasNext()) {
+                    String key = extendedKeys.next();
+                    merged.put(key, extendedStatus.get(key));
                 }
-                jSONObject2.remove("extendedStatus");
+                merged.remove("extendedStatus");
+                status = merged;
             } catch (JSONException unused) {
             }
-            j = jSONObject2.getLong("mediaSessionId");
-            int i19 = 1;
-            if (j == this.b) {
-                this.b = j;
-                i2 = 1;
-            } else {
-                i2 = 0;
+        }
+        long sessionId = status.getLong("mediaSessionId");
+        int changes = 0;
+        if (sessionId != this.b) {
+            this.b = sessionId;
+            changes = 1;
+        }
+        if (status.has("playerState")) {
+            String state = status.getString("playerState");
+            int playerState = state.equals("IDLE") ? 1 : state.equals("PLAYING") ? 2 : state.equals("PAUSED") ? 3 : state.equals("BUFFERING") ? 4 : state.equals("LOADING") ? 5 : 0;
+            if (playerState != this.e) {
+                this.e = playerState;
+                changes |= 2;
             }
-            int i20 = 2;
-            if (jSONObject2.has("playerState")) {
-                String string = jSONObject2.getString("playerState");
-                int i21 = string.equals("IDLE") ? 1 : string.equals("PLAYING") ? 2 : string.equals("PAUSED") ? 3 : string.equals("BUFFERING") ? 4 : string.equals("LOADING") ? 5 : 0;
-                if (i21 != this.e) {
-                    this.e = i21;
-                    i2 |= 2;
+            if (playerState == 1 && status.has("idleReason")) {
+                String reason = status.getString("idleReason");
+                int idleReason = reason.equals("CANCELLED") ? 2 : reason.equals("INTERRUPTED") ? 3 : reason.equals("FINISHED") ? 1 : reason.equals("ERROR") ? 4 : 0;
+                if (idleReason != this.f) {
+                    this.f = idleReason;
+                    changes |= 2;
                 }
-                if (i21 == 1 && jSONObject2.has("idleReason")) {
-                    String string2 = jSONObject2.getString("idleReason");
-                    int i22 = string2.equals("CANCELLED") ? 2 : string2.equals("INTERRUPTED") ? 3 : string2.equals("FINISHED") ? 1 : string2.equals("ERROR") ? 4 : 0;
-                    if (i22 != this.f) {
-                        this.f = i22;
-                        i2 |= 2;
+            }
+        }
+        if (status.has("playbackRate")) {
+            double rate = status.getDouble("playbackRate");
+            if (this.d != rate) {
+                this.d = rate;
+                changes |= 2;
+            }
+        }
+        if (status.has("currentTime")) {
+            double time = status.getDouble("currentTime");
+            Pattern pattern = ua0.a;
+            long position = (long) (time * 1000.0d);
+            if (position != this.h) {
+                this.h = position;
+                changes |= 2;
+            }
+            changes |= 128;
+        }
+        if (status.has("supportedMediaCommands")) {
+            long commands = status.getLong("supportedMediaCommands");
+            if (commands != this.l) {
+                this.l = commands;
+                changes |= 2;
+            }
+        }
+        if (status.has("volume") && i == 0) {
+            JSONObject volume = status.getJSONObject("volume");
+            double level = volume.getDouble("level");
+            if (level != this.n) {
+                this.n = level;
+                changes |= 2;
+            }
+            boolean muted = volume.getBoolean("muted");
+            if (muted != this.p) {
+                this.p = muted;
+                changes |= 2;
+            }
+        }
+        JSONArray activeTracks = status.has("activeTrackIds") ? status.getJSONArray("activeTrackIds") : null;
+        Pattern pattern = ua0.a;
+        long[] trackIds = null;
+        if (activeTracks != null) {
+            trackIds = new long[activeTracks.length()];
+            for (int index = 0; index < activeTracks.length(); index++) {
+                trackIds[index] = activeTracks.getLong(index);
+            }
+        }
+        long[] oldTrackIds = this.r;
+        boolean tracksChanged = false;
+        if (trackIds != null) {
+            if (oldTrackIds != null && oldTrackIds.length == trackIds.length) {
+                for (int index = 0; index < trackIds.length; index++) {
+                    if (this.r[index] != trackIds[index]) {
+                        tracksChanged = true;
+                        break;
                     }
                 }
-            }
-            if (jSONObject2.has("playbackRate")) {
-                double d2 = jSONObject2.getDouble("playbackRate");
-                if (this.d != d2) {
-                    this.d = d2;
-                    i2 |= 2;
-                }
-            }
-            if (jSONObject2.has("currentTime")) {
-                double d3 = jSONObject2.getDouble("currentTime");
-                Pattern pattern = ua0.a;
-                long j2 = (long) (d3 * 1000.0d);
-                if (j2 != this.h) {
-                    this.h = j2;
-                    i2 |= 2;
-                }
-                i2 |= ConnectionsManager.RequestFlagNeedQuickAck;
-            }
-            if (jSONObject2.has("supportedMediaCommands")) {
-                long j3 = jSONObject2.getLong("supportedMediaCommands");
-                if (j3 != this.l) {
-                    this.l = j3;
-                    i2 |= 2;
-                }
-            }
-            if (jSONObject2.has("volume") || i != 0) {
-                d = 1000.0d;
             } else {
-                JSONObject jSONObject3 = jSONObject2.getJSONObject("volume");
-                double d4 = jSONObject3.getDouble("level");
-                d = 1000.0d;
-                if (d4 != this.n) {
-                    this.n = d4;
-                    i2 |= 2;
-                }
-                boolean z = jSONObject3.getBoolean("muted");
-                if (z != this.p) {
-                    this.p = z;
-                    i2 |= 2;
-                }
+                tracksChanged = true;
             }
-            jSONArray = !jSONObject2.has("activeTrackIds") ? jSONObject2.getJSONArray("activeTrackIds") : null;
-            Pattern pattern2 = ua0.a;
-            if (jSONArray != null) {
-                jArr = null;
+        } else if (oldTrackIds != null) {
+            tracksChanged = true;
+        }
+        if (tracksChanged) {
+            this.r = trackIds;
+            changes |= 2;
+        }
+        if (status.has("customData")) {
+            this.w = status.getJSONObject("customData");
+            this.v = null;
+            changes |= 2;
+        }
+        if (status.has("media")) {
+            JSONObject media = status.getJSONObject("media");
+            MediaInfo mediaInfo = MediaInfoJsonAdapter.fromJson(media);
+            MediaInfo oldMediaInfo = this.a;
+            if (oldMediaInfo == null || !oldMediaInfo.equals(mediaInfo)) {
+                this.a = mediaInfo;
+                changes |= 2;
+            }
+            if (media.has("metadata")) {
+                changes |= 4;
+            }
+        }
+        if (status.has("currentItemId")) {
+            int currentItemId = status.getInt("currentItemId");
+            if (this.c != currentItemId) {
+                this.c = currentItemId;
+                changes |= 2;
+            }
+        }
+        int preloadedItemId = status.optInt("preloadedItemId", 0);
+        if (this.t != preloadedItemId) {
+            this.t = preloadedItemId;
+            changes |= 16;
+        }
+        int loadingItemId = status.optInt("loadingItemId", 0);
+        if (this.s != loadingItemId) {
+            this.s = loadingItemId;
+            changes |= 2;
+        } else {
+            loadingItemId = this.s;
+        }
+        MediaInfo mediaInfo = this.a;
+        int streamType = mediaInfo == null ? -1 : mediaInfo.getStreamType();
+        boolean clearQueue = false;
+        if (this.e == 1) {
+            if (this.f == 1 || this.f == 3) {
+                clearQueue = loadingItemId == 0;
             } else {
-                jArr = new long[jSONArray.length()];
-                for (int i23 = 0; i23 < jSONArray.length(); i23++) {
-                    jArr[i23] = jSONArray.getLong(i23);
+                clearQueue = this.f != 2 || streamType != 2;
+            }
+        }
+        SparseArray positions = this.J;
+        ArrayList items = this.y;
+        if (clearQueue) {
+            this.c = 0;
+            this.s = 0;
+            this.t = 0;
+            if (!items.isEmpty()) {
+                changes |= 8;
+                this.x = 0;
+                items.clear();
+                positions.clear();
+            }
+        } else {
+            boolean queueChanged = false;
+            if (status.has("repeatMode")) {
+                Integer repeatMode = iv8.a(status.getString("repeatMode"));
+                int mode = repeatMode == null ? this.x : repeatMode.intValue();
+                if (this.x != mode) {
+                    this.x = mode;
+                    queueChanged = true;
                 }
             }
-            long[] jArr2 = this.r;
-            if (jArr == null) {
-                if (jArr2 != null) {
-                    if (jArr2.length == jArr.length) {
-                        for (int i24 = 0; i24 < jArr.length; i24++) {
-                            if (this.r[i24] == jArr[i24]) {
-                            }
-                        }
-                    }
+            if (status.has("items")) {
+                JSONArray queueItems = status.getJSONArray("items");
+                int length = queueItems.length();
+                SparseArray<Integer> ids = new SparseArray<>();
+                for (int index = 0; index < length; index++) {
+                    ids.put(index, Integer.valueOf(queueItems.getJSONObject(index).getInt("itemId")));
                 }
-                this.r = jArr;
-                i2 |= 2;
-                break;
-            }
-            if (jSONObject2.has("customData")) {
-                this.w = jSONObject2.getJSONObject("customData");
-                this.v = null;
-                i2 |= 2;
-            }
-            if (jSONObject2.has("media")) {
-                JSONObject jSONObject4 = jSONObject2.getJSONObject("media");
-                MediaInfo mediaInfo3 = new MediaInfo(jSONObject4);
-                MediaInfo mediaInfo4 = this.a;
-                if (mediaInfo4 == null || !mediaInfo4.equals(mediaInfo3)) {
-                    this.a = mediaInfo3;
-                    i2 |= 2;
-                }
-                if (jSONObject4.has("metadata")) {
-                    i2 |= 4;
-                }
-            }
-            if (jSONObject2.has("currentItemId") && this.c != (i18 = jSONObject2.getInt("currentItemId"))) {
-                this.c = i18;
-                i2 |= 2;
-            }
-            optInt = jSONObject2.optInt("preloadedItemId", 0);
-            if (this.t != optInt) {
-                this.t = optInt;
-                i2 |= 16;
-            }
-            optInt2 = jSONObject2.optInt("loadingItemId", 0);
-            i3 = this.s;
-            if (i3 == optInt2) {
-                this.s = optInt2;
-                i2 |= 2;
-            } else {
-                optInt2 = i3;
-            }
-            MediaInfo mediaInfo5 = this.a;
-            int i25 = mediaInfo5 != null ? -1 : mediaInfo5.b;
-            i4 = this.e;
-            int i26 = this.f;
-            SparseArray sparseArray = this.J;
-            ArrayList arrayList6 = this.y;
-            double d5 = d;
-            if (i4 == 1) {
-                if (i26 != 1) {
-                    if (i26 != 2) {
-                    }
-                    this.c = 0;
-                    this.s = 0;
-                    this.t = 0;
-                    if (arrayList6.isEmpty()) {
-                        i6 = 1;
-                        i7 = 2;
-                        i8 = i2;
-                        optJSONObject = jSONObject2.optJSONObject("breakStatus");
-                        Parcelable.Creator<q6> creator = q6.CREATOR;
-                        long j4 = -1;
-                        if (optJSONObject != null) {
-                            long j5 = optJSONObject.getLong("currentBreakTime");
-                            Pattern pattern3 = ua0.a;
-                            long j6 = j5 * 1000;
-                            long j7 = optJSONObject.getLong("currentBreakClipTime") * 1000;
-                            String a2 = ua0.a("breakId", optJSONObject);
-                            String a3 = ua0.a("breakClipId", optJSONObject);
-                            optLong = optJSONObject.optLong("whenSkippable", -1L);
-                            if (optLong != -1) {
-                            }
-                            q6Var = new q6(j6, j7, a2, a3, optLong);
-                            q6Var2 = this.E;
-                            if (q6Var2 != null) {
-                            }
-                            optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
-                            y03 y03Var = cv6.d;
-                            if (optJSONObject2 != null) {
-                            }
-                            cv6Var = null;
-                            cv6Var2 = this.F;
-                            if (cv6Var2 != null) {
-                            }
-                            if (jSONObject2.has("breakInfo")) {
-                            }
-                            if (jSONObject2.has("queueData")) {
-                            }
-                            i12 = i11;
-                            if (jSONObject2.has("liveSeekableRange")) {
-                            }
-                            return i12;
+                ArrayList updatedItems = new ArrayList();
+                for (int index = 0; index < length; index++) {
+                    Integer id = ids.get(index);
+                    JSONObject itemJson = queueItems.getJSONObject(index);
+                    Integer oldPosition = (Integer) positions.get(id.intValue());
+                    ye3 item = oldPosition == null ? null : (ye3) items.get(oldPosition.intValue());
+                    if (item != null) {
+                        queueChanged |= item.b(itemJson);
+                        updatedItems.add(item);
+                        if (index != ((Integer) positions.get(id.intValue())).intValue()) {
+                            queueChanged = true;
                         }
-                        q6Var = null;
-                        q6Var2 = this.E;
-                        if (q6Var2 != null) {
-                        }
-                        optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
-                        y03 y03Var2 = cv6.d;
-                        if (optJSONObject2 != null) {
-                        }
-                        cv6Var = null;
-                        cv6Var2 = this.F;
-                        if (cv6Var2 != null) {
-                        }
-                        if (jSONObject2.has("breakInfo")) {
-                        }
-                        if (jSONObject2.has("queueData")) {
-                        }
-                        i12 = i11;
-                        if (jSONObject2.has("liveSeekableRange")) {
-                        }
-                        return i12;
-                    }
-                    this.x = 0;
-                    arrayList6.clear();
-                    sparseArray.clear();
-                    i8 = i2 | 8;
-                    i6 = 1;
-                    i7 = 2;
-                    optJSONObject = jSONObject2.optJSONObject("breakStatus");
-                    Parcelable.Creator<q6> creator2 = q6.CREATOR;
-                    long j42 = -1;
-                    if (optJSONObject != null && optJSONObject.has("currentBreakTime") && optJSONObject.has("currentBreakClipTime")) {
-                        try {
-                            long j52 = optJSONObject.getLong("currentBreakTime");
-                            Pattern pattern32 = ua0.a;
-                            long j62 = j52 * 1000;
-                            long j72 = optJSONObject.getLong("currentBreakClipTime") * 1000;
-                            String a22 = ua0.a("breakId", optJSONObject);
-                            String a32 = ua0.a("breakClipId", optJSONObject);
-                            optLong = optJSONObject.optLong("whenSkippable", -1L);
-                            if (optLong != -1) {
-                                optLong *= 1000;
-                            }
-                            q6Var = new q6(j62, j72, a22, a32, optLong);
-                        } catch (JSONException e) {
-                            y03 y03Var3 = q6.f;
-                            Log.e(y03Var3.a, y03Var3.d("Error while creating an AdBreakClipInfo from JSON", new Object[0]), e);
-                        }
-                        q6Var2 = this.E;
-                        if (q6Var2 != null ? !q6Var2.equals(q6Var) : q6Var != null) {
-                            this.z = (q6Var != null || (q6Var.c == null && q6Var.d == null)) ? 0 : i6;
-                            this.E = q6Var;
-                            i8 |= 32;
-                        }
-                        optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
-                        y03 y03Var22 = cv6.d;
-                        if (optJSONObject2 != null) {
-                            try {
-                                String string3 = optJSONObject2.getString("hdrType");
-                                int hashCode = string3.hashCode();
-                                if (hashCode == 3218) {
-                                    if (string3.equals("dv")) {
-                                        i9 = i6;
-                                        i10 = 3;
-                                        cv6Var = new cv6(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
-                                    }
-                                    i9 = i6;
-                                    Object[] objArr = new Object[i9];
-                                    objArr[0] = string3;
-                                    y03Var22.b("Unknown HDR type: %s", objArr);
-                                    i10 = 0;
-                                    cv6Var = new cv6(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
-                                } else if (hashCode == 103158) {
-                                    if (string3.equals("hdr")) {
-                                        i9 = i6;
-                                        i10 = 4;
-                                        cv6Var = new cv6(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
-                                    }
-                                    i9 = i6;
-                                    Object[] objArr2 = new Object[i9];
-                                    objArr2[0] = string3;
-                                    y03Var22.b("Unknown HDR type: %s", objArr2);
-                                    i10 = 0;
-                                    cv6Var = new cv6(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
-                                } else if (hashCode != 113729) {
-                                    try {
-                                        if (hashCode == 99136405 && string3.equals("hdr10")) {
-                                            i10 = i7;
-                                            i9 = i6;
-                                            cv6Var = new cv6(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
-                                        }
-                                        Object[] objArr22 = new Object[i9];
-                                        objArr22[0] = string3;
-                                        y03Var22.b("Unknown HDR type: %s", objArr22);
-                                        i10 = 0;
-                                        cv6Var = new cv6(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
-                                    } catch (JSONException e2) {
-                                        e = e2;
-                                        y03Var22.a(e, "Error while creating a VideoInfo instance from JSON", new Object[0]);
-                                        cv6Var = null;
-                                        cv6Var2 = this.F;
-                                        if (cv6Var2 != null) {
-                                        }
-                                        if (jSONObject2.has("breakInfo")) {
-                                        }
-                                        if (jSONObject2.has("queueData")) {
-                                        }
-                                        i12 = i11;
-                                        if (jSONObject2.has("liveSeekableRange")) {
-                                        }
-                                        return i12;
-                                    }
-                                    i9 = i6;
-                                } else {
-                                    if (string3.equals("sdr")) {
-                                        i10 = i6;
-                                        i9 = i10;
-                                        cv6Var = new cv6(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
-                                    }
-                                    i9 = i6;
-                                    Object[] objArr222 = new Object[i9];
-                                    objArr222[0] = string3;
-                                    y03Var22.b("Unknown HDR type: %s", objArr222);
-                                    i10 = 0;
-                                    cv6Var = new cv6(optJSONObject2.getInt("width"), optJSONObject2.getInt("height"), i10);
-                                }
-                            } catch (JSONException e3) {
-                                e = e3;
-                                i9 = i6;
-                            }
-                            cv6Var2 = this.F;
-                            if (cv6Var2 != null ? !cv6Var2.equals(cv6Var) : cv6Var != null) {
-                                this.F = cv6Var;
-                                i8 |= 64;
-                            }
-                            if (jSONObject2.has("breakInfo") && (mediaInfo2 = this.a) != null) {
-                                mediaInfo2.c(jSONObject2.getJSONObject("breakInfo"));
-                                i8 |= 2;
-                            }
-                            if (jSONObject2.has("queueData")) {
-                                JSONObject jSONObject5 = jSONObject2.getJSONObject("queueData");
-                                if (jSONObject5 == null) {
-                                    i11 = i8;
-                                    arrayList2 = null;
-                                    we3Var = null;
-                                    str4 = null;
-                                    optBoolean = false;
-                                    str3 = null;
-                                    i16 = 0;
-                                    i15 = 0;
-                                    a = null;
-                                    i14 = 0;
-                                } else {
-                                    String a4 = ua0.a("id", jSONObject5);
-                                    String a5 = ua0.a("entity", jSONObject5);
-                                    String optString = jSONObject5.optString("queueType");
-                                    switch (optString.hashCode()) {
-                                        case -1803151310:
-                                            if (optString.equals("PODCAST_SERIES")) {
-                                                i13 = 5;
-                                                break;
-                                            }
-                                            i13 = 0;
-                                            break;
-                                        case -1758903120:
-                                            if (optString.equals("RADIO_STATION")) {
-                                                i13 = 4;
-                                                break;
-                                            }
-                                            i13 = 0;
-                                            break;
-                                        case -1632865838:
-                                            if (optString.equals("PLAYLIST")) {
-                                                i13 = i7;
-                                                break;
-                                            }
-                                            i13 = 0;
-                                            break;
-                                        case -1319760993:
-                                            if (optString.equals("AUDIOBOOK")) {
-                                                i13 = 3;
-                                                break;
-                                            }
-                                            i13 = 0;
-                                            break;
-                                        case -1088524588:
-                                            if (optString.equals("TV_SERIES")) {
-                                                i13 = 6;
-                                                break;
-                                            }
-                                            i13 = 0;
-                                            break;
-                                        case 62359119:
-                                            if (optString.equals("ALBUM")) {
-                                                i13 = i9;
-                                                break;
-                                            }
-                                            i13 = 0;
-                                            break;
-                                        case 73549584:
-                                            if (optString.equals("MOVIE")) {
-                                                i13 = 9;
-                                                break;
-                                            }
-                                            i13 = 0;
-                                            break;
-                                        case 393100598:
-                                            if (optString.equals("VIDEO_PLAYLIST")) {
-                                                i13 = 7;
-                                                break;
-                                            }
-                                            i13 = 0;
-                                            break;
-                                        case 902303413:
-                                            if (optString.equals("LIVE_TV")) {
-                                                i13 = 8;
-                                                break;
-                                            }
-                                            i13 = 0;
-                                            break;
-                                        default:
-                                            i13 = 0;
-                                            break;
-                                    }
-                                    a = ua0.a("name", jSONObject5);
-                                    JSONObject optJSONObject4 = jSONObject5.has("containerMetadata") ? jSONObject5.optJSONObject("containerMetadata") : null;
-                                    if (optJSONObject4 != null) {
-                                        String optString2 = optJSONObject4.optString("containerType", "");
-                                        int hashCode2 = optString2.hashCode();
-                                        if (hashCode2 != 6924225) {
-                                            if (hashCode2 == 828666841) {
-                                                optString2.equals("GENERIC_CONTAINER");
-                                            }
-                                        } else if (optString2.equals("AUDIOBOOK_CONTAINER")) {
-                                            i17 = 1;
-                                            String a6 = ua0.a("title", optJSONObject4);
-                                            optJSONArray = optJSONObject4.optJSONArray("sections");
-                                            if (optJSONArray == null) {
-                                                arrayList3 = new ArrayList();
-                                                i11 = i8;
-                                                int i27 = 0;
-                                                while (i27 < optJSONArray.length()) {
-                                                    JSONObject optJSONObject5 = optJSONArray.optJSONObject(i27);
-                                                    int i28 = i27;
-                                                    if (optJSONObject5 != null) {
-                                                        str5 = a4;
-                                                        ge3 ge3Var = new ge3(0);
-                                                        ge3Var.e(optJSONObject5);
-                                                        arrayList3.add(ge3Var);
-                                                    } else {
-                                                        str5 = a4;
-                                                    }
-                                                    i27 = i28 + 1;
-                                                    a4 = str5;
-                                                }
-                                            } else {
-                                                i11 = i8;
-                                                arrayList3 = null;
-                                            }
-                                            str = a4;
-                                            optJSONArray2 = optJSONObject4.optJSONArray("containerImages");
-                                            if (optJSONArray2 == null) {
-                                                arrayList4 = new ArrayList();
-                                                se7.c(arrayList4, optJSONArray2);
-                                            } else {
-                                                arrayList4 = null;
-                                            }
-                                            str2 = a5;
-                                            i14 = i13;
-                                            double optDouble = optJSONObject4.optDouble("containerDuration", 0.0d);
-                                            we3Var = new we3();
-                                            we3Var.a = i17;
-                                            we3Var.b = a6;
-                                            we3Var.c = arrayList3;
-                                            we3Var.d = arrayList4;
-                                            we3Var.e = optDouble;
-                                        }
-                                        i17 = 0;
-                                        String a62 = ua0.a("title", optJSONObject4);
-                                        optJSONArray = optJSONObject4.optJSONArray("sections");
-                                        if (optJSONArray == null) {
-                                        }
-                                        str = a4;
-                                        optJSONArray2 = optJSONObject4.optJSONArray("containerImages");
-                                        if (optJSONArray2 == null) {
-                                        }
-                                        str2 = a5;
-                                        i14 = i13;
-                                        double optDouble2 = optJSONObject4.optDouble("containerDuration", 0.0d);
-                                        we3Var = new we3();
-                                        we3Var.a = i17;
-                                        we3Var.b = a62;
-                                        we3Var.c = arrayList3;
-                                        we3Var.d = arrayList4;
-                                        we3Var.e = optDouble2;
-                                    } else {
-                                        i11 = i8;
-                                        str = a4;
-                                        str2 = a5;
-                                        i14 = i13;
-                                        we3Var = null;
-                                    }
-                                    Integer a7 = iv8.a(jSONObject5.optString("repeatMode"));
-                                    int intValue = a7 != null ? a7.intValue() : 0;
-                                    JSONArray optJSONArray3 = jSONObject5.optJSONArray("items");
-                                    if (optJSONArray3 != null) {
-                                        arrayList = new ArrayList();
-                                        for (int i29 = 0; i29 < optJSONArray3.length(); i29++) {
-                                            JSONObject optJSONObject6 = optJSONArray3.optJSONObject(i29);
-                                            if (optJSONObject6 != null) {
-                                                try {
-                                                    arrayList.add(new ye3(optJSONObject6));
-                                                } catch (JSONException unused2) {
-                                                }
-                                            }
-                                        }
-                                    } else {
-                                        arrayList = null;
-                                    }
-                                    int optInt3 = jSONObject5.optInt("startIndex", 0);
-                                    long optDouble3 = jSONObject5.has("startTime") ? (long) (jSONObject5.optDouble("startTime", -1L) * d5) : -1L;
-                                    i15 = optInt3;
-                                    int i30 = intValue;
-                                    optBoolean = jSONObject5.optBoolean("shuffle");
-                                    arrayList2 = arrayList;
-                                    j42 = optDouble3;
-                                    str3 = str2;
-                                    i16 = i30;
-                                    str4 = str;
-                                }
-                                xe3 xe3Var = new xe3();
-                                xe3Var.a = str4;
-                                xe3Var.b = str3;
-                                xe3Var.c = i14;
-                                xe3Var.d = a;
-                                xe3Var.e = we3Var;
-                                xe3Var.f = i16;
-                                xe3Var.h = arrayList2;
-                                xe3Var.l = i15;
-                                xe3Var.n = j42;
-                                xe3Var.p = optBoolean;
-                                this.H = xe3Var;
-                                if (this.I != optBoolean) {
-                                    this.I = optBoolean;
-                                    i12 = i11 | 8;
-                                    if (jSONObject2.has("liveSeekableRange")) {
-                                        if (this.G != null) {
-                                            i12 |= 2;
-                                        }
-                                        this.G = null;
-                                    } else {
-                                        i12 |= 2;
-                                        JSONObject optJSONObject7 = jSONObject2.optJSONObject("liveSeekableRange");
-                                        Parcelable.Creator<ce3> creator3 = ce3.CREATOR;
-                                        if (optJSONObject7 != null && optJSONObject7.has("start") && optJSONObject7.has("end")) {
-                                            try {
-                                                double d6 = optJSONObject7.getDouble("start");
-                                                Pattern pattern4 = ua0.a;
-                                                ce3Var = new ce3((long) (d6 * d5), (long) (optJSONObject7.getDouble("end") * d5), optJSONObject7.optBoolean("isMovingWindow"), optJSONObject7.optBoolean("isLiveDone"));
-                                            } catch (JSONException unused3) {
-                                                y03 y03Var4 = ce3.e;
-                                                Log.e(y03Var4.a, y03Var4.d("Ignoring Malformed MediaLiveSeekableRange: ".concat(optJSONObject7.toString()), new Object[0]));
-                                            }
-                                            this.G = ce3Var;
-                                        }
-                                        ce3Var = null;
-                                        this.G = ce3Var;
-                                    }
-                                    return i12;
-                                }
-                            } else {
-                                i11 = i8;
-                            }
-                            i12 = i11;
-                            if (jSONObject2.has("liveSeekableRange")) {
-                            }
-                            return i12;
-                        }
-                        i9 = i6;
-                        cv6Var = null;
-                        cv6Var2 = this.F;
-                        if (cv6Var2 != null) {
-                            this.F = cv6Var;
-                            i8 |= 64;
+                    } else {
+                        if (id.intValue() == this.c && this.a != null) {
+                            ye3 currentItem = new zd7(this.a).g();
+                            currentItem.b(itemJson);
+                            updatedItems.add(currentItem);
                         } else {
-                            this.F = cv6Var;
-                            i8 |= 64;
+                            updatedItems.add(new ye3(itemJson));
                         }
-                        if (jSONObject2.has("breakInfo")) {
-                            mediaInfo2.c(jSONObject2.getJSONObject("breakInfo"));
-                            i8 |= 2;
-                        }
-                        if (jSONObject2.has("queueData")) {
-                        }
-                        i12 = i11;
-                        if (jSONObject2.has("liveSeekableRange")) {
-                        }
-                        return i12;
+                        queueChanged = true;
                     }
-                    q6Var = null;
-                    q6Var2 = this.E;
-                    if (q6Var2 != null) {
-                        this.z = (q6Var != null || (q6Var.c == null && q6Var.d == null)) ? 0 : i6;
-                        this.E = q6Var;
-                        i8 |= 32;
-                    } else {
-                        this.z = (q6Var != null || (q6Var.c == null && q6Var.d == null)) ? 0 : i6;
-                        this.E = q6Var;
-                        i8 |= 32;
-                    }
-                    optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
-                    y03 y03Var222 = cv6.d;
-                    if (optJSONObject2 != null) {
-                    }
-                    cv6Var = null;
-                    cv6Var2 = this.F;
-                    if (cv6Var2 != null) {
-                    }
-                    if (jSONObject2.has("breakInfo")) {
-                    }
-                    if (jSONObject2.has("queueData")) {
-                    }
-                    i12 = i11;
-                    if (jSONObject2.has("liveSeekableRange")) {
-                    }
-                    return i12;
+                }
+                queueChanged |= items.size() != length;
+                c(updatedItems);
+            }
+            if (queueChanged) {
+                changes |= 8;
+            }
+        }
+        JSONObject breakStatus = status.optJSONObject("breakStatus");
+        Parcelable.Creator<q6> breakCreator = q6.CREATOR;
+        q6 adBreak = null;
+        if (breakStatus != null && breakStatus.has("currentBreakTime") && breakStatus.has("currentBreakClipTime")) {
+            try {
+                long breakTime = breakStatus.getLong("currentBreakTime");
+                Pattern breakPattern = ua0.a;
+                long breakPosition = breakTime * 1000;
+                long clipPosition = breakStatus.getLong("currentBreakClipTime") * 1000;
+                String breakId = ua0.a("breakId", breakStatus);
+                String clipId = ua0.a("breakClipId", breakStatus);
+                long skippable = breakStatus.optLong("whenSkippable", -1L);
+                if (skippable != -1L) {
+                    skippable *= 1000;
+                }
+                adBreak = new q6(breakPosition, clipPosition, breakId, clipId, skippable);
+            } catch (JSONException exception) {
+                y03 logger = q6.f;
+                Log.e(logger.a, logger.d("Error while creating an AdBreakClipInfo from JSON", new Object[0]), exception);
+            }
+        }
+        q6 oldAdBreak = this.E;
+        if (oldAdBreak == null ? adBreak != null : !oldAdBreak.equals(adBreak)) {
+            this.z = adBreak != null && (adBreak.c != null || adBreak.d != null);
+            this.E = adBreak;
+            changes |= 32;
+        }
+        JSONObject videoInfo = status.optJSONObject("videoInfo");
+        y03 videoLogger = cv6.d;
+        cv6 video = null;
+        if (videoInfo != null) {
+            try {
+                String hdrType = videoInfo.getString("hdrType");
+                int hdr;
+                switch (hdrType) {
+                    case "sdr":
+                        hdr = 1;
+                        break;
+                    case "hdr10":
+                        hdr = 2;
+                        break;
+                    case "dv":
+                        hdr = 3;
+                        break;
+                    case "hdr":
+                        hdr = 4;
+                        break;
+                    default:
+                        videoLogger.b("Unknown HDR type: %s", new Object[]{hdrType});
+                        hdr = 0;
+                        break;
+                }
+                video = new cv6(videoInfo.getInt("width"), videoInfo.getInt("height"), hdr);
+            } catch (JSONException exception) {
+                videoLogger.a(exception, "Error while creating a VideoInfo instance from JSON", new Object[0]);
+            }
+        }
+        cv6 oldVideo = this.F;
+        if (oldVideo == null ? video != null : !oldVideo.equals(video)) {
+            this.F = video;
+            changes |= 64;
+        }
+        if (status.has("breakInfo") && this.a != null) {
+            MediaInfoJsonAdapter.updateBreakInfo(this.a, status.getJSONObject("breakInfo"));
+            changes |= 2;
+        }
+        if (status.has("queueData")) {
+            xe3 queue = queueData(status.getJSONObject("queueData"));
+            this.H = queue;
+            if (this.I != queue.p) {
+                this.I = queue.p;
+                changes |= 8;
+            }
+        }
+        if (status.has("liveSeekableRange")) {
+            changes |= 2;
+            JSONObject rangeJson = status.optJSONObject("liveSeekableRange");
+            Parcelable.Creator<ce3> rangeCreator = ce3.CREATOR;
+            ce3 range = null;
+            if (rangeJson != null && rangeJson.has("start") && rangeJson.has("end")) {
+                try {
+                    double start = rangeJson.getDouble("start");
+                    Pattern rangePattern = ua0.a;
+                    range = new ce3((long) (start * 1000.0d), (long) (rangeJson.getDouble("end") * 1000.0d), rangeJson.optBoolean("isMovingWindow"), rangeJson.optBoolean("isLiveDone"));
+                } catch (JSONException unused) {
+                    y03 logger = ce3.e;
+                    Log.e(logger.a, logger.d("Ignoring Malformed MediaLiveSeekableRange: ".concat(rangeJson.toString()), new Object[0]));
                 }
             }
-            if (jSONObject2.has("repeatMode")) {
-                Integer a8 = iv8.a(jSONObject2.getString("repeatMode"));
-                int intValue2 = a8 == null ? this.x : a8.intValue();
-                if (this.x != intValue2) {
-                    this.x = intValue2;
-                    i5 = 1;
-                    if (jSONObject2.has("items")) {
-                        JSONArray jSONArray2 = jSONObject2.getJSONArray("items");
-                        int length = jSONArray2.length();
-                        SparseArray sparseArray2 = new SparseArray();
-                        int i31 = 0;
-                        while (true) {
-                            i7 = i20;
-                            if (i31 >= length) {
-                                break;
-                            }
-                            sparseArray2.put(i31, Integer.valueOf(jSONArray2.getJSONObject(i31).getInt("itemId")));
-                            i31++;
-                            i20 = i7;
+            this.G = range;
+        } else {
+            if (this.G != null) {
+                changes |= 2;
+            }
+            this.G = null;
+        }
+        return changes;
+    }
+
+    private static xe3 queueData(JSONObject json) throws JSONException {
+        String id = null;
+        String entity = null;
+        int type = 0;
+        String name = null;
+        we3 metadata = null;
+        int repeat = 0;
+        ArrayList items = null;
+        int startIndex = 0;
+        long startTime = -1L;
+        boolean shuffle = false;
+        if (json != null) {
+            id = ua0.a("id", json);
+            entity = ua0.a("entity", json);
+            String queueType = json.optString("queueType");
+            switch (queueType) {
+                case "ALBUM": type = 1; break;
+                case "PLAYLIST": type = 2; break;
+                case "AUDIOBOOK": type = 3; break;
+                case "RADIO_STATION": type = 4; break;
+                case "PODCAST_SERIES": type = 5; break;
+                case "TV_SERIES": type = 6; break;
+                case "VIDEO_PLAYLIST": type = 7; break;
+                case "LIVE_TV": type = 8; break;
+                case "MOVIE": type = 9; break;
+                default: break;
+            }
+            name = ua0.a("name", json);
+            JSONObject container = json.has("containerMetadata") ? json.optJSONObject("containerMetadata") : null;
+            if (container != null) {
+                String containerType = container.optString("containerType", "");
+                int metadataType;
+                switch (containerType) {
+                    case "AUDIOBOOK_CONTAINER": metadataType = 1; break;
+                    default: metadataType = 0; break;
+                }
+                String title = ua0.a("title", container);
+                JSONArray sectionsJson = container.optJSONArray("sections");
+                ArrayList sections = null;
+                if (sectionsJson != null) {
+                    sections = new ArrayList();
+                    for (int index = 0; index < sectionsJson.length(); index++) {
+                        JSONObject sectionJson = sectionsJson.optJSONObject(index);
+                        if (sectionJson != null) {
+                            ge3 section = new ge3(0);
+                            section.e(sectionJson);
+                            sections.add(section);
                         }
-                        ArrayList arrayList7 = new ArrayList();
-                        int i32 = 0;
-                        while (i32 < length) {
-                            Integer num = (Integer) sparseArray2.get(i32);
-                            int i33 = i19;
-                            JSONObject jSONObject6 = jSONArray2.getJSONObject(i32);
-                            Integer num2 = (Integer) sparseArray.get(num.intValue());
-                            ye3 ye3Var = num2 == null ? null : (ye3) arrayList6.get(num2.intValue());
-                            if (ye3Var != null) {
-                                i5 |= ye3Var.b(jSONObject6) ? 1 : 0;
-                                arrayList7.add(ye3Var);
-                                if (i32 == ((Integer) sparseArray.get(num.intValue())).intValue()) {
-                                    i32++;
-                                    i19 = i33;
-                                }
-                            } else if (num.intValue() != this.c || (mediaInfo = this.a) == null) {
-                                arrayList7.add(new ye3(jSONObject6));
-                            } else {
-                                ye3 g = new zd7(mediaInfo).g();
-                                g.b(jSONObject6);
-                                arrayList7.add(g);
-                            }
-                            i5 = i33;
-                            i32++;
-                            i19 = i33;
+                    }
+                }
+                JSONArray imagesJson = container.optJSONArray("containerImages");
+                ArrayList images = null;
+                if (imagesJson != null) {
+                    images = new ArrayList();
+                    CastSdkAdapter.imagesFromJson(images, imagesJson);
+                }
+                double duration = container.optDouble("containerDuration", 0.0d);
+                metadata = new we3();
+                metadata.a = metadataType;
+                metadata.b = title;
+                metadata.c = sections;
+                metadata.d = images;
+                metadata.e = duration;
+            }
+            Integer repeatMode = iv8.a(json.optString("repeatMode"));
+            repeat = repeatMode == null ? 0 : repeatMode.intValue();
+            JSONArray itemsJson = json.optJSONArray("items");
+            if (itemsJson != null) {
+                items = new ArrayList();
+                for (int index = 0; index < itemsJson.length(); index++) {
+                    JSONObject itemJson = itemsJson.optJSONObject(index);
+                    if (itemJson != null) {
+                        try {
+                            items.add(new ye3(itemJson));
+                        } catch (JSONException unused) {
                         }
-                        i6 = i19;
-                        i5 |= (arrayList6.size() != length ? 0 : i6) ^ 1;
-                        c(arrayList7);
-                    } else {
-                        i6 = 1;
-                        i7 = 2;
                     }
-                    if (i5 != 0) {
-                        i2 |= 8;
-                    }
-                    i8 = i2;
-                    optJSONObject = jSONObject2.optJSONObject("breakStatus");
-                    Parcelable.Creator<q6> creator22 = q6.CREATOR;
-                    long j422 = -1;
-                    if (optJSONObject != null) {
-                    }
-                    q6Var = null;
-                    q6Var2 = this.E;
-                    if (q6Var2 != null) {
-                    }
-                    optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
-                    y03 y03Var2222 = cv6.d;
-                    if (optJSONObject2 != null) {
-                    }
-                    cv6Var = null;
-                    cv6Var2 = this.F;
-                    if (cv6Var2 != null) {
-                    }
-                    if (jSONObject2.has("breakInfo")) {
-                    }
-                    if (jSONObject2.has("queueData")) {
-                    }
-                    i12 = i11;
-                    if (jSONObject2.has("liveSeekableRange")) {
-                    }
-                    return i12;
                 }
             }
-            i5 = 0;
-            if (jSONObject2.has("items")) {
-            }
-            if (i5 != 0) {
-            }
-            i8 = i2;
-            optJSONObject = jSONObject2.optJSONObject("breakStatus");
-            Parcelable.Creator<q6> creator222 = q6.CREATOR;
-            long j4222 = -1;
-            if (optJSONObject != null) {
-            }
-            q6Var = null;
-            q6Var2 = this.E;
-            if (q6Var2 != null) {
-            }
-            optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
-            y03 y03Var22222 = cv6.d;
-            if (optJSONObject2 != null) {
-            }
-            cv6Var = null;
-            cv6Var2 = this.F;
-            if (cv6Var2 != null) {
-            }
-            if (jSONObject2.has("breakInfo")) {
-            }
-            if (jSONObject2.has("queueData")) {
-            }
-            i12 = i11;
-            if (jSONObject2.has("liveSeekableRange")) {
-            }
-            return i12;
+            startIndex = json.optInt("startIndex", 0);
+            startTime = json.has("startTime") ? (long) (json.optDouble("startTime", -1L) * 1000.0d) : -1L;
+            shuffle = json.optBoolean("shuffle");
         }
-        jSONObject2 = jSONObject;
-        j = jSONObject2.getLong("mediaSessionId");
-        int i192 = 1;
-        if (j == this.b) {
-        }
-        int i202 = 2;
-        if (jSONObject2.has("playerState")) {
-        }
-        if (jSONObject2.has("playbackRate")) {
-        }
-        if (jSONObject2.has("currentTime")) {
-        }
-        if (jSONObject2.has("supportedMediaCommands")) {
-        }
-        if (jSONObject2.has("volume")) {
-        }
-        d = 1000.0d;
-        if (!jSONObject2.has("activeTrackIds")) {
-        }
-        Pattern pattern22 = ua0.a;
-        if (jSONArray != null) {
-        }
-        long[] jArr22 = this.r;
-        if (jArr == null) {
-        }
-        if (jSONObject2.has("customData")) {
-        }
-        if (jSONObject2.has("media")) {
-        }
-        if (jSONObject2.has("currentItemId")) {
-            this.c = i18;
-            i2 |= 2;
-        }
-        optInt = jSONObject2.optInt("preloadedItemId", 0);
-        if (this.t != optInt) {
-        }
-        optInt2 = jSONObject2.optInt("loadingItemId", 0);
-        i3 = this.s;
-        if (i3 == optInt2) {
-        }
-        MediaInfo mediaInfo52 = this.a;
-        if (mediaInfo52 != null) {
-        }
-        i4 = this.e;
-        int i262 = this.f;
-        SparseArray sparseArray3 = this.J;
-        ArrayList arrayList62 = this.y;
-        double d52 = d;
-        if (i4 == 1) {
-        }
-        if (jSONObject2.has("repeatMode")) {
-        }
-        i5 = 0;
-        if (jSONObject2.has("items")) {
-        }
-        if (i5 != 0) {
-        }
-        i8 = i2;
-        optJSONObject = jSONObject2.optJSONObject("breakStatus");
-        Parcelable.Creator<q6> creator2222 = q6.CREATOR;
-        long j42222 = -1;
-        if (optJSONObject != null) {
-        }
-        q6Var = null;
-        q6Var2 = this.E;
-        if (q6Var2 != null) {
-        }
-        optJSONObject2 = jSONObject2.optJSONObject("videoInfo");
-        y03 y03Var222222 = cv6.d;
-        if (optJSONObject2 != null) {
-        }
-        cv6Var = null;
-        cv6Var2 = this.F;
-        if (cv6Var2 != null) {
-        }
-        if (jSONObject2.has("breakInfo")) {
-        }
-        if (jSONObject2.has("queueData")) {
-        }
-        i12 = i11;
-        if (jSONObject2.has("liveSeekableRange")) {
-        }
-        return i12;
+        xe3 queue = new xe3();
+        queue.a = id;
+        queue.b = entity;
+        queue.c = type;
+        queue.d = name;
+        queue.e = metadata;
+        queue.f = repeat;
+        queue.h = items;
+        queue.l = startIndex;
+        queue.n = startTime;
+        queue.p = shuffle;
+        return queue;
     }
 
     public final void c(ArrayList arrayList) {
@@ -1037,7 +515,9 @@ public final class jl3 extends x2 {
             if (obj instanceof jl3) {
                 jl3 jl3Var = (jl3) obj;
                 if ((this.w == null) != (jl3Var.w == null) || this.b != jl3Var.b || this.c != jl3Var.c || this.d != jl3Var.d || this.e != jl3Var.e || this.f != jl3Var.f || this.h != jl3Var.h || this.n != jl3Var.n || this.p != jl3Var.p || this.s != jl3Var.s || this.t != jl3Var.t || this.x != jl3Var.x || !Arrays.equals(this.r, jl3Var.r) || !ua0.d(Long.valueOf(this.l), Long.valueOf(jl3Var.l)) || !ua0.d(this.y, jl3Var.y) || !ua0.d(this.a, jl3Var.a) || (((jSONObject = this.w) != null && (jSONObject2 = jl3Var.w) != null && !zp2.a(jSONObject, jSONObject2)) || this.z != jl3Var.z || !ua0.d(this.E, jl3Var.E) || !ua0.d(this.F, jl3Var.F) || !ua0.d(this.G, jl3Var.G) || !rx8.a(this.H, jl3Var.H) || this.I != jl3Var.I)) {
+                    return false;
                 }
+                return true;
             }
             return false;
         }

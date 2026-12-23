@@ -20,6 +20,10 @@ public abstract class w87 extends AbstractCollection implements Serializable {
     public static final Object[] h = new Object[0];
     public final /* synthetic */ byte a;
 
+    public w87(byte discriminator) {
+        this.a = discriminator;
+    }
+
     @Override // java.util.AbstractCollection, java.util.Collection
     public final boolean add(Object obj) {
         switch (this.a) {

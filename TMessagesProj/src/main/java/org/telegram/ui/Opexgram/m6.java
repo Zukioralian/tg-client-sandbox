@@ -89,7 +89,7 @@ public abstract class m6 {
         Bundle bundle = this.h;
         if (bundle.containsKey(str)) {
             StringBuilder m2 = yz4.m("Dropping pending result for request ", str, ": ");
-            m2.append(bundle.getParcelable(str));
+            m2.append((Object) bundle.getParcelable(str));
             Log.w("ActivityResultRegistry", m2.toString());
             bundle.remove(str);
         }

@@ -13,24 +13,20 @@ public abstract class uo9 implements Cloneable {
         this.b = (vo9) vo9Var.h(4, null);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
-
-        if (r2 != false) goto L10;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final vo9 a() {
         vo9 b = b();
         byte byteValue = ((Byte) b.h(1, null)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue != 0) {
-                boolean f = rq9.c.a(b.getClass()).f(b);
-                b.h(2, true == f ? b : null);
-            }
-            throw new vx0("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+        if (byteValue == 1) {
+            return b;
         }
-        return b;
+        if (byteValue != 0) {
+            boolean f = rq9.c.a(b.getClass()).f(b);
+            b.h(2, f ? b : null);
+            if (f) {
+                return b;
+            }
+        }
+        throw new vx0("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
     }
 
     public final vo9 b() {

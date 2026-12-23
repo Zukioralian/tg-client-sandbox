@@ -1,6 +1,10 @@
 package org.telegram.ui.Opexgram;
 
 public final class sn9 extends wn9 {
+    public sn9(byte[] bArr) {
+        super(bArr);
+    }
+
     @Override // wn9
     public final byte g(int i) {
         if (((47 - (i + 1)) | i) >= 0) {

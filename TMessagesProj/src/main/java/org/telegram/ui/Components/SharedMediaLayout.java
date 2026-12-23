@@ -1586,6 +1586,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         }
     }
 
+    public static int comparePeriods(Period left, Period right) {
+        return right.date - left.date;
+    }
+
     private SharedMediaData[] sharedMediaData = new SharedMediaData[9];
     private SharedMediaPreloader sharedMediaPreloader;
 
@@ -5020,7 +5024,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                         sharedMediaData[type].fastScrollPeriods.add(period);
                     }
                 }
-                Collections.sort(sharedMediaData[type].fastScrollPeriods, (period, period2) -> period2.date - period.date);
+                Collections.sort(sharedMediaData[type].fastScrollPeriods, SharedMediaLayout::comparePeriods);
                 sharedMediaData[type].setTotalCount(0, res.count);
                 sharedMediaData[type].fastScrollDataLoaded = true;
                 if (!sharedMediaData[type].fastScrollPeriods.isEmpty()) {

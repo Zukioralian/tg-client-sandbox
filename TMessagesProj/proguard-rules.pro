@@ -52,6 +52,10 @@
 -keep class org.telegram.tgnet.RequestTimeDelegate { *; }
 -keep class org.telegram.tgnet.RequestDelegate { *; }
 -keep class org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader { *; }
+-keep,includedescriptorclasses class org.telegram.ui.Opexgram.FfmpegAudioDecoder {
+    native <methods>;
+    private java.nio.ByteBuffer growOutputBuffer(org.telegram.ui.Opexgram.SimpleDecoderOutputBuffer, int);
+}
 -keep class androidx.mediarouter.app.MediaRouteButton { *; }
 -keepclassmembers class ** {
     @android.webkit.JavascriptInterface <methods>;

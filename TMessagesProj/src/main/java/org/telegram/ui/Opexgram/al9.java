@@ -14,7 +14,7 @@ public final class al9 {
     public al9(int i, int i2, Bundle bundle, byte b) {
         this.e = b;
         this.a = i;
-        this.c = i2;
+        this.c = (byte) i2;
         this.d = bundle;
     }
 

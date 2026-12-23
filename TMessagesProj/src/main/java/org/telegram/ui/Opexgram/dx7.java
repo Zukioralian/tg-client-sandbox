@@ -14,6 +14,31 @@ public final class dx7 extends o87 {
         this.c = i;
     }
 
+    @Override
+    public boolean b(int code, Parcel request, Parcel reply) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public boolean c(int code, Parcel request, Parcel reply) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public boolean e(Parcel request, int code) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public void f(com.google.android.gms.common.api.Status status, qq1 value) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public void n(com.google.android.gms.common.api.Status status, pk2 value) {
+        throw new AbstractMethodError();
+    }
+
     /* JADX WARN: Code restructure failed: missing block: B:24:0x004d, code lost:
 
         if (r5.a >= r9.a) goto L24;

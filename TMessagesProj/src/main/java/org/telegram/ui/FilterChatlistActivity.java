@@ -1273,11 +1273,7 @@ frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT
                 actionBarPopupWindow.setInputMethodMode(ActionBarPopupWindow.INPUT_METHOD_NOT_NEEDED);
                 actionBarPopupWindow.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED);
 
-                layout.setDispatchKeyEventListener(keyEvent -> {
-                    if (keyEvent.getKeyCode() == KeyEvent.KEYCODE_BACK && keyEvent.getRepeatCount() == 0 && actionBarPopupWindow.isShowing()) {
-                        actionBarPopupWindow.dismiss(true);
-                    }
-                });
+                layout.setDispatchKeyEventListener(this::onOptionsKeyEvent);
 
                 if (AndroidUtilities.isTablet()) {
                     y += container.getPaddingTop();
@@ -1287,6 +1283,12 @@ frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT
             }
         }
 
+
+        public void onOptionsKeyEvent(KeyEvent keyEvent) {
+            if (keyEvent.getKeyCode() == KeyEvent.KEYCODE_BACK && keyEvent.getRepeatCount() == 0 && actionBarPopupWindow.isShowing()) {
+                actionBarPopupWindow.dismiss(true);
+            }
+        }
 
         public void copy() {
             if (lastUrl == null) {

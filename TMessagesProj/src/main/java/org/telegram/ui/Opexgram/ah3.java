@@ -68,7 +68,8 @@ public final class ah3 {
                     a82Var2.e.d();
                 }
                 if (!hashMap.isEmpty()) {
-                    for (ug3 ug3Var2 : hashMap.values()) {
+                    for (Object value : hashMap.values()) {
+                        ug3 ug3Var2 = (ug3) value;
                         ug3Var2.h(i);
                         ug3Var2.d();
                     }

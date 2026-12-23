@@ -6,6 +6,9 @@ public final class va0 {
     public long b;
     public Object c;
 
+    public va0() {
+    }
+
     public /* synthetic */ va0(int i, Serializable serializable, long j) {
         this.a = i;
         this.c = serializable;

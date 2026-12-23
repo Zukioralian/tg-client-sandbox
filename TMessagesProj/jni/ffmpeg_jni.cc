@@ -196,14 +196,15 @@ jlong ffmpegInitialize(JNIEnv* env,
                           rawChannelCount));
 }
 
-jint ffmpegDecode(JNIEnv* env,
-                  jobject thiz,
-                  jlong context,
-                  jobject inputData,
-                  jint inputSize,
-                  jobject decoderOutputBuffer,
-                  jobject outputData,
-                  jint outputSize) {
+static jint decodeWithOutputBufferOwner(JNIEnv* env,
+                                       jobject thiz,
+                                       jlong context,
+                                       jobject inputData,
+                                       jint inputSize,
+                                       jobject decoderOutputBuffer,
+                                       jobject outputData,
+                                       jint outputSize,
+                                       jmethodID growMethod) {
     if (!context) {
         LOGE("Context must be non-NULL.");
         return -1;
@@ -242,12 +243,35 @@ jint ffmpegDecode(JNIEnv* env,
                                  env,
                                  thiz,
                                  decoderOutputBuffer,
-                                 env->GetMethodID(
-                                         env->GetObjectClass(thiz),
-                                         "growOutputBuffer",
-                                         "(Landroidx/media3/decoder/SimpleDecoderOutputBuffer;I)Ljava/nio/ByteBuffer;")});
+                                 growMethod});
     av_packet_free(&packet);
     return ret;
+}
+
+jint ffmpegDecode(JNIEnv* env,
+                  jobject thiz,
+                  jlong context,
+                  jobject inputData,
+                  jint inputSize,
+                  jobject decoderOutputBuffer,
+                  jobject outputData,
+                  jint outputSize) {
+    return decodeWithOutputBufferOwner(env, thiz, context, inputData, inputSize,
+                                       decoderOutputBuffer, outputData, outputSize,
+                                       growOutputBufferMethod);
+}
+
+static jint legacyFfmpegDecode(JNIEnv* env,
+                               jobject thiz,
+                               jlong context,
+                               jobject inputData,
+                               jint inputSize,
+                               jobject decoderOutputBuffer,
+                               jobject outputData,
+                               jint outputSize) {
+    return decodeWithOutputBufferOwner(env, thiz, context, inputData, inputSize,
+                                       decoderOutputBuffer, outputData, outputSize,
+                                       legacyGrowOutputBufferMethod);
 }
 
 uint8_t* GrowOutputBufferCallback::operator()(int requiredSize) const {
@@ -1619,13 +1643,29 @@ extern "C" int ffmpegOnJNILoad(JavaVM *vm, JNIEnv *env) {
             env->GetMethodID(
                     legacyClazz,
                     "growOutputBuffer",
-                    "(Landroidx/media3/decoder/SimpleDecoderOutputBuffer;I)Ljava/nio/ByteBuffer;");
+                    "(Lorg/telegram/ui/Opexgram/SimpleDecoderOutputBuffer;I)Ljava/nio/ByteBuffer;");
+    static const JNINativeMethod kLegacyFfmpegAudioDecoderMethods[] = {
+            {"ffmpegInitialize", "(Ljava/lang/String;[BZII)J",
+                    reinterpret_cast<void*>(ffmpegInitialize)},
+            {"ffmpegDecode",
+                                 "(JLjava/nio/ByteBuffer;ILorg/telegram/ui/Opexgram/"
+                                 "SimpleDecoderOutputBuffer;Ljava/nio/ByteBuffer;I)I",
+                    reinterpret_cast<void*>(legacyFfmpegDecode)},
+            {"ffmpegGetChannelCount", "(J)I",
+                    reinterpret_cast<void*>(ffmpegGetChannelCount)},
+            {"ffmpegGetSampleRate", "(J)I",
+                    reinterpret_cast<void*>(ffmpegGetSampleRate)},
+            {"ffmpegReset", "(J[B)J",
+                    reinterpret_cast<void*>(ffmpegReset)},
+            {"ffmpegRelease", "(J)V",
+                    reinterpret_cast<void*>(ffmpegRelease)},
+    };
     if (!legacyGrowOutputBufferMethod ||
         env->RegisterNatives(
                 legacyClazz,
-                kFfmpegAudioDecoderMethods,
-                sizeof(kFfmpegAudioDecoderMethods) /
-                sizeof(kFfmpegAudioDecoderMethods[0])) < 0) {
+                kLegacyFfmpegAudioDecoderMethods,
+                sizeof(kLegacyFfmpegAudioDecoderMethods) /
+                sizeof(kLegacyFfmpegAudioDecoderMethods[0])) < 0) {
         LOGE("JNI_OnLoad: RegisterNatives failed for Opexgram FfmpegAudioDecoder");
         return -1;
     }

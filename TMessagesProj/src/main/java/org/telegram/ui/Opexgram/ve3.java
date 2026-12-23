@@ -102,7 +102,7 @@ public final class ve3 {
             return 0L;
         }
         MediaInfo mediaInfo = e.a;
-        int i = mediaInfo == null ? -1 : mediaInfo.b;
+        int i = mediaInfo == null ? -1 : mediaInfo.getStreamType();
         int i2 = e.e;
         int i3 = e.f;
         int i4 = e.s;

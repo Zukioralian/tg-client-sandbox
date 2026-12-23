@@ -1,6 +1,5 @@
 package org.telegram.ui.Opexgram;
 import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
-import org.telegram.tgnet.ConnectionsManager;
 import sun.misc.Unsafe;
 
 public abstract class sm5 extends zy0 implements r14 {
@@ -35,18 +34,19 @@ public abstract class sm5 extends zy0 implements r14 {
     }
 
     public final boolean j() {
+        sm5 current = this;
         while (true) {
             Unsafe unsafe = ak.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if (intVolatile == this.g() && this.c() != null) {
+            long offset = f;
+            int state = unsafe.getIntVolatile(current, offset);
+            if (state == current.g() && current.c() != null) {
                 return false;
             }
-            sm5 sm5Var = this;
-            if (unsafe.compareAndSwapInt(sm5Var, j, intVolatile, intVolatile + ConnectionsManager.RequestFlagFailOnServerErrorsExceptFloodWait)) {
+            sm5 receiver = current;
+            if (unsafe.compareAndSwapInt(receiver, offset, state, state + 65536)) {
                 return true;
             }
-            this = sm5Var;
+            current = receiver;
         }
     }
 }

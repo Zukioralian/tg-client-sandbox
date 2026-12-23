@@ -7,14 +7,18 @@ public final class ly2 {
     public y81 b;
     public long c;
     public Uri d;
-    public Map e = lb5.h;
+    public Map e;
     public long f;
     public long g;
+
+    public ly2() {
+    }
 
     public ly2(long j, y81 y81Var, long j2) {
         this.a = j;
         this.b = y81Var;
         this.d = y81Var.a;
         this.c = j2;
+        this.e = lb5.h;
     }
 }

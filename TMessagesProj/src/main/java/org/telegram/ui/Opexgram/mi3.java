@@ -2,13 +2,14 @@ package org.telegram.ui.Opexgram;
 import android.media.session.MediaSession;
 import android.os.Parcel;
 import android.os.Parcelable;
+import androidx.versionedparcelable.VersionedParcelable;
 
 public final class mi3 implements Parcelable {
-    public static final Parcelable.Creator<mi3> CREATOR = new ji3(2);
+    public static final Parcelable.Creator<mi3> CREATOR = new ji3((byte) 2);
     public final MediaSession.Token b;
     public sh2 c;
     public final Object a = new Object();
-    public ju6 d = null;
+    public VersionedParcelable d = null;
 
     public mi3(MediaSession.Token token, ci3 ci3Var) {
         this.b = token;
@@ -29,9 +30,9 @@ public final class mi3 implements Parcelable {
         }
     }
 
-    public final void c(ju6 ju6Var) {
+    public final void c(VersionedParcelable token2) {
         synchronized (this.a) {
-            this.d = ju6Var;
+            this.d = token2;
         }
     }
 

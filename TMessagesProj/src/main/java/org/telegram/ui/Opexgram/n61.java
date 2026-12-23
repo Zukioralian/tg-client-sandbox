@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import java.util.List;
 
 public final class n61 {
-    public static final i60 c = new i60(new m50(2), gz3.b);
+    public static final i60 c = new i60(new m50((byte) 2), gz3.b);
     public static final n61 d;
     public static final String e;
     public static final String f;

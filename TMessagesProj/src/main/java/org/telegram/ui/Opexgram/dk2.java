@@ -2,6 +2,10 @@ package org.telegram.ui.Opexgram;
 import java.util.Objects;
 
 public final class dk2 extends kj2 {
+    public dk2(int initialCapacity) {
+        super(initialCapacity);
+    }
+
     @Override // lj2
     public final /* bridge */ /* synthetic */ lj2 a(Object obj) {
         f(obj);

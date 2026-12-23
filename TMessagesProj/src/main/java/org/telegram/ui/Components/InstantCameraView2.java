@@ -1146,7 +1146,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
         zoomResetAnimator.start();
     }
 
-    private void setScreenFlashEnabled(boolean enabled) {
+    public void setScreenFlashEnabled(boolean enabled) {
         Activity activity = delegate.getParentActivity();
         if (activity == null) activity = AndroidUtilities.findActivity(getContext());
         if (activity == null) return;

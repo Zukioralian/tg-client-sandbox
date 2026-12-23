@@ -10,10 +10,10 @@ import android.content.pm.ResolveInfo;
 import android.content.pm.ServiceInfo;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.DeadObjectException;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
+import com.android.billingclient.api.BillingResult;
 import com.android.billingclient.api.ProxyBillingActivity;
 import java.util.Objects;
 import java.util.ArrayList;
@@ -204,615 +204,370 @@ public class yv extends xv {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:139:0x0684  */
-    /* JADX WARN: Removed duplicated region for block: B:159:0x068a A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:252:0x0171  */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0166  */
-    /* JADX WARN: Removed duplicated region for block: B:68:0x02d1  */
-    /* JADX WARN: Removed duplicated region for block: B:70:0x02df  */
-    /* JADX WARN: Type inference failed for: r4v26, types: [java.lang.Object] */
-    /* JADX WARN: Type inference failed for: r4v60, types: [java.lang.String] */
-    /* JADX WARN: Type inference failed for: r6v40, types: [android.os.BaseBundle, android.os.Bundle] */
     @Override // xv
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public kw b(Activity activity, final jw jwVar) {
-        String str;
-        long j;
-        String str2;
-        kw kwVar;
-        k15 k15Var;
-        kw kwVar2;
-        HashSet hashSet;
-        kw a;
-        long j2;
-        boolean z;
-        Future f;
-        long j3;
-        Object obj;
-        int b;
-        int i;
-        boolean z2;
-        int i2;
-        long j4;
-        String str3;
-        boolean z3;
-        String str4;
-        boolean z4;
-        long nextLong = new Random().nextLong();
+        long transactionId = new Random().nextLong();
         if (this.f == null || ((BillingController) this.f.c) == null) {
-            kw kwVar3 = et7.o;
-            y(12, kwVar3, nextLong);
-            return kwVar3;
+            kw result = et7.o;
+            y(12, result, transactionId);
+            return result;
         }
         try {
             kq7.g("BillingClient", "Already connected or not opted into auto reconnection.");
-            kw kwVar4 = et7.g;
+            kw result = et7.g;
             TimeUnit.MILLISECONDS.getClass();
-            int i3 = kwVar4.a;
-            if (i3 == 0) {
-                kq7.g("BillingClient", "Reconnection succeeded with result: " + i3);
+            int responseCode = result.a;
+            if (responseCode == 0) {
+                kq7.g("BillingClient", "Reconnection succeeded with result: " + responseCode);
             } else {
-                kq7.h("BillingClient", "Reconnection failed with result: " + i3);
+                kq7.h("BillingClient", "Reconnection failed with result: " + responseCode);
             }
-        } catch (Exception e) {
-            if (e instanceof InterruptedException) {
+        } catch (Exception exception) {
+            if (exception instanceof InterruptedException) {
                 Thread.currentThread().interrupt();
             }
-            kq7.i("BillingClient", "Error during reconnection attempt: ", e);
+            kq7.i("BillingClient", "Error during reconnection attempt: ", exception);
         }
         if (!o()) {
-            kw kwVar5 = et7.h;
-            y(2, kwVar5, nextLong);
-            C(kwVar5);
-            return kwVar5;
+            kw result = et7.h;
+            y(2, result, transactionId);
+            C(result);
+            return result;
         }
         synchronized (this.a) {
             if (this.j != null) {
                 this.j.getClass();
             }
         }
-        ArrayList arrayList = new ArrayList();
-        arrayList.addAll((ArrayList) jwVar.f);
-        qo7 qo7Var = (qo7) jwVar.e;
-        Iterator it = arrayList.iterator();
-        if ((it.hasNext() ? it.next() : null) != null) {
+        ArrayList legacyProducts = new ArrayList();
+        legacyProducts.addAll((ArrayList) jwVar.f);
+        qo7 products = (qo7) jwVar.e;
+        Iterator legacyIterator = legacyProducts.iterator();
+        if ((legacyIterator.hasNext() ? legacyIterator.next() : null) != null) {
             be4.c();
             return null;
         }
-        eo7 eo7Var = (eo7) qo7Var.iterator();
-        hw hwVar = (hw) (eo7Var.hasNext() ? eo7Var.next() : null);
-        n15 n15Var = hwVar.a;
-        String str5 = n15Var.c;
-        String str6 = n15Var.d;
-        if (str6.equals("subs") && !this.k) {
+        eo7 productIterator = (eo7) products.iterator();
+        hw firstProduct = (hw) (productIterator.hasNext() ? productIterator.next() : null);
+        String productId = firstProduct.a.c;
+        String productType = firstProduct.a.d;
+        if (productType.equals("subs") && !this.k) {
             kq7.h("BillingClient", "Current client doesn't support subscriptions.");
-            kw kwVar6 = et7.j;
-            A(9, kwVar6, nextLong, false);
-            C(kwVar6);
-            return kwVar6;
+            kw result = et7.j;
+            A(9, result, transactionId, false);
+            C(result);
+            return result;
         }
-        if (((String) jwVar.b) == null && ((String) jwVar.c) == null) {
-            iw iwVar = (iw) jwVar.d;
-            iwVar.getClass();
-            if (iwVar.b == 0 && !jwVar.a) {
-                qo7 qo7Var2 = (qo7) jwVar.e;
-                if (qo7Var2 != null) {
-                    int size = qo7Var2.size();
-                    for (int i4 = 0; i4 < size; i4++) {
+        boolean requiresExtraParams = ((String) jwVar.b) != null || ((String) jwVar.c) != null;
+        if (!requiresExtraParams) {
+            iw replacement = (iw) jwVar.d;
+            replacement.getClass();
+            requiresExtraParams = replacement.b != 0 || jwVar.a;
+            if (!requiresExtraParams) {
+                qo7 productParams = (qo7) jwVar.e;
+                if (productParams != null) {
+                    int size = productParams.size();
+                    for (int index = 0; index < size; index++) {
+                        hw product = (hw) productParams.get(index);
                     }
-                }
-                if (arrayList.size() <= 1 && !this.q) {
-                    kq7.h("BillingClient", "Current client doesn't support multi-item purchases.");
-                    kw kwVar7 = et7.k;
-                    A(19, kwVar7, nextLong, false);
-                    C(kwVar7);
-                    return kwVar7;
-                }
-                if (qo7Var.isEmpty() && !this.r) {
-                    kq7.h("BillingClient", "Current client doesn't support purchases with ProductDetails.");
-                    kw kwVar8 = et7.m;
-                    A(20, kwVar8, nextLong, false);
-                    C(kwVar8);
-                    return kwVar8;
-                }
-                if (((qo7) jwVar.e).isEmpty()) {
-                    hw hwVar2 = (hw) ((qo7) jwVar.e).get(0);
-                    int i5 = 1;
-                    while (i5 < ((qo7) jwVar.e).size()) {
-                        hw hwVar3 = (hw) ((qo7) jwVar.e).get(i5);
-                        str = str5;
-                        if (hwVar3.a.d.equals(hwVar2.a.d) || hwVar3.a.d.equals("play_pass_subs")) {
-                            i5++;
-                            str5 = str;
-                        } else {
-                            a = et7.a(5, "All products should have same ProductType.");
-                        }
-                    }
-                    str = str5;
-                    n15 n15Var2 = hwVar2.a;
-                    String optString = n15Var2.b.optString("packageName");
-                    HashMap hashMap = new HashMap();
-                    HashSet hashSet2 = new HashSet();
-                    j = nextLong;
-                    qo7 qo7Var3 = (qo7) jwVar.e;
-                    int size2 = qo7Var3.size();
-                    str2 = str6;
-                    int i6 = 0;
-                    while (true) {
-                        if (i6 < size2) {
-                            qo7 qo7Var4 = qo7Var3;
-                            hw hwVar4 = (hw) qo7Var3.get(i6);
-                            int i7 = size2;
-                            n15 n15Var3 = hwVar4.a;
-                            int i8 = i6;
-                            ArrayList arrayList2 = n15Var3.h;
-                            String str7 = n15Var3.c;
-                            if (arrayList2 != null) {
-                                hashSet = hashSet2;
-                                if (hwVar4.b == null) {
-                                    kwVar = et7.a(5, "offerToken is required for constructing ProductDetailsParams for subscriptions. Missing value for product id: " + str7);
-                                    break;
-                                }
-                            } else {
-                                hashSet = hashSet2;
-                            }
-                            if (hashMap.containsKey(str7)) {
-                                kwVar = et7.a(5, "ProductId can not be duplicated. Invalid product id: " + n15Var3.c + ".");
-                                break;
-                            }
-                            hashMap.put(n15Var3.c, hwVar4);
-                            if (!n15Var2.d.equals("play_pass_subs") && !n15Var3.d.equals("play_pass_subs") && !optString.equals(n15Var3.b.optString("packageName"))) {
-                                kwVar = et7.a(5, "All products must have the same package name.");
-                                break;
-                            }
-                            i6 = i8 + 1;
-                            size2 = i7;
-                            qo7Var3 = qo7Var4;
-                            hashSet2 = hashSet;
-                        } else {
-                            Iterator it2 = hashSet2.iterator();
-                            while (true) {
-                                if (it2.hasNext()) {
-                                    String str8 = (String) it2.next();
-                                    if (hashMap.containsKey(str8)) {
-                                        kwVar = et7.a(5, "OldProductId must not be one of the products to be purchased. Invalid old product id: " + str8 + ".");
-                                        break;
-                                    }
-                                } else {
-                                    ArrayList arrayList3 = n15Var2.i;
-                                    String str9 = hwVar2.b;
-                                    if (str9 != null && arrayList3 != null) {
-                                        int size3 = arrayList3.size();
-                                        int i9 = 0;
-                                        while (true) {
-                                            if (i9 >= size3) {
-                                                k15Var = null;
-                                                break;
-                                            }
-                                            Object obj2 = arrayList3.get(i9);
-                                            i9++;
-                                            k15Var = (k15) obj2;
-                                            if (str9.equals(k15Var.d)) {
-                                                break;
-                                            }
-                                        }
-                                        if (k15Var != null && k15Var.g != null) {
-                                            kwVar = et7.a(5, "Both autoPayDetails and autoPayBalanceThreshold is required for constructing ProductDetailsParams for autopay.");
-                                        }
-                                    }
-                                    kwVar = et7.g;
-                                }
-                            }
-                        }
-                    }
-                    kwVar2 = kwVar;
-                    if (kwVar2 != et7.g) {
-                        A(108, kwVar2, j, false);
-                        C(kwVar2);
-                        return kwVar2;
-                    }
-                    boolean z5 = false;
-                    long j5 = j;
-                    if (this.m) {
-                        boolean z6 = this.n;
-                        this.x.getClass();
-                        this.x.getClass();
-                        boolean z7 = this.y;
-                        String str10 = this.c;
-                        String str11 = this.d;
-                        long longValue = this.A.longValue();
-                        this.g.getPackageName();
-                        int i10 = kq7.a;
-                        z = false;
-                        final Bundle bundle = new Bundle();
-                        kq7.b(bundle, str10, str11, longValue);
-                        bundle.putLong("billingClientTransactionId", j5);
-                        byte b2 = ((iw) jwVar.d).b;
-                        if (b2 != 0) {
-                            bundle.putInt("prorationMode", b2);
-                        }
-                        if (!TextUtils.isEmpty((String) jwVar.b)) {
-                            bundle.putString("accountId", (String) jwVar.b);
-                        }
-                        if (!TextUtils.isEmpty((String) jwVar.c)) {
-                            bundle.putString("obfuscatedProfileId", (String) jwVar.c);
-                        }
-                        if (!TextUtils.isEmpty(((iw) jwVar.d).a)) {
-                            bundle.putString("oldSkuPurchaseToken", ((iw) jwVar.d).a);
-                        }
-                        ((iw) jwVar.d).getClass();
-                        if (z6) {
-                            z3 = true;
-                            bundle.putBoolean("enablePendingPurchases", true);
-                        } else {
-                            z3 = true;
-                        }
-                        if (z7) {
-                            bundle.putBoolean("enableAlternativeBilling", z3);
-                        }
-                        ArrayList arrayList4 = new ArrayList();
-                        eo7 listIterator = ((qo7) jwVar.e).listIterator(0);
-                        while (listIterator.hasNext()) {
-                        }
-                        if (!arrayList4.isEmpty()) {
-                            kz7 n = qz7.n();
-                            n.b();
-                            qz7.o((qz7) n.b, arrayList4);
-                            bundle.putByteArray("subscriptionProductReplacementParamsList", ((qz7) n.a()).a());
-                        }
-                        if (arrayList.isEmpty()) {
-                            ArrayList arrayList5 = new ArrayList(qo7Var.size() - 1);
-                            ArrayList arrayList6 = new ArrayList(qo7Var.size() - 1);
-                            ArrayList arrayList7 = new ArrayList();
-                            ArrayList arrayList8 = new ArrayList();
-                            ArrayList arrayList9 = new ArrayList();
-                            ArrayList arrayList10 = new ArrayList();
-                            int i11 = 0;
-                            while (i11 < qo7Var.size()) {
-                                hw hwVar5 = (hw) qo7Var.get(i11);
-                                n15 n15Var4 = hwVar5.a;
-                                long j6 = j5;
-                                if (!n15Var4.f.isEmpty()) {
-                                    arrayList7.add(n15Var4.f);
-                                }
-                                arrayList8.add(hwVar5.b);
-                                String str12 = n15Var4.g;
-                                ArrayList arrayList11 = n15Var4.i;
-                                if (arrayList11 != null && !arrayList11.isEmpty()) {
-                                    ArrayList arrayList12 = n15Var4.i;
-                                    int size4 = arrayList12.size();
-                                    int i12 = 0;
-                                    while (i12 < size4) {
-                                        Object obj3 = arrayList12.get(i12);
-                                        i12++;
-                                        ArrayList arrayList13 = arrayList12;
-                                        k15 k15Var2 = (k15) obj3;
-                                        String str13 = str12;
-                                        if (!TextUtils.isEmpty(k15Var2.f)) {
-                                            str4 = k15Var2.f;
-                                            break;
-                                        }
-                                        str12 = str13;
-                                        arrayList12 = arrayList13;
-                                    }
-                                }
-                                str4 = str12;
-                                if (!TextUtils.isEmpty(str4)) {
-                                    arrayList9.add(str4);
-                                }
-                                if (i11 > 0) {
-                                    arrayList5.add(((hw) qo7Var.get(i11)).a.c);
-                                    arrayList6.add(((hw) qo7Var.get(i11)).a.d);
-                                }
-                                i11++;
-                                j5 = j6;
-                            }
-                            j2 = j5;
-                            bundle.putStringArrayList("SKU_OFFER_ID_TOKEN_LIST", arrayList8);
-                            if (!arrayList10.isEmpty()) {
-                                bundle.putIntegerArrayList("autoPayBalanceThresholdList", arrayList10);
-                            }
-                            if (!arrayList7.isEmpty()) {
-                                bundle.putStringArrayList("skuDetailsTokens", arrayList7);
-                            }
-                            if (!arrayList9.isEmpty()) {
-                                bundle.putStringArrayList("SKU_SERIALIZED_DOCID_LIST", arrayList9);
-                            }
-                            if (!arrayList5.isEmpty()) {
-                                bundle.putStringArrayList("additionalSkus", arrayList5);
-                                bundle.putStringArrayList("additionalSkuTypes", arrayList6);
-                            }
-                        } else {
-                            ArrayList arrayList14 = new ArrayList();
-                            Iterator it3 = arrayList.iterator();
-                            if (it3.hasNext()) {
-                                it3.next().getClass();
-                                be4.c();
-                                return null;
-                            }
-                            if (!arrayList14.isEmpty()) {
-                                bundle.putStringArrayList("skuDetailsTokens", arrayList14);
-                            }
-                            if (arrayList.size() > 1) {
-                                ArrayList arrayList15 = new ArrayList(arrayList.size() - 1);
-                                ArrayList arrayList16 = new ArrayList(arrayList.size() - 1);
-                                if (1 < arrayList.size()) {
-                                    arrayList.get(1).getClass();
-                                    be4.c();
-                                    return null;
-                                }
-                                bundle.putStringArrayList("additionalSkus", arrayList15);
-                                bundle.putStringArrayList("additionalSkuTypes", arrayList16);
-                            }
-                            j2 = j5;
-                        }
-                        if (bundle.containsKey("SKU_OFFER_ID_TOKEN_LIST") && !this.o) {
-                            kw kwVar9 = et7.l;
-                            A(21, kwVar9, j2, false);
-                            C(kwVar9);
-                            return kwVar9;
-                        }
-                        if (TextUtils.isEmpty(hwVar.a.b.optString("packageName"))) {
-                            z4 = false;
-                        } else {
-                            bundle.putString("skuPackageName", hwVar.a.b.optString("packageName"));
-                            z4 = true;
-                        }
-                        Intent intent = activity.getIntent();
-                        if (intent == null) {
-                            kq7.h("BillingClient", "Activity's intent is null.");
-                        } else if (!TextUtils.isEmpty(intent.getStringExtra("PROXY_PACKAGE"))) {
-                            String stringExtra = intent.getStringExtra("PROXY_PACKAGE");
-                            bundle.putString("proxyPackage", stringExtra);
-                            try {
-                                bundle.putString("proxyPackageVersion", this.g.getPackageManager().getPackageInfo(stringExtra, 0).versionName);
-                            } catch (PackageManager.NameNotFoundException unused) {
-                                bundle.putString("proxyPackageVersion", "package not found");
-                            }
-                        }
-                        final int i13 = (!this.r || qo7Var.isEmpty()) ? (this.p && z4) ? 15 : this.n ? 9 : 6 : 17;
-                        final String str14 = str;
-                        final String r4 = str2;
-                        f = f(new Callable(i13, str14, r4, jwVar, bundle) { // from class: br9
-                            public final /* synthetic */ byte b;
-                            public final /* synthetic */ String c;
-                            public final /* synthetic */ String d;
-                            public final /* synthetic */ Bundle e;
-
-                            /* JADX WARN: Multi-variable type inference failed */
-                            {
-                                this.e = bundle;
-                            }
-
-                            @Override // java.util.concurrent.Callable
-                            public final Object call() {
-                                Bundle c;
-                                uh7 uh7Var;
-                                yv yvVar = yv.this;
-                                byte b3 = this.b;
-                                String str15 = this.c;
-                                String str16 = this.d;
-                                Bundle bundle2 = this.e;
-                                try {
-                                    synchronized (yvVar.a) {
-                                        uh7Var = yvVar.i;
-                                    }
-                                    if (uh7Var == null) {
-                                        return kq7.c(107, et7.h);
-                                    }
-                                    return ((ih7) uh7Var).z(b3, yvVar.g.getPackageName(), str15, str16, bundle2);
-                                } catch (DeadObjectException e2) {
-                                    kw kwVar10 = et7.h;
-                                    String a2 = ms7.a(e2);
-                                    c = kq7.c(5, kwVar10);
-                                    if (a2 != null) {
-                                        c.putString("ADDITIONAL_LOG_DETAILS", a2);
-                                    }
-                                    return c;
-                                } catch (Exception e3) {
-                                    kw kwVar11 = et7.f;
-                                    String a3 = ms7.a(e3);
-                                    c = kq7.c(5, kwVar11);
-                                    if (a3 != null) {
-                                        c.putString("ADDITIONAL_LOG_DETAILS", a3);
-                                    }
-                                    return c;
-                                }
-                            }
-                        }, 5000L, null, this.e, e());
-                        j3 = r4;
-                        z5 = bundle;
-                    } else {
-                        j2 = j5;
-                        z = false;
-                        String r42 = str2;
-                        f = f(new ge7(this, str, r42, (byte) 7), 5000L, null, this.e, e());
-                        j3 = r42;
-                    }
-                    try {
-                        if (f == null) {
-                            try {
-                                kw kwVar10 = et7.b;
-                                A(25, kwVar10, j2, z);
-                                C(kwVar10);
-                                return kwVar10;
-                            } catch (CancellationException e2) {
-                                e = e2;
-                                z5 = z;
-                                j3 = j2;
-                                kq7.i("BillingClient", "Time out while launching billing flow. Try to reconnect", e);
-                                kw kwVar11 = et7.i;
-                                B(4, kwVar11, ms7.a(e), j3, z5);
-                                C(kwVar11);
-                                return kwVar11;
-                            } catch (TimeoutException e3) {
-                                e = e3;
-                                z5 = z;
-                                j3 = j2;
-                                kq7.i("BillingClient", "Time out while launching billing flow. Try to reconnect", e);
-                                kw kwVar112 = et7.i;
-                                B(4, kwVar112, ms7.a(e), j3, z5);
-                                C(kwVar112);
-                                return kwVar112;
-                            } catch (Exception e4) {
-                                e = e4;
-                                z5 = z;
-                                j3 = j2;
-                                kq7.i("BillingClient", "Exception while launching billing flow. Try to reconnect", e);
-                                kw kwVar12 = et7.h;
-                                B(5, kwVar12, ms7.a(e), j3, z5);
-                                C(kwVar12);
-                                return kwVar12;
-                            }
-                        }
-                        z5 = z;
-                        j3 = j2;
-                        Bundle bundle2 = (Bundle) f.get(5000L, TimeUnit.MILLISECONDS);
-                        int a2 = kq7.a("BillingClient", bundle2);
-                        String f2 = kq7.f("BillingClient", bundle2);
-                        if (a2 == 0) {
-                            Intent intent2 = new Intent(activity, (Class<?>) ProxyBillingActivity.class);
-                            intent2.putExtra("BUY_INTENT", (PendingIntent) bundle2.getParcelable("BUY_INTENT"));
-                            intent2.putExtra("billingClientTransactionId", j3);
-                            intent2.putExtra("wasServiceAutoReconnected", z5);
-                            activity.startActivity(intent2);
-                            return et7.g;
-                        }
-                        kq7.h("BillingClient", "Unable to buy item, Error response code: " + a2);
-                        kw a3 = et7.a(a2, f2);
-                        try {
-                            if (bundle2 != null) {
-                                try {
-                                    obj = bundle2.get("LOG_REASON");
-                                } catch (Throwable th) {
-                                    kq7.h("BillingClient", "Failed to get log reason from bundle: ".concat(String.valueOf(th.getMessage())));
-                                }
-                                if (obj != null) {
-                                    if (obj instanceof Integer) {
-                                        b = s47.b(((Integer) obj).intValue());
-                                        i = 1;
-                                        if (b == i) {
-                                            b = 23;
-                                        }
-                                        if (bundle2 != null) {
-                                            try {
-                                                String string = bundle2.getString("ADDITIONAL_LOG_DETAILS");
-                                                z2 = z5 ? 1 : 0;
-                                                i2 = b;
-                                                j4 = j3;
-                                                str3 = string;
-                                            } catch (Throwable th2) {
-                                                kq7.h("BillingClient", "Failed to get additional log details from bundle: ".concat(String.valueOf(th2.getMessage())));
-                                            }
-                                            B(i2, a3, str3, j4, z2);
-                                            C(a3);
-                                            return a3;
-                                        }
-                                        z2 = z5 ? 1 : 0;
-                                        i2 = b;
-                                        j4 = j3;
-                                        str3 = null;
-                                        B(i2, a3, str3, j4, z2);
-                                        C(a3);
-                                        return a3;
-                                    }
-                                    kq7.h("BillingClient", "Unexpected type for bundle log reason: " + obj.getClass().getName());
-                                }
-                            }
-                            B(i2, a3, str3, j4, z2);
-                            C(a3);
-                            return a3;
-                        } catch (CancellationException e5) {
-                            e = e5;
-                            j3 = j4;
-                            z5 = z2;
-                            kq7.i("BillingClient", "Time out while launching billing flow. Try to reconnect", e);
-                            kw kwVar1122 = et7.i;
-                            B(4, kwVar1122, ms7.a(e), j3, z5);
-                            C(kwVar1122);
-                            return kwVar1122;
-                        } catch (TimeoutException e6) {
-                            e = e6;
-                            j3 = j4;
-                            z5 = z2;
-                            kq7.i("BillingClient", "Time out while launching billing flow. Try to reconnect", e);
-                            kw kwVar11222 = et7.i;
-                            B(4, kwVar11222, ms7.a(e), j3, z5);
-                            C(kwVar11222);
-                            return kwVar11222;
-                        } catch (Exception e7) {
-                            e = e7;
-                            j3 = j4;
-                            z5 = z2;
-                            kq7.i("BillingClient", "Exception while launching billing flow. Try to reconnect", e);
-                            kw kwVar122 = et7.h;
-                            B(5, kwVar122, ms7.a(e), j3, z5);
-                            C(kwVar122);
-                            return kwVar122;
-                        }
-                        i = 1;
-                        b = 1;
-                        if (b == i) {
-                        }
-                        if (bundle2 != null) {
-                        }
-                        z2 = z5 ? 1 : 0;
-                        i2 = b;
-                        j4 = j3;
-                        str3 = null;
-                    } catch (CancellationException e8) {
-                        e = e8;
-                        kq7.i("BillingClient", "Time out while launching billing flow. Try to reconnect", e);
-                        kw kwVar112222 = et7.i;
-                        B(4, kwVar112222, ms7.a(e), j3, z5);
-                        C(kwVar112222);
-                        return kwVar112222;
-                    } catch (TimeoutException e9) {
-                        e = e9;
-                        kq7.i("BillingClient", "Time out while launching billing flow. Try to reconnect", e);
-                        kw kwVar1122222 = et7.i;
-                        B(4, kwVar1122222, ms7.a(e), j3, z5);
-                        C(kwVar1122222);
-                        return kwVar1122222;
-                    } catch (Exception e10) {
-                        e = e10;
-                        kq7.i("BillingClient", "Exception while launching billing flow. Try to reconnect", e);
-                        kw kwVar1222 = et7.h;
-                        B(5, kwVar1222, ms7.a(e), j3, z5);
-                        C(kwVar1222);
-                        return kwVar1222;
-                    }
-                } else {
-                    a = et7.g;
-                    str = str5;
-                }
-                j = nextLong;
-                kwVar2 = a;
-                str2 = str6;
-                if (kwVar2 != et7.g) {
                 }
             }
         }
-        if (!this.m) {
+        if (requiresExtraParams && !this.m) {
             kq7.h("BillingClient", "Current client doesn't support extra params for buy intent.");
-            kw kwVar13 = et7.e;
-            A(18, kwVar13, nextLong, false);
-            C(kwVar13);
-            return kwVar13;
+            kw result = et7.e;
+            A(18, result, transactionId, false);
+            C(result);
+            return result;
         }
-        if (arrayList.size() <= 1) {
+        if (legacyProducts.size() > 1 && !this.q) {
+            kq7.h("BillingClient", "Current client doesn't support multi-item purchases.");
+            kw result = et7.k;
+            A(19, result, transactionId, false);
+            C(result);
+            return result;
         }
-        if (qo7Var.isEmpty()) {
+        if (!products.isEmpty() && !this.r) {
+            kq7.h("BillingClient", "Current client doesn't support purchases with ProductDetails.");
+            kw result = et7.m;
+            A(20, result, transactionId, false);
+            C(result);
+            return result;
         }
-        if (((qo7) jwVar.e).isEmpty()) {
+        kw validationResult;
+        validateProducts: {
+            if (((qo7) jwVar.e).isEmpty()) {
+                validationResult = et7.g;
+                break validateProducts;
+            }
+            hw firstParams = (hw) ((qo7) jwVar.e).get(0);
+            for (int index = 1; index < ((qo7) jwVar.e).size(); index++) {
+                hw params = (hw) ((qo7) jwVar.e).get(index);
+                if (!params.a.d.equals(firstParams.a.d) && !params.a.d.equals("play_pass_subs")) {
+                    validationResult = et7.a(5, "All products should have same ProductType.");
+                    break validateProducts;
+                }
+            }
+            n15 firstDetails = firstParams.a;
+            String packageName = firstDetails.b.optString("packageName");
+            HashMap productsById = new HashMap();
+            HashSet oldProductIds = new HashSet();
+            qo7 productParams = (qo7) jwVar.e;
+            int size = productParams.size();
+            for (int index = 0; index < size; index++) {
+                hw params = (hw) productParams.get(index);
+                n15 details = params.a;
+                String id = details.c;
+                if (details.h != null && params.b == null) {
+                    validationResult = et7.a(5, "offerToken is required for constructing ProductDetailsParams for subscriptions. Missing value for product id: " + id);
+                    break validateProducts;
+                }
+                if (productsById.containsKey(id)) {
+                    validationResult = et7.a(5, "ProductId can not be duplicated. Invalid product id: " + details.c + ".");
+                    break validateProducts;
+                }
+                productsById.put(details.c, params);
+                if (!firstDetails.d.equals("play_pass_subs") && !details.d.equals("play_pass_subs") && !packageName.equals(details.b.optString("packageName"))) {
+                    validationResult = et7.a(5, "All products must have the same package name.");
+                    break validateProducts;
+                }
+            }
+            Iterator oldProductIterator = oldProductIds.iterator();
+            while (oldProductIterator.hasNext()) {
+                String oldProductId = (String) oldProductIterator.next();
+                if (productsById.containsKey(oldProductId)) {
+                    hw oldProduct = (hw) productsById.get(oldProductId);
+                    validationResult = et7.a(5, "OldProductId must not be one of the products to be purchased. Invalid old product id: " + oldProductId + ".");
+                    break validateProducts;
+                }
+            }
+            ArrayList offers = firstDetails.i;
+            String offerToken = firstParams.b;
+            if (offerToken != null && offers != null) {
+                k15 selectedOffer = null;
+                int offerCount = offers.size();
+                for (int index = 0; index < offerCount; index++) {
+                    k15 offer = (k15) offers.get(index);
+                    if (offerToken.equals(offer.d)) {
+                        selectedOffer = offer;
+                        break;
+                    }
+                }
+                if (selectedOffer != null && selectedOffer.g != null) {
+                    validationResult = et7.a(5, "Both autoPayDetails and autoPayBalanceThreshold is required for constructing ProductDetailsParams for autopay.");
+                    break validateProducts;
+                }
+            }
+            validationResult = et7.g;
         }
-        j = nextLong;
-        kwVar2 = a;
-        str2 = str6;
-        if (kwVar2 != et7.g) {
+        if (validationResult != et7.g) {
+            A(108, validationResult, transactionId, false);
+            C(validationResult);
+            return validationResult;
+        }
+        boolean wasServiceAutoReconnected = false;
+        Future future;
+        if (this.m) {
+            boolean enablePendingPurchases = this.n;
+            this.x.getClass();
+            this.x.getClass();
+            boolean enableAlternativeBilling = this.y;
+            String libraryVersion = this.c;
+            String sdkVersion = this.d;
+            long clientId = this.A.longValue();
+            this.g.getPackageName();
+            int unused = kq7.a;
+            Bundle request = new Bundle();
+            kq7.b(request, libraryVersion, sdkVersion, clientId);
+            request.putLong("billingClientTransactionId", transactionId);
+            byte prorationMode = ((iw) jwVar.d).b;
+            if (prorationMode != 0) {
+                request.putInt("prorationMode", prorationMode);
+            }
+            if (!TextUtils.isEmpty((String) jwVar.b)) {
+                request.putString("accountId", (String) jwVar.b);
+            }
+            if (!TextUtils.isEmpty((String) jwVar.c)) {
+                request.putString("obfuscatedProfileId", (String) jwVar.c);
+            }
+            if (!TextUtils.isEmpty(((iw) jwVar.d).a)) {
+                request.putString("oldSkuPurchaseToken", ((iw) jwVar.d).a);
+            }
+            ((iw) jwVar.d).getClass();
+            if (enablePendingPurchases) {
+                request.putBoolean("enablePendingPurchases", true);
+            }
+            if (enableAlternativeBilling) {
+                request.putBoolean("enableAlternativeBilling", true);
+            }
+            ArrayList replacementParams = new ArrayList();
+            eo7 replacementIterator = ((qo7) jwVar.e).listIterator(0);
+            while (replacementIterator.hasNext()) {
+                hw product = (hw) replacementIterator.next();
+            }
+            if (!replacementParams.isEmpty()) {
+                kz7 replacementBuilder = qz7.n();
+                replacementBuilder.b();
+                qz7.o((qz7) replacementBuilder.b, replacementParams);
+                request.putByteArray("subscriptionProductReplacementParamsList", ((qz7) replacementBuilder.a()).a());
+            }
+            if (legacyProducts.isEmpty()) {
+                ArrayList additionalSkus = new ArrayList(products.size() - 1);
+                ArrayList additionalTypes = new ArrayList(products.size() - 1);
+                ArrayList detailsTokens = new ArrayList();
+                ArrayList offerTokens = new ArrayList();
+                ArrayList documentIds = new ArrayList();
+                ArrayList autoPayThresholds = new ArrayList();
+                for (int index = 0; index < products.size(); index++) {
+                    hw product = (hw) products.get(index);
+                    n15 details = product.a;
+                    if (!details.f.isEmpty()) {
+                        detailsTokens.add(details.f);
+                    }
+                    offerTokens.add(product.b);
+                    String documentId = details.g;
+                    if (details.i != null && !details.i.isEmpty()) {
+                        ArrayList offers = details.i;
+                        int offerCount = offers.size();
+                        for (int offerIndex = 0; offerIndex < offerCount; offerIndex++) {
+                            k15 offer = (k15) offers.get(offerIndex);
+                            if (!TextUtils.isEmpty(offer.f)) {
+                                documentId = offer.f;
+                                break;
+                            }
+                        }
+                    }
+                    if (!TextUtils.isEmpty(documentId)) {
+                        documentIds.add(documentId);
+                    }
+                    if (index > 0) {
+                        additionalSkus.add(((hw) products.get(index)).a.c);
+                        additionalTypes.add(((hw) products.get(index)).a.d);
+                    }
+                }
+                request.putStringArrayList("SKU_OFFER_ID_TOKEN_LIST", offerTokens);
+                if (!autoPayThresholds.isEmpty()) {
+                    request.putIntegerArrayList("autoPayBalanceThresholdList", autoPayThresholds);
+                }
+                if (!detailsTokens.isEmpty()) {
+                    request.putStringArrayList("skuDetailsTokens", detailsTokens);
+                }
+                if (!documentIds.isEmpty()) {
+                    request.putStringArrayList("SKU_SERIALIZED_DOCID_LIST", documentIds);
+                }
+                if (!additionalSkus.isEmpty()) {
+                    request.putStringArrayList("additionalSkus", additionalSkus);
+                    request.putStringArrayList("additionalSkuTypes", additionalTypes);
+                }
+            } else {
+                ArrayList detailsTokens = new ArrayList();
+                Iterator iterator = legacyProducts.iterator();
+                if (iterator.hasNext()) {
+                    iterator.next().getClass();
+                    be4.c();
+                    return null;
+                }
+                if (!detailsTokens.isEmpty()) {
+                    request.putStringArrayList("skuDetailsTokens", detailsTokens);
+                }
+                if (legacyProducts.size() > 1) {
+                    ArrayList additionalSkus = new ArrayList(legacyProducts.size() - 1);
+                    ArrayList additionalTypes = new ArrayList(legacyProducts.size() - 1);
+                    if (1 < legacyProducts.size()) {
+                        legacyProducts.get(1).getClass();
+                        be4.c();
+                        return null;
+                    }
+                    request.putStringArrayList("additionalSkus", additionalSkus);
+                    request.putStringArrayList("additionalSkuTypes", additionalTypes);
+                }
+            }
+            if (request.containsKey("SKU_OFFER_ID_TOKEN_LIST") && !this.o) {
+                kw result = et7.l;
+                A(21, result, transactionId, wasServiceAutoReconnected);
+                C(result);
+                return result;
+            }
+            boolean hasPackageName = !TextUtils.isEmpty(firstProduct.a.b.optString("packageName"));
+            if (hasPackageName) {
+                request.putString("skuPackageName", firstProduct.a.b.optString("packageName"));
+            }
+            Intent intent = activity.getIntent();
+            if (intent == null) {
+                kq7.h("BillingClient", "Activity's intent is null.");
+            } else if (!TextUtils.isEmpty(intent.getStringExtra("PROXY_PACKAGE"))) {
+                String proxyPackage = intent.getStringExtra("PROXY_PACKAGE");
+                request.putString("proxyPackage", proxyPackage);
+                try {
+                    request.putString("proxyPackageVersion", this.g.getPackageManager().getPackageInfo(proxyPackage, 0).versionName);
+                } catch (PackageManager.NameNotFoundException exception) {
+                    request.putString("proxyPackageVersion", "package not found");
+                }
+            }
+            int apiVersion = this.r && !products.isEmpty() ? 17 : this.p && hasPackageName ? 15 : this.n ? 9 : 6;
+            future = f(new br9(this, apiVersion, productId, productType, jwVar, request), 5000L, null, this.e, e());
+        } else {
+            future = f(new ge7(this, productId, productType, (byte) 7), 5000L, null, this.e, e());
+        }
+        try {
+            if (future == null) {
+                kw result = et7.b;
+                A(25, result, transactionId, wasServiceAutoReconnected);
+                C(result);
+                return result;
+            }
+            Bundle response = (Bundle) future.get(5000L, TimeUnit.MILLISECONDS);
+            int responseCode = kq7.a("BillingClient", response);
+            String debugMessage = kq7.f("BillingClient", response);
+            if (responseCode == 0) {
+                Intent intent = new Intent(activity, (Class<?>) ProxyBillingActivity.class);
+                intent.putExtra("BUY_INTENT", (PendingIntent) response.getParcelable("BUY_INTENT"));
+                intent.putExtra("billingClientTransactionId", transactionId);
+                intent.putExtra("wasServiceAutoReconnected", wasServiceAutoReconnected);
+                activity.startActivity(intent);
+                return et7.g;
+            }
+            kq7.h("BillingClient", "Unable to buy item, Error response code: " + responseCode);
+            kw result = et7.a(responseCode, debugMessage);
+            int logReason = 1;
+            if (response != null) {
+                try {
+                    Object reason = response.get("LOG_REASON");
+                    if (reason instanceof Integer) {
+                        logReason = s47.b(((Integer) reason).intValue());
+                    } else if (reason != null) {
+                        kq7.h("BillingClient", "Unexpected type for bundle log reason: " + reason.getClass().getName());
+                    }
+                } catch (Throwable exception) {
+                    kq7.h("BillingClient", "Failed to get log reason from bundle: ".concat(String.valueOf(exception.getMessage())));
+                }
+            }
+            if (logReason == 1) {
+                logReason = 23;
+            }
+            String logDetails = null;
+            if (response != null) {
+                try {
+                    logDetails = response.getString("ADDITIONAL_LOG_DETAILS");
+                } catch (Throwable exception) {
+                    kq7.h("BillingClient", "Failed to get additional log details from bundle: ".concat(String.valueOf(exception.getMessage())));
+                }
+            }
+            B(logReason, result, logDetails, transactionId, wasServiceAutoReconnected);
+            C(result);
+            return result;
+        } catch (TimeoutException | CancellationException exception) {
+            kq7.i("BillingClient", "Time out while launching billing flow. Try to reconnect", exception);
+            kw result = et7.i;
+            B(4, result, ms7.a(exception), transactionId, wasServiceAutoReconnected);
+            C(result);
+            return result;
+        } catch (Exception exception) {
+            kq7.i("BillingClient", "Exception while launching billing flow. Try to reconnect", exception);
+            kw result = et7.h;
+            B(5, result, ms7.a(exception), transactionId, wasServiceAutoReconnected);
+            C(result);
+            return result;
         }
     }
 
@@ -828,8 +583,22 @@ public class yv extends xv {
     }
 
     @Override // xv
-    public void d(BillingController billingController) {
-        l(billingController);
+    public void d(final BillingController billingController) {
+        l(new zv() {
+            @Override
+            public void onBillingServiceDisconnected() {
+                billingController.onBillingServiceDisconnected();
+            }
+
+            @Override
+            public void onBillingSetupFinished(kw result) {
+                billingController.onBillingSetupFinished(BillingResult.newBuilder()
+                        .setResponseCode(result.a)
+                        .setDebugMessage(result.c)
+                        .setOnPurchasesUpdatedSubResponseCode(result.b)
+                        .build());
+            }
+        });
     }
 
     public final synchronized ExecutorService e() {
@@ -913,7 +682,7 @@ public class yv extends xv {
             }
             byte b = this.b;
             kq7.g("BillingClient", "Setting clientState from " + (b != 0 ? b != 1 ? b != 2 ? "CLOSED" : "CONNECTED" : "CONNECTING" : "DISCONNECTED") + " to " + (i != 0 ? i != 1 ? i != 2 ? "CLOSED" : "CONNECTED" : "CONNECTING" : "DISCONNECTED"));
-            this.b = i;
+            this.b = (byte) i;
         }
     }
 

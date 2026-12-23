@@ -3,7 +3,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Parcelable;
 import android.text.Layout;
 import android.text.SpannableString;
 import androidx.car.app.navigation.model.Maneuver;
@@ -51,16 +50,6 @@ public final /* synthetic */ class m50 implements f42 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object apply(Object obj) {
-        CharSequence charSequence;
-        Bitmap bitmap;
-        String str;
-        float f;
-        int i;
-        String str2;
-        float f2;
-        int i2;
-        String str3;
-        int i3;
         int i4;
         int i5;
         gb5 f3;
@@ -72,190 +61,78 @@ public final /* synthetic */ class m50 implements f42 {
                 return ((xs1) obj).getUnderlyingImplementation().getClass().getSimpleName();
             case 1:
                 Bundle bundle = (Bundle) obj;
-                CharSequence charSequence2 = bundle.getCharSequence(m61.s);
-                if (charSequence2 != 0) {
+                CharSequence cueText = bundle.getCharSequence(m61.s);
+                if (cueText != null) {
                     ArrayList parcelableArrayList = bundle.getParcelableArrayList(m61.t);
                     if (parcelableArrayList != null) {
-                        charSequence2 = SpannableString.valueOf(charSequence2);
+                        SpannableString spannableText = SpannableString.valueOf(cueText);
+                        cueText = spannableText;
                         int size = parcelableArrayList.size();
-                        int i6 = 0;
-                        while (i6 < size) {
-                            Object obj2 = parcelableArrayList.get(i6);
-                            i6++;
-                            Bundle bundle2 = (Bundle) obj2;
-                            int i7 = bundle2.getInt(d71.a);
-                            int i8 = bundle2.getInt(d71.b);
-                            int i9 = bundle2.getInt(d71.c);
-                            int i10 = bundle2.getInt(d71.d, -1);
-                            Bundle bundle3 = bundle2.getBundle(d71.e);
-                            if (i10 == 1) {
-                                bundle3.getClass();
-                                String string = bundle3.getString(hi5.c);
-                                string.getClass();
-                                charSequence2.setSpan(new hi5(string, bundle3.getInt(hi5.d)), i7, i8, i9);
-                            } else if (i10 == 2) {
-                                bundle3.getClass();
-                                charSequence2.setSpan(new he6(bundle3.getInt(he6.d), bundle3.getInt(he6.e), bundle3.getInt(he6.f)), i7, i8, i9);
-                            } else if (i10 == 3) {
-                                charSequence2.setSpan(new ng2(), i7, i8, i9);
-                            } else if (i10 == 4) {
-                                bundle3.getClass();
-                                String string2 = bundle3.getString(uz6.b);
-                                string2.getClass();
-                                charSequence2.setSpan(new uz6(string2), i7, i8, i9);
+                        int spanIndex = 0;
+                        while (spanIndex < size) {
+                            Object span = parcelableArrayList.get(spanIndex);
+                            spanIndex++;
+                            Bundle spanBundle = (Bundle) span;
+                            int start = spanBundle.getInt(d71.a);
+                            int end = spanBundle.getInt(d71.b);
+                            int flags = spanBundle.getInt(d71.c);
+                            int type = spanBundle.getInt(d71.d, -1);
+                            Bundle extras = spanBundle.getBundle(d71.e);
+                            if (type == 1) {
+                                extras.getClass();
+                                String text = extras.getString(hi5.c);
+                                text.getClass();
+                                spannableText.setSpan(new hi5(text, extras.getInt(hi5.d)), start, end, flags);
+                            } else if (type == 2) {
+                                extras.getClass();
+                                spannableText.setSpan(new he6(extras.getInt(he6.d), extras.getInt(he6.e), extras.getInt(he6.f)), start, end, flags);
+                            } else if (type == 3) {
+                                spannableText.setSpan(new ng2(), start, end, flags);
+                            } else if (type == 4) {
+                                extras.getClass();
+                                String text = extras.getString(uz6.b);
+                                text.getClass();
+                                spannableText.setSpan(new uz6(text), start, end, flags);
                             }
                         }
                     }
-                } else {
-                    charSequence2 = 0;
                 }
                 Layout.Alignment alignment = (Layout.Alignment) bundle.getSerializable(m61.u);
-                Layout.Alignment alignment2 = alignment != null ? alignment : null;
-                Layout.Alignment alignment3 = (Layout.Alignment) bundle.getSerializable(m61.v);
-                Layout.Alignment alignment4 = alignment3 != null ? alignment3 : null;
-                Bitmap bitmap2 = (Bitmap) bundle.getParcelable(m61.w);
-                if (bitmap2 == null) {
-                    byte[] byteArray = bundle.getByteArray(m61.x);
-                    if (byteArray == null) {
-                        charSequence = charSequence2;
-                        bitmap = null;
-                        str = m61.y;
-                        if (bundle.containsKey(str)) {
-                            String str4 = m61.z;
-                            if (bundle.containsKey(str4)) {
-                                f = bundle.getFloat(str);
-                                i = bundle.getInt(str4);
-                                String str5 = m61.A;
-                                int i11 = bundle.containsKey(str5) ? bundle.getInt(str5) : Integer.MIN_VALUE;
-                                String str6 = m61.B;
-                                float f4 = bundle.containsKey(str6) ? bundle.getFloat(str6) : -3.4028235E38f;
-                                String str7 = m61.C;
-                                int i12 = bundle.containsKey(str7) ? bundle.getInt(str7) : Integer.MIN_VALUE;
-                                str2 = m61.E;
-                                if (bundle.containsKey(str2)) {
-                                    String str8 = m61.D;
-                                    if (bundle.containsKey(str8)) {
-                                        f2 = bundle.getFloat(str2);
-                                        i2 = bundle.getInt(str8);
-                                        String str9 = m61.F;
-                                        float f5 = !bundle.containsKey(str9) ? bundle.getFloat(str9) : -3.4028235E38f;
-                                        String str10 = m61.G;
-                                        float f6 = bundle.containsKey(str10) ? bundle.getFloat(str10) : -3.4028235E38f;
-                                        str3 = m61.H;
-                                        if (bundle.containsKey(str3)) {
-                                            i3 = -16777216;
-                                            b2 = 0;
-                                        } else {
-                                            i3 = bundle.getInt(str3);
-                                        }
-                                        int i13 = i3;
-                                        int r30 = bundle.getBoolean(m61.I, false) ? 0 : b2;
-                                        String str11 = m61.J;
-                                        int i14 = bundle.containsKey(str11) ? bundle.getInt(str11) : Integer.MIN_VALUE;
-                                        String str12 = m61.K;
-                                        float f7 = !bundle.containsKey(str12) ? bundle.getFloat(str12) : 0.0f;
-                                        String str13 = m61.L;
-                                        return new m61(charSequence, alignment2, alignment4, bitmap, f, i, i11, f4, i12, i2, f2, f5, f6, r30, i13, i14, f7, bundle.containsKey(str13) ? bundle.getInt(str13) : 0);
-                                    }
-                                }
-                                f2 = -3.4028235E38f;
-                                i2 = Integer.MIN_VALUE;
-                                String str92 = m61.F;
-                                if (!bundle.containsKey(str92)) {
-                                }
-                                String str102 = m61.G;
-                                float f62 = bundle.containsKey(str102) ? bundle.getFloat(str102) : -3.4028235E38f;
-                                str3 = m61.H;
-                                if (bundle.containsKey(str3)) {
-                                }
-                                int i132 = i3;
-                                if (bundle.getBoolean(m61.I, false)) {
-                                }
-                                String str112 = m61.J;
-                                int i142 = bundle.containsKey(str112) ? bundle.getInt(str112) : Integer.MIN_VALUE;
-                                String str122 = m61.K;
-                                if (!bundle.containsKey(str122)) {
-                                }
-                                String str132 = m61.L;
-                                return new m61(charSequence, alignment2, alignment4, bitmap, f, i, i11, f4, i12, i2, f2, f5, f62, r30, i132, i142, f7, bundle.containsKey(str132) ? bundle.getInt(str132) : 0);
-                            }
-                        }
-                        f = -3.4028235E38f;
-                        i = Integer.MIN_VALUE;
-                        String str52 = m61.A;
-                        if (bundle.containsKey(str52)) {
-                        }
-                        String str62 = m61.B;
-                        if (bundle.containsKey(str62)) {
-                        }
-                        String str72 = m61.C;
-                        if (bundle.containsKey(str72)) {
-                        }
-                        str2 = m61.E;
-                        if (bundle.containsKey(str2)) {
-                        }
-                        f2 = -3.4028235E38f;
-                        i2 = Integer.MIN_VALUE;
-                        String str922 = m61.F;
-                        if (!bundle.containsKey(str922)) {
-                        }
-                        String str1022 = m61.G;
-                        float f622 = bundle.containsKey(str1022) ? bundle.getFloat(str1022) : -3.4028235E38f;
-                        str3 = m61.H;
-                        if (bundle.containsKey(str3)) {
-                        }
-                        int i1322 = i3;
-                        if (bundle.getBoolean(m61.I, false)) {
-                        }
-                        String str1122 = m61.J;
-                        int i1422 = bundle.containsKey(str1122) ? bundle.getInt(str1122) : Integer.MIN_VALUE;
-                        String str1222 = m61.K;
-                        if (!bundle.containsKey(str1222)) {
-                        }
-                        String str1322 = m61.L;
-                        return new m61(charSequence, alignment2, alignment4, bitmap, f, i, i11, f4, i12, i2, f2, f5, f622, r30, i1322, i1422, f7, bundle.containsKey(str1322) ? bundle.getInt(str1322) : 0);
+                Layout.Alignment multiRowAlignment = (Layout.Alignment) bundle.getSerializable(m61.v);
+                Bitmap cueBitmap = (Bitmap) bundle.getParcelable(m61.w);
+                if (cueBitmap != null) {
+                    cueText = null;
+                } else {
+                    byte[] bitmapData = bundle.getByteArray(m61.x);
+                    if (bitmapData != null) {
+                        cueBitmap = BitmapFactory.decodeByteArray(bitmapData, 0, bitmapData.length);
+                        cueText = null;
                     }
-                    bitmap2 = BitmapFactory.decodeByteArray(byteArray, 0, byteArray.length);
                 }
-                bitmap = bitmap2;
-                charSequence = null;
-                str = m61.y;
-                if (bundle.containsKey(str)) {
+                float line = -3.4028235E38f;
+                int lineType = Integer.MIN_VALUE;
+                if (bundle.containsKey(m61.y) && bundle.containsKey(m61.z)) {
+                    line = bundle.getFloat(m61.y);
+                    lineType = bundle.getInt(m61.z);
                 }
-                f = -3.4028235E38f;
-                i = Integer.MIN_VALUE;
-                String str522 = m61.A;
-                if (bundle.containsKey(str522)) {
+                int lineAnchor = bundle.containsKey(m61.A) ? bundle.getInt(m61.A) : Integer.MIN_VALUE;
+                float position = bundle.containsKey(m61.B) ? bundle.getFloat(m61.B) : -3.4028235E38f;
+                int positionAnchor = bundle.containsKey(m61.C) ? bundle.getInt(m61.C) : Integer.MIN_VALUE;
+                float textSize = -3.4028235E38f;
+                int textSizeType = Integer.MIN_VALUE;
+                if (bundle.containsKey(m61.E) && bundle.containsKey(m61.D)) {
+                    textSize = bundle.getFloat(m61.E);
+                    textSizeType = bundle.getInt(m61.D);
                 }
-                String str622 = m61.B;
-                if (bundle.containsKey(str622)) {
-                }
-                String str722 = m61.C;
-                if (bundle.containsKey(str722)) {
-                }
-                str2 = m61.E;
-                if (bundle.containsKey(str2)) {
-                }
-                f2 = -3.4028235E38f;
-                i2 = Integer.MIN_VALUE;
-                String str9222 = m61.F;
-                if (!bundle.containsKey(str9222)) {
-                }
-                String str10222 = m61.G;
-                float f6222 = bundle.containsKey(str10222) ? bundle.getFloat(str10222) : -3.4028235E38f;
-                str3 = m61.H;
-                if (bundle.containsKey(str3)) {
-                }
-                int i13222 = i3;
-                if (bundle.getBoolean(m61.I, false)) {
-                }
-                String str11222 = m61.J;
-                int i14222 = bundle.containsKey(str11222) ? bundle.getInt(str11222) : Integer.MIN_VALUE;
-                String str12222 = m61.K;
-                if (!bundle.containsKey(str12222)) {
-                }
-                String str13222 = m61.L;
-                return new m61(charSequence, alignment2, alignment4, bitmap, f, i, i11, f4, i12, i2, f2, f5, f6222, r30, i13222, i14222, f7, bundle.containsKey(str13222) ? bundle.getInt(str13222) : 0);
+                float cueSize = bundle.containsKey(m61.F) ? bundle.getFloat(m61.F) : -3.4028235E38f;
+                float bitmapHeight = bundle.containsKey(m61.G) ? bundle.getFloat(m61.G) : -3.4028235E38f;
+                boolean hasWindowColor = bundle.containsKey(m61.H);
+                int windowColor = hasWindowColor ? bundle.getInt(m61.H) : -16777216;
+                boolean windowColorSet = bundle.getBoolean(m61.I, false) && hasWindowColor;
+                int verticalType = bundle.containsKey(m61.J) ? bundle.getInt(m61.J) : Integer.MIN_VALUE;
+                float shearDegrees = bundle.containsKey(m61.K) ? bundle.getFloat(m61.K) : 0.0f;
+                int zIndex = bundle.containsKey(m61.L) ? bundle.getInt(m61.L) : 0;
+                return new m61(cueText, alignment, multiRowAlignment, cueBitmap, line, lineType, lineAnchor, position, positionAnchor, textSizeType, textSize, cueSize, bitmapHeight, windowColorSet, windowColor, verticalType, shearDegrees, zIndex);
             case 2:
                 return Integer.valueOf(((m61) obj).r);
             case 3:
@@ -272,7 +149,7 @@ public final /* synthetic */ class m50 implements f42 {
                 Bundle bundle4 = new Bundle();
                 String str14 = cm6.e;
                 gb5 gb5Var = cm6Var.b;
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>(gb5Var.d);
+                ArrayList<Bundle> arrayList = new ArrayList<>(gb5Var.d);
                 qj2 listIterator = gb5Var.listIterator(0);
                 while (listIterator.hasNext()) {
                     arrayList.add(((bm6) listIterator.next()).c());
@@ -359,27 +236,24 @@ public final /* synthetic */ class m50 implements f42 {
                 zd0 zd0Var = ol3.g;
                 zd0Var.getClass();
                 int length = str19.length() - 1;
-                while (true) {
-                    if (length >= 0) {
-                        if (zd0Var.b(str19.charAt(length))) {
-                            length--;
-                        } else {
-                            b2 = 0;
-                        }
+                while (length >= 0) {
+                    if (!zd0Var.b(str19.charAt(length))) {
+                        b2 = 0;
+                        break;
                     }
+                    length--;
                 }
                 if (b2 != 0 && !str19.isEmpty()) {
                     return str19;
                 }
                 StringBuilder sb = new StringBuilder(str19.length() + 16);
                 sb.append('\"');
-                while (r6 < str19.length()) {
-                    char charAt = str19.charAt(r6);
+                for (int escapeIndex = 0; escapeIndex < str19.length(); escapeIndex++) {
+                    char charAt = str19.charAt(escapeIndex);
                     if (charAt == '\r' || charAt == '\\' || charAt == '\"') {
                         sb.append('\\');
                     }
                     sb.append(charAt);
-                    r6++;
                 }
                 sb.append('\"');
                 return sb.toString();
@@ -412,7 +286,7 @@ public final /* synthetic */ class m50 implements f42 {
                     if (i44Var2 != null) {
                         i44Var.a(Math.max(i44Var.c, i44Var2.c));
                         if (i44Var2.c != 0) {
-                            i5 = -1;
+                            i5 = 0;
                             while (i5 >= 0) {
                                 wy8.j(i5, i44Var2.c);
                                 Object obj3 = i44Var2.a[i5];
@@ -420,6 +294,7 @@ public final /* synthetic */ class m50 implements f42 {
                                 ak2Var.c(i44Var2.b[i5], obj3);
                                 i5++;
                                 if (i5 >= i44Var2.c) {
+                                    i5 = -1;
                                 }
                             }
                         }
@@ -428,8 +303,10 @@ public final /* synthetic */ class m50 implements f42 {
                         ek2 o = ck2Var.o();
                         i44 i44Var3 = ak2Var.a;
                         i44Var3.a(Math.max(i44Var3.c, o.size()));
-                        for (h44 h44Var : ck2Var.o()) {
-                            ak2Var.c(h44Var.a(), h44Var.a);
+                        for (Object entry : ck2Var.o()) {
+                            h44 h44Var = (h44) entry;
+                            Object element = h44Var.a;
+                            ak2Var.c(h44Var.a(), element);
                         }
                     }
                 } else {
@@ -526,8 +403,9 @@ public final /* synthetic */ class m50 implements f42 {
                 s02Var.s = ev3.n(string15);
                 s02Var.t = bundle8.getInt(t02.k0, t02Var.u);
                 ArrayList arrayList2 = new ArrayList();
+                int initializationDataIndex = 0;
                 while (true) {
-                    byte[] byteArray2 = bundle8.getByteArray(t02.l0 + "_" + Integer.toString(r6, 36));
+                    byte[] byteArray2 = bundle8.getByteArray(t02.l0 + "_" + Integer.toString(initializationDataIndex, 36));
                     if (byteArray2 == null) {
                         float f8 = bundle8.getFloat(t02.q0, t02Var.F);
                         if (f8 <= 0.0f) {
@@ -565,7 +443,7 @@ public final /* synthetic */ class m50 implements f42 {
                         return new t02(s02Var);
                     }
                     arrayList2.add(byteArray2);
-                    r6++;
+                    initializationDataIndex++;
                 }
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 return Integer.valueOf(((bm6) obj).c);

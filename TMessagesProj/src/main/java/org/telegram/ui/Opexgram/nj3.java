@@ -204,7 +204,7 @@ public final class nj3 implements y42, qh3 {
         ni3 ni3Var = ((pj3) this.e).o;
         int i = yt2.a;
         di3 di3Var = (di3) ni3Var.b;
-        if (di3Var.k != z) {
+        if (di3Var.k != (z ? 1 : 0)) {
             di3Var.k = z ? 1 : 0;
             synchronized (di3Var.d) {
                 int beginBroadcast = di3Var.f.beginBroadcast() - 1;

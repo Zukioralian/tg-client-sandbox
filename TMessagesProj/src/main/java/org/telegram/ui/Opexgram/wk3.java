@@ -5,7 +5,7 @@ public interface wk3 {
 
     zd3 b();
 
-    void c();
+    void c() throws java.io.IOException;
 
     boolean d();
 

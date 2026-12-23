@@ -13,7 +13,7 @@ public enum r03 implements r45 {
 
     /* JADX WARN: Multi-variable type inference failed */
     r03(int i) {
-        this.a = i;
+        this.a = (byte) i;
     }
 
     public final int a() {

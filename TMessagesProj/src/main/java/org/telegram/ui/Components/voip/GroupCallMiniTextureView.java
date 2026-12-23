@@ -1416,12 +1416,14 @@ public class GroupCallMiniTextureView extends FrameLayout implements GroupCallSt
 
     public void saveThumb() {
         if (participant != null && textureView.renderer.getMeasuredHeight() != 0 && textureView.renderer.getMeasuredWidth() != 0) {
-            getRenderBufferBitmap((bitmap, rotation1) -> {
-                if (bitmap != null && bitmap.getPixel(0, 0) != Color.TRANSPARENT) {
-                    Utilities.stackBlurBitmap(bitmap, Math.max(7, Math.max(bitmap.getWidth(), bitmap.getHeight()) / 180));
-                    AndroidUtilities.runOnUIThread(() -> call.thumbs.put(participant.presentation ? participant.participant.presentationEndpoint : participant.participant.videoEndpoint, bitmap));
-                }
-            });
+            getRenderBufferBitmap(this::onThumbnailCaptured);
+        }
+    }
+
+    public void onThumbnailCaptured(Bitmap bitmap, int rotation) {
+        if (bitmap != null && bitmap.getPixel(0, 0) != Color.TRANSPARENT) {
+            Utilities.stackBlurBitmap(bitmap, Math.max(7, Math.max(bitmap.getWidth(), bitmap.getHeight()) / 180));
+            AndroidUtilities.runOnUIThread(() -> call.thumbs.put(participant.presentation ? participant.participant.presentationEndpoint : participant.participant.videoEndpoint, bitmap));
         }
     }
 

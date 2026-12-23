@@ -112,14 +112,7 @@ public final class il3 {
     /* JADX WARN: Type inference failed for: r1v0, types: [bl3, vk3] */
     public final void e(hl3 hl3Var) {
         z63 z63Var = hl3Var.a;
-        vk3 r1 = new vk3() { // from class: bl3
-            @Override // vk3
-            public final void a(bv bvVar, kg6 kg6Var) {
-                cc6 cc6Var = il3.this.f.h;
-                cc6Var.g(2);
-                cc6Var.h(22);
-            }
-        };
+        bl3 r1 = new bl3(this);
         fl3 fl3Var = new fl3(this, hl3Var);
         this.g.put(hl3Var, new gl3(z63Var, r1, fl3Var));
         Handler handler = new Handler(et6.z(), null);

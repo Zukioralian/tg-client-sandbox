@@ -427,18 +427,13 @@ public final class sb1 implements dl1 {
         } catch (NotProvisionedException unused) {
             this.c.C(this);
             return false;
-        } catch (Exception e) {
-            e = e;
-            if (vk8.b(e)) {
-                k(1, e);
-                return false;
+        } catch (Exception | NoSuchMethodError failure) {
+            if (vk8.b(failure)) {
+                this.c.C(this);
+            } else {
+                k(1, failure);
             }
-            this.c.C(this);
             return false;
-        } catch (NoSuchMethodError e2) {
-            e = e2;
-            if (vk8.b(e)) {
-            }
         }
     }
 

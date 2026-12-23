@@ -44,6 +44,18 @@ public class SearchAdapterHelper {
         int date;
     }
 
+    public static int compareHashtags(HashtagObject left, HashtagObject right) {
+        int leftDate = left.date;
+        int rightDate = right.date;
+        if (leftDate < rightDate) {
+            return 1;
+        }
+        if (leftDate > rightDate) {
+            return -1;
+        }
+        return 0;
+    }
+
     public interface SearchAdapterHelperDelegate {
         void onDataSetChanged(int searchId);
 
@@ -386,15 +398,7 @@ public class SearchAdapterHelper {
                     hashMap.put(hashtagObject.hashtag, hashtagObject);
                 }
                 cursor.dispose();
-                Collections.sort(arrayList, (lhs, rhs) -> {
-                    if (lhs.date < rhs.date) {
-                        return 1;
-                    } else if (lhs.date > rhs.date) {
-                        return -1;
-                    } else {
-                        return 0;
-                    }
-                });
+                Collections.sort(arrayList, SearchAdapterHelper::compareHashtags);
                 AndroidUtilities.runOnUIThread(() -> setHashtags(arrayList, hashMap));
             } catch (Exception e) {
                 FileLog.e(e);

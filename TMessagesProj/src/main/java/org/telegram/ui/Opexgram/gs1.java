@@ -96,7 +96,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         this.c0 = z;
         this.N = mm5Var;
         this.E = bd1Var;
-        this.F = (int) j;
+        this.F = (short) j;
         boolean z4 = false;
         this.W = false;
         this.H = z2;
@@ -265,7 +265,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         return false;
     }
 
-    public final void A0(kg6 kg6Var, uk3 uk3Var, kg6 kg6Var2, uk3 uk3Var2, long j, boolean z) {
+    public final void A0(kg6 kg6Var, uk3 uk3Var, kg6 kg6Var2, uk3 uk3Var2, long j, boolean z) throws gr1 {
         boolean r0 = r0(kg6Var, uk3Var);
         Object obj = uk3Var.a;
         if (!r0) {
@@ -427,7 +427,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    public final void E(int i) {
+    public final void E(int i) throws IOException, gr1 {
         gc5 gc5Var = this.a[i];
         try {
             se3 se3Var = this.y.i;
@@ -459,11 +459,11 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    public final void G() {
+    public final void G() throws gr1 {
         t(this.z.b(), true);
     }
 
-    public final void H(cs1 cs1Var) {
+    public final void H(cs1 cs1Var) throws gr1 {
         kg6 b;
         this.U.a(1);
         int i = cs1Var.a;
@@ -492,7 +492,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         t(b, false);
     }
 
-    public final void I() {
+    public final void I() throws gr1 {
         this.U.a(1);
         M(false, false, false, true);
         dd1 dd1Var = this.f;
@@ -588,7 +588,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    public final void K(int i, int i2, yu5 yu5Var) {
+    public final void K(int i, int i2, yu5 yu5Var) throws gr1 {
         this.U.a(1);
         il3 il3Var = this.z;
         il3Var.getClass();
@@ -598,166 +598,101 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         t(il3Var.b(), false);
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:60:0x016e  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x018d A[ORIG_RETURN, RETURN] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void L() {
-        int i;
-        int i2;
-        boolean z;
-        float f = this.t.getPlaybackParameters().a;
-        ue3 ue3Var = this.y;
-        se3 se3Var = ue3Var.i;
-        se3 f2 = ue3Var.f();
-        lm6 lm6Var = null;
-        se3 se3Var2 = se3Var;
-        boolean z2 = true;
-        while (se3Var2 != null && se3Var2.e) {
-            ix4 ix4Var = this.T;
-            lm6 j = se3Var2.j(f, ix4Var.a, ix4Var.l);
-            lm6 lm6Var2 = se3Var2 == this.y.i ? j : lm6Var;
-            lm6 lm6Var3 = se3Var2.o;
-            is1[] is1VarArr = (is1[]) j.d;
-            boolean z3 = false;
-            if (((is1[]) lm6Var3.d).length == is1VarArr.length) {
-                int i3 = 0;
-                while (i3 < is1VarArr.length) {
-                    if (j.c(lm6Var3, i3)) {
-                        i3++;
-                        lm6Var2 = lm6Var2;
-                        j = j;
-                    }
-                }
-                lm6 lm6Var4 = lm6Var2;
-                if (se3Var2 == f2) {
-                    z2 = false;
-                }
-                se3Var2 = se3Var2.m;
-                lm6Var = lm6Var4;
+    public final void L() throws gr1 {
+        float speed = this.t.getPlaybackParameters().a;
+        se3 period = this.y.i;
+        se3 readingPeriod = this.y.f();
+        boolean changedReadPeriod = true;
+        lm6 playingSelection = null;
+        lm6 selection;
+        while (true) {
+            if (period == null || !period.e) {
+                return;
             }
-            ue3 ue3Var2 = this.y;
-            if (z2) {
-                se3 se3Var3 = ue3Var2.i;
-                boolean z4 = (ue3Var2.s(se3Var3) & 1) != 0;
-                boolean[] zArr = new boolean[this.a.length];
-                lm6Var2.getClass();
-                long a = se3Var3.a(lm6Var2, this.T.s, z4, zArr);
-                ix4 ix4Var2 = this.T;
-                if (ix4Var2.e == 4 || a == ix4Var2.s) {
-                    z = false;
-                } else {
-                    z = false;
-                    z3 = true;
-                }
-                ix4 ix4Var3 = this.T;
-                boolean z5 = z;
-                i = 4;
-                this.T = w(ix4Var3.b, a, ix4Var3.c, ix4Var3.d, z3, 5);
-                if (z3) {
-                    O(a, true);
-                }
-                f();
-                boolean[] zArr2 = new boolean[this.a.length];
-                int i4 = z5;
-                while (true) {
-                    gc5[] gc5VarArr = this.a;
-                    if (i4 >= gc5VarArr.length) {
-                        break;
+            selection = period.j(speed, this.T.a, this.T.l);
+            if (period == this.y.i) {
+                playingSelection = selection;
+            }
+            lm6 previousSelection = period.o;
+            is1[] tracks = (is1[]) selection.d;
+            boolean equivalent = ((is1[]) previousSelection.d).length == tracks.length;
+            for (int i = 0; equivalent && i < tracks.length; i++) {
+                equivalent = selection.c(previousSelection, i);
+            }
+            if (!equivalent) {
+                break;
+            }
+            if (period == readingPeriod) {
+                changedReadPeriod = false;
+            }
+            period = period.m;
+        }
+        if (changedReadPeriod) {
+            se3 playingPeriod = this.y.i;
+            boolean recreateStreams = (this.y.s(playingPeriod) & 1) != 0;
+            boolean[] streamResetFlags = new boolean[this.a.length];
+            playingSelection.getClass();
+            long position = playingPeriod.a(playingSelection, this.T.s, recreateStreams, streamResetFlags);
+            boolean discontinuity = this.T.e != 4 && position != this.T.s;
+            ix4 previous = this.T;
+            this.T = w(previous.b, position, previous.c, previous.d, discontinuity, 5);
+            if (discontinuity) {
+                O(position, true);
+            }
+            f();
+            boolean[] wasEnabled = new boolean[this.a.length];
+            for (int i = 0; i < this.a.length; i++) {
+                gc5 holder = this.a[i];
+                int before = holder.b();
+                wasEnabled[i] = holder.i();
+                ij5 stream = playingPeriod.c[i];
+                cc5 renderer = holder.a;
+                if (gc5.j(renderer)) {
+                    if (stream != renderer.getStream()) {
+                        holder.a(renderer, this.t);
+                    } else if (streamResetFlags[i]) {
+                        renderer.resetPosition(this.i0, true);
                     }
-                    int b = gc5VarArr[i4].b();
-                    zArr2[i4] = this.a[i4].i();
-                    gc5 gc5Var = this.a[i4];
-                    ij5 ij5Var = se3Var3.c[i4];
-                    ed1 ed1Var = this.t;
-                    long j2 = this.i0;
-                    boolean z6 = zArr[i4];
-                    cc5 cc5Var = gc5Var.a;
-                    if (gc5.j(cc5Var)) {
-                        if (ij5Var != cc5Var.getStream()) {
-                            gc5Var.a(cc5Var, ed1Var);
-                        } else if (z6) {
-                            cc5Var.resetPosition(j2, true);
+                }
+                cc5 secondary = holder.c;
+                if (secondary != null && gc5.j(secondary)) {
+                    if (stream != secondary.getStream()) {
+                        holder.a(secondary, this.t);
+                    } else if (streamResetFlags[i]) {
+                        secondary.resetPosition(this.i0, true);
+                    }
+                }
+                if (before - holder.b() > 0) {
+                    F(i, false);
+                }
+                this.g0 -= before - holder.b();
+            }
+            j(this.i0, wasEnabled);
+            Y(playingPeriod);
+        } else {
+            this.y.s(period);
+            if (period.e) {
+                long position = Math.max(period.g.b, this.i0 - period.p);
+                if (this.K) {
+                    for (int i = 0; i < this.a.length; i++) {
+                        if (this.y.k[i] == period && this.a[i].g(period)) {
+                            f();
+                            break;
                         }
                     }
-                    cc5 cc5Var2 = gc5Var.c;
-                    if (cc5Var2 != null && gc5.j(cc5Var2)) {
-                        if (ij5Var != cc5Var2.getStream()) {
-                            gc5Var.a(cc5Var2, ed1Var);
-                        } else if (z6) {
-                            cc5Var2.resetPosition(j2, true);
-                        }
-                    }
-                    if (b - this.a[i4].b() > 0) {
-                        F(i4, z5);
-                    }
-                    this.g0 -= b - this.a[i4].b();
-                    i4++;
                 }
-                j(this.i0, zArr2);
-                Y(se3Var3);
-            } else {
-                i = 4;
-                ue3Var2.s(se3Var2);
-                if (se3Var2.e) {
-                    long max = Math.max(se3Var2.g.b, this.i0 - se3Var2.p);
-                    if (this.K) {
-                        int i5 = 0;
-                        while (true) {
-                            gc5[] gc5VarArr2 = this.a;
-                            if (i5 < gc5VarArr2.length) {
-                                if (this.y.k[i5] == se3Var2 && gc5VarArr2[i5].g(se3Var2)) {
-                                    f();
-                                    break;
-                                }
-                                i5++;
-                            } else {
-                                break;
-                            }
-                        }
-                    }
-                    i2 = 4;
-                    se3Var2.a(j, max, false, new boolean[se3Var2.j.length]);
-                    s(true);
-                    if (this.T.e == i2) {
-                        B();
-                        z0();
-                        this.h.h(2);
-                        return;
-                    }
-                    return;
-                }
+                period.a(selection, position, false, new boolean[period.j.length]);
             }
-            i2 = i;
-            s(true);
-            if (this.T.e == i2) {
-            }
+        }
+        s(true);
+        if (this.T.e != 4) {
+            B();
+            z0();
+            this.h.h(2);
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:36:0x00a3  */
-    /* JADX WARN: Removed duplicated region for block: B:55:0x0135  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x013c  */
-    /* JADX WARN: Removed duplicated region for block: B:61:0x0176  */
-    /* JADX WARN: Removed duplicated region for block: B:85:? A[RETURN, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:86:0x014b  */
-    /* JADX WARN: Removed duplicated region for block: B:87:0x0137  */
-    /* JADX WARN: Removed duplicated region for block: B:91:0x00c8  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void M(boolean z, boolean z2, boolean z3, boolean z4) {
-        long j;
-        long j2;
-        long j3;
-        boolean z5;
-        kg6 kg6Var;
-        kg6 kg6Var2;
-        uk3 uk3Var;
-        cm6 cm6Var;
-        lm6 lm6Var;
-        List list;
+    public final void M(boolean resetRenderers, boolean resetPosition, boolean releaseSources, boolean resetError) {
         this.h.g(2);
         this.Q = false;
         if (this.R != null) {
@@ -766,153 +701,95 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
         this.m0 = null;
         B0(false, true);
-        ed1 ed1Var = this.t;
-        ed1Var.b = false;
-        fh3 fh3Var = (fh3) ed1Var.c;
-        if (fh3Var.a) {
-            fh3Var.a(fh3Var.getPositionUs());
-            fh3Var.a = false;
+        this.t.b = false;
+        fh3 standaloneClock = (fh3) this.t.c;
+        if (standaloneClock.a) {
+            standaloneClock.a(standaloneClock.getPositionUs());
+            standaloneClock.a = false;
         }
         this.i0 = 1000000000000L;
-        for (int i = 0; i < this.a.length; i++) {
-            try {
+        try {
+            for (int i = 0; i < this.a.length; i++) {
                 g(i);
-            } catch (gr1 | RuntimeException e) {
-                ak7.d("ExoPlayerImplInternal", "Disable failed.", e);
             }
+            this.p0 = -9223372036854775807L;
+        } catch (gr1 | RuntimeException error) {
+            ak7.d("ExoPlayerImplInternal", "Disable failed.", error);
         }
-        this.p0 = -9223372036854775807L;
-        if (z) {
-            for (gc5 gc5Var : this.a) {
+        if (resetRenderers) {
+            for (gc5 holder : this.a) {
                 try {
-                    gc5Var.m();
-                } catch (RuntimeException e2) {
-                    ak7.d("ExoPlayerImplInternal", "Reset failed.", e2);
+                    holder.m();
+                } catch (RuntimeException error) {
+                    ak7.d("ExoPlayerImplInternal", "Reset failed.", error);
                 }
             }
         }
         this.g0 = 0;
-        ix4 ix4Var = this.T;
-        uk3 uk3Var2 = ix4Var.b;
-        long j4 = ix4Var.s;
-        if (!this.T.b.c()) {
-            ix4 ix4Var2 = this.T;
-            hg6 hg6Var = this.r;
-            uk3 uk3Var3 = ix4Var2.b;
-            kg6 kg6Var3 = ix4Var2.a;
-            if (!kg6Var3.p() && !kg6Var3.g(uk3Var3.a, hg6Var).f) {
-                j = this.T.s;
-                if (z2) {
-                    j2 = j4;
-                    j3 = j;
-                    z5 = false;
-                } else {
-                    this.h0 = null;
-                    Pair l = l(this.T.a);
-                    uk3Var2 = (uk3) l.first;
-                    long longValue = ((Long) l.second).longValue();
-                    z5 = uk3Var2.equals(this.T.b) ? false : true;
-                    j2 = longValue;
-                    j3 = -9223372036854775807L;
-                }
-                this.y.b();
-                this.a0 = false;
-                kg6Var = this.T.a;
-                if (z3 || !(kg6Var instanceof my4)) {
-                    kg6Var2 = kg6Var;
-                } else {
-                    my4 my4Var = (my4) kg6Var;
-                    yu5 yu5Var = this.z.k;
-                    kg6[] kg6VarArr = my4Var.k;
-                    kg6[] kg6VarArr2 = new kg6[kg6VarArr.length];
-                    for (int i2 = 0; i2 < kg6VarArr.length; i2++) {
-                        kg6VarArr2[i2] = new ly4(kg6VarArr[i2]);
-                    }
-                    kg6Var2 = new my4(kg6VarArr2, my4Var.l, yu5Var);
-                    if (uk3Var2.b != -1) {
-                        kg6Var2.g(uk3Var2.a, this.r);
-                        int i3 = this.r.c;
-                        jg6 jg6Var = this.p;
-                        kg6Var2.m(i3, jg6Var, 0L);
-                        if (jg6Var.a()) {
-                            uk3Var = new uk3(uk3Var2.d, uk3Var2.a);
-                            ix4 ix4Var3 = this.T;
-                            int i4 = ix4Var3.e;
-                            gr1 gr1Var = z4 ? null : ix4Var3.f;
-                            if (z5) {
-                                cm6Var = cm6.d;
-                                lm6Var = this.e;
-                                qj2 qj2Var = sj2.b;
-                                list = gb5.e;
-                            } else {
-                                cm6Var = ix4Var3.h;
-                                lm6Var = ix4Var3.i;
-                                list = ix4Var3.j;
-                            }
-                            this.T = new ix4(kg6Var2, uk3Var, j3, j2, i4, gr1Var, false, cm6Var, lm6Var, list, uk3Var, ix4Var3.l, ix4Var3.m, ix4Var3.n, ix4Var3.o, j2, 0L, j2, 0L, false);
-                            if (z3) {
-                                ue3 ue3Var = this.y;
-                                if (!ue3Var.q.isEmpty()) {
-                                    ArrayList arrayList = new ArrayList();
-                                    for (int i5 = 0; i5 < ue3Var.q.size(); i5++) {
-                                        ((se3) ue3Var.q.get(i5)).i();
-                                    }
-                                    ue3Var.q = arrayList;
-                                    ue3Var.m = null;
-                                    ue3Var.p();
-                                }
-                                il3 il3Var = this.z;
-                                HashMap hashMap = il3Var.g;
-                                for (gl3 gl3Var : hashMap.values()) {
-                                    try {
-                                        ((bv) gl3Var.a).q(gl3Var.b);
-                                    } catch (RuntimeException e3) {
-                                        ak7.d("MediaSourceList", "Failed to release child source.", e3);
-                                    }
-                                    wk3 wk3Var = gl3Var.a;
-                                    fl3 fl3Var = gl3Var.c;
-                                    ((bv) wk3Var).t(fl3Var);
-                                    ((bv) gl3Var.a).s(fl3Var);
-                                }
-                                hashMap.clear();
-                                il3Var.h.clear();
-                                il3Var.l = false;
-                                return;
-                            }
-                            return;
-                        }
-                    }
-                }
-                uk3Var = uk3Var2;
-                ix4 ix4Var32 = this.T;
-                int i42 = ix4Var32.e;
-                if (z4) {
-                }
-                if (z5) {
-                }
-                this.T = new ix4(kg6Var2, uk3Var, j3, j2, i42, gr1Var, false, cm6Var, lm6Var, list, uk3Var, ix4Var32.l, ix4Var32.m, ix4Var32.n, ix4Var32.o, j2, 0L, j2, 0L, false);
-                if (z3) {
-                }
-            }
-        }
-        j = this.T.c;
-        if (z2) {
+        uk3 periodId = this.T.b;
+        long position = this.T.s;
+        kg6 timeline = this.T.a;
+        long requestedPosition = periodId.c() || timeline.p() || timeline.g(periodId.a, this.r).f
+                ? this.T.c : this.T.s;
+        boolean resetTracks = false;
+        if (resetPosition) {
+            this.h0 = null;
+            Pair first = l(timeline);
+            periodId = (uk3) first.first;
+            position = ((Long) first.second).longValue();
+            requestedPosition = -9223372036854775807L;
+            resetTracks = !periodId.equals(this.T.b);
         }
         this.y.b();
         this.a0 = false;
-        kg6Var = this.T.a;
-        if (z3) {
+        timeline = this.T.a;
+        if (releaseSources && timeline instanceof my4) {
+            my4 playlist = (my4) timeline;
+            kg6[] children = new kg6[playlist.k.length];
+            for (int i = 0; i < children.length; i++) {
+                children[i] = new ly4(playlist.k[i]);
+            }
+            timeline = new my4(children, playlist.l, this.z.k);
+            if (periodId.b != -1) {
+                timeline.g(periodId.a, this.r);
+                timeline.m(this.r.c, this.p, 0L);
+                if (this.p.a()) {
+                    periodId = new uk3(periodId.d, periodId.a);
+                }
+            }
         }
-        kg6Var2 = kg6Var;
-        uk3Var = uk3Var2;
-        ix4 ix4Var322 = this.T;
-        int i422 = ix4Var322.e;
-        if (z4) {
-        }
-        if (z5) {
-        }
-        this.T = new ix4(kg6Var2, uk3Var, j3, j2, i422, gr1Var, false, cm6Var, lm6Var, list, uk3Var, ix4Var322.l, ix4Var322.m, ix4Var322.n, ix4Var322.o, j2, 0L, j2, 0L, false);
-        if (z3) {
+        ix4 previous = this.T;
+        this.T = new ix4(timeline, periodId, requestedPosition, position, previous.e,
+                resetError ? null : previous.f, false,
+                resetTracks ? cm6.d : previous.h, resetTracks ? this.e : previous.i,
+                resetTracks ? gb5.e : previous.j, periodId, previous.l, previous.m,
+                previous.n, previous.o, position, 0L, position, 0L, false);
+        if (releaseSources) {
+            ue3 queue = this.y;
+            if (!queue.q.isEmpty()) {
+                ArrayList released = new ArrayList();
+                for (int i = 0; i < queue.q.size(); i++) {
+                    ((se3) queue.q.get(i)).i();
+                }
+                queue.q = released;
+                queue.m = null;
+                queue.p();
+            }
+            il3 sources = this.z;
+            HashMap sourceMap = sources.g;
+            for (Object value : sourceMap.values()) {
+                gl3 child = (gl3) value;
+                try {
+                    ((bv) child.a).q(child.b);
+                } catch (RuntimeException error) {
+                    ak7.d("MediaSourceList", "Failed to release child source.", error);
+                }
+                ((bv) child.a).t(child.c);
+                ((bv) child.a).s(child.c);
+            }
+            sourceMap.clear();
+            sources.h.clear();
+            sources.l = false;
         }
     }
 
@@ -921,7 +798,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         this.X = se3Var != null && se3Var.g.h && this.W;
     }
 
-    public final void O(long j, boolean z) {
+    public final void O(long j, boolean z) throws gr1 {
         se3 se3Var = this.y.i;
         long j2 = j + (se3Var == null ? 1000000000000L : se3Var.p);
         this.i0 = j2;
@@ -933,7 +810,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
                 c.resetPosition(j3, z);
             }
         }
-        for (se3 se3Var2 = r0.i; se3Var2 != null; se3Var2 = se3Var2.m) {
+        for (se3 se3Var2 = this.y.i; se3Var2 != null; se3Var2 = se3Var2.m) {
             for (is1 is1Var : (is1[]) se3Var2.o.d) {
                 if (is1Var != null) {
                     is1Var.r();
@@ -956,42 +833,41 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    public final void S(long j) {
-        boolean z = this.H;
-        long j2 = s0;
-        if (!z) {
-            if (!this.P) {
-                if (this.T.e != 3 || q0()) {
-                    r2 = j2;
+    public final void S(long operationStartTime) {
+        long interval = 1000L;
+        if (!this.H && !this.P) {
+            if (this.T.e != 3 || q0()) {
+                interval = s0;
+            }
+        } else {
+            if (!this.H) {
+                this.O.getClass();
+            }
+            if (this.T.e != 3) {
+                interval = s0;
+            }
+            for (gc5 holder : this.a) {
+                cc5 renderer = holder.a;
+                long duration = gc5.j(renderer)
+                        ? renderer.getDurationToProgressUs(this.i0, this.j0) : Long.MAX_VALUE;
+                cc5 secondary = holder.c;
+                if (secondary != null && secondary.getState() != 0) {
+                    duration = Math.min(duration, secondary.getDurationToProgressUs(this.i0, this.j0));
                 }
-                this.h.a.sendEmptyMessageAtTime(2, j + r2);
+                interval = Math.min(interval, et6.i0(duration));
             }
-            this.O.getClass();
-        }
-        r2 = this.T.e != 3 ? j2 : 1000L;
-        for (gc5 gc5Var : this.a) {
-            long j3 = this.i0;
-            long j4 = this.j0;
-            cc5 cc5Var = gc5Var.c;
-            cc5 cc5Var2 = gc5Var.a;
-            long durationToProgressUs = gc5.j(cc5Var2) ? cc5Var2.getDurationToProgressUs(j3, j4) : Long.MAX_VALUE;
-            if (cc5Var != null && cc5Var.getState() != 0) {
-                durationToProgressUs = Math.min(durationToProgressUs, cc5Var.getDurationToProgressUs(j3, j4));
-            }
-            r2 = Math.min(r2, et6.i0(durationToProgressUs));
-        }
-        if (this.T.m()) {
-            se3 se3Var = this.y.i;
-            if ((se3Var != null ? se3Var.m : null) != null) {
-                if ((et6.T(r2) * this.T.o.a) + this.i0 >= r1.e()) {
-                    r2 = Math.min(r2, j2);
+            if (this.T.m()) {
+                se3 playing = this.y.i;
+                se3 next = playing == null ? null : playing.m;
+                if (next != null && this.i0 + et6.T(interval) * this.T.o.a >= next.e()) {
+                    interval = Math.min(interval, s0);
                 }
             }
         }
-        this.h.a.sendEmptyMessageAtTime(2, j + r2);
+        this.h.a.sendEmptyMessageAtTime(2, operationStartTime + interval);
     }
 
-    public final void T(boolean z) {
+    public final void T(boolean z) throws gr1 {
         uk3 uk3Var = this.y.i.g.a;
         long V = V(uk3Var, this.T.s, true, false);
         if (V != this.T.s) {
@@ -1000,196 +876,82 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(15:28|(7:(5:67|68|(1:90)(3:74|(1:78)|79)|80|(1:89)(4:86|87|19|20))(1:30)|46|47|48|18|19|20)|31|32|(1:34)(1:63)|35|36|(1:38)(1:61)|39|40|41|42|43|44|45) */
-    /* JADX WARN: Code restructure failed: missing block: B:56:0x0193, code lost:
-
-        r0 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x0194, code lost:
-
-        r2 = r3;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:58:0x0195, code lost:
-
-        r5 = r10;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:60:0x0197, code lost:
-
-        r0 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:64:0x0199, code lost:
-
-        r0 = th;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void U(fs1 fs1Var) {
-        uk3 u;
-        boolean z;
-        long j;
-        long j2;
-        boolean z2;
-        uk3 uk3Var;
-        long j3;
-        long j4;
-        long j5;
-        long j6;
-        ix4 ix4Var;
-        int i;
-        long j7;
-        int i2;
-        long j8;
-        uk3 uk3Var2;
-        long j9;
-        long V;
-        ix4 ix4Var2;
-        uk3 uk3Var3;
-        kg6 kg6Var;
-        long j10;
-        gs1 gs1Var = this;
-        if (gs1Var.Q) {
-            if (gs1Var.R != null) {
-                gs1Var.S++;
-                gs1Var.U.a(1);
+    public final void U(fs1 seek) throws gr1 {
+        if (this.Q) {
+            if (this.R != null) {
+                this.S++;
+                this.U.a(1);
             }
-            gs1Var.R = fs1Var;
+            this.R = seek;
             return;
         }
-        gs1Var.U.a(1);
-        Pair Q = Q(gs1Var.T.a, fs1Var, true, gs1Var.b0, gs1Var.c0, gs1Var.p, gs1Var.r);
-        if (Q == null) {
-            Pair l = gs1Var.l(gs1Var.T.a);
-            u = (uk3) l.first;
-            j2 = ((Long) l.second).longValue();
-            z = !gs1Var.T.a.p();
-            j = -9223372036854775807L;
+        this.U.a(1);
+        Pair resolved = Q(this.T.a, seek, true, this.b0, this.c0, this.p, this.r);
+        uk3 periodId;
+        long position;
+        long requestedPosition;
+        boolean adjusted;
+        if (resolved == null) {
+            Pair first = l(this.T.a);
+            periodId = (uk3) first.first;
+            position = ((Long) first.second).longValue();
+            requestedPosition = -9223372036854775807L;
+            adjusted = !this.T.a.p();
         } else {
-            Object obj = Q.first;
-            long longValue = ((Long) Q.second).longValue();
-            long j11 = fs1Var.c == -9223372036854775807L ? -9223372036854775807L : longValue;
-            ue3 ue3Var = gs1Var.y;
-            ix4 ix4Var3 = gs1Var.T;
-            u = ue3Var.u(ix4Var3, ix4Var3.a, obj, longValue, true, false);
-            if (u.c()) {
-                gs1Var.T.a.g(u.a, gs1Var.r);
-                if (gs1Var.r.e(u.b) == u.c) {
-                    gs1Var.r.getClass();
-                    t6 t6Var = t6.c;
+            long contentPosition = ((Long) resolved.second).longValue();
+            requestedPosition = seek.c == -9223372036854775807L ? -9223372036854775807L : contentPosition;
+            periodId = this.y.u(this.T, this.T.a, resolved.first, contentPosition, true, false);
+            if (periodId.c()) {
+                this.T.a.g(periodId.a, this.r);
+                if (this.r.e(periodId.b) == periodId.c) {
+                    this.r.getClass();
+                    t6 unused = t6.c;
                 }
-                gs1Var.r.getClass();
-                t6.c.a(u.b).getClass();
-                z = true;
-                j = Math.max(j11, 0L);
-                j2 = 0;
+                this.r.getClass();
+                t6.c.a(periodId.b).getClass();
+                position = 0L;
+                adjusted = true;
+                requestedPosition = Math.max(requestedPosition, 0L);
             } else {
-                z = fs1Var.c == -9223372036854775807L;
-                j = j11;
-                j2 = longValue;
+                position = contentPosition;
+                adjusted = seek.c == -9223372036854775807L;
             }
         }
         try {
-            try {
-                if (gs1Var.T.a.p()) {
-                    gs1Var.h0 = fs1Var;
-                } else {
-                    ix4 ix4Var4 = gs1Var.T;
-                    if (Q == null) {
-                        if (ix4Var4.e != 1) {
-                            gs1Var.m0(4);
+            if (this.T.a.p()) {
+                this.h0 = seek;
+            } else if (resolved == null) {
+                if (this.T.e != 1) {
+                    m0(4);
+                }
+                M(false, true, false, true);
+            } else {
+                long seekPosition = position;
+                if (periodId.equals(this.T.b)) {
+                    se3 playing = this.y.i;
+                    if (playing != null && playing.e && seekPosition != 0) {
+                        if (this.P && this.p.l != -9223372036854775807L) {
+                            this.O.getClass();
                         }
-                        gs1Var.M(false, true, false, true);
-                    } else {
-                        try {
-                            if (u.equals(ix4Var4.b)) {
-                                try {
-                                    se3 se3Var = gs1Var.y.i;
-                                    if (se3Var == null || !se3Var.e || j2 == 0) {
-                                        j6 = j2;
-                                    } else {
-                                        w63 w63Var = se3Var.a;
-                                        long j12 = gs1Var.p.l;
-                                        if (gs1Var.P && j12 != -9223372036854775807L) {
-                                            gs1Var.O.getClass();
-                                        }
-                                        j6 = w63Var.h(j2, gs1Var.N);
-                                    }
-                                    if (et6.i0(j6) == et6.i0(gs1Var.T.s) && ((i = (ix4Var = gs1Var.T).e) == 2 || i == 3)) {
-                                        j7 = ix4Var.s;
-                                        i2 = 2;
-                                        j8 = j7;
-                                        z2 = z;
-                                        uk3Var2 = u;
-                                        j9 = j;
-                                        gs1Var.T = gs1Var.w(uk3Var2, j7, j9, j8, z2, i2);
-                                    }
-                                    z2 = z;
-                                    uk3Var = u;
-                                    j5 = j;
-                                } catch (Throwable th) {
-                                    th = th;
-                                    z2 = z;
-                                    uk3Var = u;
-                                    j5 = j;
-                                    j3 = j5;
-                                    j4 = j2;
-                                    gs1Var.T = gs1Var.w(uk3Var, j4, j3, j4, z2, 2);
-                                    throw th;
-                                }
-                            } else {
-                                z2 = z;
-                                uk3Var = u;
-                                j5 = j;
-                                j6 = j2;
-                            }
-                            gs1Var.A0(kg6Var, uk3Var3, kg6Var, ix4Var2.b, j10, true);
-                            uk3Var2 = uk3Var3;
-                            j9 = j10;
-                            j7 = V;
-                            i2 = 2;
-                            j8 = j7;
-                            gs1Var = this;
-                            gs1Var.T = gs1Var.w(uk3Var2, j7, j9, j8, z2, i2);
-                        } catch (Throwable th2) {
-                            th = th2;
-                            uk3Var = uk3Var3;
-                            j3 = j10;
-                            j4 = V;
-                            gs1Var.T = gs1Var.w(uk3Var, j4, j3, j4, z2, 2);
-                            throw th;
-                        }
-                        V = gs1Var.V(uk3Var, j6, gs1Var.y(), gs1Var.T.e == 4);
-                        z2 |= j2 != V;
-                        ix4Var2 = gs1Var.T;
-                        uk3Var3 = uk3Var;
-                        kg6Var = ix4Var2.a;
-                        j10 = j5;
+                        seekPosition = playing.a.h(seekPosition, this.N);
+                    }
+                    if (et6.i0(seekPosition) == et6.i0(this.T.s) && (this.T.e == 2 || this.T.e == 3)) {
+                        position = this.T.s;
+                        return;
                     }
                 }
-                z2 = z;
-                uk3Var2 = u;
-                j7 = j2;
-                j9 = j;
-                i2 = 2;
-                j8 = j7;
-                gs1Var = this;
-                gs1Var.T = gs1Var.w(uk3Var2, j7, j9, j8, z2, i2);
-            } catch (Throwable th3) {
-                th = th3;
-                z2 = z;
-                uk3Var = u;
-                j4 = j2;
-                j3 = j;
+                long newPosition = V(periodId, seekPosition, y(), this.T.e == 4);
+                adjusted |= position != newPosition;
+                position = newPosition;
+                ix4 previous = this.T;
+                A0(previous.a, periodId, previous.a, previous.b, requestedPosition, true);
             }
-        } catch (Throwable th4) {
-            th = th4;
-            z2 = z;
-            uk3Var = u;
-            j3 = j;
+        } finally {
+            this.T = w(periodId, position, requestedPosition, position, adjusted, 2);
         }
     }
 
-    public final long V(uk3 uk3Var, long j, boolean z, boolean z2) {
+    public final long V(uk3 uk3Var, long j, boolean z, boolean z2) throws gr1 {
         ue3 ue3Var;
         u0();
         boolean z3 = true;
@@ -1272,7 +1034,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         return j;
     }
 
-    public final void W(iy4 iy4Var) {
+    public final void W(iy4 iy4Var) throws gr1 {
         iy4Var.getClass();
         cc6 cc6Var = this.h;
         if (iy4Var.e != this.n) {
@@ -1318,7 +1080,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void Z(fm fmVar, boolean z) {
+    public final void Z(fm fmVar, boolean z) throws gr1 {
         byte b;
         lx5 lx5Var;
         gs1 gs1Var;
@@ -1389,7 +1151,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         this.h.c(8, re3Var).b();
     }
 
-    public final void a0(int i) {
+    public final void a0(int i) throws gr1 {
         for (gc5 gc5Var : this.a) {
             cc5 cc5Var = gc5Var.a;
             if (cc5Var.getTrackType() == 1 || cc5Var.getTrackType() == 2) {
@@ -1421,7 +1183,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    public final void c(bs1 bs1Var, int i) {
+    public final void c(bs1 bs1Var, int i) throws gr1 {
         this.U.a(1);
         il3 il3Var = this.z;
         if (i == -1) {
@@ -1430,7 +1192,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         t(il3Var.a(i, bs1Var.a, bs1Var.b), false);
     }
 
-    public final void c0(zr1 zr1Var) {
+    public final void c0(zr1 zr1Var) throws gr1 {
         for (gc5 gc5Var : this.a) {
             cc5 cc5Var = gc5Var.a;
             if (cc5Var.getTrackType() == 4) {
@@ -1443,7 +1205,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    public final void d() {
+    public final void d() throws gr1 {
         for (gc5 gc5Var : this.a) {
             wk5 wk5Var = this.P ? this.O : null;
             gc5Var.a.handleMessage(18, wk5Var);
@@ -1454,7 +1216,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    public final void d0(bs1 bs1Var) {
+    public final void d0(bs1 bs1Var) throws gr1 {
         this.U.a(1);
         int i = bs1Var.c;
         yu5 yu5Var = bs1Var.b;
@@ -1479,7 +1241,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         return false;
     }
 
-    public final void e0(boolean z) {
+    public final void e0(boolean z) throws gr1 {
         this.W = z;
         N();
         if (this.X && y()) {
@@ -1488,44 +1250,36 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    public final void f() {
-        cc5 cc5Var;
-        if (this.K && e()) {
-            for (gc5 gc5Var : this.a) {
-                int b = gc5Var.b();
-                ed1 ed1Var = this.t;
-                if (gc5Var.f()) {
-                    byte b2 = gc5Var.d;
-                    byte b3 = 1;
-                    boolean z = b2 == 5 || b2 == 2;
-                    if (b2 != 5 && b2 != 3) {
-                        b3 = 0;
-                    }
-                    if (z) {
-                        try {
-                            cc5Var = gc5Var.a;
-                        } catch (RuntimeException e) {
-                            ak7.d("RendererHolder", "Disable prewarming failed.", e);
-                        }
-                    } else {
-                        cc5Var = gc5Var.c;
-                        cc5Var.getClass();
-                    }
-                    gc5Var.a(cc5Var, ed1Var);
-                    try {
-                        gc5Var.k(z);
-                    } catch (RuntimeException e2) {
-                        ak7.d("RendererHolder", "Reset prewarming failed.", e2);
-                    }
-                    gc5Var.d = b3;
-                }
-                this.g0 -= b - gc5Var.b();
-            }
-            this.p0 = -9223372036854775807L;
+    public final void f() throws gr1 {
+        if (!this.K || !e()) {
+            return;
         }
+        for (gc5 holder : this.a) {
+            int before = holder.b();
+            if (holder.f()) {
+                byte state = holder.d;
+                boolean primary = state == 5 || state == 2;
+                byte remainingState = state == 5 || state == 3 ? (byte) 1 : (byte) 0;
+                try {
+                    cc5 renderer = primary ? holder.a : holder.c;
+                    renderer.getClass();
+                    holder.a(renderer, this.t);
+                } catch (RuntimeException error) {
+                    ak7.d("RendererHolder", "Disable prewarming failed.", error);
+                }
+                try {
+                    holder.k(primary);
+                } catch (RuntimeException error) {
+                    ak7.d("RendererHolder", "Reset prewarming failed.", error);
+                }
+                holder.d = remainingState;
+            }
+            this.g0 -= before - holder.b();
+        }
+        this.p0 = -9223372036854775807L;
     }
 
-    public final void f0(jx4 jx4Var) {
+    public final void f0(jx4 jx4Var) throws gr1 {
         this.h.g(16);
         ed1 ed1Var = this.t;
         ed1Var.setPlaybackParameters(jx4Var);
@@ -1533,7 +1287,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         v(playbackParameters, playbackParameters.a, true, true);
     }
 
-    public final void g(int i) {
+    public final void g(int i) throws gr1 {
         gc5[] gc5VarArr = this.a;
         int b = gc5VarArr[i].b();
         gc5 gc5Var = gc5VarArr[i];
@@ -1578,181 +1332,68 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         ue3Var.p();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:489:0x08a0, code lost:
-
-        if (r4 >= r5.c) goto L468;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x02fb, code lost:
-
-        if (((long) ((r4.e() - r30.i0) / r30.t.getPlaybackParameters().a)) <= r18) goto L151;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:202:0x04be  */
-    /* JADX WARN: Removed duplicated region for block: B:247:0x0551  */
-    /* JADX WARN: Removed duplicated region for block: B:258:0x056d  */
-    /* JADX WARN: Removed duplicated region for block: B:348:0x0935  */
-    /* JADX WARN: Removed duplicated region for block: B:371:0x09a5  */
-    /* JADX WARN: Removed duplicated region for block: B:376:0x09b3  */
-    /* JADX WARN: Removed duplicated region for block: B:382:0x09c2  */
-    /* JADX WARN: Removed duplicated region for block: B:385:0x09cd  */
-    /* JADX WARN: Removed duplicated region for block: B:406:0x07ae  */
-    /* JADX WARN: Removed duplicated region for block: B:422:0x08f1  */
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0293  */
-    /* JADX WARN: Removed duplicated region for block: B:476:0x0864  */
-    /* JADX WARN: Removed duplicated region for block: B:480:0x0877  */
-    /* JADX WARN: Removed duplicated region for block: B:486:0x0889  */
-    /* JADX WARN: Removed duplicated region for block: B:488:0x088f  */
-    /* JADX WARN: Removed duplicated region for block: B:490:0x088c  */
-    /* JADX WARN: Removed duplicated region for block: B:492:0x086c  */
-    /* JADX WARN: Removed duplicated region for block: B:499:0x08ca  */
-    /* JADX WARN: Removed duplicated region for block: B:506:0x0579  */
-    /* JADX WARN: Removed duplicated region for block: B:509:0x0598  */
-    /* JADX WARN: Removed duplicated region for block: B:519:0x05d5  */
-    /* JADX WARN: Removed duplicated region for block: B:556:0x062d  */
-    /* JADX WARN: Removed duplicated region for block: B:560:0x0638  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void h() {
-        long j;
-        int i;
-        boolean z;
-        boolean z2;
-        long j2;
-        boolean z3;
-        ix4 ix4Var;
-        long j3;
-        boolean z4;
-        boolean z5;
-        long j4;
-        boolean z6;
-        boolean z7;
-        ix4 ix4Var2;
-        int i2;
-        long j5;
-        te3 e;
-        se3 se3Var;
-        long j6;
-        int i3;
-        se3 d;
-        se3 d2;
-        byte b;
-        gc5[] gc5VarArr;
-        ue3 ue3Var;
-        boolean z8;
-        se3 se3Var2;
-        se3 se3Var3;
-        int i4;
-        se3 a;
-        boolean z9;
-        byte b2;
-        int i5;
-        int i6;
-        int i7;
-        boolean z10;
-        se3[] se3VarArr;
-        byte b3;
-        se3 se3Var4;
-        byte b4;
-        byte b5;
-        se3 c;
-        se3 se3Var5;
-        boolean z11;
-        lm6 lm6Var;
-        long j7;
-        boolean z12;
+    public final void h() throws gr1, IOException {
         this.w.getClass();
-        long uptimeMillis = SystemClock.uptimeMillis();
+        long operationStart = SystemClock.uptimeMillis();
         this.h.g(2);
-        ix4 ix4Var3 = this.T;
-        int i8 = ix4Var3.e;
-        if (i8 == 1 || i8 == 4) {
+        if (this.T.e == 1 || this.T.e == 4) {
             return;
         }
-        int i9 = 0;
-        if (ix4Var3.a.p() || !this.z.l) {
-            j = uptimeMillis;
-            i = 5;
-        } else {
+        if (!this.T.a.p() && this.z.l) {
             this.y.r(this.i0);
-            ue3 ue3Var2 = this.y;
-            se3 se3Var6 = ue3Var2.l;
-            if (se3Var6 == null || (!se3Var6.g.i && se3Var6.g() && ue3Var2.l.g.e != -9223372036854775807L && ue3Var2.n < 100)) {
-                ue3 ue3Var3 = this.y;
-                long j8 = this.i0;
-                ix4 ix4Var4 = this.T;
-                j5 = -9223372036854775807L;
-                se3 se3Var7 = ue3Var3.l;
-                if (se3Var7 == null) {
-                    j = uptimeMillis;
-                    e = ue3Var3.h(ix4Var4.a, ix4Var4.b, ix4Var4.c, ix4Var4.s, -9223372036854775807L);
-                } else {
-                    j = uptimeMillis;
-                    e = ue3Var3.e(ix4Var4.a, se3Var7, j8);
-                }
-                if (e != null) {
-                    ue3 ue3Var4 = this.y;
-                    se3 se3Var8 = ue3Var4.l;
-                    long j9 = se3Var8 == null ? 1000000000000L : (se3Var8.p + se3Var8.g.e) - e.b;
-                    int i10 = 0;
-                    while (true) {
-                        if (i10 >= ue3Var4.q.size()) {
-                            se3Var = null;
+            ue3 queue = this.y;
+            se3 loading = queue.l;
+            if (loading == null || (!loading.g.i && loading.g()
+                    && loading.g.e != -9223372036854775807L && queue.n < 100)) {
+                te3 nextInfo = loading == null
+                        ? queue.h(this.T.a, this.T.b, this.T.c, this.T.s, -9223372036854775807L)
+                        : queue.e(this.T.a, loading, this.i0);
+                if (nextInfo != null) {
+                    long offset = loading == null ? 1000000000000L
+                            : loading.p + loading.g.e - nextInfo.b;
+                    se3 next = null;
+                    for (int i = 0; i < queue.q.size(); i++) {
+                        te3 cached = ((se3) queue.q.get(i)).g;
+                        if ((cached.e == -9223372036854775807L || cached.e == nextInfo.e)
+                                && cached.b == nextInfo.b && cached.a.equals(nextInfo.a)) {
+                            next = (se3) queue.q.remove(i);
                             break;
                         }
-                        te3 te3Var = ((se3) ue3Var4.q.get(i10)).g;
-                        long j10 = te3Var.e;
-                        long j11 = e.e;
-                        if ((j10 == -9223372036854775807L || j10 == j11) && te3Var.b == e.b && te3Var.a.equals(e.a)) {
-                            se3Var = (se3) ue3Var4.q.remove(i10);
-                            break;
-                        }
-                        i10++;
                     }
-                    if (se3Var == null) {
-                        gs1 gs1Var = (gs1) ue3Var4.e.b;
-                        ec5[] ec5VarArr = gs1Var.b;
-                        d63 d63Var = gs1Var.d;
-                        dd1 dd1Var = gs1Var.f;
-                        ey4 ey4Var = gs1Var.G;
-                        dd1Var.getClass();
-                        di diVar = new di(dd1Var, ey4Var);
-                        il3 il3Var = gs1Var.z;
-                        lm6 lm6Var2 = gs1Var.e;
-                        gs1Var.o0.getClass();
-                        se3Var = new se3(ec5VarArr, j9, d63Var, diVar, il3Var, e, lm6Var2);
+                    if (next == null) {
+                        gs1 owner = (gs1) queue.e.b;
+                        owner.f.getClass();
+                        di allocator = new di(owner.f, owner.G);
+                        owner.o0.getClass();
+                        next = new se3(owner.b, offset, owner.d, allocator, owner.z, nextInfo, owner.e);
                     } else {
-                        se3Var.g = e;
-                        se3Var.p = j9;
+                        next.g = nextInfo;
+                        next.p = offset;
                     }
-                    se3 se3Var9 = ue3Var4.l;
-                    if (se3Var9 == null) {
-                        ue3Var4.i = se3Var;
-                        Arrays.fill(ue3Var4.j, se3Var);
-                        Arrays.fill(ue3Var4.k, se3Var);
-                    } else if (se3Var != se3Var9.m) {
-                        se3Var9.b();
-                        se3Var9.m = se3Var;
-                        se3Var9.c();
+                    if (loading == null) {
+                        queue.i = next;
+                        Arrays.fill(queue.j, next);
+                        Arrays.fill(queue.k, next);
+                    } else if (next != loading.m) {
+                        loading.b();
+                        loading.m = next;
+                        loading.c();
                     }
-                    ue3Var4.o = null;
-                    ue3Var4.l = se3Var;
-                    ue3Var4.n++;
-                    ue3Var4.q();
-                    if (!se3Var.d) {
-                        long j12 = e.b;
-                        se3Var.d = true;
-                        se3Var.a.q(this, j12);
-                    } else if (se3Var.e) {
-                        this.h.c(8, se3Var.a).b();
+                    queue.o = null;
+                    queue.l = next;
+                    queue.n++;
+                    queue.q();
+                    if (!next.d) {
+                        next.d = true;
+                        next.a.q(this, nextInfo.b);
+                    } else if (next.e) {
+                        this.h.c(8, next.a).b();
                     }
-                    if (this.y.i == se3Var) {
-                        O(e.b, true);
+                    if (this.y.i == next) {
+                        O(nextInfo.b, true);
                     }
                     s(false);
                 }
-            } else {
-                j5 = -9223372036854775807L;
-                j = uptimeMillis;
             }
             if (this.a0) {
                 this.a0 = x(this.y.l);
@@ -1760,716 +1401,428 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
             } else {
                 B();
             }
-            ue3 ue3Var5 = this.y;
-            long j13 = 10000000;
-            if (!this.X && this.K && !this.q0 && !e() && (c = ue3Var5.c()) != null && c == ue3Var5.d() && (se3Var5 = c.m) != null && (z11 = se3Var5.e)) {
-                wy8.p(z11);
-                if (((long) ((se3Var5.e() - this.i0) / this.t.getPlaybackParameters().a)) > 10000000) {
-                    j6 = 10000000;
-                    i3 = 0;
-                } else {
-                    int i11 = 0;
-                    while (true) {
-                        se3[] se3VarArr2 = ue3Var5.k;
-                        if (i11 >= se3VarArr2.length) {
-                            break;
-                        }
-                        se3 se3Var10 = se3VarArr2[i11];
-                        se3Var10.getClass();
-                        se3VarArr2[i11] = se3Var10.m;
-                        ue3Var5.q();
-                        i11++;
+            queue = this.y;
+            se3 prewarming = queue.c();
+            if (!this.X && this.K && !this.q0 && !e() && prewarming != null
+                    && prewarming == queue.d() && prewarming.m != null && prewarming.m.e) {
+                se3 next = prewarming.m;
+                wy8.p(next.e);
+                if ((long) ((next.e() - this.i0) / this.t.getPlaybackParameters().a) <= 10000000L) {
+                    for (int i = 0; i < queue.k.length; i++) {
+                        queue.k[i].getClass();
+                        queue.k[i] = queue.k[i].m;
+                        queue.q();
                     }
-                    gc5[] gc5VarArr2 = this.a;
-                    i9 = 0;
-                    se3 c2 = ue3Var5.c();
-                    if (c2 != null) {
-                        lm6 lm6Var3 = c2.o;
-                        boolean z13 = false;
-                        while (i9 < gc5VarArr2.length) {
-                            if (lm6Var3.d(i9)) {
-                                gc5 gc5Var = gc5VarArr2[i9];
-                                if (gc5Var.c == null || gc5Var.f()) {
-                                    lm6Var = lm6Var3;
-                                    j7 = j13;
-                                    z12 = false;
+                    prewarming = queue.c();
+                    if (prewarming != null) {
+                        lm6 selection = prewarming.o;
+                        for (int i = 0; i < this.a.length; i++) {
+                            gc5 holder = this.a[i];
+                            if (selection.d(i) && holder.c != null && !holder.f()) {
+                                wy8.p(!holder.f());
+                                if (gc5.j(holder.a)) {
+                                    holder.d = (byte) 4;
+                                } else if (holder.c != null && holder.c.getState() != 0) {
+                                    holder.d = (byte) 5;
                                 } else {
-                                    gc5 gc5Var2 = gc5VarArr2[i9];
-                                    wy8.p(!gc5Var2.f());
-                                    if (gc5.j(gc5Var2.a)) {
-                                        gc5Var2.d = (byte) 4;
-                                    } else {
-                                        cc5 cc5Var = gc5Var2.c;
-                                        if (cc5Var != null && cc5Var.getState() != 0) {
-                                            gc5Var2.d = (byte) 5;
-                                        } else if (gc5Var2.d == 0) {
-                                            gc5Var2.d = (byte) 2;
-                                        } else {
-                                            gc5Var2.d = (byte) 3;
-                                        }
-                                    }
-                                    lm6Var = lm6Var3;
-                                    j7 = j13;
-                                    z12 = false;
-                                    i(c2, i9, false, c2.e());
+                                    holder.d = holder.d == 0 ? (byte) 2 : (byte) 3;
                                 }
-                            } else {
-                                lm6Var = lm6Var3;
-                                j7 = j13;
-                                z12 = z13;
+                                i(prewarming, i, false, prewarming.e());
                             }
-                            i9++;
-                            z13 = z12;
-                            lm6Var3 = lm6Var;
-                            j13 = j7;
                         }
-                        j6 = j13;
-                        boolean z14 = z13;
-                        i3 = z14;
                         if (e()) {
-                            this.p0 = c2.a.o();
-                            i3 = z14;
-                            if (!c2.g()) {
-                                ue3Var5.s(c2);
-                                s(z14);
+                            this.p0 = prewarming.a.o();
+                            if (!prewarming.g()) {
+                                queue.s(prewarming);
+                                s(false);
                                 B();
-                                i3 = z14;
                             }
                         }
                     }
                 }
-                boolean z15 = this.K;
-                gc5[] gc5VarArr3 = this.a;
-                ue3 ue3Var6 = this.y;
-                d = ue3Var6.d();
-                if (d != null) {
-                    if (d.m != null && !this.X) {
-                        se3 d3 = ue3Var6.d();
-                        if (d3.e) {
-                            gc5[] gc5VarArr4 = this.a;
-                            int length = gc5VarArr4.length;
-                            int i12 = i3;
-                            while (true) {
-                                if (i12 < length) {
-                                    gc5 gc5Var3 = gc5VarArr4[i12];
-                                    if (!gc5Var3.d(d3, gc5Var3.a) || !gc5Var3.d(d3, gc5Var3.c)) {
+            }
+            queue = this.y;
+            se3 reading = queue.d();
+            if (reading != null) {
+                if (reading.m != null && !this.X) {
+                    se3 currentReading = queue.d();
+                    boolean canAdvance = currentReading.e;
+                    if (canAdvance) {
+                        for (gc5 holder : this.a) {
+                            if (!holder.d(currentReading, holder.a) || !holder.d(currentReading, holder.c)) {
+                                canAdvance = false;
+                                break;
+                            }
+                        }
+                    }
+                    if (canAdvance && e() && queue.c() == queue.d()) {
+                        canAdvance = false;
+                    }
+                    se3 next = reading.m;
+                    if (canAdvance && !next.e && this.i0 < next.e()) {
+                        canAdvance = false;
+                    }
+                    if (canAdvance && next.e) {
+                        wy8.p(next.e);
+                        canAdvance = (long) ((next.e() - this.i0) / this.t.getPlaybackParameters().a) <= 10000000L;
+                    }
+                    if (canAdvance) {
+                        lm6 oldSelection = reading.o;
+                        for (int i = 0; i < queue.j.length; i++) {
+                            if (queue.k[i] == queue.j[i]) {
+                                queue.j[i].getClass();
+                                queue.k[i] = queue.j[i].m;
+                            }
+                            queue.j[i].getClass();
+                            queue.j[i] = queue.j[i].m;
+                            queue.q();
+                            queue.j[i].getClass();
+                        }
+                        se3 newReading = queue.j[0];
+                        newReading.getClass();
+                        lm6 newSelection = newReading.o;
+                        kg6 timeline = this.T.a;
+                        A0(timeline, newReading.g.a, timeline, reading.g.a, -9223372036854775807L, false);
+                        boolean discontinuity = newReading.e && ((this.K && this.p0 != -9223372036854775807L)
+                                || newReading.a.o() != -9223372036854775807L);
+                        boolean drainAll = false;
+                        if (discontinuity) {
+                            this.p0 = -9223372036854775807L;
+                            boolean seamless = this.K && !this.q0;
+                            if (seamless) {
+                                is1[] tracks = (is1[]) newSelection.d;
+                                for (int i = 0; i < this.a.length; i++) {
+                                    if (newSelection.d(i) && this.a[i].a.getTrackType() != -2
+                                            && !ev3.a(tracks[i].m().t, tracks[i].m().l) && !this.a[i].f()) {
+                                        seamless = false;
                                         break;
-                                    } else {
-                                        i12++;
-                                    }
-                                } else if (!e() || ue3Var6.c() != ue3Var6.d()) {
-                                    se3 se3Var11 = d.m;
-                                    if (se3Var11.e || this.i0 >= se3Var11.e()) {
-                                        boolean z16 = d.m.e;
-                                        if (z16) {
-                                            wy8.p(z16);
-                                        }
-                                        lm6 lm6Var4 = d.o;
-                                        int i13 = i3;
-                                        while (true) {
-                                            se3VarArr = ue3Var6.j;
-                                            if (i13 >= se3VarArr.length) {
-                                                break;
-                                            }
-                                            se3[] se3VarArr3 = ue3Var6.k;
-                                            se3 se3Var12 = se3VarArr3[i13];
-                                            se3 se3Var13 = se3VarArr[i13];
-                                            if (se3Var12 == se3Var13) {
-                                                se3Var13.getClass();
-                                                se3VarArr3[i13] = se3Var13.m;
-                                            }
-                                            se3 se3Var14 = se3VarArr[i13];
-                                            se3Var14.getClass();
-                                            se3VarArr[i13] = se3Var14.m;
-                                            ue3Var6.q();
-                                            se3VarArr[i13].getClass();
-                                            i13++;
-                                        }
-                                        se3 se3Var15 = se3VarArr[i3];
-                                        se3Var15.getClass();
-                                        lm6 lm6Var5 = se3Var15.o;
-                                        kg6 kg6Var = this.T.a;
-                                        long j14 = j5;
-                                        A0(kg6Var, se3Var15.g.a, kg6Var, d.g.a, -9223372036854775807L, false);
-                                        if (se3Var15.e && ((z15 && this.p0 != j14) || se3Var15.a.o() != j14)) {
-                                            this.p0 = j14;
-                                            boolean z17 = z15 && !this.q0;
-                                            if (z17) {
-                                                int i14 = 0;
-                                                while (true) {
-                                                    if (i14 >= gc5VarArr3.length) {
-                                                        break;
-                                                    }
-                                                    boolean d4 = lm6Var5.d(i14);
-                                                    is1[] is1VarArr = (is1[]) lm6Var5.d;
-                                                    if (d4 && gc5VarArr3[i14].a.getTrackType() != -2 && !ev3.a(is1VarArr[i14].m().t, is1VarArr[i14].m().l) && !gc5VarArr3[i14].f()) {
-                                                        z17 = false;
-                                                        break;
-                                                    }
-                                                    i14++;
-                                                }
-                                            }
-                                            if (!z17) {
-                                                long e2 = se3Var15.e();
-                                                int length2 = gc5VarArr3.length;
-                                                int i15 = 0;
-                                                while (i15 < length2) {
-                                                    gc5 gc5Var4 = gc5VarArr3[i15];
-                                                    cc5 cc5Var2 = gc5Var4.c;
-                                                    cc5 cc5Var3 = gc5Var4.a;
-                                                    if (gc5.j(cc5Var3) && (b5 = gc5Var4.d) != 5 && b5 != 2) {
-                                                        gc5.n(cc5Var3, e2);
-                                                    }
-                                                    if (cc5Var2 == null || cc5Var2.getState() == 0 || (b4 = gc5Var4.d) == 4 || b4 == 3) {
-                                                        se3Var4 = se3Var15;
-                                                    } else {
-                                                        se3Var4 = se3Var15;
-                                                        gc5.n(cc5Var2, e2);
-                                                    }
-                                                    i15++;
-                                                    se3Var15 = se3Var4;
-                                                }
-                                                se3 se3Var16 = se3Var15;
-                                                if (!se3Var16.g()) {
-                                                    ue3Var6.s(se3Var16);
-                                                    s(false);
-                                                    B();
-                                                }
-                                            }
-                                        }
-                                        for (gc5 gc5Var5 : gc5VarArr3) {
-                                            long e3 = se3Var15.e();
-                                            cc5 cc5Var4 = gc5Var5.a;
-                                            int i16 = gc5Var5.b;
-                                            boolean d5 = lm6Var4.d(i16);
-                                            boolean d6 = lm6Var5.d(i16);
-                                            cc5 cc5Var5 = gc5Var5.c;
-                                            if (cc5Var5 == null || (b3 = gc5Var5.d) == 4 || b3 == 3 || (b3 == 0 && gc5.j(cc5Var4))) {
-                                                cc5Var5 = cc5Var4;
-                                            }
-                                            if (d5 && !cc5Var5.isCurrentStreamFinal()) {
-                                                boolean z18 = cc5Var4.getTrackType() == -2;
-                                                fc5 fc5Var = ((fc5[]) lm6Var4.c)[i16];
-                                                fc5 fc5Var2 = ((fc5[]) lm6Var5.c)[i16];
-                                                if (!d6 || !Objects.equals(fc5Var2, fc5Var) || z18 || gc5Var5.f()) {
-                                                    gc5.n(cc5Var5, e3);
-                                                }
-                                            }
-                                        }
                                     }
                                 }
                             }
+                            drainAll = !seamless;
                         }
-                    } else if (d.g.i || this.X) {
-                        for (gc5 gc5Var6 : gc5VarArr3) {
-                            if (gc5Var6.h(d)) {
-                                cc5 c3 = gc5Var6.c(d);
-                                c3.getClass();
-                                if (c3.hasReadStreamToEnd()) {
-                                    long j15 = d.g.e;
-                                    long j16 = (j15 == j5 || j15 == Long.MIN_VALUE) ? j5 : j15 + d.p;
-                                    cc5 c4 = gc5Var6.c(d);
-                                    c4.getClass();
-                                    gc5.n(c4, j16);
+                        if (drainAll) {
+                            long endPosition = newReading.e();
+                            for (gc5 holder : this.a) {
+                                if (gc5.j(holder.a) && holder.d != 5 && holder.d != 2) {
+                                    gc5.n(holder.a, endPosition);
+                                }
+                                if (holder.c != null && holder.c.getState() != 0 && holder.d != 4 && holder.d != 3) {
+                                    gc5.n(holder.c, endPosition);
+                                }
+                            }
+                            if (!newReading.g()) {
+                                queue.s(newReading);
+                                s(false);
+                                B();
+                            }
+                        } else {
+                            for (gc5 holder : this.a) {
+                                int index = holder.b;
+                                cc5 renderer = holder.c;
+                                if (renderer == null || holder.d == 4 || holder.d == 3
+                                        || (holder.d == 0 && gc5.j(holder.a))) {
+                                    renderer = holder.a;
+                                }
+                                if (oldSelection.d(index) && !renderer.isCurrentStreamFinal()
+                                        && (!newSelection.d(index)
+                                        || !Objects.equals(((fc5[]) newSelection.c)[index], ((fc5[]) oldSelection.c)[index])
+                                        || holder.a.getTrackType() == -2 || holder.f())) {
+                                    gc5.n(renderer, newReading.e());
                                 }
                             }
                         }
                     }
-                }
-                ue3 ue3Var7 = this.y;
-                d2 = ue3Var7.d();
-                if (d2 != null && ue3Var7.i != d2) {
-                    for (i7 = 0; i7 < this.a.length; i7++) {
-                        if (!d2.h[i7]) {
-                            se3 d7 = ue3Var7.d();
-                            lm6 lm6Var6 = d7.o;
-                            gc5[] gc5VarArr5 = this.a;
-                            boolean z19 = true;
-                            for (gc5 gc5Var7 : gc5VarArr5) {
-                                int b6 = gc5Var7.b();
-                                ed1 ed1Var = this.t;
-                                int l = gc5Var7.l(gc5Var7.a, d7, lm6Var6, ed1Var);
-                                int l2 = gc5Var7.l(gc5Var7.c, d7, lm6Var6, ed1Var);
-                                if (l == 1) {
-                                    l = l2;
-                                }
-                                if ((l & 2) != 0 && (z10 = this.f0) && z10) {
-                                    this.f0 = false;
-                                    if (this.T.p) {
-                                        this.h.h(2);
-                                    }
-                                }
-                                this.g0 -= b6 - gc5Var7.b();
-                                z19 &= (l & 1) != 0;
+                } else if (reading.g.i || this.X) {
+                    for (gc5 holder : this.a) {
+                        if (holder.h(reading)) {
+                            cc5 renderer = holder.c(reading);
+                            renderer.getClass();
+                            if (renderer.hasReadStreamToEnd()) {
+                                long duration = reading.g.e;
+                                long endPosition = duration == -9223372036854775807L || duration == Long.MIN_VALUE
+                                        ? -9223372036854775807L : duration + reading.p;
+                                renderer = holder.c(reading);
+                                renderer.getClass();
+                                gc5.n(renderer, endPosition);
                             }
-                            if (z19) {
-                                for (int i17 = 0; i17 < gc5VarArr5.length; i17++) {
-                                    if (lm6Var6.d(i17) && !gc5VarArr5[i17].h(d7)) {
-                                        i(d7, i17, false, d7.e());
-                                    }
-                                }
-                            }
-                            b = 3;
-                            if (z19) {
-                                Y(ue3Var7.d());
-                            }
-                            gc5VarArr = this.a;
-                            ue3Var = this.y;
-                            z8 = false;
-                            loop9: while (q0() && !this.X && (se3Var2 = ue3Var.i) != null && (se3Var3 = se3Var2.m) != null && this.i0 >= se3Var3.e()) {
-                                for (i4 = 0; i4 < this.a.length; i4++) {
-                                    if (!se3Var3.h[i4]) {
-                                        break loop9;
-                                    }
-                                }
-                                if (z8) {
-                                    D(-1);
-                                }
-                                this.q0 = false;
-                                a = ue3Var.a();
-                                a.getClass();
-                                if (this.T.b.a.equals(a.g.a.a)) {
-                                    uk3 uk3Var = this.T.b;
-                                    if (uk3Var.b == -1) {
-                                        uk3 uk3Var2 = a.g.a;
-                                        if (uk3Var2.b == -1 && uk3Var.e != uk3Var2.e) {
-                                            z9 = true;
-                                            te3 te3Var2 = a.g;
-                                            uk3 uk3Var3 = te3Var2.a;
-                                            boolean z20 = z9;
-                                            long j17 = te3Var2.b;
-                                            b2 = b;
-                                            this.T = w(uk3Var3, j17, te3Var2.d, j17, !z20, 0);
-                                            N();
-                                            z0();
-                                            for (i5 = 0; i5 < gc5VarArr.length; i5++) {
-                                                if ((!this.K ? false : this.a[i5].f()) && a == ue3Var.k[i5]) {
-                                                    gc5 gc5Var8 = gc5VarArr[i5];
-                                                    byte b7 = gc5Var8.d;
-                                                    if (b7 == 4 || b7 == 5) {
-                                                        boolean z21 = b7 == 5;
-                                                        cc5 cc5Var6 = gc5Var8.a;
-                                                        cc5 cc5Var7 = gc5Var8.c;
-                                                        if (z21) {
-                                                            cc5Var7.getClass();
-                                                            cc5Var7.handleMessage(17, cc5Var6);
-                                                        } else {
-                                                            cc5Var7.getClass();
-                                                            cc5Var6.handleMessage(17, cc5Var7);
-                                                        }
-                                                        gc5Var8.d = gc5Var8.d == 5 ? (byte) 0 : (byte) 1;
-                                                    } else if (b7 == 2) {
-                                                        gc5Var8.d = (byte) 0;
-                                                    } else if (b7 == b2) {
-                                                        gc5Var8.d = (byte) 1;
-                                                    }
-                                                }
-                                            }
-                                            if (this.T.e == b2) {
-                                                s0();
-                                            }
-                                            lm6 lm6Var7 = ue3Var.i.o;
-                                            for (i6 = 0; i6 < gc5VarArr.length; i6++) {
-                                                if (lm6Var7.d(i6)) {
-                                                    gc5 gc5Var9 = gc5VarArr[i6];
-                                                    cc5 cc5Var8 = gc5Var9.c;
-                                                    cc5 cc5Var9 = gc5Var9.a;
-                                                    if (gc5.j(cc5Var9)) {
-                                                        cc5Var9.enableMayRenderStartOfStream();
-                                                    } else if (cc5Var8 != null && cc5Var8.getState() != 0) {
-                                                        cc5Var8.enableMayRenderStartOfStream();
-                                                    }
-                                                }
-                                            }
-                                            b = b2;
-                                            z8 = true;
-                                        }
-                                    }
-                                }
-                                z9 = false;
-                                te3 te3Var22 = a.g;
-                                uk3 uk3Var32 = te3Var22.a;
-                                boolean z202 = z9;
-                                long j172 = te3Var22.b;
-                                b2 = b;
-                                this.T = w(uk3Var32, j172, te3Var22.d, j172, !z202, 0);
-                                N();
-                                z0();
-                                while (i5 < gc5VarArr.length) {
-                                }
-                                if (this.T.e == b2) {
-                                }
-                                lm6 lm6Var72 = ue3Var.i.o;
-                                while (i6 < gc5VarArr.length) {
-                                }
-                                b = b2;
-                                z8 = true;
-                            }
-                            i = 5;
-                            this.o0.getClass();
                         }
                     }
                 }
-                b = 3;
-                gc5VarArr = this.a;
-                ue3Var = this.y;
-                z8 = false;
-                loop9: while (q0()) {
-                    while (i4 < this.a.length) {
+            }
+            queue = this.y;
+            reading = queue.d();
+            if (reading != null && queue.i != reading) {
+                boolean needsEnable = false;
+                for (int i = 0; i < this.a.length; i++) {
+                    if (!reading.h[i]) {
+                        needsEnable = true;
+                        break;
                     }
-                    if (z8) {
-                    }
-                    this.q0 = false;
-                    a = ue3Var.a();
-                    a.getClass();
-                    if (this.T.b.a.equals(a.g.a.a)) {
-                    }
-                    z9 = false;
-                    te3 te3Var222 = a.g;
-                    uk3 uk3Var322 = te3Var222.a;
-                    boolean z2022 = z9;
-                    long j1722 = te3Var222.b;
-                    b2 = b;
-                    this.T = w(uk3Var322, j1722, te3Var222.d, j1722, !z2022, 0);
-                    N();
-                    z0();
-                    while (i5 < gc5VarArr.length) {
-                    }
-                    if (this.T.e == b2) {
-                    }
-                    lm6 lm6Var722 = ue3Var.i.o;
-                    while (i6 < gc5VarArr.length) {
-                    }
-                    b = b2;
-                    z8 = true;
                 }
-                i = 5;
-                this.o0.getClass();
-            }
-            j6 = 10000000;
-            i3 = i9;
-            boolean z152 = this.K;
-            gc5[] gc5VarArr32 = this.a;
-            ue3 ue3Var62 = this.y;
-            d = ue3Var62.d();
-            if (d != null) {
-            }
-            ue3 ue3Var72 = this.y;
-            d2 = ue3Var72.d();
-            if (d2 != null) {
-                while (i7 < this.a.length) {
+                if (needsEnable) {
+                    reading = queue.d();
+                    lm6 selection = reading.o;
+                    boolean allEnabled = true;
+                    for (gc5 holder : this.a) {
+                        int before = holder.b();
+                        int result = holder.l(holder.a, reading, selection, this.t);
+                        int secondaryResult = holder.l(holder.c, reading, selection, this.t);
+                        if (result == 1) {
+                            result = secondaryResult;
+                        }
+                        if ((result & 2) != 0 && this.f0) {
+                            this.f0 = false;
+                            if (this.T.p) {
+                                this.h.h(2);
+                            }
+                        }
+                        this.g0 -= before - holder.b();
+                        allEnabled &= (result & 1) != 0;
+                    }
+                    if (allEnabled) {
+                        for (int i = 0; i < this.a.length; i++) {
+                            if (selection.d(i) && !this.a[i].h(reading)) {
+                                i(reading, i, false, reading.e());
+                            }
+                        }
+                        Y(queue.d());
+                    }
                 }
             }
-            b = 3;
-            gc5VarArr = this.a;
-            ue3Var = this.y;
-            z8 = false;
-            loop9: while (q0()) {
+            queue = this.y;
+            boolean advanced = false;
+            while (q0() && !this.X && queue.i != null && queue.i.m != null
+                    && this.i0 >= queue.i.m.e()) {
+                se3 next = queue.i.m;
+                boolean ready = true;
+                for (int i = 0; i < this.a.length; i++) {
+                    if (!next.h[i]) {
+                        ready = false;
+                        break;
+                    }
+                }
+                if (!ready) {
+                    break;
+                }
+                if (advanced) {
+                    D(-1);
+                }
+                this.q0 = false;
+                se3 playing = queue.a();
+                playing.getClass();
+                uk3 oldId = this.T.b;
+                te3 info = playing.g;
+                uk3 newId = info.a;
+                boolean onlyNextAdChanged = oldId.a.equals(newId.a) && oldId.b == -1
+                        && newId.b == -1 && oldId.e != newId.e;
+                this.T = w(newId, info.b, info.d, info.b, !onlyNextAdChanged, 0);
+                N();
+                z0();
+                for (int i = 0; i < this.a.length; i++) {
+                    gc5 holder = this.a[i];
+                    if (this.K && holder.f() && playing == queue.k[i]) {
+                        byte state = holder.d;
+                        if (state == 4 || state == 5) {
+                            holder.c.getClass();
+                            if (state == 5) {
+                                holder.c.handleMessage(17, holder.a);
+                            } else {
+                                holder.a.handleMessage(17, holder.c);
+                            }
+                            holder.d = holder.d == 5 ? (byte) 0 : (byte) 1;
+                        } else if (state == 2) {
+                            holder.d = (byte) 0;
+                        } else if (state == 3) {
+                            holder.d = (byte) 1;
+                        }
+                    }
+                }
+                if (this.T.e == 3) {
+                    s0();
+                }
+                lm6 selection = queue.i.o;
+                for (int i = 0; i < this.a.length; i++) {
+                    if (selection.d(i)) {
+                        gc5 holder = this.a[i];
+                        if (gc5.j(holder.a)) {
+                            holder.a.enableMayRenderStartOfStream();
+                        } else if (holder.c != null && holder.c.getState() != 0) {
+                            holder.c.enableMayRenderStartOfStream();
+                        }
+                    }
+                }
+                advanced = true;
             }
-            i = 5;
             this.o0.getClass();
         }
-        se3 se3Var17 = this.y.i;
-        long j18 = j;
-        if (se3Var17 == null) {
-            S(j18);
+        se3 playing = this.y.i;
+        if (playing == null) {
+            S(operationStart);
             return;
         }
         Trace.beginSection("doSomeWork");
         z0();
-        if (se3Var17.e) {
+        boolean renderersEnded = true;
+        boolean renderersReady = true;
+        boolean activeVideo = false;
+        if (playing.e) {
             this.w.getClass();
             this.j0 = et6.T(SystemClock.elapsedRealtime());
-            se3Var17.a.l(this.T.s - this.s);
-            int i18 = 0;
-            boolean z22 = false;
-            z = true;
-            z2 = true;
-            while (true) {
-                gc5[] gc5VarArr6 = this.a;
-                if (i18 >= gc5VarArr6.length) {
-                    break;
+            playing.a.l(this.T.s - this.s);
+            for (int i = 0; i < this.a.length; i++) {
+                gc5 holder = this.a[i];
+                if (holder.b() == 0) {
+                    F(i, false);
+                    continue;
                 }
-                gc5 gc5Var10 = gc5VarArr6[i18];
-                if (gc5Var10.b() == 0) {
-                    F(i18, false);
-                } else {
-                    long j19 = this.i0;
-                    long j20 = this.j0;
-                    cc5 cc5Var10 = gc5Var10.c;
-                    cc5 cc5Var11 = gc5Var10.a;
-                    if (gc5.j(cc5Var11)) {
-                        cc5Var11.render(j19, j20);
-                    }
-                    if (cc5Var10 != null && cc5Var10.getState() != 0) {
-                        cc5Var10.render(j19, j20);
-                    }
-                    boolean z23 = z2 && gc5Var10.e();
-                    boolean z24 = (this.Q && gc5Var10.i() && (gc5Var10.a.getTrackType() == 2 || gc5Var10.a.getTrackType() == 4) && !gc5Var10.e()) ? true : z22;
-                    cc5 c5 = gc5Var10.c(se3Var17);
-                    boolean z25 = c5 == null || c5.hasReadStreamToEnd() || c5.isReady() || c5.isEnded();
-                    F(i18, z25);
-                    z = z && z25;
-                    if (!z25) {
-                        E(i18);
-                    }
-                    z22 = z24;
-                    z2 = z23;
+                if (gc5.j(holder.a)) {
+                    holder.a.render(this.i0, this.j0);
                 }
-                i18++;
+                if (holder.c != null && holder.c.getState() != 0) {
+                    holder.c.render(this.i0, this.j0);
+                }
+                renderersEnded = renderersEnded && holder.e();
+                if (this.Q && holder.i() && (holder.a.getTrackType() == 2 || holder.a.getTrackType() == 4)
+                        && !holder.e()) {
+                    activeVideo = true;
+                }
+                cc5 renderer = holder.c(playing);
+                boolean ready = renderer == null || renderer.hasReadStreamToEnd() || renderer.isReady() || renderer.isEnded();
+                F(i, ready);
+                renderersReady &= ready;
+                if (!ready) {
+                    E(i);
+                }
             }
-            if (this.Q && !z22 && !this.h.a.hasMessages(37)) {
+            if (this.Q && !activeVideo && !this.h.a.hasMessages(37)) {
                 this.h.a(37).b();
             }
         } else {
-            se3Var17.a.i();
-            z = true;
-            z2 = true;
+            playing.a.i();
         }
-        long j21 = se3Var17.g.e;
-        if (z2 && se3Var17.e) {
-            j2 = -9223372036854775807L;
-            if (j21 == -9223372036854775807L || j21 <= this.T.s) {
-                z3 = true;
-                if (z3 && this.X) {
-                    this.X = false;
-                    int i19 = this.T.n;
-                    this.U.a(0);
-                    y0(this.L.c(this.T.e, false), i19, i, false);
-                }
-                if (z3 || !se3Var17.g.i) {
-                    ix4Var = this.T;
-                    if (ix4Var.e != 2) {
-                        ue3 ue3Var8 = this.y;
-                        if (this.g0 == 0) {
-                            z6 = A();
-                            j3 = j2;
-                        } else {
-                            if (z) {
-                                if (ix4Var.g) {
-                                    se3 se3Var18 = ue3Var8.i;
-                                    long j22 = r0(ix4Var.a, se3Var18.g.a) ? this.E.h : j2;
-                                    se3 se3Var19 = ue3Var8.l;
-                                    boolean z26 = se3Var19.g() && se3Var19.g.i;
-                                    boolean z27 = se3Var19.g.a.c() && !se3Var19.e;
-                                    if (!z26 && !z27) {
-                                        long n = n(se3Var19.d());
-                                        dd1 dd1Var2 = this.f;
-                                        ey4 ey4Var2 = this.G;
-                                        kg6 kg6Var2 = this.T.a;
-                                        uk3 uk3Var4 = se3Var18.g.a;
-                                        float f = this.t.getPlaybackParameters().a;
-                                        j3 = j2;
-                                        boolean z28 = this.T.l;
-                                        boolean z29 = this.Y;
-                                        dd1Var2.getClass();
-                                        long j23 = j22;
-                                        ud3 ud3Var = kg6Var2.m(kg6Var2.g(uk3Var4.a, dd1Var2.b).c, dd1Var2.a, 0L).b.b;
-                                        if (ud3Var != null) {
-                                            String scheme = ud3Var.a.getScheme();
-                                            if (TextUtils.isEmpty(scheme) || dd1.q.contains(scheme)) {
-                                                z5 = true;
-                                                long H = et6.H(f, n);
-                                                j4 = !z29 ? z5 ? dd1Var2.k : dd1Var2.j : z5 ? dd1Var2.i : dd1Var2.h;
-                                                if (j23 != j3) {
-                                                    j4 = Math.min(j23 / 2, j4);
-                                                }
-                                                if (j4 > 0 && H < j4) {
-                                                    if (!(!z5 ? dd1Var2.l : false)) {
-                                                        int b8 = dd1Var2.b(ey4Var2);
-                                                        cd1 cd1Var = (cd1) dd1Var2.o.get(ey4Var2);
-                                                        cd1Var.getClass();
-                                                    }
-                                                }
-                                                z6 = true;
-                                            }
-                                        }
-                                        z5 = false;
-                                        long H2 = et6.H(f, n);
-                                        if (!z29) {
-                                        }
-                                        if (j23 != j3) {
-                                        }
-                                        if (j4 > 0) {
-                                            if (!(!z5 ? dd1Var2.l : false)) {
-                                            }
-                                        }
-                                        z6 = true;
-                                    }
-                                }
-                                j3 = j2;
-                                z6 = true;
-                            } else {
-                                j3 = j2;
-                            }
-                            z6 = false;
-                        }
-                        if (z6) {
-                            m0(3);
-                            this.m0 = null;
-                            if (q0()) {
-                                B0(false, false);
-                                ed1 ed1Var2 = this.t;
-                                z4 = true;
-                                ed1Var2.b = true;
-                                ((fh3) ed1Var2.c).b();
-                                s0();
-                                if (this.T.e == 2) {
-                                    int i20 = 0;
-                                    while (true) {
-                                        gc5[] gc5VarArr7 = this.a;
-                                        if (i20 >= gc5VarArr7.length) {
-                                            break;
-                                        }
-                                        if (gc5VarArr7[i20].h(se3Var17)) {
-                                            E(i20);
-                                        }
-                                        i20++;
-                                    }
-                                    ix4 ix4Var5 = this.T;
-                                    if (!ix4Var5.g && ix4Var5.r < 500000 && x(this.y.l) && q0()) {
-                                        long j24 = this.n0;
-                                        ac6 ac6Var = this.w;
-                                        if (j24 == -9223372036854775807L) {
-                                            ac6Var.getClass();
-                                            this.n0 = SystemClock.elapsedRealtime();
-                                        } else {
-                                            ac6Var.getClass();
-                                            if (SystemClock.elapsedRealtime() - this.n0 >= 4000) {
-                                                throw new ea6(0, 4000);
-                                            }
-                                        }
-                                        boolean z30 = (q0() || this.T.e != 3) ? false : z4;
-                                        z7 = (!this.f0 && this.e0 && z30) ? z4 : false;
-                                        ix4Var2 = this.T;
-                                        if (ix4Var2.p != z7) {
-                                            ix4Var2 = ix4Var2.i(z7);
-                                            this.T = ix4Var2;
-                                        }
-                                        this.e0 = false;
-                                        if (!z7 && (i2 = ix4Var2.e) != 4 && (z30 || i2 == 2 || (i2 == 3 && this.g0 != 0))) {
-                                            S(j18);
-                                        }
-                                        Trace.endSection();
-                                    }
-                                }
-                                this.n0 = -9223372036854775807L;
-                                if (q0()) {
-                                }
-                                if (!this.f0) {
-                                }
-                                ix4Var2 = this.T;
-                                if (ix4Var2.p != z7) {
-                                }
-                                this.e0 = false;
-                                if (!z7) {
-                                    S(j18);
-                                }
-                                Trace.endSection();
-                            }
-                        }
-                    } else {
-                        j3 = j2;
-                    }
-                    z4 = true;
-                    if (this.T.e == 3 && (this.g0 != 0 ? !z : !A())) {
-                        B0(q0(), false);
-                        m0(2);
-                        if (this.Y) {
-                            for (se3 se3Var20 = this.y.i; se3Var20 != null; se3Var20 = se3Var20.m) {
-                                for (is1 is1Var : (is1[]) se3Var20.o.d) {
-                                    if (is1Var != null) {
-                                        is1Var.s();
-                                    }
-                                }
-                            }
-                            bd1 bd1Var = this.E;
-                            long j25 = bd1Var.h;
-                            if (j25 != j3) {
-                                long j26 = j25 + bd1Var.b;
-                                bd1Var.h = j26;
-                                long j27 = bd1Var.g;
-                                if (j27 != j3 && j26 > j27) {
-                                    bd1Var.h = j27;
-                                }
-                                bd1Var.l = j3;
-                            }
-                        }
-                        u0();
-                    }
-                    if (this.T.e == 2) {
-                    }
-                    this.n0 = -9223372036854775807L;
-                    if (q0()) {
-                    }
-                    if (!this.f0) {
-                    }
-                    ix4Var2 = this.T;
-                    if (ix4Var2.p != z7) {
-                    }
-                    this.e0 = false;
-                    if (!z7) {
-                    }
-                    Trace.endSection();
-                }
-                m0(4);
-                u0();
-                z4 = true;
-                if (this.T.e == 2) {
-                }
-                this.n0 = -9223372036854775807L;
-                if (q0()) {
-                }
-                if (!this.f0) {
-                }
-                ix4Var2 = this.T;
-                if (ix4Var2.p != z7) {
-                }
-                this.e0 = false;
-                if (!z7) {
-                }
-                Trace.endSection();
-            }
-        } else {
-            j2 = -9223372036854775807L;
-        }
-        z3 = false;
-        if (z3) {
+        long duration = playing.g.e;
+        boolean finished = renderersEnded && playing.e
+                && (duration == -9223372036854775807L || duration <= this.T.s);
+        if (finished && this.X) {
             this.X = false;
-            int i192 = this.T.n;
+            int suppression = this.T.n;
             this.U.a(0);
-            y0(this.L.c(this.T.e, false), i192, i, false);
+            y0(this.L.c(this.T.e, false), suppression, 5, false);
         }
-        if (z3) {
+        boolean becameReady = false;
+        if (finished && playing.g.i) {
+            m0(4);
+            u0();
+        } else if (this.T.e == 2) {
+            boolean shouldStart;
+            if (this.g0 == 0) {
+                shouldStart = A();
+            } else if (!renderersReady) {
+                shouldStart = false;
+            } else if (!this.T.g) {
+                shouldStart = true;
+            } else {
+                se3 loading = this.y.l;
+                se3 current = this.y.i;
+                long targetOffset = r0(this.T.a, current.g.a) ? this.E.h : -9223372036854775807L;
+                boolean bufferedToEnd = loading.g() && loading.g.i;
+                boolean pendingAd = loading.g.a.c() && !loading.e;
+                shouldStart = bufferedToEnd || pendingAd;
+                if (!shouldStart) {
+                    long bufferedDuration = n(loading.d());
+                    dd1 loadControl = this.f;
+                    loadControl.getClass();
+                    ud3 localConfiguration = this.T.a.m(this.T.a.g(current.g.a.a, loadControl.b).c,
+                            loadControl.a, 0L).b.b;
+                    boolean local = false;
+                    if (localConfiguration != null) {
+                        String scheme = localConfiguration.a.getScheme();
+                        local = TextUtils.isEmpty(scheme) || dd1.q.contains(scheme);
+                    }
+                    long playoutDuration = et6.H(this.t.getPlaybackParameters().a, bufferedDuration);
+                    long minimum = this.Y ? (local ? loadControl.k : loadControl.j)
+                            : (local ? loadControl.i : loadControl.h);
+                    if (targetOffset != -9223372036854775807L) {
+                        minimum = Math.min(targetOffset / 2, minimum);
+                    }
+                    shouldStart = minimum <= 0 || playoutDuration >= minimum;
+                    if (!shouldStart && !(local && loadControl.l)) {
+                        int allocated = loadControl.b(this.G);
+                        cd1 state = (cd1) loadControl.o.get(this.G);
+                        state.getClass();
+                        shouldStart = allocated >= state.c;
+                    }
+                }
+            }
+            if (shouldStart) {
+                becameReady = true;
+                m0(3);
+                this.m0 = null;
+                if (q0()) {
+                    B0(false, false);
+                    this.t.b = true;
+                    ((fh3) this.t.c).b();
+                    s0();
+                }
+            }
         }
-        ix4Var = this.T;
-        if (ix4Var.e != 2) {
-        }
-        z4 = true;
-        if (this.T.e == 3) {
+        if (!becameReady && this.T.e == 3 && (this.g0 == 0 ? !A() : !renderersReady)) {
             B0(q0(), false);
             m0(2);
             if (this.Y) {
+                for (se3 period = this.y.i; period != null; period = period.m) {
+                    for (is1 track : (is1[]) period.o.d) {
+                        if (track != null) {
+                            track.s();
+                        }
+                    }
+                }
+                bd1 speedControl = this.E;
+                if (speedControl.h != -9223372036854775807L) {
+                    speedControl.h += speedControl.b;
+                    if (speedControl.g != -9223372036854775807L && speedControl.h > speedControl.g) {
+                        speedControl.h = speedControl.g;
+                    }
+                    speedControl.l = -9223372036854775807L;
+                }
             }
             u0();
         }
+        boolean stuck = false;
         if (this.T.e == 2) {
+            for (int i = 0; i < this.a.length; i++) {
+                if (this.a[i].h(playing)) {
+                    E(i);
+                }
+            }
+            stuck = !this.T.g && this.T.r < 500000L && x(this.y.l) && q0();
         }
-        this.n0 = -9223372036854775807L;
-        if (q0()) {
+        if (!stuck) {
+            this.n0 = -9223372036854775807L;
+        } else if (this.n0 == -9223372036854775807L) {
+            this.w.getClass();
+            this.n0 = SystemClock.elapsedRealtime();
+        } else {
+            this.w.getClass();
+            if (SystemClock.elapsedRealtime() - this.n0 >= 4000L) {
+                throw new ea6(0, 4000);
+            }
         }
-        if (!this.f0) {
-        }
-        ix4Var2 = this.T;
-        if (ix4Var2.p != z7) {
+        boolean isPlaying = q0() && this.T.e == 3;
+        boolean sleeping = this.f0 && this.e0 && isPlaying;
+        if (this.T.p != sleeping) {
+            this.T = this.T.i(sleeping);
         }
         this.e0 = false;
-        if (!z7) {
+        int state = this.T.e;
+        if (!sleeping && state != 4 && (isPlaying || state == 2 || (state == 3 && this.g0 != 0))) {
+            S(operationStart);
         }
         Trace.endSection();
     }
 
-    public final void h0(int i) {
+    public final void h0(int i) throws gr1 {
         this.b0 = i;
         kg6 kg6Var = this.T.a;
         ue3 ue3Var = this.y;
@@ -2485,7 +1838,6 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
 
     @Override // android.os.Handler.Callback
     public final boolean handleMessage(Message message) {
-        int i;
         cc6 cc6Var;
         int i2;
         se3 se3Var;
@@ -2631,8 +1983,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
             }
         } catch (cl1 e) {
             r(e, e.a);
-        } catch (gr1 e2) {
-            e = e2;
+        } catch (gr1 e) {
             byte b = e.p;
             ue3 ue3Var = this.y;
             if (b == 1 && e.w == null) {
@@ -2736,18 +2087,13 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         } catch (v81 e5) {
             r(e5, e5.a);
         } catch (wr4 e6) {
-            boolean z2 = e6.a;
-            byte b3 = e6.b;
-            if (b3 == 1) {
-                i = z2 ? 3001 : 3003;
-            } else {
-                if (b3 == 4) {
-                    i = z2 ? 3002 : 3004;
-                }
-                r(e6, r3);
+            int errorCode = 1000;
+            if (e6.b == 1) {
+                errorCode = e6.a ? 3001 : 3003;
+            } else if (e6.b == 4) {
+                errorCode = e6.a ? 3002 : 3004;
             }
-            r3 = i;
-            r(e6, r3);
+            r(e6, errorCode);
         } catch (IOException e7) {
             r(e7, 2000);
         }
@@ -2755,7 +2101,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         return true;
     }
 
-    public final void i(se3 se3Var, int i, boolean z, long j) {
+    public final void i(se3 se3Var, int i, boolean z, long j) throws gr1 {
         gc5 gc5Var = this.a[i];
         if (gc5Var.i()) {
             return;
@@ -2799,7 +2145,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    public final void i0(boolean z) {
+    public final void i0(boolean z) throws gr1 {
         if (!z) {
             fs1 fs1Var = this.R;
             cc6 cc6Var = this.h;
@@ -2824,41 +2170,23 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         d();
     }
 
-    public final void j(long j, boolean[] zArr) {
-        gc5[] gc5VarArr;
-        gs1 gs1Var;
-        long j2;
+    public final void j(long position, boolean[] wasEnabled) throws gr1 {
         wy8.p(!y());
-        se3 d = this.y.d();
-        lm6 lm6Var = d.o;
-        int i = 0;
-        while (true) {
-            gc5VarArr = this.a;
-            if (i >= gc5VarArr.length) {
-                break;
+        se3 reading = this.y.d();
+        lm6 selection = reading.o;
+        for (int i = 0; i < this.a.length; i++) {
+            if (!selection.d(i)) {
+                this.a[i].m();
             }
-            if (!lm6Var.d(i)) {
-                gc5VarArr[i].m();
-            }
-            i++;
         }
-        int i2 = 0;
-        while (i2 < gc5VarArr.length) {
-            if (!lm6Var.d(i2) || gc5VarArr[i2].h(d)) {
-                gs1Var = this;
-                j2 = j;
-            } else {
-                gs1Var = this;
-                j2 = j;
-                gs1Var.i(d, i2, zArr[i2], j2);
+        for (int i = 0; i < this.a.length; i++) {
+            if (selection.d(i) && !this.a[i].h(reading)) {
+                i(reading, i, wasEnabled[i], position);
             }
-            i2++;
-            this = gs1Var;
-            j = j2;
         }
     }
 
-    public final void j0(wk5 wk5Var) {
+    public final void j0(wk5 wk5Var) throws gr1 {
         this.O = wk5Var;
         d();
     }
@@ -2874,7 +2202,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         return -9223372036854775807L;
     }
 
-    public final void k0(boolean z) {
+    public final void k0(boolean z) throws gr1 {
         this.c0 = z;
         kg6 kg6Var = this.T.a;
         ue3 ue3Var = this.y;
@@ -2910,7 +2238,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         return Pair.create(u, Long.valueOf(j));
     }
 
-    public final void l0(yu5 yu5Var) {
+    public final void l0(yu5 yu5Var) throws gr1 {
         this.U.a(1);
         il3 il3Var = this.z;
         int size = il3Var.c.size();
@@ -2958,7 +2286,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         return Math.max(0L, j - (this.i0 - se3Var.p));
     }
 
-    public final void n0(su6 su6Var) {
+    public final void n0(su6 su6Var) throws gr1 {
         for (gc5 gc5Var : this.a) {
             cc5 cc5Var = gc5Var.a;
             if (cc5Var.getTrackType() == 2 || cc5Var.getTrackType() == 4) {
@@ -2971,12 +2299,12 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    public final void o(int i) {
+    public final void o(int i) throws gr1 {
         ix4 ix4Var = this.T;
         y0(i, ix4Var.n, ix4Var.m, ix4Var.l);
     }
 
-    public final void o0(Object obj, az0 az0Var) {
+    public final void o0(Object obj, az0 az0Var) throws gr1 {
         for (gc5 gc5Var : this.a) {
             cc5 cc5Var = gc5Var.a;
             if (cc5Var.getTrackType() == 2) {
@@ -3006,11 +2334,11 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    public final void p() {
+    public final void p() throws gr1 {
         p0(this.r0);
     }
 
-    public final void p0(float f) {
+    public final void p0(float f) throws gr1 {
         this.r0 = f;
         float f2 = f * this.L.g;
         for (gc5 gc5Var : this.a) {
@@ -3082,7 +2410,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    public final void s0() {
+    public final void s0() throws gr1 {
         se3 se3Var = this.y.i;
         if (se3Var == null) {
             return;
@@ -3101,445 +2429,177 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:196:0x0303, code lost:
-
-        if (r6 != 2) goto L149;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x03fe  */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0449  */
-    /* JADX WARN: Removed duplicated region for block: B:54:0x041f  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0422  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x0400  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x0466  */
-    /* JADX WARN: Removed duplicated region for block: B:85:0x04b1  */
-    /* JADX WARN: Removed duplicated region for block: B:90:0x0485  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x0487  */
-    /* JADX WARN: Removed duplicated region for block: B:93:0x0468  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void t(kg6 kg6Var, boolean z) {
-        ue3 ue3Var;
-        boolean z2;
-        uk3 uk3Var;
-        long j;
-        kg6 kg6Var2;
-        jg6 jg6Var;
-        long j2;
-        int i;
-        long j3;
-        int i2;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        int i3;
-        boolean z6;
-        ix4 ix4Var;
-        hg6 hg6Var;
-        boolean z7;
-        ue3 ue3Var2;
-        long j4;
-        kg6 kg6Var3;
-        long j5;
-        long j6;
-        int i4;
-        kg6 kg6Var4;
-        es1 es1Var;
-        int i5;
-        long longValue;
-        boolean z8;
-        boolean z9;
-        boolean z10;
-        boolean z11;
-        kg6 kg6Var5;
-        uk3 uk3Var2;
-        gc5[] gc5VarArr;
-        ue3 ue3Var3;
-        boolean z12;
-        long j7;
-        long j8;
-        ix4 ix4Var2 = this.T;
-        fs1 fs1Var = this.h0;
-        ue3 ue3Var4 = this.y;
-        int i6 = this.b0;
-        boolean z13 = this.c0;
-        jg6 jg6Var2 = this.p;
-        hg6 hg6Var2 = this.r;
-        boolean z14 = this.M;
-        if (kg6Var.p()) {
-            uk3 uk3Var3 = ix4.u;
-            boolean z15 = (uk3Var3.equals(ix4Var2.b) && ix4Var2.s == 0) ? false : true;
-            kg6Var3 = kg6Var;
-            es1Var = new es1(uk3Var3, 0L, -9223372036854775807L, false, true, false, z15, z15 && z && !ix4Var2.a.p() && !ix4Var2.a.g(ix4Var2.b.a, hg6Var2).f, 4);
+    public final void t(kg6 timeline, boolean sourceRefresh) throws gr1 {
+        ix4 previous = this.T;
+        uk3 oldPeriodId = previous.b;
+        es1 update;
+        if (timeline.p()) {
+            uk3 emptyId = ix4.u;
+            boolean changed = !emptyId.equals(oldPeriodId) || previous.s != 0;
+            boolean report = changed && sourceRefresh && !previous.a.p()
+                    && !previous.a.g(oldPeriodId.a, this.r).f;
+            update = new es1(emptyId, 0L, -9223372036854775807L, false, true, false, changed, report, 4);
         } else {
-            uk3 uk3Var4 = ix4Var2.b;
-            Object obj = uk3Var4.a;
-            kg6 kg6Var6 = ix4Var2.a;
-            if (kg6Var6.p() || kg6Var6.g(uk3Var4.a, hg6Var2).f) {
-                ue3Var = ue3Var4;
-                z2 = true;
-            } else {
-                ue3Var = ue3Var4;
-                z2 = false;
-            }
-            long j9 = (ix4Var2.b.c() || z2) ? ix4Var2.c : ix4Var2.s;
-            if (fs1Var != null) {
-                uk3Var = uk3Var4;
-                j = 1;
-                kg6Var2 = kg6Var;
-                Pair Q = Q(kg6Var2, fs1Var, true, i6, z13, jg6Var2, hg6Var2);
-                if (Q == null) {
-                    i = kg6Var2.a(z13);
-                    longValue = j9;
-                    z11 = true;
-                    z10 = false;
-                    z9 = false;
+            Object periodUid = oldPeriodId.a;
+            boolean placeholder = previous.a.p() || previous.a.g(oldPeriodId.a, this.r).f;
+            long oldContentPosition = oldPeriodId.c() || placeholder ? previous.c : previous.s;
+            long contentPosition = oldContentPosition;
+            int defaultWindow = -1;
+            boolean forceBuffering = false;
+            boolean endPlayback = false;
+            boolean setTargetOffset = false;
+            fs1 pendingSeek = this.h0;
+            if (pendingSeek != null) {
+                Pair resolved = Q(timeline, pendingSeek, true, this.b0, this.c0, this.p, this.r);
+                if (resolved == null) {
+                    endPlayback = true;
+                    defaultWindow = timeline.a(this.c0);
                 } else {
-                    long j10 = fs1Var.c;
-                    Object obj2 = Q.first;
-                    if (j10 == -9223372036854775807L) {
-                        i = kg6Var2.g(obj2, hg6Var2).c;
-                        longValue = j9;
-                        z8 = false;
+                    if (pendingSeek.c == -9223372036854775807L) {
+                        defaultWindow = timeline.g(resolved.first, this.r).c;
                     } else {
-                        longValue = ((Long) Q.second).longValue();
-                        obj = obj2;
-                        i = -1;
-                        z8 = true;
+                        periodUid = resolved.first;
+                        contentPosition = ((Long) resolved.second).longValue();
+                        setTargetOffset = true;
                     }
-                    z9 = ix4Var2.e == 4;
-                    z10 = z8;
-                    z11 = false;
+                    forceBuffering = previous.e == 4;
                 }
-                z4 = z11;
-                z5 = z10;
-                z3 = z9;
-                i2 = -1;
-                long j11 = longValue;
-                jg6Var = jg6Var2;
-                j2 = j11;
-            } else {
-                uk3Var = uk3Var4;
-                j = 1;
-                kg6Var2 = kg6Var;
-                if (ix4Var2.a.p()) {
-                    i = kg6Var2.a(z13);
-                    jg6Var = jg6Var2;
-                } else if (kg6Var2.b(obj) == -1) {
-                    int R = R(jg6Var2, hg6Var2, i6, z13, obj, ix4Var2.a, kg6Var2);
-                    jg6Var = jg6Var2;
-                    kg6Var2 = kg6Var2;
-                    hg6Var2 = hg6Var2;
-                    if (R == -1) {
-                        i3 = kg6Var2.a(z13);
-                        z6 = true;
-                    } else {
-                        i3 = R;
-                        z6 = false;
-                    }
-                    z4 = z6;
-                    obj = obj;
-                    i = i3;
-                    j2 = j9;
-                    i2 = -1;
-                    z3 = false;
-                    z5 = false;
+            } else if (previous.a.p()) {
+                defaultWindow = timeline.a(this.c0);
+            } else if (timeline.b(periodUid) == -1) {
+                defaultWindow = R(this.p, this.r, this.b0, this.c0, periodUid, previous.a, timeline);
+                if (defaultWindow == -1) {
+                    endPlayback = true;
+                    defaultWindow = timeline.a(this.c0);
+                }
+            } else if (oldContentPosition == -9223372036854775807L) {
+                defaultWindow = timeline.g(periodUid, this.r).c;
+            } else if (placeholder) {
+                previous.a.g(oldPeriodId.a, this.r);
+                if (previous.a.m(this.r.c, this.p, 0L).m == previous.a.b(oldPeriodId.a)) {
+                    long windowPosition = oldContentPosition + this.r.e;
+                    int window = timeline.g(periodUid, this.r).c;
+                    Pair resolved = timeline.i(this.p, this.r, window, windowPosition);
+                    periodUid = resolved.first;
+                    contentPosition = ((Long) resolved.second).longValue();
+                } else if (timeline.g(periodUid, this.r).d != -9223372036854775807L) {
+                    contentPosition = et6.j(contentPosition, 0L, this.r.d - 1);
+                }
+                setTargetOffset = true;
+            }
+            long requestedPosition = contentPosition;
+            if (defaultWindow != -1) {
+                Pair resolved = timeline.i(this.p, this.r, defaultWindow, -9223372036854775807L);
+                periodUid = resolved.first;
+                contentPosition = ((Long) resolved.second).longValue();
+                requestedPosition = -9223372036854775807L;
+            }
+            uk3 periodId = this.y.u(previous, timeline, periodUid, contentPosition, this.M, placeholder);
+            boolean laterCuePoint = periodId.e == -1 || (oldPeriodId.e != -1 && periodId.e >= oldPeriodId.e);
+            boolean sameUid = oldPeriodId.a.equals(periodUid);
+            boolean onlyNextAdChanged = sameUid && !oldPeriodId.c() && !periodId.c() && laterCuePoint;
+            if (!placeholder && oldContentPosition == requestedPosition && oldPeriodId.a.equals(periodId.a)) {
+                timeline.g(periodId.a, this.r);
+                if (oldPeriodId.c()) {
+                    this.r.g(oldPeriodId.b);
+                }
+                if (periodId.c()) {
+                    this.r.g(periodId.b);
+                }
+            }
+            if (onlyNextAdChanged) {
+                periodId = oldPeriodId;
+            }
+            long position = contentPosition;
+            if (periodId.c()) {
+                if (periodId.equals(oldPeriodId)) {
+                    position = previous.s;
                 } else {
-                    jg6Var = jg6Var2;
-                    if (j9 == -9223372036854775807L) {
-                        int i7 = kg6Var2.g(obj, hg6Var2).c;
-                        obj = obj;
-                        i = i7;
-                    } else if (z2) {
-                        ix4Var2.a.g(uk3Var.a, hg6Var2);
-                        if (ix4Var2.a.m(hg6Var2.c, jg6Var, 0L).m == ix4Var2.a.b(uk3Var.a)) {
-                            Pair i8 = kg6Var2.i(jg6Var, hg6Var2, kg6Var2.g(obj, hg6Var2).c, j9 + hg6Var2.e);
-                            obj = i8.first;
-                            j3 = ((Long) i8.second).longValue();
-                        } else if (kg6Var2.g(obj, hg6Var2).d != -9223372036854775807L) {
-                            j3 = et6.j(j9, 0L, hg6Var2.d - 1);
-                            obj = obj;
-                        } else {
-                            obj = obj;
-                            j3 = j9;
-                        }
-                        j2 = j3;
-                        i = -1;
-                        i2 = -1;
-                        z3 = false;
-                        z4 = false;
-                        z5 = true;
-                    } else {
-                        obj = obj;
-                        j2 = j9;
-                        i = -1;
-                        i2 = -1;
-                        z3 = false;
-                        z4 = false;
-                        z5 = false;
+                    timeline.g(periodId.a, this.r);
+                    if (periodId.c == this.r.e(periodId.b)) {
+                        t6 unused = t6.c;
                     }
+                    position = 0L;
                 }
-                j2 = j9;
-                i2 = -1;
-                z3 = false;
-                z4 = false;
-                z5 = false;
-            }
-            if (i != i2) {
-                Pair i9 = kg6Var2.i(jg6Var, hg6Var2, i, -9223372036854775807L);
-                obj = i9.first;
-                j2 = ((Long) i9.second).longValue();
-                ix4Var = ix4Var2;
-                hg6Var = hg6Var2;
-                z7 = z14;
-                ue3Var2 = ue3Var;
-                j4 = -9223372036854775807L;
-            } else {
-                ix4Var = ix4Var2;
-                hg6Var = hg6Var2;
-                z7 = z14;
-                ue3Var2 = ue3Var;
-                j4 = j2;
-            }
-            Object obj3 = obj;
-            uk3 u = ue3Var2.u(ix4Var, kg6Var, obj3, j2, z7, z2);
-            ix4 ix4Var3 = ix4Var;
-            kg6Var3 = kg6Var;
-            int i10 = u.e;
-            boolean z16 = i10 == i2 || ((i5 = uk3Var.e) != i2 && i10 >= i5);
-            boolean equals = uk3Var.a.equals(obj3);
-            boolean z17 = equals && !uk3Var.c() && !u.c() && z16;
-            if (!z2 && j9 == j4) {
-                Object obj4 = uk3Var.a;
-                int i11 = uk3Var.b;
-                if (obj4.equals(u.a)) {
-                    kg6Var3.g(u.a, hg6Var);
-                    if (uk3Var.c()) {
-                        hg6Var.g(i11);
-                    }
-                    if (u.c()) {
-                        hg6Var.g(u.b);
-                    }
+            } else if (sameUid && oldPeriodId.c()) {
+                timeline.g(periodUid, this.r).getClass();
+                r6 adGroup = t6.c.a(oldPeriodId.b);
+                adGroup.getClass();
+                if ((previous.c == -9223372036854775807L || previous.c < 0)
+                        && adGroup.a > oldPeriodId.c && adGroup.d[oldPeriodId.c] == 2) {
+                    long duration = timeline.g(periodUid, this.r).d;
+                    position = duration != -9223372036854775807L
+                            ? Math.min(duration - 1, contentPosition) : contentPosition;
+                    requestedPosition = position;
                 }
             }
-            if (z17) {
-                u = uk3Var;
-            }
-            if (!u.c()) {
-                if (equals && uk3Var.c()) {
-                    kg6Var3.g(obj3, hg6Var).getClass();
-                    r6 a = t6.c.a(uk3Var.b);
-                    a.getClass();
-                    long j12 = ix4Var3.c;
-                    if (j12 == -9223372036854775807L || 0 > j12) {
-                        int i12 = a.a;
-                        int i13 = uk3Var.c;
-                        if (i12 > i13 && a.d[i13] == 2) {
-                            long j13 = kg6Var3.g(obj3, hg6Var).d;
-                            j5 = j13 != -9223372036854775807L ? Math.min(j13 - j, j2) : j2;
-                            j6 = j5;
-                        }
-                    }
-                }
-                j5 = j2;
-                j6 = j4;
-            } else if (u.equals(uk3Var)) {
-                j6 = j4;
-                j5 = ix4Var3.s;
-            } else {
-                kg6Var3.g(u.a, hg6Var);
-                if (u.c == hg6Var.e(u.b)) {
-                    t6 t6Var = t6.c;
-                }
-                j6 = j4;
-                j5 = 0;
-            }
-            boolean z18 = (u.equals(ix4Var3.b) && j5 == ix4Var3.s) ? false : true;
-            int i14 = kg6Var3.b(ix4Var3.b.a) == -1 ? 4 : 3;
-            Object obj5 = u.a;
-            Object obj6 = ix4Var3.b.a;
-            boolean equals2 = obj5.equals(obj6);
-            kg6 kg6Var7 = obj6;
-            if (equals2) {
-                kg6Var7 = obj6;
-                if (u.b != -1) {
-                    kg6Var3.g(u.a, hg6Var).getClass();
-                    r6 a2 = t6.c.a(u.b);
-                    int i15 = u.c;
-                    int[] iArr = a2.d;
-                    if (i15 < iArr.length) {
-                        int i16 = iArr[i15];
-                        kg6Var7 = i15;
-                    }
-                    i4 = 0;
-                    kg6Var4 = i15;
-                    es1Var = new es1(u, j5, j6, z3, z4, z5, z18, (z18 || !z || ix4Var3.a.p() || ix4Var3.a.g(ix4Var3.b.a, hg6Var).f) ? false : true, i4);
+            boolean changed = !periodId.equals(previous.b) || position != previous.s;
+            int reason = timeline.b(previous.b.a) == -1 ? 4 : 3;
+            if (periodId.a.equals(previous.b.a) && periodId.b != -1) {
+                timeline.g(periodId.a, this.r).getClass();
+                r6 adGroup = t6.c.a(periodId.b);
+                if (periodId.c >= adGroup.d.length || adGroup.d[periodId.c] != 2) {
+                    reason = 0;
                 }
             }
-            i4 = i14;
-            kg6Var4 = kg6Var7;
-            es1Var = new es1(u, j5, j6, z3, z4, z5, z18, (z18 || !z || ix4Var3.a.p() || ix4Var3.a.g(ix4Var3.b.a, hg6Var).f) ? false : true, i4);
+            boolean report = changed && sourceRefresh && !previous.a.p()
+                    && !previous.a.g(previous.b.a, this.r).f;
+            update = new es1(periodId, position, requestedPosition, forceBuffering, endPlayback,
+                    setTargetOffset, changed, report, reason);
         }
-        uk3 uk3Var5 = es1Var.a;
-        long j14 = es1Var.b;
+        uk3 periodId = update.a;
+        long position = update.b;
         try {
-            if (es1Var.e) {
+            if (update.e) {
                 if (this.T.e != 1) {
                     m0(4);
                 }
                 M(false, false, false, true);
             }
-            for (gc5 gc5Var : this.a) {
-                gc5Var.a.setTimeline(kg6Var3);
-                cc5 cc5Var = gc5Var.c;
-                if (cc5Var != null) {
-                    cc5Var.setTimeline(kg6Var3);
+            for (gc5 holder : this.a) {
+                holder.a.setTimeline(timeline);
+                if (holder.c != null) {
+                    holder.c.setTimeline(timeline);
                 }
             }
-            try {
-                if (es1Var.g) {
-                    kg6 kg6Var8 = kg6Var3;
-                    if (!kg6Var8.p()) {
-                        try {
-                            for (se3 se3Var = this.y.i; se3Var != null; se3Var = se3Var.m) {
-                                if (se3Var.g.a.equals(uk3Var5)) {
-                                    se3Var.g = this.y.l(kg6Var8, se3Var.g);
-                                }
-                            }
-                            uk3Var2 = uk3Var5;
-                        } catch (Throwable th) {
-                            th = th;
-                            uk3Var2 = uk3Var5;
-                        }
-                        try {
-                            j14 = V(uk3Var2, j14, y(), es1Var.d);
-                            ix4 ix4Var4 = this.T;
-                            uk3 uk3Var6 = uk3Var2;
-                            A0(kg6Var, uk3Var6, ix4Var4.a, ix4Var4.b, !es1Var.f ? j14 : -9223372036854775807L, false);
-                            if (!es1Var.g || es1Var.c != this.T.c) {
-                                long j15 = es1Var.c;
-                                z12 = es1Var.h;
-                                if (z12) {
-                                    j7 = this.T.d;
-                                    j8 = j14;
-                                } else {
-                                    j8 = j14;
-                                    j7 = j8;
-                                }
-                                this.T = w(uk3Var6, j8, j15, j7, z12, es1Var.i);
-                            }
-                            N();
-                            P(kg6Var, this.T.a);
-                            this.T = this.T.j(kg6Var);
-                            if (!kg6Var.p()) {
-                                this.h0 = null;
-                            }
-                            s(false);
-                            this.h.h(2);
-                        } catch (Throwable th2) {
-                            th = th2;
-                            j14 = j14;
-                            kg6Var5 = kg6Var8;
-                            ix4 ix4Var5 = this.T;
-                            kg6 kg6Var9 = ix4Var5.a;
-                            uk3 uk3Var7 = ix4Var5.b;
-                            uk3 uk3Var8 = uk3Var2;
-                            A0(kg6Var5, uk3Var8, kg6Var9, uk3Var7, !es1Var.f ? j14 : -9223372036854775807L, false);
-                            if (!es1Var.g) {
-                            }
-                            long j16 = es1Var.c;
-                            boolean z19 = es1Var.h;
-                            this.T = w(uk3Var8, j14, j16, !z19 ? j14 : this.T.d, z19, es1Var.i);
-                            N();
-                            P(kg6Var5, this.T.a);
-                            this.T = this.T.j(kg6Var5);
-                            if (!kg6Var5.p()) {
-                            }
-                            s(false);
-                            this.h.h(2);
-                            throw th;
-                        }
-                    }
-                } else {
-                    try {
-                        long[] jArr = new long[this.a.length];
-                        int i17 = 0;
-                        while (true) {
-                            gc5VarArr = this.a;
-                            if (i17 >= gc5VarArr.length) {
-                                break;
-                            }
-                            jArr[i17] = m(this.y.j[i17], i17);
-                            i17++;
-                        }
-                        long[] jArr2 = new long[gc5VarArr.length];
-                        int i18 = 0;
-                        while (true) {
-                            int length = this.a.length;
-                            ue3Var3 = this.y;
-                            if (i18 >= length) {
-                                break;
-                            }
-                            jArr2[i18] = m(ue3Var3.k[i18], i18);
-                            i18++;
-                        }
-                        int x = ue3Var3.x(kg6Var3, this.i0, jArr, jArr2);
-                        if ((x & 1) != 0) {
-                            T(false);
-                        } else if ((x & 2) != 0) {
-                            f();
-                        }
-                    } catch (Throwable th3) {
-                        th = th3;
-                        kg6Var4 = kg6Var3;
-                        kg6Var5 = kg6Var4;
-                        uk3Var2 = uk3Var5;
-                        ix4 ix4Var52 = this.T;
-                        kg6 kg6Var92 = ix4Var52.a;
-                        uk3 uk3Var72 = ix4Var52.b;
-                        uk3 uk3Var82 = uk3Var2;
-                        A0(kg6Var5, uk3Var82, kg6Var92, uk3Var72, !es1Var.f ? j14 : -9223372036854775807L, false);
-                        if (!es1Var.g || es1Var.c != this.T.c) {
-                            long j162 = es1Var.c;
-                            boolean z192 = es1Var.h;
-                            this.T = w(uk3Var82, j14, j162, !z192 ? j14 : this.T.d, z192, es1Var.i);
-                        }
-                        N();
-                        P(kg6Var5, this.T.a);
-                        this.T = this.T.j(kg6Var5);
-                        if (!kg6Var5.p()) {
-                            this.h0 = null;
-                        }
-                        s(false);
-                        this.h.h(2);
-                        throw th;
+            if (!update.g) {
+                long[] readingPositions = new long[this.a.length];
+                for (int i = 0; i < this.a.length; i++) {
+                    readingPositions[i] = m(this.y.j[i], i);
+                }
+                long[] prewarmingPositions = new long[this.a.length];
+                for (int i = 0; i < this.a.length; i++) {
+                    prewarmingPositions[i] = m(this.y.k[i], i);
+                }
+                int result = this.y.x(timeline, this.i0, readingPositions, prewarmingPositions);
+                if ((result & 1) != 0) {
+                    T(false);
+                } else if ((result & 2) != 0) {
+                    f();
+                }
+            } else if (!timeline.p()) {
+                for (se3 period = this.y.i; period != null; period = period.m) {
+                    if (period.g.a.equals(periodId)) {
+                        period.g = this.y.l(timeline, period.g);
                     }
                 }
-                uk3Var2 = uk3Var5;
-                ix4 ix4Var42 = this.T;
-                uk3 uk3Var62 = uk3Var2;
-                A0(kg6Var, uk3Var62, ix4Var42.a, ix4Var42.b, !es1Var.f ? j14 : -9223372036854775807L, false);
-                if (!es1Var.g) {
-                }
-                long j152 = es1Var.c;
-                z12 = es1Var.h;
-                if (z12) {
-                }
-                this.T = w(uk3Var62, j8, j152, j7, z12, es1Var.i);
-                N();
-                P(kg6Var, this.T.a);
-                this.T = this.T.j(kg6Var);
-                if (!kg6Var.p()) {
-                }
-                s(false);
-                this.h.h(2);
-            } catch (Throwable th4) {
-                th = th4;
+                position = V(periodId, position, y(), update.d);
             }
-        } catch (Throwable th5) {
-            th = th5;
-            kg6Var5 = kg6Var3;
+        } finally {
+            ix4 current = this.T;
+            A0(timeline, periodId, current.a, current.b,
+                    update.f ? position : -9223372036854775807L, false);
+            if (update.g || update.c != this.T.c) {
+                this.T = w(periodId, position, update.c, update.h ? position : this.T.d, update.h, update.i);
+            }
+            N();
+            P(timeline, this.T.a);
+            this.T = this.T.j(timeline);
+            if (!timeline.p()) {
+                this.h0 = null;
+            }
+            s(false);
+            this.h.h(2);
         }
     }
 
@@ -3562,7 +2622,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         m0(1);
     }
 
-    public final void u(re3 re3Var) {
+    public final void u(re3 re3Var) throws gr1 {
         se3 se3Var;
         gs1 gs1Var;
         ue3 ue3Var = this.y;
@@ -3619,7 +2679,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         gs1Var.B();
     }
 
-    public final void u0() {
+    public final void u0() throws gr1 {
         ed1 ed1Var = this.t;
         ed1Var.b = false;
         fh3 fh3Var = (fh3) ed1Var.c;
@@ -3639,7 +2699,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         }
     }
 
-    public final void v(jx4 jx4Var, float f, boolean z, boolean z2) {
+    public final void v(jx4 jx4Var, float f, boolean z, boolean z2) throws gr1 {
         int i;
         if (z) {
             if (z2) {
@@ -3778,7 +2838,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
             if (!ds1Var.d || ds1Var.e == 5) {
                 ds1Var.a = true;
                 ds1Var.d = true;
-                ds1Var.e = i;
+                ds1Var.e = (byte) i;
             } else {
                 wy8.g(i == 5);
             }
@@ -3884,7 +2944,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         dd1Var.d();
     }
 
-    public final void x0(int i, int i2, List list) {
+    public final void x0(int i, int i2, List list) throws gr1 {
         this.U.a(1);
         il3 il3Var = this.z;
         il3Var.getClass();
@@ -3907,7 +2967,7 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         return false;
     }
 
-    public final void y0(int i, int i2, int i3, boolean z) {
+    public final void y0(int i, int i2, int i3, boolean z) throws gr1 {
         boolean z2 = z && i != -1;
         if (i == -1) {
             i3 = 2;
@@ -3968,158 +3028,145 @@ public final class gs1 implements Handler.Callback, qe3, su6 {
         return this.a[i].g(ue3Var.k[i]);
     }
 
-    public final void z0() {
-        long j;
-        float f;
-        long j2;
-        se3 se3Var = this.y.i;
-        if (se3Var != null) {
-            long o = se3Var.e ? se3Var.a.o() : -9223372036854775807L;
-            if (o != -9223372036854775807L) {
-                if (!se3Var.g()) {
-                    this.y.s(se3Var);
-                    f();
-                    s(false);
-                    B();
-                }
-                O(o, true);
-                if (o != this.T.s) {
-                    ix4 ix4Var = this.T;
-                    this.T = w(ix4Var.b, o, ix4Var.c, o, true, 5);
+    public final void z0() throws gr1 {
+        se3 playing = this.y.i;
+        if (playing == null) {
+            return;
+        }
+        long discontinuity = playing.e ? playing.a.o() : -9223372036854775807L;
+        if (discontinuity != -9223372036854775807L) {
+            if (!playing.g()) {
+                this.y.s(playing);
+                f();
+                s(false);
+                B();
+            }
+            O(discontinuity, true);
+            if (discontinuity != this.T.s) {
+                ix4 previous = this.T;
+                this.T = w(previous.b, discontinuity, previous.c, discontinuity, true, 5);
+            }
+        } else {
+            ed1 clock = this.t;
+            boolean readingAhead = y();
+            fh3 standalone = (fh3) clock.c;
+            cc5 renderer = (cc5) clock.e;
+            if (renderer == null || renderer.isEnded() || (readingAhead && renderer.getState() != 2)
+                    || (!renderer.isReady() && (readingAhead || renderer.hasReadStreamToEnd()))) {
+                clock.a = true;
+                if (clock.b) {
+                    standalone.b();
                 }
             } else {
-                ed1 ed1Var = this.t;
-                boolean y = y();
-                fh3 fh3Var = (fh3) ed1Var.c;
-                cc5 cc5Var = (cc5) ed1Var.e;
-                if (cc5Var == null || cc5Var.isEnded() || ((y && ((cc5) ed1Var.e).getState() != 2) || (!((cc5) ed1Var.e).isReady() && (y || ((cc5) ed1Var.e).hasReadStreamToEnd())))) {
-                    ed1Var.a = true;
-                    if (ed1Var.b) {
-                        fh3Var.b();
-                    }
-                } else {
-                    l83 l83Var = (l83) ed1Var.f;
-                    l83Var.getClass();
-                    long positionUs = l83Var.getPositionUs();
-                    if (ed1Var.a) {
-                        if (positionUs >= fh3Var.getPositionUs()) {
-                            ed1Var.a = false;
-                            if (ed1Var.b) {
-                                fh3Var.b();
-                            }
-                        } else if (fh3Var.a) {
-                            fh3Var.a(fh3Var.getPositionUs());
-                            fh3Var.a = false;
+                l83 rendererClock = (l83) clock.f;
+                rendererClock.getClass();
+                long rendererPosition = rendererClock.getPositionUs();
+                boolean synchronize = true;
+                if (clock.a) {
+                    if (rendererPosition < standalone.getPositionUs()) {
+                        if (standalone.a) {
+                            standalone.a(standalone.getPositionUs());
+                            standalone.a = false;
                         }
-                    }
-                    fh3Var.a(positionUs);
-                    jx4 playbackParameters = l83Var.getPlaybackParameters();
-                    if (!playbackParameters.equals((jx4) fh3Var.e)) {
-                        fh3Var.setPlaybackParameters(playbackParameters);
-                        ((gs1) ed1Var.d).h.c(16, playbackParameters).b();
-                    }
-                }
-                long positionUs2 = ed1Var.getPositionUs();
-                this.i0 = positionUs2;
-                long j3 = positionUs2 - se3Var.p;
-                long j4 = this.T.s;
-                if (!this.v.isEmpty() && !this.T.b.c()) {
-                    if (this.l0) {
-                        this.l0 = false;
-                    }
-                    ix4 ix4Var2 = this.T;
-                    ix4Var2.a.b(ix4Var2.b.a);
-                    int min = Math.min(this.k0, this.v.size());
-                    if (min > 0 && this.v.get(min - 1) != null) {
-                        be4.c();
-                        return;
+                        synchronize = false;
                     } else {
-                        if (min < this.v.size() && this.v.get(min) != null) {
-                            be4.c();
-                            return;
+                        clock.a = false;
+                        if (clock.b) {
+                            standalone.b();
                         }
-                        this.k0 = min;
                     }
                 }
-                if (this.t.hasSkippedSilenceSinceLastCall()) {
-                    boolean z = !this.U.d;
-                    ix4 ix4Var3 = this.T;
-                    this.T = w(ix4Var3.b, j3, ix4Var3.c, j3, z, 6);
+                if (synchronize) {
+                    standalone.a(rendererPosition);
+                    jx4 parameters = rendererClock.getPlaybackParameters();
+                    if (!parameters.equals((jx4) standalone.e)) {
+                        standalone.setPlaybackParameters(parameters);
+                        ((gs1) clock.d).h.c(16, parameters).b();
+                    }
+                }
+            }
+            this.i0 = clock.getPositionUs();
+            long position = this.i0 - playing.p;
+            if (!this.v.isEmpty() && !this.T.b.c()) {
+                if (this.l0) {
+                    this.l0 = false;
+                }
+                this.T.a.b(this.T.b.a);
+                int index = Math.min(this.k0, this.v.size());
+                if (index > 0 && this.v.get(index - 1) != null) {
+                    be4.c();
+                    return;
+                }
+                if (index < this.v.size() && this.v.get(index) != null) {
+                    be4.c();
+                    return;
+                }
+                this.k0 = index;
+            }
+            if (this.t.hasSkippedSilenceSinceLastCall()) {
+                ix4 previous = this.T;
+                this.T = w(previous.b, position, previous.c, position, !this.U.d, 6);
+            } else {
+                this.T.s = position;
+                this.T.t = SystemClock.elapsedRealtime();
+            }
+        }
+        this.T.q = this.y.l.d();
+        this.T.r = n(this.T.q);
+        ix4 current = this.T;
+        if (!current.l || current.e != 3 || !r0(current.a, current.b) || current.o.a != 1.0f) {
+            return;
+        }
+        bd1 control = this.E;
+        long liveOffset = k(current.a, current.b.a, current.s);
+        long bufferedDuration = this.T.r;
+        float speed = 1.0f;
+        if (control.c != -9223372036854775807L) {
+            long possibleOffset = liveOffset - bufferedDuration;
+            long previousMinimum = control.m;
+            if (previousMinimum == -9223372036854775807L) {
+                control.m = possibleOffset;
+                control.n = 0L;
+            } else {
+                control.m = Math.max(possibleOffset,
+                        (long) (possibleOffset * 9.999871E-4f + previousMinimum * 0.999f));
+                control.n = (long) (9.999871E-4f * Math.abs(possibleOffset - control.m) + control.n * 0.999f);
+            }
+            if (control.l != -9223372036854775807L && SystemClock.elapsedRealtime() - control.l < 1000L) {
+                speed = control.k;
+            } else {
+                control.l = SystemClock.elapsedRealtime();
+                long safeOffset = control.m + control.n * 3;
+                long targetOffset;
+                if (control.h > safeOffset) {
+                    float interval = et6.T(1000L);
+                    long reduction = (long) ((control.k - 1.0f) * interval)
+                            + (long) ((control.i - 1.0f) * interval);
+                    targetOffset = Math.max(Math.max(safeOffset, control.e), control.h - reduction);
+                    control.h = targetOffset;
                 } else {
-                    ix4 ix4Var4 = this.T;
-                    ix4Var4.s = j3;
-                    ix4Var4.t = SystemClock.elapsedRealtime();
-                }
-            }
-            this.T.q = this.y.l.d();
-            ix4 ix4Var5 = this.T;
-            ix4Var5.r = n(ix4Var5.q);
-            ix4 ix4Var6 = this.T;
-            if (ix4Var6.l && ix4Var6.e == 3 && r0(ix4Var6.a, ix4Var6.b)) {
-                ix4 ix4Var7 = this.T;
-                float f2 = 1.0f;
-                if (ix4Var7.o.a == 1.0f) {
-                    bd1 bd1Var = this.E;
-                    long k = k(ix4Var7.a, ix4Var7.b.a, ix4Var7.s);
-                    long j5 = this.T.r;
-                    if (bd1Var.c != -9223372036854775807L) {
-                        long j6 = k - j5;
-                        long j7 = bd1Var.m;
-                        if (j7 == -9223372036854775807L) {
-                            bd1Var.m = j6;
-                            bd1Var.n = 0L;
-                        } else {
-                            bd1Var.m = Math.max(j6, (long) ((j6 * 9.999871E-4f) + (j7 * 0.999f)));
-                            bd1Var.n = (long) ((9.999871E-4f * Math.abs(j6 - r9)) + (bd1Var.n * 0.999f));
-                        }
-                        if (bd1Var.l != -9223372036854775807L) {
-                            j = 1000;
-                            if (SystemClock.elapsedRealtime() - bd1Var.l < 1000) {
-                                f2 = bd1Var.k;
-                            }
-                        } else {
-                            j = 1000;
-                        }
-                        bd1Var.l = SystemClock.elapsedRealtime();
-                        long j8 = (bd1Var.n * 3) + bd1Var.m;
-                        if (bd1Var.h > j8) {
-                            float T = et6.T(j);
-                            f = 1.0E-7f;
-                            long[] jArr = {j8, bd1Var.e, bd1Var.h - (((long) ((bd1Var.k - 1.0f) * T)) + ((long) ((bd1Var.i - 1.0f) * T)))};
-                            j2 = jArr[0];
-                            for (int i = 1; i < 3; i++) {
-                                long j9 = jArr[i];
-                                if (j9 > j2) {
-                                    j2 = j9;
-                                }
-                            }
-                            bd1Var.h = j2;
-                        } else {
-                            f = 1.0E-7f;
-                            j2 = et6.j(k - ((long) (Math.max(0.0f, bd1Var.k - 1.0f) / 1.0E-7f)), bd1Var.h, j8);
-                            bd1Var.h = j2;
-                            long j10 = bd1Var.g;
-                            if (j10 != -9223372036854775807L && j2 > j10) {
-                                bd1Var.h = j10;
-                                j2 = j10;
-                            }
-                        }
-                        long j11 = k - j2;
-                        if (Math.abs(j11) < bd1Var.a) {
-                            bd1Var.k = 1.0f;
-                        } else {
-                            f2 = et6.h((f * j11) + 1.0f, bd1Var.j, bd1Var.i);
-                            bd1Var.k = f2;
-                        }
-                    }
-                    if (this.t.getPlaybackParameters().a != f2) {
-                        jx4 jx4Var = new jx4(f2, this.T.o.b);
-                        this.h.g(16);
-                        this.t.setPlaybackParameters(jx4Var);
-                        v(this.T.o, this.t.getPlaybackParameters().a, false, false);
+                    targetOffset = et6.j(liveOffset - (long) (Math.max(0.0f, control.k - 1.0f) / 1.0E-7f),
+                            control.h, safeOffset);
+                    control.h = targetOffset;
+                    if (control.g != -9223372036854775807L && targetOffset > control.g) {
+                        targetOffset = control.g;
+                        control.h = targetOffset;
                     }
                 }
+                long error = liveOffset - targetOffset;
+                if (Math.abs(error) < control.a) {
+                    control.k = 1.0f;
+                } else {
+                    speed = et6.h(1.0E-7f * error + 1.0f, control.j, control.i);
+                    control.k = speed;
+                }
             }
+        }
+        if (this.t.getPlaybackParameters().a != speed) {
+            jx4 parameters = new jx4(speed, this.T.o.b);
+            this.h.g(16);
+            this.t.setPlaybackParameters(parameters);
+            v(this.T.o, this.t.getPlaybackParameters().a, false, false);
         }
     }
 }

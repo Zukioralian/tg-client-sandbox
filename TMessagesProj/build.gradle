@@ -68,6 +68,12 @@ dependencies {
     implementation 'androidx.webkit:webkit:1.14.0'
     implementation 'androidx.profileinstaller:profileinstaller:1.4.1'
 
+    // The pending-result tracker bridge requires this exact internal SDK ABI.
+    implementation('com.google.android.gms:play-services-base:18.9.0') {
+        version {
+            strictly '18.9.0'
+        }
+    }
     implementation 'com.google.android.gms:play-services-cast-framework:21.4.0'
     implementation "androidx.mediarouter:mediarouter:1.7.0"
     implementation 'com.google.zxing:core:3.5.4'

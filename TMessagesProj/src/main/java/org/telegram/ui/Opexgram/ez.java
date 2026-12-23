@@ -10,7 +10,7 @@ import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-public final /* synthetic */ class ez implements AlertDialog.OnButtonClickListener {
+public final /* synthetic */ class ez implements AlertDialog.OnButtonClickListener, m01 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
@@ -23,6 +23,20 @@ public final /* synthetic */ class ez implements AlertDialog.OnButtonClickListen
         this.b = i;
         this.d = obj2;
         this.e = obj3;
+    }
+
+    public /* synthetic */ ez(Object obj, Object obj2, Object obj3, int i, byte b) {
+        this.a = b;
+        this.c = obj;
+        this.d = obj2;
+        this.e = obj3;
+        this.b = i;
+    }
+
+    @Override
+    public final void accept(Object obj) {
+        gg ggVar = (gg) this.c;
+        ((zk3) obj).F(ggVar.b, (uk3) ggVar.c, (my2) this.d, (de3) this.e, this.b);
     }
 
     @Override

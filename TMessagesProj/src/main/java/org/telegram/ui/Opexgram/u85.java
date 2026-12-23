@@ -1,5 +1,4 @@
 package org.telegram.ui.Opexgram;
-import androidx.car.app.navigation.model.Maneuver;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InterruptedIOException;
@@ -359,149 +358,96 @@ public final class u85 extends a57 {
         return true;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:15:0x00c8  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x00d2  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00ea  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00e7 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:39:0x00ce A[ADDED_TO_REGION, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:48:0x0071  */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x00af  */
-    /* JADX WARN: Removed duplicated region for block: B:57:0x0078  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void g() {
-        w47 b;
-        w47 w47Var;
-        t47 t47Var;
-        int E;
         this.a.e();
         while (true) {
             synchronized (this) {
+                if (this.c) {
+                    break;
+                }
+            }
+            q47 q47Var = this.a;
+            w47 frame = null;
+            w47 validatedFrame = null;
+            t47 failure = null;
+            try {
+                frame = q47Var.h.b();
+                j(frame);
+                validatedFrame = frame;
+            } catch (InterruptedIOException interruption) {
                 if (!this.c) {
-                    q47 q47Var = this.a;
-                    w47 w47Var2 = null;
-                    try {
-                        w47Var = q47Var.h.b();
-                    } catch (InterruptedIOException e) {
-                        e = e;
-                        w47Var = null;
-                    } catch (IOException e2) {
-                        e = e2;
-                        w47Var = null;
-                    } catch (t47 e3) {
-                        e = e3;
-                        w47Var = null;
-                    }
-                    try {
-                        j(w47Var);
-                        w47Var2 = w47Var;
-                    } catch (InterruptedIOException e4) {
-                        e = e4;
-                        if (!this.c) {
-                            t47Var = new t47(24, "Interruption occurred while a frame was being read from the web socket: " + e.getMessage(), e);
-                            e = t47Var;
-                            if (e instanceof m14) {
-                                this.r = true;
-                                q47Var.getClass();
-                            } else {
-                                this.a.d.d(e);
-                                ax1 ax1Var = q47Var.d;
-                                ArrayList arrayList = (ArrayList) ax1Var.p();
-                                int size = arrayList.size();
-                                int i = 0;
-                                while (i < size) {
-                                    Object obj = arrayList.get(i);
-                                    i++;
-                                    r47 r47Var = (r47) obj;
-                                    try {
-                                        r47Var.onFrameError((q47) ax1Var.b, e, w47Var);
-                                    } catch (Throwable th) {
-                                        ax1Var.c(r47Var, th);
-                                    }
-                                }
-                            }
-                            E = yz4.E(e.a);
-                            int i2 = 1002;
-                            if (E != 47) {
-                                switch (E) {
-                                    case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                                    case 20:
-                                        break;
-                                    case 21:
-                                    case 22:
-                                        i2 = 1009;
-                                        break;
-                                    default:
-                                        switch (E) {
-                                        }
-                                    case 23:
-                                    case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                                        i2 = 1008;
-                                        break;
-                                }
-                            }
-                            q47Var.g(w47.a(i2, e.getMessage()));
+                    failure = new t47(24, "Interruption occurred while a frame was being read from the web socket: " + interruption.getMessage(), interruption);
+                }
+            } catch (IOException ioFailure) {
+                if (!this.c || !isInterrupted()) {
+                    failure = new t47(25, "An I/O error occurred while a frame was being read from the web socket: " + ioFailure.getMessage(), ioFailure);
+                }
+            } catch (t47 frameFailure) {
+                failure = frameFailure;
+            }
+            if (failure != null) {
+                if (failure instanceof m14) {
+                    this.r = true;
+                    q47Var.getClass();
+                } else {
+                    this.a.d.d(failure);
+                    ax1 ax1Var = q47Var.d;
+                    ArrayList listeners = (ArrayList) ax1Var.p();
+                    int size = listeners.size();
+                    int index = 0;
+                    while (index < size) {
+                        r47 listener = (r47) listeners.get(index++);
+                        try {
+                            listener.onFrameError((q47) ax1Var.b, failure, frame);
+                        } catch (Throwable callbackFailure) {
+                            ax1Var.c(listener, callbackFailure);
                         }
-                        if (w47Var2 == null) {
-                        }
-                        if (!this.r) {
-                            i();
-                            while (true) {
-                                try {
-                                    b = this.a.h.b();
-                                    if (b.e != 8) {
-                                    }
-                                } catch (Throwable unused) {
-                                }
-                            }
-                        }
-                        d();
-                    } catch (IOException e5) {
-                        e = e5;
-                        if (!this.c || !isInterrupted()) {
-                            t47Var = new t47(25, "An I/O error occurred while a frame was being read from the web socket: " + e.getMessage(), e);
-                            e = t47Var;
-                            if (e instanceof m14) {
-                            }
-                            E = yz4.E(e.a);
-                            int i22 = 1002;
-                            if (E != 47) {
-                            }
-                            q47Var.g(w47.a(i22, e.getMessage()));
-                        }
-                        if (w47Var2 == null) {
-                        }
-                        if (!this.r) {
-                        }
-                        d();
-                    } catch (t47 e6) {
-                        e = e6;
-                        if (e instanceof m14) {
-                        }
-                        E = yz4.E(e.a);
-                        int i222 = 1002;
-                        if (E != 47) {
-                        }
-                        q47Var.g(w47.a(i222, e.getMessage()));
-                        if (w47Var2 == null) {
-                        }
-                        if (!this.r) {
-                        }
-                        d();
-                    }
-                    if (w47Var2 == null && f(w47Var2)) {
                     }
                 }
+                int closeCode;
+                switch (yz4.E(failure.a)) {
+                    case 19:
+                    case 20:
+                    case 27:
+                    case 28:
+                    case 29:
+                    case 30:
+                    case 31:
+                    case 32:
+                    case 33:
+                    case 34:
+                    case 47:
+                        closeCode = 1002;
+                        break;
+                    case 21:
+                    case 22:
+                        closeCode = 1009;
+                        break;
+                    default:
+                        closeCode = 1008;
+                        break;
+                }
+                q47Var.g(w47.a(closeCode, failure.getMessage()));
+            }
+            if (validatedFrame == null || !f(validatedFrame)) {
+                break;
             }
         }
         if (!this.r && this.d == null) {
             i();
             while (true) {
-                b = this.a.h.b();
-                if (b.e != 8) {
-                    this.d = b;
-                } else if (isInterrupted()) {
+                w47 frame;
+                try {
+                    frame = this.a.h.b();
+                } catch (Throwable ignored) {
+                    break;
+                }
+                if (frame.e == 8) {
+                    this.d = frame;
+                    break;
+                }
+                if (isInterrupted()) {
+                    break;
                 }
             }
         }
@@ -514,10 +460,10 @@ public final class u85 extends a57 {
                 return;
             }
             this.c = true;
-            interrupt();
-            this.p = (short) 10000;
-            i();
         }
+        interrupt();
+        this.p = (short) 10000;
+        i();
     }
 
     public final void i() {
@@ -539,7 +485,7 @@ public final class u85 extends a57 {
         }
     }
 
-    public final void j(w47 w47Var) {
+    public final void j(w47 w47Var) throws t47 {
         byte[] bArr;
         int i;
         this.a.getClass();

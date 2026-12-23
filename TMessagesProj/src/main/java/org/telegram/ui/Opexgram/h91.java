@@ -72,17 +72,15 @@ public final class h91 extends qb6 implements j42 {
                     arrayList.add(((pz4) it.next()).a);
                 }
                 Set set = (Set) obj2;
-                if (set != iu5.a) {
-                    if (!set.isEmpty()) {
-                        Iterator it2 = set.iterator();
-                        while (it2.hasNext()) {
-                            if (!arrayList.contains((String) it2.next())) {
-                            }
-                        }
-                    }
-                    r1 = false;
+                if (set == iu5.a) {
+                    return Boolean.TRUE;
                 }
-                return Boolean.valueOf(r1);
+                for (Object key : set) {
+                    if (!arrayList.contains((String) key)) {
+                        return Boolean.TRUE;
+                    }
+                }
+                return Boolean.FALSE;
         }
     }
 }

@@ -97,7 +97,7 @@ public final class vn5 implements un5, ny2, q83, vp2, WebMessageListenerBoundary
                 } catch (RemoteException e2) {
                     Log.e("WalletClientImpl", "RemoteException during isReadyToPay", e2);
                     Bundle bundle = Bundle.EMPTY;
-                    d29.a(Status.h, Boolean.FALSE, cf7Var.c);
+                    d29.a(Status.RESULT_INTERNAL_ERROR, Boolean.FALSE, cf7Var.c);
                     return;
                 }
             case 11:
@@ -238,7 +238,7 @@ public final class vn5 implements un5, ny2, q83, vp2, WebMessageListenerBoundary
             j95Var.b = (WebMessagePortBoundaryInterface) p30.a(WebMessagePortBoundaryInterface.class, invocationHandler3);
             j95VarArr[i] = j95Var;
         }
-        if (f57.a.b()) {
+        if (androidx.webkit.internal.WebViewFeatureInternal.WEB_MESSAGE_ARRAY_BUFFER.isSupportedByWebView()) {
             WebMessagePayloadBoundaryInterface webMessagePayloadBoundaryInterface = (WebMessagePayloadBoundaryInterface) p30.a(WebMessagePayloadBoundaryInterface.class, webMessageBoundaryInterface.getMessagePayload());
             int type = webMessagePayloadBoundaryInterface.getType();
             if (type == 0) {

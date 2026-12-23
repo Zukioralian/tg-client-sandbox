@@ -4,6 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 public final class ih7 extends p87 implements uh7 {
+    public ih7(android.os.IBinder binder, String descriptor, byte discriminator) {
+        super(binder, descriptor, discriminator);
+    }
+
     public final Bundle A(String str, String str2, String str3) {
         Parcel v = v();
         v.writeInt(3);

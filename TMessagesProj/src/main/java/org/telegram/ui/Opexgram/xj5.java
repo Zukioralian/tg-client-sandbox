@@ -28,7 +28,7 @@ public final class xj5 {
             @Override // nu2
             public final void b(qu2 qu2Var, gu2 gu2Var) {
                 gu2 gu2Var2 = gu2.ON_START;
-                wj5 wj5Var2 = wj5.this;
+                wj5 wj5Var2 = wj5Var;
                 if (gu2Var == gu2Var2) {
                     wj5Var2.f = true;
                 } else if (gu2Var == gu2.ON_STOP) {

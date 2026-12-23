@@ -17,7 +17,8 @@ public class u47 {
 
     public final String toString() {
         StringBuilder sb = new StringBuilder(this.a);
-        for (Map.Entry entry : this.b.entrySet()) {
+        for (Object element : this.b.entrySet()) {
+            Map.Entry entry = (Map.Entry) element;
             sb.append("; ");
             sb.append((String) entry.getKey());
             String str = (String) entry.getValue();

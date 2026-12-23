@@ -48,44 +48,41 @@ public class c90 extends ak1 implements a90, d31, e07 {
         B(obj, this.c, l42Var);
     }
 
-    public final void B(Object obj, int i, l42 l42Var) {
-        c90 c90Var;
+    public final void B(Object value, int mode, l42 onCancellation) {
+        c90 current = this;
         while (true) {
             Unsafe unsafe = ak.a;
-            long j = l;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (!(objectVolatile instanceof r14)) {
-                c90 c90Var2 = this;
-                if (objectVolatile instanceof g90) {
-                    g90 g90Var = (g90) objectVolatile;
-                    if (unsafe.compareAndSwapInt(g90Var, g90.c, 0, 1)) {
-                        if (l42Var != null) {
-                            c90Var2.k(l42Var, g90Var.a, obj);
-                            return;
+            long stateOffset = l;
+            Object state = unsafe.getObjectVolatile(current, stateOffset);
+            if (!(state instanceof r14)) {
+                if (state instanceof g90) {
+                    g90 cancelled = (g90) state;
+                    if (unsafe.compareAndSwapInt(cancelled, g90.c, 0, 1)) {
+                        if (onCancellation != null) {
+                            current.k(onCancellation, cancelled.a, value);
                         }
                         return;
                     }
                 }
-                h12.o(obj, "Already resumed, but proposed with update ");
+                h12.o(value, "Already resumed, but proposed with update ");
                 return;
             }
-            Object D = D((r14) objectVolatile, obj, i, l42Var);
+            Object update = D((r14) state, value, mode, onCancellation);
             while (true) {
-                Unsafe unsafe2 = ak.a;
-                c90Var = this;
-                if (unsafe2.compareAndSwapObject(c90Var, l, objectVolatile, D)) {
-                    if (!c90Var.w()) {
-                        c90Var.n();
+                Unsafe retryUnsafe = ak.a;
+                c90 receiver = current;
+                if (retryUnsafe.compareAndSwapObject(receiver, l, state, update)) {
+                    if (!receiver.w()) {
+                        receiver.n();
                     }
-                    c90Var.o(i);
+                    receiver.o(mode);
                     return;
-                } else if (unsafe2.getObjectVolatile(c90Var, j) != objectVolatile) {
+                }
+                current = receiver;
+                if (retryUnsafe.getObjectVolatile(receiver, stateOffset) != state) {
                     break;
-                } else {
-                    this = c90Var;
                 }
             }
-            this = c90Var;
         }
     }
 
@@ -95,52 +92,52 @@ public class c90 extends ak1 implements a90, d31, e07 {
         B(kr6.a, (yj1Var != null ? yj1Var.d : null) == w21Var ? 4 : this.c, null);
     }
 
-    public final j01 E(Object obj, l42 l42Var) {
-        c90 c90Var;
+    public final j01 E(Object value, l42 onCancellation) {
+        c90 current = this;
         while (true) {
             Unsafe unsafe = ak.a;
-            long j = l;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (!(objectVolatile instanceof r14)) {
+            long stateOffset = l;
+            Object state = unsafe.getObjectVolatile(current, stateOffset);
+            if (!(state instanceof r14)) {
                 return null;
             }
-            Object D = D((r14) objectVolatile, obj, this.c, l42Var);
+            Object update = D((r14) state, value, current.c, onCancellation);
             while (true) {
-                Unsafe unsafe2 = ak.a;
-                c90Var = this;
-                if (unsafe2.compareAndSwapObject(c90Var, l, objectVolatile, D)) {
-                    boolean w = c90Var.w();
-                    j01 j01Var = ve1.a;
-                    if (!w) {
-                        c90Var.n();
+                Unsafe retryUnsafe = ak.a;
+                c90 receiver = current;
+                if (retryUnsafe.compareAndSwapObject(receiver, l, state, update)) {
+                    boolean reusable = receiver.w();
+                    j01 token = ve1.a;
+                    if (!reusable) {
+                        receiver.n();
                     }
-                    return j01Var;
+                    return token;
                 }
-                if (unsafe2.getObjectVolatile(c90Var, j) != objectVolatile) {
+                current = receiver;
+                if (retryUnsafe.getObjectVolatile(receiver, stateOffset) != state) {
                     break;
                 }
-                this = c90Var;
             }
-            this = c90Var;
         }
     }
 
     @Override // e07
-    public final void a(sm5 sm5Var, int i) {
+    public final void a(sm5 segment, int index) {
+        c90 current = this;
         while (true) {
             Unsafe unsafe = ak.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            if ((intVolatile & 536870911) != 536870911) {
+            long decisionOffset = f;
+            int decision = unsafe.getIntVolatile(current, decisionOffset);
+            if ((decision & 536870911) != 536870911) {
                 le6.f("invokeOnCancellation should be called at most once");
                 return;
             }
-            c90 c90Var = this;
-            if (unsafe.compareAndSwapInt(c90Var, j, intVolatile, ((intVolatile >> 29) << 29) + i)) {
-                c90Var.v(sm5Var);
+            c90 receiver = current;
+            if (unsafe.compareAndSwapInt(receiver, decisionOffset, decision, ((decision >> 29) << 29) + index)) {
+                receiver.v(segment);
                 return;
             }
-            this = c90Var;
+            current = receiver;
         }
     }
 
@@ -151,71 +148,58 @@ public class c90 extends ak1 implements a90, d31, e07 {
 
     @Override // ak1
     public final void c(CancellationException cancellationException) {
-        CancellationException cancellationException2;
-        c90 c90Var;
+        c90 current = this;
         while (true) {
             Unsafe unsafe = ak.a;
-            long j = l;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile instanceof r14) {
+            long stateOffset = l;
+            Object state = unsafe.getObjectVolatile(current, stateOffset);
+            if (state instanceof r14) {
                 le6.f("Not completed");
                 return;
             }
-            if (objectVolatile instanceof ux0) {
+            if (state instanceof ux0) {
                 return;
             }
-            if (objectVolatile instanceof sx0) {
-                sx0 sx0Var = (sx0) objectVolatile;
-                if (sx0Var.e != null) {
+            if (state instanceof sx0) {
+                sx0 completed = (sx0) state;
+                if (completed.e != null) {
                     le6.f("Must be called at most once");
                     return;
                 }
-                sx0 a = sx0.a(sx0Var, null, cancellationException, 15);
+                sx0 update = sx0.a(completed, null, cancellationException, 15);
                 while (true) {
-                    Unsafe unsafe2 = ak.a;
-                    c90 c90Var2 = this;
-                    if (unsafe2.compareAndSwapObject(c90Var2, l, objectVolatile, a)) {
-                        y80 y80Var = sx0Var.b;
-                        if (y80Var != null) {
-                            c90Var2.j(y80Var, cancellationException);
+                    Unsafe retryUnsafe = ak.a;
+                    c90 receiver = current;
+                    if (retryUnsafe.compareAndSwapObject(receiver, l, state, update)) {
+                        y80 handler = completed.b;
+                        if (handler != null) {
+                            receiver.j(handler, cancellationException);
                         }
-                        l42 l42Var = sx0Var.c;
-                        if (l42Var != null) {
-                            c90Var2.k(l42Var, cancellationException, sx0Var.a);
-                            return;
+                        l42 onCancellation = completed.c;
+                        if (onCancellation != null) {
+                            receiver.k(onCancellation, cancellationException, completed.a);
                         }
                         return;
                     }
-                    if (unsafe2.getObjectVolatile(c90Var2, j) != objectVolatile) {
-                        cancellationException2 = cancellationException;
-                        c90Var = c90Var2;
+                    current = receiver;
+                    if (retryUnsafe.getObjectVolatile(receiver, stateOffset) != state) {
                         break;
                     }
-                    this = c90Var2;
                 }
             } else {
-                c90 c90Var3 = this;
-                CancellationException cancellationException3 = cancellationException;
-                sx0 sx0Var2 = new sx0(objectVolatile, (y80) null, (l42) null, cancellationException3, 14);
-                cancellationException2 = cancellationException3;
+                sx0 update = new sx0(state, (y80) null, (l42) null, cancellationException, 14);
                 while (true) {
-                    sx0 sx0Var3 = sx0Var2;
-                    Unsafe unsafe3 = ak.a;
-                    c90Var = c90Var3;
-                    boolean compareAndSwapObject = unsafe3.compareAndSwapObject(c90Var, l, objectVolatile, sx0Var3);
-                    sx0Var2 = sx0Var3;
-                    if (compareAndSwapObject) {
+                    Unsafe retryUnsafe = ak.a;
+                    c90 receiver = current;
+                    if (retryUnsafe.compareAndSwapObject(receiver, l, state, update)) {
                         return;
                     }
-                    if (unsafe3.getObjectVolatile(c90Var, j) != objectVolatile) {
+                    current = receiver;
+                    if (retryUnsafe.getObjectVolatile(receiver, stateOffset) != state) {
                         break;
-                    } else {
-                        c90Var3 = c90Var;
                     }
                 }
             }
-            cancellationException = cancellationException2;
-            this = c90Var;
         }
     }
 
@@ -293,38 +277,36 @@ public class c90 extends ak1 implements a90, d31, e07 {
         }
     }
 
-    public final boolean m(Throwable th) {
-        c90 c90Var;
+    public final boolean m(Throwable cause) {
+        c90 current = this;
         while (true) {
             Unsafe unsafe = ak.a;
-            long j = l;
-            Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (!(objectVolatile instanceof r14)) {
+            long stateOffset = l;
+            Object state = unsafe.getObjectVolatile(current, stateOffset);
+            if (!(state instanceof r14)) {
                 return false;
             }
-            g90 g90Var = new g90(this, th, (objectVolatile instanceof y80) || (objectVolatile instanceof sm5));
+            g90 cancelled = new g90(current, cause, state instanceof y80 || state instanceof sm5);
             while (true) {
-                Unsafe unsafe2 = ak.a;
-                c90Var = this;
-                if (unsafe2.compareAndSwapObject(c90Var, l, objectVolatile, g90Var)) {
-                    r14 r14Var = (r14) objectVolatile;
-                    if (r14Var instanceof y80) {
-                        c90Var.j((y80) objectVolatile, th);
-                    } else if (r14Var instanceof sm5) {
-                        c90Var.l((sm5) objectVolatile, th);
+                Unsafe retryUnsafe = ak.a;
+                c90 receiver = current;
+                if (retryUnsafe.compareAndSwapObject(receiver, l, state, cancelled)) {
+                    if (state instanceof y80) {
+                        receiver.j((y80) state, cause);
+                    } else if (state instanceof sm5) {
+                        receiver.l((sm5) state, cause);
                     }
-                    if (!c90Var.w()) {
-                        c90Var.n();
+                    if (!receiver.w()) {
+                        receiver.n();
                     }
-                    c90Var.o(c90Var.c);
+                    receiver.o(receiver.c);
                     return true;
                 }
-                if (unsafe2.getObjectVolatile(c90Var, j) != objectVolatile) {
+                current = receiver;
+                if (retryUnsafe.getObjectVolatile(receiver, stateOffset) != state) {
                     break;
                 }
-                this = c90Var;
             }
-            this = c90Var;
         }
     }
 
@@ -339,63 +321,64 @@ public class c90 extends ak1 implements a90, d31, e07 {
         unsafe.putObjectVolatile(this, j, q14.a);
     }
 
-    public final void o(int i) {
+    public final void o(int mode) {
+        c90 current = this;
         while (true) {
             Unsafe unsafe = ak.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            int i2 = intVolatile >> 29;
-            if (i2 != 0) {
-                if (i2 != 1) {
+            long decisionOffset = f;
+            int decision = unsafe.getIntVolatile(current, decisionOffset);
+            int status = decision >> 29;
+            if (status != 0) {
+                if (status != 1) {
                     le6.f("Already resumed");
                     return;
                 }
-                boolean z = i == 4;
-                j21 j21Var = this.d;
-                if (!z && (j21Var instanceof yj1)) {
-                    boolean z2 = i == 1 || i == 2;
-                    int i3 = this.c;
-                    if (z2 == (i3 == 1 || i3 == 2)) {
-                        yj1 yj1Var = (yj1) j21Var;
-                        w21 w21Var = yj1Var.d;
-                        t21 context = yj1Var.e.getContext();
-                        if (w21Var.d(context)) {
-                            w21Var.c(context, this);
+                boolean undispatched = mode == 4;
+                j21 delegate = current.d;
+                if (!undispatched && delegate instanceof yj1) {
+                    boolean cancellableMode = mode == 1 || mode == 2;
+                    int resumeMode = current.c;
+                    if (cancellableMode == (resumeMode == 1 || resumeMode == 2)) {
+                        yj1 dispatched = (yj1) delegate;
+                        w21 dispatcher = dispatched.d;
+                        t21 context = dispatched.e.getContext();
+                        if (dispatcher.d(context)) {
+                            dispatcher.c(context, current);
                             return;
                         }
-                        dq1 a = rf6.a();
-                        if (a.c >= 4294967296L) {
-                            li liVar = a.e;
-                            if (liVar == null) {
-                                liVar = new li();
-                                a.e = liVar;
+                        dq1 eventLoop = rf6.a();
+                        if (eventLoop.c >= 4294967296L) {
+                            li queue = eventLoop.e;
+                            if (queue == null) {
+                                queue = new li();
+                                eventLoop.e = queue;
                             }
-                            liVar.addLast(this);
+                            queue.addLast(current);
                             return;
                         }
-                        a.g(true);
+                        eventLoop.g(true);
                         try {
-                            tj8.a(this, j21Var, true);
-                            do {
-                            } while (a.i());
-                        } finally {
                             try {
-                                return;
-                            } finally {
+                                tj8.a(current, delegate, true);
+                                do {
+                                } while (eventLoop.i());
+                            } catch (Throwable error) {
+                                current.h(error);
                             }
+                        } finally {
+                            eventLoop.f(true);
                         }
                         return;
                     }
                 }
-                tj8.a(this, j21Var, z);
+                tj8.a(current, delegate, undispatched);
                 return;
             }
-            c90 c90Var = this;
-            if (unsafe.compareAndSwapInt(c90Var, j, intVolatile, 1073741824 + (536870911 & intVolatile))) {
+            c90 receiver = current;
+            if (unsafe.compareAndSwapInt(receiver, decisionOffset, decision, 1073741824 + (decision & 536870911))) {
                 return;
-            } else {
-                this = c90Var;
             }
+            current = receiver;
         }
     }
 
@@ -404,44 +387,47 @@ public class c90 extends ak1 implements a90, d31, e07 {
     }
 
     public final Object q() {
-        io2 io2Var;
-        boolean w = w();
+        c90 current = this;
+        boolean reusable = current.w();
         while (true) {
             Unsafe unsafe = ak.a;
-            long j = f;
-            int intVolatile = unsafe.getIntVolatile(this, j);
-            int i = intVolatile >> 29;
-            if (i != 0) {
-                if (i != 2) {
+            long decisionOffset = f;
+            int decision = unsafe.getIntVolatile(current, decisionOffset);
+            int status = decision >> 29;
+            if (status != 0) {
+                if (status != 2) {
                     le6.f("Already suspended");
                     return null;
                 }
-                if (w) {
-                    this.z();
+                if (reusable) {
+                    current.z();
                 }
-                Object r = this.r();
-                if (r instanceof ux0) {
-                    throw ((ux0) r).a;
+                Object state = current.r();
+                if (state instanceof ux0) {
+                    throw ((ux0) state).a;
                 }
-                int i2 = this.c;
-                if ((i2 != 1 && i2 != 2) || (io2Var = (io2) this.e.get(ke2.c)) == null || io2Var.isActive()) {
-                    return this.g(r);
+                int mode = current.c;
+                if (mode == 1 || mode == 2) {
+                    io2 job = (io2) current.e.get(ke2.c);
+                    if (job != null && !job.isActive()) {
+                        CancellationException cancellation = job.getCancellationException();
+                        current.c(cancellation);
+                        throw cancellation;
+                    }
                 }
-                CancellationException cancellationException = io2Var.getCancellationException();
-                this.c(cancellationException);
-                throw cancellationException;
+                return current.g(state);
             }
-            c90 c90Var = this;
-            if (unsafe.compareAndSwapInt(c90Var, j, intVolatile, 536870912 + (536870911 & intVolatile))) {
-                if (((ek1) unsafe.getObjectVolatile(c90Var, h)) == null) {
-                    c90Var.t();
+            c90 receiver = current;
+            if (unsafe.compareAndSwapInt(receiver, decisionOffset, decision, 536870912 + (decision & 536870911))) {
+                if ((ek1) unsafe.getObjectVolatile(receiver, h) == null) {
+                    receiver.t();
                 }
-                if (w) {
-                    c90Var.z();
+                if (reusable) {
+                    receiver.z();
                 }
                 return c31.a;
             }
-            this = c90Var;
+            current = receiver;
         }
     }
 
@@ -468,21 +454,22 @@ public class c90 extends ak1 implements a90, d31, e07 {
     }
 
     public final ek1 t() {
-        io2 io2Var = (io2) this.e.get(ke2.c);
-        if (io2Var == null) {
+        c90 current = this;
+        io2 job = (io2) current.e.get(ke2.c);
+        if (job == null) {
             return null;
         }
-        ek1 b = ns8.b(io2Var, true, new ts0(this));
+        ek1 parentHandle = ns8.b(job, true, new ts0(current));
         while (true) {
             Unsafe unsafe = ak.a;
-            long j = h;
-            c90 c90Var = this;
-            if (unsafe.compareAndSwapObject(c90Var, j, (Object) null, b) || unsafe.getObjectVolatile(c90Var, j) != null) {
-                break;
+            long parentOffset = h;
+            c90 receiver = current;
+            if (unsafe.compareAndSwapObject(receiver, parentOffset, null, parentHandle)
+                    || unsafe.getObjectVolatile(receiver, parentOffset) != null) {
+                return parentHandle;
             }
-            this = c90Var;
+            current = receiver;
         }
-        return b;
     }
 
     public final String toString() {
@@ -501,116 +488,92 @@ public class c90 extends ak1 implements a90, d31, e07 {
         v(new x80(v32Var, (byte) 1));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:74:0x00bf, code lost:
-
-        x(r9, r7);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:75:0x00c2, code lost:
-
-        throw null;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void v(r14 r14Var) {
-        r14 r14Var2;
-        c90 c90Var;
-        c90 c90Var2;
-        Unsafe unsafe;
+    public final void v(r14 handler) {
+        c90 current = this;
         while (true) {
-            Unsafe unsafe2 = ak.a;
-            long j = l;
-            Object objectVolatile = unsafe2.getObjectVolatile(this, j);
-            if (objectVolatile instanceof x5) {
+            Unsafe unsafe = ak.a;
+            long stateOffset = l;
+            Object state = unsafe.getObjectVolatile(current, stateOffset);
+            if (state instanceof x5) {
                 while (true) {
-                    Unsafe unsafe3 = ak.a;
-                    c90 c90Var3 = this;
-                    r14 r14Var3 = r14Var;
-                    c90Var = c90Var3;
-                    r14Var2 = r14Var3;
-                    if (!unsafe3.compareAndSwapObject(c90Var3, l, objectVolatile, r14Var3)) {
-                        if (unsafe3.getObjectVolatile(c90Var, j) != objectVolatile) {
-                            break;
-                        }
-                        this = c90Var;
-                        r14Var = r14Var2;
-                    } else {
+                    Unsafe retryUnsafe = ak.a;
+                    c90 receiver = current;
+                    r14 registered = handler;
+                    if (retryUnsafe.compareAndSwapObject(receiver, l, state, registered)) {
                         return;
+                    }
+                    current = receiver;
+                    handler = registered;
+                    if (retryUnsafe.getObjectVolatile(receiver, stateOffset) != state) {
+                        break;
                     }
                 }
             } else {
-                r14Var2 = r14Var;
-                c90Var = this;
-                if ((objectVolatile instanceof y80) || (objectVolatile instanceof sm5)) {
-                    break;
+                if (state instanceof y80 || state instanceof sm5) {
+                    x(handler, state);
+                    throw null;
                 }
-                if (objectVolatile instanceof ux0) {
-                    ux0 ux0Var = (ux0) objectVolatile;
-                    if (!unsafe2.compareAndSwapInt(ux0Var, ux0.b, 0, 1)) {
-                        x(r14Var2, objectVolatile);
+                if (state instanceof ux0) {
+                    ux0 completed = (ux0) state;
+                    if (!unsafe.compareAndSwapInt(completed, ux0.b, 0, 1)) {
+                        x(handler, state);
                         throw null;
                     }
-                    if (objectVolatile instanceof g90) {
-                        Throwable th = ux0Var.a;
-                        if (r14Var2 instanceof y80) {
-                            c90Var.j((y80) r14Var2, th);
-                            return;
+                    if (state instanceof g90) {
+                        Throwable cause = completed.a;
+                        if (handler instanceof y80) {
+                            current.j((y80) handler, cause);
                         } else {
-                            c90Var.l((sm5) r14Var2, th);
-                            return;
+                            current.l((sm5) handler, cause);
                         }
                     }
                     return;
                 }
-                if (objectVolatile instanceof sx0) {
-                    sx0 sx0Var = (sx0) objectVolatile;
-                    if (sx0Var.b != null) {
-                        x(r14Var2, objectVolatile);
+                if (state instanceof sx0) {
+                    sx0 completed = (sx0) state;
+                    if (completed.b != null) {
+                        x(handler, state);
                         throw null;
                     }
-                    if (r14Var2 instanceof sm5) {
+                    if (handler instanceof sm5) {
                         return;
                     }
-                    y80 y80Var = (y80) r14Var2;
-                    Throwable th2 = sx0Var.e;
-                    if (th2 != null) {
-                        c90Var.j(y80Var, th2);
+                    y80 cancellationHandler = (y80) handler;
+                    Throwable cause = completed.e;
+                    if (cause != null) {
+                        current.j(cancellationHandler, cause);
                         return;
                     }
-                    sx0 a = sx0.a(sx0Var, y80Var, null, 29);
-                    do {
-                        unsafe = ak.a;
-                        if (unsafe.compareAndSwapObject(c90Var, l, objectVolatile, a)) {
-                            return;
-                        }
-                    } while (unsafe.getObjectVolatile(c90Var, j) == objectVolatile);
-                } else {
-                    if (r14Var2 instanceof sm5) {
-                        return;
-                    }
-                    sx0 sx0Var2 = new sx0(objectVolatile, (y80) r14Var2, (l42) null, (CancellationException) null, 28);
+                    sx0 update = sx0.a(completed, cancellationHandler, null, 29);
                     while (true) {
-                        sx0 sx0Var3 = sx0Var2;
-                        Unsafe unsafe4 = ak.a;
-                        c90Var2 = c90Var;
-                        boolean compareAndSwapObject = unsafe4.compareAndSwapObject(c90Var2, l, objectVolatile, sx0Var3);
-                        sx0Var2 = sx0Var3;
-                        if (compareAndSwapObject) {
+                        Unsafe retryUnsafe = ak.a;
+                        c90 receiver = current;
+                        if (retryUnsafe.compareAndSwapObject(receiver, l, state, update)) {
                             return;
                         }
-                        if (unsafe4.getObjectVolatile(c90Var2, j) != objectVolatile) {
+                        current = receiver;
+                        if (retryUnsafe.getObjectVolatile(receiver, stateOffset) != state) {
                             break;
-                        } else {
-                            c90Var = c90Var2;
                         }
                     }
-                    this = c90Var2;
-                    r14Var = r14Var2;
+                } else {
+                    if (handler instanceof sm5) {
+                        return;
+                    }
+                    sx0 update = new sx0(state, (y80) handler, (l42) null, (CancellationException) null, 28);
+                    while (true) {
+                        Unsafe retryUnsafe = ak.a;
+                        c90 receiver = current;
+                        if (retryUnsafe.compareAndSwapObject(receiver, l, state, update)) {
+                            return;
+                        }
+                        current = receiver;
+                        if (retryUnsafe.getObjectVolatile(receiver, stateOffset) != state) {
+                            break;
+                        }
+                    }
                 }
             }
-            c90Var2 = c90Var;
-            this = c90Var2;
-            r14Var = r14Var2;
         }
     }
 
@@ -625,67 +588,48 @@ public class c90 extends ak1 implements a90, d31, e07 {
         return "CancellableContinuation";
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0045, code lost:
-
-        if (r2 == null) goto L37;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0047, code lost:
-
-        r9.n();
-        r9.m(r2);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x004d, code lost:
-
-        return;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:20:?, code lost:
-
-        return;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void z() {
-        c90 c90Var;
-        Unsafe unsafe;
-        j21 j21Var = this.d;
-        Throwable th = null;
-        yj1 yj1Var = j21Var instanceof yj1 ? (yj1) j21Var : null;
-        if (yj1Var == null) {
+        c90 current = this;
+        j21 delegate = current.d;
+        yj1 dispatched = delegate instanceof yj1 ? (yj1) delegate : null;
+        if (dispatched == null) {
             return;
         }
-        long j = yj1.l;
-        loop0: while (true) {
-            Object objectVolatile = ak.a.getObjectVolatile(yj1Var, j);
-            j01 j01Var = wi7.b;
-            if (objectVolatile != j01Var) {
-                c90Var = this;
-                if (!(objectVolatile instanceof Throwable)) {
-                    h12.o(objectVolatile, "Inconsistent state ");
+        long reusableOffset = yj1.l;
+        while (true) {
+            Object state = ak.a.getObjectVolatile(dispatched, reusableOffset);
+            j01 claimed = wi7.b;
+            if (state == claimed) {
+                while (true) {
+                    Unsafe unsafe = ak.a;
+                    c90 receiver = current;
+                    if (unsafe.compareAndSwapObject(dispatched, yj1.l, claimed, receiver)) {
+                        return;
+                    }
+                    current = receiver;
+                    if (unsafe.getObjectVolatile(dispatched, reusableOffset) != claimed) {
+                        break;
+                    }
+                }
+            } else {
+                if (!(state instanceof Throwable)) {
+                    h12.o(state, "Inconsistent state ");
                     return;
                 }
-                do {
-                    unsafe = ak.a;
-                    if (unsafe.compareAndSwapObject(yj1Var, yj1.l, objectVolatile, (Object) null)) {
-                        th = (Throwable) objectVolatile;
+                while (true) {
+                    Unsafe unsafe = ak.a;
+                    if (unsafe.compareAndSwapObject(dispatched, yj1.l, state, null)) {
+                        Throwable cause = (Throwable) state;
+                        current.n();
+                        current.m(cause);
+                        return;
                     }
-                } while (unsafe.getObjectVolatile(yj1Var, j) == objectVolatile);
-                bq2.j("Failed requirement.");
-                return;
-            }
-            while (true) {
-                Unsafe unsafe2 = ak.a;
-                c90 c90Var2 = this;
-                c90Var = c90Var2;
-                if (unsafe2.compareAndSwapObject(yj1Var, yj1.l, j01Var, c90Var2)) {
-                    break loop0;
-                } else if (unsafe2.getObjectVolatile(yj1Var, j) != j01Var) {
-                    break;
-                } else {
-                    this = c90Var;
+                    if (unsafe.getObjectVolatile(dispatched, reusableOffset) != state) {
+                        bq2.j("Failed requirement.");
+                        return;
+                    }
                 }
             }
-            this = c90Var;
         }
     }
 }

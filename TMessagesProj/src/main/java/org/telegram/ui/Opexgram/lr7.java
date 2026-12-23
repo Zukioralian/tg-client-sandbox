@@ -9,6 +9,41 @@ import java.util.RandomAccess;
 import java.util.function.UnaryOperator;
 
 public abstract class lr7 extends w87 implements List, RandomAccess {
+
+    public lr7(byte discriminator) {
+        super(discriminator);
+    }
+
+    @Override
+    public int g(Object[] values) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public Object[] k() {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public int l(Object[] values) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public int m() {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public Object[] o() {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public int w(Object[] values) {
+        throw new AbstractMethodError();
+    }
+
     public static final qp7 l = new qp7(bv7.r, 0);
 
     public static bv7 A(int i, Object[] objArr) {

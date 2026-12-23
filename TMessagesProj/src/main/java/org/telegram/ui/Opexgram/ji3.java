@@ -55,7 +55,7 @@ public final class ji3 implements Parcelable.Creator {
                 nz3Var.a = parcel.readInt();
                 return nz3Var;
             case 5:
-                return new ParcelImpl(parcel);
+                return ParcelImpl.CREATOR.createFromParcel(parcel);
             case 6:
                 ParcelableVolumeInfo parcelableVolumeInfo = new ParcelableVolumeInfo();
                 parcelableVolumeInfo.a = parcel.readInt();

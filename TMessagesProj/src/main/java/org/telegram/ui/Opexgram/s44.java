@@ -7,7 +7,7 @@ public final class s44 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public s44(int i, ByteBuffer byteBuffer) {
-        this.a = i;
+        this.a = (byte) i;
         this.b = byteBuffer;
     }
 }

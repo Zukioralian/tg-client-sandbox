@@ -44,7 +44,7 @@ public final class we3 extends x2 {
             }
             ArrayList arrayList3 = this.d;
             if (arrayList3 != null && !arrayList3.isEmpty()) {
-                jSONObject.put("containerImages", se7.b(this.d));
+                jSONObject.put("containerImages", CastSdkAdapter.imagesToJson(this.d));
             }
             jSONObject.put("containerDuration", this.e);
         } catch (JSONException unused) {

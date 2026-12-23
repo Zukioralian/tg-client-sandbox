@@ -74,7 +74,7 @@ public final class bd7 implements mb7 {
         }
         if (i()) {
             f82 f82Var = this.j;
-            wuVar.o(new Status(4, null, f82Var == null ? null : PendingIntent.getActivity(this.a, System.identityHashCode(this.b), f82Var.m(), qc7.a | 134217728), null));
+            wuVar.o(new Status(4, null, f82Var == null ? null : PendingIntent.getActivity(this.a, System.identityHashCode(this.b), f82Var.m(), qc7.a | 134217728)));
             return wuVar;
         }
         db7 db7Var3 = this.e;

@@ -34,17 +34,17 @@ public abstract class wj2 implements Map, Serializable {
 
     @Override // java.util.Map
     public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
-        return Map.super.compute(this, obj, biFunction);
+        return Map.super.compute(obj, biFunction);
     }
 
     @Override // java.util.Map
     public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
-        return Map.super.computeIfAbsent(this, obj, function);
+        return Map.super.computeIfAbsent(obj, function);
     }
 
     @Override // java.util.Map
     public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.super.computeIfPresent(this, obj, biFunction);
+        return Map.super.computeIfPresent(obj, biFunction);
     }
 
     @Override // java.util.Map
@@ -91,7 +91,7 @@ public abstract class wj2 implements Map, Serializable {
 
     @Override // java.util.Map
     public final /* synthetic */ void forEach(BiConsumer biConsumer) {
-        Map.super.forEach(this, biConsumer);
+        Map.super.forEach(biConsumer);
     }
 
     @Override // java.util.Map
@@ -131,7 +131,7 @@ public abstract class wj2 implements Map, Serializable {
 
     @Override // java.util.Map
     public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.super.merge(this, obj, obj2, biFunction);
+        return Map.super.merge(obj, obj2, biFunction);
     }
 
     @Override // java.util.Map
@@ -146,7 +146,7 @@ public abstract class wj2 implements Map, Serializable {
 
     @Override // java.util.Map
     public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
-        return Map.super.putIfAbsent(this, obj, obj2);
+        return Map.super.putIfAbsent(obj, obj2);
     }
 
     @Override // java.util.Map
@@ -156,12 +156,12 @@ public abstract class wj2 implements Map, Serializable {
 
     @Override // java.util.Map
     public final /* synthetic */ Object replace(Object obj, Object obj2) {
-        return Map.super.replace(this, obj, obj2);
+        return Map.super.replace(obj, obj2);
     }
 
     @Override // java.util.Map
     public final /* synthetic */ void replaceAll(BiFunction biFunction) {
-        Map.super.replaceAll(this, biFunction);
+        Map.super.replaceAll(biFunction);
     }
 
     public final String toString() {
@@ -170,7 +170,8 @@ public abstract class wj2 implements Map, Serializable {
         StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
         sb.append('{');
         boolean z = true;
-        for (Map.Entry entry : entrySet()) {
+        for (Object obj : entrySet()) {
+            Map.Entry entry = (Map.Entry) obj;
             if (!z) {
                 sb.append(", ");
             }
@@ -185,11 +186,11 @@ public abstract class wj2 implements Map, Serializable {
 
     @Override // java.util.Map
     public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
-        return Map.super.replace(this, obj, obj2, obj3);
+        return Map.super.replace(obj, obj2, obj3);
     }
 
     @Override // java.util.Map
     public final /* synthetic */ boolean remove(Object obj, Object obj2) {
-        return Map.super.remove(this, obj, obj2);
+        return Map.super.remove(obj, obj2);
     }
 }

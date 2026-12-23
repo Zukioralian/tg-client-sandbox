@@ -136,7 +136,7 @@ public class GigagroupConvertAlert extends BottomSheet {
             AlertDialog.Builder builder = new AlertDialog.Builder(context);
             builder.setTitle(LocaleController.getString(R.string.GigagroupConvertAlertTitle));
             builder.setMessage(AndroidUtilities.replaceTags(LocaleController.getString(R.string.GigagroupConvertAlertText)));
-            builder.setPositiveButton(LocaleController.getString(R.string.GigagroupConvertAlertConver), (dialogInterface, i) -> onCovert());
+            builder.setPositiveButton(LocaleController.getString(R.string.GigagroupConvertAlertConver), this::onConversionConfirmed);
             builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
             parentFragment.showDialog(builder.create());
         });
@@ -152,6 +152,10 @@ public class GigagroupConvertAlert extends BottomSheet {
             onCancel();
             dismiss();
         });
+    }
+
+    public void onConversionConfirmed(AlertDialog dialog, int which) {
+        onCovert();
     }
 
     protected void onCovert() {

@@ -14,7 +14,7 @@ public final class kn7 {
     public final Set b = Collections.synchronizedSet(new HashSet());
     public byte e = 0;
     public final ya5 c = new ya5(Looper.getMainLooper(), (byte) 3);
-    public final vm7 d = new vm7(this, 0);
+    public final vm7 d = new vm7(this, (byte) 0);
 
     public kn7(ra0 ra0Var) {
         this.a = ra0Var;

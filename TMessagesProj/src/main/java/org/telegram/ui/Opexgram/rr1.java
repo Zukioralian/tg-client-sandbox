@@ -9,8 +9,7 @@ import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import androidx.car.app.navigation.model.Maneuver;
-import androidx.media3.decoder.SimpleDecoderOutputBuffer;
-import androidx.media3.decoder.ffmpeg.FfmpegAudioDecoder;
+import androidx.collection.LongSparseArray;
 import com.google.android.gms.tasks.Continuation;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.OnTokenCanceledListener;
@@ -18,15 +17,15 @@ import com.google.android.gms.tasks.Task;
 import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.messenger.FileUploadOperation;
-import org.telegram.messenger.FirebasePhoneNumberVerificationHelper;
 import org.telegram.messenger.voip.render.VoIPGlGenericDrawer;
 import org.telegram.tgnet.WriteToSocketDelegate;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.InstantCameraView2;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Adapters.SearchAdapterHelper;
 import org.telegram.ui.Cells.HintDialogCell;
 import org.telegram.ui.Components.CheckBoxBase;
-import org.telegram.ui.Components.FolderBottomSheet;
 import org.telegram.ui.Components.GigagroupConvertAlert;
 import org.telegram.ui.Components.InviteMembersBottomSheet;
 import org.telegram.ui.Components.PasscodeView;
@@ -44,7 +43,7 @@ import org.telegram.ui.Stories.recorder.GalleryListView;
 import org.telegram.utils.glass.GlassEngine;
 import org.telegram.utils.recorder.round.RoundVideoSession;
 
-public final /* synthetic */ class rr1 implements lx2, PasscodeView.PasscodeViewDelegate, ma1, WriteToSocketDelegate, ActionBarPopupWindow.OnDispatchKeyEventListener, RecyclerListView.IntReturnCallback, OnTokenCanceledListener, ow, AlertDialog.OnButtonClickListener, ic5, RecyclerListView.OnItemLongClickListener, OnSuccessListener, b54, gt1, GlassEngine.ThemedColorDelegate, Continuation, VoIPGlGenericDrawer.TextureCallback, SearchAdapterHelper.SearchAdapterHelperDelegate, CheckBoxBase.ProgressDelegate, q81, gl2, RoundVideoSession.ScreenFlashController {
+public final /* synthetic */ class rr1 implements lx2, PasscodeView.PasscodeViewDelegate, ma1, ActionBarPopupWindow.OnDispatchKeyEventListener, RecyclerListView.IntReturnCallback, OnTokenCanceledListener, ow, AlertDialog.OnButtonClickListener, ic5, RecyclerListView.OnItemLongClickListener, OnSuccessListener, b54, gt1, GlassEngine.ThemedColorDelegate, Continuation, VoIPGlGenericDrawer.TextureCallback, SearchAdapterHelper.SearchAdapterHelperDelegate, CheckBoxBase.ProgressDelegate, q81, gl2, RoundVideoSession.ScreenFlashController {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -61,13 +60,13 @@ public final /* synthetic */ class rr1 implements lx2, PasscodeView.PasscodeView
         if (i2 >= 25 && (i & 1) != 0) {
             try {
                 jl2Var.a.f();
-                Parcelable parcelable = (Parcelable) jl2Var.a.l();
-                bundle = bundle == null ? new Bundle() : new Bundle(bundle);
-                bundle.putParcelable("androidx.core.view.extra.INPUT_CONTENT_INFO", parcelable);
             } catch (Exception e) {
                 Log.w("InputConnectionCompat", "Can't insert content from IME; requestPermission() failed", e);
                 return false;
             }
+            Parcelable parcelable = (Parcelable) jl2Var.a.l();
+            bundle = bundle == null ? new Bundle() : new Bundle(bundle);
+            bundle.putParcelable("androidx.core.view.extra.INPUT_CONTENT_INFO", parcelable);
         }
         il2 il2Var = jl2Var.a;
         ClipData clipData = new ClipData(il2Var.getDescription(), new ClipData.Item(il2Var.a()));
@@ -91,7 +90,8 @@ public final /* synthetic */ class rr1 implements lx2, PasscodeView.PasscodeView
 
     @Override // ow
     public final long c(long j) {
-        return et6.j((j * r8.e) / 1000000, 0L, ((jy1) this.b).j - 1);
+        jy1 stream = (jy1) this.b;
+        return et6.j((j * stream.e) / 1000000, 0L, stream.j - 1);
     }
 
     public final boolean canApplySearchResults(int i) {
@@ -109,52 +109,65 @@ public final /* synthetic */ class rr1 implements lx2, PasscodeView.PasscodeView
     }
 
     public final void didAcceptedPassword(PasscodeView passcodeView) {
-        ExternalActionActivity.f((ExternalActionActivity) this.b, passcodeView);
+        ((ExternalActionActivity) this.b).onPasscodeAccepted(passcodeView);
     }
 
-    public final void e(Bitmap bitmap, int i) {
-        GroupCallMiniTextureView.c((GroupCallMiniTextureView) this.b, bitmap, i);
+    @Override
+    public final void run(Bitmap bitmap, int i) {
+        ((GroupCallMiniTextureView) this.b).onThumbnailCaptured(bitmap, i);
     }
 
-    public final m33 getExcludeCallParticipants() {
+    public final LongSparseArray<TLRPC.GroupCallParticipant> getExcludeCallParticipants() {
         return null;
     }
 
-    public final m33 getExcludeUsers() {
+    public final LongSparseArray<TLRPC.User> getExcludeUsers() {
         return null;
     }
 
     public final int getThemedColor() {
-        return GiftRecipientSheet.p0((GiftRecipientSheet) this.b);
+        return ((GiftRecipientSheet) this.b).getGlassBackgroundColor();
     }
 
     public final void invoke(Object obj) {
         byte b = this.a;
         Object obj2 = this.b;
         switch (b) {
-            case 0:
-                ((xx4) obj).u((n61) obj2);
+            case 0: {
+                n61 value = (n61) obj2;
+                ((xx4) obj).u(value);
                 break;
-            case 1:
-                ((xx4) obj).x(((sr1) obj2).a.Q);
+            }
+            case 1: {
+                sr1 value = (sr1) obj2;
+                xx4 target = (xx4) obj;
+                target.x(value.a.Q);
                 break;
-            case 2:
-                ((xx4) obj).D((tu3) obj2);
+            }
+            case 2: {
+                tu3 value = (tu3) obj2;
+                ((xx4) obj).D(value);
                 break;
-            default:
-                ((xx4) obj).A((gb5) obj2);
+            }
+            default: {
+                gb5 value = (gb5) obj2;
+                ((xx4) obj).A(value);
                 break;
+            }
         }
     }
 
     @Override // b54
     public final l77 onApplyWindowInsets(View view, l77 l77Var) {
-        return GiftMessageBottomSheet.o0((GiftMessageBottomSheet) this.b, view, l77Var);
+        return ((GiftMessageBottomSheet) this.b).onApplyWindowInsetsCompat(view, l77Var);
     }
 
     @Override // com.google.android.gms.tasks.OnTokenCanceledListener
     public final void onCanceled() {
-        FirebasePhoneNumberVerificationHelper.lambda$loginViaFirebasePhoneNumberVerification$2((Runnable[]) this.b);
+        Runnable canceled = ((Runnable[]) this.b)[0];
+        if (canceled != null) {
+            canceled.run();
+        }
     }
 
     public final void onClick(AlertDialog alertDialog, int i) {
@@ -162,26 +175,26 @@ public final /* synthetic */ class rr1 implements lx2, PasscodeView.PasscodeView
         Object obj = this.b;
         switch (b) {
             case 12:
-                FolderBottomSheet.A0((a4) obj, alertDialog, i);
+                ((a4) obj).run();
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                GigagroupConvertAlert.k0((GigagroupConvertAlert) obj, alertDialog, i);
+                ((GigagroupConvertAlert) obj).onConversionConfirmed(alertDialog, i);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                GroupInviteActivity.g((GroupInviteActivity) obj, alertDialog, i);
+                ((GroupInviteActivity) obj).onRevokeLinkConfirmed(alertDialog, i);
                 break;
             default:
-                InviteMembersBottomSheet.r0((InviteMembersBottomSheet) obj, alertDialog, i);
+                ((InviteMembersBottomSheet) obj).onAddMembersConfirmed(alertDialog, i);
                 break;
         }
     }
 
     public final void onDataSetChanged(int i) {
-        GroupCreateActivity.GroupCreateAdapter.d((GroupCreateActivity.GroupCreateAdapter) this.b, i);
+        ((GroupCreateActivity.GroupCreateAdapter) this.b).onSearchDataSetChanged(i);
     }
 
     public final void onDispatchKeyEvent(KeyEvent keyEvent) {
-        FilterChatlistActivity.InviteLinkCell.j((FilterChatlistActivity.InviteLinkCell) this.b, keyEvent);
+        ((FilterChatlistActivity.InviteLinkCell) this.b).onOptionsKeyEvent(keyEvent);
     }
 
     @Override // gt1
@@ -190,11 +203,11 @@ public final /* synthetic */ class rr1 implements lx2, PasscodeView.PasscodeView
 
     @Override // gt1
     public final void onFactorChanged(int i, float f, float f2, ht1 ht1Var) {
-        GiftMessageDrawable.a((GiftMessageDrawable) this.b, i, f, f2, ht1Var);
+        ((GiftMessageDrawable) this.b).invalidateSelf();
     }
 
     public final boolean onItemClick(View view, int i) {
-        return GalleryListView.d((GalleryListView) this.b, view, i);
+        return ((GalleryListView) this.b).onGalleryItemLongClick(view, i);
     }
 
     public final void onSetHashtags(ArrayList arrayList, HashMap hashMap) {
@@ -206,11 +219,11 @@ public final /* synthetic */ class rr1 implements lx2, PasscodeView.PasscodeView
     }
 
     public final int run() {
-        return FiltersSetupActivity.e((FiltersSetupActivity) this.b);
+        return ((FiltersSetupActivity) this.b).getFolderTagsPosition();
     }
 
     public final void setProgress(float f) {
-        HintDialogCell.b((HintDialogCell) this.b, f);
+        ((HintDialogCell) this.b).onSelectionProgressChanged(f);
     }
 
     @Override // com.google.android.gms.tasks.Continuation
@@ -226,9 +239,21 @@ public final /* synthetic */ class rr1 implements lx2, PasscodeView.PasscodeView
         return wv0Var.l();
     }
 
-    @Override // org.telegram.tgnet.WriteToSocketDelegate
-    /* renamed from: run, reason: collision with other method in class */
-    public final void mo73run() {
-        ((FileUploadOperation) this.b).lambda$startUploadRequest$8();
+    @Override
+    public final void setScreenFlashEnabled(boolean enabled) {
+        ((InstantCameraView2) this.b).setScreenFlashEnabled(enabled);
+    }
+
+    public static final class UploadCallback implements WriteToSocketDelegate {
+        private final FileUploadOperation operation;
+
+        public UploadCallback(FileUploadOperation operation) {
+            this.operation = operation;
+        }
+
+        @Override
+        public void run() {
+            this.operation.onUploadSocketWrite();
+        }
     }
 }

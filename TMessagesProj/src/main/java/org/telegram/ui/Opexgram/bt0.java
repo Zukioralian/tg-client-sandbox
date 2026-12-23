@@ -15,7 +15,7 @@ public abstract class bt0 implements qy2 {
     public bt0(s81 s81Var, y81 y81Var, int i, t02 t02Var, int i2, Object obj, long j, long j2, String str) {
         this.n = new y56(s81Var);
         this.b = y81Var;
-        this.c = i;
+        this.c = (byte) i;
         this.d = t02Var;
         this.e = i2;
         this.f = obj;

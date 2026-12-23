@@ -8,7 +8,7 @@ import java.util.ListIterator;
 import java.util.RandomAccess;
 
 public class i2 extends AbstractCollection implements List {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a;
     public final Object b;
     public Collection c;
     public final Collection d;
@@ -17,12 +17,33 @@ public class i2 extends AbstractCollection implements List {
     public final /* synthetic */ Serializable h;
 
     public i2(yg7 yg7Var, Object obj, List list, i2 i2Var) {
+        this.a = 1;
         this.h = yg7Var;
         this.f = yg7Var;
         this.b = obj;
         this.c = list;
         this.e = i2Var;
         this.d = i2Var == null ? null : i2Var.c;
+    }
+
+    public i2(sx3 owner, Object key, List list, i2 parent) {
+        this.a = 0;
+        this.h = owner;
+        this.f = owner;
+        this.b = key;
+        this.c = list;
+        this.e = parent;
+        this.d = parent == null ? null : parent.c;
+    }
+
+    public i2(vr9 owner, Object key, List list, i2 parent) {
+        this.a = 2;
+        this.h = owner;
+        this.f = owner;
+        this.b = key;
+        this.c = list;
+        this.e = parent;
+        this.d = parent == null ? null : parent.c;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List

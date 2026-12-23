@@ -4,6 +4,10 @@ import java.nio.ByteBuffer;
 public final class ug6 extends gu {
     public final /* synthetic */ byte i;
 
+    public ug6(byte b) {
+        this.i = b;
+    }
+
     public static void l(int i, ByteBuffer byteBuffer) {
         float f = (float) (i * 4.656612875245797E-10d);
         byteBuffer.putInt(Float.isNaN(f) ? 0 : Float.floatToIntBits(f));

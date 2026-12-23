@@ -67,7 +67,8 @@ public final class kh8 extends LinkedHashMap {
         if (size() != map.size()) {
             return false;
         }
-        for (Map.Entry entry : entrySet()) {
+        for (Object element : entrySet()) {
+            Map.Entry entry = (Map.Entry) element;
             if (!map.containsKey(entry.getKey())) {
                 return false;
             }
@@ -83,7 +84,8 @@ public final class kh8 extends LinkedHashMap {
     @Override // java.util.AbstractMap, java.util.Map
     public final int hashCode() {
         int i = 0;
-        for (Map.Entry entry : entrySet()) {
+        for (Object element : entrySet()) {
+            Map.Entry entry = (Map.Entry) element;
             i += a(entry.getKey()) ^ a(entry.getValue());
         }
         return i;

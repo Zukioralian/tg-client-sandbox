@@ -11,59 +11,55 @@ public abstract class mo2 extends l03 implements ek1, hk2 {
 
     @Override // ek1
     public final void dispose() {
-        mo2 mo2Var;
-        Unsafe unsafe;
-        long j;
-        wo2 j2 = j();
+        mo2 current = this;
+        wo2 job = current.j();
         while (true) {
-            Object v = j2.v();
-            if (v instanceof mo2) {
-                if (v != this) {
-                    return;
-                }
-                do {
-                    unsafe = ak.a;
-                    j = wo2.b;
-                    if (unsafe.compareAndSwapObject(j2, j, v, zj7.g)) {
-                        return;
-                    }
-                } while (unsafe.getObjectVolatile(j2, j) == v);
-            } else {
-                if (!(v instanceof hk2) || ((hk2) v).b() == null) {
+            Object state = job.v();
+            if (state instanceof mo2) {
+                if (state != current) {
                     return;
                 }
                 while (true) {
-                    Object f = this.f();
-                    if (f instanceof yb5) {
+                    Unsafe unsafe = ak.a;
+                    long stateOffset = wo2.b;
+                    if (unsafe.compareAndSwapObject(job, stateOffset, state, zj7.g)) {
                         return;
                     }
-                    if (f == this) {
+                    if (unsafe.getObjectVolatile(job, stateOffset) != state) {
+                        break;
+                    }
+                }
+            } else {
+                if (!(state instanceof hk2) || ((hk2) state).b() == null) {
+                    return;
+                }
+                while (true) {
+                    Object next = current.f();
+                    if (next instanceof yb5 || next == current) {
                         return;
                     }
-                    f.getClass();
-                    l03 l03Var = (l03) f;
-                    Unsafe unsafe2 = ak.a;
-                    long j3 = l03.c;
-                    yb5 yb5Var = (yb5) unsafe2.getObjectVolatile(l03Var, j3);
-                    if (yb5Var == null) {
-                        yb5Var = new yb5(l03Var);
-                        unsafe2.putObjectVolatile(l03Var, j3, yb5Var);
+                    next.getClass();
+                    l03 successor = (l03) next;
+                    Unsafe unsafe = ak.a;
+                    long removedOffset = l03.c;
+                    yb5 removed = (yb5) unsafe.getObjectVolatile(successor, removedOffset);
+                    if (removed == null) {
+                        removed = new yb5(successor);
+                        unsafe.putObjectVolatile(successor, removedOffset, removed);
                     }
-                    yb5 yb5Var2 = yb5Var;
                     while (true) {
-                        Unsafe unsafe3 = ak.a;
-                        long j4 = l03.a;
-                        mo2Var = this;
-                        if (unsafe3.compareAndSwapObject(mo2Var, j4, f, yb5Var2)) {
-                            l03Var.d();
+                        Unsafe retryUnsafe = ak.a;
+                        long nextOffset = l03.a;
+                        mo2 receiver = current;
+                        if (retryUnsafe.compareAndSwapObject(receiver, nextOffset, next, removed)) {
+                            successor.d();
                             return;
-                        } else if (unsafe3.getObjectVolatile(mo2Var, j4) != f) {
+                        }
+                        current = receiver;
+                        if (retryUnsafe.getObjectVolatile(receiver, nextOffset) != next) {
                             break;
-                        } else {
-                            this = mo2Var;
                         }
                     }
-                    this = mo2Var;
                 }
             }
         }

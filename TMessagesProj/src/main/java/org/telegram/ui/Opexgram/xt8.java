@@ -10,7 +10,7 @@ public enum xt8 {
 
     /* JADX WARN: Multi-variable type inference failed */
     xt8(int i) {
-        this.a = i;
+        this.a = (byte) i;
     }
 
     @Override // java.lang.Enum

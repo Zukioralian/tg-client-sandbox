@@ -419,7 +419,7 @@ public final class gy4 {
                 } else {
                     String str = hg6.k;
                     Bundle bundle8 = new Bundle();
-                    ArrayList<? extends Parcelable> arrayList4 = new ArrayList<>();
+                    ArrayList<Parcelable> arrayList4 = new ArrayList<>();
                     r6[] r6VarArr = t6Var.b;
                     i3 = h;
                     int length = r6VarArr.length;
@@ -438,7 +438,7 @@ public final class gy4 {
                         bundle9.putInt(r6.o, -1);
                         bundle9.putParcelableArrayList(r6.j, new ArrayList<>(Arrays.asList(r6Var.b)));
                         String str2 = r6.p;
-                        ArrayList<? extends Parcelable> arrayList6 = new ArrayList<>();
+                        ArrayList<Parcelable> arrayList6 = new ArrayList<>();
                         zd3[] zd3VarArr = r6Var.c;
                         int i16 = i11;
                         int length2 = zd3VarArr.length;
@@ -456,7 +456,7 @@ public final class gy4 {
                         bundle9.putBoolean(r6.n, false);
                         bundle9.putStringArrayList(r6.q, new ArrayList<>(Arrays.asList(r6Var.f)));
                         String str3 = r6.s;
-                        ArrayList<? extends Parcelable> arrayList7 = new ArrayList<>();
+                        ArrayList<Parcelable> arrayList7 = new ArrayList<>();
                         for (s6 s6Var : r6Var.g) {
                             arrayList7.add(null);
                         }
@@ -608,7 +608,7 @@ public final class gy4 {
                 }
             }
             gb5 f5 = p.f();
-            ArrayList<? extends Parcelable> arrayList9 = new ArrayList<>(f5.d);
+            ArrayList<Parcelable> arrayList9 = new ArrayList<>(f5.d);
             qj2 listIterator = f5.listIterator(0);
             while (listIterator.hasNext()) {
                 m61 m61Var = (m61) listIterator.next();

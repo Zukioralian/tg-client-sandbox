@@ -348,7 +348,7 @@ public class gj5 implements fm6 {
         if (i9 == 0) {
             i9 = this.i;
         }
-        return this.k[i9 - 1] + this.l[r7];
+        return this.k[i9 - 1] + this.l[i9 - 1];
     }
 
     public final void d(long j, boolean z) {
@@ -485,7 +485,8 @@ public class gj5 implements fm6 {
         if (i5 == 0) {
             return 0L;
         }
-        return this.k[p(i5 - 1)] + this.l[r9];
+        int last = p(i5 - 1);
+        return this.k[last] + this.l[last];
     }
 
     public final void h(int i) {
@@ -619,29 +620,17 @@ public class gj5 implements fm6 {
     }
 
     public final synchronized int q(long j, boolean z) {
-        try {
-            try {
-                int p = p(this.s);
-                int i = this.s;
-                int i2 = this.p;
-                if (!(i != i2) || j < this.n[p]) {
-                    return 0;
-                }
-                if (j > this.w && z) {
-                    return i2 - i;
-                }
-                int i3 = i(j, p, i2 - i, true);
-                if (i3 == -1) {
-                    return 0;
-                }
-                return i3;
-            } catch (Throwable th) {
-                th = th;
-                throw th;
-            }
-        } catch (Throwable th2) {
-            th = th2;
+        int index = p(this.s);
+        int read = this.s;
+        int count = this.p;
+        if (read == count || j < this.n[index]) {
+            return 0;
         }
+        if (j > this.w && z) {
+            return count - read;
+        }
+        int result = i(j, index, count - read, true);
+        return result == -1 ? 0 : result;
     }
 
     public final synchronized t02 r() {
@@ -674,64 +663,54 @@ public class gj5 implements fm6 {
         return read;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:24:0x004f  */
     @Override // fm6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void sampleMetadata(long j, int i, int i2, int i3, em6 em6Var) {
-        int i4;
+    public final void sampleMetadata(long j, int flags, int size, int offset, em6 cryptoData) {
         if (this.C) {
-            t02 t02Var = this.D;
-            t02Var.getClass();
-            format(t02Var);
+            t02 format = this.D;
+            format.getClass();
+            format(format);
         }
-        int i5 = i & 1;
-        boolean z = i5 != 0;
+        boolean sync = (flags & 1) != 0;
         if (this.A) {
-            if (!z) {
+            if (!sync) {
                 return;
-            } else {
-                this.A = false;
             }
+            this.A = false;
         }
-        long j2 = this.I + j;
+        long time = this.I + j;
         if (this.G) {
-            if (j2 < this.t) {
+            if (time < this.t) {
                 return;
             }
-            if (i5 == 0) {
+            if (!sync) {
                 if (!this.H) {
                     ak7.f("SampleQueue", "Overriding unexpected non-sync sample for format: " + this.E);
                     this.H = true;
                 }
-                i4 = i | 1;
-                if (this.J) {
-                    if (!z) {
-                        return;
-                    }
-                    synchronized (this) {
-                        if (this.p == 0) {
-                            r3 = j2 > this.v;
-                        } else if (m() >= j2) {
-                            r3 = false;
-                        } else {
-                            g(this.q + b(j2));
-                        }
-                    }
-                    if (!r3) {
-                        return;
-                    } else {
-                        this.J = false;
-                    }
-                }
-                a(j2, i4, (this.a.g - i2) - i3, i2, em6Var);
+                flags |= 1;
             }
         }
-        i4 = i;
         if (this.J) {
+            if (!sync) {
+                return;
+            }
+            boolean splice;
+            synchronized (this) {
+                if (this.p == 0) {
+                    splice = time > this.v;
+                } else if (m() >= time) {
+                    splice = false;
+                } else {
+                    g(this.q + b(time));
+                    splice = true;
+                }
+            }
+            if (!splice) {
+                return;
+            }
+            this.J = false;
         }
-        a(j2, i4, (this.a.g - i2) - i3, i2, em6Var);
+        a(time, flags, (this.a.g - size) - offset, size, cryptoData);
     }
 
     public final synchronized boolean t(boolean z) {

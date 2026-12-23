@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 
 public final class tf1 {
-    public static final tf1 c = new tf1(new ke2(17));
+    public static final tf1 c = new tf1(new ke2((byte) 17));
     public static final String d;
     public static final String e;
     public final int a = 0;

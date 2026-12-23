@@ -108,7 +108,7 @@ public final /* synthetic */ class sx7 implements Runnable {
             case 3:
                 vd9 vd9Var = (vd9) obj;
                 HashMap hashMap = vd9Var.j;
-                x29 x29Var = x29.AGGREGATED_ON_DEVICE_IMAGE_LABEL_DETECTION;
+                x29 x29Var = x29.f;
                 yg7 yg7Var = (yg7) hashMap.get(x29Var);
                 if (yg7Var != null) {
                     yg7 yg7Var2 = yg7Var;

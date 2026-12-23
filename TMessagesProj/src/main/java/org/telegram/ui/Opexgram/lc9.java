@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public final class lc9 extends vo9 {
-    private static final zo9 zzb = new b99(28);
+    private static final zo9 zzb = new b99((byte) 28);
     private static final lc9 zzd;
     private int zze;
     private ed9 zzf;

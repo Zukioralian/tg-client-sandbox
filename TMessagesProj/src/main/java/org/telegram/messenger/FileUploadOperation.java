@@ -703,13 +703,17 @@ public class FileUploadOperation {
                 delegate.didFailedUploadingFile(FileUploadOperation.this);
                 cleanup();
             }
-        }, null, () -> Utilities.stageQueue.postRunnable(() -> {
-            startUploadRequests();
-        }), forceSmallFile ? ConnectionsManager.RequestFlagCanCompress : 0, ConnectionsManager.DEFAULT_DATACENTER_ID, connectionType, true);
+        }, null, new org.telegram.ui.Opexgram.rr1.UploadCallback(this), forceSmallFile ? ConnectionsManager.RequestFlagCanCompress : 0, ConnectionsManager.DEFAULT_DATACENTER_ID, connectionType, true);
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("debug_uploading: " + " send reqId " + requestToken[0] + " " + uploadingFilePath + " file_part=" + currentRequestPartNum + " isBig=" + isBigFile + " file_id=" + currentFileId);
         }
         requestTokens.put(requestNumFinal, requestToken[0]);
         AndroidUtilities.runOnUIThread(() -> uiRequestTokens.add(requestToken[0]));
+    }
+
+    public void onUploadSocketWrite() {
+        Utilities.stageQueue.postRunnable(() -> {
+            startUploadRequests();
+        });
     }
 }

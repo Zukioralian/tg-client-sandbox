@@ -4,6 +4,10 @@ import java.io.IOException;
 public class im2 extends IOException {
     public boolean a;
 
+    public im2(String str) {
+        super(str);
+    }
+
     public static im2 a() {
         return new im2("Protocol message had invalid UTF-8.");
     }

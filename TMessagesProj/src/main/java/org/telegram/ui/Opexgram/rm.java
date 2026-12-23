@@ -31,7 +31,7 @@ public final class rm {
     /* JADX WARN: Multi-variable type inference failed */
     public final void b(int i) {
         if (this.e != i) {
-            this.e = i;
+            this.e = (byte) i;
             float f = i == 4 ? 0.2f : 1.0f;
             if (this.g != f) {
                 this.g = f;

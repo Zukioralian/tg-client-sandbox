@@ -4,6 +4,10 @@ import android.os.IInterface;
 import android.os.Parcel;
 
 public final class rf9 extends p87 implements wf9 {
+    public rf9(android.os.IBinder binder, String descriptor, byte discriminator) {
+        super(binder, descriptor, discriminator);
+    }
+
     public final pf9 x(p44 p44Var, eg9 eg9Var) {
         pf9 pf9Var;
         Parcel p = p();

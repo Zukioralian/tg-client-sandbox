@@ -1,6 +1,10 @@
 package org.telegram.ui.Opexgram;
 
 public class wo extends Exception {
+    public wo() {
+        super();
+    }
+
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public wo(String str) {
         super(str);

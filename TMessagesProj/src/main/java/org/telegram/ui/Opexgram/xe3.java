@@ -11,7 +11,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 public final class xe3 extends x2 {
-    public static final Parcelable.Creator<xe3> CREATOR = new vp7(14);
+    public static final Parcelable.Creator<xe3> CREATOR = new vp7((byte) 14);
     public String a;
     public String b;
     public int c;

@@ -83,7 +83,7 @@ public final class w63 implements re3, qe3 {
     }
 
     @Override // re3
-    public final void i() {
+    public final void i() throws java.io.IOException {
         re3 re3Var = this.e;
         if (re3Var != null) {
             re3Var.i();

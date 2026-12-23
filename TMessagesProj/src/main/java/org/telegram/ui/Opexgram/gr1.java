@@ -77,7 +77,7 @@ public final class gr1 extends hx4 {
         Bundle bundle = Bundle.EMPTY;
         wy8.g(!z || i2 == 1);
         wy8.g(th != null || i2 == 3);
-        this.p = i2;
+        this.p = (byte) i2;
         this.r = str2;
         this.s = i3;
         this.t = t02Var;

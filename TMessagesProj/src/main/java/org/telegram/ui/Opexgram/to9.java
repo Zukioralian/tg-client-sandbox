@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 
 /* loaded from: /home/loth/projects/opexgram-foss/work/scratch/dex/classes.dex */
 public final class to9 implements eq9 {
-    public static final to9 b = new to9(0);
+    public static final to9 b = new to9((byte) 0);
     public final /* synthetic */ byte a;
 
     public /* synthetic */ to9(byte b2) {

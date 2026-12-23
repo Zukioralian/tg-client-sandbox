@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public final class gi extends x2 {
-    public static final Parcelable.Creator<gi> CREATOR = new vp7(27);
+    public static final Parcelable.Creator<gi> CREATOR = new vp7((byte) 27);
     public final String a;
     public final String b;
     public final ArrayList c;
