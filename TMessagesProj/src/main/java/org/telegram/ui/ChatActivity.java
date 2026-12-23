@@ -36922,6 +36922,50 @@ public class ChatActivity extends BaseFragment implements
         runnable.run();
     }
 
+    public static void A1(ChatActivity activity) {
+        if (activity.scrimPopupWindowItems != null && activity.scrimPopupWindowItems.length > 0 && activity.scrimPopupWindowItems[0] != null) {
+            activity.scrimPopupWindowItems[0].requestFocus();
+            activity.scrimPopupWindowItems[0].performAccessibilityAction(64, null);
+            activity.scrimPopupWindowItems[0].sendAccessibilityEvent(8);
+        }
+    }
+
+    public static void z0(ChatActivity activity) {
+        if (activity.chatAdapter != null) {
+            activity.chatAdapter.frozenMessages.clear();
+            activity.chatAdapter.isFrozen = false;
+            activity.chatAdapter.notifyDataSetChanged(true);
+            activity.showProgressView(false);
+        }
+    }
+
+    public static void F3(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void X7(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void v0(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void G(ChatActivity activity) { activity.opexgramPageUp(); }
+    public static void F5(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void t0(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void G4(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void h7(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void s2(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void p7(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void O4(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void b5(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void j1(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void a4(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void m8(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void q5(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void y1(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void r(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void S2(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void j9(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void t8(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void J7(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void u7(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void V8(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void G6(ChatActivity activity) { activity.dimBehindView(false); }
+    public static void H6(ChatActivity activity) { activity.dimBehindView(false); }
+
     public void openSearchWithText(String text) {
         boolean delay = false;
         if (savedMessagesHint != null && savedMessagesHint.shown()) {
