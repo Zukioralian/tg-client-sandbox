@@ -4135,6 +4135,13 @@ public class RichEditorListView extends UniversalRecyclerView {
         return row.block;
     }
 
+    public static void N1(RichEditorListView[] self, UItem item, View view, Integer position, Float x, Float y) {
+        RichEditorListView editor = self[0];
+        if (editor != null) {
+            editor.onItemClick(item, view, position.intValue(), x.floatValue(), y.floatValue());
+        }
+    }
+
     private void onItemClick(UItem item, View view, int position, float x, float y) {
         if (view instanceof RichTextCell) {
             ((RichTextCell) view).requestEditFocus();

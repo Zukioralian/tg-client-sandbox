@@ -157,7 +157,7 @@ public class PasskeysActivity extends BaseFragment {
             .show();
     }
 
-    private void onItemClick(UItem item, View view, int position, float x, float y) {
+    public void onItemClick(UItem item, View view, int position, float x, float y) {
         if (item.id == -1) {
             PasskeysController.create(getContext(), currentAccount, (passkey, error) -> {
                 if (error != null) {

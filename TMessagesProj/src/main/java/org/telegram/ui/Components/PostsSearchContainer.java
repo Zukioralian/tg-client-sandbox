@@ -476,7 +476,11 @@ public class PostsSearchContainer extends FrameLayout {
         isEmpty = items.isEmpty();
     }
 
-    private void onItemClick(UItem item, View view, int position, float x, float y) {
+    public static void a(PostsSearchContainer container, UItem item, View view, int position, float x, float y) {
+        container.onItemClick(item, view, position, x, y);
+    }
+
+    public void onItemClick(UItem item, View view, int position, float x, float y) {
         if (item.object instanceof MessageObject) {
             final MessageObject msg = (MessageObject) item.object;
             Bundle args = new Bundle();

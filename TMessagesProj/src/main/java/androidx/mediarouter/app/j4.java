@@ -199,32 +199,28 @@ public final class j4 implements View.OnClickListener {
                 break;
             case 6:
                 MediaRouteExpandCollapseButton mediaRouteExpandCollapseButton = (MediaRouteExpandCollapseButton) obj;
-                AnimationDrawable animationDrawable = mediaRouteExpandCollapseButton.getExpandAnimation();
-                AnimationDrawable animationDrawable2 = mediaRouteExpandCollapseButton.getCollapseAnimation();
-                boolean z5 = mediaRouteExpandCollapseButton.isExpanded();
-                mediaRouteExpandCollapseButton.setExpanded(!z5);
+                AnimationDrawable animationDrawable = mediaRouteExpandCollapseButton.d;
+                AnimationDrawable animationDrawable2 = mediaRouteExpandCollapseButton.e;
+                boolean z5 = mediaRouteExpandCollapseButton.l;
+                mediaRouteExpandCollapseButton.l = !z5;
                 if (z5) {
                     mediaRouteExpandCollapseButton.setImageDrawable(animationDrawable);
                     animationDrawable.start();
-                    mediaRouteExpandCollapseButton.setContentDescription(mediaRouteExpandCollapseButton.getCollapseContentDescription());
+                    mediaRouteExpandCollapseButton.setContentDescription(mediaRouteExpandCollapseButton.h);
                 } else {
                     mediaRouteExpandCollapseButton.setImageDrawable(animationDrawable2);
                     animationDrawable2.start();
-                    mediaRouteExpandCollapseButton.setContentDescription(mediaRouteExpandCollapseButton.getExpandContentDescription());
+                    mediaRouteExpandCollapseButton.setContentDescription(mediaRouteExpandCollapseButton.f);
                 }
-                View.OnClickListener onClickListener = mediaRouteExpandCollapseButton.getOnClickListener();
+                View.OnClickListener onClickListener = mediaRouteExpandCollapseButton.n;
                 if (onClickListener != null) {
                     onClickListener.onClick(view);
                     break;
                 }
                 break;
             default:
-                jk6 jk6Var = ((Toolbar) obj).getMenu();
-                em3 em3Var = jk6Var != null ? jk6Var.b : null;
-                if (em3Var != null) {
-                    em3Var.collapseActionView();
-                    break;
-                }
+                ((Toolbar) obj).collapseActionView();
+                break;
                 break;
         }
     }

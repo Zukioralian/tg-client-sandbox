@@ -19,7 +19,7 @@ public final class ht1 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public ht1(int i, gt1 gt1Var, Interpolator interpolator, long j, float f) {
-        this.a = i;
+        this.a = (byte) i;
         this.b = gt1Var;
         this.c = interpolator;
         this.d = j;
@@ -114,7 +114,7 @@ public final class ht1 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public ht1(int i, gt1 gt1Var, Interpolator interpolator, long j) {
-        this.a = i;
+        this.a = (byte) i;
         this.b = gt1Var;
         this.c = interpolator;
         this.d = j;

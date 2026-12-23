@@ -58,7 +58,7 @@ public final class zf3 {
         sb.append(", isValid=");
         a();
         this.b.a();
-        sb.append(!r2.b.contains(null));
+        sb.append(!this.b.b.contains(null));
         sb.append(" }");
         return sb.toString();
     }

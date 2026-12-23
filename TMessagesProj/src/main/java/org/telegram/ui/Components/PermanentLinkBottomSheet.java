@@ -142,7 +142,11 @@ public class PermanentLinkBottomSheet extends BottomSheet {
     boolean linkGenerating;
     TLRPC.TL_chatInviteExported invite;
 
-    private void generateLink(boolean showDialog) {
+    public static void k0(PermanentLinkBottomSheet sheet) {
+        sheet.generateLink(true);
+    }
+
+    public void generateLink(boolean showDialog) {
         if (linkGenerating) {
             return;
         }

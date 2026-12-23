@@ -8004,6 +8004,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         presentFragment(fragment);
     }
 
+    public static void onSelectionLanguageDetectionError(Runnable callback, Exception error) {
+        FileLog.e("mlkit: failed to detect language in selection", error);
+        callback.run();
+    }
+
     private boolean processOnClickOrPress(final int position, final View view, final float x, final float y) {
         if (position == usernameRow || position == setUsernameRow) {
             final String username;
@@ -8274,10 +8279,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                                 translateButtonEnabled && !RestrictedLanguagesSelectActivity.getRestrictedLanguages().contains(fromLang) ||
                                         (currentChat != null && (currentChat.has_link || ChatObject.isPublic(currentChat))) && ("uk".equals(fromLang) || "ru".equals(fromLang)));
                         showMenu.run();
-                    }, (error) -> {
-                        FileLog.e("mlkit: failed to detect language in selection", error);
-                        showMenu.run();
-                    });
+                    }, error -> onSelectionLanguageDetectionError(showMenu, error));
                 } else {
                     showMenu.run();
                 }

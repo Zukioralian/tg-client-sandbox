@@ -203,11 +203,7 @@ public class ProfileWalletCardDialog extends Dialog {
         root.setClipChildren(false);
         root.setClipToPadding(false);
         root.setOnClickListener(v -> dismiss());
-        ViewCompat.setOnApplyWindowInsetsListener(root, (v, windowInsets) -> {
-            insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-            root.requestLayout();
-            return WindowInsetsCompat.CONSUMED;
-        });
+        ViewCompat.setOnApplyWindowInsetsListener(root, this::onApplyWindowInsetsCompat);
 
         card = new WalletCardComponent(getContext());
         card.setDiamondOnCard(true);
@@ -292,6 +288,17 @@ public class ProfileWalletCardDialog extends Dialog {
         }
         publicNote.setVisibility(user != null ? View.VISIBLE : View.GONE);
         root.addView(publicNote, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
+    }
+
+    public WindowInsetsCompat onApplyWindowInsetsCompat(View v, WindowInsetsCompat windowInsets) {
+        insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+        root.requestLayout();
+        return WindowInsetsCompat.CONSUMED;
+    }
+
+    public org.telegram.ui.Opexgram.l77 onApplyWindowInsetsCompat(View v, org.telegram.ui.Opexgram.l77 windowInsets) {
+        onApplyWindowInsetsCompat(v, WindowInsetsCompat.toWindowInsetsCompat(windowInsets.g(), v));
+        return org.telegram.ui.Opexgram.l77.b;
     }
 
     public static org.telegram.ui.Opexgram.l77 b(ProfileWalletCardDialog dialog, View view, org.telegram.ui.Opexgram.l77 windowInsets) {

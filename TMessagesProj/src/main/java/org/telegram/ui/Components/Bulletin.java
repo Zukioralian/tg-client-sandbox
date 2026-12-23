@@ -2558,7 +2558,7 @@ public class Bulletin {
         }
 
         public static org.telegram.ui.Opexgram.l77 a(BulletinWindow window, View view, org.telegram.ui.Opexgram.l77 insets) {
-            window.applyInsets(org.telegram.messenger.AndroidUtilities.getDefaultWindowInsets(insets, false));
+            window.applyInsets(org.telegram.messenger.AndroidUtilities.getDefaultWindowInsets(insets, false).d());
             view.requestLayout();
             return org.telegram.ui.Opexgram.l77.b;
         }

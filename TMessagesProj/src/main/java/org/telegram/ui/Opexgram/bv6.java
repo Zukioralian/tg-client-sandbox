@@ -94,10 +94,10 @@ public final class bv6 {
                             ni3 ni3Var2 = ni3Var;
                             switch (b2) {
                                 case 0:
-                                    ((se1) ni3Var2.c).i.onFirstFrameRendered();
+                                    ((rv6) ((se1) ni3Var2.c).i).onFirstFrameRendered();
                                     break;
                                 default:
-                                    ((se1) ni3Var2.c).i.d();
+                                    ((rv6) ((se1) ni3Var2.c).i).d();
                                     break;
                             }
                         }
@@ -113,7 +113,7 @@ public final class bv6 {
                 se1Var.j.execute(new Runnable() { // from class: re1
                     @Override // java.lang.Runnable
                     public final void run() {
-                        ((se1) ni3Var.c).i.d();
+                        ((rv6) ((se1) ni3Var.c).i).d();
                     }
                 });
                 d93 d93Var2 = (d93) se1Var.d.remove();

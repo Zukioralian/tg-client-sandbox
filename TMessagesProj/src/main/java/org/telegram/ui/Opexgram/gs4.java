@@ -68,7 +68,7 @@ public final /* synthetic */ class gs4 implements AlertDialog.OnButtonClickListe
                 PillBulletinLayout.g((PillBulletinLayout) obj, canvas, i);
                 break;
             default:
-                QuickShareSelectorDrawable.b((QuickShareSelectorDrawable) obj, canvas, i);
+                ((QuickShareSelectorDrawable) obj).draw(canvas, i, false);
                 break;
         }
     }
@@ -96,10 +96,10 @@ public final /* synthetic */ class gs4 implements AlertDialog.OnButtonClickListe
         Object obj = this.b;
         switch (b) {
             case 14:
-                onApplyWindowInsets = ((PremiumPreviewFragment) obj).onApplyWindowInsets(view, l77Var);
+                onApplyWindowInsets = PremiumPreviewFragment.x((PremiumPreviewFragment) obj, view, l77Var);
                 return onApplyWindowInsets;
             default:
-                return ProfileWalletCardDialog.b((ProfileWalletCardDialog) obj, view, l77Var);
+                return ((ProfileWalletCardDialog) obj).onApplyWindowInsetsCompat(view, l77Var);
         }
     }
 
@@ -109,13 +109,13 @@ public final /* synthetic */ class gs4 implements AlertDialog.OnButtonClickListe
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((PasscodeActivity) obj).lambda$createView$2(alertDialog, i);
+                PasscodeActivity.h((PasscodeActivity) obj, alertDialog, i);
                 break;
             case 9:
-                ((PollCreateActivity) obj).lambda$checkDiscard$2(alertDialog, i);
+                PollCreateActivity.i((PollCreateActivity) obj, alertDialog, i);
                 break;
             case 12:
-                ((PopupNotificationActivity) obj).lambda$onRequestPermissionsResult$0(alertDialog, i);
+                PopupNotificationActivity.d((PopupNotificationActivity) obj, alertDialog, i);
                 break;
             default:
                 RichInlineButtonEditor.e((u04) obj, alertDialog, i);
@@ -139,7 +139,7 @@ public final /* synthetic */ class gs4 implements AlertDialog.OnButtonClickListe
     }
 
     public final void onProgressChanged(int i, int i2) {
-        PhotoFilterView.ToolsAdapter.b((PhotoFilterView.ToolsAdapter) this.b, i, i2);
+        ((PhotoFilterView.ToolsAdapter) this.b).b(i, i2);
     }
 
     public final void onSeekBarContinuousDrag(float f) {
@@ -157,7 +157,7 @@ public final /* synthetic */ class gs4 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow.onSizeChangedListener
     public final void onSizeChanged() {
-        ((PollItemMenu) this.b).updateTranslation();
+        PollItemMenu.a((PollItemMenu) this.b);
     }
 
     public final void onSpansChanged() {
@@ -223,6 +223,6 @@ public final /* synthetic */ class gs4 implements AlertDialog.OnButtonClickListe
     }
 
     public final void run(Exception exc) {
-        ProfileActivity.lambda$processOnClickOrPress$90((uj) this.b, exc);
+        ProfileActivity.onSelectionLanguageDetectionError((uj) this.b, exc);
     }
 }

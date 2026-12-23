@@ -989,6 +989,10 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
         backgroundAnimationSpring.start();
     }
 
+    public static Float p(org.telegram.ui.Opexgram.sy1 value, MotionBackgroundDrawable ignored) {
+        return value.a / 100.0f;
+    }
+
     /**
      * Turns the background back after a wrong code. A running step is not cut short: jumping to its end made
      * the whole screen jerk. The steps waiting behind it are dropped, they belong to the erased digits.

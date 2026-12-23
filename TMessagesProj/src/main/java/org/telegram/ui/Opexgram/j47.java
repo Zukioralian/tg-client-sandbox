@@ -15,7 +15,7 @@ public final class j47 {
 
     public final void a(int i) {
         boolean z = this.c;
-        if (i == z) {
+        if (i != 0 != z) {
             return;
         }
         StringBuilder sb = new StringBuilder("Wrong data accessor type detected. ");
