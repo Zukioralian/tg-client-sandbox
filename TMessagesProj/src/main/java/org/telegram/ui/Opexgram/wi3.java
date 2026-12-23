@@ -217,14 +217,10 @@ public final class wi3 {
             if (qh3Var != null) {
                 vi3Var.a(qh3Var, i);
             }
-        } catch (Exception e) {
-            if (e instanceof DeadObjectException) {
-                rk3Var.b.S(rh3Var);
-            } else if (e instanceof RemoteException) {
-                ak7.g("MediaSessionImpl", "Exception in " + rh3Var, e);
-            } else {
-                wi3.<RuntimeException>throwUnchecked(e);
-            }
+        } catch (DeadObjectException e) {
+            rk3Var.b.S(rh3Var);
+        } catch (RemoteException e) {
+            ak7.g("MediaSessionImpl", "Exception in " + rh3Var, e);
         }
     }
 
@@ -235,12 +231,8 @@ public final class wi3 {
         }
         try {
             vi3Var.a(this.h.k, 0);
-        } catch (Exception e) {
-            if (e instanceof RemoteException) {
-                ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
-            } else {
-                wi3.<RuntimeException>throwUnchecked(e);
-            }
+        } catch (RemoteException e) {
+            ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
         }
     }
 

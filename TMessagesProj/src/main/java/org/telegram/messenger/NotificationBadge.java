@@ -151,19 +151,22 @@ public class NotificationBadge {
 
     public static class HuaweiHomeBadger implements Badger {
 
+        public static void applyBadge(Bundle bundle) {
+            try {
+                ApplicationLoader.applicationContext.getContentResolver().call(Uri.parse("content://com.huawei.android.launcher.settings/badge/"), "change_badge", null, bundle);
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+
+
         @Override
         public void executeBadge(int badgeCount) {
             final Bundle localBundle = new Bundle();
             localBundle.putString("package", ApplicationLoader.applicationContext.getPackageName());
             localBundle.putString("class", componentName.getClassName());
             localBundle.putInt("badgenumber", badgeCount);
-            AndroidUtilities.runOnUIThread(() -> {
-                try {
-                    ApplicationLoader.applicationContext.getContentResolver().call(Uri.parse("content://com.huawei.android.launcher.settings/badge/"), "change_badge", null, localBundle);
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
-            });
+            AndroidUtilities.runOnUIThread(() -> applyBadge(localBundle));
         }
 
         @Override

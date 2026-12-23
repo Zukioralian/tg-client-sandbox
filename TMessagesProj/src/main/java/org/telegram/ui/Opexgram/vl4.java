@@ -207,7 +207,7 @@ public final /* synthetic */ class vl4 implements Runnable {
                             break;
                         }
                     } else {
-                        w80.w(BulletinFactory.of(chatActivity), R.OpexgramSendAsRoundFailed);
+                        w80.w(BulletinFactory.of(chatActivity), R.string.OpexgramSendAsRoundFailed);
                         break;
                     }
                 }

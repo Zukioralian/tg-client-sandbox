@@ -53,9 +53,7 @@ public final /* synthetic */ class bw0 implements ky0, AlertDialog.OnButtonClick
     }
 
     public static /* synthetic */ void g(Object obj, String str) {
-        rp2 exception = new rp2();
-        exception.initCause(new IllegalStateException(str + obj));
-        throw exception;
+        throw new rp2(new StringBuilder(str).append(obj.toString()).toString());
     }
 
     @Override // ky0

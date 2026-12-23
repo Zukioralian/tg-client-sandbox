@@ -19,7 +19,7 @@ public final class ge3 extends x2 {
     public final Bundle b;
     public int c;
     public static final String[] d = {"none", "String", "int", "double", "ISO-8601 date String", "Time in milliseconds as long"};
-    public static final Parcelable.Creator<ge3> CREATOR = new vp7(11);
+    public static final Parcelable.Creator<ge3> CREATOR = new vp7((byte) 11);
 
     static {
         pw3 pw3Var = new pw3();

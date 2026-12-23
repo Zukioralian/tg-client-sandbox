@@ -57,13 +57,13 @@ public final /* synthetic */ class j43 implements Runnable {
                 }
                 return;
             case 1:
-                MainTabsLayout.d((MainTabsLayout) obj);
+                ((MainTabsLayout) obj).restoreSelectorDrawing();
                 return;
             case 2:
-                MapGlassSnapshot.c((MapGlassSnapshot) obj);
+                ((MapGlassSnapshot) obj).onIdleTick();
                 return;
             case 3:
-                MarqueeTextView.a((MarqueeTextView) obj);
+                ((MarqueeTextView) obj).startMarqueeInternal();
                 return;
             case 4:
                 ((q73) obj).invalidateSelf();
@@ -72,34 +72,34 @@ public final /* synthetic */ class j43 implements Runnable {
                 ((Bulletin.UndoButton) obj).undo();
                 return;
             case 6:
-                MediaDataController.lambda$addRecentGif$27((TLRPC.Document) obj);
+                MediaDataController.showRecentGifReplacement((TLRPC.Document) obj);
                 return;
             case 7:
                 ((af3) obj).n = -1;
                 return;
             case 8:
-                MentionsContainerView.b((MentionsContainerView) obj);
+                ((MentionsContainerView) obj).updateVisibilityTranslation();
                 return;
             case 9:
-                MessageEnterTransitionContainer.a((MessageEnterTransitionContainer) obj);
+                ((MessageEnterTransitionContainer) obj).hideAfterTransition();
                 return;
             case 10:
-                MessageEntityView.O((MessageEntityView) obj);
+                ((MessageEntityView) obj).onTextureViewActivated();
                 return;
             case 11:
-                MessagePrivateSeenView.e((MessagePrivateSeenView) obj);
+                ((MessagePrivateSeenView) obj).request();
                 return;
             case 12:
-                MessageSuggestionOfferSheet.o0((MessageSuggestionOfferSheet) obj);
+                ((MessageSuggestionOfferSheet) obj).showStarsCountKeyboard();
                 return;
             case 13:
-                MessagesSearchAdapter.a((MessagesSearchAdapter) obj);
+                ((MessagesSearchAdapter) obj).loadSearchStories();
                 return;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 ((MotionPhotoDrawable) obj).invalidateSelf();
                 return;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                MultipleStoriesSelector.g((MultipleStoriesSelector) obj);
+                ((MultipleStoriesSelector) obj).hideSelectionHint();
                 return;
             case 16:
                 ((MusicPlayerService) obj).stopSelf();
@@ -162,31 +162,31 @@ public final /* synthetic */ class j43 implements Runnable {
                 ((FragmentSearchField) obj).jumpDrawablesToCurrentState();
                 return;
             case 21:
-                NewsHiddenChannelsActivity.f((NewsHiddenChannelsActivity) obj);
+                ((NewsHiddenChannelsActivity) obj).runPendingSearch();
                 return;
             case 22:
-                NewsLinks.a0((gj) obj);
+                NewsLinks.addToExistingContact((gj) obj);
                 return;
             case 23:
-                NewsTranslator.a((NewsTranslator) obj);
+                ((NewsTranslator) obj).flush();
                 return;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                NotificationBadge.HuaweiHomeBadger.lambda$executeBadge$0((Bundle) obj);
+                NotificationBadge.HuaweiHomeBadger.applyBadge((Bundle) obj);
                 return;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                NotificationsSettingsActivity.l((NotificationsSettingsActivity) obj);
+                ((NotificationsSettingsActivity) obj).onNotificationSettingsReset();
                 return;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((NotificationsSettingsFacade) obj).lambda$applyDialogNotificationsSettings$0();
+                ((NotificationsSettingsFacade) obj).notifyDialogSettingsUpdated();
                 return;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                OldVideoPlayerRewinder.a((OldVideoPlayerRewinder) obj);
+                ((OldVideoPlayerRewinder) obj).advanceRewindCount();
                 return;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
                 ((f54) obj).a();
                 return;
             default:
-                OnchainSellPriceSheet.m0((OnchainSellPriceSheet) obj);
+                ((OnchainSellPriceSheet) obj).showAmountKeyboard();
                 return;
         }
     }

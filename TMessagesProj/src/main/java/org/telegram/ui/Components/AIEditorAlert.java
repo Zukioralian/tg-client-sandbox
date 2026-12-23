@@ -2428,6 +2428,20 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
 
     public static class CreateAiStyleAlert extends BottomSheetWithRecyclerListView {
 
+        public void onDeleteToneConfirmed(AlertDialog dialog, int which) {
+            final Browser.Progress progress = dialog.makeButtonLoading(BUTTON_POSITIVE);
+            progress.init();
+            final TL_aicompose.deleteTone req = new TL_aicompose.deleteTone();
+            req.tone = TL_aicompose.InputAiComposeTone.from(editing);
+            ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (bool, err) -> {
+                progress.end();
+                dialog.dismiss();
+                dismiss();
+                MessagesController.getInstance(currentAccount).getTonesController().remove(editing);
+            });
+        }
+
+
         private final ImageView closeView;
 
         private final FrameLayout iconCell;
@@ -2533,20 +2547,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
                         .setTitle(getString(R.string.AIEditorDeleteStyle))
                         .setMessage(getString(R.string.AIEditorDeleteStyleText))
                         .setNegativeButton(getString(R.string.Cancel), null)
-                        .setPositiveButton(getString(R.string.Delete), (di, w) -> {
-                            final Browser.Progress progress = di.makeButtonLoading(BUTTON_POSITIVE);
-
-                            progress.init();
-                            final TL_aicompose.deleteTone req = new TL_aicompose.deleteTone();
-                            req.tone = TL_aicompose.InputAiComposeTone.from(editing);
-                            ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (bool, err) -> {
-                                progress.end();
-                                di.dismiss();
-                                dismiss();
-
-                                MessagesController.getInstance(currentAccount).getTonesController().remove(editing);
-                            });
-                        })
+                        .setPositiveButton(getString(R.string.Delete), this::onDeleteToneConfirmed)
                         .makeRed(AlertDialog.BUTTON_POSITIVE)
                         .show();
                 }

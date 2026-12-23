@@ -40,10 +40,10 @@ public final /* synthetic */ class lo1 implements Utilities.Callback {
                 if (j84Var.getContext() != null) {
                     j84Var.g();
                     if (!TextUtils.isEmpty(str)) {
-                        BulletinFactory.of(j84Var).createSimpleBulletin(R.raw.error, LocaleController.getString(R.OpexgramAiTestFailed), str).show();
+                        BulletinFactory.of(j84Var).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.OpexgramAiTestFailed), str).show();
                         break;
                     } else {
-                        x93.t(R.OpexgramAiTestOk, BulletinFactory.of(j84Var), R.raw.contact_check);
+                        x93.t(R.string.OpexgramAiTestOk, BulletinFactory.of(j84Var), R.raw.contact_check);
                         break;
                     }
                 }
@@ -59,7 +59,7 @@ public final /* synthetic */ class lo1 implements Utilities.Callback {
                         universalRecyclerView.adapter.update(true);
                     }
                     if (!TextUtils.isEmpty(str2)) {
-                        BulletinFactory.of(we4Var).createSimpleBulletin(R.raw.error, LocaleController.getString(R.OpexgramAiTestFailed), str2).show();
+                        BulletinFactory.of(we4Var).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.OpexgramAiTestFailed), str2).show();
                         break;
                     }
                 }

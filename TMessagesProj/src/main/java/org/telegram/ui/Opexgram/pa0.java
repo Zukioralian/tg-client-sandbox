@@ -40,7 +40,7 @@ public final class pa0 {
     public final kn7 j;
     public final tg7 k;
 
-    public pa0(Context context, ra0 ra0Var, List list, bm7 bm7Var, wt1 wt1Var) {
+    public pa0(Context context, ra0 ra0Var, List list, bm7 bm7Var, wt1 wt1Var) throws ew3 {
         gi7 gi7Var;
         ck7 ck7Var;
         LinkProperties linkProperties;

@@ -151,8 +151,7 @@ public abstract class zh3 {
     public void onCustomAction(String str, Bundle bundle) {
     }
 
-    /* renamed from: onPlayFromMediaId */
-    public void lambda$onPlayFromMediaId$1(String str, Bundle bundle) {
+    public void onPlayFromMediaId(String str, Bundle bundle) {
     }
 
     public void onPlayFromSearch(String str, Bundle bundle) {

@@ -63,57 +63,27 @@ public final class b87 implements ServiceConnection {
         return a87Var.b.getTask();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0058 A[LOOP:0: B:15:0x0050->B:17:0x0058, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0065 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void c() {
-        b87 b87Var;
-        ArrayDeque arrayDeque;
-        w72 P;
-        Context context;
         if (Log.isLoggable("FirebaseMessaging", 3)) {
-            StringBuilder sb = new StringBuilder("binder is dead. start connection? ");
-            sb.append(!this.f);
-            Log.d("FirebaseMessaging", sb.toString());
+            Log.d("FirebaseMessaging", "binder is dead. start connection? " + !this.f);
         }
         if (this.f) {
             return;
         }
         this.f = true;
         try {
-            P = w72.P();
-            context = this.a;
-            b87Var = this;
-            try {
-            } catch (SecurityException e) {
-                e = e;
-                Log.e("FirebaseMessaging", "Exception while binding the service", e);
-                b87Var.f = false;
-                while (true) {
-                    arrayDeque = b87Var.d;
-                    if (!arrayDeque.isEmpty()) {
-                    }
-                    ((a87) arrayDeque.poll()).b.trySetResult(null);
-                }
-            }
-        } catch (SecurityException e2) {
-            e = e2;
-            b87Var = this;
-        }
-        if (P.d0(context, context.getClass().getName(), this.b, b87Var, 65)) {
-            return;
-        }
-        Log.e("FirebaseMessaging", "binding to the service failed");
-        b87Var.f = false;
-        while (true) {
-            arrayDeque = b87Var.d;
-            if (!arrayDeque.isEmpty()) {
+            w72 tracker = w72.P();
+            Context context = this.a;
+            if (tracker.d0(context, context.getClass().getName(), this.b, this, 65)) {
                 return;
-            } else {
-                ((a87) arrayDeque.poll()).b.trySetResult(null);
             }
+            Log.e("FirebaseMessaging", "binding to the service failed");
+        } catch (SecurityException failure) {
+            Log.e("FirebaseMessaging", "Exception while binding the service", failure);
+        }
+        this.f = false;
+        while (!this.d.isEmpty()) {
+            ((a87) this.d.poll()).b.trySetResult(null);
         }
     }
 

@@ -13,7 +13,7 @@ public final class ef extends mi2 {
         super("APIC");
         this.b = str;
         this.c = str2;
-        this.d = i;
+        this.d = (short) i;
         this.e = bArr;
     }
 

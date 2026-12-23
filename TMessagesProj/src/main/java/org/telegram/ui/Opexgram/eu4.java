@@ -32,6 +32,10 @@ public final /* synthetic */ class eu4 implements NativeLifecycleLock.NativePoin
         this.a = b;
     }
 
+    public static android.media.metrics.LogSessionId e() {
+        return android.media.metrics.LogSessionId.LOG_SESSION_ID_NONE;
+    }
+
     public static /* synthetic */ void f() {
         throw new IllegalArgumentException();
     }

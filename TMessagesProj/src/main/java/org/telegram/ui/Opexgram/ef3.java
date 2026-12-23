@@ -50,6 +50,16 @@ public final class ef3 extends vg3 {
         }
     }
 
+    @Override
+    public final Object i(mm1 mm1Var, Context context) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public final void j() {
+        throw new AbstractMethodError();
+    }
+
     public static Messenger n(MediaRouter2.RoutingController routingController) {
         Bundle controlHints = routingController.getControlHints();
         if (controlHints == null) {
@@ -86,7 +96,8 @@ public final class ef3 extends vg3 {
     @Override // vg3
     public final ug3 e(String str, String str2) {
         String str3 = (String) this.y.get(str);
-        for (af3 af3Var : this.r.values()) {
+        ArrayMap<?, af3> controllers = this.r;
+        for (af3 af3Var : controllers.values()) {
             if (TextUtils.equals(str2, af3Var.p())) {
                 return new bf3(str3, af3Var);
             }

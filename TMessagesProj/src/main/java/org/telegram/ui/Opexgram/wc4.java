@@ -54,7 +54,7 @@ public final class wc4 extends SlideView {
         ImageView imageView = new ImageView(context);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        imageView.setImageResource(R.msg_bot);
+        imageView.setImageResource(R.drawable.msg_bot);
         frameLayout.addView(imageView, LayoutHelper.createFrame(40, 40, 17));
         if (!AndroidUtilities.isSmallScreen()) {
             Point point = AndroidUtilities.displaySize;
@@ -65,7 +65,7 @@ public final class wc4 extends SlideView {
                 TextView textView = new TextView(context);
                 this.d = textView;
                 x93.z(textView, 1, 18.0f);
-                textView.setText(LocaleController.getString(R.OpexgramBotLoginTitle));
+                textView.setText(LocaleController.getString(R.string.OpexgramBotLoginTitle));
                 textView.setGravity(17);
                 textView.setLineSpacing(AndroidUtilities.dp(2.0f), 1.0f);
                 addView(textView, LayoutHelper.createLinear(-1, -2, 1, 32, 18, 32, 0));
@@ -74,11 +74,11 @@ public final class wc4 extends SlideView {
                 textView2.setTextSize(1, 14.0f);
                 textView2.setGravity(17);
                 textView2.setLineSpacing(AndroidUtilities.dp(2.0f), 1.0f);
-                textView2.setText(LocaleController.getString(R.OpexgramBotLoginInfo));
+                textView2.setText(LocaleController.getString(R.string.OpexgramBotLoginInfo));
                 addView(textView2, LayoutHelper.createLinear(-1, -2, 1, 24, 8, 24, 0));
                 OutlineTextContainerView outlineTextContainerView = new OutlineTextContainerView(context);
                 this.f = outlineTextContainerView;
-                outlineTextContainerView.setText(LocaleController.getString(R.OpexgramBotToken));
+                outlineTextContainerView.setText(LocaleController.getString(R.string.OpexgramBotToken));
                 EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
                 this.h = editTextBoldCursor;
                 editTextBoldCursor.setBackground(null);
@@ -98,7 +98,7 @@ public final class wc4 extends SlideView {
                 outlineTextContainerView.addView(editTextBoldCursor, LayoutHelper.createFrame(-1, -2.0f, 48, 16.0f, 0.0f, 16.0f, 0.0f));
                 TextView textView3 = new TextView(context);
                 this.l = textView3;
-                textView3.setText(LocaleController.getString(R.Paste));
+                textView3.setText(LocaleController.getString(R.string.Paste));
                 textView3.setTextSize(1, 14.0f);
                 textView3.setTypeface(AndroidUtilities.bold());
                 textView3.setPadding(AndroidUtilities.dp(10.0f), AndroidUtilities.dp(5.0f), AndroidUtilities.dp(10.0f), AndroidUtilities.dp(5.0f));
@@ -115,7 +115,7 @@ public final class wc4 extends SlideView {
         TextView textView4 = new TextView(context);
         this.d = textView4;
         x93.z(textView4, 1, 18.0f);
-        textView4.setText(LocaleController.getString(R.OpexgramBotLoginTitle));
+        textView4.setText(LocaleController.getString(R.string.OpexgramBotLoginTitle));
         textView4.setGravity(17);
         textView4.setLineSpacing(AndroidUtilities.dp(2.0f), 1.0f);
         addView(textView4, LayoutHelper.createLinear(-1, -2, 1, 32, 18, 32, 0));
@@ -124,11 +124,11 @@ public final class wc4 extends SlideView {
         textView22.setTextSize(1, 14.0f);
         textView22.setGravity(17);
         textView22.setLineSpacing(AndroidUtilities.dp(2.0f), 1.0f);
-        textView22.setText(LocaleController.getString(R.OpexgramBotLoginInfo));
+        textView22.setText(LocaleController.getString(R.string.OpexgramBotLoginInfo));
         addView(textView22, LayoutHelper.createLinear(-1, -2, 1, 24, 8, 24, 0));
         OutlineTextContainerView outlineTextContainerView2 = new OutlineTextContainerView(context);
         this.f = outlineTextContainerView2;
-        outlineTextContainerView2.setText(LocaleController.getString(R.OpexgramBotToken));
+        outlineTextContainerView2.setText(LocaleController.getString(R.string.OpexgramBotToken));
         EditTextBoldCursor editTextBoldCursor2 = new EditTextBoldCursor(context);
         this.h = editTextBoldCursor2;
         editTextBoldCursor2.setBackground(null);
@@ -148,7 +148,7 @@ public final class wc4 extends SlideView {
         outlineTextContainerView2.addView(editTextBoldCursor2, LayoutHelper.createFrame(-1, -2.0f, 48, 16.0f, 0.0f, 16.0f, 0.0f));
         TextView textView32 = new TextView(context);
         this.l = textView32;
-        textView32.setText(LocaleController.getString(R.Paste));
+        textView32.setText(LocaleController.getString(R.string.Paste));
         textView32.setTextSize(1, 14.0f);
         textView32.setTypeface(AndroidUtilities.bold());
         textView32.setPadding(AndroidUtilities.dp(10.0f), AndroidUtilities.dp(5.0f), AndroidUtilities.dp(10.0f), AndroidUtilities.dp(5.0f));
@@ -200,7 +200,7 @@ public final class wc4 extends SlideView {
 
     @Override // org.telegram.ui.Components.SlideView
     public String getHeaderName() {
-        return LocaleController.getString(R.OpexgramBotLoginTitle);
+        return LocaleController.getString(R.string.OpexgramBotLoginTitle);
     }
 
     @Override // org.telegram.ui.Components.SlideView

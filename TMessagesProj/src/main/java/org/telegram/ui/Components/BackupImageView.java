@@ -37,6 +37,13 @@ import org.telegram.tgnet.TLObject;
 
 public class BackupImageView extends View {
 
+    public void onImageSet(ImageReceiver receiver, boolean set, boolean thumb, boolean memCache) {
+        if (set && !thumb) {
+            checkCreateBlurredImage();
+        }
+    }
+
+
     protected ImageReceiver imageReceiver;
     protected ImageReceiver blurImageReceiver;
     protected int width = -1;
@@ -55,11 +62,7 @@ public class BackupImageView extends View {
         imageReceiver = createImageReciever();
         imageReceiver.setCrossfadeByScale(0);
         imageReceiver.setAllowLoadingOnAttachedOnly(true);
-        imageReceiver.setDelegate((imageReceiver1, set, thumb, memCache) -> {
-            if (set && !thumb) {
-                checkCreateBlurredImage();
-            }
-        });
+        imageReceiver.setDelegate(this::onImageSet);
     }
 
     protected ImageReceiver createImageReciever() {

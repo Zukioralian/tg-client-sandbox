@@ -578,7 +578,7 @@ public class yv extends xv {
             x(25, 7, u);
             eo7 eo7Var = qo7.b;
             br7 br7Var = br7.e;
-            g0Var.j(u, new r65(br7Var, br7Var));
+            BillingController.deliverLegacyProductDetails((BillingController.ProductDetailsResponseListenerLegacy) g0Var.b, u, java.util.Collections.emptyList());
         }
     }
 

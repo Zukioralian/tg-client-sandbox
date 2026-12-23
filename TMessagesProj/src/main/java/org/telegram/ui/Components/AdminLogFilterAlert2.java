@@ -29,6 +29,11 @@ import java.util.ArrayList;
 
 public class AdminLogFilterAlert2 extends BottomSheetWithRecyclerListView {
 
+    public void onFilterItemClick(View view, int position, float x, float y) {
+        onClick(adapter.getItem(position - 1), view, x);
+    }
+
+
     private UniversalAdapter adapter;
 
     private TLRPC.TL_channelAdminLogEventsFilter currentFilter = new TLRPC.TL_channelAdminLogEventsFilter();
@@ -97,9 +102,7 @@ public class AdminLogFilterAlert2 extends BottomSheetWithRecyclerListView {
         itemAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
         itemAnimator.setDurations(350);
         recyclerListView.setItemAnimator(itemAnimator);
-        recyclerListView.setOnItemClickListener((view, position, x, y) -> {
-            onClick(adapter.getItem(position - 1), view, x);
-        });
+        recyclerListView.setOnItemClickListener(this::onFilterItemClick);
 
         buttonContainer = new SelectorBtnCell(getContext(), resourcesProvider, null);
         buttonContainer.setClickable(true);

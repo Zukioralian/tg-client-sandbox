@@ -8,6 +8,10 @@ public final class fm9 extends AbstractOwnableSynchronizer implements Runnable {
         this.a = xn6Var;
     }
 
+    public static void a(fm9 blocker, Thread owner) {
+        blocker.setExclusiveOwnerThread(owner);
+    }
+
     public final String toString() {
         return this.a.toString();
     }

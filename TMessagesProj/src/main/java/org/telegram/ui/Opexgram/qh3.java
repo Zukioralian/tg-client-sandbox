@@ -1,5 +1,7 @@
 package org.telegram.ui.Opexgram;
 
+import android.os.RemoteException;
+
 public interface qh3 {
     void a(int i, lr5 lr5Var);
 
@@ -15,7 +17,7 @@ public interface qh3 {
 
     void g(int i, rr5 rr5Var);
 
-    void h(int i, gy4 gy4Var, vx4 vx4Var, boolean z, boolean z2);
+    void h(int i, gy4 gy4Var, vx4 vx4Var, boolean z, boolean z2) throws RemoteException;
 
-    void i(int i, qr5 qr5Var, boolean z, boolean z2, int i2);
+    void i(int i, qr5 qr5Var, boolean z, boolean z2, int i2) throws RemoteException;
 }

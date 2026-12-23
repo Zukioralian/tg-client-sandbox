@@ -2,7 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.os.Trace;
 
 public final class d80 implements Runnable {
-    public static final /* synthetic */ d80 b = new d80(3);
+    public static final /* synthetic */ d80 b = new d80((byte) 3);
     public final /* synthetic */ byte a;
 
     public d80(j95 j95Var, int i) {

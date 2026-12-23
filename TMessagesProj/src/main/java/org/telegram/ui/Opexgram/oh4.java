@@ -165,8 +165,8 @@ public final /* synthetic */ class oh4 implements Runnable {
                         om4Var.k(false);
                         om4Var.h();
                         if (LaunchActivity.isActive) {
-                            String string = LocaleController.getString(R.OpexgramScheduledGiftSent);
-                            SpannableStringBuilder replaceTags = AndroidUtilities.replaceTags(LocaleController.formatString(R.OpexgramScheduledGiftSentInfo, new Object[]{shortName}));
+                            String string = LocaleController.getString(R.string.OpexgramScheduledGiftSent);
+                            SpannableStringBuilder replaceTags = AndroidUtilities.replaceTags(LocaleController.formatString(R.string.OpexgramScheduledGiftSentInfo, new Object[]{shortName}));
                             if (document != null) {
                                 BulletinFactory.global().createEmojiBulletin(document, string, replaceTags).show();
                             } else {

@@ -18,7 +18,7 @@ public final class fg2 implements ij5 {
     }
 
     @Override // ij5
-    public final void b() {
+    public final void b() throws java.io.IOException {
         int i = this.c;
         jg2 jg2Var = this.b;
         if (i == -2) {

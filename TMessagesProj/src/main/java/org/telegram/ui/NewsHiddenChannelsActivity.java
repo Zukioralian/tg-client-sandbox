@@ -31,6 +31,12 @@ import java.util.ArrayList;
  */
 public class NewsHiddenChannelsActivity extends UniversalFragment {
 
+    public void runPendingSearch() {
+        searchRunnable = null;
+        load(true);
+    }
+
+
     private static final int PAGE = 50;
 
     /** gets the hidden channels' count after an unhide */
@@ -167,10 +173,7 @@ public class NewsHiddenChannelsActivity extends UniversalFragment {
         if (TextUtils.equals(q, query)) return;
         query = q;
         if (searchRunnable != null) AndroidUtilities.cancelRunOnUIThread(searchRunnable);
-        searchRunnable = () -> {
-            searchRunnable = null;
-            load(true);
-        };
+        searchRunnable = this::runPendingSearch;
         AndroidUtilities.runOnUIThread(searchRunnable, q == null ? 0 : 300);
     }
 

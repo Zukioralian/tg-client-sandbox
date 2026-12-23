@@ -68,6 +68,20 @@ import java.util.Objects;
 
 public class AvatarPreviewer {
 
+    private WindowInsetsCompat onApplyWindowInsets(View view, WindowInsetsCompat insets) {
+        final Insets r = AndroidUtilities.getDefaultWindowInsets(insets, false);
+        if (layout == view && layout.container != null) {
+            layout.container.setPadding(r.left, r.top, r.right, r.bottom);
+        }
+        return WindowInsetsCompat.CONSUMED;
+    }
+
+    public org.telegram.ui.Opexgram.l77 onApplyWindowInsetsCompat(View view, org.telegram.ui.Opexgram.l77 insets) {
+        onApplyWindowInsets(view, WindowInsetsCompat.toWindowInsetsCompat(insets.g(), view));
+        return org.telegram.ui.Opexgram.l77.b;
+    }
+
+
     @SuppressLint("StaticFieldLeak")
     private static AvatarPreviewer INSTANCE;
 
@@ -118,13 +132,7 @@ public class AvatarPreviewer {
                     }
                 }
             };
-            ViewCompat.setOnApplyWindowInsetsListener(this.layout, (v, insets) -> {
-                final Insets r = AndroidUtilities.getDefaultWindowInsets(insets, false);
-                if (layout == v && layout.container != null) {
-                    layout.container.setPadding(r.left, r.top, r.right, r.bottom);
-                }
-                return WindowInsetsCompat.CONSUMED;
-            });
+            ViewCompat.setOnApplyWindowInsetsListener(this.layout, this::onApplyWindowInsets);
         }
 
         layout.setData(data);

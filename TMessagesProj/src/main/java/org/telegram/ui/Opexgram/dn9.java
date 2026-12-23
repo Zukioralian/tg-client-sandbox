@@ -26,7 +26,7 @@ public final class dn9 extends rl9 implements RunnableFuture {
             Runnable runnable = (Runnable) xn6Var.get();
             if (runnable instanceof Thread) {
                 fm9 fm9Var = new fm9(xn6Var);
-                fm9Var.setExclusiveOwnerThread(Thread.currentThread());
+                fm9.a(fm9Var, Thread.currentThread());
                 if (xn6Var.compareAndSet(runnable, fm9Var)) {
                     try {
                         Thread thread = (Thread) runnable;

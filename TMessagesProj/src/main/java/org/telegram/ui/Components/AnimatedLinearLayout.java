@@ -20,12 +20,15 @@ import me.vkryl.android.animator.ListAnimator;
 import me.vkryl.core.lambda.Destroyable;
 
 public class AnimatedLinearLayout extends LinearLayout {
-    private final HashMap<View, Holder> viewHolders = new HashMap<>();
-    private final ArrayList<Holder> visibleHolders = new ArrayList<>();
-    private final ListAnimator.Callback callback = animator -> {
+
+    public void onAnimatedItemsChanged() {
         checkViewsVisibility();
         onItemsChanged();
-    };
+    }
+
+    private final HashMap<View, Holder> viewHolders = new HashMap<>();
+    private final ArrayList<Holder> visibleHolders = new ArrayList<>();
+    private final ListAnimator.Callback callback = animator -> onAnimatedItemsChanged();
 
     private final ListAnimator<Holder> listAnimator = new ListAnimator<>(
         callback, CubicBezierInterpolator.EASE_OUT_QUINT, 420L);

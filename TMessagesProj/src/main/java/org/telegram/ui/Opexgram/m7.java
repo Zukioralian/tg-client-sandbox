@@ -88,7 +88,7 @@ public final /* synthetic */ class m7 implements Utilities.CallbackReturn {
             case 14:
                 Integer num = (Integer) obj;
                 num.intValue();
-                return LocaleController.formatString(R.OpexgramValueDp, new Object[]{num});
+                return LocaleController.formatString(R.string.OpexgramValueDp, new Object[]{num});
             case 15:
                 return (((Integer) obj).intValue() * 10) + "%";
             case 16:
@@ -102,24 +102,24 @@ public final /* synthetic */ class m7 implements Utilities.CallbackReturn {
             case 19:
                 Integer num2 = (Integer) obj;
                 int intValue = num2.intValue();
-                return intValue <= 0 ? LocaleController.getString(R.OpexgramRoundingPresetSquare) : intValue >= 28 ? LocaleController.getString(R.OpexgramRoundingPresetRound) : LocaleController.formatString(R.OpexgramValueDp, new Object[]{num2});
+                return intValue <= 0 ? LocaleController.getString(R.string.OpexgramRoundingPresetSquare) : intValue >= 28 ? LocaleController.getString(R.string.OpexgramRoundingPresetRound) : LocaleController.formatString(R.string.OpexgramValueDp, new Object[]{num2});
             case 20:
                 Integer num3 = (Integer) obj;
-                return num3.intValue() <= 0 ? LocaleController.getString(R.OpexgramMaterialPlayerWaveStill) : LocaleController.formatString(R.OpexgramMaterialPlayerWaveSpeedValue, new Object[]{num3});
+                return num3.intValue() <= 0 ? LocaleController.getString(R.string.OpexgramMaterialPlayerWaveStill) : LocaleController.formatString(R.string.OpexgramMaterialPlayerWaveSpeedValue, new Object[]{num3});
             case 21:
-                return LocaleController.formatString(R.OpexgramValueDp, new Object[]{(Integer) obj});
+                return LocaleController.formatString(R.string.OpexgramValueDp, new Object[]{(Integer) obj});
             case 22:
                 Integer num4 = (Integer) obj;
-                return num4.intValue() <= 0 ? LocaleController.getString(R.OpexgramMaterialPlayerWaveStill) : LocaleController.formatString(R.OpexgramMaterialPlayerWaveSpeedValue, new Object[]{num4});
+                return num4.intValue() <= 0 ? LocaleController.getString(R.string.OpexgramMaterialPlayerWaveStill) : LocaleController.formatString(R.string.OpexgramMaterialPlayerWaveSpeedValue, new Object[]{num4});
             case 23:
                 return lm4.g(((Integer) obj).intValue());
             case 24:
                 Integer num5 = (Integer) obj;
                 num5.intValue();
-                return LocaleController.formatString(R.OpexgramValueDp, new Object[]{num5});
+                return LocaleController.formatString(R.string.OpexgramValueDp, new Object[]{num5});
             case 25:
                 Integer num6 = (Integer) obj;
-                return num6.intValue() <= 0 ? LocaleController.getString(R.OpexgramDisabled) : LocaleController.formatString(R.OpexgramValueDp, new Object[]{num6});
+                return num6.intValue() <= 0 ? LocaleController.getString(R.string.OpexgramDisabled) : LocaleController.formatString(R.string.OpexgramValueDp, new Object[]{num6});
             case 26:
                 return (((Integer) obj).intValue() * 10) + "%";
             case 27:

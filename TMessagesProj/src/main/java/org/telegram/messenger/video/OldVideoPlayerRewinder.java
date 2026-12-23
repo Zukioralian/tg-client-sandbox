@@ -9,6 +9,12 @@ import org.telegram.ui.Components.VideoPlayer;
 
 public class OldVideoPlayerRewinder {
 
+    public void advanceRewindCount() {
+        updateRewindRunnable = null;
+        incrementRewindCount();
+    }
+
+
     public int rewindCount;
     private boolean rewindForward;
     public boolean rewindByBackSeek;
@@ -161,10 +167,7 @@ public class OldVideoPlayerRewinder {
             if (updateRewindRunnable != null) {
                 AndroidUtilities.cancelRunOnUIThread(updateRewindRunnable);
             }
-            AndroidUtilities.runOnUIThread(updateRewindRunnable = () -> {
-                updateRewindRunnable = null;
-                incrementRewindCount();
-            }, 2000);
+            AndroidUtilities.runOnUIThread(updateRewindRunnable = this::advanceRewindCount, 2000);
         }
     }
 

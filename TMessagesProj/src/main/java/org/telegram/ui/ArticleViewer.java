@@ -8355,6 +8355,15 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
 
     public static class BlockAudioCell extends View implements DownloadController.FileDownloadProgressListener, TextSelectionHelper.ArticleSelectableView {
 
+        public void onAudioSeek(float progress) {
+            if (currentMessageObject == null) {
+                return;
+            }
+            currentMessageObject.audioProgress = progress;
+            MediaController.getInstance().seekToProgress(currentMessageObject, progress);
+        }
+
+
         private final IArticleViewer parent;
         private final WebpageAdapter adapter;
 
@@ -8397,13 +8406,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
 
             seekBar = new SeekBar(this);
 
-            seekBar.setDelegate(progress -> {
-                if (currentMessageObject == null) {
-                    return;
-                }
-                currentMessageObject.audioProgress = progress;
-                MediaController.getInstance().seekToProgress(currentMessageObject, progress);
-            });
+            seekBar.setDelegate(this::onAudioSeek);
         }
 
         public void setBlock(TL_iv.pageBlockAudio block, boolean first, boolean last) {
@@ -14990,6 +14993,14 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
 
     public class PageLayout extends FrameLayout {
 
+        public void onSwipeDismiss(boolean byTap) {
+            if (sheet != null) {
+                swipeBack = true;
+                sheet.dismiss(true);
+            }
+        }
+
+
         public static final int TYPE_ARTICLE = 0;
         public static final int TYPE_WEB = 1;
 
@@ -15274,12 +15285,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
             });
             swipeContainer.addView(webViewContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
             swipeContainer.setScrollEndListener(() -> webViewContainer.invalidateViewPortHeight(true));
-            swipeContainer.setDelegate(byTap -> {
-                if (sheet != null) {
-                    swipeBack = true;
-                    sheet.dismiss(true);
-                }
-            });
+            swipeContainer.setDelegate(this::onSwipeDismiss);
             swipeContainer.setScrollListener(() -> {
                 webViewContainer.invalidateViewPortHeight();
                 if (errorContainer != null) {

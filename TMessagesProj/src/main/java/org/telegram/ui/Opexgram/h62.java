@@ -29,7 +29,8 @@ public final class h62 {
                 bq2.j("Digital Credential Option cannot be used with other credential option.");
                 throw null;
             }
-            for (d51 d51Var : this.a) {
+            for (Object value : this.a) {
+                d51 option = (d51) value;
             }
         }
     }

@@ -56,6 +56,8 @@
     native <methods>;
     private java.nio.ByteBuffer growOutputBuffer(org.telegram.ui.Opexgram.SimpleDecoderOutputBuffer, int);
 }
+# The local transport registry loads the factory named by discovery service metadata.
+-keep class org.telegram.ui.Opexgram.CctBackendFactory { public <init>(); }
 -keep class androidx.mediarouter.app.MediaRouteButton { *; }
 -keepclassmembers class ** {
     @android.webkit.JavascriptInterface <methods>;

@@ -95,6 +95,12 @@ import java.util.List;
 
 public class ActionBarLayout extends FrameLayout implements INavigationLayout, FloatingDebugProvider {
 
+    public org.telegram.ui.Opexgram.l77 onApplyWindowInsetsCompat(View view, org.telegram.ui.Opexgram.l77 insets) {
+        onApplyWindowInsets(view, WindowInsetsCompat.toWindowInsetsCompat(insets.g(), view));
+        return org.telegram.ui.Opexgram.l77.b;
+    }
+
+
     public boolean highlightActionButtons = false;
     private boolean attached;
     private boolean isSheet;

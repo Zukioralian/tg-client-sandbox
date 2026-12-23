@@ -44,7 +44,8 @@ public final class e66 {
         String valueOf = String.valueOf(hf2Var.c.b());
         uz7.a("_HLS_pathway", str);
         uz7.a("_HLS_throughput", valueOf);
-        for (Map.Entry entry : new TreeMap(lb5.f(2, new Object[]{"_HLS_pathway", str, "_HLS_throughput", valueOf}, null)).entrySet()) {
+        for (Object value : new TreeMap(lb5.f(2, new Object[]{"_HLS_pathway", str, "_HLS_throughput", valueOf}, null)).entrySet()) {
+            Map.Entry entry = (Map.Entry) value;
             buildUpon.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
         }
         Map map = Collections.EMPTY_MAP;

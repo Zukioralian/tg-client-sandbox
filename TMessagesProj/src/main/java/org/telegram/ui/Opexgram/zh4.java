@@ -45,7 +45,7 @@ public abstract class zh4 {
         if (baseFragment.getParentActivity() == null) {
             return;
         }
-        BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.passcode_lock_close, LocaleController.getString(R.OpexgramLockNeedPasscode), LocaleController.getString(R.OpexgramLockSetPasscode), new mj0(baseFragment, (byte) 3)).show();
+        BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.passcode_lock_close, LocaleController.getString(R.string.OpexgramLockNeedPasscode), LocaleController.getString(R.string.OpexgramLockSetPasscode), new mj0(baseFragment, (byte) 3)).show();
     }
 
     public static boolean d(int i, long j) {
@@ -115,7 +115,7 @@ public abstract class zh4 {
         ai4.b();
         long j2 = ai4.h * 1000;
         if ((j == 0 || j2 <= 0 || SystemClock.elapsedRealtime() - j >= j2) && !n(dialogsActivity, l)) {
-            ei4.a(dialogsActivity, view, LocaleController.getString(R.OpexgramLockArchiveLocked), l);
+            ei4.a(dialogsActivity, view, LocaleController.getString(R.string.OpexgramLockArchiveLocked), l);
         } else {
             map.put(dialogsActivity, l);
         }
@@ -143,7 +143,7 @@ public abstract class zh4 {
             if ((j2 == 0 || j3 <= 0 || SystemClock.elapsedRealtime() - j2 >= j3) && !n(baseFragment, str)) {
                 if (z) {
                 }
-                ei4.a(baseFragment, view, LocaleController.getString(R.OpexgramLockChatLocked), str);
+                ei4.a(baseFragment, view, LocaleController.getString(R.string.OpexgramLockChatLocked), str);
                 return;
             }
             map.put(baseFragment, str);
@@ -191,13 +191,13 @@ public abstract class zh4 {
         if (!k()) {
             runnable.run();
         } else {
-            e(new a01(runnable, (byte) 9), LocaleController.getString(R.OpexgramLockDeleteTitle));
+            e(new a01(runnable, (byte) 9), LocaleController.getString(R.string.OpexgramLockDeleteTitle));
         }
     }
 
     public static void m(Runnable runnable) {
         if (a()) {
-            e(runnable, LocaleController.getString(R.OpexgramLockPromptSubtitle));
+            e(runnable, LocaleController.getString(R.string.OpexgramLockPromptSubtitle));
         } else {
             runnable.run();
         }

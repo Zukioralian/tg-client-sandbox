@@ -171,6 +171,14 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
         this.applyBackground = applyBackground;
     }
 
+    private int rowWidth(View view) {
+        int width = view.getMeasuredWidth();
+        if (width <= 0 && listView != null) {
+            width = listView.getMeasuredWidth() - 2 * listView.getSectionsPadding();
+        }
+        return width;
+    }
+
     private static class Section {
         public int start, end;
         public boolean contains(int position) {
@@ -758,8 +766,11 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
             }
             case VIEW_TYPE_TEXT_CHECK:
                 NotificationsCheckCell checkCell1 = (NotificationsCheckCell) holder.itemView;
-                final boolean multiline = item.subtext != null && item.subtext.toString().contains("\n");
+                final boolean multiline = item.subtext != null && (item.subtext.toString().contains("\n")
+                    || item.wrapSubtext && !checkCell1.valueFitsOneLine(item.subtext, rowWidth(holder.itemView)));
+                checkCell1.setAnimationsEnabled(checkCell1.itemId == item.id && checkCell1.isAttachedToWindow());
                 checkCell1.setTextAndValueAndCheck(item.text, item.subtext, item.checked, 0, multiline, divider);
+                checkCell1.itemId = item.id;
                 break;
             case VIEW_TYPE_ICON_TEXT_CHECK:
                 // TODO: image

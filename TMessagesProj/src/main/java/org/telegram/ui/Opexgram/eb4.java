@@ -48,7 +48,7 @@ public abstract class eb4 {
         if (h == 0) {
             imageView = new ImageView(context);
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            imageView.setImageResource(R.msg_premium_liststar);
+            imageView.setImageResource(R.drawable.msg_premium_liststar);
             imageView.setColorFilter(new PorterDuffColorFilter(uh4.g(resourcesProvider), PorterDuff.Mode.SRC_IN));
             imageView.setBackground(Theme.createCircleDrawable(AndroidUtilities.dp(100.0f), Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider)));
         } else {
@@ -62,18 +62,18 @@ public abstract class eb4 {
         int i2 = Theme.key_dialogTextBlack;
         TextView makeTextView = TextHelper.makeTextView(context, 20.0f, i2, true, resourcesProvider);
         makeTextView.setGravity(17);
-        makeTextView.setText(LocaleController.getString(R.OpexgramBadgeSheetTitle));
+        makeTextView.setText(LocaleController.getString(R.string.OpexgramBadgeSheetTitle));
         m.addView(makeTextView, LayoutHelper.createLinear(-1, -2, 32.0f, 0.0f, 32.0f, 6.0f));
         TextView makeTextView2 = TextHelper.makeTextView(context, 14.0f, i2, false, resourcesProvider);
         makeTextView2.setGravity(17);
-        makeTextView2.setText(LocaleController.getString(R.OpexgramBadgeSheetSubtitle));
+        makeTextView2.setText(LocaleController.getString(R.string.OpexgramBadgeSheetSubtitle));
         m.addView(makeTextView2, LayoutHelper.createLinear(-1, -2, 32.0f, 0.0f, 32.0f, 24.0f));
-        a(m, context, resourcesProvider, R.msg_smile_status, LocaleController.getString(R.OpexgramBadgeSheetStep1Title), LocaleController.formatString(R.OpexgramBadgeSheetStep1Text, new Object[]{lb4.g(1)}));
-        a(m, context, resourcesProvider, R.msg_bot, LocaleController.getString(R.OpexgramBadgeSheetStep2Title), LocaleController.getString(R.OpexgramBadgeSheetStep2Text));
-        a(m, context, resourcesProvider, R.msg_emoji_stickers, LocaleController.getString(R.OpexgramBadgeSheetStep3Title), LocaleController.getString(R.OpexgramBadgeSheetStep3Text));
+        a(m, context, resourcesProvider, R.drawable.msg_smile_status, LocaleController.getString(R.string.OpexgramBadgeSheetStep1Title), LocaleController.formatString(R.string.OpexgramBadgeSheetStep1Text, new Object[]{lb4.g(1)}));
+        a(m, context, resourcesProvider, R.drawable.msg_bot, LocaleController.getString(R.string.OpexgramBadgeSheetStep2Title), LocaleController.getString(R.string.OpexgramBadgeSheetStep2Text));
+        a(m, context, resourcesProvider, R.drawable.msg_emoji_stickers, LocaleController.getString(R.string.OpexgramBadgeSheetStep3Title), LocaleController.getString(R.string.OpexgramBadgeSheetStep3Text));
         View q = of4.q(context, resourcesProvider);
         boolean z = lb4.o() == 0 && !TextUtils.isEmpty(lb4.e(1));
-        q.setText(LocaleController.getString(z ? R.OpexgramBadgeSheetButton : R.Close), false);
+        q.setText(LocaleController.getString(z ? R.string.OpexgramBadgeSheetButton : R.string.Close), false);
         q.setOnClickListener(new p81(z, bottomSheetArr, (ButtonWithCounterView) q, context));
         m.addView(q, LayoutHelper.createLinear(-1, 48, 7, 0, 13, 0, 4));
         builder.setCustomView(m);

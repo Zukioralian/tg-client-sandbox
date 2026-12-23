@@ -23,7 +23,6 @@ import org.telegram.messenger.ImageLocation;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.NotificationCenter;
-import org.telegram.messenger.R;
 
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
@@ -40,8 +39,8 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 public final class i75 extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
     public static final int[] X = {1, 2, 4, 8, 16, 32};
-    public static final int[] Y = {R.msg_contacts_name, R.msg_openprofile, R.menu_photo_off_24, R.msg_reactions, R.msg_contacts_time, R.msg_markread};
-    public static final int[] Z = {R.OpexgramQuoteHideName, R.OpexgramQuoteHideAvatar, R.OpexgramQuoteHideMedia, R.OpexgramQuoteHideReactions, R.OpexgramQuoteHideTime, R.OpexgramQuoteHideStatus};
+    public static final int[] Y = {org.telegram.messenger.R.drawable.msg_contacts_name, org.telegram.messenger.R.drawable.msg_openprofile, org.telegram.messenger.R.drawable.menu_photo_off_24, org.telegram.messenger.R.drawable.msg_reactions, org.telegram.messenger.R.drawable.msg_contacts_time, org.telegram.messenger.R.drawable.msg_markread};
+    public static final int[] Z = {org.telegram.messenger.R.string.OpexgramQuoteHideName, org.telegram.messenger.R.string.OpexgramQuoteHideAvatar, org.telegram.messenger.R.string.OpexgramQuoteHideMedia, org.telegram.messenger.R.string.OpexgramQuoteHideReactions, org.telegram.messenger.R.string.OpexgramQuoteHideTime, org.telegram.messenger.R.string.OpexgramQuoteHideStatus};
     public final f75 E;
     public final f75 F;
     public Bitmap G;
@@ -123,7 +122,7 @@ public final class i75 extends BottomSheet implements NotificationCenter.Notific
         scrollView.addView(imageView, new FrameLayout.LayoutParams(-1, -2));
         scrollView.setVisibility(8);
         frameLayout.addView(scrollView, LayoutHelper.createFrame(-1, -2, 17));
-        View radialProgressView = new RadialProgressView(context, this.resourcesProvider);
+        RadialProgressView radialProgressView = new RadialProgressView(context, this.resourcesProvider);
         this.n = radialProgressView;
         radialProgressView.setSize(AndroidUtilities.dp(28.0f));
         radialProgressView.setProgressColor(getThemedColor(Theme.key_featuredStickers_addButton));
@@ -133,7 +132,7 @@ public final class i75 extends BottomSheet implements NotificationCenter.Notific
         textView.setTextSize(1, 14.0f);
         textView.setTextColor(getThemedColor(Theme.key_dialogTextGray3));
         textView.setGravity(17);
-        textView.setText(LocaleController.getString(R.OpexgramQuoteEmpty));
+        textView.setText(LocaleController.getString(org.telegram.messenger.R.string.OpexgramQuoteEmpty));
         textView.setVisibility(8);
         frameLayout.addView(textView, LayoutHelper.createFrame(-1, -2.0f, 17, 16.0f, 0.0f, 16.0f, 0.0f));
         m.addView(frameLayout, LayoutHelper.createLinear(-1, -2));
@@ -180,8 +179,8 @@ public final class i75 extends BottomSheet implements NotificationCenter.Notific
             i++;
         }
         m.addView(linearLayout, LayoutHelper.createLinear(-2, -2, 1, 0, 12, 0, 0));
-        View buttonWithCounterView = new ButtonWithCounterView(context, true, this.resourcesProvider);
-        buttonWithCounterView.setText(LocaleController.getString(R.Send), false);
+        ButtonWithCounterView buttonWithCounterView = new ButtonWithCounterView(context, true, this.resourcesProvider);
+        buttonWithCounterView.setText(LocaleController.getString(org.telegram.messenger.R.string.Send), false);
         buttonWithCounterView.setOnClickListener(new w35(this, (byte) 2));
         buttonWithCounterView.setEnabled(l0(false));
         buttonWithCounterView.setAlpha(l0(false) ? 1.0f : 0.5f);
@@ -189,16 +188,16 @@ public final class i75 extends BottomSheet implements NotificationCenter.Notific
         LinearLayout linearLayout2 = new LinearLayout(context);
         linearLayout2.setOrientation(0);
         linearLayout2.setGravity(48);
-        k0(linearLayout2, context, multAlpha, themedColor2, R.msg_forward, LocaleController.getString(R.Forward), new f75(this, (byte) 0), true);
-        k0(linearLayout2, context, multAlpha, themedColor2, R.msg_filehq, LocaleController.getString(R.AttachDocument), new f75(this, (byte) 1), l0(true));
-        int i3 = R.msg_sticker;
-        String string2 = LocaleController.getString(R.AttachSticker);
+        k0(linearLayout2, context, multAlpha, themedColor2, org.telegram.messenger.R.drawable.msg_forward, LocaleController.getString(org.telegram.messenger.R.string.Forward), new f75(this, (byte) 0), true);
+        k0(linearLayout2, context, multAlpha, themedColor2, org.telegram.messenger.R.drawable.msg_filehq, LocaleController.getString(org.telegram.messenger.R.string.AttachDocument), new f75(this, (byte) 1), l0(true));
+        int i3 = org.telegram.messenger.R.drawable.msg_sticker;
+        String string2 = LocaleController.getString(org.telegram.messenger.R.string.AttachSticker);
         Runnable f75Var = new f75(this, (byte) 2);
         ChatActivity chatActivity2 = this.a;
         TLRPC.Chat currentChat = chatActivity2.getCurrentChat();
         k0(linearLayout2, context, multAlpha, themedColor2, i3, string2, f75Var, (chatActivity2.getChatMode() == 1 || chatActivity2.isInPreviewMode() || (currentChat != null && !ChatObject.canSendStickers(currentChat))) ? false : true);
-        k0(linearLayout2, context, multAlpha, themedColor2, R.msg_copy, LocaleController.getString(R.Copy), new f75(this, (byte) 3), true);
-        k0(linearLayout2, context, multAlpha, themedColor2, R.msg_shareout, LocaleController.getString(R.ShareFile), new f75(this, (byte) 4), true);
+        k0(linearLayout2, context, multAlpha, themedColor2, org.telegram.messenger.R.drawable.msg_copy, LocaleController.getString(org.telegram.messenger.R.string.Copy), new f75(this, (byte) 3), true);
+        k0(linearLayout2, context, multAlpha, themedColor2, org.telegram.messenger.R.drawable.msg_shareout, LocaleController.getString(org.telegram.messenger.R.string.ShareFile), new f75(this, (byte) 4), true);
         m.addView(linearLayout2, LayoutHelper.createLinear(-1, -2, 0.0f, 14.0f, 0.0f, 0.0f));
         ScrollView scrollView2 = new ScrollView(context);
         scrollView2.setFillViewport(true);
@@ -322,12 +321,12 @@ public final class i75 extends BottomSheet implements NotificationCenter.Notific
         if (this.W) {
             return;
         }
-        x93.t(R.OpexgramQuoteFailed, BulletinFactory.of(this.container, this.resourcesProvider), R.raw.error);
+        x93.t(org.telegram.messenger.R.string.OpexgramQuoteFailed, BulletinFactory.of(this.container, this.resourcesProvider), org.telegram.messenger.R.raw.error);
     }
 
     public final void o0() {
         dismiss();
-        x93.t(R.OpexgramQuoteSent, BulletinFactory.of(this.a), R.raw.forward);
+        x93.t(org.telegram.messenger.R.string.OpexgramQuoteSent, BulletinFactory.of(this.a), org.telegram.messenger.R.raw.forward);
     }
 
     @Override // org.telegram.ui.ActionBar.BottomSheet
@@ -346,7 +345,7 @@ public final class i75 extends BottomSheet implements NotificationCenter.Notific
             return;
         }
         if (bool.booleanValue()) {
-            of4.w(BulletinFactory.of(this.container, this.resourcesProvider), R.OpexgramQuoteCopied);
+            of4.w(BulletinFactory.of(this.container, this.resourcesProvider), org.telegram.messenger.R.string.OpexgramQuoteCopied);
         } else {
             n0();
         }
@@ -357,7 +356,7 @@ public final class i75 extends BottomSheet implements NotificationCenter.Notific
             a75.d(z65Var, file, "image/webp");
             o0();
         } else {
-            x93.t(R.OpexgramQuoteStickerTooBig, BulletinFactory.of(this.container, this.resourcesProvider), R.raw.error);
+            x93.t(org.telegram.messenger.R.string.OpexgramQuoteStickerTooBig, BulletinFactory.of(this.container, this.resourcesProvider), org.telegram.messenger.R.raw.error);
         }
     }
 

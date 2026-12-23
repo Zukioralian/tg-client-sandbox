@@ -46,6 +46,8 @@ public class NotificationsCheckCell extends FrameLayout {
     private boolean drawLine = true;
     private boolean isMultiline;
     private int currentHeight;
+    private final int textPadding;
+    public int itemId = Integer.MIN_VALUE;
     private boolean animationsEnabled;
     private Theme.ResourcesProvider resourcesProvider;
 
@@ -67,6 +69,7 @@ public class NotificationsCheckCell extends FrameLayout {
 
         setWillNotDraw(false);
         currentHeight = height;
+        textPadding = withImage ? 64 : padding;
 
         if (withImage) {
             imageView = new ImageView(context);
@@ -179,6 +182,20 @@ public class NotificationsCheckCell extends FrameLayout {
             valueTextView.setVisibility(View.VISIBLE);
             valueTextView.setPadding(0, 0, 0, 0);
         }
+    }
+
+    public boolean valueFitsOneLine(CharSequence value, int width) {
+        if (TextUtils.isEmpty(value)) {
+            return true;
+        }
+        if (width <= 0) {
+            width = getMeasuredWidth();
+        }
+        if (width <= 0) {
+            width = AndroidUtilities.displaySize.x;
+        }
+        int availableWidth = width - dp(textPadding + 80);
+        return availableWidth > 0 && multilineValueTextView.getPaint().measureText(value, 0, value.length()) <= availableWidth;
     }
 
     public void setValue(CharSequence value) {

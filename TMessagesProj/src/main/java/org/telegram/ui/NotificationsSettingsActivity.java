@@ -78,6 +78,24 @@ import java.util.Map;
 
 public class NotificationsSettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
+    public void onNotificationSettingsReset() {
+        getMessagesController().enableJoined = true;
+        reseting = false;
+        SharedPreferences preferences = MessagesController.getNotificationsSettings(currentAccount);
+        SharedPreferences.Editor editor = preferences.edit();
+        editor.clear();
+        editor.commit();
+        exceptionChats.clear();
+        exceptionUsers.clear();
+        adapter.notifyDataSetChanged();
+        if (getParentActivity() != null) {
+            Toast toast = Toast.makeText(getParentActivity(), getString("ResetNotificationsText", R.string.ResetNotificationsText), Toast.LENGTH_SHORT);
+            toast.show();
+        }
+        getMessagesStorage().updateMutedDialogsFiltersCounters();
+    }
+
+
     public static class NotificationException {
         public int muteUntil;
         public boolean hasCustom;
@@ -620,22 +638,7 @@ public class NotificationsSettingsActivity extends BaseFragment implements Notif
                     }
                     reseting = true;
                     TL_account.resetNotifySettings req = new TL_account.resetNotifySettings();
-                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                        getMessagesController().enableJoined = true;
-                        reseting = false;
-                        SharedPreferences preferences = MessagesController.getNotificationsSettings(currentAccount);
-                        SharedPreferences.Editor editor = preferences.edit();
-                        editor.clear();
-                        editor.commit();
-                        exceptionChats.clear();
-                        exceptionUsers.clear();
-                        adapter.notifyDataSetChanged();
-                        if (getParentActivity() != null) {
-                            Toast toast = Toast.makeText(getParentActivity(), getString("ResetNotificationsText", R.string.ResetNotificationsText), Toast.LENGTH_SHORT);
-                            toast.show();
-                        }
-                        getMessagesStorage().updateMutedDialogsFiltersCounters();
-                    }));
+                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(this::onNotificationSettingsReset));
                 });
                 builder.setNegativeButton(getString("Cancel", R.string.Cancel), null);
                 AlertDialog alertDialog = builder.create();

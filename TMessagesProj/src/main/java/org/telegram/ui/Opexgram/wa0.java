@@ -58,15 +58,6 @@ public final class wa0 implements ln6 {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:31:0x00a8, code lost:
-
-        if (((sz3) sz3.a.get(r0)) != null) goto L21;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:25:0x010b  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final hr a(hr hrVar) {
         int type;
         int subtype;
@@ -108,34 +99,34 @@ public final class wa0 implements ln6 {
             return null;
         }
         hashMap4.put("net-type", String.valueOf(type));
-        if (activeNetworkInfo != null) {
+        if (activeNetworkInfo == null) {
+            SparseArray sparseArray2 = sz3.a;
+            subtype = 0;
+        } else {
             subtype = activeNetworkInfo.getSubtype();
             if (subtype == -1) {
                 SparseArray sparseArray2 = sz3.a;
                 subtype = 100;
+            } else if ((sz3) sz3.a.get(subtype) == null) {
+                subtype = 0;
             }
-            hashMap = (HashMap) c.f;
-            if (hashMap != null) {
-                le6.f("Property \"autoMetadata\" has not been set");
-                return null;
-            }
-            hashMap.put("mobile-subtype", String.valueOf(subtype));
-            c.a("country", Locale.getDefault().getCountry());
-            c.a("locale", Locale.getDefault().getLanguage());
-            Context context = this.c;
-            c.a("mcc_mnc", ((TelephonyManager) context.getSystemService("phone")).getSimOperator());
-            try {
-                i2 = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
-            } catch (PackageManager.NameNotFoundException e) {
-                yt8.b("CctTransportBackend", "Unable to find version code for package", e);
-            }
-            c.a("application_build", Integer.toString(i2));
-            return c.d();
         }
-        SparseArray sparseArray3 = sz3.a;
-        subtype = 0;
         hashMap = (HashMap) c.f;
-        if (hashMap != null) {
+        if (hashMap == null) {
+            le6.f("Property \"autoMetadata\" has not been set");
+            return null;
         }
+        hashMap.put("mobile-subtype", String.valueOf(subtype));
+        c.a("country", Locale.getDefault().getCountry());
+        c.a("locale", Locale.getDefault().getLanguage());
+        Context context = this.c;
+        c.a("mcc_mnc", ((TelephonyManager) context.getSystemService("phone")).getSimOperator());
+        try {
+            i2 = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).versionCode;
+        } catch (PackageManager.NameNotFoundException e) {
+            yt8.b("CctTransportBackend", "Unable to find version code for package", e);
+        }
+        c.a("application_build", Integer.toString(i2));
+        return c.d();
     }
 }

@@ -3329,6 +3329,10 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
         return sectionsItemDecoration != null || bitmapSectionsItemDecoration != null;
     }
 
+    public int getSectionsPadding() {
+        return hasSections() ? sectionPadding : 0;
+    }
+
     private ListSectionsDecoration sectionsItemDecoration;
     private Utilities.CallbackReturn<View, Boolean> isSectionView;
     private Utilities.CallbackReturn<Integer, Boolean> isViewTypeSection;

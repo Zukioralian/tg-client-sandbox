@@ -86,13 +86,13 @@ public abstract class ua4 {
         ib4 c = lb4.c(lb4.b, j);
         String a2 = c == null ? "" : c.d;
         if (TextUtils.isEmpty(a2)) {
-            a2 = LocaleController.getString(R.OpexgramBadgeInfo);
+            a2 = LocaleController.getString(R.string.OpexgramBadgeInfo);
         }
         TLRPC.Document findDocument = AnimatedEmojiDrawable.findDocument(UserConfig.selectedAccount, h);
         if (findDocument == null) {
-            global.createEmojiBulletin(h, LocaleController.getString(R.OpexgramBadge), a2.toString()).show();
+            global.createEmojiBulletin(h, LocaleController.getString(R.string.OpexgramBadge), a2.toString()).show();
         } else {
-            global.createEmojiBulletin(findDocument, a2, LocaleController.getString(R.OpexgramBadgeLearnMore), new sk3((byte) 1, j)).show();
+            global.createEmojiBulletin(findDocument, a2, LocaleController.getString(R.string.OpexgramBadgeLearnMore), new sk3((byte) 1, j)).show();
         }
     }
 }

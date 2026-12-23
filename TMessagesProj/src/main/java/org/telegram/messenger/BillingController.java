@@ -179,12 +179,32 @@ public class BillingController implements PurchasesUpdatedListener, BillingClien
         void onProductDetailsResponse(BillingResult billingResult, List<ProductDetails> list);
     }
 
+    public static void deliverProductDetails(ProductDetailsResponseListenerLegacy responseListener, BillingResult billingResult, List<ProductDetails> productDetails) {
+        responseListener.onProductDetailsResponse(billingResult, productDetails);
+    }
+
+    public static void deliverLegacyProductDetails(ProductDetailsResponseListenerLegacy responseListener, org.telegram.ui.Opexgram.kw billingResult, org.telegram.ui.Opexgram.r65 queryResult) throws org.json.JSONException {
+        List<ProductDetails> productDetails = new ArrayList<>(queryResult.a.size());
+        for (Object product : queryResult.a) {
+            productDetails.add(com.android.billingclient.api.OpexgramProductDetailsFactory.fromJson(((org.telegram.ui.Opexgram.n15) product).a));
+        }
+        deliverLegacyProductDetails(responseListener, billingResult, productDetails);
+    }
+
+    public static void deliverLegacyProductDetails(ProductDetailsResponseListenerLegacy responseListener, org.telegram.ui.Opexgram.kw billingResult, List<ProductDetails> productDetails) {
+        deliverProductDetails(responseListener, BillingResult.newBuilder()
+            .setResponseCode(billingResult.a)
+            .setDebugMessage(billingResult.c)
+            .setOnPurchasesUpdatedSubResponseCode(billingResult.b)
+            .build(), productDetails);
+    }
+
     public void queryProductDetails(List<QueryProductDetailsParams.Product> products, ProductDetailsResponseListenerLegacy responseListener) {
         if (!isReady()) {
             throw new IllegalStateException("Billing: Controller should be ready for this call!");
         }
         billingClient.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(products).build(), (billingResult, queryProductDetailsResult) ->
-            responseListener.onProductDetailsResponse(billingResult, queryProductDetailsResult.getProductDetailsList()));
+            deliverProductDetails(responseListener, billingResult, queryProductDetailsResult.getProductDetailsList()));
     }
 
     /**

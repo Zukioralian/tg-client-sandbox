@@ -33,7 +33,8 @@ public final class dt0 {
         ArrayList arrayList2 = new ArrayList();
         ArrayList arrayList3 = new ArrayList();
         ArrayList arrayList4 = new ArrayList();
-        for (ct0 ct0Var : this.a.values()) {
+        for (Object value : this.a.values()) {
+            ct0 ct0Var = (ct0) value;
             arrayList.add(ct0Var.b);
             arrayList2.add(ct0Var.c);
             arrayList3.add(ct0Var.d);

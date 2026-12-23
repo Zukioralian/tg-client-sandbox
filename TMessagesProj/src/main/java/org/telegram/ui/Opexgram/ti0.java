@@ -86,7 +86,7 @@ public final /* synthetic */ class ti0 implements View.OnClickListener {
                 break;
             case 7:
                 yp0 yp0Var = (yp0) obj2;
-                new AlertDialog.Builder((Activity) obj, yp0Var.c).setTitle(LocaleController.getString(R.OpexgramExportStopTitle)).setMessage(LocaleController.getString(R.OpexgramExportStopInfo)).setNegativeButton(LocaleController.getString(R.Cancel), null).setPositiveButton(LocaleController.getString(R.Stop), new d10(yp0Var, (byte) 26)).makeRed(-1).show();
+                new AlertDialog.Builder((Activity) obj, yp0Var.c).setTitle(LocaleController.getString(R.string.OpexgramExportStopTitle)).setMessage(LocaleController.getString(R.string.OpexgramExportStopInfo)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).setPositiveButton(LocaleController.getString(R.string.Stop), new d10(yp0Var, (byte) 26)).makeRed(-1).show();
                 break;
             case 8:
                 ((ChatRightsEditActivity) obj2).lambda$createView$5((BottomSheet.Builder) obj, view);

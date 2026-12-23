@@ -86,6 +86,15 @@ import java.util.HashMap;
 
 public class BotPreviewsEditContainer extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate {
 
+    public Boolean onPreviewTabClick(Integer id, Integer position) {
+        if (id == -1) {
+            addTranslation();
+            return true;
+        }
+        return false;
+    }
+
+
     private final BaseFragment fragment;
     private final int currentAccount;
     private final Theme.ResourcesProvider resourcesProvider;
@@ -259,13 +268,7 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
 
         tabsView = viewPager.createTabsView(true, 9);
         tabsView.tabMarginDp = 12;
-        tabsView.setPreTabClick((id, pos) -> {
-            if (id == -1) {
-                addTranslation();
-                return true;
-            }
-            return false;
-        });
+        tabsView.setPreTabClick(this::onPreviewTabClick);
         addView(tabsView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 42, Gravity.TOP));
 
         updateLangs(false);
@@ -653,6 +656,22 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
     private int setColumnsCount = Utilities.clamp(SharedConfig.storiesColumnsCount, 6, 2);
     public class BotPreviewsEditLangContainer extends FrameLayout {
 
+        public boolean onPreviewItemLongClick(View view, int position) {
+            if (isActionModeShowed()) return false;
+            if (view instanceof SharedPhotoVideoCell2) {
+                SharedPhotoVideoCell2 cell = (SharedPhotoVideoCell2) view;
+                MessageObject obj = cell.getMessageObject();
+                if (BotPreviewsEditContainer.this.isSelected(obj)) {
+                    BotPreviewsEditContainer.this.unselect(obj);
+                } else {
+                    BotPreviewsEditContainer.this.select(obj);
+                }
+                return true;
+            }
+            return false;
+        }
+
+
         private StoriesController.BotPreviewsList list;
 
         private boolean columnsAnimation;
@@ -906,20 +925,7 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
                     }
                 }
             });
-            this.listView.setOnItemLongClickListener((view, position) -> {
-                if (isActionModeShowed()) return false;
-                if (view instanceof SharedPhotoVideoCell2) {
-                    SharedPhotoVideoCell2 cell = (SharedPhotoVideoCell2) view;
-                    MessageObject obj = cell.getMessageObject();
-                    if (BotPreviewsEditContainer.this.isSelected(obj)) {
-                        BotPreviewsEditContainer.this.unselect(obj);
-                    } else {
-                        BotPreviewsEditContainer.this.select(obj);
-                    }
-                    return true;
-                }
-                return false;
-            });
+            this.listView.setOnItemLongClickListener(this::onPreviewItemLongClick);
 
             this.supportingListView = new SharedMediaLayout.InternalListView(context);
             this.supportingListView.setLayoutManager(supportingLayoutManager = new GridLayoutManager(context, 3) {

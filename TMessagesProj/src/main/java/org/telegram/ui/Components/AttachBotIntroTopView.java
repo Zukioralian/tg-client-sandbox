@@ -21,6 +21,16 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.Theme;
 
 public class AttachBotIntroTopView extends View {
+
+    public void onImageSet(ImageReceiver receiver, boolean set, boolean thumb, boolean memCache) {
+        ValueAnimator anim = ValueAnimator.ofFloat(0, 1).setDuration(150);
+        anim.addUpdateListener(animation -> {
+            imageReceiver.setAlpha((Float) animation.getAnimatedValue());
+            invalidate();
+        });
+        anim.start();
+    }
+
     private final static int ICONS_SIZE_DP = 42;
     private final static int ICONS_SIDE_PADDING = 24;
 
@@ -34,14 +44,7 @@ public class AttachBotIntroTopView extends View {
 
         imageReceiver = new ImageReceiver(this);
         imageReceiver.setAlpha(0);
-        imageReceiver.setDelegate((imageReceiver1, set, thumb, memCache) -> {
-            ValueAnimator anim = ValueAnimator.ofFloat(0, 1).setDuration(150);
-            anim.addUpdateListener(animation -> {
-                imageReceiver.setAlpha((Float) animation.getAnimatedValue());
-                invalidate();
-            });
-            anim.start();
-        });
+        imageReceiver.setDelegate(this::onImageSet);
 
         attachDrawable = ContextCompat.getDrawable(context, R.drawable.input_attach).mutate().getConstantState().newDrawable();
         paint.setStyle(Paint.Style.STROKE);

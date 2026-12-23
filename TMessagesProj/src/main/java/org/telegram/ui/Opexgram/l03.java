@@ -167,6 +167,10 @@ public abstract class l03 {
     }
 
     public String toString() {
-        return new k03(this, ea1.class, "classSimpleName", "getClassSimpleName(Ljava/lang/Object;)Ljava/lang/String;", 1) + '@' + ea1.a(this);
+        return new StringBuilder()
+                .append(new k03(this, ea1.class, "classSimpleName", "getClassSimpleName(Ljava/lang/Object;)Ljava/lang/String;", 1))
+                .append('@')
+                .append(ea1.a(this))
+                .toString();
     }
 }

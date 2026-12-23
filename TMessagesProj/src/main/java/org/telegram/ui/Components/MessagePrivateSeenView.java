@@ -132,7 +132,7 @@ public class MessagePrivateSeenView extends FrameLayout {
         request();
     }
 
-    private void request() {
+    public void request() {
         if (type == TYPE_EDIT) {
             valueLayout.setAlpha(1f);
             loadingView.setAlpha(0f);

@@ -63,7 +63,7 @@ public final /* synthetic */ class d44 implements View.OnClickListener {
                 j84 j84Var = (j84) obj;
                 if (!j84Var.d) {
                     if (!p74.k()) {
-                        x93.t(R.OpexgramAiNotConfigured, BulletinFactory.of(j84Var), R.raw.error);
+                        x93.t(R.string.OpexgramAiNotConfigured, BulletinFactory.of(j84Var), R.raw.error);
                         break;
                     } else {
                         j84Var.d = true;

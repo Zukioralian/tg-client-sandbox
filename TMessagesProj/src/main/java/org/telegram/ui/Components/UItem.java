@@ -40,6 +40,7 @@ public class UItem extends AdapterWithDiffUtils.Item {
     public int iconResId;
     public Drawable drawable;
     public CharSequence text, subtext, textValue;
+    public boolean wrapSubtext;
     public CharSequence animatedText;
     public String[] texts;
     public boolean accent, red, transparent, locked;
@@ -641,6 +642,11 @@ public class UItem extends AdapterWithDiffUtils.Item {
 
     public UItem withUsername(boolean value) {
         withUsername = value;
+        return this;
+    }
+
+    public UItem wrapSubtext() {
+        wrapSubtext = true;
         return this;
     }
 

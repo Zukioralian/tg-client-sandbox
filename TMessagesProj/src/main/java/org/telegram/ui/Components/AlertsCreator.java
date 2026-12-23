@@ -178,6 +178,30 @@ import java.util.stream.Collectors;
 
 public class AlertsCreator {
 
+    public static void dispatchClearOrDeleteResult(MessagesStorage.BooleanCallback callback, boolean result) {
+        AndroidUtilities.runOnUIThread(() -> callback.run(result));
+    }
+
+
+    public static void onAutoDeletePickerValueChanged(AnimatedTextView buttonTextView, NumberPicker picker, int oldValue, int newValue) {
+        try {
+            if (newValue == 0) {
+                buttonTextView.setText(LocaleController.getString(R.string.DisableAutoDeleteTimer));
+            } else {
+                buttonTextView.setText(LocaleController.getString(R.string.SetAutoDeleteTimer));
+            }
+        } catch (Exception ignore) {
+        }
+    }
+
+
+    public static void onBirthdayPickerScroll(Runnable check, NumberPicker view, int state) {
+        if (state == NumberPicker.OnScrollListener.SCROLL_STATE_IDLE) {
+            check.run();
+        }
+    }
+
+
     /** {@code cell.setCheckColor(color(key), color(checkedKey))}, following theme changes */
     private static void bindRadioColorCell(RadioColorCell cell, int key, int checkedKey, Theme.ResourcesProvider resourcesProvider) {
         for (int i = 0; i < cell.getChildCount(); ++i) {
@@ -2626,6 +2650,18 @@ public class AlertsCreator {
     }
 
     public static void createClearOrDeleteDialogAlert(
+        BaseFragment fragment,
+        boolean clear, boolean second,
+        TLRPC.Chat chat, TLRPC.User user,
+        boolean secret, boolean checkDeleteForAll, boolean forceDeleteForAll, boolean canDeleteHistory,
+        MessagesStorage.BooleanCallback onProcessRunnable,
+        Theme.ResourcesProvider resourcesProvider
+    ) {
+        createClearOrDeleteDialogAlertImpl(fragment, clear, second, chat, user, secret, checkDeleteForAll, forceDeleteForAll, canDeleteHistory,
+            onProcessRunnable == null ? null : result -> dispatchClearOrDeleteResult(onProcessRunnable, result), resourcesProvider);
+    }
+
+    private static void createClearOrDeleteDialogAlertImpl(
         BaseFragment fragment,
         boolean clear, boolean second,
         TLRPC.Chat chat, TLRPC.User user,
@@ -5139,9 +5175,7 @@ public class AlertsCreator {
         dayPicker.setMaxValue(31);
         dayPicker.setWrapSelectorWheel(false);
         dayPicker.setFormatter(value -> "" + value);
-        final NumberPicker.OnScrollListener onScrollListener = (view, state) -> {
-            if (state == NumberPicker.OnScrollListener.SCROLL_STATE_IDLE) check.run();
-        };
+        final NumberPicker.OnScrollListener onScrollListener = (view, state) -> onBirthdayPickerScroll(check, view, state);
         dayPicker.setOnScrollListener(onScrollListener);
 
         monthPicker.setMinValue(0);
@@ -6049,17 +6083,7 @@ public class AlertsCreator {
         container.addView(buttonTextView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.LEFT | Gravity.BOTTOM, 16, 15, 16, 16));
         buttonTextView.setText(LocaleController.getString(R.string.DisableAutoDeleteTimer));
 
-        final NumberPicker.OnValueChangeListener onValueChangeListener = (picker, oldVal, newVal) -> {
-            try {
-                if (newVal == 0) {
-                    buttonTextView.setText(LocaleController.getString(R.string.DisableAutoDeleteTimer));
-                } else {
-                    buttonTextView.setText(LocaleController.getString(R.string.SetAutoDeleteTimer));
-                }
-            } catch (Exception ignore) {
-
-            }
-        };
+        final NumberPicker.OnValueChangeListener onValueChangeListener = (picker, oldVal, newVal) -> onAutoDeletePickerValueChanged(buttonTextView, picker, oldVal, newVal);
         numberPicker.setOnValueChangedListener(onValueChangeListener);
 
         buttonTextView.setOnClickListener(v -> {

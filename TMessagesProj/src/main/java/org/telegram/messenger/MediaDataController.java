@@ -116,6 +116,11 @@ import java.util.regex.Pattern;
 
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {
+
+    public static void showRecentGifReplacement(TLRPC.Document document) {
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_STICKER, document, StickerSetBulletinLayout.TYPE_REPLACED_TO_FAVORITES_GIFS);
+    }
+
     public final static String
             ATTACH_MENU_BOT_ANIMATED_ICON_KEY = "android_animated",
             ATTACH_MENU_BOT_ANIMATED_ICON_KEY_2 = "android_active_animated",
@@ -1126,9 +1131,7 @@ public class MediaDataController extends BaseController {
                 }
             });
             if (showReplaceBulletin) {
-                AndroidUtilities.runOnUIThread(() -> {
-                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_STICKER, document, StickerSetBulletinLayout.TYPE_REPLACED_TO_FAVORITES_GIFS);
-                });
+                AndroidUtilities.runOnUIThread(() -> showRecentGifReplacement(document));
             }
         }
         ArrayList<TLRPC.Document> arrayList = new ArrayList<>();

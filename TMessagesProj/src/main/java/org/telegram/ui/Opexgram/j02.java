@@ -1,5 +1,6 @@
 package org.telegram.ui.Opexgram;
 import java.util.ArrayList;
+import org.telegram.messenger.BillingController;
 
 public final class j02 implements n01 {
     public final /* synthetic */ byte a;
@@ -35,8 +36,7 @@ public final class j02 implements n01 {
                     return;
                 }
             default:
-                r65 r65Var = new r65(new ArrayList(), new ArrayList());
-                ((g0) this.b).j((kw) obj, r65Var);
+                BillingController.deliverLegacyProductDetails((BillingController.ProductDetailsResponseListenerLegacy) ((g0) this.b).b, (kw) obj, new ArrayList<>());
                 return;
         }
     }

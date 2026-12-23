@@ -401,7 +401,7 @@ public final class we4 extends UniversalFragment {
         items.add(w(3, R.string.OpexgramMaterialContainers, R.string.OpexgramMaterialContainersInfo, SharedConfig.md3Sections));
         if (SharedConfig.md3Sections) {
             int gap = of4.h(3, 1, 7, -0x7f6a78721628L);
-            items.add(bo4.a(75, LocaleController.getString(R.string.OpexgramSectionGap), 1, 7, gap, gap != 3, new m7((byte) 14), new re4(this, (byte) 4), new se4(this, (byte) 3)));
+            items.add(bo4.a(75, LocaleController.getString(R.string.OpexgramSectionGap), 1, 7, 1, gap, gap != 3, new m7((byte) 14), new re4(this, (byte) 4), new se4(this, (byte) 3)));
         }
 
         items.add(w(4, R.string.OpexgramMaterialControls, R.string.OpexgramMaterialControlsInfo, SharedConfig.md3Controls));
@@ -536,7 +536,7 @@ public final class we4 extends UniversalFragment {
         if (hh4.c) {
             hh4.a();
             int transp = hh4.d;
-            items.add(bo4.a(39, LocaleController.getString(R.string.OpexgramGlassMessagesTransparency), 10, 100, transp, transp != 55, new m7((byte) 16), new jd4((byte) 3), new se4(this, (byte) 1)));
+            items.add(bo4.a(39, LocaleController.getString(R.string.OpexgramGlassMessagesTransparency), 10, 100, 1, transp, transp != 55, new m7((byte) 16), new jd4((byte) 3), new se4(this, (byte) 1)));
             hh4.a();
             items.add(y(40, R.string.OpexgramGlassMessagesBorder, hh4.e));
         }
@@ -597,7 +597,7 @@ public final class we4 extends UniversalFragment {
         items.add(x(124, R.string.OpexgramFolderSwipeInfo, dp4.b(LocaleController.getString(R.string.OpexgramFolderSwipe)), uf4.f()));
         if (uf4.f()) {
             int shrink = uf4.Q(uf4.j(8, "folder_swipe_shrink"));
-            items.add(bo4.a(125, LocaleController.getString(R.string.OpexgramFolderSwipeShrink), 2, 20, shrink, shrink != 8, new m7((byte) 13), new jd4((byte) 5), new se4(this, (byte) 2)));
+            items.add(bo4.a(125, LocaleController.getString(R.string.OpexgramFolderSwipeShrink), 2, 20, 2, shrink, shrink != 8, new m7((byte) 13), new jd4((byte) 5), new se4(this, (byte) 2)));
             String[] springOpts = new String[]{
                     LocaleController.getString(R.string.OpexgramOff),
                     LocaleController.getString(R.string.OpexgramFolderSwipeSpringStandard),
@@ -675,10 +675,10 @@ public final class we4 extends UniversalFragment {
         items.add(mediaSizePreview);
 
         int stickerSize = uf4.S();
-        items.add(bo4.a(44, LocaleController.getString(R.string.OpexgramStickerSize), t(50), t(150), t(stickerSize), stickerSize != 100, new m7((byte) 15), new re4(this, (byte) 9), new se4(this, (byte) 15)));
+        items.add(bo4.a(44, LocaleController.getString(R.string.OpexgramStickerSize), t(50), t(150), 1, t(stickerSize), stickerSize != 100, new m7((byte) 15), new re4(this, (byte) 9), new se4(this, (byte) 15)));
 
         int gifSize = uf4.m();
-        items.add(bo4.a(45, LocaleController.getString(R.string.OpexgramGifSize), t(50), t(130), t(gifSize), gifSize != 100, new m7((byte) 15), new re4(this, (byte) 10), new se4(this, (byte) 15)));
+        items.add(bo4.a(45, LocaleController.getString(R.string.OpexgramGifSize), t(50), t(130), 1, t(gifSize), gifSize != 100, new m7((byte) 15), new re4(this, (byte) 10), new se4(this, (byte) 15)));
         x93.r(R.string.OpexgramMediaSizeInfo, -12, items);
 
         x93.s(R.string.OpexgramChatLookHeader, items);

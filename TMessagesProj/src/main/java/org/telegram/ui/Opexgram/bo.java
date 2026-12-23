@@ -5,6 +5,14 @@ public final class bo implements qo9 {
     public Object b;
     public Object c;
 
+    public final co a() {
+        kg6 timeline = (kg6) this.b;
+        if (!timeline.p() && this.c != null) {
+            wy8.g(timeline.b(this.c) != -1);
+        }
+        return new co(this);
+    }
+
     @Override
     public zk zza() {
         pw8 owner = (pw8) this.b;
@@ -20,7 +28,7 @@ public final class bo implements qo9 {
 
     public bo() {
         this.a = 0L;
-        this.b = null;
+        this.b = kg6.a;
         this.c = null;
     }
 

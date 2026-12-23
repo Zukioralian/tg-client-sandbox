@@ -5,4 +5,11 @@ public final class rp2 extends vx0 {
         super(message);
     }
 
+    public rp2(Throwable cause) {
+        super(cause);
+    }
+
+    public rp2(String message, Throwable cause) {
+        super(message, cause);
+    }
 }

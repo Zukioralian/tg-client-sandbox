@@ -273,7 +273,7 @@ public class ActiveGiftAuctionsHintCell extends FrameLayout implements GiftAucti
             timer.stop();
         }
 
-        private void updateTimer(long value) {
+        public void updateTimer(long value) {
             if (value == 0) {
                 textView.setText(getString(R.string.Gift2AuctionPriceView));
             } else {

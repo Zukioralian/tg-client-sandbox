@@ -57,6 +57,11 @@ import java.util.ArrayList;
 
 public class MentionsContainerView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
+    public void updateVisibilityTranslation() {
+        updateListViewTranslation(!shown, true);
+    }
+
+
     private final Theme.ResourcesProvider resourcesProvider;
 
     private MentionsListView listView;
@@ -411,9 +416,7 @@ public class MentionsContainerView extends FrameLayout implements NotificationCe
 
     private boolean scrollToFirst = false;
     private boolean shown = false;
-    private Runnable updateVisibilityRunnable = () -> {
-        updateListViewTranslation(!shown, true);
-    };
+    private Runnable updateVisibilityRunnable = this::updateVisibilityTranslation;
 
     public void updateVisibility(boolean show) {
         if (show) {

@@ -151,7 +151,7 @@ public class MarqueeTextView extends TextView {
         scrollX = 0f;
     }
 
-    private void startMarqueeInternal() {
+    public void startMarqueeInternal() {
         if (needMarquee) {
             marqueeIsStarted = true;
             marqueeIsPending = false;

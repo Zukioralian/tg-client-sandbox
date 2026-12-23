@@ -13,7 +13,7 @@ public final class co4 {
     public co4(int i, int i2, int i3, Utilities.CallbackReturn callbackReturn, Utilities.Callback callback, Runnable runnable) {
         this.a = i;
         this.b = i2;
-        this.c = i3;
+        this.c = (byte) i3;
         this.d = callbackReturn;
         this.e = callback;
         this.f = runnable;

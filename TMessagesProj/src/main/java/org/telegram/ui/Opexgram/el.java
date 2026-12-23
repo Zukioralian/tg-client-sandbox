@@ -87,9 +87,9 @@ public final class el extends MediaCodec.Callback {
             w72 w72Var = this.o;
             if (w72Var != null) {
                 v83 v83Var = (v83) w72Var.b;
-                bc5Var = v83Var.wakeupListener;
+                bc5Var = v83Var.getWakeupListener();
                 if (bc5Var != null) {
-                    bc5Var2 = v83Var.wakeupListener;
+                    bc5Var2 = v83Var.getWakeupListener();
                     ((as1) bc5Var2).a();
                 }
             }
@@ -112,9 +112,9 @@ public final class el extends MediaCodec.Callback {
             w72 w72Var = this.o;
             if (w72Var != null) {
                 v83 v83Var = (v83) w72Var.b;
-                bc5Var = v83Var.wakeupListener;
+                bc5Var = v83Var.getWakeupListener();
                 if (bc5Var != null) {
-                    bc5Var2 = v83Var.wakeupListener;
+                    bc5Var2 = v83Var.getWakeupListener();
                     ((as1) bc5Var2).a();
                 }
             }

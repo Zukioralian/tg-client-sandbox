@@ -46,7 +46,7 @@ public class cq2 implements Closeable, Flushable {
                 strArr2[38] = "\\u0026";
                 strArr2[61] = "\\u003d";
                 strArr2[39] = "\\u0027";
-                return;
+                break;
             }
             strArr[i] = String.format("\\u%04x", Integer.valueOf(i));
             i++;

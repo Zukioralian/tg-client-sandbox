@@ -1,6 +1,7 @@
 package org.telegram.ui.Opexgram;
 import android.os.Bundle;
 import android.os.Parcel;
+import android.os.RemoteException;
 import java.util.Objects;
 
 public final class kk3 implements qh3 {
@@ -128,45 +129,42 @@ public final class kk3 implements qh3 {
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r3v2 */
-    /* JADX WARN: Type inference failed for: r3v3, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r3v6 */
     @Override // qh3
-    public final void h(int i, gy4 gy4Var, vx4 vx4Var, boolean z, boolean z2) {
-        Parcel obtain;
-        int i2 = this.b;
-        wy8.p(i2 != 0);
-        int r3 = (z || !vx4Var.a(17)) ? 1 : 0;
-        boolean z3 = z2 || !vx4Var.a(30);
-        lh2 lh2Var = this.a;
-        if (i2 < 2) {
-            Bundle f = gy4Var.e(vx4Var, z, true).f(i2);
-            kh2 kh2Var = (kh2) lh2Var;
-            obtain = Parcel.obtain();
+    public final void h(int i, gy4 gy4Var, vx4 vx4Var, boolean z, boolean z2) throws RemoteException {
+        int version = this.b;
+        wy8.p(version != 0);
+        boolean omitTimeline = z || !vx4Var.a(17);
+        boolean omitTracks = z2 || !vx4Var.a(30);
+        lh2 remote = this.a;
+        if (version < 2) {
+            Bundle update = gy4Var.e(vx4Var, z, true).f(version);
+            kh2 binder = (kh2) remote;
+            Parcel parcel = Parcel.obtain();
             try {
-                obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-                obtain.writeInt(i);
-                op8.a(obtain, f);
-                obtain.writeInt(r3);
-                kh2Var.a.transact(3007, obtain, null, 1);
-                return;
+                parcel.writeInterfaceToken("androidx.media3.session.IMediaController");
+                parcel.writeInt(i);
+                op8.a(parcel, update);
+                parcel.writeInt(omitTimeline ? 1 : 0);
+                binder.a.transact(3007, parcel, null, 1);
             } finally {
+                parcel.recycle();
             }
+            return;
         }
-        Bundle f2 = gy4Var.e(vx4Var, z, z2).f(i2);
-        Bundle bundle = new Bundle();
-        bundle.putBoolean(fy4.a, r3);
-        bundle.putBoolean(fy4.b, z3);
-        kh2 kh2Var2 = (kh2) lh2Var;
-        obtain = Parcel.obtain();
+        Bundle update = gy4Var.e(vx4Var, z, z2).f(version);
+        Bundle exclusions = new Bundle();
+        exclusions.putBoolean(fy4.a, omitTimeline);
+        exclusions.putBoolean(fy4.b, omitTracks);
+        kh2 binder = (kh2) remote;
+        Parcel parcel = Parcel.obtain();
         try {
-            obtain.writeInterfaceToken("androidx.media3.session.IMediaController");
-            obtain.writeInt(i);
-            op8.a(obtain, f2);
-            op8.a(obtain, bundle);
-            kh2Var2.a.transact(3013, obtain, null, 1);
+            parcel.writeInterfaceToken("androidx.media3.session.IMediaController");
+            parcel.writeInt(i);
+            op8.a(parcel, update);
+            op8.a(parcel, exclusions);
+            binder.a.transact(3013, parcel, null, 1);
         } finally {
+            parcel.recycle();
         }
     }
 
@@ -175,7 +173,7 @@ public final class kk3 implements qh3 {
     }
 
     @Override // qh3
-    public final void i(int i, qr5 qr5Var, boolean z, boolean z2, int i2) {
+    public final void i(int i, qr5 qr5Var, boolean z, boolean z2, int i2) throws RemoteException {
         Bundle b = qr5Var.a(z, z2).b(i2);
         kh2 kh2Var = (kh2) this.a;
         Parcel obtain = Parcel.obtain();

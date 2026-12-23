@@ -128,7 +128,7 @@ public final /* synthetic */ class gb2 implements View.OnClickListener {
                 }
                 Activity parentActivity = we4Var.getParentActivity();
                 if (parentActivity != null) {
-                    wh4.a(parentActivity, we4Var.getResourceProvider(), R.OpexgramAiKey, p74.a(), p74.o() == 1 ? "AIza…" : "sk-…", 145, true, new ln1(runnable, (byte) 4));
+                    wh4.a(parentActivity, we4Var.getResourceProvider(), R.string.OpexgramAiKey, p74.a(), p74.o() == 1 ? "AIza…" : "sk-…", 145, true, new ln1(runnable, (byte) 4));
                     break;
                 }
                 break;

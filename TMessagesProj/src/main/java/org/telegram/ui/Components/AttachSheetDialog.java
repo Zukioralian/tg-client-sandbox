@@ -80,6 +80,12 @@ import java.util.ArrayList;
  */
 public abstract class AttachSheetDialog extends Dialog {
 
+    public org.telegram.ui.Opexgram.l77 onApplyWindowInsetsCompat(View view, org.telegram.ui.Opexgram.l77 insets) {
+        applyWindowInsets(view, WindowInsetsCompat.toWindowInsetsCompat(insets.g(), view));
+        return org.telegram.ui.Opexgram.l77.b;
+    }
+
+
     protected int currentAccount = UserConfig.selectedAccount;
     protected final Theme.ResourcesProvider resourcesProvider;
 

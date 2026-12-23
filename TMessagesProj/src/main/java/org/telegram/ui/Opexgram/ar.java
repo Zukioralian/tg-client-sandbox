@@ -16,9 +16,9 @@ public final class ar {
         }
         long j2 = this.f;
         if (j2 < 0 || j < j2) {
-            return gx2.b((j - r0) / this.a, 0.0f, 1.0f) * 0.5f;
+            return gx2.b((float) (j - this.d) / this.a, 0.0f, 1.0f) * 0.5f;
         }
         float f = this.g;
-        return (gx2.b((j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
+        return (gx2.b((float) (j - j2) / this.h, 0.0f, 1.0f) * f) + (1.0f - f);
     }
 }

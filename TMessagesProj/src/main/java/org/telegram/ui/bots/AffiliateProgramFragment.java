@@ -63,6 +63,37 @@ import java.util.Locale;
 
 public class AffiliateProgramFragment extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
 
+    public static void onProgramUpdateConfirmed(Runnable send, AlertDialog dialog, int which) {
+        send.run();
+    }
+
+
+    public void onStopProgramConfirmed(AlertDialog dialog, int which) {
+        TL_bots.updateStarRefProgram req = new TL_bots.updateStarRefProgram();
+        req.bot = getMessagesController().getInputUser(bot_id);
+        req.commission_permille = 0;
+        final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
+        progressDialog.showDelayed(150);
+        getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
+            progressDialog.dismiss();
+            if (res instanceof TL_payments.starRefProgram) {
+                TL_payments.starRefProgram newProgram = (TL_payments.starRefProgram) res;
+                TLRPC.UserFull userFull = getMessagesController().getUserFull(bot_id);
+                if (userFull != null) {
+                    program.flags |= 2;
+                    program.end_date = getConnectionsManager().getCurrentTime() + (getConnectionsManager().isTestBackend() ? 300 : 86400);
+                    userFull.starref_program = newProgram;
+                    getMessagesStorage().updateUserInfo(userFull, false);
+                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.userInfoDidLoad, bot_id, userFull);
+                }
+                closeToProfile(true);
+            } else if (err != null) {
+                BulletinFactory.showError(err);
+            }
+        }));
+    }
+
+
     private final long bot_id;
 
     private FrameLayout aboveTitleView;
@@ -172,7 +203,7 @@ public class AffiliateProgramFragment extends GradientHeaderActivity implements 
                 .setTitle(getString(R.string.AffiliateProgramAlert))
                 .setMessage(getString(new_program ? R.string.AffiliateProgramStartAlertText : R.string.AffiliateProgramUpdateAlertText))
                 .setView(layout)
-                .setPositiveButton(getString(new_program ? R.string.AffiliateProgramStartAlertButton : R.string.AffiliateProgramUpdateAlertButton), (d, w) -> send.run())
+                .setPositiveButton(getString(new_program ? R.string.AffiliateProgramStartAlertButton : R.string.AffiliateProgramUpdateAlertButton), (d, w) -> onProgramUpdateConfirmed(send, d, w))
                 .setNegativeButton(getString(R.string.Cancel), null)
                 .show();
         });
@@ -320,30 +351,7 @@ public class AffiliateProgramFragment extends GradientHeaderActivity implements 
             .setTitle(getString(R.string.AffiliateProgramAlert))
 //            .setMessage(AndroidUtilities.replaceTags(getString(R.string.AffiliateProgramStopText)))
             .setView(layout)
-            .setPositiveButton(getString(R.string.AffiliateProgramStopButton), (d, w) -> {
-                TL_bots.updateStarRefProgram req = new TL_bots.updateStarRefProgram();
-                req.bot = getMessagesController().getInputUser(bot_id);
-                req.commission_permille = 0;
-                final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
-                progressDialog.showDelayed(150);
-                getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    progressDialog.dismiss();
-                    if (res instanceof TL_payments.starRefProgram) {
-                        TL_payments.starRefProgram newProgram = (TL_payments.starRefProgram) res;
-                        TLRPC.UserFull userFull = getMessagesController().getUserFull(bot_id);
-                        if (userFull != null) {
-                            program.flags |= 2;
-                            program.end_date = getConnectionsManager().getCurrentTime() + (getConnectionsManager().isTestBackend() ? 300 : 86400);
-                            userFull.starref_program = newProgram;
-                            getMessagesStorage().updateUserInfo(userFull, false);
-                            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.userInfoDidLoad, bot_id, userFull);
-                        }
-                        closeToProfile(true);
-                    } else if (err != null) {
-                        BulletinFactory.showError(err);
-                    }
-                }));
-            })
+            .setPositiveButton(getString(R.string.AffiliateProgramStopButton), this::onStopProgramConfirmed)
             .setNegativeButton(getString(R.string.Cancel), null)
             .makeRed(AlertDialog.BUTTON_POSITIVE)
             .show();

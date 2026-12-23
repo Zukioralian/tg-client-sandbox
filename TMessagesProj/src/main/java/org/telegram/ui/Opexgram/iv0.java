@@ -1,40 +1,43 @@
 package org.telegram.ui.Opexgram;
+
 import java.io.IOException;
 import java.util.Locale;
 
 public final class iv0 extends IOException {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public iv0(int i, int i2) {
-        super(r0.toString());
-        StringBuilder sb = new StringBuilder(108);
-        sb.append("CodedOutputStream was writing to a flat byte array and ran out of space (pos ");
-        sb.append(i);
-        sb.append(" limit ");
-        sb.append(i2);
-        sb.append(").");
+    public iv0() {
+        super();
     }
 
-    public /* synthetic */ iv0(IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.", indexOutOfBoundsException);
+    public iv0(String message) {
+        super(message);
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public iv0(long j, long j2, int i, IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(r3.toString()), indexOutOfBoundsException);
+    public iv0(Throwable cause) {
+        super(cause);
+    }
+
+    public iv0(int position, int limit) {
+        super(new StringBuilder(108)
+                .append("CodedOutputStream was writing to a flat byte array and ran out of space (pos ")
+                .append(position).append(" limit ").append(limit).append(").").toString());
+    }
+
+    public iv0(IndexOutOfBoundsException cause) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.", cause);
+    }
+
+    public iv0(long position, long limit, int length, IndexOutOfBoundsException cause) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.: "
+                .concat(a(position, limit, length)), cause);
+    }
+
+    private static String a(long position, long limit, int length) {
         Locale locale = Locale.US;
-        StringBuilder k = yz4.k(j, "Pos: ", ", limit: ");
-        k.append(j2);
-        k.append(", len: ");
-        k.append(i);
+        return yz4.k(position, "Pos: ", ", limit: ")
+                .append(limit).append(", len: ").append(length).toString();
     }
 
-    public iv0(String str, IndexOutOfBoundsException indexOutOfBoundsException) {
-        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(str), indexOutOfBoundsException);
+    public iv0(String message, IndexOutOfBoundsException cause) {
+        super("CodedOutputStream was writing to a flat byte array and ran out of space.: ".concat(message), cause);
     }
 }

@@ -117,7 +117,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
                 avatarDrawable.setInfo(i3, user);
                 backupImageView.setForUserOrChat(user, avatarDrawable);
                 if (user != null) {
-                    string = user.bot ? LocaleController.getString(R.Bot) : LocaleController.formatUserStatus(i3, user);
+                    string = user.bot ? LocaleController.getString(R.string.Bot) : LocaleController.formatUserStatus(i3, user);
                     str = str2;
                     str2 = string;
                 }
@@ -139,9 +139,9 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
                         if (i4 > 0) {
                             string = LocaleController.formatPluralStringComma(li7.a(isChannelAndNotMegaGroup ? -53873795536424L : -53925335143976L), i4);
                         } else if (ChatObject.isPublic(chat)) {
-                            string = LocaleController.getString(isChannelAndNotMegaGroup ? R.ChannelPublic : R.MegaPublic);
+                            string = LocaleController.getString(isChannelAndNotMegaGroup ? R.string.ChannelPublic : R.string.MegaPublic);
                         } else {
-                            string = LocaleController.getString(isChannelAndNotMegaGroup ? R.ChannelPrivate : R.MegaPrivate);
+                            string = LocaleController.getString(isChannelAndNotMegaGroup ? R.string.ChannelPrivate : R.string.MegaPrivate);
                         }
                         str = str2;
                         str2 = string;
@@ -166,7 +166,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
             StatFs statFs = new StatFs(filesDirFixed.getAbsolutePath());
             j = statFs.getBlockCountLong() * statFs.getBlockSizeLong();
             if (j > 0 && d >= 0 && d <= j) {
-                str3 = LocaleController.formatString(R.OpexgramExportSpace, new Object[]{ip0.c(d), ip0.c(j)});
+                str3 = LocaleController.formatString(R.string.OpexgramExportSpace, new Object[]{ip0.c(d), ip0.c(j)});
             }
             this.d = str3;
             RecyclerListView recyclerListView = ((BottomSheetWithRecyclerListView) this).recyclerListView;
@@ -176,14 +176,14 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
             ((BottomSheetWithRecyclerListView) this).recyclerListView.setClipToPadding(false);
             ((BottomSheetWithRecyclerListView) this).recyclerListView.setOnItemClickListener(new b0(this, (byte) 8));
             View buttonWithCounterView = new ButtonWithCounterView(getContext(), ((BottomSheet) this).resourcesProvider);
-            buttonWithCounterView.setText(LocaleController.getString(R.OpexgramExportStart), false);
+            buttonWithCounterView.setText(LocaleController.getString(R.string.OpexgramExportStart), false);
             buttonWithCounterView.setOnClickListener(new lo0(this, (byte) 0));
             ((BottomSheet) this).containerView.addView(buttonWithCounterView, LayoutHelper.createFrameMarginPx(-1, 48.0f, 80, AndroidUtilities.dp(f) + ((BottomSheet) this).backgroundPaddingLeft, 0, AndroidUtilities.dp(f) + ((BottomSheet) this).backgroundPaddingLeft, AndroidUtilities.dp(f) + AndroidUtilities.navigationBarHeight));
             this.e.update(false);
         }
         j = 0;
         if (j > 0) {
-            str3 = LocaleController.formatString(R.OpexgramExportSpace, new Object[]{ip0.c(d), ip0.c(j)});
+            str3 = LocaleController.formatString(R.string.OpexgramExportSpace, new Object[]{ip0.c(d), ip0.c(j)});
         }
         this.d = str3;
         RecyclerListView recyclerListView2 = ((BottomSheetWithRecyclerListView) this).recyclerListView;
@@ -193,7 +193,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
         ((BottomSheetWithRecyclerListView) this).recyclerListView.setClipToPadding(false);
         ((BottomSheetWithRecyclerListView) this).recyclerListView.setOnItemClickListener(new b0(this, (byte) 8));
         View buttonWithCounterView2 = new ButtonWithCounterView(getContext(), ((BottomSheet) this).resourcesProvider);
-        buttonWithCounterView2.setText(LocaleController.getString(R.OpexgramExportStart), false);
+        buttonWithCounterView2.setText(LocaleController.getString(R.string.OpexgramExportStart), false);
         buttonWithCounterView2.setOnClickListener(new lo0(this, (byte) 0));
         ((BottomSheet) this).containerView.addView(buttonWithCounterView2, LayoutHelper.createFrameMarginPx(-1, 48.0f, 80, AndroidUtilities.dp(f) + ((BottomSheet) this).backgroundPaddingLeft, 0, AndroidUtilities.dp(f) + ((BottomSheet) this).backgroundPaddingLeft, AndroidUtilities.dp(f) + AndroidUtilities.navigationBarHeight));
         this.e.update(false);
@@ -207,7 +207,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
         StringBuilder sb = new StringBuilder();
         sb.append(LocaleController.getString(i));
         sb.append(" \u00b7 ");
-        sb.append((Object) (i2 == 0 ? LocaleController.getString(R.OpexgramExportAnyDate) : m0(i2)));
+        sb.append((Object) (i2 == 0 ? LocaleController.getString(R.string.OpexgramExportAnyDate) : m0(i2)));
         return sb.toString();
     }
 
@@ -221,16 +221,16 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
 
     public final CharSequence getTitle() {
         zp0 zp0Var = this.b;
-        return LocaleController.getString((zp0Var == null || zp0Var.c == 0) ? R.OpexgramExportChat : R.OpexgramExportTopic);
+        return LocaleController.getString((zp0Var == null || zp0Var.c == 0) ? R.string.OpexgramExportChat : R.string.OpexgramExportTopic);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final void l0() {
         Context context = getContext();
         Theme.ResourcesProvider resourcesProvider = ((BottomSheet) this).resourcesProvider;
-        int i = R.OpexgramExportCountTitle;
+        int i = R.string.OpexgramExportCountTitle;
         int i2 = this.s;
-        wh4.a(context, resourcesProvider, i, i2 > 0 ? String.valueOf(i2) : "", LocaleController.getString(R.OpexgramExportCountHint), 2, false, new ko0(this, (byte) 0));
+        wh4.a(context, resourcesProvider, i, i2 > 0 ? String.valueOf(i2) : "", LocaleController.getString(R.string.OpexgramExportCountHint), 2, false, new ko0(this, (byte) 0));
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -244,7 +244,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
                 ItemOptions a = kh5.a(ItemOptions.makeOptions(this.container, ((BottomSheet) this).resourcesProvider, view), ((BottomSheetWithRecyclerListView) this).recyclerListView, view, (im4) null);
                 for (int i4 = 0; i4 < 3; i4++) {
                     int i5 = x[i4];
-                    a.addChecked(this.f == i5, i5 == 3 ? LocaleController.getString(R.OpexgramExportFormatBoth) : li7.a(i5 == 2 ? -53968284816936L : -53989759653416L), new io0(this, i5, (byte) 1));
+                    a.addChecked(this.f == i5, i5 == 3 ? LocaleController.getString(R.string.OpexgramExportFormatBoth) : li7.a(i5 == 2 ? -53968284816936L : -53989759653416L), new io0(this, i5, (byte) 1));
                 }
                 a.show();
                 return;
@@ -255,13 +255,13 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
                 while (i6 >= 0) {
                     boolean z2 = this.s == 0 && this.r == i6;
                     int i7 = aq0.j[i6];
-                    a2.addChecked(z2, i7 == 0 ? LocaleController.getString(R.OpexgramExportCountAll) : LocaleController.formatNumber(i7, ' '), new io0(this, i6, (byte) 0));
+                    a2.addChecked(z2, i7 == 0 ? LocaleController.getString(R.string.OpexgramExportCountAll) : LocaleController.formatNumber(i7, ' '), new io0(this, i6, (byte) 0));
                     i6--;
                 }
                 a2.addGap();
                 int i8 = this.s;
                 boolean z3 = i8 > 0;
-                int i9 = R.OpexgramExportCountCustom;
+                int i9 = R.string.OpexgramExportCountCustom;
                 if (i8 > 0) {
                     StringBuilder sb = new StringBuilder();
                     sb.append(LocaleController.getString(i9));
@@ -276,11 +276,11 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
             }
             if (i3 == 102) {
                 ItemOptions a3 = kh5.a(ItemOptions.makeOptions(this.container, ((BottomSheet) this).resourcesProvider, view), ((BottomSheetWithRecyclerListView) this).recyclerListView, view, (im4) null);
-                a3.addChecked(this.v == 0 && this.w == 0, LocaleController.getString(R.OpexgramExportRangeAll), new jo0(this, (byte) 1));
+                a3.addChecked(this.v == 0 && this.w == 0, LocaleController.getString(R.string.OpexgramExportRangeAll), new jo0(this, (byte) 1));
                 int i10 = this.v;
-                a3.addChecked(i10 != 0, p0(R.OpexgramExportRangeStart, i10), new jo0(this, (byte) 2));
+                a3.addChecked(i10 != 0, p0(R.string.OpexgramExportRangeStart, i10), new jo0(this, (byte) 2));
                 int i11 = this.w;
-                a3.addChecked(i11 != 0, p0(R.OpexgramExportRangeEnd, i11), new jo0(this, (byte) 3));
+                a3.addChecked(i11 != 0, p0(R.string.OpexgramExportRangeEnd, i11), new jo0(this, (byte) 3));
                 a3.show();
                 return;
             }

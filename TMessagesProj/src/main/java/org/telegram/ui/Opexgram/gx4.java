@@ -49,6 +49,16 @@ public class gx4 extends vg3 implements jh3 {
         B();
     }
 
+    @Override
+    public final Object i(mm1 mm1Var, Context context) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public final void j() {
+        throw new AbstractMethodError();
+    }
+
     public static fx4 s(MediaRouter.RouteInfo routeInfo) {
         Object tag = routeInfo.getTag();
         if (tag instanceof fx4) {

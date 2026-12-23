@@ -18,6 +18,11 @@ import org.telegram.ui.ActionBar.ThemeBind;
 
 public class AutoDeletePopupWrapper {
 
+    public static void onCustomAutoDeleteDate(Callback callback, boolean notify, int timeInMinutes, int scheduleRepeatPeriod) {
+        callback.setAutoDeleteHistory(timeInMinutes * 60, timeInMinutes == 0 ? UndoView.ACTION_AUTO_DELETE_OFF : UndoView.ACTION_AUTO_DELETE_ON);
+    }
+
+
     public static final int TYPE_GROUP_CREATE = 1;
 
     private int type;
@@ -62,9 +67,7 @@ public class AutoDeletePopupWrapper {
         item = ActionBarMenuItem.addItem(windowLayout, R.drawable.msg_customize, customTitle, false, resourcesProvider);
         item.setOnClickListener(view -> {
             dismiss();
-            AlertsCreator.createAutoDeleteDatePickerDialog(context, type, resourcesProvider, (notify, timeInMinutes, scheduleRepeatPeriod) -> {
-                callback.setAutoDeleteHistory(timeInMinutes * 60, timeInMinutes == 0 ? UndoView.ACTION_AUTO_DELETE_OFF : UndoView.ACTION_AUTO_DELETE_ON);
-            });
+            AlertsCreator.createAutoDeleteDatePickerDialog(context, type, resourcesProvider, (notify, timeInMinutes, scheduleRepeatPeriod) -> onCustomAutoDeleteDate(callback, notify, timeInMinutes, scheduleRepeatPeriod));
         });
         disableItem = ActionBarMenuItem.addItem(windowLayout, R.drawable.msg_disable, LocaleController.getString(R.string.AutoDeleteDisable), false, resourcesProvider);
         disableItem.setOnClickListener(view -> {

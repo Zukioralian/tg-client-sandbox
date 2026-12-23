@@ -39,34 +39,40 @@ public abstract class cx2 implements xu5 {
     public final short l = 1002;
     public int s = 0;
     public final int t = ConnectionsManager.DEFAULT_DATACENTER_ID;
-    public final zw2 y = new zw2(this, 1);
+    public final zw2 y = new zw2(this, (byte) 1);
     public final bx2 z = new bx2(this);
     public final ax2 E = new ax2(this);
-    public final zw2 F = new zw2(this, 0);
+    public final zw2 F = new zw2(this, (byte) 0);
     public final Rect H = new Rect();
 
     static {
         int i = Build.VERSION.SDK_INT;
         Class cls = Boolean.TYPE;
+        Method clipToScreen = null;
+        Method epicenterBounds = null;
+        Method maxAvailableHeight = null;
         if (i <= 28) {
             try {
-                L = PopupWindow.class.getDeclaredMethod("setClipToScreenEnabled", cls);
+                clipToScreen = PopupWindow.class.getDeclaredMethod("setClipToScreenEnabled", cls);
             } catch (NoSuchMethodException unused) {
                 Log.i("ListPopupWindow", "Could not find method setClipToScreenEnabled() on PopupWindow. Oh well.");
             }
             try {
-                N = PopupWindow.class.getDeclaredMethod("setEpicenterBounds", Rect.class);
+                epicenterBounds = PopupWindow.class.getDeclaredMethod("setEpicenterBounds", Rect.class);
             } catch (NoSuchMethodException unused2) {
                 Log.i("ListPopupWindow", "Could not find method setEpicenterBounds(Rect) on PopupWindow. Oh well.");
             }
         }
         if (Build.VERSION.SDK_INT <= 23) {
             try {
-                M = PopupWindow.class.getDeclaredMethod("getMaxAvailableHeight", View.class, Integer.TYPE, cls);
+                maxAvailableHeight = PopupWindow.class.getDeclaredMethod("getMaxAvailableHeight", View.class, Integer.TYPE, cls);
             } catch (NoSuchMethodException unused3) {
                 Log.i("ListPopupWindow", "Could not find method getMaxAvailableHeight(View, int, boolean) on PopupWindow. Oh well.");
             }
         }
+        L = clipToScreen;
+        N = epicenterBounds;
+        M = maxAvailableHeight;
     }
 
     public cx2(Context context, AttributeSet attributeSet, int i) {

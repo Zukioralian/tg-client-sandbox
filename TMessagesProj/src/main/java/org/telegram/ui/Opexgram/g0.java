@@ -39,6 +39,11 @@ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 import org.telegram.utils.glass.GlassEngine;
 
 public final /* synthetic */ class g0 implements AlertDialog.OnButtonClickListener, b54, ActionBarPopupWindow.OnDispatchKeyEventListener, CountdownTimer.Callback, RecyclerListView.OnItemClickListenerExtended, NumberPicker.OnScrollListener, MessagesStorage.BooleanCallback, NumberPicker.OnValueChangeListener, gw2, SeekBar.SeekBarDelegate, ChatAttachAlertBotWebViewLayout.WebViewSwipeContainer.Delegate, ImageReceiver.ImageReceiverDelegate, AlertsCreator.ScheduleDatePickerDelegate, eb6, GlassEngine.GlassInvalidationListener, gt1, LimitPreviewView.DarkGradientProvider, Utilities.Callback2Return, RecyclerListView.OnItemLongClickListener {
+
+    @Override
+    public android.graphics.Paint setDarkGradientLocation(float x, float y) {
+        throw new AbstractMethodError();
+    }
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -72,7 +77,7 @@ public final /* synthetic */ class g0 implements AlertDialog.OnButtonClickListen
 
     @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
     public final void didSelectDate(boolean z, int i, int i2) {
-        AutoDeletePopupWrapper.lambda$new$4((AutoDeletePopupWrapper.Callback) this.b, z, i, i2);
+        AutoDeletePopupWrapper.onCustomAutoDeleteDate((AutoDeletePopupWrapper.Callback) this.b, z, i, i2);
     }
 
     public final void didSetImage(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
@@ -80,10 +85,10 @@ public final /* synthetic */ class g0 implements AlertDialog.OnButtonClickListen
         Object obj = this.b;
         switch (b) {
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
-                ((AttachBotIntroTopView) obj).lambda$new$1(imageReceiver, z, z2, z3);
+                ((AttachBotIntroTopView) obj).onImageSet(imageReceiver, z, z2, z3);
                 break;
             default:
-                ((BackupImageView) obj).lambda$new$0(imageReceiver, z, z2, z3);
+                ((BackupImageView) obj).onImageSet(imageReceiver, z, z2, z3);
                 break;
         }
     }
@@ -108,8 +113,8 @@ public final /* synthetic */ class g0 implements AlertDialog.OnButtonClickListen
         return true;
     }
 
-    public final void j(kw kwVar, r65 r65Var) {
-        BillingController.e((BillingController.ProductDetailsResponseListenerLegacy) this.b, kwVar, r65Var);
+    public final void j(kw kwVar, r65 r65Var) throws org.json.JSONException {
+        BillingController.deliverLegacyProductDetails((BillingController.ProductDetailsResponseListenerLegacy) this.b, kwVar, r65Var);
     }
 
     public final void onAnimationReady(ImageReceiver imageReceiver) {
@@ -122,12 +127,12 @@ public final /* synthetic */ class g0 implements AlertDialog.OnButtonClickListen
         Object obj = this.b;
         switch (b) {
             case 1:
-                return ActionBarLayout.a((ActionBarLayout) obj, view, l77Var);
+                return ((ActionBarLayout) obj).onApplyWindowInsetsCompat(view, l77Var);
             case 16:
-                applyWindowInsets = ((AttachSheetDialog) obj).applyWindowInsets(view, l77Var);
+                applyWindowInsets = ((AttachSheetDialog) obj).onApplyWindowInsetsCompat(view, l77Var);
                 return applyWindowInsets;
             default:
-                return AvatarPreviewer.a((AvatarPreviewer) obj, view, l77Var);
+                return ((AvatarPreviewer) obj).onApplyWindowInsetsCompat(view, l77Var);
         }
     }
 
@@ -136,13 +141,13 @@ public final /* synthetic */ class g0 implements AlertDialog.OnButtonClickListen
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((AIEditorAlert.CreateAiStyleAlert) obj).lambda$new$4(alertDialog, i);
+                ((AIEditorAlert.CreateAiStyleAlert) obj).onDeleteToneConfirmed(alertDialog, i);
                 break;
             case 5:
-                AffiliateProgramFragment.M((AffiliateProgramFragment) obj, alertDialog, i);
+                ((AffiliateProgramFragment) obj).onStopProgramConfirmed(alertDialog, i);
                 break;
             case 6:
-                AffiliateProgramFragment.E((j7) obj, alertDialog, i);
+                AffiliateProgramFragment.onProgramUpdateConfirmed((j7) obj, alertDialog, i);
                 break;
             case 10:
                 ((wb) obj).run();
@@ -151,20 +156,20 @@ public final /* synthetic */ class g0 implements AlertDialog.OnButtonClickListen
                 ((l) obj).run();
                 break;
             case 23:
-                BasePermissionsActivity.e((BasePermissionsActivity) obj, alertDialog, i);
+                ((BasePermissionsActivity) obj).onOpenPermissionSettings(alertDialog, i);
                 break;
             default:
-                BoostDialogs.lambda$showAboutEnd$16((TLRPC.TL_payments_giveawayInfoResults) obj, alertDialog, i);
+                BoostDialogs.onGiveawayPrizeSelected((TLRPC.TL_payments_giveawayInfoResults) obj, alertDialog, i);
                 break;
         }
     }
 
     public final void onDismiss(boolean z) {
-        ArticleViewer.PageLayout.e((ArticleViewer.PageLayout) this.b, z);
+        ((ArticleViewer.PageLayout) this.b).onSwipeDismiss(z);
     }
 
     public final void onDispatchKeyEvent(KeyEvent keyEvent) {
-        ActionBarMenuItem.a((ActionBarMenuItem) this.b, keyEvent);
+        ((ActionBarMenuItem) this.b).onPopupKeyEvent(keyEvent);
     }
 
     @Override // org.telegram.ui.Components.RecyclerListView.OnItemClickListenerExtended
@@ -179,21 +184,21 @@ public final /* synthetic */ class g0 implements AlertDialog.OnButtonClickListen
     }
 
     public final void onGlassInvalidated(int i) {
-        BaseFragmentSimpleGlass.b((BaseFragmentSimpleGlass) this.b, i);
+        ((BaseFragmentSimpleGlass) this.b).invalidate(i);
     }
 
     @Override // org.telegram.ui.Components.RecyclerListView.OnItemLongClickListener
     public final boolean onItemClick(View view, int i) {
-        return BotPreviewsEditContainer.BotPreviewsEditLangContainer.c((BotPreviewsEditContainer.BotPreviewsEditLangContainer) this.b, view, i);
+        return ((BotPreviewsEditContainer.BotPreviewsEditLangContainer) this.b).onPreviewItemLongClick(view, i);
     }
 
     public final void onItemsChanged(kw2 kw2Var) {
-        ((AnimatedLinearLayout) this.b).lambda$new$0(kw2Var);
+        ((AnimatedLinearLayout) this.b).onAnimatedItemsChanged();
     }
 
     @Override // org.telegram.ui.Components.NumberPicker.OnScrollListener
     public final void onScrollStateChange(NumberPicker numberPicker, int i) {
-        AlertsCreator.lambda$createBirthdayPickerDialog$147((t8) this.b, numberPicker, i);
+        AlertsCreator.onBirthdayPickerScroll((t8) this.b, numberPicker, i);
     }
 
     @Override // org.telegram.ui.Components.SeekBar.SeekBarDelegate
@@ -202,7 +207,7 @@ public final /* synthetic */ class g0 implements AlertDialog.OnButtonClickListen
 
     @Override // org.telegram.ui.Components.SeekBar.SeekBarDelegate
     public final void onSeekBarDrag(float f) {
-        ArticleViewer.BlockAudioCell.a((ArticleViewer.BlockAudioCell) this.b, f);
+        ((ArticleViewer.BlockAudioCell) this.b).onAudioSeek(f);
     }
 
     @Override // org.telegram.ui.Components.SeekBar.SeekBarDelegate
@@ -214,12 +219,12 @@ public final /* synthetic */ class g0 implements AlertDialog.OnButtonClickListen
     }
 
     public final void onTimerUpdate(long j) {
-        ActiveGiftAuctionsHintCell.CountDown.a((ActiveGiftAuctionsHintCell.CountDown) this.b, j);
+        ((ActiveGiftAuctionsHintCell.CountDown) this.b).updateTimer(j);
     }
 
     @Override // org.telegram.ui.Components.NumberPicker.OnValueChangeListener
     public final void onValueChange(NumberPicker numberPicker, int i, int i2) {
-        AlertsCreator.lambda$createAutoDeleteDatePickerDialog$181((AnimatedTextView) this.b, numberPicker, i, i2);
+        AlertsCreator.onAutoDeletePickerValueChanged((AnimatedTextView) this.b, numberPicker, i, i2);
     }
 
     @Override // org.telegram.ui.Components.SeekBar.SeekBarDelegate
@@ -228,15 +233,15 @@ public final /* synthetic */ class g0 implements AlertDialog.OnButtonClickListen
     }
 
     public final Object run(Object obj, Object obj2) {
-        return BotPreviewsEditContainer.d((BotPreviewsEditContainer) this.b, (Integer) obj, (Integer) obj2);
+        return ((BotPreviewsEditContainer) this.b).onPreviewTabClick((Integer) obj, (Integer) obj2);
     }
 
     @Override // org.telegram.ui.Components.RecyclerListView.OnItemClickListenerExtended
     public final void onItemClick(View view, int i, float f, float f2) {
-        ((AdminLogFilterAlert2) this.b).lambda$new$0(view, i, f, f2);
+        ((AdminLogFilterAlert2) this.b).onFilterItemClick(view, i, f, f2);
     }
 
     public final void run(boolean z) {
-        AlertsCreator.lambda$createClearOrDeleteDialogAlert$70((MessagesStorage.BooleanCallback) this.b, z);
+        AlertsCreator.dispatchClearOrDeleteResult((MessagesStorage.BooleanCallback) this.b, z);
     }
 }

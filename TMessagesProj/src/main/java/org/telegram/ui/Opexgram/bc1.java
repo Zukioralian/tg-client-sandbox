@@ -154,17 +154,11 @@ public final class bc1 implements ys1 {
         b(i);
         int i2 = this.h - this.f;
         while (i2 < i) {
-            bc1 bc1Var = this;
-            int i3 = i;
-            boolean z2 = z;
-            i2 = bc1Var.i(this.e, this.f, i3, i2, z2);
+            i2 = i(this.e, this.f, i, i2, z);
             if (i2 == -1) {
                 return false;
             }
-            bc1Var.h = bc1Var.f + i2;
-            this = bc1Var;
-            i = i3;
-            z = z2;
+            this.h = this.f + i2;
         }
         this.f += i;
         return true;

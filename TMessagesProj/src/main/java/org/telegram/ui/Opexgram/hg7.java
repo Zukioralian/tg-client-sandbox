@@ -8,7 +8,7 @@ import java.util.HashMap;
 public abstract class hg7 {
     public static final y03 a = new y03("CastDynamiteModule", null);
 
-    public static bh7 a(Context context, ra0 ra0Var, bm7 bm7Var, HashMap hashMap) throws android.os.RemoteException {
+    public static bh7 a(Context context, ra0 ra0Var, bm7 bm7Var, HashMap hashMap) throws android.os.RemoteException, ew3 {
         bh7 rg7Var;
         dh7 b = b(context);
         p44 p44Var = new p44(context.getApplicationContext());
@@ -19,7 +19,6 @@ public abstract class hg7 {
         p.writeMap(hashMap);
         Parcel r = b.r(p, 1);
         IBinder readStrongBinder = r.readStrongBinder();
-        int i = xg7.b;
         if (readStrongBinder == null) {
             rg7Var = null;
         } else {
@@ -30,7 +29,7 @@ public abstract class hg7 {
         return rg7Var;
     }
 
-    public static dh7 b(Context context) {
+    public static dh7 b(Context context) throws ew3 {
         try {
             IBinder b = mm1.c(context, mm1.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
             if (b == null) {

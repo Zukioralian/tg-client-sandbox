@@ -311,6 +311,26 @@ public class SharedConfig {
     public static boolean hasCameraCache;
     public static boolean showNotificationsForAllAccounts = true;
     public static boolean debugVideoQualities = false;
+    public static boolean md3Sections;
+    public static boolean md3ChatList;
+    public static boolean md3Controls;
+    public static boolean md3Menus;
+    public static int md3NavigationStyle;
+    public static int foldersStyle;
+    public static boolean md3ProfileTabs;
+    public static boolean md3Player;
+    public static int md3PlayerWaveSpeed;
+    public static int md3PlayerScrubber;
+    public static boolean md3PlayerScrubberApplyToMedia;
+    public static boolean md3MediaLoader;
+    public static int md3MediaLoaderThickness;
+    public static int md3MediaLoaderGap;
+    public static boolean md3MediaLoaderWave;
+    public static int md3MediaLoaderWaveHeight;
+    public static int md3MediaLoaderWaveLength;
+    public static int md3MediaLoaderWaveSpeed;
+    public static boolean md3MediaLoaderDot;
+    public static boolean popupGlass;
     public static int repeatMode;
     public static boolean allowBigEmoji;
     public static boolean useSystemEmoji;
@@ -679,6 +699,27 @@ public class SharedConfig {
             multipleReactionsPromoShowed = preferences.getBoolean("multipleReactionsPromoShowed", false);
             callEncryptionHintDisplayedCount = preferences.getInt("callEncryptionHintDisplayedCount", 0);
             debugVideoQualities = preferences.getBoolean("debugVideoQualities", false);
+            md3Sections = preferences.getBoolean("md3Sections", true);
+            md3ChatList = preferences.getBoolean("md3ChatList", true);
+            md3Controls = preferences.getBoolean("md3Controls", true);
+            md3Menus = preferences.getBoolean("md3Menus", true);
+            md3NavigationStyle = preferences.getInt("md3NavigationStyle", preferences.getBoolean("md3NavigationBar", false) ? 1 : 0);
+            foldersStyle = preferences.getInt("foldersStyle", preferences.getBoolean("md3Folders", true) ? 1 : 0);
+            md3ProfileTabs = preferences.getBoolean("md3ProfileTabs", true);
+            md3Player = preferences.getBoolean("md3Player", true);
+            md3PlayerWaveSpeed = preferences.getInt("md3PlayerWaveSpeed", 10);
+            md3PlayerScrubber = preferences.getInt("md3PlayerScrubber", 1);
+            md3PlayerScrubberApplyToMedia = preferences.getBoolean("md3PlayerScrubberApplyToMedia", true);
+            md3MediaLoader = preferences.getBoolean("md3MediaLoader", true);
+            int md3MediaLoaderStyle = preferences.getInt("md3MediaLoaderStyle", 0);
+            md3MediaLoaderThickness = preferences.getInt("md3MediaLoaderThickness", md3MediaLoaderStyle >= 2 ? 3 : 4);
+            md3MediaLoaderGap = preferences.getInt("md3MediaLoaderGap", 4);
+            md3MediaLoaderWave = preferences.getBoolean("md3MediaLoaderWave", md3MediaLoaderStyle == 1 || md3MediaLoaderStyle == 3);
+            md3MediaLoaderWaveHeight = preferences.getInt("md3MediaLoaderWaveHeight", 2);
+            md3MediaLoaderWaveLength = preferences.getInt("md3MediaLoaderWaveLength", 16);
+            md3MediaLoaderWaveSpeed = preferences.getInt("md3MediaLoaderWaveSpeed", 24);
+            md3MediaLoaderDot = preferences.getBoolean("md3MediaLoaderDot", true);
+            popupGlass = preferences.getBoolean("popupGlass", true);
             debugViewMetrics = preferences.getBoolean("debugViewMetrics", false);
             photoHighQualityDefault = preferences.getBoolean("photoHighQualityDefault", false);
             photoLiveDefault = preferences.getBoolean("photoLiveDefault", false);
@@ -707,6 +748,110 @@ public class SharedConfig {
             fontSize = preferences.getInt("fons_size", AndroidUtilities.isTablet() && !AndroidUtilities.isFold() ? 18 : 16);
             ivFontSize = preferences.getInt("iv_font_size", fontSize);
         }
+    }
+
+    public static void toggleMd3Sections() {
+        md3Sections = !md3Sections;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("md3Sections", md3Sections).apply();
+    }
+
+    public static void toggleMd3ChatList() {
+        md3ChatList = !md3ChatList;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("md3ChatList", md3ChatList).apply();
+    }
+
+    public static void toggleMd3Controls() {
+        md3Controls = !md3Controls;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("md3Controls", md3Controls).apply();
+    }
+
+    public static void toggleMd3Menus() {
+        md3Menus = !md3Menus;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("md3Menus", md3Menus).apply();
+    }
+
+    public static void toggleMd3ProfileTabs() {
+        md3ProfileTabs = !md3ProfileTabs;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("md3ProfileTabs", md3ProfileTabs).apply();
+    }
+
+    public static void toggleMd3Player() {
+        md3Player = !md3Player;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("md3Player", md3Player).apply();
+    }
+
+    public static void toggleMd3PlayerScrubberApplyToMedia() {
+        md3PlayerScrubberApplyToMedia = !md3PlayerScrubberApplyToMedia;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("md3PlayerScrubberApplyToMedia", md3PlayerScrubberApplyToMedia).apply();
+    }
+
+    public static void toggleMd3MediaLoader() {
+        md3MediaLoader = !md3MediaLoader;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("md3MediaLoader", md3MediaLoader).apply();
+    }
+
+    public static void toggleMd3MediaLoaderDot() {
+        md3MediaLoaderDot = !md3MediaLoaderDot;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("md3MediaLoaderDot", md3MediaLoaderDot).apply();
+    }
+
+    public static void toggleMd3MediaLoaderWave() {
+        md3MediaLoaderWave = !md3MediaLoaderWave;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("md3MediaLoaderWave", md3MediaLoaderWave).apply();
+    }
+
+    public static void togglePopupGlass() {
+        popupGlass = !popupGlass;
+        MessagesController.getGlobalMainSettings().edit().putBoolean("popupGlass", popupGlass).apply();
+    }
+
+    public static void setFoldersStyle(int value) {
+        foldersStyle = Math.max(0, Math.min(2, value));
+        MessagesController.getGlobalMainSettings().edit().putInt("foldersStyle", foldersStyle).apply();
+    }
+
+    public static void setMd3NavigationStyle(int value) {
+        md3NavigationStyle = Math.max(0, Math.min(2, value));
+        MessagesController.getGlobalMainSettings().edit().putInt("md3NavigationStyle", md3NavigationStyle).apply();
+    }
+
+    public static void setMd3PlayerScrubber(int value) {
+        md3PlayerScrubber = Math.max(0, Math.min(3, value));
+        MessagesController.getGlobalMainSettings().edit().putInt("md3PlayerScrubber", md3PlayerScrubber).apply();
+    }
+
+    public static void setMd3PlayerWaveSpeed(int value) {
+        md3PlayerWaveSpeed = Math.max(0, Math.min(40, value));
+        MessagesController.getGlobalMainSettings().edit().putInt("md3PlayerWaveSpeed", md3PlayerWaveSpeed).apply();
+    }
+
+    private static void putMd3MediaLoaderInt(String key, int value) {
+        MessagesController.getGlobalMainSettings().edit().putInt(key, value).apply();
+    }
+
+    public static void setMd3MediaLoaderThickness(int value) {
+        md3MediaLoaderThickness = Math.max(2, Math.min(8, value));
+        putMd3MediaLoaderInt("md3MediaLoaderThickness", md3MediaLoaderThickness);
+    }
+
+    public static void setMd3MediaLoaderGap(int value) {
+        md3MediaLoaderGap = Math.max(0, Math.min(10, value));
+        putMd3MediaLoaderInt("md3MediaLoaderGap", md3MediaLoaderGap);
+    }
+
+    public static void setMd3MediaLoaderWaveHeight(int value) {
+        md3MediaLoaderWaveHeight = Math.max(1, Math.min(6, value));
+        putMd3MediaLoaderInt("md3MediaLoaderWaveHeight", md3MediaLoaderWaveHeight);
+    }
+
+    public static void setMd3MediaLoaderWaveLength(int value) {
+        md3MediaLoaderWaveLength = Math.max(8, Math.min(40, value));
+        putMd3MediaLoaderInt("md3MediaLoaderWaveLength", md3MediaLoaderWaveLength);
+    }
+
+    public static void setMd3MediaLoaderWaveSpeed(int value) {
+        md3MediaLoaderWaveSpeed = Math.max(0, Math.min(60, value));
+        putMd3MediaLoaderInt("md3MediaLoaderWaveSpeed", md3MediaLoaderWaveSpeed);
     }
 
     public static void increaseBadPasscodeTries() {

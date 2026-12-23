@@ -98,6 +98,13 @@ import me.vkryl.android.animator.FactorAnimator;
 
 public class ActionBarMenuItem extends FrameLayout {
 
+    public void onPopupKeyEvent(KeyEvent keyEvent) {
+        if (keyEvent.getKeyCode() == KeyEvent.KEYCODE_BACK && keyEvent.getRepeatCount() == 0 && popupWindow != null && popupWindow.isShowing()) {
+            popupWindow.dismiss();
+        }
+    }
+
+
     private FrameLayout wrappedSearchFrameLayout;
 
     public static void addText(ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout, String text, Theme.ResourcesProvider resourcesProvider) {
@@ -515,11 +522,7 @@ public class ActionBarMenuItem extends FrameLayout {
             }
             return false;
         });
-        popupLayout.setDispatchKeyEventListener(keyEvent -> {
-            if (keyEvent.getKeyCode() == KeyEvent.KEYCODE_BACK && keyEvent.getRepeatCount() == 0 && popupWindow != null && popupWindow.isShowing()) {
-                popupWindow.dismiss();
-            }
-        });
+        popupLayout.setDispatchKeyEventListener(this::onPopupKeyEvent);
     }
 
     public void removeAllSubItems() {

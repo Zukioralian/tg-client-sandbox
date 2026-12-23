@@ -45,7 +45,7 @@ public final class ka4 extends View {
         this.n = new AnimatedFloat(this, 0L, 200L, CubicBezierInterpolator.EASE_OUT);
         this.a = resourcesProvider;
         int[] iArr = ca4.k;
-        String string = LocaleController.getString(i != 1 ? i != 2 ? i != 3 ? i != 4 ? R.OpexgramAvatarShapeKindUser : R.OpexgramAvatarShapeKindForum : R.OpexgramAvatarShapeKindChannel : R.OpexgramAvatarShapeKindGroup : R.OpexgramAvatarShapeKindBot);
+        String string = LocaleController.getString(i != 1 ? i != 2 ? i != 3 ? i != 4 ? R.string.OpexgramAvatarShapeKindUser : R.string.OpexgramAvatarShapeKindForum : R.string.OpexgramAvatarShapeKindChannel : R.string.OpexgramAvatarShapeKindGroup : R.string.OpexgramAvatarShapeKindBot);
         this.h = string;
         this.b = new ca4(i);
         textPaint.setTextSize(AndroidUtilities.dp(11.0f));

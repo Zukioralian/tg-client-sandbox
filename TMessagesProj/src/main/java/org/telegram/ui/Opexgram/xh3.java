@@ -434,7 +434,7 @@ public final class xh3 extends MediaSession.Callback {
                 if (a != null) {
                     oi3.a(bundle);
                     d(a);
-                    ((zh3) obj).lambda$onPlayFromMediaId$1(str, bundle);
+                    ((zh3) obj).onPlayFromMediaId(str, bundle);
                     a.a(null);
                     break;
                 }

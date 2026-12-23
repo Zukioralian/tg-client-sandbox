@@ -8,6 +8,10 @@ public final class dz1 extends k21 {
     public /* synthetic */ Object e;
     public int f;
 
+    public dz1(j21 continuation) {
+        super(continuation);
+    }
+
     @Override // ju
     public final Object invokeSuspend(Object obj) {
         this.e = obj;

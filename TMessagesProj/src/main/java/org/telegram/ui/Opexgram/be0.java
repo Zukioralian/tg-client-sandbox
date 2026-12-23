@@ -2,10 +2,11 @@ package org.telegram.ui.Opexgram;
 import java.util.Arrays;
 
 public class be0 extends ge0 {
-    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte a;
     public final Object b;
 
     public be0(String str) {
+        this.a = 0;
         char[] charArray = str.toString().toCharArray();
         this.b = charArray;
         Arrays.sort(charArray);
@@ -50,6 +51,7 @@ public class be0 extends ge0 {
     }
 
     public be0(ge0 ge0Var) {
+        this.a = 1;
         this.b = ge0Var;
     }
 }

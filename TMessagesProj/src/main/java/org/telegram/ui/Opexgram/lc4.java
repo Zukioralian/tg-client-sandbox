@@ -58,10 +58,10 @@ public final class lc4 extends UniversalFragment implements NotificationCenter.N
         int i;
         String string;
         TLRPC.User user;
-        x93.s(R.OpexgramBotEventsLog, arrayList);
+        x93.s(R.string.OpexgramBotEventsLog, arrayList);
         if (this.a.isEmpty()) {
-            arrayList.add(UItem.asButton(-1, LocaleController.getString(R.OpexgramBotEventsEmpty)).onBind(new zy((byte) 27)));
-            w80.q(R.OpexgramBotEventsInfo, arrayList);
+            arrayList.add(UItem.asButton(-1, LocaleController.getString(R.string.OpexgramBotEventsEmpty)).onBind(new zy((byte) 27)));
+            w80.q(R.string.OpexgramBotEventsInfo, arrayList);
             return;
         }
         for (int i2 = 0; i2 < this.a.size(); i2++) {
@@ -70,67 +70,67 @@ public final class lc4 extends UniversalFragment implements NotificationCenter.N
             byte b = ic4Var.a;
             switch (b) {
                 case 0:
-                    i = R.menu_feature_hands;
+                    i = R.drawable.menu_feature_hands;
                     break;
                 case 1:
                 case 2:
-                    i = R.msg_search;
+                    i = R.drawable.msg_search;
                     break;
                 case 3:
-                    i = R.msg_block;
+                    i = R.drawable.msg_block;
                     break;
                 case 4:
-                    i = R.msg_bot;
+                    i = R.drawable.msg_bot;
                     break;
                 case 5:
-                    i = R.msg_addcontact;
+                    i = R.drawable.msg_addcontact;
                     break;
                 case 6:
                 case 7:
-                    i = R.msg_payment_card;
+                    i = R.drawable.msg_payment_card;
                     break;
                 case 8:
                 default:
-                    i = R.msg_info;
+                    i = R.drawable.msg_info;
                     break;
                 case 9:
-                    i = R.filled_limit_boost;
+                    i = R.drawable.filled_limit_boost;
                     break;
             }
             long j = ic4Var.c;
             switch (b) {
                 case 0:
-                    string = LocaleController.getString(R.OpexgramBotEventCallback);
+                    string = LocaleController.getString(R.string.OpexgramBotEventCallback);
                     break;
                 case 1:
-                    string = LocaleController.getString(R.OpexgramBotEventInlineQuery);
+                    string = LocaleController.getString(R.string.OpexgramBotEventInlineQuery);
                     break;
                 case 2:
-                    string = LocaleController.getString(R.OpexgramBotEventInlineSent);
+                    string = LocaleController.getString(R.string.OpexgramBotEventInlineSent);
                     break;
                 case 3:
-                    string = LocaleController.getString(R.OpexgramBotEventStopped);
+                    string = LocaleController.getString(R.string.OpexgramBotEventStopped);
                     break;
                 case 4:
-                    string = LocaleController.getString(R.OpexgramBotEventStarted);
+                    string = LocaleController.getString(R.string.OpexgramBotEventStarted);
                     break;
                 case 5:
-                    string = LocaleController.getString(R.OpexgramBotEventJoinRequest);
+                    string = LocaleController.getString(R.string.OpexgramBotEventJoinRequest);
                     break;
                 case 6:
-                    string = LocaleController.getString(R.OpexgramBotEventPrecheckout);
+                    string = LocaleController.getString(R.string.OpexgramBotEventPrecheckout);
                     break;
                 case 7:
-                    string = LocaleController.getString(R.OpexgramBotEventShipping);
+                    string = LocaleController.getString(R.string.OpexgramBotEventShipping);
                     break;
                 case 8:
-                    string = LocaleController.getString(R.OpexgramBotEventBusiness);
+                    string = LocaleController.getString(R.string.OpexgramBotEventBusiness);
                     break;
                 case 9:
-                    string = LocaleController.getString(R.OpexgramBotEventBoost);
+                    string = LocaleController.getString(R.string.OpexgramBotEventBoost);
                     break;
                 default:
-                    string = LocaleController.getString(R.OpexgramBotEventSubscription);
+                    string = LocaleController.getString(R.string.OpexgramBotEventSubscription);
                     break;
             }
             if (j != 0 && (user = MessagesController.getInstance(((BaseFragment) this).currentAccount).getUser(Long.valueOf(j))) != null) {
@@ -141,8 +141,8 @@ public final class lc4 extends UniversalFragment implements NotificationCenter.N
             }
             arrayList.add(UItem.asButton(i3, i, string, LocaleController.getInstance().getFormatterDay().format(ic4Var.b * 1000)).onBind(new kc4(this, ic4Var)));
         }
-        w80.q(R.OpexgramBotEventsInfo, arrayList);
-        arrayList.add(UItem.asButton(-2, R.msg_delete, LocaleController.getString(R.OpexgramBotEventsClear)).red().onBind(new zy((byte) 28)));
+        w80.q(R.string.OpexgramBotEventsInfo, arrayList);
+        arrayList.add(UItem.asButton(-2, R.drawable.msg_delete, LocaleController.getString(R.string.OpexgramBotEventsClear)).red().onBind(new zy((byte) 28)));
         arrayList.add(UItem.asShadow((CharSequence) null));
     }
 
@@ -161,7 +161,7 @@ public final class lc4 extends UniversalFragment implements NotificationCenter.N
     }
 
     public final CharSequence getTitle() {
-        return LocaleController.getString(R.OpexgramBotEvents);
+        return LocaleController.getString(R.string.OpexgramBotEvents);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -169,7 +169,7 @@ public final class lc4 extends UniversalFragment implements NotificationCenter.N
         int i2;
         int i3 = uItem.id;
         if (i3 == -2) {
-            new AlertDialog.Builder(getContext(), getResourceProvider()).setTitle(LocaleController.getString(R.OpexgramBotEventsClearTitle)).setMessage(LocaleController.getString(R.OpexgramBotEventsClearMessage)).setNegativeButton(LocaleController.getString(R.Cancel), null).setPositiveButton(LocaleController.getString(R.OpexgramClear), new xx3(this, (byte) 12)).makeRed(-1).show();
+            new AlertDialog.Builder(getContext(), getResourceProvider()).setTitle(LocaleController.getString(R.string.OpexgramBotEventsClearTitle)).setMessage(LocaleController.getString(R.string.OpexgramBotEventsClearMessage)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).setPositiveButton(LocaleController.getString(R.string.OpexgramClear), new xx3(this, (byte) 12)).makeRed(-1).show();
             return;
         }
         if (i3 < 100 || (i2 = i3 - 100) >= this.a.size()) {

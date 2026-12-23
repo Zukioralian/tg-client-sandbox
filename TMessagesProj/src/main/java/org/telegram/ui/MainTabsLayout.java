@@ -41,6 +41,11 @@ import me.vkryl.android.util.ClickHelper;
 /** The tab bar's glass pill floats over the content: a menu's item lifted out of the content passes under it. */
 public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.ScrimOccluder {
 
+    public void restoreSelectorDrawing() {
+        setSkipDrawSelector(false);
+    }
+
+
     @Override
     public void getScrimOcclusions(Utilities.Callback<Path> shapes) {
         if (getBackground() instanceof BlurredBackgroundDrawable) shapes.run(((BlurredBackgroundDrawable) getBackground()).getPath());
@@ -317,7 +322,7 @@ public class MainTabsLayout extends AnimatedLinearLayout implements ItemOptions.
         return null;
     }
 
-    private final Runnable restoreDrawSelector = () -> setSkipDrawSelector(false);
+    private final Runnable restoreDrawSelector = this::restoreSelectorDrawing;
 
     private boolean drawCustomSelector;
     private void setSkipDrawSelector(boolean skipDrawSelector) {

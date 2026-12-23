@@ -283,7 +283,7 @@ public class NewsTranslator {
         return total >= 8 && (latinTarget ? other > total * .5f : latin > total * .5f);
     }
 
-    private void flush() {
+    public void flush() {
         flush = null;
         queuedChars = 0;
         final String to = target(account);

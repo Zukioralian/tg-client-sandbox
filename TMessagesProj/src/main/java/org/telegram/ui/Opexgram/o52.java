@@ -148,7 +148,7 @@ public final /* synthetic */ class o52 implements Utilities.Callback {
                 boolean z = bArr != null;
                 f84Var.E = z;
                 if (!z) {
-                    y74Var.a(LocaleController.getString(R.OpexgramAiImageMissing), LocaleController.getString(R.OpexgramAiImageAction));
+                    y74Var.a(LocaleController.getString(R.string.OpexgramAiImageMissing), LocaleController.getString(R.string.OpexgramAiImageAction));
                     y74Var.d.setTextColor(Theme.getColor(Theme.key_text_RedRegular, y74Var.a));
                 }
                 f84Var.w.setEnabled(f84Var.E);

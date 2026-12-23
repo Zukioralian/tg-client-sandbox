@@ -26,6 +26,12 @@ import org.telegram.messenger.FileLog;
  * (the tiles load later).
  */
 public class MapGlassSnapshot {
+
+    public void onIdleTick() {
+        scheduledIdle = false;
+        tick();
+    }
+
     private static final int SCALE = 4;
     private static final long ACTIVE_MS = 1500;
     private static final long IDLE_INTERVAL_MS = 400;
@@ -47,10 +53,7 @@ public class MapGlassSnapshot {
         tick();
     };
 
-    private final Runnable idleCallback = () -> {
-        scheduledIdle = false;
-        tick();
-    };
+    private final Runnable idleCallback = this::onIdleTick;
 
     /** @param onUpdated called on a new copy: the glass should capture the map again */
     public MapGlassSnapshot(Runnable onUpdated) {

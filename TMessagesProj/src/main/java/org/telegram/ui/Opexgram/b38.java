@@ -4,6 +4,10 @@ import android.os.IInterface;
 import android.os.Parcel;
 
 public final class b38 extends p87 {
+    public b38(IBinder binder, String descriptor, byte discriminator) {
+        super(binder, descriptor, discriminator);
+    }
+
     public final wk7 x() {
         wk7 wk7Var;
         Parcel o = o(p(), 4);
@@ -39,7 +43,6 @@ public final class b38 extends p87 {
         kr8 rf8Var;
         Parcel o = o(p(), 5);
         IBinder readStrongBinder = o.readStrongBinder();
-        int i = vl8.b;
         if (readStrongBinder == null) {
             rf8Var = null;
         } else {

@@ -77,6 +77,7 @@ public final class ud3 {
         int hashCode3 = (hashCode2 + (rd3Var == null ? 0 : rd3Var.hashCode())) * 31;
         ld3 ld3Var = this.d;
         int hashCode4 = (this.e.hashCode() + ((hashCode3 + (ld3Var == null ? 0 : ld3Var.hashCode())) * 31)) * 31;
-        return (int) (((this.g.hashCode() + ((hashCode4 + (this.f != null ? r0.hashCode() : 0)) * 31)) * 31 * 31) + this.h);
+        int hashCode5 = (this.g.hashCode() + ((hashCode4 + (this.f != null ? this.f.hashCode() : 0)) * 31)) * 31;
+        return (int) (((long) hashCode5 * 31) + this.h);
     }
 }

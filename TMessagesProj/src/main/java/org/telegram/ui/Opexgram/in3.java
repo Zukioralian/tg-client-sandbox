@@ -53,7 +53,7 @@ public final class in3 {
         linearLayout.addView(mn3.c(110, baseFragment), LayoutHelper.createLinear(110, 110, 1));
         TextView makeTextView = TextHelper.makeTextView(parentActivity, 20.0f, Theme.key_dialogTextBlack, true, resourceProvider);
         makeTextView.setGravity(17);
-        makeTextView.setText(LocaleController.getString(R.OpexgramDeleteMyMessages));
+        makeTextView.setText(LocaleController.getString(R.string.OpexgramDeleteMyMessages));
         linearLayout.addView(makeTextView, LayoutHelper.createLinear(-1, -2, 0.0f, 12.0f, 0.0f, 0.0f));
         LinearLayout linearLayout2 = new LinearLayout(parentActivity);
         linearLayout2.setOrientation(0);
@@ -90,7 +90,7 @@ public final class in3 {
                 }
             }
             linearLayout2.addView(backupImageView, LayoutHelper.createLinear(24, 24));
-            formatPluralString = UserObject.isUserSelf(MessagesController.getInstance(currentAccount).getUser(l)) ? LocaleController.getString(R.SavedMessages) : DialogObject.getName(currentAccount, longValue);
+            formatPluralString = UserObject.isUserSelf(MessagesController.getInstance(currentAccount).getUser(l)) ? LocaleController.getString(R.string.SavedMessages) : DialogObject.getName(currentAccount, longValue);
             z2 = false;
         } else {
             z = true;
@@ -120,15 +120,15 @@ public final class in3 {
         makeTextView2.setText(Emoji.replaceEmoji(formatPluralString, makeTextView2.getPaint().getFontMetricsInt(), z2));
         linearLayout2.addView(makeTextView2, LayoutHelper.createLinear(-2, -2, 16, 8, 0, 0, 0));
         linearLayout.addView(linearLayout2, LayoutHelper.createLinear(-2, 28, 1, 0, 12, 0, 0));
-        linearLayout.addView(a(parentActivity, R.msg_groups, R.OpexgramDeleteMyMessagesEveryone), LayoutHelper.createLinear(-1, -2, 8.0f, 20.0f, 8.0f, 0.0f));
-        linearLayout.addView(a(parentActivity, R.msg_block, R.OpexgramDeleteMyMessagesForever), LayoutHelper.createLinear(-1, -2, 8.0f, 12.0f, 8.0f, 0.0f));
+        linearLayout.addView(a(parentActivity, R.drawable.msg_groups, R.string.OpexgramDeleteMyMessagesEveryone), LayoutHelper.createLinear(-1, -2, 8.0f, 20.0f, 8.0f, 0.0f));
+        linearLayout.addView(a(parentActivity, R.drawable.msg_block, R.string.OpexgramDeleteMyMessagesForever), LayoutHelper.createLinear(-1, -2, 8.0f, 12.0f, 8.0f, 0.0f));
         h31 h31Var = new h31(parentActivity, Theme.getColor(Theme.key_color_red, this.b), this.b);
         this.d = h31Var;
-        h31Var.setText(LocaleController.getString(R.Delete), false);
+        h31Var.setText(LocaleController.getString(R.string.Delete), false);
         h31Var.setOnClickListener(new e32(this, jn3Var, (byte) 26));
         linearLayout.addView((View) h31Var, LayoutHelper.createLinear(-1, 48, 0.0f, 24.0f, 0.0f, 0.0f));
         ButtonWithCounterView buttonWithCounterView = new ButtonWithCounterView(parentActivity, false, this.b);
-        buttonWithCounterView.setText(LocaleController.getString(R.Cancel), false);
+        buttonWithCounterView.setText(LocaleController.getString(R.string.Cancel), false);
         buttonWithCounterView.setOnClickListener(new o72(this, (byte) 25));
         linearLayout.addView((View) buttonWithCounterView, (ViewGroup.LayoutParams) LayoutHelper.createLinear(-1, 48, 0.0f, 4.0f, 0.0f, 0.0f));
         BottomSheet.Builder builder = new BottomSheet.Builder(parentActivity, false, this.b);

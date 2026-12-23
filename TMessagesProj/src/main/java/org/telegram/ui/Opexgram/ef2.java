@@ -5,6 +5,10 @@ import java.util.List;
 public final class ef2 extends ev {
     public int h;
 
+    public ef2(int type, bm6 trackGroup, int[] tracks) {
+        super(type, trackGroup, tracks);
+    }
+
     @Override // is1
     public final void b(long j, long j2, long j3, List list, k83[] k83VarArr) {
         long elapsedRealtime = SystemClock.elapsedRealtime();

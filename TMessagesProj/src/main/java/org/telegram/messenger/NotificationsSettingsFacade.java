@@ -12,6 +12,11 @@ import org.telegram.ui.NotificationsSoundActivity;
 
 public class NotificationsSettingsFacade {
 
+    public void notifyDialogSettingsUpdated() {
+        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.notificationsSettingsUpdated);
+    }
+
+
     public final static String PROPERTY_NOTIFY = "notify2_";
     public final static String PROPERTY_CUSTOM = "custom_";
     public final static String PROPERTY_NOTIFY_UNTIL = "notifyuntil_";
@@ -178,9 +183,7 @@ public class NotificationsSettingsFacade {
             applySoundSettings(notify_settings.android_sound, editor, dialogId, topicId, 0, false);
             editor.apply();
             if (updated) {
-                AndroidUtilities.runOnUIThread(() -> {
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.notificationsSettingsUpdated);
-                });
+                AndroidUtilities.runOnUIThread(this::notifyDialogSettingsUpdated);
             }
         });
     }

@@ -325,7 +325,7 @@ public final class gv7 implements Runnable {
                 yvVar2.x(24, 7, kwVar2);
                 eo7 eo7Var = qo7.b;
                 br7 br7Var = br7.e;
-                g0Var.j(kwVar2, new r65(br7Var, br7Var));
+                BillingController.deliverLegacyProductDetails((BillingController.ProductDetailsResponseListenerLegacy) g0Var.b, kwVar2, java.util.Collections.emptyList());
                 return;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                 ReferenceQueue referenceQueue = (ReferenceQueue) this.b;

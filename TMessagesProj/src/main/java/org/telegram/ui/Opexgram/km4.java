@@ -19,7 +19,7 @@ public final class km4 extends ActionBar.ActionBarMenuOnItemClick {
         if (i == -1) {
             lm4Var.finishFragment();
         } else if (i == 1) {
-            new AlertDialog.Builder(lm4Var.getContext(), lm4Var.getResourceProvider()).setTitle(LocaleController.getString(R.OpexgramRoundingResetTitle)).setMessage(LocaleController.getString(R.OpexgramRoundingResetMessage)).setNegativeButton(LocaleController.getString(R.Cancel), null).setPositiveButton(LocaleController.getString(R.Reset), new xx3(lm4Var, (byte) 22)).show();
+            new AlertDialog.Builder(lm4Var.getContext(), lm4Var.getResourceProvider()).setTitle(LocaleController.getString(R.string.OpexgramRoundingResetTitle)).setMessage(LocaleController.getString(R.string.OpexgramRoundingResetMessage)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).setPositiveButton(LocaleController.getString(R.string.Reset), new xx3(lm4Var, (byte) 22)).show();
         }
     }
 }

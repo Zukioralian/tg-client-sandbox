@@ -14,8 +14,6 @@ import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.a;
 import android.util.Log;
 import androidx.car.app.navigation.model.Maneuver;
-import com.google.android.datatransport.cct.CctBackendFactory;
-import com.google.android.datatransport.runtime.backends.TransportBackendDiscovery;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -214,52 +212,43 @@ public final class pr1 implements ag2, xr4, bz1, z45, qw, gw2, xx {
     }
 
     /* JADX WARN: Removed duplicated region for block: B:10:0x003e  */
-    /* JADX WARN: Removed duplicated region for block: B:12:0x0046  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final CctBackendFactory F(String str) {
-        Bundle bundle;
-        PackageManager packageManager;
         Map map = (Map) this.c;
         if (map == null) {
             Context context = (Context) this.b;
+            Bundle bundle = null;
             try {
-                packageManager = context.getPackageManager();
+                PackageManager packageManager = context.getPackageManager();
+                if (packageManager == null) {
+                    Log.w("BackendRegistry", "Context has no PackageManager.");
+                } else {
+                    ServiceInfo serviceInfo = packageManager.getServiceInfo(new ComponentName(context, TransportBackendDiscovery.class), 128);
+                    if (serviceInfo == null) {
+                        Log.w("BackendRegistry", "TransportBackendDiscovery has no service info.");
+                    } else {
+                        bundle = serviceInfo.metaData;
+                    }
+                }
             } catch (PackageManager.NameNotFoundException unused) {
                 Log.w("BackendRegistry", "Application info not found.");
             }
-            if (packageManager == null) {
-                Log.w("BackendRegistry", "Context has no PackageManager.");
+            if (bundle == null) {
+                Log.w("BackendRegistry", "Could not retrieve metadata, returning empty list of transport backends.");
+                map = Collections.EMPTY_MAP;
             } else {
-                ServiceInfo serviceInfo = packageManager.getServiceInfo(new ComponentName(context, (Class<?>) TransportBackendDiscovery.class), ConnectionsManager.RequestFlagNeedQuickAck);
-                if (serviceInfo == null) {
-                    Log.w("BackendRegistry", "TransportBackendDiscovery has no service info.");
-                } else {
-                    bundle = serviceInfo.metaData;
-                    if (bundle != null) {
-                        Log.w("BackendRegistry", "Could not retrieve metadata, returning empty list of transport backends.");
-                        map = Collections.EMPTY_MAP;
-                    } else {
-                        HashMap hashMap = new HashMap();
-                        for (String str2 : bundle.keySet()) {
-                            Object obj = bundle.get(str2);
-                            if ((obj instanceof String) && str2.startsWith("backend:")) {
-                                for (String str3 : ((String) obj).split(",", -1)) {
-                                    String trim = str3.trim();
-                                    if (!trim.isEmpty()) {
-                                        hashMap.put(trim, str2.substring(8));
-                                    }
-                                }
+                HashMap hashMap = new HashMap();
+                for (String key : bundle.keySet()) {
+                    Object value = bundle.get(key);
+                    if (value instanceof String && key.startsWith("backend:")) {
+                        for (String backend : ((String) value).split(",", -1)) {
+                            String name = backend.trim();
+                            if (!name.isEmpty()) {
+                                hashMap.put(name, key.substring(8));
                             }
                         }
-                        map = hashMap;
                     }
-                    this.c = map;
                 }
-            }
-            bundle = null;
-            if (bundle != null) {
+                map = hashMap;
             }
             this.c = map;
         }

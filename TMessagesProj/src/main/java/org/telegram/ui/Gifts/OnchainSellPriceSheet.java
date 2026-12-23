@@ -44,6 +44,12 @@ import org.telegram.ui.Wallet.WalletActivity;
  */
 public class OnchainSellPriceSheet extends BottomSheet {
 
+    public void showAmountKeyboard() {
+        amountField.requestFocus();
+        AndroidUtilities.showKeyboard(amountField);
+    }
+
+
     private static final int ERROR_TOO_SMALL = 1;
     private static final int ERROR_TOO_BIG = 1 << 1;
 
@@ -251,9 +257,6 @@ public class OnchainSellPriceSheet extends BottomSheet {
     @Override
     public void show() {
         super.show();
-        AndroidUtilities.runOnUIThread(() -> {
-            amountField.requestFocus();
-            AndroidUtilities.showKeyboard(amountField);
-        }, 50);
+        AndroidUtilities.runOnUIThread(this::showAmountKeyboard, 50);
     }
 }

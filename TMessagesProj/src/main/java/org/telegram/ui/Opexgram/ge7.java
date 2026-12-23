@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.concurrent.Callable;
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.telegram.messenger.BillingController;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
 public final class ge7 implements Callable {
@@ -101,7 +102,7 @@ public final class ge7 implements Callable {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    private final Object b() {
+    private final Object b() throws JSONException {
         jq9 jq9Var;
         int i;
         uh7 uh7Var;
@@ -116,7 +117,7 @@ public final class ge7 implements Callable {
             yvVar.x(2, 7, kwVar);
             eo7 eo7Var = qo7.b;
             br7 br7Var = br7.e;
-            g0Var.j(kwVar, new r65(br7Var, br7Var));
+            BillingController.deliverLegacyProductDetails((BillingController.ProductDetailsResponseListenerLegacy) g0Var.b, kwVar, java.util.Collections.emptyList());
             return null;
         }
         if (!yvVar.r) {
@@ -125,7 +126,7 @@ public final class ge7 implements Callable {
             yvVar.x(20, 7, kwVar2);
             eo7 eo7Var2 = qo7.b;
             br7 br7Var2 = br7.e;
-            g0Var.j(kwVar2, new r65(br7Var2, br7Var2));
+            BillingController.deliverLegacyProductDetails((BillingController.ProductDetailsResponseListenerLegacy) g0Var.b, kwVar2, java.util.Collections.emptyList());
             return null;
         }
         ArrayList arrayList = new ArrayList();
@@ -476,7 +477,7 @@ public final class ge7 implements Callable {
     }
 
     @Override // java.util.concurrent.Callable
-    public final Object call() {
+    public final Object call() throws JSONException {
         Bundle c;
         uh7 uh7Var;
         switch (this.a) {

@@ -26,7 +26,6 @@ public final class s87 implements ServiceConnection {
             default:
                 kq7.g("BillingClientTesting", "Billing Override Service connected.");
                 zr7 zr7Var = (zr7) this.b;
-                int i = aj7.b;
                 if (iBinder == null) {
                     si7Var = null;
                 } else {

@@ -207,21 +207,22 @@ public final class rk3 extends Binder implements IInterface {
                 }
                 lr5Var = new lr5(string, o2);
             }
-            if (!gw0.i(lr5Var.b)) {
-                d(lh2Var, i, lr5Var, 0, new fk3(new wb3(z, lr5Var, o), (byte) 1));
-                return;
+        } catch (RuntimeException error) {
+            ak7.g("MediaSessionStub", "Ignoring malformed Bundle for SessionCommand", error);
+            return;
+        }
+        if (!gw0.i(lr5Var.b)) {
+            d(lh2Var, i, lr5Var, 0, new fk3(new wb3(z, lr5Var, o), (byte) 1));
+            return;
+        }
+        long clearCallingIdentity = Binder.clearCallingIdentity();
+        try {
+            wi3 wi3Var = (wi3) this.a.get();
+            if (wi3Var != null && !wi3Var.i()) {
+                p(new fa((byte) 6, i, (Object) this, (Object) lh2Var.asBinder(), (Object) lr5Var, (Object) wi3Var, (Object) lh2Var));
             }
-            long clearCallingIdentity = Binder.clearCallingIdentity();
-            try {
-                wi3 wi3Var = (wi3) this.a.get();
-                if (wi3Var != null && !wi3Var.i()) {
-                    p(new fa((byte) 6, i, (Object) this, (Object) lh2Var.asBinder(), (Object) lr5Var, (Object) wi3Var, (Object) lh2Var));
-                }
-            } finally {
-                Binder.restoreCallingIdentity(clearCallingIdentity);
-            }
-        } catch (RuntimeException e) {
-            ak7.g("MediaSessionStub", "Ignoring malformed Bundle for SessionCommand", e);
+        } finally {
+            Binder.restoreCallingIdentity(clearCallingIdentity);
         }
     }
 
@@ -230,7 +231,7 @@ public final class rk3 extends Binder implements IInterface {
     }
 
     @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) throws RemoteException {
         lh2 lh2Var;
         Bundle bundle;
         boolean z;
@@ -247,7 +248,6 @@ public final class rk3 extends Binder implements IInterface {
         byte b4 = 7;
         byte b5 = 23;
         byte b6 = 26;
-        final byte b7 = 2;
         byte b8 = 24;
         byte b9 = 20;
         switch (i) {
@@ -287,9 +287,9 @@ public final class rk3 extends Binder implements IInterface {
             case 3006:
                 lh2 a5 = ja3.a(parcel.readStrongBinder());
                 int readInt6 = parcel.readInt();
-                r11 = parcel.readInt() != 0;
+                boolean playWhenReady = parcel.readInt() != 0;
                 if (a5 != null) {
-                    b(a5, readInt6, 26, v(new nr1((byte) 4, r11)));
+                    b(a5, readInt6, 26, v(new nr1((byte) 4, playWhenReady)));
                     return true;
                 }
                 return true;
@@ -484,41 +484,7 @@ public final class rk3 extends Binder implements IInterface {
                 lh2 a21 = ja3.a(parcel.readStrongBinder());
                 int readInt29 = parcel.readInt();
                 if (a21 != null) {
-                    c(a21, readInt29, new nk3(this) { // from class: ak3
-                        public final /* synthetic */ rk3 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        public final void a(rh3 rh3Var2, int i5) {
-                            byte b10 = b;
-                            rk3 rk3Var = this.b;
-                            switch (b10) {
-                                case 0:
-                                    rk3Var.q(rh3Var2, i5, 11, rk3.v(new wb3((byte) 28)));
-                                    break;
-                                case 1:
-                                    rk3Var.o(rh3Var2, i5);
-                                    break;
-                                case 2:
-                                    rk3Var.q(rh3Var2, i5, 3, rk3.v(new gk3((byte) 3)));
-                                    break;
-                                case 3:
-                                    rk3Var.q(rh3Var2, i5, 12, rk3.v(new gk3((byte) 1)));
-                                    break;
-                                case 4:
-                                    rk3Var.q(rh3Var2, i5, 1, rk3.v(new wb3((byte) 27)));
-                                    break;
-                                case 5:
-                                    rk3Var.q(rh3Var2, i5, 9, rk3.v(new gk3((byte) 2)));
-                                    break;
-                                default:
-                                    rk3Var.q(rh3Var2, i5, 7, rk3.v(new wb3((byte) 29)));
-                                    break;
-                            }
-                        }
-                    });
+                    c(a21, readInt29, new ak3(this, (byte) 1));
                     return true;
                 }
                 return true;
@@ -526,42 +492,8 @@ public final class rk3 extends Binder implements IInterface {
                 lh2 a22 = ja3.a(parcel.readStrongBinder());
                 int readInt30 = parcel.readInt();
                 if (a22 != null) {
-                    final byte b10 = 4;
-                    c(a22, readInt30, new nk3(this) { // from class: ak3
-                        public final /* synthetic */ rk3 b;
 
-                        {
-                            this.b = this;
-                        }
-
-                        public final void a(rh3 rh3Var2, int i5) {
-                            byte b102 = b10;
-                            rk3 rk3Var = this.b;
-                            switch (b102) {
-                                case 0:
-                                    rk3Var.q(rh3Var2, i5, 11, rk3.v(new wb3((byte) 28)));
-                                    break;
-                                case 1:
-                                    rk3Var.o(rh3Var2, i5);
-                                    break;
-                                case 2:
-                                    rk3Var.q(rh3Var2, i5, 3, rk3.v(new gk3((byte) 3)));
-                                    break;
-                                case 3:
-                                    rk3Var.q(rh3Var2, i5, 12, rk3.v(new gk3((byte) 1)));
-                                    break;
-                                case 4:
-                                    rk3Var.q(rh3Var2, i5, 1, rk3.v(new wb3((byte) 27)));
-                                    break;
-                                case 5:
-                                    rk3Var.q(rh3Var2, i5, 9, rk3.v(new gk3((byte) 2)));
-                                    break;
-                                default:
-                                    rk3Var.q(rh3Var2, i5, 7, rk3.v(new wb3((byte) 29)));
-                                    break;
-                            }
-                        }
-                    });
+                    c(a22, readInt30, new ak3(this, (byte) 4));
                     return true;
                 }
                 return true;
@@ -578,11 +510,14 @@ public final class rk3 extends Binder implements IInterface {
                 int readInt32 = parcel.readInt();
                 Bundle bundle5 = (Bundle) tp8.a(parcel, Bundle.CREATOR);
                 if (a24 != null && bundle5 != null) {
+                    jx4 parameters;
                     try {
-                        b(a24, readInt32, 13, v(new hr2(new jx4(bundle5.getFloat(jx4.e, 1.0f), bundle5.getFloat(jx4.f, 1.0f)), (byte) 16)));
-                    } catch (RuntimeException e3) {
-                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for PlaybackParameters", e3);
+                        parameters = new jx4(bundle5.getFloat(jx4.e, 1.0f), bundle5.getFloat(jx4.f, 1.0f));
+                    } catch (RuntimeException error) {
+                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for PlaybackParameters", error);
+                        return true;
                     }
+                    b(a24, readInt32, 13, v(new hr2(parameters, (byte) 16)));
                 }
                 return true;
             case 3028:
@@ -599,46 +534,7 @@ public final class rk3 extends Binder implements IInterface {
                 int readInt34 = parcel.readInt();
                 final Bundle bundle6 = (Bundle) tp8.a(parcel, Bundle.CREATOR);
                 if (a26 != null && bundle6 != null) {
-                    b(a26, readInt34, 20, new fk3(new os2(new ok3() { // from class: bk3
-                        @Override // ok3
-                        public final Object e(wi3 wi3Var4, rh3 rh3Var2, int i5) {
-                            byte b11 = b7;
-                            Bundle bundle7 = bundle6;
-                            switch (b11) {
-                                case 0:
-                                    try {
-                                        return wi3Var4.k(rh3Var2, sj2.u(zd3.a(rh3Var2.c, bundle7)));
-                                    } catch (RuntimeException e4) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e4);
-                                        return lo8.b(e4);
-                                    }
-                                case 1:
-                                    try {
-                                        return wi3Var4.k(rh3Var2, sj2.u(zd3.a(rh3Var2.c, bundle7)));
-                                    } catch (RuntimeException e5) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e5);
-                                        return lo8.b(e5);
-                                    }
-                                case 2:
-                                    try {
-                                        return wi3Var4.k(rh3Var2, sj2.u(zd3.a(rh3Var2.c, bundle7)));
-                                    } catch (RuntimeException e6) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e6);
-                                        return lo8.b(e6);
-                                    }
-                                default:
-                                    try {
-                                        he3 b12 = he3.b(rh3Var2.c, bundle7);
-                                        wi3Var4.t();
-                                        wi3Var4.t.c0(b12);
-                                        return lo8.c(new rr5(0));
-                                    } catch (RuntimeException e7) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaMetadata", e7);
-                                        return lo8.b(e7);
-                                    }
-                            }
-                        }
-                    }, new wb3((byte) 18), b5), b));
+                    b(a26, readInt34, 20, new fk3(new os2(new bk3(bundle6, (byte) 2), new wb3((byte) 18), b5), b));
                     return true;
                 }
                 return true;
@@ -648,47 +544,8 @@ public final class rk3 extends Binder implements IInterface {
                 int readInt36 = parcel.readInt();
                 final Bundle bundle7 = (Bundle) tp8.a(parcel, Bundle.CREATOR);
                 if (a27 != null && bundle7 != null && readInt36 >= 0) {
-                    final byte b11 = r11 ? (byte) 1 : (byte) 0;
-                    b(a27, readInt35, 20, new fk3(new os2(new ok3() { // from class: bk3
-                        @Override // ok3
-                        public final Object e(wi3 wi3Var4, rh3 rh3Var2, int i5) {
-                            byte b112 = b11;
-                            Bundle bundle72 = bundle7;
-                            switch (b112) {
-                                case 0:
-                                    try {
-                                        return wi3Var4.k(rh3Var2, sj2.u(zd3.a(rh3Var2.c, bundle72)));
-                                    } catch (RuntimeException e4) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e4);
-                                        return lo8.b(e4);
-                                    }
-                                case 1:
-                                    try {
-                                        return wi3Var4.k(rh3Var2, sj2.u(zd3.a(rh3Var2.c, bundle72)));
-                                    } catch (RuntimeException e5) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e5);
-                                        return lo8.b(e5);
-                                    }
-                                case 2:
-                                    try {
-                                        return wi3Var4.k(rh3Var2, sj2.u(zd3.a(rh3Var2.c, bundle72)));
-                                    } catch (RuntimeException e6) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e6);
-                                        return lo8.b(e6);
-                                    }
-                                default:
-                                    try {
-                                        he3 b12 = he3.b(rh3Var2.c, bundle72);
-                                        wi3Var4.t();
-                                        wi3Var4.t.c0(b12);
-                                        return lo8.c(new rr5(0));
-                                    } catch (RuntimeException e7) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaMetadata", e7);
-                                        return lo8.b(e7);
-                                    }
-                            }
-                        }
-                    }, new zj3(this, readInt36, (byte) 1), b5), b));
+
+                    b(a27, readInt35, 20, new fk3(new os2(new bk3(bundle7, (byte) 0), new zj3(this, readInt36, (byte) 1), b5), b));
                     return true;
                 }
                 return true;
@@ -697,61 +554,7 @@ public final class rk3 extends Binder implements IInterface {
                 int readInt37 = parcel.readInt();
                 final IBinder readStrongBinder2 = parcel.readStrongBinder();
                 if (a28 != null && readStrongBinder2 != null) {
-                    b(a28, readInt37, 20, new fk3(new os2(new ok3() { // from class: yj3
-                        @Override // ok3
-                        public final Object e(wi3 wi3Var4, rh3 rh3Var2, int i5) {
-                            byte b12 = b7;
-                            int i6 = 0;
-                            IBinder iBinder = readStrongBinder2;
-                            switch (b12) {
-                                case 0:
-                                    try {
-                                        sj2 a29 = c50.a(iBinder);
-                                        pj2 p2 = sj2.p();
-                                        while (i6 < a29.size()) {
-                                            Bundle bundle8 = (Bundle) a29.get(i6);
-                                            bundle8.getClass();
-                                            p2.c(zd3.a(rh3Var2.c, bundle8));
-                                            i6++;
-                                        }
-                                        return wi3Var4.k(rh3Var2, p2.f());
-                                    } catch (RuntimeException e4) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e4);
-                                        return lo8.b(e4);
-                                    }
-                                case 1:
-                                    try {
-                                        sj2 a30 = c50.a(iBinder);
-                                        pj2 p3 = sj2.p();
-                                        while (i6 < a30.size()) {
-                                            Bundle bundle9 = (Bundle) a30.get(i6);
-                                            bundle9.getClass();
-                                            p3.c(zd3.a(rh3Var2.c, bundle9));
-                                            i6++;
-                                        }
-                                        return wi3Var4.k(rh3Var2, p3.f());
-                                    } catch (RuntimeException e5) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e5);
-                                        return lo8.b(e5);
-                                    }
-                                default:
-                                    try {
-                                        sj2 a31 = c50.a(iBinder);
-                                        pj2 p4 = sj2.p();
-                                        while (i6 < a31.size()) {
-                                            Bundle bundle10 = (Bundle) a31.get(i6);
-                                            bundle10.getClass();
-                                            p4.c(zd3.a(rh3Var2.c, bundle10));
-                                            i6++;
-                                        }
-                                        return wi3Var4.k(rh3Var2, p4.f());
-                                    } catch (RuntimeException e6) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e6);
-                                        return lo8.b(e6);
-                                    }
-                            }
-                        }
-                    }, new wb3((byte) 17), b5), b));
+                    b(a28, readInt37, 20, new fk3(new os2(new yj3(readStrongBinder2, (byte) 2), new wb3((byte) 17), b5), b));
                     return true;
                 }
                 return true;
@@ -761,61 +564,7 @@ public final class rk3 extends Binder implements IInterface {
                 int readInt39 = parcel.readInt();
                 final IBinder readStrongBinder3 = parcel.readStrongBinder();
                 if (a29 != null && readStrongBinder3 != null && readInt39 >= 0) {
-                    b(a29, readInt38, 20, new fk3(new os2(new ok3() { // from class: yj3
-                        @Override // ok3
-                        public final Object e(wi3 wi3Var4, rh3 rh3Var2, int i5) {
-                            byte b12 = b;
-                            int i6 = 0;
-                            IBinder iBinder = readStrongBinder3;
-                            switch (b12) {
-                                case 0:
-                                    try {
-                                        sj2 a292 = c50.a(iBinder);
-                                        pj2 p2 = sj2.p();
-                                        while (i6 < a292.size()) {
-                                            Bundle bundle8 = (Bundle) a292.get(i6);
-                                            bundle8.getClass();
-                                            p2.c(zd3.a(rh3Var2.c, bundle8));
-                                            i6++;
-                                        }
-                                        return wi3Var4.k(rh3Var2, p2.f());
-                                    } catch (RuntimeException e4) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e4);
-                                        return lo8.b(e4);
-                                    }
-                                case 1:
-                                    try {
-                                        sj2 a30 = c50.a(iBinder);
-                                        pj2 p3 = sj2.p();
-                                        while (i6 < a30.size()) {
-                                            Bundle bundle9 = (Bundle) a30.get(i6);
-                                            bundle9.getClass();
-                                            p3.c(zd3.a(rh3Var2.c, bundle9));
-                                            i6++;
-                                        }
-                                        return wi3Var4.k(rh3Var2, p3.f());
-                                    } catch (RuntimeException e5) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e5);
-                                        return lo8.b(e5);
-                                    }
-                                default:
-                                    try {
-                                        sj2 a31 = c50.a(iBinder);
-                                        pj2 p4 = sj2.p();
-                                        while (i6 < a31.size()) {
-                                            Bundle bundle10 = (Bundle) a31.get(i6);
-                                            bundle10.getClass();
-                                            p4.c(zd3.a(rh3Var2.c, bundle10));
-                                            i6++;
-                                        }
-                                        return wi3Var4.k(rh3Var2, p4.f());
-                                    } catch (RuntimeException e6) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e6);
-                                        return lo8.b(e6);
-                                    }
-                            }
-                        }
-                    }, new zj3(this, readInt39, (byte) 3), b5), b));
+                    b(a29, readInt38, 20, new fk3(new os2(new yj3(readStrongBinder3, (byte) 1), new zj3(this, readInt39, (byte) 3), b5), b));
                     return true;
                 }
                 return true;
@@ -824,47 +573,8 @@ public final class rk3 extends Binder implements IInterface {
                 int readInt40 = parcel.readInt();
                 final Bundle bundle8 = (Bundle) tp8.a(parcel, Bundle.CREATOR);
                 if (a30 != null && bundle8 != null) {
-                    final byte b12 = 3;
-                    b(a30, readInt40, 19, new fk3(new ok3() { // from class: bk3
-                        @Override // ok3
-                        public final Object e(wi3 wi3Var4, rh3 rh3Var2, int i5) {
-                            byte b112 = b12;
-                            Bundle bundle72 = bundle8;
-                            switch (b112) {
-                                case 0:
-                                    try {
-                                        return wi3Var4.k(rh3Var2, sj2.u(zd3.a(rh3Var2.c, bundle72)));
-                                    } catch (RuntimeException e4) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e4);
-                                        return lo8.b(e4);
-                                    }
-                                case 1:
-                                    try {
-                                        return wi3Var4.k(rh3Var2, sj2.u(zd3.a(rh3Var2.c, bundle72)));
-                                    } catch (RuntimeException e5) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e5);
-                                        return lo8.b(e5);
-                                    }
-                                case 2:
-                                    try {
-                                        return wi3Var4.k(rh3Var2, sj2.u(zd3.a(rh3Var2.c, bundle72)));
-                                    } catch (RuntimeException e6) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e6);
-                                        return lo8.b(e6);
-                                    }
-                                default:
-                                    try {
-                                        he3 b122 = he3.b(rh3Var2.c, bundle72);
-                                        wi3Var4.t();
-                                        wi3Var4.t.c0(b122);
-                                        return lo8.c(new rr5(0));
-                                    } catch (RuntimeException e7) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaMetadata", e7);
-                                        return lo8.b(e7);
-                                    }
-                            }
-                        }
-                    }, b));
+
+                    b(a30, readInt40, 19, new fk3(new bk3(bundle8, (byte) 3), b));
                     return true;
                 }
                 return true;
@@ -872,41 +582,7 @@ public final class rk3 extends Binder implements IInterface {
                 lh2 a31 = ja3.a(parcel.readStrongBinder());
                 int readInt41 = parcel.readInt();
                 if (a31 != null) {
-                    c(a31, readInt41, new nk3(this) { // from class: ak3
-                        public final /* synthetic */ rk3 b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        public final void a(rh3 rh3Var2, int i5) {
-                            byte b102 = b7;
-                            rk3 rk3Var = this.b;
-                            switch (b102) {
-                                case 0:
-                                    rk3Var.q(rh3Var2, i5, 11, rk3.v(new wb3((byte) 28)));
-                                    break;
-                                case 1:
-                                    rk3Var.o(rh3Var2, i5);
-                                    break;
-                                case 2:
-                                    rk3Var.q(rh3Var2, i5, 3, rk3.v(new gk3((byte) 3)));
-                                    break;
-                                case 3:
-                                    rk3Var.q(rh3Var2, i5, 12, rk3.v(new gk3((byte) 1)));
-                                    break;
-                                case 4:
-                                    rk3Var.q(rh3Var2, i5, 1, rk3.v(new wb3((byte) 27)));
-                                    break;
-                                case 5:
-                                    rk3Var.q(rh3Var2, i5, 9, rk3.v(new gk3((byte) 2)));
-                                    break;
-                                default:
-                                    rk3Var.q(rh3Var2, i5, 7, rk3.v(new wb3((byte) 29)));
-                                    break;
-                            }
-                        }
-                    });
+                    c(a31, readInt41, new ak3(this, (byte) 2));
                     return true;
                 }
                 return true;
@@ -919,40 +595,8 @@ public final class rk3 extends Binder implements IInterface {
                         wi3 wi3Var4 = (wi3) this.a.get();
                         if (wi3Var4 != null && !wi3Var4.i()) {
                             final IBinder asBinder = a32.asBinder();
-                            final byte b13 = r11 ? (byte) 1 : (byte) 0;
-                            p(new Runnable(this) { // from class: xj3
-                                public final /* synthetic */ rk3 b;
 
-                                {
-                                    this.b = this;
-                                }
-
-                                @Override // java.lang.Runnable
-                                public final void run() {
-                                    byte b14 = b13;
-                                    IBinder iBinder = asBinder;
-                                    rk3 rk3Var = this.b;
-                                    switch (b14) {
-                                        case 0:
-                                            di diVar = rk3Var.b;
-                                            diVar.Z();
-                                            rh3 A = diVar.A(iBinder);
-                                            if (A != null) {
-                                                diVar.S(A);
-                                                break;
-                                            }
-                                            break;
-                                        default:
-                                            di diVar2 = rk3Var.b;
-                                            rh3 A2 = diVar2.A(iBinder);
-                                            if (A2 != null) {
-                                                diVar2.w(A2);
-                                                break;
-                                            }
-                                            break;
-                                    }
-                                }
-                            });
+                            p(new xj3(this, asBinder, (byte) 0));
                         }
                         return true;
                     } finally {
@@ -999,42 +643,8 @@ public final class rk3 extends Binder implements IInterface {
                 lh2 a37 = ja3.a(parcel.readStrongBinder());
                 int readInt48 = parcel.readInt();
                 if (a37 != null) {
-                    final byte b14 = r11 ? (byte) 1 : (byte) 0;
-                    c(a37, readInt48, new nk3(this) { // from class: ak3
-                        public final /* synthetic */ rk3 b;
 
-                        {
-                            this.b = this;
-                        }
-
-                        public final void a(rh3 rh3Var2, int i5) {
-                            byte b102 = b14;
-                            rk3 rk3Var = this.b;
-                            switch (b102) {
-                                case 0:
-                                    rk3Var.q(rh3Var2, i5, 11, rk3.v(new wb3((byte) 28)));
-                                    break;
-                                case 1:
-                                    rk3Var.o(rh3Var2, i5);
-                                    break;
-                                case 2:
-                                    rk3Var.q(rh3Var2, i5, 3, rk3.v(new gk3((byte) 3)));
-                                    break;
-                                case 3:
-                                    rk3Var.q(rh3Var2, i5, 12, rk3.v(new gk3((byte) 1)));
-                                    break;
-                                case 4:
-                                    rk3Var.q(rh3Var2, i5, 1, rk3.v(new wb3((byte) 27)));
-                                    break;
-                                case 5:
-                                    rk3Var.q(rh3Var2, i5, 9, rk3.v(new gk3((byte) 2)));
-                                    break;
-                                default:
-                                    rk3Var.q(rh3Var2, i5, 7, rk3.v(new wb3((byte) 29)));
-                                    break;
-                            }
-                        }
-                    });
+                    c(a37, readInt48, new ak3(this, (byte) 0));
                     return true;
                 }
                 return true;
@@ -1042,42 +652,8 @@ public final class rk3 extends Binder implements IInterface {
                 lh2 a38 = ja3.a(parcel.readStrongBinder());
                 int readInt49 = parcel.readInt();
                 if (a38 != null) {
-                    final byte b15 = 3;
-                    c(a38, readInt49, new nk3(this) { // from class: ak3
-                        public final /* synthetic */ rk3 b;
 
-                        {
-                            this.b = this;
-                        }
-
-                        public final void a(rh3 rh3Var2, int i5) {
-                            byte b102 = b15;
-                            rk3 rk3Var = this.b;
-                            switch (b102) {
-                                case 0:
-                                    rk3Var.q(rh3Var2, i5, 11, rk3.v(new wb3((byte) 28)));
-                                    break;
-                                case 1:
-                                    rk3Var.o(rh3Var2, i5);
-                                    break;
-                                case 2:
-                                    rk3Var.q(rh3Var2, i5, 3, rk3.v(new gk3((byte) 3)));
-                                    break;
-                                case 3:
-                                    rk3Var.q(rh3Var2, i5, 12, rk3.v(new gk3((byte) 1)));
-                                    break;
-                                case 4:
-                                    rk3Var.q(rh3Var2, i5, 1, rk3.v(new wb3((byte) 27)));
-                                    break;
-                                case 5:
-                                    rk3Var.q(rh3Var2, i5, 9, rk3.v(new gk3((byte) 2)));
-                                    break;
-                                default:
-                                    rk3Var.q(rh3Var2, i5, 7, rk3.v(new wb3((byte) 29)));
-                                    break;
-                            }
-                        }
-                    });
+                    c(a38, readInt49, new ak3(this, (byte) 3));
                     return true;
                 }
                 return true;
@@ -1114,39 +690,7 @@ public final class rk3 extends Binder implements IInterface {
                         wi3 wi3Var5 = (wi3) this.a.get();
                         if (wi3Var5 != null && !wi3Var5.i()) {
                             final IBinder asBinder2 = a42.asBinder();
-                            p(new Runnable(this) { // from class: xj3
-                                public final /* synthetic */ rk3 b;
-
-                                {
-                                    this.b = this;
-                                }
-
-                                @Override // java.lang.Runnable
-                                public final void run() {
-                                    byte b142 = b;
-                                    IBinder iBinder = asBinder2;
-                                    rk3 rk3Var = this.b;
-                                    switch (b142) {
-                                        case 0:
-                                            di diVar = rk3Var.b;
-                                            diVar.Z();
-                                            rh3 A = diVar.A(iBinder);
-                                            if (A != null) {
-                                                diVar.S(A);
-                                                break;
-                                            }
-                                            break;
-                                        default:
-                                            di diVar2 = rk3Var.b;
-                                            rh3 A2 = diVar2.A(iBinder);
-                                            if (A2 != null) {
-                                                diVar2.w(A2);
-                                                break;
-                                            }
-                                            break;
-                                    }
-                                }
-                            });
+                            p(new xj3(this, asBinder2, (byte) 1));
                         }
                         return true;
                     } finally {
@@ -1157,42 +701,8 @@ public final class rk3 extends Binder implements IInterface {
                 lh2 a43 = ja3.a(parcel.readStrongBinder());
                 int readInt53 = parcel.readInt();
                 if (a43 != null) {
-                    final byte b16 = 6;
-                    c(a43, readInt53, new nk3(this) { // from class: ak3
-                        public final /* synthetic */ rk3 b;
 
-                        {
-                            this.b = this;
-                        }
-
-                        public final void a(rh3 rh3Var2, int i5) {
-                            byte b102 = b16;
-                            rk3 rk3Var = this.b;
-                            switch (b102) {
-                                case 0:
-                                    rk3Var.q(rh3Var2, i5, 11, rk3.v(new wb3((byte) 28)));
-                                    break;
-                                case 1:
-                                    rk3Var.o(rh3Var2, i5);
-                                    break;
-                                case 2:
-                                    rk3Var.q(rh3Var2, i5, 3, rk3.v(new gk3((byte) 3)));
-                                    break;
-                                case 3:
-                                    rk3Var.q(rh3Var2, i5, 12, rk3.v(new gk3((byte) 1)));
-                                    break;
-                                case 4:
-                                    rk3Var.q(rh3Var2, i5, 1, rk3.v(new wb3((byte) 27)));
-                                    break;
-                                case 5:
-                                    rk3Var.q(rh3Var2, i5, 9, rk3.v(new gk3((byte) 2)));
-                                    break;
-                                default:
-                                    rk3Var.q(rh3Var2, i5, 7, rk3.v(new wb3((byte) 29)));
-                                    break;
-                            }
-                        }
-                    });
+                    c(a43, readInt53, new ak3(this, (byte) 6));
                     return true;
                 }
                 return true;
@@ -1200,42 +710,8 @@ public final class rk3 extends Binder implements IInterface {
                 lh2 a44 = ja3.a(parcel.readStrongBinder());
                 int readInt54 = parcel.readInt();
                 if (a44 != null) {
-                    final byte b17 = 5;
-                    c(a44, readInt54, new nk3(this) { // from class: ak3
-                        public final /* synthetic */ rk3 b;
 
-                        {
-                            this.b = this;
-                        }
-
-                        public final void a(rh3 rh3Var2, int i5) {
-                            byte b102 = b17;
-                            rk3 rk3Var = this.b;
-                            switch (b102) {
-                                case 0:
-                                    rk3Var.q(rh3Var2, i5, 11, rk3.v(new wb3((byte) 28)));
-                                    break;
-                                case 1:
-                                    rk3Var.o(rh3Var2, i5);
-                                    break;
-                                case 2:
-                                    rk3Var.q(rh3Var2, i5, 3, rk3.v(new gk3((byte) 3)));
-                                    break;
-                                case 3:
-                                    rk3Var.q(rh3Var2, i5, 12, rk3.v(new gk3((byte) 1)));
-                                    break;
-                                case 4:
-                                    rk3Var.q(rh3Var2, i5, 1, rk3.v(new wb3((byte) 27)));
-                                    break;
-                                case 5:
-                                    rk3Var.q(rh3Var2, i5, 9, rk3.v(new gk3((byte) 2)));
-                                    break;
-                                default:
-                                    rk3Var.q(rh3Var2, i5, 7, rk3.v(new wb3((byte) 29)));
-                                    break;
-                            }
-                        }
-                    });
+                    c(a44, readInt54, new ak3(this, (byte) 5));
                     return true;
                 }
                 return true;
@@ -1244,11 +720,14 @@ public final class rk3 extends Binder implements IInterface {
                 int readInt55 = parcel.readInt();
                 Bundle bundle9 = (Bundle) tp8.a(parcel, Bundle.CREATOR);
                 if (a45 != null && bundle9 != null) {
+                    km6 parameters;
                     try {
-                        b(a45, readInt55, 29, v(new os2(this, km6.b(bundle9), b9)));
-                    } catch (RuntimeException e4) {
-                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for TrackSelectionParameters", e4);
+                        parameters = km6.b(bundle9);
+                    } catch (RuntimeException error) {
+                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for TrackSelectionParameters", error);
+                        return true;
                     }
+                    b(a45, readInt55, 29, v(new os2(this, parameters, b9)));
                 }
                 return true;
             case 3049:
@@ -1260,11 +739,14 @@ public final class rk3 extends Binder implements IInterface {
                     if (TextUtils.isEmpty(readString)) {
                         ak7.f("MediaSessionStub", "setRatingWithMediaId(): Ignoring empty mediaId");
                     } else {
+                        f85 rating;
                         try {
-                            d(a46, readInt56, null, 40010, new fk3(new wb3((byte) 15, (Object) f85.a(bundle10), readString), b));
-                        } catch (RuntimeException e5) {
-                            ak7.g("MediaSessionStub", "Ignoring malformed Bundle for Rating", e5);
+                            rating = f85.a(bundle10);
+                        } catch (RuntimeException error) {
+                            ak7.g("MediaSessionStub", "Ignoring malformed Bundle for Rating", error);
+                            return true;
                         }
+                        d(a46, readInt56, null, 40010, new fk3(new wb3((byte) 15, (Object) rating, readString), b));
                     }
                 }
                 return true;
@@ -1273,11 +755,14 @@ public final class rk3 extends Binder implements IInterface {
                 int readInt57 = parcel.readInt();
                 Bundle bundle11 = (Bundle) tp8.a(parcel, Bundle.CREATOR);
                 if (a47 != null && bundle11 != null) {
+                    f85 rating;
                     try {
-                        d(a47, readInt57, null, 40010, new fk3(new gk3(f85.a(bundle11)), b));
-                    } catch (RuntimeException e6) {
-                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for Rating", e6);
+                        rating = f85.a(bundle11);
+                    } catch (RuntimeException error) {
+                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for Rating", error);
+                        return true;
                     }
+                    d(a47, readInt57, null, 40010, new fk3(new gk3(rating), b));
                 }
                 return true;
             case 3051:
@@ -1329,46 +814,7 @@ public final class rk3 extends Binder implements IInterface {
                 int readInt68 = parcel.readInt();
                 final Bundle bundle12 = (Bundle) tp8.a(parcel, Bundle.CREATOR);
                 if (a52 != null && bundle12 != null && readInt68 >= 0) {
-                    b(a52, readInt67, 20, new fk3(new os2(new ok3() { // from class: bk3
-                        @Override // ok3
-                        public final Object e(wi3 wi3Var42, rh3 rh3Var2, int i5) {
-                            byte b112 = b;
-                            Bundle bundle72 = bundle12;
-                            switch (b112) {
-                                case 0:
-                                    try {
-                                        return wi3Var42.k(rh3Var2, sj2.u(zd3.a(rh3Var2.c, bundle72)));
-                                    } catch (RuntimeException e42) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e42);
-                                        return lo8.b(e42);
-                                    }
-                                case 1:
-                                    try {
-                                        return wi3Var42.k(rh3Var2, sj2.u(zd3.a(rh3Var2.c, bundle72)));
-                                    } catch (RuntimeException e52) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e52);
-                                        return lo8.b(e52);
-                                    }
-                                case 2:
-                                    try {
-                                        return wi3Var42.k(rh3Var2, sj2.u(zd3.a(rh3Var2.c, bundle72)));
-                                    } catch (RuntimeException e62) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e62);
-                                        return lo8.b(e62);
-                                    }
-                                default:
-                                    try {
-                                        he3 b122 = he3.b(rh3Var2.c, bundle72);
-                                        wi3Var42.t();
-                                        wi3Var42.t.c0(b122);
-                                        return lo8.c(new rr5(0));
-                                    } catch (RuntimeException e7) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaMetadata", e7);
-                                        return lo8.b(e7);
-                                    }
-                            }
-                        }
-                    }, new zj3(this, readInt68, (byte) 2), b5), b));
+                    b(a52, readInt67, 20, new fk3(new os2(new bk3(bundle12, (byte) 1), new zj3(this, readInt68, (byte) 2), b5), b));
                     return true;
                 }
                 return true;
@@ -1379,62 +825,8 @@ public final class rk3 extends Binder implements IInterface {
                 int readInt71 = parcel.readInt();
                 final IBinder readStrongBinder4 = parcel.readStrongBinder();
                 if (a53 != null && readStrongBinder4 != null && readInt70 >= 0 && readInt71 >= readInt70) {
-                    final byte b18 = r11 ? (byte) 1 : (byte) 0;
-                    b(a53, readInt69, 20, new fk3(new os2(new ok3() { // from class: yj3
-                        @Override // ok3
-                        public final Object e(wi3 wi3Var42, rh3 rh3Var2, int i5) {
-                            byte b122 = b18;
-                            int i6 = 0;
-                            IBinder iBinder = readStrongBinder4;
-                            switch (b122) {
-                                case 0:
-                                    try {
-                                        sj2 a292 = c50.a(iBinder);
-                                        pj2 p2 = sj2.p();
-                                        while (i6 < a292.size()) {
-                                            Bundle bundle82 = (Bundle) a292.get(i6);
-                                            bundle82.getClass();
-                                            p2.c(zd3.a(rh3Var2.c, bundle82));
-                                            i6++;
-                                        }
-                                        return wi3Var42.k(rh3Var2, p2.f());
-                                    } catch (RuntimeException e42) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e42);
-                                        return lo8.b(e42);
-                                    }
-                                case 1:
-                                    try {
-                                        sj2 a302 = c50.a(iBinder);
-                                        pj2 p3 = sj2.p();
-                                        while (i6 < a302.size()) {
-                                            Bundle bundle92 = (Bundle) a302.get(i6);
-                                            bundle92.getClass();
-                                            p3.c(zd3.a(rh3Var2.c, bundle92));
-                                            i6++;
-                                        }
-                                        return wi3Var42.k(rh3Var2, p3.f());
-                                    } catch (RuntimeException e52) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e52);
-                                        return lo8.b(e52);
-                                    }
-                                default:
-                                    try {
-                                        sj2 a312 = c50.a(iBinder);
-                                        pj2 p4 = sj2.p();
-                                        while (i6 < a312.size()) {
-                                            Bundle bundle102 = (Bundle) a312.get(i6);
-                                            bundle102.getClass();
-                                            p4.c(zd3.a(rh3Var2.c, bundle102));
-                                            i6++;
-                                        }
-                                        return wi3Var42.k(rh3Var2, p4.f());
-                                    } catch (RuntimeException e62) {
-                                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e62);
-                                        return lo8.b(e62);
-                                    }
-                            }
-                        }
-                    }, new wj3(this, readInt70, readInt71), b5), b));
+
+                    b(a53, readInt69, 20, new fk3(new os2(new yj3(readStrongBinder4, (byte) 0), new wj3(this, readInt70, readInt71), b5), b));
                     return true;
                 }
                 return true;
@@ -1444,11 +836,14 @@ public final class rk3 extends Binder implements IInterface {
                 Bundle bundle13 = (Bundle) tp8.a(parcel, Bundle.CREATOR);
                 boolean z5 = parcel.readInt() != 0;
                 if (a54 != null && bundle13 != null) {
+                    fm attributes;
                     try {
-                        b(a54, readInt72, 35, v(new f60(b4, fm.a(bundle13), z5)));
-                    } catch (RuntimeException e7) {
-                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for AudioAttributes", e7);
+                        attributes = fm.a(bundle13);
+                    } catch (RuntimeException error) {
+                        ak7.g("MediaSessionStub", "Ignoring malformed Bundle for AudioAttributes", error);
+                        return true;
                     }
+                    b(a54, readInt72, 35, v(new f60(b4, attributes, z5)));
                 }
                 return true;
             case 3058:
@@ -1518,9 +913,10 @@ public final class rk3 extends Binder implements IInterface {
                                     be3Var = be3.a(bundle16);
                                 } catch (RuntimeException e8) {
                                     ak7.g("MediaSessionStub", "Ignoring malformed Bundle for LibraryParams", e8);
+                                    return true;
                                 }
                             }
-                            d(a60, readInt82, null, 50000, new fk3(new wb3(be3Var, b2), r11 ? (byte) 1 : (byte) 0));
+                            d(a60, readInt82, null, 50000, new fk3(new wb3(be3Var, b2), (byte) 0));
                         }
                         return true;
                     case 4002:
@@ -1532,7 +928,7 @@ public final class rk3 extends Binder implements IInterface {
                                 ak7.f("MediaSessionStub", "getItem(): Ignoring empty mediaId");
                                 return true;
                             }
-                            d(a61, readInt83, null, 50004, new fk3(new wb3(readString2, b3), r11 ? (byte) 1 : (byte) 0));
+                            d(a61, readInt83, null, 50004, new fk3(new wb3(readString2, b3), (byte) 0));
                             return true;
                         }
                         return true;
@@ -1556,9 +952,10 @@ public final class rk3 extends Binder implements IInterface {
                                         be3Var = be3.a(bundle17);
                                     } catch (RuntimeException e9) {
                                         ak7.g("MediaSessionStub", "Ignoring malformed Bundle for LibraryParams", e9);
+                                        return true;
                                     }
                                 }
-                                d(a62, readInt84, null, 50003, new fk3(new wb3(readString3, readInt85, readInt86, be3Var, (byte) 8), r11 ? (byte) 1 : (byte) 0));
+                                d(a62, readInt84, null, 50003, new fk3(new wb3(readString3, readInt85, readInt86, be3Var, (byte) 8), (byte) 0));
                             }
                         }
                         return true;
@@ -1576,9 +973,10 @@ public final class rk3 extends Binder implements IInterface {
                                         be3Var = be3.a(bundle18);
                                     } catch (RuntimeException e10) {
                                         ak7.g("MediaSessionStub", "Ignoring malformed Bundle for LibraryParams", e10);
+                                        return true;
                                     }
                                 }
-                                d(a63, readInt87, null, 50005, new fk3(new wb3(b6, be3Var, readString4), r11 ? (byte) 1 : (byte) 0));
+                                d(a63, readInt87, null, 50005, new fk3(new wb3(b6, be3Var, readString4), (byte) 0));
                             }
                         }
                         return true;
@@ -1602,9 +1000,10 @@ public final class rk3 extends Binder implements IInterface {
                                         be3Var = be3.a(bundle19);
                                     } catch (RuntimeException e11) {
                                         ak7.g("MediaSessionStub", "Ignoring malformed Bundle for LibraryParams", e11);
+                                        return true;
                                     }
                                 }
-                                d(a64, readInt88, null, 50006, new fk3(new wb3(readString5, readInt89, readInt90, be3Var, (byte) 19), r11 ? (byte) 1 : (byte) 0));
+                                d(a64, readInt88, null, 50006, new fk3(new wb3(readString5, readInt89, readInt90, be3Var, (byte) 19), (byte) 0));
                             }
                         }
                         return true;
@@ -1622,9 +1021,10 @@ public final class rk3 extends Binder implements IInterface {
                                         be3Var = be3.a(bundle20);
                                     } catch (RuntimeException e12) {
                                         ak7.g("MediaSessionStub", "Ignoring malformed Bundle for LibraryParams", e12);
+                                        return true;
                                     }
                                 }
-                                d(a65, readInt91, null, 50001, new fk3(new wb3(b8, be3Var, readString6), r11 ? (byte) 1 : (byte) 0));
+                                d(a65, readInt91, null, 50001, new fk3(new wb3(b8, be3Var, readString6), (byte) 0));
                             }
                         }
                         return true;
@@ -1637,7 +1037,7 @@ public final class rk3 extends Binder implements IInterface {
                                 ak7.f("MediaSessionStub", "unsubscribe(): Ignoring empty parentId");
                                 return true;
                             }
-                            d(a66, readInt92, null, 50002, new fk3(new wb3(readString7, b4), r11 ? (byte) 1 : (byte) 0));
+                            d(a66, readInt92, null, 50002, new fk3(new wb3(readString7, b4), (byte) 0));
                             return true;
                         }
                         return true;
@@ -1674,12 +1074,7 @@ public final class rk3 extends Binder implements IInterface {
             wi3Var2.q(rh3Var);
             do9Var.getClass();
             if (i2 != 27) {
-                diVar.o(rh3Var, i2, new pz0() { // from class: ik3
-                    @Override // pz0
-                    public final hx2 run() {
-                        return (hx2) ok3.this.e(wi3Var2, rh3Var, i);
-                    }
-                });
+                diVar.o(rh3Var, i2, new ik3(ok3Var, wi3Var2, rh3Var, i));
             } else {
                 ok3Var.e(wi3Var2, rh3Var, i);
                 diVar.o(rh3Var, i2, new hk3());

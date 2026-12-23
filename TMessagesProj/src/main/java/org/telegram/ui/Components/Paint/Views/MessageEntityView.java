@@ -54,6 +54,12 @@ import java.util.ArrayList;
 
 public class MessageEntityView extends EntityView {
 
+    public void onTextureViewActivated() {
+        textureViewActive = true;
+        invalidateAll();
+    }
+
+
 //    private final ChatActionCell dateCell;
     public final FrameLayout container;
     public final RecyclerListView listView;
@@ -990,10 +996,7 @@ public class MessageEntityView extends EntityView {
             }, (w, h) -> {
                 videoWidth = w;
                 videoHeight = h;
-                AndroidUtilities.runOnUIThread(() -> {
-                    textureViewActive = true;
-                    invalidateAll();
-                }, 60);
+                AndroidUtilities.runOnUIThread(this::onTextureViewActivated, 60);
             });
         }
         updatePosition();

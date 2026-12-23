@@ -292,7 +292,7 @@ public class BaseFragmentSimpleGlass {
         this.capture = capture;
     }
 
-    private void invalidate(int flags) {
+    public void invalidate(int flags) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || glassCaptureSourceCanvas == null || !captureIgnoresBlurSetting && !GlassEngine.getCurrentGlassSettings().isBlurEnabled) {
             return;
         }

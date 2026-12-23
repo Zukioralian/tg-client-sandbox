@@ -3177,92 +3177,67 @@ public class h93 extends v83 {
         this.videoFrameProcessingOffsetCount++;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:28:0x0052  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x006c A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:64:0x0055  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final Surface y(s83 s83Var) {
-        boolean z;
-        yw4 yw4Var;
-        tv6 tv6Var = this.videoSink;
-        if (tv6Var != null) {
-            return tv6Var.a();
+        tv6 sink = this.videoSink;
+        if (sink != null) {
+            return sink.a();
         }
         Surface surface = this.displaySurface;
         if (surface != null) {
             return surface;
         }
-        zw4 zw4Var = null;
         if (shouldUseDetachedSurface(s83Var)) {
             return null;
         }
         wy8.p(shouldUsePlaceholderSurface(s83Var));
-        zw4 zw4Var2 = this.placeholderSurface;
-        if (zw4Var2 != null && zw4Var2.a != s83Var.f) {
-            if (zw4Var2 != null) {
-                zw4Var2.release();
-                this.placeholderSurface = null;
-            } else {
-                zw4Var = zw4Var2;
-            }
-            zw4Var2 = zw4Var;
+        zw4 placeholder = this.placeholderSurface;
+        if (placeholder != null && placeholder.a != s83Var.f) {
+            placeholder.release();
+            this.placeholderSurface = null;
+            placeholder = null;
         }
-        if (zw4Var2 != null) {
-            return zw4Var2;
+        if (placeholder != null) {
+            return placeholder;
         }
-        Context context = this.context;
-        boolean z2 = s83Var.f;
-        boolean z3 = false;
-        if (!z2) {
-            int i = zw4.d;
-        } else if (!zw4.b(context)) {
-            z = false;
-            wy8.p(z);
-            yw4Var = new yw4();
-            int i2 = !z2 ? zw4.d : 0;
-            yw4Var.start();
-            Handler handler = new Handler(yw4Var.getLooper(), yw4Var);
-            yw4Var.b = handler;
-            yw4Var.a = new qm1(handler);
-            synchronized (yw4Var) {
-                yw4Var.b.obtainMessage(1, i2, 0).sendToTarget();
-                while (yw4Var.e == null && yw4Var.d == null && yw4Var.c == null) {
-                    try {
-                        yw4Var.wait();
-                    } catch (InterruptedException unused) {
-                        z3 = true;
-                    }
+        boolean secure = s83Var.f;
+        boolean supported;
+        if (secure) {
+            supported = zw4.b(this.context);
+        } else {
+            int unused = zw4.d;
+            supported = true;
+        }
+        wy8.p(supported);
+        yw4 thread = new yw4("ExoPlayer:PlaceholderSurface");
+        int secureMode = secure ? zw4.d : 0;
+        thread.start();
+        Handler handler = new Handler(thread.getLooper(), thread);
+        thread.b = handler;
+        thread.a = new qm1(handler);
+        boolean interrupted = false;
+        synchronized (thread) {
+            thread.b.obtainMessage(1, secureMode, 0).sendToTarget();
+            while (thread.e == null && thread.d == null && thread.c == null) {
+                try {
+                    thread.wait();
+                } catch (InterruptedException unused) {
+                    interrupted = true;
                 }
             }
-            if (z3) {
-                Thread.currentThread().interrupt();
-            }
-            RuntimeException runtimeException = yw4Var.d;
-            if (runtimeException != null) {
-                throw runtimeException;
-            }
-            Error error = yw4Var.c;
-            if (error != null) {
-                throw error;
-            }
-            zw4 zw4Var3 = yw4Var.e;
-            zw4Var3.getClass();
-            this.placeholderSurface = zw4Var3;
-            return zw4Var3;
         }
-        z = true;
-        wy8.p(z);
-        yw4Var = new yw4();
-        if (!z2) {
+        if (interrupted) {
+            Thread.currentThread().interrupt();
         }
-        yw4Var.start();
-        Handler handler2 = new Handler(yw4Var.getLooper(), yw4Var);
-        yw4Var.b = handler2;
-        yw4Var.a = new qm1(handler2);
-        synchronized (yw4Var) {
+        if (thread.d != null) {
+            throw thread.d;
         }
+        if (thread.c != null) {
+            throw thread.c;
+        }
+        zw4 result = thread.e;
+        result.getClass();
+        this.placeholderSurface = result;
+        return result;
     }
 
     public final boolean z(s83 s83Var) {

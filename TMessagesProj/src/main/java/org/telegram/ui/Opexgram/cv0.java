@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 
 public final class cv0 {
-    public static final cv0 d = new cv0(0, 0 == true ? 1 : 0, 0 == true ? 1 : 0);
+    public static final cv0 d = new cv0(0, 0, false);
     public final int a;
     public final int b;
     public final boolean c;

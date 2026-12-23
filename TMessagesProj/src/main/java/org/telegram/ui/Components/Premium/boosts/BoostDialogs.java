@@ -63,6 +63,15 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class BoostDialogs {
+
+    public static void onGiveawayPrizeSelected(TLRPC.TL_payments_giveawayInfoResults giveawayInfo, AlertDialog dialog, int which) {
+        BaseFragment fragment = LaunchActivity.getLastFragment();
+        if (fragment == null) {
+            return;
+        }
+        GiftInfoBottomSheet.show(fragment, giveawayInfo.gift_code_slug);
+    }
+
     private final static long ONE_DAY = 1000 * 60 * 60 * 24;
 
     public static long getThreeDaysAfterToday() {
@@ -645,13 +654,7 @@ public class BoostDialogs {
                 if ((giveawayInfo.flags & 16) != 0) {
 
                 } else {
-                    builder.setPositiveButton(getString("BoostingGiveawayViewPrize", R.string.BoostingGiveawayViewPrize), (dialogInterface, i) -> {
-                        BaseFragment fragment = LaunchActivity.getLastFragment();
-                        if (fragment == null) {
-                            return;
-                        }
-                        GiftInfoBottomSheet.show(fragment, giveawayInfo.gift_code_slug);
-                    });
+                    builder.setPositiveButton(getString("BoostingGiveawayViewPrize", R.string.BoostingGiveawayViewPrize), (dialogInterface, i) -> onGiveawayPrizeSelected(giveawayInfo, dialogInterface, i));
                 }
                 builder.setNegativeButton(getString("Close", R.string.Close), (dialogInterface, i) -> {
 

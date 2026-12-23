@@ -52,6 +52,14 @@ import java.util.ArrayList;
 
 public class MultipleStoriesSelector extends FrameLayout {
 
+    public void hideSelectionHint() {
+        if (hintShown) {
+            hintShown = false;
+            invalidate();
+        }
+    }
+
+
     private final Theme.ResourcesProvider resourcesProvider;
     private final BlurringShader.BlurManager blurManager;
 
@@ -183,12 +191,7 @@ public class MultipleStoriesSelector extends FrameLayout {
         listView.adapter.update(false);
     }
 
-    private final Runnable hideHint = () -> {
-        if (this.hintShown) {
-            this.hintShown = false;
-            invalidate();
-        }
-    };
+    private final Runnable hideHint = this::hideSelectionHint;
     public void showHint() {
         if (hintShown || listShown) return;
         final int hintValue = MessagesController.getGlobalMainSettings().getInt("multistorieshint", 0);

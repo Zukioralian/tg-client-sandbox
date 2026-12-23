@@ -54,6 +54,11 @@ import java.util.concurrent.TimeUnit;
  * a post that already has a price in Grams opens here with an empty Stars price.
  */
 public class MessageSuggestionOfferSheet extends BottomSheet {
+
+    public void showStarsCountKeyboard() {
+        AndroidUtilities.showKeyboard(starsCountEditField);
+    }
+
     private final @Nullable BalanceCloud balanceCloud;
     private final boolean isMonoForumAdmin;
     private final int mode;
@@ -460,7 +465,7 @@ public class MessageSuggestionOfferSheet extends BottomSheet {
     @Override
     public void show() {
         super.show();
-        AndroidUtilities.runOnUIThread(() -> AndroidUtilities.showKeyboard(starsCountEditField), 50);
+        AndroidUtilities.runOnUIThread(this::showStarsCountKeyboard, 50);
     }
 
     public static String formatDateTime(long time) {

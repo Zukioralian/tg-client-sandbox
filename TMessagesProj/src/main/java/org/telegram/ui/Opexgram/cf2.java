@@ -6,6 +6,10 @@ public final class cf2 extends bt0 {
     public volatile boolean r;
     public byte[] s;
 
+    public cf2(s81 dataSource, y81 dataSpec, int type, t02 format, int selectionReason, Object selectionData, long startTimeUs, long endTimeUs, String key) {
+        super(dataSource, dataSpec, type, format, selectionReason, selectionData, startTimeUs, endTimeUs, key);
+    }
+
     @Override // qy2
     public final void j() {
         this.r = true;

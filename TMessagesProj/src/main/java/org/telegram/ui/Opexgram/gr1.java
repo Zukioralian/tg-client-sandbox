@@ -11,57 +11,48 @@ public final class gr1 extends hx4 {
     public final uk3 w;
     public final boolean x;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public gr1(int i, Throwable th, int i2, String str, int i3, t02 t02Var, int i4, uk3 uk3Var, boolean z) {
-        this(r0, th, i2, i, r5, r6, r7, i4, uk3Var, SystemClock.elapsedRealtime(), z);
-        String str2;
-        int i5;
-        t02 t02Var2;
-        String str3;
-        String str4;
-        if (i == 0) {
-            str2 = str;
-            i5 = i3;
-            t02Var2 = t02Var;
-            str3 = "Source error";
-        } else if (i != 1) {
-            str3 = i != 3 ? "Unexpected runtime error" : "Remote error";
-            str2 = str;
-            i5 = i3;
-            t02Var2 = t02Var;
-        } else {
-            StringBuilder sb = new StringBuilder();
-            str2 = str;
-            sb.append(str2);
-            sb.append(" error, index=");
-            i5 = i3;
-            sb.append(i5);
-            sb.append(", format=");
-            t02Var2 = t02Var;
-            sb.append(t02Var2);
-            sb.append(", format_supported=");
-            String str5 = et6.a;
-            if (i4 == 0) {
-                str4 = "NO";
-            } else if (i4 == 1) {
-                str4 = "NO_UNSUPPORTED_SUBTYPE";
-            } else if (i4 == 2) {
-                str4 = "NO_UNSUPPORTED_DRM";
-            } else if (i4 == 3) {
-                str4 = "NO_EXCEEDS_CAPABILITIES";
-            } else {
-                if (i4 != 4) {
-                    le6.d();
-                    throw null;
-                }
-                str4 = "YES";
-            }
-            sb.append(str4);
-            str3 = sb.toString();
+        this(createMessage(i, str, i3, t02Var, i4), th, i2, i, str, i3, t02Var, i4, uk3Var, SystemClock.elapsedRealtime(), z);
+    }
+
+    private static String createMessage(int type, String rendererName, int rendererIndex, t02 format, int formatSupport) {
+        if (type == 0) {
+            return "Source error";
         }
+        if (type != 1) {
+            return type == 3 ? "Remote error" : "Unexpected runtime error";
+        }
+        StringBuilder message = new StringBuilder();
+        message.append(rendererName);
+        message.append(" error, index=");
+        message.append(rendererIndex);
+        message.append(", format=");
+        message.append(format);
+        message.append(", format_supported=");
+        String unused = et6.a;
+        String support;
+        switch (formatSupport) {
+            case 0:
+                support = "NO";
+                break;
+            case 1:
+                support = "NO_UNSUPPORTED_SUBTYPE";
+                break;
+            case 2:
+                support = "NO_UNSUPPORTED_DRM";
+                break;
+            case 3:
+                support = "NO_EXCEEDS_CAPABILITIES";
+                break;
+            case 4:
+                support = "YES";
+                break;
+            default:
+                le6.d();
+                throw null;
+        }
+        message.append(support);
+        return message.toString();
     }
 
     public final gr1 a(uk3 uk3Var) {

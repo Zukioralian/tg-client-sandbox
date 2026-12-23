@@ -60,7 +60,8 @@ public final class hf2 {
             treeMap.put(str2, queryParameter);
         }
         treeMap.putAll(b66Var.b);
-        for (Map.Entry entry : treeMap.entrySet()) {
+        for (Object value : treeMap.entrySet()) {
+            Map.Entry entry = (Map.Entry) value;
             clearQuery.appendQueryParameter((String) entry.getKey(), (String) entry.getValue());
         }
         return clearQuery;
@@ -107,7 +108,8 @@ public final class hf2 {
         String str = this.l;
         lc1 lc1Var = (lc1) this.b.b;
         boolean z = j == -9223372036854775807L && lc1Var.E == null;
-        for (kc1 kc1Var : lc1Var.d.values()) {
+        for (Object value : lc1Var.d.values()) {
+            kc1 kc1Var = (kc1) value;
             Uri b = j != -9223372036854775807L ? kc1Var.a.b() : null;
             if (b == null) {
                 kc1Var.f(str, z);

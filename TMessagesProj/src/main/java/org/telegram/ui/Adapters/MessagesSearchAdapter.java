@@ -64,6 +64,13 @@ import java.util.HashSet;
 
 public class MessagesSearchAdapter extends RecyclerListView.SelectionAdapter implements NotificationCenter.NotificationCenterDelegate {
 
+    public void loadSearchStories() {
+        if (storiesList != null) {
+            storiesList.load(true, 3);
+        }
+    }
+
+
     private final Context mContext;
     private final HashSet<Integer> messageIds = new HashSet<>();
     private final ArrayList<MessageObject> searchResultMessages = new ArrayList<>();
@@ -97,11 +104,7 @@ public class MessagesSearchAdapter extends RecyclerListView.SelectionAdapter imp
         }
     }
 
-    private Runnable loadStories = () -> {
-        if (storiesList != null) {
-            storiesList.load(true, 3);
-        }
-    };
+    private Runnable loadStories = this::loadSearchStories;
 
     public void searchStories(String query, boolean instant) {
         if (TextUtils.equals(storiesListQuery, query)) return;

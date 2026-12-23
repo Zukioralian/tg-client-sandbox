@@ -72,6 +72,11 @@ import java.util.Locale;
  */
 public class NewsLinks {
 
+    public static void addToExistingContact(Utilities.Callback<Boolean> callback) {
+        callback.run(false);
+    }
+
+
     /** The host's part of an open (its telemetry; a mention it opens itself): true when it opened the link. */
     public interface OpenListener {
         boolean onOpen(MessageObject message, ClickableSpan span);
@@ -608,7 +613,7 @@ public class NewsLinks {
                 options.dismiss();
                 new NewContactBottomSheet(fragment, fragment.getContext()).setInitialPhoneNumber(phone, false).show();
             });
-            subOptions.add(R.drawable.menu_contact_existing, getString(R.string.AddToExistingContact), () -> addToContacts.run(false));
+            subOptions.add(R.drawable.menu_contact_existing, getString(R.string.AddToExistingContact), () -> addToExistingContact(addToContacts));
 
             if (contact == null && (user == null || !contacts.contactsDict.containsKey(user.id))) {
                 options.add(R.drawable.msg_contact_add, getString(R.string.AddToContacts), () -> options.openSwipeback(subOptions));

@@ -33,168 +33,79 @@ public final class ti3 extends Handler {
 
     @Override // android.os.Handler
     public final void handleMessage(Message message) {
-        wi3 wi3Var;
-        boolean z;
-        sj2 sj2Var;
-        qi qiVar;
-        int i;
-        rh3 rh3Var;
-        nm6 nm6Var;
-        boolean z2;
-        int i2;
-        wi3 wi3Var2 = this.c;
-        rk3 rk3Var = wi3Var2.g;
-        boolean z3 = true;
+        wi3 owner = this.c;
+        rk3 session = owner.g;
         if (message.what != 1) {
             f67.g(message.what, "Invalid message what=");
             return;
         }
-        gy4 gy4Var = wi3Var2.s;
-        wi3Var2.t();
-        kg6 L0 = wi3Var2.t.L0();
-        wi3Var2.t();
-        gy4 c = gy4Var.c(L0, wi3Var2.t.J0(), wi3Var2.s.k);
-        wi3Var2.s = c;
-        boolean z4 = this.a;
-        boolean z5 = this.b;
-        gy4 z6 = rk3Var.z(c);
-        di diVar = rk3Var.b;
-        gy4 y = rk3Var.y(z6);
-        nm6 nm6Var2 = y.F;
-        kg6 kg6Var = y.j;
-        sj2 z7 = diVar.z();
-        qi qiVar2 = (qi) diVar.c;
-        int i3 = 0;
-        while (i3 < z7.size()) {
-            rh3 rh3Var2 = (rh3) z7.get(i3);
+        gy4 previous = owner.s;
+        owner.t();
+        kg6 timeline = owner.t.L0();
+        owner.t();
+        gy4 current = previous.c(timeline, owner.t.J0(), owner.s.k);
+        owner.s = current;
+        boolean excludeTimeline = this.a;
+        boolean excludeTracks = this.b;
+        gy4 adjusted = session.z(current);
+        di controllers = session.b;
+        gy4 update = session.y(adjusted);
+        nm6 tracks = update.F;
+        kg6 updatedTimeline = update.j;
+        sj2 connected = controllers.z();
+        qi states = (qi) controllers.c;
+        for (int index = 0; index < connected.size(); index++) {
+            rh3 controller = (rh3) connected.get(index);
             try {
-                if (diVar.K(rh3Var2)) {
-                    diVar.Z();
-                    qz0 qz0Var = (qz0) qiVar2.get(rh3Var2);
-                    qz0Var.getClass();
-                    kg6 kg6Var2 = qz0Var.h;
-                    diVar.Z();
-                    qz0 qz0Var2 = (qz0) qiVar2.get(rh3Var2);
-                    qz0Var2.getClass();
-                    nm6 nm6Var3 = qz0Var2.i;
-                    boolean z8 = (z4 && kg6Var.equals(kg6Var2)) ? z3 : false;
-                    if (z5 && nm6Var2.equals(nm6Var3)) {
-                        nm6Var = nm6Var3;
-                        z2 = z3;
-                    } else {
-                        nm6Var = nm6Var3;
-                        z2 = false;
-                    }
-                    v30 E = diVar.E(rh3Var2);
-                    if (E == null) {
-                        if (!wi3Var2.g(rh3Var2)) {
-                            break;
-                        } else {
-                            i2 = 0;
-                        }
-                    } else {
-                        i2 = E.b();
-                    }
-                    diVar.Z();
-                    diVar.Z();
-                    diVar.Z();
-                    qz0 qz0Var3 = (qz0) qiVar2.get(rh3Var2);
-                    vx4 vx4Var = qz0Var3 != null ? qz0Var3.e : null;
-                    wi3Var2.t();
-                    vx4 a = uv8.a(vx4Var, wi3Var2.t.i());
-                    sj2Var = z7;
-                    try {
-                        qh3 qh3Var = rh3Var2.e;
-                        qh3Var.getClass();
-                        z = z4;
-                        rh3Var = rh3Var2;
-                        boolean z9 = z8;
-                        wi3Var = wi3Var2;
-                        qiVar = qiVar2;
-                        int i4 = i2;
-                        i = i3;
-                        try {
-                            qh3Var.h(i4, y, a, z9, z2);
-                            kg6 kg6Var3 = z9 ? kg6Var2 : kg6Var;
-                            nm6 nm6Var4 = z2 ? nm6Var : nm6Var2;
-                            diVar.Z();
-                            qz0 qz0Var4 = (qz0) qiVar.get(rh3Var);
-                            if (qz0Var4 != null) {
-                                qz0Var4.h = kg6Var3;
-                                qz0Var4.i = nm6Var4;
-                            }
-                        } catch (DeadObjectException unused) {
-                            rk3Var.b.S(rh3Var);
-                            i3 = i + 1;
-                            z4 = z;
-                            qiVar2 = qiVar;
-                            z7 = sj2Var;
-                            wi3Var2 = wi3Var;
-                            z3 = true;
-                        } catch (RemoteException e) {
-                            e = e;
-                            ak7.g("MediaSessionImpl", "Exception in " + rh3Var, e);
-                            i3 = i + 1;
-                            z4 = z;
-                            qiVar2 = qiVar;
-                            z7 = sj2Var;
-                            wi3Var2 = wi3Var;
-                            z3 = true;
-                        }
-                    } catch (DeadObjectException unused2) {
-                        wi3Var = wi3Var2;
-                        z = z4;
-                        qiVar = qiVar2;
-                        i = i3;
-                        rh3Var = rh3Var2;
-                        rk3Var.b.S(rh3Var);
-                        i3 = i + 1;
-                        z4 = z;
-                        qiVar2 = qiVar;
-                        z7 = sj2Var;
-                        wi3Var2 = wi3Var;
-                        z3 = true;
-                    } catch (RemoteException e2) {
-                        e = e2;
-                        wi3Var = wi3Var2;
-                        z = z4;
-                        qiVar = qiVar2;
-                        i = i3;
-                        rh3Var = rh3Var2;
-                        ak7.g("MediaSessionImpl", "Exception in " + rh3Var, e);
-                        i3 = i + 1;
-                        z4 = z;
-                        qiVar2 = qiVar;
-                        z7 = sj2Var;
-                        wi3Var2 = wi3Var;
-                        z3 = true;
-                    }
-                } else {
-                    wi3Var = wi3Var2;
-                    z = z4;
-                    sj2Var = z7;
-                    qiVar = qiVar2;
-                    i = i3;
+                if (!controllers.K(controller)) {
+                    continue;
                 }
-            } catch (DeadObjectException unused3) {
-                wi3Var = wi3Var2;
-                z = z4;
-                sj2Var = z7;
-            } catch (RemoteException e3) {
-                e = e3;
-                wi3Var = wi3Var2;
-                z = z4;
-                sj2Var = z7;
+                controllers.Z();
+                qz0 timelineState = (qz0) states.get(controller);
+                timelineState.getClass();
+                kg6 previousTimeline = timelineState.h;
+                controllers.Z();
+                qz0 tracksState = (qz0) states.get(controller);
+                tracksState.getClass();
+                nm6 previousTracks = tracksState.i;
+                boolean omitTimeline = excludeTimeline && updatedTimeline.equals(previousTimeline);
+                boolean omitTracks = excludeTracks && tracks.equals(previousTracks);
+                v30 sequencer = controllers.E(controller);
+                int sequence;
+                if (sequencer != null) {
+                    sequence = sequencer.b();
+                } else if (!owner.g(controller)) {
+                    break;
+                } else {
+                    sequence = 0;
+                }
+                controllers.Z();
+                qz0 ignoredTimelineState = (qz0) states.get(controller);
+                controllers.Z();
+                qz0 ignoredTracksState = (qz0) states.get(controller);
+                controllers.Z();
+                qz0 commandState = (qz0) states.get(controller);
+                vx4 commands = commandState != null ? commandState.e : null;
+                owner.t();
+                vx4 availableCommands = uv8.a(commands, owner.t.i());
+                qh3 callback = controller.e;
+                callback.getClass();
+                callback.h(sequence, update, availableCommands, omitTimeline, omitTracks);
+                kg6 deliveredTimeline = omitTimeline ? previousTimeline : updatedTimeline;
+                nm6 deliveredTracks = omitTracks ? previousTracks : tracks;
+                controllers.Z();
+                qz0 state = (qz0) states.get(controller);
+                if (state != null) {
+                    state.h = deliveredTimeline;
+                    state.i = deliveredTracks;
+                }
+            } catch (DeadObjectException error) {
+                session.b.S(controller);
+            } catch (RemoteException error) {
+                ak7.g("MediaSessionImpl", "Exception in " + controller, error);
             }
-            i3 = i + 1;
-            z4 = z;
-            qiVar2 = qiVar;
-            z7 = sj2Var;
-            wi3Var2 = wi3Var;
-            z3 = true;
         }
-        boolean z10 = z3;
-        this.a = z10;
-        this.b = z10;
+        this.a = true;
+        this.b = true;
     }
 }

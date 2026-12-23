@@ -11,7 +11,7 @@ public final class ib5 extends ek2 {
     public ib5(wj2 wj2Var, Object[] objArr, int i, int i2) {
         this.d = wj2Var;
         this.e = objArr;
-        this.f = i;
+        this.f = i != 0;
         this.h = i2;
     }
 

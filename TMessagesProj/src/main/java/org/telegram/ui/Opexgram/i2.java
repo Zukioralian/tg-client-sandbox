@@ -646,24 +646,6 @@ public class i2 extends AbstractCollection implements List {
         }
     }
 
-    public i2(vr9 vr9Var, Object obj, List list, i2 i2Var) {
-        this.h = vr9Var;
-        this.f = vr9Var;
-        this.b = obj;
-        this.c = list;
-        this.e = i2Var;
-        this.d = i2Var == null ? null : i2Var.c;
-    }
-
-    public i2(sx3 sx3Var, Object obj, List list, i2 i2Var) {
-        this.h = sx3Var;
-        this.f = sx3Var;
-        this.b = obj;
-        this.c = list;
-        this.e = i2Var;
-        this.d = i2Var == null ? null : i2Var.c;
-    }
-
     @Override // java.util.List
     public final ListIterator listIterator(int i) {
         switch (this.a) {

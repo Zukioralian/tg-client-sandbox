@@ -12,11 +12,16 @@ import java.util.ArrayList;
 @SuppressLint("ViewConstructor")
 public class MessageEnterTransitionContainer extends View {
 
+    public void hideAfterTransition() {
+        setVisibility(View.GONE);
+    }
+
+
     private ArrayList<Transition> transitions = new ArrayList<>();
     private final int currentAccount;
     private final ViewGroup parent;
 
-    Runnable hideRunnable = () -> setVisibility(View.GONE);
+    Runnable hideRunnable = this::hideAfterTransition;
 
     public MessageEnterTransitionContainer(ViewGroup parent, int currentAccount) {
         super(parent.getContext());

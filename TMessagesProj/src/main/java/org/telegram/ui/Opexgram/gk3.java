@@ -140,4 +140,8 @@ public final /* synthetic */ class gk3 implements m01, ok3, NativeLifecycleLock.
     public /* synthetic */ gk3(byte b) {
         this.a = b;
     }
+
+    public gk3(f85 rating) {
+        this.a = 4;
+    }
 }

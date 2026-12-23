@@ -225,78 +225,59 @@ public final class gf2 {
         return i;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:46:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:58:0x00d6 A[EDGE_INSN: B:58:0x00d6->B:60:0x00d6 BREAK  A[LOOP:0: B:44:0x00aa->B:48:0x00d3], SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final Pair e(if2 if2Var, boolean z, sf2 sf2Var, long j, long j2) {
-        sj2 sj2Var;
-        boolean z2 = true;
-        if (if2Var != null) {
-            long j3 = if2Var.p;
-            int i = if2Var.w;
-            if (!z) {
-                if (!if2Var.T) {
-                    return new Pair(Long.valueOf(j3), Integer.valueOf(i));
-                }
-                if (i == -1) {
-                    j3 = if2Var.a();
-                }
-                return new Pair(Long.valueOf(j3), Integer.valueOf(i != -1 ? i + 1 : -1));
+        if (if2Var != null && !z) {
+            long sequence = if2Var.p;
+            int part = if2Var.w;
+            if (!if2Var.T) {
+                return new Pair(Long.valueOf(sequence), Integer.valueOf(part));
             }
+            if (part == -1) {
+                sequence = if2Var.a();
+            }
+            return new Pair(Long.valueOf(sequence), Integer.valueOf(part != -1 ? part + 1 : -1));
         }
-        long j4 = sf2Var.u;
-        long j5 = sf2Var.k;
-        sj2 sj2Var2 = sf2Var.s;
-        sj2 sj2Var3 = sf2Var.r;
-        long j6 = j + j4;
-        long j7 = (if2Var == null || this.r) ? j2 : if2Var.h;
-        if (!sf2Var.o && j7 >= j6) {
-            return new Pair(Long.valueOf(j5 + sj2Var3.size()), -1);
+        long durationUs = sf2Var.u;
+        long mediaSequence = sf2Var.k;
+        sj2 trailingParts = sf2Var.s;
+        sj2 segments = sf2Var.r;
+        long endPositionUs = j + durationUs;
+        long positionUs = if2Var != null && !this.r ? if2Var.h : j2;
+        if (!sf2Var.o && positionUs >= endPositionUs) {
+            return new Pair(Long.valueOf(mediaSequence + segments.size()), -1);
         }
-        long j8 = j7 - j;
-        Long valueOf = Long.valueOf(j8);
-        lc1 lc1Var = this.g;
-        int i2 = 0;
-        if (lc1Var.G && if2Var != null) {
-            z2 = false;
+        long relativePositionUs = positionUs - j;
+        boolean stayInBounds = !this.g.G || if2Var == null;
+        int segmentIndex = et6.d(segments, Long.valueOf(relativePositionUs), stayInBounds);
+        long sequence = mediaSequence + segmentIndex;
+        if (!this.g.G) {
+            return new Pair(Long.valueOf(sequence), -1);
         }
-        int d = et6.d(sj2Var3, valueOf, z2);
-        long j9 = d + j5;
-        if (!lc1Var.G) {
-            return new Pair(Long.valueOf(j9), -1);
-        }
-        if (d >= 0) {
-            if (!sj2Var3.isEmpty()) {
-                pf2 pf2Var = (pf2) sj2Var3.get(d);
-                if (j8 < pf2Var.e + pf2Var.c) {
-                    sj2Var = pf2Var.t;
-                    while (true) {
-                        if (i2 < sj2Var.size()) {
-                            break;
+        int partIndex = -1;
+        if (segmentIndex >= 0) {
+            sj2 parts = trailingParts;
+            if (!segments.isEmpty()) {
+                pf2 segment = (pf2) segments.get(segmentIndex);
+                if (relativePositionUs < segment.e + segment.c) {
+                    parts = segment.t;
+                }
+            }
+            for (int i = 0; i < parts.size(); i++) {
+                nf2 part = (nf2) parts.get(i);
+                if (relativePositionUs < part.e + part.c) {
+                    if (part.s) {
+                        if (parts == trailingParts && !segments.isEmpty()) {
+                            sequence++;
                         }
-                        nf2 nf2Var = (nf2) sj2Var.get(i2);
-                        if (j8 >= nf2Var.e + nf2Var.c) {
-                            i2++;
-                        } else if (nf2Var.s) {
-                            j9 += (sj2Var != sj2Var2 || sj2Var3.isEmpty()) ? 0L : 1L;
-                            r3 = i2;
-                        }
+                        partIndex = i;
                     }
+                    break;
                 }
-            }
-            sj2Var = sj2Var2;
-            while (true) {
-                if (i2 < sj2Var.size()) {
-                }
-                i2++;
             }
         }
-        return new Pair(Long.valueOf(j9), Integer.valueOf(r3));
+        return new Pair(Long.valueOf(sequence), Integer.valueOf(partIndex));
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
     public final cf2 g(Uri uri, boolean z, int i) {
         s32 s32Var = (s32) this.k.b;
         if (uri == null) {
@@ -304,6 +285,7 @@ public final class gf2 {
         }
         byte[] bArr = (byte[]) s32Var.remove(uri);
         if (bArr != null) {
+            s32Var.put(uri, bArr);
             return null;
         }
         y81 y81Var = new y81(uri, 1, null, Collections.EMPTY_MAP, 0L, -1L, null, 1);

@@ -79,11 +79,11 @@ public final class nj3 implements y42, qh3 {
     }
 
     @Override // qh3
-    public final void h(int i, gy4 gy4Var, vx4 vx4Var, boolean z, boolean z2) {
+    public final void h(int i, gy4 gy4Var, vx4 vx4Var, boolean z, boolean z2) throws RemoteException {
     }
 
     @Override // qh3
-    public final void i(int i, qr5 qr5Var, boolean z, boolean z2, int i2) {
+    public final void i(int i, qr5 qr5Var, boolean z, boolean z2, int i2) throws RemoteException {
         pj3 pj3Var = (pj3) this.e;
         wi3 wi3Var = pj3Var.i;
         wi3Var.t();
