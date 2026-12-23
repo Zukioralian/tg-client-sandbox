@@ -1,6 +1,6 @@
 package org.telegram.ui.Opexgram;
 
-public class gg {
+public class gg implements qw {
     public final /* synthetic */ byte a;
     public int b;
     public Object c;
@@ -19,6 +19,16 @@ public class gg {
         this.d = new sr4();
     }
 
+
+    @Override
+    public pw a(ys1 ys1Var, long j) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void n() {
+        throw new UnsupportedOperationException();
+    }
 
     public final void g(int i, t02 t02Var, int i2, Object obj, long j) {
         de3 de3Var = new de3(1, i, t02Var, i2, obj, et6.i0(j), -9223372036854775807L);
