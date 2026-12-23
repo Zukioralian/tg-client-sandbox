@@ -1,8 +1,17 @@
 package org.telegram.ui.Opexgram;
 
 import org.telegram.messenger.AndroidUtilities;
+import android.content.Context;
+import android.graphics.Rect;
+import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import androidx.appcompat.R;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.reflect.Method;
 
-public class j53 implements vj4 {
+public class j53 implements vj4, b54 {
     public final /* synthetic */ byte a;
     public Object b;
 
@@ -54,5 +63,108 @@ public class j53 implements vj4 {
         p0.e = e;
         p0.f = i2 - min;
         p0.listView.setTranslationY(e);
+    }
+
+    @Override
+    public final l77 onApplyWindowInsets(View view, l77 insets) {
+        boolean showStatusGuard;
+        boolean updateActionModeMargins = false;
+        int leftInset;
+        int rightInset;
+        int originalTopInset = insets.d();
+        xf delegate = (xf) this.b;
+        Context context = delegate.e;
+        int contentTopInset = insets.d();
+        ActionBarContextView actionModeView = delegate.v;
+        if (actionModeView == null || !(actionModeView.getLayoutParams() instanceof ViewGroup.MarginLayoutParams)) {
+            showStatusGuard = false;
+        } else {
+            ViewGroup.MarginLayoutParams actionModeMargins = (ViewGroup.MarginLayoutParams) actionModeView.getLayoutParams();
+            if (actionModeView.isShown()) {
+                if (delegate.h0 == null) {
+                    delegate.h0 = new Rect();
+                    delegate.i0 = new Rect();
+                }
+                Rect insetsRect = delegate.h0;
+                Rect localInsets = delegate.i0;
+                insetsRect.set(insets.b(), insets.d(), insets.c(), insets.a());
+                ViewGroup decor = delegate.F;
+                Method computeFitSystemWindows = px6.a;
+                if (computeFitSystemWindows != null) {
+                    try {
+                        computeFitSystemWindows.invoke(decor, insetsRect, localInsets);
+                    } catch (Exception exception) {
+                        Log.d("ViewUtils", "Could not invoke computeFitSystemWindows", exception);
+                    }
+                }
+                int top = insetsRect.top;
+                int left = insetsRect.left;
+                int right = insetsRect.right;
+                l77 decorInsets = fw6.a(delegate.F);
+                if (decorInsets == null) {
+                    leftInset = 0;
+                    rightInset = 0;
+                } else {
+                    leftInset = decorInsets.b();
+                    rightInset = decorInsets.c();
+                }
+                if (actionModeMargins.topMargin != top || actionModeMargins.leftMargin != left || actionModeMargins.rightMargin != right) {
+                    actionModeMargins.topMargin = top;
+                    actionModeMargins.leftMargin = left;
+                    actionModeMargins.rightMargin = right;
+                    updateActionModeMargins = true;
+                }
+                if (top <= 0 || delegate.H != null) {
+                    View statusGuard = delegate.H;
+                    if (statusGuard != null) {
+                        ViewGroup.MarginLayoutParams statusGuardMargins = (ViewGroup.MarginLayoutParams) statusGuard.getLayoutParams();
+                        int guardHeight = statusGuardMargins.height;
+                        int actionModeTop = actionModeMargins.topMargin;
+                        if (guardHeight != actionModeTop || statusGuardMargins.leftMargin != leftInset || statusGuardMargins.rightMargin != rightInset) {
+                            statusGuardMargins.height = actionModeTop;
+                            statusGuardMargins.leftMargin = leftInset;
+                            statusGuardMargins.rightMargin = rightInset;
+                            statusGuard.setLayoutParams(statusGuardMargins);
+                        }
+                    }
+                } else {
+                    View statusGuard = new View(context);
+                    delegate.H = statusGuard;
+                    statusGuard.setVisibility(View.GONE);
+                    FrameLayout.LayoutParams guardLayout = new FrameLayout.LayoutParams(-1, actionModeMargins.topMargin, android.view.Gravity.TOP | android.view.Gravity.LEFT);
+                    guardLayout.leftMargin = leftInset;
+                    guardLayout.rightMargin = rightInset;
+                    delegate.F.addView(statusGuard, -1, guardLayout);
+                }
+                View statusGuard = delegate.H;
+                boolean hasStatusGuard = statusGuard != null;
+                if (hasStatusGuard && statusGuard.getVisibility() != View.VISIBLE) {
+                    int colorId = (statusGuard.getWindowSystemUiVisibility() & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0
+                            ? R.color.abc_decor_view_status_guard_light
+                            : R.color.abc_decor_view_status_guard;
+                    statusGuard.setBackgroundColor(context.getColor(colorId));
+                }
+                if (!delegate.M && hasStatusGuard) {
+                    contentTopInset = 0;
+                }
+                showStatusGuard = hasStatusGuard;
+            } else {
+                if (actionModeMargins.topMargin != 0) {
+                    actionModeMargins.topMargin = 0;
+                    updateActionModeMargins = true;
+                }
+                showStatusGuard = false;
+            }
+            if (updateActionModeMargins) {
+                actionModeView.setLayoutParams(actionModeMargins);
+            }
+        }
+        View statusGuard = delegate.H;
+        if (statusGuard != null) {
+            statusGuard.setVisibility(showStatusGuard ? View.VISIBLE : View.GONE);
+        }
+        return mw6.i(view, originalTopInset != contentTopInset
+                ? insets.f(insets.b(), contentTopInset, insets.c(), insets.a())
+                : insets);
     }
 }

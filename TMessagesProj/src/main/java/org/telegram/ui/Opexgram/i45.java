@@ -427,13 +427,18 @@ wy8.p(is1Var.j(i3) == 0);
         return mm5Var.a(j, f.a.a, f.b.a);
     }
 
+    private static <T extends Throwable> void throwUnchecked(Throwable throwable) throws T {
+        throw (T) throwable;
+    }
+
     @Override // re3
     public final void i() {
         int m = this.d.m(this.R);
         di diVar = this.t;
         IOException iOException = (IOException) diVar.d;
         if (iOException != null) {
-            throw iOException;
+            i45.<RuntimeException>throwUnchecked(iOException);
+            return;
         }
         py2 py2Var = (py2) diVar.c;
         if (py2Var != null) {
@@ -442,11 +447,12 @@ wy8.p(is1Var.j(i3) == 0);
             }
             IOException iOException2 = py2Var.e;
             if (iOException2 != null && py2Var.f > m) {
-                throw iOException2;
+                i45.<RuntimeException>throwUnchecked(iOException2);
+                return;
             }
         }
         if (this.e0 && !this.K) {
-            throw wr4.a("Loading finished before preparation is complete.", null);
+            i45.<RuntimeException>throwUnchecked(wr4.a("Loading finished before preparation is complete.", null));
         }
     }
 
@@ -581,15 +587,13 @@ wy8.p(is1Var.j(i3) == 0);
     }
 
     public final long n(boolean z) {
-        int i;
         long j = Long.MIN_VALUE;
+        int i = 0;
         while (i < this.H.length) {
-            if (!z) {
-                ir5 ir5Var = this.N;
-                ir5Var.getClass();
-                i = ((boolean[]) ir5Var.d)[i] ? 0 : i + 1;
+            if (z || ((boolean[]) this.N.d)[i]) {
+                j = Math.max(j, this.H[i].l());
             }
-            j = Math.max(j, this.H[i].l());
+            i++;
         }
         return j;
     }

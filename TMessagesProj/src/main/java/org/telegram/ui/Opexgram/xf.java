@@ -688,13 +688,13 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
             this.p = actionBarOverlayLayout;
             actionBarOverlayLayout.setWindowCallback(this.f.getCallback());
             if (this.L) {
-                this.p.d(109);
+                this.p.setSystemUiVisibility(109);
             }
             if (this.I) {
-                this.p.d(2);
+                this.p.setSystemUiVisibility(2);
             }
             if (this.J) {
-                this.p.d(5);
+                this.p.setSystemUiVisibility(5);
             }
         } else {
             viewGroup = null;
@@ -723,7 +723,7 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
             Log.d("ViewUtils", "Could not invoke makeOptionalFitsSystemWindows", e2);
         }
         ContentFrameLayout contentFrameLayout = (ContentFrameLayout) viewGroup.findViewById(2131296306);
-        ViewGroup viewGroup2 = (ViewGroup) this.f.findViewById(R.id.content);
+        ViewGroup viewGroup2 = (ViewGroup) this.f.findViewById(android.R.id.content);
         if (viewGroup2 != null) {
             while (viewGroup2.getChildCount() > 0) {
                 View childAt = viewGroup2.getChildAt(0);
@@ -731,13 +731,21 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
                 contentFrameLayout.addView(childAt);
             }
             viewGroup2.setId(-1);
-            contentFrameLayout.setId(R.id.content);
+            contentFrameLayout.setId(android.R.id.content);
             if (viewGroup2 instanceof FrameLayout) {
                 ((FrameLayout) viewGroup2).setForeground(null);
             }
         }
         this.f.setContentView(viewGroup);
-        contentFrameLayout.setAttachListener(new zd7(this));
+        contentFrameLayout.setAttachListener(new ContentFrameLayout.OnAttachListener() {
+            @Override
+            public void onAttachedFromWindow() {
+            }
+
+            @Override
+            public void onDetachedFromWindow() {
+            }
+        });
         this.F = viewGroup;
         CharSequence charSequence = this.n;
         if (!TextUtils.isEmpty(charSequence)) {
