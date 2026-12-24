@@ -116,7 +116,7 @@ import org.telegram.ui.Opexgram.wq2;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.xt3;
 import org.telegram.ui.Opexgram.zh4;
-import j$.util.Comparator$CC;
+
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.tgnet.TLObject;
 import org.webrtc.MediaStreamTrack;
@@ -1489,7 +1489,6 @@ public class NotificationsController extends BaseController implements Notificat
                         forum = chat.forum;
                     }
                 }
-
 
                 boolean canAddValue;
                 if (!forum) {
@@ -5471,7 +5470,6 @@ public class NotificationsController extends BaseController implements Notificat
                         personCache.put(uid, person);
                     }
 
-
                     if (!DialogObject.isEncryptedDialog(dialogId)) {
                         boolean setPhoto = false;
                         if (preview[0] && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && !((ActivityManager) ApplicationLoader.applicationContext.getSystemService(Context.ACTIVITY_SERVICE)).isLowRamDevice()) {
@@ -6525,12 +6523,9 @@ public class NotificationsController extends BaseController implements Notificat
         }
     }
 
-
     public static /* synthetic */ void lambda$dismissNotification$38() {
         NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.pushMessagesUpdated, new Object[0]);
     }
-
-
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$forceShowPopupForReply$7(ArrayList arrayList) {
@@ -6543,15 +6538,11 @@ public class NotificationsController extends BaseController implements Notificat
         ApplicationLoader.applicationContext.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
     }
 
-
-
-
         public static /* synthetic */ void lambda$loadTopicsNotificationsExceptions$54(Consumer consumer, HashSet hashSet) {
         if (consumer != null) {
             consumer.x(hashSet);
         }
     }
-
 
         public void lambda$deleteNotificationChannel$43(long j, long j2, int i) {
         if (Build.VERSION.SDK_INT >= 26) {
@@ -6598,13 +6589,11 @@ public class NotificationsController extends BaseController implements Notificat
         }
     }
 
-
         public /* synthetic */ void lambda$didReceivedNotification$39(String str) {
         if (this.pendingVoiceLoads.remove(str)) {
             showOrUpdateNotification(true);
         }
     }
-
 
         public static /* synthetic */ void lambda$showExtraNotifications$46(Uri uri, File file) {
         try {
@@ -6620,7 +6609,6 @@ public class NotificationsController extends BaseController implements Notificat
             }
         }
     }
-
 
         public /* synthetic */ void lambda$processEditedMessages$23(m33 m33Var) {
         long j;
@@ -6638,7 +6626,7 @@ public class NotificationsController extends BaseController implements Notificat
                     long j2 = messageObject.messageOwner.peer_id.channel_id;
                     j = j2 != 0 ? -j2 : 0L;
                 }
-                SparseArray sparseArray = (SparseArray) this.pushMessagesDict.f(j);
+                SparseArray sparseArray = (SparseArray) this.pushMessagesDict.get(j);
                 if (sparseArray != null) {
                     MessageObject messageObject2 = (MessageObject) sparseArray.get(messageObject.getId());
                     if (messageObject2 != null && (messageObject2.isReactionPush || messageObject2.isStoryReactionPush)) {
@@ -6664,7 +6652,6 @@ public class NotificationsController extends BaseController implements Notificat
         }
     }
 
-
         public /* synthetic */ void lambda$loadTopicsNotificationsExceptions$55(long j, Consumer consumer) {
         HashSet hashSet = new HashSet();
         Iterator<Map.Entry<String, ?>> it = MessagesController.getNotificationsSettings(this.currentAccount).getAll().entrySet().iterator();
@@ -6680,7 +6667,6 @@ public class NotificationsController extends BaseController implements Notificat
         }
         AndroidUtilities.runOnUIThread(new xt3(consumer, hashSet, (byte) 22));
     }
-
 
         public void lambda$deleteNotificationChannelGlobal$44(int i, int i2) {
         if (Build.VERSION.SDK_INT >= 26) {
@@ -6725,7 +6711,6 @@ public class NotificationsController extends BaseController implements Notificat
         }
     }
 
-
         public /* synthetic */ void lambda$processNewMessages$26(ArrayList arrayList, int i) {
         this.popupMessages.addAll(0, arrayList);
         if (ApplicationLoader.mainInterfacePaused || !ApplicationLoader.isScreenOn) {
@@ -6739,7 +6724,6 @@ public class NotificationsController extends BaseController implements Notificat
             }
         }
     }
-
 
         public void lambda$showTonConnectNotification$2(String str, long j) {
         if (getUserConfig().isClientActivated()) {

@@ -109,7 +109,7 @@ import java.util.Arrays;
 import java.util.Collections;
 
 import me.vkryl.android.animator.BoolAnimator;
-import j$.util.Objects;
+import java.util.Objects;
 import org.telegram.ui.Opexgram.i46;
 import org.telegram.ui.Opexgram.y26;
 
@@ -1339,7 +1339,6 @@ public class StarsReactionsSheet extends BottomSheet implements NotificationCent
             final float lpx = Utilities.clamp(px - dp(9), textRect.right, textRect.left);
             final float rpx = Utilities.clamp(px + dp(9), textRect.right, textRect.left);
 
-
             final float rotate = Utilities.clamp(progress - aprogress, 1, -1) * 60;
             final float rotateCx = px, rotateCy = textRect.bottom + dp(8);
 
@@ -1710,7 +1709,6 @@ public class StarsReactionsSheet extends BottomSheet implements NotificationCent
             int yindex = (int)Math.floor(point.y / cellsize);
             grid[xindex][yindex] = point;
         }
-
 
         private static ArrayList<PointF> poissonDiskSampling(float radius, int width, int height, int k) {
             int N = 2;
@@ -2255,8 +2253,6 @@ public class StarsReactionsSheet extends BottomSheet implements NotificationCent
 
     }
 
-
-
         public /* synthetic */ void lambda$animate3dIcon$14(LiveCommentsView.LiveCommentView[] liveCommentViewArr, int[] iArr, RectF rectF, View view, ReactionsLayoutInBubble reactionsLayoutInBubble, ReactionsLayoutInBubble.ReactionButton reactionButton) {
         if (this.liveStories) {
             LiveCommentsView.LiveCommentView liveCommentView = liveCommentViewArr[0];
@@ -2277,11 +2273,9 @@ public class StarsReactionsSheet extends BottomSheet implements NotificationCent
         rectF.set(AndroidUtilities.dp(4.0f) + iArr[0] + reactionsLayoutInBubble.x + reactionButton.x, ((reactionButton.height - AndroidUtilities.dp(22.0f)) / 2.0f) + iArr[1] + reactionsLayoutInBubble.y + reactionButton.y, AndroidUtilities.dp(26.0f) + iArr[0] + reactionsLayoutInBubble.x + reactionButton.x, ((AndroidUtilities.dp(22.0f) + reactionButton.height) / 2.0f) + iArr[1] + reactionsLayoutInBubble.y + reactionButton.y);
     }
 
-
         public static /* synthetic */ void lambda$new$10(Context context) {
         Browser.openUrl(context, LocaleController.getString(R.string.StarsReactionTermsLink));
     }
-
 
         public /* synthetic */ void lambda$new$5(StarsController.PendingPaidReactions pendingPaidReactions) {
         this.sending = true;

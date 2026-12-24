@@ -18,9 +18,6 @@ public final class hk5 {
         d = new hk5[]{hk5Var, hk5Var2, hk5Var3};
     }
 
-    public static hk5 valueOf(String str) {
-        return (hk5) Enum.valueOf(hk5.class, str);
-    }
 
     public static hk5[] values() {
         return (hk5[]) d.clone();

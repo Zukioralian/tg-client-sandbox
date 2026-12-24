@@ -161,7 +161,7 @@ import org.telegram.ui.Opexgram.t00;
 import org.telegram.ui.Opexgram.ua1;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.za;
-import j$.util.Objects;
+import java.util.Objects;
 import java.util.HashSet;
 import java.util.WeakHashMap;
 import org.telegram.ui.VoIPFragment;
@@ -227,7 +227,6 @@ public class VoIPFragment implements
 
     private AcceptDeclineView acceptDeclineView;
     private boolean isNearEar;
-
 
     View bottomShadow;
     View topShadow;
@@ -3236,7 +3235,6 @@ public class VoIPFragment implements
             }
         }
     }
-
 
     public /* synthetic */ void lambda$setSpeakerPhoneAction$38(int i, VoIpSwitchLayout voIpSwitchLayout, VoIPService voIPService, View view) {
         if (VoIPService.getSharedInstance() != null) {

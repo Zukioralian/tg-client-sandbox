@@ -26,9 +26,6 @@ public final class d65 {
         sparseArray.put(-1, d65Var6);
     }
 
-    public static d65 valueOf(String str) {
-        return (d65) Enum.valueOf(d65.class, str);
-    }
 
     public static d65[] values() {
         return (d65[]) b.clone();

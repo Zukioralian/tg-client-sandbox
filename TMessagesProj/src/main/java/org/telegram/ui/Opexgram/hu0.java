@@ -16,9 +16,6 @@ public final class hu0 {
         b = new hu0[]{hu0Var, hu0Var2};
     }
 
-    public static hu0 valueOf(String str) {
-        return (hu0) Enum.valueOf(hu0.class, str);
-    }
 
     public static hu0[] values() {
         return (hu0[]) b.clone();

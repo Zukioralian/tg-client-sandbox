@@ -5,4 +5,8 @@ public final class gv extends w0 {
     public final long getContentSize() {
         return 0L;
     }
+
+    public gv(String str) {
+        super(str);
+    }
 }

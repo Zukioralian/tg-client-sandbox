@@ -12,9 +12,6 @@ public final class c31 {
         b = new c31[]{c31Var, new c31("UNDECIDED", 1), new c31("RESUMED", 2)};
     }
 
-    public static c31 valueOf(String str) {
-        return (c31) Enum.valueOf(c31.class, str);
-    }
 
     public static c31[] values() {
         return (c31[]) b.clone();

@@ -83,4 +83,12 @@ public abstract class j2 implements Map.Entry {
                 return x93.j(String.valueOf(getKey()), "=", String.valueOf(getValue()));
         }
     }
+
+    public j2(byte b) {
+        this.a = b;
+    }
+
+    public j2(byte b, boolean z) {
+        this.a = b;
+    }
 }

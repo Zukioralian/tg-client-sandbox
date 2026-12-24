@@ -16,4 +16,8 @@ public final class n45 extends o45 implements hq2, j42 {
         c();
         throw null;
     }
+
+    public n45(Object obj, Class cls, String str, String str2, int i) {
+        super(obj, cls, str, str2, i);
+    }
 }

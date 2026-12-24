@@ -4568,7 +4568,7 @@ public static java.lang.Boolean m(android.view.View p0) {
             }
             Boolean bool = (Boolean) callbackReturn.run(view);
             boolean booleanValue = bool.booleanValue();
-            androidx.recyclerview.widget.q childViewHolder = recyclerListView.getChildViewHolder(view);
+            RecyclerView.ViewHolder childViewHolder = recyclerListView.getChildViewHolder(view);
             if (childViewHolder != null) {
                 sparseIntArray.put(childViewHolder.getItemViewType(), booleanValue ? 1 : 0);
             }

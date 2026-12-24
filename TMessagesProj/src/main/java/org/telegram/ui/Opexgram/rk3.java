@@ -1293,7 +1293,7 @@ public final class rk3 extends Binder implements IInterface {
             return a;
         }
         jm6 c = km6Var.a().c();
-        tr6 it = km6Var.H.values().iterator();
+        Iterator it = km6Var.H.values().iterator();
         while (it.hasNext()) {
             hm6 hm6Var = (hm6) it.next();
             c.a(new hm6(A(hm6Var.a), hm6Var.b));

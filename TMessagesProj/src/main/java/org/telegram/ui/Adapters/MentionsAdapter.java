@@ -94,8 +94,8 @@ import org.telegram.ui.Opexgram.pi1;
 import org.telegram.ui.Opexgram.s23;
 import org.telegram.ui.Opexgram.uh4;
 import org.telegram.ui.Opexgram.yz4;
-import j$.util.List;
-import j$.util.Map;
+import java.util.List;
+import java.util.Map;
 import java.io.Serializable;
 import java.util.HashSet;
 import org.telegram.messenger.FileLog;
@@ -117,9 +117,9 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
     }
 
     public void onDelayedUsernameResults(ArrayList<TLObject> newResult, org.telegram.ui.Opexgram.m33 newMap) {
-        LongSparseArray<TLObject> resultMap = new LongSparseArray<>(newMap.m());
-        for (int i = 0, size = newMap.m(); i < size; i++) {
-            resultMap.put(newMap.j(i), (TLObject) newMap.n(i));
+        LongSparseArray<TLObject> resultMap = new LongSparseArray<>(newMap.size());
+        for (int i = 0, size = newMap.size(); i < size; i++) {
+            resultMap.put(newMap.keyAt(i), (TLObject) newMap.valueAt(i));
         }
         onDelayedUsernameResults(newResult, resultMap);
     }
@@ -254,7 +254,6 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
         return true;
     }
 
-
     public void onServerStickersLoaded(String emoji, TLObject response) {
         lastReqId = 0;
         if (!emoji.equals(lastSticker) || !(response instanceof TLRPC.TL_messages_stickers)) {
@@ -274,7 +273,6 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
             notifyDataSetChanged();
         }
     }
-
 
     private boolean allowStickers = true;
     private boolean allowBots = true;
@@ -2376,11 +2374,9 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
         }
     }
 
-
 public static void c(org.telegram.ui.Adapters.MentionsAdapter p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
         p0.lambda$searchServerStickers$1(p1, p2, p3);
     }
-
 
     public /* synthetic */ void lambda$searchServerStickers$1(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new mc3((byte) 8, (Object) this, (Object) tLObject, str));

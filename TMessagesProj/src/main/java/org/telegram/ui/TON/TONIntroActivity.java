@@ -90,7 +90,7 @@ import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.xb0;
 import org.telegram.ui.Opexgram.yc1;
-import j$.util.Objects;
+import java.util.Objects;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.INavigationLayout;
@@ -918,11 +918,9 @@ public class TONIntroActivity extends GradientHeaderActivity implements Notifica
         }
     }
 
-
 public static void F(org.telegram.ui.TON.TONIntroActivity p0) {
         p0.lambda$new$0();
     }
-
 
         public void lambda$new$0() {
             super.lambda$new$0();
@@ -931,7 +929,6 @@ public static void F(org.telegram.ui.TON.TONIntroActivity p0) {
                 headerView.iconView.setPaused(true);
             }
         }
-
 
         public static /* synthetic */ void lambda$createView$1(Context context) {
         new ExplainStarsSheet(context).show();

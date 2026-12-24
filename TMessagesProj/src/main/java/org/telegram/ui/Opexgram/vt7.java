@@ -10,17 +10,9 @@ public final class vt7 extends o87 {
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public vt7(TaskCompletionSource taskCompletionSource, byte b) {
-        super("com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
+        super(b == 1 ? "com.google.android.gms.location.internal.ISettingsCallbacks" : "com.google.android.gms.location.internal.ILocationStatusCallback", (byte) 8);
         this.b = b;
-        switch (b) {
-            case 1:
-                this.c = taskCompletionSource;
-                super("com.google.android.gms.location.internal.ISettingsCallbacks", (byte) 8);
-                break;
-            default:
-                this.c = taskCompletionSource;
-                break;
-        }
+        this.c = taskCompletionSource;
     }
 
     @Override // o87

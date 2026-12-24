@@ -134,4 +134,8 @@ public final class x53 extends LinkedHashMap {
         a();
         return super.remove(obj);
     }
+
+    public x53(Map map) {
+        super(map);
+    }
 }

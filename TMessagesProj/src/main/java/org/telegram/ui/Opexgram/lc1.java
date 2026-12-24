@@ -45,7 +45,7 @@ public final class lc1 implements ny2 {
         for (int i = 0; i < list.size(); i++) {
             eg2 eg2Var = (eg2) list.get(i);
             kc1 kc1Var = new kc1(this, eg2Var, z);
-            tr6 it = ek2.q(eg2Var.b.values()).iterator();
+            Iterator it = ek2.q(eg2Var.b.values()).iterator();
             while (it.hasNext()) {
                 this.d.put((Uri) it.next(), kc1Var);
             }

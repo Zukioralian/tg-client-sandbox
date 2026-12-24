@@ -127,4 +127,20 @@ public final /* synthetic */ class ta1 implements lx2 {
     public /* synthetic */ ta1(wc wcVar, boolean z, byte b) {
         this.a = b;
     }
+
+    public /* synthetic */ ta1(wc wcVar, int i, long j) {
+        this.a = (byte) 10;
+    }
+
+    public /* synthetic */ ta1(wc wcVar, long j, int i) {
+        this.a = (byte) 11;
+    }
+
+    public /* synthetic */ ta1(wc wcVar, int i, long j, long j2) {
+        this.a = (byte) 28;
+    }
+
+    public /* synthetic */ ta1(wc wcVar, String str, long j, long j2) {
+        this.a = (byte) 4;
+    }
 }

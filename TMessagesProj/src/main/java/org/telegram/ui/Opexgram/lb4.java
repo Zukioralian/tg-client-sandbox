@@ -55,9 +55,9 @@ public abstract class lb4 {
         m33 map = new m33(current.a.m() + 1);
         int size = current.a.m();
         for (int i = 0; i < size; i++) {
-            map.k(current.a.j(i), (ib4) current.a.n(i));
+            map.put(current.a.j(i), (ib4) current.a.n(i));
         }
-        map.k(userId, badge);
+        map.put(userId, badge);
         a(new kb4(map, current.b, current.c, current.d, current.e, current.f));
     }
 
@@ -212,7 +212,7 @@ public abstract class lb4 {
                         long docId = entry.optLong(2);
                         int expires = entry.optInt(3);
                         String caption = entry.length() > 4 ? entry.optString(4) : "";
-                        map.k(uid, new ib4(tier, expires, docId, caption));
+                        map.put(uid, new ib4(tier, expires, docId, caption));
                     }
                 }
             }

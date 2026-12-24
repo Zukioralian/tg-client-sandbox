@@ -1291,7 +1291,7 @@ public class ChatAttachAlertContactsLayout extends ChatAttachAlert.AttachAlertLa
         String str2;
         String str3;
         String str4;
-        androidx.recyclerview.widget.i adapter = this.listView.getAdapter();
+        RecyclerView.Adapter adapter = this.listView.getAdapter();
         ShareSearchAdapter shareSearchAdapter = this.searchAdapter;
         if (adapter == shareSearchAdapter) {
             item = shareSearchAdapter.getItem(i);

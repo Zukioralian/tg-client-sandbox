@@ -146,7 +146,7 @@ import org.telegram.ui.Opexgram.wq2;
 import org.telegram.ui.Opexgram.x41;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yz4;
-import j$.util.Objects;
+import java.util.Objects;
 import java.nio.ByteBuffer;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.Paint.Views.EntitiesContainerView;
@@ -3974,7 +3974,6 @@ public class LPhotoPaintView extends SizeNotifierFrameLayoutPhoto implements IPh
         }, () -> {});
     }
 
-
     private class BottomLayout extends FrameLayout {
 
         public BottomLayout(@NonNull Context context) {
@@ -4106,16 +4105,13 @@ public class LPhotoPaintView extends SizeNotifierFrameLayoutPhoto implements IPh
         }
     }
 
-
 public static void U() {
         org.telegram.ui.Components.Paint.Views.LPhotoPaintView.lambda$shutdown$27();
     }
 
-
 public static void o0() {
         org.telegram.ui.Components.Paint.Views.LPhotoPaintView.lambda$onSwitchSegmentedAnimation$52();
     }
-
 
     public static /* synthetic */ void lambda$shutdown$27() {
         Looper myLooper = Looper.myLooper();
@@ -4124,15 +4120,12 @@ public static void o0() {
         }
     }
 
-
     public static /* synthetic */ void lambda$onSwitchSegmentedAnimation$52() {
     }
-
 
         public static /* synthetic */ void lambda$new$4(View view) {
         PhotoViewer.getInstance().zoomOut();
     }
-
 
         public /* synthetic */ void lambda$showTypefaceMenu$29(im1 im1Var, float f, float f2) {
         float f3 = f / 1000.0f;
@@ -4143,7 +4136,6 @@ public static void o0() {
         this.textOptionsView.getTypefaceCell().setAlpha(1.0f - this.typefaceMenuTransformProgress);
     }
 
-
         public /* synthetic */ void lambda$onAddButtonPressed$35(Brush.Shape shape, int i) {
         if (this.renderView.getCurrentBrush() instanceof Brush.Shape) {
             this.ignoreToolChangeAnimationOnce = true;
@@ -4151,7 +4143,6 @@ public static void o0() {
         onBrushSelected(shape);
         this.paintToolsView.animatePlusToIcon(i);
     }
-
 
         public /* synthetic */ void lambda$new$8(View view, int i) {
         PaintTypeface paintTypeface = PaintTypeface.get().get(i);

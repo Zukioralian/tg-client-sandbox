@@ -133,8 +133,8 @@ import org.telegram.ui.Opexgram.v20;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.xu0;
 import org.telegram.ui.Opexgram.yz4;
-import j$.util.Collection;
-import j$.util.Objects;
+import java.util.Collection;
+import java.util.Objects;
 import java.util.WeakHashMap;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
@@ -158,7 +158,6 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
 	private HintView2 hideCallTabsHintView;
 	private boolean needFinishFragment = true;
 	private boolean hasMainTabs;
-
 
 	private ActionBarMenuItem otherItem;
 
@@ -1096,7 +1095,6 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
 		}
 	}
 
-
 	@SuppressLint("NotifyDataSetChanged")
     private void showDeleteAlert(boolean all) {
 		AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
@@ -1189,7 +1187,6 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
 			return;
 		}
 		final SimpleActionBarMenu actionMode = simpleActionBar.createActionMode();
-
 
 		actionMode.addItemWithWidth(delete, R.drawable.msg_delete, AndroidUtilities.dp(54), getString(R.string.Delete));
 	}
@@ -1487,23 +1484,15 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
 
         ThemeDescription.ThemeDescriptionDelegate cellDelegate = this::cellDelegateThemeColors;
 
-
 //		themeDescriptions.add(new ThemeDescription(actionBar, ThemeDescription.FLAG_BACKGROUND, null, null, null, null, Theme.key_actionBarDefault));
 
-
-
-
 		themeDescriptions.add(new ThemeDescription(listView, 0, new Class[]{LoadingCell.class}, new String[]{"progressBar"}, null, null, null, Theme.key_progressCircle));
-
 
 		if (floatingButton != null) {
 			themeDescriptions.add(new ThemeDescription(floatingButton.imageView, ThemeDescription.FLAG_IMAGECOLOR, null, null, null, null, Theme.key_chats_actionIcon));
 			themeDescriptions.add(new ThemeDescription(floatingButton.imageView, ThemeDescription.FLAG_BACKGROUNDFILTER, null, null, null, null, Theme.key_chats_actionBackground));
 			themeDescriptions.add(new ThemeDescription(floatingButton.imageView, ThemeDescription.FLAG_BACKGROUNDFILTER | ThemeDescription.FLAG_DRAWABLESELECTEDSTATE, null, null, null, null, Theme.key_chats_actionPressedBackground));
 		}
-
-
-
 
 		return themeDescriptions;
 	}
@@ -1897,8 +1886,6 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
 		NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.callTabsVisibleToggled);
 	}
 
-
-
 	/* Blur */
 
 	@Nullable
@@ -1987,11 +1974,9 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
         keys.add(Theme.key_actionBarDefault);
     }
 
-
 public static void z(org.telegram.ui.CallLogActivity p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
         p0.fillItems(p1, p2);
     }
-
 
         public static /* synthetic */ void lambda$showCallLinkSheet$21(TLObject tLObject, String[] strArr, FrameLayout frameLayout, final LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
         if (tLObject instanceof TL_phone.exportedGroupCallInvite) {
@@ -2019,7 +2004,6 @@ public static void z(org.telegram.ui.CallLogActivity p0, java.util.ArrayList p1,
         }
     }
 
-
         public /* synthetic */ void lambda$getCalls$14(org.telegram.tgnet.TLRPC.TL_error r17, org.telegram.tgnet.TLObject r18) {
         /*
             Method dump skipped, instructions count: 640
@@ -2028,13 +2012,11 @@ public static void z(org.telegram.ui.CallLogActivity p0, java.util.ArrayList p1,
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.CallLogActivity.lambda$getCalls$14(org.telegram.tgnet.TLRPC$TL_error, org.telegram.tgnet.TLObject):void");
     }
 
-
         public static /* synthetic */ void lambda$showCallLinkSheet$26(Context context, String[] strArr) {
         QRCodeBottomSheet qRCodeBottomSheet = new QRCodeBottomSheet(context, LocaleController.getString(R.string.InviteByQRCode), strArr[0], LocaleController.getString(R.string.QRCodeLinkGroupCall), false);
         qRCodeBottomSheet.setCenterAnimation(R.raw.qr_code_logo);
         qRCodeBottomSheet.show();
     }
-
 
         public static /* synthetic */ void lambda$createCallLink$30(TLObject tLObject, AlertDialog alertDialog, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, Theme.ResourcesProvider resourcesProvider, Runnable runnable) {
         if (tLObject instanceof TL_phone.exportedGroupCallInvite) {
@@ -2046,12 +2028,10 @@ public static void z(org.telegram.ui.CallLogActivity p0, java.util.ArrayList p1,
         AndroidUtilities.runOnUIThread(runnable);
     }
 
-
         public static /* synthetic */ void lambda$showCallLinkSheet$25(String[] strArr, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
         AndroidUtilities.addToClipboard(strArr[0]);
         of4.w(BulletinFactory.of(bottomSheet.topBulletinContainer, resourcesProvider), R.string.LinkCopied);
     }
-
 
         public static /* synthetic */ void lambda$showCallLinkSheet$24(TLRPC.InputGroupCall inputGroupCall, int i, String[] strArr, FrameLayout frameLayout, LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
         TL_phone.toggleGroupCallSettings togglegroupcallsettings = new TL_phone.toggleGroupCallSettings();
@@ -2059,7 +2039,6 @@ public static void z(org.telegram.ui.CallLogActivity p0, java.util.ArrayList p1,
         togglegroupcallsettings.reset_invite_hash = true;
         ConnectionsManager.getInstance(i).sendRequest(togglegroupcallsettings, new v70(inputGroupCall, i, strArr, frameLayout, linksTextView, bottomSheet, resourcesProvider));
     }
-
 
         public static /* synthetic */ void lambda$showCallLinkSheet$28(Context context, String str, String[] strArr, Theme.ResourcesProvider resourcesProvider, final BottomSheet bottomSheet, View view) {
         new ShareAlert(context, null, str, false, strArr[0], false, resourcesProvider) { // from class: org.telegram.ui.CallLogActivity.8

@@ -160,7 +160,7 @@ public abstract class zh4 {
     public static boolean j(int i, long j) {
         if (j != 0 && b()) {
             try {
-                TLRPC.Dialog dialog = (TLRPC.Dialog) MessagesController.getInstance(i).dialogs_dict.f(j);
+                TLRPC.Dialog dialog = (TLRPC.Dialog) MessagesController.getInstance(i).dialogs_dict.get(j);
                 if (dialog != null) {
                     if (dialog.folder_id != 0) {
                         return true;

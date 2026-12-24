@@ -862,4 +862,8 @@ public class pw3 implements hm5, z45, ma6, OnCompleteListener, pb5 {
     public /* synthetic */ pw3(byte b) {
         this.a = b;
     }
+
+    public pw3(byte b) {
+        this.a = b;
+    }
 }

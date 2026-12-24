@@ -59,7 +59,7 @@ import org.telegram.ui.Opexgram.o;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.wd;
 import org.telegram.ui.Opexgram.xz;
-import j$.util.Objects;
+import java.util.Objects;
 import java.util.Iterator;
 
 public class BoostRepository {
@@ -927,11 +927,9 @@ public class BoostRepository {
         }), ConnectionsManager.RequestFlagInvokeAfter | ConnectionsManager.RequestFlagFailOnServerErrors);
     }
 
-
     public static /* synthetic */ void lambda$loadChatParticipants$41(MessagesController messagesController, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o(tLObject, messagesController, callback, (byte) 11));
     }
-
 
         public static /* synthetic */ void lambda$getGiveawayInfo$46(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, Utilities.Callback callback2) {
         if (tL_error != null) {

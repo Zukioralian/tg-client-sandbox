@@ -18,9 +18,6 @@ public final class fd6 {
         d = new fd6[]{fd6Var, fd6Var2, fd6Var3};
     }
 
-    public static fd6 valueOf(String str) {
-        return (fd6) Enum.valueOf(fd6.class, str);
-    }
 
     public static fd6[] values() {
         return (fd6[]) d.clone();

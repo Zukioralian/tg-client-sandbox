@@ -100,7 +100,7 @@ import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.wl;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.z9;
-import j$.util.Objects;
+import java.util.Objects;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_stars;
@@ -169,7 +169,6 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
         linearLayout.setClickable(true);
         headerItem = UItem.asCustom(-1, linearLayout);
 
-
         slider = new StarsReactionsSheet.StarsSlider(context, resourcesProvider) {
             @Override
             public void onValueChanged(int value) {
@@ -207,7 +206,6 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
         setSliderValues();
 
         linearLayout.addView(slider, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.NO_GRAVITY, 0, -40, 0, -48));
-
 
         LinearLayout horizontalLayout = new LinearLayout(context);
         horizontalLayout.setOrientation(LinearLayout.HORIZONTAL);
@@ -297,8 +295,6 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
             linearLayout.addView(topBidderCells[a], LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
         }
 
-
-
         buttonView = new ButtonWithCounterView(context, resourcesProvider) {
             @Override
             public boolean dispatchTouchEvent(MotionEvent ev) {
@@ -320,7 +316,6 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
 
         });
 
-
         if (auction.auctionUserState.bid_amount > 0) {
             slider.setValue((int) auction.auctionUserState.bid_amount);
         } else {
@@ -328,7 +323,6 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
         }
 
         updateTable(false);
-
 
         recyclerListView.setOverScrollMode(View.OVER_SCROLL_NEVER);
         balanceCloud = new BalanceCloud(context, currentAccount, resourcesProvider);
@@ -579,7 +573,6 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
         }
     }
 
-
     private void updateSelfBidderHeader(boolean animated) {
         boolean winning = false, outbid = false;
         GiftAuctionController.Auction.BidStatus bidStatus = auction.getBidStatus();
@@ -679,7 +672,6 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
         updateTable(isOpenAnimationEnd);
     }
 
-
     private boolean isOpenAnimationEnd;
 
     @Override
@@ -754,7 +746,6 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
         }
     }
 
-
     private boolean bidIsPending;
 
     private void sendBid(int amount) {
@@ -816,7 +807,6 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
 
         bulletinContainer.setTranslationY(Math.max(0, shadowDrawable.getBounds().top + containerView.getY() - bulletinContainer.getMeasuredHeight() + dp(10)));
     }
-
 
     private void showCustomPlaceABid() {
         final Context context = getContext();
@@ -1055,7 +1045,6 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
             placeTextView.invalidate();
         }
     }
-
 
 public static void t0(org.telegram.ui.Gifts.AuctionBidSheet p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
         p0.fillItems(p1, p2);

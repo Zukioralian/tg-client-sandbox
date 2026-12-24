@@ -139,4 +139,8 @@ public abstract class am7 extends mi7 implements List, RandomAccess {
     public final Object set(int i, Object obj) {
         throw new UnsupportedOperationException();
     }
+
+    public am7(byte b) {
+        super(b);
+    }
 }

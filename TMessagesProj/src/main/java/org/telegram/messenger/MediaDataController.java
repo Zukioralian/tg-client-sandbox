@@ -10899,15 +10899,15 @@ public class MediaDataController extends BaseController {
         public /* synthetic */ void lambda$saveDraftReplyMessage$194(long j, long j2, TLRPC.Message message) {
         TLRPC.InputReplyTo inputReplyTo;
         String sb;
-        m33 m33Var = (m33) this.drafts.f(j);
+        m33 m33Var = (m33) this.drafts.get(j);
         TLRPC.DraftMessage draftMessage = m33Var != null ? (TLRPC.DraftMessage) m33Var.f(j2) : null;
         if (draftMessage == null || (inputReplyTo = draftMessage.reply_to) == null || inputReplyTo.reply_to_msg_id != message.id) {
             return;
         }
-        m33 m33Var2 = (m33) this.draftMessages.f(j);
+        m33 m33Var2 = (m33) this.draftMessages.get(j);
         if (m33Var2 == null) {
             m33Var2 = new m33();
-            this.draftMessages.k(j, m33Var2);
+            this.draftMessages.put(j, m33Var2);
         }
         m33Var2.k(j2, message);
         SerializedData serializedData = new SerializedData(message.getObjectSize());
@@ -11341,7 +11341,7 @@ public class MediaDataController extends BaseController {
 
 
         public /* synthetic */ void lambda$toggleStickerSetInternal$116(TLRPC.StickerSet stickerSet, int i) {
-        this.removingStickerSetsUndos.l(stickerSet.id);
+        this.removingStickerSetsUndos.remove(stickerSet.id);
         loadStickers(i, false, true, false, new lc3(this, stickerSet, (byte) 1));
     }
 
@@ -11381,10 +11381,10 @@ public class MediaDataController extends BaseController {
             markSetUninstalling(((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.id, false);
             ((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.archived = false;
             this.stickerSets[i].add(iArr[i2], (TLRPC.TL_messages_stickerSet) arrayList.get(i2));
-            this.stickerSetsById.k(((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.id, (TLRPC.TL_messages_stickerSet) arrayList.get(i2));
-            this.installedStickerSetsById.k(((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.id, (TLRPC.TL_messages_stickerSet) arrayList.get(i2));
+            this.stickerSetsById.put(((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.id, (TLRPC.TL_messages_stickerSet) arrayList.get(i2));
+            this.installedStickerSetsById.put(((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.id, (TLRPC.TL_messages_stickerSet) arrayList.get(i2));
             this.stickerSetsByName.put(((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.short_name, (TLRPC.TL_messages_stickerSet) arrayList.get(i2));
-            this.removingStickerSetsUndos.l(((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.id);
+            this.removingStickerSetsUndos.remove(((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.id);
         }
         ArrayList<TLRPC.TL_messages_stickerSet> arrayList2 = this.stickerSets[i];
         int i3 = this.loadDate[i];
@@ -11444,7 +11444,7 @@ public class MediaDataController extends BaseController {
         if (arrayList == null) {
             if (topicKey != null) {
                 this.botKeyboards.remove(topicKey);
-                this.botDialogKeyboards.l(topicKey.dialogId);
+                this.botDialogKeyboards.remove(topicKey.dialogId);
                 getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.botKeyboardDidLoad, null, topicKey);
                 return;
             }
@@ -11453,10 +11453,10 @@ public class MediaDataController extends BaseController {
         for (int i = 0; i < arrayList.size(); i++) {
             int intValue = ((Integer) arrayList.get(i)).intValue();
             long j = intValue;
-            MessagesStorage.TopicKey topicKey2 = (MessagesStorage.TopicKey) this.botKeyboardsByMids.f(j);
+            MessagesStorage.TopicKey topicKey2 = (MessagesStorage.TopicKey) this.botKeyboardsByMids.get(j);
             if (topicKey2 != null) {
                 this.botKeyboards.remove(topicKey2);
-                ArrayList arrayList2 = (ArrayList) this.botDialogKeyboards.f(topicKey2.dialogId);
+                ArrayList arrayList2 = (ArrayList) this.botDialogKeyboards.get(topicKey2.dialogId);
                 if (arrayList2 != null) {
                     int i2 = 0;
                     while (i2 < arrayList2.size()) {
@@ -11468,10 +11468,10 @@ public class MediaDataController extends BaseController {
                         i2++;
                     }
                     if (arrayList2.isEmpty()) {
-                        this.botDialogKeyboards.l(topicKey2.dialogId);
+                        this.botDialogKeyboards.remove(topicKey2.dialogId);
                     }
                 }
-                this.botKeyboardsByMids.l(j);
+                this.botKeyboardsByMids.remove(j);
                 getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.botKeyboardDidLoad, null, topicKey2);
             }
         }
@@ -11493,7 +11493,7 @@ public class MediaDataController extends BaseController {
 
         public /* synthetic */ void lambda$processLoadedDiceStickers$88(String str, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
         this.diceStickerSetsByEmoji.put(str, tL_messages_stickerSet);
-        this.diceEmojiStickerSetsById.k(tL_messages_stickerSet.set.id, str);
+        this.diceEmojiStickerSetsById.put(tL_messages_stickerSet.set.id, str);
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.diceStickersDidLoad, str);
     }
 

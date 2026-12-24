@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import java.util.Iterator;
 import android.media.ResourceBusyException;
 import android.media.UnsupportedSchemeException;
 import android.os.Build;
@@ -316,7 +317,7 @@ public final class vb1 implements jl1 {
         int i = this.r;
         Set set = this.v;
         if (c && !set.isEmpty()) {
-            tr6 it = ek2.q(set).iterator();
+            Iterator it = ek2.q(set).iterator();
             while (it.hasNext()) {
                 ((dl1) it.next()).c(null);
             }
@@ -329,12 +330,12 @@ public final class vb1 implements jl1 {
         if (c(f) && z2) {
             Set set2 = this.t;
             if (!set2.isEmpty()) {
-                tr6 it2 = ek2.q(set2).iterator();
+                Iterator it2 = ek2.q(set2).iterator();
                 while (it2.hasNext()) {
                     ((ub1) it2.next()).release();
                 }
                 if (!set.isEmpty()) {
-                    tr6 it3 = ek2.q(set).iterator();
+                    Iterator it3 = ek2.q(set).iterator();
                     while (it3.hasNext()) {
                         ((dl1) it3.next()).c(null);
                     }
@@ -385,7 +386,7 @@ public final class vb1 implements jl1 {
                 ((sb1) arrayList.get(i2)).c(null);
             }
         }
-        tr6 it = ek2.q(this.t).iterator();
+        Iterator it = ek2.q(this.t).iterator();
         while (it.hasNext()) {
             ((ub1) it.next()).release();
         }

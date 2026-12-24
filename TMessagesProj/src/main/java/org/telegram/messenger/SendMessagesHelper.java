@@ -13002,7 +13002,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
         public /* synthetic */ void lambda$prepareImportHistory$114(HashMap hashMap, long j, ImportingHistory importingHistory, MessagesStorage.LongCallback longCallback) {
         this.importingHistoryFiles.putAll(hashMap);
-        this.importingHistoryMap.k(j, importingHistory);
+        this.importingHistoryMap.put(j, importingHistory);
         getFileLoader().uploadFile(importingHistory.historyPath, false, true, 0L, 67108864, true);
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.historyImportProgressChanged, Long.valueOf(j));
         longCallback.run(j);

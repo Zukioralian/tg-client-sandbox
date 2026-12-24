@@ -18,9 +18,6 @@ public final class uq6 implements Executor {
         b = new Handler(Looper.getMainLooper());
     }
 
-    public static uq6 valueOf(String str) {
-        return (uq6) Enum.valueOf(uq6.class, str);
-    }
 
     public static uq6[] values() {
         return (uq6[]) c.clone();

@@ -158,7 +158,7 @@ import org.telegram.ui.Opexgram.rq5;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.z4;
-import j$.util.Comparator$CC;
+
 import org.telegram.ui.Cells.ShareDialogCell;
 import org.telegram.ui.Components.OpexgramStatusDrawable;
 
@@ -1294,14 +1294,12 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
 
     int thumbSize;
 
-
     // BADGE_SIZE = BADGE_TEXT_PADDING * 2 + BADGE_TEXT_MIN_WIDTH;
     private static final float BADGE_SIZE = 20.666f;
     private static final float BADGE_TEXT_PADDING = 6.333f;
     private static final float BADGE_TEXT_MIN_WIDTH = 8f;
     private static final float BADGE_GAP = 25 - BADGE_TEXT_MIN_WIDTH;
     private static final float BADGE_MARGIN = 15.666f;
-
 
     private static final float BADGE_DRAWABLE_SIZE = 16;
     private static final float BADGE_DRAWABLE_OFFSET = (BADGE_SIZE - BADGE_DRAWABLE_SIZE) / 2f;
@@ -2496,7 +2494,6 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
 
         animatedEmojiStackName = AnimatedEmojiSpan.update(AnimatedEmojiDrawable.CACHE_TYPE_MESSAGES, this, animatedEmojiStackName, nameLayout);
 
-
         int messageWidth;
         int avatarLeft;
         int avatarTop;
@@ -2801,7 +2798,6 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             messageTop += dp(20);
         }
         animatedEmojiStack2 = AnimatedEmojiSpan.update(AnimatedEmojiDrawable.CACHE_TYPE_MESSAGES, this, animatedEmojiStack2, messageNameLayout);
-
 
         try {
             buttonCreated = false;
@@ -4185,7 +4181,6 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 needInvalidate = true;
             }
 
-
             if (drawNameLock) {
                 setDrawableBounds(Theme.dialogs_lockDrawable, nameLockLeft, nameLockTop);
                 Theme.dialogs_lockDrawable.draw(canvas);
@@ -4257,7 +4252,6 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                     pd.setBounds(dx, dy,
                         dx + pd.getIntrinsicWidth(),
                         dy + pd.getIntrinsicHeight());
-
 
                     int a = timeTextPaint.getAlpha();
                     timeTextPaint.setAlpha(27);
@@ -4450,7 +4444,6 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                     setDrawableBounds(Theme.dialogs_forum_arrowDrawable, AndroidUtilities.rectTmp.right - dp(18), AndroidUtilities.rectTmp.top + (AndroidUtilities.rectTmp.height() - Theme.dialogs_forum_arrowDrawable.getIntrinsicHeight()) / 2f);
                     Theme.dialogs_forum_arrowDrawable.draw(canvas);
                 }
-
 
                 canvas.translate(buttonLeft, buttonTop);
                 if (!spoilers2.isEmpty()) {
@@ -5059,7 +5052,6 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         }
     }
 
-
     private int reorderGradientLastColor;
     private Paint reorderGradientPaint;
     private Paint getPaintReorderGradient() {
@@ -5326,7 +5318,6 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                             }
                         }
                     }
-
 
                     if (rightFragmentOpenedProgress != 0) {
                         canvas.restore();
@@ -6240,7 +6231,6 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         return super.onTouchEvent(event);
     }
 
-
     public void setClipProgress(float value) {
         clipProgress = value;
         invalidate();
@@ -6305,13 +6295,11 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         public boolean lastDrawnPinned;
         public boolean lastDrawnHasCall;
 
-
         public float typingProgres;
         public boolean typingOutToTop;
         public int lastKnownTypingType;
         boolean waitngNewMessageFroTypingAnimation = false;
         long startWaitingTime;
-
 
         public boolean update() {
             TLRPC.Dialog dialog = MessagesController.getInstance(currentAccount).dialogs_dict.get(currentDialogId);
@@ -6630,13 +6618,11 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         }
     }
 
-
     public boolean isHiddenArchiveCollapsed() {
         PullForegroundDrawable pullForegroundDrawable;
         DialogsActivity dialogsActivity;
         return isDialogFolder() && this.translationX == 0.0f && (pullForegroundDrawable = this.archivedChatsDrawable) != null && pullForegroundDrawable.getPullProgress() <= 0.0f && (dialogsActivity = this.parentFragment) != null && dialogsActivity.hasHiddenArchive();
     }
-
 
         public /* synthetic */ void lambda$showPremiumBlocked$5(Object[] objArr) {
         updatePremiumBlocked(true);

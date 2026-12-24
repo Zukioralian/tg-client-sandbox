@@ -87,8 +87,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import j$.util.Comparator$CC;
-import j$.util.Comparator$EL;
+
 import java.util.Iterator;
 import org.telegram.ui.Opexgram.b70;
 import org.telegram.ui.Opexgram.ce;
@@ -588,8 +587,6 @@ public class StarsController {
         b.createSimpleBulletin(R.raw.error, BulletinFactory.errorText(err)).show();
     }
 
-
-
     // ===== STAR TRANSACTIONS =====
 
     public static final int ALL_TRANSACTIONS = 0;
@@ -665,8 +662,6 @@ public class StarsController {
     public boolean hasTransactions(int type) {
         return balanceAvailable() && !transactions[type].isEmpty();
     }
-
-
 
     // ===== STAR SUBSCRIPTIONS =====
 
@@ -749,7 +744,6 @@ public class StarsController {
     public boolean hasInsufficientSubscriptions() {
         return !insufficientSubscriptions.isEmpty();
     }
-
 
     public Theme.ResourcesProvider getResourceProvider() {
         BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
@@ -1803,8 +1797,6 @@ public class StarsController {
         }));
     }
 
-
-
     // ===== STAR REACTIONS =====
 
     public static final long REACTIONS_TIMEOUT = 5_000;
@@ -2258,7 +2250,6 @@ public class StarsController {
         return currentPendingReactions.amount;
     }
 
-
     // ===== STAR GIFTS =====
 
     public boolean giftsLoading, giftsLoaded;
@@ -2361,7 +2352,6 @@ public class StarsController {
                         time = cursor.longValue(2);
                     }
                 }
-
 
                 final ArrayList<Long> usersToLoad = new ArrayList<>();
                 final ArrayList<Long> chatsToLoad = new ArrayList<>();
@@ -4238,8 +4228,6 @@ public class StarsController {
         }
     }
 
-
-
     public static final long PAID_MESSAGES_TIMEOUT = 3_000;
     private class PaidMessagesToast {
 
@@ -4627,12 +4615,10 @@ public class StarsController {
         return balance.asNano() >= amount.asNano();
     }
 
-
         public /* synthetic */ void lambda$subscribeTo$74(boolean[] zArr, String str, TLRPC.ChatInvite chatInvite, boolean[] zArr2, Utilities.Callback2 callback2, Utilities.Callback callback) {
         zArr[0] = true;
         payAfterConfirmed(str, chatInvite, new m16(zArr2, callback2, callback));
     }
-
 
         public void lambda$buyGift$48(List list, Utilities.Callback2 callback2, TLRPC.TL_inputStorePaymentStarsGift tL_inputStorePaymentStarsGift, TL_stars.TL_starsGiftOption tL_starsGiftOption, kw kwVar, Activity activity) {
         if (list.isEmpty()) {
@@ -4652,12 +4638,10 @@ public class StarsController {
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_payments_canPurchaseStore, new qz(n15Var, kwVar, callback2, activity, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentStarsGift, list, (byte) 5));
     }
 
-
         public /* synthetic */ void lambda$getStarGift$114(boolean[] zArr, NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr) {
         zArr[0] = true;
         NotificationCenter.getInstance(this.currentAccount).removeObserver(notificationCenterDelegateArr[0], NotificationCenter.starGiftsLoaded);
     }
-
 
         public /* synthetic */ void lambda$payAfterConfirmed$83(TLObject tLObject, MessageObject messageObject, TLRPC.InputInvoice inputInvoice, Utilities.Callback callback, BulletinFactory bulletinFactory, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.TL_payments_paymentFormStars) {
@@ -4670,7 +4654,6 @@ public class StarsController {
         x93.u(R.string.UnknownErrorCode, new Object[]{tL_error != null ? tL_error.text : "FAILED_GETTING_FORM"}, bulletinFactory, R.raw.error);
     }
 
-
         public /* synthetic */ void lambda$subscribeTo$78(boolean[] zArr, Utilities.Callback2 callback2) {
         this.paymentFormOpened = false;
         if (zArr[0] || callback2 == null) {
@@ -4680,11 +4663,9 @@ public class StarsController {
         zArr[0] = true;
     }
 
-
         public /* synthetic */ void lambda$updateMediaPrice$93(TLObject tLObject) {
         MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
     }
-
 
         public /* synthetic */ void lambda$getBalance$0(TLObject tLObject, Runnable runnable) {
         boolean z;
@@ -4756,7 +4737,6 @@ public class StarsController {
         }
     }
 
-
         public /* synthetic */ void lambda$loadTransactions$17(int i, TLObject tLObject) {
         this.loading[i] = false;
         if (tLObject instanceof TL_stars.StarsStatus) {
@@ -4774,7 +4754,6 @@ public class StarsController {
         }
     }
 
-
         public /* synthetic */ void lambda$loadStarGifts$103(ArrayList arrayList, Integer num, Long l, ArrayList arrayList2, ArrayList arrayList3) {
         MessagesController.getInstance(this.currentAccount).putUsers(arrayList2, true);
         MessagesController.getInstance(this.currentAccount).putChats(arrayList3, true);
@@ -4783,17 +4762,16 @@ public class StarsController {
         this.gifts.addAll(arrayList);
         this.birthdaySortedGifts.clear();
         this.birthdaySortedGifts.addAll(this.gifts);
-        Collections.sort(this.birthdaySortedGifts, Comparator$EL.thenComparingInt(Comparator$CC.comparingInt(new ce((byte) 12)), new ce((byte) 13)));
+        Collections.sort(this.birthdaySortedGifts, Comparator.comparingInt(new ce((byte) 12)).thenComparingInt(new ce((byte) 13)));
         this.sortedGifts.clear();
         this.sortedGifts.addAll(this.gifts);
-        Collections.sort(this.sortedGifts, Comparator$CC.comparingInt(new ce((byte) 14)));
+        Collections.sort(this.sortedGifts, Comparator.comparingInt(new ce((byte) 14)));
         this.giftsHash = num.intValue();
         this.giftsRemoteTime = l.longValue();
         this.giftsLoading = false;
         NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.starGiftsLoaded, new Object[0]);
         loadStarGifts();
     }
-
 
         public /* synthetic */ void lambda$getResellingGiftForm$135(TLObject tLObject, TLRPC.TL_error tL_error, Utilities.Callback callback) {
         if (tLObject instanceof TLRPC.TL_payments_paymentFormStarGift) {
@@ -4804,7 +4782,6 @@ public class StarsController {
         }
     }
 
-
         public /* synthetic */ void lambda$openPaymentForm$72(boolean[] zArr, Utilities.Callback callback) {
         this.paymentFormOpened = false;
         if (zArr[0] || callback == null) {
@@ -4813,7 +4790,6 @@ public class StarsController {
         callback.run("cancelled");
         zArr[0] = true;
     }
-
 
         public /* synthetic */ void lambda$beforeSendingFinalRequest$153(HashSet hashSet, Runnable runnable) {
         Iterator it = hashSet.iterator();

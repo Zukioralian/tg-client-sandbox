@@ -176,7 +176,7 @@ public class di implements ty2, il2, c53, y42 {
             ek2Var = wj2Var.b();
             wj2Var.a = ek2Var;
         }
-        tr6 it = ek2Var.iterator();
+        Iterator it = ek2Var.iterator();
         while (it.hasNext()) {
             Map.Entry entry = (Map.Entry) it.next();
             String str = (String) entry.getKey();

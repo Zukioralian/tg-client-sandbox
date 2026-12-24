@@ -100,7 +100,7 @@ import org.telegram.ui.Opexgram.vg5;
 import org.telegram.ui.Opexgram.y4;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.ui.Opexgram.z4;
-import j$.util.Objects;
+import java.util.Objects;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Stories.bots.BotPreviewsEditContainer;
@@ -114,7 +114,6 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
         }
         return false;
     }
-
 
     private final BaseFragment fragment;
     private final int currentAccount;
@@ -692,7 +691,6 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
             return false;
         }
 
-
         private StoriesController.BotPreviewsList list;
 
         private boolean columnsAnimation;
@@ -1254,7 +1252,6 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
                 return new RecyclerListView.Holder(cell);
             }
 
-
             private int columnsCount() {
                 if (this == supportingAdapter) return animateToColumnsCount;
                 return columnsCount;
@@ -1599,7 +1596,6 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
             }
             return false;
         }
-
 
         public int getNextMediaColumnsCount(int mediaColumnsCount, boolean up) {
             int newColumnsCount = mediaColumnsCount + (!up ? 1 : -1);
@@ -2033,11 +2029,9 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
         }
     }
 
-
 public static void a(org.telegram.ui.Stories.bots.BotPreviewsEditContainer p0, android.animation.ValueAnimator p1) {
         p0.lambda$updateTabs$3(p1);
     }
-
 
     public /* synthetic */ void lambda$updateTabs$3(ValueAnimator valueAnimator) {
         this.tabsAlpha = ((Float) valueAnimator.getAnimatedValue()).floatValue();

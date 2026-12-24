@@ -1254,8 +1254,8 @@ public class SavedMessagesController {
                     update();
                 }
             }
-            ArrayList arrayList = (ArrayList) this.checkMessagesCallbacks.f(j);
-            this.checkMessagesCallbacks.l(j);
+            ArrayList arrayList = (ArrayList) this.checkMessagesCallbacks.get(j);
+            this.checkMessagesCallbacks.remove(j);
             if (arrayList != null) {
                 for (int i = 0; i < arrayList.size(); i++) {
                     ((Utilities.Callback) arrayList.get(i)).run(Boolean.valueOf(z));

@@ -22,9 +22,6 @@ public final class t55 implements Parcelable {
         throw new s55(x93.j("PublicKeyCredentialType ", str, " not supported"));
     }
 
-    public static t55 valueOf(String str) {
-        return (t55) Enum.valueOf(t55.class, str);
-    }
 
     public static t55[] values() {
         return (t55[]) a.clone();
@@ -35,7 +32,6 @@ public final class t55 implements Parcelable {
         return 0;
     }
 
-    @Override // java.lang.Enum
     public final String toString() {
         return "public-key";
     }

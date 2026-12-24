@@ -4297,9 +4297,9 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
                         TLObject tLObject = this.participants.get(i6);
                         if (tLObject instanceof TLRPC.ChannelParticipant) {
                             long peerId = MessageObject.getPeerId(((TLRPC.ChannelParticipant) tLObject).peer);
-                            if (this.contactsMap.f(peerId) != null || this.botsMap.f(peerId) != null || ((this.selectType == 1 && peerId > 0 && UserObject.isDeleted(getMessagesController().getUser(Long.valueOf(peerId)))) || ((m33Var2 = this.ignoredUsers) != null && m33Var2.h(peerId) >= 0))) {
+                            if (this.contactsMap.get(peerId) != null || this.botsMap.get(peerId) != null || ((this.selectType == 1 && peerId > 0 && UserObject.isDeleted(getMessagesController().getUser(Long.valueOf(peerId)))) || ((m33Var2 = this.ignoredUsers) != null && m33Var2.h(peerId) >= 0))) {
                                 this.participants.remove(i6);
-                                this.participantsMap.l(peerId);
+                                this.participantsMap.remove(peerId);
                             }
                             i6++;
                         } else {

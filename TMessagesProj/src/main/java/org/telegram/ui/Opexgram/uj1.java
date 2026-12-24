@@ -14,9 +14,6 @@ public final class uj1 implements Executor {
         b = new uj1[]{uj1Var};
     }
 
-    public static uj1 valueOf(String str) {
-        return (uj1) Enum.valueOf(uj1.class, str);
-    }
 
     public static uj1[] values() {
         return (uj1[]) b.clone();
@@ -27,7 +24,6 @@ public final class uj1 implements Executor {
         runnable.run();
     }
 
-    @Override // java.lang.Enum
     public final String toString() {
         return "MoreExecutors.directExecutor()";
     }

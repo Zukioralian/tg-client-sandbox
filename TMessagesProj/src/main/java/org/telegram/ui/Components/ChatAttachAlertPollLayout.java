@@ -3499,7 +3499,7 @@ public static void o(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, an
                                 int i4 = this.poll2vLimitDurationTimeRow;
                                 updateRows();
                                 if (i4 < 0) {
-                                    androidx.recyclerview.widget.q findViewHolderForAdapterPosition = this.listView.findViewHolderForAdapterPosition(this.poll2vLimitDurationRow);
+                                    RecyclerView.ViewHolder findViewHolderForAdapterPosition = this.listView.findViewHolderForAdapterPosition(this.poll2vLimitDurationRow);
                                     if (findViewHolderForAdapterPosition != null) {
                                         View view2 = findViewHolderForAdapterPosition.itemView;
                                         if (view2 instanceof PollCreateCheckCell) {
@@ -3516,7 +3516,7 @@ public static void o(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, an
                                 updateRows();
                                 this.listView.setItemAnimator(this.itemAnimator);
                                 this.listAdapter.notifyItemRangeRemoved(i5, 3);
-                                androidx.recyclerview.widget.q findViewHolderForAdapterPosition2 = this.listView.findViewHolderForAdapterPosition(this.poll2vLimitDurationRow);
+                                RecyclerView.ViewHolder findViewHolderForAdapterPosition2 = this.listView.findViewHolderForAdapterPosition(this.poll2vLimitDurationRow);
                                 if (findViewHolderForAdapterPosition2 != null) {
                                     View view3 = findViewHolderForAdapterPosition2.itemView;
                                     if (view3 instanceof PollCreateCheckCell) {
@@ -3564,7 +3564,7 @@ public static void o(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, an
                             int childCount = this.listView.getChildCount();
                             while (r1 < childCount) {
                                 RecyclerListView recyclerListView = this.listView;
-                                androidx.recyclerview.widget.q childViewHolder = recyclerListView.getChildViewHolder(recyclerListView.getChildAt(r1));
+                                RecyclerView.ViewHolder childViewHolder = recyclerListView.getChildViewHolder(recyclerListView.getChildAt(r1));
                                 if (childViewHolder.getItemViewType() == 5) {
                                     ((PollEditTextCell) childViewHolder.itemView).setCheckboxMultiselect(this.multipleChoise, true);
                                 }
@@ -3594,7 +3594,7 @@ public static void o(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, an
                                 this.allowRevoting = false;
                                 int i9 = this.poll2vAllowRevotingRow;
                                 if (i9 >= 0) {
-                                    androidx.recyclerview.widget.q findViewHolderForAdapterPosition3 = this.listView.findViewHolderForAdapterPosition(i9);
+                                    RecyclerView.ViewHolder findViewHolderForAdapterPosition3 = this.listView.findViewHolderForAdapterPosition(i9);
                                     if (findViewHolderForAdapterPosition3 != null) {
                                         ((PollCreateCheckCell) findViewHolderForAdapterPosition3.itemView).setChecked(false);
                                     } else {
@@ -3633,7 +3633,7 @@ public static void o(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, an
                     this.hintView.hide();
                 }
                 for (int i12 = this.answerStartRow; i12 < this.answerStartRow + this.answersCount; i12++) {
-                    androidx.recyclerview.widget.q findViewHolderForAdapterPosition4 = this.listView.findViewHolderForAdapterPosition(i12);
+                    RecyclerView.ViewHolder findViewHolderForAdapterPosition4 = this.listView.findViewHolderForAdapterPosition(i12);
                     if (findViewHolderForAdapterPosition4 != null) {
                         View view4 = findViewHolderForAdapterPosition4.itemView;
                         if (view4 instanceof PollEditTextCell) {

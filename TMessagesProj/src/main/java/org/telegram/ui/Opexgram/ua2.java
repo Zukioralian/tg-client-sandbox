@@ -1,0 +1,56 @@
+package org.telegram.ui.Opexgram;
+
+import org.json.JSONArray;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.GramWallet;
+import org.telegram.ui.Wallet.GramWalletTonConnect;
+
+/* loaded from: classes4.dex */
+public final /* synthetic */ class ua2 implements Utilities.Callback2 {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ GramWalletTonConnect b;
+    public final /* synthetic */ TL_wallet.tonConnectSession c;
+    public final /* synthetic */ String d;
+    public final /* synthetic */ byte[] e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object g;
+    public final /* synthetic */ Object h;
+
+    public /* synthetic */ ua2(GramWalletTonConnect gramWalletTonConnect, Utilities.Callback2 callback2, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONArray jSONArray, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest) {
+        this.b = gramWalletTonConnect;
+        this.f = callback2;
+        this.c = tonconnectsession;
+        this.d = str;
+        this.e = bArr;
+        this.g = jSONArray;
+        this.h = tL_urlAuthResultRequest;
+    }
+
+    @Override // org.telegram.messenger.Utilities.Callback2
+    public final void run(Object obj, Object obj2) {
+        byte b = this.a;
+        Object obj3 = this.h;
+        Object obj4 = this.g;
+        Object obj5 = this.f;
+        switch (b) {
+            case 0:
+                this.b.lambda$approveSessionOnUIThread$25((Utilities.Callback) obj5, (GramWallet.SecretPhrase) obj4, this.c, this.d, this.e, (GramWalletTonConnect.ConnectRequest) obj3, (TL_wallet.tonConnectChallenge) obj, (TLRPC.TL_error) obj2);
+                break;
+            default:
+                this.b.lambda$prepareOauthSession$37((Utilities.Callback2) obj5, this.c, this.d, this.e, (JSONArray) obj4, (TLRPC.TL_urlAuthResultRequest) obj3, (GramWallet.SecretPhrase) obj, (String) obj2);
+                break;
+        }
+    }
+
+    public /* synthetic */ ua2(GramWalletTonConnect gramWalletTonConnect, Utilities.Callback callback, GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, GramWalletTonConnect.ConnectRequest connectRequest) {
+        this.b = gramWalletTonConnect;
+        this.f = callback;
+        this.g = secretPhrase;
+        this.c = tonconnectsession;
+        this.d = str;
+        this.e = bArr;
+        this.h = connectRequest;
+    }
+}

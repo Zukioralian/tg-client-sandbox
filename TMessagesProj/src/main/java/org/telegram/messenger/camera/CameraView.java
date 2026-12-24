@@ -108,7 +108,7 @@ import org.telegram.ui.Opexgram.v20;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.y4;
 import org.telegram.ui.Opexgram.yz4;
-import j$.util.Objects;
+import java.util.Objects;
 import java.lang.reflect.Array;
 import java.nio.Buffer;
 import org.telegram.messenger.camera.CameraController;
@@ -2195,7 +2195,6 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
             m4x4[15] = m3x3[8];
         }
 
-
         public void shutdown(int send) {
             Handler handler = getHandler();
             if (handler != null) {
@@ -2344,7 +2343,6 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
     protected void receivedAmplitude(double amplitude) {
 
     }
-
 
     private static class AudioBufferInfo {
         final static int MAX_SAMPLES = 10;
@@ -3421,16 +3419,13 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
 
     }
 
-
 public static void c(org.telegram.messenger.camera.CameraView p0, android.animation.ValueAnimator p1) {
         p0.lambda$showTexture$6(p1);
     }
 
-
     public /* synthetic */ void lambda$showTexture$6(ValueAnimator valueAnimator) {
         this.textureView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
-
 
         public /* synthetic */ void lambda$createCamera$11(int i, SurfaceTexture surfaceTexture) {
         CameraGLThread cameraGLThread = this.cameraThread;
@@ -3454,7 +3449,6 @@ public static void c(org.telegram.messenger.camera.CameraView p0, android.animat
             CameraController.getInstance().open(cameraSession, surfaceTexture, new n4((Object) this, i, (Object) cameraSession, (Object) cameraGLThread, (byte) 8), new a4((Object) this, (Object) cameraGLThread, i, (byte) 9));
         }
     }
-
 
         public /* synthetic */ void lambda$createCamera$10(CameraGLThread cameraGLThread, int i) {
         cameraGLThread.setCurrentSession(this.cameraSession[i], i);

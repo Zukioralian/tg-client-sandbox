@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import java.util.Iterator;
 import android.net.Uri;
 import android.os.SystemClock;
 import android.util.Pair;
@@ -99,7 +100,7 @@ public final class gf2 {
         eg2Var.getClass();
         HashMap hashMap = eg2Var.b;
         int size = hashMap.size();
-        tr6 it = ek2.q(hashMap.values()).iterator();
+        Iterator it = ek2.q(hashMap.values()).iterator();
         boolean z = false;
         int i = 0;
         while (it.hasNext()) {

@@ -61,7 +61,7 @@ import org.telegram.ui.Opexgram.le6;
 import org.telegram.ui.Opexgram.nm;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.xu0;
-import j$.util.Comparator$CC;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.telegram.messenger.LocaleController;
@@ -945,7 +945,6 @@ public class TranslateController extends BaseController {
             });
         });
     }
-
 
     public void cleanup() {
         cancelAllTranslations();
@@ -2320,7 +2319,6 @@ public class TranslateController extends BaseController {
             return length;
         }
 
-
         public static PollText fromMessage(MessageObject messageObject) {
             final TLRPC.MessageMedia media = MessageObject.getMedia(messageObject);
             if (media instanceof TLRPC.TL_messageMediaPoll) {
@@ -2559,11 +2557,9 @@ public class TranslateController extends BaseController {
 //        layout.setProgress(percent);
 //    }
 
-
 public static void c(org.telegram.messenger.TranslateController p0) {
         p0.loadTranslatingDialogsCached();
     }
-
 
         public /* synthetic */ void lambda$checkDialogMessageSure$10(ArrayList arrayList, ArrayList arrayList2) {
         TLRPC.Message message;
@@ -2585,7 +2581,6 @@ public static void c(org.telegram.messenger.TranslateController p0) {
         }
     }
 
-
         public /* synthetic */ void lambda$setDialogTranslateTo$0(long j, String str) {
         Boolean bool;
         synchronized (this) {
@@ -2597,7 +2592,6 @@ public static void c(org.telegram.messenger.TranslateController p0) {
         }
         NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogTranslate, Long.valueOf(j), bool);
     }
-
 
         public /* synthetic */ void lambda$invalidateTranslation$9(MessageObject messageObject, long j) {
         NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.messageTranslated, messageObject, Boolean.FALSE, Boolean.valueOf(isTranslatingDialog(j)));

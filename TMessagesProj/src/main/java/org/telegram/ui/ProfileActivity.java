@@ -443,9 +443,8 @@ import org.telegram.ui.Opexgram.yz4;
 import org.telegram.ui.Opexgram.z10;
 import org.telegram.ui.Opexgram.zh4;
 import org.telegram.ui.Opexgram.zy;
-import j$.util.Comparator$CC;
-import j$.util.Comparator$EL;
-import j$.util.Objects;
+
+import java.util.Objects;
 import java.util.Calendar;
 import java.util.Iterator;
 import java.util.WeakHashMap;
@@ -2845,7 +2844,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             myProfile = true;
             // AndroidUtilities.printStackTrace("myProfile flag debug");
         }
-
 
         if (sharedMediaPreloader != null && sharedMediaPreloader.getTopicId() != topicId) {
             sharedMediaPreloader.onDestroy(this);
@@ -10672,7 +10670,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-
     @Override
     public boolean canParentTabsSlide(MotionEvent ev, boolean forward) {
         return isSwipeBackEnabled(ev);
@@ -10872,7 +10869,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     public float getInternalVisibility() {
         return listView != null ? listView.getAlpha() : 0;
     }
-
 
     @Override
     public void onTransitionAnimationEnd(boolean isOpen, boolean backward) {
@@ -12118,7 +12114,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     }
                 }
 
-
                 boolean divider = false;
                 if (isBot && BotInvite.canInvite(user)) {
                     // a card of its own, before the balances and Add to Group: the divider closes it
@@ -12650,7 +12645,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
             setCollectibleGiftStatus(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible ? (TLRPC.TL_emojiStatusCollectible) emojiStatus : null);
 
-
             final ImageLocation imageLocation = ImageLocation.getForUserOrChat(user, ImageLocation.TYPE_BIG);
             final ImageLocation thumbLocation = ImageLocation.getForUserOrChat(user, ImageLocation.TYPE_SMALL);
             final ImageLocation videoThumbLocation = ImageLocation.getForUserOrChat(user, ImageLocation.TYPE_VIDEO_BIG);
@@ -13143,8 +13137,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         ssb.append(text);
         return ssb;
     }
-
-
 
     @Override
     public void clearViews() {
@@ -16370,7 +16362,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             return searchWas;
         }
 
-
             public /* synthetic */ void lambda$loadFaqWebPage$151(ArrayList arrayList) {
             this.faqSearchArray.addAll(arrayList);
             MessagesController.getInstance(this.currentAccount).faqSearchArray = arrayList;
@@ -16433,7 +16424,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             loadingFaqPage = false;
         }
 
-
             public /* synthetic */ void lambda$search$153(String str, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
             if (str.equals(this.lastSearchString)) {
                 if (!this.searchWas) {
@@ -16462,7 +16452,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
             }
         }
-
 
             public /* synthetic */ void lambda$search$154(String str) {
             SpannableStringBuilder spannableStringBuilder;
@@ -16586,7 +16575,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             AndroidUtilities.runOnUIThread(new o13((Object) this, (Object) str, (Object) arrayList, (Object) arrayList2, (Object) arrayList3, (byte) 29));
         }
 
-
             public static /* synthetic */ void lambda$onCreateSearchArray$1(BaseFragment baseFragment, Theme.ResourcesProvider resourcesProvider) {
             baseFragment.presentFragment(new ChangeNameActivity(resourcesProvider));
         }
@@ -16672,7 +16660,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 //        arrayList.add(new ThemeDescription(actionBar, ThemeDescription.FLAG_AB_SUBMENUITEM, null, null, null, null, Theme.key_actionBarDefaultSubmenuItem));
 //        arrayList.add(new ThemeDescription(actionBar, ThemeDescription.FLAG_AB_SUBMENUITEM | ThemeDescription.FLAG_IMAGECOLOR, null, null, null, null, Theme.key_actionBarDefaultSubmenuItemIcon));
 
-
         arrayList.add(new ThemeDescription(topView, ThemeDescription.FLAG_BACKGROUND, null, null, null, null, Theme.key_windowBackgroundGray));
 
         arrayList.add(new ThemeDescription(avatarImage, 0, null, null, new Drawable[]{avatarDrawable}, null, Theme.key_avatar_backgroundInProfileBlue));
@@ -16687,8 +16674,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         arrayList.add(new ThemeDescription(listView, ThemeDescription.FLAG_CHECKTAG, new Class[]{TextCell.class}, new String[]{"textView"}, null, null, null, Theme.key_windowBackgroundWhiteBlueButton));
         arrayList.add(new ThemeDescription(listView, ThemeDescription.FLAG_CHECKTAG, new Class[]{TextCell.class}, new String[]{"imageView"}, null, null, null, Theme.key_windowBackgroundWhiteBlueIcon));
 
-
-
         arrayList.add(new ThemeDescription(listView, 0, new Class[]{SettingsSuggestionCell.class}, new String[]{"detailTextView"}, null, null, null, Theme.key_windowBackgroundWhiteGrayText2));
         arrayList.add(new ThemeDescription(listView, 0, new Class[]{SettingsSuggestionCell.class}, new String[]{"yesButton"}, null, null, null, Theme.key_featuredStickers_buttonText));
         arrayList.add(new ThemeDescription(listView, ThemeDescription.FLAG_USEBACKGROUNDDRAWABLE, new Class[]{SettingsSuggestionCell.class}, new String[]{"yesButton"}, null, null, null, Theme.key_featuredStickers_addButton));
@@ -16702,11 +16687,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
 //        arrayList.add(new ThemeDescription(listView, 0, new Class[]{UserCell.class}, new String[]{"nameTextView"}, null, null, null, Theme.key_windowBackgroundWhiteBlackText));
         arrayList.add(new ThemeDescription(listView, 0, new Class[]{UserCell.class}, new String[]{"statusOnlineColor"}, null, null, themeDelegate, Theme.key_windowBackgroundWhiteBlueText));
-
-
-
-
-
 
         if (mediaHeaderVisible) {
             arrayList.add(new ThemeDescription(nameTextView, 0, null, null, new Drawable[] { verifiedCheckDrawable }, null, Theme.key_player_actionBarTitle));
@@ -17228,7 +17208,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private float getRatingViewTranslationYOffset() {
         return (ratingView != null) ? dp(3) * ratingView.getVisibilityFactor() : 0;
     }
-
 
     private void updateStoriesViewBounds(boolean animated) {
         if (storyView == null && giftsView == null || actionBar == null || simpleActionBar == null) {
@@ -17872,7 +17851,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return true;
     }
 
-
     private HintView2 collectibleHint;
     private int collectibleHintBackgroundColor;
     private Boolean collectibleHintVisible;
@@ -18163,7 +18141,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             getMessagesController().isUserNoForwards(userInfo);
     }
 
-
     @Override
     public boolean isSupportEdgeToEdge() {
         return true;
@@ -18213,8 +18190,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             setPadding(dp(8 + 3), dp(8 + 3), dp(8 + 3), dp(8 + 3));
         }
     }
-
-
 
     /* Blur */
 
@@ -18408,11 +18383,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         keys.add(Theme.key_avatar_actionBarSelectorBlue);
     }
 
-
     public /* synthetic */ void lambda$updateProfileData$115(View view) {
         MessagePrivateSeenView.showSheet(getContext(), this.currentAccount, getDialogId(), true, null, new wv2(this, (byte) 24), this.resourcesProvider);
     }
-
 
     public /* synthetic */ void lambda$createActionBar$4(View view) {
         Bundle bundle = new Bundle();
@@ -18421,11 +18394,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         presentFragment(new QrShareActivity(bundle));
     }
 
-
     public /* synthetic */ void lambda$createView$45(View view) {
         finishPreviewFragment();
     }
-
 
     public /* synthetic */ void lambda$createView$43(View view) {
         if (this.writeButton.getTag() != null) {
@@ -18433,7 +18404,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
         onWriteButtonClick();
     }
-
 
     public /* synthetic */ void lambda$createView$40(View view) {
         TLRPC.Document findDocument;
@@ -18469,7 +18439,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-
     public /* synthetic */ void lambda$createView$13(View view) {
         TLRPC.UserFull userFull = this.userInfo;
         if (userFull == null || userFull.wallet_card == null || getParentActivity() == null) {
@@ -18477,7 +18446,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
         showDialog(new ProfileWalletCardDialog(this, this.balanceView, getMessagesController().getUser(Long.valueOf(this.userId)), this.userInfo.wallet_card));
     }
-
 
     public /* synthetic */ void lambda$createView$14(View view) {
         boolean z;
@@ -18512,33 +18480,25 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         showDialog(new AudioPlayerAlert(getContext(), getResourceProvider()));
     }
 
-
     public static /* synthetic */ void lambda$onMemberClick$68(Utilities.Callback callback) {
         callback.run(0);
     }
-
-
-
 
     public /* synthetic */ void lambda$updateProfileData$120(View view) {
         goToForum();
     }
 
-
     public /* synthetic */ void lambda$updateProfileData$118(View view) {
         showStatusSelect();
     }
-
 
     public /* synthetic */ void lambda$updateProfileData$116(View view) {
         showStatusSelect();
     }
 
-
     public /* synthetic */ void lambda$createView$46(View view) {
         stopTabsReorder();
     }
-
 
         public /* synthetic */ void lambda$showDiscardReorderAlert$108(AlertDialog alertDialog, int i) {
         SharedMediaLayout sharedMediaLayout = this.sharedMediaLayout;
@@ -18547,11 +18507,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-
         public /* synthetic */ void lambda$createView$36(TLObject tLObject) {
         this.currentChannelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject).participant;
     }
-
 
         public /* synthetic */ void lambda$createView$11(boolean[] zArr) {
         Runnable runnable;
@@ -18561,7 +18519,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         this.applyBulletin = null;
     }
 
-
         public /* synthetic */ void lambda$processOnClickOrPress$78(TLObject tLObject, String str, TLRPC.User user, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TL_fragment.TL_collectibleInfo) {
             FragmentUsernameBottomSheet.open(getContext(), 1, str, user, (TL_fragment.TL_collectibleInfo) tLObject, getResourceProvider());
@@ -18569,7 +18526,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             BulletinFactory.showError(tL_error);
         }
     }
-
 
         public /* synthetic */ void lambda$createView$30(TLObject tLObject, TLRPC.TL_error tL_error, int[] iArr) {
         if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
@@ -18580,11 +18536,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-
         public /* synthetic */ void lambda$processOnClickOrPress$79(String str, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o13((Object) this, tLObject, (Object) str, (Object) user, tL_error, (byte) 26));
     }
-
 
         public /* synthetic */ void lambda$onBlockContactClicked$55(AlertDialog alertDialog, int i) {
         getMessagesController().blockPeer(this.userId);
@@ -18592,7 +18546,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             BulletinFactory.createBanBulletin(this, true).show();
         }
     }
-
 
         public /* synthetic */ void lambda$createView$19(int i, float f, float f2) {
         byte b = 0;
@@ -18683,11 +18636,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-
         public /* synthetic */ void lambda$new$52(int i, float f, float f2, ht1 ht1Var) {
         updateBottomButtonY();
     }
-
 
         public /* synthetic */ void lambda$onMemberClick$70(TLRPC.ChannelParticipant channelParticipant, TLRPC.ChatParticipant chatParticipant, TLRPC.User user, Utilities.Callback callback) {
         if ((channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) || (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin)) {
@@ -18697,34 +18648,28 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-
         public /* synthetic */ void lambda$processOnClickOrPress$75(TLRPC.TL_username tL_username, ShareAlert shareAlert, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o13((Object) this, tLObject, (Object) tL_username, (Object) shareAlert, tL_error, (byte) 27));
     }
-
 
         public /* synthetic */ void lambda$onFragmentCreate$1(CountDownLatch countDownLatch) {
         this.currentChat = getMessagesStorage().getChat(this.chatId);
         countDownLatch.countDown();
     }
 
-
         public /* synthetic */ void lambda$processOnClickOrPress$72(TL_fragment.TL_collectibleInfo tL_collectibleInfo) {
         Bulletin.hideVisible();
         Browser.openUrl(getContext(), tL_collectibleInfo.url);
     }
 
-
         public /* synthetic */ boolean lambda$setParentLayout$7() {
         return this.currentEncryptedChat != null || isPeerNoForwards();
     }
-
 
         public /* synthetic */ void lambda$processOnClickOrPress$73(TL_fragment.TL_collectibleInfo tL_collectibleInfo, View view) {
         Bulletin.hideVisible();
         Browser.openUrl(getContext(), tL_collectibleInfo.url);
     }
-
 
         public /* synthetic */ void lambda$didUploadPhoto$123(TLRPC.TL_error tL_error, TLObject tLObject, String str) {
         if (tL_error == null) {
@@ -18793,7 +18738,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         getUserConfig().saveConfig(true);
     }
 
-
         public /* synthetic */ void lambda$setLoadingSpan$132(View view) {
         if (view instanceof TextDetailCell) {
             TextDetailCell textDetailCell = (TextDetailCell) view;
@@ -18801,7 +18745,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             textDetailCell.valueTextView.setLoading(this.loadingSpan);
         }
     }
-
 
         public /* synthetic */ void lambda$didReceivedNotification$104(Object[] objArr) {
         NotificationCenter notificationCenter = getNotificationCenter();
@@ -18813,7 +18756,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         bundle.putInt("enc_id", encryptedChat.id);
         presentFragment(new ChatActivity(bundle), true);
     }
-
 
         public /* synthetic */ boolean lambda$createView$35(View view, int i) {
         if (this.searchAdapter.isSearchWas() || this.searchAdapter.recentSearches.isEmpty()) {
@@ -18833,11 +18775,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return true;
     }
 
-
         public /* synthetic */ void lambda$createView$31(int[] iArr, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) tLObject, (Object) tL_error, (Object) iArr, (byte) 16));
     }
-
 
         public /* synthetic */ void lambda$openAddMember$103(ArrayList arrayList, int i) {
         TLRPC.ChatParticipants chatParticipants;
@@ -18852,26 +18792,21 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         getMessagesController().addUsersToChat(this.currentChat, this, arrayList, i, new yj(arrayList2, (byte) 16), new yj(this, (byte) 17), new wv4((Object) this, (Object) arrayList2, (Object) hashSet, (byte) 4));
     }
 
-
         public /* synthetic */ void lambda$createView$20(Canvas canvas, RectF rectF, Float f, Float f2, Float f3) {
         drawBackdropCard(canvas, this.listView, rectF, f.floatValue(), f2.floatValue(), f3.floatValue());
     }
-
 
         public /* synthetic */ void lambda$didUploadPhoto$124(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new oh4((byte) 13, (Object) tL_error, (Object) tLObject, str, (NotificationCenter.NotificationCenterDelegate) this));
     }
 
-
         public /* synthetic */ void lambda$editRow$162(TLRPC.Chat chat) {
         AndroidUtilities.addToClipboard("https://" + getMessagesController().linkPrefix + "/" + ChatObject.getPublicUsername(chat));
     }
 
-
         public /* synthetic */ void lambda$createView$29(View view) {
         ((TextCell) view).setChecked(this.botLocation.granted());
     }
-
 
         public /* synthetic */ void lambda$processOnClickOrPress$74(TLObject tLObject, TLRPC.TL_username tL_username, ShareAlert shareAlert, TLRPC.TL_error tL_error) {
         if (!(tLObject instanceof TL_fragment.TL_collectibleInfo)) {
@@ -18891,11 +18826,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         BulletinFactory.of(shareAlert.bulletinContainer2, this.resourcesProvider).createImageBulletin(R.drawable.filled_username, AndroidUtilities.withLearnMore(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.FragmentChannelUsername, str, format, formatCurrency, TextUtils.isEmpty(formatCurrency2) ? "" : x93.j("(", formatCurrency2, ")"))), new y15(this, tL_collectibleInfo, (byte) 2))).setOnClickListener(new v84(this, tL_collectibleInfo, (byte) 16)).show(false);
     }
 
-
         public /* synthetic */ void lambda$processOnClickOrPress$77(TLRPC.TL_username tL_username, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) tLObject, (Object) tL_username, (Object) tL_error, (byte) 15));
     }
-
 
         public /* synthetic */ void lambda$createView$28(AlertDialog alertDialog, int i) {
         SharedConfig.pushAuthKey = null;
@@ -18903,7 +18836,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         SharedConfig.saveConfig();
         getConnectionsManager().switchBackend(true);
     }
-
 
         public /* synthetic */ void lambda$createView$23(Boolean bool) {
         long j = this.userId;
@@ -18927,13 +18859,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         BulletinFactory.of(this).create(lottieLayout, 1500).show();
     }
 
-
         public /* synthetic */ void lambda$processOnClickOrPress$87(String[] strArr, String str, String str2) {
         if (AndroidUtilities.isContextSafe(getContext())) {
             TranslateAlert2.showAlert(getContext(), this, this.currentAccount, strArr[0], str, str2, null, false, new h30(this, (byte) 7), null);
         }
     }
-
 
         public /* synthetic */ void lambda$processOnClickOrPress$88(View view, String str, int i, boolean[] zArr, String[] strArr, String str2) {
         if (getParentActivity() == null) {
@@ -18942,7 +18872,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         ItemOptions.makeOptions(this, view).setScrimViewBackground(this.listView.getClipBackground(view)).setLongPressSelectionEnabled(false).add(R.drawable.msg_copy, LocaleController.getString(R.string.Copy), new b25((Object) this, (Object) str, i, (byte) 0)).addIf(zArr[0], R.drawable.msg_translate, LocaleController.getString(R.string.TranslateMessage), new oh4((Object) this, (Object) strArr, str2, (Object) str, (byte) 14)).show();
     }
 
-
         public /* synthetic */ void lambda$processOnClickOrPress$76(TLObject tLObject, TLRPC.TL_username tL_username, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TL_fragment.TL_collectibleInfo) {
             FragmentUsernameBottomSheet.open(getContext(), 0, tL_username.username, this.userId != 0 ? getMessagesController().getUser(Long.valueOf(this.userId)) : getMessagesController().getChat(Long.valueOf(this.chatId)), (TL_fragment.TL_collectibleInfo) tLObject, getResourceProvider());
@@ -18950,7 +18879,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             BulletinFactory.showError(tL_error);
         }
     }
-
 
         public static /* synthetic */ void lambda$sendLogs$126(AlertDialog alertDialog, boolean[] zArr, Activity activity, File file) {
         Uri fromFile;
@@ -18988,12 +18916,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-
         public /* synthetic */ void lambda$onCustomTransitionAnimation$110(ChatAvatarContainer chatAvatarContainer) {
         this.prevAvatarTranslation = computePreviousAvatarX(chatAvatarContainer);
         fixAvatarImageInCenter();
     }
-
 
         public /* synthetic */ void lambda$onWriteButtonClick$64(DialogInterface dialogInterface) {
         boolean isUploadingImage = this.imageUpdater.isUploadingImage();
@@ -19017,11 +18943,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-
         public /* synthetic */ void lambda$editRow$154(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o13((Object) this, tLObject, (Object) userFull, (Object) tL_birthday, tL_error, (byte) 28));
     }
-
 
         public /* synthetic */ void lambda$createView$38(TLRPC.Chat chat, View view) {
         long j = this.userId;
@@ -19033,7 +18957,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         presentFragment(chatRightsEditActivity);
     }
 
-
         public /* synthetic */ void lambda$leaveChatPressed$92(boolean z) {
         this.playProfileAnimation = 0;
         NotificationCenter notificationCenter = getNotificationCenter();
@@ -19044,18 +18967,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.needDeleteDialog, Long.valueOf(-this.currentChat.id), null, this.currentChat, Boolean.valueOf(z));
     }
 
-
         public /* synthetic */ void lambda$createView$34(AlertDialog alertDialog, int i) {
         this.searchAdapter.clearRecent();
     }
-
 
         public /* synthetic */ void lambda$createView$39(TLRPC.InputStickerSet inputStickerSet) {
         ArrayList arrayList = new ArrayList(1);
         arrayList.add(inputStickerSet);
         showDialog(new EmojiPacksAlert(this, getParentActivity(), this.resourcesProvider, arrayList));
     }
-
 
         public /* synthetic */ void lambda$updatedPeerColor$121(View view) {
         if (view instanceof HeaderCell) {
@@ -19075,7 +18995,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
         this.listAdapter.setBackground(view, this.listAdapter.getItemViewType(this.listView.getChildAdapterPosition(view)));
     }
-
 
         public /* synthetic */ void lambda$editRow$153(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
         String str;
@@ -19100,38 +19019,31 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-
         public /* synthetic */ void lambda$updateProfileData$114() {
         getMessagesController().reloadUser(getDialogId());
     }
-
 
         public /* synthetic */ void lambda$editRow$137() {
         openLocation(false);
     }
 
-
         public /* synthetic */ void lambda$createView$18() {
         presentFragment(new ChangeUsernameActivity());
     }
-
 
         public /* synthetic */ void lambda$editRow$152() {
         presentFragment(new ActionIntroActivity(3));
     }
 
-
         public /* synthetic */ void lambda$editRow$150() {
         presentFragment(new ChangeUsernameActivity());
     }
-
 
         public /* synthetic */ void lambda$onWriteButtonClick$63() {
         MessagesController.getInstance(this.currentAccount).deleteUserPhoto(null);
         this.cameraDrawable.setCurrentFrame(0);
         this.cellCameraDrawable.setCurrentFrame(0);
     }
-
 
         public /* synthetic */ void lambda$didReceivedNotification$106() {
         SharedMediaLayout sharedMediaLayout = this.sharedMediaLayout;
@@ -19141,7 +19053,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-
         public /* synthetic */ void lambda$didReceivedNotification$107() {
         ListAdapter listAdapter;
         if (this.listView.isComputingLayout() || (listAdapter = this.listAdapter) == null) {
@@ -19150,16 +19061,13 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         listAdapter.notifyDataSetChanged();
     }
 
-
         public /* synthetic */ void lambda$didReceivedNotification$105() {
         updateListAnimated(false);
     }
 
-
         public /* synthetic */ void lambda$setUserInfo$113() {
         updateListAnimated(false);
     }
-
 
         public /* synthetic */ void lambda$collapseAvatarInstant$58() {
         needLayout(true);
@@ -19169,11 +19077,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         setAvatarExpandProgress(1.0f);
     }
 
-
         public /* synthetic */ void lambda$checkSharedMediaDragMode$130() {
         scrollToSharedMedia(true);
     }
-
 
         public /* synthetic */ void lambda$createView$16() {
         Bundle bundle = new Bundle();
@@ -19182,7 +19088,6 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         presentFragment(new QrShareActivity(bundle));
     }
 
-
         public /* synthetic */ void lambda$editRow$156() {
         BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
         bottomSheetParams.transitionFromLeft = true;
@@ -19190,21 +19095,17 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         showAsSheet(new PrivacyControlActivity(11), bottomSheetParams);
     }
 
-
         public /* synthetic */ void lambda$editRow$163() {
         presentFragment(new UserInfoActivity());
     }
-
 
         public /* synthetic */ void lambda$editRow$140() {
         presentFragment(new OpeningHoursActivity());
     }
 
-
         public /* synthetic */ void lambda$editRow$151() {
         presentFragment(new UserInfoActivity());
     }
-
 
         public /* synthetic */ void lambda$loadJoinDate$60() {
         if (this.listAdapter != null) {
@@ -19214,16 +19115,13 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-
         public /* synthetic */ void lambda$editRow$138() {
         openLocation(true);
     }
 
-
         public /* synthetic */ void lambda$editRow$145() {
         presentFragment(new org.telegram.ui.Business.LocationActivity());
     }
-
 
         public /* synthetic */ void lambda$editNotes$133() {
         TLRPC.UserFull userFull = this.userInfo;
@@ -19234,16 +19132,13 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         of4.w(BulletinFactory.of(this), R.string.TextCopied);
     }
 
-
         public /* synthetic */ void lambda$onMemberClick$71(TLRPC.ChatParticipant chatParticipant) {
         kickUser(this.selectedUser, chatParticipant);
     }
 
-
         public /* synthetic */ void lambda$stopTabsReorder$51() {
         this.bottomButton2Container.setVisibility(8);
     }
-
 
         public /* synthetic */ void lambda$editNotes$134() {
         Bundle bundle = new Bundle();

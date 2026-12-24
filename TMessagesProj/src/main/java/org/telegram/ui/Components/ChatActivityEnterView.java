@@ -303,7 +303,7 @@ import org.telegram.ui.Opexgram.y4;
 import org.telegram.ui.Opexgram.yz4;
 import org.telegram.ui.Opexgram.z4;
 import org.telegram.ui.Opexgram.zc0;
-import j$.util.Objects;
+import java.util.Objects;
 import java.lang.reflect.Method;
 import java.util.Iterator;
 import org.telegram.messenger.MessagePreviewParams;
@@ -603,7 +603,6 @@ public class ChatActivityEnterView extends FrameLayout implements
     private boolean sendVoiceEnabled = true;
     public boolean sendPlainEnabled = true;
     private boolean emojiButtonRestricted;
-
 
     private HashMap<View, Float> animationParamsX = new HashMap<>();
 
@@ -1970,7 +1969,6 @@ public class ChatActivityEnterView extends FrameLayout implements
                     }
                 }
 
-
                 int alphaInt = (int) (tooltipAlpha * 255);
 
                 tooltipBackground.setAlpha(alphaInt);
@@ -2095,7 +2093,6 @@ public class ChatActivityEnterView extends FrameLayout implements
                 lockShadowDrawable.draw(canvas);
                 canvas.drawRoundRect(rectF, dpf2(18), dpf2(18), lockBackgroundPaint);
             }
-
 
             pauseRect.set(rectF);
             scale(pauseRect, s);
@@ -2971,7 +2968,6 @@ public class ChatActivityEnterView extends FrameLayout implements
         protected boolean verifyDrawable(@NonNull Drawable who) {
             return who == periodDrawable || super.verifyDrawable(who);
         }
-
 
         private class VirtualViewHelper extends ExploreByTouchHelper {
 
@@ -7432,7 +7428,6 @@ public class ChatActivityEnterView extends FrameLayout implements
         return getMeasuredHeight() - top;
     }
 
-
     private boolean dismissSendPreviewSent;
     private final Runnable dismissSendPreview = () -> {
         if (messageSendPreview != null) {
@@ -8175,7 +8170,6 @@ public class ChatActivityEnterView extends FrameLayout implements
             runnable.run();
             MessagesController.getGlobalMainSettings().edit().putBoolean("trimvoicehint", false).apply();
         }
-
 
         private boolean handleFormattingShortcut(KeyEvent event) {
             final boolean shift = event.isShiftPressed();
@@ -12367,7 +12361,6 @@ public class ChatActivityEnterView extends FrameLayout implements
                     editingMessageObject.messageOwner.media = new TLRPC.TL_messageMediaEmpty();
                 }
             }
-
 
             if (editingMessageObject.needResendWhenEdit()) {
                 SendMessagesHelper.SendMessageParams sendMessageParams = SendMessagesHelper.SendMessageParams.of(
@@ -17048,8 +17041,6 @@ public class ChatActivityEnterView extends FrameLayout implements
                         return true;
                     }
 
-
-
                     @Override
                     public boolean scaleToFill() {
                         return false;
@@ -17149,8 +17140,6 @@ public class ChatActivityEnterView extends FrameLayout implements
                     public void onClose() {
 
                     }
-
-
 
                     private boolean isCaptionAbove;
 
@@ -19091,7 +19080,6 @@ public class ChatActivityEnterView extends FrameLayout implements
             checkSendButton(true);
         }
 
-
         boolean smallSize;
 
         public SlideTextView(@NonNull Context context) {
@@ -19389,7 +19377,6 @@ public class ChatActivityEnterView extends FrameLayout implements
                 int inCount = 0;
                 int outLast = -1;
                 int outCount = 0;
-
 
                 for (int i = 0; i < n - 1; i++) {
                     if (oldString.charAt(i) != newString.charAt(i)) {
@@ -20905,8 +20892,6 @@ public class ChatActivityEnterView extends FrameLayout implements
         resizeForTopView(visibility > 0);
     }
 
-
-
     private float calculateIslandTotalHeight(boolean target) {
         final float fieldHeight = target ?
             animatorInputFieldHeight.getToFactor():
@@ -20918,7 +20903,6 @@ public class ChatActivityEnterView extends FrameLayout implements
 
         return fieldHeight + (topView != null ? topView.getMeasuredHeight() : 0) * topViewVisibility;
     }
-
 
     private float currentIslandTotalHeight;
     private float currentIslandTotalHeightTarget;
@@ -21023,7 +21007,6 @@ public class ChatActivityEnterView extends FrameLayout implements
         editText.setFilters(newFilters);
     }
 
-
     public /* synthetic */ void lambda$new$43() {
         MessageSendPreview messageSendPreview = this.messageSendPreview;
         if (messageSendPreview != null) {
@@ -21031,9 +21014,6 @@ public class ChatActivityEnterView extends FrameLayout implements
             this.messageSendPreview = null;
         }
     }
-
-
-
 
     public /* synthetic */ void lambda$openWebViewMenu$40() {
         AndroidUtilities.hideKeyboard(this);
@@ -21077,7 +21057,6 @@ public class ChatActivityEnterView extends FrameLayout implements
         }
     }
 
-
     public /* synthetic */ void lambda$sendVoiceAsText$29() {
         RecordCircle recordCircle = this.recordCircle;
         if (recordCircle != null) {
@@ -21085,19 +21064,16 @@ public class ChatActivityEnterView extends FrameLayout implements
         }
     }
 
-
     public /* synthetic */ void lambda$aiRebuildTo$78() {
         if (this.dictWinCurve == DictationRebuild.CURVE) {
             this.dictWinEnd = this.aiRebuild.endUptime();
         }
     }
 
-
     public /* synthetic */ void lambda$aiRebuildTo$79() {
         this.dictWinEnd = 0L;
         this.dictWinCurve = null;
     }
-
 
     public /* synthetic */ void lambda$openWebViewMenu$42() {
         if (this.botCommandsMenuButton == null || SharedPrefsHelper.isWebViewConfirmShown(this.currentAccount, this.dialog_id)) {
@@ -21106,14 +21082,12 @@ public class ChatActivityEnterView extends FrameLayout implements
         this.botCommandsMenuButton.setOpened(false);
     }
 
-
     public /* synthetic */ void lambda$openRichEditorWithHtml$121() {
         EditTextCaption editTextCaption = this.messageEditText;
         if (editTextCaption != null) {
             editTextCaption.setText("");
         }
     }
-
 
     public /* synthetic */ void lambda$openRichEditorWithHtml$122() {
         EditTextCaption editTextCaption = this.messageEditText;
@@ -21123,26 +21097,21 @@ public class ChatActivityEnterView extends FrameLayout implements
         checkSendButton(true);
     }
 
-
     public /* synthetic */ void lambda$createSenderSelectView$31() {
         this.senderSelectView.callOnClick();
     }
-
 
     public /* synthetic */ void lambda$createSenderSelectView$30() {
         this.senderSelectView.callOnClick();
     }
 
-
 public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.telegram.messenger.MessageObject p1, org.telegram.tgnet.tl.TL_keyboard.KeyboardButtonProto p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
         p0.lambda$didPressedBotButton$132(p1, p2, p3, p4);
     }
 
-
     public /* synthetic */ void lambda$openWebViewMenu$39() {
         AndroidUtilities.runOnUIThread(new aj0(this, (byte) 21));
     }
-
 
     public /* synthetic */ void lambda$setFieldFocused$118() {
         EditTextCaption editTextCaption;
@@ -21171,17 +21140,14 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         }
     }
 
-
     public /* synthetic */ void lambda$hideRecordedAudioPanel$96() {
         earlyClipReturn(true);
     }
-
 
     public /* synthetic */ void lambda$doneEditingMessage$107() {
         this.waitingForKeyboardOpenAfterAnimation = false;
         openKeyboardInternal();
     }
-
 
     public /* synthetic */ void lambda$checkStickresExpandHeight$145() {
         EmojiView emojiView = this.emojiView;
@@ -21193,14 +21159,12 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         }
     }
 
-
     public /* synthetic */ void lambda$showCaptionLimitBulletin$105() {
         ChatActivity chatActivity = this.parentFragment;
         if (chatActivity != null) {
             chatActivity.presentFragment(new PremiumPreviewFragment("caption_limit"));
         }
     }
-
 
     public /* synthetic */ void lambda$aiAlwaysIntercept$76() {
         AiAlways.SendFx sendFx;
@@ -21210,7 +21174,6 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         sendFx.setBusy(false);
     }
 
-
     public /* synthetic */ void lambda$onSendLongClick$58() {
         ChatActivityEnterViewDelegate chatActivityEnterViewDelegate = this.delegate;
         if (chatActivityEnterViewDelegate != null) {
@@ -21218,11 +21181,9 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         }
     }
 
-
     public /* synthetic */ void lambda$onSendLongClick$52() {
         lambda$openAiEditorFor$66(false);
     }
-
 
     public /* synthetic */ void lambda$new$90() {
         if (this.dictSendPress != 1 || this.destroyed) {
@@ -21237,14 +21198,12 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         }
     }
 
-
     public /* synthetic */ void lambda$sendMessageInternal$99() {
         RecordCircle recordCircle = this.recordCircle;
         if (recordCircle != null) {
             recordCircle.setSendButtonInvisible();
         }
     }
-
 
     public /* synthetic */ void lambda$voiceLiveApply$86() {
         if (this.destroyed) {
@@ -21253,14 +21212,12 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         checkSendButton(true);
     }
 
-
     public /* synthetic */ void lambda$openAiEditorFor$68(Utilities.Callback callback, CharSequence charSequence) {
         callback.run(charSequence);
         EditTextCaption editTextCaption = this.messageEditText;
         Editable text = editTextCaption != null ? editTextCaption.getText() : null;
         this.aiAppliedText = text != null ? text.toString() : null;
     }
-
 
     public /* synthetic */ void lambda$sendMessageInternal$100() {
         RecordCircle recordCircle = this.recordCircle;
@@ -21269,14 +21226,12 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         }
     }
 
-
     public /* synthetic */ void lambda$openWebViewMenu$38() {
         BotCommandsMenuView botCommandsMenuView = this.botCommandsMenuButton;
         if (botCommandsMenuView != null) {
             botCommandsMenuView.setOpened(false);
         }
     }
-
 
     public /* synthetic */ void lambda$new$0() {
         ChatActivity chatActivity = this.parentFragment;
@@ -21286,14 +21241,12 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         updateRecordButton(chatActivity.getCurrentChat(), this.parentFragment.getCurrentUserInfo());
     }
 
-
     public /* synthetic */ void lambda$onSendLongClick$54() {
         if (this.destroyed || !canOpenAiEditor()) {
             return;
         }
         openAiEditor();
     }
-
 
     public /* synthetic */ void lambda$didPressedBotButton$132(MessageObject messageObject, TL_keyboard.KeyboardButtonProto keyboardButtonProto, AlertDialog alertDialog, int i) {
         if (this.parentActivity.checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") == 0) {
@@ -21304,9 +21257,6 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         this.pendingMessageObject = messageObject;
         this.pendingLocationButton = keyboardButtonProto;
     }
-
-
-
 
         public /* synthetic */ boolean lambda$setEditingMessageObject$115(MessageObject messageObject, MessageObject.GroupedMessages groupedMessages, View view) {
         EditTextCaption editTextCaption;
@@ -21339,22 +21289,18 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         return true;
     }
 
-
         public /* synthetic */ void lambda$voiceLiveSendPreview$81(Boolean bool, Integer num, Integer num2) {
         sendMessageInternal(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
     }
-
 
         public /* synthetic */ void lambda$onSendLongClick$49(Canvas canvas) {
         drawBackground(canvas, false);
     }
 
-
         public /* synthetic */ void lambda$onSendLongClick$51(AiAlways.SendFx sendFx, SendButton sendButton, DialogInterface dialogInterface) {
         sendFx.removeMirror(sendButton);
         this.messageSendPreview = null;
     }
-
 
         public /* synthetic */ void lambda$askAi$61(String str) {
         EditTextCaption editTextCaption = this.messageEditText;
@@ -21364,12 +21310,10 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         setFieldText(str);
     }
 
-
         public /* synthetic */ void lambda$openAiEditor$65(CharSequence charSequence) {
         this.messageEditText.setText(charSequence);
         this.messageEditText.setSelection(charSequence.length(), charSequence.length());
     }
-
 
         public void lambda$createSenderSelectView$34(final SimpleAvatarView simpleAvatarView, int[] iArr, SenderSelectPopup.SenderView senderView) {
         gy5 gy5Var;
@@ -21515,7 +21459,6 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         senderSelectPopup.startDismissAnimation(gy5Var, gy5Var2, gy5Var5, gy5Var6, gy5Var7, gy5Var8, gy5Var9);
     }
 
-
         public void lambda$openAiEditorFor$66(boolean z) {
         if (this.destroyed || this.sendButton == null || getWidth() == 0) {
             return;
@@ -21569,7 +21512,6 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         }
     }
 
-
         public /* synthetic */ void lambda$aiAlwaysIntercept$77(String str, CharSequence charSequence, TLRPC.TL_error tL_error) {
         this.aiReqId = -1;
         if (this.aiBusy) {
@@ -21613,7 +21555,6 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         }
     }
 
-
         public /* synthetic */ void lambda$createSenderSelectView$32(final Dialog dialog, SimpleAvatarView simpleAvatarView, float f, float f2, im1 im1Var, boolean z, float f3, float f4) {
         if (dialog.isShowing()) {
             simpleAvatarView.setTranslationX(f);
@@ -21637,7 +21578,6 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
             });
         }
     }
-
 
         public /* synthetic */ void lambda$createSenderSelectView$33(final Dialog dialog, SimpleAvatarView simpleAvatarView, float f, float f2, im1 im1Var, boolean z, float f3, float f4) {
         if (dialog.isShowing()) {

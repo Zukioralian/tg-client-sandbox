@@ -69,7 +69,7 @@ import org.telegram.ui.Opexgram.tf4;
 import org.telegram.ui.Opexgram.wv4;
 import org.telegram.ui.Opexgram.xm2;
 import org.telegram.ui.Opexgram.y15;
-import j$.util.function.Consumer$CC;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.List;
@@ -100,7 +100,6 @@ public class QrShareActivity extends BaseFragment {
         view.replacePalette(list);
         if (server != null) server.onPaletteChanged();
     }
-
 
     private long userId, chatId;
     private @Nullable OrientationController.Request portraitRequest;
@@ -1218,16 +1217,13 @@ public class QrShareActivity extends BaseFragment {
         if (view != null) view.release();
     }
 
-
 public static void q() {
         org.telegram.ui.QrShare.QrShareActivity.lambda$showScanError$6();
     }
 
-
     public static /* synthetic */ void lambda$showScanError$6() {
         BulletinFactory.global().createSimpleBulletin(LocaleController.getString(R.string.ScanQrCode), LocaleController.getString(R.string.ErrorOccurred)).show();
     }
-
 
         public /* synthetic */ void lambda$onCustomTransitionAnimation$9(ValueAnimator valueAnimator) {
         this.view.setReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());

@@ -297,8 +297,8 @@ import org.telegram.ui.Opexgram.yb;
 import org.telegram.ui.Opexgram.yj;
 import org.telegram.ui.Opexgram.yz4;
 import org.telegram.ui.Opexgram.z9;
-import j$.util.Collection;
-import j$.util.Comparator$CC;
+import java.util.Collection;
+
 import java.util.Iterator;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.CountrySelectActivity;
@@ -478,7 +478,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     private @Nullable TextView emailChangeSkipButton;
     private boolean emailChangeNonSkippable;
     private boolean emailChangeIsSuggestion;
-
 
     private boolean[] doneProgressVisible = new boolean[2];
     private Runnable[] editDoneCallback = new Runnable[2];
@@ -2410,7 +2409,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     return super.onKeyDown(keyCode, event);
                 }
 
-
                 @Override
                 public boolean onTouchEvent(MotionEvent event) {
                     if (event.getAction() == MotionEvent.ACTION_DOWN) {
@@ -3772,7 +3770,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
         }
 
-
         @Override
         public String getHeaderName() {
             return getString("YourPhone", R.string.YourPhone);
@@ -5002,7 +4999,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             }
         }
 
-
         @Override
         public void onNextPressed(String code) {
             if (currentViewNum == AUTH_TYPE_MISSED_CALL) {
@@ -5537,7 +5533,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         }
     }
 
-
     public class LoadingTextView extends TextView implements Theme.Colorable {
 
         private final Drawable rippleDrawable = Theme.createSelectorDrawable(Theme.multAlpha(Theme.getColor(Theme.key_windowBackgroundWhiteValueText), .10f), Theme.RIPPLE_MASK_ROUNDRECT_6DP);
@@ -5927,7 +5922,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 } else {
                     x_bytes = null;
                 }
-
 
                 RequestDelegate requestDelegate = (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                     nextPressed = false;
@@ -7244,7 +7238,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     params.putString("phoneFormated", requestPhone);
                     params.putString("phoneHash", phoneHash);
                     params.putString("code", finalCode);
-
 
                     if (response instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
                         TLRPC.TL_auth_authorizationSignUpRequired authorization = (TLRPC.TL_auth_authorizationSignUpRequired) response;
@@ -9015,7 +9008,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             fabTransform.setTransformType(TransformableLoginButtonView.TRANSFORM_ARROW_CHECK);
             fabTransform.setDrawBackground(false);
 
-
             fabButton = new FragmentFloatingButton(context, null);
             fabButton.addView(fabTransform, LayoutHelper.createFrame(56, 56, Gravity.CENTER));
             fabButton.addAdditionalView(fabTransform);
@@ -9282,7 +9274,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             }
         }
     }
-
 
     public class LoginActivityPhraseView extends SlideView {
 
@@ -9928,7 +9919,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             needShowProgress(reqId, true);
             showDoneButton(true, true);
         }
-
 
         private void resendCode() {
             if (nextPressed || isResendingCode || isRequestingFirebaseSms) {
@@ -10796,11 +10786,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         parentLayout = null;
     }
 
-
 public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
         p0.lambda$resendCodeFromSafetyNet$21(p1, p2, p3);
     }
-
 
     public /* synthetic */ void lambda$resendCodeFromSafetyNet$21(Bundle bundle, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject == null || (((TLRPC.auth_SentCode) tLObject).type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms)) {
@@ -10809,7 +10797,6 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             AndroidUtilities.runOnUIThread(new wr2(this, bundle, tLObject, (byte) 15));
         }
     }
-
 
         public /* synthetic */ void lambda$tryResetAccount$32(TLRPC.TL_error tL_error, String str, String str2, String str3) {
         needHideProgress(false);
@@ -10842,7 +10829,6 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
         setPage(8, true, bundle2, false);
     }
 
-
         public static /* synthetic */ void lambda$onFieldError$11(OutlineTextContainerView outlineTextContainerView, View view, EditText editText, TextWatcher textWatcher) {
         outlineTextContainerView.animateError(0.0f);
         view.setTag(R.id.timeout_callback, null);
@@ -10851,11 +10837,9 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
         }
     }
 
-
         public void lambda$resendCodeFromSafetyNet$18(Bundle bundle, TLRPC.auth_SentCode auth_sentcode) {
         lambda$fillNextCodeParams$27(bundle, auth_sentcode, true);
     }
-
 
         public void lambda$open$22(String str, TLRPC.auth_SentCode auth_sentcode) {
         if (this.fragmentView == null) {
@@ -10870,17 +10854,14 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
         lambda$fillNextCodeParams$27(bundle, auth_sentcode, true);
     }
 
-
         public /* synthetic */ void lambda$onDialogDismiss$9() {
         this.needRequestPermissions = false;
     }
-
 
         public /* synthetic */ void lambda$showProxyButtonDelayed$35() {
         this.proxyButtonVisible = false;
         showProxyButton(true, true);
     }
-
 
         public /* synthetic */ void lambda$resendCodeFromSafetyNet$20() {
         if (getParentActivity() == null || getParentActivity().isFinishing() || getContext() == null) {
@@ -10888,7 +10869,6 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
         }
         new AlertDialog.Builder(getContext()).setTitle(LocaleController.getString(R.string.RestorePasswordNoEmailTitle)).setMessage(LocaleController.getString(R.string.SafetyNetErrorOccurred)).setPositiveButton(LocaleController.getString(R.string.OK), new c13(this, (byte) 1)).show();
     }
-
 
         public void lambda$fillNextCodeParams$27(final Bundle bundle, final TLRPC.auth_SentCode auth_sentcode, boolean z) {
         final byte b = 1;

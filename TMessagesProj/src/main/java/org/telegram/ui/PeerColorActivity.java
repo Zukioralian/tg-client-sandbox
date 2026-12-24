@@ -169,7 +169,7 @@ import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.ui.Opexgram.yz4;
-import j$.util.Objects;
+import java.util.Objects;
 import java.util.Iterator;
 import java.util.WeakHashMap;
 import org.telegram.messenger.SharedConfig;
@@ -2261,7 +2261,6 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         return MathUtils.clamp((progress - 0.333333f) / 0.333333f, 0 ,1);
     }
 
-
     @SuppressLint("NotifyDataSetChanged")
     @Override
     public void didReceivedNotification(int id, int account, Object... args) {
@@ -3970,7 +3969,6 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         return a.collectible_id == b.collectible_id;
     }
 
-
     private void checkColors() {
         iBlur3SourceButtonColor.setColor(getThemedColor(Theme.key_windowBackgroundWhite));
         buttonContainerInternal.invalidate();
@@ -3986,7 +3984,6 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
             d.updateColors();
         }
     }
-
 
     private class Tabs extends FrameLayout {
 
@@ -4261,14 +4258,12 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         }
     }
 
-
     public /* synthetic */ void lambda$toggleTheme$14() {
         this.isDark = !this.isDark;
         updateThemeColors();
         setForceDark(this.isDark, true);
         updateColors();
     }
-
 
         public /* synthetic */ void lambda$apply$11(ArrayList arrayList) {
         int size = arrayList.size();
@@ -4279,7 +4274,6 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
             sendColorRequest((TL_account.updateColor) obj);
         }
     }
-
 
         public static /* synthetic */ void lambda$buy$7(Browser.Progress progress, Utilities.Callback callback, Boolean bool, String str) {
         progress.end();

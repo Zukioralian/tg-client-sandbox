@@ -137,7 +137,7 @@ import org.telegram.ui.Opexgram.q7;
 import org.telegram.ui.Opexgram.v20;
 import org.telegram.ui.Opexgram.xu0;
 import org.telegram.ui.Opexgram.yj;
-import j$.util.Objects;
+import java.util.Objects;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.ui.TopicsFragment;
 import org.telegram.ui.bots.BotButtons;
@@ -244,7 +244,6 @@ public class BotWebViewSheet extends Dialog implements NotificationCenter.Notifi
     private long monoforumTopicId;
     private boolean silent;
     private String buttonText;
-
 
     private Paint linePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private Paint dimPaint = new Paint();
@@ -2898,13 +2897,9 @@ public class BotWebViewSheet extends Dialog implements NotificationCenter.Notifi
         }
     }
 
-
 public static void O(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.tgnet.TLRPC.TL_webViewResultUrl p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.lambda$requestWebView$33(p1, p2);
     }
-
-
-
 
     public /* synthetic */ void lambda$requestWebView$33(TLRPC.TL_webViewResultUrl tL_webViewResultUrl, TLRPC.TL_error tL_error) {
         WebViewRequestProps webViewRequestProps;
@@ -2914,7 +2909,6 @@ public static void O(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.tgnet
         webViewRequestProps.applyResponse(tL_webViewResultUrl);
         loadFromResponse();
     }
-
 
         public static /* synthetic */ void lambda$deleteBot$47(int i, long j, TLRPC.TL_attachMenuBot tL_attachMenuBot, Runnable runnable, AlertDialog alertDialog, int i2) {
         TLRPC.TL_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLRPC.TL_messages_toggleBotInAttachMenu();

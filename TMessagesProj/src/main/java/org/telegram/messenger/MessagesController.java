@@ -197,10 +197,10 @@ import org.telegram.ui.Opexgram.xu0;
 import org.telegram.ui.Opexgram.xz;
 import org.telegram.ui.Opexgram.yz4;
 import org.telegram.ui.Opexgram.z10;
-import j$.util.Collection;
-import j$.util.DesugarArrays;
-import j$.util.DesugarCollections;
-import j$.util.function.Consumer$CC;
+import java.util.Collection;
+import java.util.Arrays;
+import java.util.Collections;
+
 import java.util.AbstractMap;
 import java.util.regex.Pattern;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
@@ -388,7 +388,6 @@ public class MessagesController extends BaseController implements NotificationCe
             getNotificationCenter().postNotificationName(NotificationCenter.userIsPremiumBlockedUpadted);
         }
     }
-
 
     public int lastKnownSessionsCount;
     private final ConcurrentHashMap<Long, TLRPC.Chat> chats = new ConcurrentHashMap<>(100, 1.0f, 2);
@@ -833,7 +832,6 @@ public class MessagesController extends BaseController implements NotificationCe
         return config.premiumLocked.get();
     }
 
-
     public NewMessageCallback newMessageCallback;
 
     private long recentEmojiStatusUpdateRunnableTimeout, recentEmojiStatusUpdateRunnableTime;
@@ -852,7 +850,6 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public final AppGlobalConfig config = new AppGlobalConfig(currentAccount);
-
 
     public boolean folderTags;
 
@@ -1032,7 +1029,6 @@ public class MessagesController extends BaseController implements NotificationCe
         final long t = mainPreferences != null ? mainPreferences.getLong("lastGiftAuctionTimeUpdate", 0) : 0;
         return System.currentTimeMillis() - t < 86400 * 1000;
     }
-
 
     public ArrayList<TLRPC.TL_messages_stickerSet> filterPremiumStickers(ArrayList<TLRPC.TL_messages_stickerSet> stickerSets) {
         if (!premiumFeaturesBlocked()) {
@@ -2081,7 +2077,6 @@ public class MessagesController extends BaseController implements NotificationCe
             nextTosCheckTime = notificationsPreferences.getInt("nextTosCheckTime", 0);
         });
     }
-
 
     private void sendLoadPeersRequest(TLObject req, ArrayList<TLObject> requests, TLRPC.messages_Dialogs pinnedDialogs, TLRPC.messages_Dialogs pinnedRemoteDialogs, ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<DialogFilter> filtersToSave, SparseArray<DialogFilter> filtersToDelete, ArrayList<Integer> filtersOrder, HashMap<Integer, HashSet<Long>> filterDialogRemovals, HashSet<Integer> filtersUnreadCounterReset, Runnable onDone) {
         getConnectionsManager().sendRequest(req, (response, error) -> {
@@ -3774,7 +3769,6 @@ public class MessagesController extends BaseController implements NotificationCe
             .apply();
     }
 
-
     private boolean savePremiumFeaturesPreviewOrder(String key, SparseIntArray array, SharedPreferences.Editor editor, ArrayList<TLRPC.JSONValue> value) {
         StringBuilder stringBuilder = new StringBuilder();
         array.clear();
@@ -4251,7 +4245,6 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         return id;
     }
-
 
     public String getPeerName(long dialogId) {
         return getPeerName(dialogId, false);
@@ -6789,7 +6782,6 @@ public class MessagesController extends BaseController implements NotificationCe
             }
         }
 
-
         private boolean loading;
         private int lastLoadOffset = -1, lastLoadCount = -1;
         public void load(int offset, int count) {
@@ -8040,7 +8032,6 @@ public class MessagesController extends BaseController implements NotificationCe
         return SharedConfig.archiveHidden && dialogs_dict.get(DialogObject.makeFolderDialogId(1)) != null;
     }
 
-
     public static class CommunityPeerDialog {
         public final TL_communities.CommunityPeer peer;
         public final long dialogId;
@@ -8075,9 +8066,6 @@ public class MessagesController extends BaseController implements NotificationCe
             return chatsYouAreIn.size() + chatsYouCanView.size() + chatsYouCanJoin.size() + chatsOther.size();
         }
     }
-
-
-
 
     private ArrayList<CommunityPeerDialog> buildCommunityChats(long communityId) {
         final TLRPC.ChatFull chatFull = getChatFull(communityId);
@@ -8125,9 +8113,6 @@ public class MessagesController extends BaseController implements NotificationCe
 
         return result;
     }
-
-
-
 
     public static class UnreadCounts {
         public int unreadCount;
@@ -8198,11 +8183,6 @@ public class MessagesController extends BaseController implements NotificationCe
 
         return null;
     }
-
-
-
-
-
 
     public ArrayList<TLRPC.Dialog> getDialogs(int folderId) {
         ArrayList<TLRPC.Dialog> dialogs = dialogsByFolder.get(folderId);
@@ -8336,7 +8316,6 @@ public class MessagesController extends BaseController implements NotificationCe
             }
         }
     }
-
 
     public void hidePromoDialog() {
         if (promoDialog == null) {
@@ -13255,9 +13234,6 @@ public class MessagesController extends BaseController implements NotificationCe
         });
     }
 
-
-
-
     private ArrayList<TLRPC.Chat> joinedCommunities = new ArrayList<>();
 
     public ArrayList<TLRPC.Chat> getJoinedCommunities() {
@@ -13644,7 +13620,6 @@ public class MessagesController extends BaseController implements NotificationCe
         toggleChatNoForwards(dialogId, 0, enabled, null);
     }
 
-
     public static final int TOGGLE_NO_FORWARDS_RESULT_ERROR = 0;
     public static final int TOGGLE_NO_FORWARDS_RESULT_OK = 1;
     public static final int TOGGLE_NO_FORWARDS_RESULT_PENDING = 2;
@@ -13931,7 +13906,6 @@ public class MessagesController extends BaseController implements NotificationCe
             putUser(user, false);
         }
     }
-
 
     public void addUserToChat(
         long chatId,
@@ -17065,7 +17039,6 @@ public class MessagesController extends BaseController implements NotificationCe
                         }
                     }
 
-
                     if (DialogObject.getPeerDialogId(message.guestchat_via_from) == getUserConfig().clientUserId) {
                         if (guestBotCalledByUser == null) {
                             guestBotCalledByUser = new ArrayList<>(1);
@@ -18214,7 +18187,6 @@ public class MessagesController extends BaseController implements NotificationCe
         if (ephemeralMessagesDeletedArr != null) {
             getMessagesStorage().deleteEphemeralMessages(ephemeralMessagesDeletedArr, true);
         }
-
 
         if (editingMessages != null) {
             for (int b = 0, size = editingMessages.size(); b < size; b++) {
@@ -20660,7 +20632,6 @@ public class MessagesController extends BaseController implements NotificationCe
         return canAddToForward;
     }
 
-
     private final LongSparseIntArray dialogsCommunityLastMessageDate = new LongSparseIntArray();
     private final LongSparseIntArray dialogsCommunityUnreadCount = new LongSparseIntArray();
     private final LongSparseIntArray dialogsCommunityUnreadMark = new LongSparseIntArray();
@@ -20770,7 +20741,6 @@ public class MessagesController extends BaseController implements NotificationCe
             getMessagesStorage().putDialogs(dialogsToPut, 2);
         }
     }
-
 
     public void sortDialogs(LongSparseArray<TLRPC.Chat> chatsDict) {
         if (chatsDict == null && ApplicationLoader.mainInterfacePaused) {
@@ -21563,7 +21533,6 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
             }
         };
-
 
         getNotificationCenter().addObserver(delegate, NotificationCenter.messagesDidLoadWithoutProcess);
         getNotificationCenter().addObserver(delegate, NotificationCenter.loadingMessagesFailed);
@@ -23119,7 +23088,6 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
-
     private boolean contentSettingsLoading;
     private ArrayList<Utilities.Callback<TL_account.contentSettings>> contentSettingsCallbacks;
     private long contentSettingsLoadedTime;
@@ -23437,7 +23405,6 @@ public class MessagesController extends BaseController implements NotificationCe
         approveOrRejectSuggestedMessageImpl(dialogId, messageId, -1, true, reason);
     }
 
-
     private final HashMap<String, Boolean> sendingSuggestedMessageApprovalMap = new HashMap<>();
 
     public boolean isSendingSuggestedMessageApproval(long dialogId, int messageId, boolean isApprove) {
@@ -23496,7 +23463,6 @@ public class MessagesController extends BaseController implements NotificationCe
             loading = false;
             NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.musicListLoaded, this);
         }
-
 
         public final int currentAccount;
         public final long dialogId;
@@ -23737,7 +23703,6 @@ public class MessagesController extends BaseController implements NotificationCe
         });
     }
 
-
     public boolean isWebBrowserUseCustomTabs() {
         return !isWebBrowserInAppEnabled() && (webBrowserSettings == null || webBrowserSettings.display_close_button);
     }
@@ -23749,8 +23714,6 @@ public class MessagesController extends BaseController implements NotificationCe
     public boolean isWebBrowserOpenInApp(String url) {
         return webBrowserSettings != null && url != null && !isWebBrowserOpenInExternal(webBrowserSettings, url);
     }
-
-
 
     private final Runnable loadWebConfigRunnable = this::loadWebBrowserConfig;
     private TL_account.TL_webBrowserSettings webBrowserSettings;
@@ -24077,7 +24040,6 @@ public class MessagesController extends BaseController implements NotificationCe
         setWebBrowserSettings(webBrowserSettings);
     }
 
-
     public /* synthetic */ void lambda$startShortPoll$351(org.telegram.tgnet.TLRPC.Chat r10, boolean r11, int r12, final org.telegram.ui.Opexgram.n01 r13) {
         /*
             r9 = this;
@@ -24181,16 +24143,13 @@ public class MessagesController extends BaseController implements NotificationCe
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesController.lambda$startShortPoll$351(org.telegram.tgnet.TLRPC$Chat, boolean, int, n01):void");
     }
 
-
     public static /* synthetic */ void lambda$new$20() {
         NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.billingProductDetailsUpdated, new Object[0]);
     }
 
-
     public /* synthetic */ void lambda$requestIsUserContactBlocked$519(ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new mc3((Object) this, (Object) tLObject, (Object) arrayList, (byte) 12));
     }
-
 
     public /* synthetic */ void lambda$changeChatTitle$334(Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
@@ -24201,24 +24160,14 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
-
-
-
-
-
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$setChannelSlowMode$104(long j) {
         loadFullChat(j, 0, true);
     }
 
-
-
-
-
     public void lambda$processUpdates$396(TLRPC.Updates updates, boolean fromQueue) {
         processUpdates(updates, fromQueue);
     }
-
 
         public /* synthetic */ void lambda$getBlockedPeers$123(TLObject tLObject, boolean z, TLRPC.TL_contacts_getBlocked tL_contacts_getBlocked) {
         if (tLObject != null) {
@@ -24239,7 +24188,6 @@ public class MessagesController extends BaseController implements NotificationCe
             getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.blockedUsersDidLoad, new Object[0]);
         }
     }
-
 
         public /* synthetic */ void lambda$loadGlobalNotificationsSettings$213(TLObject tLObject, int i) {
         if (tLObject != null) {
@@ -24289,7 +24237,6 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
-
         public /* synthetic */ void lambda$getDifference$374(ArrayList arrayList, TLRPC.updates_Difference updates_difference, m33 m33Var) {
         if (!arrayList.isEmpty()) {
             AndroidUtilities.runOnUIThread(new mc3((Object) this, (Object) arrayList, (Object) updates_difference, (byte) 21));
@@ -24302,7 +24249,6 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
-
         public /* synthetic */ void lambda$addUserToChat$315(Utilities.Callback callback, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, long j) {
         if (callback != null) {
             callback.run(tL_messages_invitedUsers);
@@ -24310,7 +24256,6 @@ public class MessagesController extends BaseController implements NotificationCe
             AlertsCreator.checkRestrictedInviteUsers(this.currentAccount, getChat(Long.valueOf(j)), tL_messages_invitedUsers);
         }
     }
-
 
         public static /* synthetic */ int lambda$processLoadedMessages$204(MessageObject messageObject, MessageObject messageObject2) {
         int i;
@@ -24325,7 +24270,6 @@ public class MessagesController extends BaseController implements NotificationCe
         return i - i2;
     }
 
-
         public /* synthetic */ void lambda$addUserToChat$321(TLRPC.Updates updates, Utilities.Callback callback, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, long j) {
         putUsers(updates.users, false);
         putChats(updates.chats, false);
@@ -24336,16 +24280,13 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
-
         public /* synthetic */ void lambda$checkCanOpenChat$478(int i, BaseFragment baseFragment) {
         getConnectionsManager().cancelRequest(i, true);
         baseFragment.setVisibleDialog(null);
     }
 
-
         public static /* synthetic */ void lambda$markReactionsAsRead$460(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
-
 
         public /* synthetic */ void lambda$reportNotSpam$87(TLRPC.TL_error tL_error, TLObject tLObject, long j, Utilities.Callback2 callback2) {
         boolean z = tL_error == null && (tLObject instanceof TLRPC.Bool);
@@ -24363,10 +24304,8 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
-
         public static /* synthetic */ void lambda$saveTheme$127(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
-
 
         public static /* synthetic */ void lambda$getNextReactionMentionInternal$3(n01 n01Var, TLRPC.messages_Messages messages_messages, TLRPC.TL_error tL_error) {
         ArrayList<TLRPC.Message> arrayList;
@@ -24377,16 +24316,13 @@ public class MessagesController extends BaseController implements NotificationCe
         AndroidUtilities.runOnUIThread(new ir3(n01Var, i, (byte) 1));
     }
 
-
         public static /* synthetic */ int lambda$processUpdatesQueue$346(TLRPC.Updates updates, TLRPC.Updates updates2) {
         return AndroidUtilities.compare(updates.pts, updates2.pts);
     }
 
-
         public /* synthetic */ void lambda$loadMessagesInternal$192(int i, TLRPC.TL_messages_getReplies tL_messages_getReplies, TLRPC.TL_error tL_error) {
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.loadingMessagesFailed, Integer.valueOf(i), tL_messages_getReplies, tL_error);
     }
-
 
         public /* synthetic */ void lambda$removeFolderTemporarily$503(int i, boolean z) {
         int i2 = 0;
@@ -24405,14 +24341,12 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
-
         public /* synthetic */ void lambda$toggleChatNoForwards$290(Utilities.Callback2 callback2, int i) {
         if (callback2 != null) {
             callback2.run(Integer.valueOf(i), null);
         }
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(UPDATE_MASK_CHAT));
     }
-
 
         public /* synthetic */ void lambda$getDifference$368(TLRPC.updates_Difference updates_difference, int i, int i2) {
         this.loadedFullUsers.clear();
@@ -24429,7 +24363,6 @@ public class MessagesController extends BaseController implements NotificationCe
         this.gettingDifference = false;
         getConnectionsManager().setIsUpdating(false);
     }
-
 
         public /* synthetic */ void lambda$processLoadedDeleteTask$99(m33 m33Var, m33 m33Var2, int i) {
         this.gettingNewDeleteTask = false;
@@ -24453,7 +24386,6 @@ public class MessagesController extends BaseController implements NotificationCe
         Utilities.stageQueue.postRunnable(this.currentDeleteTaskRunnable, Math.abs(getConnectionsManager().getCurrentTime() - this.currentDeletingTaskTime) * 1000);
     }
 
-
         public /* synthetic */ void lambda$processDialogsUpdate$242(org.telegram.tgnet.TLRPC.messages_Dialogs r24, org.telegram.ui.Opexgram.m33 r25, org.telegram.ui.Opexgram.m33 r26, boolean r27, org.telegram.messenger.support.LongSparseIntArray r28) {
         /*
             Method dump skipped, instructions count: 1111
@@ -24461,7 +24393,6 @@ public class MessagesController extends BaseController implements NotificationCe
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesController.lambda$processDialogsUpdate$242(org.telegram.tgnet.TLRPC$messages_Dialogs, m33, m33, boolean, org.telegram.messenger.support.LongSparseIntArray):void");
     }
-
 
         public /* synthetic */ void lambda$checkPromoInfoInternal$178(TLRPC.TL_help_promoData tL_help_promoData, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, long j) {
         putUsers(tL_help_promoData.users, false);
@@ -24496,7 +24427,7 @@ public class MessagesController extends BaseController implements NotificationCe
         this.dialogs_read_inbox_max.put(Long.valueOf(this.promoDialog.id), Integer.valueOf(Math.max(num.intValue(), this.promoDialog.read_inbox_max_id)));
         Integer num2 = this.dialogs_read_outbox_max.get(Long.valueOf(this.promoDialog.id));
         this.dialogs_read_outbox_max.put(Long.valueOf(this.promoDialog.id), Integer.valueOf(Math.max((num2 != null ? num2 : 0).intValue(), this.promoDialog.read_outbox_max_id)));
-        this.dialogs_dict.k(j, this.promoDialog);
+        this.dialogs_dict.put(j, this.promoDialog);
         if (!tL_messages_peerDialogs.messages.isEmpty()) {
             m33 m33Var = new m33();
             m33 m33Var2 = new m33();
@@ -24509,7 +24440,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 m33Var2.k(chat2.id, chat2);
             }
             MessageObject messageObject = new MessageObject(this.currentAccount, tL_messages_peerDialogs.messages.get(0), m33Var, m33Var2, false, true);
-            ArrayList arrayList = (ArrayList) this.dialogMessage.f(j);
+            ArrayList arrayList = (ArrayList) this.dialogMessage.get(j);
             if (arrayList == null) {
                 arrayList = new ArrayList(1);
             }
@@ -24517,7 +24448,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 arrayList.clear();
             }
             arrayList.add(messageObject);
-            this.dialogMessage.k(j, arrayList);
+            this.dialogMessage.put(j, arrayList);
             TLRPC.Dialog dialog4 = this.promoDialog;
             if (dialog4.last_message_date == 0) {
                 dialog4.last_message_date = messageObject.messageOwner.date;
@@ -24528,9 +24459,8 @@ public class MessagesController extends BaseController implements NotificationCe
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogsNeedReload, Boolean.TRUE);
     }
 
-
         public /* synthetic */ void lambda$checkChatInviter$392(long j, ArrayList arrayList, TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant) {
-        this.gettingChatInviters.e(j);
+        this.gettingChatInviters.remove(j);
         if (arrayList != null) {
             updateInterfaceWithMessages(-j, arrayList, 0);
             getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogsNeedReload, new Object[0]);
@@ -24538,33 +24468,27 @@ public class MessagesController extends BaseController implements NotificationCe
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didLoadChatInviter, Long.valueOf(j), Long.valueOf(tL_channels_channelParticipant.participant.inviter_id));
     }
 
-
         public /* synthetic */ void lambda$setParticipantBannedRole$102(TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_channels_editBanned tL_channels_editBanned, boolean z) {
         AlertsCreator.processError(this.currentAccount, tL_error, baseFragment, tL_channels_editBanned, Boolean.valueOf(z));
     }
 
-
         public /* synthetic */ void lambda$loadMessagesInternal$190(int i, TLRPC.TL_messages_getSavedHistory tL_messages_getSavedHistory, TLRPC.TL_error tL_error) {
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.loadingMessagesFailed, Integer.valueOf(i), tL_messages_getSavedHistory, tL_error);
     }
-
 
         public /* synthetic */ void lambda$createChat$273(TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_channels_createChannel tL_channels_createChannel) {
         AlertsCreator.processError(this.currentAccount, tL_error, baseFragment, tL_channels_createChannel, new Object[0]);
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.chatDidFailCreate, new Object[0]);
     }
 
-
         public /* synthetic */ void lambda$createChat$270(TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_messages_createChat tL_messages_createChat) {
         AlertsCreator.processError(this.currentAccount, tL_error, baseFragment, tL_messages_createChat, new Object[0]);
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.chatDidFailCreate, new Object[0]);
     }
 
-
         public /* synthetic */ void lambda$saveThemeToServer$131(String str, Theme.ThemeAccent themeAccent, Theme.ThemeInfo themeInfo) {
         AndroidUtilities.runOnUIThread(new o13((Object) this, (Object) Theme.createThemePreviewImage(str, themeAccent), (Object) str, (Object) themeAccent, (Object) themeInfo, (byte) 6));
     }
-
 
         public static /* synthetic */ void lambda$addUserToChat$316(Utilities.Callback callback) {
         if (callback != null) {
@@ -24572,11 +24496,9 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
-
         public static /* synthetic */ int lambda$processLoadedMessages$203(MessageObject messageObject, MessageObject messageObject2) {
         return messageObject2.getId() - messageObject.getId();
     }
-
 
         public static /* synthetic */ void lambda$convertToMegaGroup$276(Context context, AlertDialog alertDialog) {
         if (((Activity) context).isFinishing()) {
@@ -24589,33 +24511,31 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
-
         public /* synthetic */ void lambda$getSavedReactionTags$509(TLObject tLObject, long j, TLRPC.messages_SavedReactionTags messages_savedreactiontags, TLRPC.TL_messages_getSavedReactionTags tL_messages_getSavedReactionTags) {
         if (tLObject instanceof TLRPC.TL_messages_savedReactionsTags) {
             TLRPC.TL_messages_savedReactionsTags tL_messages_savedReactionsTags = (TLRPC.TL_messages_savedReactionsTags) tLObject;
-            this.reactionTags.k(j, tL_messages_savedReactionsTags);
+            this.reactionTags.put(j, tL_messages_savedReactionsTags);
             getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.savedReactionTagsUpdate, Long.valueOf(j));
             saveSavedReactionsTags(j, tL_messages_savedReactionsTags);
             return;
         }
         if ((tLObject instanceof TLRPC.TL_messages_savedReactionsTagsNotModified) && messages_savedreactiontags == null && tL_messages_getSavedReactionTags.hash == 0) {
             TLRPC.TL_messages_savedReactionsTags tL_messages_savedReactionsTags2 = new TLRPC.TL_messages_savedReactionsTags();
-            this.reactionTags.k(j, tL_messages_savedReactionsTags2);
+            this.reactionTags.put(j, tL_messages_savedReactionsTags2);
             getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.savedReactionTagsUpdate, Long.valueOf(j));
             saveSavedReactionsTags(j, tL_messages_savedReactionsTags2);
         }
     }
 
-
         public /* synthetic */ void lambda$reloadMessages$80(long j, ArrayList arrayList, ArrayList arrayList2) {
-        ArrayList arrayList3 = (ArrayList) this.reloadingMessages.f(j);
+        ArrayList arrayList3 = (ArrayList) this.reloadingMessages.get(j);
         if (arrayList3 != null) {
             arrayList3.removeAll(arrayList);
             if (arrayList3.isEmpty()) {
-                this.reloadingMessages.l(j);
+                this.reloadingMessages.remove(j);
             }
         }
-        ArrayList arrayList4 = (ArrayList) this.dialogMessage.f(j);
+        ArrayList arrayList4 = (ArrayList) this.dialogMessage.get(j);
         if (arrayList4 != null) {
             for (int i = 0; i < arrayList4.size(); i++) {
                 MessageObject messageObject = (MessageObject) arrayList4.get(i);
@@ -24643,7 +24563,6 @@ public class MessagesController extends BaseController implements NotificationCe
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.replaceMessagesObjects, Long.valueOf(j), arrayList2);
     }
 
-
         public /* synthetic */ void lambda$updateEmojiStatus$36(boolean z, Runnable runnable) {
         if (z) {
             endSelfEdit();
@@ -24653,18 +24572,15 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
-
         public static /* synthetic */ void lambda$addUserToChat$320(Utilities.Callback callback) {
         if (callback != null) {
             callback.run(null);
         }
     }
 
-
         public /* synthetic */ void lambda$loadMessagesInternal$197(int i, TLRPC.TL_messages_getHistory tL_messages_getHistory, TLRPC.TL_error tL_error) {
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.loadingMessagesFailed, Integer.valueOf(i), tL_messages_getHistory, tL_error);
     }
-
 
         public /* synthetic */ void lambda$completeDialogsReset$224(TLRPC.messages_Dialogs messages_dialogs, m33 m33Var, m33 m33Var2) {
         long j;
@@ -24685,9 +24601,9 @@ public class MessagesController extends BaseController implements NotificationCe
             }
             TLRPC.Dialog dialog = this.allDialogs.get(i);
             if (!DialogObject.isEncryptedDialog(dialog.id)) {
-                this.dialogs_dict.l(dialog.id);
-                ArrayList arrayList = (ArrayList) this.dialogMessage.f(dialog.id);
-                this.dialogMessage.l(dialog.id);
+                this.dialogs_dict.remove(dialog.id);
+                ArrayList arrayList = (ArrayList) this.dialogMessage.get(dialog.id);
+                this.dialogMessage.remove(dialog.id);
                 if (arrayList != null) {
                     for (int i2 = 0; i2 < arrayList.size(); i2++) {
                         MessageObject messageObject = (MessageObject) arrayList.get(i2);
@@ -24697,7 +24613,7 @@ public class MessagesController extends BaseController implements NotificationCe
                             }
                             long j4 = messageObject.messageOwner.random_id;
                             if (j4 != 0) {
-                                this.dialogMessagesByRandomIds.l(j4);
+                                this.dialogMessagesByRandomIds.remove(j4);
                             }
                         }
                     }
@@ -24719,9 +24635,9 @@ public class MessagesController extends BaseController implements NotificationCe
                 j2 = j;
                 j3 = j5;
             }
-            this.dialogs_dict.k(j3, dialog2);
+            this.dialogs_dict.put(j3, dialog2);
             ArrayList arrayList2 = (ArrayList) m33Var2.f(dialog2.id);
-            this.dialogMessage.k(j3, arrayList2);
+            this.dialogMessage.put(j3, arrayList2);
             if (arrayList2 != null) {
                 for (int i4 = 0; i4 < arrayList2.size(); i4++) {
                     MessageObject messageObject2 = (MessageObject) arrayList2.get(i4);
@@ -24730,7 +24646,7 @@ public class MessagesController extends BaseController implements NotificationCe
                         this.dialogsLoadedTillDate = Math.min(this.dialogsLoadedTillDate, messageObject2.messageOwner.date);
                         long j6 = messageObject2.messageOwner.random_id;
                         if (j6 != j2) {
-                            this.dialogMessagesByRandomIds.k(j6, messageObject2);
+                            this.dialogMessagesByRandomIds.put(j6, messageObject2);
                         }
                     }
                 }
@@ -24740,10 +24656,10 @@ public class MessagesController extends BaseController implements NotificationCe
             j = j2;
         }
         this.allDialogs.clear();
-        int m = this.dialogs_dict.m();
+        int m = this.dialogs_dict.size();
         for (int i5 = 0; i5 < m; i5++) {
-            TLRPC.Dialog dialog3 = (TLRPC.Dialog) this.dialogs_dict.n(i5);
-            if (this.deletingDialogs.h(dialog3.id) < 0) {
+            TLRPC.Dialog dialog3 = (TLRPC.Dialog) this.dialogs_dict.valueAt(i5);
+            if (this.deletingDialogs.indexOfKey(dialog3.id) < 0) {
                 this.allDialogs.add(dialog3);
             }
         }
@@ -24763,7 +24679,6 @@ public class MessagesController extends BaseController implements NotificationCe
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogsNeedReload, new Object[0]);
     }
 
-
         public /* synthetic */ void lambda$migrateDialogs$227(org.telegram.tgnet.TLRPC.messages_Dialogs r37, int r38) {
         /*
             Method dump skipped, instructions count: 1032
@@ -24771,7 +24686,6 @@ public class MessagesController extends BaseController implements NotificationCe
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesController.lambda$migrateDialogs$227(org.telegram.tgnet.TLRPC$messages_Dialogs, int):void");
     }
-
 
         public /* synthetic */ void lambda$processUpdates$399(boolean z, TLRPC.Updates updates, ArrayList arrayList) {
         if (z) {
@@ -24781,19 +24695,15 @@ public class MessagesController extends BaseController implements NotificationCe
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogsNeedReload, new Object[0]);
     }
 
-
         public static /* synthetic */ void lambda$unregistedPush$337(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
-
 
         public static /* synthetic */ void lambda$markMessageContentAsRead$245(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
-
         public static /* synthetic */ int lambda$processChannelsUpdatesQueue$344(TLRPC.Updates updates, TLRPC.Updates updates2) {
         return AndroidUtilities.compare(updates.pts, updates2.pts);
     }
-
 
         public static /* synthetic */ void lambda$convertToGigaGroup$281(Context context, AlertDialog alertDialog) {
         if (((Activity) context).isFinishing()) {
@@ -24805,7 +24715,6 @@ public class MessagesController extends BaseController implements NotificationCe
             FileLog.e(e);
         }
     }
-
 
         public /* synthetic */ void lambda$getDifference$375(TLRPC.updates_Difference updates_difference, m33 m33Var, m33 m33Var2) {
         TLRPC.updates_Difference updates_difference2;
@@ -24919,11 +24828,9 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
-
         public /* synthetic */ void lambda$processUpdateArray$414(TL_update.TL_updateServiceNotification tL_updateServiceNotification) {
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.needShowAlert, 2, tL_updateServiceNotification.message, tL_updateServiceNotification.type);
     }
-
 
         public /* synthetic */ void lambda$updateChannelUserName$305(long j, String str, Runnable runnable) {
         TLRPC.Chat chat = getChat(Long.valueOf(j));
@@ -24958,13 +24865,11 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
-
         public static /* synthetic */ void lambda$unblockPeer$121(Runnable runnable) {
         if (runnable != null) {
             runnable.run();
         }
     }
-
 
         public /* synthetic */ void lambda$loadFullUser$77(TLRPC.UserFull userFull, TLRPC.User user, int i) {
         savePeerSettings(userFull.user.id, userFull.settings, false);
@@ -24984,7 +24889,7 @@ public class MessagesController extends BaseController implements NotificationCe
             this.blockePeers.removeAt(indexOfKey);
             getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.blockedUsersDidLoad, new Object[0]);
         }
-        this.fullUsers.k(user.id, userFull);
+        this.fullUsers.put(user.id, userFull);
         boolean syncUserContactBlocked = syncUserContactBlocked(user.id, userFull);
         getTranslateController().updateDialogFull(user.id);
         StarsController.getInstance(this.currentAccount).invalidateProfileGifts(userFull);
@@ -25011,7 +24916,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (syncUserContactBlocked) {
             getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.userIsPremiumBlockedUpadted, new Object[0]);
         }
-        TLRPC.Dialog dialog = (TLRPC.Dialog) this.dialogs_dict.f(user.id);
+        TLRPC.Dialog dialog = (TLRPC.Dialog) this.dialogs_dict.get(user.id);
         if (dialog != null) {
             if ((userFull.flags & 2048) != 0) {
                 int i2 = dialog.folder_id;
@@ -25033,7 +24938,6 @@ public class MessagesController extends BaseController implements NotificationCe
         }
     }
 
-
         public /* synthetic */ void lambda$processMessageIDUpdate$395(TL_update.TL_updateMessageID tL_updateMessageID) {
         long[] updateMessageStateAndId = getMessagesStorage().updateMessageStateAndId(tL_updateMessageID.random_id, 0L, null, tL_updateMessageID.id, 0, false, -1, 0);
         if (updateMessageStateAndId == null) {
@@ -25042,10 +24946,8 @@ public class MessagesController extends BaseController implements NotificationCe
         AndroidUtilities.runOnUIThread(new mc3((Object) this, (Object) updateMessageStateAndId, (Object) tL_updateMessageID, (byte) 13));
     }
 
-
         public static /* synthetic */ void lambda$completeReadTask$253(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
-
 
         public /* synthetic */ void lambda$processDialogsUpdate$243(boolean r19, org.telegram.tgnet.TLRPC.messages_Dialogs r20) {
         /*
@@ -25055,18 +24957,15 @@ public class MessagesController extends BaseController implements NotificationCe
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesController.lambda$processDialogsUpdate$243(boolean, org.telegram.tgnet.TLRPC$messages_Dialogs):void");
     }
 
-
         public /* synthetic */ void lambda$addUserToChat$317(ErrorDelegate errorDelegate, TLRPC.TL_error tL_error, BaseFragment baseFragment, TLObject tLObject, boolean z, boolean z2) {
         if (errorDelegate.run(tL_error)) {
             AlertsCreator.processError(this.currentAccount, tL_error, baseFragment, tLObject, Boolean.valueOf(z && !z2));
         }
     }
 
-
         public /* synthetic */ void lambda$loadMessagesInternal$195(int i, TLRPC.TL_messages_getPeerDialogs tL_messages_getPeerDialogs, TLRPC.TL_error tL_error) {
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.loadingMessagesFailed, Integer.valueOf(i), tL_messages_getPeerDialogs, tL_error);
     }
-
 
         public static /* synthetic */ boolean lambda$addUsersToChat$310(n01 n01Var, TLRPC.User user, TLRPC.TL_error tL_error) {
         if (n01Var != null) {
@@ -25075,26 +24974,21 @@ public class MessagesController extends BaseController implements NotificationCe
         return tL_error == null || !"USER_PRIVACY_RESTRICTED".equals(tL_error.text);
     }
 
-
         public /* synthetic */ void lambda$setUserAdminRole$117(TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_messages_editChatAdmin tL_messages_editChatAdmin) {
         AlertsCreator.processError(this.currentAccount, tL_error, baseFragment, tL_messages_editChatAdmin, Boolean.FALSE);
     }
-
 
         public static /* synthetic */ int lambda$processLoadedMessages$205(MessageObject messageObject, MessageObject messageObject2) {
         return messageObject2.getId() - messageObject.getId();
     }
 
-
         public /* synthetic */ void lambda$addUsersToChannel$286(TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_channels_inviteToChannel tL_channels_inviteToChannel) {
         AlertsCreator.processError(this.currentAccount, tL_error, baseFragment, tL_channels_inviteToChannel, Boolean.TRUE);
     }
 
-
         public static /* synthetic */ int lambda$processUpdatesQueue$347(TLRPC.Updates updates, TLRPC.Updates updates2) {
         return AndroidUtilities.compare(updates.pts, updates2.pts);
     }
-
 
         public static /* synthetic */ int lambda$processLoadedDialogFilters$26(DialogFilter dialogFilter, DialogFilter dialogFilter2) {
         int i = dialogFilter.order;
@@ -25104,7 +24998,6 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         return i < i2 ? -1 : 0;
     }
-
 
         public /* synthetic */ void lambda$registerForPush$342(int i, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.TL_boolTrue) {
@@ -25119,10 +25012,9 @@ public class MessagesController extends BaseController implements NotificationCe
         AndroidUtilities.runOnUIThread(new fr3(this, (byte) 18));
     }
 
-
         public /* synthetic */ void lambda$getSponsoredMessages$463(ArrayList arrayList, long j, SponsoredMessagesInfo sponsoredMessagesInfo, Integer num) {
         if (arrayList == null) {
-            this.sponsoredMessages.l(j);
+            this.sponsoredMessages.remove(j);
             return;
         }
         sponsoredMessagesInfo.loadTime = SystemClock.elapsedRealtime();
@@ -25132,15 +25024,12 @@ public class MessagesController extends BaseController implements NotificationCe
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didLoadSponsoredMessages, Long.valueOf(j), arrayList);
     }
 
-
         public static /* synthetic */ void lambda$completeReadTask$251(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
     public static void lambda$deleteMessagesRange$489(Runnable runnable) {
         runnable.run();
     }
-
-
 
         public /* synthetic */ void lambda$fetchJoinedCommunities$265(Utilities.Callback callback, TLRPC.messages_Chats messages_chats, TLRPC.TL_error tL_error) {
         ArrayList<TLRPC.Chat> arrayList;

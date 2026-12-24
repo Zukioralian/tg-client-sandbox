@@ -191,7 +191,7 @@ import org.telegram.ui.Opexgram.wn;
 import org.telegram.ui.Opexgram.x41;
 import org.telegram.ui.Opexgram.yj;
 import org.telegram.ui.Opexgram.yz4;
-import j$.util.Objects;
+import java.util.Objects;
 import java.nio.ByteBuffer;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.Components.TrendingStickersLayout;
@@ -1898,7 +1898,6 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
             }).start();
         }
     }
-
 
     @Override
     protected boolean drawChild(Canvas canvas, View child, long drawingTime) {
@@ -5724,11 +5723,9 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
 
     }
 
-
 public static void J() {
         org.telegram.ui.Stories.recorder.PaintView.lambda$shutdown$35();
     }
-
 
     public static /* synthetic */ void lambda$shutdown$35() {
         Looper myLooper = Looper.myLooper();
@@ -5737,14 +5734,12 @@ public static void J() {
         }
     }
 
-
         public /* synthetic */ void lambda$new$8(View view, int i) {
         PaintTypeface paintTypeface = PaintTypeface.get().get(i);
         this.textOptionsView.setTypeface(paintTypeface.getKey());
         onTypefaceSelected(paintTypeface);
         showTypefaceMenu(false);
     }
-
 
         public /* synthetic */ void lambda$showTypefaceMenu$38(im1 im1Var, float f, float f2) {
         float f3 = f / 1000.0f;
@@ -5755,14 +5750,12 @@ public static void J() {
         this.textOptionsView.getTypefaceCell().setAlpha(1.0f - this.typefaceMenuTransformProgress);
     }
 
-
         public /* synthetic */ void lambda$updateTextDim$67(boolean z) {
         if (z) {
             return;
         }
         this.textDim.setVisibility(8);
     }
-
 
         public /* synthetic */ Boolean lambda$openStickersView$29(boolean[] zArr, EmojiBottomSheet emojiBottomSheet, Integer num) {
         byte b = 20;
@@ -5825,7 +5818,6 @@ public static void J() {
         emojiBottomSheet.lambda$new$0();
         return Boolean.TRUE;
     }
-
 
         public /* synthetic */ void lambda$showMenuForEntity$50(EntityView entityView, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
         ((LocationView) entityView).setLocation(this.currentAccount, messageMedia, mediaArea);

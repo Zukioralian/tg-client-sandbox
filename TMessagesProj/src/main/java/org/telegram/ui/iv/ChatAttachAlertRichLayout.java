@@ -89,7 +89,7 @@ import org.telegram.ui.Opexgram.wb0;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.y4;
 import org.telegram.ui.Opexgram.z4;
-import j$.util.Objects;
+import java.util.Objects;
 import java.io.Serializable;
 import java.util.HashMap;
 import org.telegram.messenger.LocaleController;
@@ -1681,27 +1681,19 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         }, 200);
     }
 
-
-
 public static void F(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, android.animation.ValueAnimator p1) {
         p0.lambda$startListTopAnimator$2(p1);
     }
 
-
 public static void L(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, org.telegram.tgnet.tl.TL_iv.pageBlockMath p1, java.lang.String p2) {
         p0.lambda$onBlockButtonClicked$5(p1, p2);
     }
-
-
-
-
 
     public /* synthetic */ void lambda$startListTopAnimator$2(ValueAnimator valueAnimator) {
         if (this.listTopAnimator == valueAnimator) {
             setListTopProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
         }
     }
-
 
     public /* synthetic */ void lambda$onBlockButtonClicked$5(TL_iv.pageBlockMath pageblockmath, String str) {
         if (pageblockmath != null) {
@@ -1713,7 +1705,6 @@ public static void L(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, org.telegr
             this.listView.addBlock(pageblockmath2);
         }
     }
-
 
         public static /* synthetic */ void lambda$showEditLatexSheet$36(ButtonWithCounterView buttonWithCounterView, boolean[] zArr, Utilities.Callback callback, String[] strArr, BottomSheet bottomSheet, View view) {
         if (buttonWithCounterView.isEnabled()) {

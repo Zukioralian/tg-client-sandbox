@@ -63,7 +63,7 @@ import java.util.ArrayList;
 import org.telegram.ui.Opexgram.c8;
 import org.telegram.ui.Opexgram.h66;
 import org.telegram.ui.Opexgram.rq5;
-import j$.util.Objects;
+import java.util.Objects;
 import org.telegram.tgnet.TLObject;
 
 public class StoryMediaAreasView extends FrameLayout implements View.OnClickListener {
@@ -260,7 +260,6 @@ public class StoryMediaAreasView extends FrameLayout implements View.OnClickList
                 invalidate();
                 return;
             }
-
 
             if (selectedArea.mediaArea instanceof TL_stories.TL_mediaAreaUrl) {
                 Browser.openUrl(getContext(), ((TL_stories.TL_mediaAreaUrl) selectedArea.mediaArea).url);
@@ -466,7 +465,6 @@ public class StoryMediaAreasView extends FrameLayout implements View.OnClickList
             }
         }
     }
-
 
     private final Rect rect = new Rect();
     private final RectF rectF = new RectF();
@@ -841,11 +839,9 @@ public class StoryMediaAreasView extends FrameLayout implements View.OnClickList
         }
     }
 
-
 public static void a(org.telegram.ui.Stories.StoryMediaAreasView p0) {
         p0.lambda$onClick$0();
     }
-
 
     public /* synthetic */ void lambda$onClick$0() {
         HintView2 hintView2 = this.hintView;

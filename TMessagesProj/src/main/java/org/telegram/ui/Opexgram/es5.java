@@ -51,4 +51,8 @@ public final class es5 extends ds5 implements SortedSet {
     public final SortedSet tailSet(Object obj) {
         return new es5(((SortedSet) this.a).tailSet(obj), this.b);
     }
+
+    public es5(SortedSet sortedSet, gz4 gz4Var) {
+        super(sortedSet, gz4Var);
+    }
 }

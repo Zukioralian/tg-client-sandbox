@@ -18,7 +18,6 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.Paint.PersistColorPalette;
 import org.telegram.ui.Components.RecyclerListView;
-import androidx.recyclerview.widget.i;
 
 public class PaintColorsListView extends RecyclerListView {
     private static Paint checkerboardPaint = new Paint(Paint.ANTI_ALIAS_FLAG);

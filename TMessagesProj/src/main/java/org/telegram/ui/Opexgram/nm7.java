@@ -32,4 +32,8 @@ public abstract class nm7 extends mi7 implements Set {
         }
         return i;
     }
+
+    public nm7(byte b) {
+        super(b);
+    }
 }

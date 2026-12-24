@@ -27,7 +27,7 @@ import java.io.File;
 import java.util.ArrayList;
 import android.view.ViewParent;
 import org.telegram.ui.Opexgram.v20;
-import j$.util.Objects;
+import java.util.Objects;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Stories.recorder.CaptionsController;
@@ -321,11 +321,9 @@ public class CaptionsController {
         view.setSelectionWidth(switchFromWidth);
     }
 
-
 public static void a(org.telegram.ui.Stories.recorder.CaptionsController p0, org.telegram.ui.Components.Paint.Views.CaptionsView p1, java.lang.Boolean p2) {
         p0.lambda$attach$1(p1, p2);
     }
-
 
     public /* synthetic */ void lambda$attach$1(CaptionsView captionsView, Boolean bool) {
         this.host.pauseVideo(bool.booleanValue());

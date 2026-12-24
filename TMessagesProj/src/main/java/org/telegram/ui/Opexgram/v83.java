@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import java.util.Iterator;
 import android.content.Context;
 import android.media.MediaCodec;
 import android.media.MediaCrypto;
@@ -809,7 +810,7 @@ public abstract class v83 extends dv {
             if (i2 >= 31) {
                 HashSet hashSet = new HashSet(ek2Var);
                 HashSet hashSet2 = new HashSet();
-                tr6 it = this.subscribedCodecParameterKeys.iterator();
+                Iterator it = this.subscribedCodecParameterKeys.iterator();
                 while (it.hasNext()) {
                     String str = (String) it.next();
                     if (!hashSet.remove(str)) {

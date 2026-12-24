@@ -313,7 +313,7 @@ import org.telegram.ui.Opexgram.xz;
 import org.telegram.ui.Opexgram.yb;
 import org.telegram.ui.Opexgram.yz4;
 import org.telegram.ui.Opexgram.za;
-import j$.util.function.Consumer$CC;
+
 import java.util.Iterator;
 import java.util.WeakHashMap;
 import org.telegram.tgnet.RequestDelegate;
@@ -369,7 +369,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     private ActionMode visibleActionMode;
 
     private boolean wasMutedByAdminRaisedHand;
-
 
     private ThemeRevealView themeSwitchImageView;
     private ImageView themeSwitchSunView;
@@ -7195,7 +7194,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             onDestroyStaticResources();
         }
 
-
         MediaController.getInstance().setBaseActivity(this, false);
         MediaController.getInstance().setFeedbackView(feedbackView, false);
 
@@ -9519,9 +9517,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         return mainFragmentsStack.size();
     }
 
-
-
-
     private int reasonsToHideMainContent = 0;
     private int reasonsToHideDecorView = 0;
 
@@ -9613,37 +9608,30 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
     }
 
-
 public static void d2() {
         org.telegram.ui.LaunchActivity.lambda$onResume$152();
     }
-
 
 public static void p2(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionBar.Theme.ThemeInfo p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
         p0.lambda$didReceivedNotification$164(p1, p2, p3);
     }
 
-
 public static void T0(int p0) {
         org.telegram.ui.LaunchActivity.lambda$onPause$151(p0);
     }
 
-
 public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.ActionIntroActivity p2, org.telegram.tgnet.TLRPC.TL_error p3) {
         org.telegram.ui.LaunchActivity.lambda$handleIntent$25(p0, p2, p1, p3);
     }
-
 
     public static /* synthetic */ void lambda$onResume$152() {
         ApplicationLoader.mainInterfacePausedStageQueue = false;
         ApplicationLoader.mainInterfacePausedStageQueueTime = System.currentTimeMillis();
     }
 
-
     public /* synthetic */ void lambda$didReceivedNotification$164(Theme.ThemeInfo themeInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wr2(this, tLObject, themeInfo, false, (byte) 1));
     }
-
 
     public static /* synthetic */ void lambda$onPause$151(int i) {
         ApplicationLoader.mainInterfacePausedStageQueue = true;
@@ -9653,11 +9641,9 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-
     public static /* synthetic */ void lambda$handleIntent$25(AlertDialog alertDialog, ActionIntroActivity actionIntroActivity, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ui1((Object) alertDialog, (Object) tLObject, (Object) actionIntroActivity, (Object) tL_error, (byte) 20));
     }
-
 
         public /* synthetic */ void lambda$runLinkRequest$106(Runnable runnable, TLObject tLObject, TLRPC.TL_wallPaper tL_wallPaper, TLRPC.TL_error tL_error) {
         try {
@@ -9686,7 +9672,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         lambda$runLinkRequest$105(themePreviewActivity);
     }
 
-
         public /* synthetic */ void lambda$runLinkRequest$78(int i, TLRPC.Chat chat, DialogsActivity dialogsActivity) {
         NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.closeChats, new Object[0]);
         Bundle bundle = new Bundle();
@@ -9696,7 +9681,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
             presentFragment(new ChatActivity(bundle), true, false);
         }
     }
-
 
         public /* synthetic */ void lambda$runLinkRequest$103(Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         try {
@@ -9720,13 +9704,11 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-
         public /* synthetic */ void lambda$processAttachMenuBot$133(TLObject tLObject, int i, DialogsActivity dialogsActivity, BaseFragment baseFragment, TLRPC.User user, String str) {
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             MediaDataController.getInstance(i).loadAttachMenuBots(false, true, new o20((Object) this, (Object) dialogsActivity, (Object) baseFragment, (Object) user, str, (byte) 25));
         }
     }
-
 
         public /* synthetic */ void lambda$showPasscodeActivity$6(Runnable runnable) {
         this.actionBarLayout.getView().setVisibility(4);
@@ -9744,7 +9726,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
             runnable.run();
         }
     }
-
 
         public /* synthetic */ void lambda$processAttachMenuBot$132(DialogsActivity dialogsActivity, BaseFragment baseFragment, TLRPC.User user, String str) {
         if (dialogsActivity == null) {
@@ -9774,7 +9755,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-
         public /* synthetic */ void lambda$handleIntent$10(Browser.Progress progress, int[] iArr, Long l) {
         if (progress != null) {
             progress.end();
@@ -9790,7 +9770,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         ((ChatActivity) lastFragment).shakeContent();
     }
 
-
         public /* synthetic */ void lambda$runLinkRequest$108(Browser.Progress progress) {
         this.loadingThemeFileName = null;
         this.loadingThemeWallpaperName = null;
@@ -9802,7 +9781,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
             progress.end();
         }
     }
-
 
         public /* synthetic */ void lambda$openNoPaidMessagesContactLink$44(TLObject tLObject, Browser.Progress progress, TLRPC.TL_error tL_error, MessagesController messagesController, int i, String str) {
         if (tLObject instanceof TLRPC.User) {
@@ -9830,7 +9808,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-
         public static /* synthetic */ void lambda$runLinkRequest$51(Browser.Progress progress, AlertDialog alertDialog) {
         if (progress != null) {
             progress.end();
@@ -9839,7 +9816,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
             alertDialog.dismiss();
         }
     }
-
 
         public /* synthetic */ void lambda$runLinkRequest$63(TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, Runnable runnable, int i, String str) {
         PaymentFormActivity paymentFormActivity;
@@ -9881,7 +9857,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-
         public /* synthetic */ void lambda$handleIntent$13(TLObject tLObject, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String str, TLRPC.TL_error tL_error) {
         BaseFragment safeLastFragment = getSafeLastFragment();
         if (tLObject == null) {
@@ -9905,7 +9880,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-
         public static /* synthetic */ void lambda$openNoPaidMessagesChat$47(TLRPC.TL_error tL_error, ChatActivity chatActivity, TLRPC.User user) {
         if (tL_error != null) {
             BulletinFactory.of(chatActivity).showForError(tL_error);
@@ -9917,11 +9891,9 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-
         public void lambda$runLinkRequest$105(BaseFragment baseFragment) {
         getActionBarLayout().presentFragment(baseFragment);
     }
-
 
         public /* synthetic */ void lambda$processBoostDialog$130(Browser.Progress progress, Runnable runnable, ChannelBoostsController channelBoostsController, Long l, ChatMessageCell chatMessageCell, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
         if (tL_premium_boostsStatus != null) {
@@ -9936,7 +9908,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-
         public /* synthetic */ void lambda$runLinkRequest$91(org.telegram.tgnet.TLRPC.TL_error r7, org.telegram.tgnet.TLObject r8, int r9, org.telegram.ui.ActionBar.AlertDialog r10, final java.lang.Runnable r11, java.lang.String r12) {
         /*
             Method dump skipped, instructions count: 373
@@ -9944,7 +9915,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.lambda$runLinkRequest$91(org.telegram.tgnet.TLRPC$TL_error, org.telegram.tgnet.TLObject, int, org.telegram.ui.ActionBar.AlertDialog, java.lang.Runnable, java.lang.String):void");
     }
-
 
         public static /* synthetic */ void lambda$handleIntent$24(AlertDialog alertDialog, TLObject tLObject, ActionIntroActivity actionIntroActivity, TLRPC.TL_error tL_error) {
         try {
@@ -9957,7 +9927,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         AndroidUtilities.runOnUIThread(new ct2(actionIntroActivity, tL_error, (byte) 0));
     }
 
-
         public static /* synthetic */ void lambda$showLanguageAlertInternal$176(LocaleController.LocaleInfo[] localeInfoArr, LanguageCell[] languageCellArr, View view) {
         Integer num = (Integer) view.getTag();
         localeInfoArr[0] = ((LanguageCell) view).getCurrentLocale();
@@ -9968,7 +9937,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-
         public static /* synthetic */ void lambda$handleIntent$23(ActionIntroActivity actionIntroActivity, TLRPC.TL_error tL_error) {
         String string = LocaleController.getString(R.string.AuthAnotherClient);
         StringBuilder sb = new StringBuilder();
@@ -9976,7 +9944,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         sb.append(tL_error.text);
         AlertsCreator.showSimpleAlert(actionIntroActivity, string, sb.toString());
     }
-
 
         public /* synthetic */ void lambda$runLinkRequest$109(TLObject tLObject, AlertDialog alertDialog, Runnable runnable, TLRPC.TL_error tL_error) {
         char c;
@@ -10042,14 +10009,12 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-
         public /* synthetic */ void lambda$handleIntent$8(String str) {
         if (this.actionBarLayout.getFragmentStack().isEmpty()) {
             return;
         }
         this.actionBarLayout.getFragmentStack().get(0).presentFragment(new PremiumPreviewFragment(Uri.parse(str).getQueryParameter("ref")));
     }
-
 
         public /* synthetic */ void lambda$checkAppUpdate$141(TLRPC.TL_help_appUpdate tL_help_appUpdate, int i, Browser.Progress progress) {
         BaseFragment lastFragment;
@@ -10074,7 +10039,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-
         public void lambda$handleIntent$19(TL_account.Password password) {
         String str;
         LoginActivity changeEmail = new LoginActivity().changeEmail(new vy1(this, (byte) 2));
@@ -10095,7 +10059,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
         of4.r(R.string.Cancel, new AlertDialog.Builder(this).setTitle(valueOf).setMessage(LocaleController.getString(R.string.EmailLoginChangeMessage)).setPositiveButton(LocaleController.getString(R.string.ChangeEmail), new x01(this, changeEmail, (byte) 28)), null);
     }
-
 
         public /* synthetic */ void lambda$processBoostDialog$129(org.telegram.messenger.browser.Browser.Progress r7, java.lang.Long r8, org.telegram.tgnet.tl.TL_stories.TL_premium_boostsStatus r9, org.telegram.ui.Cells.ChatMessageCell r10, java.lang.Runnable r11, org.telegram.messenger.ChannelBoostsController.CanApplyBoost r12) {
         /*
@@ -10166,7 +10129,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.lambda$processBoostDialog$129(org.telegram.messenger.browser.Browser$Progress, java.lang.Long, org.telegram.tgnet.tl.TL_stories$TL_premium_boostsStatus, org.telegram.ui.Cells.ChatMessageCell, java.lang.Runnable, org.telegram.messenger.ChannelBoostsController$CanApplyBoost):void");
     }
 
-
         public /* synthetic */ void lambda$didReceivedNotification$172(Bulletin bulletin) {
         if (this.finished || !isResumed) {
             return;
@@ -10174,12 +10136,10 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         bulletin.show();
     }
 
-
         public /* synthetic */ void lambda$processAttachedMenuBotFromShortcut$127(TLRPC.User user, Utilities.Callback callback) {
         MessagesController.getInstance(this.currentAccount).putUser(user, true);
         callback.run(user);
     }
-
 
         public /* synthetic */ void lambda$runLinkRequest$99(Runnable runnable, TLRPC.TL_error tL_error) {
         try {
@@ -10194,12 +10154,10 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         }
     }
 
-
         public /* synthetic */ void lambda$didReceivedNotification$166(Theme.ThemeInfo themeInfo, File file) {
         themeInfo.createBackground(file, themeInfo.pathToWallpaper);
         AndroidUtilities.runOnUIThread(new vy1(this, (byte) 12));
     }
-
 
         public /* synthetic */ void lambda$didReceivedNotification$163(TLObject tLObject, Theme.ThemeInfo themeInfo) {
         if (!(tLObject instanceof TLRPC.TL_wallPaper)) {
@@ -10213,7 +10171,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
         FileLoader.getInstance(themeInfo.account).loadFile(tL_wallPaper.document, tL_wallPaper, 1, 1);
     }
 
-
         public /* synthetic */ void lambda$runLinkRequest$101(Runnable runnable, TLObject tLObject) {
         try {
             runnable.run();
@@ -10225,7 +10182,6 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
             AlertsCreator.showUpdateAppAlert(this, tL_help_deepLinkInfo.message, tL_help_deepLinkInfo.update_app);
         }
     }
-
 
         public /* synthetic */ void lambda$openStories$187(int[] iArr, long[] jArr) {
         int i = iArr[0] - 1;

@@ -34,7 +34,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import android.R;
-import android.view.WindowInsetsAnimation$Callback;
+import android.view.WindowInsetsAnimation.Callback;
 import org.telegram.ui.Opexgram.f67;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.p;

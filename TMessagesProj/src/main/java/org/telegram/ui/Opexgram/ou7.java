@@ -23,7 +23,6 @@ public final class ou7 implements Executor {
         runnable.run();
     }
 
-    @Override // java.lang.Enum
     public final String toString() {
         return "MoreExecutors.directExecutor()";
     }

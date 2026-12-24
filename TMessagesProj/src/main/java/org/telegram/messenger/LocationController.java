@@ -1470,7 +1470,7 @@ public class LocationController extends BaseController implements NotificationCe
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$broadcastLastKnownLocation$6(SharingLocationInfo sharingLocationInfo) {
         this.sharingLocationsUI.remove(sharingLocationInfo);
-        this.sharingLocationsMapUI.l(sharingLocationInfo.did);
+        this.sharingLocationsMapUI.remove(sharingLocationInfo.did);
         if (this.sharingLocationsUI.isEmpty()) {
             stopService();
         }
@@ -1489,8 +1489,8 @@ public class LocationController extends BaseController implements NotificationCe
 
 
         public /* synthetic */ void lambda$removeSharingLocation$21(long j) {
-        SharingLocationInfo sharingLocationInfo = (SharingLocationInfo) this.sharingLocationsMap.f(j);
-        this.sharingLocationsMap.l(j);
+        SharingLocationInfo sharingLocationInfo = (SharingLocationInfo) this.sharingLocationsMap.get(j);
+        this.sharingLocationsMap.remove(j);
         if (sharingLocationInfo != null) {
             TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
             tL_messages_editMessage.peer = getMessagesController().getInputPeer(sharingLocationInfo.did);
@@ -1516,7 +1516,7 @@ public class LocationController extends BaseController implements NotificationCe
             this.sharingLocationsUI.remove(sharingLocationInfo);
         }
         this.sharingLocationsUI.add(sharingLocationInfo2);
-        this.sharingLocationsMapUI.k(sharingLocationInfo2.did, sharingLocationInfo2);
+        this.sharingLocationsMapUI.put(sharingLocationInfo2.did, sharingLocationInfo2);
         startService();
         NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
     }

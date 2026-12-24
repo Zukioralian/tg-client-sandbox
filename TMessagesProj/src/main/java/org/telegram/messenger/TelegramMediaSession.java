@@ -38,7 +38,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import android.media.session.MediaSession;
-import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import android.support.v4.media.session.MediaSessionCompat.QueueItem;
 import org.telegram.ui.Opexgram.b25;
 import org.telegram.ui.Opexgram.bi3;
 import org.telegram.ui.Opexgram.h66;

@@ -1000,7 +1000,7 @@ public class TrendingStickersLayout extends FrameLayout implements NotificationC
 
 
         public /* synthetic */ void lambda$new$0(View view, int i) {
-        androidx.recyclerview.widget.i adapter = this.listView.getAdapter();
+        RecyclerView.Adapter adapter = this.listView.getAdapter();
         StickersSearchAdapter stickersSearchAdapter = this.searchAdapter;
         TLRPC.StickerSetCovered setForPosition = adapter == stickersSearchAdapter ? stickersSearchAdapter.getSetForPosition(i) : i < this.adapter.totalItems ? (TLRPC.StickerSetCovered) this.adapter.positionsToSets.get(i) : null;
         if (setForPosition != null) {

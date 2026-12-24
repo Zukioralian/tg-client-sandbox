@@ -57,8 +57,8 @@ import org.telegram.ui.Opexgram.t00;
 import org.telegram.ui.Opexgram.x01;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yc1;
-import j$.util.Collection;
-import j$.util.DesugarArrays;
+import java.util.Collection;
+import java.util.Arrays;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Components.BottomSheetWithRecyclerListView;
 import org.telegram.ui.Components.RecyclerListView;
@@ -1203,7 +1203,6 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
             }
         });
 
-
         if (isSingleUsersMode) {
             deleteAll.forEach((participant, i) -> {
                 if (restrictUserDeleteAllMessages) {
@@ -1319,11 +1318,9 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
     }
     private int lastThemedBackgroundColor;
 
-
 public static void M0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, java.util.ArrayList p1, java.util.ArrayList p2, org.telegram.tgnet.TLObject p3, int p4) {
         p0.lambda$performDelete$17(p1, p2, p3, p4);
     }
-
 
     public /* synthetic */ void lambda$performDelete$17(ArrayList arrayList, ArrayList arrayList2, TLObject tLObject, int i) {
         long dialogId = DialogObject.getDialogId(tLObject);
@@ -1340,7 +1337,6 @@ public static void M0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, j
         }
     }
 
-
         public /* synthetic */ void lambda$updateParticipantMessageCounts$6(TLObject tLObject, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
         byte b = 1;
         if (tLObject instanceof TLRPC.TL_messages_channelMessages) {
@@ -1355,11 +1351,9 @@ public static void M0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, j
         }
     }
 
-
         public /* synthetic */ void lambda$new$1(View view) {
         proceed();
     }
-
 
         public /* synthetic */ void lambda$fillItems$11(int i, UniversalAdapter universalAdapter, View view) {
         if (allDefaultMediaBanned()) {

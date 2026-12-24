@@ -1,0 +1,37 @@
+package org.telegram.ui.Opexgram;
+
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ChatActivity;
+
+/* loaded from: classes3.dex */
+public final /* synthetic */ class hi0 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ChatActivity b;
+    public final /* synthetic */ TLRPC.TL_attachMenuBot c;
+    public final /* synthetic */ TLRPC.User d;
+
+    public /* synthetic */ hi0(ChatActivity chatActivity, TLRPC.TL_attachMenuBot tL_attachMenuBot, TLRPC.User user, byte b) {
+        this.a = b;
+        this.b = chatActivity;
+        this.c = tL_attachMenuBot;
+        this.d = user;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        TLRPC.User user = this.d;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.c;
+        ChatActivity chatActivity = this.b;
+        switch (b) {
+            case 0:
+                chatActivity.lambda$openAttachBotLayout$247(tL_attachMenuBot, user, tLObject, tL_error);
+                break;
+            default:
+                chatActivity.lambda$openAttachBotLayout$244(tL_attachMenuBot, user, tLObject, tL_error);
+                break;
+        }
+    }
+}

@@ -4602,8 +4602,8 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
         byte b = 0;
         if (this.selectedAdmins != null) {
             tL_channels_getAdminLog.flags |= 2;
-            for (int i = 0; i < this.selectedAdmins.m(); i++) {
-                tL_channels_getAdminLog.admins.add(MessagesController.getInstance(this.currentAccount).getInputUser((TLRPC.User) this.selectedAdmins.n(i)));
+            for (int i = 0; i < this.selectedAdmins.size(); i++) {
+                tL_channels_getAdminLog.admins.add(MessagesController.getInstance(this.currentAccount).getInputUser((TLRPC.User) this.selectedAdmins.valueAt(i)));
             }
         }
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_getAdminLog, new pb0(this, b));

@@ -1576,17 +1576,17 @@ public class TopicsController extends BaseController {
         ArrayList<TLRPC.TL_forumTopic> arrayList2 = null;
         for (int i = 0; i < arrayList.size(); i++) {
             TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i);
-            m33 m33Var = (m33) this.topicsMapByChatId.f(j);
+            m33 m33Var = (m33) this.topicsMapByChatId.get(j);
             if (m33Var != null) {
                 TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) m33Var.f(tL_forumTopic.id);
                 if (tL_forumTopic2 != null && tL_forumTopic.top_message != -1 && tL_forumTopic.topMessage != null) {
-                    this.topicsByTopMsgId.l(messageHash(tL_forumTopic2.top_message, j));
+                    this.topicsByTopMsgId.remove(messageHash(tL_forumTopic2.top_message, j));
                     TLRPC.Message message = tL_forumTopic.topMessage;
                     int i2 = message.id;
                     tL_forumTopic2.top_message = i2;
                     tL_forumTopic2.topMessage = message;
                     tL_forumTopic2.groupedMessages = tL_forumTopic.groupedMessages;
-                    this.topicsByTopMsgId.k(messageHash(i2, j), tL_forumTopic2);
+                    this.topicsByTopMsgId.put(messageHash(i2, j), tL_forumTopic2);
                     z = true;
                 } else if (tL_forumTopic.top_message == -1 || tL_forumTopic.topMessage == null) {
                     if (arrayList2 == null) {

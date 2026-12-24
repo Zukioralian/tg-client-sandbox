@@ -109,7 +109,7 @@ import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.x65;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yz4;
-import j$.util.Comparator$CC;
+
 import org.telegram.messenger.ChannelBoostsController;
 import org.telegram.ui.Stories.StoriesController;
 
@@ -154,7 +154,6 @@ public class StoriesController {
     private int totalStoriesCountHidden;
 
     private final DraftsController draftsController;
-
 
     public LongSparseArray<SparseArray<SelfStoryViewsPage.ViewsModel>> selfViewsModel = new LongSparseArray<>();
     private String stateHidden;
@@ -2620,7 +2619,6 @@ public class StoriesController {
         }
     }
 
-
     private final LongSparseArray<StoriesCollections> storiesCollections = new LongSparseArray<>();
 
     public StoriesCollections getStoryAlbumsList(long dialogId) {
@@ -2634,8 +2632,6 @@ public class StoriesController {
         }
         return list;
     }
-
-
 
     private final HashMap<Long, StoriesList>[] storiesLists = new HashMap[5];
     private final HashMap<Long, HashMap<Integer, StoriesList>> storiesAlbumsLists = new HashMap();
@@ -4268,8 +4264,6 @@ public class StoriesController {
             }
         }
 
-
-
         private static void reorder(Set<Integer> originalSet, List<Integer> priorityList) {
             Set<Integer> result = new LinkedHashSet<>();
 
@@ -4354,7 +4348,6 @@ public class StoriesController {
         sortDialogStories(hiddenListStories);
         NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storiesUpdated);
     }
-
 
     public HashSet<Long> blocklist = new HashSet<>();
     private LongSparseArray<Boolean> blockedOverride = new LongSparseArray<>();
@@ -4934,10 +4927,6 @@ public class StoriesController {
         removeStoriesFromAlbum(dialogId, albumId, items);
     }
 
-
-
-
-
     public static class StoryAlbum {
         public int album_id;
         public String title;
@@ -4965,7 +4954,6 @@ public class StoriesController {
             return a;
         }
     }
-
 
     public class StoriesCollections {
 
@@ -5127,7 +5115,6 @@ public class StoriesController {
             }));
         }
 
-
         public StoryAlbum findById(int id) {
             for (int i = 0; i < collections.size(); ++i) {
                 StoryAlbum collection = collections.get(i);
@@ -5243,7 +5230,6 @@ public class StoriesController {
             }
         }
 
-
         public void reorderStep(ArrayList<Integer> collectionIds) {
             final HashMap<Integer, StoryAlbum> map = new HashMap<>();
             for (final StoryAlbum collection : collections) {
@@ -5336,7 +5322,6 @@ public class StoriesController {
         }));
     }
 
-
     public /* synthetic */ int lambda$new$23(TL_stories.PeerStories peerStories, TL_stories.PeerStories peerStories2) {
         long peerDialogId = DialogObject.getPeerDialogId(peerStories.peer);
         long peerDialogId2 = DialogObject.getPeerDialogId(peerStories2.peer);
@@ -5370,7 +5355,6 @@ public class StoriesController {
         }
         return i2 - i;
     }
-
 
         public /* synthetic */ void lambda$checkStoryLimit$28(TLObject tLObject, TLRPC.TL_error tL_error) {
         this.storyLimitFetched = true;

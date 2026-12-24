@@ -17,4 +17,8 @@ public final class uy7 extends x71 implements e81 {
         dataHolder.c(i, "asset_id");
         return dataHolder.d[this.c].getString(i, dataHolder.c.getInt("asset_id"));
     }
+
+    public uy7(DataHolder dataHolder, int i) {
+        super(dataHolder, i);
+    }
 }

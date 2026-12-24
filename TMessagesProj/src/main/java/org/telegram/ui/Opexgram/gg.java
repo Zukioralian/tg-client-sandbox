@@ -1,4 +1,7 @@
 package org.telegram.ui.Opexgram;
+import android.widget.ImageView;
+import android.graphics.Shader;
+import android.content.res.ColorStateList;
 
 import android.util.SparseArray;
 import java.nio.ByteOrder;
@@ -13,6 +16,44 @@ public class gg implements qw {
     public int b;
     public Object c;
     public Object d;
+
+
+    public gg() {
+        this.a = (byte) 11;
+        this.c = new Object[8];
+        this.b = 0;
+    }
+
+    public gg(byte b) {
+        this.a = b;
+    }
+
+    public gg(Shader shader, ColorStateList colorStateList, int i) {
+        this.a = (byte) 1;
+        this.c = shader;
+        this.d = colorStateList;
+        this.b = i;
+    }
+
+    public gg(ImageView imageView) {
+        this.a = (byte) 0;
+        this.b = 0;
+        this.c = imageView;
+    }
+
+    public gg(pj3 pj3Var, rh3 rh3Var, int i) {
+        this.a = (byte) 5;
+        this.d = pj3Var;
+        this.c = rh3Var;
+        this.b = i;
+    }
+
+    public gg(t02 t02Var, int i, String str) {
+        this.a = (byte) 4;
+        this.c = t02Var;
+        this.b = i;
+        this.d = str;
+    }
 
     public gg(int i) {
         this.a = (byte) 3;

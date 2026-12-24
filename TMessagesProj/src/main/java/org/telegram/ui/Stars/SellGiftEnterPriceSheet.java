@@ -36,8 +36,8 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.OutlineTextContainerView;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import android.view.View;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 public class SellGiftEnterPriceSheet extends BottomSheet {
     private final OutlineTextContainerView starsCountEditOutline;
