@@ -321,6 +321,33 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             page.lambda$onItemLongPress$12(savedStarGift, giftCell, giftCell2);
         }
 
+        public static void s(Page page, TL_stars.SavedStarGift savedStarGift, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+            page.lambda$onItemClick$4(savedStarGift, tL_starGiftUnique, j, z);
+        }
+
+        public /* synthetic */ void lambda$onItemClick$4(TL_stars.SavedStarGift savedStarGift, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, boolean z) {
+            this.list.gifts.remove(savedStarGift);
+            update(true);
+            long clientUserId = UserConfig.getInstance(this.currentAccount).getClientUserId();
+            ProfileGiftsContainer profileGiftsContainer = this.parent;
+            if (j == clientUserId) {
+                BulletinFactory of = BulletinFactory.of(profileGiftsContainer.fragment);
+                TLRPC.Document document = tL_starGiftUnique.getDocument();
+                String string = LocaleController.getString(R.string.BoughtResoldGiftTitle);
+                int i = R.string.BoughtResoldGiftText;
+                StringBuilder sb = new StringBuilder();
+                sb.append(tL_starGiftUnique.title);
+                sb.append(" #");
+                of.createSimpleBulletin(document, string, LocaleController.formatString(i, w80.k(tL_starGiftUnique.num, ',', sb))).hideAfterBottomSheet(false).show();
+            } else {
+                BulletinFactory.of(profileGiftsContainer.fragment).createSimpleBulletin(tL_starGiftUnique.getDocument(), LocaleController.getString(R.string.BoughtResoldGiftToTitle), LocaleController.formatString(R.string.BoughtResoldGiftToText, DialogObject.getShortName(this.currentAccount, j))).hideAfterBottomSheet(false).show();
+            }
+            LaunchActivity launchActivity = LaunchActivity.instance;
+            if (launchActivity != null) {
+                launchActivity.getFireworksOverlay().start(true);
+            }
+        }
+
         public /* synthetic */ BulletinFactory lambda$onItemLongPress$11(View view, boolean z) {
             ((GiftSheet.GiftCell) view).setPinned(z, true);
             this.listView.scrollToPosition(0);
@@ -2082,6 +2109,31 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
 
     public static class UnpinSheet extends BottomSheet {
         long selectedGift = 0;
+
+        public static void m0(UnpinSheet sheet, ButtonWithCounterView buttonWithCounterView, UItem uItem, View view, Integer num, Float f, Float f2) {
+            sheet.lambda$new$1(buttonWithCounterView, uItem, view, num, f, f2);
+        }
+
+        public /* synthetic */ void lambda$new$1(ButtonWithCounterView buttonWithCounterView, UItem uItem, View view, Integer num, Float f, Float f2) {
+            long j = ((TL_stars.SavedStarGift) uItem.object).gift.id;
+            if (this.selectedGift == j) {
+                this.selectedGift = 0L;
+                j = 0;
+            } else {
+                this.selectedGift = j;
+            }
+            buttonWithCounterView.setEnabled(j != 0);
+            if (view.getParent() instanceof ViewGroup) {
+                ViewGroup viewGroup = (ViewGroup) view.getParent();
+                for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                    View childAt = viewGroup.getChildAt(i);
+                    if (childAt instanceof PeerColorActivity.GiftCell) {
+                        PeerColorActivity.GiftCell giftCell = (PeerColorActivity.GiftCell) childAt;
+                        giftCell.setSelected(this.selectedGift == giftCell.getGiftId(), true);
+                    }
+                }
+            }
+        }
         public UnpinSheet(Context context, long dialogId, TL_stars.SavedStarGift newPinned, Theme.ResourcesProvider resourcesProvider, Utilities.Callback0Return<BulletinFactory> whenDone) {
             super(context, false, resourcesProvider);
             fixNavigationBar();

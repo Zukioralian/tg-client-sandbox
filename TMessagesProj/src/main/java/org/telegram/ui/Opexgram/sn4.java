@@ -166,7 +166,7 @@ public final class sn4 extends UniversalFragment {
             if (getContext() != null && listView != null) {
                 vh4.a();
                 int mode = vh4.c;
-                ItemOptions options = ItemOptions.makeOptions(this, listView, view);
+                ItemOptions options = ItemOptions.makeOptions(this, view);
                 f(options, mode, 0, R.string.OpexgramIconColorsDefault);
                 f(options, mode, 1, R.string.OpexgramIconColorsAccent);
                 f(options, mode, 2, R.string.OpexgramIconColorsHarmonize);
@@ -178,7 +178,7 @@ public final class sn4 extends UniversalFragment {
             if (getContext() != null && listView != null) {
                 vh4.a();
                 int source = vh4.d;
-                ItemOptions options = ItemOptions.makeOptions(this, listView, view);
+                ItemOptions options = ItemOptions.makeOptions(this, view);
                 g(options, source, 0, R.string.OpexgramIconColorsSourceMonet);
                 g(options, source, 1, R.string.OpexgramIconColorsSourceTheme);
                 g(options, source, 2, R.string.OpexgramIconColorsSourceCustom);

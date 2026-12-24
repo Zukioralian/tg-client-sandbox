@@ -160,7 +160,8 @@ public final /* synthetic */ class a25 implements AlertDialog.OnButtonClickListe
             long j2 = rrVar.a;
             if (hashMap.containsKey(Long.valueOf(j2))) {
                 ag c = rrVar.c.c();
-                for (mi5 mi5Var : (Set) hashMap.get(Long.valueOf(j2))) {
+                for (Object o : (Set) hashMap.get(Long.valueOf(j2))) {
+                    mi5 mi5Var = (mi5) o;
                     c.a(mi5Var.a, mi5Var.b);
                 }
                 listIterator.set(new rr(j2, rrVar.b, c.d()));

@@ -179,6 +179,14 @@ public abstract class un4 {
         return c;
     }
 
+    public static synchronized void g(int section, ArrayList<String> keys) {
+        if (section >= 0 && section < d.size()) {
+            d.get(section).clear();
+            d.get(section).addAll(keys);
+        }
+        i();
+    }
+
     public static synchronized void h() {
         b();
         e.clear();

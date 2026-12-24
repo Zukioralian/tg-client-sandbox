@@ -3252,6 +3252,52 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             }
         }
 
+        public static void r0(SelectGiftSheet sheet, State state, View view, int i, float f, float f2) {
+            sheet.lambda$new$22(state, view, i, f, f2);
+        }
+
+        public /* synthetic */ void lambda$new$22(State state, View view, int i, float f, float f2) {
+            TL_stars.SavedStarGift savedStarGift;
+            UItem item = this.adapter.getItem(i - 1);
+            if (item != null) {
+                Object obj = item.object;
+                if (obj instanceof TL_stars.StarGift) {
+                    TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
+                    boolean z = item.red;
+                    if (!TextUtils.isEmpty(starGift.gift_address) && this.willBeFirst && !MessagesController.getInstance(this.currentAccount).config.stargiftsCraftMintedFirstSource.get()) {
+                        w80.s(R.string.OK, new AlertDialog.Builder(getContext(), this.resourcesProvider).setTitle(LocaleController.getString(R.string.GiftCraftCantChooseFirstTitle)).setMessage(LocaleController.getString(R.string.GiftCraftCantChooseFirst)), null);
+                        return;
+                    }
+                    if (!z) {
+                        ArrayList<TL_stars.SavedStarGift> arrayList = state.list.gifts;
+                        int size = arrayList.size();
+                        int i2 = 0;
+                        while (true) {
+                            if (i2 >= size) {
+                                savedStarGift = null;
+                                break;
+                            }
+                            TL_stars.SavedStarGift savedStarGift2 = arrayList.get(i2);
+                            i2++;
+                            savedStarGift = savedStarGift2;
+                            if (savedStarGift.gift == starGift) {
+                                break;
+                            }
+                        }
+                        if (savedStarGift != null && savedStarGift.can_craft_at > 0 && savedStarGift.can_craft_at > ConnectionsManager.getInstance(this.currentAccount).getCurrentTime()) {
+                            w80.s(R.string.OK, new AlertDialog.Builder(getContext()).setTitle(LocaleController.getString(R.string.GiftCraftUnavailableTitle)).setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.GiftCraftUnavailableTextTime, LocaleController.formatDateTime(savedStarGift.can_craft_at, true)))), null);
+                            return;
+                        }
+                    } else if (starGift instanceof TL_stars.TL_starGiftUnique) {
+                        buyGift((TL_stars.TL_starGiftUnique) item.object);
+                        return;
+                    }
+                    this.onSelect.run(starGift);
+                    dismiss();
+                }
+            }
+        }
+
         private void buyGift(TL_stars.TL_starGiftUnique gift) {
             final AlertDialog progressDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
             progressDialog.showDelayed(400);

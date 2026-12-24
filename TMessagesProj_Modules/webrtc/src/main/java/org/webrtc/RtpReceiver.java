@@ -82,14 +82,18 @@ public class RtpReceiver {
           });
       return;
     }
-    lifecycleLock.run(
-        receiver -> {
-          // Unset the existing one before setting a new one.
-          if (nativeObserver != 0) {
-            RtpReceiverJni.get().unsetObserver(receiver, nativeObserver);
-          }
-          nativeObserver = RtpReceiverJni.get().setObserver(receiver, observer);
-        });
+    lifecycleLock.run(receiver -> lambda$SetObserver$4(observer, receiver));
+  }
+
+  public static void c(RtpReceiver receiver, Observer observer, long j) {
+    receiver.lambda$SetObserver$4(observer, j);
+  }
+
+  public /* synthetic */ void lambda$SetObserver$4(Observer observer, long j) {
+    if (this.nativeObserver != 0) {
+      RtpReceiverJni.get().unsetObserver(j, this.nativeObserver);
+    }
+    this.nativeObserver = RtpReceiverJni.get().setObserver(j, observer);
   }
 
   public void setFrameDecryptor(FrameDecryptor frameDecryptor) {

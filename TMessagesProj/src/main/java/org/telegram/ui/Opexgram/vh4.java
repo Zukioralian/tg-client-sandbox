@@ -67,6 +67,36 @@ public abstract class vh4 {
         uh4.e();
     }
 
+    public static void c(int i) {
+        a();
+        c = i;
+        try {
+            b().edit().putInt("mode", c).apply();
+        } catch (Throwable unused) {
+        }
+        uh4.e();
+    }
+
+    public static void d(int i) {
+        a();
+        d = i;
+        try {
+            b().edit().putInt("source", d).apply();
+        } catch (Throwable unused) {
+        }
+        uh4.e();
+    }
+
+    public static void e(int i) {
+        a();
+        e = i;
+        try {
+            b().edit().putInt("custom_color", e).apply();
+        } catch (Throwable unused) {
+        }
+        uh4.e();
+    }
+
     public static void d(int i, String str) {
         try {
             b().edit().putInt(str, i).apply();

@@ -6719,6 +6719,13 @@ public class RichMessageLayout {
             }
         }
 
+        public /* synthetic */ void lambda$onDrawFaded$0(View view, Canvas canvas) {
+            Text text = this.text;
+            SpoilerEffect.renderWithRipple(view, false, -1, 0, text.spoilersPatchedTextLayout, 0, text.layout, text.spoilers, canvas, false);
+            Text text2 = this.text;
+            AnimatedEmojiSpan.drawAnimatedEmojis(canvas, text2.layout, text2.animatedEmojiStack, 0.0f, text2.spoilers, 0.0f, 0.0f, 0.0f, 1.0f);
+        }
+
         @Override
         protected void onDrawFaded(Canvas canvas, int lineIndex, float xPosition) {
             canvas.saveLayerAlpha(0, 0, root.getMinWidth(), getHeight(), 0xFF, Canvas.ALL_SAVE_FLAG);
@@ -6733,10 +6740,7 @@ public class RichMessageLayout {
             root.textPaint.setColor(0xFFFFFFFF);
             root.textPaint.linkColor = root.getThemedColor(root.isOut() ? Theme.key_chat_messageLinkOut : Theme.key_chat_messageLinkIn);
             final View v = view;
-            MultiLayoutTypingAnimator.drawLayoutWithLastLineFade(canvas, text.layout, lineIndex, xPosition, c -> {
-                SpoilerEffect.renderWithRipple(v, false, 0xFFFFFFFF, 0, text.spoilersPatchedTextLayout, 0, text.layout, text.spoilers, c, false);
-                AnimatedEmojiSpan.drawAnimatedEmojis(c, text.layout, text.animatedEmojiStack, 0, text.spoilers, 0, 0, 0, 1.0f);
-            });
+            MultiLayoutTypingAnimator.drawLayoutWithLastLineFade(canvas, text.layout, lineIndex, xPosition, c -> lambda$onDrawFaded$0(v, c));
             canvas.restore();
             root.textPaint.setColor(wasColor);
 
