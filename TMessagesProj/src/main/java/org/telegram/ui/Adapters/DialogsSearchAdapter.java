@@ -2850,19 +2850,25 @@ public static void k(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1, i
                     int i5 = MessagesController.getInstance(this.currentAccount).deletedHistory.get(MessageObject.getDialogId(message));
                     if (i5 == 0 || message.id > i5) {
                         MessageObject messageObject = (MessageObject) arrayList.get(i4);
+                        boolean z2 = false;
                         if (!this.searchForumResultMessages.isEmpty()) {
-                            for (0; i3 < this.searchForumResultMessages.size(); i3 + 1) {
+                            for (i3 = 0; i3 < this.searchForumResultMessages.size(); i3++) {
                                 MessageObject messageObject2 = this.searchForumResultMessages.get(i3);
-                                i3 = (messageObject2 == null || messageObject == null || messageObject.getId() != messageObject2.getId() || messageObject.getDialogId() != messageObject2.getDialogId()) ? i3 + 1 : 0;
+                                if (messageObject2 != null && messageObject != null && messageObject.getId() == messageObject2.getId() && messageObject.getDialogId() == messageObject2.getDialogId()) {
+                                    z2 = true;
+                                    break;
+                                }
                             }
                         }
-                        this.searchResultMessages.add(messageObject);
-                        long dialogId = MessageObject.getDialogId(message);
-                        boolean z = message.out;
-                        int i6 = this.currentAccount;
-                        Integer num = (z ? MessagesController.getInstance(i6).dialogs_read_outbox_max : MessagesController.getInstance(i6).dialogs_read_inbox_max).get(Long.valueOf(dialogId));
-                        if (num != null) {
-                            message.unread = num.intValue() < message.id;
+                        if (!z2) {
+                            this.searchResultMessages.add(messageObject);
+                            long dialogId = MessageObject.getDialogId(message);
+                            boolean z = message.out;
+                            int i6 = this.currentAccount;
+                            Integer num = (z ? MessagesController.getInstance(i6).dialogs_read_outbox_max : MessagesController.getInstance(i6).dialogs_read_inbox_max).get(Long.valueOf(dialogId));
+                            if (num != null) {
+                                message.unread = num.intValue() < message.id;
+                            }
                         }
                     }
                 }

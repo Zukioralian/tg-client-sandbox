@@ -424,11 +424,11 @@ public final class c3 implements in1 {
                                 int A2 = sr4Var.A();
                                 this.k = A2 == 172;
                                 if (A2 == 64 || A2 == 65) {
-                                    Object[] objArr = A2 == 65;
+                                    boolean z = A2 == 65;
                                     this.i = (byte) 1;
                                     byte[] bArr3 = sr4Var2.a;
                                     bArr3[0] = -84;
-                                    bArr3[1] = (byte) (objArr == true ? 65 : 64);
+                                    bArr3[1] = (byte) (z ? 65 : 64);
                                     this.j = 2;
                                 }
                             } else {

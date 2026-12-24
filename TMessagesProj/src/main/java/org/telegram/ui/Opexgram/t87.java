@@ -69,7 +69,6 @@ public final class t87 {
         ca7 ca7Var = t87Var.b;
         ArrayList arrayList = t87Var.d;
         int i = 0;
-        Object[] objArr = 0;
         if (iInterface != null || t87Var.g) {
             if (!t87Var.g) {
                 ea7Var.run();
@@ -82,7 +81,7 @@ public final class t87 {
         }
         ca7Var.b("Initiate binding to the service.", new Object[0]);
         arrayList.add(ea7Var);
-        s87 s87Var = new s87(t87Var, objArr == true ? 1 : 0);
+        s87 s87Var = new s87(t87Var, (byte) 0);
         t87Var.m = s87Var;
         t87Var.g = true;
         if (t87Var.a.bindService(t87Var.h, s87Var, 1)) {

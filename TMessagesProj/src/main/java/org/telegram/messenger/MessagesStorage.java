@@ -22436,12 +22436,12 @@ public class MessagesStorage extends BaseController {
                 SQLiteDatabase sQLiteDatabase = this.database;
                 Locale locale = Locale.US;
                 SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT uid, type, data, parent FROM download_queue WHERE type = " + i + " ORDER BY date DESC LIMIT 3", new Object[0]);
+                boolean z = true;
                 while (true) {
                     try {
-                        char c = 1;
                         if (!queryFinalized.next()) {
                             queryFinalized.dispose();
-                            AndroidUtilities.runOnUIThread(new tt3(this, i, arrayList, c == true ? 1 : 0));
+                            AndroidUtilities.runOnUIThread(new tt3(this, i, arrayList, (byte) (z ? 1 : 0)));
                             return;
                         }
                         DownloadObject downloadObject = new DownloadObject();
@@ -22465,6 +22465,7 @@ public class MessagesStorage extends BaseController {
                                 }
                             }
                             downloadObject.forceCache = (TLdeserialize.flags & TLObject.FLAG_31) != 0;
+                            z = downloadObject.forceCache;
                         }
                         arrayList.add(downloadObject);
                     } catch (Exception e) {

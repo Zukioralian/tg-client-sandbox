@@ -60,20 +60,20 @@ public abstract class lq6 {
             String str2 = p02Var.e;
             a2 = null;
             boolean z = false;
-            Object[] objArr = 0;
+            typeface = null;
             if (str2 != null && !str2.isEmpty()) {
                 typeface = Typeface.create(str2, 0);
                 Typeface create = Typeface.create(Typeface.DEFAULT, 0);
-                if (typeface != null) {
+                if (typeface != null && typeface.equals(create)) {
+                    typeface = null;
                 }
             }
-            typeface = null;
             if (typeface != null) {
                 new Handler(Looper.getMainLooper()).post(new w65(ehVar, typeface, (byte) 11));
                 return typeface;
             }
             byte b2 = 1;
-            Object[] objArr2 = p02Var.d == 0;
+            boolean z2 = p02Var.d == 0;
             int i4 = p02Var.c;
             Handler handler = new Handler(Looper.getMainLooper());
             j95 j95Var = new j95((byte) 6, z);
@@ -100,14 +100,14 @@ public abstract class lq6 {
             bx bxVar = new bx(handler, (byte) 3);
             ni3 ni3Var = new ni3((Object) j95Var, (Object) bxVar, (byte) 12);
             byte b3 = 4;
-            if (objArr2 != true) {
+            if (!z2) {
                 String a3 = l02.a(i3, unmodifiableList);
                 Typeface typeface2 = (Typeface) l02.a.a(a3);
                 if (typeface2 != null) {
                     bxVar.execute(new z42(j95Var, typeface2, b3));
                     a2 = typeface2;
                 } else {
-                    j02 j02Var = new j02(ni3Var, objArr == true ? 1 : 0);
+                    j02 j02Var = new j02(ni3Var, (byte) 0);
                     synchronized (l02.c) {
                         nv5 nv5Var = l02.d;
                         ArrayList arrayList3 = (ArrayList) nv5Var.get(a3);

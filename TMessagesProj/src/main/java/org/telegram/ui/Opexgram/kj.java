@@ -118,8 +118,8 @@ public final /* synthetic */ class kj implements Runnable {
                     a2 = h74.a(j);
                 }
                 g74 g74Var = (g74) a2.c;
-                Object[] objArr = g74Var != null;
-                if (objArr == false) {
+                boolean z = g74Var != null;
+                if (!z) {
                     va0 d = h74.d();
                     if (d == null) {
                         g74Var = null;
@@ -157,7 +157,7 @@ public final /* synthetic */ class kj implements Runnable {
                     }
                 }
                 AndroidUtilities.runOnUIThread(new dt3(j, g74Var, r15Var));
-                if (objArr != true) {
+                if (!z) {
                     return;
                 }
                 long currentTimeMillis = System.currentTimeMillis();

@@ -1861,8 +1861,7 @@ public static void i(java.util.Calendar p0, org.telegram.tgnet.TLObject p1, org.
         int i;
         if (tL_error == null) {
             TLRPC.TL_messages_searchResultsCalendar tL_messages_searchResultsCalendar = (TLRPC.TL_messages_searchResultsCalendar) tLObject;
-            ?? r3 = 0;
-            Object[] objArr = 0;
+            int r3 = 0;
             for (int i2 = 0; i2 < tL_messages_searchResultsCalendar.periods.size(); i2++) {
                 calendar.setTimeInMillis(tL_messages_searchResultsCalendar.periods.get(i2).date * 1000);
                 int i3 = calendar.get(2) + (calendar.get(1) * 100);
@@ -1871,7 +1870,7 @@ public static void i(java.util.Calendar p0, org.telegram.tgnet.TLObject p1, org.
                     sparseArray = new SparseArray<>();
                     this.messagesByYearMounth.put(i3, sparseArray);
                 }
-                PeriodDay periodDay = new PeriodDay(this, objArr == true ? 1 : 0);
+                PeriodDay periodDay = new PeriodDay(this, r3);
                 periodDay.messageObject = new MessageObject(this.currentAccount, tL_messages_searchResultsCalendar.messages.get(i2), false, false);
                 periodDay.date = (int) (calendar.getTimeInMillis() / 1000);
                 int i4 = this.startOffset + tL_messages_searchResultsCalendar.periods.get(i2).count;

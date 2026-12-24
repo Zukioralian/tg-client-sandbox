@@ -22,8 +22,6 @@ public final /* synthetic */ class op0 implements Runnable {
     public final void run() {
         byte b = this.a;
         int i = 0;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
         sp0 sp0Var = this.b;
         switch (b) {
             case 0:
@@ -46,7 +44,7 @@ public final /* synthetic */ class op0 implements Runnable {
                 while (i3 < size) {
                     Object obj = arrayList.get(i3);
                     i3++;
-                    AndroidUtilities.runOnUIThread(new pp0(sp0Var, (String) obj, objArr == true ? 1 : 0));
+                    AndroidUtilities.runOnUIThread(new pp0(sp0Var, (String) obj, (byte) 0));
                 }
                 hashMap.clear();
                 sp0Var.h.clear();
@@ -86,7 +84,7 @@ public final /* synthetic */ class op0 implements Runnable {
                         while (i5 < size2) {
                             Object obj2 = arrayList2.get(i5);
                             i5++;
-                            AndroidUtilities.runOnUIThread(new pp0(sp0Var, (String) obj2, objArr2 == true ? 1 : 0));
+                            AndroidUtilities.runOnUIThread(new pp0(sp0Var, (String) obj2, (byte) 0));
                         }
                     }
                     int size3 = arrayList2.size();

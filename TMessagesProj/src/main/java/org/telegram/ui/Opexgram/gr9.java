@@ -49,7 +49,7 @@ public abstract class gr9 {
         byte b3 = 0;
         if (unsafe != null) {
             if (l) {
-                fr9Var = new fr9(unsafe, c2 == true ? 1 : 0);
+                fr9Var = new fr9(unsafe, (byte) 1);
             } else if (l2) {
                 fr9Var = new fr9(unsafe, b3);
             }

@@ -134,6 +134,31 @@ public final class na7 implements Parcelable.Creator {
                             uri2 = (Uri) b09.g(parcel, readInt4, Uri.CREATOR);
                             break;
                         case 7:
+                            str7 = b09.h(parcel, readInt4);
+                            break;
+                        case '\b':
+                            j = b09.w(parcel, readInt4);
+                            break;
+                        case '\t':
+                            str8 = b09.h(parcel, readInt4);
+                            break;
+                        case '\n':
+                            arrayList5 = b09.l(parcel, readInt4, Scope.CREATOR);
+                            break;
+                        case 11:
+                            str9 = b09.h(parcel, readInt4);
+                            break;
+                        case '\f':
+                            str10 = b09.h(parcel, readInt4);
+                            break;
+                        default:
+                            b09.y(parcel, readInt4);
+                            break;
+                    }
+                }
+                b09.m(parcel, z8);
+                return new GoogleSignInAccount(str3, str4, str5, str6, uri2, str7, j, str8, arrayList5, str9, str10);
+            case 7:
                 return DataHolder.CREATOR.createFromParcel(parcel);
             case 8:
                 int z15 = b09.z(parcel);
