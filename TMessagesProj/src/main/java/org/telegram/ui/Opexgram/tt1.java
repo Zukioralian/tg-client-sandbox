@@ -60,4 +60,9 @@ public final /* synthetic */ class tt1 implements FeedTelemetry.Timed.Sink, Cont
         this.a = b;
         this.b = str;
     }
+
+    @Override // org.telegram.messenger.FeedTelemetry.Timed.Sink
+    public final void end(org.telegram.messenger.FeedTelemetry.Event event, Integer duration) {
+        throw new AbstractMethodError();
+    }
 }

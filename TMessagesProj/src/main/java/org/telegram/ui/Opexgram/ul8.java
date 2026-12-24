@@ -46,7 +46,7 @@ public final class ul8 extends wu {
             }
         } catch (RuntimeException e) {
             Log.e("ClearcutLoggerApiImpl", "derived ClearcutLogger.MessageProducer ", e);
-            o(new Status(10, "MessageProducer", null, null));
+            o(new Status(10, "MessageProducer", null));
         }
     }
 }

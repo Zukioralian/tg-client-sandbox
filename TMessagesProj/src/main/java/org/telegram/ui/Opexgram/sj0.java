@@ -29,4 +29,9 @@ public final /* synthetic */ class sj0 implements BotKeyboardView.BotKeyboardVie
     public final void onSpansChanged() {
         this.a.lambda$createMessageEditText$62();
     }
+
+    @Override // org.telegram.ui.bots.BotKeyboardView.BotKeyboardViewDelegate
+    public final void didPressedButton(org.telegram.tgnet.tl.TL_keyboard.KeyboardButton button) {
+        this.a.lambda$setButtons$130(button);
+    }
 }

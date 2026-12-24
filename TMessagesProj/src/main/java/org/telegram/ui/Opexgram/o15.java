@@ -89,4 +89,9 @@ public final /* synthetic */ class o15 implements FlagSecureReason.FlagSecureCon
         lambda$setParentLayout$7 = this.b.lambda$setParentLayout$7();
         return lambda$setParentLayout$7;
     }
+
+    @Override // org.telegram.ui.Components.ProfileActionsView.OnActionClickListener
+    public final void onClick(int key, float x, float y) {
+        a(x, y, key);
+    }
 }

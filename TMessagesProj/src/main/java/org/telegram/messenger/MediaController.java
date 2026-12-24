@@ -7645,4 +7645,8 @@ public static void H(org.telegram.messenger.MediaController p0, java.io.File p1,
         NotificationCenter.getInstance(this.recordingCurrentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.recordPaused, new Object[0]);
         NotificationCenter.getInstance(this.recordingCurrentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.audioDidSent, Integer.valueOf(this.recordingGuid), tL_document, file.getAbsolutePath(), Boolean.TRUE, Float.valueOf(draftVoice.left), Float.valueOf(draftVoice.right));
     }
+
+    public static void V(AlertDialog alertDialog) {
+        lambda$saveFile$45(alertDialog);
+    }
 }

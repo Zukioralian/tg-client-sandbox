@@ -39,4 +39,7 @@ public final class w03 {
         }
         return this.c.concat(str);
     }
+    public w03() {
+    }
+
 }

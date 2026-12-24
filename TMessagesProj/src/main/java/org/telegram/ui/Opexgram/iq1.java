@@ -141,18 +141,22 @@ public abstract class iq1 extends dq1 implements xe1 {
     }
 
     public final void k() {
-        gq1 gq1Var;
         hq1 hq1Var = (hq1) ak.a.getObjectVolatile(this, h);
         if (hq1Var == null || hq1Var.b() == 0) {
             return;
         }
         long nanoTime = System.nanoTime();
+        gq1 gq1Var;
         do {
+            gq1Var = null;
             synchronized (hq1Var) {
                 gq1[] gq1VarArr = hq1Var.a;
                 gq1 gq1Var2 = gq1VarArr != null ? gq1VarArr[0] : null;
                 if (gq1Var2 != null) {
-                    gq1Var = ((nanoTime - gq1Var2.a) > 0L ? 1 : ((nanoTime - gq1Var2.a) == 0L ? 0 : -1)) >= 0 ? l(gq1Var2) : false ? hq1Var.d(0) : null;
+                    boolean z = nanoTime - gq1Var2.a >= 0 && l(gq1Var2);
+                    if (z) {
+                        gq1Var = hq1Var.d(0);
+                    }
                 }
             }
         } while (gq1Var != null);

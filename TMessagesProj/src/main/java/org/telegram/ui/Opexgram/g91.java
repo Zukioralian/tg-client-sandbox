@@ -20,4 +20,8 @@ public final class g91 extends qb6 implements j42 {
         a09.b(obj);
         return Boolean.valueOf(!(((h56) this.a) instanceof xw1));
     }
+    public g91(int i, j21 j21Var) {
+        super(i, j21Var);
+    }
+
 }

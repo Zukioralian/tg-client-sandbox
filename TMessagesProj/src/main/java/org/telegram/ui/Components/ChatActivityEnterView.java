@@ -8388,7 +8388,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         }
 
         @Override
-        protected Theme.ResourcesProvider getResourcesProvider() {
+        public Theme.ResourcesProvider getResourcesProvider() {
             return resourcesProvider;
         }
 

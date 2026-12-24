@@ -266,7 +266,7 @@ public final class q51 extends l51 {
             JSONObject jSONObject7 = jSONObject.getJSONObject("extensions");
             String optString8 = jSONObject7.optString("appid", "");
             optString8.getClass();
-            wpVar2 = new wp(optString8.length() > 0 ? new xt1(optString8) : null, null, jSONObject7.optBoolean("uvm", false) ? new xs6(true) : null, null, null, null, null, jSONObject7.optBoolean("thirdPartyPayment", false) ? new b92(true) : null, null, null, null);
+            wpVar2 = new wp(optString8.length() > 0 ? new xt1(optString8) : null, null, jSONObject7.optBoolean("uvm", false) ? new xs6(true) : null, null, null, null, null, null, jSONObject7.optBoolean("thirdPartyPayment", false) ? new b92(true) : null, null, null, null);
         } else {
             wpVar2 = wpVar;
         }

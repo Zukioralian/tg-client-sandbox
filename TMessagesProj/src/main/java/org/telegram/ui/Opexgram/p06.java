@@ -105,4 +105,9 @@ public final /* synthetic */ class p06 implements AlertDialog.OnButtonClickListe
     public final float scrollOffset(RecyclerView recyclerView) {
         return SiblingRecyclerPagerLayout.getStartOffset(recyclerView);
     }
+
+    @Override // org.telegram.messenger.Utilities.CallbackVoidReturn
+    public final Object run() {
+        throw new AbstractMethodError();
+    }
 }

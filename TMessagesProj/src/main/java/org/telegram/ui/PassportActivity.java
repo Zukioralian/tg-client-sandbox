@@ -8011,7 +8011,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
             if (tL_error == null) {
                 passportActivity.fillNextCodeParams(bundle, (TLRPC.TL_auth_sentCode) tLObject, true);
             } else {
-                AlertDialog alertDialog = (AlertDialog) AlertsCreator.processError(((BaseFragment) passportActivity).currentAccount, tL_error, PassportActivity.this, tL_auth_resendCode, new Object[0]);
+                AlertDialog alertDialog = (AlertDialog) AlertsCreator.processError(passportActivity.currentAccount, tL_error, PassportActivity.this, tL_auth_resendCode, new Object[0]);
                 if (alertDialog != null && tL_error.text.contains("PHONE_CODE_EXPIRED")) {
                     alertDialog.setPositiveButtonListener(new xs4(this, b));
                 }
@@ -8053,7 +8053,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
             verifyphone.phone_code_hash = this.phoneHash;
             destroyTimer();
             PassportActivity.this.needShowProgress();
-            ConnectionsManager.getInstance(((BaseFragment) PassportActivity.this).currentAccount).sendRequest(verifyphone, new a02(this, verifyphone, (byte) 23), 2);
+            ConnectionsManager.getInstance(PassportActivity.this.currentAccount).sendRequest(verifyphone, new a02(this, verifyphone, (byte) 23), 2);
         }
 
 
@@ -8083,7 +8083,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
             }
             this.waitingForEvent = true;
             if (this.verificationType != 3) {
-                AlertsCreator.processError(((BaseFragment) PassportActivity.this).currentAccount, tL_error, PassportActivity.this, verifyphone, new Object[0]);
+                AlertsCreator.processError(PassportActivity.this.currentAccount, tL_error, PassportActivity.this, verifyphone, new Object[0]);
             }
             PassportActivity.this.showEditDoneProgress(true, false);
             if (!tL_error.text.contains("PHONE_CODE_EMPTY") && !tL_error.text.contains("PHONE_CODE_INVALID")) {

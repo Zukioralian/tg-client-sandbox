@@ -34,4 +34,7 @@ public final class qj3 {
     public final int hashCode() {
         return this.a.hashCode();
     }
+    public qj3() {
+    }
+
 }

@@ -35,7 +35,7 @@ public abstract class pp4 extends LinearLayout implements Theme.Colorable {
     }
 
     @Override
-    public final void addColorKeys(HashSet<String> hashSet) {
+    public final void addColorKeys(HashSet<Integer> hashSet) {
     }
 
     @Override

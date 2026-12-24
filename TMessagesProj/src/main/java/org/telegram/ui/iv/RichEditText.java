@@ -237,7 +237,7 @@ public class RichEditText extends EditTextCaption implements Theme.Colorable {
     }
 
     @Override
-    protected Theme.ResourcesProvider getResourcesProvider() {
+    public Theme.ResourcesProvider getResourcesProvider() {
         return resourcesProvider;
     }
 

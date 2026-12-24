@@ -56,4 +56,8 @@ public abstract class d1 extends w0 {
         ds8.f(this.a, byteBuffer);
         ds8.e(this.b, byteBuffer);
     }
+    protected d1(String str) {
+        super(str);
+    }
+
 }

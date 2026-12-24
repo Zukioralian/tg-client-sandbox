@@ -84,4 +84,8 @@ public final class s67 extends v67 {
         }
         return null;
     }
+    public s67(int i, long j, android.view.animation.Interpolator interpolator) {
+        super(i, j, interpolator);
+    }
+
 }

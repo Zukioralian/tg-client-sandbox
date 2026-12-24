@@ -183,7 +183,7 @@ public final /* synthetic */ class fy2 implements Runnable {
                 if (parseInt > 0) {
                 }
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                TLRPC.Updates updates = (TLObject) this.d;
+                TLRPC.Updates updates = (TLRPC.Updates) this.d;
                 int i6 = this.b;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
                 String str2 = (String) this.c;
@@ -221,7 +221,7 @@ public final /* synthetic */ class fy2 implements Runnable {
             case 20:
                 hc4 hc4Var = (hc4) this.c;
                 int i7 = this.b;
-                Vector vector = (TLObject) this.d;
+                Vector vector = (Vector) this.d;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.e;
                 ArrayList arrayList3 = hc4Var.a;
                 if (i7 == hc4Var.d) {
@@ -280,7 +280,7 @@ public final /* synthetic */ class fy2 implements Runnable {
             case 22:
                 od4 od4Var = (od4) this.c;
                 int i9 = this.b;
-                TL_stars.StarsStatus starsStatus = (TLObject) this.d;
+                TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) this.d;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) this.e;
                 if (i9 == od4Var.h) {
                     od4Var.d = false;

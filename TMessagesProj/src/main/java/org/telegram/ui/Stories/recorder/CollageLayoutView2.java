@@ -1430,6 +1430,10 @@ public class CollageLayoutView2 extends FrameLayout implements ItemOptions.Scrim
 
 
 
+        public static void g(Part part) {
+            g(part, -1L);
+        }
+
         public static /* bridge */ /* synthetic */ void g(Part part, long j) {
             part.pendingSeek = j;
         }

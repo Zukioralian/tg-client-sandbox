@@ -16,19 +16,19 @@ public final /* synthetic */ class f implements Runnable {
         AIEditorAlert aIEditorAlert = this.b;
         switch (b) {
             case 0:
-                aIEditorAlert.lambda$updateButton$20();
+                AIEditorAlert.e1(aIEditorAlert);
                 break;
             case 1:
-                aIEditorAlert.lambda$updateButton$21();
+                AIEditorAlert.J0(aIEditorAlert);
                 break;
             case 2:
-                aIEditorAlert.lambda$selectStyle$23();
+                AIEditorAlert.F0(aIEditorAlert);
                 break;
             case 3:
-                aIEditorAlert.lambda$new$10();
+                AIEditorAlert.a1(aIEditorAlert);
                 break;
             default:
-                aIEditorAlert.showStyleHint();
+                AIEditorAlert.R0(aIEditorAlert);
                 break;
         }
     }

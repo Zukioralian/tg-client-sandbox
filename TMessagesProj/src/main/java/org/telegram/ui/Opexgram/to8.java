@@ -116,4 +116,9 @@ public final class to8 extends es6 {
         }
         return hp8.k(obj, j);
     }
+
+    @Override
+    public final boolean i() {
+        throw new AbstractMethodError();
+    }
 }

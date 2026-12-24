@@ -13,31 +13,40 @@ public final class y60 implements Parcelable {
 
     /* JADX WARN: Multi-variable type inference failed */
     public static y60 a(int i) {
-        b85 b85Var;
+        qc qcVar;
         if (i == -262) {
-            b85Var = b85.RS1;
+            qcVar = b85.RS1;
         } else {
             b85[] values = b85.values();
             int length = values.length;
             int i2 = 0;
             while (true) {
                 if (i2 >= length) {
-                    for (nm1 nm1Var : nm1.values()) {
-                        if (nm1Var.a == i) {
-                            b85Var = nm1Var;
+                    nm1[] nm1Values = nm1.values();
+                    int nm1Length = nm1Values.length;
+                    int i3 = 0;
+                    while (true) {
+                        if (i3 >= nm1Length) {
+                            throw new x60(nv1.j(i, "Algorithm with COSE value ", " not supported"));
                         }
+                        nm1 nm1Var = nm1Values[i3];
+                        if (nm1Var.a == i) {
+                            qcVar = nm1Var;
+                            break;
+                        }
+                        i3++;
                     }
-                    throw new x60(nv1.j(i, "Algorithm with COSE value ", " not supported"));
+                    break;
                 }
                 b85 b85Var2 = values[i2];
                 if (b85Var2.a == i) {
-                    b85Var = b85Var2;
+                    qcVar = b85Var2;
                     break;
                 }
                 i2++;
             }
         }
-        return new y60(b85Var);
+        return new y60(qcVar);
     }
 
     @Override // android.os.Parcelable

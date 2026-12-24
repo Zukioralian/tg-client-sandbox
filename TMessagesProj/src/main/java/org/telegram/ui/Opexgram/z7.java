@@ -24,25 +24,25 @@ public final /* synthetic */ class z7 implements Runnable {
                 alertDialog.dismiss();
                 break;
             case 1:
-                alertDialog.dismissWindow();
+                AlertDialog.h(alertDialog);
                 break;
             case 2:
-                alertDialog.startEnterDim();
+                AlertDialog.j(alertDialog);
                 break;
             case 3:
-                alertDialog.lambda$startExitAnimation$15();
+                AlertDialog.p(alertDialog);
                 break;
             case 4:
-                alertDialog.lambda$new$0();
+                AlertDialog.l(alertDialog);
                 break;
             case 5:
-                AlertsCreator.lambda$performAskAQuestion$49(alertDialog);
+                AlertsCreator.t(alertDialog);
                 break;
             case 6:
-                MediaController.lambda$saveFile$45(alertDialog);
+                MediaController.V(alertDialog);
                 break;
             default:
-                StarGiftSheet.lambda$show$129(alertDialog);
+                StarGiftSheet.e1(alertDialog);
                 break;
         }
     }

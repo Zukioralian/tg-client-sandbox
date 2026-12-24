@@ -487,6 +487,6 @@ public static void j0(org.telegram.ui.Components.UniversalRecyclerView p0, org.t
         if (item == null) {
             return;
         }
-        callback5.mo4run(item, view, Integer.valueOf(i), Float.valueOf(f), Float.valueOf(f2));
+        callback5.run(item, view, Integer.valueOf(i), Float.valueOf(f), Float.valueOf(f2));
     }
 }

@@ -142,7 +142,7 @@ public final class fx5 implements fo {
         }
         long j2 = this.l;
         this.i.getClass();
-        long o = j2 - (r2.i.o() * (r2.j * r2.b));
+        long o = j2 - (this.i.o() * (this.j * this.b));
         int i = this.g.a;
         int i2 = this.f.a;
         long j3 = this.m;

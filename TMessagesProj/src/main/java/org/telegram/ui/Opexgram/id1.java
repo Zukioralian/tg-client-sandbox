@@ -199,7 +199,7 @@ public final class id1 implements tk3 {
                 sj2 sj2Var2 = sj2Var;
                 sd3 a3 = td3Var2.a();
                 wy8.p(qd3Var2.b == null || qd3Var2.a != null);
-                ud3 ud3Var3 = uri2 != null ? new ud3(uri2, str, qd3Var2.a != null ? new rd3(qd3Var2) : uri, ld3Var, list2, str2, sj2Var2, j) : null;
+                ud3 ud3Var3 = uri2 != null ? new ud3(uri2, str, qd3Var2.a != null ? new rd3(qd3Var2) : null, ld3Var, list2, str2, sj2Var2, j) : null;
                 if (str4 == null) {
                     str4 = "";
                 }

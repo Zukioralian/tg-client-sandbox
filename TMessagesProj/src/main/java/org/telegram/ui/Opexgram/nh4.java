@@ -9,7 +9,7 @@ import org.telegram.messenger.ApplicationLoader;
 
 public abstract class nh4 {
     public static final int[] a;
-    public static final LinkedHashMap b;
+    public static final LinkedHashMap<String, lh4> b;
     public static final AtomicLong c;
     public static SharedPreferences d;
     public static SharedPreferences.Editor e;
@@ -23,7 +23,7 @@ public abstract class nh4 {
 
     static {
         a = new int[]{0, 50, 100, 160};
-        LinkedHashMap linkedHashMap = new LinkedHashMap();
+        LinkedHashMap<String, lh4> linkedHashMap = new LinkedHashMap<>();
         b = linkedHashMap;
         String a2 = "send_message";
         int i2 = R.string.OpexgramHapticSendMessage;
@@ -177,7 +177,7 @@ public abstract class nh4 {
     }
 
     public static void e(String str, int i2, int i3, wd2 wd2Var, boolean z) {
-        LinkedHashMap linkedHashMap = b;
+        LinkedHashMap<String, lh4> linkedHashMap = b;
         linkedHashMap.put(str, new lh4(str, i2, i3, wd2Var, z, linkedHashMap.size()));
     }
 

@@ -2,6 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.util.Pair;
 import android.util.SparseArray;
 import androidx.car.app.navigation.model.Maneuver;
+import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.ArrayDeque;
@@ -71,7 +72,7 @@ public final class xb1 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean a(ys1 ys1Var) {
+    public final boolean a(ys1 ys1Var) throws IOException {
         int i;
         boolean z;
         int i2;
@@ -1167,7 +1168,7 @@ public final class xb1 {
                                         sr4Var3.O(16);
                                         r = sr4Var3.r();
                                     } catch (ArrayIndexOutOfBoundsException unused4) {
-                                        r52 = 0;
+                                        throw wr4.a("Error parsing FourCC private data", null);
                                     }
                                     try {
                                         if (r == 1482049860) {
@@ -2496,7 +2497,7 @@ public final class xb1 {
             } else {
                 z = false;
             }
-            if (b2 == z2) {
+            if (b2 == 1) {
                 this.g = mt6Var.b(ys1Var, z, z2, 8);
                 this.e = (byte) 2;
             }

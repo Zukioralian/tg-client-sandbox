@@ -55,4 +55,8 @@ public final class sl7 implements Iterator {
         this.a = (byte) 4;
         this.b = er9Var.a.iterator();
     }
+    public sl7(byte b) {
+        this.a = b;
+    }
+
 }

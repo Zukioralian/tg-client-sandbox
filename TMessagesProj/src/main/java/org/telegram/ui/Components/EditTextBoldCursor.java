@@ -214,8 +214,11 @@ public class EditTextBoldCursor extends EditTextEffects {
         }
     }
 
+    private final org.telegram.ui.Opexgram.de6 textAnimation;
+
     public EditTextBoldCursor(Context context) {
         super(context);
+        this.textAnimation = new org.telegram.ui.Opexgram.de6(this, new org.telegram.ui.Opexgram.wm1(this, (byte) 0));
         if (Build.VERSION.SDK_INT >= 26) {
             setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
         }
@@ -1391,6 +1394,10 @@ public class EditTextBoldCursor extends EditTextEffects {
 
     public Theme.ResourcesProvider getResourcesProvider() {
         return null;
+    }
+
+    public org.telegram.ui.Opexgram.de6 getTextAnimation() {
+        return this.textAnimation;
     }
 
     private Drawable mTextSelectHandleLeft;

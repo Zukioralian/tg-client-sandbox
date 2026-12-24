@@ -204,6 +204,77 @@ public final class zd7 implements z45 {
         return bundle.getString(key);
     }
 
+    public Integer m(String key) {
+        String value = q(key);
+        if (TextUtils.isEmpty(value)) {
+            return null;
+        }
+        try {
+            return Integer.valueOf(Integer.parseInt(value));
+        } catch (NumberFormatException unused) {
+            Log.w("NotificationParams", "Couldn't parse value of " + B(key) + "(" + value + ") into an int");
+            return null;
+        }
+    }
+
+    public JSONArray n(String key) {
+        String value = q(key);
+        if (TextUtils.isEmpty(value)) {
+            return null;
+        }
+        try {
+            return new JSONArray(value);
+        } catch (JSONException unused) {
+            Log.w("NotificationParams", "Malformed JSON for key " + B(key) + ": " + value + ", falling back to default");
+            return null;
+        }
+    }
+
+    public String o(Resources resources, String packageName, String key) {
+        String value = q(key);
+        if (!TextUtils.isEmpty(value)) {
+            return value;
+        }
+        String locKey = q(key.concat("_loc_key"));
+        if (TextUtils.isEmpty(locKey)) {
+            return null;
+        }
+        int identifier = resources.getIdentifier(locKey, "string", packageName);
+        if (identifier == 0) {
+            Log.w("NotificationParams", B(key.concat("_loc_key")) + " resource not found: " + key + " Default value will be used.");
+            return null;
+        }
+        JSONArray locArgs = n(key.concat("_loc_args"));
+        String[] args = null;
+        if (locArgs != null) {
+            int length = locArgs.length();
+            args = new String[length];
+            for (int i = 0; i < length; i++) {
+                args[i] = locArgs.optString(i);
+            }
+        }
+        if (args == null) {
+            return resources.getString(identifier);
+        }
+        try {
+            return resources.getString(identifier, args);
+        } catch (MissingFormatArgumentException e) {
+            Log.w("NotificationParams", "Missing format argument for " + B(key) + ": " + Arrays.toString(args) + " Default value will be used.", e);
+            return null;
+        }
+    }
+
+    public Bundle u() {
+        Bundle bundle = (Bundle) this.a;
+        Bundle result = new Bundle(bundle);
+        for (String key : bundle.keySet()) {
+            if (!key.startsWith("google.c.a.") && !key.equals("from")) {
+                result.remove(key);
+            }
+        }
+        return result;
+    }
+
 
     public final void r(int i, long j) {
         f73 f73Var = (f73) this.a;

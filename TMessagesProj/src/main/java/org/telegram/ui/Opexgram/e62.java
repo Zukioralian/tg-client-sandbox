@@ -1,18 +1,18 @@
 package org.telegram.ui.Opexgram;
 
 public final class e62 extends f62 {
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public e62(CharSequence charSequence, byte b) {
-        super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION");
+        this(charSequence, typeFor(b));
+    }
+
+    private static String typeFor(byte b) {
         switch (b) {
             case 2:
-                super(charSequence, "android.credentials.GetCredentialException.TYPE_UNKNOWN");
-                break;
+                return "android.credentials.GetCredentialException.TYPE_UNKNOWN";
             case 3:
-                super(charSequence, "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION");
-                break;
+                return "androidx.credentials.TYPE_GET_CREDENTIAL_UNSUPPORTED_EXCEPTION";
             default:
-                break;
+                return "androidx.credentials.TYPE_GET_CREDENTIAL_PROVIDER_CONFIGURATION_EXCEPTION";
         }
     }
 

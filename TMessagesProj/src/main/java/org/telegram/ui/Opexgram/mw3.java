@@ -33,9 +33,13 @@ public final class mw3 extends fo8 implements ScheduledFuture, hx2, Future {
         return d;
     }
 
-    @Override // java.lang.Comparable
     public final int compareTo(Delayed delayed) {
         return this.c.compareTo(delayed);
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return compareTo((Delayed) obj);
     }
 
     public final boolean d(boolean z) {

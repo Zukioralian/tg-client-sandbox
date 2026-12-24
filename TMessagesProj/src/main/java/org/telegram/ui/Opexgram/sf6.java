@@ -43,7 +43,7 @@ public abstract class sf6 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final gq1 d(int i) {
-        Object[] objArr = this.a;
+        gq1[] objArr = this.a;
         objArr.getClass();
         ak.a.putIntVolatile(this, b, b() - 1);
         if (i < b()) {
@@ -65,7 +65,7 @@ public abstract class sf6 {
                 if (i4 >= b()) {
                     break;
                 }
-                Object[] objArr2 = this.a;
+                gq1[] objArr2 = this.a;
                 objArr2.getClass();
                 int i5 = i3 + 2;
                 if (i5 < b()) {

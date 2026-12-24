@@ -30,7 +30,7 @@ public final class yp6 implements ap6 {
                 return null;
             default:
                 if (kq6Var.equals((kq6) obj)) {
-                    return (FileLog.ByteArrayHexAdapter) zo6Var;
+                    return zo6Var;
                 }
                 return null;
         }

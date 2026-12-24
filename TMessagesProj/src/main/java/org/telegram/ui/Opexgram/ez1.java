@@ -11,4 +11,8 @@ public final class ez1 extends k21 {
         this.c |= Integer.MIN_VALUE;
         return yn8.a(null, null, null, this);
     }
+    public ez1(j21 j21Var) {
+        super(j21Var);
+    }
+
 }

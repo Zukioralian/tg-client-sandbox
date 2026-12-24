@@ -4888,7 +4888,7 @@ public static void m(int p0, java.io.File p1, java.lang.String p2, org.telegram.
                 int intValue2 = cacheImage.imageReceiverGuidsArray.get(i3).intValue();
                 CacheImage cacheImage2 = this.imageLoadingByKeys.get(str2);
                 if (cacheImage2 == null) {
-                    cacheImage2 = new CacheImage(this, i2);
+                    cacheImage2 = new CacheImage();
                     cacheImage2.priority = cacheImage.priority;
                     cacheImage2.secureDocument = cacheImage.secureDocument;
                     cacheImage2.currentAccount = cacheImage.currentAccount;

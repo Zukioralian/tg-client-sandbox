@@ -214,7 +214,7 @@ public final class ex5 {
                     this.m = i8;
                     if (j == j4) {
                         this.m = 0;
-                        wy8.p(j2 == j3 ? i9 : 0);
+                        wy8.p(j2 == j3 && i9 != 0);
                         this.n = 0;
                     }
                     i33++;

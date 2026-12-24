@@ -2493,6 +2493,44 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         }
     }
 
+    public /* synthetic */ void lambda$new$10() {
+        runSend(0, 0, false);
+        dismiss();
+    }
+
+
+    public /* synthetic */ void lambda$updateButton$20() {
+    if (this.showLimit) {
+        return;
+    }
+    this.allButton.setVisibility(8);
+    }
+
+
+
+    public /* synthetic */ void lambda$new$13(Theme.ResourcesProvider resourcesProvider, View view) {
+    new PremiumFeatureBottomSheet(getContext(), 42, true, resourcesProvider).show();
+    }
+
+
+
+    public static /* synthetic */ void lambda$addChecked$37(ItemOptions itemOptions, boolean z, Runnable runnable, View view) {
+    itemOptions.dismiss();
+    if (z || runnable == null) {
+        return;
+    }
+    runnable.run();
+    }
+
+
+
+    public /* synthetic */ void lambda$updateButton$21() {
+    if (this.showLimit) {
+        this.buttonContainer.setVisibility(8);
+    }
+    }
+
+
     public static class CreateAiStyleAlert extends BottomSheetWithRecyclerListView {
 
         public void onDeleteToneConfirmed(AlertDialog dialog, int which) {
@@ -2957,39 +2995,13 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         }
 
 
-        public /* synthetic */ void lambda$updateButton$20() {
-        if (this.showLimit) {
-            return;
+        public /* synthetic */ void lambda$new$3(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+            progress.end();
+            alertDialog.dismiss();
+            dismiss();
+            MessagesController.getInstance(this.currentAccount).getTonesController().remove(this.editing);
         }
-        this.allButton.setVisibility(8);
-    }
 
-
-        public /* synthetic */ void lambda$new$13(Theme.ResourcesProvider resourcesProvider, View view) {
-        new PremiumFeatureBottomSheet(getContext(), 42, true, resourcesProvider).show();
-    }
-
-
-        public static /* synthetic */ void lambda$addChecked$37(ItemOptions itemOptions, boolean z, Runnable runnable, View view) {
-        itemOptions.dismiss();
-        if (z || runnable == null) {
-            return;
-        }
-        runnable.run();
-    }
-
-
-        public /* synthetic */ void lambda$new$10() {
-        runSend(0, 0, false);
-        lambda$new$0();
-    }
-
-
-        public /* synthetic */ void lambda$updateButton$21() {
-        if (this.showLimit) {
-            this.buttonContainer.setVisibility(8);
-        }
-    }
 
 }
 
@@ -3366,14 +3378,6 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
     }
 
 
-            public /* synthetic */ void lambda$new$3(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
-            progress.end();
-            alertDialog.dismiss();
-            lambda$new$0();
-            MessagesController.getInstance(this.currentAccount).getTonesController().remove(this.editing);
-        }
-
-
         public /* synthetic */ void lambda$setButtonLoading$15(boolean z) {
         this.buttonLoadingRunnable = null;
         this.buttonLoadingShown = z;
@@ -3564,13 +3568,13 @@ public static void n0(org.telegram.ui.Components.AIEditorAlert p0, org.telegram.
         String str = "https://t.me/addstyle/" + tL_aiComposeTone.slug;
         new ShareAlert(context, null, str, false, str, false, resourcesProvider) {
             @Override
-            public void onSend(m33 m33Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+            public void onSend(LongSparseArray<TLRPC.Dialog> dids, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
                 BulletinFactory of;
                 if (!z || (of = BulletinFactory.of(AIEditorAlert.this.bulletinContainer, this.resourcesProvider)) == null) {
                     return;
                 }
-                if (m33Var.m() == 1) {
-                    long j = m33Var.j(0);
+                if (dids.size() == 1) {
+                    long j = dids.keyAt(0);
                     if (j == UserConfig.getInstance(this.currentAccount).clientUserId) {
                         of.createSimpleBulletin(R.raw.saved_messages, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedToSavedMessages, new Object[0])), 5000).hideAfterBottomSheet(false).show();
                     } else {
@@ -3582,7 +3586,7 @@ public static void n0(org.telegram.ui.Components.AIEditorAlert p0, org.telegram.
                         }
                     }
                 } else {
-                    of.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatPluralString("AIEditorStyleSharedToManyChats", m33Var.m(), Integer.valueOf(m33Var.m())))).hideAfterBottomSheet(false).show();
+                    of.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatPluralString("AIEditorStyleSharedToManyChats", dids.size(), Integer.valueOf(dids.size())))).hideAfterBottomSheet(false).show();
                 }
                 try {
                     AIEditorAlert.this.bulletinContainer.performHapticFeedback(3);
@@ -3590,5 +3594,25 @@ public static void n0(org.telegram.ui.Components.AIEditorAlert p0, org.telegram.
                 }
             }
         }.show();
+    }
+
+    public static void e1(AIEditorAlert aIEditorAlert) {
+        aIEditorAlert.lambda$updateButton$20();
+    }
+
+    public static void J0(AIEditorAlert aIEditorAlert) {
+        aIEditorAlert.lambda$updateButton$21();
+    }
+
+    public static void F0(AIEditorAlert aIEditorAlert) {
+        aIEditorAlert.lambda$selectStyle$23();
+    }
+
+    public static void a1(AIEditorAlert aIEditorAlert) {
+        aIEditorAlert.lambda$new$10();
+    }
+
+    public static void R0(AIEditorAlert aIEditorAlert) {
+        aIEditorAlert.showStyleHint();
     }
 }

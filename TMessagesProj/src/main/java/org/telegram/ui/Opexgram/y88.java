@@ -87,4 +87,8 @@ public final class y88 implements ListIterator {
                 throw new UnsupportedOperationException();
         }
     }
+    public y88(byte b) {
+        this.a = b;
+    }
+
 }

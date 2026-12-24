@@ -42,4 +42,8 @@ public abstract class jr9 extends mi7 implements Set {
         this.f = as9Var;
         return as9Var;
     }
+    protected jr9(byte b) {
+        super(b);
+    }
+
 }

@@ -13153,4 +13153,8 @@ public static void L4(org.telegram.ui.StatisticActivity p0, long p1) {
     public static /* synthetic */ void lambda$convert$114(StatisticActivity statisticActivity, long j) {
         BulletinFactory.of(statisticActivity).createSimpleBulletin(R.raw.stars_topup, LocaleController.getString(R.string.Gift2ConvertedTitle), LocaleController.formatPluralStringComma("Gift2ConvertedChannel", (int) j)).show(true);
     }
+
+    public static void e1(AlertDialog alertDialog) {
+        lambda$show$129(alertDialog);
+    }
 }

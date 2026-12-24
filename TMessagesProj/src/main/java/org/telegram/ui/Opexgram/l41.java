@@ -37,7 +37,7 @@ public final class l41 extends ResultReceiver {
         u31 u31Var;
         sh2 sh2Var;
         byte b = 2;
-        final byte b2 = 0;
+        byte b2 = 0;
         final byte b3 = 1;
         switch (this.a) {
             case 0:
@@ -318,9 +318,8 @@ public final class l41 extends ResultReceiver {
                 }
                 byte[] byteArrayExtra = intent3 != null ? intent3.getByteArrayExtra("FIDO2_CREDENTIAL_EXTRA") : null;
                 if (byteArrayExtra == null) {
-                    y51 y51Var = CredentialProviderPlayServicesImpl.Companion;
+                    CredentialProviderPlayServicesImpl.Companion.getClass();
                     CancellationSignal cancellationSignal11 = q51Var.h;
-                    y51Var.getClass();
                     if (y51.a(cancellationSignal11)) {
                         return;
                     }

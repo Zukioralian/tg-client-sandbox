@@ -39,7 +39,7 @@ public final class bt7 extends rr7 implements NavigableMap, Map {
         int i = 1;
         int i2 = 0;
         boolean z = comparator == null || qu7Var == comparator;
-        Set entrySet = treeMap.entrySet();
+        Collection entrySet = treeMap.entrySet();
         if (entrySet == null) {
             Iterator it = entrySet.iterator();
             ArrayList arrayList = new ArrayList();

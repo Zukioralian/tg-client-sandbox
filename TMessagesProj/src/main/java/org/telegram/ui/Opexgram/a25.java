@@ -303,7 +303,7 @@ public final /* synthetic */ class a25 implements AlertDialog.OnButtonClickListe
 
     @Override // org.telegram.messenger.Utilities.Callback5
     /* renamed from: run */
-    public final void mo8run(Object obj, Object obj2, Object obj3, Object obj4, Object obj5) {
+    public final void run(Object obj, Object obj2, Object obj3, Object obj4, Object obj5) {
         byte b = this.a;
         Object obj6 = this.c;
         Object obj7 = this.b;

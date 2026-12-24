@@ -120,4 +120,8 @@ public final class tt6 extends wt6 {
     public void setTrimPathStart(float f) {
         this.i = f;
     }
+    public tt6(wt6 wt6Var) {
+        super(wt6Var);
+    }
+
 }

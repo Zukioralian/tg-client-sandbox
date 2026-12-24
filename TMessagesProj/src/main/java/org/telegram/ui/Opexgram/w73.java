@@ -4,14 +4,16 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.Cells.GraySectionCell;
 
-public final class w73 extends i95 implements n95 {
+public final class w73 extends RecyclerView.ItemDecoration implements RecyclerView.OnChildAttachStateChangeListener {
+    @Override
     public final void onChildViewAttachedToWindow(View view) {
         if (view instanceof GraySectionCell) {
             y73.d((GraySectionCell) view, null);
         }
     }
 
-    public final void onDraw(Canvas canvas, RecyclerView recyclerView, v95 v95Var) {
+    @Override
+    public final void onDraw(Canvas canvas, RecyclerView recyclerView, RecyclerView.State v95Var) {
         int childCount = recyclerView.getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = recyclerView.getChildAt(i);
@@ -22,6 +24,7 @@ public final class w73 extends i95 implements n95 {
         }
     }
 
+    @Override
     public final void onChildViewDetachedFromWindow(View view) {
     }
 }

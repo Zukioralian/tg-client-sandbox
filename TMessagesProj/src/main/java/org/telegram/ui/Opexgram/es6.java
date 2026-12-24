@@ -5,6 +5,10 @@ import sun.misc.Unsafe;
 public abstract class es6 {
     public final Unsafe a;
 
+    public es6(Unsafe unsafe) {
+        this.a = unsafe;
+    }
+
     public double A(Object obj, long j) {
         return this.a.getDouble(obj, j);
     }

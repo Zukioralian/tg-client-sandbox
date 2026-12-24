@@ -12,7 +12,7 @@ public abstract class t18 {
                         try {
                             String string = bundle.getString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON");
                             string.getClass();
-                            x61 x61Var = new x61("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle);
+                            x61 x61Var = new x61("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", bundle, (byte) 3);
                             if (string.length() != 0) {
                                 try {
                                     new JSONObject(string);
@@ -32,7 +32,7 @@ public abstract class t18 {
                         if (string2 == null) {
                             throw new l14("The device does not contain a restore credential.");
                         }
-                        x61 x61Var2 = new x61("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle);
+                        x61 x61Var2 = new x61("androidx.credentials.TYPE_RESTORE_CREDENTIAL", bundle, (byte) 2);
                         if (string2.length() != 0) {
                             try {
                                 new JSONObject(string2);

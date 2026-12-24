@@ -251,6 +251,7 @@ import org.telegram.ui.Opexgram.eh9;
 import org.telegram.ui.Opexgram.eu6;
 import org.telegram.ui.Opexgram.g33;
 import org.telegram.ui.Opexgram.hr2;
+import org.telegram.ui.Opexgram.w13;
 import org.telegram.ui.Opexgram.im1;
 import org.telegram.ui.Opexgram.j95;
 import org.telegram.ui.Opexgram.je7;
@@ -3885,7 +3886,7 @@ public static void o(org.telegram.ui.LoginActivity.PhoneView p0, org.telegram.ui
                 loginActivityEmailCodeView = this;
                 byte b2 = 1;
                 if (tL_error.text.contains("SESSION_PASSWORD_NEEDED")) {
-                    ConnectionsManager.getInstance(((BaseFragment) LoginActivity.this).currentAccount).sendRequest(new TL_account.getPassword(), new k13(loginActivityEmailCodeView, str, b2), 10);
+                    ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(new TL_account.getPassword(), new k13(loginActivityEmailCodeView, str, b2), 10);
                 } else {
                     loginActivityEmailCodeView.nextPressed = false;
                     LoginActivity.this.showDoneButton(false, true);
@@ -6255,6 +6256,20 @@ public static void lambda$onNextPressed$35() {
         }
 
 
+        public /* synthetic */ void lambda$new$6(Context context, View view) {
+            if (LoginActivity.this.radialProgressView.getTag() != null) {
+                return;
+            }
+            if (!this.currentPassword.has_recovery) {
+                AndroidUtilities.hideKeyboard(this.codeField);
+                new AlertDialog.Builder(context).setTitle(LocaleController.getString(R.string.RestorePasswordNoEmailTitle)).setMessage(LocaleController.getString(R.string.RestorePasswordNoEmailText)).setPositiveButton(LocaleController.getString(R.string.Close), null).setNegativeButton(LocaleController.getString(R.string.ResetAccount), new hr2(this, (byte) 6)).show();
+            } else {
+                LoginActivity.this.needShowProgress(0);
+                ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(new TLRPC.TL_auth_requestPasswordRecovery(), new w13(this, (byte) 1), 10);
+            }
+        }
+
+
         public /* synthetic */ void lambda$new$6(AlertDialog alertDialog, int i) {
             Bundle bundle = new Bundle();
             bundle.putString("phone", this.phone);
@@ -6282,7 +6297,7 @@ public static void lambda$onNextPressed$35() {
                 } else {
                     TLRPC.TL_auth_checkPassword tL_auth_checkPassword = new TLRPC.TL_auth_checkPassword();
                     tL_auth_checkPassword.password = startCheck;
-                    ConnectionsManager.getInstance(((BaseFragment) LoginActivity.this).currentAccount).sendRequest(tL_auth_checkPassword, w13Var, 10);
+                    ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(tL_auth_checkPassword, w13Var, 10);
                 }
             }
         }
@@ -6914,7 +6929,7 @@ public static void c(org.telegram.ui.LoginActivity.LoginActivityResetWaitView p0
                 } else if (tL_error.text.contains("EMAIL_TOKEN_INVALID")) {
                     LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString(R.string.EmailTokenInvalid));
                 } else if (tL_error.code != -1000) {
-                    AlertsCreator.processError(((BaseFragment) LoginActivity.this).currentAccount, tL_error, LoginActivity.this, verifyemail, new Object[0]);
+                    AlertsCreator.processError(LoginActivity.this.currentAccount, tL_error, LoginActivity.this, verifyemail, new Object[0]);
                 }
             }
         }
@@ -7772,7 +7787,7 @@ public static void f(org.telegram.ui.LoginActivity.LoginActivitySetupEmail p0, a
                 if (tL_error == null || tL_error.text == null) {
                     return;
                 }
-                AlertsCreator.processError(((BaseFragment) LoginActivity.this).currentAccount, tL_error, LoginActivity.this, tL_auth_resendCode, new Object[0]);
+                AlertsCreator.processError(LoginActivity.this.currentAccount, tL_error, LoginActivity.this, tL_auth_resendCode, new Object[0]);
             }
         }
 
@@ -8543,7 +8558,7 @@ public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
                     v13Var.run(null, tL_error2);
                 }
             }
-            ConnectionsManager.getInstance(((BaseFragment) LoginActivity.this).currentAccount).sendRequest(tL_auth_recoverPassword, v13Var, 10);
+            ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(tL_auth_recoverPassword, v13Var, 10);
         }
 
 
@@ -9209,7 +9224,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
 
 
         public /* synthetic */ void lambda$onNextPressed$16(TLRPC.FileLocation fileLocation) {
-            MessagesController.getInstance(((BaseFragment) LoginActivity.this).currentAccount).uploadAndApplyUserAvatar(fileLocation);
+            MessagesController.getInstance(LoginActivity.this.currentAccount).uploadAndApplyUserAvatar(fileLocation);
         }
 
 
@@ -10671,6 +10686,15 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
         }
     
 
+        public /* synthetic */ boolean lambda$new$2(TextView textView, int i, KeyEvent keyEvent) {
+            if (i == 5) {
+                onNextPressed(null);
+                return true;
+            }
+            return false;
+        }
+
+
         public /* synthetic */ void lambda$new$2(TLRPC.TL_auth_passwordRecovery tL_auth_passwordRecovery, AlertDialog alertDialog, int i) {
             Bundle bundle = new Bundle();
             bundle.putString("email_unconfirmed_pattern", tL_auth_passwordRecovery.email_pattern);
@@ -11335,7 +11359,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
             BillingController.getInstance().setOnCanceled(new dz(callback, (byte) 10));
             BillingController billingController = BillingController.getInstance();
             Activity parentActivity = LoginActivity.this.getParentActivity();
-            AccountInstance accountInstance = AccountInstance.getInstance(((BaseFragment) LoginActivity.this).currentAccount);
+            AccountInstance accountInstance = AccountInstance.getInstance(LoginActivity.this.currentAccount);
             ni3 ni3Var = new ni3(b, false);
             ni3Var.I(n15Var);
             billingController.launchBillingFlow(parentActivity, accountInstance, tL_inputStorePaymentAuthCode, Collections.singletonList(ni3Var.d()));
@@ -11375,7 +11399,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
             FileLog.d(m2.toString());
             TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = new TLRPC.TL_payments_canPurchaseStore();
             tL_payments_canPurchaseStore.purpose = tL_inputStorePaymentAuthCode;
-            ConnectionsManager.getInstance(((BaseFragment) LoginActivity.this).currentAccount).sendRequest(tL_payments_canPurchaseStore, new v70(this, a, i, n15Var, tL_inputStorePaymentAuthCode, str, tL_payments_canPurchaseStore, (byte) 3), 10);
+            ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(tL_payments_canPurchaseStore, new v70(this, a, i, n15Var, tL_inputStorePaymentAuthCode, str, tL_payments_canPurchaseStore, (byte) 3), 10);
         }
 
 

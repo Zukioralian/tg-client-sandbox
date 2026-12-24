@@ -1,6 +1,5 @@
 package org.telegram.ui.recyclerview;
 
-import org.telegram.ui.Opexgram.q;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -45,7 +44,6 @@ import java.util.HashMap;
 import java.util.List;
 import android.graphics.Rect;
 import android.util.Property;
-import org.telegram.ui.Opexgram.h95;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.v95;
 import org.telegram.ui.Opexgram.wb0;
@@ -1785,7 +1783,7 @@ public static int h(RecyclerView.ViewHolder p0, RecyclerView.ViewHolder p1) {
     }
 
 
-    public static /* synthetic */ int lambda$runAlphaEnterTransition$1(q qVar, q qVar2) {
+    public static /* synthetic */ int lambda$runAlphaEnterTransition$1(RecyclerView.ViewHolder qVar, RecyclerView.ViewHolder qVar2) {
         return qVar2.itemView.getTop() - qVar.itemView.getTop();
     }
 }

@@ -4252,10 +4252,10 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
         public /* synthetic */ void lambda$loadChatParticipants$31(ArrayList arrayList, ArrayList arrayList2) {
         int i;
         ArrayList<TLObject> arrayList3;
-        m33 m33Var;
+        LongSparseArray<TLObject> m33Var;
         int i2;
         TLRPC.Chat chat;
-        m33 m33Var2;
+        LongSparseArray<TLRPC.GroupCallParticipant> m33Var2;
         boolean z = false;
         int i3 = 0;
         int i4 = 0;
@@ -4300,7 +4300,7 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
                 } else {
                     arrayList3 = this.participants;
                     m33Var = this.participantsMap;
-                    m33Var.b();
+                    m33Var.clear();
                 }
                 arrayList3.clear();
                 arrayList3.addAll(tL_channels_channelParticipants.participants);
@@ -4311,7 +4311,7 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
                     if (channelParticipant.user_id == clientUserId) {
                         arrayList3.remove(channelParticipant);
                     } else {
-                        m33Var.k(MessageObject.getPeerId(channelParticipant.peer), channelParticipant);
+                        m33Var.put(MessageObject.getPeerId(channelParticipant.peer), channelParticipant);
                     }
                     i4 = i5;
                 }
@@ -4324,7 +4324,7 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
                         TLObject tLObject = this.participants.get(i6);
                         if (tLObject instanceof TLRPC.ChannelParticipant) {
                             long peerId = MessageObject.getPeerId(((TLRPC.ChannelParticipant) tLObject).peer);
-                            if (this.contactsMap.get(peerId) != null || this.botsMap.get(peerId) != null || ((this.selectType == 1 && peerId > 0 && UserObject.isDeleted(getMessagesController().getUser(Long.valueOf(peerId)))) || ((m33Var2 = this.ignoredUsers) != null && m33Var2.h(peerId) >= 0))) {
+                            if (this.contactsMap.get(peerId) != null || this.botsMap.get(peerId) != null || ((this.selectType == 1 && peerId > 0 && UserObject.isDeleted(getMessagesController().getUser(Long.valueOf(peerId)))) || ((m33Var2 = this.ignoredUsers) != null && m33Var2.indexOfKey(peerId) >= 0))) {
                                 this.participants.remove(i6);
                                 this.participantsMap.remove(peerId);
                             }

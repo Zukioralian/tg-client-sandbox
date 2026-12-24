@@ -79,7 +79,7 @@ public final /* synthetic */ class o implements Runnable {
                 po poVar = (po) this.b;
                 t02 t02Var = (t02) this.c;
                 pa1 pa1Var = (pa1) this.d;
-                sr1 sr1Var = poVar.b;
+                sr1 sr1Var = (sr1) poVar.b;
                 String str = et6.a;
                 xa1 xa1Var = sr1Var.a.s;
                 wc K = xa1Var.K();

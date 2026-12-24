@@ -20,7 +20,7 @@ public abstract class y73 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public static void a(RecyclerListView recyclerListView) {
-        if (recyclerListView != 0) {
+        if (recyclerListView != null) {
             recyclerListView.setSectionsUniformRadius(false);
             recyclerListView.setSectionsGapAsSpacing(true);
             recyclerListView.setSectionsSplitGap(AndroidUtilities.dp(2.0f));
@@ -94,7 +94,7 @@ public abstract class y73 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public static void e(RecyclerListView recyclerListView) {
-        if (recyclerListView == 0 || !recyclerListView.hasSections()) {
+        if (recyclerListView == null || !recyclerListView.hasSections()) {
             return;
         }
         recyclerListView.setBackgroundColor(n73.b(null));

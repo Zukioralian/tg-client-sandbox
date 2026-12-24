@@ -10173,4 +10173,8 @@ public static void W0(boolean p0, org.telegram.tgnet.TLRPC.Chat p1, org.telegram
             }
         }
     }
+
+    public static void t(AlertDialog alertDialog) {
+        lambda$performAskAQuestion$49(alertDialog);
+    }
 }

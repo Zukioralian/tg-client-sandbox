@@ -27,4 +27,9 @@ public final /* synthetic */ class zz implements AlertsCreator.ScheduleDatePicke
     @Override // org.telegram.ui.Components.SlideChooseView.Callback
     public final void onTouchEnd() {
     }
+
+    @Override // org.telegram.ui.Components.Premium.boosts.cells.ChatCell.ChatDeleteListener
+    public final void onChatDeleted(org.telegram.tgnet.TLRPC.Chat chat) {
+        throw new AbstractMethodError();
+    }
 }

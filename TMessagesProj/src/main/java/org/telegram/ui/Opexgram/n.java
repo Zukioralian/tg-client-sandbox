@@ -62,7 +62,7 @@ public final /* synthetic */ class n implements Runnable {
                 ((MessagesStorage.BooleanCallback) obj).run(z2);
                 break;
             case 3:
-                sr1 sr1Var = ((po) obj).b;
+                sr1 sr1Var = (sr1) ((po) obj).b;
                 String str = et6.a;
                 xr1 xr1Var = sr1Var.a;
                 if (xr1Var.d0 != z2) {

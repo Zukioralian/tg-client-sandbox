@@ -32,4 +32,8 @@ public abstract class kk7 extends mi7 implements Set {
         }
         return i;
     }
+    protected kk7(byte b) {
+        super(b);
+    }
+
 }

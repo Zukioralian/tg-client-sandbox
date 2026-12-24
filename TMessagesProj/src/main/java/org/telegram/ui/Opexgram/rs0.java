@@ -177,7 +177,7 @@ public final /* synthetic */ class rs0 implements EditWidgetActivity.EditWidgetA
 
     @Override // org.telegram.messenger.Utilities.Callback5
     /* renamed from: run */
-    public final void mo8run(Object obj, Object obj2, Object obj3, Object obj4, Object obj5) {
+    public final void run(Object obj, Object obj2, Object obj3, Object obj4, Object obj5) {
         EnableTopicsActivity.f((EnableTopicsActivity) this.b, (UItem) obj, (View) obj2, ((Integer) obj3).intValue(), ((Float) obj4).floatValue(), ((Float) obj5).floatValue());
     }
 

@@ -1002,8 +1002,8 @@ public static void s0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
     public /* synthetic */ void lambda$loadChatParticipants$3(TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants) {
         int itemCount;
         ArrayList<TLObject> arrayList;
-        m33 m33Var;
-        m33 m33Var2;
+        LongSparseArray<TLObject> m33Var;
+        LongSparseArray<TLRPC.GroupCallParticipant> m33Var2;
         byte b = 1;
         if (tL_error == null) {
             TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
@@ -1034,20 +1034,20 @@ public static void s0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
             int size = tL_channels_channelParticipants.participants.size();
             for (int i2 = 0; i2 < size; i2++) {
                 TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i2);
-                m33Var.k(MessageObject.getPeerId(channelParticipant.peer), channelParticipant);
+                m33Var.put(MessageObject.getPeerId(channelParticipant.peer), channelParticipant);
             }
             int size2 = this.participants.size();
             int i3 = 0;
             while (i3 < size2) {
                 long peerId = MessageObject.getPeerId(((TLRPC.ChannelParticipant) this.participants.get(i3)).peer);
-                boolean z = this.contactsMap.f(peerId) != null || ((m33Var2 = this.ignoredUsers) != null && m33Var2.h(peerId) >= 0);
+                boolean z = this.contactsMap.get(peerId) != null || ((m33Var2 = this.ignoredUsers) != null && m33Var2.indexOfKey(peerId) >= 0);
                 TLRPC.User user = MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(peerId));
                 if ((user != null && user.bot) || UserObject.isDeleted(user)) {
                     z = true;
                 }
                 if (z) {
                     this.participants.remove(i3);
-                    this.participantsMap.l(peerId);
+                    this.participantsMap.remove(peerId);
                     i3--;
                     size2--;
                 }

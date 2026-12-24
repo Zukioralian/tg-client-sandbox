@@ -195,8 +195,8 @@ public abstract class qv5 implements ga1 {
     }
 
     @Override // ga1
-    /* renamed from: m, reason: merged with bridge method [inline-methods] */
-    public final void e(la1 la1Var) {
+    public final void e(Object obj) {
+        la1 la1Var = (la1) obj;
         synchronized (this.b) {
             ja1 ja1Var = this.j;
             if (ja1Var != null) {

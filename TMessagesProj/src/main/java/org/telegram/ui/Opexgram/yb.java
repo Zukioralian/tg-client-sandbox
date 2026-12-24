@@ -38,7 +38,7 @@ import org.telegram.ui.NewsActivity;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.ProfileActivity;
 
-public final /* synthetic */ class yb implements NumberPicker.Formatter, BroadcastController.Cancellable, AlertsCreator.ScheduleDatePickerDelegate, RecyclerListView.OnItemClickListenerExtended, DictationLid.Result, lx2, LocationActivity.LocationActivityDelegate, AlertDialog.OnButtonClickListener, RecyclerListView.IntReturnCallback, m01, Utilities.Callback5Return, RecyclerListView.OnItemLongClickListener, RecyclerListView.OnItemLongClickListenerExtended {
+public final /* synthetic */ class yb implements NumberPicker.Formatter, BroadcastController.Cancellable, AlertsCreator.ScheduleDatePickerDelegate, RecyclerListView.OnItemClickListenerExtended, DictationLid.Result, lx2, LocationActivity.LocationActivityDelegate, AlertDialog.OnButtonClickListener, RecyclerListView.IntReturnCallback, m01, Utilities.Callback5Return, RecyclerListView.OnItemLongClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;

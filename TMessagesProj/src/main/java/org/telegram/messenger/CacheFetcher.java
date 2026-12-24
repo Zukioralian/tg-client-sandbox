@@ -230,7 +230,7 @@ public static void b(org.telegram.messenger.CacheFetcher p0, android.util.Pair p
         getRemote(i, obj, l.longValue(), new Utilities.Callback4() { // from class: i70
             @Override // org.telegram.messenger.Utilities.Callback4
             public final void run(Object obj3, Object obj4, Object obj5, Object obj6) {
-                CacheFetcher.this.lambda$fetch$0(pair, obj2, i, obj, (Boolean) obj3, obj4, (Long) obj5, (Boolean) obj6);
+                CacheFetcher.this.lambda$fetch$0(pair, obj2, i, obj, (Boolean) obj3, (R) obj4, (Long) obj5, (Boolean) obj6);
             }
         });
     }

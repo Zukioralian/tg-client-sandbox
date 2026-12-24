@@ -13,7 +13,7 @@ public final class mh4 {
         nh4.d();
         this.b = nh4.h;
         this.c = nh4.i / 100.0f;
-        LinkedHashMap linkedHashMap = nh4.b;
+        LinkedHashMap<String, lh4> linkedHashMap = nh4.b;
         this.d = new wd2[linkedHashMap.size()];
         this.e = new boolean[linkedHashMap.size()];
         for (lh4 lh4Var : linkedHashMap.values()) {

@@ -71,4 +71,8 @@ public final class x82 extends i82 {
         }
         return b;
     }
+    public x82(android.content.Context context, ve veVar, te teVar, h82 h82Var) {
+        super(context, veVar, teVar, h82Var);
+    }
+
 }

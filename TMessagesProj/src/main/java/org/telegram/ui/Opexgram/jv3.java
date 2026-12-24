@@ -32,7 +32,7 @@ public final class jv3 {
         this.a = view;
         this.b = view2;
         this.e = resourcesProvider;
-        View hv3Var = new hv3(fragmentContextView.getContext());
+        hv3 hv3Var = new hv3(fragmentContextView.getContext());
         this.c = hv3Var;
         hv3Var.setBackground(Theme.createRoundRectDrawable(AndroidUtilities.dp(6.0f), 855638016));
         hv3Var.setVisibility(8);

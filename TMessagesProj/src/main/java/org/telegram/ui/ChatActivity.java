@@ -52040,8 +52040,8 @@ public static void Q6(org.telegram.ui.ChatActivity p0, org.telegram.messenger.Me
             }
             return;
         }
-        m33 m33Var = this.filteredMessagesDict;
-        MessageObject messageObject3 = m33Var != null ? (MessageObject) m33Var.f(messageObject.getId()) : null;
+        LongSparseArray<MessageObject> m33Var = this.filteredMessagesDict;
+        MessageObject messageObject3 = m33Var != null ? (MessageObject) m33Var.get(messageObject.getId()) : null;
         int indexOf2 = this.chatAdapter.filteredMessages.indexOf(messageObject3);
         if (messageObject3 != null && z) {
             messageObject3.forceUpdate = true;

@@ -287,66 +287,94 @@ public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6, zs1,
         int i3 = 0;
         while (true) {
             if (i3 >= i) {
+                i2 = 0;
                 break;
             }
             if (bArr[i3] >= 0) {
                 i3++;
-            } else {
-                while (i3 < i) {
-                    int i4 = i3 + 1;
-                    i2 = bArr[i3];
-                    if (i2 < 0) {
-                        if (i2 >= -32) {
-                            if (i2 >= -16) {
-                                if (i4 < i - 2) {
-                                    int i5 = i3 + 2;
-                                    int i6 = bArr[i4];
-                                    if (i6 <= -65) {
-                                        if ((((i6 + 112) + (i2 << 28)) >> 30) == 0) {
-                                            int i7 = i3 + 3;
-                                            if (bArr[i5] <= 65471) {
-                                                i3 += 4;
-                                                if (bArr[i7] > 65471) {
-                                                }
-                                            }
-                                        }
-                                    }
-                                    i2 = -1;
-                                    break;
-                                }
-                                i2 = ir9.a(bArr, i4, i);
-                                break;
-                            }
-                            if (i4 < i - 1) {
-                                int i8 = i3 + 2;
-                                char c2 = bArr[i4];
-                                if (c2 <= 65471 && ((i2 != -32 || c2 >= 65440) && (i2 != -19 || c2 < 65440))) {
-                                    i3 += 3;
-                                    if (bArr[i8] > 65471) {
-                                    }
-                                }
-                                i2 = -1;
-                                break;
-                            }
-                            i2 = ir9.a(bArr, i4, i);
-                            break;
-                        }
-                        if (i4 < i) {
-                            if (i2 >= -62) {
-                                i3 += 2;
-                                if (bArr[i4] > 65471) {
-                                }
-                            }
-                            i2 = -1;
-                            break;
-                        }
+                continue;
+            }
+            while (true) {
+                if (i3 >= i) {
+                    i2 = 0;
+                    break;
+                }
+                int i4 = i3 + 1;
+                int i5 = bArr[i3];
+                if (i5 >= 0) {
+                    i3 = i4;
+                    continue;
+                }
+                if (i5 >= -32) {
+                    if (i4 >= i) {
+                        i2 = i5;
                         break;
                     }
-                    i3 = i4;
+                    if (i5 >= -62) {
+                        i2 = -1;
+                        break;
+                    }
+                    i3 += 2;
+                    if (bArr[i4] > -65) {
+                        i2 = -1;
+                        break;
+                    }
+                    continue;
                 }
+                if (i5 >= -16) {
+                    if (i4 >= i - 1) {
+                        i2 = ir9.a(bArr, i4, i);
+                        break;
+                    }
+                    int i6 = i3 + 2;
+                    int i7 = bArr[i4];
+                    if (i7 > -65) {
+                        i2 = -1;
+                        break;
+                    }
+                    if (i5 == -32 && i7 < -96) {
+                        i2 = -1;
+                        break;
+                    }
+                    if (i5 == -19 && i7 >= -96) {
+                        i2 = -1;
+                        break;
+                    }
+                    i3 += 3;
+                    if (bArr[i6] > -65) {
+                        i2 = -1;
+                        break;
+                    }
+                    continue;
+                }
+                if (i4 >= i - 2) {
+                    i2 = ir9.a(bArr, i4, i);
+                    break;
+                }
+                int i6 = i3 + 2;
+                int i7 = bArr[i4];
+                if (i7 > -65) {
+                    i2 = -1;
+                    break;
+                }
+                if ((((i7 + 112) + (i5 << 28)) >> 30) != 0) {
+                    i2 = -1;
+                    break;
+                }
+                int i8 = i3 + 3;
+                if (bArr[i6] > -65) {
+                    i2 = -1;
+                    break;
+                }
+                i3 += 4;
+                if (bArr[i8] > -65) {
+                    i2 = -1;
+                    break;
+                }
+                continue;
             }
+            break;
         }
-        i2 = 0;
         return i2 == 0;
     }
 }

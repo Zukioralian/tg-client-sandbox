@@ -86,4 +86,7 @@ public final class v30 {
         this.d = textPaint2;
         return textPaint2;
     }
+    public v30() {
+    }
+
 }

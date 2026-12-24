@@ -137,11 +137,12 @@ public final class mw5 extends AbstractMap {
 
     @Override // java.util.AbstractMap, java.util.Map
     /* renamed from: g, reason: merged with bridge method [inline-methods] */
-    public final Object put(Comparable comparable, Object obj) {
+    public final Object put(Object obj, Object obj2) {
+        Comparable comparable = (Comparable) obj;
         b();
         int a = a(comparable);
         if (a >= 0) {
-            return ((nw5) this.a.get(a)).setValue(obj);
+            return ((nw5) this.a.get(a)).setValue(obj2);
         }
         b();
         if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
@@ -149,13 +150,13 @@ public final class mw5 extends AbstractMap {
         }
         int i = -(a + 1);
         if (i >= 16) {
-            return e().put(comparable, obj);
+            return e().put(comparable, obj2);
         }
         if (this.a.size() == 16) {
             nw5 nw5Var = (nw5) this.a.remove(15);
             e().put(nw5Var.a, nw5Var.b);
         }
-        this.a.add(i, new nw5(this, comparable, obj));
+        this.a.add(i, new nw5(this, comparable, obj2));
         return null;
     }
 

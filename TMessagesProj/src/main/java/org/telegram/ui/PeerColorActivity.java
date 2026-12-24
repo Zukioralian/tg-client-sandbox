@@ -939,12 +939,12 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
                     }
                 } else if (page2.resaleGifts == null || !Page.this.resaleGifts.containsCollection(Page.this.selectedTabGift.id)) {
                     Page page3 = Page.this;
-                    page3.resaleGifts = new ResaleGiftsFragment.ResaleGiftsList(((BaseFragment) page3.this$0).currentAccount, Page.this.selectedTabGift.id, new kc4((Object) this, (byte) 9)).offchainOnly();
+                    page3.resaleGifts = new ResaleGiftsFragment.ResaleGiftsList(PeerColorActivity.this.currentAccount, Page.this.selectedTabGift.id, new kc4((Object) this, (byte) 9)).offchainOnly();
                     Page.this.resaleGifts.load();
                 }
                 Page.this.updateAfterGiftTabSelected();
-                int currentPosition = Page.this.this$0.viewPager.getCurrentPosition();
-                PeerColorActivity peerColorActivity = Page.this.this$0;
+                int currentPosition = PeerColorActivity.this.viewPager.getCurrentPosition();
+                PeerColorActivity peerColorActivity = PeerColorActivity.this;
                 (currentPosition == 1 ? peerColorActivity.profilePage : peerColorActivity.namePage).update();
             }
 }

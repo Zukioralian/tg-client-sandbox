@@ -415,6 +415,10 @@ public class BotBiometry {
             this.user = user;
             this.disabled = disabled;
         }
+
+        public /* synthetic */ Bot(TLRPC.User user, boolean disabled, int i) {
+            this(user, disabled);
+        }
         public TLRPC.User user;
         public boolean disabled;
     }

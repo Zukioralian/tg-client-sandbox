@@ -23,4 +23,8 @@ public class ei3 extends di3 {
     @Override // di3
     public final void d(qj3 qj3Var) {
     }
+    public ei3(android.content.Context context, String str, android.os.Bundle bundle) {
+        super(context, str, bundle);
+    }
+
 }

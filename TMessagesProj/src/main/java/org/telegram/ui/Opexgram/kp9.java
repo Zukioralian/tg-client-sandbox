@@ -143,4 +143,8 @@ public abstract class kp9 extends mi7 implements List, RandomAccess {
     public final Object set(int i, Object obj) {
         throw new UnsupportedOperationException();
     }
+    protected kp9(byte b) {
+        super(b);
+    }
+
 }

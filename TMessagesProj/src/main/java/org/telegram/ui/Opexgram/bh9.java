@@ -143,4 +143,8 @@ public abstract class bh9 extends mi7 implements List, RandomAccess {
     public final Object set(int i, Object obj) {
         throw new UnsupportedOperationException();
     }
+    protected bh9(byte b) {
+        super(b);
+    }
+
 }

@@ -3,6 +3,7 @@ import android.app.Activity;
 import android.graphics.Bitmap;
 import android.os.SystemClock;
 import android.text.TextUtils;
+import android.view.View;
 import android.view.animation.AnimationUtils;
 import androidx.car.app.navigation.model.Maneuver;
 import java.io.File;
@@ -69,9 +70,9 @@ public final /* synthetic */ class e74 implements Runnable {
                     String g = v94Var.g();
                     if (g.equals(v94Var.c)) {
                         for (int i2 = 0; i2 < v94Var.listView.getChildCount(); i2++) {
-                            RadioButtonCell childAt = v94Var.listView.getChildAt(i2);
+                            View childAt = v94Var.listView.getChildAt(i2);
                             if (childAt instanceof RadioButtonCell) {
-                                RadioButtonCell radioButtonCell = childAt;
+                                RadioButtonCell radioButtonCell = (RadioButtonCell) childAt;
                                 int i3 = radioButtonCell.itemId - 100;
                                 if (i3 >= 0 && i3 < arrayList.size()) {
                                     radioButtonCell.valueTextView.setText(v94.m((mk) arrayList.get(i3)));
@@ -207,7 +208,7 @@ public final /* synthetic */ class e74 implements Runnable {
                     if (findItemByItemId != null) {
                         findItemByItemId.textValue = string;
                     }
-                    TextCell findViewByItemId = zj4Var.listView.findViewByItemId(3);
+                    View findViewByItemId = zj4Var.listView.findViewByItemId(3);
                     if (findViewByItemId instanceof TextCell) {
                         findViewByItemId.setValue(string, true);
                     }

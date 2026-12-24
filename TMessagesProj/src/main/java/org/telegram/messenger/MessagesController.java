@@ -235,7 +235,6 @@ import org.telegram.ui.Opexgram.tp3;
 import org.telegram.ui.ActionBar.MonetAccentHelper;
 import org.telegram.ui.Opexgram.gw3;
 import org.telegram.ui.Opexgram.w70;
-import java.util.function.Consumer;
 
 public class MessagesController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -25185,14 +25184,14 @@ public static void u1(org.telegram.tgnet.ConnectionsManager p0, org.telegram.tgn
 
 
     public /* synthetic */ void lambda$getSavedReactionTags$511(TLRPC.messages_SavedReactionTags messages_savedreactiontags, long j) {
-        m33 m33Var = this.reactionTags;
+        LongSparseArray<TLRPC.TL_messages_savedReactionsTags> m33Var = this.reactionTags;
         if (m33Var == null) {
-            m33Var = new m33();
+            m33Var = new LongSparseArray<>();
             this.reactionTags = m33Var;
         }
         boolean z = messages_savedreactiontags instanceof TLRPC.TL_messages_savedReactionsTags;
         if (z) {
-            m33Var.k(j, (TLRPC.TL_messages_savedReactionsTags) messages_savedreactiontags);
+            m33Var.put(j, (TLRPC.TL_messages_savedReactionsTags) messages_savedreactiontags);
             getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.savedReactionTagsUpdate, Long.valueOf(j));
         }
         TLRPC.TL_messages_getSavedReactionTags tL_messages_getSavedReactionTags = new TLRPC.TL_messages_getSavedReactionTags();

@@ -6,4 +6,8 @@ public final class yr9 extends ContentObserver {
     public final void onChange(boolean z) {
         qr9.e.set(true);
     }
+    public yr9(android.os.Handler handler) {
+        super(handler);
+    }
+
 }

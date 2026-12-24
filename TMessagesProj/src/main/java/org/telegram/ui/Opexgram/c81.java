@@ -13,7 +13,7 @@ public final class c81 implements oe5, Iterable, Closeable {
 
     public c81(DataHolder dataHolder) {
         this.a = dataHolder;
-        this.d = new Status(dataHolder.getStatusCode(), null, null, null);
+        this.d = new Status(dataHolder.getStatusCode(), null, null);
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable

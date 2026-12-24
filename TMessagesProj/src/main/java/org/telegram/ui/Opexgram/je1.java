@@ -1,6 +1,6 @@
 package org.telegram.ui.Opexgram;
 
-public final class je1 extends le1 implements Comparable {
+public final class je1 extends le1 implements Comparable<je1> {
     public final boolean e;
     public final boolean f;
     public final boolean h;

@@ -40,6 +40,7 @@ public class GraySectionCell extends FrameLayout implements Theme.Colorable {
     private FrameLayout.LayoutParams rightTextViewLayoutParams;
     private final Theme.ResourcesProvider resourcesProvider;
     private int layerHeight = 32;
+    public boolean md3Subheader;
 
     public GraySectionCell(Context context) {
         this(context, null);
@@ -88,6 +89,9 @@ public class GraySectionCell extends FrameLayout implements Theme.Colorable {
         setBackgroundColor(noBackground ? 0 : getThemedColor(Theme.key_graySection));
         textView.setTextColor(getThemedColor(Theme.key_graySectionText));
         rightTextView.setTextColor(getThemedColor(Theme.key_graySectionText));
+        if (this.md3Subheader) {
+            org.telegram.ui.Opexgram.y73.d(this, this.resourcesProvider);
+        }
     }
 
     @Override

@@ -256,6 +256,17 @@ public class UsersAlertBase extends BottomSheet {
         public void closeSearch() {
             AndroidUtilities.hideKeyboard(searchEditText);
         }
+
+        public /* synthetic */ boolean lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
+            if (keyEvent == null) {
+                return false;
+            }
+            if ((keyEvent.getAction() != 1 || keyEvent.getKeyCode() != 84) && (keyEvent.getAction() != 0 || keyEvent.getKeyCode() != 66)) {
+                return false;
+            }
+            AndroidUtilities.hideKeyboard(this.searchEditText);
+            return false;
+        }
     
 
 public static boolean m(org.telegram.ui.Components.UsersAlertBase.SearchField p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {

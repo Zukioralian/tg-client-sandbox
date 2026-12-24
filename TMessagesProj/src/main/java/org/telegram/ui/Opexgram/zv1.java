@@ -79,4 +79,8 @@ public final class zv1 extends fv1 {
         oz7.a(fileOutputStream, null);
         return kr6Var2;
     }
+    public zv1(java.io.File file) {
+        super(file);
+    }
+
 }

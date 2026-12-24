@@ -16,8 +16,7 @@ public final class u44 extends x2 {
             this.c = commonWalletObject;
             return;
         }
-        CommonWalletObject commonWalletObject2 = new CommonWalletObject();
-        commonWalletObject2.a = str;
+        CommonWalletObject commonWalletObject2 = CommonWalletObject.zzb().zzr(str).zzz();
         this.c = commonWalletObject2;
     }
 

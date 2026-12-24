@@ -2587,4 +2587,20 @@ public static void o(org.telegram.ui.ActionBar.AlertDialog p0, android.view.View
             dismiss();
         }
     }
+
+    public static void h(AlertDialog alertDialog) {
+        alertDialog.dismissWindow();
+    }
+
+    public static void j(AlertDialog alertDialog) {
+        alertDialog.startEnterDim();
+    }
+
+    public static void l(AlertDialog alertDialog) {
+        alertDialog.lambda$new$0();
+    }
+
+    public static void p(AlertDialog alertDialog) {
+        alertDialog.lambda$startExitAnimation$15();
+    }
 }

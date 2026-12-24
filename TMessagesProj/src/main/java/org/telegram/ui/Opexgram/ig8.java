@@ -108,11 +108,11 @@ public final class ig8 {
         return this.a;
     }
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public ig8(String str, char[] cArr) {
+        this(str, cArr, buildByteArray(cArr), false);
+    }
+
+    private static byte[] buildByteArray(char[] cArr) {
         byte[] bArr = new byte[ConnectionsManager.RequestFlagNeedQuickAck];
         Arrays.fill(bArr, (byte) -1);
         for (int i = 0; i < cArr.length; i++) {
@@ -127,6 +127,6 @@ public final class ig8 {
             }
             bArr[c] = (byte) i;
         }
-        this(str, cArr, bArr, false);
+        return bArr;
     }
 }

@@ -46,4 +46,8 @@ public class gx1 extends wo {
         }
         return new Throwable(str2);
     }
+    public gx1(String str) {
+        super(str);
+    }
+
 }

@@ -44,7 +44,7 @@ import org.telegram.ui.TopicsFragment;
 import org.webrtc.DataChannel;
 import org.webrtc.NativeLifecycleLock;
 
-public final /* synthetic */ class x01 implements AlertDialog.OnButtonClickListener, OnFailureListener, SelectAnimatedEmojiDialog.BackgroundDelegate, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable, RecyclerListView.OnItemClickListenerExtended, mx2, lx2, at1, Utilities.IndexedConsumer, AlertsCreator.BlockDialogCallback, RecyclerListView.OnItemLongClickListener, OnCompleteListener, DialogsActivity.DialogsActivityDelegate, ActionIntroActivity.ActionIntroQRLoginDelegate, ContactsLoadingObserver.Callback {
+public final /* synthetic */ class x01 implements AlertDialog.OnButtonClickListener, OnFailureListener, NativeLifecycleLock.NativeRunnable, NativeLifecycleLock.NativeCallable, RecyclerListView.OnItemClickListenerExtended, mx2, lx2, at1, Utilities.IndexedConsumer, AlertsCreator.BlockDialogCallback, RecyclerListView.OnItemLongClickListener, OnCompleteListener, DialogsActivity.DialogsActivityDelegate, ActionIntroActivity.ActionIntroQRLoginDelegate, ContactsLoadingObserver.Callback {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;

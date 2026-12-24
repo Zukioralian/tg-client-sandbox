@@ -27,7 +27,7 @@ public final class hl4 extends FrameLayout implements Theme.Colorable {
         super(context);
         this.a = resourcesProvider;
         setWillNotDraw(false);
-        View sl4Var = new sl4(context, 28);
+        sl4 sl4Var = new sl4(context, 28);
         this.b = sl4Var;
         addView(sl4Var, LayoutHelper.createFrame(28, 28.0f, (LocaleController.isRTL ? 5 : 3) | 16, 20.0f, 0.0f, 20.0f, 0.0f));
         TextView textView = new TextView(context);

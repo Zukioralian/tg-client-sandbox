@@ -289,7 +289,7 @@ public final class up9 implements Parcelable.Creator {
                     }
                 }
                 b09.m(parcel, z17);
-                return new LocationAvailability(i14, i15, i16, j3, mf7VarArr);
+                return createLocationAvailability(i14, i15, i16, j3, mf7VarArr);
             case 9:
                 try {
                     return wp1.a(parcel.readInt());
@@ -616,6 +616,26 @@ public final class up9 implements Parcelable.Creator {
                 return new f03[i];
             default:
                 return new ct4[i];
+        }
+    }
+
+    private static LocationAvailability createLocationAvailability(int i, int i2, int i3, long j, mf7[] mf7VarArr) {
+        try {
+            Class<?> zzacClass = Class.forName("com.google.android.gms.location.zzac");
+            java.lang.reflect.Constructor<?> zzacCtor = zzacClass.getDeclaredConstructor(int.class, int.class, long.class, long.class);
+            zzacCtor.setAccessible(true);
+            Object zzacArr = java.lang.reflect.Array.newInstance(zzacClass, mf7VarArr == null ? 0 : mf7VarArr.length);
+            if (mf7VarArr != null) {
+                for (int k = 0; k < mf7VarArr.length; k++) {
+                    mf7 m = mf7VarArr[k];
+                    java.lang.reflect.Array.set(zzacArr, k, zzacCtor.newInstance(m.a, m.b, m.c, m.d));
+                }
+            }
+            java.lang.reflect.Constructor<LocationAvailability> ctor = LocationAvailability.class.getDeclaredConstructor(int.class, int.class, int.class, long.class, zzacArr.getClass(), boolean.class);
+            ctor.setAccessible(true);
+            return ctor.newInstance(i, i2, i3, j, zzacArr, false);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 }

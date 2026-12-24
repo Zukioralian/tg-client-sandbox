@@ -22536,7 +22536,7 @@ public static void s0(org.telegram.messenger.Utilities.Callback4 p0, java.util.A
     }
 
 
-    public /* synthetic */ void lambda$updateDialogsWithReadMessages$140(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, m33 m33Var, LongSparseIntArray longSparseIntArray3) {
+    public /* synthetic */ void lambda$updateDialogsWithReadMessages$140(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, LongSparseArray<ArrayList<Integer>> m33Var, LongSparseIntArray longSparseIntArray3) {
         updateDialogsWithReadMessagesInternal(null, longSparseIntArray, longSparseIntArray2, m33Var, longSparseIntArray3);
     }
 

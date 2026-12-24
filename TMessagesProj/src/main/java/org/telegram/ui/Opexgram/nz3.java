@@ -19,4 +19,8 @@ public final class nz3 extends View.BaseSavedState {
         super.writeToParcel(parcel, i);
         parcel.writeInt(this.a);
     }
+    public nz3(android.os.Parcel parcel) {
+        super(parcel);
+    }
+
 }

@@ -37,7 +37,7 @@ public final class j51 extends l51 {
     */
     public final i62 d(av5 av5Var) {
         x61 x61Var;
-        bq bqVar;
+        cq bqVar;
         xp xpVar;
         String jSONObject;
         m55 m55Var = av5Var.n;
@@ -101,9 +101,9 @@ public final class j51 extends l51 {
                 aq aqVar = m55Var.d;
                 LinkedHashMap linkedHashMap = n55.a;
                 JSONObject jSONObject3 = new JSONObject();
-                if (aqVar != 0) {
+                if (aqVar != null) {
                     bqVar = aqVar;
-                } else if (zpVar != 0) {
+                } else if (zpVar != null) {
                     bqVar = zpVar;
                 } else {
                     if (bqVar2 == null) {
@@ -113,7 +113,7 @@ public final class j51 extends l51 {
                     bqVar = bqVar2;
                 }
                 if (bqVar instanceof bq) {
-                    bq bqVar3 = bqVar;
+                    bq bqVar3 = (bq) bqVar;
                     wp1 wp1Var = bqVar3.a;
                     wp1Var.getClass();
                     String str8 = bqVar3.b;
@@ -147,9 +147,9 @@ public final class j51 extends l51 {
                                 jSONObject4.put("id", str11);
                             }
                             String str12 = "response";
-                            if (zpVar != 0) {
+                            if (zpVar != null) {
                                 jSONObject2 = zpVar.b();
-                            } else if (aqVar != 0) {
+                            } else if (aqVar != null) {
                                 jSONObject2 = aqVar.b();
                             } else {
                                 if (bqVar2 != null) {

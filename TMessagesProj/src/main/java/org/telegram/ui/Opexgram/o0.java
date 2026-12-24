@@ -1,99 +1,72 @@
 package org.telegram.ui.Opexgram;
-import androidx.car.app.navigation.model.Maneuver;
 
 public final class o0 {
     public final String a;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public o0(byte b) {
-        this("androidx.credentials.TYPE_ABORT_ERROR");
+        this(typeFor(b));
+    }
+
+    private static String typeFor(byte b) {
         switch (b) {
             case 1:
-                this("androidx.credentials.TYPE_CONSTRAINT_ERROR");
-                break;
+                return "androidx.credentials.TYPE_CONSTRAINT_ERROR";
             case 2:
-                this("androidx.credentials.TYPE_DATA_CLONE_ERROR");
-                break;
+                return "androidx.credentials.TYPE_DATA_CLONE_ERROR";
             case 3:
-                this("androidx.credentials.TYPE_DATA_ERROR");
-                break;
+                return "androidx.credentials.TYPE_DATA_ERROR";
             case 4:
-                this("androidx.credentials.TYPE_ENCODING_ERROR");
-                break;
+                return "androidx.credentials.TYPE_ENCODING_ERROR";
             case 5:
-                this("androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR");
-                break;
+                return "androidx.credentials.TYPE_HIERARCHY_REQUEST_ERROR";
             case 6:
-                this("androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR");
-                break;
+                return "androidx.credentials.TYPE_IN_USE_ATTRIBUTE_ERROR";
             case 7:
-                this("androidx.credentials.TYPE_INVALID_CHARACTER_ERROR");
-                break;
+                return "androidx.credentials.TYPE_INVALID_CHARACTER_ERROR";
             case 8:
-                this("androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR");
-                break;
+                return "androidx.credentials.TYPE_INVALID_MODIFICATION_ERROR";
             case 9:
-                this("androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR");
-                break;
+                return "androidx.credentials.TYPE_INVALID_NODE_TYPE_ERROR";
             case 10:
-                this("androidx.credentials.TYPE_INVALID_STATE_ERROR");
-                break;
+                return "androidx.credentials.TYPE_INVALID_STATE_ERROR";
             case 11:
-                this("androidx.credentials.TYPE_NAMESPACE_ERROR");
-                break;
+                return "androidx.credentials.TYPE_NAMESPACE_ERROR";
             case 12:
-                this("androidx.credentials.TYPE_NETWORK_ERROR");
-                break;
+                return "androidx.credentials.TYPE_NETWORK_ERROR";
             case 13:
-                this("androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR");
-                break;
-            case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                this("androidx.credentials.TYPE_NOT_ALLOWED_ERROR");
-                break;
-            case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                this("androidx.credentials.TYPE_NOT_FOUND_ERROR");
-                break;
+                return "androidx.credentials.TYPE_NO_MODIFICATION_ALLOWED_ERROR";
+            case 14:
+                return "androidx.credentials.TYPE_NOT_ALLOWED_ERROR";
+            case 15:
+                return "androidx.credentials.TYPE_NOT_FOUND_ERROR";
             case 16:
-                this("androidx.credentials.TYPE_NOT_READABLE_ERROR");
-                break;
-            case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                this("androidx.credentials.TYPE_NOT_SUPPORTED_ERROR");
-                break;
-            case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                this("androidx.credentials.TYPE_OPERATION_ERROR");
-                break;
-            case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                this("androidx.credentials.TYPE_OPT_OUT_ERROR");
-                break;
+                return "androidx.credentials.TYPE_NOT_READABLE_ERROR";
+            case 17:
+                return "androidx.credentials.TYPE_NOT_SUPPORTED_ERROR";
+            case 18:
+                return "androidx.credentials.TYPE_OPERATION_ERROR";
+            case 19:
+                return "androidx.credentials.TYPE_OPT_OUT_ERROR";
             case 20:
-                this("androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR");
-                break;
+                return "androidx.credentials.TYPE_QUOTA_EXCEEDED_ERROR";
             case 21:
-                this("androidx.credentials.TYPE_READ_ONLY_ERROR");
-                break;
+                return "androidx.credentials.TYPE_READ_ONLY_ERROR";
             case 22:
-                this("androidx.credentials.TYPE_SECURITY_ERROR");
-                break;
+                return "androidx.credentials.TYPE_SECURITY_ERROR";
             case 23:
-                this("androidx.credentials.TYPE_SYNTAX_ERROR");
-                break;
-            case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                this("androidx.credentials.TYPE_TIMEOUT_ERROR");
-                break;
-            case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                this("androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR");
-                break;
-            case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                this("androidx.credentials.TYPE_UNKNOWN_ERROR");
-                break;
-            case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                this("androidx.credentials.TYPE_VERSION_ERROR");
-                break;
-            case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                this("androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR");
-                break;
+                return "androidx.credentials.TYPE_SYNTAX_ERROR";
+            case 24:
+                return "androidx.credentials.TYPE_TIMEOUT_ERROR";
+            case 25:
+                return "androidx.credentials.TYPE_TRANSACTION_INACTIVE_ERROR";
+            case 26:
+                return "androidx.credentials.TYPE_UNKNOWN_ERROR";
+            case 27:
+                return "androidx.credentials.TYPE_VERSION_ERROR";
+            case 28:
+                return "androidx.credentials.TYPE_WRONG_DOCUMENT_ERROR";
             default:
-                break;
+                return "androidx.credentials.TYPE_ABORT_ERROR";
         }
     }
 

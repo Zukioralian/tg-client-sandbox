@@ -6,4 +6,8 @@ public final /* synthetic */ class qr1 implements f42 {
     public final Object apply(Object obj) {
         return Integer.valueOf(this.a);
     }
+    public qr1(int i) {
+        this.a = i;
+    }
+
 }

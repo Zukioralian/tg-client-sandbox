@@ -7,4 +7,8 @@ public final class p3 extends o3 {
     public final void addExtraDataToAccessibilityNodeInfo(int i, AccessibilityNodeInfo accessibilityNodeInfo, String str, Bundle bundle) {
         this.a.getClass();
     }
+    public p3(q3 q3Var) {
+        super(q3Var);
+    }
+
 }

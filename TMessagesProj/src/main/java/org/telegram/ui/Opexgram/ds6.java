@@ -58,4 +58,39 @@ public final class ds6 extends es6 {
         }
         return false;
     }
+
+    @Override
+    public final double k(Object obj, long j) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public final float p(Object obj, long j) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public final void s(Object obj, long j, boolean z) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public final void u(Object obj, long j, byte b) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public final void v(Object obj, long j, double d) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public final void w(Object obj, long j, float f) {
+        throw new AbstractMethodError();
+    }
+
+    @Override
+    public final boolean x(Object obj, long j) {
+        throw new AbstractMethodError();
+    }
 }
