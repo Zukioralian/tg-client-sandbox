@@ -53,10 +53,6 @@ import org.telegram.ui.Opexgram.oh4;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.bots.AffiliateProgramFragment;
-import org.telegram.ui.Opexgram.az4;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 
 public class PostSuggestionsEditActivity extends BaseFragment {
     private final long currentChatId;

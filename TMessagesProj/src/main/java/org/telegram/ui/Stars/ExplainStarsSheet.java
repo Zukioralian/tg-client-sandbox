@@ -38,11 +38,8 @@ import java.util.ArrayList;
 import org.telegram.ui.Opexgram.gq0;
 import org.telegram.ui.Opexgram.mn1;
 import org.telegram.ui.Opexgram.rq5;
-import org.telegram.ui.Opexgram.ur0;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.messenger.LocaleController;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 
 public class ExplainStarsSheet extends BottomSheetWithRecyclerListView {
 

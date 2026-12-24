@@ -44,10 +44,8 @@ import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yz4;
 import org.telegram.messenger.LocaleController;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 /**
  * The price of a gift listed on Fragment from the built-in wallet (layer 234), in the style of "Offer to Buy"

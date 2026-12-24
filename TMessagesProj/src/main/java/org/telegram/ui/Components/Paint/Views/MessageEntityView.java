@@ -54,8 +54,6 @@ import java.util.ArrayList;
 import android.graphics.ColorFilter;
 import android.graphics.Point;
 import android.graphics.Rect;
-import androidx.recyclerview.widget.e;
-import androidx.recyclerview.widget.q;
 import org.telegram.ui.Opexgram.be2;
 import org.telegram.ui.Opexgram.i95;
 import org.telegram.ui.Opexgram.j43;

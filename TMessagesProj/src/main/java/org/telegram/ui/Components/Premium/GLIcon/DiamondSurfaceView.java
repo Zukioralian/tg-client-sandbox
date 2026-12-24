@@ -27,8 +27,6 @@ import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 import org.telegram.ui.Opexgram.a01;
 import org.telegram.ui.Opexgram.i51;
-import org.telegram.ui.Opexgram.ji1;
-import org.telegram.ui.Opexgram.nr0;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.sm0;
 import org.telegram.tgnet.TLObject;

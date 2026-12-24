@@ -59,22 +59,17 @@ import android.view.KeyEvent;
 import org.telegram.ui.Opexgram.aa4;
 import org.telegram.ui.Opexgram.eh5;
 import org.telegram.ui.Opexgram.gq0;
-import org.telegram.ui.Opexgram.i30;
 import org.telegram.ui.Opexgram.js0;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.oz0;
-import org.telegram.ui.Opexgram.p31;
 import org.telegram.ui.Opexgram.p7;
-import org.telegram.ui.Opexgram.qb;
 import org.telegram.ui.Opexgram.v8;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.x4;
 import org.telegram.ui.Opexgram.xl4;
 import java.lang.ref.WeakReference;
 import java.util.HashSet;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 import org.telegram.ui.Components.CreateBotAlert;
 
 public class CreateBotAlert {

@@ -105,15 +105,6 @@ import org.telegram.ui.Components.AnimatedTextView;
 import org.telegram.ui.Components.ChatAttachAlert;
 import org.telegram.ui.Components.ChatAttachAlertGramLayout;
 import org.telegram.ui.Components.LinkSpanDrawable;
-import org.telegram.ui.Opexgram.m8;
-import org.telegram.ui.Opexgram.rl0;
-import org.telegram.ui.Opexgram.tl0;
-import org.telegram.ui.Opexgram.vl0;
-import org.telegram.ui.Opexgram.w4;
-import org.telegram.ui.Opexgram.y50;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 
 public class ChatAttachAlertGramLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
 

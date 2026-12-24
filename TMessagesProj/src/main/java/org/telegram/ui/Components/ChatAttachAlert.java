@@ -273,20 +273,8 @@ import org.telegram.ui.Components.poll.PollAttachedMediaPack;
 import org.telegram.ui.TopicsFragment;
 import org.telegram.ui.bots.BotSensors;
 import org.telegram.ui.Opexgram.fk0;
-import org.telegram.ui.Opexgram.a10;
-import org.telegram.ui.Opexgram.e10;
-import org.telegram.ui.Opexgram.gk0;
 import org.telegram.ui.Opexgram.ij;
-import org.telegram.ui.Opexgram.j5;
-import org.telegram.ui.Opexgram.mk0;
-import org.telegram.ui.Opexgram.nk0;
-import org.telegram.ui.Opexgram.ok0;
-import org.telegram.ui.Opexgram.ry;
-import org.telegram.ui.Opexgram.x40;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$id;
-import org.telegram.messenger.R$string;
-import org.telegram.ui.bots.BotWebViewMenuContainer$ActionBarColorsAnimating;
+import org.telegram.ui.bots.BotWebViewMenuContainer.ActionBarColorsAnimating;
 
 public class ChatAttachAlert extends AttachSheetDialog implements NotificationCenter.NotificationCenterDelegate, BottomSheet.BottomSheetDelegateInterface, FactorAnimator.Target {
 

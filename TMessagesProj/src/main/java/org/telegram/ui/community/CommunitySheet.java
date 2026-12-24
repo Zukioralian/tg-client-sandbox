@@ -114,16 +114,6 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.community.CommunitySheet;
 import org.telegram.ui.community.CommunityUtils;
 import androidx.recyclerview.widget.q;
-import org.telegram.ui.Opexgram.nw0;
-import org.telegram.ui.Opexgram.ry;
-import org.telegram.ui.Opexgram.vw0;
-import org.telegram.ui.Opexgram.wf0;
-import org.telegram.ui.Opexgram.ww0;
-import org.telegram.ui.Opexgram.xw0;
-import org.telegram.ui.Opexgram.yw0;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 
 public class CommunitySheet extends BottomSheet implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target, DialogCell.DialogCellDelegate {
 

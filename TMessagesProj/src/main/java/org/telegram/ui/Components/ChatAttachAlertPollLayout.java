@@ -129,16 +129,9 @@ import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.SizeNotifierFrameLayout;
 import org.telegram.ui.Components.SuggestEmojiView;
 import org.telegram.ui.recyclerview.ChatListItemAnimator;
-import org.telegram.ui.Opexgram.ci0;
 import org.telegram.ui.Opexgram.h30;
 import org.telegram.ui.Opexgram.ij;
-import org.telegram.ui.Opexgram.jv2;
-import org.telegram.ui.Opexgram.pm0;
-import org.telegram.ui.Opexgram.qm0;
-import org.telegram.ui.Opexgram.tm0;
 import org.telegram.ui.Opexgram.xf0;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 
 public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout implements Theme.Colorable, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, NotificationCenter.NotificationCenterDelegate {
 

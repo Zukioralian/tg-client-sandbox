@@ -64,14 +64,10 @@ import android.view.ViewGroup;
 import org.telegram.ui.Opexgram.cw0;
 import org.telegram.ui.Opexgram.e32;
 import org.telegram.ui.Opexgram.jd;
-import org.telegram.ui.Opexgram.k52;
 import org.telegram.ui.Opexgram.m72;
 import org.telegram.ui.Opexgram.nu1;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.py1;
-import org.telegram.ui.Opexgram.rc2;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.voip.GroupCallRenderersContainer;
 

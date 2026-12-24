@@ -22,11 +22,8 @@ import org.telegram.messenger.R;
 
 import java.util.ArrayList;
 import org.telegram.ui.Opexgram.be2;
-import org.telegram.ui.Opexgram.ce2;
 import org.telegram.ui.Opexgram.q95;
 import org.telegram.ui.Opexgram.x01;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 
 @SuppressLint("ViewConstructor")
 public class HashtagHistoryView extends FrameLayout {

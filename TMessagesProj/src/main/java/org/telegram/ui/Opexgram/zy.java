@@ -139,43 +139,38 @@ public final /* synthetic */ class zy implements Utilities.Callback {
                 p74.w(null);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                NotificationsCheckCell notificationsCheckCell = (View) obj;
-                if (notificationsCheckCell instanceof NotificationsCheckCell) {
-                    notificationsCheckCell.setDrawLine(false);
+                if (obj instanceof NotificationsCheckCell) {
+                    ((NotificationsCheckCell) obj).setDrawLine(false);
                     break;
                 }
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                TextCell textCell = (View) obj;
-                if (textCell instanceof TextCell) {
-                    textCell.setPrioritizeTitleOverValue(true);
+                if (obj instanceof TextCell) {
+                    ((TextCell) obj).setPrioritizeTitleOverValue(true);
                     break;
                 }
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                TextCell textCell2 = (View) obj;
-                if (textCell2 instanceof TextCell) {
-                    TextCell textCell3 = textCell2;
+                if (obj instanceof TextCell) {
+                    TextCell textCell3 = (TextCell) obj;
                     textCell3.setPrioritizeTitleOverValue(true);
                     textCell3.setSubtitle((CharSequence) null);
                     break;
                 }
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                TextCell textCell4 = (View) obj;
-                if (textCell4 instanceof TextCell) {
-                    TextCell textCell5 = textCell4;
+                if (obj instanceof TextCell) {
+                    TextCell textCell5 = (TextCell) obj;
                     textCell5.setPrioritizeTitleOverValue(true);
                     textCell5.setSubtitle((CharSequence) null);
                     break;
                 }
                 break;
             default:
-                TextCell textCell6 = (View) obj;
-                if (textCell6 instanceof TextCell) {
-                    textCell6.setPrioritizeTitleOverValue(true);
+                if (obj instanceof TextCell) {
+                    ((TextCell) obj).setPrioritizeTitleOverValue(true);
                     break;
                 }
                 break;

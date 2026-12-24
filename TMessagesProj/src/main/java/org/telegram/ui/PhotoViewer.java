@@ -433,37 +433,10 @@ import org.telegram.ui.ContentPreviewViewer;
 import org.telegram.ui.Dictation.SpeechSettingsActivity;
 import org.telegram.ui.PhotoViewer;
 import org.webrtc.MediaStreamTrack;
-import org.telegram.ui.Opexgram.c33;
-import org.telegram.ui.Opexgram.ct1;
-import org.telegram.ui.Opexgram.cw4;
-import org.telegram.ui.Opexgram.dt1;
-import org.telegram.ui.Opexgram.e83;
-import org.telegram.ui.Opexgram.ea5;
-import org.telegram.ui.Opexgram.f83;
 import org.telegram.ui.Opexgram.in4;
-import org.telegram.ui.Opexgram.js4;
-import org.telegram.ui.Opexgram.jv4;
-import org.telegram.ui.Opexgram.kv4;
-import org.telegram.ui.Opexgram.ky;
-import org.telegram.ui.Opexgram.nv4;
-import org.telegram.ui.Opexgram.ob0;
 import org.telegram.ui.Opexgram.os4;
-import org.telegram.ui.Opexgram.qv4;
-import org.telegram.ui.Opexgram.ry;
-import org.telegram.ui.Opexgram.sv4;
-import org.telegram.ui.Opexgram.t73;
-import org.telegram.ui.Opexgram.u92;
-import org.telegram.ui.Opexgram.uv4;
-import org.telegram.ui.Opexgram.vv4;
-import org.telegram.ui.Opexgram.xh1;
-import org.telegram.ui.Opexgram.yn0;
-import org.telegram.ui.Opexgram.zi;
-import org.telegram.ui.Opexgram.zv4;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$id;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
-import org.telegram.messenger.R$style;
+import org.telegram.ui.Opexgram.ct1;
+import org.telegram.ui.Opexgram.dt1;
 
 @SuppressLint("WrongConstant")
 @SuppressWarnings("unchecked")
@@ -24993,6 +24966,13 @@ public static void Y1(org.telegram.ui.PhotoViewer p0, org.telegram.messenger.Ima
     }
 
 
+    public void lambda$detectFaces$111(String str, boolean z) {
+        if (str.equals(this.centerImage.getImageKey())) {
+            this.currentImageHasFace = z ? 1 : 0;
+            this.currentImageFaceKey = str;
+        }
+    }
+
     public void lambda$detectFaces$113(ImageReceiver.BitmapHolder bitmapHolder, int i, String str) {
         x41 x41Var = null;
         try {
@@ -25013,7 +24993,7 @@ public static void Y1(org.telegram.ui.PhotoViewer p0, org.telegram.messenger.Ima
                     lsVar.a = width;
                     lsVar.b = height;
                     lsVar.c = i;
-                    AndroidUtilities.runOnUIThread(new js4((Object) this, (Object) str, a.g(diVar).size() != 0, (byte) 4));
+                    AndroidUtilities.runOnUIThread(() -> lambda$detectFaces$111(str, a.g(diVar).size() != 0));
                 } else {
                     if (BuildVars.LOGS_ENABLED) {
                         FileLog.e("face detection is not operational");

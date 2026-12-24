@@ -31,8 +31,6 @@ import org.telegram.ui.Opexgram.e65;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.x4;
 import org.telegram.ui.Opexgram.yz4;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 import org.telegram.tgnet.TLObject;
 
 public class ReportAlert extends BottomSheet {

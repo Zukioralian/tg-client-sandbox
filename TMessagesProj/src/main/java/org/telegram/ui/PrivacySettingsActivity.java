@@ -98,12 +98,7 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.Opexgram.os4;
-import org.telegram.ui.Opexgram.a15;
-import org.telegram.ui.Opexgram.b15;
 import org.telegram.ui.Opexgram.rp3;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 
 public class PrivacySettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

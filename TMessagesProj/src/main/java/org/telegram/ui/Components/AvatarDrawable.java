@@ -52,7 +52,6 @@ import org.telegram.ui.Opexgram.eh5;
 import org.telegram.ui.Opexgram.ga4;
 import org.telegram.ui.Opexgram.ia4;
 import org.telegram.ui.Opexgram.xl4;
-import org.telegram.messenger.R$string;
 
 public class AvatarDrawable extends Drawable {
 

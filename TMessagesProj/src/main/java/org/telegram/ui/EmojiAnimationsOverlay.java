@@ -57,7 +57,6 @@ import org.telegram.ui.Opexgram.uk1;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.wd;
 import org.telegram.tgnet.TLObject;
-import org.telegram.messenger.R$string;
 
 public class EmojiAnimationsOverlay implements NotificationCenter.NotificationCenterDelegate {
 

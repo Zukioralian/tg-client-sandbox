@@ -26,7 +26,6 @@ import java.util.HashSet;
 import android.widget.TextView;
 import org.telegram.ui.Opexgram.w35;
 import org.telegram.ui.Opexgram.x4;
-import org.telegram.messenger.R$drawable;
 
 @SuppressWarnings("FieldCanBeLocal")
 public class SearchField extends FrameLayout implements Theme.Colorable {

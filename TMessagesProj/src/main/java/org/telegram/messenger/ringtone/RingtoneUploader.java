@@ -17,7 +17,6 @@ import java.io.File;
 import org.telegram.ui.Opexgram.gn3;
 import org.telegram.ui.Opexgram.w65;
 import org.telegram.ui.Opexgram.wv4;
-import org.telegram.messenger.R$string;
 
 public class RingtoneUploader implements NotificationCenter.NotificationCenterDelegate {
 

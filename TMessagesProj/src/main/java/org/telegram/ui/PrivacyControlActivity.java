@@ -137,16 +137,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.bots.AffiliateProgramFragment;
 import org.telegram.ui.Opexgram.os4;
-import org.telegram.ui.Opexgram.n20;
-import org.telegram.ui.Opexgram.oi7;
-import org.telegram.ui.Opexgram.s05;
-import org.telegram.ui.Opexgram.w05;
-import org.telegram.ui.Opexgram.x05;
-import org.telegram.ui.Opexgram.y05;
-import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 
 public class PrivacyControlActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate {
 

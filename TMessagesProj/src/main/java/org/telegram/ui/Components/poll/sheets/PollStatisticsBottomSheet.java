@@ -25,8 +25,6 @@ import org.telegram.ui.Opexgram.be2;
 import org.telegram.ui.Opexgram.p7;
 import org.telegram.ui.Opexgram.r62;
 import org.telegram.messenger.FileLog;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 
 public class PollStatisticsBottomSheet extends BottomSheetWithRecyclerListView {
 

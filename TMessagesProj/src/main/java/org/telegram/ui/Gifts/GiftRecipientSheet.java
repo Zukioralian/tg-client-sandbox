@@ -107,14 +107,7 @@ import java.util.Iterator;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Gifts.GiftRecipientSheet;
-import org.telegram.ui.Opexgram.ai;
-import org.telegram.ui.Opexgram.b72;
-import org.telegram.ui.Opexgram.c72;
 import org.telegram.ui.Opexgram.j20;
-import org.telegram.ui.Opexgram.ur0;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 
 /**
  * Who to send a gift to: Premium and gifts, or Stars. One tap opens the gift for that user.

@@ -55,9 +55,6 @@ import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.xt3;
 import org.telegram.ui.Opexgram.xx3;
 import org.telegram.tgnet.TLObject;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 
 public class OpeningHoursActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

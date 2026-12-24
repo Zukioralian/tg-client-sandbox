@@ -35,7 +35,6 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.Paint.Views.PhotoView;
 import org.telegram.ui.Opexgram.i31;
 import org.telegram.ui.Opexgram.nv1;
-import org.telegram.messenger.R$string;
 import org.telegram.ui.Components.Paint.Views.EntityView;
 import org.telegram.ui.Stories.recorder.CropInlineEditor;
 

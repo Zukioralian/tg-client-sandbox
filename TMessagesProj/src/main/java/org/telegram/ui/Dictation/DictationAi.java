@@ -19,11 +19,8 @@ import org.telegram.tgnet.tl.TL_aicompose;
 import java.util.ArrayList;
 import org.telegram.ui.Opexgram.i31;
 import org.telegram.ui.Opexgram.i51;
-import org.telegram.ui.Opexgram.ki1;
 import org.telegram.ui.Opexgram.oz0;
 import org.telegram.ui.Opexgram.p7;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 import org.telegram.ui.Components.TranslateAlert2;
 
 public class DictationAi {

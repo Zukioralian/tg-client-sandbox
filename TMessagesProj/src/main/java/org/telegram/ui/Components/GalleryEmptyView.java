@@ -26,9 +26,6 @@ import android.view.View;
 import org.telegram.ui.Opexgram.e32;
 import org.telegram.ui.Opexgram.ii;
 import java.util.ArrayList;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 import org.telegram.tgnet.TLObject;
 
 @SuppressLint("ViewConstructor")

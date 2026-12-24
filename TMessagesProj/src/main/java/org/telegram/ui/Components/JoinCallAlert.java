@@ -52,8 +52,6 @@ import org.telegram.ui.Cells.ShareDialogCell;
 import java.util.ArrayList;
 import android.content.DialogInterface;
 import android.util.Property;
-import org.telegram.ui.Opexgram.d20;
-import org.telegram.ui.Opexgram.d92;
 import org.telegram.ui.Opexgram.e32;
 import org.telegram.ui.Opexgram.m10;
 import org.telegram.ui.Opexgram.m95;
@@ -61,10 +59,7 @@ import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.o72;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.q95;
-import org.telegram.ui.Opexgram.xo2;
 import org.telegram.ui.Opexgram.z10;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 import org.telegram.ui.Components.RecyclerListView;
 
 public class JoinCallAlert extends BottomSheet {

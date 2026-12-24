@@ -31,13 +31,9 @@ import org.telegram.ui.Components.LinkSpanDrawable;
 import java.util.ArrayList;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.Opexgram.x01;
-import org.telegram.ui.Opexgram.a70;
 import org.telegram.ui.Opexgram.e32;
 import java.util.HashSet;
 import org.telegram.messenger.MessagesStorage;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$id;
-import org.telegram.messenger.R$string;
 import org.telegram.tgnet.TLObject;
 
 public class KeepMediaPopupView extends ActionBarPopupWindow.ActionBarPopupWindowLayout implements Theme.Colorable {

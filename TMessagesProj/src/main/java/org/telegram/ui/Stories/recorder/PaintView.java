@@ -201,33 +201,11 @@ import org.telegram.ui.Stories.recorder.PreviewView;
 import org.telegram.ui.Stories.recorder.StoryRecorder;
 import org.telegram.ui.Stories.recorder.Weather;
 import org.telegram.ui.Opexgram.uq4;
-import org.telegram.ui.Opexgram.a5;
-import org.telegram.ui.Opexgram.br2;
-import org.telegram.ui.Opexgram.br4;
-import org.telegram.ui.Opexgram.bt1;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.y5;
 import org.telegram.ui.Opexgram.ct1;
 import org.telegram.ui.Opexgram.dt1;
-import org.telegram.ui.Opexgram.f8;
-import org.telegram.ui.Opexgram.ij;
-import org.telegram.ui.Opexgram.o90;
-import org.telegram.ui.Opexgram.qq4;
-import org.telegram.ui.Opexgram.rq4;
-import org.telegram.ui.Opexgram.t4;
-import org.telegram.ui.Opexgram.tq4;
-import org.telegram.ui.Opexgram.vq2;
-import org.telegram.ui.Opexgram.w4;
-import org.telegram.ui.Opexgram.wq4;
-import org.telegram.ui.Opexgram.wz;
-import org.telegram.ui.Opexgram.xq4;
-import org.telegram.ui.Opexgram.y5;
-import org.telegram.ui.Opexgram.yn;
-import org.telegram.ui.Opexgram.yq2;
-import org.telegram.ui.Opexgram.yq4;
-import org.telegram.ui.Opexgram.zi;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
-import org.telegram.messenger.R$style;
+import org.telegram.ui.Opexgram.bt1;
 
 public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPaintView, PaintToolsView.Delegate, EntityView.EntityViewDelegate, PaintTextOptionsView.Delegate, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, StoryRecorder.Touchable {
 

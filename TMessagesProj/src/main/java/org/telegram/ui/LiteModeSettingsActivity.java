@@ -84,8 +84,6 @@ import org.telegram.ui.Opexgram.yb;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.ui.Opexgram.yz4;
 import java.util.HashSet;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.INavigationLayout;
 

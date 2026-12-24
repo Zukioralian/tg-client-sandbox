@@ -37,8 +37,6 @@ import java.util.Locale;
 import org.telegram.ui.Opexgram.be2;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.xx3;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 import org.telegram.ui.Business.OpeningHoursActivity;
 import org.telegram.ui.Business.OpeningHoursDayActivity;
 

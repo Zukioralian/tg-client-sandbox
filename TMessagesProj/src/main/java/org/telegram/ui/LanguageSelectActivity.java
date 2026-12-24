@@ -67,19 +67,12 @@ import java.util.Timer;
 import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import android.view.animation.Interpolator;
-import org.telegram.ui.Opexgram.h40;
 import org.telegram.ui.Opexgram.hr2;
-import org.telegram.ui.Opexgram.mr2;
-import org.telegram.ui.Opexgram.nr2;
-import org.telegram.ui.Opexgram.or2;
 import org.telegram.ui.Opexgram.py1;
 import org.telegram.ui.Opexgram.q95;
 import org.telegram.ui.Opexgram.rq2;
 import org.telegram.ui.Opexgram.x01;
 import org.telegram.ui.Opexgram.yc1;
-import j$.util.Collection;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 import org.telegram.ui.ActionBar.INavigationLayout;
 
 public class LanguageSelectActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {

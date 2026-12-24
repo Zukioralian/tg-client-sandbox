@@ -50,8 +50,6 @@ import org.telegram.ui.Opexgram.ld5;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.w65;
 import org.telegram.ui.Opexgram.yc1;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 import org.telegram.ui.iv.RichAIComposeSheet;
 
 public class RichAIComposeSheet extends BottomSheetWithRecyclerListView {

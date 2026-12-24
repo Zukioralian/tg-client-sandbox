@@ -49,14 +49,10 @@ import java.util.HashSet;
 import android.view.View;
 import org.telegram.ui.Opexgram.i80;
 import org.telegram.ui.Opexgram.js0;
-import org.telegram.ui.Opexgram.nd0;
 import org.telegram.ui.Opexgram.rs0;
-import org.telegram.ui.Opexgram.ur0;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.messenger.LocaleController;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.CreateGroupCallSheet;
 

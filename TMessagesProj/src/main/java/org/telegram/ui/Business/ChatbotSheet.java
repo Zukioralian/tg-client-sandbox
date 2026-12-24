@@ -57,9 +57,6 @@ import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.ui.Business.ChatbotSheet;
 import org.telegram.ui.Opexgram.j20;
-import org.telegram.ui.Opexgram.ur0;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 
 public class ChatbotSheet extends BottomSheetWithRecyclerListView {
 

@@ -95,17 +95,10 @@ import org.telegram.ui.Opexgram.cw0;
 import org.telegram.ui.Opexgram.gy5;
 import org.telegram.ui.Opexgram.h66;
 import org.telegram.ui.Opexgram.im1;
-import org.telegram.ui.Opexgram.n46;
-import org.telegram.ui.Opexgram.nk5;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.o76;
-import org.telegram.ui.Opexgram.s76;
-import org.telegram.ui.Opexgram.t76;
 import org.telegram.ui.Opexgram.wn;
-import j$.util.Objects;
 import java.util.Iterator;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Stories.StoriesController;
 

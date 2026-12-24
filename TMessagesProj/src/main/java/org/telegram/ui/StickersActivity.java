@@ -118,11 +118,6 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.StickersActivity;
 import org.telegram.ui.Opexgram.p66;
-import org.telegram.ui.Opexgram.nk5;
-import org.telegram.ui.Opexgram.s66;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 
 public class StickersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

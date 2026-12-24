@@ -94,16 +94,9 @@ import org.webrtc.MediaStreamTrack;
 import org.telegram.ui.Opexgram.xv2;
 import org.telegram.ui.Opexgram.uv2;
 import org.telegram.ui.Opexgram.wv2;
-import org.telegram.ui.Opexgram.az;
-import org.telegram.ui.Opexgram.bb2;
 import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.j20;
-import org.telegram.ui.Opexgram.tz;
-import org.telegram.ui.Opexgram.vv2;
-import org.telegram.ui.Opexgram.w10;
 import org.telegram.ui.Opexgram.wr2;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 
 public class LinkManager {
 

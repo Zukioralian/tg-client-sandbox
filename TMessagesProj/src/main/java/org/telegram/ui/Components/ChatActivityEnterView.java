@@ -347,32 +347,9 @@ import org.telegram.ui.VoiceLive.VoiceLiveOverlay;
 import org.telegram.ui.Opexgram.y5;
 import org.telegram.ui.Opexgram.lj0;
 import org.telegram.ui.Opexgram.tj0;
-import org.telegram.ui.Opexgram.bk0;
-import org.telegram.ui.Opexgram.cj0;
-import org.telegram.ui.Opexgram.dj0;
-import org.telegram.ui.Opexgram.e20;
-import org.telegram.ui.Opexgram.ej0;
-import org.telegram.ui.Opexgram.fj0;
-import org.telegram.ui.Opexgram.gj0;
-import org.telegram.ui.Opexgram.hj0;
 import org.telegram.ui.Opexgram.ij;
-import org.telegram.ui.Opexgram.j5;
-import org.telegram.ui.Opexgram.kj0;
 import org.telegram.ui.Opexgram.nd;
-import org.telegram.ui.Opexgram.nj0;
-import org.telegram.ui.Opexgram.o7;
-import org.telegram.ui.Opexgram.oj0;
-import org.telegram.ui.Opexgram.ry;
-import org.telegram.ui.Opexgram.sj0;
-import org.telegram.ui.Opexgram.vj0;
-import org.telegram.ui.Opexgram.xj0;
-import org.telegram.ui.Opexgram.yj0;
-import org.telegram.ui.Opexgram.zd;
 import org.telegram.ui.Opexgram.zj0;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
-import org.telegram.messenger.R$style;
 
 public class ChatActivityEnterView extends FrameLayout implements
     NotificationCenter.NotificationCenterDelegate,

@@ -57,16 +57,12 @@ import java.util.Map;
 import android.view.ViewGroup;
 import org.telegram.ui.Opexgram.i95;
 import org.telegram.ui.Opexgram.k72;
-import org.telegram.ui.Opexgram.mx3;
-import org.telegram.ui.Opexgram.nx3;
 import org.telegram.ui.Opexgram.o52;
 import org.telegram.ui.Opexgram.q95;
 import org.telegram.ui.Opexgram.v95;
 import org.telegram.ui.Opexgram.yb;
 import org.telegram.ui.Opexgram.yc1;
 import java.util.Iterator;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 
 public class MultiContactsSelectorBottomSheet extends BottomSheetWithRecyclerListView {
 

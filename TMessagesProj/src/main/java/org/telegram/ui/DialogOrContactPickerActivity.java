@@ -47,15 +47,11 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import android.util.Property;
 import android.view.ViewGroup;
-import org.telegram.ui.Opexgram.gg1;
-import org.telegram.ui.Opexgram.hg1;
 import org.telegram.ui.Opexgram.q95;
 import org.telegram.ui.Opexgram.rq5;
 import org.telegram.ui.Opexgram.x01;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MessagesStorage;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 import org.telegram.ui.ActionBar.INavigationLayout;
 
 public class DialogOrContactPickerActivity extends BaseFragment {

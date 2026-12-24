@@ -90,12 +90,6 @@ import org.telegram.ui.Opexgram.yz4;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.FilterCreateActivity;
 import org.telegram.ui.FiltersSetupActivity;
-import org.telegram.ui.Opexgram.vw1;
-import org.telegram.ui.Opexgram.ww1;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$id;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 
 public class FiltersSetupActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

@@ -1,4 +1,6 @@
 package org.telegram.ui.Opexgram;
+import android.os.Parcel;
+import com.google.android.gms.common.api.Status;
 import java.lang.ref.WeakReference;
 
 public final class ta7 extends la7 {
@@ -18,5 +20,25 @@ public final class ta7 extends la7 {
         ra7 ra7Var = new ra7(this, va7Var, va7Var, rc7Var);
         wa7 wa7Var = va7Var.a.e;
         wa7Var.sendMessage(wa7Var.obtainMessage(1, ra7Var));
+    }
+
+    @Override
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean e(Parcel parcel, int i) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void f(Status status, qq1 qq1Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void n(Status status, pk2 pk2Var) {
+        throw new UnsupportedOperationException();
     }
 }

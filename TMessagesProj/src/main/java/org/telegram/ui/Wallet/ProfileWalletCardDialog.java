@@ -67,18 +67,11 @@ import org.telegram.ui.Opexgram.l77;
 import org.telegram.ui.Opexgram.ml2;
 import org.telegram.ui.Opexgram.mw6;
 import org.telegram.ui.Opexgram.n53;
-import org.telegram.ui.Opexgram.t25;
 import org.telegram.ui.Opexgram.w35;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.wv4;
-import org.telegram.ui.Opexgram.x35;
-import org.telegram.ui.Opexgram.y35;
 import org.telegram.ui.Opexgram.yz4;
-import org.telegram.ui.Opexgram.z35;
 import java.util.WeakHashMap;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
-import org.telegram.messenger.R$style;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Wallet.ProfileWalletCardDialog;
 

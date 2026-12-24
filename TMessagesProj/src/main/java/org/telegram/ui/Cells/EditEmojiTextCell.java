@@ -45,8 +45,6 @@ import org.telegram.ui.Components.TextStyleSpan;
 import org.telegram.ui.Components.TypefaceSpan;
 import org.telegram.ui.Opexgram.i31;
 import java.util.HashSet;
-import org.telegram.messenger.R$id;
-import org.telegram.messenger.R$string;
 import org.telegram.tgnet.TLObject;
 
 public class EditEmojiTextCell extends FrameLayout implements Theme.Colorable {

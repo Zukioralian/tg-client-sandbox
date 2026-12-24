@@ -71,11 +71,7 @@ import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.INavigationLayout;
-import org.telegram.ui.Opexgram.l81;
-import org.telegram.ui.Opexgram.m81;
 import org.telegram.ui.Opexgram.v9;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 
 public class DataSettingsActivity extends BaseFragment {
 

@@ -37,12 +37,9 @@ import java.util.List;
 import org.telegram.ui.Opexgram.ce;
 import org.telegram.ui.Opexgram.gn3;
 import org.telegram.ui.Opexgram.gs4;
-import org.telegram.ui.Opexgram.n85;
 import org.telegram.ui.Opexgram.nv1;
-import org.telegram.ui.Opexgram.o85;
 import org.telegram.ui.Opexgram.q95;
 import org.telegram.ui.Opexgram.rq2;
-import j$.util.Comparator$CC;
 import org.telegram.ui.Components.ReactedHeaderView;
 import org.telegram.ui.Components.RecyclerListView;
 
@@ -161,7 +158,7 @@ public class ReactedUsersListView extends FrameLayout {
                 return CUSTOM_EMOJI_VIEW_TYPE;
             }
         });
-        listView.setOnItemClickListener(this::h);
+        listView.setOnItemClickListener(this::lambda$new$0);
         listView.setOnItemLongClickListener((view, position) -> {
             int itemViewType = adapter.getItemViewType(position);
             if (itemViewType == USER_VIEW_TYPE) {

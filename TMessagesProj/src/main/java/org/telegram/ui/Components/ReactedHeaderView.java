@@ -37,10 +37,7 @@ import java.util.Iterator;
 import org.telegram.ui.Opexgram.n01;
 import org.telegram.ui.Opexgram.b25;
 import org.telegram.ui.Opexgram.gn3;
-import org.telegram.ui.Opexgram.iz;
-import org.telegram.ui.Opexgram.m85;
 import org.telegram.ui.Opexgram.w65;
-import org.telegram.messenger.R$drawable;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.ui.Components.ReactedHeaderView;
 
@@ -397,9 +394,9 @@ public class ReactedHeaderView extends FrameLayout {
                 }
             }
         }
-        n01 n01Var = this.seenCallback;
-        if (n01Var != null) {
-            n01Var.accept(list);
+        Consumer<List<UserSeen>> consumer = this.seenCallback;
+        if (consumer != null) {
+            consumer.accept(list);
         }
         loadReactions();
     }

@@ -78,17 +78,11 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import org.telegram.ui.Opexgram.a4;
 import org.telegram.ui.Opexgram.fv8;
-import org.telegram.ui.Opexgram.jn0;
-import org.telegram.ui.Opexgram.kn0;
 import org.telegram.ui.Opexgram.ml2;
 import org.telegram.ui.Opexgram.q7;
-import org.telegram.ui.Opexgram.ry;
 import org.telegram.ui.Opexgram.tk0;
 import java.util.Iterator;
 import org.telegram.messenger.MessagesController;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 import org.telegram.ui.Components.Reactions.ChatCustomReactionsEditActivity;
 
 public class ChatCustomReactionsEditActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {

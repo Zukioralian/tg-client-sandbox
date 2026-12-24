@@ -43,4 +43,24 @@ public final class vt7 extends o87 {
         }
         return true;
     }
+
+    @Override
+    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void f(Status status, qq1 qq1Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void n(Status status, pk2 pk2Var) {
+        throw new UnsupportedOperationException();
+    }
 }

@@ -120,8 +120,6 @@ import java.util.List;
 import android.graphics.RectF;
 import android.util.Property;
 import androidx.car.app.navigation.model.Maneuver;
-import androidx.recyclerview.widget.q;
-import org.telegram.ui.Opexgram.av2;
 import org.telegram.ui.Opexgram.b8;
 import org.telegram.ui.Opexgram.bq2;
 import org.telegram.ui.Opexgram.ct2;
@@ -136,14 +134,8 @@ import org.telegram.ui.Opexgram.rq2;
 import org.telegram.ui.Opexgram.rq5;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.x93;
-import org.telegram.ui.Opexgram.xu2;
-import org.telegram.ui.Opexgram.yu2;
-import org.telegram.ui.Opexgram.zu2;
 import java.util.Iterator;
 import org.telegram.messenger.AppGlobalConfig;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Components.AnimatedTextView;
@@ -3147,7 +3139,7 @@ public static void F0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet
             AlertDialog.Builder builder = new AlertDialog.Builder(context, this.resourcesProvider);
             builder.setTitle(LocaleController.getString(R.string.PremiumNeeded));
             builder.setMessage(AndroidUtilities.replaceTags(LocaleController.getString(isGroup() ? R.string.PremiumNeededForBoostingGroup : R.string.PremiumNeededForBoosting)));
-            builder.setPositiveButton(LocaleController.getString(R.string.CheckPhoneNumberYes), new av2(this, b));
+            builder.setPositiveButton(LocaleController.getString(R.string.CheckPhoneNumberYes), (dialog, which) -> lambda$onViewCreated$7(dialog, which));
             builder.setNegativeButton(LocaleController.getString(R.string.Cancel), new bq2((byte) 6));
             builder.show();
             return;
@@ -3220,8 +3212,19 @@ public static void F0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet
         AlertDialog.Builder builder2 = new AlertDialog.Builder(context);
         builder2.setView(frameLayout2);
         textView.setText(AndroidUtilities.replaceTags(LocaleController.formatString("ReplaceBoostChannelDescription", R.string.ReplaceBoostChannelDescription, chat.title, chat2.title)));
-        builder2.setPositiveButton(LocaleController.getString(R.string.Replace), new av2(this, b2));
+        builder2.setPositiveButton(LocaleController.getString(R.string.Replace), (dialog, which) -> lambda$onViewCreated$10(dialog, which));
         builder2.setNegativeButton(LocaleController.getString(R.string.Cancel), new bq2((byte) 7));
         builder2.show();
+    }
+
+    public void lambda$onViewCreated$7(AlertDialog alertDialog, int i) {
+        this.parentFragment.presentFragment(new PremiumPreviewFragment(null));
+        lambda$new$0();
+        alertDialog.dismiss();
+    }
+
+    public void lambda$onViewCreated$10(AlertDialog alertDialog, int i) {
+        alertDialog.dismiss();
+        boostChannel();
     }
 }

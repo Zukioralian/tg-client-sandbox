@@ -62,15 +62,8 @@ import org.telegram.ui.Opexgram.cn1;
 import org.telegram.ui.Opexgram.et1;
 import org.telegram.ui.Opexgram.mn1;
 import org.telegram.ui.Opexgram.my;
-import org.telegram.ui.Opexgram.n20;
-import org.telegram.ui.Opexgram.nd0;
 import org.telegram.ui.Opexgram.o20;
 import org.telegram.ui.Opexgram.oz0;
-import org.telegram.ui.Opexgram.tl;
-import org.telegram.ui.Opexgram.x50;
-import org.telegram.ui.Opexgram.yn0;
-import org.telegram.ui.Opexgram.zi0;
-import org.telegram.ui.Opexgram.zm1;
 import org.telegram.messenger.Utilities;
 
 public class FactCheckController {

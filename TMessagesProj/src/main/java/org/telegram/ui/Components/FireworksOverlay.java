@@ -28,7 +28,6 @@ import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.rq5;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.yz4;
-import org.telegram.messenger.R$drawable;
 
 public class FireworksOverlay extends View {
 

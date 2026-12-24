@@ -18,7 +18,6 @@ import org.telegram.tgnet.TLRPC;
 import java.io.File;
 import java.io.FileOutputStream;
 import org.telegram.ui.Opexgram.gn3;
-import org.telegram.ui.Opexgram.jg5;
 import org.telegram.ui.Opexgram.w65;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;

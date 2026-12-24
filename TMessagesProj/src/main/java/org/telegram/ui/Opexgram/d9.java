@@ -16,6 +16,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.TLRPC.SuggestedPost;
 import org.telegram.tgnet.tl.TL_keyboard;
@@ -259,5 +260,10 @@ public final /* synthetic */ class d9 implements ActionBarMenuItem.ActionBarMenu
     @Override // org.telegram.messenger.LanguageDetector.StringCallback
     public final void run(String str) {
         ChatActivity.Q((ChatActivity) this.b, (BotHelpCell) this.c, (CharSequence) this.d, str);
+    }
+
+    @Override
+    public final void onPeerSelected(RecyclerView recyclerView, SenderSelectPopup.SenderView senderView, TLRPC.Peer peer) {
+        throw new UnsupportedOperationException();
     }
 }

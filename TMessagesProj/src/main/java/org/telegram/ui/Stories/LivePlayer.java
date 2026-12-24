@@ -27,8 +27,6 @@ import org.telegram.tgnet.tl.TL_update;
 import java.util.ArrayList;
 import org.telegram.ui.Opexgram.dy2;
 import org.telegram.ui.Opexgram.ct2;
-import org.telegram.ui.Opexgram.cy2;
-import org.telegram.ui.Opexgram.ey2;
 import org.telegram.ui.Opexgram.fy2;
 import org.telegram.ui.Opexgram.wr2;
 import org.telegram.ui.Opexgram.yz4;

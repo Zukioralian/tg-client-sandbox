@@ -118,12 +118,6 @@ import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.x01;
 import org.telegram.ui.ActionBar.SimpleActionBar;
 import org.telegram.ui.MainTabsActivity;
-import org.telegram.ui.Opexgram.gn;
-import org.telegram.ui.Opexgram.v01;
-import org.telegram.ui.Opexgram.w01;
-import org.telegram.ui.Opexgram.y01;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$string;
 
 public class ContactsActivity extends BaseFragment implements FactorAnimator.Target, NotificationCenter.NotificationCenterDelegate, MainTabsActivity.TabFragmentDelegate, WindowAnimatedInsetsProvider.Listener {
     private static final int ANIMATOR_ID_SECTION_LETTERS = 0;

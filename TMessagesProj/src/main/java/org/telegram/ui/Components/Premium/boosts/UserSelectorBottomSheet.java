@@ -88,23 +88,16 @@ import java.util.Map;
 import android.view.ViewGroup;
 import org.telegram.ui.Opexgram.i95;
 import org.telegram.ui.Opexgram.iz5;
-import org.telegram.ui.Opexgram.jv5;
 import org.telegram.ui.Opexgram.os6;
 import org.telegram.ui.Opexgram.q95;
-import org.telegram.ui.Opexgram.ss6;
-import org.telegram.ui.Opexgram.ts6;
 import org.telegram.ui.Opexgram.v65;
 import org.telegram.ui.Opexgram.v95;
-import org.telegram.ui.Opexgram.w66;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yb;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.ui.Opexgram.ym1;
 import java.util.Iterator;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet;
 
@@ -1007,6 +1000,30 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
         onShareCallLinkListener = listener;
         updateItems(false, true);
         return this;
+    }
+
+    public UserSelectorBottomSheet preselectUsers(Collection<Long> collection) {
+        if (collection != null) {
+            for (Long l : collection) {
+                l.getClass();
+                if (!this.excludeUserIds.contains(l)) {
+                    this.selectedIds.add(l);
+                    TLRPC.User user = MessagesController.getInstance(this.currentAccount).getUser(l);
+                    if (user != null) {
+                        this.allSelectedObjects.put(l, user);
+                    }
+                }
+            }
+        }
+        checkEditTextHint();
+        this.searchField.updateSpans(false, this.selectedIds, this::lambda$preselectUsers$23, null);
+        updateList(false, true);
+        return this;
+    }
+
+    public void lambda$preselectUsers$23() {
+        checkEditTextHint();
+        updateList(true, false);
     }
 
     private final HashSet<Long> excludeUserIds = new HashSet<>();

@@ -24,6 +24,7 @@ import androidx.appcompat.widget.SearchView;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.reflect.Method;
 import java.util.List;
 import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
@@ -47,8 +48,28 @@ public final class ab6 extends u61 implements View.OnClickListener {
     public ColorStateList y;
     public int z;
 
+    private static int getSuggestionRowLayout(SearchView searchView) {
+        try {
+            Method method = SearchView.class.getDeclaredMethod("getSuggestionRowLayout");
+            method.setAccessible(true);
+            return (Integer) method.invoke(searchView);
+        } catch (Exception e) {
+            return androidx.appcompat.R.layout.abc_search_dropdown_item_icons_2line;
+        }
+    }
+
+    private static int getSuggestionCommitIconResId(SearchView searchView) {
+        try {
+            Method method = SearchView.class.getDeclaredMethod("getSuggestionCommitIconResId");
+            method.setAccessible(true);
+            return (Integer) method.invoke(searchView);
+        } catch (Exception e) {
+            return androidx.appcompat.R.drawable.abc_ic_commit_search_api_mtrl_alpha;
+        }
+    }
+
     public ab6(Context context, SearchView searchView, SearchableInfo searchableInfo, WeakHashMap weakHashMap) {
-        int suggestionRowLayout = searchView.getSuggestionRowLayout();
+        int suggestionRowLayout = getSuggestionRowLayout(searchView);
         this.b = true;
         this.c = null;
         this.a = false;
@@ -67,7 +88,7 @@ public final class ab6 extends u61 implements View.OnClickListener {
         this.I = -1;
         this.r = searchView;
         this.s = searchableInfo;
-        this.w = searchView.getSuggestionCommitIconResId();
+        this.w = getSuggestionCommitIconResId(searchView);
         this.t = context;
         this.v = weakHashMap;
     }
@@ -97,7 +118,7 @@ public final class ab6 extends u61 implements View.OnClickListener {
         Drawable e;
         ActivityInfo activityInfo;
         int iconResource;
-        String str;
+        CharSequence str;
         za6 za6Var = (za6) view.getTag();
         int i = this.I;
         int i2 = i != -1 ? cursor.getInt(i) : 0;

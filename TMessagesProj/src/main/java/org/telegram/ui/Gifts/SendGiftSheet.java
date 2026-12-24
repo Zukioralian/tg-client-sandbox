@@ -105,17 +105,13 @@ import android.graphics.PorterDuffColorFilter;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import org.telegram.ui.Opexgram.b25;
-import org.telegram.ui.Opexgram.bb2;
 import org.telegram.ui.Opexgram.bf5;
 import org.telegram.ui.Opexgram.bj;
-import org.telegram.ui.Opexgram.ko5;
 import org.telegram.ui.Opexgram.kw;
-import org.telegram.ui.Opexgram.lo5;
 import org.telegram.ui.Opexgram.m25;
 import org.telegram.ui.Opexgram.mm4;
 import org.telegram.ui.Opexgram.nb4;
 import org.telegram.ui.Opexgram.ni3;
-import org.telegram.ui.Opexgram.no5;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.om4;
 import org.telegram.ui.Opexgram.rm0;
@@ -127,12 +123,9 @@ import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yj;
 import java.util.HashSet;
 import java.util.UUID;
-import org.telegram.messenger.R$drawable;
-import org.telegram.messenger.R$raw;
-import org.telegram.messenger.R$string;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Components.AvatarsImageView;
-import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet$GiftTier;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 import org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet;
 import org.telegram.ui.Gifts.AuctionBidSheet;
 import org.telegram.ui.Gifts.SendGiftSheet;
@@ -148,6 +141,8 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
     private final GiftPremiumBottomSheet.GiftTier premiumTier;
     private final String name;
     private final Runnable closeParentSheet;
+    private final ArrayList<Long> extraRecipients = new ArrayList<>();
+    private RecipientsCell recipientsCell;
 
     private final SizeNotifierFrameLayout chatView;
     private final LinearLayout chatLinearLayout;
@@ -1114,7 +1109,97 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
         UserSelectorBottomSheet userSelectorBottomSheet = new UserSelectorBottomSheet(getContext(), this.currentAccount, 0L, null, 5, true, this.resourcesProvider);
         userSelectorBottomSheet.exceptUsers(this.dialogId);
         userSelectorBottomSheet.preselectUsers(this.extraRecipients);
-        userSelectorBottomSheet.setOnUsersSelector(new ko5(this, (byte) 2));
+        userSelectorBottomSheet.setOnUsersSelector((obj, obj2) -> lambda$openRecipientsPicker$4((Boolean) obj, (HashSet) obj2));
         userSelectorBottomSheet.show();
+    }
+
+    public void lambda$openRecipientsPicker$4(Boolean bool, HashSet hashSet) {
+        this.extraRecipients.clear();
+        if (hashSet != null) {
+            this.extraRecipients.addAll(hashSet);
+        }
+        RecipientsCell recipientsCell = this.recipientsCell;
+        if (recipientsCell != null) {
+            recipientsCell.update();
+        }
+        setButtonText(true);
+    }
+
+    private class RecipientsCell extends FrameLayout {
+        private final AvatarsImageView avatarsView;
+        private final TextView countView;
+
+        public RecipientsCell(Context context) {
+            super(context);
+            setBackground(Theme.getSelectorDrawable(SendGiftSheet.this.getThemedColor(Theme.key_listSelector), false));
+            TextView textView = new TextView(context);
+            textView.setTextSize(1, 16.0f);
+            textView.setTextColor(SendGiftSheet.this.getThemedColor(Theme.key_windowBackgroundWhiteBlackText));
+            textView.setLines(1);
+            textView.setEllipsize(TextUtils.TruncateAt.END);
+            textView.setGravity((LocaleController.isRTL ? 5 : 3) | 16);
+            textView.setText(LocaleController.getString(R.string.OpexgramGiftRecipients));
+            boolean z = LocaleController.isRTL;
+            addView(textView, LayoutHelper.createFrame(-1, -1.0f, 119, z ? 120.0f : 22.0f, 0.0f, z ? 22.0f : 120.0f, 0.0f));
+            ImageView imageView = new ImageView(context);
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            imageView.setImageResource(R.drawable.arrow_more);
+            int i = Theme.key_windowBackgroundWhiteGrayText;
+            imageView.setColorFilter(new PorterDuffColorFilter(SendGiftSheet.this.getThemedColor(i), PorterDuff.Mode.SRC_IN));
+            boolean z2 = LocaleController.isRTL;
+            addView(imageView, LayoutHelper.createFrame(24, 24.0f, (z2 ? 3 : 5) | 16, z2 ? 16.0f : 0.0f, 0.0f, z2 ? 0.0f : 16.0f, 0.0f));
+            TextView textView2 = new TextView(context);
+            this.countView = textView2;
+            textView2.setTextSize(1, 15.0f);
+            textView2.setTextColor(SendGiftSheet.this.getThemedColor(i));
+            textView2.setGravity(16);
+            textView2.setVisibility(8);
+            boolean z3 = LocaleController.isRTL;
+            addView(textView2, LayoutHelper.createFrame(-2, -1.0f, (z3 ? 3 : 5) | 16, z3 ? 44.0f : 0.0f, 0.0f, z3 ? 0.0f : 44.0f, 0.0f));
+            AvatarsImageView avatarsImageView = new AvatarsImageView(context, false);
+            this.avatarsView = avatarsImageView;
+            avatarsImageView.setSize(AndroidUtilities.dp(28.0f));
+            avatarsImageView.setAvatarsTextSize(AndroidUtilities.dp(18.0f));
+            avatarsImageView.setStepFactor(0.65f);
+            avatarsImageView.setCount(0);
+            boolean z4 = LocaleController.isRTL;
+            addView(avatarsImageView, LayoutHelper.createFrame(0, 32.0f, (z4 ? 3 : 5) | 16, z4 ? 44.0f : 0.0f, 0.0f, z4 ? 0.0f : 44.0f, 0.0f));
+        }
+
+        @Override
+        public void onMeasure(int i, int i2) {
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(50.0f), TLObject.FLAG_30));
+        }
+
+        public void update() {
+            AvatarsImageView avatarsImageView;
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(Long.valueOf(SendGiftSheet.this.dialogId));
+            arrayList.addAll(SendGiftSheet.this.extraRecipients);
+            int min = Math.min(3, arrayList.size());
+            this.avatarsView.setCount(min);
+            int i = 0;
+            while (true) {
+                avatarsImageView = this.avatarsView;
+                if (i >= 3) {
+                    break;
+                }
+                avatarsImageView.setObject(i, SendGiftSheet.this.currentAccount, i >= min ? null : MessagesController.getInstance(SendGiftSheet.this.currentAccount).getUserOrChat(((Long) arrayList.get(i)).longValue()));
+                i++;
+            }
+            avatarsImageView.commitTransition(false);
+            int size = arrayList.size() - min;
+            this.countView.setText(size > 0 ? rq5.o(size, "+") : "");
+            this.countView.setVisibility(size > 0 ? 0 : 8);
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.avatarsView.getLayoutParams();
+            layoutParams.width = of4.f(18.199999f, min - 1, AndroidUtilities.dp(28.0f));
+            int dp = AndroidUtilities.dp((size > 0 ? 22 : 0) + 44);
+            if (LocaleController.isRTL) {
+                layoutParams.leftMargin = dp;
+            } else {
+                layoutParams.rightMargin = dp;
+            }
+            requestLayout();
+        }
     }
 }
