@@ -87,7 +87,7 @@ public final class fd7 extends o87 {
                             basePendingResult = wd7Var;
                         } else if (e3 == null) {
                             w03 w03Var = kd7.c;
-                            Status status2 = new Status(4, null, null, null);
+                            Status status2 = new Status(4, null);
                             vy8.a("Status code must not be SUCCESS", !status2.isSuccess());
                             basePendingResult = new zb7(status2);
                             basePendingResult.setResult(status2);

@@ -61,12 +61,12 @@ public final class ww7 extends Fragment {
             i = -1;
         } else if (exception instanceof we) {
             we weVar = (we) exception;
-            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(weVar.getStatusCode(), weVar.getMessage(), null, null));
+            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(weVar.getStatusCode(), weVar.getMessage()));
         } else {
             if (Log.isLoggable("AutoResolveHelper", 6)) {
                 Log.e("AutoResolveHelper", "Unexpected non API exception!", exception);
             }
-            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(8, "Unexpected non API exception when trying to deliver the task result to an activity!", null, null));
+            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(8, "Unexpected non API exception when trying to deliver the task result to an activity!"));
         }
         zq.b(activity, i2, i, intent);
     }

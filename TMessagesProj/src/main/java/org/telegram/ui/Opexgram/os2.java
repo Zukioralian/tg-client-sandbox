@@ -61,7 +61,7 @@ public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListe
                 wj2 wj2Var = km6Var.H;
                 if (!wj2Var.isEmpty()) {
                     jm6 c = km6Var.a().c();
-                    tr6 it = wj2Var.values().iterator();
+                    java.util.Iterator it = wj2Var.values().iterator();
                     while (it.hasNext()) {
                         hm6 hm6Var = (hm6) it.next();
                         bm6 bm6Var = (bm6) rk3Var.d.l.get(hm6Var.a.b);

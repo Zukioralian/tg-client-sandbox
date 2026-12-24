@@ -18,7 +18,7 @@ public final class ut6 extends vt6 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public ut6(ut6 ut6Var, qi qiVar) {
-        st6 st6Var;
+        wt6 st6Var;
         this.a = new Matrix();
         this.b = new ArrayList();
         this.c = 0.0f;

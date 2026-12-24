@@ -14,7 +14,7 @@ public final class kc1 {
         this.d = lc1Var;
         this.a = eg2Var;
         HashMap hashMap = new HashMap();
-        tr6 it = eg2Var.a().iterator();
+        java.util.Iterator it = eg2Var.a().iterator();
         while (it.hasNext()) {
             String str = (String) it.next();
             Uri uri = (Uri) eg2Var.b.get(str);

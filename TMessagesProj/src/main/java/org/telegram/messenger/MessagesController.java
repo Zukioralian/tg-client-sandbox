@@ -16799,7 +16799,7 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
         LongSparseIntArray stillUnreadMessagesCount = null;
         LongSparseIntArray markAsReadMessagesOutbox = null;
         int markContentAsReadMessagesDate = 0;
-        LongSparseArray<ArrayList<Integer>> markContentAsReadMessages = null;
+        m33 markContentAsReadMessages = null;
         SparseIntArray markAsReadEncrypted = null;
         LongSparseArray<ArrayList<Integer>> deletedMessages = null;
         LongSparseArray<ArrayList<Integer>> deletedQuickReplyMessages = null;
@@ -17099,24 +17099,24 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
                 TL_update.TL_updateReadMessagesContents update = (TL_update.TL_updateReadMessagesContents) baseUpdate;
                 markContentAsReadMessagesDate = update.date;
                 if (markContentAsReadMessages == null) {
-                    markContentAsReadMessages = new LongSparseArray<>();
+                    markContentAsReadMessages = new m33();
                 }
-                ArrayList<Integer> ids = markContentAsReadMessages.get(0);
+                ArrayList<Integer> ids = (ArrayList<Integer>) markContentAsReadMessages.f(0);
                 if (ids == null) {
                     ids = new ArrayList<>();
-                    markContentAsReadMessages.put(0, ids);
+                    markContentAsReadMessages.k(0, ids);
                 }
                 ids.addAll(update.messages);
             } else if (baseUpdate instanceof TL_update.TL_updateChannelReadMessagesContents) {
                 TL_update.TL_updateChannelReadMessagesContents update = (TL_update.TL_updateChannelReadMessagesContents) baseUpdate;
                 if (markContentAsReadMessages == null) {
-                    markContentAsReadMessages = new LongSparseArray<>();
+                    markContentAsReadMessages = new m33();
                 }
                 long dialogId = -update.channel_id;
-                ArrayList<Integer> ids = markContentAsReadMessages.get(dialogId);
+                ArrayList<Integer> ids = (ArrayList<Integer>) markContentAsReadMessages.f(dialogId);
                 if (ids == null) {
                     ids = new ArrayList<>();
-                    markContentAsReadMessages.put(dialogId, ids);
+                    markContentAsReadMessages.k(dialogId, ids);
                 }
                 ids.addAll(update.messages);
             } else if (baseUpdate instanceof TL_update.TL_updateStarGiftAuctionState || baseUpdate instanceof TL_update.TL_updateStarGiftAuctionUserState) {
@@ -19441,7 +19441,7 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
 
         LongSparseIntArray markAsReadMessagesInboxFinal = markAsReadMessagesInbox;
         LongSparseIntArray markAsReadMessagesOutboxFinal = markAsReadMessagesOutbox;
-        LongSparseArray<ArrayList<Integer>> markContentAsReadMessagesFinal = markContentAsReadMessages;
+        m33 markContentAsReadMessagesFinal = markContentAsReadMessages;
         SparseIntArray markAsReadEncryptedFinal = markAsReadEncrypted;
         LongSparseArray<ArrayList<Integer>> deletedMessagesFinal = deletedMessages;
         LongSparseArray<ArrayList<Integer>> deletedQuickRepliesMessagesFinal = deletedQuickReplyMessages;
@@ -19524,9 +19524,9 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
                 }
             }
             if (markContentAsReadMessagesFinal != null) {
-                for (int a = 0, size = markContentAsReadMessagesFinal.size(); a < size; a++) {
-                    long key = markContentAsReadMessagesFinal.keyAt(a);
-                    ArrayList<Integer> value = markContentAsReadMessagesFinal.valueAt(a);
+                for (int a = 0, size = markContentAsReadMessagesFinal.m(); a < size; a++) {
+                    long key = markContentAsReadMessagesFinal.j(a);
+                    ArrayList<Integer> value = (ArrayList<Integer>) markContentAsReadMessagesFinal.n(a);
                     getNotificationCenter().postNotificationName(NotificationCenter.messagesReadContent, key, value);
                 }
             }
@@ -19644,9 +19644,9 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
 
         if (markContentAsReadMessages != null) {
             int currentTime2 = getConnectionsManager().getCurrentTime();
-            for (int a = 0, size = markContentAsReadMessages.size(); a < size; a++) {
-                long key = markContentAsReadMessages.keyAt(a);
-                ArrayList<Integer> arrayList = markContentAsReadMessages.valueAt(a);
+            for (int a = 0, size = markContentAsReadMessages.m(); a < size; a++) {
+                long key = markContentAsReadMessages.j(a);
+                ArrayList<Integer> arrayList = (ArrayList<Integer>) markContentAsReadMessages.n(a);
                 getMessagesStorage().markMessagesContentAsRead(key, arrayList, currentTime2, markContentAsReadMessagesDate);
             }
         }
@@ -26035,29 +26035,7 @@ public static void O0(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC
                 createtheme.settings = tL_inputThemeSettings;
                 createtheme.flags |= 8;
             }
-            getConnectionsManager().sendRequest(createtheme, new RequestDelegate(this) { // from class: cq3
-                public final /* synthetic */ MessagesController b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // org.telegram.tgnet.RequestDelegate
-                public final void run(TLObject tLObject2, TLRPC.TL_error tL_error2) {
-                    byte b2 = b;
-                    Theme.ThemeAccent themeAccent2 = themeAccent;
-                    Theme.ThemeInfo themeInfo2 = themeInfo;
-                    MessagesController messagesController = this.b;
-                    switch (b2) {
-                        case 0:
-                            messagesController.lambda$didReceivedNotification$53(themeInfo2, themeAccent2, tLObject2, tL_error2);
-                            break;
-                        default:
-                            messagesController.lambda$didReceivedNotification$55(themeInfo2, themeAccent2, tLObject2, tL_error2);
-                            break;
-                    }
-                }
-            });
+            getConnectionsManager().sendRequest(createtheme, new org.telegram.ui.Opexgram.cq3(this, themeInfo, themeAccent, (byte) 0));
             return;
         }
         TL_account.updateTheme updatetheme = new TL_account.updateTheme();
@@ -26076,29 +26054,7 @@ public static void O0(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC
         }
         updatetheme.format = "android";
         final byte b2 = 1;
-        getConnectionsManager().sendRequest(updatetheme, new RequestDelegate(this) { // from class: cq3
-            public final /* synthetic */ MessagesController b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // org.telegram.tgnet.RequestDelegate
-            public final void run(TLObject tLObject2, TLRPC.TL_error tL_error2) {
-                byte b22 = b2;
-                Theme.ThemeAccent themeAccent2 = themeAccent;
-                Theme.ThemeInfo themeInfo2 = themeInfo;
-                MessagesController messagesController = this.b;
-                switch (b22) {
-                    case 0:
-                        messagesController.lambda$didReceivedNotification$53(themeInfo2, themeAccent2, tLObject2, tL_error2);
-                        break;
-                    default:
-                        messagesController.lambda$didReceivedNotification$55(themeInfo2, themeAccent2, tLObject2, tL_error2);
-                        break;
-                }
-            }
-        });
+        getConnectionsManager().sendRequest(updatetheme, new org.telegram.ui.Opexgram.cq3(this, themeInfo, themeAccent, (byte) 1));
     }
 
 

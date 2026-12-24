@@ -20,7 +20,8 @@ public abstract class ck2 extends mj2 implements Collection {
         if (mb5Var.size() != ck2Var.size() || o().size() != ck2Var.o().size()) {
             return false;
         }
-        for (h44 h44Var : ck2Var.o()) {
+        for (Object o : ck2Var.o()) {
+            h44 h44Var = (h44) o;
             if (mb5Var.e.b(h44Var.a) != h44Var.a()) {
                 return false;
             }
@@ -46,7 +47,7 @@ public abstract class ck2 extends mj2 implements Collection {
 
     @Override // mj2
     public final int i(int i, Object[] objArr) {
-        tr6 it = o().iterator();
+        java.util.Iterator it = o().iterator();
         while (it.hasNext()) {
             h44 h44Var = (h44) it.next();
             Arrays.fill(objArr, i, h44Var.a() + i, h44Var.a);
@@ -58,7 +59,7 @@ public abstract class ck2 extends mj2 implements Collection {
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
     /* renamed from: n */
     public final tr6 iterator() {
-        return new zj2(o().iterator());
+        return new zj2((tr6) o().iterator());
     }
 
     public final ek2 o() {

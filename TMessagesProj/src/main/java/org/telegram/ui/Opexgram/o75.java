@@ -6,4 +6,9 @@ public final class o75 extends ChatActionCell {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         return false;
     }
+
+    public o75(android.content.Context context, boolean z, org.telegram.ui.ActionBar.Theme.ResourcesProvider resourcesProvider) {
+        super(context, z, resourcesProvider);
+    }
+
 }

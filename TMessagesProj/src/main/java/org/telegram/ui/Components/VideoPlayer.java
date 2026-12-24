@@ -2236,18 +2236,13 @@ public static void B(org.telegram.ui.Components.VideoPlayer p0) {
 
 
     public void lambda$onPlayerError$1() {
-        jr1 jr1Var = this.player;
-        if (jr1Var != null) {
+        if (this.player != null) {
             TextureView textureView = this.textureView;
-            xr1 xr1Var = (xr1) jr1Var;
-            xr1Var.q1();
-            if (textureView != null && textureView == xr1Var.X) {
-                xr1Var.q1();
-                xr1Var.a1();
-                xr1Var.i1(null);
-                xr1Var.X0(0, 0);
+            this.player.stop();
+            if (textureView != null) {
+                this.player.clearVideoTextureView(textureView);
             }
-            ((xr1) this.player).k1(this.textureView);
+            this.player.setVideoTextureView(textureView);
             ArrayList<Quality> arrayList = this.videoQualities;
             if (arrayList != null) {
                 preparePlayer(arrayList, this.videoQualityToSelect);

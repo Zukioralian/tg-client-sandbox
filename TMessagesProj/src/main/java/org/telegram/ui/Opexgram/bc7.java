@@ -50,11 +50,11 @@ public final class bc7 extends mc7 {
                 try {
                     wuVar.n(hb7Var.b);
                 } catch (DeadObjectException e) {
-                    wuVar.o(new Status(8, e.getLocalizedMessage(), null, null));
+                    wuVar.o(new Status(8, e.getLocalizedMessage()));
                     throw e;
                 }
             } catch (RemoteException e2) {
-                wuVar.o(new Status(8, e2.getLocalizedMessage(), null, null));
+                wuVar.o(new Status(8, e2.getLocalizedMessage()));
             }
         } catch (RuntimeException e3) {
             b(e3);

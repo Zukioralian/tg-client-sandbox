@@ -124,4 +124,13 @@ public final class tt6 extends wt6 {
         super(wt6Var);
     }
 
+
+    public tt6() {
+        super();
+    }
+
+    public tt6(wt6 wt6Var) {
+        super(wt6Var);
+    }
+
 }

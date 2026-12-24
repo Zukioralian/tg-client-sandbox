@@ -81,7 +81,7 @@ public final class xt6 {
                 float[] fArr = {0.0f, 1.0f, 1.0f, 0.0f};
                 matrix3.mapVectors(fArr);
                 float hypot = (float) Math.hypot(fArr[c], fArr[1]);
-                boolean z = c;
+                boolean z = c != 0;
                 i3 = i5;
                 float hypot2 = (float) Math.hypot(fArr[2], fArr[3]);
                 float f3 = (fArr[z ? 1 : 0] * fArr[3]) - (fArr[1] * fArr[2]);

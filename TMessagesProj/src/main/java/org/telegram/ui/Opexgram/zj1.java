@@ -31,4 +31,9 @@ public final class zj1 extends mk5 {
             }
         }
     }
+
+    public zj1(j21 j21Var, t21 t21Var) {
+        super(j21Var, t21Var);
+    }
+
 }

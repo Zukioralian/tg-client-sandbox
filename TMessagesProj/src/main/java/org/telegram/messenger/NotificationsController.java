@@ -1602,7 +1602,7 @@ public class NotificationsController extends BaseController implements Notificat
         });
     }
 
-    public void processLoadedUnreadMessages(LongSparseArray<Integer> dialogs, ArrayList<TLRPC.Message> messages, ArrayList<MessageObject> push, ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.EncryptedChat> encryptedChats, Collection<StoryNotification> storyPushes) {
+    public void processLoadedUnreadMessages(m33 dialogs, ArrayList<TLRPC.Message> messages, ArrayList<MessageObject> push, ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.EncryptedChat> encryptedChats, Collection<StoryNotification> storyPushes) {
         getMessagesController().putUsers(users, true);
         getMessagesController().putChats(chats, true);
         getMessagesController().putEncryptedChats(encryptedChats, true);
@@ -1677,8 +1677,8 @@ public class NotificationsController extends BaseController implements Notificat
                     }
                 }
             }
-            for (int a = 0; a < dialogs.size(); a++) {
-                long dialog_id = dialogs.keyAt(a);
+            for (int a = 0; a < dialogs.m(); a++) {
+                long dialog_id = dialogs.j(a);
                 int index = settingsCache.indexOfKey(dialog_id);
                 boolean value;
                 if (index >= 0) {
@@ -1696,7 +1696,7 @@ public class NotificationsController extends BaseController implements Notificat
                 if (!value) {
                     continue;
                 }
-                int count = dialogs.valueAt(a);
+                int count = ((Integer) dialogs.n(a)).intValue();
                 pushDialogs.put(dialog_id, count);
                 if (getMessagesController().isCommunity(dialog_id)) {
 

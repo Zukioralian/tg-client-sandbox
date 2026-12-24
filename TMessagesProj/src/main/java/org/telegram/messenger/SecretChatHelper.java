@@ -2421,8 +2421,8 @@ public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
 
 
     public /* synthetic */ void lambda$performSendEncryptedRequest$8(TLRPC.EncryptedChat encryptedChat, TLRPC.DecryptedMessage decryptedMessage, TLRPC.Message message, TLRPC.InputEncryptedFile inputEncryptedFile, MessageObject messageObject, String str) {
-        TLRPC.TL_messages_sendEncryptedFile tL_messages_sendEncryptedFile;
-        TLRPC.TL_messages_sendEncryptedFile tL_messages_sendEncryptedFile2;
+        TLRPC.TLObject tL_messages_sendEncryptedFile;
+        TLRPC.TLObject tL_messages_sendEncryptedFile2;
         try {
             TLRPC.TL_decryptedMessageLayer tL_decryptedMessageLayer = new TLRPC.TL_decryptedMessageLayer();
             tL_decryptedMessageLayer.layer = Math.min(Math.max(46, AndroidUtilities.getMyLayerVersion(encryptedChat.layer)), Math.max(46, AndroidUtilities.getPeerLayerVersion(encryptedChat.layer)));

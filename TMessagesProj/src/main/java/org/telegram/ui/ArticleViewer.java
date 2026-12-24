@@ -17372,7 +17372,7 @@ public static void b(int p0, org.telegram.tgnet.TLRPC.Chat p1) {
 
 
 public static void h(org.telegram.ui.IArticleViewer p0, org.telegram.ui.ArticleViewer.WebpageAdapter p1, int p2, org.telegram.ui.ArticleViewer.BlockChannelCell p3, org.telegram.tgnet.TLObject p4, org.telegram.tgnet.TLRPC.TL_error p5) {
-        org.telegram.ui.ArticleViewer.lambda$loadChannel$59(p0, p1, p2, p3, p4, p5);
+        org.telegram.ui.ArticleViewer.lambda$loadChannel$59(p0, p1, p5, p4, p2, p3);
     }
 
 

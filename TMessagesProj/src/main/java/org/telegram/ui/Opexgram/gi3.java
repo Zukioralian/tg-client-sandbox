@@ -8,4 +8,9 @@ public class gi3 extends ei3 {
     public MediaSession a(Context context, String str, Bundle bundle) {
         return oe0.i(context, str, bundle);
     }
+
+    public gi3(android.content.Context context, String str, android.os.Bundle bundle) {
+        super(context, str, bundle);
+    }
+
 }

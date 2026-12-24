@@ -142,13 +142,13 @@ public class ni3 implements xx, q81, d90 {
         }
         int i2 = Build.VERSION.SDK_INT;
         if (i2 >= 37) {
-            di3Var = new ii3();
+            di3Var = new ii3(context, str, bundle);
             this.b = di3Var;
         } else if (i2 >= 29) {
-            di3Var = new gi3();
+            di3Var = new gi3(context, str, bundle);
             this.b = di3Var;
         } else if (i2 >= 28) {
-            di3Var = new ei3();
+            di3Var = new ei3(context, str, bundle);
             this.b = di3Var;
         } else {
             di3Var = new di3(context, str, bundle);

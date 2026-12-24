@@ -37,7 +37,7 @@ public final class q75 extends RecyclerListView.SelectionAdapter {
         r75 r75Var = this.a;
         int e = r75Var.e(i);
         if (e >= 0) {
-            ChatMessageCell chatMessageCell = qVar.itemView;
+            android.view.View chatMessageCell = qVar.itemView;
             if (!(chatMessageCell instanceof ChatMessageCell)) {
                 if (chatMessageCell instanceof ChatActionCell) {
                     ((ChatActionCell) chatMessageCell).setMessageObject((MessageObject) r75Var.t.a.get(e));

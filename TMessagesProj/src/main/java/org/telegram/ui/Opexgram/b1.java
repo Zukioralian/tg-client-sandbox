@@ -48,4 +48,9 @@ public abstract class b1 extends d1 {
     public final long getContentSize() {
         return this.e.limit() + 4;
     }
+
+    public b1(String str) {
+        super(str);
+    }
+
 }

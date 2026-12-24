@@ -90,4 +90,9 @@ public final class k81 extends ku {
         bytesTransferred(min);
         return min;
     }
+
+    public k81(boolean z) {
+        super(z);
+    }
+
 }

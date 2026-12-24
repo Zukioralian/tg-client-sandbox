@@ -4772,7 +4772,7 @@ public class MessagesStorage extends BaseController {
                 ArrayList<Long> chatsToLoad = new ArrayList<>();
                 ArrayList<Integer> encryptedChatIds = new ArrayList<>();
 
-                LongSparseArray<Integer> pushDialogs = new LongSparseArray<>();
+                m33 pushDialogs = new m33();
                 cursor = database.queryFinalized("SELECT d.did, d.unread_count, s.flags FROM dialogs as d LEFT JOIN dialog_settings as s ON d.did = s.did WHERE d.unread_count > 0");
                 StringBuilder ids = new StringBuilder();
                 int currentTime = getConnectionsManager().getCurrentTime();
@@ -4786,7 +4786,7 @@ public class MessagesStorage extends BaseController {
                             continue;
                         }
                         int count = cursor.intValue(1);
-                        pushDialogs.put(did, count);
+                        pushDialogs.k(did, count);
                         if (ids.length() != 0) {
                             ids.append(",");
                         }
@@ -4936,7 +4936,7 @@ public class MessagesStorage extends BaseController {
                                 database.executeFast(String.format(Locale.US, "UPDATE messages_v2" + unreadIndexedBy + " SET read_state = 3 WHERE uid = %d AND mid > 0 AND read_state IN(0,2) AND out = 0", did)).stepThis().dispose();
                                 chats.remove(a);
                                 a--;
-                                pushDialogs.remove(did);
+                                pushDialogs.l(did);
                                 for (int b = 0; b < messages.size(); b++) {
                                     TLRPC.Message message = messages.get(b);
                                     if (message.dialog_id == did) {
@@ -7772,7 +7772,7 @@ public class MessagesStorage extends BaseController {
     }
 
 
-    private void updateDialogsWithReadMessagesInternal(ArrayList<Integer> messages, LongSparseIntArray inbox, LongSparseIntArray outbox, LongSparseArray<ArrayList<Integer>> mentions, LongSparseIntArray stillUnreadMessagesCount) {
+    private void updateDialogsWithReadMessagesInternal(ArrayList<Integer> messages, LongSparseIntArray inbox, LongSparseIntArray outbox, m33 mentions, LongSparseIntArray stillUnreadMessagesCount) {
         try {
             LongSparseIntArray dialogsToUpdate = new LongSparseIntArray();
             LongSparseIntArray dialogsToUpdateMentions = new LongSparseIntArray();
@@ -7865,9 +7865,9 @@ public class MessagesStorage extends BaseController {
                         }
                     }
                 }
-                if (!isEmpty(mentions)) {
-                    for (int b = 0, N = mentions.size(); b < N; b++) {
-                        ArrayList<Integer> arrayList = mentions.valueAt(b);
+                if (!mentions.i()) {
+                    for (int b = 0, N = mentions.m(); b < N; b++) {
+                        ArrayList<Integer> arrayList = (ArrayList<Integer>) mentions.n(b);
                         ArrayList<Integer> notFoundMentions = new ArrayList<>(arrayList);
                         String ids = TextUtils.join(",", arrayList);
                         long channelId = 0;
@@ -7997,8 +7997,8 @@ public class MessagesStorage extends BaseController {
         return array == null || array.size() == 0;
     }
 
-    public void updateDialogsWithReadMessages(LongSparseIntArray inbox, LongSparseIntArray outbox, LongSparseArray<ArrayList<Integer>> mentions, LongSparseIntArray stillUnread, boolean useQueue) {
-        if (isEmpty(inbox) && isEmpty(outbox) && isEmpty(mentions) && isEmpty(stillUnread)) {
+    public void updateDialogsWithReadMessages(LongSparseIntArray inbox, LongSparseIntArray outbox, m33 mentions, LongSparseIntArray stillUnread, boolean useQueue) {
+        if (isEmpty(inbox) && isEmpty(outbox) && mentions.i() && isEmpty(stillUnread)) {
             return;
         }
         if (useQueue) {
@@ -22538,7 +22538,7 @@ public static void s0(org.telegram.messenger.Utilities.Callback4 p0, java.util.A
     }
 
 
-    public /* synthetic */ void lambda$updateDialogsWithReadMessages$140(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, LongSparseArray<ArrayList<Integer>> m33Var, LongSparseIntArray longSparseIntArray3) {
+    public /* synthetic */ void lambda$updateDialogsWithReadMessages$140(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, m33 m33Var, LongSparseIntArray longSparseIntArray3) {
         updateDialogsWithReadMessagesInternal(null, longSparseIntArray, longSparseIntArray2, m33Var, longSparseIntArray3);
     }
 
