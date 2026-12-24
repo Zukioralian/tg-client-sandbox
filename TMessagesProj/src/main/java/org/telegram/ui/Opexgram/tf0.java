@@ -1,6 +1,5 @@
 package org.telegram.ui.Opexgram;
 
-import j$.util.function.Predicate$CC;
 import java.util.function.Predicate;
 import org.telegram.messenger.MessageObject;
 import org.telegram.tgnet.TLObject;
@@ -22,17 +21,17 @@ public final /* synthetic */ class tf0 implements Predicate {
 
     public final /* synthetic */ Predicate and(Predicate predicate) {
         byte b = this.a;
-        return Predicate$CC.$default$and(this, predicate);
+        return Predicate.super.and(predicate);
     }
 
     public final /* synthetic */ Predicate negate() {
         byte b = this.a;
-        return Predicate$CC.$default$negate(this);
+        return Predicate.super.negate();
     }
 
     public final /* synthetic */ Predicate or(Predicate predicate) {
         byte b = this.a;
-        return Predicate$CC.$default$or(this, predicate);
+        return Predicate.super.or(predicate);
     }
 
     @Override // java.util.function.Predicate

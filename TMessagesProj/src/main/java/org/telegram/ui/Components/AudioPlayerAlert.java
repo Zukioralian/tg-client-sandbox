@@ -159,6 +159,7 @@ import org.telegram.ui.Opexgram.mn2;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.o43;
 import org.telegram.ui.Opexgram.ok4;
+import org.telegram.ui.Opexgram.on;
 import org.telegram.ui.Opexgram.pa0;
 import org.telegram.ui.Opexgram.q7;
 import org.telegram.ui.Opexgram.q95;
@@ -241,6 +242,13 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
     private SpringAnimation seekBarBufferSpring;
 
     private boolean draggingSeekBar;
+
+    private ValueAnimator lyricsAnimator;
+    private m43 lyricsScreen;
+    private float lyricsShowProgress;
+    private boolean lyricsShown;
+    private ej4 mediaGlow;
+    private boolean mediaGlowReleased;
 
     private long lastBufferedPositionCheck;
     private boolean currentAudioFinishedLoading;
@@ -400,7 +408,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
                 layoutParams = (LayoutParams) blurredView.getLayoutParams();
                 layoutParams.topMargin = -getPaddingTop();
 
-                int contentSize = dp(179 + (!isMyList() && !noforwards ? 52 : 0));
+                int contentSize = dp(playerHeight());
                 if (playlist.size() > 1) {
                     contentSize += backgroundPaddingTop + playlist.size() * dp(56);
                 }
@@ -409,8 +417,8 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
                     padding = dp(8);
                 } else {
                     padding = (contentSize < availableHeight ? availableHeight - contentSize : availableHeight - (int) (availableHeight / 5 * 3.5f)) + dp(8);
-                    if (padding > availableHeight - dp(179 + (!isMyList() && !noforwards ? 52 : 0) + 150)) {
-                        padding = availableHeight - dp(179 + (!isMyList() && !noforwards ? 52 : 0) + 150);
+                    if (padding > availableHeight - dp(playerHeight() + 150)) {
+                        padding = availableHeight - dp(playerHeight() + 150);
                     }
                     if (padding < 0) {
                         padding = 0;
@@ -435,6 +443,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
                 super.onLayout(changed, left, top, right, bottom);
                 updateLayout();
                 updateEmptyViewPosition();
+                updateLyricsLayout();
             }
 
             @Override
@@ -444,7 +453,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
                     if (listAdapter.getItemCount() > 0) {
                         dismiss = ev.getY() < scrollOffsetY + dp(12);
                     } else {
-                        dismiss = ev.getY() < getMeasuredHeight() - dp(179 + (!isMyList() && !noforwards ? 52 : 0) + 12);
+                        dismiss = ev.getY() < getMeasuredHeight() - dp(playerHeight() + 12);
                     }
                     if (dismiss) {
                         dismiss();
@@ -636,6 +645,10 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
                 if (blurredView.getTag() != null) {
                     bigAlbumConver.setImageBitmap(b);
                 }
+                ej4 mediaGlow = mediaGlow();
+                if (mediaGlow != null) {
+                    mediaGlow.r();
+                }
             }
         };
         playerLayout.addView(coverContainer, LayoutHelper.createFrame(44, 44, Gravity.TOP | Gravity.RIGHT, 0, 20, 20, 0));
@@ -705,6 +718,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
             public void onSeekBarDrag(boolean stop, float progress) {
                 if (stop) {
                     MediaController.getInstance().seekToProgress(MediaController.getInstance().getPlayingMessageObject(), progress);
+                    updateLyricsPlayback();
                 }
                 MessageObject messageObject = MediaController.getInstance().getPlayingMessageObject();
                 if (messageObject != null && messageObject.isMusic()) {
@@ -1514,12 +1528,12 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
             itemTouchHelper.attachToRecyclerView(listView);
         }
 
-        containerView.addView(playerLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 179 + (!isMyList() && !noforwards ? 52 : 0), Gravity.LEFT | Gravity.BOTTOM));
+        containerView.addView(playerLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, playerHeight(), Gravity.LEFT | Gravity.BOTTOM));
         containerView.addView(playerShadow, new FrameLayout.LayoutParams(LayoutHelper.MATCH_PARENT, AndroidUtilities.getShadowHeight(), Gravity.LEFT | Gravity.BOTTOM));
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) playerLayout.getLayoutParams();
-        layoutParams.height = dp(179 + (!isMyList() && !noforwards ? 52 : 0));
+        layoutParams.height = dp(playerHeight());
         layoutParams = (FrameLayout.LayoutParams) playerShadow.getLayoutParams();
-        layoutParams.bottomMargin = dp(179 + (!isMyList() && !noforwards ? 52 : 0));
+        layoutParams.bottomMargin = dp(playerHeight());
         containerView.addView(actionBarShadow, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 3));
         containerView.addView(actionBar);
 
@@ -1746,6 +1760,9 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
             }
             playbackSpeedButton.setBackground(Theme.createSelectorDrawable(color & 0x19ffffff, 1, dp(14)));
         }
+        if (lyricsScreen != null) {
+            lyricsScreen.d();
+        }
         if (castItem != null) {
             castItem.setEnabledByColor(castItemButton != null && castItemButton.isConnected(), getThemedColor(Theme.key_actionBarDefaultSubmenuItem), getThemedColor(Theme.key_actionBarDefaultSubmenuItemIcon), getThemedColor(Theme.key_featuredStickers_addButton));
             castItem.setSelectorColor(castItemButton != null && castItemButton.isConnected() ? Theme.multAlpha(getThemedColor(Theme.key_featuredStickers_addButton), .10f) : getThemedColor(Theme.key_listSelector));
@@ -1815,6 +1832,10 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
     }
 
     private void onSubItemClick(int id) {
+        if (id == 100) {
+            toggleLyrics(!lyricsShown);
+            return;
+        }
         if (id == 0x66) {
             showDeleteAllPlaylistConfirmation();
             return;
@@ -2161,6 +2182,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         if (light != wasLight) {
             AndroidUtilities.setLightStatusBar(this, wasLight = light);
         }
+        updateLyricsLayout();
     }
 
     private float actionBarSlide;
@@ -2198,6 +2220,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
     @Override
     public void dismiss() {
         super.dismiss();
+        destroyMediaGlow();
         NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.messagePlayingDidReset);
         NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.messagePlayingPlayStateChanged);
         NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.messagePlayingDidStart);
@@ -2344,6 +2367,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
             }
             seekBarView.updateTimestamps(messageObject, null);
         }
+        updateLyricsPlayback();
     }
 
     private void checkIfMusicDownloaded(MessageObject messageObject) {
@@ -2401,7 +2425,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
                 this.noforwards = noforwards;
 
                 FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) playerLayout.getLayoutParams();
-                layoutParams.height = dp(179 + (!noforwards && !isMyList() ? 52 : 0));
+                layoutParams.height = dp(playerHeight());
                 playerLayout.setLayoutParams(layoutParams);
 
                 layoutParams = (FrameLayout.LayoutParams) playerShadow.getLayoutParams();
@@ -2460,6 +2484,10 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
     }
 
     private void updateCover(MessageObject messageObject, boolean animated) {
+        ej4 mediaGlow = mediaGlow();
+        if (mediaGlow != null) {
+            mediaGlow.q();
+        }
         final BackupImageView imageView = animated ? coverContainer.getNextImageView() : coverContainer.getImageView();
         final AudioInfo audioInfo = MediaController.getInstance().getAudioInfo();
         if (animated) {
@@ -2595,7 +2623,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
             if (playlist.size() > 1) {
                 ThemeBind.backgroundColor(playerLayout, Theme.key_player_background, AudioPlayerAlert.this.resourcesProvider);
                 playerShadow.setVisibility(View.VISIBLE);
-                listView.setPadding(0, listView.getPaddingTop(), 0, dp(179 + 52));
+                listView.setPadding(0, listView.getPaddingTop(), 0, dp(playerHeight()));
             } else {
                 ThemeBind.backgroundColor(playerLayout, Theme.key_player_background, AudioPlayerAlert.this.resourcesProvider);
                 playerShadow.setVisibility(View.VISIBLE);
@@ -2975,6 +3003,10 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
             o.addGap();
         }
 
+        o.add(R.drawable.msg_text_outlined, getString(lyricsShown ? R.string.OpexgramLyricsHide : R.string.OpexgramLyrics), () -> {
+            o.dismiss();
+            onSubItemClick(100);
+        });
         o.addIf(!noforwards, R.drawable.msg_forward, getString(R.string.Forward), () -> {
             o.dismiss();
             onSubItemClick(1);
@@ -3842,7 +3874,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
 
         public /* synthetic */ void lambda$onSubItemClick$18() {
         MediaController.getInstance().cleanup();
-        lambda$new$0();
+        dismiss();
     }
 
 
@@ -3870,13 +3902,6 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
     }
 
 
-            public /* synthetic */ void lambda$new$0(int i, ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
-            if (i == this.activeIndex) {
-                onImageUpdated(imageReceiver);
-            }
-        }
-
-
         public static /* synthetic */ void lambda$new$7(View view) {
         if (MediaController.getInstance().isDownloadingCurrentMessage()) {
             return;
@@ -3893,5 +3918,449 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         public /* synthetic */ void lambda$showMenuOptions$41(ItemOptions itemOptions, View view) {
         itemOptions.dismiss();
         onSubItemClick(6);
+    }
+
+    public /* synthetic */ void lambda$new$0(im1 im1Var, float f, float f2) {
+        this.seekBarView.setBufferedProgress(f / 1000.0f);
+    }
+
+    public static /* synthetic */ void lambda$new$11() {
+    }
+
+    public static /* synthetic */ void lambda$new$13() {
+    }
+
+    public /* synthetic */ void lambda$onSubItemClick$20(AlertDialog alertDialog, TLObject tLObject) {
+        alertDialog.dismiss();
+        if (tLObject instanceof TLRPC.TL_messageMediaDocument) {
+            TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
+            TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+            tL_account_saveMusic.id = tL_inputDocument;
+            TLRPC.Document document = ((TLRPC.TL_messageMediaDocument) tLObject).document;
+            tL_inputDocument.id = document.id;
+            tL_inputDocument.access_hash = document.access_hash;
+            tL_inputDocument.file_reference = document.file_reference;
+            MessagesController.SavedMusicList savedMusicList = this.savedMusicList;
+            if (savedMusicList != null) {
+                savedMusicList.add(document);
+            }
+            this.playlist.clear();
+            this.playlist.addAll(this.savedMusicList.list);
+            this.listAdapter.notifyDataSetChanged();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_account_saveMusic, null);
+        }
+    }
+
+    public /* synthetic */ void lambda$onSubItemClick$22(AlertDialog alertDialog, TLRPC.Document document, TLRPC.InputFile inputFile) {
+        if (inputFile == null) {
+            alertDialog.dismiss();
+            return;
+        }
+        TLRPC.TL_messages_uploadMedia tL_messages_uploadMedia = new TLRPC.TL_messages_uploadMedia();
+        tL_messages_uploadMedia.peer = MessagesController.getInstance(this.currentAccount).getInputPeer(UserConfig.getInstance(this.currentAccount).getClientUserId());
+        TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
+        tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument;
+        tL_inputMediaUploadedDocument.file = inputFile;
+        tL_inputMediaUploadedDocument.mime_type = document.mime_type;
+        tL_inputMediaUploadedDocument.attributes.addAll(document.attributes);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_uploadMedia, new wd(this, alertDialog, (byte) 1));
+    }
+
+    public /* synthetic */ void lambda$onSubItemClick$23(MessageObject messageObject) {
+        TLRPC.Document document;
+        if (messageObject == null || this.savedMusicList == null || (document = messageObject.getDocument()) == null) {
+            return;
+        }
+        if (document.id == 0) {
+            AlertDialog alertDialog = new AlertDialog(getContext(), AlertDialog.ALERT_TYPE_SPINNER);
+            alertDialog.showDelayed(180L);
+            File file = new File(messageObject.messageOwner.attachPath);
+            if (file.exists()) {
+                FileLoader.getInstance(this.currentAccount).uploadFile(file.getAbsolutePath(), new gj(this, alertDialog, document, (byte) 4));
+                return;
+            }
+            return;
+        }
+        TLRPC.TL_account_saveMusic tL_account_saveMusic = new TLRPC.TL_account_saveMusic();
+        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+        tL_account_saveMusic.id = tL_inputDocument;
+        tL_inputDocument.id = document.id;
+        tL_inputDocument.access_hash = document.access_hash;
+        tL_inputDocument.file_reference = document.file_reference;
+        MessagesController.SavedMusicList savedMusicList = this.savedMusicList;
+        if (savedMusicList != null) {
+            savedMusicList.add(document);
+        }
+        this.playlist.clear();
+        this.playlist.addAll(this.savedMusicList.list);
+        this.listAdapter.notifyDataSetChanged();
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_account_saveMusic, null);
+    }
+
+    public /* synthetic */ void lambda$saveToMusic$57(Uri uri) {
+        BulletinFactory.of((FrameLayout) this.containerView, this.resourcesProvider).createDownloadBulletin(BulletinFactory.FileType.AUDIO).show();
+    }
+
+    public /* synthetic */ void lambda$saveToProfile$34(long j, boolean z, TLRPC.Document document, Runnable runnable) {
+        MessagesController.getInstance(this.currentAccount).getSavedMusicIds().update(j, z);
+        long clientUserId = UserConfig.getInstance(this.currentAccount).getClientUserId();
+        TLRPC.UserFull userFull = MessagesController.getInstance(this.currentAccount).getUserFull(clientUserId);
+        if (userFull != null) {
+            if (z) {
+                userFull.flags2 |= TLObject.FLAG_21;
+                userFull.saved_music = document;
+            } else {
+                TLRPC.Document document2 = userFull.saved_music;
+                if (document2 != null && document2.id == j) {
+                    userFull.flags2 &= -2097153;
+                    userFull.saved_music = null;
+                }
+            }
+            MessagesStorage.getInstance(this.currentAccount).updateUserInfo(userFull, true);
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.profileMusicUpdated, Long.valueOf(clientUserId));
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    public /* synthetic */ void lambda$toggleLyrics$16(Long l) {
+        MessageObject playingMessageObject = MediaController.getInstance().getPlayingMessageObject();
+        if (playingMessageObject != null) {
+            MediaController.getInstance().seekToProgressMs(playingMessageObject, l.longValue());
+            updateLyricsPlayback();
+        }
+    }
+
+    public /* synthetic */ void lambda$toggleLyrics$17(m43 m43Var, ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.lyricsShowProgress = floatValue;
+        m43Var.setShowProgress(floatValue);
+    }
+
+    public /* synthetic */ boolean lambda$forward$58(ArrayList arrayList, TLRPC.TL_document tL_document, MessageObject messageObject, DialogsActivity dialogsActivity, ArrayList arrayList2, CharSequence charSequence, boolean z, boolean z2, int i, int i2, TopicsFragment topicsFragment) {
+        if (arrayList2.size() > 1 || ((MessagesStorage.TopicKey) arrayList2.get(0)).dialogId == UserConfig.getInstance(this.currentAccount).getClientUserId() || charSequence != null || arrayList == null) {
+            for (int a = 0; a < arrayList2.size(); a++) {
+                long did = ((MessagesStorage.TopicKey) arrayList2.get(a)).dialogId;
+                if (charSequence != null) {
+                    SendMessagesHelper.getInstance(this.currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(charSequence.toString(), did, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                }
+                if (arrayList != null) {
+                    SendMessagesHelper.getInstance(this.currentAccount).sendMessage(arrayList, did, false, false, true, 0, 0);
+                } else {
+                    SendMessagesHelper.getInstance(this.currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(tL_document, null, messageObject.messageOwner.attachPath, did, null, null, null, null, null, null, z2, i, 0, 0, this.savedMusicList, null, false, false));
+                }
+            }
+            dialogsActivity.finishFragment();
+            BaseFragment lastFragment = LaunchActivity.getLastFragment();
+            if (lastFragment != null) {
+                BulletinFactory.of(lastFragment).createSimpleBulletin(R.raw.forward, (arrayList2.size() == 1 && ((MessagesStorage.TopicKey) arrayList2.get(0)).dialogId == UserConfig.getInstance(this.currentAccount).getClientUserId()) ? LocaleController.getString(R.string.FwdMessageToSavedMessages) : (arrayList2.size() != 1 || ((MessagesStorage.TopicKey) arrayList2.get(0)).dialogId <= 0) ? (arrayList2.size() != 1 || ((MessagesStorage.TopicKey) arrayList2.get(0)).dialogId >= 0) ? LocaleController.formatPluralStringComma("FwdMessageToManyChats", arrayList2.size()) : LocaleController.formatString(R.string.FwdMessageToGroup, DialogObject.getShortName(((MessagesStorage.TopicKey) arrayList2.get(0)).dialogId)) : LocaleController.formatString(R.string.FwdMessageToUser, DialogObject.getShortName(((MessagesStorage.TopicKey) arrayList2.get(0)).dialogId))).show();
+            }
+        } else {
+            MessagesStorage.TopicKey topicKey = (MessagesStorage.TopicKey) arrayList2.get(0);
+            long j3 = topicKey.dialogId;
+            Bundle o = xu0.o("scrollToTopOnResume", true);
+            if (DialogObject.isEncryptedDialog(j3)) {
+                o.putInt("enc_id", DialogObject.getEncryptedChatId(j3));
+            } else if (DialogObject.isUserDialog(j3)) {
+                o.putLong("user_id", j3);
+            } else {
+                o.putLong("chat_id", -j3);
+            }
+            ChatActivity chatActivity = new ChatActivity(o);
+            if (topicKey.topicId != 0) {
+                ForumUtilities.applyTopic(chatActivity, topicKey);
+            }
+            if (this.parentActivity.presentFragment(chatActivity, true, false)) {
+                chatActivity.showFieldPanelForForward(true, arrayList);
+                if (topicKey.topicId != 0) {
+                    dialogsActivity.removeSelfFromStack();
+                }
+            } else {
+                dialogsActivity.finishFragment();
+            }
+        }
+        return true;
+    }
+
+    public static /* synthetic */ void H0() {
+        lambda$new$13();
+    }
+
+    public static /* synthetic */ void M0() {
+        lambda$new$11();
+    }
+
+    public static /* synthetic */ void E0(AudioPlayerAlert audioPlayerAlert, AlertDialog alertDialog, TLRPC.Document document, TLRPC.InputFile inputFile) {
+        audioPlayerAlert.lambda$onSubItemClick$22(alertDialog, document, inputFile);
+    }
+
+    public static /* synthetic */ void J0(AudioPlayerAlert audioPlayerAlert, AlertDialog alertDialog, TLObject tLObject) {
+        audioPlayerAlert.lambda$onSubItemClick$20(alertDialog, tLObject);
+    }
+
+    public static /* synthetic */ void S0(AudioPlayerAlert audioPlayerAlert, long j, boolean z, TLRPC.Document document, Runnable runnable) {
+        audioPlayerAlert.lambda$saveToProfile$34(j, z, document, runnable);
+    }
+
+    public static /* synthetic */ void k1(AudioPlayerAlert audioPlayerAlert, m43 m43Var, ValueAnimator valueAnimator) {
+        audioPlayerAlert.lambda$toggleLyrics$17(m43Var, valueAnimator);
+    }
+
+    public static /* synthetic */ void b1(AudioPlayerAlert audioPlayerAlert, im1 im1Var, float f, float f2) {
+        audioPlayerAlert.lambda$new$0(im1Var, f, f2);
+    }
+
+    public static /* synthetic */ void c1(AudioPlayerAlert audioPlayerAlert, float[] fArr, View view) {
+        audioPlayerAlert.lambda$new$3(fArr, view);
+    }
+
+    public static /* synthetic */ boolean r0(AudioPlayerAlert audioPlayerAlert, ArrayList arrayList, TLRPC.TL_document tL_document, MessageObject messageObject, DialogsActivity dialogsActivity, ArrayList arrayList2, CharSequence charSequence, boolean z, boolean z2, int i, int i2, TopicsFragment topicsFragment) {
+        return audioPlayerAlert.lambda$forward$58(arrayList, tL_document, messageObject, dialogsActivity, arrayList2, charSequence, z, z2, i, i2, topicsFragment);
+    }
+
+    private void toggleLyrics(boolean z) {
+        if (this.lyricsShown == z) {
+            return;
+        }
+        this.lyricsShown = z;
+        byte b = 2;
+        byte b2 = 1;
+        if (z) {
+            if (this.lyricsScreen == null) {
+                m43 m43Var = new m43(getContext(), this.resourcesProvider, new mn(this, b2));
+                this.lyricsScreen = m43Var;
+                m43Var.setOnSeek(new on(this, b));
+                this.lyricsScreen.setShowProgress(0.0f);
+                getContainer().addView(this.lyricsScreen, getContainer().indexOfChild(this.blurredView), LayoutHelper.createFrame(-1, -1.0f));
+            }
+            updateLyricsLayout();
+            this.lyricsScreen.setMediaGlow(mediaGlow());
+            this.lyricsScreen.setAllowSharing(!this.noforwards);
+            this.lyricsScreen.setTrack(MediaController.getInstance().getPlayingMessageObject());
+            updateLyricsPlayback();
+            this.lyricsScreen.setVisibility(0);
+            o43 o43Var = this.lyricsScreen.c;
+            o43Var.getClass();
+            o43Var.n0 = SystemClock.elapsedRealtime();
+            o43Var.o0 = true;
+            o43Var.invalidate();
+        }
+        updateLayout();
+        ValueAnimator valueAnimator = this.lyricsAnimator;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        final m43 m43Var2 = this.lyricsScreen;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.lyricsShowProgress, z ? 1.0f : 0.0f);
+        this.lyricsAnimator = ofFloat;
+        ofFloat.setDuration(z ? 320L : 200L);
+        this.lyricsAnimator.setInterpolator(z ? CubicBezierInterpolator.EASE_OUT_QUINT : CubicBezierInterpolator.EASE_OUT);
+        this.lyricsAnimator.addUpdateListener(new jd(this, m43Var2, b2));
+        this.lyricsAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animator) {
+                AudioPlayerAlert.this.lyricsAnimator = null;
+                if (AudioPlayerAlert.this.lyricsShown) {
+                    return;
+                }
+                m43Var2.setVisibility(8);
+                m43 m43Var3 = m43Var2;
+                o43 o43Var2 = m43Var3.c;
+                fi4 fi4Var = o43Var2.m1;
+                if (fi4Var != null) {
+                    fi4Var.a = true;
+                    o43Var2.m1 = null;
+                }
+                m43Var3.setMediaGlow(null);
+            }
+        });
+        this.lyricsAnimator.start();
+    }
+
+    public ej4 mediaGlow() {
+        if (this.mediaGlow == null && !this.mediaGlowReleased && ok4.a() == 2) {
+            this.mediaGlow = new ej4(new dj4() {
+                private ImageReceiver receiver() {
+                    if (AudioPlayerAlert.this.coverContainer == null) {
+                        return null;
+                    }
+                    return AudioPlayerAlert.this.coverContainer.getImageReceiver();
+                }
+
+                @Override
+                public float getBackgroundAlpha() {
+                    return 1.0f;
+                }
+
+                @Override
+                public View getInvalidateTarget() {
+                    return AudioPlayerAlert.this.playerLayout;
+                }
+
+                @Override
+                public Bitmap getPhotoBitmap() {
+                    ImageReceiver receiver = receiver();
+                    if (receiver == null) {
+                        return null;
+                    }
+                    return receiver.getBitmap();
+                }
+
+                @Override
+                public int getPhotoInvert() {
+                    ImageReceiver receiver = receiver();
+                    if (receiver == null) {
+                        return 0;
+                    }
+                    return receiver.getInvert();
+                }
+
+                @Override
+                public String getPhotoKey() {
+                    ImageReceiver receiver = receiver();
+                    if (receiver == null) {
+                        return null;
+                    }
+                    return receiver.getImageKey();
+                }
+
+                @Override
+                public int getPhotoOrientation() {
+                    ImageReceiver receiver = receiver();
+                    if (receiver == null) {
+                        return 0;
+                    }
+                    return receiver.getOrientation();
+                }
+
+                @Override
+                public final ImageReceiver getSideImage() {
+                    return null;
+                }
+
+                @Override
+                public final SurfaceView getVideoSurfaceView() {
+                    return null;
+                }
+
+                @Override
+                public TextureView getVideoTextureView() {
+                    return null;
+                }
+
+                @Override
+                public final boolean isActive() {
+                    return true;
+                }
+
+                @Override
+                public final boolean isAvailable() {
+                    return true;
+                }
+
+                @Override
+                public boolean isMusic() {
+                    return true;
+                }
+
+                @Override
+                public final boolean isSideVideo() {
+                    return false;
+                }
+
+                @Override
+                public boolean isVideo() {
+                    return false;
+                }
+            });
+        }
+        return this.mediaGlow;
+    }
+
+    public void destroyMediaGlow() {
+        this.mediaGlowReleased = true;
+        m43 m43Var = this.lyricsScreen;
+        if (m43Var != null) {
+            m43Var.setMediaGlow(null);
+        }
+        ej4 ej4Var = this.mediaGlow;
+        if (ej4Var != null) {
+            if (!ej4Var.L) {
+                ej4Var.f();
+                Bitmap[] bitmapArr = (Bitmap[]) ej4Var.g.b;
+                for (int i = 0; i < bitmapArr.length; i++) {
+                    Bitmap bitmap = bitmapArr[i];
+                    if (bitmap != null) {
+                        bitmap.recycle();
+                        bitmapArr[i] = null;
+                    }
+                }
+                Bitmap[] bitmapArr2 = (Bitmap[]) ej4Var.h.b;
+                for (int i2 = 0; i2 < bitmapArr2.length; i2++) {
+                    Bitmap bitmap2 = bitmapArr2[i2];
+                    if (bitmap2 != null) {
+                        bitmap2.recycle();
+                        bitmapArr2[i2] = null;
+                    }
+                }
+                ej4Var.L = true;
+            }
+            this.mediaGlow = null;
+        }
+    }
+
+    private long playbackPositionMs(MessageObject messageObject) {
+        long progressMs = MediaController.getInstance().getProgressMs(messageObject);
+        if (progressMs >= 0) {
+            return progressMs;
+        }
+        int i = messageObject.audioPlayerDuration;
+        return (long) (messageObject.audioProgress * (i > 0 ? i : messageObject.getDuration()) * 1000.0d);
+    }
+
+    public int playerHeight() {
+        int i;
+        int i2;
+        int[] iArr = g73.a;
+        if (SharedConfig.md3Player) {
+            i = 198;
+            i2 = 62;
+        } else {
+            i = 179;
+            i2 = 52;
+        }
+        if (isMyList() || this.noforwards) {
+            i2 = 0;
+        }
+        return i + i2;
+    }
+
+    public void updateLyricsLayout() {
+        m43 m43Var = this.lyricsScreen;
+        if (m43Var != null) {
+            m43Var.setPlayerTop(this.playerLayout.getTop() + this.containerView.getTop());
+            this.lyricsScreen.setTranslationY(this.containerView.getTranslationY());
+        }
+    }
+
+    public void updateLyricsPlayback() {
+        MessageObject playingMessageObject;
+        if (!this.lyricsShown || this.lyricsScreen == null || (playingMessageObject = MediaController.getInstance().getPlayingMessageObject()) == null) {
+            return;
+        }
+        m43 m43Var = this.lyricsScreen;
+        long playbackPositionMs = playbackPositionMs(playingMessageObject);
+        boolean z = !MediaController.getInstance().isMessagePaused();
+        float playbackSpeed = MediaController.getInstance().getPlaybackSpeed(true);
+        o43 o43Var = m43Var.c;
+        o43Var.h0 = playbackPositionMs;
+        o43Var.i0 = SystemClock.elapsedRealtime();
+        o43Var.j0 = z;
+        if (playbackSpeed <= 0.0f) {
+            playbackSpeed = 1.0f;
+        }
+        o43Var.k0 = playbackSpeed;
+        o43Var.invalidate();
     }
 }

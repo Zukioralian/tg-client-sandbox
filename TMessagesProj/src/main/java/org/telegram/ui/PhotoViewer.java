@@ -1623,6 +1623,16 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
             videoPlayer.seekTo(position);
         }
         updateVideoPlayerTime();
+        ej4 ej4Var = this.mediaGlow;
+        if (ej4Var.L || !ej4Var.n()) {
+            return;
+        }
+        if (!ej4Var.M) {
+            ej4Var.c(ej4Var.C);
+        } else {
+            ej4Var.G = 6;
+            ej4Var.y(120L);
+        }
     }
 
     private boolean isVideoPlaying() {
@@ -2069,6 +2079,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         }
     };
     private ImageReceiver rightImage = new ImageReceiver();
+    private final ej4 mediaGlow;
     private BlurringShader.ThumbBlurer leftBlur = new BlurringShader.ThumbBlurer(1, this::invalidateBlur);
     private BlurringShader.ThumbBlurer centerBlur = new BlurringShader.ThumbBlurer(1, this::invalidateBlur);
     private BlurringShader.ThumbBlurer rightBlur = new BlurringShader.ThumbBlurer(1, this::invalidateBlur);
@@ -4326,6 +4337,105 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         blackPaint.setColor(0xff000000);
         videoFrameBitmapPaint.setColor(0xffffffff);
         centerImage.setFileLoadingPriority(FileLoader.PRIORITY_HIGH);
+        this.mediaGlow = new ej4(new dj4() {
+            @Override
+            public float getBackgroundAlpha() {
+                if (PhotoViewer.this.backgroundDrawable == null) {
+                    return 1.0f;
+                }
+                return PhotoViewer.this.backgroundDrawable.getAlpha() / 255.0f;
+            }
+
+            @Override
+            public View getInvalidateTarget() {
+                FrameLayoutDrawer frameLayoutDrawer = PhotoViewer.this.containerView;
+                PhotoViewer photoViewer = PhotoViewer.this;
+                return frameLayoutDrawer != null ? photoViewer.containerView : photoViewer.windowView;
+            }
+
+            @Override
+            public Bitmap getPhotoBitmap() {
+                ImageReceiver imageReceiver = PhotoViewer.this.centerImage;
+                if (imageReceiver == null) {
+                    return null;
+                }
+                return imageReceiver.getBitmap();
+            }
+
+            @Override
+            public int getPhotoInvert() {
+                ImageReceiver imageReceiver = PhotoViewer.this.centerImage;
+                if (imageReceiver == null) {
+                    return 0;
+                }
+                return imageReceiver.getInvert();
+            }
+
+            @Override
+            public String getPhotoKey() {
+                ImageReceiver imageReceiver = PhotoViewer.this.centerImage;
+                if (imageReceiver == null) {
+                    return null;
+                }
+                return imageReceiver.getImageKey();
+            }
+
+            @Override
+            public int getPhotoOrientation() {
+                ImageReceiver imageReceiver = PhotoViewer.this.centerImage;
+                if (imageReceiver == null) {
+                    return 0;
+                }
+                return imageReceiver.getOrientation();
+            }
+
+            @Override
+            public ImageReceiver getSideImage() {
+                return PhotoViewer.this.sideImage;
+            }
+
+            @Override
+            public SurfaceView getVideoSurfaceView() {
+                if (PhotoViewer.this.usedSurfaceView) {
+                    return PhotoViewer.this.videoSurfaceView;
+                }
+                return null;
+            }
+
+            @Override
+            public TextureView getVideoTextureView() {
+                TextureView textureView = PhotoViewer.this.changedTextureView;
+                return (textureView == null || !textureView.isAvailable()) ? PhotoViewer.this.videoTextureView : PhotoViewer.this.changedTextureView;
+            }
+
+            @Override
+            public boolean isActive() {
+                return PhotoViewer.this.isVideoPlaying() && PhotoViewer.this.isVisible && !PhotoViewer.this.isInline && PhotoViewer.this.pipSession == null;
+            }
+
+            @Override
+            public boolean isAvailable() {
+                return PhotoViewer.this.imagesArrLocals.isEmpty() && PhotoViewer.this.currentEditMode == 0;
+            }
+
+            @Override
+            public final boolean isMusic() {
+                return false;
+            }
+
+            @Override
+            public boolean isSideVideo() {
+                ImageReceiver imageReceiver = PhotoViewer.this.sideImage;
+                ImageReceiver imageReceiver2 = PhotoViewer.this.leftImage;
+                PhotoViewer photoViewer = PhotoViewer.this;
+                return imageReceiver == imageReceiver2 ? photoViewer.leftImageIsVideo : photoViewer.rightImageIsVideo;
+            }
+
+            @Override
+            public boolean isVideo() {
+                return PhotoViewer.this.centerImageIsVideo || PhotoViewer.this.isCurrentVideo;
+            }
+        });
     }
 
     @SuppressWarnings("unchecked")
@@ -10776,6 +10886,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                         textureUploaded = true;
                         containerView.invalidate();
                     }
+                    mediaGlow.r();
                     // back from PiP: the transition starts once the viewer's texture has a frame,
                     // and the window's frame shown over a paused video goes with the first one
                     if (!usedSurfaceView) {
@@ -18861,6 +18972,27 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     public void destroyPhotoViewer() {
         if (parentActivity == null || windowView == null) {
             return;
+        }
+        ej4 ej4Var = this.mediaGlow;
+        if (!ej4Var.L) {
+            ej4Var.f();
+            Bitmap[] bitmapArr = (Bitmap[]) ej4Var.g.b;
+            for (int i = 0; i < bitmapArr.length; i++) {
+                Bitmap bitmap = bitmapArr[i];
+                if (bitmap != null) {
+                    bitmap.recycle();
+                    bitmapArr[i] = null;
+                }
+            }
+            Bitmap[] bitmapArr2 = (Bitmap[]) ej4Var.h.b;
+            for (int i2 = 0; i2 < bitmapArr2.length; i2++) {
+                Bitmap bitmap2 = bitmapArr2[i2];
+                if (bitmap2 != null) {
+                    bitmap2.recycle();
+                    bitmapArr2[i2] = null;
+                }
+            }
+            ej4Var.L = true;
         }
         if (pipSession != null) {
             final PipSession session = pipSession;

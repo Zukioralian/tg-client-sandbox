@@ -1,6 +1,9 @@
 package org.telegram.ui.Opexgram;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.UniversalFragment;
 import org.telegram.ui.Components.UniversalRecyclerView;
+import org.telegram.ui.ProfileActivity;
 
 public final /* synthetic */ class yj implements n01 {
     public final /* synthetic */ byte a;
@@ -37,6 +40,12 @@ public final /* synthetic */ class yj implements n01 {
                 if (universalRecyclerView != null) {
                     universalRecyclerView.adapter.update(true);
                 }
+                break;
+            case 16:
+                ((ArrayList) obj2).add((TLRPC.User) obj);
+                break;
+            case 17:
+                ((ProfileActivity) obj2).lambda$openAddMember$101((TLRPC.User) obj);
                 break;
         }
     }

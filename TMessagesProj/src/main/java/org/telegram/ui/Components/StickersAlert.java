@@ -2806,7 +2806,7 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
                 this.stickerPreviewLayout.setLayoutParams(layoutParams);
                 this.stickerPreviewLayout.setVisibility(0);
                 AnimatorSet animatorSet = new AnimatorSet();
-                animatorSet.playTogether(ObjectAnimator.ofFloat(this.stickerPreviewLayout, (Property<FrameLayout, Float>) View.ALPHA, 0.0f, 1.0f));
+                animatorSet.playTogether(ObjectAnimator.ofFloat(this.stickerPreviewLayout, View.ALPHA, 0.0f, 1.0f));
                 animatorSet.setDuration(200L);
                 animatorSet.start();
                 return;
@@ -2843,7 +2843,7 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
             this.stickerPreviewLayout.setLayoutParams(layoutParams2);
             this.stickerPreviewLayout.setVisibility(0);
             AnimatorSet animatorSet2 = new AnimatorSet();
-            animatorSet2.playTogether(ObjectAnimator.ofFloat(this.stickerPreviewLayout, (Property<FrameLayout, Float>) View.ALPHA, 0.0f, 1.0f));
+            animatorSet2.playTogether(ObjectAnimator.ofFloat(this.stickerPreviewLayout, View.ALPHA, 0.0f, 1.0f));
             animatorSet2.setDuration(200L);
             animatorSet2.start();
         }

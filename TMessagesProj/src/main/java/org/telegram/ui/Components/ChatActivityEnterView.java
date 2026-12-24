@@ -21316,9 +21316,6 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
     }
 
         public void lambda$createSenderSelectView$34(final SimpleAvatarView simpleAvatarView, int[] iArr, SenderSelectPopup.SenderView senderView) {
-        gy5 gy5Var;
-        float f;
-        gy5 gy5Var2;
         if (this.senderSelectPopupWindow == null) {
             return;
         }
@@ -21356,7 +21353,15 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         simpleAvatarView.setPivotY(0.0f);
         simpleAvatarView.setScaleX(0.75f);
         simpleAvatarView.setScaleY(0.75f);
-        simpleAvatarView.getViewTreeObserver().addOnDrawListener(new AnonymousClass41(simpleAvatarView, senderView));
+        simpleAvatarView.getViewTreeObserver().addOnDrawListener(new ViewTreeObserver.OnDrawListener() {
+            @Override
+            public void onDraw() {
+                simpleAvatarView.post(() -> {
+                    simpleAvatarView.getViewTreeObserver().removeOnDrawListener(this);
+                    senderView.avatar.setHideAvatar(true);
+                });
+            }
+        });
         dialog.show();
         if (!this.isLiveComment) {
             this.senderSelectView.setScaleX(1.0f);
@@ -21364,99 +21369,96 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
         }
         this.senderSelectView.setAlpha(1.0f);
         SenderSelectPopup senderSelectPopup = this.senderSelectPopupWindow;
-        boolean z = this.isLiveComment;
-        dm1 dm1Var = im1.o;
-        if (z) {
-            gy5Var = null;
-        } else {
-            gy5 gy5Var3 = new gy5(this.senderSelectView, dm1Var);
-            gy5Var3.u = nv1.f(0.5f, 750.0f, 1.0f);
-            gy5Var = gy5Var3;
-        }
-        boolean z2 = this.isLiveComment;
-        dm1 dm1Var2 = im1.p;
-        if (z2) {
-            f = f3;
-            gy5Var2 = null;
-        } else {
-            f = f3;
-            gy5 gy5Var4 = new gy5(this.senderSelectView, dm1Var2);
-            gy5Var4.u = nv1.f(0.5f, 750.0f, 1.0f);
-            gy5Var2 = gy5Var4;
-        }
-        gy5 gy5Var5 = new gy5(this.senderSelectView, im1.t);
-        gy5Var5.u = nv1.f(0.0f, 750.0f, 1.0f);
-        final byte b = 0;
-        final float f5 = f;
-        gy5Var5.a(new gm1(this) { // from class: qj0
-            public final /* synthetic */ ChatActivityEnterView b;
+        float translationStiffness = 700f;
+        senderSelectPopup.startDismissAnimation(
+                this.isLiveComment ? null :
+                new SpringAnimation(this.senderSelectView, DynamicAnimation.SCALE_X)
+                        .setSpring(new SpringForce(0.5f)
+                                .setStiffness(SenderSelectPopup.SPRING_STIFFNESS)
+                                .setDampingRatio(SpringForce.DAMPING_RATIO_NO_BOUNCY)),
+                this.isLiveComment ? null :
+                new SpringAnimation(this.senderSelectView, DynamicAnimation.SCALE_Y)
+                        .setSpring(new SpringForce(0.5f)
+                                .setStiffness(SenderSelectPopup.SPRING_STIFFNESS)
+                                .setDampingRatio(SpringForce.DAMPING_RATIO_NO_BOUNCY)),
+                new SpringAnimation(this.senderSelectView, DynamicAnimation.ALPHA)
+                        .setSpring(new SpringForce(0f)
+                                .setStiffness(SenderSelectPopup.SPRING_STIFFNESS)
+                                .setDampingRatio(SpringForce.DAMPING_RATIO_NO_BOUNCY))
+                        .addEndListener((animation, canceled, value, velocity) -> {
+                            if (dialog.isShowing()) {
+                                simpleAvatarView.setTranslationX(f2);
+                                simpleAvatarView.setTranslationY(f3);
+                                this.senderSelectView.setProgress(0, false);
+                                if (!this.isLiveComment) {
+                                    this.senderSelectView.setScaleX(1);
+                                    this.senderSelectView.setScaleY(1);
+                                }
+                                this.senderSelectView.setAlpha(1);
+                                this.senderSelectView.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+                                    @Override
+                                    public boolean onPreDraw() {
+                                        ChatActivityEnterView.this.senderSelectView.getViewTreeObserver().removeOnPreDrawListener(this);
+                                        ChatActivityEnterView.this.senderSelectView.postDelayed(dialog::dismiss, 100);
+                                        return true;
+                                    }
+                                });
+                            }
+                        }),
+                new SpringAnimation(simpleAvatarView, DynamicAnimation.TRANSLATION_X)
+                        .setStartValue(MathUtils.clamp(dp2, f2 - dp(6), dp2))
+                        .setSpring(new SpringForce(f2)
+                                .setStiffness(translationStiffness)
+                                .setDampingRatio(SpringForce.DAMPING_RATIO_LOW_BOUNCY))
+                        .setMinValue(f2 - dp(6)),
+                new SpringAnimation(simpleAvatarView, DynamicAnimation.TRANSLATION_Y)
+                        .setStartValue(MathUtils.clamp(f4, f4, f3 + dp(6)))
+                        .setSpring(new SpringForce(f3)
+                                .setStiffness(translationStiffness)
+                                .setDampingRatio(SpringForce.DAMPING_RATIO_LOW_BOUNCY))
+                        .setMaxValue(f3 + dp(6))
+                        .addUpdateListener(new DynamicAnimation.OnAnimationUpdateListener() {
+                            boolean performedHapticFeedback = false;
 
-            {
-                this.b = this;
-            }
-
-            @Override // org.telegram.ui.Opexgram.gm1
-            public final void onAnimationEnd(im1 im1Var, boolean z3, float f6, float f7) {
-                switch (b) {
-                    case 0:
-                        this.b.lambda$createSenderSelectView$32(dialog, simpleAvatarView, f2, f5, im1Var, z3, f6, f7);
-                        break;
-                    default:
-                        this.b.lambda$createSenderSelectView$33(dialog, simpleAvatarView, f2, f5, im1Var, z3, f6, f7);
-                        break;
-                }
-            }
-        });
-        gy5 gy5Var6 = new gy5(simpleAvatarView, im1.m);
-        gy5Var6.b = fv8.a(dp2, f2 - AndroidUtilities.dp(6.0f), dp2);
-        gy5Var6.c = true;
-        gy5Var6.u = nv1.f(f2, 700.0f, 0.75f);
-        gy5Var6.h = f2 - AndroidUtilities.dp(6.0f);
-        gy5 gy5Var7 = new gy5(simpleAvatarView, im1.n);
-        gy5Var7.b = fv8.a(f4, f4, AndroidUtilities.dp(6.0f) + f5);
-        gy5Var7.c = true;
-        gy5Var7.u = nv1.f(f5, 700.0f, 0.75f);
-        gy5Var7.g = AndroidUtilities.dp(6.0f) + f5;
-        gy5Var7.b(new hm1() { // from class: org.telegram.ui.Components.ChatActivityEnterView.43
-            boolean performedHapticFeedback = false;
-
-            @Override // org.telegram.ui.Opexgram.hm1
-            public void onAnimationUpdate(im1 im1Var, float f6, float f7) {
-                if (this.performedHapticFeedback || f6 < f5) {
-                    return;
-                }
-                this.performedHapticFeedback = true;
-                try {
-                    simpleAvatarView.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
-                }
-            }
-        });
-        final byte b2 = 1;
-        gy5Var7.a(new gm1(this) { // from class: qj0
-            public final /* synthetic */ ChatActivityEnterView b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // org.telegram.ui.Opexgram.gm1
-            public final void onAnimationEnd(im1 im1Var, boolean z3, float f6, float f7) {
-                switch (b2) {
-                    case 0:
-                        this.b.lambda$createSenderSelectView$32(dialog, simpleAvatarView, f2, f5, im1Var, z3, f6, f7);
-                        break;
-                    default:
-                        this.b.lambda$createSenderSelectView$33(dialog, simpleAvatarView, f2, f5, im1Var, z3, f6, f7);
-                        break;
-                }
-            }
-        });
-        gy5 gy5Var8 = new gy5(simpleAvatarView, dm1Var);
-        gy5Var8.u = nv1.f(scaleX, 1000.0f, 1.0f);
-        gy5 gy5Var9 = new gy5(simpleAvatarView, dm1Var2);
-        gy5Var9.u = nv1.f(scaleX, 1000.0f, 1.0f);
-        senderSelectPopup.startDismissAnimation(gy5Var, gy5Var2, gy5Var5, gy5Var6, gy5Var7, gy5Var8, gy5Var9);
+                            @Override
+                            public void onAnimationUpdate(DynamicAnimation animation, float value, float velocity) {
+                                if (!performedHapticFeedback && value >= f3) {
+                                    performedHapticFeedback = true;
+                                    try {
+                                        simpleAvatarView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                                    } catch (Exception ignored) {
+                                    }
+                                }
+                            }
+                        })
+                        .addEndListener((animation, canceled, value, velocity) -> {
+                            if (dialog.isShowing()) {
+                                simpleAvatarView.setTranslationX(f2);
+                                simpleAvatarView.setTranslationY(f3);
+                                this.senderSelectView.setProgress(0, false);
+                                if (!this.isLiveComment) {
+                                    this.senderSelectView.setScaleX(1);
+                                    this.senderSelectView.setScaleY(1);
+                                }
+                                this.senderSelectView.setAlpha(1);
+                                this.senderSelectView.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
+                                    @Override
+                                    public boolean onPreDraw() {
+                                        ChatActivityEnterView.this.senderSelectView.getViewTreeObserver().removeOnPreDrawListener(this);
+                                        ChatActivityEnterView.this.senderSelectView.postDelayed(dialog::dismiss, 100);
+                                        return true;
+                                    }
+                                });
+                            }
+                        }),
+                new SpringAnimation(simpleAvatarView, DynamicAnimation.SCALE_X)
+                        .setSpring(new SpringForce(scaleX)
+                                .setStiffness(1000f)
+                                .setDampingRatio(SpringForce.DAMPING_RATIO_NO_BOUNCY)),
+                new SpringAnimation(simpleAvatarView, DynamicAnimation.SCALE_Y)
+                        .setSpring(new SpringForce(scaleX)
+                                .setStiffness(1000f)
+                                .setDampingRatio(SpringForce.DAMPING_RATIO_NO_BOUNCY)));
     }
 
         public void lambda$openAiEditorFor$66(boolean z) {

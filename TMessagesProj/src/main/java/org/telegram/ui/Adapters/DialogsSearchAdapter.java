@@ -2614,7 +2614,7 @@ public static void a(int p0) {
         int i2 = (arrayList.isEmpty() && this.sponsoredPeers.isEmpty()) ? 0 : size2 + size;
         int min = Math.min(3, size2) + size;
         boolean z = getItemCount() > ((this.globalSearchCollapsed ? min : i2) + i) + 1;
-        yc1 yc1Var = this.itemAnimator;
+        DefaultItemAnimator yc1Var = this.itemAnimator;
         if (yc1Var != null) {
             yc1Var.setAddDuration(z ? 45L : 200L);
             this.itemAnimator.setRemoveDuration(z ? 80L : 200L);

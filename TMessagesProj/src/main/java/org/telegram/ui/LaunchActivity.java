@@ -258,6 +258,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
@@ -267,6 +268,7 @@ import android.content.DialogInterface;
 import android.graphics.Point;
 import android.media.AudioAttributes;
 import org.telegram.ui.Opexgram.a01;
+import org.telegram.ui.Opexgram.wr2;
 import org.telegram.ui.Opexgram.a02;
 import org.telegram.ui.Opexgram.b52;
 import org.telegram.ui.Opexgram.b9;
@@ -9659,14 +9661,17 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
             return;
         }
         TLRPC.TL_wallPaper tL_wallPaper2 = (TLRPC.TL_wallPaper) tLObject;
+        Object object;
         if (tL_wallPaper2.pattern) {
             String str = tL_wallPaper2.slug;
             TLRPC.WallPaperSettings wallPaperSettings = tL_wallPaper.settings;
-            WallpapersListActivity.ColorWallpaper colorWallpaper = new WallpapersListActivity.ColorWallpaper(str, wallPaperSettings.background_color, wallPaperSettings.second_background_color, wallPaperSettings.third_background_color, wallPaperSettings.fourth_background_color, AndroidUtilities.getWallpaperRotation(wallPaperSettings.rotation, false), r11.intensity / 100.0f, tL_wallPaper.settings.motion, null);
+            WallpapersListActivity.ColorWallpaper colorWallpaper = new WallpapersListActivity.ColorWallpaper(str, wallPaperSettings.background_color, wallPaperSettings.second_background_color, wallPaperSettings.third_background_color, wallPaperSettings.fourth_background_color, AndroidUtilities.getWallpaperRotation(wallPaperSettings.rotation, false), wallPaperSettings.intensity / 100.0f, tL_wallPaper.settings.motion, null);
             colorWallpaper.pattern = tL_wallPaper2;
-            tL_wallPaper2 = colorWallpaper;
+            object = colorWallpaper;
+        } else {
+            object = tL_wallPaper2;
         }
-        ThemePreviewActivity themePreviewActivity = new ThemePreviewActivity(tL_wallPaper2, null, true, false);
+        ThemePreviewActivity themePreviewActivity = new ThemePreviewActivity(object, null, true, false);
         TLRPC.WallPaperSettings wallPaperSettings2 = tL_wallPaper.settings;
         themePreviewActivity.setInitialModes(wallPaperSettings2.blur, wallPaperSettings2.motion, wallPaperSettings2.intensity);
         lambda$runLinkRequest$105(themePreviewActivity);

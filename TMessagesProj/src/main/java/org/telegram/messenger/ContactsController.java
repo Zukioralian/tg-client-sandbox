@@ -3390,7 +3390,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
             for (int i = 0; i < size; i++) {
                 TLRPC.User user = getMessagesController().getUser(Long.valueOf(((TLRPC.TL_contact) arrayList.get(i)).user_id));
                 if (user != null && !TextUtils.isEmpty(user.phone)) {
-                    Contact contact = (Contact) hashMap.get(user.phone.substring(Math.max(0, r3.length() - 7)));
+                    Contact contact = (Contact) hashMap.get(user.phone.substring(Math.max(0, user.phone.length() - 7)));
                     if (contact == null) {
                         String letter = Contact.getLetter(user.first_name, user.last_name);
                         ArrayList arrayList3 = (ArrayList) hashMap2.get(letter);
@@ -3421,7 +3421,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
         Vector vector = (Vector) tLObject;
         if (!vector.objects.isEmpty()) {
             ArrayList<TLRPC.User> arrayList = new ArrayList<>();
-            ArrayList<T> arrayList2 = vector.objects;
+            ArrayList arrayList2 = vector.objects;
             int size = arrayList2.size();
             int i = 0;
             while (i < size) {
@@ -3663,13 +3663,13 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
             getUserConfig().saveConfig(false);
         }
         int i2 = 0;
-        final boolean z3 = false;
+        final boolean[] z3 = {false};
         while (i2 < arrayList.size()) {
             TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList.get(i2);
             if (MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(tL_contact.user_id)) == null && tL_contact.user_id != getUserConfig().getClientUserId()) {
                 arrayList.remove(i2);
                 i2--;
-                z3 = true;
+                z3[0] = true;
             }
             i2++;
         }
@@ -3698,13 +3698,13 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
             TLRPC.User user = (TLRPC.User) m33Var2.f(tL_contact2.user_id);
             if (user == null) {
                 arrayList4 = arrayList5;
-                z2 = z3;
+                z2 = z3[0];
             } else {
-                z2 = z3;
+                z2 = z3[0];
                 concurrentHashMap.put(Long.valueOf(tL_contact2.user_id), tL_contact2);
                 if (hashMap != null && !TextUtils.isEmpty(user.phone)) {
                     hashMap.put(user.phone, tL_contact2);
-                    hashMap2.put(user.phone.substring(Math.max(0, r9.length() - 7)), tL_contact2);
+                    hashMap2.put(user.phone.substring(Math.max(0, user.phone.length() - 7)), tL_contact2);
                 }
                 String firstName = UserObject.getFirstName(user);
                 if (firstName.length() > 1) {
@@ -3739,7 +3739,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
             }
             i3++;
             m33Var2 = m33Var;
-            z3 = z2;
+            z3[0] = z2;
         }
         Collections.sort(arrayList3, new nz(localeCollator, (byte) 5));
         Collections.sort(arrayList4, new nz(localeCollator, (byte) 6));
@@ -3747,7 +3747,7 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
         AndroidUtilities.runOnUIThread(new Runnable() { // from class: n11
             @Override // java.lang.Runnable
             public final void run() {
-                ContactsController.this.lambda$processLoadedContacts$34(arrayList, concurrentHashMap, hashMap3, hashMap4, arrayList3, arrayList8, i, z, z3);
+                ContactsController.this.lambda$processLoadedContacts$34(arrayList, concurrentHashMap, hashMap3, hashMap4, arrayList3, arrayList8, i, z, z3[0]);
             }
         });
         if (!this.delayedContactsUpdate.isEmpty() && this.contactsLoaded && this.contactsBookLoaded) {

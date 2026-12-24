@@ -838,6 +838,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int numberSectionRow;
     private int numberRow;
     private int idRow;
+    private int joinDateRow;
+    private int subscriptionRow;
     public int birthdayRow;
     private int setUsernameRow;
     private int bioRow;
@@ -18779,6 +18781,16 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) tLObject, (Object) tL_error, (Object) iArr, (byte) 16));
     }
 
+        public /* synthetic */ void lambda$openAddMember$101(TLRPC.User user) {
+        for (int i = 0; i < this.chatInfo.participants.participants.size(); i++) {
+            if (this.chatInfo.participants.participants.get(i).user_id == user.id) {
+                this.chatInfo.participants.participants.remove(i);
+                updateListAnimated(true);
+                return;
+            }
+        }
+    }
+
         public /* synthetic */ void lambda$openAddMember$103(ArrayList arrayList, int i) {
         TLRPC.ChatParticipants chatParticipants;
         HashSet hashSet = new HashSet();
@@ -18789,7 +18801,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 hashSet.add(Long.valueOf(this.chatInfo.participants.participants.get(i2).user_id));
             }
         }
-        getMessagesController().addUsersToChat(this.currentChat, this, arrayList, i, new yj(arrayList2, (byte) 16), new yj(this, (byte) 17), new wv4((Object) this, (Object) arrayList2, (Object) hashSet, (byte) 4));
+        yj yjVar = new yj(arrayList2, (byte) 16);
+        yj yjVar2 = new yj(this, (byte) 17);
+        getMessagesController().addUsersToChat(this.currentChat, this, arrayList, i, user -> yjVar.accept(user), user -> yjVar2.accept(user), new wv4((Object) this, (Object) arrayList2, (Object) hashSet, (byte) 4));
     }
 
         public /* synthetic */ void lambda$createView$20(Canvas canvas, RectF rectF, Float f, Float f2, Float f3) {
@@ -18895,7 +18909,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
         int i = Build.VERSION.SDK_INT;
         if (i >= 24) {
-            fromFile = FileProvider.c(activity, ApplicationLoader.getApplicationId() + ".provider", file);
+            fromFile = FileProvider.getUriForFile(activity, ApplicationLoader.getApplicationId() + ".provider", file);
         } else {
             fromFile = Uri.fromFile(file);
         }
@@ -18953,7 +18967,29 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         TLRPC.TL_chatBannedRights tL_chatBannedRights = chat.default_banned_rights;
         TLRPC.ChannelParticipant channelParticipant = this.currentChannelParticipant;
         ChatRightsEditActivity chatRightsEditActivity = new ChatRightsEditActivity(j, j2, null, tL_chatBannedRights, channelParticipant != null ? channelParticipant.banned_rights : null, "", 1, true, false, null);
-        chatRightsEditActivity.setDelegate(new AnonymousClass20(chat, chatRightsEditActivity));
+        chatRightsEditActivity.setDelegate(new ChatRightsEditActivity.ChatRightsEditActivityDelegate() {
+            @Override
+            public void didSetRights(int rights, TLRPC.TL_chatAdminRights rightsAdmin, TLRPC.TL_chatBannedRights rightsBanned, String rank) {
+                removeSelfFromStack();
+                TLRPC.User user = getMessagesController().getUser(userId);
+                if (user != null && chat != null && userId != 0 && chatRightsEditActivity != null && chatRightsEditActivity.banning && chatRightsEditActivity.getParentLayout() != null) {
+                    for (BaseFragment fragment : chatRightsEditActivity.getParentLayout().getFragmentStack()) {
+                        if (fragment instanceof ChannelAdminLogActivity) {
+                            ((ChannelAdminLogActivity) fragment).reloadLastMessages();
+                            AndroidUtilities.runOnUIThread(() -> {
+                                BulletinFactory.createRemoveFromChatBulletin(fragment, user, chat.title).show();
+                            });
+                            return;
+                        }
+                    }
+                }
+            }
+
+            @Override
+            public void didChangeOwner(TLRPC.User user) {
+                undoView.showWithAction(-chatId, currentChat.megagroup ? UndoView.ACTION_OWNER_TRANSFERED_GROUP : UndoView.ACTION_OWNER_TRANSFERED_CHANNEL, user);
+            }
+        });
         presentFragment(chatRightsEditActivity);
     }
 

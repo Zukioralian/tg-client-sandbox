@@ -4350,7 +4350,7 @@ public class MessagesStorage extends BaseController {
                             }
                         }
                         if (secretChatsMap != null) {
-                            for (LinkedHashMap.Entry<Integer, Long> entry : secretChatsMap.entrySet()) {
+                            for (Map.Entry<Integer, Long> entry : secretChatsMap.entrySet()) {
                                 filter.pinnedDialogs.put(entry.getValue(), filter.pinnedDialogs.size());
                             }
                         }
@@ -20667,66 +20667,75 @@ public class MessagesStorage extends BaseController {
         public /* synthetic */ void lambda$updateMessageCustomParams$130(TLRPC.Message message, long j) {
         SQLitePreparedStatement sQLitePreparedStatement = null;
         try {
-            try {
-                this.database.beginTransaction();
-                TLRPC.Message messageWithCustomParamsOnlyInternal = getMessageWithCustomParamsOnlyInternal(message.id, j);
-                MessageCustomParamsHelper.copyParams(message, messageWithCustomParamsOnlyInternal);
-                int i = 0;
-                while (i < 2) {
-                    SQLiteDatabase sQLiteDatabase = this.database;
-                    SQLitePreparedStatement executeFast = i == 0 ? sQLiteDatabase.executeFast("UPDATE messages_v2 SET custom_params = ? WHERE mid = ? AND uid = ?") : sQLiteDatabase.executeFast("UPDATE messages_topics SET custom_params = ? WHERE mid = ? AND uid = ?");
-                    try {
-                        executeFast.requery();
-                        NativeByteBuffer writeLocalParams = MessageCustomParamsHelper.writeLocalParams(messageWithCustomParamsOnlyInternal);
-                        if (writeLocalParams != null) {
-                            executeFast.bindByteBuffer(1, writeLocalParams);
-                        } else {
-                            executeFast.bindNull(1);
-                        }
-                        executeFast.bindInteger(2, message.id);
-                        executeFast.bindLong(3, j);
-                        executeFast.step();
-                        executeFast.dispose();
-                        if (writeLocalParams != null) {
-                            writeLocalParams.reuse();
-                        }
-                        i++;
-                    } catch (Exception e) {
-                        e = e;
-                        sQLitePreparedStatement = executeFast;
-                        checkSQLException(e);
-                        SQLiteDatabase sQLiteDatabase2 = this.database;
-                        if (sQLiteDatabase2 != null) {
-                            sQLiteDatabase2.commitTransaction();
-                        }
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                            return;
-                        }
-                        return;
-                    } catch (Throwable th) {
-                        th = th;
-                        sQLitePreparedStatement = executeFast;
-                        SQLiteDatabase sQLiteDatabase3 = this.database;
-                        if (sQLiteDatabase3 != null) {
-                            sQLiteDatabase3.commitTransaction();
-                        }
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                        }
-                        throw th;
+            this.database.beginTransaction();
+            TLRPC.Message messageWithCustomParamsOnlyInternal = getMessageWithCustomParamsOnlyInternal(message.id, j);
+            MessageCustomParamsHelper.copyParams(message, messageWithCustomParamsOnlyInternal);
+            int i = 0;
+            while (i < 2) {
+                SQLiteDatabase sQLiteDatabase = this.database;
+                SQLitePreparedStatement executeFast = i == 0 ? sQLiteDatabase.executeFast("UPDATE messages_v2 SET custom_params = ? WHERE mid = ? AND uid = ?") : sQLiteDatabase.executeFast("UPDATE messages_topics SET custom_params = ? WHERE mid = ? AND uid = ?");
+                try {
+                    executeFast.requery();
+                    NativeByteBuffer writeLocalParams = MessageCustomParamsHelper.writeLocalParams(messageWithCustomParamsOnlyInternal);
+                    if (writeLocalParams != null) {
+                        executeFast.bindByteBuffer(1, writeLocalParams);
+                    } else {
+                        executeFast.bindNull(1);
                     }
+                    executeFast.bindInteger(2, message.id);
+                    executeFast.bindLong(3, j);
+                    executeFast.step();
+                    executeFast.dispose();
+                    if (writeLocalParams != null) {
+                        writeLocalParams.reuse();
+                    }
+                    i++;
+                } catch (Exception e) {
+                    sQLitePreparedStatement = executeFast;
+                    checkSQLException(e);
+                    SQLiteDatabase sQLiteDatabase2 = this.database;
+                    if (sQLiteDatabase2 != null) {
+                        sQLiteDatabase2.commitTransaction();
+                    }
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    return;
+                } catch (Throwable th) {
+                    sQLitePreparedStatement = executeFast;
+                    SQLiteDatabase sQLiteDatabase3 = this.database;
+                    if (sQLiteDatabase3 != null) {
+                        sQLiteDatabase3.commitTransaction();
+                    }
+                    if (sQLitePreparedStatement != null) {
+                        sQLitePreparedStatement.dispose();
+                    }
+                    throw th;
                 }
-                this.database.commitTransaction();
-                SQLiteDatabase sQLiteDatabase4 = this.database;
-                if (sQLiteDatabase4 != null) {
-                    sQLiteDatabase4.commitTransaction();
-                }
-            } catch (Throwable th2) {
-                th = th2;
             }
-        } catch (Exception e2) {
-            e = e2;
+            this.database.commitTransaction();
+            SQLiteDatabase sQLiteDatabase4 = this.database;
+            if (sQLiteDatabase4 != null) {
+                sQLiteDatabase4.commitTransaction();
+            }
+        } catch (Exception e) {
+            checkSQLException(e);
+            SQLiteDatabase sQLiteDatabase5 = this.database;
+            if (sQLiteDatabase5 != null) {
+                sQLiteDatabase5.commitTransaction();
+            }
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+        } catch (Throwable th) {
+            SQLiteDatabase sQLiteDatabase6 = this.database;
+            if (sQLiteDatabase6 != null) {
+                sQLiteDatabase6.commitTransaction();
+            }
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th;
         }
     }
 
@@ -21172,112 +21181,7 @@ public class MessagesStorage extends BaseController {
 
 
         public void lambda$updateUsers$236(ArrayList<TLRPC.User> arrayList, boolean z, boolean z2) {
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        try {
-            try {
-                if (z) {
-                    if (z2) {
-                        this.database.beginTransaction();
-                    }
-                    SQLitePreparedStatement executeFast = this.database.executeFast("UPDATE users SET status = ? WHERE uid = ?");
-                    try {
-                        int size = arrayList.size();
-                        for (int i = 0; i < size; i++) {
-                            TLRPC.User user = arrayList.get(i);
-                            executeFast.requery();
-                            TLRPC.UserStatus userStatus = user.status;
-                            if (userStatus != null) {
-                                executeFast.bindInteger(1, userStatus.expires);
-                            } else {
-                                executeFast.bindInteger(1, 0);
-                            }
-                            executeFast.bindLong(2, user.id);
-                            executeFast.step();
-                        }
-                        executeFast.dispose();
-                        if (z2) {
-                            this.database.commitTransaction();
-                        }
-                    } catch (Exception e) {
-                        e = e;
-                        sQLitePreparedStatement = executeFast;
-                        checkSQLException(e);
-                        SQLiteDatabase sQLiteDatabase = this.database;
-                        if (sQLiteDatabase != null) {
-                            sQLiteDatabase.commitTransaction();
-                        }
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                            return;
-                        }
-                        return;
-                    } catch (Throwable th) {
-                        th = th;
-                        sQLitePreparedStatement = executeFast;
-                        SQLiteDatabase sQLiteDatabase2 = this.database;
-                        if (sQLiteDatabase2 != null) {
-                            sQLiteDatabase2.commitTransaction();
-                        }
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                        }
-                        throw th;
-                    }
-                } else {
-                    ArrayList<Long> arrayList2 = new ArrayList<>();
-                    m33 m33Var = new m33();
-                    int size2 = arrayList.size();
-                    for (int i2 = 0; i2 < size2; i2++) {
-                        TLRPC.User user2 = arrayList.get(i2);
-                        arrayList2.add(Long.valueOf(user2.id));
-                        m33Var.k(user2.id, user2);
-                    }
-                    ArrayList<TLRPC.User> arrayList3 = new ArrayList<>();
-                    getUsersInternal(arrayList2, arrayList3);
-                    int size3 = arrayList3.size();
-                    for (int i3 = 0; i3 < size3; i3++) {
-                        TLRPC.User user3 = arrayList3.get(i3);
-                        TLRPC.User user4 = (TLRPC.User) m33Var.f(user3.id);
-                        if (user4 != null) {
-                            if (user4.first_name == null || user4.last_name == null) {
-                                TLRPC.UserProfilePhoto userProfilePhoto = user4.photo;
-                                if (userProfilePhoto != null) {
-                                    user3.photo = userProfilePhoto;
-                                } else {
-                                    String str = user4.phone;
-                                    if (str != null) {
-                                        user3.phone = str;
-                                    }
-                                }
-                            } else {
-                                if (!UserObject.isContact(user3)) {
-                                    user3.first_name = user4.first_name;
-                                    user3.last_name = user4.last_name;
-                                }
-                                user3.username = user4.username;
-                            }
-                        }
-                    }
-                    if (!arrayList3.isEmpty()) {
-                        if (z2) {
-                            this.database.beginTransaction();
-                        }
-                        putUsersInternal(arrayList3);
-                        if (z2) {
-                            this.database.commitTransaction();
-                        }
-                    }
-                }
-                SQLiteDatabase sQLiteDatabase3 = this.database;
-                if (sQLiteDatabase3 != null) {
-                    sQLiteDatabase3.commitTransaction();
-                }
-            } catch (Throwable th2) {
-                th = th2;
-            }
-        } catch (Exception e2) {
-            e = e2;
-        }
+        updateUsersInternal(arrayList, z, z2);
     }
 
 
@@ -21461,7 +21365,8 @@ public class MessagesStorage extends BaseController {
 
 
         public /* synthetic */ void lambda$updateTopicsWithReadMessages$76(HashMap hashMap) {
-        for (TopicKey topicKey : hashMap.keySet()) {
+        for (Object key : hashMap.keySet()) {
+            TopicKey topicKey = (TopicKey) key;
             Integer num = (Integer) hashMap.get(topicKey);
             num.intValue();
             try {
@@ -21489,74 +21394,82 @@ public class MessagesStorage extends BaseController {
         NewsFeedCache newsFeedCache = new NewsFeedCache();
         SQLiteCursor sQLiteCursor = null;
         try {
+            SQLiteCursor queryFinalized = this.database.queryFinalized("SELECT offset_pos, read_pos, updated_at FROM news_feed_state WHERE feed_type = " + i, new Object[0]);
             try {
-                SQLiteCursor queryFinalized = this.database.queryFinalized("SELECT offset_pos, read_pos, updated_at FROM news_feed_state WHERE feed_type = " + i, new Object[0]);
-                try {
-                    if (queryFinalized.next()) {
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
-                        if (byteBufferValue != null) {
-                            newsFeedCache.offset = TL_feed.FeedPosition.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            byteBufferValue.reuse();
-                        }
-                        NativeByteBuffer byteBufferValue2 = queryFinalized.byteBufferValue(1);
-                        if (byteBufferValue2 != null) {
-                            newsFeedCache.readPosition = TL_feed.FeedPosition.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
-                            byteBufferValue2.reuse();
-                        }
-                        newsFeedCache.updatedAt = queryFinalized.longValue(2);
+                if (queryFinalized.next()) {
+                    NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                    if (byteBufferValue != null) {
+                        newsFeedCache.offset = TL_feed.FeedPosition.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                        byteBufferValue.reuse();
                     }
-                    queryFinalized.dispose();
-                    ArrayList<Long> arrayList = new ArrayList<>();
-                    ArrayList arrayList2 = new ArrayList();
-                    SQLiteCursor queryFinalized2 = this.database.queryFinalized("SELECT data FROM news_feed_messages WHERE feed_type = " + i + " ORDER BY pos ASC", new Object[0]);
-                    while (queryFinalized2.next()) {
-                        try {
-                            NativeByteBuffer byteBufferValue3 = queryFinalized2.byteBufferValue(0);
-                            if (byteBufferValue3 != null) {
-                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue3, byteBufferValue3.readInt32(false), false);
-                                byteBufferValue3.reuse();
-                                if (TLdeserialize != null && !(TLdeserialize instanceof TLRPC.TL_messageEmpty) && TLdeserialize.peer_id != null) {
-                                    newsFeedCache.messages.add(TLdeserialize);
-                                    addLoadPeerInfo(TLdeserialize.peer_id, arrayList, arrayList2);
-                                    addUsersAndChatsFromMessage(TLdeserialize, arrayList, arrayList2, null);
-                                }
-                            }
-                        } catch (Exception e) {
-                            sQLiteCursor = queryFinalized2;
-                            e = e;
-                            checkSQLException(e);
-                            if (sQLiteCursor != null) {
-                                sQLiteCursor.dispose();
-                            }
-                            AndroidUtilities.runOnUIThread(new xt3(callback, newsFeedCache, (byte) 3));
-                        } catch (Throwable th) {
-                            th = th;
-                            sQLiteCursor = queryFinalized2;
-                            if (sQLiteCursor != null) {
-                                sQLiteCursor.dispose();
-                            }
-                            throw th;
-                        }
+                    NativeByteBuffer byteBufferValue2 = queryFinalized.byteBufferValue(1);
+                    if (byteBufferValue2 != null) {
+                        newsFeedCache.readPosition = TL_feed.FeedPosition.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
+                        byteBufferValue2.reuse();
                     }
-                    queryFinalized2.dispose();
-                    if (!arrayList2.isEmpty()) {
-                        getChatsInternal(TextUtils.join(",", arrayList2), newsFeedCache.chats);
-                    }
-                    if (!arrayList.isEmpty()) {
-                        getUsersInternal(arrayList, newsFeedCache.users);
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    sQLiteCursor = queryFinalized;
-                } catch (Throwable th2) {
-                    th = th2;
-                    sQLiteCursor = queryFinalized;
+                    newsFeedCache.updatedAt = queryFinalized.longValue(2);
                 }
-            } catch (Throwable th3) {
-                th = th3;
+                queryFinalized.dispose();
+                ArrayList<Long> arrayList = new ArrayList<>();
+                ArrayList arrayList2 = new ArrayList();
+                SQLiteCursor queryFinalized2 = this.database.queryFinalized("SELECT data FROM news_feed_messages WHERE feed_type = " + i + " ORDER BY pos ASC", new Object[0]);
+                while (queryFinalized2.next()) {
+                    try {
+                        NativeByteBuffer byteBufferValue3 = queryFinalized2.byteBufferValue(0);
+                        if (byteBufferValue3 != null) {
+                            TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue3, byteBufferValue3.readInt32(false), false);
+                            byteBufferValue3.reuse();
+                            if (TLdeserialize != null && !(TLdeserialize instanceof TLRPC.TL_messageEmpty) && TLdeserialize.peer_id != null) {
+                                newsFeedCache.messages.add(TLdeserialize);
+                                addLoadPeerInfo(TLdeserialize.peer_id, arrayList, arrayList2);
+                                addUsersAndChatsFromMessage(TLdeserialize, arrayList, arrayList2, null);
+                            }
+                        }
+                    } catch (Exception e) {
+                        sQLiteCursor = queryFinalized2;
+                        checkSQLException(e);
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        AndroidUtilities.runOnUIThread(new xt3(callback, newsFeedCache, (byte) 3));
+                    } catch (Throwable th) {
+                        sQLiteCursor = queryFinalized2;
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th;
+                    }
+                }
+                queryFinalized2.dispose();
+                if (!arrayList2.isEmpty()) {
+                    getChatsInternal(TextUtils.join(",", arrayList2), newsFeedCache.chats);
+                }
+                if (!arrayList.isEmpty()) {
+                    getUsersInternal(arrayList, newsFeedCache.users);
+                }
+            } catch (Exception e) {
+                sQLiteCursor = queryFinalized;
+                checkSQLException(e);
+                if (sQLiteCursor != null) {
+                    sQLiteCursor.dispose();
+                }
+            } catch (Throwable th) {
+                sQLiteCursor = queryFinalized;
+                if (sQLiteCursor != null) {
+                    sQLiteCursor.dispose();
+                }
+                throw th;
             }
-        } catch (Exception e3) {
-            e = e3;
+        } catch (Exception e) {
+            checkSQLException(e);
+            if (sQLiteCursor != null) {
+                sQLiteCursor.dispose();
+            }
+        } catch (Throwable th) {
+            if (sQLiteCursor != null) {
+                sQLiteCursor.dispose();
+            }
+            throw th;
         }
         AndroidUtilities.runOnUIThread(new xt3(callback, newsFeedCache, (byte) 3));
     }
@@ -21805,16 +21718,20 @@ public class MessagesStorage extends BaseController {
         public /* synthetic */ void lambda$deleteEphemeralMessages$227(m33 m33Var, boolean z) {
         byte b;
         TLRPC.Message messageInternal;
-        m33 deleteEphemeralMessagesInternal = deleteEphemeralMessagesInternal(m33Var, z);
+        LongSparseArray<ArrayList<Integer>> messages = new LongSparseArray<>();
+        for (int i = 0; i < m33Var.m(); i++) {
+            messages.put(m33Var.j(i), (ArrayList<Integer>) m33Var.n(i));
+        }
+        LongSparseArray<ArrayList<TL_ephemeral.EphemeralMessage>> deleteEphemeralMessagesInternal = deleteEphemeralMessagesInternal(messages, z);
         m33 m33Var2 = new m33();
         int i = 0;
         while (true) {
             b = 1;
-            if (i >= deleteEphemeralMessagesInternal.m()) {
+            if (i >= deleteEphemeralMessagesInternal.size()) {
                 break;
             }
-            long j = deleteEphemeralMessagesInternal.j(i);
-            ArrayList arrayList = (ArrayList) deleteEphemeralMessagesInternal.n(i);
+            long j = deleteEphemeralMessagesInternal.keyAt(i);
+            ArrayList arrayList = deleteEphemeralMessagesInternal.valueAt(i);
             int size = arrayList.size();
             ArrayList arrayList2 = null;
             int i2 = 0;

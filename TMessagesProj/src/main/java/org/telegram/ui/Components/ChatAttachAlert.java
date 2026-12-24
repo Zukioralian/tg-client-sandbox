@@ -9575,7 +9575,6 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
         if (baseFragment == null || baseFragment.getParentActivity() == null) {
             return;
         }
-        char c = 1;
         if (view instanceof AttachButton) {
             Activity parentActivity = baseFragment.getParentActivity();
             int intValue = view.getTag() instanceof Integer ? ((Integer) view.getTag()).intValue() : -1;
@@ -9737,7 +9736,7 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
                 this.delegate.didSelectBot(attachBotButton.currentUser);
                 dismiss();
             } else if (attachBotButton.attachMenuBot.inactive) {
-                WebAppDisclaimerAlert.show(getContext(), new d0(this, attachBotButton, c == true ? 1 : 0), null, null);
+                WebAppDisclaimerAlert.show(getContext(), obj -> lambda$new$9(attachBotButton, (Boolean) obj), null, null);
             } else {
                 showBotLayout(attachBotButton.attachMenuBot.bot_id, true);
             }
@@ -9764,6 +9763,21 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
+        public /* synthetic */ void lambda$new$7(AttachBotButton attachBotButton) {
+        attachBotButton.attachMenuBot.side_menu_disclaimer_needed = false;
+        attachBotButton.attachMenuBot.inactive = false;
+        showBotLayout(attachBotButton.attachMenuBot.bot_id, true);
+        MediaDataController.getInstance(currentAccount).updateAttachMenuBotsInCache();
+    }
+
+    public /* synthetic */ void lambda$new$9(AttachBotButton attachBotButton, Boolean bool) {
+        TLRPC.TL_messages_toggleBotInAttachMenu req = new TLRPC.TL_messages_toggleBotInAttachMenu();
+        req.bot = MessagesController.getInstance(currentAccount).getInputUser(attachBotButton.attachMenuBot.bot_id);
+        req.enabled = true;
+        req.write_allowed = true;
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> lambda$new$7(attachBotButton)), 0x42);
+    }
+
         public /* synthetic */ boolean lambda$new$64() {
         computeSheetMetrics();
         if (this.currentAttachLayout != null) {
@@ -9777,7 +9791,7 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     }
 
 
-        public /* synthetic */ void lambda$onCustomOpenAnimation$59(im1 im1Var, boolean z, float f, float f2) {
+        public /* synthetic */ void lambda$onCustomOpenAnimation$59(Object im1Var, boolean z, float f, float f2) {
         AnimatorSet animatorSet;
         if (this.appearSpringAnimation != im1Var || (animatorSet = this.currentSheetAnimation) == null || animatorSet.isRunning()) {
             return;

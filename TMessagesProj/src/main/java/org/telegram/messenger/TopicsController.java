@@ -1563,7 +1563,8 @@ public class TopicsController extends BaseController {
 
         public /* synthetic */ void lambda$loadTopics$4(long j, TLRPC.TL_messages_savedDialogsNotModified tL_messages_savedDialogsNotModified) {
         this.topicsIsLoading.put(j, 0);
-        if ((getTopics(j) != null ? r0.size() : 0L) >= tL_messages_savedDialogsNotModified.count) {
+        ArrayList<TLRPC.TL_forumTopic> topics = getTopics(j);
+        if ((topics != null ? topics.size() : 0L) >= tL_messages_savedDialogsNotModified.count) {
             this.endIsReached.put(j, 1);
             getUserConfig().getPreferences().edit().putBoolean("topics_end_reached_" + j, true).apply();
         }
@@ -1576,9 +1577,9 @@ public class TopicsController extends BaseController {
         ArrayList<TLRPC.TL_forumTopic> arrayList2 = null;
         for (int i = 0; i < arrayList.size(); i++) {
             TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i);
-            m33 m33Var = (m33) this.topicsMapByChatId.get(j);
+            LongSparseArray<TLRPC.TL_forumTopic> m33Var = this.topicsMapByChatId.get(j);
             if (m33Var != null) {
-                TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) m33Var.f(tL_forumTopic.id);
+                TLRPC.TL_forumTopic tL_forumTopic2 = m33Var.get(tL_forumTopic.id);
                 if (tL_forumTopic2 != null && tL_forumTopic.top_message != -1 && tL_forumTopic.topMessage != null) {
                     this.topicsByTopMsgId.remove(messageHash(tL_forumTopic2.top_message, j));
                     TLRPC.Message message = tL_forumTopic.topMessage;

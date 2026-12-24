@@ -2701,7 +2701,7 @@ public class Bulletin {
     }
 
 
-        public /* synthetic */ void lambda$show$1(im1 im1Var, boolean z, float f, float f2) {
+        public /* synthetic */ void lambda$show$1(Object im1Var, boolean z, float f, float f2) {
         if (this.bottomOffsetSpring == im1Var) {
             this.bottomOffsetSpring = null;
         }

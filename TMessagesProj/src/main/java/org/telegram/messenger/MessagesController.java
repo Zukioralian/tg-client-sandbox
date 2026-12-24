@@ -24364,6 +24364,14 @@ public class MessagesController extends BaseController implements NotificationCe
         getConnectionsManager().setIsUpdating(false);
     }
 
+        private static <T> LongSparseArray<T> toLongSparseArray(m33 map) {
+        LongSparseArray<T> result = new LongSparseArray<>();
+        for (int i = 0; i < map.m(); i++) {
+            result.put(map.j(i), (T) map.n(i));
+        }
+        return result;
+    }
+
         public /* synthetic */ void lambda$processLoadedDeleteTask$99(m33 m33Var, m33 m33Var2, int i) {
         this.gettingNewDeleteTask = false;
         if (m33Var == null && m33Var2 == null) {
@@ -24373,8 +24381,8 @@ public class MessagesController extends BaseController implements NotificationCe
             return;
         }
         this.currentDeletingTaskTime = i;
-        this.currentDeletingTaskMids = m33Var;
-        this.currentDeletingTaskMediaMids = m33Var2;
+        this.currentDeletingTaskMids = m33Var == null ? null : toLongSparseArray(m33Var);
+        this.currentDeletingTaskMediaMids = m33Var2 == null ? null : toLongSparseArray(m33Var2);
         if (this.currentDeleteTaskRunnable != null) {
             Utilities.stageQueue.cancelRunnable(this.currentDeleteTaskRunnable);
             this.currentDeleteTaskRunnable = null;
@@ -24422,11 +24430,11 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         Integer num = this.dialogs_read_inbox_max.get(Long.valueOf(this.promoDialog.id));
         if (num == null) {
-            num = r2;
+            num = 0;
         }
         this.dialogs_read_inbox_max.put(Long.valueOf(this.promoDialog.id), Integer.valueOf(Math.max(num.intValue(), this.promoDialog.read_inbox_max_id)));
         Integer num2 = this.dialogs_read_outbox_max.get(Long.valueOf(this.promoDialog.id));
-        this.dialogs_read_outbox_max.put(Long.valueOf(this.promoDialog.id), Integer.valueOf(Math.max((num2 != null ? num2 : 0).intValue(), this.promoDialog.read_outbox_max_id)));
+        this.dialogs_read_outbox_max.put(Long.valueOf(this.promoDialog.id), Integer.valueOf(Math.max((num2 != null ? num2.intValue() : 0), this.promoDialog.read_outbox_max_id)));
         this.dialogs_dict.put(j, this.promoDialog);
         if (!tL_messages_peerDialogs.messages.isEmpty()) {
             m33 m33Var = new m33();

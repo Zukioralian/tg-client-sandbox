@@ -48,6 +48,7 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.collection.LongSparseArray;
+import org.telegram.ui.Opexgram.m33;
 import androidx.core.graphics.ColorUtils;
 
 import org.telegram.PhoneFormat.PhoneFormat;
@@ -2050,6 +2051,29 @@ public class MessageObject {
 
     public MessageObject(int accountNum, TLRPC.Message message, LongSparseArray<TLRPC.User> users, LongSparseArray<TLRPC.Chat> chats, boolean generateLayout, boolean checkMediaExists) {
         this(accountNum, message, null, null, null, users, chats, generateLayout, checkMediaExists, 0, false, false, false);
+    }
+
+    public MessageObject(int accountNum, TLRPC.Message message, m33 users, m33 chats, boolean generateLayout, boolean checkMediaExists) {
+        this(accountNum, message, null, null, null, toLongSparseArray(users), toLongSparseArray(chats), generateLayout, checkMediaExists, 0, false, false, false);
+    }
+
+    public MessageObject(int accountNum, TLRPC.Message message, m33 users, m33 chats, boolean generateLayout, boolean checkMediaExists, boolean isSavedMessages) {
+        this(accountNum, message, null, null, null, toLongSparseArray(users), toLongSparseArray(chats), generateLayout, checkMediaExists, 0, false, false, isSavedMessages);
+    }
+
+    public MessageObject(int accountNum, TLRPC.Message message, m33 users, boolean generateLayout, boolean checkMediaExists) {
+        this(accountNum, message, users, null, generateLayout, checkMediaExists);
+    }
+
+    private static <T> LongSparseArray<T> toLongSparseArray(m33 map) {
+        if (map == null) {
+            return null;
+        }
+        LongSparseArray<T> result = new LongSparseArray<>();
+        for (int i = 0; i < map.m(); i++) {
+            result.put(map.j(i), (T) map.n(i));
+        }
+        return result;
     }
 
     public MessageObject(int accountNum, TLRPC.Message message, LongSparseArray<TLRPC.User> users, LongSparseArray<TLRPC.Chat> chats, boolean generateLayout, boolean checkMediaExists,  boolean isSavedMessages) {

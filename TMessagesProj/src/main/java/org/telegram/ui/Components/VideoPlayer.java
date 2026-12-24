@@ -110,6 +110,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import org.telegram.ui.Opexgram.s81;
+import org.telegram.ui.Opexgram.um6;
+import org.telegram.ui.Opexgram.y81;
 
 @SuppressLint("NewApi")
 @OptIn(markerClass = UnstableApi.class)
@@ -2068,7 +2070,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
         return builder.build();
     }
 
-    public static class OffsetDataSource implements DataSource {
+    public static class OffsetDataSource implements DataSource, s81 {
         private final DataSource upstream;
         private final long byteOffset;
 
@@ -2088,6 +2090,27 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
                 .setPosition(dataSpec.position + byteOffset)
                 .build();
             return upstream.open(offsetDataSpec);
+        }
+
+        @Override
+        public void addTransferListener(um6 um6Var) {
+            if (um6Var instanceof TransferListener) {
+                upstream.addTransferListener((TransferListener) um6Var);
+            }
+        }
+
+        @Override
+        public long open(y81 y81Var) throws IOException {
+            DataSpec.Builder builder = new DataSpec.Builder()
+                .setUri(y81Var.a)
+                .setHttpMethod(y81Var.b)
+                .setHttpBody(y81Var.c)
+                .setHttpRequestHeaders((Map<String, String>) y81Var.d)
+                .setPosition(y81Var.e)
+                .setLength(y81Var.f)
+                .setKey(y81Var.g)
+                .setFlags(y81Var.h);
+            return open(builder.build());
         }
 
         @Override

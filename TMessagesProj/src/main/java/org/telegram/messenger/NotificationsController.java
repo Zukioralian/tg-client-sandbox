@@ -6540,7 +6540,7 @@ public class NotificationsController extends BaseController implements Notificat
 
         public static /* synthetic */ void lambda$loadTopicsNotificationsExceptions$54(Consumer consumer, HashSet hashSet) {
         if (consumer != null) {
-            consumer.x(hashSet);
+            consumer.accept(hashSet);
         }
     }
 
@@ -6654,7 +6654,7 @@ public class NotificationsController extends BaseController implements Notificat
 
         public /* synthetic */ void lambda$loadTopicsNotificationsExceptions$55(long j, Consumer consumer) {
         HashSet hashSet = new HashSet();
-        Iterator<Map.Entry<String, ?>> it = MessagesController.getNotificationsSettings(this.currentAccount).getAll().entrySet().iterator();
+        Iterator<? extends Map.Entry<String, ?>> it = MessagesController.getNotificationsSettings(this.currentAccount).getAll().entrySet().iterator();
         while (it.hasNext()) {
             String key = it.next().getKey();
             if (key.startsWith("notify2_" + j)) {
@@ -6754,7 +6754,7 @@ public class NotificationsController extends BaseController implements Notificat
                     j24Var.F.when = j;
                     j24Var.f(16, true);
                     j24Var.g = activity;
-                    notificationManager.e("wallet_tonconnect", this.currentAccount, j24Var.b());
+                    notificationManager.notify("wallet_tonconnect", this.currentAccount, j24Var.b());
                 } catch (Exception e) {
                     FileLog.e(e);
                 }

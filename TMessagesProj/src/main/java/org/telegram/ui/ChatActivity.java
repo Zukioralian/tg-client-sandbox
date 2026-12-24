@@ -20299,6 +20299,22 @@ public class ChatActivity extends BaseFragment implements
             }
             return themeDelegate.wallpaper.settings != null && themeDelegate.wallpaper.settings.motion;
         }
+
+        public static /* synthetic */ void D(ChatActivityFragmentView chatActivityFragmentView, Canvas canvas, View view) {
+            chatActivityFragmentView.lambda$new$1(canvas, view);
+        }
+
+        public static /* synthetic */ void E() {
+            lambda$onDetachedFromWindow$0();
+        }
+
+        public /* synthetic */ void lambda$new$1(Canvas canvas, View view) {
+            super.drawChild(canvas, view, getDrawingTime());
+        }
+
+        public static /* synthetic */ void lambda$onDetachedFromWindow$0() {
+            org.telegram.ui.Components.Reactions.ReactionsEffectOverlay.removeCurrent(true);
+        }
     };
 
     private void updateSecretStatus() {
@@ -50153,7 +50169,7 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
             @Override // org.telegram.ui.Components.ChatNotificationsPopupWrapper.Callback
             public void toggleSound() {
                 itemOptions.dismiss();
-                SharedPreferences notificationsSettings = MessagesController.getNotificationsSettings(((BaseFragment) ChatActivity.this).currentAccount);
+                SharedPreferences notificationsSettings = MessagesController.getNotificationsSettings(ChatActivity.this.currentAccount);
                 boolean z = notificationsSettings.getBoolean("sound_enabled_" + NotificationsController.getSharedPrefKey(ChatActivity.this.dialog_id, ChatActivity.this.getTopicId()), true);
                 boolean z2 = !z;
                 notificationsSettings.edit().putBoolean("sound_enabled_" + NotificationsController.getSharedPrefKey(ChatActivity.this.dialog_id, ChatActivity.this.getTopicId()), z2).apply();
@@ -50185,7 +50201,7 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
         if (user != null) {
             intent.putExtra("name", ContactsController.formatName(user.first_name, user.last_name));
         }
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+        ArrayList<Parcelable> arrayList = new ArrayList<>();
         ContentValues contentValues = new ContentValues();
         contentValues.put("mimetype", "vnd.android.cursor.item/phone_v2");
         if (!str.startsWith("+")) {
@@ -50257,9 +50273,10 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
     }
 
         public /* synthetic */ void lambda$showBotMessageHint$92(ChatMessageCell chatMessageCell) {
-        chatMessageCell.getLocationInWindow(new int[2]);
-        this.botMessageHint.setTranslationY(chatMessageCell.getTimeY() + ((r0[1] - r1.getTop()) - AndroidUtilities.dp(120.0f)));
-        this.botMessageHint.setJointPx(0.0f, ((((-AndroidUtilities.dp(16.0f)) + r0[0]) + chatMessageCell.timeX) + chatMessageCell.timeWidth) - (chatMessageCell.signWidth / 2.0f));
+        int[] location = new int[2];
+        chatMessageCell.getLocationInWindow(location);
+        this.botMessageHint.setTranslationY(chatMessageCell.getTimeY() + ((location[1] - this.botMessageHint.getTop()) - AndroidUtilities.dp(120.0f)));
+        this.botMessageHint.setJointPx(0.0f, ((((-AndroidUtilities.dp(16.0f)) + location[0]) + chatMessageCell.timeX) + chatMessageCell.timeWidth) - (chatMessageCell.signWidth / 2.0f));
         this.botMessageHint.show();
     }
 
@@ -50302,7 +50319,7 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
         ItemOptions makeOptions = ItemOptions.makeOptions((BaseFragment) this, (View) chatMessageCell, true);
         ScrimOptions scrimOptions = new ScrimOptions(getContext(), this.themeDelegate);
         int i = 0;
-        makeOptions.setOnDismiss(new xf0(scrimOptions, 0 == true ? 1 : 0));
+        makeOptions.setOnDismiss(new xf0(scrimOptions, (byte) 0));
         makeOptions.add(R.drawable.msg_copy, LocaleController.getString(R.string.CopyCardNumber), new fg0(this, scrimOptions, str, (byte) 2));
         if (tLObject instanceof TLRPC.TL_payments_bankCardData) {
             TLRPC.TL_payments_bankCardData tL_payments_bankCardData = (TLRPC.TL_payments_bankCardData) tLObject;
@@ -50360,52 +50377,8 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
         } else {
             makeOptions.add(R.drawable.msg_discussion, LocaleController.getString(R.string.SendMessage), new sh0(this, user, b2));
             if (!UserObject.isUserSelf(user)) {
-                makeOptions.add(R.drawable.msg_calls, LocaleController.getString(R.string.VoiceCallViaTelegram), new Runnable(this) { // from class: qh0
-                    public final /* synthetic */ ChatActivity b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b2;
-                        TLRPC.UserFull userFull2 = userFull;
-                        TLRPC.User user2 = user;
-                        ChatActivity chatActivity = this.b;
-                        switch (b4) {
-                            case 0:
-                                chatActivity.lambda$didPressPhoneNumber$503(user2, userFull2);
-                                break;
-                            default:
-                                chatActivity.lambda$didPressPhoneNumber$504(user2, userFull2);
-                                break;
-                        }
-                    }
-                });
-                makeOptions.add(R.drawable.msg_videocall, LocaleController.getString(R.string.VideoCallViaTelegram), new Runnable(this) { // from class: qh0
-                    public final /* synthetic */ ChatActivity b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b4 = b;
-                        TLRPC.UserFull userFull2 = userFull;
-                        TLRPC.User user2 = user;
-                        ChatActivity chatActivity = this.b;
-                        switch (b4) {
-                            case 0:
-                                chatActivity.lambda$didPressPhoneNumber$503(user2, userFull2);
-                                break;
-                            default:
-                                chatActivity.lambda$didPressPhoneNumber$504(user2, userFull2);
-                                break;
-                        }
-                    }
-                });
+                makeOptions.add(R.drawable.msg_calls, LocaleController.getString(R.string.VoiceCallViaTelegram), () -> lambda$didPressPhoneNumber$503(user, userFull));
+                makeOptions.add(R.drawable.msg_videocall, LocaleController.getString(R.string.VideoCallViaTelegram), () -> lambda$didPressPhoneNumber$504(user, userFull));
             }
             makeOptions.add(R.drawable.msg_calls_regular, LocaleController.getString(R.string.VoiceCallViaCarrier), new af0(this, str, (byte) 6));
             makeOptions.add(R.drawable.msg_copy, LocaleController.getString(R.string.CopyNumber), new af0(this, str, (byte) 7));
@@ -50456,8 +50429,6 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
             return;
         }
         byte b = 2;
-        Object[] objArr = 0;
-        Object[] objArr2 = 0;
         byte b2 = 1;
         if (isReport()) {
             ArrayList arrayList = new ArrayList();
@@ -50483,12 +50454,12 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
                 if (user.bot) {
                     String str2 = this.botUser;
                     this.botUser = null;
-                    getMessagesController().unblockPeer(this.currentUser.id, new af0(this, str2, objArr2 == true ? 1 : 0));
+                    getMessagesController().unblockPeer(this.currentUser.id, new af0(this, str2, (byte) 0));
                     return;
                 } else {
                     AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), this.themeDelegate);
                     builder.setMessage(LocaleController.getString(R.string.AreYouSureUnblockContact));
-                    builder.setPositiveButton(LocaleController.getString(R.string.OK), new bf0(this, objArr == true ? 1 : 0));
+                    builder.setPositiveButton(LocaleController.getString(R.string.OK), new bf0(this, (byte) 0));
                     builder.setTitle(LocaleController.getString(R.string.AppName));
                     builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
                     showDialog(builder.create());
@@ -50593,10 +50564,6 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didLoadPinnedMessages, Long.valueOf(this.dialog_id), arrayList, Boolean.TRUE, arrayList2, null, 0, Integer.valueOf(i), Boolean.valueOf(this.pinnedEndReached));
         this.pinBulletin = null;
     }
-
-            public /* synthetic */ void lambda$new$1(Canvas canvas, View view) {
-            super.drawChild(canvas, view, getDrawingTime());
-        }
 
         public /* synthetic */ void lambda$toggleIsAllChats$112(boolean z, View view) {
         if (!(view instanceof ChatMessageCell)) {
@@ -50776,7 +50743,7 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
             return;
         }
         if (!this.actionBar.isSearchFieldVisible()) {
-            this.animatorSearchFieldVisibility.a(true, true);
+            this.animatorSearchFieldVisibility.setValue(true, true);
             ActionBarMenuItem actionBarMenuItem = this.headerItem;
             if (actionBarMenuItem != null) {
                 actionBarMenuItem.setVisibility(8);
@@ -51082,10 +51049,11 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
         actionBarPopupWindowLayout.setBackground(createPopupShadowDrawable);
         ActionBarMenuSubItem actionBarMenuSubItem = new ActionBarMenuSubItem(getContext(), true, true);
         actionBarMenuSubItem.setTextAndIcon(LocaleController.getString(R.string.TranslateMessage), R.drawable.msg_translate);
-        actionBarMenuSubItem.setOnClickListener(new oc(this, str, str2, charSequence, r6, (byte) 4));
+        Runnable[] runnableArr = new Runnable[1];
+        actionBarMenuSubItem.setOnClickListener(new oc(this, str, str2, charSequence, runnableArr, (byte) 4));
         actionBarPopupWindowLayout.addView(actionBarMenuSubItem);
         ActionBarPopupWindow actionBarPopupWindow = new ActionBarPopupWindow(actionBarPopupWindowLayout, -2, -2);
-        Runnable[] runnableArr = {new uh0(actionBarPopupWindow, (byte) 2)};
+        runnableArr[0] = new uh0(actionBarPopupWindow, (byte) 2);
         actionBarPopupWindow.setPauseNotifications(true);
         actionBarPopupWindow.setDismissAnimationDuration(220);
         actionBarPopupWindow.setOutsideTouchable(true);

@@ -114,6 +114,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.wr2;
 import org.telegram.ui.Opexgram.a4;
 import org.telegram.ui.Opexgram.ab;
 import org.telegram.ui.Opexgram.b9;
@@ -10899,17 +10900,17 @@ public class MediaDataController extends BaseController {
         public /* synthetic */ void lambda$saveDraftReplyMessage$194(long j, long j2, TLRPC.Message message) {
         TLRPC.InputReplyTo inputReplyTo;
         String sb;
-        m33 m33Var = (m33) this.drafts.get(j);
-        TLRPC.DraftMessage draftMessage = m33Var != null ? (TLRPC.DraftMessage) m33Var.f(j2) : null;
+        LongSparseArray<TLRPC.DraftMessage> m33Var = this.drafts.get(j);
+        TLRPC.DraftMessage draftMessage = m33Var != null ? m33Var.get(j2) : null;
         if (draftMessage == null || (inputReplyTo = draftMessage.reply_to) == null || inputReplyTo.reply_to_msg_id != message.id) {
             return;
         }
-        m33 m33Var2 = (m33) this.draftMessages.get(j);
+        LongSparseArray<TLRPC.Message> m33Var2 = this.draftMessages.get(j);
         if (m33Var2 == null) {
-            m33Var2 = new m33();
+            m33Var2 = new LongSparseArray<>();
             this.draftMessages.put(j, m33Var2);
         }
-        m33Var2.k(j2, message);
+        m33Var2.put(j2, message);
         SerializedData serializedData = new SerializedData(message.getObjectSize());
         message.serializeToStream(serializedData);
         SharedPreferences.Editor edit = this.draftPreferences.edit();
