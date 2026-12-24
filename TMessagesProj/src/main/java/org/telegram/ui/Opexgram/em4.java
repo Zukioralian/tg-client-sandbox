@@ -65,7 +65,7 @@ public final class em4 extends ls1 {
         Rect rect = this.a;
         if (width > 0) {
             fm4Var.b(width);
-            rect.set((int) fm4Var.l[i], 0, (int) Math.ceil(r1 + fm4Var.f[i]), fm4Var.getHeight());
+            rect.set((int) fm4Var.l[i], 0, (int) Math.ceil(fm4Var.l[i] + fm4Var.f[i]), fm4Var.getHeight());
         } else {
             rect.setEmpty();
         }

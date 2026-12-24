@@ -2263,7 +2263,7 @@ public static void m(org.telegram.messenger.SecretChatHelper p0) {
             }
             if (bArr.length == 16) {
                 try {
-                    byte[] computeSHA256 = Utilities.computeSHA256(encryptedChat.auth_key, 0, r0.length);
+                    byte[] computeSHA256 = Utilities.computeSHA256(encryptedChat.auth_key, 0, encryptedChat.auth_key.length);
                     byte[] bArr2 = new byte[36];
                     System.arraycopy(encryptedChat.key_hash, 0, bArr2, 0, 16);
                     System.arraycopy(computeSHA256, 0, bArr2, 16, 20);

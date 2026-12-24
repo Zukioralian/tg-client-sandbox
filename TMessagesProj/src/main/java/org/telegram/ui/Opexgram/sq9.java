@@ -56,7 +56,7 @@ public final class sq9 extends kn9 implements RandomAccess {
         Object[] objArr = this.b;
         Object obj = objArr[i];
         if (i < this.c - 1) {
-            System.arraycopy(objArr, i + 1, objArr, i, (r2 - i) - 1);
+            System.arraycopy(objArr, i + 1, objArr, i, (this.c - i) - 1);
         }
         this.c--;
         modCount++;

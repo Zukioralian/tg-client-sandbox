@@ -304,6 +304,7 @@ public abstract class iq1 extends dq1 implements xe1 {
             }
         }
         hq1 hq1Var3 = (hq1) unsafe2.getObjectVolatile(iq1Var, j2);
+        gq1 r12 = null;
         if (hq1Var3 != null) {
             synchronized (hq1Var3) {
                 gq1[] gq1VarArr = hq1Var3.a;

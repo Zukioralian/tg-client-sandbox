@@ -441,8 +441,9 @@ public static void n(java.lang.Runnable p0) {
         }
         boolean[] zArr = new boolean[1];
         Runnable[] runnableArr = new Runnable[1];
-        runnableArr[0] = new oh4((Object) zArr, (Object) runnableArr, (Object) r4, (Object) runnable, (byte) 3);
-        Runnable[] runnableArr2 = {new hp3(zArr, runnableArr, (byte) 1)};
+        Runnable[] runnableArr2 = new Runnable[1];
+        runnableArr[0] = new oh4(zArr, runnableArr, runnableArr2, runnable, (byte) 3);
+        runnableArr2[0] = new hp3(zArr, runnableArr, (byte) 1);
         waiters.add(runnableArr[0]);
         AndroidUtilities.runOnUIThread(runnableArr2[0], GROUP_CALL_WAIT_MS);
     }

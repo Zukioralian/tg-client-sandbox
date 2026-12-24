@@ -239,7 +239,7 @@ public class vq1 extends InputStream implements DataInput {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public vq1(byte[] bArr) {
-        this(r0, 0);
+        this(new ByteArrayInputStream(bArr), 0);
         ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
         ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
     }

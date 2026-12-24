@@ -50,7 +50,7 @@ public final class yn4 extends th4 {
                 break;
             }
             this.n[i2] = new wn4(this, context, iArr[i2]);
-            this.n[i2].setOnClickListener(new e7(this, i2, r4));
+            this.n[i2].setOnClickListener(new e7(this, i2, (byte) 21));
             linearLayout.addView(this.n[i2], LayoutHelper.createLinear(56, 56, 0.0f, 0.0f, i2 == iArr.length - 1 ? 0.0f : 8.0f, 0.0f));
             i2++;
         }

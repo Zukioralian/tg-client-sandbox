@@ -54,13 +54,13 @@ public final class wq1 {
         }
         if (g instanceof long[]) {
             if (((long[]) g).length == 1) {
-                return r3[0];
+                return ((long[]) g)[0];
             }
             throw new NumberFormatException("There are more than one component");
         }
         if (g instanceof int[]) {
             if (((int[]) g).length == 1) {
-                return r3[0];
+                return ((int[]) g)[0];
             }
             throw new NumberFormatException("There are more than one component");
         }

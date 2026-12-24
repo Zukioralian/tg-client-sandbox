@@ -152,15 +152,16 @@ public abstract class ro4 {
                             } else {
                                 StringBuilder sb = new StringBuilder();
                                 if (document2 != null && document2.attributes != null) {
-                                    while (r1 < document2.attributes.size()) {
-                                        if (document2.attributes.get(r1) instanceof TLRPC.TL_documentAttributeCustomEmoji) {
+                                    int i2 = 0;
+                                    while (i2 < document2.attributes.size()) {
+                                        if (document2.attributes.get(i2) instanceof TLRPC.TL_documentAttributeCustomEmoji) {
                                             j = -184719974209064L;
                                             sb.append(li7.a(j));
                                             sb.append(document2.id);
                                             Utilities.globalQueue.postRunnable(new o13(file, document2, (Object) null, sb.toString(), new kc4((Object) bulletinFactory2, (byte) 4), (byte) 19));
                                             break;
                                         } else {
-                                            r1++;
+                                            i2++;
                                         }
                                     }
                                 }

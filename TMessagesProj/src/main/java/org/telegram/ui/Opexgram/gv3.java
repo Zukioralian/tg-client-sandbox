@@ -308,7 +308,7 @@ public final class gv3 extends View {
                                             long j = fv3Var.m[min - 1];
                                             f16 = lineBaseline;
                                             i3 = i11;
-                                            cascade = Utilities.clamp01((this.w - j) / Math.max(140L, Math.min(260L, r14[min] - j)));
+                                            cascade = Utilities.clamp01((this.w - j) / Math.max(140L, Math.min(260L, fv3Var.m[min] - j)));
                                         }
                                     } else {
                                         f16 = lineBaseline;
@@ -349,7 +349,7 @@ public final class gv3 extends View {
                                         textPaint3.setAlpha((int) (((0.120000005f * D * f5) + 0.88f) * AndroidUtilities.lerp(f18, f22, rq5.D(clamp014, f17, 3.0f, clamp014 * clamp014)) * clamp01 * f6 * 255.0f));
                                         canvas.save();
                                         canvas.translate(0.0f, (z ? -CubicBezierInterpolator.EASE_IN.getInterpolation(cascade) : 1.0f - CubicBezierInterpolator.EASE_OUT_BACK.getInterpolation(cascade)) * f26);
-                                        float round3 = Math.round(r3 * 16.0f) / 16.0f;
+                                        float round3 = Math.round((D * f5) * 16.0f) / 16.0f;
                                         if (round3 <= 0.0f || f28 <= 0.0f) {
                                             lineBaseline = f16;
                                             f15 = 2.0f;
@@ -661,7 +661,7 @@ public final class gv3 extends View {
                                 fv3Var3.o = i3;
                                 long j3 = fv3Var3.m[i3];
                                 f3 = f2;
-                                float clamp012 = Utilities.clamp01((d - j3) / (Math.max(j3 + 1, r8[i2]) - j3));
+                                float clamp012 = Utilities.clamp01((d - j3) / (Math.max(j3 + 1, fv3Var3.m[i2]) - j3));
                                 float[] fArr = fv3Var3.l;
                                 clamp01 = AndroidUtilities.lerp(fArr[i3], fArr[i2], rq5.D(clamp012, 2.0f, 3.0f, clamp012 * clamp012));
                             }

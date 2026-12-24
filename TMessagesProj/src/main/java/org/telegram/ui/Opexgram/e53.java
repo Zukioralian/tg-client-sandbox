@@ -141,8 +141,9 @@ public final class e53 extends Drawable {
             return 1.0f;
         }
         float elapsedRealtime = SystemClock.elapsedRealtime() - this.i;
-        if (elapsedRealtime < r4) {
-            return CubicBezierInterpolator.EASE_OUT_QUINT.getInterpolation(elapsedRealtime / r4);
+        float f = this.k;
+        if (elapsedRealtime < f) {
+            return CubicBezierInterpolator.EASE_OUT_QUINT.getInterpolation(elapsedRealtime / f);
         }
         return 1.0f;
     }

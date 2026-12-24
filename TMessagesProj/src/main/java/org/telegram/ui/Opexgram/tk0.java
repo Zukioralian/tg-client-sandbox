@@ -124,7 +124,7 @@ public final /* synthetic */ class tk0 implements Runnable {
                 sp0Var.y = SystemClock.elapsedRealtime();
                 if (!sp0Var.w) {
                     sp0Var.w = true;
-                    AndroidUtilities.runOnUIThread(new op0(sp0Var, r1));
+                    AndroidUtilities.runOnUIThread(new op0(sp0Var, (byte) 1));
                 }
                 sp0Var.i();
                 j53 j53Var = sp0Var.d;

@@ -3565,13 +3565,14 @@ public static void o(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, an
                                 }
                             }
                             int childCount = this.listView.getChildCount();
-                            while (r1 < childCount) {
+                            int i8 = 0;
+                            while (i8 < childCount) {
                                 RecyclerListView recyclerListView = this.listView;
-                                RecyclerView.ViewHolder childViewHolder = recyclerListView.getChildViewHolder(recyclerListView.getChildAt(r1));
+                                RecyclerView.ViewHolder childViewHolder = recyclerListView.getChildViewHolder(recyclerListView.getChildAt(i8));
                                 if (childViewHolder.getItemViewType() == 5) {
                                     ((PollEditTextCell) childViewHolder.itemView).setCheckboxMultiselect(this.multipleChoise, true);
                                 }
-                                r1++;
+                                i8++;
                             }
                         } else if (i == this.poll2vLimitDurationHideResultsRow) {
                             z2 = !this.hideResults;

@@ -6,7 +6,7 @@ public final class ug8 extends fh8 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public ug8(String str, String str2) {
-        super(new ig8(str, r3), (Character) '=');
+        super(new ig8(str, str2.toCharArray()), (Character) '=');
         char[] charArray = str2.toCharArray();
         if (charArray.length == 64) {
             return;

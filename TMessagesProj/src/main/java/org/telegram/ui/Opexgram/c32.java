@@ -50,8 +50,9 @@ public final class c32 {
                 rectF.offset(view2.getLeft(), view2.getTop());
                 parent = view2.getParent();
             }
-            view.getRootView().getLocationOnScreen(new int[2]);
-            rectF.offset(r1[0], r1[1]);
+            int[] iArr = new int[2];
+            view.getRootView().getLocationOnScreen(iArr);
+            rectF.offset(iArr[0], iArr[1]);
             rect.set(Math.round(rectF.left), Math.round(rectF.top), Math.round(rectF.right), Math.round(rectF.bottom));
         }
     }

@@ -20,18 +20,21 @@ public abstract class cs8 {
     }
 
     public static double c(ByteBuffer byteBuffer) {
-        byteBuffer.get(new byte[4]);
-        return (((((r0[0] << 24) & (-16777216)) | ((r0[1] << 16) & 16711680)) | ((r0[2] << 8) & 65280)) | (r0[3] & 255)) / 1.073741824E9d;
+        byte[] bArr = new byte[4];
+        byteBuffer.get(bArr);
+        return (((((bArr[0] << 24) & (-16777216)) | ((bArr[1] << 16) & 16711680)) | ((bArr[2] << 8) & 65280)) | (bArr[3] & 255)) / 1.073741824E9d;
     }
 
     public static double d(ByteBuffer byteBuffer) {
-        byteBuffer.get(new byte[4]);
-        return (((((r0[0] << 24) & (-16777216)) | ((r0[1] << 16) & 16711680)) | ((r0[2] << 8) & 65280)) | (r0[3] & 255)) / 65536.0d;
+        byte[] bArr = new byte[4];
+        byteBuffer.get(bArr);
+        return (((((bArr[0] << 24) & (-16777216)) | ((bArr[1] << 16) & 16711680)) | ((bArr[2] << 8) & 65280)) | (bArr[3] & 255)) / 65536.0d;
     }
 
     public static float e(ByteBuffer byteBuffer) {
-        byteBuffer.get(new byte[2]);
-        return ((short) (((short) ((r0[0] << 8) & 65280)) | (r0[1] & 255))) / 256.0f;
+        byte[] bArr = new byte[2];
+        byteBuffer.get(bArr);
+        return ((short) (((short) ((bArr[0] << 8) & 65280)) | (bArr[1] & 255))) / 256.0f;
     }
 
     public static int f(ByteBuffer byteBuffer) {

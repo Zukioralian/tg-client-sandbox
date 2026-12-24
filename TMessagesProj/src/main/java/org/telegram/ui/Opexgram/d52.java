@@ -279,7 +279,7 @@ public final class d52 extends Drawable {
                 float f23 = this.v;
                 float f24 = i9 - this.H;
                 float f25 = this.y;
-                float f26 = this.D == 0 ? -1.0f : (uptimeMillis - r13) / 1000.0f;
+                float f26 = this.D == 0 ? -1.0f : (uptimeMillis - this.D) / 1000.0f;
                 float b = nv1.b(clamp2, clamp2, clamp2, 1.0f);
                 Paint paint4 = (Paint) wv0Var.b;
                 float f27 = 0.5f;

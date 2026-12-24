@@ -141,7 +141,7 @@ public final class aq9 extends kn9 implements RandomAccess, bp9, qq9 {
         long[] jArr = this.b;
         long j = jArr[i];
         if (i < this.c - 1) {
-            System.arraycopy(jArr, i + 1, jArr, i, (r3 - i) - 1);
+            System.arraycopy(jArr, i + 1, jArr, i, (this.c - i) - 1);
         }
         this.c--;
         modCount++;

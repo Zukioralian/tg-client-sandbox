@@ -411,8 +411,9 @@ public class nh extends TextView implements tg6 {
             eu4.f();
             return;
         }
-        if (i != getPaint().getFontMetricsInt(null)) {
-            setLineSpacing(i - r0, 1.0f);
+        int fontMetricsInt = getPaint().getFontMetricsInt(null);
+        if (i != fontMetricsInt) {
+            setLineSpacing(i - fontMetricsInt, 1.0f);
         }
     }
 

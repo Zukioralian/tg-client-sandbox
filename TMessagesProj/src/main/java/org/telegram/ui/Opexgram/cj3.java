@@ -15,7 +15,6 @@ public final /* synthetic */ class cj3 implements oj3 {
     public final void a(rh3 rh3Var) {
         byte b = this.a;
         int i = 0;
-        r0 = false;
         boolean z = false;
         i = 0;
         i = 0;

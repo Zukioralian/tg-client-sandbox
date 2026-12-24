@@ -1136,7 +1136,7 @@ public final class o43 extends View {
                         if (this.l[i] > w) {
                             break;
                         }
-                        if (w <= AndroidUtilities.dp(15.0f) + r5 + r4) {
+                        if (w <= AndroidUtilities.dp(15.0f) + this.l[i] + this.n[i]) {
                             long j = ((a43) this.G.a.get(i)).a;
                             this.n1.run(Long.valueOf(j));
                             this.h0 = j;

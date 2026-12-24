@@ -208,8 +208,8 @@ public final class uh {
         this.g = z;
         if (z) {
             this.a = 1;
-            this.d = r0[0];
-            this.e = r0[r1 - 1];
+            this.d = this.f[0];
+            this.e = this.f[this.f.length - 1];
             this.c = -1.0f;
         }
         return z;

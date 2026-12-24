@@ -128,9 +128,10 @@ public final class aq2 implements m44, jt6 {
         }
         jsonWriter.beginArray();
         if (obj instanceof int[]) {
-            int length = ((int[]) obj).length;
+            int[] iArr = (int[]) obj;
+            int length = iArr.length;
             while (i < length) {
-                jsonWriter.value(r7[i]);
+                jsonWriter.value(iArr[i]);
                 i++;
             }
         } else if (obj instanceof long[]) {

@@ -140,8 +140,9 @@ public final /* synthetic */ class e32 implements View.OnClickListener {
                 in3 in3Var = (in3) obj2;
                 jn3 jn3Var = (jn3) obj;
                 if (!in3Var.d.isTimerActive()) {
-                    view.getLocationInWindow(new int[2]);
-                    LaunchActivity.makeRipple((view.getWidth() / 2.0f) + r0[0], (view.getHeight() / 2.0f) + r0[1], 1.5f);
+                    int[] iArr = new int[2];
+                    view.getLocationInWindow(iArr);
+                    LaunchActivity.makeRipple((view.getWidth() / 2.0f) + iArr[0], (view.getHeight() / 2.0f) + iArr[1], 1.5f);
                     in3Var.c.dismiss();
                     jn3Var.run();
                     break;

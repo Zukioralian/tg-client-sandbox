@@ -117,7 +117,7 @@ public final class fx5 implements fo {
             float f = ex5Var.c;
             float f2 = ex5Var.d;
             double d = f / f2;
-            int i2 = ex5Var.k + ((int) (((((((i - r7) / d) + ex5Var.o) + ex5Var.q) + ex5Var.l) / (ex5Var.e * f2)) + 0.5d));
+            int i2 = ex5Var.k + ((int) (((((((i - ex5Var.o) / d) + ex5Var.o) + ex5Var.q) + ex5Var.l) / (ex5Var.e * f2)) + 0.5d));
             ex5Var.q = 0.0d;
             cx5 cx5Var = ex5Var.i;
             int i3 = ex5Var.h << 1;

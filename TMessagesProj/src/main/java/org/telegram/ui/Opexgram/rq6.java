@@ -32,13 +32,12 @@ public final class rq6 extends ReplacementSpan {
         paint.getFontMetricsInt(fontMetricsInt2);
         float abs = Math.abs(fontMetricsInt2.descent - fontMetricsInt2.ascent) * 1.0f;
         ao1 ao1Var = this.b;
-        this.c = abs / (ao1Var.b().a(14) != 0 ? r8.b.getShort(r1 + r8.a) : (short) 0);
         wu3 b = ao1Var.b();
         int a = b.a(14);
-        if (a != 0) {
-            b.b.getShort(a + b.a);
-        }
-        short s = (short) ((ao1Var.b().a(12) != 0 ? r5.b.getShort(r7 + r5.a) : (short) 0) * this.c);
+        this.c = abs / (a != 0 ? b.b.getShort(a + b.a) : (short) 0);
+        wu3 b2 = ao1Var.b();
+        int a2 = b2.a(12);
+        short s = (short) ((a2 != 0 ? b2.b.getShort(a2 + b2.a) : (short) 0) * this.c);
         if (fontMetricsInt != null) {
             fontMetricsInt.ascent = fontMetricsInt2.ascent;
             fontMetricsInt.descent = fontMetricsInt2.descent;
