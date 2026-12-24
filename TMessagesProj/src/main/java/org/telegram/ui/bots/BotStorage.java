@@ -76,6 +76,16 @@ import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
+import android.content.DialogInterface;
+import android.view.View;
+import org.telegram.ui.Opexgram.h12;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y5;
+import java.util.Collection;
+import java.util.UUID;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 public class BotStorage {
 
@@ -594,4 +604,27 @@ public class BotStorage {
         sheet.show();
     }
 
+
+
+    public static /* synthetic */ void lambda$showChooseStorage$3(boolean[] zArr, Utilities.Callback callback, String[] strArr, BottomSheet bottomSheet, View view) {
+        if (!zArr[0] && callback != null) {
+            zArr[0] = true;
+            callback.run(strArr[0]);
+        }
+        bottomSheet.lambda$new$0();
+    }
+
+
+    public static /* synthetic */ void lambda$showChooseStorage$2(String[] strArr, StorageConfig storageConfig, ArrayList arrayList, ButtonWithCounterView buttonWithCounterView, View view) {
+        strArr[0] = storageConfig.storage_id;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            C1StorageCell c1StorageCell = (C1StorageCell) obj;
+            c1StorageCell.setChecked(TextUtils.equals(c1StorageCell.id, strArr[0]));
+        }
+        buttonWithCounterView.setEnabled(strArr[0] != null);
+    }
 }

@@ -161,6 +161,10 @@ import org.telegram.ui.Opexgram.z4;
 
 import org.telegram.ui.Cells.ShareDialogCell;
 import org.telegram.ui.Components.OpexgramStatusDrawable;
+import org.telegram.ui.Opexgram.ce;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.id;
+import org.telegram.messenger.R.string;
 
 public class DialogCell extends BaseCell implements StoriesListPlaceProvider.AvatarOverlaysView, Theme.Colorable {
 
@@ -6626,5 +6630,33 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
 
         public /* synthetic */ void lambda$showPremiumBlocked$5(Object[] objArr) {
         updatePremiumBlocked(true);
+    }
+
+
+    public boolean isArchivePullOnly() {
+        if (!isDrawArchive()) {
+            return false;
+        }
+        PullForegroundDrawable pullForegroundDrawable = this.archivedChatsDrawable;
+        return pullForegroundDrawable.outProgress == 0.0f && pullForegroundDrawable.isDraw();
+    }
+
+
+    public int getBottomClip() {
+        return this.bottomClip;
+    }
+
+
+    public float getArchivePullProgress() {
+        PullForegroundDrawable pullForegroundDrawable = this.archivedChatsDrawable;
+        if (pullForegroundDrawable != null) {
+            return pullForegroundDrawable.getPullProgress();
+        }
+        return 1.0f;
+    }
+
+
+    public int getTopClip() {
+        return this.topClip;
     }
 }

@@ -153,4 +153,9 @@ public static int c(android.graphics.Bitmap p0) {
 public static android.graphics.Bitmap a(android.graphics.Bitmap p0) {
         return org.telegram.ui.Components.chat.WallpaperBitmapProvider.blurBitmap(p0);
     }
+
+
+public static int b(android.graphics.Bitmap p0) {
+        return org.telegram.ui.Components.chat.WallpaperBitmapProvider.averageTopColor(p0);
+    }
 }

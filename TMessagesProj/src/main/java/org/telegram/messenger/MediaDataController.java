@@ -183,6 +183,7 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.ui.Opexgram.pq0;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.ui.Opexgram.vz;
 
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {
@@ -11691,6 +11692,31 @@ public static void D(org.telegram.messenger.MediaDataController p0, int p1, bool
             callback.run(((TLRPC.TL_messages_foundStickerSets) messages_foundstickersets).sets);
         } else {
             callback.run(new ArrayList());
+        }
+    }
+
+
+public static void d3(org.telegram.messenger.MediaDataController p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, java.util.ArrayList p4, java.util.ArrayList p5, java.util.ArrayList p6) {
+        p0.lambda$loadHints$144(p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public /* synthetic */ void lambda$loadHints$144(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6) {
+        getMessagesController().putUsers(arrayList, true);
+        getMessagesController().putChats(arrayList2, true);
+        this.loading = false;
+        this.loaded = true;
+        this.hints = arrayList3;
+        this.inlineBots = arrayList4;
+        this.guestBots = arrayList5;
+        this.webapps = arrayList6;
+        buildShortcuts();
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadHints, new Object[0]);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadInlineHints, new Object[0]);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadGuestBotHints, new Object[0]);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadWebappsHints, new Object[0]);
+        if (Math.abs(getUserConfig().lastHintsSyncTime - ((int) (System.currentTimeMillis() / 1000))) >= 86400 || BuildVars.DEBUG_PRIVATE_VERSION) {
+            loadHints(false);
         }
     }
 }

@@ -1011,4 +1011,9 @@ public static void o0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet
         twoStepVerificationActivity.setDelegate(0, new pi1((Object) this, (Object) user, (Object) twoStepVerificationActivity, (byte) 26));
         safeLastFragment.presentFragment(twoStepVerificationActivity);
     }
+
+
+    public /* synthetic */ void lambda$initTransfer$13(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dw(this, tL_error, inputCheckPasswordSRP, user, twoStepVerificationActivity, tL_channels_editCreator, (byte) 23));
+    }
 }

@@ -480,6 +480,8 @@ import java.util.Comparator;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
+import org.telegram.ui.Opexgram.js4;
+import org.telegram.ui.Opexgram.l26;
 
 public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate {
 
@@ -19334,5 +19336,66 @@ public static void W1(org.telegram.ui.ProfileActivity p0, org.telegram.ui.Cells.
         this.reportReactionMessageId = 0;
         updateListAnimated(false);
         BulletinFactory.of(this).createReportSent(this.resourcesProvider).show();
+    }
+
+
+    public /* synthetic */ void lambda$updateProfileData$117(TLRPC.EmojiStatus emojiStatus, TLRPC.User user, SimpleTextView simpleTextView, View view) {
+        ImageLocation forDocument;
+        String str;
+        if (emojiStatus instanceof TLRPC.TL_emojiStatusCollectible) {
+            Browser.openUrl(getContext(), "https://" + getMessagesController().linkPrefix + "/nft/" + ((TLRPC.TL_emojiStatusCollectible) emojiStatus).slug);
+            return;
+        }
+        PremiumPreviewBottomSheet premiumPreviewBottomSheet = new PremiumPreviewBottomSheet(this, this.currentAccount, user, this.resourcesProvider);
+        simpleTextView.getLocationOnScreen(new int[2]);
+        premiumPreviewBottomSheet.startEnterFromX = simpleTextView.rightDrawableX;
+        premiumPreviewBottomSheet.startEnterFromY = simpleTextView.rightDrawableY;
+        premiumPreviewBottomSheet.startEnterFromScale = simpleTextView.getScaleX();
+        premiumPreviewBottomSheet.startEnterFromX1 = simpleTextView.getLeft();
+        premiumPreviewBottomSheet.startEnterFromY1 = simpleTextView.getTop();
+        premiumPreviewBottomSheet.startEnterFromView = simpleTextView;
+        Drawable rightDrawable = simpleTextView.getRightDrawable();
+        AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable swapAnimatedEmojiDrawable = this.emojiStatusDrawable;
+        if (rightDrawable == swapAnimatedEmojiDrawable && swapAnimatedEmojiDrawable != null && (swapAnimatedEmojiDrawable.getDrawable() instanceof AnimatedEmojiDrawable)) {
+            premiumPreviewBottomSheet.startEnterFromScale *= 0.98f;
+            TLRPC.Document document = ((AnimatedEmojiDrawable) this.emojiStatusDrawable.getDrawable()).getDocument();
+            if (document != null) {
+                BackupImageView backupImageView = new BackupImageView(getContext());
+                SvgHelper.SvgDrawable svgThumb = DocumentObject.getSvgThumb(document.thumbs, Theme.key_windowBackgroundWhiteGrayIcon, 0.2f);
+                TLRPC.PhotoSize closestPhotoSizeWithSize = FileLoader.getClosestPhotoSizeWithSize(document.thumbs, 90);
+                if ("video/webm".equals(document.mime_type)) {
+                    forDocument = ImageLocation.getForDocument(document);
+                    if (svgThumb != null) {
+                        svgThumb.overrideWidthAndHeight(512, 512);
+                    }
+                    str = "160_160_g";
+                } else {
+                    if (svgThumb != null && MessageObject.isAnimatedStickerDocument(document, false)) {
+                        svgThumb.overrideWidthAndHeight(512, 512);
+                    }
+                    forDocument = ImageLocation.getForDocument(document);
+                    str = "160_160";
+                }
+                ImageLocation imageLocation = forDocument;
+                String str2 = str;
+                backupImageView.setLayerNum(7);
+                backupImageView.setRoundRadius(AndroidUtilities.dp(4.0f));
+                backupImageView.setImage(imageLocation, str2, ImageLocation.getForDocument(closestPhotoSizeWithSize, document), "140_140", svgThumb, document);
+                if (((AnimatedEmojiDrawable) this.emojiStatusDrawable.getDrawable()).canOverrideColor()) {
+                    backupImageView.setColorFilter(new PorterDuffColorFilter(getThemedColor(Theme.key_windowBackgroundWhiteBlueIcon), PorterDuff.Mode.SRC_IN));
+                    premiumPreviewBottomSheet.statusStickerSet = MessageObject.getInputStickerSet(document);
+                } else {
+                    premiumPreviewBottomSheet.statusStickerSet = MessageObject.getInputStickerSet(document);
+                }
+                premiumPreviewBottomSheet.overrideTitleIcon = backupImageView;
+                premiumPreviewBottomSheet.isEmojiStatus = true;
+            }
+        }
+        showDialog(premiumPreviewBottomSheet);
+    }
+
+
+    public /* synthetic */ void lambda$onBlockContactClicked$57() {
+        getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of("/start", this.userId, null, null, null, false, null, null, null, true, 0, 0, null, false));
     }
 }

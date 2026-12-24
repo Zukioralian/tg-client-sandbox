@@ -131,6 +131,10 @@ import org.telegram.ui.Opexgram.hd0;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
+import org.telegram.ui.Opexgram.gd0;
+import org.telegram.ui.Opexgram.kd0;
+import org.telegram.ui.Opexgram.ld0;
+import org.telegram.ui.Opexgram.vz;
 
 public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implements Theme.Colorable {
 
@@ -2458,5 +2462,38 @@ public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.
             this.balanceButton.setLoading(true);
             twoStepVerificationActivity.preload(new ld0(this, baseFragment, twoStepVerificationActivity, b));
         }
+    }
+
+
+    public /* synthetic */ void lambda$new$10(BaseFragment baseFragment, TwoStepVerificationActivity twoStepVerificationActivity) {
+        this.starsBalanceButton.setLoading(false);
+        baseFragment.presentFragment(twoStepVerificationActivity);
+    }
+
+
+    public /* synthetic */ void lambda$new$9(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+        initWithdraw(true, inputCheckPasswordSRP, twoStepVerificationActivity);
+    }
+
+
+    public /* synthetic */ void lambda$new$17(BaseFragment baseFragment, TwoStepVerificationActivity twoStepVerificationActivity) {
+        this.starsBalanceButton.setLoading(false);
+        baseFragment.presentFragment(twoStepVerificationActivity);
+    }
+
+
+    public /* synthetic */ void lambda$new$16(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+        initWithdraw(true, inputCheckPasswordSRP, twoStepVerificationActivity);
+    }
+
+
+    public /* synthetic */ void lambda$new$5(BaseFragment baseFragment, TwoStepVerificationActivity twoStepVerificationActivity) {
+        this.balanceButton.setLoading(false);
+        baseFragment.presentFragment(twoStepVerificationActivity);
+    }
+
+
+    public /* synthetic */ void lambda$new$4(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+        initWithdraw(false, inputCheckPasswordSRP, twoStepVerificationActivity);
     }
 }

@@ -40,6 +40,17 @@ import org.telegram.ui.Components.CombinedDrawable;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.LinkSpanDrawable;
 import org.telegram.ui.Components.ScaleStateListAnimator;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.pz6;
+import org.telegram.ui.Opexgram.y5;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
 
 public class WalletRecipientView extends FrameLayout {
     private final Theme.ResourcesProvider resourcesProvider;
@@ -417,5 +428,64 @@ public class WalletRecipientView extends FrameLayout {
         public static /* synthetic */ void lambda$new$0(AlertDialog[] alertDialogArr, Runnable runnable) {
         alertDialogArr[0].dismiss();
         runnable.run();
+    }
+
+
+    public /* synthetic */ void lambda$new$2(Theme.ResourcesProvider resourcesProvider, Runnable runnable, Runnable runnable2, View view) {
+        if (TextUtils.isEmpty(this.address) || this.recipientUser == null) {
+            return;
+        }
+        AlertDialog[] alertDialogArr = new AlertDialog[1];
+        LinearLayout linearLayout = new LinearLayout(getContext());
+        linearLayout.setOrientation(1);
+        linearLayout.setPadding(AndroidUtilities.dp(18.0f), 0, AndroidUtilities.dp(18.0f), 0);
+        TLRPC.User user = this.recipientUser;
+        if (user != null) {
+            String forcedFirstName = UserObject.getForcedFirstName(user);
+            LinearLayout linearLayout2 = new LinearLayout(getContext());
+            linearLayout2.setOrientation(0);
+            linearLayout2.setPadding(AndroidUtilities.dp(4.0f), 0, AndroidUtilities.dp(4.0f), 0);
+            BackupImageView backupImageView = new BackupImageView(getContext());
+            backupImageView.setRoundRadius(AndroidUtilities.dp(15.0f));
+            AvatarDrawable avatarDrawable = new AvatarDrawable();
+            avatarDrawable.setInfo(this.recipientUser);
+            backupImageView.setForUserOrChat(this.recipientUser, avatarDrawable);
+            linearLayout2.addView(backupImageView, LayoutHelper.createLinear(30, 30, 16));
+            TextView textView = new TextView(getContext());
+            int i = Theme.key_windowBackgroundWhiteBlackText;
+            ThemeBind.textColor(textView, i, resourcesProvider);
+            textView.setTextSize(1, 20.0f);
+            textView.setText(LocaleController.formatString(R.string.WalletUserWallet, forcedFirstName));
+            textView.setTypeface(AndroidUtilities.bold());
+            textView.setPadding(AndroidUtilities.dp(4.0f), 0, AndroidUtilities.dp(4.0f), 0);
+            linearLayout2.addView(textView, LayoutHelper.createLinear(-1, -2, 16, 9, 0, 0, 0));
+            linearLayout.addView(linearLayout2, LayoutHelper.createLinear(-1, -2, 55));
+            LinkSpanDrawable.LinksTextView linksTextView = new LinkSpanDrawable.LinksTextView(getContext());
+            ThemeBind.textColor(linksTextView, i, resourcesProvider);
+            ThemeBind.linkTextColor(linksTextView, Theme.key_chat_messageLinkIn, resourcesProvider);
+            linksTextView.setTextSize(1, 16.0f);
+            linksTextView.setPadding(AndroidUtilities.dp(4.0f), 0, AndroidUtilities.dp(4.0f), 0);
+            linksTextView.setText(AndroidUtilities.replaceSingleTag(LocaleController.formatString(R.string.WalletAddressLinkedToUser, UserObject.getUserName(this.recipientUser)), new pz6(alertDialogArr, runnable, (byte) 16)));
+            linearLayout.addView(linksTextView, LayoutHelper.createLinear(-1, -2, 55, 0, 14, 0, 0));
+        }
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        frameLayout.setPadding(AndroidUtilities.dp(4.0f), 0, AndroidUtilities.dp(4.0f), 0);
+        TextView textView2 = new TextView(getContext());
+        textView2.setTextSize(1, 14.0f);
+        ThemeBind.textColor(textView2, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider);
+        textView2.setText(WalletImportFragment.formatAddressTwoLines(this.address));
+        textView2.setPadding(AndroidUtilities.dp(10.0f), AndroidUtilities.dp(12.0f), AndroidUtilities.dp(10.0f), AndroidUtilities.dp(12.0f));
+        textView2.setTypeface(AndroidUtilities.getTypeface("fonts/rmono.ttf"));
+        int i2 = Theme.key_windowBackgroundGray;
+        int themedColor = getThemedColor(i2);
+        int themedColor2 = getThemedColor(i2);
+        int i3 = Theme.key_listSelector;
+        ThemeBind.selectorBackground(textView2, Theme.createRadSelectorDrawable(themedColor, Theme.blendOver(themedColor2, getThemedColor(i3)), 10, 10), ThemeBind.of(i2), ThemeBind.blendOver(i2, i3), resourcesProvider);
+        textView2.setGravity(17);
+        frameLayout.addView(textView2, LayoutHelper.createFrame(-1, -2.0f, 7, 0.0f, 0.0f, 0.0f, 0.0f));
+        linearLayout.addView(frameLayout, LayoutHelper.createLinear(-1, -2, 55, 0, 14, 0, 0));
+        ScaleStateListAnimator.apply(textView2, 0.02f, 1.2f);
+        textView2.setOnClickListener(new gb2(this, alertDialogArr, runnable2, (byte) 20));
+        alertDialogArr[0] = new AlertDialog.Builder(getContext(), resourcesProvider).setView(linearLayout).setPositiveButton(LocaleController.getString(R.string.OK), null).show();
     }
 }

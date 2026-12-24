@@ -1102,4 +1102,17 @@ public static void e(org.telegram.ui.QrShare.QrScanOverlay p0, org.telegram.mess
         cameraView.animate().alpha(1.0f).setDuration(180L).start();
         startScanning();
     }
+
+
+public static void b(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.ui.QrShare.QrScanOverlay p1, org.telegram.messenger.Utilities.CallbackReturn p2, org.telegram.messenger.Utilities.Callback p3) {
+        org.telegram.ui.QrShare.QrScanOverlay.lambda$open$0(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$open$0(BaseFragment baseFragment, QrScanOverlay qrScanOverlay, Utilities.CallbackReturn callbackReturn, Utilities.Callback callback) {
+        if (checkGalleryPermission(baseFragment.getParentActivity())) {
+            qrScanOverlay.close();
+            pickFromGallery(baseFragment, callbackReturn, callback);
+        }
+    }
 }

@@ -146,6 +146,11 @@ import org.telegram.ui.Opexgram.q70;
 import org.telegram.ui.Opexgram.v70;
 import org.telegram.ui.Opexgram.oc;
 import org.telegram.ui.Opexgram.v9;
+import org.telegram.ui.Opexgram.s70;
+import org.telegram.ui.Opexgram.w70;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class CallLogActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, MainTabsActivity.TabFragmentDelegate {
 
@@ -2106,6 +2111,33 @@ public static void A(org.telegram.tgnet.TLObject p0, int p1, org.telegram.ui.Act
             tL_inputGroupCall2.access_hash = groupCall2.access_hash;
             showCallLinkSheet(context, i, tL_inputGroupCall2, groupCall2.invite_link, resourcesProvider, true, true);
             AndroidUtilities.runOnUIThread(runnable);
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$showCallLinkSheet$29(BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, ImageView imageView, Runnable runnable, View view) {
+        ItemOptions.makeOptions(bottomSheet.getContainer(), resourcesProvider, imageView).add(R.drawable.menu_link_revoke, LocaleController.getString(R.string.GroupCallCreatedLinkRevoke), runnable).setOnTopOfScrim().translate(0.0f, -AndroidUtilities.dp(6.0f)).setDimAlpha(0).show();
+    }
+
+
+    public static /* synthetic */ void lambda$showCallLinkSheet$22(String[] strArr, FrameLayout frameLayout, LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dw(tLObject, strArr, frameLayout, linksTextView, bottomSheet, resourcesProvider, (byte) 3));
+    }
+
+
+    public /* synthetic */ void lambda$deleteAllMessages$11(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject != null) {
+            TLRPC.TL_messages_affectedFoundMessages tL_messages_affectedFoundMessages = (TLRPC.TL_messages_affectedFoundMessages) tLObject;
+            TL_update.TL_updateDeleteMessages tL_updateDeleteMessages = new TL_update.TL_updateDeleteMessages();
+            tL_updateDeleteMessages.messages = tL_messages_affectedFoundMessages.messages;
+            tL_updateDeleteMessages.pts = tL_messages_affectedFoundMessages.pts;
+            tL_updateDeleteMessages.pts_count = tL_messages_affectedFoundMessages.pts_count;
+            TLRPC.TL_updates tL_updates = new TLRPC.TL_updates();
+            tL_updates.updates.add(tL_updateDeleteMessages);
+            getMessagesController().lambda$processUpdates$396(tL_updates, false);
+            if (tL_messages_affectedFoundMessages.offset != 0) {
+                deleteAllMessages(z);
+            }
         }
     }
 }

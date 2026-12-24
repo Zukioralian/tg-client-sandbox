@@ -238,6 +238,7 @@ import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 import org.telegram.messenger.R.style;
+import org.telegram.ui.Opexgram.ha;
 
 public class AlertsCreator {
 
@@ -10176,5 +10177,72 @@ public static void W0(boolean p0, org.telegram.tgnet.TLRPC.Chat p1, org.telegram
 
     public static void t(AlertDialog alertDialog) {
         lambda$performAskAQuestion$49(alertDialog);
+    }
+
+
+    public static void lambda$createSoundFrequencyPickerDialog$188(NumberPicker numberPicker, NumberPicker numberPicker2, SoundFrequencyDelegate soundFrequencyDelegate, BottomSheet.Builder builder, View view) {
+        o35 o35Var = (o35) soundFrequencyDelegate;
+        o35Var.a.lambda$createView$4(o35Var.b, numberPicker.getValue() + 1, (numberPicker2.getValue() + 1) * 60);
+        builder.getDismissRunnable().run();
+    }
+
+
+public static void o1(android.widget.EditText p0, long p1, int p2, android.widget.EditText p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
+        org.telegram.ui.Components.AlertsCreator.lambda$createChangeNameAlert$93(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$createChangeNameAlert$93(EditText editText, long j, int i, EditText editText2, AlertDialog alertDialog, int i2) {
+        if (editText.getText() == null) {
+            return;
+        }
+        byte b = 0;
+        if (j > 0) {
+            TLRPC.User user = MessagesController.getInstance(i).getUser(Long.valueOf(j));
+            String obj = editText.getText().toString();
+            String obj2 = editText2.getText().toString();
+            String str = user.first_name;
+            String str2 = user.last_name;
+            if (str == null) {
+                str = "";
+            }
+            if (str2 == null) {
+                str2 = "";
+            }
+            if (str.equals(obj) && str2.equals(obj2)) {
+                alertDialog.dismiss();
+                return;
+            }
+            TL_account.updateProfile updateprofile = new TL_account.updateProfile();
+            updateprofile.flags = 3;
+            updateprofile.first_name = obj;
+            user.first_name = obj;
+            updateprofile.last_name = obj2;
+            user.last_name = obj2;
+            TLRPC.User user2 = MessagesController.getInstance(i).getUser(Long.valueOf(UserConfig.getInstance(i).getClientUserId()));
+            if (user2 != null) {
+                user2.first_name = updateprofile.first_name;
+                user2.last_name = updateprofile.last_name;
+            }
+            UserConfig.getInstance(i).saveConfig(true);
+            NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.mainUserInfoChanged, new Object[0]);
+            NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_NAME));
+            ConnectionsManager.getInstance(i).sendRequest(updateprofile, new ab(b));
+            NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 3, Long.valueOf(j));
+        } else {
+            long j2 = -j;
+            TLRPC.Chat chat = MessagesController.getInstance(i).getChat(Long.valueOf(j2));
+            String obj3 = editText.getText().toString();
+            String str3 = chat.title;
+            if (str3 != null && str3.equals(obj3)) {
+                alertDialog.dismiss();
+                return;
+            }
+            chat.title = obj3;
+            NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_CHAT_NAME));
+            MessagesController.getInstance(i).changeChatTitle(j2, obj3);
+            NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 3, Long.valueOf(j));
+        }
+        alertDialog.dismiss();
     }
 }

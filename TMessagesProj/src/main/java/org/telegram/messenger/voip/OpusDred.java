@@ -462,4 +462,30 @@ public static void e(int p0) {
 public static void lambda$prefetch$4(int p0) {
         org.telegram.messenger.voip.OpusDred.download(p0);
     }
+
+
+public static void h(boolean[] p0, java.lang.Runnable[] p1, java.lang.Runnable[] p2, java.lang.Runnable p3) {
+        org.telegram.messenger.voip.OpusDred.lambda$whenReadyForGroupCall$0(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$whenReadyForGroupCall$1(boolean[] zArr, Runnable[] runnableArr) {
+        if (zArr[0]) {
+            return;
+        }
+        waitedInVain = true;
+        FileLog.d("OpusDred: no weights after 2000 ms, the call starts without DRED");
+        runnableArr[0].run();
+    }
+
+
+    public static /* synthetic */ void lambda$whenReadyForGroupCall$0(boolean[] zArr, Runnable[] runnableArr, Runnable[] runnableArr2, Runnable runnable) {
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        waiters.remove(runnableArr[0]);
+        AndroidUtilities.cancelRunOnUIThread(runnableArr2[0]);
+        runnable.run();
+    }
 }

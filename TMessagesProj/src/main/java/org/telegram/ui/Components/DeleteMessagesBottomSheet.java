@@ -63,6 +63,8 @@ import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Components.BottomSheetWithRecyclerListView;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Opexgram.tf0;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
     private UniversalAdapter adapter;
@@ -1388,5 +1390,14 @@ public static void I0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, i
 
     public /* synthetic */ void lambda$getTitle$4(int[] iArr, TLObject tLObject, int i) {
         iArr[0] = iArr[0] + this.participantMessageCounts[i];
+    }
+
+
+public static void p0(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        org.telegram.ui.Components.DeleteMessagesBottomSheet.lambda$performDelete$14(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$performDelete$14(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
     }
 }

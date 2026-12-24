@@ -170,6 +170,9 @@ import org.telegram.ui.Components.MessagePreviewView;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.ShutterButton;
 import org.telegram.ui.Opexgram.oi7;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 @SuppressLint("ViewConstructor")
 public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
@@ -5701,5 +5704,15 @@ public static void v(org.telegram.ui.Components.ChatAttachAlertPhotoLayout p0, a
         if (cameraViewInternal != null) {
             cameraViewInternal.setLayoutParams(layoutParams);
         }
+    }
+
+
+public static void A(org.telegram.ui.Components.ChatAttachAlertPhotoLayout p0, org.telegram.ui.Components.ChatAttachAlertPhotoLayout.CameraViewInternal p1) {
+        p0.lambda$hideCamera$19(p1);
+    }
+
+
+    public /* synthetic */ void lambda$hideCamera$19(CameraViewInternal cameraViewInternal) {
+        this.parentAlert.getContainer().removeView(cameraViewInternal);
     }
 }

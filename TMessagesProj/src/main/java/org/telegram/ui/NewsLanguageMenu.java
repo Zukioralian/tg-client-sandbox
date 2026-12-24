@@ -48,6 +48,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.NewsLanguageMenu;
+import org.telegram.messenger.R.drawable;
 
 /** [NEWS-TRANSLATE] Language menu with a pinned search: single choice (the target) or multiple (Don't translate). */
 public class NewsLanguageMenu {
@@ -398,5 +399,16 @@ public static void g(java.lang.String p0, java.lang.String p1, boolean p2, java.
             actionBarMenuSubItem.getRightIcon().setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, resourcesProvider), PorterDuff.Mode.SRC_IN));
         }
         actionBarMenuSubItem.setPadding(AndroidUtilities.dp(16.0f), 0, AndroidUtilities.dp(15.0f), 0);
+    }
+
+
+    public static /* synthetic */ void lambda$addItem$5(String str, String str2, HashSet hashSet, Runnable runnable, View view) {
+        if (TextUtils.equals(str, str2)) {
+            return;
+        }
+        if (!hashSet.remove(str)) {
+            hashSet.add(str);
+        }
+        runnable.run();
     }
 }

@@ -40,6 +40,17 @@ import org.telegram.ui.Components.Switch;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import org.telegram.ui.Opexgram.of4;
+import android.app.Activity;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.oj;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.u65;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
 
 public class SessionBottomSheet extends BottomSheet {
 
@@ -467,5 +478,9 @@ public class SessionBottomSheet extends BottomSheet {
         public /* synthetic */ void lambda$copyText$1(String str, DialogInterface dialogInterface, int i) {
         ((ClipboardManager) ApplicationLoader.applicationContext.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", str));
         of4.w(BulletinFactory.of(getContainer(), null), R.string.TextCopied);
+    }
+
+
+    public static /* synthetic */ void lambda$uploadSessionSettings$0(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

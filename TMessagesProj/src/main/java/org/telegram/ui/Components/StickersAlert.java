@@ -155,6 +155,10 @@ import org.telegram.ui.Opexgram.ps0;
 import org.telegram.ui.Opexgram.s16;
 import org.telegram.ui.Opexgram.w66;
 import org.telegram.ui.Opexgram.w70;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.id;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class StickersAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3077,5 +3081,10 @@ public static void q0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tg
         }, chatActivity);
         PhotoViewer.getInstance().enableStickerMode(document, z ? document : null, true, null);
         ContentPreviewViewer.getInstance().setStickerSetForCustomSticker(z ? tL_messages_stickerSet : null);
+    }
+
+
+    public /* synthetic */ void lambda$showNameEnterAlert$42(EditTextBoldCursor editTextBoldCursor, TextView textView, TextView textView2, int[] iArr, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new s16((Object) this, (Object) tLObject, (Object) editTextBoldCursor, (Object) textView, (Object) textView2, (Object) iArr, (byte) 5));
     }
 }

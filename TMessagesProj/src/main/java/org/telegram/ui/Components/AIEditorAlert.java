@@ -131,6 +131,10 @@ import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.BottomSheetWithRecyclerListView;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.TranslateAlert3;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.id;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class AIEditorAlert extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3614,5 +3618,21 @@ public static void n0(org.telegram.ui.Components.AIEditorAlert p0, org.telegram.
 
     public static void R0(AIEditorAlert aIEditorAlert) {
         aIEditorAlert.showStyleHint();
+    }
+
+
+public static void q0(org.telegram.ui.Components.AIEditorAlert p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2) {
+        p0.lambda$new$11(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$new$11(Context context, Theme.ResourcesProvider resourcesProvider) {
+        AlertsCreator.createScheduleDatePickerDialog(context, this.dialogId, new AlertsCreator.ScheduleDatePickerDelegate() { // from class: org.telegram.ui.Components.AIEditorAlert.3
+            @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
+            public void didSelectDate(boolean z, int i, int i2) {
+                AIEditorAlert.this.runSend(i, i2, z);
+                AIEditorAlert.this.lambda$new$0();
+            }
+        }, resourcesProvider);
     }
 }

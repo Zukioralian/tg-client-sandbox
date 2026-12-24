@@ -49,6 +49,8 @@ import org.telegram.ui.Opexgram.rq5;
 import org.telegram.ui.Opexgram.wl;
 import org.telegram.ui.Opexgram.y5;
 import org.telegram.ui.bots.BotAdView;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 public class BotAdView extends FrameLayout {
 
@@ -232,5 +234,13 @@ public static void c(android.view.View p0) {
 
 
     public static /* synthetic */ void lambda$new$0(View view) {
+    }
+
+
+    public /* synthetic */ void lambda$set$3(ChatActivity chatActivity, MessageObject messageObject, String str, View view) {
+        if (chatActivity != null) {
+            chatActivity.logSponsoredClicked(messageObject, false, false);
+        }
+        Browser.openUrl(getContext(), Uri.parse(str), true, false, false, null, null, false, MessagesController.getInstance(UserConfig.selectedAccount).config.sponsoredLinksInappAllow.get(), false);
     }
 }

@@ -50,6 +50,7 @@ import org.telegram.ui.Opexgram.rr1;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.string;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.s70;
 
 public class GroupInviteActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -395,5 +396,10 @@ public static void e(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
         }
         this.loading = false;
         this.listAdapter.notifyDataSetChanged();
+    }
+
+
+    public /* synthetic */ void lambda$generateLink$3(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new b9((Object) this, (Object) tL_error, (Object) tLObject, z, (byte) 17));
     }
 }

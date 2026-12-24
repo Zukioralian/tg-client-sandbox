@@ -2372,4 +2372,172 @@ public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
             }
         }
     }
+
+
+    public /* synthetic */ void lambda$startSecretChat$28(Context context, AlertDialog alertDialog, byte[] bArr, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            AndroidUtilities.runOnUIThread(new dw(this, context, alertDialog, tLObject, bArr, user, (byte) 22));
+        } else {
+            this.delayedEncryptedChatUpdates.clear();
+            AndroidUtilities.runOnUIThread(new am5(this, context, alertDialog, (byte) 1));
+        }
+    }
+
+
+public static void C(org.telegram.messenger.SecretChatHelper p0, org.telegram.tgnet.TLRPC.EncryptedChat p1, org.telegram.tgnet.TLRPC.DecryptedMessage p2, org.telegram.tgnet.TLRPC.Message p3, org.telegram.tgnet.TLRPC.InputEncryptedFile p4, org.telegram.messenger.MessageObject p5, java.lang.String p6) {
+        p0.lambda$performSendEncryptedRequest$8(p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public /* synthetic */ void lambda$startSecretChat$29(Context context, AlertDialog alertDialog) {
+        this.startingSecretChat = false;
+        if (((Activity) context).isFinishing()) {
+            return;
+        }
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$startSecretChat$27(Context context, AlertDialog alertDialog) {
+        if (((Activity) context).isFinishing()) {
+            return;
+        }
+        this.startingSecretChat = false;
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setTitle(LocaleController.getString(R.string.AppName));
+        builder.setMessage(LocaleController.getString(R.string.CreateEncryptedChatError));
+        builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
+        builder.show().setCanceledOnTouchOutside(true);
+    }
+
+
+    public /* synthetic */ void lambda$performSendEncryptedRequest$8(TLRPC.EncryptedChat encryptedChat, TLRPC.DecryptedMessage decryptedMessage, TLRPC.Message message, TLRPC.InputEncryptedFile inputEncryptedFile, MessageObject messageObject, String str) {
+        TLRPC.TL_messages_sendEncryptedFile tL_messages_sendEncryptedFile;
+        TLRPC.TL_messages_sendEncryptedFile tL_messages_sendEncryptedFile2;
+        try {
+            TLRPC.TL_decryptedMessageLayer tL_decryptedMessageLayer = new TLRPC.TL_decryptedMessageLayer();
+            tL_decryptedMessageLayer.layer = Math.min(Math.max(46, AndroidUtilities.getMyLayerVersion(encryptedChat.layer)), Math.max(46, AndroidUtilities.getPeerLayerVersion(encryptedChat.layer)));
+            tL_decryptedMessageLayer.message = decryptedMessage;
+            byte[] bArr = new byte[15];
+            tL_decryptedMessageLayer.random_bytes = bArr;
+            Utilities.random.nextBytes(bArr);
+            int i = encryptedChat.seq_in;
+            if (i == 0 && encryptedChat.seq_out == 0) {
+                if (encryptedChat.admin_id == getUserConfig().getClientUserId()) {
+                    encryptedChat.seq_out = 1;
+                    i = -2;
+                    encryptedChat.seq_in = -2;
+                } else {
+                    i = -1;
+                    encryptedChat.seq_in = -1;
+                }
+            }
+            int i2 = message.seq_in;
+            if (i2 == 0 && message.seq_out == 0) {
+                if (i <= 0) {
+                    i += 2;
+                }
+                tL_decryptedMessageLayer.in_seq_no = i;
+                int i3 = encryptedChat.seq_out;
+                tL_decryptedMessageLayer.out_seq_no = i3;
+                encryptedChat.seq_out = i3 + 2;
+                int i4 = encryptedChat.key_create_date;
+                if (i4 == 0) {
+                    i4 = getConnectionsManager().getCurrentTime();
+                    encryptedChat.key_create_date = i4;
+                }
+                short s = (short) (encryptedChat.key_use_count_out + 1);
+                encryptedChat.key_use_count_out = s;
+                if ((s >= 100 || i4 < getConnectionsManager().getCurrentTime() - 604800) && encryptedChat.exchange_id == 0 && encryptedChat.future_key_fingerprint == 0) {
+                    requestNewSecretChatKey(encryptedChat);
+                }
+                getMessagesStorage().updateEncryptedChatSeq(encryptedChat, false);
+                message.seq_in = tL_decryptedMessageLayer.in_seq_no;
+                message.seq_out = tL_decryptedMessageLayer.out_seq_no;
+                getMessagesStorage().setMessageSeq(message.id, message.seq_in, message.seq_out);
+            } else {
+                tL_decryptedMessageLayer.in_seq_no = i2;
+                tL_decryptedMessageLayer.out_seq_no = message.seq_out;
+            }
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.d(decryptedMessage + " send message with in_seq = " + tL_decryptedMessageLayer.in_seq_no + " out_seq = " + tL_decryptedMessageLayer.out_seq_no);
+            }
+            int objectSize = tL_decryptedMessageLayer.getObjectSize();
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(objectSize + 4);
+            nativeByteBuffer.writeInt32(objectSize);
+            tL_decryptedMessageLayer.serializeToStream(nativeByteBuffer);
+            int length = nativeByteBuffer.length();
+            int nextInt = (length % 16 != 0 ? 16 - (length % 16) : 0) + ((Utilities.random.nextInt(3) + 2) << 4);
+            NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(length + nextInt);
+            nativeByteBuffer.position(0);
+            nativeByteBuffer2.writeBytes(nativeByteBuffer);
+            if (nextInt != 0) {
+                byte[] bArr2 = new byte[nextInt];
+                Utilities.random.nextBytes(bArr2);
+                nativeByteBuffer2.writeBytes(bArr2);
+            }
+            byte[] bArr3 = new byte[16];
+            boolean z = encryptedChat.admin_id != getUserConfig().getClientUserId();
+            byte[] bArr4 = encryptedChat.auth_key;
+            int i5 = z ? 8 : 0;
+            ByteBuffer byteBuffer = nativeByteBuffer2.buffer;
+            System.arraycopy(Utilities.computeSHA256(bArr4, i5 + 88, 32, byteBuffer, 0, byteBuffer.limit()), 8, bArr3, 0, 16);
+            nativeByteBuffer.reuse();
+            MessageKeyData generateMessageKeyData = MessageKeyData.generateMessageKeyData(encryptedChat.auth_key, bArr3, z, 2);
+            Utilities.aesIgeEncryption(nativeByteBuffer2.buffer, generateMessageKeyData.aesKey, generateMessageKeyData.aesIv, true, false, 0, nativeByteBuffer2.limit());
+            NativeByteBuffer nativeByteBuffer3 = new NativeByteBuffer(24 + nativeByteBuffer2.length());
+            nativeByteBuffer2.position(0);
+            nativeByteBuffer3.writeInt64(encryptedChat.key_fingerprint);
+            nativeByteBuffer3.writeBytes(bArr3);
+            nativeByteBuffer3.writeBytes(nativeByteBuffer2);
+            nativeByteBuffer2.reuse();
+            nativeByteBuffer3.position(0);
+            if (inputEncryptedFile == null) {
+                if (decryptedMessage instanceof TLRPC.TL_decryptedMessageService) {
+                    TLRPC.TL_messages_sendEncryptedService tL_messages_sendEncryptedService = new TLRPC.TL_messages_sendEncryptedService();
+                    tL_messages_sendEncryptedService.data = nativeByteBuffer3;
+                    tL_messages_sendEncryptedService.random_id = decryptedMessage.random_id;
+                    TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat = new TLRPC.TL_inputEncryptedChat();
+                    tL_messages_sendEncryptedService.peer = tL_inputEncryptedChat;
+                    tL_inputEncryptedChat.chat_id = encryptedChat.id;
+                    tL_inputEncryptedChat.access_hash = encryptedChat.access_hash;
+                    tL_messages_sendEncryptedFile2 = tL_messages_sendEncryptedService;
+                } else {
+                    TLRPC.TL_messages_sendEncrypted tL_messages_sendEncrypted = new TLRPC.TL_messages_sendEncrypted();
+                    tL_messages_sendEncrypted.silent = message.silent;
+                    tL_messages_sendEncrypted.data = nativeByteBuffer3;
+                    tL_messages_sendEncrypted.random_id = decryptedMessage.random_id;
+                    TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat2 = new TLRPC.TL_inputEncryptedChat();
+                    tL_messages_sendEncrypted.peer = tL_inputEncryptedChat2;
+                    tL_inputEncryptedChat2.chat_id = encryptedChat.id;
+                    tL_inputEncryptedChat2.access_hash = encryptedChat.access_hash;
+                    tL_messages_sendEncryptedFile2 = tL_messages_sendEncrypted;
+                }
+                tL_messages_sendEncryptedFile = tL_messages_sendEncryptedFile2;
+            } else {
+                TLRPC.TL_messages_sendEncryptedFile tL_messages_sendEncryptedFile3 = new TLRPC.TL_messages_sendEncryptedFile();
+                tL_messages_sendEncryptedFile3.silent = message.silent;
+                tL_messages_sendEncryptedFile3.data = nativeByteBuffer3;
+                tL_messages_sendEncryptedFile3.random_id = decryptedMessage.random_id;
+                TLRPC.TL_inputEncryptedChat tL_inputEncryptedChat3 = new TLRPC.TL_inputEncryptedChat();
+                tL_messages_sendEncryptedFile3.peer = tL_inputEncryptedChat3;
+                tL_inputEncryptedChat3.chat_id = encryptedChat.id;
+                tL_inputEncryptedChat3.access_hash = encryptedChat.access_hash;
+                tL_messages_sendEncryptedFile3.file = inputEncryptedFile;
+                tL_messages_sendEncryptedFile = tL_messages_sendEncryptedFile3;
+            }
+            getConnectionsManager().sendRequest(tL_messages_sendEncryptedFile, new qz((Object) this, (Object) decryptedMessage, (Object) encryptedChat, (Object) message, (Object) messageObject, (Object) str, (byte) 4), 64);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
 }

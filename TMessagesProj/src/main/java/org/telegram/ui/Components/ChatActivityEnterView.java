@@ -21902,4 +21902,37 @@ public static void D0(org.telegram.ui.Components.ChatActivityEnterView p0, java.
         }
         AndroidUtilities.runOnUIThread(new aj0(this, (byte) 25), 420L);
     }
+
+
+    public /* synthetic */ void lambda$setEditingMessageObject$113(ArrayList arrayList, MessagePreviewView.ToggleButton toggleButton, MessageSendPreview messageSendPreview, View view) {
+        this.captionAbove = !this.captionAbove;
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((MessageObject) arrayList.get(i)).messageOwner.invert_media = this.captionAbove;
+        }
+        toggleButton.setState(!this.captionAbove, true);
+        if (!arrayList.isEmpty()) {
+            messageSendPreview.changeMessage((MessageObject) arrayList.get(0));
+        }
+        messageSendPreview.scrollTo(!this.captionAbove);
+    }
+
+
+    public /* synthetic */ void lambda$setEditingMessageObject$114(MessageObject.GroupedMessages groupedMessages, MessageObject messageObject, MessageSendPreview messageSendPreview, View view) {
+        if (groupedMessages != null) {
+            ArrayList<MessageObject> arrayList = groupedMessages.messages;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                MessageObject messageObject2 = arrayList.get(i);
+                i++;
+                messageObject2.messageOwner.invert_media = this.captionAbove;
+            }
+            groupedMessages.calculate();
+        } else {
+            messageObject.messageOwner.invert_media = this.captionAbove;
+        }
+        doneEditingMessage();
+        messageSendPreview.dismiss(true);
+        this.captionAbove = false;
+    }
 }

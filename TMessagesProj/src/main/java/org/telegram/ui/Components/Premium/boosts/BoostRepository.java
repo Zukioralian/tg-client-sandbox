@@ -67,6 +67,8 @@ import org.telegram.ui.Opexgram.qz;
 import org.telegram.ui.Opexgram.rz;
 import org.telegram.ui.Opexgram.tz;
 import org.telegram.ui.Opexgram.pz;
+import org.telegram.ui.Opexgram.vz;
+import org.telegram.messenger.R.string;
 
 public class BoostRepository {
 
@@ -981,5 +983,79 @@ public static void l(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.ArrayLi
 
     public static /* synthetic */ void lambda$loadCountriesForPolls$26(Utilities.Callback callback, Map map, List list) {
         callback.run(new Pair(map, list));
+    }
+
+
+    public static void lambda$payGiftCodeByGoogle$9(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode) {
+        if (tL_error != null) {
+            callback.run(tL_error);
+            return;
+        }
+        if (tLObject != null) {
+            BillingController.getInstance().addResultListener(((n15) list.get(0)).c, new wz(kwVar, callback2, (byte) 0));
+            BillingController.getInstance().setOnCanceled(new dz(callback, (byte) 6));
+            BillingController billingController = BillingController.getInstance();
+            Activity parentActivity = baseFragment.getParentActivity();
+            AccountInstance accountInstance = AccountInstance.getInstance(UserConfig.selectedAccount);
+            ni3 ni3Var = new ni3((byte) 9, (boolean) (0 == true ? 1 : 0));
+            ni3Var.I((n15) list.get(0));
+            billingController.launchBillingFlow(parentActivity, accountInstance, tL_inputStorePaymentPremiumGiftCode, Collections.singletonList(ni3Var.d()));
+        }
+    }
+
+
+public static void y(org.telegram.tgnet.TLRPC.TL_error p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.messenger.Utilities.Callback p2) {
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$applyGiftCode$44(p0, p1, p2);
+    }
+
+
+public static void D(org.telegram.tgnet.TLObject p0, org.telegram.messenger.MessagesController p1, org.telegram.messenger.Utilities.Callback p2) {
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$loadChatParticipants$40(p0, p1, p2);
+    }
+
+
+    public static void lambda$payGiveAwayByGoogle$22(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway) {
+        if (tL_error != null) {
+            callback.run(tL_error);
+            return;
+        }
+        if (tLObject != null) {
+            BillingController.getInstance().addResultListener(((n15) list.get(0)).c, new wz(kwVar, callback2, (byte) 1));
+            BillingController.getInstance().setOnCanceled(new dz(callback, (byte) 7));
+            BillingController billingController = BillingController.getInstance();
+            Activity parentActivity = baseFragment.getParentActivity();
+            AccountInstance accountInstance = AccountInstance.getInstance(UserConfig.selectedAccount);
+            ni3 ni3Var = new ni3((byte) 9, false);
+            ni3Var.I((n15) list.get(0));
+            billingController.launchBillingFlow(parentActivity, accountInstance, tL_inputStorePaymentPremiumGiveaway, Collections.singletonList(ni3Var.d()));
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$applyGiftCode$44(TLRPC.TL_error tL_error, Utilities.Callback callback, Utilities.Callback callback2) {
+        if (tL_error != null) {
+            callback.run(tL_error);
+        } else {
+            callback2.run(null);
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$loadChatParticipants$40(TLObject tLObject, MessagesController messagesController, Utilities.Callback callback) {
+        TLRPC.User user;
+        if (tLObject instanceof TLRPC.TL_channels_channelParticipants) {
+            TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
+            messagesController.putUsers(tL_channels_channelParticipants.users, false);
+            messagesController.putChats(tL_channels_channelParticipants.chats, false);
+            long clientUserId = UserConfig.getInstance(UserConfig.selectedAccount).getClientUserId();
+            ArrayList arrayList = new ArrayList();
+            for (int i = 0; i < tL_channels_channelParticipants.participants.size(); i++) {
+                TLRPC.Peer peer = tL_channels_channelParticipants.participants.get(i).peer;
+                if (peer != null && MessageObject.getPeerId(peer) != clientUserId && (user = messagesController.getUser(Long.valueOf(peer.user_id))) != null && !UserObject.isDeleted(user) && !user.bot) {
+                    arrayList.add(messagesController.getInputPeer(peer));
+                }
+            }
+            callback.run(arrayList);
+        }
     }
 }

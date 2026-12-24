@@ -88,6 +88,9 @@ import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.WalletKeysBackupFragment;
 import org.telegram.ui.Opexgram.tx6;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class WalletKeysBackupFragment extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -973,5 +976,10 @@ public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         } else {
             returnToWallet();
         }
+    }
+
+
+    public static /* synthetic */ void lambda$showRecoveryPhraseAlert$5(Context context, Theme.ResourcesProvider resourcesProvider, Runnable runnable, BottomSheet bottomSheet, View view) {
+        new AlertDialog.Builder(context, resourcesProvider).setTitle(LocaleController.getString(R.string.WalletDeleteWalletTitle)).setMessage(LocaleController.getString(R.string.WalletDeleteWalletInfo)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).setPositiveButton(LocaleController.getString(R.string.Delete), new or6(runnable, bottomSheet, (byte) 6)).makeRed(-1).show();
     }
 }

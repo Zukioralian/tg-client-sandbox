@@ -61,6 +61,10 @@ import org.telegram.ui.Opexgram.uh4;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yz4;
 import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Opexgram.w70;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class MessagePrivateSeenView extends FrameLayout {
 
@@ -441,5 +445,10 @@ public static void g(org.telegram.tgnet.TLRPC.TL_error p0, org.telegram.ui.Stori
         if (runnable != null) {
             runnable.run();
         }
+    }
+
+
+    public static /* synthetic */ void lambda$showSheet$6(Context context, Theme.ResourcesProvider resourcesProvider, ButtonWithCounterView buttonWithCounterView, BottomSheet bottomSheet, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dw(tL_error, context, resourcesProvider, buttonWithCounterView, bottomSheet, runnable, (byte) 12));
     }
 }

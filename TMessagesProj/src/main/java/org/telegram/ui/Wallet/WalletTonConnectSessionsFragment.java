@@ -44,6 +44,19 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.ui.Opexgram.ck5;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y5;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
 public class WalletTonConnectSessionsFragment extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -306,5 +319,14 @@ public class WalletTonConnectSessionsFragment extends UniversalFragment implemen
         } else {
             BulletinFactory.showError(str, newBottomSheet.topBulletinContainer, resourcesProvider);
         }
+    }
+
+
+    public static /* synthetic */ void lambda$openSessionSheet$3(ButtonWithCounterView buttonWithCounterView, Utilities.Callback callback, NewBottomSheet newBottomSheet, Theme.ResourcesProvider resourcesProvider, View view) {
+        if (buttonWithCounterView.isLoading()) {
+            return;
+        }
+        buttonWithCounterView.setLoading(true);
+        callback.run(new ck5(buttonWithCounterView, newBottomSheet, resourcesProvider, (byte) 14));
     }
 }

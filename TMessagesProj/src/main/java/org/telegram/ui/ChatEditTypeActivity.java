@@ -111,6 +111,7 @@ import org.telegram.ui.ChangeUsernameActivity;
 import org.telegram.ui.ChatEditTypeActivity;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.string;
+import org.telegram.ui.Opexgram.s70;
 
 public class ChatEditTypeActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1821,5 +1822,10 @@ public static void k(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
             linkActionView.setLink(tL_chatInviteExported2 != null ? tL_chatInviteExported2.link : null);
             this.permanentLinkView.loadUsers(this.invite, this.chatId);
         }
+    }
+
+
+    public /* synthetic */ void lambda$generateLink$26(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new b9((Object) this, (Object) tL_error, (Object) tLObject, z, (byte) 9));
     }
 }

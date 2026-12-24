@@ -106,4 +106,9 @@ public static void e(android.content.Context p0) {
     public static /* synthetic */ void lambda$show$0(Context context) {
         Browser.openUrl(context, LocaleController.getString(R.string.WebAppDisclaimerUrl));
     }
+
+
+public static void c(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        org.telegram.ui.WebAppDisclaimerAlert.lambda$show$2(p0, p1);
+    }
 }

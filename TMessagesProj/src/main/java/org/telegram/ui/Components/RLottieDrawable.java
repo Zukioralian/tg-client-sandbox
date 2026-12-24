@@ -58,6 +58,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import me.vkryl.core.reference.ReferenceList;
+import org.telegram.ui.Opexgram.a85;
+import org.telegram.ui.Opexgram.io;
+import org.telegram.ui.Opexgram.se0;
+import java.util.Iterator;
 
 public class RLottieDrawable extends BitmapDrawable implements Animatable, BitmapsCache.Cacheable {
 
@@ -1419,5 +1423,17 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable, Bitma
                 // Log.i("CHOREOGRAPHER_DEBUG", "- LottieDrawable " + activeChoreographersCount);
             }
         }
+    }
+
+
+    public /* synthetic */ void lambda$uiRunnableGenerateCacheImpl$2() {
+        try {
+            BitmapsCache bitmapsCache = this.bitmapsCache;
+            if (bitmapsCache != null) {
+                bitmapsCache.createCache();
+            }
+        } catch (Throwable unused) {
+        }
+        AndroidUtilities.runOnUIThread(this.uiRunnableCacheFinished);
     }
 }

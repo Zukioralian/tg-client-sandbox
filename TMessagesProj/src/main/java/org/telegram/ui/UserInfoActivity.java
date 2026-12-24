@@ -80,6 +80,11 @@ import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.Cells.TextCell;
 import org.telegram.ui.SettingsActivity;
 import org.telegram.ui.UserInfoActivity;
+import org.telegram.ui.Opexgram.tz;
+import org.telegram.ui.Opexgram.w66;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class UserInfoActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -992,5 +997,41 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
 
     public /* synthetic */ void lambda$processDone$7(TLObject tLObject, TL_account.TL_birthday tL_birthday, TLRPC.UserFull userFull, int[] iArr, ArrayList arrayList, TLObject tLObject2, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tz((Object) this, tL_error, tLObject, (TLObject) tL_birthday, (Object) userFull, (Object) tLObject2, (Object) iArr, (Object) arrayList, (byte) 10));
+    }
+
+
+    public /* synthetic */ void lambda$processDone$6(TLRPC.TL_error tL_error, TLObject tLObject, TL_account.TL_birthday tL_birthday, TLRPC.UserFull userFull, TLObject tLObject2, int[] iArr, ArrayList arrayList) {
+        String str;
+        if (tL_error == null) {
+            if (tLObject2 instanceof TLRPC.TL_boolFalse) {
+                this.doneButton.setLoading(false, true);
+                w80.w(BulletinFactory.of(this), R.string.UnknownError);
+                return;
+            }
+            this.wasSaved = true;
+            int i = iArr[0] + 1;
+            iArr[0] = i;
+            if (i == arrayList.size()) {
+                finishFragment();
+                return;
+            }
+            return;
+        }
+        this.doneButton.setLoading(false, true);
+        boolean z = tLObject instanceof TL_account.updateBirthday;
+        if (!z || (str = tL_error.text) == null || !str.startsWith("FLOOD_WAIT_")) {
+            BulletinFactory.showError(tL_error);
+        } else if (getContext() != null) {
+            showDialog(new AlertDialog.Builder(getContext(), this.resourceProvider).setTitle(LocaleController.getString(R.string.PrivacyBirthdayTooOftenTitle)).setMessage(LocaleController.getString(R.string.PrivacyBirthdayTooOftenMessage)).setPositiveButton(LocaleController.getString(R.string.OK), null).create());
+        }
+        if (z) {
+            if (tL_birthday != null) {
+                userFull.flags |= 32;
+            } else {
+                userFull.flags &= -33;
+            }
+            userFull.birthday = tL_birthday;
+            getMessagesStorage().updateUserInfo(userFull, false);
+        }
     }
 }

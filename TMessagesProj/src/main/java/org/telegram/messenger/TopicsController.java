@@ -49,6 +49,8 @@ import java.util.function.Consumer;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.TopicsController;
 import org.telegram.messenger.Utilities;
+import org.telegram.ui.Opexgram.gg0;
+import org.telegram.ui.Opexgram.xz5;
 
 public class TopicsController extends BaseController {
 
@@ -1636,5 +1638,10 @@ public class TopicsController extends BaseController {
                 AndroidUtilities.runOnUIThread(new d86(this, baseFragment, (byte) 16));
             }
         }
+    }
+
+
+    public /* synthetic */ void lambda$getTopicRepliesCount$34(TLRPC.TL_forumTopic tL_forumTopic, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new a00((Object) this, tLObject, (TLObject) tL_forumTopic, j, j2, (byte) 9));
     }
 }

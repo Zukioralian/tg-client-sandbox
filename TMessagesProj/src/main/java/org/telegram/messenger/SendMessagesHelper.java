@@ -13244,4 +13244,65 @@ public static void o0(org.telegram.messenger.SendMessagesHelper p0, org.telegram
         }
         uploadMultiMedia(delayedMessage, tL_inputMediaUploadedPhoto, null, str);
     }
+
+
+public static void x1(org.telegram.messenger.SendMessagesHelper p0, org.telegram.tgnet.TLObject p1, org.telegram.messenger.SendMessagesHelper.DelayedMessage p2, java.lang.String p3) {
+        p0.lambda$performSendDelayedMessage$60(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$performSendDelayedMessage$59(TLRPC.InputMedia inputMedia, DelayedMessage delayedMessage, String str, MessageObject messageObject, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dw(this, tLObject, inputMedia, delayedMessage, str, messageObject, (byte) 27));
+    }
+
+
+public static void e0(org.telegram.messenger.SendMessagesHelper p0, org.telegram.messenger.SendMessagesHelper.DelayedMessage p1, java.io.File p2, org.telegram.messenger.MessageObject p3) {
+        p0.lambda$didReceivedNotification$4(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$performSendDelayedMessage$60(TLObject tLObject, DelayedMessage delayedMessage, String str) {
+        boolean z;
+        if (tLObject != null) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
+            getMediaDataController().storeTempStickerSet(tL_messages_stickerSet);
+            TLRPC.TL_documentAttributeSticker_layer55 tL_documentAttributeSticker_layer55 = (TLRPC.TL_documentAttributeSticker_layer55) delayedMessage.locationParent;
+            TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+            tL_documentAttributeSticker_layer55.stickerset = tL_inputStickerSetShortName;
+            tL_inputStickerSetShortName.short_name = tL_messages_stickerSet.set.short_name;
+            z = true;
+        } else {
+            z = false;
+        }
+        ArrayList<DelayedMessage> remove = this.delayedMessages.remove(str);
+        if (remove == null || remove.isEmpty()) {
+            return;
+        }
+        if (z) {
+            getMessagesStorage().replaceMessageIfExists(remove.get(0).obj.messageOwner, null, null, false);
+        }
+        SecretChatHelper secretChatHelper = getSecretChatHelper();
+        TLRPC.DecryptedMessage decryptedMessage = (TLRPC.DecryptedMessage) delayedMessage.sendEncryptedRequest;
+        MessageObject messageObject = delayedMessage.obj;
+        secretChatHelper.performSendEncryptedRequest(decryptedMessage, messageObject.messageOwner, delayedMessage.encryptedChat, null, null, messageObject);
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$4(DelayedMessage delayedMessage, File file, MessageObject messageObject) {
+        TLRPC.Document document = delayedMessage.obj.getDocument();
+        if (document.thumbs.isEmpty() || (document.thumbs.get(0).location instanceof TLRPC.TL_fileLocationUnavailable)) {
+            try {
+                Bitmap loadBitmap = ImageLoader.loadBitmap(file.getAbsolutePath(), null, 90.0f, 90.0f, true);
+                if (loadBitmap != null) {
+                    document.thumbs.clear();
+                    document.thumbs.add(ImageLoader.scaleAndSaveImage(loadBitmap, 90.0f, 90.0f, 55, delayedMessage.sendEncryptedRequest != null));
+                    loadBitmap.recycle();
+                }
+            } catch (Exception e) {
+                document.thumbs.clear();
+                FileLog.e(e);
+            }
+        }
+        AndroidUtilities.runOnUIThread(new v65(this, delayedMessage, file, document, messageObject, (byte) 7));
+    }
 }

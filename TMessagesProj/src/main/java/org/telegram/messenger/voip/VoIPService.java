@@ -211,6 +211,12 @@ import org.webrtc.MediaStreamTrack;
 import org.telegram.ui.Opexgram.jc2;
 import org.telegram.ui.Opexgram.ky6;
 import org.telegram.ui.Opexgram.w66;
+import org.telegram.ui.Opexgram.js4;
+import org.telegram.ui.Opexgram.s70;
+import java.util.Objects;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 @SuppressLint("NewApi")
 public class VoIPService extends Service implements SensorEventListener, AudioManager.OnAudioFocusChangeListener, NotificationCenter.NotificationCenterDelegate, VoIPServiceState {
@@ -6663,5 +6669,10 @@ public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
             voipAudioManager.startBluetooth();
         } catch (Throwable unused) {
         }
+    }
+
+
+    public /* synthetic */ void lambda$acknowledgeCall$13(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new u04((Object) this, (Object) tLObject, (Object) tL_error, z, (byte) 9));
     }
 }

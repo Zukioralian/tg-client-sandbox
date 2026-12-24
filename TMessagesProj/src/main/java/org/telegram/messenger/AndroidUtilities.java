@@ -7346,4 +7346,26 @@ public static java.lang.String k(java.lang.Integer p0) {
     public static /* synthetic */ String lambda$formatSpannable$16(Integer num) {
         return "%" + (num.intValue() + 1) + "$s";
     }
+
+
+public static void e(boolean[] p0, org.telegram.ui.Components.ButtonSpan.TextViewButtons[] p1, org.telegram.utils.proxy.ProxySettings p2) {
+        org.telegram.messenger.AndroidUtilities.lambda$showProxyAlert$19(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$showProxyAlert$19(boolean[] zArr, ButtonSpan.TextViewButtons[] textViewButtonsArr, ProxySettings proxySettings) {
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        textViewButtonsArr[0].setText(LocaleController.getString(R.string.ProxyBottomSheetChecking) + "...");
+        textViewButtonsArr[0].clear();
+        try {
+            ConnectionsManager.getInstance(UserConfig.selectedAccount).checkProxy(proxySettings, new org.telegram.ui.Opexgram.v(zArr, textViewButtonsArr, (byte) 10));
+        } catch (NumberFormatException unused) {
+            zArr[0] = false;
+            textViewButtonsArr[0].setText(LocaleController.getString(R.string.Unavailable));
+            ThemeBind.textColor(textViewButtonsArr[0], Theme.key_text_RedRegular);
+        }
+    }
 }

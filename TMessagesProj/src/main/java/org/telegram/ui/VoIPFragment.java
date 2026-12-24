@@ -167,6 +167,8 @@ import java.util.WeakHashMap;
 import org.telegram.ui.VoIPFragment;
 import org.telegram.ui.Opexgram.ay6;
 import org.telegram.ui.Opexgram.f86;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 public class VoIPFragment implements
     VoIPService.StateListener,
@@ -3271,6 +3273,19 @@ public static void M(org.telegram.ui.VoIPFragment p0, boolean[] p1, android.cont
             }
             voIpSwitchLayout.setType(VoIpSwitchLayout.Type.CAMERA, !voIPService.isFrontFaceCamera());
             sharedInstance.switchCamera();
+        }
+    }
+
+
+public static void r(java.lang.Boolean p0, java.util.HashSet p1) {
+        org.telegram.ui.VoIPFragment.lambda$createView$12(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$createView$12(Boolean bool, HashSet hashSet) {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.convertToConferenceCall(bool.booleanValue(), hashSet);
         }
     }
 }

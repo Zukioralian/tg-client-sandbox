@@ -147,6 +147,10 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.Opexgram.m00;
 import org.telegram.ui.Opexgram.un0;
 import org.telegram.ui.Opexgram.wn0;
+import org.telegram.ui.Opexgram.s70;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class ChatEditActivity extends BaseFragment implements ImageUpdater.ImageUpdaterDelegate, NotificationCenter.NotificationCenterDelegate {
 
@@ -3061,5 +3065,15 @@ public static void K(org.telegram.ui.ChatEditActivity p0, boolean p1) {
     public /* synthetic */ void lambda$createView$16(boolean z) {
         this.currentChat.autotranslation = z;
         getMessagesController().putChat(this.currentChat, false);
+    }
+
+
+    public /* synthetic */ void lambda$createView$18(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (!(tLObject instanceof TLRPC.Updates)) {
+            AndroidUtilities.runOnUIThread(new wn0(this, (byte) 3));
+        } else {
+            getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.n((byte) 9, this, z));
+        }
     }
 }

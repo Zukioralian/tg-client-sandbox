@@ -9,6 +9,16 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import android.graphics.Typeface;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.TextView;
+import java.lang.ref.WeakReference;
+import java.security.SecureRandom;
+import java.util.Arrays;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
 public class eh {
     public int a;
@@ -375,5 +385,30 @@ public class eh {
 
     public final synchronized int l() {
         return this.b;
+    }
+
+
+    public final void f(Typeface typeface) {
+        int i;
+        byte b = 1;
+        if (Build.VERSION.SDK_INT >= 28 && (i = this.a) != -1) {
+            typeface = jh.a(typeface, i, (this.b & 2) != 0);
+        }
+        kh khVar = (kh) this.d;
+        WeakReference weakReference = (WeakReference) this.c;
+        if (khVar.m) {
+            khVar.l = typeface;
+            TextView textView = (TextView) weakReference.get();
+            if (textView != null) {
+                WeakHashMap weakHashMap = mw6.a;
+                boolean isAttachedToWindow = textView.isAttachedToWindow();
+                int i2 = khVar.j;
+                if (isAttachedToWindow) {
+                    textView.post(new fn2(textView, typeface, i2, b));
+                } else {
+                    textView.setTypeface(typeface, i2);
+                }
+            }
+        }
     }
 }

@@ -37,6 +37,35 @@ import kotlin.coroutines.EmptyCoroutineContext;
 import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.p7;
 import org.telegram.ui.Opexgram.zw0;
+import android.content.DialogInterface;
+import android.os.Bundle;
+import org.telegram.ui.Opexgram.a51;
+import org.telegram.ui.Opexgram.b41;
+import org.telegram.ui.Opexgram.b70;
+import org.telegram.ui.Opexgram.c62;
+import org.telegram.ui.Opexgram.f62;
+import org.telegram.ui.Opexgram.fy2;
+import org.telegram.ui.Opexgram.g62;
+import org.telegram.ui.Opexgram.h62;
+import org.telegram.ui.Opexgram.hp3;
+import org.telegram.ui.Opexgram.i62;
+import org.telegram.ui.Opexgram.j21;
+import org.telegram.ui.Opexgram.l14;
+import org.telegram.ui.Opexgram.m62;
+import org.telegram.ui.Opexgram.me5;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.o41;
+import org.telegram.ui.Opexgram.os4;
+import org.telegram.ui.Opexgram.ov0;
+import org.telegram.ui.Opexgram.s31;
+import org.telegram.ui.Opexgram.t21;
+import org.telegram.ui.Opexgram.w31;
+import org.telegram.ui.Opexgram.x31;
+import org.telegram.ui.Opexgram.x41;
+import org.telegram.ui.Opexgram.zo1;
+import java.util.ArrayList;
+import org.telegram.messenger.PasskeysController;
+import org.telegram.messenger.Utilities;
 
 public class PasskeysController {
 
@@ -333,6 +362,15 @@ public class PasskeysController {
             callback2.run(null, tL_error.text);
         } else {
             callback2.run(passkey, null);
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$login$12(boolean[] zArr, Runnable[] runnableArr) {
+        zArr[0] = true;
+        Runnable runnable = runnableArr[0];
+        if (runnable != null) {
+            runnable.run();
         }
     }
 }

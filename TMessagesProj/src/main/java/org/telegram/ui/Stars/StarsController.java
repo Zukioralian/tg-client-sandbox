@@ -152,6 +152,13 @@ import org.telegram.ui.Opexgram.d20;
 import org.telegram.ui.Opexgram.w70;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.ui.Opexgram.gg0;
+import org.telegram.ui.Opexgram.l26;
+import org.telegram.ui.Opexgram.nc5;
+import org.telegram.ui.Opexgram.xz5;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class StarsController {
 
@@ -5036,6 +5043,82 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
         }
         if (callback != null) {
             callback.run(Boolean.TRUE);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$payAfterConfirmed$84(MessageObject messageObject, TLRPC.InputInvoice inputInvoice, Utilities.Callback callback, BulletinFactory bulletinFactory, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new p20((Object) this, (Object) tLObject, (Object) messageObject, (Object) inputInvoice, (Object) callback, (Object) bulletinFactory, (Object) tL_error, (byte) 13));
+    }
+
+
+    public static void lambda$buyGiveaway$59(TLObject tLObject, n15 n15Var, kw kwVar, Utilities.Callback2 callback2, Activity activity, TLRPC.TL_inputStorePaymentStarsGiveaway tL_inputStorePaymentStarsGiveaway, List list, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            BillingController.getInstance().addResultListener(n15Var.c, new y16(kwVar, callback2, (byte) 1));
+            BillingController.getInstance().setOnCanceled(new b70(callback2, (byte) 4));
+            BillingController billingController = BillingController.getInstance();
+            AccountInstance accountInstance = AccountInstance.getInstance(UserConfig.selectedAccount);
+            ni3 ni3Var = new ni3((byte) 9, false);
+            ni3Var.I((n15) list.get(0));
+            billingController.launchBillingFlow(activity, accountInstance, tL_inputStorePaymentStarsGiveaway, Collections.singletonList(ni3Var.d()));
+            return;
+        }
+        if (tLObject instanceof TLRPC.TL_boolFalse) {
+            if (callback2 != null) {
+                callback2.run(Boolean.FALSE, "PURCHASE_FORBIDDEN");
+            }
+        } else if (callback2 != null) {
+            callback2.run(Boolean.FALSE, tL_error != null ? tL_error.text : "SERVER_ERROR");
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$buyStarGift$127(ProfileActivity profileActivity) {
+        SharedMediaLayout sharedMediaLayout = profileActivity.sharedMediaLayout;
+        if (sharedMediaLayout != null) {
+            sharedMediaLayout.scrollToPage(14);
+            profileActivity.scrollToSharedMedia();
+        }
+    }
+
+
+    public static void lambda$buyGift$46(TLObject tLObject, n15 n15Var, kw kwVar, Utilities.Callback2 callback2, Activity activity, TLRPC.TL_inputStorePaymentStarsGift tL_inputStorePaymentStarsGift, List list, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            BillingController.getInstance().addResultListener(n15Var.c, new y16(kwVar, callback2, (byte) 0));
+            BillingController.getInstance().setOnCanceled(new b70(callback2, (byte) 10));
+            BillingController billingController = BillingController.getInstance();
+            AccountInstance accountInstance = AccountInstance.getInstance(UserConfig.selectedAccount);
+            ni3 ni3Var = new ni3((byte) 9, (boolean) (0 == true ? 1 : 0));
+            ni3Var.I((n15) list.get(0));
+            billingController.launchBillingFlow(activity, accountInstance, tL_inputStorePaymentStarsGift, Collections.singletonList(ni3Var.d()));
+            return;
+        }
+        if (tLObject instanceof TLRPC.TL_boolFalse) {
+            if (callback2 != null) {
+                callback2.run(Boolean.FALSE, "PURCHASE_FORBIDDEN");
+            }
+        } else if (callback2 != null) {
+            callback2.run(Boolean.FALSE, tL_error != null ? tL_error.text : "SERVER_ERROR");
+        }
+    }
+
+
+    public /* synthetic */ void lambda$stopPaidMessages$149(TLObject tLObject, long j, long j2, boolean z) {
+        TLRPC.PeerSettings peerSettings;
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            if (j != 0) {
+                processUpdateMonoForumNoPaidException(-j, j2, z);
+                return;
+            }
+            TLRPC.UserFull userFull = MessagesController.getInstance(this.currentAccount).getUserFull(j2);
+            if (userFull != null && (peerSettings = userFull.settings) != null) {
+                peerSettings.flags &= -16385;
+                peerSettings.charge_paid_message_stars = 0L;
+            }
+            MessagesController.getNotificationsSettings(this.currentAccount).edit().putLong(x93.h(j2, "dialog_bar_paying_"), 0L).apply();
+            MessagesController.getInstance(this.currentAccount).loadPeerSettings(MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(j2)), MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(-j2)), true);
+            ContactsController.getInstance(this.currentAccount).loadPrivacySettings(true);
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.messagesFeeUpdated, Long.valueOf(j2));
         }
     }
 }

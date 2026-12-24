@@ -34,6 +34,12 @@ import java.util.List;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.TimeUnit;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.t00;
+import java.util.Iterator;
+import org.telegram.messenger.BotForumHelper;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.Utilities;
 
 public class BotForumHelper extends BaseController {
 
@@ -806,5 +812,14 @@ public class BotForumHelper extends BaseController {
         public TypingBotSpan(TypingDotsDrawable drawable, int align) {
             super(drawable, align);
         }
+    }
+
+
+public static void b(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        org.telegram.messenger.BotForumHelper.lambda$stopStreaming$2(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$stopStreaming$2(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
     }
 }

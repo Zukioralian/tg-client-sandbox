@@ -676,6 +676,8 @@ import org.telegram.messenger.R.id;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 import org.telegram.messenger.R.style;
+import org.telegram.ui.Opexgram.gg0;
+import org.telegram.ui.Opexgram.nf0;
 
 @SuppressWarnings("unchecked")
 public class ChatActivity extends BaseFragment implements
@@ -52372,5 +52374,299 @@ public static void V(org.telegram.ui.ChatActivity p0, org.telegram.ui.ActionBar.
         if (z) {
             Theme.deleteThemeAccent(themeInfo, accent, true);
         }
+    }
+
+
+    public /* synthetic */ void lambda$createDeleteMessagesAlert$283() {
+        hideActionMode();
+        updatePinnedMessageView(true);
+    }
+
+
+    public /* synthetic */ void lambda$didSelectDialogs$406() {
+        ChatActivityEnterView chatActivityEnterView = this.chatActivityEnterView;
+        if (chatActivityEnterView != null) {
+            chatActivityEnterView.hideTopView(true);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$updateTopPanel$270() {
+        if (this.botSponsoredMessage == null) {
+            return;
+        }
+        RevenueSharingAdsInfoBottomSheet[] revenueSharingAdsInfoBottomSheetArr = new RevenueSharingAdsInfoBottomSheet[1];
+        revenueSharingAdsInfoBottomSheetArr[0] = RevenueSharingAdsInfoBottomSheet.showAlert(getContext(), this, true, this.resourceProvider, new org.telegram.ui.Opexgram.k0(this, revenueSharingAdsInfoBottomSheetArr, (byte) 11));
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification4$209() {
+        BulletinFactory.of(this).createSimpleBulletin(R.raw.chats_infotip, LocaleController.getString(R.string.BoostingRemoveRestrictionsSuccessTitle), LocaleController.getString(R.string.BoostingRemoveRestrictionsSuccessSubTitle)).show();
+    }
+
+
+    public /* synthetic */ void lambda$onPause$280() {
+        if (this.restoreVoiceRecording) {
+            this.restoreVoiceRecording = false;
+            MediaController mediaController = MediaController.getInstance();
+            if (mediaController.isRecordingAudio() && !mediaController.isRecordingPaused() && mediaController.getRecordingGuid() == this.classGuid) {
+                mediaController.toggleRecordingPause(false);
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createView$72() {
+        AndroidUtilities.removeFromParent(this.bottomSuggestHintView);
+    }
+
+
+    public /* synthetic */ void lambda$didLongPressCard$478(Browser.Progress progress, ChatMessageCell chatMessageCell, String str, CharacterStyle characterStyle, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dw(this, progress, chatMessageCell, str, tLObject, characterStyle, (byte) 5));
+    }
+
+
+    public /* synthetic */ void lambda$didLongPressUsername$489(TLObject tLObject, Utilities.Callback2 callback2, String str, Browser.Progress progress, TLObject tLObject2, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new p20(this, tL_error, tLObject, tLObject2, callback2, str, progress));
+    }
+
+
+    public /* synthetic */ void lambda$onSideControlButtonOnLongClick$529() {
+        for (int i = 0; i < this.messages.size(); i++) {
+            this.messages.get(i).markReactionsAsRead();
+        }
+        this.reactionsMentionCount = 0;
+        updateReactionsMentionButton(true);
+        getMessagesController().markReactionsAsRead(this.dialog_id, getTopicId());
+        ActionBarPopupWindow actionBarPopupWindow = this.scrimPopupWindow;
+        if (actionBarPopupWindow != null) {
+            actionBarPopupWindow.dismiss();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$checkThemeEmoticonOrWallpaper$444() {
+        TLRPC.UserFull userFull = this.userInfo;
+        setChatThemeEmoticon(userFull != null ? userFull.theme : null);
+    }
+
+
+public static void q9(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLObject p3, org.telegram.messenger.Utilities.Callback2 p4, java.lang.String p5, org.telegram.messenger.browser.Browser.Progress p6) {
+        p0.lambda$didLongPressUsername$488(p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public /* synthetic */ void lambda$new$7() {
+        ChatActivityEnterView chatActivityEnterView;
+        View sendButton;
+        if (getParentActivity() == null || this.fragmentView == null || (chatActivityEnterView = this.chatActivityEnterView) == null || (sendButton = chatActivityEnterView.getSendButton()) == null || this.chatActivityEnterView.getEditField() == null || this.chatActivityEnterView.getEditField().getText().length() < 5) {
+            return;
+        }
+        SharedConfig.increaseScheduledOrNoSoundHintShowed();
+        if (this.scheduledOrNoSoundHint == null) {
+            HintView2 addGlassHint = addGlassHint(3, 280.0f, true, -1);
+            this.scheduledOrNoSoundHint = addGlassHint;
+            addGlassHint.setAnchorGap(0.0f);
+            this.scheduledOrNoSoundHint.setAnchorOffsetX(AndroidUtilities.dp(56.0f) / 2.0f);
+            this.scheduledOrNoSoundHint.setText(LocaleController.getString(R.string.ScheduledOrNoSoundHint));
+        }
+        this.scheduledOrNoSoundHint.showForView(sendButton, true);
+        this.scheduledOrNoSoundHintShown = true;
+    }
+
+
+    public /* synthetic */ void lambda$onSideControlButtonOnLongClick$530() {
+        for (int i = 0; i < this.messages.size(); i++) {
+            this.messages.get(i).markPollVotesAsRead();
+        }
+        this.pollVotesMentionCount = 0;
+        updatePollVotesMentionButton(true);
+        getMessagesController().markPollVotesAsRead(this.dialog_id, getTopicId());
+        ActionBarPopupWindow actionBarPopupWindow = this.scrimPopupWindow;
+        if (actionBarPopupWindow != null) {
+            actionBarPopupWindow.dismiss();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification6$221() {
+        checkScrollForLoad(false);
+    }
+
+
+    public /* synthetic */ void lambda$createDeleteMessagesAlert$284() {
+        dimBehindView(false);
+    }
+
+
+public static void X2(org.telegram.ui.ChatActivity p0, org.telegram.ui.Components.ItemOptions p1, org.telegram.messenger.MessageObject p2, org.telegram.ui.Cells.ChatMessageCell p3, java.lang.String p4, org.telegram.tgnet.TLRPC.TL_messageEntityFormattedDate p5, org.telegram.ui.Components.ScrimOptions p6) {
+        p0.lambda$didLongPressFormattedDate$464(p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public /* synthetic */ void lambda$forwardMessages$169() {
+        this.waitingForSendingMessageLoad = false;
+        hideFieldPanel(true);
+    }
+
+
+    public /* synthetic */ void lambda$showChannelMembershipMenu$185() {
+        changeChannelNews(false, false);
+    }
+
+
+    public /* synthetic */ void lambda$onSideControlButtonOnLongClick$528() {
+        for (int i = 0; i < this.messages.size(); i++) {
+            MessageObject messageObject = this.messages.get(i);
+            if (messageObject.messageOwner.mentioned && !messageObject.isContentUnread()) {
+                messageObject.setContentIsRead();
+            }
+        }
+        this.newMentionsCount = 0;
+        getMessagesController().markMentionsAsRead(this.dialog_id, getTopicId());
+        this.hasAllMentionsLocal = true;
+        showMentionDownButton(false, true);
+        ActionBarPopupWindow actionBarPopupWindow = this.scrimPopupWindow;
+        if (actionBarPopupWindow != null) {
+            actionBarPopupWindow.dismiss();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification_messagesDidLoad$204() {
+        resumeDelayedFragmentAnimation();
+        AndroidUtilities.cancelRunOnUIThread(this.fragmentTransitionRunnable);
+        this.fragmentTransitionRunnable.run();
+        getNotificationCenter().runDelayedNotifications();
+    }
+
+
+    public /* synthetic */ void lambda$createView$69() {
+        AndroidUtilities.removeFromParent(this.bottomGiftHintView);
+    }
+
+
+    public /* synthetic */ void lambda$updateBottomOverlay$254() {
+        ChatGreetingsView.showPremiumSheet(getContext(), this.currentAccount, this.dialog_id, this.themeDelegate);
+    }
+
+
+    public /* synthetic */ void lambda$updateMessagesVisiblePart$179() {
+        AndroidUtilities.removeFromParent(this.guestBotHintView);
+    }
+
+
+    public /* synthetic */ void lambda$checkSecretMessageForLocation$232() {
+        int childCount = this.chatListView.getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = this.chatListView.getChildAt(i);
+            if (childAt instanceof ChatMessageCell) {
+                ChatMessageCell chatMessageCell = (ChatMessageCell) childAt;
+                if (chatMessageCell.getMessageObject().type == 4) {
+                    chatMessageCell.forceResetMessageObject();
+                }
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$9() {
+        if (this.addToChatsOffer) {
+            this.addToChatsOffer = false;
+            if (this.bottomOverlayChatText == null || isFinishing()) {
+                return;
+            }
+            updateBottomOverlay(true);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$updateBottomOverlay$257() {
+        this.chatActivityEnterView.openKeyboard();
+    }
+
+
+    public /* synthetic */ void lambda$updateTopPanel$271() {
+        if (!getUserConfig().isPremium()) {
+            showDialog(new PremiumFeatureBottomSheet(this, 3, true));
+            return;
+        }
+        this.botSponsoredMessage = null;
+        updateTopPanel(true);
+        BulletinFactory.of(this).createAdReportedBulletin(LocaleController.getString(R.string.AdHidden)).show();
+        getMessagesController().disableAds(true);
+    }
+
+
+    public /* synthetic */ void lambda$showChannelMembershipMenu$186() {
+        changeChannelNews(false, true);
+    }
+
+
+    public /* synthetic */ void lambda$new$8() {
+        View sendButton;
+        if (getParentActivity() == null || this.fragmentView == null || this.chatActivityEnterView == null || this.forwardingPreviewView != null || getMessagesController().getSendPaidMessagesStars(getDialogId()) > 0 || (sendButton = this.chatActivityEnterView.getSendButton()) == null || this.chatActivityEnterView.getEditField() == null || this.chatActivityEnterView.getEditField().getText().length() == 0) {
+            return;
+        }
+        SharedConfig.increaseScheduledHintShowed();
+        if (this.scheduledHint == null) {
+            HintView2 addGlassHint = addGlassHint(3, 280.0f, true, -1);
+            this.scheduledHint = addGlassHint;
+            addGlassHint.setAnchorGap(0.0f);
+            this.scheduledHint.setText(LocaleController.getString(R.string.ScheduledHint));
+        }
+        this.scheduledHint.showForView(sendButton, true);
+        this.scheduledHintShown = true;
+    }
+
+
+    public /* synthetic */ void lambda$showChannelMembershipMenu$188() {
+        changeChannelNews(true, false);
+    }
+
+
+    public /* synthetic */ void lambda$sendMedia$417() {
+        this.closeInstantCameraAnimation = null;
+        runCloseInstantCameraAnimation();
+    }
+
+
+    public /* synthetic */ void lambda$checkListViewPaddings$277() {
+        this.checkPaddingsRunnable = null;
+        invalidateChatListViewTopPadding();
+        invalidateMessagesVisiblePart();
+    }
+
+
+    public /* synthetic */ void lambda$didLongPressUsername$488(TLRPC.TL_error tL_error, TLObject tLObject, TLObject tLObject2, Utilities.Callback2 callback2, String str, Browser.Progress progress) {
+        boolean z = tL_error != null && "USERNAME_PURCHASE_AVAILABLE".equals(tL_error.text);
+        if (tLObject != null || (tL_error == null && (tLObject2 instanceof TLRPC.TL_boolTrue))) {
+            callback2.run(tLObject, Boolean.valueOf(z));
+            return;
+        }
+        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
+        tL_contacts_resolveUsername.username = str;
+        progress.onCancel(new qf0(this, getConnectionsManager().sendRequest(tL_contacts_resolveUsername, new nd0((Object) this, (Object) progress, (Object) callback2, z, (byte) 1)), (byte) 10));
+        progress.init();
+    }
+
+
+    public /* synthetic */ void lambda$didLongPressFormattedDate$464(ItemOptions itemOptions, MessageObject messageObject, ChatMessageCell chatMessageCell, String str, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate, ScrimOptions scrimOptions) {
+        itemOptions.dontDismiss();
+        if (!TextUtils.isEmpty(messageObject.caption)) {
+            str = chatMessageCell.getMessageObject().caption.toString();
+        } else if (!TextUtils.isEmpty(messageObject.messageText)) {
+            str = chatMessageCell.getMessageObject().messageText.toString();
+        }
+        String str2 = str;
+        boolean z = false;
+        String concat = str2.length() > 21 ? str2.substring(0, 21).concat("...") : str2;
+        Activity parentActivity = getParentActivity();
+        long j = tL_messageEntityFormattedDate.date * 1000;
+        if (!tL_messageEntityFormattedDate.long_time && !tL_messageEntityFormattedDate.short_time) {
+            z = true;
+        }
+        AndroidUtilities.createCalendarEvent(parentActivity, j, concat, str2, z);
+        scrimOptions.dismiss();
     }
 }

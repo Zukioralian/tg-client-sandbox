@@ -52,6 +52,18 @@ import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
 
 import java.util.ArrayList;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.ld5;
+import org.telegram.ui.Opexgram.ne0;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.wv4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.ui.RevenueSharingAdsInfoBottomSheet;
+import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 public class RevenueSharingAdsInfoBottomSheet extends BottomSheetWithRecyclerListView {
 
@@ -291,4 +303,9 @@ public class RevenueSharingAdsInfoBottomSheet extends BottomSheetWithRecyclerLis
         items.add(UItem.asCustom(customView));
     }
 
+
+
+    public /* synthetic */ void lambda$new$1(Utilities.Callback callback, Theme.ResourcesProvider resourcesProvider, ImageView imageView, View view) {
+        callback.run(ItemOptions.makeOptions((ViewGroup) this.container, resourcesProvider, (View) imageView, true).setGravity(5).setDrawScrim(false).translate(AndroidUtilities.dp(12.0f), AndroidUtilities.dp(-32.0f)));
+    }
 }

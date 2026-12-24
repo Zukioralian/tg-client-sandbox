@@ -278,6 +278,10 @@ import org.telegram.ui.bots.BotWebViewMenuContainer.ActionBarColorsAnimating;
 import org.telegram.ui.bots.BotWebViewMenuContainer.ActionBarColorsAnimating;
 import org.telegram.ui.bots.BotWebViewMenuContainer.ActionBarColorsAnimating;
 import org.telegram.ui.bots.BotWebViewMenuContainer.ActionBarColorsAnimating;
+import org.telegram.ui.Opexgram.nk0;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.id;
+import org.telegram.messenger.R.string;
 
 public class ChatAttachAlert extends AttachSheetDialog implements NotificationCenter.NotificationCenterDelegate, BottomSheet.BottomSheetDelegateInterface, FactorAnimator.Target {
 
@@ -9936,5 +9940,19 @@ public static void e0(org.telegram.ui.Components.ChatAttachAlert p0, long p1, bo
             messageSendPreview.dismiss(!sendPressed);
             chatAttachAlert.messageSendPreview = null;
         }
+    }
+
+
+    public /* synthetic */ void lambda$new$33(Context context, ActionBarMenuSubItem actionBarMenuSubItem, Theme.ResourcesProvider resourcesProvider, View view) {
+        ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.photoLayout;
+        if (chatAttachAlertPhotoLayout == null) {
+            return;
+        }
+        StarsIntroActivity.showMediaPriceSheet(context, chatAttachAlertPhotoLayout.getStarsPrice(), true, new ij(this, actionBarMenuSubItem, (byte) 7), resourcesProvider);
+    }
+
+
+public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
+        return p0.lambda$new$31();
     }
 }

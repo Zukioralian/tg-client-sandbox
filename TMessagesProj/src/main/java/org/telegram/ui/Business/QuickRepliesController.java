@@ -1148,4 +1148,19 @@ public static void r() {
             FileLog.e(e);
         }
     }
+
+
+    public static /* synthetic */ void lambda$reorder$9(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new tf4((byte) 25));
+    }
+
+
+    public static /* synthetic */ void lambda$deleteReplies$13(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new tf4((byte) 26));
+    }
+
+
+    public static /* synthetic */ void lambda$renameReply$11(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new tf4((byte) 27));
+    }
 }

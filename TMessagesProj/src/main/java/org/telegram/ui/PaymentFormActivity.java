@@ -220,6 +220,11 @@ import org.telegram.ui.Opexgram.gt4;
 import org.telegram.ui.Opexgram.rp3;
 import org.telegram.ui.Opexgram.mt4;
 import org.telegram.ui.Opexgram.os4;
+import org.telegram.ui.Opexgram.s70;
+import org.telegram.ui.Opexgram.vz;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class PaymentFormActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
     private final static List<String> WEBVIEW_PROTOCOLS = Arrays.asList(
@@ -5733,5 +5738,36 @@ public static void z0(org.telegram.ui.PaymentFormActivity p0, boolean p1, java.l
             vzVar.run(null, tL_error2);
         }
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(updatepasswordsettings, vzVar, 10);
+    }
+
+
+public static void P(long p0) {
+        org.telegram.ui.PaymentFormActivity.lambda$sendData$56(p0);
+    }
+
+
+    public /* synthetic */ void lambda$sendSavePassword$44(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new u04((Object) this, (Object) tL_error, (Object) tLObject, z, (byte) 4));
+    }
+
+
+public static void q(long p0) {
+        org.telegram.ui.PaymentFormActivity.lambda$sendData$61(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$sendData$56(long j) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            safeLastFragment.presentFragment(ChatActivity.of(j));
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$sendData$61(long j) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            safeLastFragment.presentFragment(ChatActivity.of(j));
+        }
     }
 }

@@ -65,6 +65,9 @@ import org.telegram.ui.Opexgram.yc1;
 import java.util.Collection;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.Premium.boosts.SelectorBottomSheet;
+import org.telegram.ui.Opexgram.xn5;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 public class SelectorBottomSheet extends BottomSheetWithRecyclerListView {
 
@@ -720,5 +723,45 @@ public static void m0(org.telegram.ui.Components.Premium.boosts.SelectorBottomSh
         this.selectedIds.remove(Long.valueOf(j));
         this.searchField.updateSpans(true, this.selectedIds, new xn5(this, (byte) 4), null);
         updateList(true, false);
+    }
+
+
+    public /* synthetic */ void lambda$new$4() {
+        updateList(true, false);
+    }
+
+
+    public /* synthetic */ void lambda$new$1() {
+        updateList(true, false);
+    }
+
+
+    public /* synthetic */ void lambda$hasChanges$10() {
+        save(true);
+    }
+
+
+    public /* synthetic */ void lambda$new$2() {
+        updateList(true, false);
+    }
+
+
+    public /* synthetic */ void lambda$hasChanges$11() {
+        this.selectedIds.clear();
+        this.openedIds.clear();
+        lambda$new$0();
+    }
+
+
+    public /* synthetic */ void lambda$prepare$12() {
+        updateList(true, false);
+    }
+
+
+    public void lambda$new$0() {
+        Runnable runnable = this.onCloseClick;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 }

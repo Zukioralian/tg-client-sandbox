@@ -223,6 +223,13 @@ import org.telegram.ui.Stories.recorder.StoryPrivacyBottomSheet;
 import org.telegram.ui.Stories.recorder.StoryRecorder;
 import org.telegram.ui.Stories.recorder.TimelineView;
 import org.telegram.utils.gallery.GallerySnapshot;
+import org.telegram.ui.Opexgram.i86;
+import org.telegram.ui.Opexgram.j86;
+import org.telegram.ui.Opexgram.nc5;
+import java.util.Objects;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class StoryRecorder implements NotificationCenter.NotificationCenterDelegate {
 
@@ -8032,5 +8039,506 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
             FileLog.e(e);
         }
         AndroidUtilities.runOnUIThread(new h76(this, storyEntry, file, (byte) 5));
+    }
+
+
+    public /* synthetic */ void lambda$initViews$10(Integer num) {
+        MultipleStoriesSelector multipleStoriesSelector;
+        FrameLayout frameLayout = this.videoTimelineContainerView;
+        if (frameLayout != null) {
+            frameLayout.setTranslationY(this.currentEditMode == 2 ? AndroidUtilities.dp(68.0f) : AndroidUtilities.dp(64.0f) + (-(AndroidUtilities.dp(12.0f) + this.captionEdit.getEditTextHeight())));
+        }
+        MultipleStoriesSelector multipleStoriesSelector2 = this.storiesSelector;
+        if (multipleStoriesSelector2 != null) {
+            int i = -(AndroidUtilities.dp(24.0f) + this.captionEdit.getEditTextHeight());
+            multipleStoriesSelector2.setTranslationY(i - (this.timelineView == null ? 0 : r3.getContentHeight() - AndroidUtilities.dp(5.0f)));
+        }
+        Bulletin visibleBulletin = Bulletin.getVisibleBulletin();
+        if (visibleBulletin != null && visibleBulletin.tag == 2) {
+            visibleBulletin.updatePosition();
+        }
+        if (!this.captionEdit.keyboardShown || (multipleStoriesSelector = this.storiesSelector) == null) {
+            return;
+        }
+        multipleStoriesSelector.showList(false, true);
+    }
+
+
+    public /* synthetic */ void lambda$initViews$13() {
+        if (this.currentPage != 1) {
+            return;
+        }
+        switchToEditMode(2, true);
+    }
+
+
+    public /* synthetic */ void lambda$processDone$44(StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy) {
+        StoryEntry storyEntry = this.outputEntry;
+        if (storyEntry != null) {
+            storyEntry.privacy = storyPrivacy;
+        }
+        ArrayList<StoryEntry> arrayList = this.entries;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                StoryEntry storyEntry2 = arrayList.get(i);
+                i++;
+                storyEntry2.privacy = storyPrivacy;
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$initViews$29(CollageLayout collageLayout) {
+        CollageLayoutView2 collageLayoutView2 = this.collageLayoutView;
+        this.lastCollageLayout = collageLayout;
+        collageLayoutView2.setLayout(collageLayout, true);
+        this.collageListView.setSelected(collageLayout);
+        DualCameraView dualCameraView = this.cameraView;
+        if (dualCameraView != null) {
+            dualCameraView.recordHevc = !this.collageLayoutView.hasLayout();
+        }
+        this.collageButton.setDrawable(new CollageLayoutButton.CollageLayoutDrawable(collageLayout));
+        setActionBarButtonVisible(this.collageRemoveButton, this.collageListView.isVisible(), true);
+        this.recordControl.setCollageProgress(this.collageLayoutView.hasLayout() ? this.collageLayoutView.getFilledProgress() : 0.0f, true);
+        GalleryListView galleryListView = this.galleryListView;
+        if (galleryListView != null) {
+            galleryListView.setMultipleOnClick(this.collageLayoutView.hasLayout());
+            this.galleryListView.setMaxCount(Math.min(10, CollageLayout.getMaxCount() - this.collageLayoutView.getFilledCount()));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$onNavigateStart$78() {
+        this.collageLayoutView.setCameraThumb(getCameraThumb());
+    }
+
+
+    public /* synthetic */ void lambda$onResumeInternal$108() {
+        requestCameraPermission(false);
+    }
+
+
+    public /* synthetic */ void lambda$initViews$40(Bitmap bitmap) {
+        StoryEntry storyEntry = this.outputEntry;
+        if (storyEntry != null) {
+            AndroidUtilities.recycleBitmap(storyEntry.coverBitmap);
+            this.outputEntry.coverBitmap = bitmap;
+            StoryPrivacyBottomSheet storyPrivacyBottomSheet = this.privacySheet;
+            if (storyPrivacyBottomSheet == null) {
+                return;
+            }
+            storyPrivacyBottomSheet.setCover(bitmap);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$initViews$18(Runnable runnable) {
+        applyPaint();
+        applyPaintMessage();
+        applyFilter(runnable);
+    }
+
+
+    public /* synthetic */ void lambda$startLive$53(TLRPC.InputPeer inputPeer) {
+        SelectPeerView selectPeerView = this.livePeerView;
+        this.livePeer = inputPeer;
+        selectPeerView.set(inputPeer);
+    }
+
+
+    public /* synthetic */ void lambda$initViews$22(Float f) {
+        this.flashViews.setWarmth(f.floatValue());
+    }
+
+
+    public /* synthetic */ void lambda$processDone$50() {
+        StoryPrivacyBottomSheet storyPrivacyBottomSheet = this.privacySheet;
+        if (storyPrivacyBottomSheet != null) {
+            storyPrivacyBottomSheet.lambda$new$0();
+        }
+        navigateTo(2, true);
+    }
+
+
+    public /* synthetic */ void lambda$destroyCameraView$105() {
+        this.collageLayoutView.setCameraThumb(getCameraThumb());
+        DualCameraView dualCameraView = this.cameraView;
+        if (dualCameraView != null) {
+            dualCameraView.destroy(true, null);
+            AndroidUtilities.removeFromParent(this.cameraView);
+            CollageLayoutView2 collageLayoutView2 = this.collageLayoutView;
+            if (collageLayoutView2 != null) {
+                collageLayoutView2.setCameraView(null);
+            }
+            this.cameraView = null;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createCameraView$101(QRScanner.Detected detected) {
+        if (this.qrScanner != null) {
+            this.qrLinkView.setLink(detected == null ? null : detected.link);
+            CollageLayoutView2 collageLayoutView2 = this.collageLayoutView;
+            if (collageLayoutView2 != null) {
+                collageLayoutView2.qrDrawer.setQrDetected(this.qrLinkView.isResolved() ? this.qrScanner.getDetected() : null);
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$initViews$14() {
+        MultipleStoriesSelector multipleStoriesSelector = this.storiesSelector;
+        if (multipleStoriesSelector != null) {
+            int i = -(AndroidUtilities.dp(24.0f) + this.captionEdit.getEditTextHeight());
+            multipleStoriesSelector.setTranslationY(i - (this.timelineView == null ? 0 : r3.getContentHeight() - AndroidUtilities.dp(5.0f)));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createPhotoPaintView$86() {
+        switchToEditMode(-1, true);
+    }
+
+
+    public /* synthetic */ void lambda$initViews$8() {
+        if (this.currentEditMode == -1 && this.currentPage == 1) {
+            CaptionStory captionStory = this.captionEdit;
+            if (captionStory.keyboardShown) {
+                return;
+            }
+            if ((captionStory != null && captionStory.isRecording()) || this.timelineView.onBackPressed() || this.storiesSelector.onBackPressed()) {
+                return;
+            }
+            switchToEditMode(0, true);
+            PaintView paintView = this.paintView;
+            if (paintView != null) {
+                paintView.openText();
+                this.paintView.enteredThroughText = true;
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$processDone$46(HashSet hashSet) {
+        StoryEntry storyEntry = this.outputEntry;
+        if (storyEntry != null) {
+            storyEntry.albums = hashSet;
+            ArrayList<StoryEntry> arrayList = this.entries;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    StoryEntry storyEntry2 = arrayList.get(i);
+                    i++;
+                    storyEntry2.albums = hashSet;
+                }
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$initViews$41() {
+        PreviewView previewView;
+        if (!this.outputEntry.isEditingCover && this.privacySheet != null && (previewView = this.previewView) != null) {
+            previewView.getCoverBitmap(new j86(this, (byte) 2), previewView, this.paintViewRenderView, this.paintViewEntitiesView);
+        }
+        navigateTo(1, true);
+    }
+
+
+    public /* synthetic */ void lambda$showZoomControls$68() {
+        showZoomControls(false, true);
+        this.zoomControlHideRunnable = null;
+    }
+
+
+    public /* synthetic */ void lambda$initViews$35(Utilities.Callback callback) {
+        this.fastClose = true;
+        close(true);
+        AndroidUtilities.runOnUIThread(new dz(callback, (byte) 29), 210L);
+    }
+
+
+    public /* synthetic */ void lambda$initViews$6() {
+        updateActionBarButtons(true);
+    }
+
+
+    public /* synthetic */ void lambda$destroyCameraView$106() {
+        this.collageLayoutView.setCameraThumb(getCameraThumb());
+    }
+
+
+    public /* synthetic */ void lambda$toggleTheme$118() {
+        StoryEntry storyEntry = this.outputEntry;
+        if (storyEntry == null) {
+            return;
+        }
+        storyEntry.isDark = !storyEntry.isDark;
+        PreviewView previewView = this.previewView;
+        if (previewView != null) {
+            previewView.setupWallpaper(storyEntry, false);
+        }
+        PaintView paintView = this.paintView;
+        if (paintView != null && paintView.entitiesView != null) {
+            for (int i = 0; i < this.paintView.entitiesView.getChildCount(); i++) {
+                View childAt = this.paintView.entitiesView.getChildAt(i);
+                if (childAt instanceof MessageEntityView) {
+                    ((MessageEntityView) childAt).setupTheme(this.outputEntry);
+                }
+            }
+        }
+        updateThemeButtonDrawable(true);
+    }
+
+
+    public /* synthetic */ void lambda$uploadInternal$62() {
+        close(true);
+    }
+
+
+    public /* synthetic */ void lambda$onNavigateStart$79() {
+        BulletinFactory.of(this.windowView, this.resourcesProvider).createSimpleBulletin(R.raw.voip_invite, premiumText(LocaleController.getString(R.string.StoryPremiumFormatting))).show(true);
+    }
+
+
+    public /* synthetic */ void lambda$createGalleryListView$72() {
+        lambda$animateGalleryListView$75(false);
+        this.lastGallerySelectedAlbum = null;
+    }
+
+
+    public /* synthetic */ void lambda$initViews$12(Boolean bool) {
+        TimelineView timelineView;
+        if (bool.booleanValue() && (timelineView = this.timelineView) != null) {
+            timelineView.onBackPressed();
+        }
+        this.previewView.updatePauseReason(2, bool.booleanValue());
+        this.videoTimelineContainerView.clearAnimation();
+        this.videoTimelineContainerView.animate().alpha(bool.booleanValue() ? 0.0f : 1.0f).setDuration(120L).start();
+        Bulletin visibleBulletin = Bulletin.getVisibleBulletin();
+        if (visibleBulletin == null || visibleBulletin.tag != 2) {
+            return;
+        }
+        visibleBulletin.updatePosition();
+    }
+
+
+    public /* synthetic */ void lambda$initViews$11(Integer num) {
+        StoryEntry storyEntry = this.outputEntry;
+        if (storyEntry != null) {
+            storyEntry.period = num.intValue();
+            MessagesController.getGlobalMainSettings().edit().putInt("story_period", num.intValue()).apply();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$initViews$23(Float f) {
+        this.flashViews.setIntensity(f.floatValue());
+    }
+
+
+    public /* synthetic */ void lambda$initViews$37(Float f) {
+        this.recordControl.startAsVideoT(f.floatValue());
+        this.recordControl.setVisibility(f.floatValue() <= -1.0f ? 8 : 0);
+        this.recordControl.setAlpha(Utilities.clamp01(f.floatValue() + 1.0f));
+        this.startLiveButton.setVisibility(f.floatValue() < 0.0f ? 0 : 8);
+        this.startLiveButton.setAlpha(AndroidUtilities.ilerp(f.floatValue(), 0.0f, -1.0f));
+        this.startLiveButton.setScaleX(AndroidUtilities.lerp(0.8f, 1.0f, AndroidUtilities.ilerp(f.floatValue(), 0.0f, -1.0f)));
+        this.startLiveButton.setScaleY(AndroidUtilities.lerp(0.8f, 1.0f, AndroidUtilities.ilerp(f.floatValue(), 0.0f, -1.0f)));
+        this.startLiveButton.setTranslationY(AndroidUtilities.lerp(AndroidUtilities.dp(12.0f), 0, AndroidUtilities.ilerp(f.floatValue(), 0.0f, -1.0f)));
+        if (f.floatValue() < 0.0f) {
+            lambda$animateGalleryListView$75(false);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$initViews$43(Integer num) {
+        if (this.outputEntry == null || this.captionEdit.isRecording()) {
+            return;
+        }
+        this.captionEdit.clearFocus();
+        if (num.intValue() == 5) {
+            processDone();
+            return;
+        }
+        if (num.intValue() == 0) {
+            switchToEditMode(0, true);
+            PaintView paintView = this.paintView;
+            if (paintView != null) {
+                paintView.enteredThroughText = false;
+                paintView.openPaint();
+                return;
+            }
+            return;
+        }
+        if (num.intValue() == 1) {
+            switchToEditMode(0, true);
+            PaintView paintView2 = this.paintView;
+            if (paintView2 != null) {
+                paintView2.openText();
+                this.paintView.enteredThroughText = true;
+                return;
+            }
+            return;
+        }
+        if (num.intValue() == 2) {
+            createPhotoPaintView();
+            hidePhotoPaintView();
+            PaintView paintView3 = this.paintView;
+            if (paintView3 != null) {
+                paintView3.openStickers();
+                return;
+            }
+            return;
+        }
+        if (num.intValue() == 4) {
+            switchToEditMode(1, true);
+        } else if (num.intValue() == 3) {
+            switchToEditMode(3, true);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$getThanosEffect$115() {
+        ThanosEffect thanosEffect = this.thanosEffect;
+        if (thanosEffect != null) {
+            this.thanosEffect = null;
+            this.windowView.removeView(thanosEffect);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$initViews$36(Integer num) {
+        if (this.takingPhoto || this.takingVideo) {
+            return;
+        }
+        int intValue = num.intValue();
+        this.mode = intValue;
+        this.livePeerView.setShowing(intValue == -1, true);
+        showVideoTimer(this.mode == 1 && !this.collageListView.isVisible(), true);
+        this.modeSwitcherView.switchMode(num.intValue());
+        this.recordControl.startAsVideo(num.intValue() == 1);
+        if (num.intValue() == -1) {
+            DualCameraView dualCameraView = this.cameraView;
+            if (dualCameraView != null && dualCameraView.isDual()) {
+                this.cameraView.toggleDual();
+            }
+            HintView2 hintView2 = this.dualHint;
+            if (hintView2 != null) {
+                hintView2.hide();
+            }
+            HintView2 hintView22 = this.savedDualHint;
+            if (hintView22 != null) {
+                hintView22.hide();
+            }
+            HintView2 hintView23 = this.cameraHint;
+            if (hintView23 != null) {
+                hintView23.hide();
+            }
+            this.collageLayoutView.setLayout(null, true);
+            this.collageLayoutView.clear(true);
+            this.collageListView.setSelected((CollageLayout) null);
+            DualCameraView dualCameraView2 = this.cameraView;
+            if (dualCameraView2 != null) {
+                dualCameraView2.recordHevc = !this.collageLayoutView.hasLayout();
+            }
+        }
+        this.collageListView.setVisible(false, true);
+        updateActionBarButtons(true);
+    }
+
+
+    public /* synthetic */ void lambda$processDone$49(Bitmap bitmap) {
+        StoryEntry storyEntry = this.outputEntry;
+        if (storyEntry != null) {
+            Bitmap bitmap2 = storyEntry.coverBitmap;
+            if (bitmap2 != null) {
+                bitmap2.recycle();
+            }
+            this.outputEntry.coverBitmap = bitmap;
+            StoryPrivacyBottomSheet storyPrivacyBottomSheet = this.privacySheet;
+            if (storyPrivacyBottomSheet == null) {
+                return;
+            }
+            storyPrivacyBottomSheet.setCover(bitmap);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$showZoomControls$67() {
+        showZoomControls(false, true);
+        this.zoomControlHideRunnable = null;
+    }
+
+
+    public /* synthetic */ void lambda$initViews$24() {
+        saveFrontFaceFlashMode();
+        this.flashViews.previewEnd();
+        this.flashButton.setSelected(false);
+    }
+
+
+    public /* synthetic */ void lambda$initViews$33() {
+        CollageLayoutView2 collageLayoutView2 = this.collageLayoutView;
+        if (collageLayoutView2 != null) {
+            collageLayoutView2.qrDrawer.setQrDetected(this.qrLinkView.isResolved() ? this.qrScanner.getDetected() : null);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$initViews$9() {
+        this.videoError = true;
+        this.previewButtons.setShareEnabled(false);
+        this.downloadButton.showFailedVideo();
+    }
+
+
+    public /* synthetic */ void lambda$startLive$52(StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy) {
+        this.livePrivacy = storyPrivacy;
+    }
+
+
+    public /* synthetic */ void lambda$createPhotoPaintView$87() {
+        switchToEditMode(-1, true);
+    }
+
+
+    public /* synthetic */ void lambda$processDone$45(TLRPC.InputPeer inputPeer) {
+        StoryEntry storyEntry = this.outputEntry;
+        if (storyEntry != null) {
+            if (inputPeer == null) {
+                inputPeer = new TLRPC.TL_inputPeerSelf();
+            }
+            storyEntry.peer = inputPeer;
+            ArrayList<StoryEntry> arrayList = this.entries;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    StoryEntry storyEntry2 = arrayList.get(i);
+                    i++;
+                    storyEntry2.peer = this.outputEntry.peer;
+                }
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$initViews$16(TLRPC.InputPeer inputPeer) {
+        SelectPeerView selectPeerView = this.livePeerView;
+        this.livePeer = inputPeer;
+        selectPeerView.set(inputPeer);
+    }
+
+
+    public /* synthetic */ void lambda$onCloseDone$4() {
+        WindowView windowView;
+        if (this.windowManager == null || (windowView = this.windowView) == null || windowView.getParent() == null) {
+            return;
+        }
+        this.windowManager.removeView(this.windowView);
     }
 }

@@ -208,6 +208,10 @@ import org.telegram.ui.Opexgram.y5;
 import org.telegram.ui.Opexgram.ct1;
 import org.telegram.ui.Opexgram.dt1;
 import org.telegram.ui.Opexgram.bt1;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.R.style;
 
 public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPaintView, PaintToolsView.Delegate, EntityView.EntityViewDelegate, PaintTextOptionsView.Delegate, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, StoryRecorder.Touchable {
 
@@ -5996,5 +6000,72 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
             }
         }
         return true;
+    }
+
+
+    public /* synthetic */ void lambda$new$12(Context context, final Bitmap bitmap, final PersistColorPalette persistColorPalette, View view) {
+        if (this.isColorListShown) {
+            ColorPickerBottomSheet colorPickerBottomSheet = new ColorPickerBottomSheet(context, this.resourcesProvider);
+            this.colorPickerBottomSheet = colorPickerBottomSheet;
+            colorPickerBottomSheet.setColor(this.colorSwatch.color).setPipetteDelegate(new ColorPickerBottomSheet.PipetteDelegate() { // from class: org.telegram.ui.Stories.recorder.PaintView.12
+                private boolean hasPipette;
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public ViewGroup getContainerView() {
+                    return PaintView.this.pipetteContainerLayout;
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public View getSnapshotDrawingView() {
+                    return PaintView.this;
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public boolean isPipetteAvailable() {
+                    return bitmap != null;
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public boolean isPipetteVisible() {
+                    return this.hasPipette;
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public void onColorSelected(int i) {
+                    PaintView.this.showColorList(false);
+                    persistColorPalette.selectColor(i);
+                    persistColorPalette.saveColors();
+                    PaintView.this.setNewColor(i);
+                    PaintView.this.colorsListView.setSelectedColorIndex(persistColorPalette.getCurrentColorPosition());
+                    PaintView.this.colorsListView.getAdapter().notifyDataSetChanged();
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public void onDrawImageOverCanvas(Bitmap bitmap2, Canvas canvas) {
+                    Matrix matrix = PaintView.this.renderView.getMatrix();
+                    canvas.save();
+                    canvas.translate(PaintView.this.renderView.getX(), PaintView.this.renderView.getY());
+                    canvas.concat(matrix);
+                    canvas.scale(PaintView.this.renderView.getWidth() / bitmap.getWidth(), PaintView.this.renderView.getHeight() / bitmap.getHeight(), 0.0f, 0.0f);
+                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+                    canvas.restore();
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public void onStartColorPipette() {
+                    this.hasPipette = true;
+                }
+
+                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                public void onStopColorPipette() {
+                    this.hasPipette = false;
+                }
+            }).setColorListener(new wz(this, persistColorPalette, (byte) 2)).show();
+        } else {
+            Runnable runnable = this.onDoneButtonClickedListener;
+            if (runnable != null) {
+                runnable.run();
+            }
+        }
     }
 }

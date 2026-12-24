@@ -97,6 +97,29 @@ import java.util.HashSet;
 import java.util.Objects;
 import org.telegram.ui.Opexgram.oh4;
 import org.telegram.ui.Opexgram.u65;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Opexgram.jm5;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.v84;
+import org.telegram.ui.Opexgram.v92;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y9;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.MrzRecognizer;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.CameraScanActivity;
+import org.telegram.ui.SessionBottomSheet;
+import org.telegram.ui.SessionsActivity;
 
 public class SessionsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
     public static void z(SessionsActivity activity) {
@@ -1496,5 +1519,9 @@ public class SessionsActivity extends BaseFragment implements NotificationCenter
                 listAdapter.notifyDataSetChanged();
             }
         }
+    }
+
+
+    public static /* synthetic */ void lambda$createView$1(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 }

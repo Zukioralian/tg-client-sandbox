@@ -45,6 +45,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
+import org.telegram.ui.Opexgram.s70;
 
 public class PermanentLinkBottomSheet extends BottomSheet {
 
@@ -302,5 +303,10 @@ public static void o0(org.telegram.ui.Components.PermanentLinkBottomSheet p0, an
 
     public void lambda$new$0() {
         super.lambda$new$0();
+    }
+
+
+    public /* synthetic */ void lambda$generateLink$4(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new u04((Object) this, (Object) tL_error, (Object) tLObject, z, (byte) 5));
     }
 }

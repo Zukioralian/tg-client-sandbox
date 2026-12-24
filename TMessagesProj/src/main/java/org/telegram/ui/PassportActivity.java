@@ -173,6 +173,9 @@ import org.telegram.ui.PassportActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.string;
+import org.telegram.ui.Opexgram.js4;
+import org.telegram.ui.Opexgram.qs4;
+import org.telegram.ui.Opexgram.xs4;
 
 public class PassportActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -8700,4 +8703,52 @@ public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p
                 AlertsCreator.showSimpleAlert(PassportActivity.this, LocaleController.getString(R.string.NoMailInstalled));
             }
         }
+
+
+    public /* synthetic */ void lambda$createPhoneInterface$27() {
+        AndroidUtilities.showKeyboard(this.inputFields[2]);
+    }
+
+
+    public /* synthetic */ void lambda$checkNativeFields$58() {
+        EditTextBoldCursor[] editTextBoldCursorArr = this.inputExtraFields;
+        if (editTextBoldCursorArr != null) {
+            scrollToField(editTextBoldCursorArr[0]);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createManageInterface$18() {
+        int i = 0;
+        while (i < this.linearLayout2.getChildCount()) {
+            View childAt = this.linearLayout2.getChildAt(i);
+            if (childAt instanceof TextDetailSecureCell) {
+                this.linearLayout2.removeView(childAt);
+                i--;
+            }
+            i++;
+        }
+        needHideProgress();
+        this.typesViews.clear();
+        this.typesValues.clear();
+        this.currentForm.values.clear();
+        updateManageVisibility();
+    }
+
+
+    public /* synthetic */ void lambda$onTransitionAnimationEnd$67() {
+        presentFragment(this.presentAfterAnimation, true);
+        this.presentAfterAnimation = null;
+    }
+
+
+    public /* synthetic */ void lambda$onResume$2() {
+        ViewGroup viewGroup;
+        ViewGroup[] viewGroupArr = this.inputFieldContainers;
+        if (viewGroupArr == null || (viewGroup = viewGroupArr[0]) == null || viewGroup.getVisibility() != 0) {
+            return;
+        }
+        this.inputFields[0].requestFocus();
+        AndroidUtilities.showKeyboard(this.inputFields[0]);
+    }
 }

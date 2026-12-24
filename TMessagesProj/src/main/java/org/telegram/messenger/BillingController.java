@@ -665,4 +665,35 @@ public class BillingController implements PurchasesUpdatedListener, BillingClien
             alertDialog.dismiss();
         }
     }
+
+
+public static void l(java.util.ArrayList p0, java.util.concurrent.atomic.AtomicInteger p1, org.telegram.ui.Opexgram.dw p2) {
+        org.telegram.messenger.BillingController.lambda$launchBillingFlow$3(p0, p1, p2);
+    }
+
+
+public static void a(org.telegram.messenger.AccountInstance p0, org.telegram.tgnet.TLRPC.TL_payments_assignPlayMarketTransaction p1, org.telegram.tgnet.tl.TL_update.TL_updateSentPhoneCode p2) {
+        org.telegram.messenger.BillingController.lambda$onPurchasesUpdatedInternal$7(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$launchBillingFlow$3(List list, AtomicInteger atomicInteger, Runnable runnable) {
+        list.add(null);
+        if (atomicInteger.get() == list.size()) {
+            runnable.run();
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$onPurchasesUpdatedInternal$7(AccountInstance accountInstance, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction, TL_update.TL_updateSentPhoneCode tL_updateSentPhoneCode) {
+        LoginActivity loginActivity = (LoginActivity) LaunchActivity.findFragment(LoginActivity.class);
+        if (loginActivity == null) {
+            loginActivity = new LoginActivity(accountInstance.getCurrentAccount());
+            BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+            if (safeLastFragment != null) {
+                safeLastFragment.presentFragment(loginActivity);
+            }
+        }
+        loginActivity.lambda$open$22(((TLRPC.TL_inputStorePaymentAuthCode) tL_payments_assignPlayMarketTransaction.purpose).phone_number, tL_updateSentPhoneCode.sent_code);
+    }
 }

@@ -97,6 +97,11 @@ import org.telegram.ui.NewsLinks;
 import org.webrtc.MediaStreamTrack;
 import org.telegram.ui.Opexgram.tz;
 import org.telegram.ui.Opexgram.w70;
+import org.telegram.ui.Opexgram.gg0;
+import org.telegram.ui.Opexgram.vz;
+import java.util.Objects;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 /**
  * [NEWS-LINKS] Taps and long presses on the links of a News post, as in a chat (ChatActivity.didPressMessageUrl and its
@@ -1155,5 +1160,23 @@ public static void F(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.Li
             }
         }
         show(makeScrim, makeOptions, linksTextView, characterStyle, null);
+    }
+
+
+    public /* synthetic */ void lambda$showCardMenu$34(Browser.Progress progress, LinkSpanDrawable.LinksTextView linksTextView, String str, CharacterStyle characterStyle, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dw(this, progress, linksTextView, str, tLObject, characterStyle, (byte) 16));
+    }
+
+
+    public /* synthetic */ void lambda$showUsernameMenu$16(TLRPC.TL_error tL_error, TLObject tLObject, TLObject tLObject2, Utilities.Callback2 callback2, String str, ConnectionsManager connectionsManager, Browser.Progress progress) {
+        boolean z = tL_error != null && "USERNAME_PURCHASE_AVAILABLE".equals(tL_error.text);
+        if (tLObject != null || (tL_error == null && (tLObject2 instanceof TLRPC.TL_boolTrue))) {
+            callback2.run(tLObject, Boolean.valueOf(z));
+            return;
+        }
+        TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
+        tL_contacts_resolveUsername.username = str;
+        progress.onCancel(new wz0(connectionsManager, connectionsManager.sendRequest(tL_contacts_resolveUsername, new vz((Object) this, (Object) callback2, z, (byte) 11)), (byte) 3));
+        progress.init();
     }
 }

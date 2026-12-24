@@ -32,6 +32,17 @@ import java.util.Scanner;
 import java.util.concurrent.CountDownLatch;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.ZipException;
+import org.telegram.ui.Opexgram.h12;
+import org.telegram.ui.Opexgram.i80;
+import org.telegram.ui.Opexgram.me1;
+import org.telegram.ui.Opexgram.oz0;
+import org.telegram.ui.Opexgram.t90;
+import org.telegram.ui.Opexgram.uk1;
+import org.telegram.ui.Opexgram.v9;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xz;
+import java.io.Serializable;
+import org.telegram.messenger.FilePathDatabase;
 
 public class FileLoadOperation {
 
@@ -2850,5 +2861,16 @@ public class FileLoadOperation {
             return 1;
         }
         return range.start < range2.start ? -1 : 0;
+    }
+
+
+    public static /* synthetic */ void lambda$cancelRequests$16(RequestInfo requestInfo, int[] iArr, Runnable runnable) {
+        requestInfo.whenCancelled = null;
+        requestInfo.cancelled = true;
+        int i = iArr[0] - 1;
+        iArr[0] = i;
+        if (i == 0) {
+            runnable.run();
+        }
     }
 }

@@ -109,6 +109,7 @@ import org.telegram.ui.TwoStepVerificationSetupActivity;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
+import org.telegram.ui.Opexgram.s70;
 
 public class TwoStepVerificationSetupActivity extends BaseFragment {
 
@@ -2362,5 +2363,10 @@ public static void a0(org.telegram.ui.TwoStepVerificationSetupActivity p0, byte[
             AndroidUtilities.runOnUIThread(runnable);
             this.openedSettings = null;
         }
+    }
+
+
+    public /* synthetic */ void lambda$setNewPassword$46(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new u04((Object) this, (Object) tL_error, (Object) tLObject, z, (byte) 8));
     }
 }

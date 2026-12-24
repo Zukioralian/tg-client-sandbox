@@ -286,6 +286,16 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Opexgram.d20;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.ui.Opexgram.gg0;
+import org.telegram.ui.Opexgram.nc5;
+import org.telegram.ui.Opexgram.rl3;
+import org.telegram.ui.Opexgram.va2;
+import org.telegram.ui.Opexgram.xz5;
+import java.util.Map.Entry;
+import java.util.Objects;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class StarGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -13156,5 +13166,39 @@ public static void L4(org.telegram.ui.StatisticActivity p0, long p1) {
 
     public static void e1(AlertDialog alertDialog) {
         lambda$show$129(alertDialog);
+    }
+
+
+    public /* synthetic */ void lambda$openMoveToMyGiftsAlert$182(boolean[] zArr, TextView textView, TL_stars.starGiftDepositPayload[] stargiftdepositpayloadArr, Runnable[] runnableArr, long[] jArr, TL_stars.starGiftDepositPayload stargiftdepositpayload, TLRPC.TL_error tL_error) {
+        if (zArr[0]) {
+            return;
+        }
+        if (stargiftdepositpayload == null) {
+            textView.setVisibility(8);
+            return;
+        }
+        stargiftdepositpayloadArr[0] = stargiftdepositpayload;
+        if (GramWallet.getInstance(this.currentAccount).getBalance() < stargiftdepositpayload.amount) {
+            textView.setVisibility(8);
+        } else {
+            runnableArr[0] = GramWallet.getInstance(this.currentAccount).emulateDepositNFT(stargiftdepositpayload, new ij(textView, jArr, (byte) 29));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$doTransfer$208(Utilities.Callback callback, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TLRPC.Updates) {
+            MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        }
+        AndroidUtilities.runOnUIThread(new ma2(j, j2, callback, tLObject, tL_error, this));
+    }
+
+
+public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        org.telegram.ui.Stars.StarGiftSheet.lambda$onResellPressed$37(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$onResellPressed$37(AlertDialog alertDialog, int i) {
     }
 }

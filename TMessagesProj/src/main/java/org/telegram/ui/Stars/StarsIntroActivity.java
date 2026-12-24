@@ -230,6 +230,9 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Opexgram.ys2;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class StarsIntroActivity extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
 
@@ -6478,5 +6481,15 @@ public static void u0(org.telegram.ui.ActionBar.BottomSheet[] p0, long p1, org.t
                 AndroidUtilities.runOnUIThread(new ys2(of, j, chat, (byte) 1), 250L);
             }
         }
+    }
+
+
+public static androidx.recyclerview.widget.RecyclerView P0(android.view.View p0) {
+        return org.telegram.ui.Stars.StarsIntroActivity.lambda$attachMainList$11(p0);
+    }
+
+
+    public static /* synthetic */ RecyclerView lambda$attachMainList$11(View view) {
+        return ((StarsTransactionsLayout.Page) view).listView;
     }
 }

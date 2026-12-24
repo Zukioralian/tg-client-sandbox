@@ -184,4 +184,10 @@ public abstract /* synthetic */ class x93 {
         textView.setTextSize(i, f);
         textView.setTypeface(AndroidUtilities.bold());
     }
+
+
+    public static void v(long j, long j2, StringBuilder sb) {
+        sb.append(li7.a(j));
+        sb.append(li7.a(j2));
+    }
 }

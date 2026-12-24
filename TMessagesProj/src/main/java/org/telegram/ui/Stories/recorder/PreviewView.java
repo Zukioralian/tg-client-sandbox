@@ -69,6 +69,18 @@ import org.telegram.ui.Components.VideoPlayer;
 
 import java.io.File;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.cv8;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.os4;
+import org.telegram.ui.Opexgram.wc;
+import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
+import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Stories.recorder.PreviewView;
+import org.telegram.ui.Stories.recorder.StoryEntry;
+import org.telegram.ui.Stories.recorder.TimelineView;
+import org.telegram.utils.wallpaper.WallpaperBitmapHolder;
 
 public class PreviewView extends FrameLayout {
 
@@ -2052,5 +2064,36 @@ public class PreviewView extends FrameLayout {
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Stories.recorder.PreviewView.lambda$setupImage$5(org.telegram.ui.Stories.recorder.StoryEntry):void");
+    }
+
+
+public static void f(org.telegram.ui.Stories.recorder.PreviewView p0, android.graphics.Bitmap[] p1, org.telegram.ui.Stories.recorder.StoryEntry p2, boolean[] p3) {
+        p0.lambda$setupImage$4(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$setupImage$4(Bitmap[] bitmapArr, StoryEntry storyEntry, boolean[] zArr) {
+        BlurringShader.BlurManager blurManager;
+        Bitmap bitmap = this.bitmap;
+        if (bitmap != null && !bitmap.isRecycled()) {
+            this.bitmap.recycle();
+        }
+        Bitmap bitmap2 = bitmapArr[0];
+        this.bitmap = bitmap2;
+        if (storyEntry != null && !storyEntry.isDraft && storyEntry.isVideo && bitmap2 != null) {
+            storyEntry.width = bitmap2.getWidth();
+            storyEntry.height = this.bitmap.getHeight();
+            storyEntry.setupMatrix();
+        }
+        if (zArr[0] && storyEntry != null && (blurManager = this.blurManager) != null && this.bitmap != null) {
+            blurManager.resetBitmap();
+            this.blurManager.setFallbackBlur(storyEntry.buildBitmap(0.2f, this.bitmap), 0);
+            Runnable runnable = this.invalidateBlur;
+            if (runnable != null) {
+                runnable.run();
+            }
+        }
+        setupGradient();
+        invalidate();
     }
 }

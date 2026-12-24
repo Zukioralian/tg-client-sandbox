@@ -157,6 +157,9 @@ import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.WalletActivity;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.Target {
 
@@ -3423,5 +3426,28 @@ public static void h(android.view.ViewGroup p0) {
 
 public static void lambda$showPillMenu$40(android.view.View p0) {
         org.telegram.messenger.AndroidUtilities.hideKeyboard(p0);
+    }
+
+
+public static void F(org.telegram.ui.Gifts.ResaleGiftsFragment p0, org.telegram.ui.Components.ItemOptions p1, org.telegram.ui.Components.CheckBox2 p2, org.telegram.ui.ActionBar.ActionBarMenuSubItem[] p3) {
+        p0.lambda$createView$11(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$createView$11(ItemOptions itemOptions, CheckBox2 checkBox2, ActionBarMenuSubItem[] actionBarMenuSubItemArr) {
+        itemOptions.dontDismiss();
+        checkBox2.setChecked(this.list.isStarsOnly(), true);
+        ActionBarMenuSubItem actionBarMenuSubItem = actionBarMenuSubItemArr[1];
+        if (actionBarMenuSubItem != null) {
+            actionBarMenuSubItem.setChecked(this.list.starsOnly);
+        }
+        ActionBarMenuSubItem actionBarMenuSubItem2 = actionBarMenuSubItemArr[2];
+        if (actionBarMenuSubItem2 != null) {
+            actionBarMenuSubItem2.setChecked(this.list.tonOnly);
+        }
+        ActionBarMenuSubItem actionBarMenuSubItem3 = actionBarMenuSubItemArr[3];
+        if (actionBarMenuSubItem3 != null) {
+            actionBarMenuSubItem3.setChecked(this.list.fragmentOnly);
+        }
     }
 }

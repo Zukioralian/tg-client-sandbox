@@ -106,6 +106,10 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.ui.ActionBar.SimpleActionBar;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.WallpapersListActivity;
+import org.telegram.ui.Opexgram.js4;
+import org.telegram.ui.Opexgram.s70;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 public class WallpapersListActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2003,5 +2007,10 @@ public static void k(org.telegram.ui.WallpapersListActivity p0) {
 
     public /* synthetic */ void lambda$createView$0() {
         loadWallpapers(false);
+    }
+
+
+    public /* synthetic */ void lambda$loadWallpapers$7(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new js4((Object) this, (Object) tLObject, z, (byte) 16));
     }
 }

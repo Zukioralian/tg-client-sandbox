@@ -130,6 +130,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Opexgram.iu3;
 import org.telegram.ui.Opexgram.fj1;
+import org.telegram.ui.Opexgram.to3;
 
 public class MessagesStorage extends BaseController {
 
@@ -22573,5 +22574,150 @@ public static void s0(org.telegram.messenger.Utilities.Callback4 p0, java.util.A
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$loadUserInfo$150(org.telegram.tgnet.TLRPC$User, boolean, int):void");
+    }
+
+
+    public /* synthetic */ void lambda$updateChatParticipants$142(TLRPC.ChatParticipants chatParticipants) {
+        SQLiteCursor queryFinalized;
+        TLRPC.TL_chatFull tL_chatFull;
+        NativeByteBuffer byteBufferValue;
+        SQLiteCursor sQLiteCursor = null;
+        try {
+            try {
+                queryFinalized = this.database.queryFinalized("SELECT info, pinned, online, inviter FROM chat_settings_v2 WHERE uid = " + chatParticipants.chat_id, new Object[0]);
+            } catch (Throwable th) {
+                th = th;
+            }
+        } catch (Exception e) {
+            e = e;
+        }
+        try {
+            byte b = 1;
+            if (!queryFinalized.next() || (byteBufferValue = queryFinalized.byteBufferValue(0)) == null) {
+                tL_chatFull = 0;
+            } else {
+                TLRPC.ChatFull TLdeserialize = TLRPC.ChatFull.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                byteBufferValue.reuse();
+                TLdeserialize.pinned_msg_id = queryFinalized.intValue(1);
+                TLdeserialize.online_count = queryFinalized.intValue(2);
+                TLdeserialize.inviterId = queryFinalized.longValue(3);
+                tL_chatFull = TLdeserialize;
+            }
+            queryFinalized.dispose();
+            if (tL_chatFull instanceof TLRPC.TL_chatFull) {
+                tL_chatFull.participants = chatParticipants;
+                AndroidUtilities.runOnUIThread(new vs3(this, tL_chatFull, b));
+                SQLitePreparedStatement executeFast = this.database.executeFast("REPLACE INTO chat_settings_v2 VALUES(?, ?, ?, ?, ?, ?, ?)");
+                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_chatFull.getObjectSize());
+                tL_chatFull.serializeToStream(nativeByteBuffer);
+                executeFast.bindLong(1, tL_chatFull.id);
+                executeFast.bindByteBuffer(2, nativeByteBuffer);
+                executeFast.bindInteger(3, tL_chatFull.pinned_msg_id);
+                executeFast.bindInteger(4, tL_chatFull.online_count);
+                executeFast.bindLong(5, tL_chatFull.inviterId);
+                executeFast.bindInteger(6, tL_chatFull.invitesCount);
+                executeFast.bindInteger(7, tL_chatFull.participants_count);
+                executeFast.step();
+                executeFast.dispose();
+                nativeByteBuffer.reuse();
+            }
+        } catch (Exception e2) {
+            e = e2;
+            sQLiteCursor = queryFinalized;
+            checkSQLException(e);
+            if (sQLiteCursor != null) {
+                sQLiteCursor.dispose();
+            }
+        } catch (Throwable th2) {
+            th = th2;
+            sQLiteCursor = queryFinalized;
+            if (sQLiteCursor != null) {
+                sQLiteCursor.dispose();
+            }
+            throw th;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$loadPendingTasks$21(long j, boolean z, TLRPC.InputPeer inputPeer, long j2) {
+        getMessagesController().pinDialog(j, z, inputPeer, j2);
+    }
+
+
+    public /* synthetic */ void lambda$buildDeferredIndexes$6(SQLiteDatabase sQLiteDatabase) {
+        while (true) {
+            try {
+                Thread.sleep(50L);
+                boolean canBuildDeferredIndex = canBuildDeferredIndex();
+                synchronized (this.deferredIndexLock) {
+                    if (this.deferredIndexDatabase != sQLiteDatabase) {
+                        return;
+                    }
+                    if (!canBuildDeferredIndex) {
+                        try {
+                            sQLiteDatabase.interrupt();
+                        } catch (Throwable unused) {
+                        }
+                    }
+                }
+            } catch (InterruptedException unused2) {
+                return;
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$updateMessageStateAndIdInternal$233(TLRPC.TL_updates tL_updates) {
+        getMessagesController().lambda$processUpdates$396(tL_updates, false);
+    }
+
+
+    public /* synthetic */ void lambda$loadUnreadMessages$93(m33 m33Var, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, HashMap hashMap) {
+        getNotificationsController().processLoadedUnreadMessages(m33Var, arrayList, arrayList2, arrayList3, arrayList4, arrayList5, hashMap.values());
+    }
+
+
+    public /* synthetic */ void lambda$putPushMessage$48(MessageObject messageObject) {
+        try {
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(messageObject.messageOwner.getObjectSize());
+            messageObject.messageOwner.serializeToStream(nativeByteBuffer);
+            int i = messageObject.localType == 2 ? 1 : 0;
+            if (messageObject.localChannel) {
+                i |= 2;
+            }
+            SQLitePreparedStatement executeFast = this.database.executeFast("REPLACE INTO unread_push_messages VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            executeFast.requery();
+            executeFast.bindLong(1, messageObject.getDialogId());
+            executeFast.bindInteger(2, messageObject.getId());
+            executeFast.bindLong(3, messageObject.messageOwner.random_id);
+            executeFast.bindInteger(4, messageObject.messageOwner.date);
+            executeFast.bindByteBuffer(5, nativeByteBuffer);
+            CharSequence charSequence = messageObject.messageText;
+            if (charSequence == null) {
+                executeFast.bindNull(6);
+            } else {
+                executeFast.bindString(6, charSequence.toString());
+            }
+            String str = messageObject.localName;
+            if (str == null) {
+                executeFast.bindNull(7);
+            } else {
+                executeFast.bindString(7, str);
+            }
+            String str2 = messageObject.localUserName;
+            if (str2 == null) {
+                executeFast.bindNull(8);
+            } else {
+                executeFast.bindString(8, str2);
+            }
+            executeFast.bindInteger(9, i);
+            executeFast.bindLong(10, MessageObject.getTopicId(this.currentAccount, messageObject.messageOwner, false));
+            executeFast.bindInteger(11, (messageObject.isReactionPush ? 1 : 0) + (messageObject.isStoryReactionPush ? 1 : 0));
+            executeFast.step();
+            nativeByteBuffer.reuse();
+            executeFast.dispose();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
     }
 }

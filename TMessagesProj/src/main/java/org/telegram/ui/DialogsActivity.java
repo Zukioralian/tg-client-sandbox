@@ -15883,4 +15883,18 @@ public static void y1(org.telegram.ui.DialogsActivity p0, boolean p1) {
 public static void g1(android.content.Context p0) {
         org.telegram.ui.DialogsActivity.lambda$createView$4(p0);
     }
+
+
+    public /* synthetic */ void lambda$didSelectResult$144(long j, long j2, boolean z, TopicsFragment topicsFragment) {
+        if (this.delegate == null) {
+            finishFragment();
+            return;
+        }
+        ArrayList<MessagesStorage.TopicKey> arrayList = new ArrayList<>();
+        arrayList.add(MessagesStorage.TopicKey.of(j, j2));
+        this.delegate.didSelectDialogs(this, arrayList, null, z, this.notify, this.scheduleDate, this.scheduleRepeatPeriod, topicsFragment);
+        if (this.resetDelegate) {
+            this.delegate = null;
+        }
+    }
 }

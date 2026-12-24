@@ -692,4 +692,96 @@ public static void c(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
             setUsers(tL_chatInviteExported.usage, tL_chatInviteExported.importers, true);
         }
     }
+
+
+    public /* synthetic */ void lambda$new$9(Context context, BottomSheet bottomSheet, BaseFragment baseFragment, View view) {
+        if (this.actionBarPopupWindow == null) {
+            ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout = new ActionBarPopupWindow.ActionBarPopupWindowLayout(context);
+            byte b = 1;
+            if (!this.permanent && this.canEdit) {
+                ActionBarMenuSubItem actionBarMenuSubItem = new ActionBarMenuSubItem(context, true, false);
+                actionBarMenuSubItem.setTextAndIcon(LocaleController.getString(R.string.Edit), R.drawable.msg_edit);
+                actionBarPopupWindowLayout.addView((View) actionBarMenuSubItem, LayoutHelper.createLinear(-1, 48));
+                actionBarMenuSubItem.setOnClickListener(new nv2(this, b));
+            }
+            ActionBarMenuSubItem actionBarMenuSubItem2 = new ActionBarMenuSubItem(context, true, false);
+            actionBarMenuSubItem2.setTextAndIcon(LocaleController.getString(R.string.GetQRCode), R.drawable.msg_qrcode);
+            actionBarPopupWindowLayout.addView((View) actionBarMenuSubItem2, LayoutHelper.createLinear(-1, 48));
+            byte b2 = 2;
+            actionBarMenuSubItem2.setOnClickListener(new nv2(this, b2));
+            if (!this.hideRevokeOption) {
+                ActionBarMenuSubItem actionBarMenuSubItem3 = new ActionBarMenuSubItem(context, false, true);
+                actionBarMenuSubItem3.setTextAndIcon(LocaleController.getString(R.string.RevokeLink), R.drawable.msg_delete);
+                int i = Theme.key_text_RedRegular;
+                actionBarMenuSubItem3.setColors(Theme.getColor(i), Theme.getColor(i));
+                actionBarMenuSubItem3.setOnClickListener(new nv2(this, (byte) 3));
+                actionBarPopupWindowLayout.addView((View) actionBarMenuSubItem3, LayoutHelper.createLinear(-1, 48));
+            }
+            final FrameLayout overlayContainerView = bottomSheet == null ? baseFragment.getParentLayout().getOverlayContainerView() : bottomSheet.getContainer();
+            if (overlayContainerView != null) {
+                getPointOnScreen(this.frameLayout, overlayContainerView, this.point);
+                float f = this.point[1];
+                final View view2 = new View(context) { // from class: org.telegram.ui.Components.LinkActionView.2
+                    @Override // android.view.View
+                    public void onDraw(Canvas canvas) {
+                        canvas.drawColor(855638016);
+                        LinkActionView linkActionView = LinkActionView.this;
+                        linkActionView.getPointOnScreen(linkActionView.frameLayout, overlayContainerView, LinkActionView.this.point);
+                        canvas.save();
+                        float y = LinkActionView.this.frameLayout.getY() + ((View) LinkActionView.this.frameLayout.getParent()).getY();
+                        if (y < 1.0f) {
+                            canvas.clipRect(0.0f, (LinkActionView.this.point[1] - y) + 1.0f, getMeasuredWidth(), getMeasuredHeight());
+                        }
+                        canvas.translate(LinkActionView.this.point[0], LinkActionView.this.point[1]);
+                        LinkActionView.this.frameLayout.draw(canvas);
+                        canvas.restore();
+                    }
+                };
+                final ViewTreeObserver.OnPreDrawListener onPreDrawListener = new ViewTreeObserver.OnPreDrawListener() { // from class: org.telegram.ui.Components.LinkActionView.3
+                    @Override // android.view.ViewTreeObserver.OnPreDrawListener
+                    public boolean onPreDraw() {
+                        view2.invalidate();
+                        return true;
+                    }
+                };
+                overlayContainerView.getViewTreeObserver().addOnPreDrawListener(onPreDrawListener);
+                overlayContainerView.addView(view2, LayoutHelper.createFrame(-1, -1.0f));
+                float f2 = 0.0f;
+                view2.setAlpha(0.0f);
+                view2.animate().alpha(1.0f).setDuration(150L);
+                actionBarPopupWindowLayout.measure(View.MeasureSpec.makeMeasureSpec(overlayContainerView.getMeasuredWidth(), 0), View.MeasureSpec.makeMeasureSpec(overlayContainerView.getMeasuredHeight(), 0));
+                ActionBarPopupWindow actionBarPopupWindow = new ActionBarPopupWindow(actionBarPopupWindowLayout, -2, -2);
+                this.actionBarPopupWindow = actionBarPopupWindow;
+                actionBarPopupWindow.setOnDismissListener(new PopupWindow.OnDismissListener() { // from class: org.telegram.ui.Components.LinkActionView.4
+                    @Override // android.widget.PopupWindow.OnDismissListener
+                    public void onDismiss() {
+                        LinkActionView.this.actionBarPopupWindow = null;
+                        view2.animate().cancel();
+                        view2.animate().alpha(0.0f).setDuration(150L).setListener(new AnimatorListenerAdapter() { // from class: org.telegram.ui.Components.LinkActionView.4.1
+                            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                            public void onAnimationEnd(Animator animator) {
+                                if (view2.getParent() != null) {
+                                    AnonymousClass4 anonymousClass4 = AnonymousClass4.this;
+                                    overlayContainerView.removeView(view2);
+                                }
+                                overlayContainerView.getViewTreeObserver().removeOnPreDrawListener(onPreDrawListener);
+                            }
+                        });
+                    }
+                });
+                this.actionBarPopupWindow.setOutsideTouchable(true);
+                this.actionBarPopupWindow.setFocusable(true);
+                this.actionBarPopupWindow.setBackgroundDrawable(new ColorDrawable(0));
+                this.actionBarPopupWindow.setAnimationStyle(R.style.PopupContextAnimation);
+                this.actionBarPopupWindow.setInputMethodMode(2);
+                this.actionBarPopupWindow.setSoftInputMode(0);
+                actionBarPopupWindowLayout.setDispatchKeyEventListener(new mv2(this, b2));
+                if (AndroidUtilities.isTablet()) {
+                    f += overlayContainerView.getPaddingTop();
+                    f2 = 0.0f - overlayContainerView.getPaddingLeft();
+                }
+                this.actionBarPopupWindow.showAtLocation(overlayContainerView, 0, (int) (overlayContainerView.getX() + ((overlayContainerView.getMeasuredWidth() - actionBarPopupWindowLayout.getMeasuredWidth()) - AndroidUtilities.dp(16.0f)) + f2), (int) (overlayContainerView.getY() + f + this.frameLayout.getMeasuredHeight()));
+            }
+        }
+    }
 }

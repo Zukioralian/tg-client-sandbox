@@ -96,6 +96,7 @@ import org.telegram.ui.Opexgram.pj1;
 import org.telegram.ui.Opexgram.wa1;
 import org.telegram.ui.Adapters.DialogsAdapter;
 import org.telegram.ui.Opexgram.oi7;
+import org.telegram.messenger.R.string;
 
 public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements DialogCell.DialogCellDelegate {
     public final static int VIEW_TYPE_DIALOG = 0,
@@ -1934,5 +1935,10 @@ public static void b(org.telegram.ui.Adapters.DialogsAdapter p0, java.lang.Runna
                 updateList(runnable);
             }
         }
+    }
+
+
+    public boolean isPinnedItem(int i) {
+        return i >= 0 && i < this.itemInternals.size() && this.itemInternals.get(i).pinned;
     }
 }

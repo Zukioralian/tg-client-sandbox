@@ -10626,4 +10626,53 @@ public static void g0(org.telegram.ui.LaunchActivity p0, org.telegram.messenger.
             ApplicationLoader.applicationLoaderInstance.showCustomUpdateAppPopup(this, update, this.currentAccount);
         }
     }
+
+
+    public static /* synthetic */ void lambda$runLinkRequest$72(TLObject tLObject, int i) {
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            MediaDataController.getInstance(i).loadAttachMenuBots(false, true, null);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$169(DialogInterface dialogInterface) {
+        AndroidUtilities.runOnUIThread(new vy1(this, (byte) 11), 30000L);
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$171(DialogInterface dialogInterface) {
+        AndroidUtilities.runOnUIThread(new vy1(this, (byte) 1), 30000L);
+    }
+
+
+    public static /* synthetic */ void lambda$runLinkRequest$69(TLObject tLObject, int i) {
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            MediaDataController.getInstance(i).loadAttachMenuBots(false, true, null);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$handleIntent$12(AlertDialog alertDialog, String str, Bundle bundle, TL_account.sendConfirmPhoneCode sendconfirmphonecode, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new p20(bundle, str, tLObject, tL_error, sendconfirmphonecode, alertDialog, this));
+    }
+
+
+public static void B(android.os.Bundle p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3, org.telegram.tgnet.tl.TL_account.sendConfirmPhoneCode p4, org.telegram.ui.ActionBar.AlertDialog p5, org.telegram.ui.LaunchActivity p6) {
+        p0.lambda$handleIntent$11(p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public /* synthetic */ void lambda$checkFreeDiscSpace$173(DialogInterface dialogInterface) {
+        this.checkFreeDiscSpaceShown = false;
+    }
+
+
+    public /* synthetic */ void lambda$handleIntent$11(AlertDialog alertDialog, TLRPC.TL_error tL_error, String str, Bundle bundle, TLObject tLObject, TL_account.sendConfirmPhoneCode sendconfirmphonecode) {
+        alertDialog.dismiss();
+        if (tL_error == null) {
+            lambda$runLinkRequest$105(new LoginActivity().cancelAccountDeletion(str, bundle, (TLRPC.TL_auth_sentCode) tLObject));
+        } else {
+            AlertsCreator.processError(this.currentAccount, tL_error, getActionBarLayout().getLastFragment(), sendconfirmphonecode, new Object[0]);
+        }
+    }
 }

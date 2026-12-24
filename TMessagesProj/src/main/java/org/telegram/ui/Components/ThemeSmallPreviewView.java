@@ -58,6 +58,8 @@ import org.telegram.ui.Opexgram.x65;
 import java.util.HashSet;
 import org.telegram.ui.Components.ChatThemeBottomSheet;
 import org.telegram.ui.Opexgram.f86;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class ThemeSmallPreviewView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -867,5 +869,24 @@ public static void f(org.telegram.ui.Components.ThemeSmallPreviewView p0, org.te
             motionBackgroundDrawable.setPatternColorFilter(this.patternColor);
             invalidate();
         }
+    }
+
+
+public static void b(org.telegram.ui.Components.ThemeSmallPreviewView p0, long p1, org.telegram.ui.Components.ChatThemeBottomSheet.ChatThemeItem p2, int p3, android.util.Pair p4) {
+        p0.lambda$setItem$0(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$setItem$0(long j, ChatThemeBottomSheet.ChatThemeItem chatThemeItem, int i, Pair pair) {
+        if (pair == null || ((Long) pair.first).longValue() != j) {
+            return;
+        }
+        Drawable drawable = chatThemeItem.previewDrawable;
+        if (drawable instanceof MotionBackgroundDrawable) {
+            MotionBackgroundDrawable motionBackgroundDrawable = (MotionBackgroundDrawable) drawable;
+            motionBackgroundDrawable.setPatternBitmap(i >= 0 ? 100 : -100, prescaleBitmap((Bitmap) pair.second), true);
+            motionBackgroundDrawable.setPatternColorFilter(this.patternColor);
+        }
+        invalidate();
     }
 }

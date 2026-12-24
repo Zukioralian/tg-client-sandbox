@@ -97,6 +97,9 @@ import org.telegram.ui.Opexgram.wv2;
 import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.j20;
 import org.telegram.ui.Opexgram.wr2;
+import org.telegram.ui.Opexgram.tz;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class LinkManager {
 
@@ -2141,5 +2144,66 @@ public static void y(org.telegram.ui.LinkManager p0, org.telegram.tgnet.tl.TL_ai
 
     public /* synthetic */ void lambda$handleInvoiceSlug$17(TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20(str, tLObject, tL_error, tL_inputInvoiceSlug, this));
+    }
+
+
+public static void D(org.telegram.ui.LinkManager p0, org.telegram.ui.NotificationsSettingsActivity p1, int p2, java.lang.String p3) {
+        p0.lambda$handleSettings$7(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$handleTc$31(GramWallet gramWallet, String str, String str2, String str3, String str4, String str5, String str6) {
+        gramWallet.tonConnect.createSession(str, str2, str3, str4, str5, new vv2(this, str6, (byte) 1));
+    }
+
+
+    public /* synthetic */ void lambda$handleSettings$7(NotificationsSettingsActivity notificationsSettingsActivity, int i, String str) {
+        lambda$handleInvoiceSlug$13();
+        NotificationsCustomSettingsActivity makeNotificationsCustomSettingsActivity = notificationsSettingsActivity.makeNotificationsCustomSettingsActivity(i);
+        makeNotificationsCustomSettingsActivity.expanded = true;
+        makeNotificationsCustomSettingsActivity.updateRows(false);
+        presentFragment(makeNotificationsCustomSettingsActivity);
+        if ("show".equalsIgnoreCase(str)) {
+            scrollTo("showRow");
+        }
+        if ("new".equalsIgnoreCase(str)) {
+            scrollTo("newRow");
+        }
+        if ("important".equalsIgnoreCase(str)) {
+            scrollTo("importantRow");
+        }
+        if ("messages".equalsIgnoreCase(str)) {
+            scrollTo("messagesRow");
+        }
+        if ("stories".equalsIgnoreCase(str)) {
+            scrollTo("storiesRow");
+        }
+        if ("preview".equalsIgnoreCase(str)) {
+            scrollTo("previewRow");
+        }
+        if ("show-sender".equalsIgnoreCase(str)) {
+            scrollTo("showSenderRow");
+        }
+        if ("sound".equalsIgnoreCase(str)) {
+            scrollTo("soundRow");
+        }
+        if ("add-exception".equalsIgnoreCase(str)) {
+            scrollTo("addExceptionRow");
+        }
+        if ("delete-exceptions".equalsIgnoreCase(str)) {
+            scrollTo("deleteExceptionsRow");
+        }
+        if ("light-color".equalsIgnoreCase(str)) {
+            scrollTo("lightColorRow");
+        }
+        if ("vibrate".equalsIgnoreCase(str)) {
+            scrollTo("vibrateRow");
+        }
+        if ("popup".equalsIgnoreCase(str)) {
+            scrollTo("popupRow");
+        }
+        if ("priority".equalsIgnoreCase(str)) {
+            scrollTo("priorityRow");
+        }
     }
 }

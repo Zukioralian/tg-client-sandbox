@@ -258,4 +258,25 @@ public static void b(org.telegram.messenger.CacheFetcher p0, android.util.Pair p
         }
         cacheFetcher.callCallbacks(pair, r, true);
     }
+
+
+public static void d(org.telegram.messenger.CacheFetcher p0, android.util.Pair p1, org.telegram.messenger.Utilities.Callback p2) {
+        p0.lambda$saveCallback$2(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$saveCallback$2(Pair pair, Utilities.Callback callback) {
+        HashMap<Pair<Integer, Args>, ArrayList<Utilities.Callback<R>>> hashMap = this.loadingCallbacks;
+        if (hashMap == null) {
+            hashMap = new HashMap<>();
+            this.loadingCallbacks = hashMap;
+        }
+        ArrayList<Utilities.Callback<R>> arrayList = hashMap.get(pair);
+        if (arrayList == null) {
+            HashMap<Pair<Integer, Args>, ArrayList<Utilities.Callback<R>>> hashMap2 = this.loadingCallbacks;
+            arrayList = new ArrayList<>();
+            hashMap2.put(pair, arrayList);
+        }
+        arrayList.add(callback);
+    }
 }

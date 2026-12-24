@@ -211,6 +211,8 @@ import org.telegram.ui.web.BotWebViewContainer;
 import org.telegram.ui.web.BrowserHistory;
 import org.telegram.ui.web.WebMetadataCache;
 import org.telegram.ui.Opexgram.n20;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public abstract class BotWebViewContainer extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
     private final static String DURGER_KING_USERNAME = "DurgerKingBot";
@@ -5775,5 +5777,26 @@ public static void j(org.telegram.ui.web.BotWebViewContainer p0, boolean p1, jav
             return;
         }
         myWebView.evaluateJS(str);
+    }
+
+
+public static void c(java.io.File p0, int[] p1, org.telegram.ui.Opexgram.p20 p2) {
+        org.telegram.ui.web.BotWebViewContainer.lambda$onEventReceived$36(p0, p1, p2);
+    }
+
+
+public static void u(org.telegram.ui.Opexgram.n01 p0, org.telegram.ui.web.BotWebViewContainer p1, java.lang.String[] p2) {
+        p1.lambda$runWithPermissions$0(p0, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$onEventReceived$36(File file, int[] iArr, Runnable runnable) {
+        AnimatedFileNative.getVideoInfo(file.getAbsolutePath(), iArr, 0L);
+        AndroidUtilities.runOnUIThread(runnable);
+    }
+
+
+    public /* synthetic */ void lambda$runWithPermissions$0(n01 n01Var, String[] strArr) {
+        n01Var.accept(Boolean.valueOf(checkPermissions(strArr)));
     }
 }

@@ -235,6 +235,9 @@ import org.telegram.ui.Opexgram.tp3;
 import org.telegram.ui.ActionBar.MonetAccentHelper;
 import org.telegram.ui.Opexgram.gw3;
 import org.telegram.ui.Opexgram.w70;
+import org.telegram.ui.Opexgram.oq3;
+import org.telegram.ui.Opexgram.to3;
+import org.telegram.ui.Opexgram.vz;
 
 public class MessagesController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -25579,5 +25582,649 @@ public static void m8(org.telegram.messenger.MessagesController p0, java.lang.St
                 AuthTokensHelper.addLogOutToken(tL_auth_loggedOut);
             }
         }
+    }
+
+
+public static void J8(org.telegram.messenger.MessagesController p0, org.telegram.messenger.MessagesStorage.LongCallback p1, android.content.Context p2, org.telegram.ui.ActionBar.AlertDialog p3, org.telegram.tgnet.TLRPC.TL_error p4, org.telegram.ui.ActionBar.BaseFragment p5, org.telegram.tgnet.TLRPC.TL_messages_migrateChat p6) {
+        p0.lambda$convertToMegaGroup$278(p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public static /* synthetic */ void lambda$getNextReactionMentionInternal$1(n01 n01Var, int i) {
+        n01Var.accept(Integer.valueOf(i));
+    }
+
+
+    public /* synthetic */ void lambda$checkPromoInfoInternal$177(TLRPC.TL_help_promoData tL_help_promoData) {
+        applyServerSuggestions(tL_help_promoData.pending_suggestions, tL_help_promoData.dismissed_suggestions, tL_help_promoData.custom_pending_suggestion);
+    }
+
+
+    public /* synthetic */ void lambda$checkTosUpdate$173(TLRPC.TL_help_termsOfServiceUpdate tL_help_termsOfServiceUpdate) {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.needShowAlert, 4, tL_help_termsOfServiceUpdate.terms_of_service);
+    }
+
+
+    public /* synthetic */ void lambda$processUpdateArray$407(TL_update.TL_updateDeleteGroupCallMessages tL_updateDeleteGroupCallMessages) {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveStoryMessageUpdate, Long.valueOf(tL_updateDeleteGroupCallMessages.call.id), tL_updateDeleteGroupCallMessages, Boolean.FALSE);
+    }
+
+
+    public static /* synthetic */ void lambda$performLogout$340(ConnectionsManager connectionsManager, TLRPC.TL_auth_logOut tL_auth_logOut) {
+        connectionsManager.sendRequest(tL_auth_logOut, new gn3(connectionsManager, (byte) 2));
+    }
+
+
+    public static /* synthetic */ void lambda$getNextReactionMentionInternal$2(n01 n01Var, int i) {
+        n01Var.accept(Integer.valueOf(i));
+    }
+
+
+    public /* synthetic */ void lambda$getSendAsPeers$465(TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers) {
+        putUsers(tL_channels_sendAsPeers.users, false);
+        putChats(tL_channels_sendAsPeers.chats, false);
+    }
+
+
+    public /* synthetic */ void lambda$processUpdateArray$417(TL_update.TL_updateLangPack tL_updateLangPack) {
+        LocaleController.getInstance().saveRemoteLocaleStringsForCurrentLocale(tL_updateLangPack.difference, this.currentAccount);
+    }
+
+
+    public static /* synthetic */ void lambda$addUsersToChat$309(n01 n01Var, TLRPC.User user) {
+        if (n01Var != null) {
+            n01Var.accept(user);
+        }
+    }
+
+
+public static void Q(org.telegram.tgnet.TLRPC.Updates p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        org.telegram.messenger.MessagesController.lambda$toggleCommunityCollapsedInDialogs$268(p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$loadAppConfig$38(TLRPC.TL_help_appConfig tL_help_appConfig) {
+        if (tL_help_appConfig != null) {
+            TLRPC.JSONValue jSONValue = tL_help_appConfig.config;
+            if (jSONValue instanceof TLRPC.TL_jsonObject) {
+                applyAppConfig((TLRPC.TL_jsonObject) jSONValue);
+                SimBindController.getInstance(this.currentAccount).onAppConfig();
+            }
+        }
+        AndroidUtilities.cancelRunOnUIThread(this.loadAppConfigRunnable);
+        AndroidUtilities.runOnUIThread(this.loadAppConfigRunnable, 240010L);
+    }
+
+
+    public /* synthetic */ void lambda$getDifference$369(TLRPC.updates_Difference updates_difference) {
+        this.loadedFullUsers.clear();
+        this.loadedFullChats.clear();
+        putUsers(updates_difference.users, false);
+        putChats(updates_difference.chats, false);
+    }
+
+
+    public /* synthetic */ void lambda$updateTimerProc$167(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.Poll poll;
+        if (tL_error == null) {
+            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+            if (z) {
+                for (int i = 0; i < updates.updates.size(); i++) {
+                    TLRPC.Update update = updates.updates.get(i);
+                    if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
+                        this.lastViewsCheckTime = System.currentTimeMillis() - 4000;
+                    }
+                }
+            }
+            lambda$processUpdates$396(updates, false);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$addToViewsQueue$244(MessageObject messageObject) {
+        long dialogId = messageObject.getDialogId();
+        int id = messageObject.getId();
+        ArrayList arrayList = (ArrayList) this.channelViewsToSend.f(dialogId);
+        if (arrayList == null) {
+            arrayList = new ArrayList();
+            this.channelViewsToSend.k(dialogId, arrayList);
+        }
+        if (arrayList.contains(Integer.valueOf(id))) {
+            return;
+        }
+        arrayList.add(Integer.valueOf(id));
+    }
+
+
+    public /* synthetic */ void lambda$updateConfig$47(TLRPC.TL_config tL_config) {
+        getDownloadController().loadAutoDownloadConfig(false);
+        loadAppConfig(true);
+        checkPeerColors(true);
+        this.remoteConfigLoaded = true;
+        this.maxMegagroupCount = tL_config.megagroup_size_max;
+        this.maxGroupCount = tL_config.chat_size_max;
+        this.maxEditTime = tL_config.edit_time_limit;
+        this.ratingDecay = tL_config.rating_e_decay;
+        this.maxRecentStickersCount = tL_config.stickers_recent_limit;
+        this.revokeTimeLimit = tL_config.revoke_time_limit;
+        this.revokeTimePmLimit = tL_config.revoke_pm_time_limit;
+        this.canRevokePmInbox = tL_config.revoke_pm_inbox;
+        this.fpnvAllowed = tL_config.fpnv_allowed;
+        String str = tL_config.me_url_prefix;
+        this.linkPrefix = str;
+        boolean z = tL_config.force_try_ipv6;
+        if (str.endsWith("/")) {
+            this.linkPrefix = xu0.p(1, 0, this.linkPrefix);
+        }
+        boolean startsWith = this.linkPrefix.startsWith("https://");
+        String str2 = this.linkPrefix;
+        if (startsWith) {
+            this.linkPrefix = str2.substring(8);
+        } else if (str2.startsWith("http://")) {
+            this.linkPrefix = this.linkPrefix.substring(7);
+        }
+        this.callReceiveTimeout = tL_config.call_receive_timeout_ms;
+        this.callRingTimeout = tL_config.call_ring_timeout_ms;
+        this.callConnectTimeout = tL_config.call_connect_timeout_ms;
+        this.callPacketTimeout = tL_config.call_packet_timeout_ms;
+        this.maxMessageLength = tL_config.message_length_max;
+        this.maxCaptionLength = tL_config.caption_length_max;
+        this.preloadFeaturedStickers = tL_config.preload_featured_stickers;
+        String str3 = tL_config.gif_search_username;
+        if (str3 != null) {
+            this.gifSearchBot = str3;
+        }
+        if (this.imageSearchBot != null) {
+            this.imageSearchBot = tL_config.img_search_username;
+        }
+        this.blockedCountry = tL_config.blocked_mode;
+        this.dcDomainName = tL_config.dc_txt_domain_name;
+        this.webFileDatacenterId = tL_config.webfile_dc_id;
+        String str4 = tL_config.suggested_lang_code;
+        if (str4 != null) {
+            String str5 = this.suggestedLangCode;
+            boolean z2 = str5 == null || !str5.equals(str4);
+            this.suggestedLangCode = tL_config.suggested_lang_code;
+            if (z2) {
+                LocaleController.getInstance().loadRemoteLanguages(this.currentAccount);
+            }
+        }
+        Theme.loadRemoteThemes(this.currentAccount, false);
+        Theme.checkCurrentRemoteTheme(false);
+        if (tL_config.static_maps_provider == null) {
+            tL_config.static_maps_provider = "telegram";
+        }
+        this.mapKey = null;
+        this.mapProvider = 2;
+        this.availableMapProviders = 0;
+        of4.u(tL_config.static_maps_provider, new StringBuilder("map providers = "));
+        String[] split = tL_config.static_maps_provider.split(",");
+        for (int i = 0; i < split.length; i++) {
+            String[] split2 = split[i].split("\\+");
+            if (split2.length > 0) {
+                String[] split3 = split2[0].split(":");
+                if (split3.length > 0) {
+                    if ("yandex".equals(split3[0])) {
+                        if (i == 0) {
+                            if (split2.length > 1) {
+                                this.mapProvider = 3;
+                            } else {
+                                this.mapProvider = 1;
+                            }
+                        }
+                        this.availableMapProviders |= 4;
+                    } else if ("google".equals(split3[0])) {
+                        if (i == 0 && split2.length > 1) {
+                            this.mapProvider = 4;
+                        }
+                        this.availableMapProviders |= 1;
+                    } else if ("telegram".equals(split3[0])) {
+                        if (i == 0) {
+                            this.mapProvider = 2;
+                        }
+                        this.availableMapProviders |= 2;
+                    }
+                    if (split3.length > 1) {
+                        this.mapKey = split3[1];
+                    }
+                }
+            }
+        }
+        SharedPreferences.Editor edit = this.mainPreferences.edit();
+        edit.putBoolean("remoteConfigLoaded", this.remoteConfigLoaded);
+        edit.putInt("maxGroupCount", this.maxGroupCount);
+        edit.putInt("maxMegagroupCount", this.maxMegagroupCount);
+        edit.putInt("maxEditTime", this.maxEditTime);
+        edit.putInt("ratingDecay", this.ratingDecay);
+        edit.putInt("maxRecentGifsCount", this.maxRecentGifsCount);
+        edit.putInt("maxRecentStickersCount", this.maxRecentStickersCount);
+        edit.putInt("maxFaveStickersCount", this.maxFaveStickersCount);
+        edit.putInt("callReceiveTimeout", this.callReceiveTimeout);
+        edit.putInt("callRingTimeout", this.callRingTimeout);
+        edit.putInt("callConnectTimeout", this.callConnectTimeout);
+        edit.putInt("callPacketTimeout", this.callPacketTimeout);
+        edit.putString("linkPrefix", this.linkPrefix);
+        edit.putInt("maxFolderPinnedDialogsCountDefault", this.maxFolderPinnedDialogsCountDefault);
+        edit.putInt("maxFolderPinnedDialogsCountPremium", this.maxFolderPinnedDialogsCountPremium);
+        edit.putInt("maxMessageLength", this.maxMessageLength);
+        edit.putInt("maxCaptionLength", this.maxCaptionLength);
+        edit.putBoolean("preloadFeaturedStickers", this.preloadFeaturedStickers);
+        edit.putInt("revokeTimeLimit", this.revokeTimeLimit);
+        edit.putInt("revokeTimePmLimit", this.revokeTimePmLimit);
+        edit.putInt("mapProvider", this.mapProvider);
+        String str6 = this.mapKey;
+        if (str6 != null) {
+            edit.putString("pk", str6);
+        } else {
+            edit.remove("pk");
+        }
+        edit.putBoolean("canRevokePmInbox", this.canRevokePmInbox);
+        edit.putBoolean("fpnvAllowed", this.fpnvAllowed);
+        edit.putBoolean("blockedCountry", this.blockedCountry);
+        edit.putString("gifSearchBot", this.gifSearchBot);
+        edit.putString("imageSearchBot", this.imageSearchBot);
+        edit.putString("dcDomainName2", this.dcDomainName);
+        edit.putInt("webFileDatacenterId", this.webFileDatacenterId);
+        edit.putString("suggestedLangCode", this.suggestedLangCode);
+        edit.putBoolean("forceTryIpV6", z);
+        String str7 = tL_config.autologin_token;
+        this.autologinToken = str7;
+        edit.putString("autologinToken", str7);
+        edit.commit();
+        getConnectionsManager().setForceTryIpV6(z);
+        LocaleController.getInstance().checkUpdateForCurrentRemoteLocale(this.currentAccount, tL_config.lang_pack_version, tL_config.base_lang_pack_version);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.configLoaded, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$processUpdateArray$409(TL_update.TL_updateChatUserTyping tL_updateChatUserTyping) {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.onEmojiInteractionsReceived, Long.valueOf(-tL_updateChatUserTyping.chat_id), tL_updateChatUserTyping.action);
+    }
+
+
+    public /* synthetic */ void lambda$changeChatAvatar$335(Runnable runnable) {
+        if (runnable != null) {
+            runnable.run();
+        }
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(UPDATE_MASK_AVATAR));
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadDialogPhotos, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$processUpdateArray$436(TL_update.TL_updateChannel tL_updateChannel) {
+        getChannelDifference(tL_updateChannel.channel_id, 1, 0L, null);
+    }
+
+
+    public /* synthetic */ void lambda$processUpdateArray$415(TLRPC.Message message) {
+        getSendMessagesHelper().onMessageEdited(message);
+        if (message.out || message.dialog_id != 777000) {
+            return;
+        }
+        TLRPC.MessageAction messageAction = message.action;
+        if (messageAction instanceof TLRPC.TL_messageActionWalletTonConnectRequest) {
+            TLRPC.TL_messageActionWalletTonConnectRequest tL_messageActionWalletTonConnectRequest = (TLRPC.TL_messageActionWalletTonConnectRequest) messageAction;
+            if (tL_messageActionWalletTonConnectRequest.accepted || tL_messageActionWalletTonConnectRequest.declined) {
+                GramWallet.getInstance(this.currentAccount).tonConnect.markProcessed(tL_messageActionWalletTonConnectRequest.session_id, message.id);
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$getChannelDifference$357(SparseArray sparseArray) {
+        char c = 0;
+        int i = 0;
+        while (i < sparseArray.size()) {
+            int keyAt = sparseArray.keyAt(i);
+            long[] jArr = (long[]) sparseArray.valueAt(i);
+            getSendMessagesHelper().processSentMessage((int) jArr[1]);
+            NotificationCenter notificationCenter = getNotificationCenter();
+            int i2 = NotificationCenter.messageReceivedByServer;
+            Integer valueOf = Integer.valueOf((int) jArr[1]);
+            Integer valueOf2 = Integer.valueOf(keyAt);
+            Long valueOf3 = Long.valueOf(jArr[c]);
+            Boolean bool = Boolean.FALSE;
+            Object[] objArr = new Object[7];
+            objArr[c] = valueOf;
+            objArr[1] = valueOf2;
+            objArr[2] = null;
+            objArr[3] = valueOf3;
+            objArr[4] = 0L;
+            objArr[5] = -1;
+            objArr[6] = bool;
+            notificationCenter.lambda$postNotificationNameOnUIThread$1(i2, objArr);
+            NotificationCenter notificationCenter2 = getNotificationCenter();
+            int i3 = NotificationCenter.messageReceivedByServer2;
+            char c2 = c;
+            int i4 = i;
+            Integer valueOf4 = Integer.valueOf((int) jArr[1]);
+            Integer valueOf5 = Integer.valueOf(keyAt);
+            Long valueOf6 = Long.valueOf(jArr[c2]);
+            Object[] objArr2 = new Object[7];
+            objArr2[c2] = valueOf4;
+            objArr2[1] = valueOf5;
+            objArr2[2] = null;
+            objArr2[3] = valueOf6;
+            objArr2[4] = 0L;
+            objArr2[5] = -1;
+            objArr2[6] = bool;
+            notificationCenter2.lambda$postNotificationNameOnUIThread$1(i3, objArr2);
+            i = i4 + 1;
+            c = c2;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$checkCanOpenChat$476(AlertDialog alertDialog, Browser.Progress progress, BaseFragment baseFragment, Bundle bundle, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject != null) {
+            AndroidUtilities.runOnUIThread(new dw(this, alertDialog, progress, tLObject, baseFragment, bundle, (byte) 13));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$processUpdateArray$408(TL_update.TL_updateUserTyping tL_updateUserTyping) {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.onEmojiInteractionsReceived, Long.valueOf(tL_updateUserTyping.user_id), tL_updateUserTyping.action);
+    }
+
+
+public static void o4(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        org.telegram.messenger.MessagesController.lambda$deleteAllReactionsFrom$142(p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$createChat$271(TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers) {
+        putUsers(tL_messages_invitedUsers.updates.users, false);
+        putChats(tL_messages_invitedUsers.updates.chats, false);
+        ArrayList<TLRPC.Chat> arrayList = tL_messages_invitedUsers.updates.chats;
+        if (arrayList == null || arrayList.isEmpty()) {
+            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.chatDidFailCreate, new Object[0]);
+        } else {
+            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.chatDidCreated, Long.valueOf(tL_messages_invitedUsers.updates.chats.get(0).id));
+            AlertsCreator.checkRestrictedInviteUsers(this.currentAccount, tL_messages_invitedUsers.updates.chats.get(0), tL_messages_invitedUsers);
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$addUserToChat$314(Utilities.Callback callback, Runnable runnable) {
+        if (callback != null) {
+            callback.run(null);
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$getChannelDifference$356(TLRPC.updates_ChannelDifference updates_channeldifference) {
+        putUsers(updates_channeldifference.users, false);
+        putChats(updates_channeldifference.chats, false);
+    }
+
+
+    public static /* synthetic */ void lambda$ensureMessagesLoaded$485(boolean[] zArr, Runnable[] runnableArr) {
+        zArr[0] = true;
+        Runnable runnable = runnableArr[0];
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+public static void O0(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        org.telegram.messenger.MessagesController.lambda$revertWelcomeEphemeralMessage$137(p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$getSponsoredMessages$462(TLRPC.messages_SponsoredMessages messages_sponsoredmessages) {
+        putUsers(messages_sponsoredmessages.users, false);
+        putChats(messages_sponsoredmessages.chats, false);
+    }
+
+
+    public /* synthetic */ void lambda$processUpdateArray$418(TL_update.TL_updateLangPackTooLong tL_updateLangPackTooLong) {
+        LocaleController.getInstance().reloadCurrentRemoteLocale(this.currentAccount, tL_updateLangPackTooLong.lang_code, false, null);
+    }
+
+
+    public /* synthetic */ void lambda$checkChatInviter$389(TLRPC.TL_channels_channelParticipant tL_channels_channelParticipant) {
+        putUsers(tL_channels_channelParticipant.users, false);
+        putChats(tL_channels_channelParticipant.chats, false);
+    }
+
+
+    public /* synthetic */ void lambda$requestContactToken$499(Utilities.Callback callback) {
+        callback.run(this.cachedContactToken);
+        this.requestingContactToken = false;
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$57(TLRPC.TL_theme tL_theme, final Theme.ThemeInfo themeInfo, TLRPC.TL_inputThemeSettings tL_inputThemeSettings, final Theme.ThemeAccent themeAccent, TLObject tLObject, TLRPC.TL_error tL_error) {
+        String name = tL_theme != null ? tL_theme.title : themeInfo.getName();
+        int lastIndexOf = name.lastIndexOf(".attheme");
+        final byte b = 0;
+        if (lastIndexOf > 0) {
+            name = name.substring(0, lastIndexOf);
+        }
+        if (tLObject == null) {
+            AndroidUtilities.runOnUIThread(new mc3((Object) this, (Object) themeInfo, (Object) themeAccent, (byte) 14));
+            return;
+        }
+        TLRPC.Document document = (TLRPC.Document) tLObject;
+        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+        tL_inputDocument.access_hash = document.access_hash;
+        tL_inputDocument.id = document.id;
+        tL_inputDocument.file_reference = document.file_reference;
+        if (tL_theme == null || !tL_theme.creator) {
+            TL_account.createTheme createtheme = new TL_account.createTheme();
+            createtheme.document = tL_inputDocument;
+            createtheme.flags |= 4;
+            createtheme.slug = (tL_theme == null || TextUtils.isEmpty(tL_theme.slug)) ? "" : tL_theme.slug;
+            createtheme.title = name;
+            if (tL_inputThemeSettings != null) {
+                createtheme.settings = tL_inputThemeSettings;
+                createtheme.flags |= 8;
+            }
+            getConnectionsManager().sendRequest(createtheme, new RequestDelegate(this) { // from class: cq3
+                public final /* synthetic */ MessagesController b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // org.telegram.tgnet.RequestDelegate
+                public final void run(TLObject tLObject2, TLRPC.TL_error tL_error2) {
+                    byte b2 = b;
+                    Theme.ThemeAccent themeAccent2 = themeAccent;
+                    Theme.ThemeInfo themeInfo2 = themeInfo;
+                    MessagesController messagesController = this.b;
+                    switch (b2) {
+                        case 0:
+                            messagesController.lambda$didReceivedNotification$53(themeInfo2, themeAccent2, tLObject2, tL_error2);
+                            break;
+                        default:
+                            messagesController.lambda$didReceivedNotification$55(themeInfo2, themeAccent2, tLObject2, tL_error2);
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        TL_account.updateTheme updatetheme = new TL_account.updateTheme();
+        TLRPC.TL_inputTheme tL_inputTheme = new TLRPC.TL_inputTheme();
+        tL_inputTheme.id = tL_theme.id;
+        tL_inputTheme.access_hash = tL_theme.access_hash;
+        updatetheme.theme = tL_inputTheme;
+        updatetheme.slug = tL_theme.slug;
+        int i = updatetheme.flags;
+        updatetheme.title = name;
+        updatetheme.document = tL_inputDocument;
+        updatetheme.flags = i | 7;
+        if (tL_inputThemeSettings != null) {
+            updatetheme.settings = tL_inputThemeSettings;
+            updatetheme.flags = i | 15;
+        }
+        updatetheme.format = "android";
+        final byte b2 = 1;
+        getConnectionsManager().sendRequest(updatetheme, new RequestDelegate(this) { // from class: cq3
+            public final /* synthetic */ MessagesController b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // org.telegram.tgnet.RequestDelegate
+            public final void run(TLObject tLObject2, TLRPC.TL_error tL_error2) {
+                byte b22 = b2;
+                Theme.ThemeAccent themeAccent2 = themeAccent;
+                Theme.ThemeInfo themeInfo2 = themeInfo;
+                MessagesController messagesController = this.b;
+                switch (b22) {
+                    case 0:
+                        messagesController.lambda$didReceivedNotification$53(themeInfo2, themeAccent2, tLObject2, tL_error2);
+                        break;
+                    default:
+                        messagesController.lambda$didReceivedNotification$55(themeInfo2, themeAccent2, tLObject2, tL_error2);
+                        break;
+                }
+            }
+        });
+    }
+
+
+public static void q2(org.telegram.messenger.MessagesController p0, org.telegram.messenger.MessagesStorage.BooleanCallback p1, android.content.Context p2, org.telegram.ui.ActionBar.AlertDialog p3, org.telegram.tgnet.TLRPC.TL_error p4, org.telegram.ui.ActionBar.BaseFragment p5, org.telegram.tgnet.TLRPC.TL_channels_convertToGigagroup p6) {
+        p0.lambda$convertToGigaGroup$283(p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public /* synthetic */ void lambda$createChat$274(TLRPC.Updates updates) {
+        putUsers(updates.users, false);
+        putChats(updates.chats, false);
+        ArrayList<TLRPC.Chat> arrayList = updates.chats;
+        if (arrayList == null || arrayList.isEmpty()) {
+            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.chatDidFailCreate, new Object[0]);
+        } else {
+            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.chatDidCreated, Long.valueOf(updates.chats.get(0).id));
+        }
+    }
+
+
+public static void s1(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        org.telegram.messenger.MessagesController.lambda$deleteEphemeralMessage$139(p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$processUpdateArray$406(TL_update.TL_updateGroupCallMessage tL_updateGroupCallMessage) {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveStoryMessageUpdate, Long.valueOf(tL_updateGroupCallMessage.call.id), tL_updateGroupCallMessage, Boolean.FALSE);
+    }
+
+
+    public /* synthetic */ void lambda$getDifference$370(SparseArray sparseArray) {
+        char c = 0;
+        int i = 0;
+        while (i < sparseArray.size()) {
+            int keyAt = sparseArray.keyAt(i);
+            long[] jArr = (long[]) sparseArray.valueAt(i);
+            getSendMessagesHelper().processSentMessage((int) jArr[1]);
+            NotificationCenter notificationCenter = getNotificationCenter();
+            int i2 = NotificationCenter.messageReceivedByServer;
+            Integer valueOf = Integer.valueOf((int) jArr[1]);
+            Integer valueOf2 = Integer.valueOf(keyAt);
+            Long valueOf3 = Long.valueOf(jArr[c]);
+            Boolean bool = Boolean.FALSE;
+            Object[] objArr = new Object[7];
+            objArr[c] = valueOf;
+            objArr[1] = valueOf2;
+            objArr[2] = null;
+            objArr[3] = valueOf3;
+            objArr[4] = 0L;
+            objArr[5] = -1;
+            objArr[6] = bool;
+            notificationCenter.lambda$postNotificationNameOnUIThread$1(i2, objArr);
+            NotificationCenter notificationCenter2 = getNotificationCenter();
+            int i3 = NotificationCenter.messageReceivedByServer2;
+            char c2 = c;
+            int i4 = i;
+            Integer valueOf4 = Integer.valueOf((int) jArr[1]);
+            Integer valueOf5 = Integer.valueOf(keyAt);
+            Long valueOf6 = Long.valueOf(jArr[c2]);
+            Object[] objArr2 = new Object[7];
+            objArr2[c2] = valueOf4;
+            objArr2[1] = valueOf5;
+            objArr2[2] = null;
+            objArr2[3] = valueOf6;
+            objArr2[4] = 0L;
+            objArr2[5] = -1;
+            objArr2[6] = bool;
+            notificationCenter2.lambda$postNotificationNameOnUIThread$1(i3, objArr2);
+            i = i4 + 1;
+            c = c2;
+        }
+    }
+
+
+public static void b8(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        org.telegram.messenger.MessagesController.lambda$deleteEphemeralMessage$138(p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$convertToMegaGroup$278(MessagesStorage.LongCallback longCallback, Context context, AlertDialog alertDialog, TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_messages_migrateChat tL_messages_migrateChat) {
+        if (longCallback != null) {
+            longCallback.run(0L);
+        }
+        if (context == null || ((Activity) context).isFinishing()) {
+            return;
+        }
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        AlertsCreator.processError(this.currentAccount, tL_error, baseFragment, tL_messages_migrateChat, Boolean.FALSE);
+    }
+
+
+    public static /* synthetic */ void lambda$toggleCommunityCollapsedInDialogs$268(TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+    }
+
+
+    public static /* synthetic */ void lambda$deleteAllReactionsFrom$142(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+    }
+
+
+    public static /* synthetic */ void lambda$revertWelcomeEphemeralMessage$137(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$53(Theme.ThemeInfo themeInfo, Theme.ThemeAccent themeAccent, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new er3(this, tLObject, themeInfo, themeAccent, (byte) 1));
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$55(Theme.ThemeInfo themeInfo, Theme.ThemeAccent themeAccent, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new er3(this, tLObject, themeInfo, themeAccent, (byte) 0));
+    }
+
+
+    public /* synthetic */ void lambda$convertToGigaGroup$283(MessagesStorage.BooleanCallback booleanCallback, Context context, AlertDialog alertDialog, TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_channels_convertToGigagroup tL_channels_convertToGigagroup) {
+        if (booleanCallback != null) {
+            booleanCallback.run(false);
+        }
+        if (context == null || ((Activity) context).isFinishing()) {
+            return;
+        }
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        AlertsCreator.processError(this.currentAccount, tL_error, baseFragment, tL_channels_convertToGigagroup, Boolean.FALSE);
+    }
+
+
+    public static /* synthetic */ void lambda$deleteEphemeralMessage$139(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+    }
+
+
+    public static /* synthetic */ void lambda$deleteEphemeralMessage$138(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
     }
 }

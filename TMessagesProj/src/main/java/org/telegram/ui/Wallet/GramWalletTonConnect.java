@@ -115,6 +115,8 @@ import org.telegram.ui.Wallet.NavBottomSheet;
 import org.telegram.ui.Opexgram.tz;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.string;
+import org.telegram.ui.Opexgram.va2;
+import java.util.Collection;
 
 public class GramWalletTonConnect {
 
@@ -2278,5 +2280,118 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
             AndroidUtilities.runOnUIThread(new dw(this, pending, secretPhrase2, callback, jSONObject, exception, (byte) 9));
         }
         AndroidUtilities.runOnUIThread(new dw(this, pending, secretPhrase2, callback, jSONObject, exception, (byte) 9));
+    }
+
+
+    public /* synthetic */ void lambda$approveSessionOnUIThread$24(GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, ConnectRequest connectRequest, TL_wallet.tonConnectChallenge tonconnectchallenge, Utilities.Callback callback) {
+        try {
+            AndroidUtilities.runOnUIThread(new r(this, connectRequest, tonconnectsession, str, bArr, prepareConnect(secretPhrase, tonconnectsession, str, bArr, connectRequest.json, connectRequest.manifestUrl, connectRequest.embedded, tonconnectchallenge, this.connections.getCurrentTime()), callback));
+        } catch (Exception e) {
+            AndroidUtilities.runOnUIThread(new xh0(callback, exception("prepare connect challenge", e), (byte) 3));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$prepareOauthSession$38(Utilities.Callback2 callback2, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, String str, byte[] bArr, JSONArray jSONArray, TL_wallet.tonConnectSession tonconnectsession, TLRPC.TL_error tL_error) {
+        if (tL_error != null || tonconnectsession == null) {
+            callback2.run(null, rpc("createSession", tL_error));
+            return;
+        }
+        if (tonconnectsession.id == tL_urlAuthResultRequest.tc_session_id && tL_urlAuthResultRequest.tc_client_id.equals(tonconnectsession.dapp_client_id) && !tonconnectsession.closed && !tonconnectsession.closing && tonconnectsession.nonce != null && TextUtils.equals(str, this.wallet.getAddress()) && Arrays.equals(bArr, this.wallet.getPublicKey())) {
+            this.wallet.getSecretPhrase(true, false, new ua2(this, callback2, tonconnectsession, str, bArr, jSONArray, tL_urlAuthResultRequest));
+        } else {
+            callback2.run(null, "Wallet or TON Connect session changed. Open the request again.");
+        }
+    }
+
+
+    public /* synthetic */ void lambda$disconnectSessionOnUIThread$14(Utilities.Callback callback, GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, TL_wallet.tonConnectNextEventId tonconnectnexteventid, TLRPC.TL_error tL_error) {
+        if (tL_error != null || tonconnectnexteventid == null) {
+            callback.run(rpc("getNextEventId", tL_error));
+        } else {
+            Utilities.globalQueue.postRunnable(new p20((Object) this, (Object) secretPhrase, (Object) tonconnectsession, str, (Object) bArr, (Object) tonconnectnexteventid, (Object) callback, (byte) 4));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createSession$1(Utilities.Callback2 callback2, String str, String str2, String str3, String str4, TL_wallet.tonConnectSession tonconnectsession, TLRPC.TL_error tL_error) {
+        TL_wallet.tonConnectSession tonconnectsession2;
+        if (tL_error != null || tonconnectsession == null) {
+            callback2.run(null, rpc("createSession", tL_error));
+            return;
+        }
+        ArrayList<TL_wallet.tonConnectSession> arrayList = this.sessions;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            TL_wallet.tonConnectSession tonconnectsession3 = arrayList.get(i);
+            i++;
+            TL_wallet.tonConnectSession tonconnectsession4 = tonconnectsession3;
+            if (tonconnectsession4.id == tonconnectsession.id && (tonconnectsession4.manifest != null || tonconnectsession4.manifest_error != null || tonconnectsession4.closed || tonconnectsession4.closing)) {
+                tonconnectsession2 = tonconnectsession4;
+                break;
+            }
+        }
+        tonconnectsession2 = tonconnectsession;
+        onSessionUpdate(tonconnectsession2);
+        callback2.run(new ConnectRequest(tonconnectsession2, str, str2, str3, str4), null);
+    }
+
+
+    public /* synthetic */ void lambda$approveSessionOnUIThread$28(Utilities.Callback callback, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, ConnectRequest connectRequest, GramWallet.SecretPhrase secretPhrase, String str2) {
+        String str3;
+        if (str2 != null) {
+            str3 = str2;
+        } else {
+            if (secretPhrase != null) {
+                GramWallet.SecretPhrase copy = secretPhrase.copy();
+                Utilities.globalQueue.postRunnable(new p20((Object) this, (Object) copy, (Object) tonconnectsession, str, (Object) bArr, (Object) connectRequest, (Object) new w92(copy, callback, (byte) 2), (byte) 3));
+                return;
+            }
+            str3 = "Recovery phrase is unavailable";
+        }
+        callback.run(str3);
+    }
+
+
+    public /* synthetic */ void lambda$prepareOauthSession$36(final GramWallet.SecretPhrase secretPhrase, final TL_wallet.tonConnectSession tonconnectsession, final String str, final byte[] bArr, final JSONArray jSONArray, final TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, final Utilities.Callback2 callback2) {
+        try {
+            final Prepared prepareConnect = prepareConnect(secretPhrase, tonconnectsession, str, bArr, jSONArray, tL_urlAuthResultRequest.domain, (String) null, (TL_wallet.tonConnectChallenge) null, this.connections.getCurrentTime());
+            AndroidUtilities.runOnUIThread(new Runnable() { // from class: org.telegram.ui.Wallet.t
+                @Override // java.lang.Runnable
+                public final void run() {
+                    GramWalletTonConnect.this.lambda$prepareOauthSession$35(str, bArr, tonconnectsession, prepareConnect, callback2, secretPhrase, jSONArray, tL_urlAuthResultRequest);
+                }
+            });
+        } catch (Exception e) {
+            callback2.run(null, exception("prepare OAuth identity", e));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$prepareOauthSession$35(final String str, final byte[] bArr, final TL_wallet.tonConnectSession tonconnectsession, Prepared prepared, final Utilities.Callback2 callback2, final GramWallet.SecretPhrase secretPhrase, final JSONArray jSONArray, final TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest) {
+        String str2;
+        if (!TextUtils.equals(str, this.wallet.getAddress()) || !Arrays.equals(bArr, this.wallet.getPublicKey()) || ((str2 = tonconnectsession.client_id) != null && !prepared.clientId.equalsIgnoreCase(str2))) {
+            callback2.run(null, "Wallet or TON Connect session changed. Open the request again.");
+            return;
+        }
+        TL_wallet.tonConnectRegisterKey tonconnectregisterkey = new TL_wallet.tonConnectRegisterKey();
+        tonconnectregisterkey.session_id = tonconnectsession.id;
+        tonconnectregisterkey.client_id = prepared.clientId;
+        this.connections.sendRequestTyped(tonconnectregisterkey, new p7((byte) 0), new Utilities.Callback2() { // from class: ra2
+            @Override // org.telegram.messenger.Utilities.Callback2
+            public final void run(Object obj, Object obj2) {
+                GramWalletTonConnect.this.lambda$prepareOauthSession$34(callback2, secretPhrase, tonconnectsession, str, bArr, jSONArray, tL_urlAuthResultRequest, (TL_wallet.tonConnectChallenge) obj, (TLRPC.TL_error) obj2);
+            }
+        });
+    }
+
+
+    public /* synthetic */ void lambda$prepareOauthSession$34(Utilities.Callback2 callback2, GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONArray jSONArray, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, TL_wallet.tonConnectChallenge tonconnectchallenge, TLRPC.TL_error tL_error) {
+        if (tL_error != null || tonconnectchallenge == null) {
+            callback2.run(null, rpc("registerKey", tL_error));
+        } else {
+            Utilities.globalQueue.postRunnable(new ta2(this, secretPhrase, tonconnectsession, str, bArr, jSONArray, tL_urlAuthResultRequest, tonconnectchallenge, callback2, (byte) 0));
+        }
     }
 }

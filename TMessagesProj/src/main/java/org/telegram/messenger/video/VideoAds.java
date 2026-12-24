@@ -83,6 +83,8 @@ import org.telegram.ui.Opexgram.rh0;
 import org.telegram.ui.Opexgram.w66;
 import java.util.HashSet;
 import org.telegram.messenger.video.VideoAds;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 public class VideoAds {
 
@@ -943,5 +945,12 @@ public static VideoAds make(
     public static /* synthetic */ boolean lambda$show$8(TLRPC.TL_sponsoredMessage tL_sponsoredMessage, View view) {
         AndroidUtilities.addToClipboard(tL_sponsoredMessage.url);
         return true;
+    }
+
+
+    public /* synthetic */ void lambda$show$7(ItemOptions itemOptions, TLRPC.TL_sponsoredMessage tL_sponsoredMessage, Context context, View view) {
+        itemOptions.dismiss();
+        logSponsoredClicked(tL_sponsoredMessage);
+        Browser.openUrl(context, Uri.parse(tL_sponsoredMessage.url), true, false, false, null, null, false, MessagesController.getInstance(this.currentAccount).config.sponsoredLinksInappAllow.get(), false);
     }
 }

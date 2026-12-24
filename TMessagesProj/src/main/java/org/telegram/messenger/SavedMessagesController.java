@@ -25,6 +25,18 @@ import java.util.HashSet;
 import java.util.Objects;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Opexgram.dt3;
+import org.telegram.ui.Opexgram.g40;
+import org.telegram.ui.Opexgram.k11;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.oj5;
+import org.telegram.ui.Opexgram.oo3;
+import org.telegram.ui.Opexgram.w15;
+import org.telegram.ui.Opexgram.w65;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wv4;
+import org.telegram.messenger.Utilities;
 
 public class SavedMessagesController {
 
@@ -1274,5 +1286,122 @@ public class SavedMessagesController {
 
         public /* synthetic */ void lambda$hasSavedMessages$15(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dt3((Object) this, (Object) tLObject, j, (byte) 14));
+    }
+
+
+public static void g(java.util.ArrayList p0, org.telegram.messenger.SavedMessagesController p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p1.lambda$loadDialogs$2(p2, p0, p3);
+    }
+
+
+    public /* synthetic */ void lambda$loadDialogs$2(TLObject tLObject, ArrayList arrayList, TLRPC.TL_error tL_error) {
+        boolean z = this.unsupported;
+        if (tLObject instanceof TLRPC.TL_messages_savedDialogs) {
+            this.dialogsLoaded = true;
+            TLRPC.TL_messages_savedDialogs tL_messages_savedDialogs = (TLRPC.TL_messages_savedDialogs) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(tL_messages_savedDialogs.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(tL_messages_savedDialogs.chats, false);
+            MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(tL_messages_savedDialogs.users, tL_messages_savedDialogs.chats, true, true);
+            MessagesStorage.getInstance(this.currentAccount).putMessages(tL_messages_savedDialogs.messages, false, true, false, 0, false, 3, 0L);
+            for (int i = 0; i < tL_messages_savedDialogs.dialogs.size(); i++) {
+                SavedDialog fromTL = SavedDialog.fromTL(this.currentAccount, tL_messages_savedDialogs.dialogs.get(i), tL_messages_savedDialogs.messages, true);
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= this.cachedDialogs.size()) {
+                        break;
+                    }
+                    if (this.cachedDialogs.get(i2).dialogId == fromTL.dialogId) {
+                        fromTL.messagesCount = this.cachedDialogs.get(i2).messagesCount;
+                        this.cachedDialogs.get(i2).pinned = fromTL.pinned;
+                        break;
+                    }
+                    i2++;
+                }
+                int i3 = 0;
+                while (true) {
+                    int size = this.loadedDialogs.size();
+                    ArrayList<SavedDialog> arrayList2 = this.loadedDialogs;
+                    if (i3 >= size) {
+                        arrayList2.add(fromTL);
+                        if (fromTL.isHidden()) {
+                            this.dialogsCountHidden++;
+                        }
+                    } else if (arrayList2.get(i3).dialogId != fromTL.dialogId) {
+                        i3++;
+                    }
+                }
+            }
+            this.dialogsEndReached = true;
+            this.dialogsCount = tL_messages_savedDialogs.dialogs.size();
+            updateAllDialogs(true);
+            saveCacheSchedule();
+            this.unsupported = false;
+        } else if (tLObject instanceof TLRPC.TL_messages_savedDialogsSlice) {
+            this.dialogsLoaded = true;
+            TLRPC.TL_messages_savedDialogsSlice tL_messages_savedDialogsSlice = (TLRPC.TL_messages_savedDialogsSlice) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(tL_messages_savedDialogsSlice.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(tL_messages_savedDialogsSlice.chats, false);
+            MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(tL_messages_savedDialogsSlice.users, tL_messages_savedDialogsSlice.chats, true, true);
+            MessagesStorage.getInstance(this.currentAccount).putMessages(tL_messages_savedDialogsSlice.messages, false, true, false, 0, false, 3, 0L);
+            for (int i4 = 0; i4 < tL_messages_savedDialogsSlice.dialogs.size(); i4++) {
+                SavedDialog fromTL2 = SavedDialog.fromTL(this.currentAccount, tL_messages_savedDialogsSlice.dialogs.get(i4), tL_messages_savedDialogsSlice.messages, true);
+                int i5 = 0;
+                while (true) {
+                    if (i5 >= this.cachedDialogs.size()) {
+                        break;
+                    }
+                    if (this.cachedDialogs.get(i5).dialogId == fromTL2.dialogId) {
+                        fromTL2.messagesCount = this.cachedDialogs.get(i5).messagesCount;
+                        this.cachedDialogs.get(i5).pinned = fromTL2.pinned;
+                        break;
+                    }
+                    i5++;
+                }
+                int i6 = 0;
+                while (true) {
+                    int size2 = this.loadedDialogs.size();
+                    ArrayList<SavedDialog> arrayList3 = this.loadedDialogs;
+                    if (i6 >= size2) {
+                        arrayList3.add(fromTL2);
+                        if (fromTL2.isHidden()) {
+                            this.dialogsCountHidden++;
+                        }
+                    } else if (arrayList3.get(i6).dialogId != fromTL2.dialogId) {
+                        i6++;
+                    }
+                }
+            }
+            this.dialogsCount = tL_messages_savedDialogsSlice.count;
+            this.dialogsEndReached = this.loadedDialogs.size() + getPinnedCount() >= this.dialogsCount || tL_messages_savedDialogsSlice.dialogs.size() == 0;
+            updateAllDialogs(true);
+            saveCacheSchedule();
+            this.unsupported = false;
+        } else if (tLObject instanceof TLRPC.TL_messages_savedDialogsNotModified) {
+            this.dialogsLoaded = true;
+            this.loadedDialogs.addAll(arrayList);
+            this.dialogsCount = ((TLRPC.TL_messages_savedDialogsNotModified) tLObject).count;
+            this.dialogsCountHidden = 0;
+            for (int i7 = 0; i7 < arrayList.size(); i7++) {
+                if (((SavedDialog) arrayList.get(i7)).isHidden()) {
+                    this.dialogsCountHidden++;
+                }
+            }
+            boolean z2 = this.dialogsEndReached;
+            boolean z3 = this.loadedDialogs.size() >= this.dialogsCount;
+            this.dialogsEndReached = z3;
+            this.unsupported = false;
+            if (z3 && !z2) {
+                updateAllDialogs(true);
+            }
+        } else if (tL_error != null) {
+            this.dialogsLoaded = true;
+            if ("SAVED_DIALOGS_UNSUPPORTED".equals(tL_error.text)) {
+                this.unsupported = true;
+            }
+        }
+        if (this.unsupported != z) {
+            MessagesController.getMainSettings(this.currentAccount).edit().putBoolean("savedMessagesUnsupported", this.unsupported).apply();
+        }
+        this.dialogsLoading = false;
     }
 }

@@ -61,6 +61,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.ui.TopicsFragment;
 import org.telegram.ui.bots.BotVerifySheet;
+import org.telegram.messenger.R.string;
 
 public class BotVerifySheet {
 
@@ -464,5 +465,20 @@ public static void c(boolean[] p0, org.telegram.messenger.Utilities.Callback p1,
 
     public static /* synthetic */ void lambda$openRemoveVerify$7(boolean[] zArr, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o(zArr, tLObject, callback, (byte) 13));
+    }
+
+
+public static boolean d(org.telegram.ui.DialogsActivity p0, int p1, long p2, org.telegram.tgnet.tl.TL_bots.BotVerifierSettings p3, org.telegram.ui.DialogsActivity p4, java.util.ArrayList p5, java.lang.CharSequence p6, boolean p7, boolean p8, int p9, int p10, org.telegram.ui.TopicsFragment p11) {
+        return org.telegram.ui.bots.BotVerifySheet.lambda$openVerify$1(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11);
+    }
+
+
+    public static /* synthetic */ boolean lambda$openVerify$1(DialogsActivity dialogsActivity, int i, long j, TL_bots.BotVerifierSettings botVerifierSettings, DialogsActivity dialogsActivity2, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i2, int i3, TopicsFragment topicsFragment) {
+        if (arrayList.isEmpty()) {
+            return false;
+        }
+        long j2 = ((MessagesStorage.TopicKey) arrayList.get(0)).dialogId;
+        openSheet(dialogsActivity.getContext(), i, j, j2, botVerifierSettings, new g20(topicsFragment, dialogsActivity, j2, i));
+        return true;
     }
 }

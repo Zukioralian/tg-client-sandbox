@@ -121,6 +121,11 @@ import org.telegram.ui.Opexgram.ub2;
 import org.telegram.ui.Components.EditTextCaption;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.Opexgram.zi;
+import org.telegram.ui.Opexgram.js4;
+import org.telegram.ui.Opexgram.s70;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.R.style;
 
 public class PhotoPickerActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2120,5 +2125,12 @@ public static void i(org.telegram.ui.PhotoPickerActivity p0, java.lang.String p1
             }
         }
         return false;
+    }
+
+
+    public /* synthetic */ void lambda$searchBotUser$11(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject != null) {
+            AndroidUtilities.runOnUIThread(new js4((Object) this, (Object) tLObject, z, (byte) 2));
+        }
     }
 }

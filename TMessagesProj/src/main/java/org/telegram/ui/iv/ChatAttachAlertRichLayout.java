@@ -105,6 +105,10 @@ import org.telegram.ui.Opexgram.oc;
 import org.telegram.ui.Opexgram.pn;
 import org.telegram.ui.Opexgram.rh0;
 import org.telegram.ui.Opexgram.tz;
+import org.telegram.ui.Opexgram.vm0;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1813,5 +1817,17 @@ public static void o(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, long p1) {
                 }
             }
         }, this.resourcesProvider);
+    }
+
+
+    public static /* synthetic */ void lambda$showEditLatexSheet$34(String[] strArr, HorizontalScrollView horizontalScrollView, ButtonWithCounterView buttonWithCounterView, boolean[] zArr, Utilities.Callback2 callback2, ImageView imageView, Theme.ResourcesProvider resourcesProvider, int[] iArr) {
+        if (TextUtils.isEmpty(strArr[0].trim())) {
+            horizontalScrollView.setVisibility(8);
+            buttonWithCounterView.setEnabled(false);
+        } else {
+            boolean z = zArr[0];
+            String str = strArr[0];
+            callback2.run(str, new zm0(str, strArr, imageView, resourcesProvider, z, iArr, buttonWithCounterView, horizontalScrollView, zArr));
+        }
     }
 }

@@ -179,6 +179,10 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Opexgram.f30;
 import org.telegram.ui.Opexgram.iz5;
+import org.telegram.ui.Opexgram.gw3;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class Theme {
 
@@ -10174,5 +10178,14 @@ public static void m(java.lang.String[] p0, org.telegram.ui.ActionBar.Theme.Them
         if (runnable != null) {
             runnable.run();
         }
+    }
+
+
+    public static /* synthetic */ void lambda$loadRemoteThemes$8(int r16, org.telegram.tgnet.TLObject r17) {
+        /*
+            Method dump skipped, instructions count: 538
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.ActionBar.Theme.lambda$loadRemoteThemes$8(int, org.telegram.tgnet.TLObject):void");
     }
 }

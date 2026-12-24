@@ -100,6 +100,11 @@ import org.telegram.ui.Opexgram.yc1;
 import org.telegram.messenger.DispatchQueue2;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Delegates.MemberRequestsDelegate;
+import org.telegram.ui.Opexgram.ql3;
+import org.telegram.ui.Opexgram.rl3;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.R.style;
 
 public class MemberRequestsDelegate implements MemberRequestCell.OnClickListener {
 
@@ -1159,5 +1164,22 @@ public static void f(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolea
             AndroidUtilities.runOnUIThread(ql3Var2, 300L);
         }
         this.searchRequestId = this.controller.getImporters(this.chatId, str, tL_chatInviteImporter, this.users, new rl3(this, isEmpty, ql3Var2, str, z2));
+    }
+
+
+    public void lambda$new$8() {
+        TLRPC.TL_messages_chatInviteImporters cachedImporters;
+        boolean z = true;
+        if (this.isFirstLoading && (cachedImporters = this.controller.getCachedImporters(this.chatId)) != null) {
+            this.isDataLoaded = true;
+            onImportersLoaded(cachedImporters, null, true, true);
+            z = false;
+        }
+        AndroidUtilities.runOnUIThread(new n((byte) 24, this, z));
+    }
+
+
+    public /* synthetic */ void lambda$loadMembers$2() {
+        setViewVisible(this.loadingView, true, true);
     }
 }
