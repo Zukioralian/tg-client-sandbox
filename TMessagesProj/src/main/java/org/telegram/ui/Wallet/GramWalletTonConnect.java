@@ -70,6 +70,70 @@ import org.telegram.ui.Opexgram.nu1;
 import org.telegram.ui.Opexgram.p7;
 import org.telegram.ui.Opexgram.ua2;
 import org.telegram.ui.Opexgram.xh0;
+import android.app.Activity;
+import android.content.DialogInterface;
+import android.graphics.Typeface;
+import android.view.View;
+import org.telegram.ui.Opexgram.b52;
+import org.telegram.ui.Opexgram.bb2;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.dw;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.e9;
+import org.telegram.ui.Opexgram.fa2;
+import org.telegram.ui.Opexgram.fb2;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.h8;
+import org.telegram.ui.Opexgram.hb2;
+import org.telegram.ui.Opexgram.ig0;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.j80;
+import org.telegram.ui.Opexgram.jb2;
+import org.telegram.ui.Opexgram.k72;
+import org.telegram.ui.Opexgram.kb2;
+import org.telegram.ui.Opexgram.lb;
+import org.telegram.ui.Opexgram.m10;
+import org.telegram.ui.Opexgram.m72;
+import org.telegram.ui.Opexgram.mb2;
+import org.telegram.ui.Opexgram.mo1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.ob2;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p20;
+import org.telegram.ui.Opexgram.py1;
+import org.telegram.ui.Opexgram.q92;
+import org.telegram.ui.Opexgram.qa2;
+import org.telegram.ui.Opexgram.qj;
+import org.telegram.ui.Opexgram.r62;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sa2;
+import org.telegram.ui.Opexgram.ta2;
+import org.telegram.ui.Opexgram.tz;
+import org.telegram.ui.Opexgram.ui1;
+import org.telegram.ui.Opexgram.uj;
+import org.telegram.ui.Opexgram.ur0;
+import org.telegram.ui.Opexgram.va2;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.w92;
+import org.telegram.ui.Opexgram.wa2;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.za2;
+import org.telegram.ui.Opexgram.zm0;
+import j$.util.Collection;
+import j$.util.DesugarCollections;
+import java.io.Serializable;
+import java.util.Locale;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.SharedConfig;
+import org.telegram.messenger.UserConfig;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Wallet.GramWallet;
+import org.telegram.ui.Wallet.GramWalletTonConnect;
+import org.telegram.ui.Wallet.NavBottomSheet;
 
 public class GramWalletTonConnect {
 
@@ -1985,5 +2049,25 @@ public class GramWalletTonConnect {
             inputtonconnectoauthsessionArr[0] = inputtonconnectoauthsession;
         }
         callback.run(str);
+    }
+
+
+public static void M0(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.json.JSONObject p1, org.telegram.messenger.Utilities.Callback p2, java.lang.String p3, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p4) {
+        p0.lambda$respond$66(p1, p2, p3, p4);
+    }
+
+
+public static void u(org.telegram.ui.Wallet.GramWalletTonConnect.Pending p0, org.telegram.ui.Wallet.NavBottomSheet p1, android.view.View p2) {
+        org.telegram.ui.Wallet.GramWalletTonConnect.lambda$showSignDataSheet$79(p0, p1, p2);
+    }
+
+
+public static void H0(org.telegram.ui.Wallet.GramWallet.SecretPhrase p0, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p1, org.telegram.tgnet.tl.TL_wallet.tonConnectChallenge p2, org.telegram.messenger.Utilities.Callback p3, org.telegram.messenger.Utilities.Callback p4) {
+        org.telegram.ui.Wallet.GramWalletTonConnect.lambda$decide$55(p0, p1, p2, p3, p4);
+    }
+
+
+public static void K0(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegram.tgnet.tl.TL_wallet.sendTransfer p1, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p2, org.telegram.messenger.Utilities.Callback p3, org.telegram.ui.Wallet.GramWallet.SecretPhrase p4) {
+        p0.lambda$sendTransaction$62(p1, p2, p3, p4);
     }
 }

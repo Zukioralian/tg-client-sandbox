@@ -28,6 +28,17 @@ import org.telegram.utils.twidget.WidgetSandboxMessage;
 import org.telegram.utils.twidget.WidgetSandboxSession;
 import org.telegram.utils.twidget.WidgetSandboxTheme;
 import org.telegram.utils.twidget.WidgetText;
+import android.os.Build;
+import android.os.SystemClock;
+import android.text.Layout;
+import android.view.PointerIcon;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Opexgram.a85;
+import org.telegram.ui.Opexgram.h05;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.MessageObject;
+import org.telegram.ui.Components.WidgetSandboxPlayer;
 
 /**
  * The widget of a widget message (`messageMediaWidget`), laid out by
@@ -653,5 +664,10 @@ public final class RichWidgetBlock extends RichMessageLayout.RichBlock
 
         public /* synthetic */ void lambda$run$0(boolean z) {
         relayout(false, z ? "shown after a change away" : "shown, height differs");
+    }
+
+
+public static void d(org.telegram.ui.Components.RichWidgetBlock p0) {
+        p0.onSettled();
     }
 }

@@ -62,6 +62,26 @@ import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.LaunchActivity;
 
 import java.util.List;
+import android.content.DialogInterface;
+import android.view.inputmethod.InputConnection;
+import org.telegram.ui.Opexgram.fl2;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.ql1;
+import org.telegram.ui.Opexgram.sr0;
+import org.telegram.ui.Opexgram.x01;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y50;
+import org.telegram.ui.Opexgram.ym1;
+import org.telegram.ui.Opexgram.zm1;
+import java.util.ArrayList;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.FloatingActionMode;
+import org.telegram.ui.Components.EditTextCaption;
+import org.telegram.ui.Components.QuoteSpan;
+import org.telegram.ui.Components.TextStyleSpan;
 
 public class EditTextCaption extends EditTextBoldCursor implements FloatingToolbar.StyleDelegate {
 
@@ -1049,5 +1069,10 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
             editTextBoldCursor.setSelection(0, editTextBoldCursor.getText().length());
         }
         runnable.run();
+    }
+
+
+public static void o(org.telegram.ui.Components.EditTextCaption.InputDialogCallback p0, org.telegram.ui.Components.EditTextBoldCursor p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        org.telegram.ui.Components.EditTextCaption.lambda$showInputDialog$6(p0, p1, p2, p3);
     }
 }

@@ -117,6 +117,58 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import android.util.Property;
 import org.telegram.ui.Opexgram.b8;
+import android.content.DialogInterface;
+import android.graphics.Point;
+import android.graphics.Typeface;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.am0;
+import org.telegram.ui.Opexgram.at5;
+import org.telegram.ui.Opexgram.eb;
+import org.telegram.ui.Opexgram.fl5;
+import org.telegram.ui.Opexgram.gn;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.in4;
+import org.telegram.ui.Opexgram.iz5;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.ld5;
+import org.telegram.ui.Opexgram.ln2;
+import org.telegram.ui.Opexgram.lz;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.mn2;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p06;
+import org.telegram.ui.Opexgram.p26;
+import org.telegram.ui.Opexgram.ps0;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.ro4;
+import org.telegram.ui.Opexgram.s16;
+import org.telegram.ui.Opexgram.t66;
+import org.telegram.ui.Opexgram.u66;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.v65;
+import org.telegram.ui.Opexgram.v66;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w15;
+import org.telegram.ui.Opexgram.w4;
+import org.telegram.ui.Opexgram.w66;
+import org.telegram.ui.Opexgram.w70;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y50;
+import org.telegram.ui.Opexgram.zh5;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.ActionBar.ActionBarMenu;
+import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.StickersAlert;
 
 public class StickersAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2916,5 +2968,10 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
         }
         NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.stickersDidLoad);
         NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.startAllHeavyOperations, 4);
+    }
+
+
+public static boolean N0(org.telegram.ui.ActionBar.AlertDialog.Builder p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
+        return org.telegram.ui.Components.StickersAlert.lambda$showNameEnterAlert$37(p0, p1, p2, p3);
     }
 }

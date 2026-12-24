@@ -30,6 +30,26 @@ import org.telegram.ui.Components.UniversalFragment;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import org.telegram.ui.Opexgram.d14;
+import org.telegram.ui.Opexgram.e14;
+import org.telegram.ui.Opexgram.f14;
+import org.telegram.ui.Opexgram.fy2;
+import org.telegram.ui.Opexgram.o72;
+import org.telegram.ui.Opexgram.v92;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xz;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.SharedConfig;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Components.TranslateAlert3;
+import org.telegram.ui.Components.UniversalRecyclerView;
+import org.telegram.ui.NewsSettingsActivity;
 
 /**
  * [NEWS-SETTINGS] News Settings: interests, Added's sources, For you's translation and hidden channels, all on the server.
@@ -474,5 +494,10 @@ public class NewsSettingsActivity extends UniversalFragment implements Notificat
             NewsSettings.saveForYou(account, done);
         }
         done.run(true);
+    }
+
+
+public static void m(org.telegram.tgnet.TLObject p0, int p1, org.telegram.tgnet.tl.TL_feed.TL_feed_setInterestCategories p2, org.telegram.messenger.Utilities.Callback p3) {
+        org.telegram.ui.NewsSettingsActivity.lambda$onFragmentDestroy$12(p0, p1, p2, p3);
     }
 }

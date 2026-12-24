@@ -100,6 +100,38 @@ import java.util.HashSet;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import android.widget.TextView;
+import android.graphics.drawable.Drawable;
+import android.util.Property;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.f9;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nu1;
+import org.telegram.ui.Opexgram.o72;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rr1;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.v92;
+import org.telegram.ui.Opexgram.vc2;
+import org.telegram.ui.Opexgram.wc2;
+import org.telegram.ui.Opexgram.x01;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xc2;
+import org.telegram.ui.Opexgram.yc2;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.zc2;
+import j$.util.Objects;
+import java.util.WeakHashMap;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
 public class GroupCreateActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target, View.OnClickListener, WindowAnimatedInsetsProvider.Listener {
     private final int ADDITIONAL_LIST_HEIGHT_DP = Build.VERSION.SDK_INT >= 31 ? 48 : 0;
@@ -1960,5 +1992,10 @@ public class GroupCreateActivity extends BaseFragment implements NotificationCen
 
         public /* synthetic */ boolean lambda$createView$2(TextView textView, int i, KeyEvent keyEvent) {
         return i == 6 && onDonePressed(true);
+    }
+
+
+public static void u(org.telegram.ui.GroupCreateActivity p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$createView$3(p1, p2, p3);
     }
 }

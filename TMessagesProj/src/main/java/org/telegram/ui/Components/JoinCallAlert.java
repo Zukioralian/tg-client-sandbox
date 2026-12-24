@@ -50,6 +50,22 @@ import org.telegram.ui.Cells.GroupCreateUserCell;
 import org.telegram.ui.Cells.ShareDialogCell;
 
 import java.util.ArrayList;
+import android.content.DialogInterface;
+import android.util.Property;
+import org.telegram.ui.Opexgram.d20;
+import org.telegram.ui.Opexgram.d92;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.m10;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o72;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.xo2;
+import org.telegram.ui.Opexgram.z10;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class JoinCallAlert extends BottomSheet {
 
@@ -832,5 +848,10 @@ public class JoinCallAlert extends BottomSheet {
         if (this.currentType != 0) {
             updateDoneButton(true, chat);
         }
+    }
+
+
+public static void r0(org.telegram.ui.Components.JoinCallAlert p0, org.telegram.ui.Components.JoinCallAlert.JoinCallAlertDelegate p1, android.view.View p2) {
+        p0.lambda$new$7(p1, p2);
     }
 }

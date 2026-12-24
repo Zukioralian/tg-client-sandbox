@@ -37,6 +37,30 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.ui.Opexgram.oj5;
 import org.telegram.ui.Opexgram.zl5;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.a85;
+import org.telegram.ui.Opexgram.am5;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.dl5;
+import org.telegram.ui.Opexgram.dt3;
+import org.telegram.ui.Opexgram.dw;
+import org.telegram.ui.Opexgram.e20;
+import org.telegram.ui.Opexgram.fl5;
+import org.telegram.ui.Opexgram.k11;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.oo;
+import org.telegram.ui.Opexgram.p20;
+import org.telegram.ui.Opexgram.qz;
+import org.telegram.ui.Opexgram.r8;
+import org.telegram.ui.Opexgram.vl5;
+import org.telegram.ui.Opexgram.w70;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wl5;
+import org.telegram.ui.Opexgram.x65;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yl5;
+import java.nio.ByteBuffer;
+import org.telegram.messenger.SendMessagesHelper;
 
 public class SecretChatHelper extends BaseController {
 
@@ -2210,5 +2234,10 @@ public class SecretChatHelper extends BaseController {
         if (j != 0) {
             getMessagesStorage().removePendingTask(j);
         }
+    }
+
+
+public static void m(org.telegram.messenger.SecretChatHelper p0) {
+        p0.lambda$startSecretChat$25();
     }
 }

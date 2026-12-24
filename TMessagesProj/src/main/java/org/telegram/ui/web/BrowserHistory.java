@@ -15,6 +15,9 @@ import org.telegram.tgnet.TLObject;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.q7;
+import org.telegram.ui.Opexgram.v20;
+import org.telegram.ui.web.WebMetadataCache;
 
 public class BrowserHistory {
 
@@ -180,4 +183,19 @@ public class BrowserHistory {
         }
     }
 
+
+
+public static void a() {
+        org.telegram.ui.web.BrowserHistory.saveHistory();
+    }
+
+
+public static void c() {
+        org.telegram.ui.web.BrowserHistory.lambda$saveHistory$2();
+    }
+
+
+public static void b() {
+        org.telegram.ui.web.BrowserHistory.lambda$preloadHistory$1();
+    }
 }

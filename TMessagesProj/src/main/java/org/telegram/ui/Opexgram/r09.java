@@ -25,7 +25,7 @@ public abstract class r09 {
 
     public static ds5 b(Set set, gz4 gz4Var) {
         if (set instanceof SortedSet) {
-            Set set2 = (SortedSet) set;
+            SortedSet set2 = (SortedSet) set;
             if (!(set2 instanceof ds5)) {
                 return new es5(set2, gz4Var);
             }

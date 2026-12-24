@@ -91,6 +91,80 @@ import org.telegram.ui.Opexgram.st3;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.xt3;
 import org.telegram.ui.Opexgram.ys3;
+import org.telegram.ui.Opexgram.a00;
+import org.telegram.ui.Opexgram.au3;
+import org.telegram.ui.Opexgram.b01;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.bm;
+import org.telegram.ui.Opexgram.bt3;
+import org.telegram.ui.Opexgram.ct3;
+import org.telegram.ui.Opexgram.cv1;
+import org.telegram.ui.Opexgram.d60;
+import org.telegram.ui.Opexgram.d7;
+import org.telegram.ui.Opexgram.dt3;
+import org.telegram.ui.Opexgram.dz;
+import org.telegram.ui.Opexgram.fj1;
+import org.telegram.ui.Opexgram.fy2;
+import org.telegram.ui.Opexgram.g33;
+import org.telegram.ui.Opexgram.g40;
+import org.telegram.ui.Opexgram.gk3;
+import org.telegram.ui.Opexgram.h70;
+import org.telegram.ui.Opexgram.hj0;
+import org.telegram.ui.Opexgram.hz;
+import org.telegram.ui.Opexgram.i92;
+import org.telegram.ui.Opexgram.iu3;
+import org.telegram.ui.Opexgram.iw7;
+import org.telegram.ui.Opexgram.js3;
+import org.telegram.ui.Opexgram.k80;
+import org.telegram.ui.Opexgram.ks3;
+import org.telegram.ui.Opexgram.kt3;
+import org.telegram.ui.Opexgram.mc3;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.n93;
+import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.nt3;
+import org.telegram.ui.Opexgram.o13;
+import org.telegram.ui.Opexgram.o9;
+import org.telegram.ui.Opexgram.oo;
+import org.telegram.ui.Opexgram.oo3;
+import org.telegram.ui.Opexgram.oq;
+import org.telegram.ui.Opexgram.ot3;
+import org.telegram.ui.Opexgram.pc3;
+import org.telegram.ui.Opexgram.ps3;
+import org.telegram.ui.Opexgram.qj;
+import org.telegram.ui.Opexgram.qt3;
+import org.telegram.ui.Opexgram.rk0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.rs3;
+import org.telegram.ui.Opexgram.rz;
+import org.telegram.ui.Opexgram.ss3;
+import org.telegram.ui.Opexgram.t93;
+import org.telegram.ui.Opexgram.to3;
+import org.telegram.ui.Opexgram.ts3;
+import org.telegram.ui.Opexgram.tt3;
+import org.telegram.ui.Opexgram.ua3;
+import org.telegram.ui.Opexgram.uq0;
+import org.telegram.ui.Opexgram.us3;
+import org.telegram.ui.Opexgram.vs3;
+import org.telegram.ui.Opexgram.vt3;
+import org.telegram.ui.Opexgram.wb;
+import org.telegram.ui.Opexgram.xm4;
+import org.telegram.ui.Opexgram.xs3;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yt3;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.zb3;
+import org.telegram.ui.Opexgram.zs3;
+import org.telegram.ui.Opexgram.zt3;
+import org.telegram.messenger.ContactsController;
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.NotificationsController;
+import org.telegram.messenger.Timer;
+import org.telegram.messenger.TopicsController;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stars;
 
 public class MessagesStorage extends BaseController {
 
@@ -21800,6 +21874,42 @@ public class MessagesStorage extends BaseController {
         } catch (Throwable th) {
             if (0 != 0) {
                 sQLitePreparedStatement.dispose();
+            }
+            throw th;
+        }
+    }
+
+
+    public void lambda$checkIfFolderEmpty$269(int i) {
+        SQLiteCursor sQLiteCursor = null;
+        try {
+            try {
+                boolean z = true;
+                sQLiteCursor = this.database.queryFinalized("SELECT did FROM dialogs WHERE folder_id = ?", Integer.valueOf(i));
+                while (sQLiteCursor.next()) {
+                    long longValue = sQLiteCursor.longValue(0);
+                    if (!DialogObject.isUserDialog(longValue) && !DialogObject.isEncryptedDialog(longValue)) {
+                        TLRPC.Chat chat = getChat(-longValue);
+                        if (ChatObject.isNotInChat(chat) || chat.migrated_to != null) {
+                        }
+                    }
+                    z = false;
+                }
+                sQLiteCursor.dispose();
+                if (z) {
+                    AndroidUtilities.runOnUIThread(new js3(this, i, (byte) 4));
+                    this.database.executeFast("DELETE FROM dialogs WHERE did = " + DialogObject.makeFolderDialogId(i)).stepThis().dispose();
+                }
+                sQLiteCursor.dispose();
+            } catch (Exception e) {
+                checkSQLException(e);
+                if (sQLiteCursor != null) {
+                    sQLiteCursor.dispose();
+                }
+            }
+        } catch (Throwable th) {
+            if (sQLiteCursor != null) {
+                sQLiteCursor.dispose();
             }
             throw th;
         }

@@ -112,7 +112,6 @@ public final class qf3 extends AsyncTask {
                                 bufferedInputStream.close();
                                 return null;
                             } catch (IOException e) {
-                                e = e;
                                 Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri, e);
                                 if (bufferedInputStream != null) {
                                     try {
@@ -135,7 +134,6 @@ public final class qf3 extends AsyncTask {
                             return null;
                         }
                     } catch (IOException e2) {
-                        e = e2;
                         bufferedInputStream = null;
                     } catch (Throwable th) {
                         th = th;

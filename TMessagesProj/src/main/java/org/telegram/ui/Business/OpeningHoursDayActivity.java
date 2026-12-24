@@ -34,6 +34,13 @@ import java.time.DayOfWeek;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.Locale;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xx3;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.Business.OpeningHoursActivity;
+import org.telegram.ui.Business.OpeningHoursDayActivity;
 
 public class OpeningHoursDayActivity extends BaseFragment {
 
@@ -253,5 +260,10 @@ public class OpeningHoursDayActivity extends BaseFragment {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void g(org.telegram.ui.Business.OpeningHoursDayActivity p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
     }
 }

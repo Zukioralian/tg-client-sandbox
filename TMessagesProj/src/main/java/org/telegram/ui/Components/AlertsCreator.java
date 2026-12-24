@@ -227,6 +227,61 @@ import org.telegram.ui.PassportActivity;
 import org.telegram.utils.server.config.ConfigTime;
 import org.telegram.ui.Opexgram.j9;
 import org.telegram.ui.Opexgram.k9;
+import org.telegram.ui.Opexgram.a9;
+import org.telegram.ui.Opexgram.aa;
+import org.telegram.ui.Opexgram.ac;
+import org.telegram.ui.Opexgram.bb;
+import org.telegram.ui.Opexgram.cb;
+import org.telegram.ui.Opexgram.e9;
+import org.telegram.ui.Opexgram.ea;
+import org.telegram.ui.Opexgram.eb;
+import org.telegram.ui.Opexgram.f9;
+import org.telegram.ui.Opexgram.ga;
+import org.telegram.ui.Opexgram.gb;
+import org.telegram.ui.Opexgram.h9;
+import org.telegram.ui.Opexgram.ha;
+import org.telegram.ui.Opexgram.hb;
+import org.telegram.ui.Opexgram.j5;
+import org.telegram.ui.Opexgram.jb;
+import org.telegram.ui.Opexgram.l8;
+import org.telegram.ui.Opexgram.l9;
+import org.telegram.ui.Opexgram.la;
+import org.telegram.ui.Opexgram.lb;
+import org.telegram.ui.Opexgram.lc;
+import org.telegram.ui.Opexgram.m8;
+import org.telegram.ui.Opexgram.mb;
+import org.telegram.ui.Opexgram.mc;
+import org.telegram.ui.Opexgram.nb;
+import org.telegram.ui.Opexgram.nc;
+import org.telegram.ui.Opexgram.o35;
+import org.telegram.ui.Opexgram.o8;
+import org.telegram.ui.Opexgram.ob;
+import org.telegram.ui.Opexgram.oc;
+import org.telegram.ui.Opexgram.p9;
+import org.telegram.ui.Opexgram.pa;
+import org.telegram.ui.Opexgram.pb;
+import org.telegram.ui.Opexgram.q8;
+import org.telegram.ui.Opexgram.qb;
+import org.telegram.ui.Opexgram.ql1;
+import org.telegram.ui.Opexgram.t9;
+import org.telegram.ui.Opexgram.u9;
+import org.telegram.ui.Opexgram.ua;
+import org.telegram.ui.Opexgram.v9;
+import org.telegram.ui.Opexgram.va;
+import org.telegram.ui.Opexgram.vb;
+import org.telegram.ui.Opexgram.w9;
+import org.telegram.ui.Opexgram.x8;
+import org.telegram.ui.Opexgram.x9;
+import org.telegram.ui.Opexgram.xa;
+import org.telegram.ui.Opexgram.y5;
+import org.telegram.ui.Opexgram.y8;
+import org.telegram.ui.Opexgram.z7;
+import org.telegram.ui.Opexgram.z8;
+import org.telegram.ui.Opexgram.zb;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
 
 public class AlertsCreator {
 
@@ -9936,5 +9991,25 @@ public static java.lang.CharSequence I3(java.lang.Integer p0) {
         themeInfo.setCurrentAccentId(themeAccent.id);
         Theme.refreshThemeColors();
         Utilities.searchQueue.postRunnable(new k9(themedCursorEditText, alertDialog, baseFragment, (byte) 0));
+    }
+
+
+public static void x0() {
+        org.telegram.ui.Components.AlertsCreator.lambda$processError$7();
+    }
+
+
+public static boolean p1(org.telegram.ui.Opexgram.l p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
+        return org.telegram.ui.Components.AlertsCreator.lambda$showAddBrowserException$25(p0, p1, p2, p3);
+    }
+
+
+public static void G0() {
+        org.telegram.ui.Components.AlertsCreator.lambda$createScheduleDatePickerDialog$133();
+    }
+
+
+public static java.lang.String H(java.util.Calendar p0, int p1, int p2) {
+        return org.telegram.ui.Components.AlertsCreator.lambda$createFormattedDatePickerDialog$157(p0, p1, p2);
     }
 }

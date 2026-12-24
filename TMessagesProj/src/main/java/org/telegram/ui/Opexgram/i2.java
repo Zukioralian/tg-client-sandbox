@@ -564,7 +564,6 @@ public class i2 extends AbstractCollection implements List {
                 List subList = ((List) this.c).subList(i, i2);
                 i2 i2Var = (i2) abstractCollection;
                 if (i2Var != null) {
-                    this = i2Var;
                 }
                 return subList instanceof RandomAccess ? new e2(sx3Var, obj, subList, this) : new i2(sx3Var, obj, subList, this);
             case 1:
@@ -573,7 +572,6 @@ public class i2 extends AbstractCollection implements List {
                 List subList2 = ((List) this.c).subList(i, i2);
                 i2 i2Var2 = (i2) abstractCollection;
                 if (i2Var2 != null) {
-                    this = i2Var2;
                 }
                 return subList2 instanceof RandomAccess ? new bf7(yg7Var, obj, subList2, this) : new i2(yg7Var, obj, subList2, this);
             default:
@@ -581,7 +579,6 @@ public class i2 extends AbstractCollection implements List {
                 List subList3 = ((List) this.c).subList(i, i2);
                 i2 i2Var3 = (i2) abstractCollection;
                 if (i2Var3 != null) {
-                    this = i2Var3;
                 }
                 vr9 vr9Var = (vr9) serializable;
                 return subList3 instanceof RandomAccess ? new wk9(vr9Var, obj, subList3, this) : new i2(vr9Var, obj, subList3, this);

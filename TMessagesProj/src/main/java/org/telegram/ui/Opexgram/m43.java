@@ -63,163 +63,32 @@ public final class m43 extends FrameLayout {
         e43 e43Var = new e43(context, resourcesProvider);
         this.d = e43Var;
         e43Var.a(R.drawable.msg_go_down, LocaleController.getString(R.string.OpexgramLyricsJumpToLine));
-        e43Var.setOnClickListener(new View.OnClickListener(this) { // from class: h43
-            public final /* synthetic */ m43 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                m43 m43Var = this.b;
-                switch (b3) {
-                    case 0:
-                        m43Var.c.p();
-                        break;
-                    default:
-                        o43 o43Var2 = m43Var.c;
-                        MessageObject messageObject = o43Var2.H;
-                        if (messageObject != null) {
-                            o43Var2.setTrack(messageObject);
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
+        e43Var.setOnClickListener(view -> this.c.p());
         e43Var.setAlpha(0.0f);
         e43Var.setVisibility(8);
         addView(e43Var, LayoutHelper.createFrame(-2, -2, 81));
         e43 e43Var2 = new e43(context, resourcesProvider);
         this.e = e43Var2;
         e43Var2.a(R.drawable.msg_retry, LocaleController.getString(R.string.OpexgramLyricsRetry));
-        e43Var2.setOnClickListener(new View.OnClickListener(this) { // from class: h43
-            public final /* synthetic */ m43 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                m43 m43Var = this.b;
-                switch (b3) {
-                    case 0:
-                        m43Var.c.p();
-                        break;
-                    default:
-                        o43 o43Var2 = m43Var.c;
-                        MessageObject messageObject = o43Var2.H;
-                        if (messageObject != null) {
-                            o43Var2.setTrack(messageObject);
-                            break;
-                        }
-                        break;
-                }
-            }
-        });
+        e43Var2.setOnClickListener(view -> this.c.p());
         e43Var2.setAlpha(0.0f);
         e43Var2.setVisibility(8);
         addView(e43Var2, LayoutHelper.createFrame(-2, -2, 81));
-        o43Var.setOnLyricsLoaded(new Utilities.Callback(this) { // from class: i43
-            public final /* synthetic */ m43 b;
-
-            {
-                this.b = this;
-            }
-
-            public final void run(Object obj) {
-                byte b3 = b2;
-                m43 m43Var = this.b;
-                switch (b3) {
-                    case 0:
-                        m43Var.w = (b43) obj;
-                        ActionBar actionBar = m43Var.b;
-                        actionBar.setSubtitle(m43Var.a());
-                        actionBar.setSubtitleColor(Theme.getColor(Theme.key_player_actionBarSubtitle, m43Var.a));
-                        m43Var.f();
-                        break;
-                    case 1:
-                        int intValue = ((Integer) obj).intValue();
-                        m43Var.c(m43Var.e, intValue == 3);
-                        if (intValue != 1) {
-                            m43Var.c(m43Var.d, false);
-                            break;
-                        }
-                        break;
-                    default:
-                        m43Var.c(m43Var.d, ((Boolean) obj).booleanValue());
-                        break;
-                }
+        o43Var.setOnLyricsLoaded(obj -> {
+            this.w = (b43) obj;
+            this.b.setSubtitle(a());
+            this.b.setSubtitleColor(Theme.getColor(Theme.key_player_actionBarSubtitle, this.a));
+            f();
+        });
+        o43Var.setOnStateChanged(obj -> {
+            int intValue = ((Integer) obj).intValue();
+            c(this.e, intValue == 3);
+            if (intValue != 1) {
+                c(this.d, false);
             }
         });
-        o43Var.setOnStateChanged(new Utilities.Callback(this) { // from class: i43
-            public final /* synthetic */ m43 b;
-
-            {
-                this.b = this;
-            }
-
-            public final void run(Object obj) {
-                byte b3 = b;
-                m43 m43Var = this.b;
-                switch (b3) {
-                    case 0:
-                        m43Var.w = (b43) obj;
-                        ActionBar actionBar = m43Var.b;
-                        actionBar.setSubtitle(m43Var.a());
-                        actionBar.setSubtitleColor(Theme.getColor(Theme.key_player_actionBarSubtitle, m43Var.a));
-                        m43Var.f();
-                        break;
-                    case 1:
-                        int intValue = ((Integer) obj).intValue();
-                        m43Var.c(m43Var.e, intValue == 3);
-                        if (intValue != 1) {
-                            m43Var.c(m43Var.d, false);
-                            break;
-                        }
-                        break;
-                    default:
-                        m43Var.c(m43Var.d, ((Boolean) obj).booleanValue());
-                        break;
-                }
-            }
-        });
-        final byte b3 = 2;
-        o43Var.setOnDetachedChanged(new Utilities.Callback(this) { // from class: i43
-            public final /* synthetic */ m43 b;
-
-            {
-                this.b = this;
-            }
-
-            public final void run(Object obj) {
-                byte b32 = b3;
-                m43 m43Var = this.b;
-                switch (b32) {
-                    case 0:
-                        m43Var.w = (b43) obj;
-                        ActionBar actionBar = m43Var.b;
-                        actionBar.setSubtitle(m43Var.a());
-                        actionBar.setSubtitleColor(Theme.getColor(Theme.key_player_actionBarSubtitle, m43Var.a));
-                        m43Var.f();
-                        break;
-                    case 1:
-                        int intValue = ((Integer) obj).intValue();
-                        m43Var.c(m43Var.e, intValue == 3);
-                        if (intValue != 1) {
-                            m43Var.c(m43Var.d, false);
-                            break;
-                        }
-                        break;
-                    default:
-                        m43Var.c(m43Var.d, ((Boolean) obj).booleanValue());
-                        break;
-                }
-            }
+        o43Var.setOnDetachedChanged(obj -> {
+            c(this.d, ((Boolean) obj).booleanValue());
         });
         o43Var.setOnFontScaleChanged(new m72(this, (byte) 29));
         ActionBar actionBar = new ActionBar(context, resourcesProvider);

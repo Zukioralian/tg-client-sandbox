@@ -157,6 +157,58 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import me.vkryl.android.animator.BoolAnimator;
+import android.content.DialogInterface;
+import android.graphics.ColorMatrixColorFilter;
+import android.text.style.ClickableSpan;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.b8;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d0;
+import org.telegram.ui.Opexgram.d4;
+import org.telegram.ui.Opexgram.dd4;
+import org.telegram.ui.Opexgram.dw;
+import org.telegram.ui.Opexgram.e72;
+import org.telegram.ui.Opexgram.ed4;
+import org.telegram.ui.Opexgram.f47;
+import org.telegram.ui.Opexgram.f72;
+import org.telegram.ui.Opexgram.g72;
+import org.telegram.ui.Opexgram.gk5;
+import org.telegram.ui.Opexgram.h72;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.j72;
+import org.telegram.ui.Opexgram.kw;
+import org.telegram.ui.Opexgram.m72;
+import org.telegram.ui.Opexgram.mc;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.n15;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.n72;
+import org.telegram.ui.Opexgram.nb4;
+import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.nu1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.oe0;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.om4;
+import org.telegram.ui.Opexgram.r9;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.sc0;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.ur0;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xb0;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yn0;
+import java.util.Iterator;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.browser.Browser;
+import org.telegram.ui.Components.ItemOptions;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet$GiftTier;
+import org.telegram.ui.Gifts.GiftSheet;
+import org.telegram.ui.Gifts.ResaleGiftsFragment;
 
 public class GiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3732,5 +3784,10 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
 
         public static /* synthetic */ void lambda$new$3(Context context) {
         new ExplainStarsSheet(context).show();
+    }
+
+
+public static void N0(org.telegram.ui.Gifts.GiftSheet p0) {
+        p0.lambda$updatePremiumTiers$28();
     }
 }

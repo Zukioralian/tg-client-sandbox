@@ -201,6 +201,33 @@ import org.telegram.ui.Stories.recorder.PreviewView;
 import org.telegram.ui.Stories.recorder.StoryRecorder;
 import org.telegram.ui.Stories.recorder.Weather;
 import org.telegram.ui.Opexgram.uq4;
+import org.telegram.ui.Opexgram.a5;
+import org.telegram.ui.Opexgram.br2;
+import org.telegram.ui.Opexgram.br4;
+import org.telegram.ui.Opexgram.bt1;
+import org.telegram.ui.Opexgram.ct1;
+import org.telegram.ui.Opexgram.dt1;
+import org.telegram.ui.Opexgram.f8;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.o90;
+import org.telegram.ui.Opexgram.qq4;
+import org.telegram.ui.Opexgram.rq4;
+import org.telegram.ui.Opexgram.t4;
+import org.telegram.ui.Opexgram.tq4;
+import org.telegram.ui.Opexgram.vq2;
+import org.telegram.ui.Opexgram.w4;
+import org.telegram.ui.Opexgram.wq4;
+import org.telegram.ui.Opexgram.wz;
+import org.telegram.ui.Opexgram.xq4;
+import org.telegram.ui.Opexgram.y5;
+import org.telegram.ui.Opexgram.yn;
+import org.telegram.ui.Opexgram.yq2;
+import org.telegram.ui.Opexgram.yq4;
+import org.telegram.ui.Opexgram.zi;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
 
 public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPaintView, PaintToolsView.Delegate, EntityView.EntityViewDelegate, PaintTextOptionsView.Delegate, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, StoryRecorder.Touchable {
 
@@ -5822,5 +5849,65 @@ public static void J() {
         public /* synthetic */ void lambda$showMenuForEntity$50(EntityView entityView, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
         ((LocationView) entityView).setLocation(this.currentAccount, messageMedia, mediaArea);
         appearAnimation(entityView);
+    }
+
+
+public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram.tgnet.TLRPC.MessageMedia p1, org.telegram.tgnet.tl.TL_stories.MediaArea p2) {
+        p0.lambda$openStickersView$26(p1, p2);
+    }
+
+
+    public void lambda$detectFaces$34() {
+        x41 x41Var = null;
+        try {
+            try {
+                ct1 ct1Var = new ct1(getContext());
+                ct1Var.c(1);
+                ct1Var.b(1);
+                ct1Var.c = false;
+                dt1 a = ct1Var.a();
+                if (a.c.k()) {
+                    di diVar = new di((byte) 20);
+                    ls lsVar = (ls) diVar.b;
+                    Bitmap bitmap = this.facesBitmap;
+                    int width = bitmap.getWidth();
+                    int height = bitmap.getHeight();
+                    diVar.d = bitmap;
+                    lsVar.a = width;
+                    lsVar.b = height;
+                    lsVar.c = getFrameRotation();
+                    if (((ByteBuffer) diVar.c) == null && ((Bitmap) diVar.d) == null) {
+                        throw new IllegalStateException("Missing image data.  Call either setBitmap or setImageData to specify the image");
+                    }
+                    try {
+                        SparseArray g = a.g(diVar);
+                        ArrayList<PhotoFace> arrayList = new ArrayList<>();
+                        Size paintingSize = getPaintingSize();
+                        for (int i = 0; i < g.size(); i++) {
+                            PhotoFace photoFace = new PhotoFace((bt1) g.get(g.keyAt(i)), this.facesBitmap, paintingSize, isSidewardOrientation());
+                            if (photoFace.isSufficient()) {
+                                arrayList.add(photoFace);
+                            }
+                        }
+                        this.faces = arrayList;
+                    } catch (Throwable th) {
+                        FileLog.e(th);
+                    }
+                } else if (BuildVars.LOGS_ENABLED) {
+                    FileLog.e("face detection is not operational");
+                }
+                a.c();
+            } catch (Exception e) {
+                FileLog.e(e);
+                if (0 != 0) {
+                    x41Var.c();
+                }
+            }
+        } catch (Throwable th2) {
+            if (0 != 0) {
+                x41Var.c();
+            }
+            throw th2;
+        }
     }
 }

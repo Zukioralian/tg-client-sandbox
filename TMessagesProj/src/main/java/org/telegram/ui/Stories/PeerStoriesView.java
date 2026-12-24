@@ -221,6 +221,54 @@ import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
 import org.telegram.ui.Opexgram.ca2;
 import org.telegram.ui.Opexgram.hu4;
+import android.content.DialogInterface;
+import android.graphics.RecordingCanvas;
+import org.telegram.ui.Opexgram.a7;
+import org.telegram.ui.Opexgram.az;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.e94;
+import org.telegram.ui.Opexgram.eu4;
+import org.telegram.ui.Opexgram.f60;
+import org.telegram.ui.Opexgram.fu4;
+import org.telegram.ui.Opexgram.iu4;
+import org.telegram.ui.Opexgram.jl2;
+import org.telegram.ui.Opexgram.k72;
+import org.telegram.ui.Opexgram.ku4;
+import org.telegram.ui.Opexgram.lu4;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.mu4;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o13;
+import org.telegram.ui.Opexgram.oc;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.os4;
+import org.telegram.ui.Opexgram.q7;
+import org.telegram.ui.Opexgram.r4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.v84;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xm2;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yh4;
+import java.util.Iterator;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.SendMessageChatArguments;
+import org.telegram.ui.Components.NumberTextView;
+import org.telegram.ui.Stories.DialogStoriesCell;
+import org.telegram.ui.Stories.PaidReactionButton;
+import org.telegram.ui.Stories.PeerStoriesView;
+import org.telegram.ui.Stories.SelfStoriesPreviewView;
+import org.telegram.ui.Stories.StoriesController;
+import org.telegram.ui.Stories.StoryCaptionView;
+import org.telegram.ui.Stories.StoryViewer;
+import org.telegram.ui.Stories.recorder.DraftsController;
 
 public class PeerStoriesView extends SizeNotifierFrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -8503,5 +8551,10 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
         AnonymousClass8 anonymousClass8 = new AnonymousClass8(getContext(), resourcesProvider, true, resourcesProvider, storyViewer, this.currentStory.isVideo, this.isSelf || ((this.isChannel || isBotsPreview()) && z), z, context, sharedResources, zArr);
         this.popupMenu = anonymousClass8;
         anonymousClass8.show(this.optionsIconView, 0, AndroidUtilities.dp(6.0f) + (-ActionBar.getCurrentActionBarHeight()));
+    }
+
+
+public static void o0(java.lang.Runnable p0) {
+        org.telegram.ui.Stories.PeerStoriesView.lambda$openRepostStory$35(p0);
     }
 }

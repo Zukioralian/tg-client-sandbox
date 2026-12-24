@@ -30,6 +30,18 @@ import org.telegram.ui.Components.EditTextCaption;
 import org.telegram.ui.Components.LinkPath;
 import org.telegram.ui.Components.TextStyleSpan;
 import org.telegram.ui.Components.URLSpanReplacement;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.ui.Opexgram.af5;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.ui.Opexgram.tl0;
+import org.telegram.ui.Opexgram.vf5;
+import org.telegram.ui.Opexgram.x4;
+import org.telegram.ui.Opexgram.zi;
+import java.util.HashSet;
+import org.telegram.messenger.UserConfig;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.FloatingActionMode;
 
 public class RichEditText extends EditTextCaption implements Theme.Colorable {
 
@@ -798,5 +810,10 @@ public class RichEditText extends EditTextCaption implements Theme.Colorable {
         RichTextStyle.setStyle(editable, start, end, flag, false, block);
         if ((flag & org.telegram.ui.Components.TextStyleSpan.FLAG_STYLE_SPOILER) != 0) invalidateSpoilers();
         notifySpansChanged();
+    }
+
+
+public static boolean F(org.telegram.ui.iv.RichEditText p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
+        return p0.lambda$new$2(p1, p2, p3);
     }
 }

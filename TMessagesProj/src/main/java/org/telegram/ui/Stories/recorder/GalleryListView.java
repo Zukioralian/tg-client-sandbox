@@ -97,6 +97,28 @@ import java.util.List;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+import android.graphics.Point;
+import android.graphics.RectF;
+import android.util.Property;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.h12;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.m52;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rr1;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.GalleryPhotoPool;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.Stories.recorder.GalleryListView;
+import org.telegram.utils.gallery.GalleryAlbum;
 
 public class GalleryListView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2027,5 +2049,10 @@ public class GalleryListView extends FrameLayout implements NotificationCenter.N
         protected void onLoadingUpdate(boolean loading) {
 
         }
+    }
+
+
+public static void c(org.telegram.ui.Stories.recorder.GalleryListView p0, org.telegram.messenger.MediaController.AlbumEntry p1, android.view.View p2) {
+        p0.lambda$updateAlbumsDropDown$11(p1, p2);
     }
 }

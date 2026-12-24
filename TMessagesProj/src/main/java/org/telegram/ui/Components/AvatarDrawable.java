@@ -44,6 +44,15 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 
 import java.util.ArrayList;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.aa4;
+import org.telegram.ui.Opexgram.ca4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.ga4;
+import org.telegram.ui.Opexgram.ia4;
+import org.telegram.ui.Opexgram.xl4;
+import org.telegram.messenger.R$string;
 
 public class AvatarDrawable extends Drawable {
 
@@ -854,5 +863,10 @@ public class AvatarDrawable extends Drawable {
 
     public void setRoundRadius(int roundRadius) {
         this.roundRadius = roundRadius;
+    }
+
+
+    public void setShapeCutByParent(boolean z) {
+        this.shapeCutByParent = z;
     }
 }

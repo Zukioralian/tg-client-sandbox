@@ -100,6 +100,42 @@ import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.List;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.bb2;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.ui.Opexgram.bj;
+import org.telegram.ui.Opexgram.ko5;
+import org.telegram.ui.Opexgram.kw;
+import org.telegram.ui.Opexgram.lo5;
+import org.telegram.ui.Opexgram.m25;
+import org.telegram.ui.Opexgram.mm4;
+import org.telegram.ui.Opexgram.nb4;
+import org.telegram.ui.Opexgram.ni3;
+import org.telegram.ui.Opexgram.no5;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.om4;
+import org.telegram.ui.Opexgram.rm0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.v65;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yj;
+import java.util.HashSet;
+import java.util.UUID;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.ActionBar.BottomSheet;
+import org.telegram.ui.Components.AvatarsImageView;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet$GiftTier;
+import org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet;
+import org.telegram.ui.Gifts.AuctionBidSheet;
+import org.telegram.ui.Gifts.SendGiftSheet;
 
 public class SendGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate, GiftAuctionController.OnAuctionUpdateListener {
 
@@ -1071,5 +1107,14 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
 
         public /* synthetic */ void lambda$new$0(View view) {
         openRecipientsPicker();
+    }
+
+
+    public void openRecipientsPicker() {
+        UserSelectorBottomSheet userSelectorBottomSheet = new UserSelectorBottomSheet(getContext(), this.currentAccount, 0L, null, 5, true, this.resourcesProvider);
+        userSelectorBottomSheet.exceptUsers(this.dialogId);
+        userSelectorBottomSheet.preselectUsers(this.extraRecipients);
+        userSelectorBottomSheet.setOnUsersSelector(new ko5(this, (byte) 2));
+        userSelectorBottomSheet.show();
     }
 }

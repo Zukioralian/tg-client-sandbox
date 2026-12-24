@@ -25,6 +25,14 @@ import java.util.ArrayList;
 
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
+import org.telegram.ui.Opexgram.a01;
+import org.telegram.ui.Opexgram.i51;
+import org.telegram.ui.Opexgram.ji1;
+import org.telegram.ui.Opexgram.nr0;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.sm0;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Premium.GLIcon.DiamondSurfaceView;
 
 /** Transparent, independently composited surface for the Wallet diamond. */
 public class DiamondSurfaceView extends GLSurfaceView implements Choreographer.FrameCallback {
@@ -396,5 +404,10 @@ public class DiamondSurfaceView extends GLSurfaceView implements Choreographer.F
         cancelAnimation();
         super.onDetachedFromWindow();
         finishPendingRedraws();
+    }
+
+
+public static void f(java.lang.Runnable p0) {
+        org.telegram.ui.Components.Premium.GLIcon.DiamondSurfaceView.lambda$surfaceRedrawNeededAsync$0(p0);
     }
 }

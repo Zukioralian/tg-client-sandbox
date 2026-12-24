@@ -42,6 +42,26 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import java.util.ArrayList;
 import org.telegram.ui.Opexgram.js0;
 import org.telegram.ui.Opexgram.s41;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.ez;
+import org.telegram.ui.Opexgram.g00;
+import org.telegram.ui.Opexgram.q41;
+import org.telegram.ui.Opexgram.r10;
+import org.telegram.ui.Opexgram.r41;
+import org.telegram.ui.Opexgram.ti0;
+import org.telegram.ui.Opexgram.ur0;
+import org.telegram.ui.Opexgram.v9;
+import org.telegram.ui.Opexgram.x8;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.JoinCallAlert;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.TextStyleSpan;
+import org.telegram.ui.Components.UItem;
 
 public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView {
 
@@ -356,5 +376,15 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
 
         public /* synthetic */ void lambda$new$2(Utilities.Callback callback, ButtonWithCounterView buttonWithCounterView, View view) {
         callback.run(new Browser.Progress(new s41(buttonWithCounterView, (byte) 0), new js0(this, buttonWithCounterView, (byte) 27)));
+    }
+
+
+public static void p0(org.telegram.ui.Components.CreateRtmpStreamBottomSheet p0, org.telegram.ui.Stories.recorder.ButtonWithCounterView p1) {
+        p0.lambda$new$1(p1);
+    }
+
+
+public static void n0(org.telegram.ui.Components.CreateRtmpStreamBottomSheet p0, org.telegram.tgnet.TLObject p1) {
+        p0.lambda$new$12(p1);
     }
 }

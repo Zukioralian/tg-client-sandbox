@@ -61,6 +61,27 @@ import org.telegram.ui.Opexgram.wd;
 import org.telegram.ui.Opexgram.xz;
 import java.util.Objects;
 import java.util.Iterator;
+import org.telegram.ui.Opexgram.cw;
+import org.telegram.ui.Opexgram.fz;
+import org.telegram.ui.Opexgram.gz;
+import org.telegram.ui.Opexgram.hz;
+import org.telegram.ui.Opexgram.iz;
+import org.telegram.ui.Opexgram.jz;
+import org.telegram.ui.Opexgram.kz;
+import org.telegram.ui.Opexgram.lz;
+import org.telegram.ui.Opexgram.mz;
+import org.telegram.ui.Opexgram.nz;
+import org.telegram.ui.Opexgram.oz;
+import org.telegram.ui.Opexgram.pz;
+import org.telegram.ui.Opexgram.qz;
+import org.telegram.ui.Opexgram.rz;
+import org.telegram.ui.Opexgram.sz;
+import org.telegram.ui.Opexgram.tz;
+import org.telegram.ui.Opexgram.uz;
+import org.telegram.ui.Opexgram.vz;
+import org.telegram.ui.Opexgram.wz;
+import org.telegram.ui.Opexgram.xa;
+import org.telegram.messenger.R$string;
 
 public class BoostRepository {
 
@@ -937,5 +958,10 @@ public class BoostRepository {
         } else if (tLObject instanceof TLRPC.payments_GiveawayInfo) {
             callback2.run((TLRPC.payments_GiveawayInfo) tLObject);
         }
+    }
+
+
+public static void J(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.List p2, org.telegram.messenger.Utilities.Callback p3) {
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$loadGiftOptions$32(p0, p1, p2, p3);
     }
 }

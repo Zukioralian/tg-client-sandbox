@@ -226,6 +226,87 @@ import java.util.Iterator;
 import org.telegram.ui.Opexgram.j20;
 import org.telegram.ui.Opexgram.o20;
 import org.telegram.ui.Opexgram.g10;
+import android.graphics.RecordingCanvas;
+import android.util.Property;
+import android.view.TextureView;
+import android.view.ViewPropertyAnimator;
+import androidx.car.app.hardware.info.EnergyProfile;
+import org.telegram.ui.Opexgram.ac2;
+import org.telegram.ui.Opexgram.az;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.bx6;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.dc2;
+import org.telegram.ui.Opexgram.e20;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.ec2;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.f9;
+import org.telegram.ui.Opexgram.fc2;
+import org.telegram.ui.Opexgram.fx2;
+import org.telegram.ui.Opexgram.g40;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.h12;
+import org.telegram.ui.Opexgram.hc2;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.ic2;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.jc2;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.m72;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.nm;
+import org.telegram.ui.Opexgram.nq0;
+import org.telegram.ui.Opexgram.nr0;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oj1;
+import org.telegram.ui.Opexgram.pi1;
+import org.telegram.ui.Opexgram.py1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.r10;
+import org.telegram.ui.Opexgram.rj;
+import org.telegram.ui.Opexgram.rk0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.sr0;
+import org.telegram.ui.Opexgram.tb;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.ui1;
+import org.telegram.ui.Opexgram.v92;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.vz;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wb2;
+import org.telegram.ui.Opexgram.x01;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xy;
+import org.telegram.ui.Opexgram.yb2;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.zb2;
+import org.telegram.ui.Opexgram.zr0;
+import j$.util.Collection;
+import j$.util.Objects;
+import java.util.Collection;
+import java.util.WeakHashMap;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.GroupCallActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PinchToZoomHelper;
+import org.webrtc.MediaStreamTrack;
 
 public class GroupCallActivity extends BottomSheet implements NotificationCenter.NotificationCenterDelegate, VoIPService.StateListener, FactorAnimator.Target {
 
@@ -10730,5 +10811,15 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
         sharedInstance.setMicMute(false, false, true);
         sharedInstance.switchToSpeaker();
         updateState(true, true);
+    }
+
+
+public static void M0(org.telegram.ui.GroupCallActivity p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$processSelectedOption$69(p1, p2, p3);
+    }
+
+
+public static void s1(org.telegram.ui.GroupCallActivity p0, int p1, boolean p2, org.telegram.tgnet.TLObject p3, org.telegram.tgnet.TLRPC.TL_error p4) {
+        p0.lambda$getLink$59(p1, p2, p3, p4);
     }
 }

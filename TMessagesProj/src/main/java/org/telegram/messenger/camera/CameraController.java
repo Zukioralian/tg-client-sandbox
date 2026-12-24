@@ -48,6 +48,21 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import org.telegram.messenger.voip.CallAudioDevice;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.d7;
+import org.telegram.ui.Opexgram.h80;
+import org.telegram.ui.Opexgram.i80;
+import org.telegram.ui.Opexgram.j80;
+import org.telegram.ui.Opexgram.k80;
+import org.telegram.ui.Opexgram.l;
+import org.telegram.ui.Opexgram.mm;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.n;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.v20;
+import java.io.Serializable;
+import org.telegram.messenger.camera.CameraController;
 
 public class CameraController implements MediaRecorder.OnInfoListener {
 
@@ -1048,5 +1063,10 @@ public class CameraController implements MediaRecorder.OnInfoListener {
             }
             FileLog.e(e);
         }
+    }
+
+
+public static void r(org.telegram.messenger.camera.CameraController p0, org.telegram.messenger.camera.CameraSession p1, java.lang.Runnable p2, android.graphics.SurfaceTexture p3, java.lang.Runnable p4) {
+        p0.lambda$open$10(p1, p2, p3, p4);
     }
 }

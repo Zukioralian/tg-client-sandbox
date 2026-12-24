@@ -61,6 +61,23 @@ import org.telegram.ui.LaunchActivity;
 
 import java.util.ArrayList;
 import android.view.KeyEvent;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.js0;
+import org.telegram.ui.Opexgram.ls0;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.ms0;
+import org.telegram.ui.Opexgram.os0;
+import org.telegram.ui.Opexgram.ps0;
+import org.telegram.ui.Opexgram.ur0;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.z4;
+import java.util.HashMap;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.Business.ChatbotsActivity;
 
 public class ChatbotsActivity extends BaseFragment {
 
@@ -910,5 +927,10 @@ public class ChatbotsActivity extends BaseFragment {
         }
         updateSearchLoading();
         return true;
+    }
+
+
+public static void l(org.telegram.ui.Business.ChatbotsActivity p0, org.telegram.tgnet.TLRPC.Updates p1) {
+        p0.lambda$processDone$18(p1);
     }
 }

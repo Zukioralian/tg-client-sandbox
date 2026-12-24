@@ -710,7 +710,7 @@ public final class FeedTelemetry {
             env.post(flush, delay);
         }
 
-        private void flush() {
+        public void flush() {
             timer = cuttable = false;
             if (sending) return;
             load();

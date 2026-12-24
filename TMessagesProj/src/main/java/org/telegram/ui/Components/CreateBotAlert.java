@@ -54,6 +54,28 @@ import java.util.Collections;
 import java.util.Locale;
 import java.util.Set;
 import java.util.TreeSet;
+import android.content.DialogInterface;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.aa4;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.gq0;
+import org.telegram.ui.Opexgram.i30;
+import org.telegram.ui.Opexgram.js0;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oz0;
+import org.telegram.ui.Opexgram.p31;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.qb;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x4;
+import org.telegram.ui.Opexgram.xl4;
+import java.lang.ref.WeakReference;
+import java.util.HashSet;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.Components.CreateBotAlert;
 
 public class CreateBotAlert {
 
@@ -605,5 +627,25 @@ public class CreateBotAlert {
             }, index, index + "@BotFather".length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return s;
+    }
+
+
+public static boolean c(org.telegram.ui.Opexgram.r31 p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
+        return org.telegram.ui.Components.CreateBotAlert.lambda$show$12(p0, p1, p2, p3);
+    }
+
+
+public static void o(org.telegram.ui.ActionBar.BottomSheet p0, android.content.Context p1) {
+        org.telegram.ui.Components.CreateBotAlert.lambda$show$9(p0, p1);
+    }
+
+
+public static boolean i(org.telegram.ui.Cells.EditTextCell p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
+        return org.telegram.ui.Components.CreateBotAlert.lambda$show$0(p0, p1, p2, p3);
+    }
+
+
+public static void b(org.telegram.ui.Cells.EditTextCell p0, java.util.TreeSet p1) {
+        org.telegram.ui.Components.CreateBotAlert.lambda$show$4(p0, p1);
     }
 }

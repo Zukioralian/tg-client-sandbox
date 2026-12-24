@@ -61,7 +61,7 @@ public final class o43 extends View {
     public final Matrix P0;
     public long[] Q;
     public boolean Q0;
-    public float[] R;
+    public float[] R1;
     public LinearGradient R0;
     public float[] S;
     public int S0;
@@ -773,14 +773,14 @@ public final class o43 extends View {
                         this.V = -1;
                         this.e0 = 0;
                         if (this.N > 0.0f && row < this.G.a.size()) {
-                            a43 lyricLine = this.G.a.get(row);
+                            a43 lyricLine = (a43) this.G.a.get(row);
                             int[] ranges = b43.c(lyricLine.c);
                             int count = ranges.length / 2;
                             if (count > 0) {
                                 if (this.P == null || this.P.length < count + 1) {
                                     this.P = new float[count + 1];
                                     this.Q = new long[count + 1];
-                                    this.R = new float[count + 1];
+                                    this.R1 = new float[count + 1];
                                     this.S = new float[count + 1];
                                     this.T = new int[count + 1];
                                 }
@@ -806,7 +806,7 @@ public final class o43 extends View {
                                     int end = ranges[(range << 1) + 1];
                                     float endHorizontal = end > start && layout.getLineForOffset(end - 1) == lineIndex
                                             ? layout.getPrimaryHorizontal(end) : horizontal;
-                                    this.R[range] = Math.max(layout.getLineLeft(lineIndex), Math.min(layout.getLineRight(lineIndex), Math.min(horizontal, endHorizontal)));
+                                    this.R1[range] = Math.max(layout.getLineLeft(lineIndex), Math.min(layout.getLineRight(lineIndex), Math.min(horizontal, endHorizontal)));
                                     this.S[range] = Math.max(layout.getLineLeft(lineIndex), Math.min(layout.getLineRight(lineIndex), Math.max(horizontal, endHorizontal)));
                                     this.T[range] = this.e0;
                                     if (!rtlParagraph && endHorizontal > horizontal) {

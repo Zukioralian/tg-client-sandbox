@@ -43,6 +43,48 @@ import org.telegram.ui.Stars.StarsIntroActivity;
 import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.TON.GramEarningsWithdraw;
 import org.telegram.ui.Wallet.WalletActivity;
+import android.os.SystemClock;
+import android.text.style.StrikethroughSpan;
+import org.telegram.ui.Opexgram.ax0;
+import org.telegram.ui.Opexgram.bc0;
+import org.telegram.ui.Opexgram.d64;
+import org.telegram.ui.Opexgram.fy2;
+import org.telegram.ui.Opexgram.gi0;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.gj0;
+import org.telegram.ui.Opexgram.hj0;
+import org.telegram.ui.Opexgram.k72;
+import org.telegram.ui.Opexgram.ki0;
+import org.telegram.ui.Opexgram.l64;
+import org.telegram.ui.Opexgram.m64;
+import org.telegram.ui.Opexgram.m81;
+import org.telegram.ui.Opexgram.n64;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.q64;
+import org.telegram.ui.Opexgram.sq0;
+import org.telegram.ui.Opexgram.uq0;
+import org.telegram.ui.Opexgram.vs2;
+import org.telegram.ui.Opexgram.w;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xt3;
+import org.telegram.ui.Opexgram.xx1;
+import org.telegram.ui.Opexgram.y9;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Emoji;
+import org.telegram.messenger.MessageObject;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ButtonSpan;
+import org.telegram.ui.Components.TableView;
+import org.telegram.ui.Gifts.OnchainGiftSale;
+import org.telegram.ui.Stars.StarGiftSheet;
 
 /**
  * On-chain Fragment listings of unique gifts (layer 234): buying a lot, listing a gift from the wallet, changing a
@@ -985,5 +1027,10 @@ public class OnchainGiftSale {
             return
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Gifts.OnchainGiftSale.lambda$quoteStarsLot$14(org.telegram.messenger.Utilities$Callback, org.telegram.messenger.Utilities$Callback2, org.telegram.tgnet.tl.TL_stars$TL_starGiftUnique, org.telegram.tgnet.tl.TL_stars$StarGiftOnchainSalePayload, org.telegram.tgnet.TLRPC$TL_error):void");
+    }
+
+
+public static void x(java.lang.Runnable p0, org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique p1, java.lang.String p2, int p3) {
+        org.telegram.ui.Gifts.OnchainGiftSale.lambda$cancel$23(p0, p1, p2, p3);
     }
 }

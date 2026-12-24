@@ -196,7 +196,7 @@ public class FeedRefreshLayout extends FrameLayout implements Theme.Colorable {
         }
     }
 
-    private void resetIndicator() {
+    public void resetIndicator() {
         indicator.setVisibility(INVISIBLE);
         indicator.setTranslationY(-dp(48));
         indicator.setAlpha(0);

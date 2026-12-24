@@ -57,6 +57,9 @@ import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.ui.Business.ChatbotSheet;
 import org.telegram.ui.Opexgram.j20;
+import org.telegram.ui.Opexgram.ur0;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 public class ChatbotSheet extends BottomSheetWithRecyclerListView {
 
@@ -416,5 +419,10 @@ public static void r0(org.telegram.ui.Business.ChatbotSheet p0, java.lang.Runnab
             universalAdapter.update(true);
         }
         checkDone(true);
+    }
+
+
+public static void q0(org.telegram.ui.Business.ChatbotSheet p0, java.lang.Runnable p1) {
+        p0.lambda$new$2(p1);
     }
 }

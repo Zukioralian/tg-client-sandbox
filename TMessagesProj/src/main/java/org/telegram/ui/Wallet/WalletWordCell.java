@@ -418,7 +418,7 @@ public class WalletWordCell extends FrameLayout {
         positionTooltip();
     }
 
-    private void updateTooltipPosition() {
+    public void updateTooltipPosition() {
         if (tooltip != null && tooltip.isShowing()) {
             positionTooltip();
         }

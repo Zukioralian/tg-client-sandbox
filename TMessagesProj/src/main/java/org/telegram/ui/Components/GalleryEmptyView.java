@@ -21,6 +21,15 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
+import android.graphics.Paint;
+import android.view.View;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.ii;
+import java.util.ArrayList;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
 
 @SuppressLint("ViewConstructor")
 public class GalleryEmptyView extends LinearLayout {
@@ -138,5 +147,10 @@ public class GalleryEmptyView extends LinearLayout {
         ThemeBind.textColor(titleTextView, Theme.key_windowBackgroundWhiteBlackText);
         ThemeBind.textColor(subtitleTextView, Theme.key_emptyListPlaceholder);
         galleryAccessButton.updateColors();
+    }
+
+
+public static void b(org.telegram.ui.Components.GalleryEmptyView p0, org.telegram.messenger.Utilities.Callback p1, android.view.View p2) {
+        p0.lambda$doOnEmojiButton$2(p1, p2);
     }
 }

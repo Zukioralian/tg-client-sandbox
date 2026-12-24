@@ -69,6 +69,31 @@ import java.util.ArrayList;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.core.BitwiseUtils;
+import android.graphics.RectF;
+import android.text.TextWatcher;
+import org.telegram.ui.Opexgram.ai;
+import org.telegram.ui.Opexgram.dl5;
+import org.telegram.ui.Opexgram.e10;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.h30;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.iw7;
+import org.telegram.ui.Opexgram.nk5;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.pn5;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.qn5;
+import org.telegram.ui.Opexgram.rn5;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.BottomSheet;
 
 public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate, DownloadController.FileDownloadProgressListener, FactorAnimator.Target {
 
@@ -771,5 +796,10 @@ public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void l0(org.telegram.ui.Stories.recorder.SelectAudioAlert p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$loadSharedAudio$4(p1, p2);
     }
 }

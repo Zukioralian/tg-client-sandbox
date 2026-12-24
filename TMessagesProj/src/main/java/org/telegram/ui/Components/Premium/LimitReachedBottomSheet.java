@@ -117,6 +117,38 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import android.graphics.RectF;
+import android.util.Property;
+import androidx.car.app.navigation.model.Maneuver;
+import androidx.recyclerview.widget.q;
+import org.telegram.ui.Opexgram.av2;
+import org.telegram.ui.Opexgram.b8;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.ct2;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.n4;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.os2;
+import org.telegram.ui.Opexgram.pi1;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu2;
+import org.telegram.ui.Opexgram.yu2;
+import org.telegram.ui.Opexgram.zu2;
+import java.util.Iterator;
+import org.telegram.messenger.AppGlobalConfig;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.BottomSheet;
+import org.telegram.ui.Components.AnimatedTextView;
+import org.telegram.ui.Components.Premium.LimitReachedBottomSheet;
+import org.telegram.ui.Components.Premium.PremiumGradient;
 
 public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
     public static final int TYPE_PIN_DIALOGS = 0;
@@ -3066,5 +3098,130 @@ public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView imp
                 updateButton();
             }
         }
+    }
+
+
+public static void F0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet p0, android.content.Context p1, android.view.View p2) {
+        p0.lambda$onViewCreated$12(p1, p2);
+    }
+
+
+    public void lambda$onViewCreated$12(Context context, View view) {
+        int i = this.type;
+        if (i == 11 || i == 34) {
+            return;
+        }
+        if (i != 19 && i != 32 && !isMiniBoostBtnForAdminAvailable()) {
+            int i2 = this.type;
+            if (i2 == 18 || i2 == 20 || i2 == 24 || i2 == 25 || i2 == 26 || i2 == 29 || i2 == 22 || i2 == 23 || i2 == 21 || i2 == 27 || i2 == 28 || i2 == 30 || i2 == 35) {
+                AndroidUtilities.addToClipboard(getBoostLink());
+                lambda$new$0();
+                return;
+            }
+            if (UserConfig.getInstance(this.currentAccount).isPremium() || MessagesController.getInstance(this.currentAccount).premiumFeaturesBlocked() || this.isVeryLargeFile) {
+                lambda$new$0();
+                return;
+            }
+            BaseFragment baseFragment = this.parentFragment;
+            if (baseFragment != null) {
+                if (baseFragment.getVisibleDialog() != null) {
+                    this.parentFragment.getVisibleDialog().dismiss();
+                }
+                this.parentFragment.presentFragment(new PremiumPreviewFragment(limitTypeToServerString(this.type)));
+                Runnable runnable = this.onShowPremiumScreenRunnable;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                lambda$new$0();
+                return;
+            }
+            return;
+        }
+        ChannelBoostsController.CanApplyBoost canApplyBoost = this.canApplyBoost;
+        byte b = 0;
+        if (canApplyBoost.empty) {
+            if (UserConfig.getInstance(this.currentAccount).isPremium() && BoostRepository.isMultiBoostsAvailable()) {
+                BoostDialogs.showMoreBoostsNeeded(this.dialogId, this);
+                return;
+            }
+            AlertDialog.Builder builder = new AlertDialog.Builder(context, this.resourcesProvider);
+            builder.setTitle(LocaleController.getString(R.string.PremiumNeeded));
+            builder.setMessage(AndroidUtilities.replaceTags(LocaleController.getString(isGroup() ? R.string.PremiumNeededForBoostingGroup : R.string.PremiumNeededForBoosting)));
+            builder.setPositiveButton(LocaleController.getString(R.string.CheckPhoneNumberYes), new av2(this, b));
+            builder.setNegativeButton(LocaleController.getString(R.string.Cancel), new bq2((byte) 6));
+            builder.show();
+            return;
+        }
+        if (!canApplyBoost.canApply) {
+            int i3 = canApplyBoost.floodWait;
+            if (i3 != 0) {
+                BoostDialogs.showFloodWait(i3);
+                return;
+            }
+            return;
+        }
+        byte b2 = 1;
+        if (canApplyBoost.replaceDialogId == 0) {
+            if (!canApplyBoost.needSelector || !BoostRepository.isMultiBoostsAvailable()) {
+                boostChannel();
+                return;
+            }
+            this.lockInvalidation = true;
+            this.limitPreviewView.invalidationEnabled = false;
+            BaseFragment baseFragment2 = getBaseFragment();
+            ChannelBoostsController.CanApplyBoost canApplyBoost2 = this.canApplyBoost;
+            ReassignBoostBottomSheet.show(baseFragment2, canApplyBoost2.myBoosts, canApplyBoost2.currentChat).setOnHideListener(new b8(this, (byte) 14));
+            return;
+        }
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        BackupImageView backupImageView = new BackupImageView(getContext());
+        backupImageView.setRoundRadius(AndroidUtilities.dp(30.0f));
+        frameLayout.addView(backupImageView, LayoutHelper.createFrame(60, 60.0f));
+        frameLayout.setClipChildren(false);
+        final Paint paint = new Paint(1);
+        paint.setColor(Theme.getColor(Theme.key_dialogBackground));
+        final Drawable drawable = getContext().getDrawable(R.drawable.filled_limit_boost);
+        frameLayout.addView(new View(getContext()) { // from class: org.telegram.ui.Components.Premium.LimitReachedBottomSheet.3
+            @Override // android.view.View
+            public void onDraw(Canvas canvas) {
+                float measuredWidth = getMeasuredWidth() / 2.0f;
+                float measuredHeight = getMeasuredHeight() / 2.0f;
+                canvas.drawCircle(measuredWidth, measuredHeight, getMeasuredWidth() / 2.0f, paint);
+                PremiumGradient.getInstance().updateMainGradientMatrix(0, 0, getMeasuredWidth(), getMeasuredHeight(), -AndroidUtilities.dp(10.0f), 0.0f);
+                canvas.drawCircle(measuredWidth, measuredHeight, (getMeasuredWidth() / 2.0f) - AndroidUtilities.dp(2.0f), PremiumGradient.getInstance().getMainGradientPaint());
+                float dp = AndroidUtilities.dp(18.0f) / 2.0f;
+                drawable.setBounds((int) (measuredWidth - dp), (int) (measuredHeight - dp), (int) (measuredWidth + dp), (int) (measuredHeight + dp));
+                drawable.draw(canvas);
+            }
+        }, LayoutHelper.createFrame(28, 28.0f, 0, 34.0f, 34.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(getContext());
+        imageView.setImageResource(R.drawable.msg_arrow_avatar);
+        ThemeBind.colorFilter(imageView, Theme.key_windowBackgroundWhiteGrayIcon, PorterDuff.Mode.SRC_ATOP);
+        frameLayout.addView(imageView, LayoutHelper.createFrame(24, 24, 17));
+        BackupImageView backupImageView2 = new BackupImageView(getContext());
+        backupImageView2.setRoundRadius(AndroidUtilities.dp(30.0f));
+        frameLayout.addView(backupImageView2, LayoutHelper.createFrame(60, 60.0f, 0, 96.0f, 0.0f, 0.0f, 0.0f));
+        FrameLayout frameLayout2 = new FrameLayout(getContext());
+        frameLayout2.addView(frameLayout, LayoutHelper.createFrame(-2, 60, 1));
+        frameLayout2.setClipChildren(false);
+        TextView textView = new TextView(context);
+        textView.setLetterSpacing(0.025f);
+        ThemeBind.textColor(textView, Theme.key_dialogTextBlack);
+        textView.setTextSize(1, 16.0f);
+        frameLayout2.addView(textView, LayoutHelper.createLinear(-1, -2, 0, 24, 80, 24, 0));
+        AvatarDrawable avatarDrawable = new AvatarDrawable();
+        TLRPC.Chat chat = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(-this.canApplyBoost.replaceDialogId));
+        avatarDrawable.setInfo(this.currentAccount, chat);
+        backupImageView.setForUserOrChat(chat, avatarDrawable);
+        AvatarDrawable avatarDrawable2 = new AvatarDrawable();
+        TLRPC.Chat chat2 = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(-this.dialogId));
+        avatarDrawable2.setInfo(this.currentAccount, chat2);
+        backupImageView2.setForUserOrChat(chat2, avatarDrawable2);
+        AlertDialog.Builder builder2 = new AlertDialog.Builder(context);
+        builder2.setView(frameLayout2);
+        textView.setText(AndroidUtilities.replaceTags(LocaleController.formatString("ReplaceBoostChannelDescription", R.string.ReplaceBoostChannelDescription, chat.title, chat2.title)));
+        builder2.setPositiveButton(LocaleController.getString(R.string.Replace), new av2(this, b2));
+        builder2.setNegativeButton(LocaleController.getString(R.string.Cancel), new bq2((byte) 7));
+        builder2.show();
     }
 }

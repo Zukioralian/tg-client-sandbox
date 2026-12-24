@@ -26,6 +26,40 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.TimeInterpolator;
+import android.animation.ValueAnimator;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.RecordingCanvas;
+import android.graphics.Region;
+import android.graphics.RenderEffect;
+import android.graphics.RenderNode;
+import android.graphics.Shader;
+import android.os.Build;
+import android.widget.ScrollView;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.ky;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.v62;
+import org.telegram.ui.Opexgram.w62;
+import org.telegram.ui.Opexgram.x40;
+import org.telegram.ui.Opexgram.x62;
+import org.telegram.ui.Opexgram.x93;
+import java.util.List;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
+import org.telegram.ui.Components.c0;
+import org.telegram.ui.Gifts.GiftMarketMorphMenu;
 
 public class GiftMarketMorphMenu extends FrameLayout {
 
@@ -619,5 +653,10 @@ public class GiftMarketMorphMenu extends FrameLayout {
         rim.setAlpha((int) (android.graphics.Color.alpha(rimColor) * pc));
         AndroidUtilities.rectTmp.set(cur.left + dp(.33f), cur.top + dp(.33f), cur.right - dp(.33f), cur.bottom - dp(.33f));
         canvas.drawRoundRect(AndroidUtilities.rectTmp, r, r, rim);
+    }
+
+
+public static void d(org.telegram.ui.Gifts.GiftMarketMorphMenu p0) {
+        p0.lambda$close$8();
     }
 }

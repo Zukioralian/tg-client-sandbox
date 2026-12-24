@@ -2,6 +2,9 @@ package org.telegram.ui.Opexgram;
 
 import android.app.Activity;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import com.google.android.gms.tasks.OnFailureListener;
+import org.telegram.ui.Components.Paint.Views.PhotoView;
 import android.text.TextUtils;
 import java.io.File;
 import java.util.ArrayList;
@@ -16,7 +19,7 @@ import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 
-public final /* synthetic */ class e94 implements AlertDialog.OnButtonClickListener {
+public final /* synthetic */ class e94 implements AlertDialog.OnButtonClickListener, OnFailureListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -25,6 +28,11 @@ public final /* synthetic */ class e94 implements AlertDialog.OnButtonClickListe
         this.a = b;
         this.b = obj;
         this.c = obj2;
+    }
+
+    @Override
+    public final void onFailure(Exception exc) {
+        ((PhotoView) this.b).lambda$segmentImage$3((Bitmap) this.c, exc);
     }
 
     @Override

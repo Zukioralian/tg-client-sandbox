@@ -37,6 +37,17 @@ import org.telegram.ui.Stars.BalanceCloud;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import org.telegram.ui.Wallet.WalletActivity;
 import android.view.View;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.j43;
+import org.telegram.ui.Opexgram.n53;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
 
 /**
  * The price of a gift listed on Fragment from the built-in wallet (layer 234), in the style of "Offer to Buy"
@@ -267,5 +278,10 @@ public class OnchainSellPriceSheet extends BottomSheet {
         if (safeLastFragment != null) {
             safeLastFragment.presentFragment(new WalletActivity());
         }
+    }
+
+
+public static void k0(org.telegram.ui.Gifts.OnchainSellPriceSheet p0, org.telegram.messenger.Utilities.Callback p1, android.view.View p2) {
+        p0.lambda$new$0(p1, p2);
     }
 }

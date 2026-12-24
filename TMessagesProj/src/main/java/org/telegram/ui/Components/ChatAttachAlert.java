@@ -273,6 +273,20 @@ import org.telegram.ui.Components.poll.PollAttachedMediaPack;
 import org.telegram.ui.TopicsFragment;
 import org.telegram.ui.bots.BotSensors;
 import org.telegram.ui.Opexgram.fk0;
+import org.telegram.ui.Opexgram.a10;
+import org.telegram.ui.Opexgram.e10;
+import org.telegram.ui.Opexgram.gk0;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.j5;
+import org.telegram.ui.Opexgram.mk0;
+import org.telegram.ui.Opexgram.nk0;
+import org.telegram.ui.Opexgram.ok0;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.x40;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.bots.BotWebViewMenuContainer$ActionBarColorsAnimating;
 
 public class ChatAttachAlert extends AttachSheetDialog implements NotificationCenter.NotificationCenterDelegate, BottomSheet.BottomSheetDelegateInterface, FactorAnimator.Target {
 
@@ -9840,5 +9854,20 @@ public static void I0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
             actionBarMenuSubItem.setSubtext(null);
             this.messageSendPreview.setStars(0L);
         }
+    }
+
+
+public static void z0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.ui.ChatActivity p1) {
+        p0.lambda$showCaptionLimitBulletin$41(p1);
+    }
+
+
+public static void l1(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.ui.Components.EditTextBoldCursor p1) {
+        p0.lambda$focusWhenShown$63(p1);
+    }
+
+
+public static void P0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.ui.Stories.recorder.HintView2 p1) {
+        p0.lambda$showMotionHint$67(p1);
     }
 }

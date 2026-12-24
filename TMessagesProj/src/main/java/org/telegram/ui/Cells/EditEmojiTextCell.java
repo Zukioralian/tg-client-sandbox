@@ -43,6 +43,11 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.SizeNotifierFrameLayout;
 import org.telegram.ui.Components.TextStyleSpan;
 import org.telegram.ui.Components.TypefaceSpan;
+import org.telegram.ui.Opexgram.i31;
+import java.util.HashSet;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
 
 public class EditEmojiTextCell extends FrameLayout implements Theme.Colorable {
 
@@ -340,5 +345,10 @@ public class EditEmojiTextCell extends FrameLayout implements Theme.Colorable {
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         super.onMeasure(MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY), heightMeasureSpec);
+    }
+
+
+public static void a(org.telegram.ui.Cells.EditEmojiTextCell p0) {
+        p0.lambda$hideKeyboardOnEnter$0();
     }
 }

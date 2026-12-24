@@ -30,6 +30,20 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
+import android.graphics.Color;
+import android.util.SparseIntArray;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.fw3;
+import org.telegram.ui.Opexgram.hw3;
+import org.telegram.ui.Opexgram.js0;
+import org.telegram.ui.Opexgram.s80;
+import org.telegram.ui.Opexgram.ub0;
+import org.telegram.ui.Opexgram.v72;
+import org.telegram.ui.Opexgram.wb0;
+import org.telegram.tgnet.TLObject;
+import org.telegram.utils.code.highlight.CodeHighlighting;
+import org.telegram.utils.code.highlight.PrismaHighlighter;
+import org.telegram.utils.code.highlight.PrismaHighlightingService;
 
 /** Drop-in adapter for Telegram Android's CodeHighlighting public API. */
 public class CodeHighlighting {
@@ -574,5 +588,10 @@ public class CodeHighlighting {
     private static Object copySyntaxSpan(Object span) {
         if (span instanceof ColorSpan) return new ColorSpan(((ColorSpan) span).group);
         return new SyntaxFontSpan(((SyntaxFontSpan) span).flags);
+    }
+
+
+public static void h(org.telegram.messenger.Utilities.Callback p0, android.text.SpannableString p1) {
+        org.telegram.utils.code.highlight.CodeHighlighting.lambda$highlightEditable$1(p0, p1);
     }
 }

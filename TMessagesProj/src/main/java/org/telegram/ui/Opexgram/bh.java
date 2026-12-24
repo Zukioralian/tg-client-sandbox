@@ -55,7 +55,7 @@ public final class bh extends Spinner {
             this.b = context;
         }
         int i = -1;
-        TypedArray typedArray = null;
+        typedArray = null;
         try {
             typedArray = context.obtainStyledAttributes(attributeSet, n, 2130968938, 0);
             if (typedArray.hasValue(0)) {

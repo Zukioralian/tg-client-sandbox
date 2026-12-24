@@ -48,6 +48,15 @@ import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.a85;
+import org.telegram.ui.Opexgram.js4;
+import org.telegram.ui.Opexgram.ld5;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.w35;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
 
 public class SearchAdsInfoBottomSheet extends BottomSheetWithRecyclerListView {
 
@@ -223,4 +232,9 @@ public class SearchAdsInfoBottomSheet extends BottomSheetWithRecyclerListView {
         items.add(UItem.asCustom(customView));
     }
 
+
+
+public static void m0(org.telegram.ui.SearchAdsInfoBottomSheet p0) {
+        p0.lambda$new$1();
+    }
 }

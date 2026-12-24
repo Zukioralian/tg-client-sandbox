@@ -85,6 +85,28 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.iz5;
+import org.telegram.ui.Opexgram.jv5;
+import org.telegram.ui.Opexgram.os6;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.ss6;
+import org.telegram.ui.Opexgram.ts6;
+import org.telegram.ui.Opexgram.v65;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w66;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yb;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.ym1;
+import java.util.Iterator;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet;
 
 public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1168,5 +1190,10 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
             }
         }
         updateList(true, true);
+    }
+
+
+public static boolean z0(org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet p0, int p1, android.view.View p2, int p3, float p4, float p5) {
+        return p0.lambda$new$11(p1, p2, p3, p4, p5);
     }
 }

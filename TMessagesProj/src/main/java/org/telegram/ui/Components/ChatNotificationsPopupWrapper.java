@@ -29,6 +29,26 @@ import org.telegram.ui.ProfileNotificationsActivity;
 
 import java.util.HashSet;
 import org.telegram.ui.Opexgram.oo;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.a00;
+import org.telegram.ui.Opexgram.bj;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.kq;
+import org.telegram.ui.Opexgram.mq;
+import org.telegram.ui.Opexgram.rh0;
+import org.telegram.ui.Opexgram.sq0;
+import org.telegram.ui.Opexgram.tq0;
+import org.telegram.ui.Opexgram.uh0;
+import org.telegram.ui.Opexgram.uq0;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yb;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ChatNotificationsPopupWrapper;
 
 public class ChatNotificationsPopupWrapper {
 
@@ -517,5 +537,15 @@ public class ChatNotificationsPopupWrapper {
             this.topicsExceptionsTextView.setVisibility(0);
             this.topicsExceptionsTextView.setText(AndroidUtilities.replaceSingleTag(LocaleController.formatPluralString("TopicNotificationsExceptions", hashSet.size(), new Object[0]), Theme.key_windowBackgroundWhiteBlueText, 1, null));
         }
+    }
+
+
+public static void r(int p0, org.telegram.messenger.Utilities.Callback p1, boolean p2, int p3, int p4) {
+        org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$addAsItemOptions$15(p0, p1, p2, p3, p4);
+    }
+
+
+public static void s(int p0, org.telegram.ui.Components.ChatNotificationsPopupWrapper.Callback p1, boolean p2, int p3, int p4) {
+        org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$new$5(p0, p1, p2, p3, p4);
     }
 }

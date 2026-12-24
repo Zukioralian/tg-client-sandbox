@@ -21,6 +21,12 @@ import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.StatisticActivity;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.r62;
+import org.telegram.messenger.FileLog;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
 
 public class PollStatisticsBottomSheet extends BottomSheetWithRecyclerListView {
 
@@ -92,5 +98,10 @@ public class PollStatisticsBottomSheet extends BottomSheetWithRecyclerListView {
             items.add(UItem.asSpace(dp(12)));
             items.add(UItem.asChart(StatisticActivity.VIEW_TYPE_LINEAR, 0, chartViewData));
         }
+    }
+
+
+public static void m0(org.telegram.ui.Components.poll.sheets.PollStatisticsBottomSheet p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
     }
 }

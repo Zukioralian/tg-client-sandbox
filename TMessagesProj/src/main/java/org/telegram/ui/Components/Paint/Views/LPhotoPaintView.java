@@ -156,6 +156,31 @@ import org.telegram.ui.Components.Paint.Views.PaintTextOptionsView;
 import org.telegram.ui.Components.Paint.Views.PaintToolsView;
 import org.telegram.ui.Components.Paint.Views.PaintWeightChooserView;
 import org.telegram.ui.Components.TrendingStickersLayout;
+import org.telegram.ui.Opexgram.a5;
+import org.telegram.ui.Opexgram.ar2;
+import org.telegram.ui.Opexgram.br2;
+import org.telegram.ui.Opexgram.bt1;
+import org.telegram.ui.Opexgram.c4;
+import org.telegram.ui.Opexgram.ct1;
+import org.telegram.ui.Opexgram.dt1;
+import org.telegram.ui.Opexgram.f8;
+import org.telegram.ui.Opexgram.h30;
+import org.telegram.ui.Opexgram.o90;
+import org.telegram.ui.Opexgram.oq2;
+import org.telegram.ui.Opexgram.qq2;
+import org.telegram.ui.Opexgram.sq2;
+import org.telegram.ui.Opexgram.t4;
+import org.telegram.ui.Opexgram.tq2;
+import org.telegram.ui.Opexgram.uq2;
+import org.telegram.ui.Opexgram.vq2;
+import org.telegram.ui.Opexgram.w4;
+import org.telegram.ui.Opexgram.xq2;
+import org.telegram.ui.Opexgram.yn;
+import org.telegram.ui.Opexgram.yq2;
+import org.telegram.ui.Opexgram.zi;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
 
 public class LPhotoPaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPaintView, PaintToolsView.Delegate, EntityView.EntityViewDelegate, PaintTextOptionsView.Delegate, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, NotificationCenter.NotificationCenterDelegate {
     public PaintCancelView cancelButton;
@@ -4149,5 +4174,20 @@ public static void o0() {
         this.textOptionsView.setTypeface(paintTypeface.getKey());
         onTypefaceSelected(paintTypeface);
         showTypefaceMenu(false);
+    }
+
+
+public static void O(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, org.telegram.ui.Components.Paint.Views.StickerView p1, android.view.View p2) {
+        p0.lambda$showMenuForEntity$40(p1, p2);
+    }
+
+
+public static void x0(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, org.telegram.ui.Components.Paint.Views.PhotoView p1, android.view.View p2) {
+        p0.lambda$showMenuForEntity$42(p1, p2);
+    }
+
+
+public static void S(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, org.telegram.ui.Components.Paint.Views.EntityView p1, android.view.View p2) {
+        p0.lambda$showMenuForEntity$38(p1, p2);
     }
 }

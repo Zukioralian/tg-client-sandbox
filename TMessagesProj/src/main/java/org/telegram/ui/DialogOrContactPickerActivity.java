@@ -45,6 +45,18 @@ import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.util.Property;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.gg1;
+import org.telegram.ui.Opexgram.hg1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.x01;
+import org.telegram.messenger.FileLog;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.ActionBar.INavigationLayout;
 
 public class DialogOrContactPickerActivity extends BaseFragment {
 
@@ -736,5 +748,10 @@ public class DialogOrContactPickerActivity extends BaseFragment {
         } catch (Exception e) {
             org.telegram.messenger.FileLog.e(e);
         }
+    }
+
+
+public static void g(org.telegram.ui.DialogOrContactPickerActivity p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$showBlockAlert$3(p1, p2, p3);
     }
 }

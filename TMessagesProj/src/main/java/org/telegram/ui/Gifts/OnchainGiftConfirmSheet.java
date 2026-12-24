@@ -33,6 +33,20 @@ import org.telegram.ui.Components.TextHelper;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.tgnet.tl.TL_wallet;
+import android.graphics.PorterDuff;
+import org.telegram.ui.Opexgram.b04;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.w;
+import org.telegram.ui.Opexgram.z54;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Gifts.GiftSheet;
+import org.telegram.ui.Gifts.OnchainGiftConfirmSheet;
+import org.telegram.ui.Stars.StarsController;
 
 /**
  * Confirmation of an on-chain gift operation signed by the built-in wallet (designs "Confirm Offer",
@@ -486,5 +500,15 @@ public class OnchainGiftConfirmSheet extends BottomSheetLayouted {
             }
         }
         callback.run(Long.valueOf(j));
+    }
+
+
+public static void w0(org.telegram.ui.Gifts.OnchainGiftConfirmSheet p0, java.lang.Runnable p1, android.view.View p2) {
+        p0.lambda$setNegativeAction$3(p1, p2);
+    }
+
+
+public static void q0(org.telegram.ui.Gifts.OnchainGiftConfirmSheet p0, org.telegram.tgnet.tl.TL_wallet.walletTransaction p1, java.lang.String p2) {
+        p0.lambda$setMessage$4(p1, p2);
     }
 }

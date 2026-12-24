@@ -75,6 +75,19 @@ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 import org.telegram.utils.glass.GlassEngine;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.hr2;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yb;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.HashSet;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.INavigationLayout;
 
 public class LiteModeSettingsActivity extends BaseFragment {
 
@@ -1124,5 +1137,10 @@ public class LiteModeSettingsActivity extends BaseFragment {
 
         public /* synthetic */ void lambda$new$1(Boolean bool) {
         updateValues();
+    }
+
+
+public static int g(org.telegram.ui.LiteModeSettingsActivity p0, int p1) {
+        return p0.lambda$highlightRow$2(p1);
     }
 }

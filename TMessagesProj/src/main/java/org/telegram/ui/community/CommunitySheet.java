@@ -113,6 +113,17 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.community.CommunitySheet;
 import org.telegram.ui.community.CommunityUtils;
+import androidx.recyclerview.widget.q;
+import org.telegram.ui.Opexgram.nw0;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.vw0;
+import org.telegram.ui.Opexgram.wf0;
+import org.telegram.ui.Opexgram.ww0;
+import org.telegram.ui.Opexgram.xw0;
+import org.telegram.ui.Opexgram.yw0;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 public class CommunitySheet extends BottomSheet implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target, DialogCell.DialogCellDelegate {
 
@@ -1448,5 +1459,10 @@ public static void x0(org.telegram.ui.community.CommunitySheet p0, org.telegram.
 
     public /* synthetic */ void lambda$onClickChatToAdd$3(TLRPC.Chat chat, Boolean bool) {
         linkToCommunity(chat, this.communityId, bool.booleanValue());
+    }
+
+
+public static void r0(org.telegram.ui.community.CommunitySheet p0, org.telegram.ui.community.cells.CommunityPendingRequestCell.Data p1) {
+        p0.lambda$checkPendingRequestClick$7(p1);
     }
 }

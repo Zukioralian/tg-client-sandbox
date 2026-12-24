@@ -26,6 +26,14 @@ import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.e65;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.x4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
 
 public class ReportAlert extends BottomSheet {
 
@@ -151,5 +159,10 @@ public class ReportAlert extends BottomSheet {
 
     protected void onSend(int type, String message) {
 
+    }
+
+
+public static boolean k0(org.telegram.ui.Components.ReportAlert p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
+        return p0.lambda$new$0(p1, p2, p3);
     }
 }

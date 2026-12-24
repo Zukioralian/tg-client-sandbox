@@ -71,6 +71,11 @@ import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.Opexgram.l81;
+import org.telegram.ui.Opexgram.m81;
+import org.telegram.ui.Opexgram.v9;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
 
 public class DataSettingsActivity extends BaseFragment {
 
@@ -1032,5 +1037,10 @@ public static void m(org.telegram.ui.DataSettingsActivity p0, java.lang.String p
         builder2.setPositiveButton(LocaleController.getString(R.string.Proceed), new d9((Object) this, (Object) str, (Object) builder, (byte) 26));
         builder2.setNegativeButton(LocaleController.getString(R.string.Back), null);
         builder2.show();
+    }
+
+
+public static void o(org.telegram.ui.DataSettingsActivity p0, android.content.Context p1, android.view.View p2, int p3, float p4, float p5) {
+        p0.lambda$createView$9(p1, p2, p3, p4, p5);
     }
 }

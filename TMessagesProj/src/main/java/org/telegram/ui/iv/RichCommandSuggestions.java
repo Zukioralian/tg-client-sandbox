@@ -11,6 +11,10 @@ import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.a85;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.ui.iv.RichCommand;
 
 public class RichCommandSuggestions {
 
@@ -117,5 +121,10 @@ public class RichCommandSuggestions {
         if (backgroundCell != null) backgroundCell.setShowCommandBackground(false);
         backgroundCell = cell;
         if (backgroundCell != null) backgroundCell.setShowCommandBackground(true);
+    }
+
+
+public static void b(org.telegram.ui.iv.RichCommandSuggestions p0) {
+        p0.lambda$show$0();
     }
 }

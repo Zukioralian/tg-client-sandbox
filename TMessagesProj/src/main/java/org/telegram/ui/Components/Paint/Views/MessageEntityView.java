@@ -51,6 +51,20 @@ import org.telegram.ui.Stories.recorder.StoryEntry;
 
 import java.io.File;
 import java.util.ArrayList;
+import android.graphics.ColorFilter;
+import android.graphics.Point;
+import android.graphics.Rect;
+import androidx.recyclerview.widget.e;
+import androidx.recyclerview.widget.q;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.j43;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Paint.Views.EntityView;
 
 public class MessageEntityView extends EntityView {
 
@@ -1483,5 +1497,10 @@ public class MessageEntityView extends EntityView {
         newmsg.translatedText = msg.translatedText;
         newmsg.replyStory = msg.replyStory;
         return newmsg;
+    }
+
+
+public static void Q(org.telegram.ui.Components.Paint.Views.MessageEntityView p0, java.lang.Integer p1, java.lang.Integer p2) {
+        p0.lambda$new$2(p1, p2);
     }
 }

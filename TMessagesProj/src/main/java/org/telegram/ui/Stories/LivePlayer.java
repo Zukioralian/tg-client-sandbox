@@ -26,6 +26,13 @@ import org.telegram.tgnet.tl.TL_update;
 
 import java.util.ArrayList;
 import org.telegram.ui.Opexgram.dy2;
+import org.telegram.ui.Opexgram.ct2;
+import org.telegram.ui.Opexgram.cy2;
+import org.telegram.ui.Opexgram.ey2;
+import org.telegram.ui.Opexgram.fy2;
+import org.telegram.ui.Opexgram.wr2;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Stories.LiveCommentsView;
 
 /**
  * A live story's call as the story UI sees it: identity, joining and leaving, polling, call
@@ -606,5 +613,10 @@ public abstract class LivePlayer implements NotificationCenter.NotificationCente
             this.poll2Runnable = dy2Var;
             AndroidUtilities.runOnUIThread(dy2Var, pollingGroupCallInterval());
         }
+    }
+
+
+public static void n(org.telegram.ui.Stories.LivePlayer p0, int p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$poll$13(p1, p2, p3);
     }
 }

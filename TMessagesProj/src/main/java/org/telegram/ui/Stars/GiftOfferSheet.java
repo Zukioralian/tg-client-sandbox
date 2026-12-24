@@ -86,6 +86,31 @@ import org.telegram.ui.TON.TONIntroActivity;
 import java.util.ArrayList;
 import org.telegram.ui.Opexgram.o20;
 import org.telegram.ui.Opexgram.ui1;
+import android.graphics.drawable.Drawable;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.d0;
+import org.telegram.ui.Opexgram.gq0;
+import org.telegram.ui.Opexgram.lc;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.ob0;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.ql1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Opexgram.w;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$AmountLimits;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.ui.Stars.GiftOfferSheet;
+import org.telegram.ui.Stars.StarGiftSheet;
+import org.telegram.ui.Stars.StarsIntroActivity;
 
 /**
  * "Offer to Buy" for an off-chain gift: Stars or Grams through Telegram. Laid out like the on-chain one
@@ -817,5 +842,15 @@ public class GiftOfferSheet extends BottomSheet {
             MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396(updates, false);
         }
         AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) progress, (Object) alertDialog, (Object) updates, tL_error, (byte) 16));
+    }
+
+
+public static void s0(org.telegram.ui.Stars.GiftOfferSheet p0) {
+        p0.lambda$show$5();
+    }
+
+
+public static void l0(org.telegram.ui.Stars.GiftOfferSheet p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.ui.ActionBar.AlertDialog p2, org.telegram.tgnet.TLRPC.Updates p3, org.telegram.tgnet.TLRPC.TL_error p4) {
+        p0.lambda$openConfirmAlert$6(p1, p2, p3, p4);
     }
 }

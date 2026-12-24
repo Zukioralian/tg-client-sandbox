@@ -347,6 +347,32 @@ import org.telegram.ui.VoiceLive.VoiceLiveOverlay;
 import org.telegram.ui.Opexgram.y5;
 import org.telegram.ui.Opexgram.lj0;
 import org.telegram.ui.Opexgram.tj0;
+import org.telegram.ui.Opexgram.bk0;
+import org.telegram.ui.Opexgram.cj0;
+import org.telegram.ui.Opexgram.dj0;
+import org.telegram.ui.Opexgram.e20;
+import org.telegram.ui.Opexgram.ej0;
+import org.telegram.ui.Opexgram.fj0;
+import org.telegram.ui.Opexgram.gj0;
+import org.telegram.ui.Opexgram.hj0;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.j5;
+import org.telegram.ui.Opexgram.kj0;
+import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.nj0;
+import org.telegram.ui.Opexgram.o7;
+import org.telegram.ui.Opexgram.oj0;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.sj0;
+import org.telegram.ui.Opexgram.vj0;
+import org.telegram.ui.Opexgram.xj0;
+import org.telegram.ui.Opexgram.yj0;
+import org.telegram.ui.Opexgram.zd;
+import org.telegram.ui.Opexgram.zj0;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
 
 public class ChatActivityEnterView extends FrameLayout implements
     NotificationCenter.NotificationCenterDelegate,
@@ -21603,5 +21629,30 @@ public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
                 }
             });
         }
+    }
+
+
+public static void J1(org.telegram.ui.Components.ChatActivityEnterView p0, java.lang.CharSequence p1) {
+        p0.lambda$setEditingMessageObject$116(p1);
+    }
+
+
+public static void P0(org.telegram.ui.Components.ChatActivityEnterView p0, org.telegram.ui.Opexgram.pj0 p1) {
+        p0.lambda$voiceLiveSendPreview$84(p1);
+    }
+
+
+public static void w(org.telegram.ui.Components.ChatActivityEnterView p0, org.telegram.tgnet.TLRPC.TL_document p1) {
+        p0.lambda$startNewVoiceDeleteVacuum$25(p1);
+    }
+
+
+public static void v(org.telegram.ui.Components.ChatActivityEnterView p0, org.telegram.ui.Components.ItemOptions p1) {
+        p0.lambda$toggleFormatOptions$142(p1);
+    }
+
+
+public static void R0(org.telegram.ui.Components.ChatActivityEnterView p0, org.telegram.ui.Opexgram.aj0 p1) {
+        p0.lambda$openWebViewMenu$41(p1);
     }
 }

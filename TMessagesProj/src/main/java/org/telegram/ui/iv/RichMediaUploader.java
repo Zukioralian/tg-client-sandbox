@@ -17,6 +17,11 @@ import org.telegram.tgnet.TLRPC;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.jg5;
+import org.telegram.ui.Opexgram.w65;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
 public class RichMediaUploader implements NotificationCenter.NotificationCenterDelegate {
 
@@ -427,5 +432,10 @@ public class RichMediaUploader implements NotificationCenter.NotificationCenterD
         } finally {
             if (bitmap != null && !bitmap.isRecycled()) bitmap.recycle();
         }
+    }
+
+
+public static void b(org.telegram.ui.iv.RichMediaUploader p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$sendUploadMediaRequest$5(p1, p2);
     }
 }

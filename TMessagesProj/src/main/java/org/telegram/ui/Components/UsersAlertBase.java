@@ -200,7 +200,7 @@ public class UsersAlertBase extends BottomSheet {
     }
 
     @SuppressWarnings("FieldCanBeLocal")
-    protected class SearchField extends FragmentSearchField {
+    public class SearchField extends FragmentSearchField {
 
         protected EditTextBoldCursor searchEditText;
 

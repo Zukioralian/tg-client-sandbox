@@ -94,6 +94,16 @@ import org.webrtc.MediaStreamTrack;
 import org.telegram.ui.Opexgram.xv2;
 import org.telegram.ui.Opexgram.uv2;
 import org.telegram.ui.Opexgram.wv2;
+import org.telegram.ui.Opexgram.az;
+import org.telegram.ui.Opexgram.bb2;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.j20;
+import org.telegram.ui.Opexgram.tz;
+import org.telegram.ui.Opexgram.vv2;
+import org.telegram.ui.Opexgram.w10;
+import org.telegram.ui.Opexgram.wr2;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 public class LinkManager {
 
@@ -2106,5 +2116,10 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
         } else {
             getBulletinFactory().showForError(tL_error);
         }
+    }
+
+
+public static void y(org.telegram.ui.LinkManager p0, org.telegram.tgnet.tl.TL_aicompose.Tones p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$handleAiStyle$23(p1, p2);
     }
 }

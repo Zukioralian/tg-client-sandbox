@@ -105,6 +105,15 @@ import org.telegram.ui.Components.AnimatedTextView;
 import org.telegram.ui.Components.ChatAttachAlert;
 import org.telegram.ui.Components.ChatAttachAlertGramLayout;
 import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Opexgram.m8;
+import org.telegram.ui.Opexgram.rl0;
+import org.telegram.ui.Opexgram.tl0;
+import org.telegram.ui.Opexgram.vl0;
+import org.telegram.ui.Opexgram.w4;
+import org.telegram.ui.Opexgram.y50;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 public class ChatAttachAlertGramLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1931,5 +1940,15 @@ public static void p(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, or
         updateCenterBottom();
         alertDialog.dismiss();
         loadFee();
+    }
+
+
+public static boolean j(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
+        return p0.lambda$new$9(p1, p2, p3);
+    }
+
+
+public static void v(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
+        p0.lambda$startIntroAnimation$32(p1, p2, p3);
     }
 }

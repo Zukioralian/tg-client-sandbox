@@ -58,6 +58,22 @@ import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.GroupCallActivity;
 
 import java.util.ArrayList;
+import android.graphics.drawable.ShapeDrawable;
+import android.util.Property;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.jd;
+import org.telegram.ui.Opexgram.k52;
+import org.telegram.ui.Opexgram.m72;
+import org.telegram.ui.Opexgram.nu1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.py1;
+import org.telegram.ui.Opexgram.rc2;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.voip.GroupCallRenderersContainer;
 
 @SuppressLint("ViewConstructor")
 public class GroupCallRenderersContainer extends FrameLayout {
@@ -1511,5 +1527,10 @@ public class GroupCallRenderersContainer extends FrameLayout {
 
     public void setGroupCall(ChatObject.Call call) {
         this.call = call;
+    }
+
+
+public static void e(org.telegram.ui.Components.voip.GroupCallRenderersContainer p0, org.telegram.ui.GroupCallActivity p1, android.view.View p2) {
+        p0.lambda$new$2(p1, p2);
     }
 }

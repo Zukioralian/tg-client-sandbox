@@ -48,7 +48,6 @@ public final class c87 {
                 }
                 return qd6Var;
             }
-            this = c87Var;
         }
     }
 

@@ -9,7 +9,7 @@ import org.telegram.ui.Adapters.DialogsAdapter;
 import org.telegram.ui.Cells.DialogCell;
 import org.telegram.ui.DialogsActivity;
 
-public final class m73 extends i95 implements Runnable {
+public final class m73 extends RecyclerView.ItemDecoration implements Runnable {
     public final DialogsActivity.DialogsRecyclerView a;
     public final l73 b = new l73(this);
     public DialogsAdapter c;
@@ -35,15 +35,16 @@ public final class m73 extends i95 implements Runnable {
         }
     }
 
-    public final void getItemOffsets(Rect rect, View view, RecyclerView recyclerView, v95 v95Var) {
-        DialogsAdapter adapter = recyclerView.getAdapter();
+    @Override
+    public final void getItemOffsets(Rect rect, View view, RecyclerView recyclerView, RecyclerView.State state) {
+        RecyclerView.Adapter adapter = recyclerView.getAdapter();
         DialogsAdapter dialogsAdapter = this.c;
         if (adapter != dialogsAdapter && (adapter instanceof DialogsAdapter)) {
             l73 l73Var = this.b;
             if (dialogsAdapter != null) {
                 dialogsAdapter.unregisterAdapterDataObserver(l73Var);
             }
-            this.c = adapter;
+            this.c = (DialogsAdapter) adapter;
             adapter.registerAdapterDataObserver(l73Var);
         }
         DialogsActivity.DialogsRecyclerView dialogsRecyclerView = this.a;
@@ -52,7 +53,8 @@ public final class m73 extends i95 implements Runnable {
         }
     }
 
-    public final void onDraw(Canvas canvas, RecyclerView recyclerView, v95 v95Var) {
+    @Override
+    public final void onDraw(Canvas canvas, RecyclerView recyclerView, RecyclerView.State state) {
         int childAdapterPosition;
         RecyclerView.LayoutManager layoutManager = recyclerView.getLayoutManager();
         if (this.d || layoutManager == null) {

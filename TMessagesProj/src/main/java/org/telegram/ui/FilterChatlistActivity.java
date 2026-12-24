@@ -92,6 +92,26 @@ import org.telegram.ui.Components.TextStyleSpan;
 import org.telegram.ui.Components.spoilers.SpoilersTextView;
 
 import java.util.ArrayList;
+import android.content.DialogInterface;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.bw1;
+import org.telegram.ui.Opexgram.cw1;
+import org.telegram.ui.Opexgram.ew1;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.nr0;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rr1;
+import org.telegram.ui.Opexgram.s47;
+import org.telegram.ui.Opexgram.x93;
+import java.util.HashSet;
+import org.telegram.messenger.AppGlobalConfig;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.FilterChatlistActivity;
 
 public class FilterChatlistActivity extends BaseFragment {
 
@@ -1363,5 +1383,10 @@ frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT
     @Override
     public boolean isSupportEdgeToEdge() {
         return true;
+    }
+
+
+public static void m(org.telegram.ui.FilterChatlistActivity p0) {
+        p0.lambda$new$7();
     }
 }

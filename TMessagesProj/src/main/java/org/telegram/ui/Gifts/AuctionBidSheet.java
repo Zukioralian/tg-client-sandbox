@@ -105,6 +105,18 @@ import java.util.List;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Stories.HighlightMessageSheet;
+import org.telegram.ui.Opexgram.e4;
+import org.telegram.ui.Opexgram.ql;
+import org.telegram.ui.Opexgram.rl;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.tl;
+import org.telegram.ui.Opexgram.ul;
+import org.telegram.ui.Opexgram.vl;
+import org.telegram.ui.Opexgram.xl;
+import org.telegram.ui.Opexgram.yl;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements GiftAuctionController.OnAuctionUpdateListener {
 
@@ -1048,5 +1060,10 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
 
 public static void t0(org.telegram.ui.Gifts.AuctionBidSheet p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
         p0.fillItems(p1, p2);
+    }
+
+
+public static void n0(org.telegram.ui.Components.EditTextCaption p0, org.telegram.ui.ActionBar.BaseFragment p1, android.app.Activity p2, android.content.DialogInterface p3) {
+        org.telegram.ui.Gifts.AuctionBidSheet.lambda$showCustomPlaceABid$13(p0, p1, p2, p3);
     }
 }

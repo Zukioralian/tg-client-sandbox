@@ -35,6 +35,14 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.gq0;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ur0;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
 
 public class ExplainStarsSheet extends BottomSheetWithRecyclerListView {
 
@@ -206,4 +214,9 @@ public class ExplainStarsSheet extends BottomSheetWithRecyclerListView {
     }
 
 
+
+
+public static void l0(org.telegram.ui.Stars.ExplainStarsSheet p0) {
+        p0.lambda$fillItems$1();
+    }
 }

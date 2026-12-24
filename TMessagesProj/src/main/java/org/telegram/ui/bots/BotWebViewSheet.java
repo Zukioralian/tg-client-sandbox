@@ -145,6 +145,26 @@ import org.telegram.ui.bots.BotDownloads;
 import org.telegram.ui.bots.BotWebViewSheet;
 import org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout;
 import org.telegram.ui.Opexgram.f30;
+import org.telegram.ui.Opexgram.b30;
+import org.telegram.ui.Opexgram.d30;
+import org.telegram.ui.Opexgram.e30;
+import org.telegram.ui.Opexgram.h30;
+import org.telegram.ui.Opexgram.ky;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.ui.Opexgram.pn;
+import org.telegram.ui.Opexgram.rh0;
+import org.telegram.ui.Opexgram.s20;
+import org.telegram.ui.Opexgram.t20;
+import org.telegram.ui.Opexgram.u20;
+import org.telegram.ui.Opexgram.w20;
+import org.telegram.ui.Opexgram.x20;
+import org.telegram.ui.Opexgram.y20;
+import org.telegram.ui.Opexgram.z20;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
 
 public class BotWebViewSheet extends Dialog implements NotificationCenter.NotificationCenterDelegate, BottomSheetTabsOverlay.Sheet {
     public final static int TYPE_WEB_VIEW_BUTTON = 0,
@@ -2921,5 +2941,10 @@ public static void O(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.tgnet
         if (runnable != null) {
             runnable.run();
         }
+    }
+
+
+public static void R() {
+        org.telegram.ui.bots.BotWebViewSheet.lambda$openOptions$34();
     }
 }

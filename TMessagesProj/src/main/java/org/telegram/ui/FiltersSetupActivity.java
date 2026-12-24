@@ -90,6 +90,12 @@ import org.telegram.ui.Opexgram.yz4;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.FilterCreateActivity;
 import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.ui.Opexgram.vw1;
+import org.telegram.ui.Opexgram.ww1;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 public class FiltersSetupActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1428,5 +1434,10 @@ public static void m(org.telegram.ui.FiltersSetupActivity p0, org.telegram.tgnet
 
     public /* synthetic */ void lambda$createView$4(TLRPC.TL_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new uk1(this, tL_messages_toggleDialogFilterTags, (byte) 28));
+    }
+
+
+public static void i(org.telegram.ui.FiltersSetupActivity p0, android.content.Context p1, android.view.View p2, int p3, float p4, float p5) {
+        p0.lambda$createView$5(p1, p2, p3, p4, p5);
     }
 }

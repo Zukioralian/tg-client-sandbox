@@ -47,6 +47,35 @@ import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.telegram.tgnet.TLObject;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.bz4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.e53;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.js4;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.n73;
+import org.telegram.ui.Opexgram.os4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sn;
+import org.telegram.ui.Opexgram.u73;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.y73;
+import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.Components.PostsSearchContainer;
+import org.telegram.ui.DialogsActivity;
 
 public class PostsSearchContainer extends FrameLayout {
 
@@ -644,5 +673,15 @@ public class PostsSearchContainer extends FrameLayout {
                 this.listView.adapter.update(true);
             }
         }
+    }
+
+
+public static void m(org.telegram.ui.Components.PostsSearchContainer p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$loadFlood$6(p1, p2);
+    }
+
+
+public static void k(org.telegram.ui.Components.PostsSearchContainer p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
     }
 }

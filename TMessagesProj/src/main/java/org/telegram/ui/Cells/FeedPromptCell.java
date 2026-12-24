@@ -43,6 +43,22 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.text.Spanned;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.ii;
+import org.telegram.ui.Opexgram.jd;
+import org.telegram.ui.Opexgram.kb;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.nr0;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.uk1;
+import org.telegram.messenger.MessageObject;
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
 
 /**
  * [NEWS-PROMPT] The feed's service card: optional art, title, subtitle, chips, buttons and a close ×. A new state fades
@@ -843,5 +859,10 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
         if (this.fold * this.naturalHeight < 1.0f) {
             runnable.run();
         }
+    }
+
+
+public static void g(org.telegram.ui.Cells.FeedPromptCell p0) {
+        p0.lambda$bind$4();
     }
 }

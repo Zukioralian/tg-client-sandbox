@@ -46,6 +46,19 @@ import org.telegram.ui.Stories.recorder.HintView2;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
+import android.view.View;
+import org.telegram.ui.Opexgram.i80;
+import org.telegram.ui.Opexgram.js0;
+import org.telegram.ui.Opexgram.nd0;
+import org.telegram.ui.Opexgram.rs0;
+import org.telegram.ui.Opexgram.ur0;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.CreateGroupCallSheet;
 
 public class CreateGroupCallSheet extends BottomSheetWithRecyclerListView {
 
@@ -251,5 +264,10 @@ public class CreateGroupCallSheet extends BottomSheetWithRecyclerListView {
                 items.add(SelectorUserCell.Factory.make(user).setChecked(selectedParticipants.contains(did)));
             }
         }
+    }
+
+
+public static void m0(org.telegram.ui.CreateGroupCallSheet p0, org.telegram.tgnet.TLRPC.Updates p1) {
+        p0.lambda$createCall$4(p1);
     }
 }

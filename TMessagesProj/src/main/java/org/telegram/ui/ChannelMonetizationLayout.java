@@ -1078,7 +1078,7 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
     }
 
     private final Runnable sendCpmUpdateRunnable = this::sendCpmUpdate;
-    private void sendCpmUpdate() {
+    public void sendCpmUpdate() {
         AndroidUtilities.cancelRunOnUIThread(sendCpmUpdateRunnable);
 
         if (switchOffValue == initialSwitchOffValue)

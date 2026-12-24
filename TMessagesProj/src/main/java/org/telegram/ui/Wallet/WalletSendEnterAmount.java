@@ -98,6 +98,45 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import android.graphics.Rect;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.KeyEvent;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.ay6;
+import org.telegram.ui.Opexgram.f86;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.i27;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.je;
+import org.telegram.ui.Opexgram.k27;
+import org.telegram.ui.Opexgram.l27;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.m27;
+import org.telegram.ui.Opexgram.m8;
+import org.telegram.ui.Opexgram.n46;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o27;
+import org.telegram.ui.Opexgram.p27;
+import org.telegram.ui.Opexgram.pr3;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.tl0;
+import org.telegram.ui.Opexgram.u40;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wn;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y50;
+import org.telegram.ui.Opexgram.z76;
+import java.util.HashSet;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.UniversalRecyclerView;
+import org.telegram.ui.Wallet.WalletSendEnterAmount;
 
 public class WalletSendEnterAmount extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2295,5 +2334,10 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void w(org.telegram.ui.Wallet.WalletSendEnterAmount p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
+        p0.lambda$startIntroAnimation$11(p1, p2, p3);
     }
 }

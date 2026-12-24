@@ -17,6 +17,14 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_aicompose;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.i31;
+import org.telegram.ui.Opexgram.i51;
+import org.telegram.ui.Opexgram.ki1;
+import org.telegram.ui.Opexgram.oz0;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.Components.TranslateAlert2;
 
 public class DictationAi {
 
@@ -135,5 +143,10 @@ public class DictationAi {
                 result.done(null, err);
             }
         });
+    }
+
+
+public static void a(org.telegram.ui.Dictation.DictationAi.Result p0) {
+        org.telegram.ui.Dictation.DictationAi.lambda$apply$0(p0);
     }
 }

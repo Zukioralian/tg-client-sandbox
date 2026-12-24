@@ -92,6 +92,35 @@ import org.telegram.ui.Stories.recorder.HintView2;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.a7;
+import org.telegram.ui.Opexgram.a85;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.il4;
+import org.telegram.ui.Opexgram.jl4;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.n01;
+import org.telegram.ui.Opexgram.n85;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.vy4;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yb;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.Iterator;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Components.ReactionsContainerLayout;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class ReactionsContainerLayout extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -2734,5 +2763,10 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
             return;
         }
         reactionsContainerDelegate.onReactionClicked(this, ((ReactionHolderView) view).currentReaction, false, false);
+    }
+
+
+public static boolean c(org.telegram.ui.Components.ReactionsContainerLayout p0, int p1, android.view.View p2, int p3) {
+        return p0.lambda$new$1(p1, p2, p3);
     }
 }

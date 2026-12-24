@@ -35,6 +35,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Iterator;
 import org.telegram.ui.Opexgram.n01;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.iz;
+import org.telegram.ui.Opexgram.m85;
+import org.telegram.ui.Opexgram.w65;
+import org.telegram.messenger.R$drawable;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.Components.ReactedHeaderView;
 
 public class ReactedHeaderView extends FrameLayout {
     private FlickerLoadingView flickerLoadingView;
@@ -394,5 +402,10 @@ public class ReactedHeaderView extends FrameLayout {
             n01Var.accept(list);
         }
         loadReactions();
+    }
+
+
+public static void a(org.telegram.ui.Components.ReactedHeaderView p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$loadReactions$7(p1, p2);
     }
 }

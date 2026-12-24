@@ -41,6 +41,9 @@ import org.telegram.ui.Opexgram.rk0;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Components.DialogsChannelsAdapter;
 import org.telegram.ui.Opexgram.th1;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.ur0;
+import org.telegram.messenger.R$string;
 
 public class DialogsChannelsAdapter extends UniversalAdapter {
 
@@ -540,5 +543,10 @@ public static void i(org.telegram.ui.Components.DialogsChannelsAdapter p0, int p
             }
         }
         update(true);
+    }
+
+
+public static void g(org.telegram.ui.Components.DialogsChannelsAdapter p0) {
+        p0.lambda$new$4();
     }
 }

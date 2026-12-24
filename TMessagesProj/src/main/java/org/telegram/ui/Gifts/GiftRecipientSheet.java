@@ -107,6 +107,14 @@ import java.util.Iterator;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Gifts.GiftRecipientSheet;
+import org.telegram.ui.Opexgram.ai;
+import org.telegram.ui.Opexgram.b72;
+import org.telegram.ui.Opexgram.c72;
+import org.telegram.ui.Opexgram.j20;
+import org.telegram.ui.Opexgram.ur0;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 /**
  * Who to send a gift to: Premium and gifts, or Stars. One tap opens the gift for that user.
@@ -1213,5 +1221,15 @@ public static void o0(org.telegram.ui.Gifts.GiftRecipientSheet p0, java.lang.Str
 
     public /* synthetic */ void lambda$search$8(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new nu1(this, str, tLObject, (byte) 9));
+    }
+
+
+public static void v0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.tgnet.TLRPC.UserFull p2, org.telegram.tgnet.tl.TL_account.TL_birthday p3, org.telegram.ui.Gifts.GiftRecipientSheet p4) {
+        p4.lambda$openBirthdaySetup$12(p0, p2, p3, p1);
+    }
+
+
+public static void t0(org.telegram.ui.Gifts.GiftRecipientSheet p0, org.telegram.tgnet.TLRPC.User p1, android.view.View p2) {
+        p0.lambda$openOptions$11(p1, p2);
     }
 }

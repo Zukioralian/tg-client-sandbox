@@ -46,6 +46,20 @@ import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.ButtonSpan;
 import org.telegram.ui.Gifts.OnchainGiftOffers;
 import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Opexgram.c44;
+import org.telegram.ui.Opexgram.c64;
+import org.telegram.ui.Opexgram.d64;
+import org.telegram.ui.Opexgram.e64;
+import org.telegram.ui.Opexgram.ec0;
+import org.telegram.ui.Opexgram.f64;
+import org.telegram.ui.Opexgram.g20;
+import org.telegram.ui.Opexgram.jl0;
+import org.telegram.ui.Opexgram.m81;
+import org.telegram.ui.Opexgram.qj;
+import org.telegram.ui.Opexgram.wy;
+import org.telegram.ui.Opexgram.z54;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 /**
  * Direct TON offers on on-chain gifts (layer 234): the buyer funds an offer escrow, the owner accepts or declines it
@@ -765,5 +779,10 @@ public static void v() {
 
     public static /* synthetic */ void lambda$showSaleConfirm$17() {
         globalBulletins().createErrorBulletin(LocaleController.getString(R.string.GiftOnchainOfferStatusExpired)).ignoreDetach().show();
+    }
+
+
+public static void u(java.lang.Runnable p0) {
+        org.telegram.ui.Gifts.OnchainGiftOffers.lambda$showOfferConfirm$6(p0);
     }
 }

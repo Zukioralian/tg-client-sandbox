@@ -181,7 +181,6 @@ public final class a31 implements Executor, Closeable {
                 if (atomicLongFieldUpdater.compareAndSet(a31Var, j, j3)) {
                     return;
                 } else {
-                    this = a31Var;
                 }
             }
         }
@@ -315,7 +314,6 @@ public final class a31 implements Executor, Closeable {
                     }
                     c = y21Var2.c();
                     atomicLongFieldUpdater = atomicLongFieldUpdater;
-                    this = this;
                 }
                 if (i >= 0) {
                     a31 a31Var2 = this;
@@ -324,7 +322,6 @@ public final class a31 implements Executor, Closeable {
                     if (compareAndSet) {
                         y21Var.g(j01Var);
                     }
-                    this = a31Var;
                 } else {
                     continue;
                 }
@@ -336,7 +333,6 @@ public final class a31 implements Executor, Closeable {
                 LockSupport.unpark(y21Var);
                 return true;
             }
-            this = a31Var;
         }
     }
 

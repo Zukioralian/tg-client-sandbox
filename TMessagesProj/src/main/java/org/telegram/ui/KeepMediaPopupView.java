@@ -31,6 +31,14 @@ import org.telegram.ui.Components.LinkSpanDrawable;
 import java.util.ArrayList;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.Opexgram.x01;
+import org.telegram.ui.Opexgram.a70;
+import org.telegram.ui.Opexgram.e32;
+import java.util.HashSet;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
 
 public class KeepMediaPopupView extends ActionBarPopupWindow.ActionBarPopupWindowLayout implements Theme.Colorable {
 
@@ -347,5 +355,10 @@ public class KeepMediaPopupView extends ActionBarPopupWindow.ActionBarPopupWindo
         DialogsActivity dialogsActivity = new DialogsActivity(bundle2);
         dialogsActivity.setDelegate(new x01(this, dialogsActivity, (byte) 25));
         baseFragment.presentFragment(dialogsActivity);
+    }
+
+
+public static boolean j(org.telegram.ui.KeepMediaPopupView p0, org.telegram.ui.DialogsActivity p1, org.telegram.ui.DialogsActivity p2, java.util.ArrayList p3, java.lang.CharSequence p4, boolean p5, boolean p6, int p7, int p8, org.telegram.ui.TopicsFragment p9) {
+        return p0.lambda$new$1(p1, p2, p3, p4, p5, p6, p7, p8, p9);
     }
 }

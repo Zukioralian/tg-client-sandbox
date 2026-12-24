@@ -4,6 +4,8 @@ import androidx.annotation.Keep;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Utilities;
+import org.telegram.ui.Opexgram.a4;
+import org.telegram.ui.Opexgram.mn1;
 
 @Keep
 public class FfmpegAudioWaveformLoader {
@@ -32,5 +34,10 @@ public class FfmpegAudioWaveformLoader {
         Utilities.phoneBookQueue.postRunnable(() -> {
             running = false;
         });
+    }
+
+
+public static void a(org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader p0) {
+        p0.lambda$destroy$2();
     }
 }

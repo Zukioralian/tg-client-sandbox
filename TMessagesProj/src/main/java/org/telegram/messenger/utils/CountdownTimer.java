@@ -1,6 +1,7 @@
 package org.telegram.messenger.utils;
 
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.ui.Opexgram.i31;
 
 public class CountdownTimer {
     private final Callback callback;
@@ -57,5 +58,10 @@ public class CountdownTimer {
 
     public interface Callback {
         void onTimerUpdate(long seconds);
+    }
+
+
+public static void a(org.telegram.messenger.utils.CountdownTimer p0) {
+        p0.update();
     }
 }

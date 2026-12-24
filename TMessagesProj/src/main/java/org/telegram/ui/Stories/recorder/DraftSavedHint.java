@@ -23,6 +23,8 @@ import org.telegram.messenger.R;
 import org.telegram.ui.Components.AnimatedFloat;
 import org.telegram.ui.Components.AnimatedTextView;
 import org.telegram.ui.Components.CubicBezierInterpolator;
+import org.telegram.ui.Opexgram.i31;
+import org.telegram.ui.Opexgram.nv1;
 
 public class DraftSavedHint extends View {
 
@@ -129,5 +131,10 @@ public class DraftSavedHint extends View {
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         setMeasuredDimension(MeasureSpec.getSize(widthMeasureSpec), dp(38 + 12));
+    }
+
+
+public static void a(org.telegram.ui.Stories.recorder.DraftSavedHint p0) {
+        p0.lambda$show$0();
     }
 }

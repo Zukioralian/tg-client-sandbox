@@ -47,7 +47,6 @@ public final class jz1 implements cz1 {
                             if (i != 1) {
                                 if (i == 2) {
                                     obj = iz1Var.b;
-                                    this = iz1Var.a;
                                     a09.b(obj2);
                                 } else if (i != 3) {
                                     le6.f("call to 'resume' before 'invoke' with coroutine");

@@ -82,6 +82,29 @@ import org.telegram.utils.glass.GlassEngine;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.content.DialogInterface;
+import android.content.res.Configuration;
+import android.graphics.ColorFilter;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.da;
+import org.telegram.ui.Opexgram.eb6;
+import org.telegram.ui.Opexgram.g0;
+import org.telegram.ui.Opexgram.k4;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.m;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.qg5;
+import org.telegram.ui.Opexgram.qu;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.messenger.SharedConfig;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.EmptyBaseFragment;
+import org.telegram.ui.RightSlidingDialogContainer;
 
 public abstract class BaseFragment {
 
@@ -1767,5 +1790,10 @@ public abstract class BaseFragment {
 
     protected void dumpCanvas() {
         AndroidUtilities.dumpCanvas(fragmentView);
+    }
+
+
+public static void a(org.telegram.ui.ActionBar.BaseFragment p0, android.content.DialogInterface.OnDismissListener p1, android.content.DialogInterface p2) {
+        p0.lambda$showDialog$0(p1, p2);
     }
 }

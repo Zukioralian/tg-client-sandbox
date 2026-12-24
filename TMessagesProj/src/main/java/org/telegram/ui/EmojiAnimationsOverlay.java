@@ -57,6 +57,7 @@ import org.telegram.ui.Opexgram.uk1;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.wd;
 import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.R$string;
 
 public class EmojiAnimationsOverlay implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1155,5 +1156,10 @@ public static void c(org.telegram.ui.EmojiAnimationsOverlay p0, org.telegram.mes
 
     public /* synthetic */ void lambda$createDrawingObject$1(MessageObject messageObject, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new oz0((Object) this, (Object) tLObject, (Object) messageObject, (byte) 23));
+    }
+
+
+public static void d(org.telegram.ui.EmojiAnimationsOverlay p0) {
+        p0.lambda$createDrawingObject$2();
     }
 }

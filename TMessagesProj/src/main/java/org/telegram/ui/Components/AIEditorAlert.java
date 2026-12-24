@@ -102,6 +102,40 @@ import java.util.HashSet;
 import android.os.SystemClock;
 import android.view.KeyEvent;
 import org.telegram.ui.Opexgram.p7;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.graphics.Rect;
+import android.view.ViewParent;
+import android.view.ViewPropertyAnimator;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Opexgram.aa4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.ka2;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xl4;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.ActionBar.BottomSheet;
+import org.telegram.ui.Components.AIEditorAlert;
+import org.telegram.ui.Components.AiAlways;
+import org.telegram.ui.Components.AlertsCreator;
+import org.telegram.ui.Components.BottomSheetWithRecyclerListView;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.TranslateAlert3;
 
 public class AIEditorAlert extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3431,4 +3465,42 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             this.buttonContainer.setVisibility(8);
         }
     }
+
+
+        public void openIconDialog() {
+            if (this.selectAnimatedEmojiDialog != null) {
+                return;
+            }
+            SelectAnimatedEmojiDialog selectAnimatedEmojiDialog = new SelectAnimatedEmojiDialog(null, getContext(), true, Integer.valueOf(AndroidUtilities.dp(150.0f)), 15, this.resourcesProvider) { // from class: org.telegram.ui.Components.AIEditorAlert.CreateAiStyleAlert.4
+                @Override // org.telegram.ui.SelectAnimatedEmojiDialog
+                public void onEmojiSelected(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+                    CreateAiStyleAlert.this.emoji_id = l;
+                    CreateAiStyleAlert.this.updateIcon();
+                    CreateAiStyleAlert.this.updateButton();
+                    if (r8[0] != null) {
+                        CreateAiStyleAlert.this.selectAnimatedEmojiDialog = null;
+                        r8[0].dismiss();
+                    }
+                }
+
+                @Override // org.telegram.ui.SelectAnimatedEmojiDialog
+                public boolean willApplyEmoji(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+                    return tL_starGiftUnique == null || StarsController.getInstance(((BottomSheet) CreateAiStyleAlert.this).currentAccount).findUserStarGift(tL_starGiftUnique.id) == null || MessagesController.getGlobalMainSettings().getInt("statusgiftpage", 0) >= 2;
+                }
+            };
+            selectAnimatedEmojiDialog.setSelected(this.emoji_id);
+            selectAnimatedEmojiDialog.setSaveState(1);
+            int i = -2;
+            SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow selectAnimatedEmojiDialogWindow = new SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow(selectAnimatedEmojiDialog, i, i) { // from class: org.telegram.ui.Components.AIEditorAlert.CreateAiStyleAlert.5
+                @Override // org.telegram.ui.SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow, android.widget.PopupWindow
+                public void dismiss() {
+                    super.dismiss();
+                    CreateAiStyleAlert.this.selectAnimatedEmojiDialog = null;
+                }
+            };
+            this.selectAnimatedEmojiDialog = selectAnimatedEmojiDialogWindow;
+            final SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow[] selectAnimatedEmojiDialogWindowArr = {selectAnimatedEmojiDialogWindow};
+            selectAnimatedEmojiDialogWindow.showAsDropDown(this.iconButton, AndroidUtilities.dp(150.0f), -AndroidUtilities.dp(390.0f), 80);
+            selectAnimatedEmojiDialogWindowArr[0].dimBehind();
+        }
 }

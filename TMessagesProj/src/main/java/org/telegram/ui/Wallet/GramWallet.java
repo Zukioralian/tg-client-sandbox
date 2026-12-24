@@ -112,6 +112,30 @@ import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.web.BotWebViewContainer;
 import org.telegram.ui.Opexgram.ig0;
 import org.telegram.ui.Opexgram.s92;
+import org.telegram.ui.Opexgram.ca2;
+import org.telegram.ui.Opexgram.da2;
+import org.telegram.ui.Opexgram.ea2;
+import org.telegram.ui.Opexgram.fa2;
+import org.telegram.ui.Opexgram.g11;
+import org.telegram.ui.Opexgram.hg0;
+import org.telegram.ui.Opexgram.ia2;
+import org.telegram.ui.Opexgram.k92;
+import org.telegram.ui.Opexgram.l92;
+import org.telegram.ui.Opexgram.m00;
+import org.telegram.ui.Opexgram.mo1;
+import org.telegram.ui.Opexgram.n7;
+import org.telegram.ui.Opexgram.o92;
+import org.telegram.ui.Opexgram.p92;
+import org.telegram.ui.Opexgram.q92;
+import org.telegram.ui.Opexgram.r92;
+import org.telegram.ui.Opexgram.sr0;
+import org.telegram.ui.Opexgram.u92;
+import org.telegram.ui.Opexgram.x92;
+import org.telegram.ui.Opexgram.y92;
+import org.telegram.ui.Opexgram.z92;
+import j$.util.DesugarCollections;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubscriber {
 
@@ -4507,5 +4531,10 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Wallet.GramWallet.lambda$send$47(org.telegram.messenger.Utilities$Callback, org.telegram.tgnet.tl.TL_wallet$nftItem, java.lang.String, java.lang.String, byte[], long, org.telegram.ui.Wallet.GramWallet$PreparedMessage, java.lang.String, org.telegram.ui.Wallet.GramWalletTonConnect$Transaction, org.telegram.tgnet.TLRPC$User, java.lang.String, org.telegram.messenger.Utilities$Callback, org.telegram.ui.Wallet.GramWalletTonConnect$Transaction, org.telegram.ui.Wallet.GramWallet$SecretPhrase, java.lang.String):void");
+    }
+
+
+public static void D(java.lang.String p0, org.telegram.messenger.Utilities.Callback2 p1, org.telegram.ui.ActionBar.AlertDialog p2, org.telegram.ui.Wallet.GramWallet.SecretPhrase p3, org.telegram.ui.Wallet.GramWallet p4) {
+        p4.lambda$completeFetchingSecretPhrase$62(p3, p2, p1, p0);
     }
 }

@@ -27,6 +27,7 @@ import com.google.mlkit.vision.segmentation.subject.SubjectSegmenterOptions;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLoader;
 import org.telegram.messenger.FileLog;
+import org.telegram.ui.Opexgram.os4;
 import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
@@ -676,6 +677,16 @@ public class PhotoView extends EntityView {
         canvas.drawBitmap(bitmap, 0, 0, bitmapPaint);
     }
 
+
+        public /* synthetic */ void lambda$segmentImage$3(Bitmap bitmap, Exception exc) {
+        this.segmentingLoading = false;
+        FileLog.e(exc);
+        if (isWaitingMlKitError(exc) && isAttachedToWindow()) {
+            AndroidUtilities.runOnUIThread(new os4(this, bitmap, (byte) 11), 2000L);
+        } else {
+            this.segmentingLoaded = true;
+        }
+    }
 
         public void lambda$segmentImage$2(Bitmap bitmap) {
         if (this.segmentingLoaded || this.segmentingLoading || bitmap == null) {

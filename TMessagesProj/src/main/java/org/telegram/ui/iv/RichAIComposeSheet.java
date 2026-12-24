@@ -43,6 +43,16 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
+import android.view.View;
+import org.telegram.ui.Opexgram.a85;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.ld5;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.w65;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.iv.RichAIComposeSheet;
 
 public class RichAIComposeSheet extends BottomSheetWithRecyclerListView {
 
@@ -245,5 +255,10 @@ public class RichAIComposeSheet extends BottomSheetWithRecyclerListView {
         } else {
             AndroidUtilities.shakeViewSpring(this.button, 4.0f);
         }
+    }
+
+
+public static void l0(org.telegram.ui.iv.RichAIComposeSheet p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$onButtonClick$4(p1, p2);
     }
 }

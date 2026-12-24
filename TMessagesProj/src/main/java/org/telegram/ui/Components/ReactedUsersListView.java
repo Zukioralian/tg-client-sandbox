@@ -34,6 +34,17 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import org.telegram.ui.Opexgram.ce;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.n85;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o85;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq2;
+import j$.util.Comparator$CC;
+import org.telegram.ui.Components.ReactedHeaderView;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class ReactedUsersListView extends FrameLayout {
 
@@ -497,5 +508,10 @@ public class ReactedUsersListView extends FrameLayout {
             return;
         }
         onCustomEmojiSelectedListener.showCustomEmojiAlert(this, this.customEmojiStickerSets);
+    }
+
+
+public static void b(org.telegram.ui.Components.ReactedUsersListView p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$load$7(p1, p2);
     }
 }

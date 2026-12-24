@@ -56,6 +56,16 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Objects;
+import android.text.TextPaint;
+import org.telegram.ui.Opexgram.q7;
+import org.telegram.ui.Opexgram.ud;
+import org.telegram.ui.Opexgram.vd;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.xd;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.AnimatedEmojiDrawable;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
 
 public class AnimatedEmojiDrawable extends Drawable {
 
@@ -1563,5 +1573,10 @@ public class AnimatedEmojiDrawable extends Drawable {
                 }
             }
         }
+    }
+
+
+public static void c() {
+        org.telegram.ui.Components.AnimatedEmojiDrawable.lambda$static$2();
     }
 }

@@ -33,6 +33,20 @@ import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.DialogsActivity;
 
 import java.util.Date;
+import androidx.recyclerview.widget.q;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.gq0;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.s62;
+import org.telegram.ui.Opexgram.x01;
+import org.telegram.ui.Opexgram.x93;
+import java.util.ArrayList;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.Premium.boosts.adapters.GiftInfoAdapter;
+import org.telegram.ui.TopicsFragment;
 
 public abstract class GiftInfoAdapter extends RecyclerListView.SelectionAdapter {
 
@@ -258,5 +272,15 @@ public abstract class GiftInfoAdapter extends RecyclerListView.SelectionAdapter 
 
         public /* synthetic */ void lambda$onBindViewHolder$3(View view) {
         dismiss();
+    }
+
+
+public static void e(org.telegram.ui.Components.Premium.boosts.adapters.GiftInfoAdapter p0, org.telegram.ui.Components.Premium.boosts.cells.ActionBtnCell p1, android.view.View p2) {
+        p0.lambda$onBindViewHolder$2(p1, p2);
+    }
+
+
+public static boolean f(org.telegram.ui.Components.Premium.boosts.adapters.GiftInfoAdapter p0, java.lang.String p1, org.telegram.ui.DialogsActivity p2, java.util.ArrayList p3, java.lang.CharSequence p4, boolean p5, boolean p6, int p7, int p8, org.telegram.ui.TopicsFragment p9) {
+        return p0.lambda$share$4(p1, p2, p3, p4, p5, p6, p7, p8, p9);
     }
 }

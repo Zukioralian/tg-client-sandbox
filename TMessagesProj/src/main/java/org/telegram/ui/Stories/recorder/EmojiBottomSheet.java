@@ -129,6 +129,35 @@ import java.util.List;
 import java.util.Map;
 import java.util.Timer;
 import java.util.TimerTask;
+import android.content.DialogInterface;
+import android.graphics.Point;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.ViewPropertyAnimator;
+import android.view.Window;
+import org.telegram.ui.Opexgram.c4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.n01;
+import org.telegram.ui.Opexgram.nn1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yc1;
+import java.util.Iterator;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.Components.ItemOptions;
+import org.telegram.ui.Stories.recorder.EmojiBottomSheet;
+import org.telegram.ui.Stories.recorder.Weather;
 
 public class EmojiBottomSheet extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3326,5 +3355,10 @@ public class EmojiBottomSheet extends BottomSheet implements NotificationCenter.
     public static int getCacheType(boolean stickers) {
         return LiteMode.isEnabled(stickers ? LiteMode.FLAG_ANIMATED_STICKERS_KEYBOARD : LiteMode.FLAG_ANIMATED_EMOJI_KEYBOARD) ?
             AnimatedEmojiDrawable.CACHE_TYPE_ALERT_PREVIEW : AnimatedEmojiDrawable.CACHE_TYPE_ALERT_PREVIEW_STATIC;
+    }
+
+
+public static void n0(org.telegram.ui.Stories.recorder.EmojiBottomSheet p0) {
+        p0.openPremium();
     }
 }

@@ -248,10 +248,10 @@ public final /* synthetic */ class oh4 implements Runnable {
                 if (su2Var != null && su2Var.b.compareTo(hu2.c) >= 0) {
                     try {
                         new pi1(iOnDoneCallback, wb5Var.a(), str4, (byte) 20).mo71call();
-                    } catch (RuntimeException e) {
-                        new pi1(iOnDoneCallback, e, str4, (byte) 21).mo71call();
-                    } catch (r50 e) {
-                        new pi1(iOnDoneCallback, e, str4, (byte) 21).mo71call();
+                    } catch (RuntimeException e1) {
+                        new pi1(iOnDoneCallback, e1, str4, (byte) 21).mo71call();
+                    } catch (r50 e2) {
+                        new pi1(iOnDoneCallback, e2, str4, (byte) 21).mo71call();
                     }
                     break;
                 } else {

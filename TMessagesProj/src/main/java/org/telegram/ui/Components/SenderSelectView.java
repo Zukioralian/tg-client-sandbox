@@ -273,8 +273,5 @@ public class SenderSelectView extends View implements Theme.Colorable {
         if (!z) {
             im1Var.c();
         }
-        if (im1Var == this.menuSpring) {
-            this.menuSpring = null;
-        }
     }
 }

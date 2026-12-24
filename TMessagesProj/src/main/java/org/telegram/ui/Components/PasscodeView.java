@@ -90,6 +90,42 @@ import java.util.concurrent.Executor;
 
 import me.vkryl.core.reference.ReferenceList;
 import android.view.MotionEvent;
+import android.util.Property;
+import android.view.KeyEvent;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.am0;
+import org.telegram.ui.Opexgram.be4;
+import org.telegram.ui.Opexgram.cw7;
+import org.telegram.ui.Opexgram.ea5;
+import org.telegram.ui.Opexgram.fi;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.gx;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hx;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.is4;
+import org.telegram.ui.Opexgram.ix;
+import org.telegram.ui.Opexgram.js4;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.ks4;
+import org.telegram.ui.Opexgram.kx;
+import org.telegram.ui.Opexgram.lx;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oo3;
+import org.telegram.ui.Opexgram.rw3;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.wn;
+import org.telegram.ui.Opexgram.x4;
+import org.telegram.ui.Opexgram.x40;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.zi;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.PasscodeView;
 
 public class PasscodeView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
     private final static float BACKGROUND_SPRING_STIFFNESS = 300f;
@@ -2013,5 +2049,10 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
 
         public static /* synthetic */ boolean lambda$onShow$17(View view, MotionEvent motionEvent) {
         return true;
+    }
+
+
+public static boolean g(org.telegram.ui.Components.PasscodeView p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
+        return p0.lambda$new$0(p1, p2, p3);
     }
 }

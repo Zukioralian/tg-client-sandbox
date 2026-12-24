@@ -21,6 +21,12 @@ import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.messenger.R;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.ce2;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.x01;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
 
 @SuppressLint("ViewConstructor")
 public class HashtagHistoryView extends FrameLayout {
@@ -126,5 +132,15 @@ public class HashtagHistoryView extends FrameLayout {
             return true;
         }
         return false;
+    }
+
+
+public static void d(org.telegram.ui.Components.HashtagHistoryView p0, java.lang.String p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$onLongClick$0(p1, p2, p3);
+    }
+
+
+public static void b(org.telegram.ui.Components.HashtagHistoryView p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
     }
 }

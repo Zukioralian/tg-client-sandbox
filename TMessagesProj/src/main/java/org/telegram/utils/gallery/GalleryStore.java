@@ -25,6 +25,12 @@ import org.telegram.messenger.R;
 
 import java.io.File;
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.r9;
+import java.lang.ref.WeakReference;
+import org.telegram.messenger.R$string;
+import org.telegram.utils.gallery.GallerySnapshot;
+import org.telegram.utils.gallery.GalleryStore;
 
 /**
  * The single owner of the device gallery: queries MediaStore on its own thread, publishes immutable
@@ -381,5 +387,10 @@ public final class GalleryStore {
             return;
         }
         request(GalleryUpdater.MODE_UPDATE, 0);
+    }
+
+
+public static void a(org.telegram.utils.gallery.GalleryStore p0) {
+        p0.onChangeDelayed();
     }
 }

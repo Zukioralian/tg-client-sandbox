@@ -141,6 +141,46 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import me.vkryl.core.BitwiseUtils;
 import org.telegram.ui.Opexgram.im1;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.graphics.Rect;
+import android.util.Property;
+import android.view.ViewParent;
+import org.telegram.ui.Opexgram.aa4;
+import org.telegram.ui.Opexgram.at5;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.bt5;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.fl5;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hm1;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.iw7;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nc5;
+import org.telegram.ui.Opexgram.nr1;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.ts5;
+import org.telegram.ui.Opexgram.u40;
+import org.telegram.ui.Opexgram.us5;
+import org.telegram.ui.Opexgram.vs5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xl4;
+import java.util.WeakHashMap;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.ShareAlert;
 
 public class ShareAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -4013,5 +4053,10 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         this.shareTopicsAdapter.notifyDataSetChanged();
         this.topicsAnimation = null;
         this.searchWasVisibleBeforeTopics = false;
+    }
+
+
+public static boolean N0(org.telegram.ui.Components.ShareAlert p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
+        return p0.lambda$new$3(p1, p2, p3);
     }
 }

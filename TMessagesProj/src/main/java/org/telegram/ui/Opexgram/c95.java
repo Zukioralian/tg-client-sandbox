@@ -1,6 +1,7 @@
 package org.telegram.ui.Opexgram;
+import androidx.recyclerview.widget.RecyclerView;
 
-public abstract class c95 {
+public abstract class c95 extends RecyclerView.AdapterDataObserver {
     public abstract void onChanged();
 
     public void onItemRangeChanged(int i, int i2, Object obj) {

@@ -89,8 +89,8 @@ import java.util.HashSet;
 public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
     private final static boolean AVOID_SYSTEM_CUTOUT_FULLSCREEN = false;
 
-    protected int currentAccount = UserConfig.selectedAccount;
-    protected ViewGroup containerView;
+    public int currentAccount = UserConfig.selectedAccount;
+    public ViewGroup containerView;
 
     public final ContainerView container;
     protected boolean keyboardVisible;
@@ -251,7 +251,7 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
         }
     }
     protected int backgroundPaddingTop;
-    protected int backgroundPaddingLeft;
+    public int backgroundPaddingLeft;
 
     private boolean applyTopPadding = true;
     private boolean applyBottomPadding = true;
@@ -275,7 +275,7 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
     protected int navBarColor;
 
     private OnDismissListener onHideListener;
-    protected Theme.ResourcesProvider resourcesProvider;
+    public Theme.ResourcesProvider resourcesProvider;
     protected boolean isPortrait;
     public boolean pauseAllHeavyOperations = true;
     private AnimationNotificationsLocker notificationsLocker = new AnimationNotificationsLocker();

@@ -59,6 +59,23 @@ import org.telegram.ui.Stories.recorder.HintView2;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import android.app.Dialog;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.ui.Opexgram.a50;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.eu4;
+import org.telegram.ui.Opexgram.kb;
+import org.telegram.ui.Opexgram.li7;
+import org.telegram.ui.Opexgram.nb4;
+import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.q7;
+import org.telegram.ui.Opexgram.v20;
+import org.telegram.ui.Opexgram.y40;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
+import org.telegram.ui.Components.Bulletin;
 
 public final class BulletinFactory {
 
@@ -1693,5 +1710,10 @@ public final class BulletinFactory {
         }
         zArr[0] = true;
         runnable.run();
+    }
+
+
+public static void b() {
+        org.telegram.ui.Components.BulletinFactory.lambda$createDownloadBulletin$4();
     }
 }

@@ -58,6 +58,20 @@ import org.telegram.messenger.R;
 import org.telegram.ui.Opexgram.rz;
 import org.telegram.ui.Opexgram.uk1;
 import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.cn1;
+import org.telegram.ui.Opexgram.et1;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.nd0;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.oz0;
+import org.telegram.ui.Opexgram.tl;
+import org.telegram.ui.Opexgram.x50;
+import org.telegram.ui.Opexgram.yn0;
+import org.telegram.ui.Opexgram.zi0;
+import org.telegram.ui.Opexgram.zm1;
+import org.telegram.messenger.Utilities;
 
 public class FactCheckController {
 
@@ -142,7 +156,7 @@ public class FactCheckController {
 
     private final Runnable loadMissingRunnable = this::loadMissing;
 
-    private void loadMissing() {
+    public void loadMissing() {
         for (int i = 0; i < this.toload.size(); ++i) {
             long dialogId = this.toload.keyAt(i);
 
@@ -705,5 +719,10 @@ public class FactCheckController {
             }
             throw th;
         }
+    }
+
+
+public static void q(org.telegram.messenger.FactCheckController p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_getFactCheck p2, java.util.ArrayList p3, java.util.HashMap p4) {
+        p0.lambda$loadMissing$1(p1, p2, p3, p4);
     }
 }

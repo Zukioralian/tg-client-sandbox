@@ -58,6 +58,29 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import org.telegram.ui.Stories.recorder.HintView2;
 
 import java.math.BigDecimal;
+import android.graphics.Rect;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.cw6;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.n53;
+import org.telegram.ui.Opexgram.t25;
+import org.telegram.ui.Opexgram.w35;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wv4;
+import org.telegram.ui.Opexgram.x35;
+import org.telegram.ui.Opexgram.y35;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z35;
+import java.util.WeakHashMap;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Wallet.ProfileWalletCardDialog;
 
 /** A read-only view of the card published on a user's profile. */
 public class ProfileWalletCardDialog extends Dialog {
@@ -520,5 +543,10 @@ public class ProfileWalletCardDialog extends Dialog {
 
 
         public static /* synthetic */ void lambda$new$5(View view) {
+    }
+
+
+public static void f(org.telegram.ui.Wallet.ProfileWalletCardDialog p0, android.graphics.Bitmap p1, android.graphics.Bitmap p2) {
+        p0.lambda$show$12(p1, p2);
     }
 }

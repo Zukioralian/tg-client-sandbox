@@ -98,6 +98,40 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.ui.Opexgram.m80;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.ax4;
+import org.telegram.ui.Opexgram.b65;
+import org.telegram.ui.Opexgram.cu;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.di;
+import org.telegram.ui.Opexgram.du;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.ls;
+import org.telegram.ui.Opexgram.n80;
+import org.telegram.ui.Opexgram.ni3;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o80;
+import org.telegram.ui.Opexgram.pw3;
+import org.telegram.ui.Opexgram.qe5;
+import org.telegram.ui.Opexgram.s19;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.u40;
+import org.telegram.ui.Opexgram.v20;
+import org.telegram.ui.Opexgram.x75;
+import org.telegram.ui.Opexgram.yk7;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z33;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.CameraScanActivity;
+import org.telegram.ui.OrientationController;
+import org.telegram.ui.PhotoAlbumPickerActivity;
 
 public class CameraScanActivity extends BaseFragment {
 
@@ -797,7 +831,7 @@ public class CameraScanActivity extends BaseFragment {
     private float newRecognizedT = 0;
     private SpringAnimation useRecognizedBoundsAnimator;
     private float useRecognizedBounds = 0;
-    private void updateRecognized() {
+    public void updateRecognized() {
         float wasNewRecognizedT = recognizedT;
         newRecognizedT = recognized ? 1f : 0f;
         if (wasNewRecognizedT != newRecognizedT) {
@@ -863,7 +897,7 @@ public class CameraScanActivity extends BaseFragment {
         }
     }
 
-    private void initCameraView() {
+    public void initCameraView() {
         if (fragmentView == null || !CameraView.isCameraAllowed()) {
             return;
         }
@@ -1487,4 +1521,11 @@ public class CameraScanActivity extends BaseFragment {
             finishFragment();
         }
     }
+
+
+        public void lambda$new$0() {
+            super.lambda$new$0();
+            this.val$actionBarLayout[0] = null;
+            this.val$cameraDelegate.onDismiss();
+        }
 }

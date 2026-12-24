@@ -258,7 +258,6 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
-import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
@@ -330,6 +329,42 @@ import org.telegram.ui.SelectAnimatedEmojiDialog;
 import org.telegram.ui.WallpapersListActivity;
 import org.webrtc.MediaStreamTrack;
 import org.telegram.ui.Opexgram.vy1;
+import org.telegram.ui.Opexgram.at2;
+import org.telegram.ui.Opexgram.bb2;
+import org.telegram.ui.Opexgram.bs2;
+import org.telegram.ui.Opexgram.dt2;
+import org.telegram.ui.Opexgram.es2;
+import org.telegram.ui.Opexgram.f11;
+import org.telegram.ui.Opexgram.f30;
+import org.telegram.ui.Opexgram.fj1;
+import org.telegram.ui.Opexgram.fs2;
+import org.telegram.ui.Opexgram.g10;
+import org.telegram.ui.Opexgram.h9;
+import org.telegram.ui.Opexgram.iz;
+import org.telegram.ui.Opexgram.j10;
+import org.telegram.ui.Opexgram.jt2;
+import org.telegram.ui.Opexgram.kt2;
+import org.telegram.ui.Opexgram.ls2;
+import org.telegram.ui.Opexgram.lt2;
+import org.telegram.ui.Opexgram.mc;
+import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.ns2;
+import org.telegram.ui.Opexgram.p9;
+import org.telegram.ui.Opexgram.r16;
+import org.telegram.ui.Opexgram.r70;
+import org.telegram.ui.Opexgram.tj;
+import org.telegram.ui.Opexgram.ur2;
+import org.telegram.ui.Opexgram.vr2;
+import org.telegram.ui.Opexgram.vs2;
+import org.telegram.ui.Opexgram.wi0;
+import org.telegram.ui.Opexgram.ws1;
+import org.telegram.ui.Opexgram.xr2;
+import org.telegram.ui.Opexgram.yr2;
+import org.telegram.ui.Opexgram.ys2;
+import j$.util.function.Consumer$CC;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
 
 public class LaunchActivity extends BasePermissionsActivity implements INavigationLayout.INavigationLayoutDelegate, NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate {
     public final static String EXTRA_FORCE_NOT_INTERNAL_APPS = "force_not_internal_apps";
@@ -10195,5 +10230,40 @@ public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
             NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
             openStories(jArr, false);
         }
+    }
+
+
+public static void M(java.lang.Runnable p0) {
+        org.telegram.ui.LaunchActivity.lambda$runLinkRequest$85(p0);
+    }
+
+
+public static void W(android.view.View p0) {
+        org.telegram.ui.LaunchActivity.lambda$onCreate$2(p0);
+    }
+
+
+public static void L0(org.telegram.ui.LaunchActivity p0, int p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$didReceivedNotification$154(p1, p2, p3);
+    }
+
+
+    public void removeOnUserLeaveHintListener(Runnable runnable) {
+        this.onUserLeaveHintListeners.remove(runnable);
+    }
+
+
+public static void v1(org.telegram.ui.LaunchActivity p0, org.telegram.ui.LoginActivity p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$openEmailSettings$29(p1, p2, p3);
+    }
+
+
+public static void D(java.lang.Runnable p0) {
+        org.telegram.ui.LaunchActivity.lambda$runLinkRequest$60(p0);
+    }
+
+
+    public void addOnUserLeaveHintListener(Runnable runnable) {
+        this.onUserLeaveHintListeners.add(runnable);
     }
 }

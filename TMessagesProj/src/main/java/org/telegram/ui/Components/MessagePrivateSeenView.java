@@ -48,6 +48,25 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.Date;
 import org.telegram.ui.Opexgram.j43;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.bj1;
+import org.telegram.ui.Opexgram.dw;
+import org.telegram.ui.Opexgram.g33;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.mc3;
+import org.telegram.ui.Opexgram.o72;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.w70;
+import org.telegram.ui.Opexgram.wn3;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.Components.Bulletin;
 
 public class MessagePrivateSeenView extends FrameLayout {
 
@@ -404,5 +423,10 @@ public class MessagePrivateSeenView extends FrameLayout {
 
         public /* synthetic */ void lambda$request$0(View view) {
         showSheet(getContext(), this.currentAccount, this.dialogId, false, this.dismiss, new j43(this, (byte) 11), this.resourcesProvider);
+    }
+
+
+public static void d(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.Components.MessagePrivateSeenView p2) {
+        p2.lambda$request$2(p0, p1);
     }
 }

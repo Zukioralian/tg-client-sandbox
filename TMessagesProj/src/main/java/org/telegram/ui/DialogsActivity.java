@@ -371,6 +371,33 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.SelectAnimatedEmojiDialog;
 import org.telegram.ui.Opexgram.j20;
 import org.telegram.ui.Opexgram.xg1;
+import org.telegram.ui.Opexgram.ah1;
+import org.telegram.ui.Opexgram.ch1;
+import org.telegram.ui.Opexgram.eg4;
+import org.telegram.ui.Opexgram.eh1;
+import org.telegram.ui.Opexgram.fg4;
+import org.telegram.ui.Opexgram.fh1;
+import org.telegram.ui.Opexgram.g11;
+import org.telegram.ui.Opexgram.go;
+import org.telegram.ui.Opexgram.hg1;
+import org.telegram.ui.Opexgram.kh1;
+import org.telegram.ui.Opexgram.mg1;
+import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.nr0;
+import org.telegram.ui.Opexgram.pq0;
+import org.telegram.ui.Opexgram.qg1;
+import org.telegram.ui.Opexgram.rg1;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.sg1;
+import org.telegram.ui.Opexgram.sr0;
+import org.telegram.ui.Opexgram.tg1;
+import org.telegram.ui.Opexgram.ug1;
+import org.telegram.ui.Opexgram.vg1;
+import org.telegram.ui.Opexgram.wg1;
+import org.telegram.ui.Opexgram.zg1;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 public class DialogsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, FloatingDebugProvider, FactorAnimator.Target, MainTabsActivity.TabFragmentDelegate {
     private final int ADDITIONAL_LIST_HEIGHT_DP = Build.VERSION.SDK_INT >= 31 ? 48 : 0;
@@ -7097,7 +7124,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
      * The list standing still on screen (not scrolling, not searching, nothing over it, its tab selected) with its channel
      * rows that have an unread post whole between the header and the tab bar; anything else ends the standstill.
      */
-    private void listViewTick() {
+    public void listViewTick() {
         if (initialDialogsType != DIALOGS_TYPE_DEFAULT) return; // a picker is not the chat list
         AndroidUtilities.cancelRunOnUIThread(listViewTick);
         AndroidUtilities.runOnUIThread(listViewTick, 500);
@@ -10590,7 +10617,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     }
 
     private boolean wasSelectedDialogsEmpty;
-    private void updateSelectedCount() {
+    public void updateSelectedCount() {
         if (commentView != null) {
             animatorForwardButtonVisible.setValue(!selectedDialogs.isEmpty(), true);
             updateShareTopViewRecipients();
@@ -14328,7 +14355,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         return topPanelLayout != null ? topPanelLayout.getMetadata().getTotalVisibility() : 0;
     }
 
-    private void checkInsets() {
+    public void checkInsets() {
         if (chatInputViewsContainer != null) {
             chatInputViewsContainer.checkInsets();
         }
@@ -15448,5 +15475,15 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
                 PermissionRequest.showPermissionSettings("android.permission.POST_NOTIFICATIONS");
             }
         }
+    }
+
+
+public static void Z(org.telegram.messenger.AccountInstance p0) {
+        org.telegram.ui.DialogsActivity.lambda$loadDialogs$1(p0);
+    }
+
+
+public static void u0(org.telegram.ui.DialogsActivity p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$createSearchViewPager$161(p1, p2, p3);
     }
 }

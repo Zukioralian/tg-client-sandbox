@@ -14,7 +14,7 @@ public final class bo4 extends UItem.UItemFactory {
         UItem.UItemFactory.setup(new bo4());
     }
 
-    public static UItem a(int i, String str, int i2, int i3, int i4, int i5, boolean z, Utilities.CallbackReturn callbackReturn, Utilities.Callback callback, Runnable runnable) {
+    public static UItem a(int i, String str, int i2, int i3, int i4, int i5, boolean z, Utilities.CallbackReturn<Integer, String> callbackReturn, Utilities.Callback<Integer> callback, Runnable runnable) {
         UItem ofFactory = UItem.ofFactory(bo4.class);
         ofFactory.id = i;
         ofFactory.text = str;

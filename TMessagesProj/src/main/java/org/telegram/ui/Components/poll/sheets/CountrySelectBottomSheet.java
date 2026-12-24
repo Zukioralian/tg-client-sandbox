@@ -66,6 +66,30 @@ import java.util.Set;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import android.text.TextWatcher;
+import android.util.Pair;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.i31;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.j31;
+import org.telegram.ui.Opexgram.k31;
+import org.telegram.ui.Opexgram.l31;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.ur0;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.z4;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.WeakHashMap;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.ActionBar.BottomSheet;
 
 public class CountrySelectBottomSheet extends BottomSheetWithRecyclerListView implements FactorAnimator.Target {
     private static final int ANIMATOR_ID_SELECTED_CONTAINER_HEIGHT = 3;
@@ -521,5 +545,10 @@ public class CountrySelectBottomSheet extends BottomSheetWithRecyclerListView im
         } else if (id == ANIMATOR_ID_TOP_SAVE_BUTTON_VISIBILITY) {
             FragmentFloatingButton.setAnimatedVisibility(doneItem, factor);
         }
+    }
+
+
+public static void u0(org.telegram.ui.Components.poll.sheets.CountrySelectBottomSheet p0) {
+        p0.lambda$new$2();
     }
 }

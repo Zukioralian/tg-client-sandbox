@@ -19,6 +19,8 @@ import org.telegram.ui.Components.blur3.ViewGroupPartRenderer;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.app.Dialog;
+import org.telegram.ui.Opexgram.be2;
 
 public class NewBottomSheet extends BottomSheetWithRecyclerListView implements Theme.Colorable {
 
@@ -128,4 +130,9 @@ public class NewBottomSheet extends BottomSheetWithRecyclerListView implements T
         items.add(UItem.asCustom(container));
     }
 
+
+
+public static void l0(org.telegram.ui.Wallet.NewBottomSheet p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
+    }
 }

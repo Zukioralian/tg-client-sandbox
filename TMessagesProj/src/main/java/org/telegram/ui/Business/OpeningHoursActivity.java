@@ -55,6 +55,9 @@ import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.xt3;
 import org.telegram.ui.Opexgram.xx3;
 import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 public class OpeningHoursActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -648,5 +651,10 @@ public static void f(org.telegram.ui.Business.OpeningHoursActivity p0) {
 
         public /* synthetic */ void lambda$processDone$2(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new b04((BaseFragment) this, tL_error, tLObject, (byte) 11));
+    }
+
+
+public static void h(org.telegram.ui.Business.OpeningHoursActivity p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
     }
 }

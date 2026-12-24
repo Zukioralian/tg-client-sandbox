@@ -62,6 +62,21 @@ import org.telegram.ui.Components.SeekBarView;
 
 import java.util.ArrayList;
 import java.util.Objects;
+import org.telegram.ui.Opexgram.a85;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.ui.Opexgram.mj5;
+import org.telegram.ui.Opexgram.w35;
+import org.telegram.ui.Opexgram.w8;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.ActionBar.SimpleActionBar;
 
 public class SaveToGallerySettingsActivity extends BaseFragment {
 
@@ -716,5 +731,10 @@ public class SaveToGallerySettingsActivity extends BaseFragment {
         saveGalleryExceptions.remove(dialogException.dialogId);
         getUserConfig().updateSaveGalleryExceptions(this.type, saveGalleryExceptions);
         updateRows();
+    }
+
+
+public static void i(org.telegram.ui.SaveToGallerySettingsActivity p0) {
+        p0.lambda$createView$1();
     }
 }

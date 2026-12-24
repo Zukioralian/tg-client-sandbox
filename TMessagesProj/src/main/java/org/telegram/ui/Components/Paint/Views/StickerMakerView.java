@@ -958,6 +958,15 @@ public class StickerMakerView extends FrameLayout implements NotificationCenter.
             m.height = subject.getHeight();
             return m;
         }
+        public static SubjectMock of(ga6 ga6Var) {
+            SubjectMock subjectMock = new SubjectMock();
+            subjectMock.bitmap = ga6Var.a;
+            subjectMock.startX = ga6Var.d;
+            subjectMock.startY = ga6Var.e;
+            subjectMock.width = ga6Var.b;
+            subjectMock.height = ga6Var.c;
+            return subjectMock;
+        }
         public static SubjectMock mock(Bitmap source) {
             SubjectMock m = new SubjectMock();
             m.width = m.height = (int) (Math.min(source.getWidth(), source.getHeight()) * .4f);

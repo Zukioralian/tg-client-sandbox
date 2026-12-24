@@ -470,6 +470,51 @@ import org.telegram.ui.SelectAnimatedEmojiDialog;
 import org.telegram.ui.Opexgram.h30;
 import org.telegram.ui.Opexgram.m25;
 import org.telegram.ui.Opexgram.wv2;
+import org.telegram.ui.Opexgram.bh0;
+import org.telegram.ui.Opexgram.c25;
+import org.telegram.ui.Opexgram.d25;
+import org.telegram.ui.Opexgram.e10;
+import org.telegram.ui.Opexgram.e25;
+import org.telegram.ui.Opexgram.ea5;
+import org.telegram.ui.Opexgram.f25;
+import org.telegram.ui.Opexgram.f9;
+import org.telegram.ui.Opexgram.g25;
+import org.telegram.ui.Opexgram.gn;
+import org.telegram.ui.Opexgram.h70;
+import org.telegram.ui.Opexgram.in4;
+import org.telegram.ui.Opexgram.j25;
+import org.telegram.ui.Opexgram.js4;
+import org.telegram.ui.Opexgram.k25;
+import org.telegram.ui.Opexgram.kt1;
+import org.telegram.ui.Opexgram.l26;
+import org.telegram.ui.Opexgram.lk4;
+import org.telegram.ui.Opexgram.m81;
+import org.telegram.ui.Opexgram.n25;
+import org.telegram.ui.Opexgram.nb;
+import org.telegram.ui.Opexgram.ob0;
+import org.telegram.ui.Opexgram.oi7;
+import org.telegram.ui.Opexgram.p15;
+import org.telegram.ui.Opexgram.pj;
+import org.telegram.ui.Opexgram.qj;
+import org.telegram.ui.Opexgram.qu;
+import org.telegram.ui.Opexgram.qz3;
+import org.telegram.ui.Opexgram.rh0;
+import org.telegram.ui.Opexgram.rp3;
+import org.telegram.ui.Opexgram.ru;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.rz3;
+import org.telegram.ui.Opexgram.s15;
+import org.telegram.ui.Opexgram.t25;
+import org.telegram.ui.Opexgram.xc0;
+import org.telegram.ui.Opexgram.xh4;
+import org.telegram.ui.Opexgram.yc2;
+import org.telegram.ui.Opexgram.yw0;
+import org.telegram.ui.Opexgram.zi;
+import j$.util.Comparator$CC;
+import j$.util.Comparator$EL;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate {
 
@@ -8922,7 +8967,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int pagesOverscanTop;
 
     /** The pages reach the screen top: the lists overscan the media up to it, past the header and the status bar. */
-    private void applyPagesInsets() {
+    public void applyPagesInsets() {
         if (sharedMediaLayout == null || actionBar == null) {
             return;
         }
@@ -17495,7 +17540,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private ProfileBirthdayEffect birthdayEffect;
 
-    private void createBirthdayEffect() {
+    public void createBirthdayEffect() {
         if (fragmentView == null || !fullyVisible || birthdayFetcher == null || getContext() == null)
             return;
 
@@ -19181,5 +19226,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         bundle.putLong("user_id", this.userId);
         bundle.putBoolean("focus_notes", true);
         presentFragment(new ContactAddActivity(bundle, this.resourcesProvider));
+    }
+
+
+public static void s1(org.telegram.ui.ProfileActivity p0, android.graphics.Bitmap p1, android.graphics.Bitmap p2) {
+        p0.lambda$updateScrimSourceBitmap$175(p1, p2);
+    }
+
+
+public static void z0(org.telegram.ui.ProfileActivity p0, int p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$editNotes$135(p1, p2, p3);
     }
 }

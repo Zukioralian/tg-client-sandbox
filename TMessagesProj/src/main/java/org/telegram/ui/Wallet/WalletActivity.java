@@ -209,6 +209,38 @@ import org.telegram.ui.Wallet.WalletGiftStickers;
 import org.telegram.ui.Wallet.WalletStakingUI;
 import org.telegram.ui.Opexgram.ay6;
 import org.telegram.ui.Opexgram.r62;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.ui.Opexgram.c11;
+import org.telegram.ui.Opexgram.ck5;
+import org.telegram.ui.Opexgram.e10;
+import org.telegram.ui.Opexgram.e17;
+import org.telegram.ui.Opexgram.hs4;
+import org.telegram.ui.Opexgram.k30;
+import org.telegram.ui.Opexgram.ky6;
+import org.telegram.ui.Opexgram.lr6;
+import org.telegram.ui.Opexgram.mt;
+import org.telegram.ui.Opexgram.n07;
+import org.telegram.ui.Opexgram.nb;
+import org.telegram.ui.Opexgram.nc6;
+import org.telegram.ui.Opexgram.o07;
+import org.telegram.ui.Opexgram.p07;
+import org.telegram.ui.Opexgram.q07;
+import org.telegram.ui.Opexgram.q70;
+import org.telegram.ui.Opexgram.q92;
+import org.telegram.ui.Opexgram.qb;
+import org.telegram.ui.Opexgram.qz3;
+import org.telegram.ui.Opexgram.rh0;
+import org.telegram.ui.Opexgram.rz3;
+import org.telegram.ui.Opexgram.s07;
+import org.telegram.ui.Opexgram.sw5;
+import org.telegram.ui.Opexgram.t07;
+import org.telegram.ui.Opexgram.tx6;
+import org.telegram.ui.Opexgram.u07;
+import org.telegram.ui.Opexgram.vm1;
+import org.telegram.ui.Opexgram.x07;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 public class WalletActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -5216,5 +5248,10 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         wallettransaction2.peer = wallettransaction.peer;
         wallettransactionArr[0] = wallettransaction2;
         callback.run(wallettransaction2);
+    }
+
+
+public static void H(org.telegram.tgnet.TLRPC.User p0, org.telegram.tgnet.tl.TL_wallet.walletTransactionPeerUser p1, android.content.DialogInterface p2) {
+        org.telegram.ui.Wallet.WalletActivity.lambda$createTransactionSheetContent$72(p0, p1, p2);
     }
 }

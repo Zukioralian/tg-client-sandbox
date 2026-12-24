@@ -119,6 +119,63 @@ import java.util.HashSet;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import android.app.Dialog;
+import android.graphics.drawable.ShapeDrawable;
+import android.widget.EditText;
+import androidx.recyclerview.widget.q;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.a85;
+import org.telegram.ui.Opexgram.cd5;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.dd5;
+import org.telegram.ui.Opexgram.dz;
+import org.telegram.ui.Opexgram.eu4;
+import org.telegram.ui.Opexgram.fd5;
+import org.telegram.ui.Opexgram.gd5;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.hd5;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.id5;
+import org.telegram.ui.Opexgram.jd5;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.kd5;
+import org.telegram.ui.Opexgram.ld5;
+import org.telegram.ui.Opexgram.nd5;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.pd5;
+import org.telegram.ui.Opexgram.q62;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.qd5;
+import org.telegram.ui.Opexgram.rd5;
+import org.telegram.ui.Opexgram.rh0;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.sd5;
+import org.telegram.ui.Opexgram.st4;
+import org.telegram.ui.Opexgram.td5;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.v84;
+import org.telegram.ui.Opexgram.w;
+import org.telegram.ui.Opexgram.w15;
+import org.telegram.ui.Opexgram.w35;
+import org.telegram.ui.Opexgram.w65;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wv4;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.browser.Browser;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.Gifts.GiftSheet;
+import org.telegram.ui.Gifts.ResaleGiftsFragment;
+import org.telegram.ui.TON.GramEarningsWithdraw;
+import org.telegram.ui.TON.TONIntroActivity;
+import org.telegram.ui.Wallet.GramWallet;
+import org.telegram.ui.Wallet.WalletActivity;
 
 public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.Target {
 
@@ -3367,5 +3424,10 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void h(android.view.ViewGroup p0) {
+        org.telegram.ui.Gifts.ResaleGiftsFragment.lambda$showPillMenu$40(p0);
     }
 }

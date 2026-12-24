@@ -112,6 +112,27 @@ import me.vkryl.android.animator.BoolAnimator;
 import java.util.Objects;
 import org.telegram.ui.Opexgram.i46;
 import org.telegram.ui.Opexgram.y26;
+import android.util.Property;
+import org.telegram.ui.Opexgram.c16;
+import org.telegram.ui.Opexgram.cv8;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.ex0;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.kc2;
+import org.telegram.ui.Opexgram.n46;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.oj5;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z10;
+import java.lang.reflect.Array;
+import java.util.HashSet;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.Stars.StarsController;
+import org.telegram.ui.Stars.StarsIntroActivity;
+import org.telegram.ui.Stories.HighlightMessageSheet;
 
 public class StarsReactionsSheet extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2282,5 +2303,10 @@ public class StarsReactionsSheet extends BottomSheet implements NotificationCent
         Objects.requireNonNull(pendingPaidReactions);
         animate3dIcon(new y26(pendingPaidReactions, (byte) 2));
         AndroidUtilities.runOnUIThread(new i46(this, (byte) 1), 240L);
+    }
+
+
+public static void l0(org.telegram.ui.Stars.StarsReactionsSheet p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$checkVisibility$12(p1, p2);
     }
 }

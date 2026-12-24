@@ -83,6 +83,32 @@ import org.telegram.ui.ProfileActivity;
 import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import android.graphics.RectF;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.ax0;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.ln1;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.nr0;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.ro4;
+import org.telegram.ui.Opexgram.ti0;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
+import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.ActionBar.ActionBarMenu;
+import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.EmojiPacksAlert;
+import org.telegram.ui.Components.EmojiView;
+import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2155,4 +2181,9 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
             EmojiPacksAlert.this.premiumButtonClicked = SystemClock.elapsedRealtime();
             EmojiPacksAlert.this.showPremiumAlert();
         }
+
+
+public static boolean v0(org.telegram.ui.Components.EmojiPacksAlert p0, android.content.Context p1, android.view.View p2, int p3) {
+        return p0.lambda$new$2(p1, p2, p3);
+    }
 }

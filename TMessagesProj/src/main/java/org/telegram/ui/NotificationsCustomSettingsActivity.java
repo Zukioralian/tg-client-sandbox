@@ -104,6 +104,27 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Objects;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import androidx.car.app.hardware.info.EnergyProfile;
+import org.telegram.ui.Opexgram.gn;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o34;
+import org.telegram.ui.Opexgram.os2;
+import org.telegram.ui.Opexgram.q34;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xt3;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import j$.util.Comparator$CC;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.NotificationsSettingsActivity;
 
 public class NotificationsCustomSettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2329,5 +2350,10 @@ public class NotificationsCustomSettingsActivity extends BaseFragment implements
             this.exceptions = arrayList8;
         }
         updateRows(true);
+    }
+
+
+public static void t(org.telegram.ui.NotificationsCustomSettingsActivity p0, android.view.View p1, java.lang.String p2, int p3) {
+        p0.lambda$createView$13(p1, p2, p3);
     }
 }

@@ -147,7 +147,7 @@ public final class FeedReports {
             flush();
         }
 
-        private void flush() {
+        public void flush() {
             AndroidUtilities.cancelRunOnUIThread(flush);
             int now = (int) (SystemClock.elapsedRealtime() / 1000);
             cancel(inFlight.due(now));

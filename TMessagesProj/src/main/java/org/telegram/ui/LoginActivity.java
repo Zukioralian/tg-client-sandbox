@@ -308,6 +308,69 @@ import org.telegram.ui.Opexgram.aj5;
 import org.telegram.ui.Opexgram.c13;
 import org.telegram.ui.Opexgram.d13;
 import org.telegram.ui.Opexgram.wr2;
+import org.telegram.ui.Opexgram.a23;
+import org.telegram.ui.Opexgram.b13;
+import org.telegram.ui.Opexgram.b23;
+import org.telegram.ui.Opexgram.b33;
+import org.telegram.ui.Opexgram.c23;
+import org.telegram.ui.Opexgram.c33;
+import org.telegram.ui.Opexgram.cb;
+import org.telegram.ui.Opexgram.d33;
+import org.telegram.ui.Opexgram.e23;
+import org.telegram.ui.Opexgram.e33;
+import org.telegram.ui.Opexgram.f33;
+import org.telegram.ui.Opexgram.g13;
+import org.telegram.ui.Opexgram.g23;
+import org.telegram.ui.Opexgram.gn;
+import org.telegram.ui.Opexgram.go;
+import org.telegram.ui.Opexgram.h10;
+import org.telegram.ui.Opexgram.h13;
+import org.telegram.ui.Opexgram.h30;
+import org.telegram.ui.Opexgram.j13;
+import org.telegram.ui.Opexgram.j20;
+import org.telegram.ui.Opexgram.k13;
+import org.telegram.ui.Opexgram.k23;
+import org.telegram.ui.Opexgram.l13;
+import org.telegram.ui.Opexgram.l23;
+import org.telegram.ui.Opexgram.m13;
+import org.telegram.ui.Opexgram.m23;
+import org.telegram.ui.Opexgram.n13;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.n23;
+import org.telegram.ui.Opexgram.o23;
+import org.telegram.ui.Opexgram.oc;
+import org.telegram.ui.Opexgram.or2;
+import org.telegram.ui.Opexgram.p13;
+import org.telegram.ui.Opexgram.p23;
+import org.telegram.ui.Opexgram.pw1;
+import org.telegram.ui.Opexgram.q13;
+import org.telegram.ui.Opexgram.q23;
+import org.telegram.ui.Opexgram.r23;
+import org.telegram.ui.Opexgram.s13;
+import org.telegram.ui.Opexgram.u23;
+import org.telegram.ui.Opexgram.v13;
+import org.telegram.ui.Opexgram.v23;
+import org.telegram.ui.Opexgram.v70;
+import org.telegram.ui.Opexgram.v9;
+import org.telegram.ui.Opexgram.w13;
+import org.telegram.ui.Opexgram.w70;
+import org.telegram.ui.Opexgram.x13;
+import org.telegram.ui.Opexgram.x23;
+import org.telegram.ui.Opexgram.xh0;
+import org.telegram.ui.Opexgram.xh1;
+import org.telegram.ui.Opexgram.y13;
+import org.telegram.ui.Opexgram.y20;
+import org.telegram.ui.Opexgram.y23;
+import org.telegram.ui.Opexgram.yr2;
+import org.telegram.ui.Opexgram.z03;
+import org.telegram.ui.Opexgram.z13;
+import org.telegram.ui.Opexgram.zb;
+import j$.util.Comparator$CC;
+import org.telegram.messenger.R$anim;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 @SuppressLint("HardwareIds")
 public class LoginActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
@@ -11045,5 +11108,10 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             }
             setPage(17, z, bundle, false);
         }
+    }
+
+
+public static void w(org.telegram.ui.LoginActivity p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
+        p0.lambda$createView$2(p1, p2, p3);
     }
 }

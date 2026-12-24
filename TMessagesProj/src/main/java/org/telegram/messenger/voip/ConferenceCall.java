@@ -26,6 +26,24 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
+import org.telegram.ui.Opexgram.bz0;
+import org.telegram.ui.Opexgram.cz0;
+import org.telegram.ui.Opexgram.dz0;
+import org.telegram.ui.Opexgram.ez0;
+import org.telegram.ui.Opexgram.fz0;
+import org.telegram.ui.Opexgram.iz;
+import org.telegram.ui.Opexgram.js0;
+import org.telegram.ui.Opexgram.nm;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z10;
+import j$.util.DesugarArrays;
+import java.io.Serializable;
+import org.telegram.messenger.ChatObject;
 
 @Keep
 public class ConferenceCall {
@@ -831,4 +849,9 @@ public class ConferenceCall {
     }
 
 
+
+
+public static void k(org.telegram.messenger.voip.ConferenceCall p0, org.telegram.tgnet.TLRPC.Updates p1) {
+        p0.lambda$processUpdates$4(p1);
+    }
 }

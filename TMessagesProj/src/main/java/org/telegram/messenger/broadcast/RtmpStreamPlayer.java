@@ -533,9 +533,9 @@ public final class RtmpStreamPlayer implements BroadcastController.Host {
             this.released = true;
             this.controller.stop();
             this.handler.removeCallbacks(this.playbackPoll);
-            jr1 jr1Var = this.player;
-            if (jr1Var != null) {
-                ((xr1) jr1Var).Y0();
+            ExoPlayer exoPlayer = this.player;
+            if (exoPlayer != null) {
+                exoPlayer.release();
                 this.player = null;
             }
             this.videoOutput = null;

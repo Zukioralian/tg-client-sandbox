@@ -50,6 +50,20 @@ import org.telegram.ui.Components.SizeNotifierFrameLayout;
 
 import java.util.ArrayList;
 import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.da;
+import org.telegram.ui.Opexgram.oz0;
+import org.telegram.ui.Opexgram.rr1;
+import org.telegram.ui.Opexgram.v70;
+import org.telegram.ui.Opexgram.wl;
+import org.telegram.ui.Opexgram.ws1;
+import org.telegram.ui.Opexgram.yx;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ExternalActionActivity;
 
 public class ExternalActionActivity extends Activity implements INavigationLayout.INavigationLayoutDelegate {
 
@@ -681,5 +695,10 @@ public class ExternalActionActivity extends Activity implements INavigationLayou
         public /* synthetic */ void lambda$handleIntent$4(DialogInterface dialogInterface) {
         setResult(0);
         finish();
+    }
+
+
+public static void k(org.telegram.ui.ExternalActionActivity p0, org.telegram.tgnet.TLRPC.TL_error p1, android.content.DialogInterface p2) {
+        p0.lambda$handleIntent$8(p1, p2);
     }
 }

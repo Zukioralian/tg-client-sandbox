@@ -118,6 +118,11 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.StickersActivity;
 import org.telegram.ui.Opexgram.p66;
+import org.telegram.ui.Opexgram.nk5;
+import org.telegram.ui.Opexgram.s66;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 public class StickersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1117,5 +1122,29 @@ public static int i(org.telegram.ui.StickersActivity p0, org.telegram.tgnet.TLRP
         public static /* synthetic */ void lambda$onClick$1(View view) {
         SharedConfig.setSuggestStickers(1);
         ((TextSettingsCell) view).setValue(LocaleController.getString(R.string.SuggestStickersInstalled), true);
+    }
+
+
+    public void lambda$new$4() {
+        if (this.needReorder) {
+            this.needReorder = false;
+            MediaDataController.getInstance(this.currentAccount).calcNewHash(this.currentType);
+            this.activeReorderingRequests++;
+            TLRPC.TL_messages_reorderStickerSets tL_messages_reorderStickerSets = new TLRPC.TL_messages_reorderStickerSets();
+            int i = this.currentType;
+            tL_messages_reorderStickerSets.masks = i == 1;
+            tL_messages_reorderStickerSets.emojis = i == 5;
+            int i2 = 0;
+            while (i2 < this.sets.size()) {
+                i2 = s47.f(this.sets.get(i2).set.id, tL_messages_reorderStickerSets.order, i2, 1);
+            }
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_reorderStickerSets, new gn3(this, (byte) 29));
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.stickersDidLoad, Integer.valueOf(this.currentType), Boolean.TRUE);
+            if (SharedConfig.updateStickersOrderOnSend) {
+                SharedConfig.toggleUpdateStickersOrderOnSend();
+                BulletinFactory.of(this).createSimpleBulletin(R.raw.filter_reorder, LocaleController.getString(R.string.DynamicPackOrderOff), LocaleController.getString(R.string.DynamicPackOrderOffInfo)).show();
+                this.listView.adapter.update(true);
+            }
+        }
     }
 }

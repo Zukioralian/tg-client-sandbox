@@ -16,6 +16,8 @@ import org.telegram.tgnet.TLRPC;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.p7;
 
 /**
  * The palette of the QR themes: the backdrops of the collectible gifts, from {@link TLRPC.TL_messages_getShareThemeBackdrops}.
@@ -121,5 +123,10 @@ public final class QrBackdrops {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void a(org.telegram.ui.QrShare.QrBackdrops p0, org.telegram.tgnet.TLRPC.ShareThemeBackdrops p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$load$0(p1, p2);
     }
 }

@@ -149,6 +149,54 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import org.telegram.ui.Opexgram.wv4;
+import androidx.car.app.navigation.model.Maneuver;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.e10;
+import org.telegram.ui.Opexgram.ej;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.fy2;
+import org.telegram.ui.Opexgram.g05;
+import org.telegram.ui.Opexgram.gn;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.h05;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.iq3;
+import org.telegram.ui.Opexgram.iw;
+import org.telegram.ui.Opexgram.kw;
+import org.telegram.ui.Opexgram.l15;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.m15;
+import org.telegram.ui.Opexgram.mc;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.n01;
+import org.telegram.ui.Opexgram.n15;
+import org.telegram.ui.Opexgram.n53;
+import org.telegram.ui.Opexgram.ni3;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rp3;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.tj;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yj;
+import org.telegram.ui.Opexgram.yx;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.zi0;
+import java.util.Iterator;
+import java.util.WeakHashMap;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.AccountInstance;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.FilterCreateActivity;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.SelectAnimatedEmojiDialog;
 
 public class PremiumPreviewFragment extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2706,5 +2754,10 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
         }
         getMessagesController().updateEmojiStatus(emojiStatus);
         premiumFeatureCell.setEmoji(l == null ? 0L : l.longValue(), true);
+    }
+
+
+public static void z(int p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ActionBar.BaseFragment p2, org.telegram.tgnet.TLRPC.TL_payments_assignPlayMarketTransaction p3) {
+        org.telegram.ui.PremiumPreviewFragment.lambda$buyPremium$10(p0, p1, p2, p3);
     }
 }

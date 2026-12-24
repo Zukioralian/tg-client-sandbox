@@ -33,6 +33,11 @@ import org.telegram.ui.Components.Crop.CropView;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.Paint.Views.PhotoView;
+import org.telegram.ui.Opexgram.i31;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.messenger.R$string;
+import org.telegram.ui.Components.Paint.Views.EntityView;
+import org.telegram.ui.Stories.recorder.CropInlineEditor;
 
 public class CropInlineEditor extends FrameLayout {
 
@@ -452,5 +457,10 @@ public class CropInlineEditor extends FrameLayout {
 
     protected void close() {
 
+    }
+
+
+public static void c(org.telegram.ui.Stories.recorder.CropInlineEditor p0) {
+        p0.lambda$apply$3();
     }
 }

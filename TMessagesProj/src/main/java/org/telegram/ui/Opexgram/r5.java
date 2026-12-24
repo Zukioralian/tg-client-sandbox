@@ -50,17 +50,11 @@ public final class r5 implements tm3 {
     public final View a(em3 em3Var, View view, ViewGroup viewGroup) {
         View actionView = em3Var.getActionView();
         if (actionView == null || em3Var.e()) {
-            ActionMenuItemView actionMenuItemView = view instanceof vm3 ? (vm3) view : (vm3) this.d.inflate(this.h, viewGroup, false);
+            vm3 actionMenuItemView = view instanceof vm3 ? (vm3) view : (vm3) this.d.inflate(this.h, viewGroup, false);
             actionMenuItemView.a(em3Var);
-            ActionMenuItemView actionMenuItemView2 = actionMenuItemView;
+            ActionMenuItemView actionMenuItemView2 = (ActionMenuItemView) actionMenuItemView;
             actionMenuItemView2.setItemInvoker((ActionMenuView) this.l);
-            p5 p5Var = this.H;
-            if (p5Var == null) {
-                p5Var = new p5(this);
-                this.H = p5Var;
-            }
-            actionMenuItemView2.setPopupCallback(p5Var);
-            actionView = actionMenuItemView;
+            actionView = (View) actionMenuItemView;
         }
         actionView.setVisibility(em3Var.C ? 8 : 0);
         ViewGroup.LayoutParams layoutParams = actionView.getLayoutParams();

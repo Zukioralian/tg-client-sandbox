@@ -24,6 +24,8 @@ import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Opexgram.w65;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.ug5;
 
 public class RingtoneDataStore {
 
@@ -365,5 +367,10 @@ public class RingtoneDataStore {
             }
             checkRingtoneSoundsLoaded();
         }
+    }
+
+
+public static void c(org.telegram.messenger.ringtone.RingtoneDataStore p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$loadUserRingtones$2(p1, p2);
     }
 }

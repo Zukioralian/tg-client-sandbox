@@ -175,7 +175,7 @@ public abstract class wp8 {
                             return false;
                         }
                         i += 2;
-                        if (bArr[i3] > 65471) {
+                        if (bArr[i3] > -65) {
                             return false;
                         }
                     } else if (i4 < -16) {
@@ -185,18 +185,18 @@ public abstract class wp8 {
                             }
                         } else {
                             int i5 = i + 2;
-                            char c = bArr[i3];
-                            if (c > 65471) {
+                            byte c = bArr[i3];
+                            if (c > -65) {
                                 return false;
                             }
-                            if (i4 == -32 && c < 65440) {
+                            if (i4 == -32 && c < -96) {
                                 return false;
                             }
-                            if (i4 == -19 && c >= 65440) {
+                            if (i4 == -19 && c >= -96) {
                                 return false;
                             }
                             i += 3;
-                            if (bArr[i5] > 65471) {
+                            if (bArr[i5] > -65) {
                                 return false;
                             }
                         }
@@ -214,11 +214,11 @@ public abstract class wp8 {
                             return false;
                         }
                         int i8 = i + 3;
-                        if (bArr[i6] > 65471) {
+                        if (bArr[i6] > -65) {
                             return false;
                         }
                         i += 4;
-                        if (bArr[i8] > 65471) {
+                        if (bArr[i8] > -65) {
                             return false;
                         }
                     }

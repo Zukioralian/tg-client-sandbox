@@ -23,6 +23,10 @@ import org.telegram.ui.ActionBar.ThemeDescription;
 
 import java.util.List;
 import java.util.HashSet;
+import android.widget.TextView;
+import org.telegram.ui.Opexgram.w35;
+import org.telegram.ui.Opexgram.x4;
+import org.telegram.messenger.R$drawable;
 
 @SuppressWarnings("FieldCanBeLocal")
 public class SearchField extends FrameLayout implements Theme.Colorable {
@@ -217,5 +221,10 @@ public class SearchField extends FrameLayout implements Theme.Colorable {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static boolean b(org.telegram.ui.Components.SearchField p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
+        return p0.lambda$new$1(p1, p2, p3);
     }
 }

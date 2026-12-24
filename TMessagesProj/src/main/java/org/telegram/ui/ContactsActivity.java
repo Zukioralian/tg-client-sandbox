@@ -118,6 +118,12 @@ import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.x01;
 import org.telegram.ui.ActionBar.SimpleActionBar;
 import org.telegram.ui.MainTabsActivity;
+import org.telegram.ui.Opexgram.gn;
+import org.telegram.ui.Opexgram.v01;
+import org.telegram.ui.Opexgram.w01;
+import org.telegram.ui.Opexgram.y01;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
 
 public class ContactsActivity extends BaseFragment implements FactorAnimator.Target, NotificationCenter.NotificationCenterDelegate, MainTabsActivity.TabFragmentDelegate, WindowAnimatedInsetsProvider.Listener {
     private static final int ANIMATOR_ID_SECTION_LETTERS = 0;
@@ -1515,4 +1521,9 @@ public class ContactsActivity extends BaseFragment implements FactorAnimator.Tar
 
 
 
+
+
+public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.View p2, int p3, float p4, float p5) {
+        p0.lambda$createView$1(p1, p2, p3, p4, p5);
+    }
 }

@@ -90,6 +90,24 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 import java.util.concurrent.atomic.AtomicReference;
+import android.graphics.Point;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.n46;
+import org.telegram.ui.Opexgram.nk5;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o76;
+import org.telegram.ui.Opexgram.s76;
+import org.telegram.ui.Opexgram.t76;
+import org.telegram.ui.Opexgram.wn;
+import j$.util.Objects;
+import java.util.Iterator;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Stories.StoriesController;
 
 public class StoryCaptionView extends NestedScrollView implements ItemOptions.ScrimView {
 
@@ -1634,5 +1652,10 @@ public class StoryCaptionView extends NestedScrollView implements ItemOptions.Sc
         public float getAnimatedHeight() {
             return verticalPadding * 2 + lerp(state[0].textHeight, state[1] == null ? 0 : state[1].textHeight, updateT);
         }
+    }
+
+
+public static void j(org.telegram.ui.Stories.StoryCaptionView p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
+        p0.lambda$new$0(p1, p2, p3);
     }
 }

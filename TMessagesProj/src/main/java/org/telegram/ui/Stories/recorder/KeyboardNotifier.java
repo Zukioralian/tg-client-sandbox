@@ -75,7 +75,7 @@ public class KeyboardNotifier {
     private int lastKeyboardHeight;
     private int keyboardHeight;
 
-    private void update() {
+    public void update() {
         if (ignoring) {
             return;
         }

@@ -642,6 +642,88 @@ import org.telegram.ui.Opexgram.xf0;
 import org.telegram.ui.Opexgram.ze0;
 import org.telegram.ui.Opexgram.oc;
 import org.telegram.ui.Opexgram.qf0;
+import org.telegram.ui.Opexgram.ag0;
+import org.telegram.ui.Opexgram.ah0;
+import org.telegram.ui.Opexgram.aw;
+import org.telegram.ui.Opexgram.br0;
+import org.telegram.ui.Opexgram.ch0;
+import org.telegram.ui.Opexgram.cn4;
+import org.telegram.ui.Opexgram.d53;
+import org.telegram.ui.Opexgram.df0;
+import org.telegram.ui.Opexgram.dh0;
+import org.telegram.ui.Opexgram.e75;
+import org.telegram.ui.Opexgram.ea5;
+import org.telegram.ui.Opexgram.ef0;
+import org.telegram.ui.Opexgram.eh0;
+import org.telegram.ui.Opexgram.f00;
+import org.telegram.ui.Opexgram.ff0;
+import org.telegram.ui.Opexgram.gf0;
+import org.telegram.ui.Opexgram.gg0;
+import org.telegram.ui.Opexgram.gn;
+import org.telegram.ui.Opexgram.hg0;
+import org.telegram.ui.Opexgram.hh0;
+import org.telegram.ui.Opexgram.if0;
+import org.telegram.ui.Opexgram.ig0;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.jg0;
+import org.telegram.ui.Opexgram.k52;
+import org.telegram.ui.Opexgram.kf0;
+import org.telegram.ui.Opexgram.ki0;
+import org.telegram.ui.Opexgram.lf0;
+import org.telegram.ui.Opexgram.lg0;
+import org.telegram.ui.Opexgram.mf0;
+import org.telegram.ui.Opexgram.mg0;
+import org.telegram.ui.Opexgram.mh0;
+import org.telegram.ui.Opexgram.mi0;
+import org.telegram.ui.Opexgram.mk4;
+import org.telegram.ui.Opexgram.mo1;
+import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.nd0;
+import org.telegram.ui.Opexgram.nf0;
+import org.telegram.ui.Opexgram.ni0;
+import org.telegram.ui.Opexgram.pf0;
+import org.telegram.ui.Opexgram.pi0;
+import org.telegram.ui.Opexgram.pl4;
+import org.telegram.ui.Opexgram.q84;
+import org.telegram.ui.Opexgram.r84;
+import org.telegram.ui.Opexgram.rb6;
+import org.telegram.ui.Opexgram.rc3;
+import org.telegram.ui.Opexgram.ry;
+import org.telegram.ui.Opexgram.s40;
+import org.telegram.ui.Opexgram.s72;
+import org.telegram.ui.Opexgram.s74;
+import org.telegram.ui.Opexgram.sg0;
+import org.telegram.ui.Opexgram.si0;
+import org.telegram.ui.Opexgram.t84;
+import org.telegram.ui.Opexgram.tf0;
+import org.telegram.ui.Opexgram.th0;
+import org.telegram.ui.Opexgram.u84;
+import org.telegram.ui.Opexgram.ue0;
+import org.telegram.ui.Opexgram.uf0;
+import org.telegram.ui.Opexgram.ug0;
+import org.telegram.ui.Opexgram.v72;
+import org.telegram.ui.Opexgram.ve0;
+import org.telegram.ui.Opexgram.w70;
+import org.telegram.ui.Opexgram.we0;
+import org.telegram.ui.Opexgram.wf0;
+import org.telegram.ui.Opexgram.wi0;
+import org.telegram.ui.Opexgram.xg0;
+import org.telegram.ui.Opexgram.xh0;
+import org.telegram.ui.Opexgram.ye0;
+import org.telegram.ui.Opexgram.yf0;
+import org.telegram.ui.Opexgram.yh0;
+import org.telegram.ui.Opexgram.yi0;
+import org.telegram.ui.Opexgram.zi0;
+import j$.util.Comparator$CC;
+import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$id;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.messenger.R$style;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet$GiftTier;
 
 @SuppressWarnings("unchecked")
 public class ChatActivity extends BaseFragment implements
@@ -9651,7 +9733,7 @@ public class ChatActivity extends BaseFragment implements
         }
     }
 
-    private void checkBotMessageHint() {
+    public void checkBotMessageHint() {
         if (botMessageHint != null) {
             return;
         }
@@ -18371,7 +18453,7 @@ public class ChatActivity extends BaseFragment implements
     private CharacterStyle progressDialogLinkSpan;
     private String progressDialogBotButtonUrl;
     private Browser.Progress progressDialogCurrent;
-    private void resetProgressDialogLoading() {
+    public void resetProgressDialogLoading() {
         progressDialogLinkSpan = null;
         progressDialogAtMessageId = 0;
         progressDialogAtMessageType = -1;
@@ -29006,7 +29088,7 @@ public class ChatActivity extends BaseFragment implements
 
     private long lastScrollTime;
     private boolean savedMessagesTagHintShown;
-    private void checkSavedMessagesTagHint() {
+    public void checkSavedMessagesTagHint() {
         if (savedMessagesTagHint == null || savedMessagesTagHint.shown() || savedMessagesTagHintShown || !checkedSavedMessagesHint) {
             return;
         }
@@ -51208,5 +51290,78 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
 
         public /* synthetic */ void lambda$didPressPhoneNumber$503(TLRPC.User user, TLRPC.UserFull userFull) {
         VoIPHelper.startCall(user, false, userFull != null && userFull.video_calls_available, getParentActivity(), userFull, getAccountInstance());
+    }
+
+
+public static void H8() {
+        org.telegram.ui.ChatActivity.lambda$didPressReaction$519();
+    }
+
+
+public static java.lang.Boolean f0(org.telegram.ui.ChatActivity p0, org.telegram.messenger.MessageObject p1, org.telegram.ui.Cells.ChatMessageCell p2, android.text.style.URLSpan p3) {
+        return p0.lambda$opexgramTranslate$354(p1, p2, p3);
+    }
+
+
+public static void g5(org.telegram.ui.ChatActivity p0, int p1, org.telegram.ui.Opexgram.p84 p2, java.lang.String p3) {
+        p0.lambda$runAiSearch$121(p1, p2, p3);
+    }
+
+
+    public void lambda$createView$27() {
+        if (this.avatarContainer != null) {
+            float actionModeFactor = (1.0f - this.animatorSearchFieldVisibility.e) * (1.0f - this.actionBar.getActionModeFactor());
+            float lerp = AndroidUtilities.lerp(0.95f, 1.0f, actionModeFactor);
+            this.avatarContainer.setScaleX(lerp);
+            this.avatarContainer.setScaleY(lerp);
+            this.avatarContainer.setAlpha(actionModeFactor);
+            this.avatarContainer.setVisibility(actionModeFactor > 0.0f ? 0 : 8);
+        }
+    }
+
+
+public static void H4() {
+        org.telegram.ui.ChatActivity.lambda$createMenu$298();
+    }
+
+
+    public void lambda$runAiSearch$121(int i, p84 p84Var, String str) {
+        String str2;
+        if (i == this.searchAiToken && this.searchAiActive) {
+            if (p84Var != null) {
+                String str3 = p84Var.a;
+                ArrayList arrayList = p84Var.b;
+                if (!TextUtils.isEmpty(str3) || !arrayList.isEmpty()) {
+                    r84 r84Var = this.searchAiAdapter;
+                    int i2 = p84Var.c;
+                    r84Var.n = false;
+                    r84Var.h = null;
+                    r84Var.f = str3;
+                    r84Var.l = i2;
+                    ArrayList arrayList2 = r84Var.d;
+                    arrayList2.clear();
+                    arrayList2.addAll(arrayList);
+                    r84Var.notifyDataSetChanged();
+                    this.searchAiFound = arrayList.size();
+                    updateSearchCountText();
+                }
+            }
+            r84 r84Var2 = this.searchAiAdapter;
+            boolean isEmpty = TextUtils.isEmpty(str);
+            int i3 = R.string.OpexgramAiSearchFailed;
+            if (isEmpty) {
+                str2 = LocaleController.getString(i3);
+            } else {
+                str2 = LocaleController.getString(i3) + "\n" + str;
+            }
+            r84Var2.n = false;
+            r84Var2.h = str2;
+            r84Var2.f = null;
+            r84Var2.l = 0;
+            r84Var2.d.clear();
+            r84Var2.notifyDataSetChanged();
+            this.searchAiFound = 0;
+            updateSearchCountText();
+        }
     }
 }

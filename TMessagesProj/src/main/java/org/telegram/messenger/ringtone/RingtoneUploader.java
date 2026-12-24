@@ -14,6 +14,10 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Components.Bulletin;
 
 import java.io.File;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.w65;
+import org.telegram.ui.Opexgram.wv4;
+import org.telegram.messenger.R$string;
 
 public class RingtoneUploader implements NotificationCenter.NotificationCenterDelegate {
 
@@ -109,5 +113,10 @@ public class RingtoneUploader implements NotificationCenter.NotificationCenterDe
         } else {
             NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 4, LocaleController.formatString("InvalidFormatError", R.string.InvalidFormatError, new Object[0]), LocaleController.getString(R.string.ErrorRingtoneInvalidFormat));
         }
+    }
+
+
+public static void a(org.telegram.messenger.ringtone.RingtoneUploader p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$didReceivedNotification$1(p1, p2);
     }
 }

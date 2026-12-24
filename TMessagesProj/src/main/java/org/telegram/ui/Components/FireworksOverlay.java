@@ -23,6 +23,12 @@ import org.telegram.messenger.Utilities;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.R$drawable;
 
 public class FireworksOverlay extends View {
 
@@ -340,5 +346,10 @@ public class FireworksOverlay extends View {
             });
             onStop();
         }
+    }
+
+
+public static void a(org.telegram.ui.Components.FireworksOverlay p0) {
+        p0.lambda$onDraw$0();
     }
 }

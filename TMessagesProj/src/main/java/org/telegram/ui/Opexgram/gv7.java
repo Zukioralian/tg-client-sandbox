@@ -9,6 +9,7 @@ import android.util.Log;
 import android.util.Xml;
 import android.view.View;
 import androidx.car.app.navigation.model.Maneuver;
+import com.android.billingclient.api.BillingResult;
 import com.google.android.gms.common.data.DataHolder;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.io.BufferedOutputStream;
@@ -301,7 +302,8 @@ public final class gv7 implements Runnable {
                 BillingController billingController = (BillingController) yvVar.f.c;
                 jw jwVar = yvVar.f;
                 if (billingController != null) {
-                    ((BillingController) jwVar.c).onPurchasesUpdated(kwVar, null);
+                    BillingResult billingResult = BillingResult.newBuilder().setResponseCode(kwVar.a).setDebugMessage(kwVar.c).build();
+                    ((BillingController) jwVar.c).onPurchasesUpdated(billingResult, null);
                     return;
                 } else {
                     kq7.h("BillingClient", "No valid listener is set in BroadcastManager");

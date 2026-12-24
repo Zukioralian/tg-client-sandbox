@@ -67,7 +67,6 @@ public abstract class iq1 extends dq1 implements xe1 {
                                 break loop0;
                             }
                         } while (unsafe2.getObjectVolatile(iq1Var, j) == objectVolatile);
-                        this = iq1Var;
                     } else {
                         o03 o03Var = (o03) objectVolatile;
                         Object d = o03Var.d();
@@ -83,10 +82,8 @@ public abstract class iq1 extends dq1 implements xe1 {
                             Unsafe unsafe3 = ak.a;
                             iq1Var = this;
                             if (!unsafe3.compareAndSwapObject(iq1Var, n, objectVolatile, c) && unsafe3.getObjectVolatile(iq1Var, j) == objectVolatile) {
-                                this = iq1Var;
                             }
                         }
-                        this = iq1Var;
                     }
                 } else {
                     iq1Var = this;
@@ -190,11 +187,9 @@ public abstract class iq1 extends dq1 implements xe1 {
                         break loop0;
                     }
                     if (unsafe4.getObjectVolatile(iq1Var, j) == null) {
-                        this = iq1Var;
                         runnable = runnable2;
                     }
                 }
-                this = iq1Var;
                 runnable = runnable2;
             } else {
                 iq1Var = this;
@@ -215,7 +210,6 @@ public abstract class iq1 extends dq1 implements xe1 {
                     } else if (a == 2) {
                         break;
                     }
-                    this = iq1Var;
                     runnable = runnable2;
                 } else {
                     if (objectVolatile == lj7.b) {
@@ -230,7 +224,6 @@ public abstract class iq1 extends dq1 implements xe1 {
                             break loop0;
                         }
                     } while (unsafe.getObjectVolatile(iq1Var, j) == objectVolatile);
-                    this = iq1Var;
                     runnable = runnable2;
                 }
             }
@@ -287,7 +280,6 @@ public abstract class iq1 extends dq1 implements xe1 {
                     if (unsafe.compareAndSwapObject(iq1Var, h, (Object) null, hq1Var2) || unsafe.getObjectVolatile(iq1Var, j2) != null) {
                         break;
                     } else {
-                        this = iq1Var;
                     }
                 }
                 Object objectVolatile = unsafe.getObjectVolatile(iq1Var, j2);

@@ -40,6 +40,25 @@ import org.webrtc.VideoSink;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.eu4;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.gr6;
+import org.telegram.ui.Opexgram.iz;
+import org.telegram.ui.Opexgram.k80;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.mh5;
+import org.telegram.ui.Opexgram.nh5;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.oh5;
+import org.telegram.ui.Opexgram.ph5;
+import org.telegram.ui.Opexgram.w65;
+import j$.util.Objects;
+import java.util.Iterator;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
+import org.telegram.tgnet.TLObject;
+import org.webrtc.MediaStreamTrack;
 
 /**
  * A live story through the call engine: our own broadcast (camera and microphone), or watching an
@@ -571,5 +590,10 @@ public class RtcLivePlayer extends LivePlayer implements AudioManager.OnAudioFoc
         FileLog.d("[LivePlayer] broadcast asks to rejoin");
         this.broadcastListenerRejoining = true;
         this.instance.resetGroupInstance(true, false);
+    }
+
+
+public static void t(org.telegram.ui.Stories.RtcLivePlayer p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$onJoined$2(p1, p2);
     }
 }

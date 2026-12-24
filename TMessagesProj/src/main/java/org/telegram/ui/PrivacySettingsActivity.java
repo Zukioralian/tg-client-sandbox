@@ -98,6 +98,12 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.Opexgram.os4;
+import org.telegram.ui.Opexgram.a15;
+import org.telegram.ui.Opexgram.b15;
+import org.telegram.ui.Opexgram.rp3;
+import org.telegram.messenger.R$drawable;
+import org.telegram.messenger.R$raw;
+import org.telegram.messenger.R$string;
 
 public class PrivacySettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1571,5 +1577,10 @@ public static void h(org.telegram.ui.PrivacySettingsActivity p0, org.telegram.ui
         public /* synthetic */ void lambda$loadPasswordSettings$21(TL_account.Password password) {
         this.currentPassword = password;
         initPassword();
+    }
+
+
+public static void m(org.telegram.ui.PrivacySettingsActivity p0, org.telegram.tgnet.tl.TL_account.Passkeys p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$loadPasskeys$23(p1, p2);
     }
 }
