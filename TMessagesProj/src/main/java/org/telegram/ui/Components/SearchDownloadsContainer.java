@@ -832,4 +832,9 @@ public class SearchDownloadsContainer extends FrameLayout implements Notificatio
         }
         AndroidUtilities.runOnUIThread(new fl5(this, arrayList3, arrayList4, (byte) 1));
     }
+
+
+public static boolean d(org.telegram.ui.Components.SearchDownloadsContainer p0, android.view.View p1, int p2) {
+        return p0.lambda$new$1(p1, p2);
+    }
 }

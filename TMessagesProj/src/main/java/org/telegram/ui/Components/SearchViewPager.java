@@ -1734,4 +1734,9 @@ public static void s(org.telegram.ui.Components.SearchViewPager p0, java.util.Ar
         this.parent.getDownloadController().deleteRecentFiles(arrayList);
         hideActionMode();
     }
+
+
+public static boolean u(org.telegram.ui.Components.SearchViewPager p0, org.telegram.ui.DialogsActivity p1, java.util.ArrayList p2, java.lang.CharSequence p3, boolean p4, boolean p5, int p6, int p7, org.telegram.ui.TopicsFragment p8) {
+        return p0.lambda$onActionBarItemClick$4(p1, p2, p3, p4, p5, p6, p7, p8);
+    }
 }

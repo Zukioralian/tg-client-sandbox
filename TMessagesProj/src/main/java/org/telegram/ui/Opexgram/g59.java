@@ -17,7 +17,7 @@ public abstract class g59 {
             }
             return z;
         }
-        Iterator<E> it2 = fs5Var.iterator();
+        Iterator it2 = fs5Var.iterator();
         while (it2.hasNext()) {
             if (collection.contains(it2.next())) {
                 it2.remove();

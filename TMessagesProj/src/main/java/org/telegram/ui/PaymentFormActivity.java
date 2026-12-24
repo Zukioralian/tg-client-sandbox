@@ -5770,4 +5770,9 @@ public static void q(long p0) {
             safeLastFragment.presentFragment(ChatActivity.of(j));
         }
     }
+
+
+public static boolean f0(android.view.View p0, android.view.MotionEvent p1) {
+        return org.telegram.ui.PaymentFormActivity.lambda$createView$10(p0, p1);
+    }
 }

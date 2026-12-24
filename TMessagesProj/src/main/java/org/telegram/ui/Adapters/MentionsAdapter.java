@@ -2404,4 +2404,14 @@ public static int e(org.telegram.tgnet.TLRPC.TL_topPeer p0, org.telegram.tgnet.T
     public static /* synthetic */ int lambda$sortAndDeduplicateTopPeers$7(TLRPC.TL_topPeer tL_topPeer, TLRPC.TL_topPeer tL_topPeer2) {
         return Double.compare(tL_topPeer2.rating, tL_topPeer.rating);
     }
+
+
+public static void l(org.telegram.ui.Adapters.MentionsAdapter p0, java.lang.String p1) {
+        p0.lambda$scheduleUsernameResolve$12(p1);
+    }
+
+
+public static void g(org.telegram.ui.Adapters.MentionsAdapter p0, boolean[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$processFoundUser$3(p1, p2, p3);
+    }
 }

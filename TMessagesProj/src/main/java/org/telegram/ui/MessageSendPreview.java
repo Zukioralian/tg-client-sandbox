@@ -1257,7 +1257,22 @@ public class MessageSendPreview extends Dialog implements NotificationCenter.Not
         /** the button circle's centre on screen */
         void getCircleCenter(int[] out);
         void setHidden(boolean hidden);
+
+
+public static void d(org.telegram.ui.MessageSendPreview p0, android.view.View p1, int p2) {
+        p0.lambda$new$5(p1, p2);
     }
+
+
+public static void m(org.telegram.ui.MessageSendPreview p0, android.view.View p1) {
+        p0.lambda$new$1(p1);
+    }
+
+
+public static void c(org.telegram.ui.MessageSendPreview p0, android.widget.EditText p1) {
+        p0.lambda$new$2(p1);
+    }
+}
 
     private TextSource textSource;
     private SendAnchor sendAnchor;

@@ -191,4 +191,9 @@ public class StickerTabView extends FrameLayout {
     public void setRoundImage() {
         roundImage = true;
     }
+
+
+public static void a(org.telegram.ui.Components.StickerTabView p0, android.view.View p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9) {
+        p0.lambda$new$0(p1, p2, p3, p4, p5, p6, p7, p8, p9);
+    }
 }

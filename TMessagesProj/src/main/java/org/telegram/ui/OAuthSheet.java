@@ -941,4 +941,27 @@ public static void c(android.content.Context p0) {
         }
         findActivity.moveTaskToBack(true);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$handle$22(AlertDialog alertDialog, Runnable runnable, String str, Theme.ResourcesProvider resourcesProvider, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+        alertDialog.dismiss();
+        if (bool instanceof TLRPC.TL_boolTrue) {
+            runnable.run();
+            return;
+        }
+        BottomSheet bottomSheet = showing;
+        if (bottomSheet != null) {
+            bottomSheet.lambda$new$0();
+            showing = null;
+        }
+        getBulletinFactory().createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.BotAuthLoggedInFailTitle), TextUtils.isEmpty(str) ? LocaleController.getString(R.string.BotAuthLoggedInFailNoDomain) : AndroidUtilities.replaceSingleLinkBold(LocaleController.formatString(R.string.BotAuthLoggedInFail, str), Theme.getColor(Theme.key_undo_cancelColor, resourcesProvider))).show();
+    }
+
+
+public static void a(org.telegram.ui.ActionBar.BottomSheet[] p0, boolean[] p1) {
+        org.telegram.ui.OAuthSheet.lambda$handle$20(p0, p1);
+    }
 }

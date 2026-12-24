@@ -386,7 +386,12 @@ public class SizeNotifierFrameLayout extends FrameLayout implements Theme.Colora
             applyPosition();
             placed = true;
             updateVisibility();
-        }
+
+
+public static void b(org.telegram.ui.Components.SizeNotifierFrameLayout p0, int p1, int p2, float p3) {
+        p0.lambda$checkMotion$0(p1, p2, p3);
+    }
+}
 
         void hide() {
             placed = false;

@@ -238,6 +238,7 @@ import org.telegram.ui.Opexgram.w70;
 import org.telegram.ui.Opexgram.oq3;
 import org.telegram.ui.Opexgram.to3;
 import org.telegram.ui.Opexgram.vz;
+import org.telegram.ui.Opexgram.er3;
 
 public class MessagesController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -8883,7 +8884,17 @@ public class MessagesController extends BaseController implements NotificationCe
                 getNotificationCenter().postNotificationName(NotificationCenter.pinnedInfoDidLoad, user.id, pinnedMessages, pinnedMessagesMap, totalPinnedCount, pinnedEndReached);
             }
         });
+
+
+public static void g4(org.telegram.messenger.MessagesController p0, org.telegram.tgnet.TLRPC.WallPaper p1, org.telegram.tgnet.TLRPC.TL_wallPaperSettings p2, org.telegram.ui.ActionBar.Theme.OverrideWallpaperInfo p3, java.io.File p4, java.lang.String p5) {
+        p0.lambda$didReceivedNotification$50(p1, p2, p3, p4, p5);
     }
+
+
+public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.messenger.browser.Browser.Progress p2, org.telegram.tgnet.TLObject p3, org.telegram.ui.ActionBar.BaseFragment p4, android.os.Bundle p5) {
+        p0.lambda$checkCanOpenChat$475(p1, p2, p3, p4, p5);
+    }
+}
 
     public void updateTimerProc() {
         long currentTime = System.currentTimeMillis();

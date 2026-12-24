@@ -1756,4 +1756,27 @@ public static void s(org.telegram.tgnet.ConnectionsManager p0, java.lang.Runnabl
         }
         native_cancelRequest(this.currentAccount, i, z);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$sendRequestInternal$8(RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error, RequestDelegateTimestamp requestDelegateTimestamp, long j) {
+        if (requestDelegate != null) {
+            requestDelegate.run(tLObject, tL_error);
+        } else if (requestDelegateTimestamp != null) {
+            requestDelegateTimestamp.run(tLObject, tL_error, j);
+        } else if (tLObject instanceof TLRPC.Updates) {
+            KeepAliveJob.finishJob();
+            AccountInstance.getInstance(this.currentAccount).getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        }
+        if (tLObject != null) {
+            tLObject.freeResources();
+        }
+    }
+
+
+public static void z(org.telegram.tgnet.ConnectionsManager p0, java.util.concurrent.Executor p1, org.telegram.messenger.Utilities.Callback2 p2, org.telegram.tgnet.TLRPC.Updates p3, org.telegram.tgnet.TLRPC.TL_error p4) {
+        p0.lambda$sendRequestTypedAndProcessUpdates$5(p1, p2, p3, p4);
+    }
 }

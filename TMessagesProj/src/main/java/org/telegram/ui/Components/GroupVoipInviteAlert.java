@@ -55,6 +55,7 @@ import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.string;
+import org.telegram.ui.Opexgram.gs0;
 
 public class GroupVoipInviteAlert extends UsersAlertBase {
 
@@ -1067,7 +1068,7 @@ public static void s0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
             if (this.flickerProgressRow == 1) {
                 itemCount = 1;
             } else {
-                androidx.recyclerview.widget.i iVar = this.listViewAdapter;
+                RecyclerView.Adapter iVar = this.listViewAdapter;
                 itemCount = iVar != null ? iVar.getItemCount() - 1 : 0;
             }
             showItemsAnimated(itemCount);
@@ -1077,7 +1078,7 @@ public static void s0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
             }
         }
         updateRows();
-        androidx.recyclerview.widget.i iVar2 = this.listViewAdapter;
+        RecyclerView.Adapter iVar2 = this.listViewAdapter;
         if (iVar2 != null) {
             iVar2.notifyDataSetChanged();
             if (this.emptyView != null && this.listViewAdapter.getItemCount() == 0 && this.firstLoaded) {

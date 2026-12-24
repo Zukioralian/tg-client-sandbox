@@ -422,4 +422,9 @@ public class SelectGiftsBottomSheet extends BottomSheetWithRecyclerListView impl
 
     private boolean themeBackgroundApplied;
     private int lastThemeBackgroundColor;
+
+
+public static void l0(org.telegram.ui.Gifts.SelectGiftsBottomSheet p0, android.view.View p1, int p2) {
+        p0.lambda$new$1(p1, p2);
+    }
 }

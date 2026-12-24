@@ -1058,4 +1058,44 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.messenger.Mess
             callback.run(arrayList);
         }
     }
+
+
+public static void s(org.telegram.messenger.Utilities.Callback p0) {
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$payGiveAwayByGoogle$21(p0);
+    }
+
+
+public static void u(org.telegram.messenger.Utilities.Callback p0) {
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$payGiftCodeByGoogle$8(p0);
+    }
+
+
+public static void S(org.telegram.messenger.Utilities.Callback p0) {
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$searchContacts$35(p0);
+    }
+
+
+public static void h(org.telegram.messenger.Utilities.Callback p0) {
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$launchPreparedGiveaway$13(p0);
+    }
+
+
+public static void V(org.telegram.messenger.Utilities.Callback p0) {
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$payGiveAwayByGoogle$18(p0);
+    }
+
+
+public static void R(org.telegram.messenger.Utilities.Callback p0) {
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$payGiftCodeByGoogle$7(p0);
+    }
+
+
+public static void t(org.telegram.messenger.Utilities.Callback p0) {
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$payGiftCodeByGoogle$5(p0);
+    }
+
+
+public static void C(org.telegram.messenger.Utilities.Callback p0) {
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$payGiveAwayByGoogle$20(p0);
+    }
 }

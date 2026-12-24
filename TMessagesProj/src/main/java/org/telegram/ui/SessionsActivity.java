@@ -1524,4 +1524,9 @@ public class SessionsActivity extends BaseFragment implements NotificationCenter
 
     public static /* synthetic */ void lambda$createView$1(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
+
+
+public static void v(org.telegram.ui.SessionsActivity p0, android.view.View p1, int p2) {
+        p0.lambda$createView$20(p1, p2);
+    }
 }

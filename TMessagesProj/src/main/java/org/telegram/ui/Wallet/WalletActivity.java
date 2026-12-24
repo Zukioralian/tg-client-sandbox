@@ -395,7 +395,51 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             Blur3Utils.captureRelativeParent(listView, canvas, position, listView, (ViewGroup) fragmentView);
             captureCard(canvas);
         });
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$createTransactionSheetContent$92(Runnable runnable, NewBottomSheet[] newBottomSheetArr, View view) {
+        runnable.run();
+        newBottomSheetArr[0].lambda$new$0();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$openCollectibleSheet$57(BottomSheet bottomSheet, TL_wallet.nftItem nftitem, View view) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        bottomSheet.lambda$new$0();
+        safeLastFragment.presentFragment(new WalletSendSelectSender().setCollectible(nftitem));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$createTransactionSheetContent$61(boolean[] zArr, NewBottomSheet[] newBottomSheetArr, Theme.ResourcesProvider resourcesProvider, SpoilersTextView spoilersTextView, String str, String str2) {
+        zArr[0] = false;
+        if (str2 != null) {
+            BulletinFactory.of(newBottomSheetArr[0].topBulletinContainer, resourcesProvider).showForError(str2);
+            return;
+        }
+        spoilersTextView.setPadding(AndroidUtilities.dp(19.0f), AndroidUtilities.dp(9.0f), AndroidUtilities.dp(15.0f), AndroidUtilities.dp(8.0f));
+        SpannableString spannableString = new SpannableString(str);
+        TextStyleSpan.TextStyleRun textStyleRun = new TextStyleSpan.TextStyleRun();
+        textStyleRun.flags |= 256;
+        spannableString.setSpan(new TextStyleSpan(textStyleRun), 0, spannableString.length(), 33);
+        spoilersTextView.setText(spannableString);
+        spoilersTextView.setTextIsSelectable(true);
+        spoilersTextView.setOnClickListener(null);
+        ScaleStateListAnimator.reset(spoilersTextView);
+        spoilersTextView.reveal();
+    }
+}
 
     private void captureCard(Canvas canvas) {
         if (card == null || cardLayer == null || card.getVisibility() != View.VISIBLE || card.getAlpha() <= 0) {
@@ -5148,7 +5192,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             BulletinFactory.showError("NO_PROVIDERS");
             return;
         }
-        ArrayList<T> arrayList = vector.objects;
+        ArrayList arrayList = vector.objects;
         int size = arrayList.size();
         byte b = 0;
         int i = 0;

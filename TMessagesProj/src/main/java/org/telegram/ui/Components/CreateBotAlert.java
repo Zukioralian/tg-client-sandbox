@@ -768,4 +768,9 @@ public static void n(org.telegram.ui.ActionBar.BottomSheet p0, int p1) {
             safeLastFragment.presentFragment(premiumPreviewFragment);
         }
     }
+
+
+public static void e(boolean[] p0, int[] p1, org.telegram.ui.Cells.EditTextCell p2, java.util.TreeSet p3, java.lang.String[] p4, org.telegram.ui.Opexgram.q31 p5, org.telegram.ui.Cells.EditTextCell p6, int[] p7, org.telegram.ui.Opexgram.n4 p8, org.telegram.ui.Stories.recorder.ButtonWithCounterView p9, boolean p10, int p11, org.telegram.tgnet.TLRPC.User p12, boolean[] p13, org.telegram.messenger.Utilities.Callback p14, org.telegram.ui.ActionBar.BottomSheet p15, org.telegram.ui.Opexgram.v8 p16, org.telegram.ui.ActionBar.Theme.ResourcesProvider p17, org.telegram.ui.Cells.TextInfoPrivacyCell p18, android.content.Context p19) {
+        org.telegram.ui.Components.CreateBotAlert.lambda$show$11(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19);
+    }
 }

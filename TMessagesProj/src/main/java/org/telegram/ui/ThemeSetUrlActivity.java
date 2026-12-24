@@ -769,4 +769,9 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
         createtheme.document = new TLRPC.TL_inputDocumentEmpty();
         this.checkReqId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(createtheme, new w15(this, str, (byte) 26), 2);
     }
+
+
+public static boolean h(android.view.View p0, android.view.MotionEvent p1) {
+        return org.telegram.ui.ThemeSetUrlActivity.lambda$createView$0(p0, p1);
+    }
 }

@@ -572,4 +572,9 @@ public class SenderSelectPopup extends ActionBarPopupWindow {
         this.runningCustomSprings = false;
         dismiss();
     }
+
+
+public static int n(org.telegram.ui.Components.SenderSelectPopup p0) {
+        return p0.lambda$showAtLocation$3();
+    }
 }

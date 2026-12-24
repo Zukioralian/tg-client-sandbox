@@ -948,4 +948,32 @@ public class WalletSendSelectSender extends UniversalFragment {
         public static /* synthetic */ void lambda$fillItems$23(TLRPC.User user, CharSequence charSequence, CharSequence charSequence2, View view) {
         ((ProfileSearchCell) view).setData(user, null, charSequence, charSequence2, false, false);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$selectRecipient$3(GramWallet gramWallet, TLRPC.User user, String str, TL_wallet.walletTransaction wallettransaction, String str2) {
+        this.cancelEmulation = null;
+        if (this.destroyed) {
+            return;
+        }
+        this.continueButton.setLoading(false);
+        if (wallettransaction == null || !GramWallet.addressEquals(this.sourceAddress, gramWallet.getAddress())) {
+            this.selectingRecipient = false;
+            BulletinFactory of = BulletinFactory.of(this);
+            if (str2 == null) {
+                str2 = LocaleController.getString(R.string.WalletCollectibleTransferPrepareFailed);
+            }
+            of.showForError(str2);
+            return;
+        }
+        if (user != null) {
+            TL_wallet.walletTransactionPeerUser wallettransactionpeeruser = new TL_wallet.walletTransactionPeerUser();
+            wallettransactionpeeruser.user_id = user.id;
+            wallettransactionpeeruser.address = str;
+            wallettransaction.peer = wallettransactionpeeruser;
+        }
+        WalletActivity.openTransactionSheet(getContext(), this.currentAccount, wallettransaction, new pj0(this, gramWallet, user, str, (byte) 2), new lr6(this, (byte) 2), getResourceProvider());
+    }
 }

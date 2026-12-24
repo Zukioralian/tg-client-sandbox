@@ -696,4 +696,9 @@ public static void a(org.telegram.messenger.AccountInstance p0, org.telegram.tgn
         }
         loginActivity.lambda$open$22(((TLRPC.TL_inputStorePaymentAuthCode) tL_payments_assignPlayMarketTransaction.purpose).phone_number, tL_updateSentPhoneCode.sent_code);
     }
+
+
+public static void i(org.telegram.messenger.BillingController p0, android.app.Activity p1, org.telegram.messenger.AccountInstance p2, org.telegram.tgnet.TLRPC.InputStorePaymentPurpose p3, java.util.List p4, org.telegram.ui.Opexgram.iw p5) {
+        p0.lambda$launchBillingFlow$1(p1, p2, p3, p4, p5);
+    }
 }

@@ -3261,7 +3261,7 @@ public static void y0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet
         }
         updateRows();
         if (this.headerRow >= 0 && i2 != 0) {
-            ((androidx.recyclerview.widget.f) this.recyclerListView.getLayoutManager()).scrollToPositionWithOffset(this.headerRow + 1, i2);
+            ((LinearLayoutManager) this.recyclerListView.getLayoutManager()).scrollToPositionWithOffset(this.headerRow + 1, i2);
         }
         if (this.limitParams == null) {
             this.limitParams = getLimitParams(this.type, this.currentAccount);
@@ -3314,12 +3314,17 @@ public static void w0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet
             }
             updateRows();
             if (this.headerRow >= 0 && i != 0) {
-                ((androidx.recyclerview.widget.f) this.recyclerListView.getLayoutManager()).scrollToPositionWithOffset(this.headerRow + 1, i);
+                ((LinearLayoutManager) this.recyclerListView.getLayoutManager()).scrollToPositionWithOffset(this.headerRow + 1, i);
             }
         }
         int max = Math.max(this.chats.size(), this.limitParams.defaultLimit);
         this.limitPreviewView.setIconValue(max, false);
         this.limitPreviewView.setBagePosition(max / this.limitParams.premiumLimit);
         this.limitPreviewView.startDelayedAnimation();
+    }
+
+
+public static void s0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet p0, java.util.ArrayList p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$revokeLinks$25(p1, p2, p3);
     }
 }

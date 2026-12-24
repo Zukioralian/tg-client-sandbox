@@ -2133,4 +2133,14 @@ public static void i(org.telegram.ui.PhotoPickerActivity p0, java.lang.String p1
             AndroidUtilities.runOnUIThread(new js4((Object) this, (Object) tLObject, z, (byte) 2));
         }
     }
+
+
+public static void j(int p0, android.view.View p1, org.telegram.ui.PhotoPickerActivity p2) {
+        p2.lambda$createView$1(p1, p0);
+    }
+
+
+public static boolean r(android.view.View p0, android.view.MotionEvent p1) {
+        return org.telegram.ui.PhotoPickerActivity.lambda$createView$3(p0, p1);
+    }
 }

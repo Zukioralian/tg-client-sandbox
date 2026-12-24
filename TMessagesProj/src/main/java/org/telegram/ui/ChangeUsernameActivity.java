@@ -1718,4 +1718,9 @@ public static void n(org.telegram.ui.ChangeUsernameActivity p0, org.telegram.ui.
         AlertsCreator.processError(this.currentAccount, tL_error, this, updateusername, new Object[0]);
         shakeIfOff();
     }
+
+
+public static void p(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        org.telegram.ui.ChangeUsernameActivity.lambda$sendReorder$2(p0, p1);
+    }
 }

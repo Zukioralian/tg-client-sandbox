@@ -317,4 +317,9 @@ public class ArchiveSettingsActivity extends BaseFragment implements Notificatio
     public boolean isSupportEdgeToEdge() {
         return true;
     }
+
+
+public static void g(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        org.telegram.ui.ArchiveSettingsActivity.lambda$onFragmentDestroy$2(p0, p1);
+    }
 }

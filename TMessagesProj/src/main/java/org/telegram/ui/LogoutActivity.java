@@ -392,4 +392,9 @@ public class LogoutActivity extends BaseFragment {
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_windowBackgroundWhite);
     }
+
+
+public static void e(org.telegram.ui.LogoutActivity p0, org.telegram.ui.ActionBar.AlertDialog p1) {
+        p0.lambda$showLogOutDialog$2(p1);
+    }
 }

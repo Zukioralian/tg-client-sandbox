@@ -2064,7 +2064,12 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
                 }
             }
         }
+
+
+public static void c(android.view.View p0) {
+        org.telegram.ui.Stories.DialogStoriesCell.lambda$updateColors$13(p0);
     }
+}
 
 
     private Drawable createVerifiedDrawable() {

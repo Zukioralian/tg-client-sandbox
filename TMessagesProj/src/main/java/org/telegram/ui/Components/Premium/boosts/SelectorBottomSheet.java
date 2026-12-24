@@ -256,7 +256,7 @@ public class SelectorBottomSheet extends BottomSheetWithRecyclerListView {
         loadData(TYPE_COUNTRY, true, null);
     }
 
-    private void clearSearchAfterSelectChannel() {
+    public void clearSearchAfterSelectChannel() {
         if (isSearching()) {
             query = null;
             searchField.setText("");
@@ -763,5 +763,10 @@ public static void m0(org.telegram.ui.Components.Premium.boosts.SelectorBottomSh
         if (runnable != null) {
             runnable.run();
         }
+    }
+
+
+public static void v0(org.telegram.ui.Components.Premium.boosts.SelectorBottomSheet p0, android.view.View p1, int p2, float p3, float p4) {
+        p0.lambda$new$5(p1, p2, p3, p4);
     }
 }

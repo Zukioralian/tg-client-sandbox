@@ -245,4 +245,13 @@ public class j53 implements vj4, b54, lh, i63 {
     public Object b(Object obj, Object obj2) {
         return ((f42) this.b).apply(obj2);
     }
+
+
+
+
+    @Override // org.telegram.ui.Opexgram.bz1
+    public final Object g(cz1 cz1Var, j21 j21Var) {
+        Object g = ((pr1) this.b).g(new k91(cz1Var, (byte) 0), j21Var);
+        return g == c31.a ? g : kr6.a;
+    }
 }

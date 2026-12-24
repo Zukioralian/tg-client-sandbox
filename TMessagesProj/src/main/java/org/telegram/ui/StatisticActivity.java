@@ -3618,4 +3618,9 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
         this.viewPagerFixed.scrollToPosition(i);
         selectTab(i, true);
     }
+
+
+public static boolean f(org.telegram.ui.StatisticActivity p0) {
+        return p0.lambda$createView$13();
+    }
 }

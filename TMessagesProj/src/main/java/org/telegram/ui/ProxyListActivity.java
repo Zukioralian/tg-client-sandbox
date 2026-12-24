@@ -1101,4 +1101,9 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         public static /* synthetic */ void lambda$checkProxyList$5(SharedConfig.ProxyInfo proxyInfo, long j) {
         AndroidUtilities.runOnUIThread(new f55(proxyInfo, j, (byte) 0));
     }
+
+
+public static void e(org.telegram.ui.ProxyListActivity p0, android.view.View p1, int p2) {
+        p0.lambda$createView$1(p1, p2);
+    }
 }

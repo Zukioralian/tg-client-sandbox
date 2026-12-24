@@ -1088,7 +1088,17 @@ public class GramWalletTonConnect {
                 else submitResponse(request.session.id, request.messageId, reply, callback);
             });
         });
+
+
+public static void X(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p1, org.telegram.ui.Wallet.GramWallet.SecretPhrase p2, org.telegram.messenger.Utilities.Callback p3, org.json.JSONObject p4, java.lang.String p5) {
+        p0.lambda$signData$58(p1, p2, p3, p4, p5);
     }
+
+
+public static void t0(java.lang.String p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.tgnet.tl.TL_wallet.sendTransfer p2, org.telegram.ui.Wallet.GramWallet.SecretPhrase p3, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p4, org.telegram.ui.Wallet.GramWalletTonConnect p5) {
+        p0.lambda$sendTransaction$61(p1, p2, p3, p4, p5);
+    }
+}
 
     private void retryResponse(long sessionId, int messageId, String saved, Utilities.Callback<String> callback) {
         try {

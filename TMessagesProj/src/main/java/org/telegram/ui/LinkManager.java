@@ -100,6 +100,7 @@ import org.telegram.ui.Opexgram.wr2;
 import org.telegram.ui.Opexgram.tz;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
+import org.telegram.ui.Opexgram.vv2;
 
 public class LinkManager {
 

@@ -4314,4 +4314,9 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
             callback.run(bool);
         }
     }
+
+
+public static boolean e(android.view.View p0, android.view.MotionEvent p1) {
+        return org.telegram.ui.PeerColorActivity.lambda$toggleTheme$13(p0, p1);
+    }
 }

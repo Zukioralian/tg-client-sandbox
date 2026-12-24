@@ -662,4 +662,9 @@ public class DualCameraView extends CameraView {
         }
         edit.apply();
     }
+
+
+public static void g0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        org.telegram.ui.Stories.recorder.DualCameraView.lambda$log$0(p0, p1);
+    }
 }

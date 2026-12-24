@@ -411,7 +411,28 @@ public class GiftRecipientSheet extends BottomSheetWithRecyclerListView implemen
         }
         created = true;
         adapter.update(false);
+
+
+public static void l0(org.telegram.ui.Gifts.GiftRecipientSheet p0, android.view.View p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9) {
+        p0.lambda$new$3(p1, p2, p3, p4, p5, p6, p7, p8, p9);
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$openOptions$9(TLRPC.User user) {
+        openFragment(new ChatActivity(userArgs(user)));
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$openOptions$9(TLRPC.User user) {
+        openFragment(new ChatActivity(userArgs(user)));
+    }
+}
 
     @Override
     protected CharSequence getTitle() {

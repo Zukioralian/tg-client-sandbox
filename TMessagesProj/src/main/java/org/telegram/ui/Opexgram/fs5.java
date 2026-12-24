@@ -33,7 +33,7 @@ public abstract class fs5 extends AbstractSet {
                         z |= remove(it.next());
                     }
                 } else {
-                    Iterator<E> it2 = iterator();
+                    Iterator it2 = iterator();
                     while (it2.hasNext()) {
                         if (collection.contains(it2.next())) {
                             it2.remove();

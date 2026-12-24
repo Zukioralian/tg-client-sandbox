@@ -159,6 +159,7 @@ import org.telegram.ui.Opexgram.xz5;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
+import org.telegram.ui.Opexgram.y16;
 
 public class StarsController {
 

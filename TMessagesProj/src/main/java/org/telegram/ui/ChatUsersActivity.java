@@ -4527,4 +4527,9 @@ public static void m(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram
     public /* synthetic */ void lambda$createMenuForParticipant$10(long j, int i, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, Integer num) {
         openRightsEdit2(j, i, tLObject, tL_chatAdminRights, tL_chatBannedRights, str, z, num.intValue(), false);
     }
+
+
+public static void j(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        org.telegram.ui.ChatUsersActivity.lambda$processDone$30(p0, p1);
+    }
 }

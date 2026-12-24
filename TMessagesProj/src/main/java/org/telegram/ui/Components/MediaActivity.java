@@ -846,4 +846,9 @@ public static void p(org.telegram.ui.Components.MediaActivity p0, boolean[] p1, 
         }
         getMessagesController().getStoriesController().updateStoriesInLists(this.dialogId, arrayList);
     }
+
+
+public static void m(org.telegram.ui.Components.MediaActivity p0, boolean[] p1) {
+        p0.lambda$onStoriesButtonClick$10(p1);
+    }
 }

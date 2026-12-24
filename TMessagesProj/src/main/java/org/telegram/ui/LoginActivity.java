@@ -335,6 +335,7 @@ import org.telegram.ui.Opexgram.u23;
 import org.telegram.ui.Opexgram.v13;
 import org.telegram.ui.Opexgram.v23;
 import org.telegram.ui.Opexgram.x13;
+import org.telegram.ui.Opexgram.s13;
 
 @SuppressLint("HardwareIds")
 public class LoginActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
@@ -3965,6 +3966,64 @@ public static void o(org.telegram.ui.LoginActivity.PhoneView p0, org.telegram.ui
             }
             requestPasskey(false);
         }
+
+
+public static void K(org.telegram.ui.LoginActivity p0, android.animation.ValueAnimator p1) {
+        p0.lambda$setCustomKeyboardVisible$7(p1);
+    }
+
+
+public static void m(boolean p0, java.lang.String p1, org.telegram.ui.ActionBar.BaseFragment p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        org.telegram.ui.LoginActivity.lambda$needShowInvalidAlert$12(p0, p1, p2, p3, p4);
+    }
+
+
+public static void M(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org.telegram.tgnet.TLObject p2) {
+        p0.lambda$resendCodeFromSafetyNet$18(p1, p2);
+    }
+
+
+public static void y(org.telegram.ui.LoginActivity p0, int p1, boolean p2, boolean p3) {
+        p0.lambda$showEditDoneProgress$15(p1, p2, p3);
+    }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$3(View view, boolean z) {
+            this.countryOutlineView.animateSelection(z ? 1.0f : 0.0f);
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$1(Context context, View view) {
+            Toast toast = this.lastTitleToast;
+            if (toast != null) {
+                toast.cancel();
+                this.lastTitleToast = null;
+            }
+            long currentTimeMillis = System.currentTimeMillis();
+            int i = this.titleClickCount;
+            if (i > 0 && currentTimeMillis - this.lastTitleClick > 1500) {
+                this.titleClickCount = 0;
+                i = 0;
+            }
+            int i2 = i + 1;
+            this.titleClickCount = i2;
+            this.lastTitleClick = currentTimeMillis;
+            if (i2 >= 5) {
+                this.titleClickCount = 0;
+                this.lastTitleClick = 0L;
+                showDebugMenu();
+            } else if (i2 > 1) {
+                Toast makeText = Toast.makeText(context, LocaleController.formatPluralString("DebugMenuLoginToast", 5 - i2, new Object[0]), 0);
+                this.lastTitleToast = makeText;
+                makeText.show();
+            }
+        }
 }
 
     private HashSet<String> getUserPhoneNumbers() {
@@ -5783,6 +5842,78 @@ public static void lambda$onNextPressed$35() {
         public /* synthetic */ void lambda$onNextPressed$26(DialogInterface dialogInterface) {
             LoginActivity.this.finishFragment();
         }
+
+
+public static void G(org.telegram.ui.LoginActivity p0) {
+        p0.lambda$showProxyButtonDelayed$35();
+    }
+
+
+public static void B(org.telegram.ui.LoginActivity p0, android.view.View p1) {
+        p0.lambda$createView$4(p1);
+    }
+
+
+public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org.telegram.tgnet.TLRPC.auth_SentCode p2, java.lang.Exception p3) {
+        p0.lambda$fillNextCodeParams$26(p1, p2, p3);
+    }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$3(TLRPC.TL_error tL_error) {
+            this.lastError = tL_error.text;
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$onNextPressed$22(DialogInterface dialogInterface) {
+            LoginActivity.this.finishFragment();
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$9(Context context, View view) {
+            TLRPC.TL_auth_sentCode tL_auth_sentCode;
+            Bundle bundle = this.nextCodeParams;
+            if (bundle != null && (tL_auth_sentCode = this.nextCodeAuth) != null) {
+                LoginActivity.this.lambda$resendCodeFromSafetyNet$18(bundle, tL_auth_sentCode);
+                return;
+            }
+            if (this.nextPressed) {
+                return;
+            }
+            LoadingTextView loadingTextView = this.timeText;
+            if ((loadingTextView == null || loadingTextView.getVisibility() == 8) && !this.isResendingCode) {
+                if (this.nextType != 0) {
+                    if (LoginActivity.this.radialProgressView.getTag() == null) {
+                        resendCode();
+                        return;
+                    }
+                    return;
+                }
+                TLRPC.TL_auth_reportMissingCode tL_auth_reportMissingCode = new TLRPC.TL_auth_reportMissingCode();
+                tL_auth_reportMissingCode.phone_number = this.requestPhone;
+                tL_auth_reportMissingCode.phone_code_hash = this.phoneHash;
+                tL_auth_reportMissingCode.mnc = "";
+                try {
+                    String networkOperator = ((TelephonyManager) ApplicationLoader.applicationContext.getSystemService("phone")).getNetworkOperator();
+                    if (!TextUtils.isEmpty(networkOperator)) {
+                        networkOperator.substring(0, 3);
+                        tL_auth_reportMissingCode.mnc = networkOperator.substring(3);
+                    }
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+                LoginActivity.this.getConnectionsManager().sendRequest(tL_auth_reportMissingCode, null, 8);
+                new AlertDialog.Builder(context).setTitle(LocaleController.getString(R.string.RestorePasswordNoEmailTitle)).setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.DidNotGetTheCodeInfo, this.phone))).setNeutralButton(LocaleController.getString(R.string.DidNotGetTheCodeHelpButton), new os2(this, context, (byte) 14)).setPositiveButton(LocaleController.getString(R.string.Close), null).setNegativeButton(LocaleController.getString(R.string.DidNotGetTheCodeEditNumberButton), new n23(this, (byte) 1)).show();
+            }
+        }
 }
 
     public class LoadingTextView extends TextView implements Theme.Colorable {
@@ -6359,6 +6490,86 @@ public static void lambda$onNextPressed$35() {
                 LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, intValue < 60 ? LocaleController.formatPluralString("Seconds", intValue, new Object[0]) : LocaleController.formatPluralString("Minutes", intValue / 60, new Object[0])));
             }
         }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$0(View view, boolean z) {
+            this.outlineCodeField.animateSelection(z ? 1.0f : 0.0f);
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$3(TLRPC.TL_error tL_error, TLObject tLObject) {
+            LoginActivity.this.needHideProgress(false);
+            if (tL_error != null) {
+                if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                    LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), tL_error.text);
+                    return;
+                } else {
+                    int intValue = Utilities.parseInt(tL_error.text).intValue();
+                    LoginActivity.this.needShowAlert(LocaleController.getString(R.string.WrongCodeTitle), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, intValue < 60 ? LocaleController.formatPluralString("Seconds", intValue, new Object[0]) : LocaleController.formatPluralString("Minutes", intValue / 60, new Object[0])));
+                    return;
+                }
+            }
+            TLRPC.TL_auth_passwordRecovery tL_auth_passwordRecovery = (TLRPC.TL_auth_passwordRecovery) tLObject;
+            if (LoginActivity.this.getParentActivity() != null) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(LoginActivity.this.getParentActivity());
+                String str = tL_auth_passwordRecovery.email_pattern;
+                SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(str);
+                int indexOf = str.indexOf(42);
+                int lastIndexOf = str.lastIndexOf(42);
+                if (indexOf != lastIndexOf && indexOf != -1 && lastIndexOf != -1) {
+                    TextStyleSpan.TextStyleRun textStyleRun = new TextStyleSpan.TextStyleRun();
+                    textStyleRun.flags |= 256;
+                    textStyleRun.start = indexOf;
+                    int i = lastIndexOf + 1;
+                    textStyleRun.end = i;
+                    valueOf.setSpan(new TextStyleSpan(textStyleRun), indexOf, i, 0);
+                }
+                builder.setMessage(AndroidUtilities.formatSpannable(LocaleController.getString(R.string.RestoreEmailSent), valueOf));
+                builder.setTitle(LocaleController.getString("RestoreEmailSentTitle", R.string.RestoreEmailSentTitle));
+                builder.setPositiveButton(LocaleController.getString(R.string.Continue), new os2(this, tL_auth_passwordRecovery, (byte) 12));
+                Dialog showDialog = LoginActivity.this.showDialog(builder.create());
+                if (showDialog != null) {
+                    showDialog.setCanceledOnTouchOutside(false);
+                    showDialog.setCancelable(false);
+                }
+            }
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$onNextPressed$7(TLRPC.TL_error tL_error, TLObject tLObject) {
+            if (tL_error == null) {
+                this.currentPassword = (TL_account.Password) tLObject;
+                lambda$onNextPressed$17(null);
+            }
+        }
+
+
+
+
+        @Override // org.telegram.ui.Components.SlideView
+        /* renamed from: onNextPressed */
+        public void lambda$onNextPressed$17(String str) {
+            if (this.nextPressed || this.currentPassword == null) {
+                return;
+            }
+            String obj = this.codeField.getText().toString();
+            if (obj.length() == 0) {
+                onPasscodeError(false);
+                return;
+            }
+            this.nextPressed = true;
+            LoginActivity.this.needShowProgress(0);
+            Utilities.globalQueue.postRunnable(new ct2(this, obj, (byte) 24));
+        }
 }
 
     public class LoginActivityResetWaitView extends SlideView {
@@ -6598,6 +6809,34 @@ public static void c(org.telegram.ui.LoginActivity.LoginActivityResetWaitView p0
             }
             LoginActivity loginActivity = LoginActivity.this;
             loginActivity.showDialog(new AlertDialog.Builder(loginActivity.getParentActivity()).setTitle(LocaleController.getString("ResetMyAccountWarning", R.string.ResetMyAccountWarning)).setMessage(LocaleController.getString("ResetMyAccountWarningText", R.string.ResetMyAccountWarningText)).setPositiveButton(LocaleController.getString("ResetMyAccountWarningReset", R.string.ResetMyAccountWarningReset), new hr2(this, (byte) 7)).setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null).create());
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$0(TLRPC.TL_error tL_error) {
+            LoginActivity.this.needHideProgress(false);
+            if (tL_error != null) {
+                boolean equals = tL_error.text.equals("2FA_RECENT_CONFIRM");
+                LoginActivity loginActivity = LoginActivity.this;
+                if (equals) {
+                    loginActivity.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("ResetAccountCancelledAlert", R.string.ResetAccountCancelledAlert));
+                    return;
+                } else {
+                    loginActivity.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), tL_error.text);
+                    return;
+                }
+            }
+            if (this.requestPhone == null || this.phoneHash == null || this.phoneCode == null) {
+                LoginActivity.this.setPage(0, true, null, true);
+                return;
+            }
+            Bundle bundle = new Bundle();
+            bundle.putString("phoneFormated", this.requestPhone);
+            bundle.putString("phoneHash", this.phoneHash);
+            bundle.putString("code", this.phoneCode);
+            LoginActivity.this.setPage(5, true, bundle, false);
         }
 }
 
@@ -6960,6 +7199,115 @@ public static void c(org.telegram.ui.LoginActivity.LoginActivityResetWaitView p0
 public static void f(org.telegram.ui.LoginActivity.LoginActivitySetupEmail p0, android.view.View p1) {
         p0.lambda$new$3(p1);
     }
+
+
+public static void h(org.telegram.ui.LoginActivity p0, java.lang.String p1, java.lang.String p2, java.lang.String p3, org.telegram.tgnet.TLObject p4, org.telegram.tgnet.TLRPC.TL_error p5) {
+        p0.lambda$tryResetAccount$33(p1, p2, p3, p4, p5);
+    }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$onNextPressed$7(TLObject tLObject, Bundle bundle, TLRPC.TL_error tL_error, TL_account.sendVerifyEmailCode sendverifyemailcode) {
+            LoginActivity.this.needHideProgress(false);
+            this.nextPressed = false;
+            if (tLObject instanceof TL_account.sentEmailCode) {
+                LoginActivity.this.fillNextCodeParams(bundle, (TL_account.sentEmailCode) tLObject);
+                return;
+            }
+            String str = tL_error.text;
+            if (str != null) {
+                if (str.contains("EMAIL_INVALID")) {
+                    onPasscodeError(false);
+                    return;
+                }
+                if (tL_error.text.contains("EMAIL_NOT_ALLOWED")) {
+                    LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString(R.string.EmailNotAllowed));
+                    return;
+                }
+                if (tL_error.text.contains("PHONE_PASSWORD_FLOOD")) {
+                    LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("FloodWait", R.string.FloodWait));
+                    return;
+                }
+                if (tL_error.text.contains("PHONE_NUMBER_FLOOD")) {
+                    LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("PhoneNumberFlood", R.string.PhoneNumberFlood));
+                    return;
+                }
+                if (tL_error.text.contains("PHONE_CODE_EMPTY") || tL_error.text.contains("PHONE_CODE_INVALID")) {
+                    LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("InvalidCode", R.string.InvalidCode));
+                    return;
+                }
+                if (tL_error.text.contains("PHONE_CODE_EXPIRED")) {
+                    onBackPressed(true);
+                    LoginActivity.this.setPage(0, true, null, true);
+                    LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("CodeExpired", R.string.CodeExpired));
+                } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
+                    LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("FloodWait", R.string.FloodWait));
+                } else if (tL_error.code != -1000) {
+                    AlertsCreator.processError(((BaseFragment) LoginActivity.this).currentAccount, tL_error, LoginActivity.this, sendverifyemailcode, this.requestPhone);
+                }
+            }
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$0(View view, boolean z) {
+            this.emailOutlineView.animateSelection(z ? 1.0f : 0.0f);
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ boolean lambda$new$1(TextView textView, int i, KeyEvent keyEvent) {
+            if (i != 5) {
+                return false;
+            }
+            lambda$onNextPressed$17(null);
+            return true;
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public void lambda$new$3(View view) {
+            NotificationCenter.getGlobalInstance().addObserver(new NotificationCenter.NotificationCenterDelegate() { // from class: org.telegram.ui.LoginActivity.LoginActivitySetupEmail.2
+                @Override // org.telegram.messenger.NotificationCenter.NotificationCenterDelegate
+                public void didReceivedNotification(int i, int i2, Object... objArr) {
+                    int intValue = ((Integer) objArr[0]).intValue();
+                    ((Integer) objArr[1]).getClass();
+                    Intent intent = (Intent) objArr[2];
+                    NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.onActivityResultReceived);
+                    if (intValue == 200) {
+                        try {
+                            LoginActivitySetupEmail.this.googleAccount = (GoogleSignInAccount) uo8.b(intent).getResult(we.class);
+                            LoginActivitySetupEmail.this.lambda$onNextPressed$17(null);
+                        } catch (we e) {
+                            FileLog.e(e);
+                        }
+                    }
+                }
+            }, NotificationCenter.onActivityResultReceived);
+            Context context = getContext();
+            HashSet hashSet = new HashSet();
+            HashMap hashMap = new HashMap();
+            String str = BuildVars.GOOGLE_AUTH_CLIENT_ID;
+            vy8.f(str);
+            hashSet.add(GoogleSignInOptions.s);
+            if (hashSet.contains(GoogleSignInOptions.w)) {
+                Scope scope = GoogleSignInOptions.v;
+                if (hashSet.contains(scope)) {
+                    hashSet.remove(scope);
+                }
+            }
+            hashSet.add(GoogleSignInOptions.t);
+            x82 a = uo8.a(context, new GoogleSignInOptions(3, new ArrayList(hashSet), null, true, false, false, str, null, hashMap, null));
+            a.g().addOnCompleteListener(new os2(this, a, (byte) 13));
+        }
 }
 
     public class LoginActivityEmailCodeView extends SlideView {
@@ -7890,6 +8238,14 @@ public static void f(org.telegram.ui.LoginActivity.LoginActivitySetupEmail p0, a
         public /* synthetic */ void lambda$onNextPressed$23(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
             AndroidUtilities.runOnUIThread(new m13(this, tL_error, str, tLObject));
         }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$onNextPressed$21(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+            AndroidUtilities.runOnUIThread(new m13(this, tL_error, tLObject, str));
+        }
 }
 
     public class LoginActivityRecoverView extends SlideView {
@@ -8232,6 +8588,17 @@ public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
 
         public /* synthetic */ void lambda$onNextPressed$8(TLObject tLObject, TLRPC.TL_error tL_error) {
             AndroidUtilities.runOnUIThread(new x13(this, tL_error, tLObject, (byte) 0));
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$1(View view, boolean z) {
+            if (z) {
+                LoginActivity.this.keyboardView.setEditText((EditText) view);
+                LoginActivity.this.keyboardView.setDispatchBackWhenEmpty(true);
+            }
         }
 }
 
@@ -8642,6 +9009,11 @@ public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
         public /* synthetic */ void lambda$recoverPassword$8(String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
             AndroidUtilities.runOnUIThread(new s13(this, tL_error, str, str2, tLObject));
         }
+
+
+public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org.telegram.tgnet.TLRPC.auth_SentCode p2, java.lang.Exception p3) {
+        p0.lambda$fillNextCodeParams$26(p1, p2, p3);
+    }
 }
 
     public class LoginActivityRegisterView extends SlideView implements ImageUpdater.ImageUpdaterDelegate {
@@ -9350,6 +9722,20 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
                 } else {
                     loginActivity.needShowAlert(LocaleController.getString(i), tL_error.text);
                 }
+            }
+        }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$onNextPressed$17(TLRPC.auth_Authorization auth_authorization) {
+            LoginActivity.this.needHideProgress(false, false);
+            AndroidUtilities.hideKeyboard(LoginActivity.this.fragmentView.findFocus());
+            LoginActivity.this.onAuthSuccess((TLRPC.TL_auth_authorization) auth_authorization, true);
+            TLRPC.FileLocation fileLocation = this.avatarBig;
+            if (fileLocation != null) {
+                Utilities.cacheClearQueue.postRunnable(new ct2(this, fileLocation, (byte) 26));
             }
         }
 }
@@ -10818,6 +11204,14 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
             bundle.putString("phoneCode", this.phoneCode);
             LoginActivity.this.setPage(7, true, bundle, false);
         }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$0(View view, boolean z) {
+            this.outlineField.animateSelection(z ? 1.0f : 0.0f);
+        }
 }
 
     public class LoginPayView extends SlideView {
@@ -11683,6 +12077,30 @@ public static void l(org.telegram.ui.LoginActivity.LoginPayView p0, org.telegram
                 }
             }
             runnable.run();
+        }
+
+
+public static void H(org.telegram.ui.LoginActivity p0) {
+        p0.lambda$onDialogDismiss$9();
+    }
+
+
+public static void G(org.telegram.ui.LoginActivity p0) {
+        p0.lambda$showProxyButtonDelayed$35();
+    }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$setParams$25(n15 n15Var, TLRPC.TL_inputStorePaymentAuthCode tL_inputStorePaymentAuthCode, String str, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore, View view) {
+            if (this.button.isLoading()) {
+                return;
+            }
+            this.button.setLoading(true);
+            o52 o52Var = new o52(this, (byte) 15);
+            FileLog.d("LoginBilling, querying done purchases...");
+            BillingController.getInstance().queryPurchases("inapp", new zb(this, str, tL_inputStorePaymentAuthCode, tL_payments_canPurchaseStore, new ui1((Object) this, (Object) n15Var, (Object) o52Var, (Object) tL_inputStorePaymentAuthCode, (byte) 29)));
         }
 }
 

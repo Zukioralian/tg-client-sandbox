@@ -1016,4 +1016,9 @@ public static void o0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet
     public /* synthetic */ void lambda$initTransfer$13(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(this, tL_error, inputCheckPasswordSRP, user, twoStepVerificationActivity, tL_channels_editCreator, (byte) 23));
     }
+
+
+public static void p0(org.telegram.ui.SelectChatUserSheet p0, android.view.View p1, int p2) {
+        p0.lambda$new$1(p1, p2);
+    }
 }

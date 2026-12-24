@@ -733,7 +733,7 @@ public static void q(org.telegram.messenger.FactCheckController p0, org.telegram
     public /* synthetic */ void lambda$loadMissing$1(TLObject tLObject, TLRPC.TL_getFactCheck tL_getFactCheck, ArrayList arrayList, HashMap hashMap) {
         ArrayList arrayList2 = new ArrayList();
         if (tLObject instanceof Vector) {
-            ArrayList<T> arrayList3 = ((Vector) tLObject).objects;
+            ArrayList arrayList3 = ((Vector) tLObject).objects;
             for (int i = 0; i < arrayList3.size(); i++) {
                 if (arrayList3.get(i) instanceof TLRPC.TL_factCheck) {
                     arrayList2.add((TLRPC.TL_factCheck) arrayList3.get(i));

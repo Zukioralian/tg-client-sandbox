@@ -856,4 +856,9 @@ public static void v0(android.view.View p0) {
 
     public static /* synthetic */ void lambda$new$12(View view) {
     }
+
+
+public static void o0(java.lang.Runnable p0, org.telegram.ui.ActionBar.AlertDialog p1, int p2) {
+        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$openAuctionTransferAlert$18(p0, p1, p2);
+    }
 }

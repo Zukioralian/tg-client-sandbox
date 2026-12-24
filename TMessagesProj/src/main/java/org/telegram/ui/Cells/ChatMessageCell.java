@@ -290,6 +290,7 @@ import org.telegram.ui.Cells.TextSelectionHelper;
 import org.telegram.ui.Components.VideoPlayer;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
+import org.telegram.ui.Opexgram.mq0;
 
 public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate, ImageReceiver.ImageReceiverDelegate,
         DownloadController.FileDownloadProgressListener, TextSelectionHelper.SelectableView,
@@ -4860,7 +4861,9 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             }
         }
         return result;
-    }
+
+    public boolean opexgramHideStatus;
+}
 
     private boolean checkReactionsTouchEvent(MotionEvent event) {
         if (currentMessageObject.hasValidGroupId() && currentMessagesGroup != null && !currentMessagesGroup.isDocuments) {

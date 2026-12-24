@@ -253,4 +253,9 @@ public class ChangeNameActivity extends BaseFragment {
             AndroidUtilities.showKeyboard(this.firstNameField);
         }
     }
+
+
+public static void h(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        org.telegram.ui.ChangeNameActivity.lambda$saveName$3(p0, p1);
+    }
 }

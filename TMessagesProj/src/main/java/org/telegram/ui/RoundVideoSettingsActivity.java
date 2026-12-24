@@ -287,4 +287,9 @@ public class RoundVideoSettingsActivity extends BaseFragment {
             return TYPE_VALUE;
         }
     }
+
+
+public static void g(org.telegram.ui.RoundVideoSettingsActivity p0, android.view.View p1, int p2) {
+        p0.lambda$createView$0(p1, p2);
+    }
 }

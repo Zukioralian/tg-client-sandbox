@@ -57,6 +57,8 @@ import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.UserConfig;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Stories.recorder.StoryCaptions;
+import org.telegram.ui.Opexgram.mi1;
+import org.telegram.ui.Opexgram.li1;
 
 public final class DictationAsr {
 
@@ -1995,5 +1997,10 @@ public static void h(java.lang.String p0, boolean[] p1, org.telegram.ui.Dictatio
             FileLog.d("Dictation: tinyasr: can't decode " + str);
             AndroidUtilities.runOnUIThread(new li1(zArr, fileListener, b));
         }
+    }
+
+
+public static void f(java.lang.Runnable[] p0, boolean[] p1, org.telegram.ui.Dictation.DictationAsr.Route p2, org.telegram.ui.Dictation.DictationAsr.FileListener p3, java.lang.String p4, long[] p5) {
+        org.telegram.ui.Dictation.DictationAsr.lambda$transcribeFile$10(p0, p1, p2, p3, p4, p5);
     }
 }

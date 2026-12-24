@@ -1429,4 +1429,9 @@ public class PasscodeActivity extends BaseFragment implements NotificationCenter
             processDone();
         }
     }
+
+
+public static void j(org.telegram.ui.PasscodeActivity p0, android.view.View p1, int p2) {
+        p0.lambda$createView$6(p1, p2);
+    }
 }

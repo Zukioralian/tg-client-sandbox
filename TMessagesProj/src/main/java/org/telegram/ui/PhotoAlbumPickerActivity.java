@@ -1032,4 +1032,14 @@ public class PhotoAlbumPickerActivity extends BaseFragment implements Notificati
         }
         return false;
     }
+
+
+public static boolean h(android.view.View p0, android.view.MotionEvent p1) {
+        return org.telegram.ui.PhotoAlbumPickerActivity.lambda$createView$2(p0, p1);
+    }
+
+
+public static boolean j(android.view.View p0, android.view.MotionEvent p1) {
+        return org.telegram.ui.PhotoAlbumPickerActivity.lambda$createView$1(p0, p1);
+    }
 }

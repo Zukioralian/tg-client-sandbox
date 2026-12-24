@@ -603,4 +603,14 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
             this.topCell.showBoosts(this.selectedBoosts, chat);
         }
     }
+
+
+public static void n0(org.telegram.ui.Components.Premium.boosts.ReassignBoostBottomSheet p0, org.telegram.tgnet.tl.TL_stories.TL_premium_myBoosts p1, java.util.List p2, java.util.HashSet p3, org.telegram.tgnet.tl.TL_stories.TL_premium_boostsStatus p4) {
+        p0.lambda$new$0(p1, p2, p3, p4);
+    }
+
+
+public static void o0(org.telegram.ui.Components.Premium.boosts.ReassignBoostBottomSheet p0, org.telegram.tgnet.TLRPC.Chat p1, java.util.ArrayList p2, java.util.HashSet p3, org.telegram.tgnet.tl.TL_stories.TL_premium_myBoosts p4) {
+        p0.lambda$new$1(p1, p2, p3, p4);
+    }
 }

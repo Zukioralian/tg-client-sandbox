@@ -1173,4 +1173,9 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
             this.avatarEditor.playAnimation();
         }
     }
+
+
+public static boolean f(android.view.View p0, android.view.MotionEvent p1) {
+        return org.telegram.ui.GroupCreateFinalActivity.lambda$createView$1(p0, p1);
+    }
 }

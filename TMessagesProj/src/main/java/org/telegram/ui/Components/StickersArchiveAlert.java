@@ -119,4 +119,9 @@ public class StickersArchiveAlert extends AlertDialog.Builder {
             ((ArchivedStickerSetCell) holder.itemView).setStickersSet(stickerSets.get(position), position != stickerSets.size() - 1);
         }
     }
+
+
+public static void a(org.telegram.ui.Components.StickersArchiveAlert p0, org.telegram.ui.ActionBar.AlertDialog p1, int p2) {
+        p0.lambda$new$1(p1, p2);
+    }
 }

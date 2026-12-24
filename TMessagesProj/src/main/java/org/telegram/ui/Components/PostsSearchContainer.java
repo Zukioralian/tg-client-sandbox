@@ -70,6 +70,7 @@ import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.LocaleController;
 import org.telegram.ui.Components.PostsSearchContainer;
 import org.telegram.ui.DialogsActivity;
+import org.telegram.ui.Opexgram.bz4;
 
 public class PostsSearchContainer extends FrameLayout {
 

@@ -1607,4 +1607,9 @@ public class PopupNotificationActivity extends Activity implements NotificationC
             wakeLock.release();
         }
     }
+
+
+public static boolean f(android.view.View p0, android.view.MotionEvent p1) {
+        return org.telegram.ui.PopupNotificationActivity.lambda$getButtonsViewForMessage$4(p0, p1);
+    }
 }

@@ -23604,7 +23604,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         });
     }
 
-    private void chooseSpeed(float speed, boolean isFinal, boolean closeMenu) {
+    public void chooseSpeed(float speed, boolean isFinal, boolean closeMenu) {
         if (speed != currentVideoSpeed) {
             currentVideoSpeed = speed;
             if (currentMessageObject != null) {

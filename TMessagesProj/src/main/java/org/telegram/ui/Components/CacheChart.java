@@ -996,4 +996,9 @@ public class CacheChart extends View implements Theme.Colorable {
             FileLog.e(e);
         }
     }
+
+
+public static int a(org.telegram.ui.Components.CacheChart.SegmentSize p0, org.telegram.ui.Components.CacheChart.SegmentSize p1) {
+        return org.telegram.ui.Components.CacheChart.lambda$setSegments$0(p0, p1);
+    }
 }

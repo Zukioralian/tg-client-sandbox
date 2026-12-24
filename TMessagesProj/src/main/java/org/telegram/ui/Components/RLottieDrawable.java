@@ -147,7 +147,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable, Bitma
 
     private final Runnable uiRunnableNoFrame = this::uiRunnableNoFrameImpl;
 
-    private void uiRunnableNoFrameImpl() {
+    public void uiRunnableNoFrameImpl() {
         loadFrameTask = null;
         decodeFrameFinishedInternal();
     }
@@ -157,7 +157,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable, Bitma
     private final Runnable uiRunnable = this::uiRunnableImpl;
 
     @UiThread
-    private void uiRunnableImpl() {
+    public void uiRunnableImpl() {
         singleFrameDecoded = true;
         // Static frame: Choreographer won't tick when !isRunning, invalidate manually.
         if (!isRunning && decodeSingleFrame || renderingBitmap == null && nextRenderingBitmap != null) {
@@ -172,7 +172,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable, Bitma
 
     private final Runnable uiRunnableGenerateCache = this::uiRunnableGenerateCacheImpl;
 
-    private void uiRunnableGenerateCacheImpl() {
+    public void uiRunnableGenerateCacheImpl() {
         if (!isRecycled && !destroyWhenDone && canLoadFrames() && cacheGenerateTask == null) {
             generatingCache = true;
             if (lottieCacheGenerateQueue == null) {
@@ -196,7 +196,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable, Bitma
     private final Runnable uiRunnableCacheFinished = this::uiRunnableCacheFinishedImpl;
 
     @UiThread
-    private void uiRunnableCacheFinishedImpl() {
+    public void uiRunnableCacheFinishedImpl() {
         if (cacheGenerateTask != null) {
             BitmapsCache.decrementTaskCounter();
             cacheGenerateTask = null;
@@ -308,7 +308,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable, Bitma
     private int retryDelay;
 
     @WorkerThread
-    private void loadFrameRunnableInternal() {
+    public void loadFrameRunnableInternal() {
         final int result = loadFrameRunnableImpl();
 
         if (result == LOAD_FRAME_RESULT_OK) {
@@ -1400,7 +1400,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable, Bitma
     private boolean isChoreographerRegistered;
 
     @UiThread
-    private void checkChoreographerInternal() {
+    public void checkChoreographerInternal() {
         if (isRunning && !isPaused) {
             if (!isChoreographerRegistered) {
                 final int fps = Math.round(metaData[1] / (shouldLimitFps ? 2f : 1f) * speedMultiply);

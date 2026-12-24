@@ -179,6 +179,8 @@ import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 import org.telegram.messenger.R.style;
+import org.telegram.ui.Opexgram.u92;
+import org.telegram.ui.Opexgram.in5;
 
 public class SelectAnimatedEmojiDialog extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -6899,5 +6901,18 @@ public static void h(java.util.LinkedHashSet p0, java.lang.Runnable p1, java.uti
             }
         }
         runnable.run();
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ boolean lambda$new$2(View view) {
+        onRecentLongClick();
+        try {
+            performHapticFeedback(0, 1);
+        } catch (Exception unused) {
+        }
+        return true;
     }
 }

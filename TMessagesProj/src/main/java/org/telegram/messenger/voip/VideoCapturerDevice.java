@@ -33,6 +33,8 @@ import org.telegram.ui.Opexgram.os6;
 import org.telegram.ui.Opexgram.ou6;
 import org.telegram.ui.Opexgram.yz4;
 import org.telegram.messenger.voip.VideoCapturerDevice;
+import org.telegram.ui.Opexgram.xz5;
+import org.telegram.ui.Opexgram.js4;
 
 public class VideoCapturerDevice {
 
@@ -392,7 +394,7 @@ public class VideoCapturerDevice {
 
         public /* synthetic */ void lambda$new$0(boolean z) {
         if (eglBase == null) {
-            eglBase = org.webrtc.c.a(null, EglBase.CONFIG_PLAIN);
+            eglBase = EglBase.create(null, EglBase.CONFIG_PLAIN);
         }
         instance[z ? 1 : 0] = this;
         HandlerThread handlerThread = new HandlerThread("CallThread");

@@ -1345,4 +1345,14 @@ public static void l(org.telegram.ui.MessageStatisticActivity p0, android.view.V
         bundle.putBoolean("need_remove_previous_same_chat_activity", false);
         presentFragment(new ChatActivity(bundle));
     }
+
+
+public static void i(org.telegram.ui.MessageStatisticActivity p0, android.view.View p1, int p2) {
+        p0.lambda$createView$0(p1, p2);
+    }
+
+
+public static void o(org.telegram.ui.MessageStatisticActivity p0, org.telegram.tgnet.tl.TL_stats.TL_statsGraphError p1) {
+        p0.lambda$loadStat$8(p1);
+    }
 }

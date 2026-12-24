@@ -1097,7 +1097,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
 
     private boolean collapsed = true;
 
-    private void toggleEmojify(View view) {
+    public void toggleEmojify(View view) {
         emojify = !emojify;
         request();
         if (view instanceof LinearLayout) {
@@ -1146,12 +1146,12 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         }
     }
 
-    private void copyResult(View view) {
+    public void copyResult(View view) {
         if (loading) return;
         AndroidUtilities.addToClipboard(getResultText());
     }
 
-    private void collapse(View view) {
+    public void collapse(View view) {
         collapsed = false;
         saveScrollPosition();
         adapter.update(true);
@@ -1488,7 +1488,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         updateButton();
     }
 
-    private void onToLangMenu(View btn) {
+    public void onToLangMenu(View btn) {
         final ItemOptions o = ItemOptions.makeOptions(container, resourcesProvider, btn);
         o.setMaxHeight(dp(450));
         o.setDrawScrim(false);

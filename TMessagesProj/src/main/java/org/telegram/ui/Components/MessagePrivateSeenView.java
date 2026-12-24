@@ -451,4 +451,9 @@ public static void g(org.telegram.tgnet.TLRPC.TL_error p0, org.telegram.ui.Stori
     public static /* synthetic */ void lambda$showSheet$6(Context context, Theme.ResourcesProvider resourcesProvider, ButtonWithCounterView buttonWithCounterView, BottomSheet bottomSheet, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dw(tL_error, context, resourcesProvider, buttonWithCounterView, bottomSheet, runnable, (byte) 12));
     }
+
+
+public static void i(org.telegram.tgnet.TLRPC.TL_error p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.ui.Stories.recorder.ButtonWithCounterView p3, org.telegram.ui.ActionBar.BottomSheet p4, java.lang.Runnable p5) {
+        org.telegram.ui.Components.MessagePrivateSeenView.lambda$showSheet$5(p0, p1, p2, p3, p4, p5);
+    }
 }

@@ -825,4 +825,9 @@ public class GiftAuctionController extends BaseController {
             callback.run(null);
         }
     }
+
+
+public static void f(org.telegram.messenger.GiftAuctionController p0, org.telegram.tgnet.tl.TL_payments.TL_StarGiftAuctionState p1, org.telegram.messenger.Utilities.Callback2 p2, org.telegram.tgnet.TLRPC.TL_error p3, java.util.ArrayList p4) {
+        p0.lambda$requestGiftAuctionInternal$3(p1, p2, p3, p4);
+    }
 }

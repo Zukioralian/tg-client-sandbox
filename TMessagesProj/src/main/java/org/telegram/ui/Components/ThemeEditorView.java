@@ -1372,7 +1372,12 @@ public class ThemeEditorView {
                 }
                 return 0;
             }
-        }
+
+
+public static int a(java.lang.Integer p0, java.lang.Integer p1) {
+        return org.telegram.ui.Components.ThemeEditorView.lambda$collectEditorDescriptions$0(p0, p1);
+    }
+}
 
         private class ListAdapter extends RecyclerListView.SelectionAdapter {
 

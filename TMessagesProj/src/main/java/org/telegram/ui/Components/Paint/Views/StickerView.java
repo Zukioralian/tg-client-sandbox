@@ -264,4 +264,9 @@ public class StickerView extends EntityView {
             canvas.restoreToCount(count);
         }
     }
+
+
+public static void O(org.telegram.ui.Components.Paint.Views.StickerView p0, org.telegram.messenger.ImageReceiver p1, boolean p2, boolean p3, boolean p4) {
+        p0.lambda$new$0(p1, p2, p3, p4);
+    }
 }

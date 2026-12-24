@@ -170,4 +170,9 @@ public class MemberRequestsBottomSheet extends UsersAlertBase {
         }
     }
     private int lastThemedBackgroundColor;
+
+
+public static void o0(org.telegram.ui.Components.MemberRequestsBottomSheet p0, org.telegram.ui.Components.EditTextBoldCursor p1) {
+        p0.lambda$onSearchViewTouched$1(p1);
+    }
 }

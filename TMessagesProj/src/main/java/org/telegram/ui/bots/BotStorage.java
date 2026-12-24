@@ -622,7 +622,7 @@ public class BotStorage {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            C1StorageCell c1StorageCell = (C1StorageCell) obj;
+            StorageCell c1StorageCell = (StorageCell) obj;
             c1StorageCell.setChecked(TextUtils.equals(c1StorageCell.id, strArr[0]));
         }
         buttonWithCounterView.setEnabled(strArr[0] != null);

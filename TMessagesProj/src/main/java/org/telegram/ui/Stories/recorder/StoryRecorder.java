@@ -1016,7 +1016,7 @@ public class StoryRecorder implements NotificationCenter.NotificationCenterDeleg
         }
     }
 
-    private void onOpenDone() {
+    public void onOpenDone() {
         isShown = true;
         wasSend = false;
         if (openType == 1) {
@@ -1050,7 +1050,7 @@ public class StoryRecorder implements NotificationCenter.NotificationCenterDeleg
         }
     }
 
-    private void onCloseDone() {
+    public void onCloseDone() {
         isShown = false;
         AndroidUtilities.unlockOrientation(activity);
         if (cameraView != null) {
@@ -6806,7 +6806,7 @@ public class StoryRecorder implements NotificationCenter.NotificationCenterDeleg
 
 //    private Matrix photoFilterStartMatrix, photoFilterEndMatrix;
 
-    private void createFilterPhotoView() {
+    public void createFilterPhotoView() {
         if (photoFilterView != null || outputEntry == null) {
             return;
         }
@@ -6931,7 +6931,7 @@ public class StoryRecorder implements NotificationCenter.NotificationCenterDeleg
     private boolean noCameraPermission;
 
     @SuppressLint("ClickableViewAccessibility")
-    private void createCameraView() {
+    public void createCameraView() {
         if (cameraView != null || getContext() == null) {
             return;
         }
@@ -7562,7 +7562,7 @@ public class StoryRecorder implements NotificationCenter.NotificationCenterDeleg
         SourceView getView(long dialogId);
     }
 
-    private void openPremium() {
+    public void openPremium() {
         if (previewView != null) {
             previewView.updatePauseReason(4, true);
         }
@@ -7609,7 +7609,7 @@ public class StoryRecorder implements NotificationCenter.NotificationCenterDeleg
         return AndroidUtilities.replaceSingleTag(text, Theme.key_chat_messageLinkIn, 0, this::openPremium, resourcesProvider);
     }
 
-    private void showPremiumPeriodBulletin(int period) {
+    public void showPremiumPeriodBulletin(int period) {
         final int hours = period / 3600;
 
         Bulletin.BulletinWindow.BulletinWindowLayout window = Bulletin.BulletinWindow.make(activity, new Bulletin.Delegate() {
@@ -8540,5 +8540,209 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
             return;
         }
         this.windowManager.removeView(this.windowView);
+    }
+
+
+public static void Y(org.telegram.messenger.Utilities.Callback p0) {
+        org.telegram.ui.Stories.recorder.StoryRecorder.lambda$initViews$34(p0);
+    }
+
+
+public static boolean a1(android.view.View p0, android.view.MotionEvent p1) {
+        return org.telegram.ui.Stories.recorder.StoryRecorder.lambda$toggleTheme$117(p0, p1);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: animateGalleryListView, reason: merged with bridge method [inline-methods] */
+    public void lambda$animateGalleryListView$75(boolean z) {
+        DraftSavedHint draftSavedHint;
+        this.wasGalleryOpen = z;
+        Boolean bool = this.galleryListViewOpening;
+        if (bool == null || bool.booleanValue() != z) {
+            GalleryListView galleryListView = this.galleryListView;
+            if (galleryListView == null) {
+                if (z) {
+                    createGalleryListView();
+                }
+                galleryListView = this.galleryListView;
+                if (galleryListView == null) {
+                    return;
+                }
+            }
+            if (galleryListView.firstLayout) {
+                this.galleryLayouted = new k86(this, z, (byte) 3);
+                return;
+            }
+            ValueAnimator valueAnimator = this.galleryOpenCloseAnimator;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.galleryOpenCloseAnimator = null;
+            }
+            gy5 gy5Var = this.galleryOpenCloseSpringAnimator;
+            if (gy5Var != null) {
+                gy5Var.c();
+                this.galleryOpenCloseSpringAnimator = null;
+            }
+            GalleryListView galleryListView2 = this.galleryListView;
+            if (galleryListView2 == null) {
+                if (z) {
+                    createGalleryListView();
+                }
+                galleryListView2 = this.galleryListView;
+                if (galleryListView2 == null) {
+                    return;
+                }
+            }
+            byte b = 0;
+            galleryListView2.ignoreScroll = false;
+            byte b2 = 1;
+            if (z && (draftSavedHint = this.draftSavedHint) != null) {
+                draftSavedHint.hide(true);
+            }
+            ContainerView containerView = this.containerView;
+            if (containerView != null) {
+                containerView.setImportantForAccessibility(z ? 4 : 0);
+            }
+            this.galleryListView.setImportantForAccessibility(z ? 0 : 4);
+            this.galleryListViewOpening = Boolean.valueOf(z);
+            float translationY = this.galleryListView.getTranslationY();
+            float height = z ? 0.0f : (this.windowView.getHeight() - this.galleryListView.top()) + (AndroidUtilities.navigationBarHeight * 2.5f);
+            this.windowView.getHeight();
+            GalleryListView galleryListView3 = this.galleryListView;
+            galleryListView3.ignoreScroll = !z;
+            this.applyContainerViewTranslation2 = this.containerViewBackAnimator == null;
+            if (z) {
+                gy5 gy5Var2 = new gy5(galleryListView3, im1.n, height);
+                this.galleryOpenCloseSpringAnimator = gy5Var2;
+                gy5Var2.u.a(0.75f);
+                this.galleryOpenCloseSpringAnimator.u.b(350.0f);
+                this.galleryOpenCloseSpringAnimator.a(new dl0(this, height, b2));
+                this.galleryOpenCloseSpringAnimator.h();
+            } else {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
+                this.galleryOpenCloseAnimator = ofFloat;
+                ofFloat.addUpdateListener(new r86(this, b));
+                this.galleryOpenCloseAnimator.addListener(new AnimatorListenerAdapter() { // from class: org.telegram.ui.Stories.recorder.StoryRecorder.20
+                    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                    public void onAnimationEnd(Animator animator) {
+                        StoryRecorder.this.windowView.removeView(StoryRecorder.this.galleryListView);
+                        StoryRecorder.this.galleryListView = null;
+                        StoryRecorder.this.galleryOpenCloseAnimator = null;
+                        StoryRecorder.this.galleryListViewOpening = null;
+                        StoryRecorder.this.captionEdit.keyboardNotifier.ignore(StoryRecorder.this.currentPage != 1);
+                    }
+                });
+                this.galleryOpenCloseAnimator.setDuration(450L);
+                this.galleryOpenCloseAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
+                this.galleryOpenCloseAnimator.start();
+                if (!this.awaitingPlayer) {
+                    this.lastGalleryScrollPosition = null;
+                }
+            }
+            if (z || this.currentPage != 0 || this.noCameraPermission) {
+                return;
+            }
+            createCameraView();
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    /* renamed from: animateGalleryListView, reason: merged with bridge method [inline-methods] */
+    public void lambda$animateGalleryListView$75(boolean z) {
+        DraftSavedHint draftSavedHint;
+        this.wasGalleryOpen = z;
+        Boolean bool = this.galleryListViewOpening;
+        if (bool == null || bool.booleanValue() != z) {
+            GalleryListView galleryListView = this.galleryListView;
+            if (galleryListView == null) {
+                if (z) {
+                    createGalleryListView();
+                }
+                galleryListView = this.galleryListView;
+                if (galleryListView == null) {
+                    return;
+                }
+            }
+            if (galleryListView.firstLayout) {
+                this.galleryLayouted = new k86(this, z, (byte) 3);
+                return;
+            }
+            ValueAnimator valueAnimator = this.galleryOpenCloseAnimator;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+                this.galleryOpenCloseAnimator = null;
+            }
+            gy5 gy5Var = this.galleryOpenCloseSpringAnimator;
+            if (gy5Var != null) {
+                gy5Var.c();
+                this.galleryOpenCloseSpringAnimator = null;
+            }
+            GalleryListView galleryListView2 = this.galleryListView;
+            if (galleryListView2 == null) {
+                if (z) {
+                    createGalleryListView();
+                }
+                galleryListView2 = this.galleryListView;
+                if (galleryListView2 == null) {
+                    return;
+                }
+            }
+            byte b = 0;
+            galleryListView2.ignoreScroll = false;
+            byte b2 = 1;
+            if (z && (draftSavedHint = this.draftSavedHint) != null) {
+                draftSavedHint.hide(true);
+            }
+            ContainerView containerView = this.containerView;
+            if (containerView != null) {
+                containerView.setImportantForAccessibility(z ? 4 : 0);
+            }
+            this.galleryListView.setImportantForAccessibility(z ? 0 : 4);
+            this.galleryListViewOpening = Boolean.valueOf(z);
+            float translationY = this.galleryListView.getTranslationY();
+            float height = z ? 0.0f : (this.windowView.getHeight() - this.galleryListView.top()) + (AndroidUtilities.navigationBarHeight * 2.5f);
+            this.windowView.getHeight();
+            GalleryListView galleryListView3 = this.galleryListView;
+            galleryListView3.ignoreScroll = !z;
+            this.applyContainerViewTranslation2 = this.containerViewBackAnimator == null;
+            if (z) {
+                gy5 gy5Var2 = new gy5(galleryListView3, im1.n, height);
+                this.galleryOpenCloseSpringAnimator = gy5Var2;
+                gy5Var2.u.a(0.75f);
+                this.galleryOpenCloseSpringAnimator.u.b(350.0f);
+                this.galleryOpenCloseSpringAnimator.a(new dl0(this, height, b2));
+                this.galleryOpenCloseSpringAnimator.h();
+            } else {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(translationY, height);
+                this.galleryOpenCloseAnimator = ofFloat;
+                ofFloat.addUpdateListener(new r86(this, b));
+                this.galleryOpenCloseAnimator.addListener(new AnimatorListenerAdapter() { // from class: org.telegram.ui.Stories.recorder.StoryRecorder.20
+                    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                    public void onAnimationEnd(Animator animator) {
+                        StoryRecorder.this.windowView.removeView(StoryRecorder.this.galleryListView);
+                        StoryRecorder.this.galleryListView = null;
+                        StoryRecorder.this.galleryOpenCloseAnimator = null;
+                        StoryRecorder.this.galleryListViewOpening = null;
+                        StoryRecorder.this.captionEdit.keyboardNotifier.ignore(StoryRecorder.this.currentPage != 1);
+                    }
+                });
+                this.galleryOpenCloseAnimator.setDuration(450L);
+                this.galleryOpenCloseAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
+                this.galleryOpenCloseAnimator.start();
+                if (!this.awaitingPlayer) {
+                    this.lastGalleryScrollPosition = null;
+                }
+            }
+            if (z || this.currentPage != 0 || this.noCameraPermission) {
+                return;
+            }
+            createCameraView();
+        }
     }
 }

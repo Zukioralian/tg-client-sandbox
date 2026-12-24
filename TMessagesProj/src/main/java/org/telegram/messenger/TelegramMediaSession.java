@@ -805,4 +805,9 @@ public class TelegramMediaSession {
         public /* synthetic */ void lambda$loadBrowseChildren$3(BrowseChildrenCallback browseChildrenCallback, String str) {
         ((hr2) browseChildrenCallback).i(loadChildrenSync(str));
     }
+
+
+public static void b(org.telegram.messenger.TelegramMediaSession p0, org.telegram.messenger.MessagesStorage p1, int p2) {
+        p0.lambda$loadChats$5(p1, p2);
+    }
 }

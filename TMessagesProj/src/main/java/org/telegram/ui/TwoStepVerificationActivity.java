@@ -1425,4 +1425,11 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
             AndroidUtilities.runOnUIThread(new d86(this, tL_error, (byte) 24));
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$checkSecretValues$28(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
 }

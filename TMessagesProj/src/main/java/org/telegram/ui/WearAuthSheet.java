@@ -542,4 +542,30 @@ public class WearAuthSheet {
             | ((long) a[off + 7] & 0xFF);
     }
 
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static void lambda$show$5(ButtonWithCounterView buttonWithCounterView, int[] iArr, View view) {
+        AuthSession authSession;
+        if (buttonWithCounterView.isLoading() || (authSession = currentSession) == null) {
+            return;
+        }
+        buttonWithCounterView.setLoading(true);
+        Context applicationContext = view.getContext().getApplicationContext();
+        byte b = 0;
+        try {
+            byte[] acceptAndBuildAnswer = authSession.acceptAndBuildAnswer();
+            wt1 wt1Var = new wt1(applicationContext, h82.c);
+            String str = authSession.originNodeId;
+            kb7 kb7Var = wt1Var.i;
+            ka8 ka8Var = new ka8(kb7Var, str, "/tg-wear-auth/answer", acceptAndBuildAnswer);
+            kb7Var.b.d(0, ka8Var);
+            ql7.a(ka8Var, do9.e).addOnSuccessListener(new u(authSession, buttonWithCounterView, iArr, (byte) 12)).addOnFailureListener(new n37(buttonWithCounterView, b));
+        } catch (Exception e) {
+            FileLog.e(e);
+            buttonWithCounterView.setLoading(false);
+        }
+    }
 }

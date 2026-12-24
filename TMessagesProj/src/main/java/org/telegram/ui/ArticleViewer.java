@@ -289,6 +289,8 @@ import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 import org.telegram.messenger.R.style;
+import org.telegram.ui.Opexgram.cj;
+import org.telegram.ui.Opexgram.dj;
 
 public class ArticleViewer extends IArticleViewer implements NotificationCenter.NotificationCenterDelegate {
 

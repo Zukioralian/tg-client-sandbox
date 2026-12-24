@@ -1784,7 +1784,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
             private org.telegram.ui.Wallet.TransactionCell.SmartWalletAddressFormatter walletAddressFormatter;
             private String walletAddressShown;
 
-            private void onClick(UItem item, View view, int position, float x, float y) {
+            public void onClick(UItem item, View view, int position, float x, float y) {
                 if (item.object instanceof TL_stars.StarsTransaction) {
                     showTransactionSheet(getContext(), false, 0, currentAccount, (TL_stars.StarsTransaction) item.object, resourcesProvider);
                 } else if (item.object instanceof org.telegram.tgnet.tl.TL_wallet.walletTransaction) {

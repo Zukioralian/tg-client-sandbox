@@ -622,4 +622,9 @@ public static void b(org.telegram.ui.Cells.ShareDialogCell p0, org.telegram.ui.O
         this.topicTextView.setTranslationX(f4 * (-AndroidUtilities.dp(10.0f)));
         this.nameTextView.setTranslationX(f3 * AndroidUtilities.dp(10.0f));
     }
+
+
+public static void c(org.telegram.ui.Cells.ShareDialogCell p0, float p1) {
+        p0.lambda$new$0(p1);
+    }
 }

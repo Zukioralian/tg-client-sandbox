@@ -377,4 +377,6 @@ public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6, zs1,
         }
         return i2 == 0;
     }
+
+    public static final org.telegram.ui.Opexgram.wv3 c;
 }

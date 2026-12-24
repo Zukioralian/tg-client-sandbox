@@ -1837,4 +1837,9 @@ public class ManageLinksActivity extends BaseFragment implements NotificationCen
             this.linkEditActivityCallback.onLinkRemoved(tL_chatInviteExported);
         }
     }
+
+
+public static void h(org.telegram.ui.ManageLinksActivity p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        p0.lambda$createView$6(p1);
+    }
 }

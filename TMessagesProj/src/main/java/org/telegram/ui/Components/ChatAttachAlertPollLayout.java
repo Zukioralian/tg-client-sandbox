@@ -1227,7 +1227,12 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
         parentAlert.setAllowNestedScroll(allowNesterScroll && !parentAlert.isKeyboardVisible() && !emojiViewVisible);
         doneItemEnabled = enabled;
         parentAlert.updateDoneItemEnabled();
+
+
+public static void z(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, org.telegram.ui.ChatActivity p1, org.telegram.tgnet.TLRPC.TL_messageMediaPoll p2, java.util.ArrayList p3, java.lang.Long p4) {
+        p0.lambda$onPollDoneButtonClick$8(p1, p2, p3, p4);
     }
+}
 
     @Override
     public boolean isDoneItemEnabled() {

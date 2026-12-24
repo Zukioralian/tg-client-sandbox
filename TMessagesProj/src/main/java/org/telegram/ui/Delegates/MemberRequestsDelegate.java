@@ -1182,4 +1182,9 @@ public static void f(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolea
     public /* synthetic */ void lambda$loadMembers$2() {
         setViewVisible(this.loadingView, true, true);
     }
+
+
+public static void c(org.telegram.ui.Delegates.MemberRequestsDelegate p0, org.telegram.ui.Cells.MemberRequestCell p1) {
+        p0.lambda$onItemClick$1(p1);
+    }
 }

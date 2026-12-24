@@ -3038,7 +3038,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 	}
 
 	private final Runnable destroyConvertingRunnable = this::destroyConverting;
-	private void destroyConverting() {
+	public void destroyConverting() {
 		AndroidUtilities.cancelRunOnUIThread(destroyConvertingRunnable);
 		if (convertingVoip == null) return;
 
@@ -3863,7 +3863,87 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 			}
 			callFailed();
 		}
-	}
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$onConnectionStateChanged$115() {
+        int i = this.spPlayId;
+        if (i != 0) {
+            this.soundPool.stop(i);
+        }
+        this.spPlayId = this.soundPool.play(this.groupCall != null ? this.spVoiceChatConnecting : this.spConnectingId, 1.0f, 1.0f, 0, -1, 1.0f);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$onConnectionStateChanged$114() {
+        int i = this.spPlayId;
+        if (i != 0) {
+            this.soundPool.stop(i);
+            this.spPlayId = 0;
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$playConnectedSound$85() {
+        this.soundPool.play(this.spVoiceChatStartId, 1.0f, 1.0f, 0, 0, 1.0f);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$updateConnectionState$80() {
+        int i = this.spPlayId;
+        if (i != 0) {
+            this.soundPool.stop(i);
+            this.spPlayId = 0;
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$updateConnectionState$79() {
+        int i = this.spPlayId;
+        if (i != 0) {
+            this.soundPool.stop(i);
+        }
+        this.spPlayId = this.soundPool.play(this.spVoiceChatConnecting, 1.0f, 1.0f, 0, -1, 1.0f);
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$callFailed$111(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error != null) {
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.e("error on phone.discardCall: " + tL_error);
+                return;
+            }
+            return;
+        }
+        if (BuildVars.LOGS_ENABLED) {
+            FileLog.d("phone.discardCall " + tLObject);
+        }
+    }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$createGroupInstance$71(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+}
 
 	public void playConnectedSound() {
 		Utilities.globalQueue.postRunnable(() -> soundPool.play(spVoiceChatStartId, 1.0f, 1.0f, 0, 0, 1));

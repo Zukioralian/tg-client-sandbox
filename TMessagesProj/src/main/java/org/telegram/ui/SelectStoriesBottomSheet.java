@@ -232,4 +232,14 @@ public class SelectStoriesBottomSheet extends BottomSheetWithRecyclerListView im
         callback.run(new ArrayList(this.selectedStoriesIds.values()));
         lambda$new$0();
     }
+
+
+public static void l0(org.telegram.ui.SelectStoriesBottomSheet p0, android.view.View p1, int p2) {
+        p0.onItemClick(p1, p2);
+    }
+
+
+public static boolean o0(org.telegram.ui.SelectStoriesBottomSheet p0, android.view.View p1, int p2) {
+        return p0.onItemClick(p1, p2);
+    }
 }

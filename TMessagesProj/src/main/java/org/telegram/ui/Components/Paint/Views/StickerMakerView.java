@@ -1740,4 +1740,9 @@ public class StickerMakerView extends FrameLayout implements NotificationCenter.
         }
         callback.run(arrayList);
     }
+
+
+public static void g(org.telegram.ui.Components.Paint.Views.StickerMakerView p0, java.util.List p1) {
+        p0.lambda$segment$10(p1);
+    }
 }

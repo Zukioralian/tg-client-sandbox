@@ -201,4 +201,11 @@ public class TermsOfServiceView extends FrameLayout {
             }
         }
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$accept$7(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
 }

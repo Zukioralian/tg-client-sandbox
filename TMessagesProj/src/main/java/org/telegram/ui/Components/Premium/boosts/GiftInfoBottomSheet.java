@@ -191,4 +191,9 @@ public class GiftInfoBottomSheet extends BottomSheetWithRecyclerListView {
             }
         };
     }
+
+
+public static void m0(java.util.concurrent.atomic.AtomicBoolean p0, org.telegram.ui.ActionBar.BaseFragment p1, java.lang.String p2, org.telegram.messenger.browser.Browser.Progress p3, org.telegram.tgnet.TLRPC.TL_payments_checkedGiftCode p4) {
+        org.telegram.ui.Components.Premium.boosts.GiftInfoBottomSheet.lambda$show$1(p0, p1, p2, p3, p4);
+    }
 }

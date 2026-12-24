@@ -304,4 +304,11 @@ public class TopicsNotifySettingsFragments extends BaseFragment {
     public boolean isSupportEdgeToEdge() {
         return true;
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$removeException$0(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
 }

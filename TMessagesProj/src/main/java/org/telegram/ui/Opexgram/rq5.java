@@ -179,4 +179,11 @@ public abstract /* synthetic */ class rq5 {
     public static void x(String str, int i, Object[] objArr, AlertDialog.Builder builder) {
         builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(str, i, objArr)));
     }
+
+
+
+
+    public static void u(int i, BaseFragment baseFragment) {
+        baseFragment.presentFragment(new ThemeActivity(i));
+    }
 }

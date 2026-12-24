@@ -296,6 +296,7 @@ import java.util.Objects;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
+import org.telegram.ui.Opexgram.ma2;
 
 public class StarGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -6464,7 +6465,105 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             .setNegativeButton(getString(R.string.Cancel), null)
             .makeRed(AlertDialog.BUTTON_POSITIVE)
             .show();
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$doUpgrade$151(TLObject tLObject, String str, TL_stars.InputSavedStarGift inputSavedStarGift, TLRPC.TL_error tL_error, long j) {
+        TL_stars.SavedStarGift savedStarGift;
+        byte b = 0;
+        if (!(tLObject instanceof TLRPC.TL_payments_paymentResult)) {
+            if (tL_error == null || !"BALANCE_TOO_LOW".equals(tL_error.text)) {
+                getBulletinFactory().showForError(tL_error);
+                return;
+            } else if (MessagesController.getInstance(this.currentAccount).starsPurchaseAvailable()) {
+                StarsController.getInstance(this.currentAccount).invalidateBalance(new gz5(this, j, (byte) 5));
+                return;
+            } else {
+                this.button.setLoading(false);
+                StarsController.showNoSupportDialog(getContext(), this.resourcesProvider);
+                return;
+            }
+        }
+        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject;
+        MessagesController.getInstance(this.currentAccount).putUsers(tL_payments_paymentResult.updates.users, false);
+        MessagesController.getInstance(this.currentAccount).putChats(tL_payments_paymentResult.updates.chats, false);
+        StarsController.getInstance(this.currentAccount).invalidateTransactions(false);
+        StarsController.getInstance(this.currentAccount).invalidateBalance();
+        if (!TextUtils.isEmpty(str) && (savedStarGift = this.savedStarGift) != null) {
+            savedStarGift.flags &= -65537;
+            savedStarGift.prepaid_upgrade_hash = null;
+        }
+        this.upgradedOnce = true;
+        this.upgrade_form = null;
+        applyNewGiftFromUpdates(inputSavedStarGift, tL_payments_paymentResult.updates, new oz5(this, str, (byte) 4));
+        Utilities.stageQueue.postRunnable(new k06(this, tL_payments_paymentResult, b));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$openCrafting$5(Utilities.Callback2 callback2, ArrayList arrayList, Runnable runnable, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+        MessageObject messageObject;
+        if (updates == null) {
+            if (tL_error != null) {
+                if ("STARGIFT_CRAFT_UNAVAILABLE".equalsIgnoreCase(tL_error.text)) {
+                    w80.s(R.string.OK, new AlertDialog.Builder(getContext(), new DarkThemeResourceProvider()).setTitle(LocaleController.getString(R.string.GiftCraftUnavailableTitle)).setMessage(AndroidUtilities.replaceTags(LocaleController.getString(R.string.GiftCraftUnavailableText))), null);
+                } else {
+                    String str = tL_error.text;
+                    if (str == null || !str.startsWith("STARGIFT_CRAFT_TOO_EARLY_")) {
+                        getBulletinFactory().showForError(tL_error);
+                    } else {
+                        w80.s(R.string.OK, new AlertDialog.Builder(getContext(), new DarkThemeResourceProvider()).setTitle(LocaleController.getString(R.string.GiftCraftUnavailableTitle)).setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.GiftCraftUnavailableTextTime, LocaleController.formatDateTime(Long.parseLong(tL_error.text.substring(25)) + ConnectionsManager.getInstance(this.currentAccount).getCurrentTime(), true)))), null);
+                    }
+                }
+                runnable.run();
+                return;
+            }
+            return;
+        }
+        ArrayList findUpdates = MessagesController.findUpdates(updates, TL_update.TL_updateNewMessage.class);
+        int size = findUpdates.size();
+        int i = 0;
+        while (true) {
+            if (i >= size) {
+                messageObject = null;
+                break;
+            }
+            Object obj = findUpdates.get(i);
+            i++;
+            TLRPC.Message message = ((TL_update.TL_updateNewMessage) obj).message;
+            if (message != null && (message.action instanceof TLRPC.TL_messageActionStarGiftUnique)) {
+                messageObject = new MessageObject(this.currentAccount, message, false, false);
+                break;
+            }
+        }
+        MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396(updates, false);
+        if (messageObject != null) {
+            TL_stars.StarGift starGift = ((TLRPC.TL_messageActionStarGiftUnique) messageObject.messageOwner.action).gift;
+            callback2.run(starGift, new js5((Object) this, (Object) messageObject, (Object) arrayList, (Object) starGift, (byte) 6));
+            return;
+        }
+        callback2.run(null, null);
+        StarsController.getInstance(this.currentAccount).invalidateBalance();
+        StarsController.GiftsList profileGiftsList = StarsController.getInstance(this.currentAccount).getProfileGiftsList(UserConfig.getInstance(this.currentAccount).getClientUserId(), false);
+        if (profileGiftsList != null) {
+            profileGiftsList.processCrafting(arrayList, null);
+        }
+    }
+
+
+public static void R0(org.telegram.ui.Stars.StarGiftSheet p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.Gifts.GiftRecipientSheet[] p2, java.lang.Long p3, java.lang.Runnable p4, org.telegram.tgnet.TLRPC.TL_error p5) {
+        p0.lambda$openTransfer$163(p1, p2, p3, p4, p5);
+    }
+
+
+public static void E0(java.lang.CharSequence p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.tgnet.TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails p3, org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique p4, org.telegram.ui.Stars.StarGiftSheet p5) {
+        p0.lambda$showDeleteDescriptionAlert$83(p1, p2, p3, p4, p5);
+    }
+}
 
     private void toggleShow() {
         if (button.isLoading()) return;

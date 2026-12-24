@@ -2369,4 +2369,11 @@ public static void a0(org.telegram.ui.TwoStepVerificationSetupActivity p0, byte[
     public /* synthetic */ void lambda$setNewPassword$46(boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new u04((Object) this, (Object) tL_error, (Object) tLObject, z, (byte) 8));
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$createView$19(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
 }

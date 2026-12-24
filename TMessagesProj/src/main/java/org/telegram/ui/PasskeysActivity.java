@@ -125,7 +125,7 @@ public class PasskeysActivity extends BaseFragment {
         }), true)));
     }
 
-    private void openMenu(View view) {
+    public void openMenu(View view) {
         final PasskeyCell cell = view instanceof ImageView ? (PasskeyCell) view.getParent() : (PasskeyCell) view;
         final String id = cell.id;
         int _index = -1;

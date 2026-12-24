@@ -685,4 +685,9 @@ public static void e(org.telegram.ui.Business.OpeningHoursActivity p0, org.teleg
             finishFragment();
         }
     }
+
+
+public static void g(org.telegram.ui.Business.OpeningHoursActivity p0, org.telegram.ui.Components.UItem p1) {
+        p0.lambda$onClick$5(p1);
+    }
 }

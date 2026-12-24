@@ -939,4 +939,9 @@ public static void n(org.telegram.ui.LanguageSelectActivity p0, org.telegram.ui.
         }
         AndroidUtilities.runOnUIThread(new mr2(this, (byte) 2), 10L);
     }
+
+
+public static void k(org.telegram.ui.LanguageSelectActivity p0, android.view.View p1, int p2) {
+        p0.lambda$createView$4(p1, p2);
+    }
 }

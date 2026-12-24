@@ -1404,4 +1404,14 @@ public static void g(java.util.ArrayList p0, org.telegram.messenger.SavedMessage
         }
         this.dialogsLoading = false;
     }
+
+
+public static void f(org.telegram.messenger.SavedMessagesController p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, java.util.ArrayList p4, org.telegram.ui.Opexgram.m33 p5) {
+        p0.lambda$updateDialogsLastMessage$8(p1, p2, p3, p4, p5);
+    }
+
+
+public static void m(org.telegram.messenger.SavedMessagesController p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, java.util.ArrayList p4, java.lang.Runnable p5) {
+        p0.lambda$loadCache$6(p1, p2, p3, p4, p5);
+    }
 }

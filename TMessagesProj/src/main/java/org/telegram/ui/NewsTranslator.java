@@ -253,7 +253,12 @@ public class NewsTranslator {
         } catch (Exception e) {
             done.run("");
         }
+
+
+public static void b(org.telegram.messenger.Utilities.Callback p0) {
+        org.telegram.ui.NewsTranslator.lambda$detect$7(p0);
     }
+}
 
     private static String scriptLanguage(String text) {
         int cyrillic = 0, arabic = 0, han = 0;

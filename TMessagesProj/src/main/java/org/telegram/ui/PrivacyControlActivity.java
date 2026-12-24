@@ -2651,4 +2651,9 @@ public static void w(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     public /* synthetic */ void lambda$applyCurrentPrivacySettings$15(boolean[] zArr, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) tL_error, (Object) tLObject, (Object) zArr, (byte) 11));
     }
+
+
+public static void r(org.telegram.ui.PrivacyControlActivity p0, android.view.View p1, int p2) {
+        p0.lambda$createView$9(p1, p2);
+    }
 }

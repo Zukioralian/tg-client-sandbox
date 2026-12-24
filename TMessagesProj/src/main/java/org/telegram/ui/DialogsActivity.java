@@ -595,7 +595,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             int i = 1;
             boolean z = DialogsActivity.this.archiveInList(this.dialogsType) && DialogsActivity.this.hasHiddenArchive() && this.archivePullViewState == 2;
             float f = DialogsActivity.this.scrollYOffset;
-            androidx.recyclerview.widget.f fVar = (androidx.recyclerview.widget.f) this.listView.getLayoutManager();
+            LinearLayoutManager fVar = (LinearLayoutManager) this.listView.getLayoutManager();
             View view = null;
             int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
             int i3 = -1;

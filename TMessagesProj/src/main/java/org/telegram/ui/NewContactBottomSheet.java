@@ -1636,4 +1636,19 @@ public static void C0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.tgn
         user = null;
         callback.run(user);
     }
+
+
+public static boolean o0(android.view.View p0, android.view.MotionEvent p1) {
+        return org.telegram.ui.NewContactBottomSheet.lambda$createView$0(p0, p1);
+    }
+
+
+public static void z0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.tgnet.TLRPC.User p1) {
+        p0.lambda$updatedPhone$15(p1);
+    }
+
+
+public static void G0(org.telegram.ui.NewContactBottomSheet p0, java.lang.String p1) {
+        p0.lambda$updatedPhone$14(p1);
+    }
 }

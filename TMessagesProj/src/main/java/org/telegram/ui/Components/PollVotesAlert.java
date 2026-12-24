@@ -289,6 +289,14 @@ public class PollVotesAlert extends BottomSheet {
 public static void a(org.telegram.ui.Components.PollVotesAlert.SectionCell p0, android.view.View p1) {
         p0.lambda$new$0(p1);
     }
+
+
+
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$new$0(View view) {
+            onCollapseClick();
+        }
 }
 
     public static final Property<UserCell, Float> USER_CELL_PROPERTY = new AnimationProperties.FloatProperty<UserCell>("placeholderAlpha") {

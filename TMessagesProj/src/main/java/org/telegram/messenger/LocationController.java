@@ -57,6 +57,8 @@ import org.telegram.ui.Opexgram.yz2;
 import org.telegram.ui.Opexgram.n20;
 import org.telegram.ui.Opexgram.wr2;
 import org.telegram.ui.Opexgram.pq0;
+import org.telegram.ui.Opexgram.zz2;
+import org.telegram.ui.Opexgram.c03;
 
 @SuppressLint("MissingPermission")
 public class LocationController extends BaseController implements NotificationCenter.NotificationCenterDelegate, ILocationServiceProvider.IAPIConnectionCallbacks, ILocationServiceProvider.IAPIOnConnectionFailedListener {
@@ -1648,5 +1650,10 @@ public static void q(org.telegram.messenger.LocationController p0, java.util.Arr
         getMessagesController().putUsers(arrayList, true);
         getMessagesController().putChats(arrayList2, true);
         Utilities.stageQueue.postRunnable(new c03(this, arrayList3, (byte) 0));
+    }
+
+
+public static void f(org.telegram.messenger.LocationController.LocationFetchCallback p0, java.lang.String p1, java.lang.String p2, org.telegram.tgnet.TLRPC.TL_messageMediaVenue p3, org.telegram.tgnet.TLRPC.TL_messageMediaVenue p4, android.location.Location p5) {
+        org.telegram.messenger.LocationController.lambda$fetchLocationAddress$28(p0, p1, p2, p3, p4, p5);
     }
 }

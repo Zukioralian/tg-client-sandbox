@@ -25,7 +25,7 @@ public abstract class v1 implements List, Collection {
         if (isEmpty()) {
             return false;
         }
-        Iterator<E> it = iterator();
+        Iterator it = iterator();
         while (it.hasNext()) {
             if (em2.a(it.next(), obj)) {
                 return true;
@@ -61,7 +61,7 @@ public abstract class v1 implements List, Collection {
         Collection collection = (Collection) obj;
         if (size() == collection.size()) {
             Iterator it = collection.iterator();
-            Iterator<E> it2 = iterator();
+            Iterator it2 = iterator();
             while (it2.hasNext()) {
                 if (!em2.a(it2.next(), it.next())) {
                 }
@@ -75,7 +75,7 @@ public abstract class v1 implements List, Collection {
 
     @Override // java.util.List, java.util.Collection
     public final int hashCode() {
-        Iterator<E> it = iterator();
+        Iterator it = iterator();
         int i = 1;
         while (it.hasNext()) {
             Object next = it.next();

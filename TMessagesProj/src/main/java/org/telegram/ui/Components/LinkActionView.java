@@ -68,6 +68,8 @@ import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 import org.telegram.messenger.R.style;
+import org.telegram.ui.Opexgram.nv2;
+import org.telegram.ui.Opexgram.mv2;
 
 public class LinkActionView extends LinearLayout {
 

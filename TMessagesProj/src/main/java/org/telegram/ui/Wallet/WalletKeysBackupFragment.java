@@ -982,4 +982,23 @@ public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
     public static /* synthetic */ void lambda$showRecoveryPhraseAlert$5(Context context, Theme.ResourcesProvider resourcesProvider, Runnable runnable, BottomSheet bottomSheet, View view) {
         new AlertDialog.Builder(context, resourcesProvider).setTitle(LocaleController.getString(R.string.WalletDeleteWalletTitle)).setMessage(LocaleController.getString(R.string.WalletDeleteWalletInfo)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).setPositiveButton(LocaleController.getString(R.string.Delete), new or6(runnable, bottomSheet, (byte) 6)).makeRed(-1).show();
     }
+
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$onClick$9(CheckBoxCell checkBoxCell, TextView textView, View view) {
+        checkBoxCell.setChecked(!checkBoxCell.isChecked(), true);
+        textView.setVisibility(checkBoxCell.isChecked() ? 0 : 8);
+    }
+
+
+public static void O(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.telegram.ui.Wallet.GramWallet p1, java.lang.String p2, org.telegram.ui.Wallet.GramWalletStorage p3, org.telegram.messenger.Utilities.Callback p4) {
+        p0.lambda$onClick$36(p1, p2, p3, p4);
+    }
+
+
+public static void k(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.telegram.messenger.Utilities.Callback p1, java.util.ArrayList p2, org.telegram.ui.Wallet.GramWallet p3, java.lang.String p4) {
+        p0.lambda$onClick$31(p1, p2, p3, p4);
+    }
 }

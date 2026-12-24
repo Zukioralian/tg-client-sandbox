@@ -1318,4 +1318,9 @@ public class SharedPhotoVideoCell2 extends FrameLayout {
         }
         invalidate();
     }
+
+
+public static void c(org.telegram.ui.Cells.SharedPhotoVideoCell2 p0, org.telegram.messenger.ImageReceiver p1, boolean p2, boolean p3, boolean p4) {
+        p0.lambda$new$0(p1, p2, p3, p4);
+    }
 }

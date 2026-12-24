@@ -678,6 +678,7 @@ import org.telegram.messenger.R.string;
 import org.telegram.messenger.R.style;
 import org.telegram.ui.Opexgram.gg0;
 import org.telegram.ui.Opexgram.nf0;
+import org.telegram.ui.Opexgram.nd0;
 
 @SuppressWarnings("unchecked")
 public class ChatActivity extends BaseFragment implements
@@ -9669,7 +9670,7 @@ public class ChatActivity extends BaseFragment implements
     }
 
     private boolean lastInAppInputVisible;
-    private void checkInsets() {
+    public void checkInsets() {
         chatInputViewsContainer.checkInsets();
         updatePagedownButtonsPosition();
         updateBotforumTabsBottomMargin();

@@ -641,4 +641,9 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
         updateRows();
         finishFragment();
     }
+
+
+public static void i(org.telegram.ui.PrivacyUsersActivity p0, android.view.View p1, int p2) {
+        p0.lambda$createView$3(p1, p2);
+    }
 }
