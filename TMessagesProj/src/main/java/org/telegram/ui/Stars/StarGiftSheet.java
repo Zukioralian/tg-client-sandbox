@@ -6465,8 +6465,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             .setNegativeButton(getString(R.string.Cancel), null)
             .makeRed(AlertDialog.BUTTON_POSITIVE)
             .show();
-
-
+    }
 
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -6563,7 +6562,6 @@ public static void R0(org.telegram.ui.Stars.StarGiftSheet p0, org.telegram.tgnet
 public static void E0(java.lang.CharSequence p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.tgnet.TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails p3, org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique p4, org.telegram.ui.Stars.StarGiftSheet p5) {
         p0.lambda$showDeleteDescriptionAlert$83(p1, p2, p3, p4, p5);
     }
-}
 
     private void toggleShow() {
         if (button.isLoading()) return;

@@ -82,6 +82,13 @@ public class RadioButtonCell extends FrameLayout {
 
     public int itemId;
 
+    public void setText(CharSequence text, String value, boolean divider, boolean checked) {
+        textView.setText(text);
+        valueTextView.setText(value);
+        radioButton.setChecked(checked, false);
+        needDivider = divider;
+    }
+
     public void setTextAndValue(String text, String value, boolean divider, boolean checked) {
         textView.setText(text);
         valueTextView.setText(value);

@@ -7,6 +7,10 @@ public final class ke implements Drawable.Callback {
     public final /* synthetic */ byte a;
     public Object b;
 
+    public /* synthetic */ ke() {
+        this.a = (byte) 2;
+    }
+
     public /* synthetic */ ke(Object obj, byte b) {
         this.a = b;
         this.b = obj;

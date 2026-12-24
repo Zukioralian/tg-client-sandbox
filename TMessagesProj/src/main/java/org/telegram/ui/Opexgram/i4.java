@@ -4,6 +4,7 @@ import android.graphics.ColorFilter;
 import android.graphics.Outline;
 import android.graphics.drawable.Drawable;
 import androidx.appcompat.widget.ActionBarContainer;
+import java.lang.reflect.Field;
 
 public final class i4 extends Drawable {
     public final ActionBarContainer a;
@@ -12,23 +13,73 @@ public final class i4 extends Drawable {
         this.a = actionBarContainer;
     }
 
+    private static boolean mIsSplit(ActionBarContainer c) {
+        try {
+            Field f = ActionBarContainer.class.getDeclaredField("mIsSplit");
+            f.setAccessible(true);
+            return f.getBoolean(c);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private static boolean mIsStacked(ActionBarContainer c) {
+        try {
+            Field f = ActionBarContainer.class.getDeclaredField("mIsStacked");
+            f.setAccessible(true);
+            return f.getBoolean(c);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private static Drawable mBackground(ActionBarContainer c) {
+        try {
+            Field f = ActionBarContainer.class.getDeclaredField("mBackground");
+            f.setAccessible(true);
+            return (Drawable) f.get(c);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static Drawable mStackedBackground(ActionBarContainer c) {
+        try {
+            Field f = ActionBarContainer.class.getDeclaredField("mStackedBackground");
+            f.setAccessible(true);
+            return (Drawable) f.get(c);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static Drawable mSplitBackground(ActionBarContainer c) {
+        try {
+            Field f = ActionBarContainer.class.getDeclaredField("mSplitBackground");
+            f.setAccessible(true);
+            return (Drawable) f.get(c);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
         ActionBarContainer actionBarContainer = this.a;
-        if (actionBarContainer.h) {
-            Drawable drawable = actionBarContainer.f;
+        if (mIsSplit(actionBarContainer)) {
+            Drawable drawable = mSplitBackground(actionBarContainer);
             if (drawable != null) {
                 drawable.draw(canvas);
                 return;
             }
             return;
         }
-        Drawable drawable2 = actionBarContainer.d;
+        Drawable drawable2 = mBackground(actionBarContainer);
         if (drawable2 != null) {
             drawable2.draw(canvas);
         }
-        Drawable drawable3 = actionBarContainer.e;
-        if (drawable3 == null || !actionBarContainer.l) {
+        Drawable drawable3 = mStackedBackground(actionBarContainer);
+        if (drawable3 == null || !mIsStacked(actionBarContainer)) {
             return;
         }
         drawable3.draw(canvas);
@@ -42,12 +93,12 @@ public final class i4 extends Drawable {
     @Override // android.graphics.drawable.Drawable
     public final void getOutline(Outline outline) {
         ActionBarContainer actionBarContainer = this.a;
-        if (actionBarContainer.h) {
-            if (actionBarContainer.f != null) {
-                actionBarContainer.d.getOutline(outline);
+        if (mIsSplit(actionBarContainer)) {
+            if (mSplitBackground(actionBarContainer) != null) {
+                mBackground(actionBarContainer).getOutline(outline);
             }
         } else {
-            Drawable drawable = actionBarContainer.d;
+            Drawable drawable = mBackground(actionBarContainer);
             if (drawable != null) {
                 drawable.getOutline(outline);
             }

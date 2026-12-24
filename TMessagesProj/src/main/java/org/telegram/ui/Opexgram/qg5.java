@@ -10,6 +10,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.broadcast.BroadcastNetwork;
 import org.telegram.messenger.utils.CountdownTimer;
+import org.telegram.ui.RightSlidingDialogContainer;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -250,5 +251,10 @@ public final /* synthetic */ class qg5 implements BaseFragment.PreviewDelegate, 
 
     public final Object run(Object obj, Object obj2) {
         return SlideIntChooseView.Options.a((Utilities.CallbackReturn) this.b, (Integer) obj, (Integer) obj2);
+    }
+
+    @Override // org.telegram.ui.ActionBar.BaseFragment.PreviewDelegate
+    public final void finishFragment() {
+        ((RightSlidingDialogContainer) this.b).finishPreview();
     }
 }

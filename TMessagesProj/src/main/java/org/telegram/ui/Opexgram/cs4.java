@@ -62,6 +62,9 @@ public final class cs4 {
     }
 
     public static int e(float f, int i, int i2) {
+        int r0 = (i >> 16) & 255;
+        int r1 = (i >> 8) & 255;
+        int r4 = i & 255;
         return ((Math.round((((i2 >> 16) & 255) - r0) * f) + ((i >> 16) & 255)) << 16) | (-16777216) | ((Math.round((((i2 >> 8) & 255) - r1) * f) + ((i >> 8) & 255)) << 8) | (Math.round(((i2 & 255) - r4) * f) + (i & 255));
     }
 
@@ -613,7 +616,7 @@ public final class cs4 {
                         f = 0.45f;
                     } else {
                         f = 0.45f;
-                        sin = (((float) Math.sin((zr4Var.k * r5) + zr4Var.j)) * 0.2f) + 0.8f;
+                        sin = (((float) Math.sin((zr4Var.k * zr4Var.i) + zr4Var.j)) * 0.2f) + 0.8f;
                     }
                     int round2 = Math.round(f10 * sin);
                     float max7 = Math.max(0.8f, (((1.0f - zr4Var.e) * 0.4f) + 0.5f) * zr4Var.f * 0.5f);
@@ -656,7 +659,7 @@ public final class cs4 {
                     float f4 = (zr4Var.t * z) + zr4Var.c;
                     zr4Var.c = f4;
                     if (zr4Var.z != 0.0f) {
-                        zr4Var.c = yz4.A((float) Math.sin((r3 * zr4Var.A) + zr4Var.C), zr4Var.z, z, f4);
+                        zr4Var.c = yz4.A((float) Math.sin((zr4Var.k * zr4Var.A) + zr4Var.C), zr4Var.z, z, f4);
                         zr4Var.d = (((float) Math.cos((zr4Var.k * zr4Var.B) + zr4Var.D)) * zr4Var.z * 0.6f * z) + zr4Var.d;
                     }
                     float f5 = zr4Var.w;
@@ -715,7 +718,7 @@ public final class cs4 {
                                     zr4Var.d = f18 < zr4Var.r * 2.5f ? 0.0f : (-f18) * zr4Var.I;
                                 }
                                 zr4Var.c = zr4Var.c * ((float) Math.pow(0.9649999737739563d, d));
-                                float degrees = (float) Math.toDegrees(r3 / Math.max(1.0f, f12));
+                                float degrees = (float) Math.toDegrees(zr4Var.c / Math.max(1.0f, f12));
                                 float f19 = zr4Var.u;
                                 zr4Var.u = (Math.min(1.0f, z * 0.25f) * (degrees - f19)) + f19;
                             }

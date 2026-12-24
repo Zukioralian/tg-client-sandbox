@@ -78,20 +78,34 @@ public final /* synthetic */ class gk3 implements m01, ok3, NativeLifecycleLock.
         return byteArrayOutputStream.toByteArray();
     }
 
+    private static Object jniCall(String className, String methodName, long j) {
+        try {
+            Class<?> cls = Class.forName(className);
+            java.lang.reflect.Method get = cls.getDeclaredMethod("get");
+            get.setAccessible(true);
+            Object natives = get.invoke(null);
+            java.lang.reflect.Method m = natives.getClass().getMethod(methodName, long.class);
+            m.setAccessible(true);
+            return m.invoke(natives, j);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     public final Object call(long j) {
         switch (this.a) {
             case 5:
-                return MediaSource.c(j);
+                return jniCall("org.webrtc.MediaSourceJni", "getState", j);
             case 6:
-                return MediaStream.h(j);
+                return jniCall("org.webrtc.MediaStreamJni", "getId", j);
             case 7:
-                return MediaStreamTrack.c(j);
+                return jniCall("org.webrtc.MediaStreamTrackJni", "getEnabled", j);
             case 8:
-                return MediaStreamTrack.d(j);
+                return jniCall("org.webrtc.MediaStreamTrackJni", "getState", j);
             case 9:
-                return MediaStreamTrack.b(j);
+                return jniCall("org.webrtc.MediaStreamTrackJni", "getKind", j);
             default:
-                return MediaStreamTrack.a(j);
+                return jniCall("org.webrtc.MediaStreamTrackJni", "getId", j);
         }
     }
 

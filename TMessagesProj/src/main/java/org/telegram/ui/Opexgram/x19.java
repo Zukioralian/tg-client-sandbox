@@ -25,6 +25,16 @@ public final class x19 {
         this.c = new x99(str, bundle);
     }
 
+    private static String zzl(CastDevice castDevice) {
+        try {
+            java.lang.reflect.Field f = CastDevice.class.getDeclaredField("zzl");
+            f.setAccessible(true);
+            return (String) f.get(castDevice);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     public static void a(x19 x19Var, int i) {
         j.b("log session ended with error = %d", Integer.valueOf(i));
         x19Var.c();
@@ -74,11 +84,11 @@ public final class x19 {
             castDevice = null;
         }
         if (castDevice != null) {
-            String str = castDevice.s;
+            String str = zzl(castDevice);
             if (!TextUtils.equals(this.g.c, str) && (g69Var = this.g) != null) {
                 g69Var.c = str;
-                g69Var.g = castDevice.n;
-                g69Var.h = castDevice.e;
+                g69Var.g = castDevice.zza();
+                g69Var.h = castDevice.getModelName();
             }
         }
         vy8.h(this.g);
@@ -107,9 +117,9 @@ public final class x19 {
             castDevice = sa0Var2.k;
         }
         if (castDevice != null && (g69Var = this.g) != null) {
-            g69Var.c = castDevice.s;
-            g69Var.g = castDevice.n;
-            g69Var.h = castDevice.e;
+            g69Var.c = zzl(castDevice);
+            g69Var.g = castDevice.zza();
+            g69Var.h = castDevice.getModelName();
         }
         g69 g69Var3 = this.g;
         vy8.h(g69Var3);

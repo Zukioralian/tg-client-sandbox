@@ -219,7 +219,7 @@ public abstract class mw6 {
                     } else {
                         Object tag2 = view.getTag(2131296686);
                         if (CharSequence.class.isInstance(tag2)) {
-                            charSequence = tag2;
+                            charSequence = (CharSequence) tag2;
                         }
                     }
                     text.add(charSequence);
@@ -254,7 +254,7 @@ public abstract class mw6 {
             } else {
                 Object tag3 = view.getTag(2131296686);
                 if (CharSequence.class.isInstance(tag3)) {
-                    charSequence = tag3;
+                    charSequence = (CharSequence) tag3;
                 }
             }
             text2.add(charSequence);

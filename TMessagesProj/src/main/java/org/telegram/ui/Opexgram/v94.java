@@ -68,7 +68,7 @@ public final class v94 extends UniversalFragment {
     public static String m(mk model) {
         int state = jk.o(model);
         if (state == 2) {
-            ik progress = model != null ? jk.b.get(model.f.a) : null;
+            ik progress = model != null ? (ik) jk.b.get(model.f.a) : null;
             float p = 0f;
             if (progress != null && progress.e > 0) {
                 p = Math.max(0f, Math.min(1f, (float) progress.f / (float) progress.e));
@@ -84,7 +84,7 @@ public final class v94 extends UniversalFragment {
             }
             return LocaleController.formatString(R.string.OpexgramAsrReady, model.c);
         }
-        String err = model != null ? jk.c.get(model.f.a) : null;
+        String err = model != null ? (String) jk.c.get(model.f.a) : null;
         if (!TextUtils.isEmpty(err)) {
             return LocaleController.formatString(R.string.OpexgramAsrError, err);
         }

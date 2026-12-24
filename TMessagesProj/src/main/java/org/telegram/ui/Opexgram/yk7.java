@@ -136,26 +136,26 @@ public final class yk7 extends vg3 {
             bt1[] bt1VarArr = new bt1[faceParcelArr.length];
             for (int i2 = 0; i2 < faceParcelArr.length; i2++) {
                 FaceParcel faceParcel = faceParcelArr[i2];
-                int i3 = faceParcel.b;
-                new PointF(faceParcel.c, faceParcel.d);
-                LandmarkParcel[] landmarkParcelArr = faceParcel.p;
+                int i3 = faceParcel.zza;
+                new PointF(faceParcel.zzb, faceParcel.zzc);
+                LandmarkParcel[] landmarkParcelArr = faceParcel.zzi;
                 if (landmarkParcelArr == null) {
                     gr2VarArr = new gr2[0];
                 } else {
                     gr2[] gr2VarArr2 = new gr2[landmarkParcelArr.length];
                     for (int i4 = 0; i4 < landmarkParcelArr.length; i4++) {
                         LandmarkParcel landmarkParcel = landmarkParcelArr[i4];
-                        gr2VarArr2[i4] = new gr2(new PointF(landmarkParcel.b, landmarkParcel.c), landmarkParcel.d);
+                        gr2VarArr2[i4] = new gr2(new PointF(landmarkParcel.zza, landmarkParcel.zzb), landmarkParcel.zzc);
                     }
                     gr2VarArr = gr2VarArr2;
                 }
-                le7[] le7VarArr = faceParcel.v;
+                com.google.android.gms.vision.face.internal.client.zza[] le7VarArr = faceParcel.zzm;
                 if (le7VarArr == null) {
                     dc9VarArr = new dc9[0];
                 } else {
                     dc9[] dc9VarArr2 = new dc9[le7VarArr.length];
                     for (int i5 = 0; i5 < le7VarArr.length; i5++) {
-                        PointF[] pointFArr = le7VarArr[i5].a;
+                        PointF[] pointFArr = le7VarArr[i5].zza;
                         dc9VarArr2[i5] = new dc9((byte) 15);
                     }
                     dc9VarArr = dc9VarArr2;

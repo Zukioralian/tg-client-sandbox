@@ -288,6 +288,25 @@ public abstract class p74 {
         }
     }
 
+    public static void M(int i) {
+        try {
+            n().edit().putInt("transcribe_provider", i).apply();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public static void N(String str) {
+        p("transcribe_model" + y(I()), str);
+    }
+
+    public static void O(String str) {
+        p("transcribe_endpoint" + y(I()), str);
+    }
+
+    public static void P(String str) {
+        p("transcribe_key" + y(I()), b(str));
+    }
+
     public static void u(String str) {
         String b = b(str);
         if (!b.equals(a())) {

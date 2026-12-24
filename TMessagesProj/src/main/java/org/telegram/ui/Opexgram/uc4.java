@@ -35,19 +35,12 @@ public final class uc4 implements TextWatcher {
                 break;
             default:
                 SearchView searchView = (SearchView) this.b;
-                Editable text = searchView.x.getText();
-                searchView.k0 = text;
-                boolean isEmpty = TextUtils.isEmpty(text);
-                searchView.u(!isEmpty);
-                int i4 = 8;
-                if (searchView.j0 && !searchView.c0 && isEmpty) {
-                    searchView.G.setVisibility(8);
-                    i4 = 0;
+                try {
+                    java.lang.reflect.Method m = SearchView.class.getDeclaredMethod("onTextChanged", CharSequence.class);
+                    m.setAccessible(true);
+                    m.invoke(searchView, charSequence);
+                } catch (Exception e) {
                 }
-                searchView.I.setVisibility(i4);
-                searchView.q();
-                searchView.t();
-                charSequence.toString();
                 break;
         }
     }
