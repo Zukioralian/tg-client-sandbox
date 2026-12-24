@@ -211,4 +211,9 @@ public class DrawerLayoutContainer extends FrameLayout {
         invalidate();
         return WindowInsetsCompat.CONSUMED;
     }
+
+    public static org.telegram.ui.Opexgram.l77 a(DrawerLayoutContainer drawerLayoutContainer, View view, org.telegram.ui.Opexgram.l77 insets) {
+        drawerLayoutContainer.onApplyWindowInsets(view, WindowInsetsCompat.toWindowInsetsCompat(insets.g(), view));
+        return org.telegram.ui.Opexgram.l77.b;
+    }
 }

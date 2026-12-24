@@ -94,4 +94,9 @@ public final /* synthetic */ class o15 implements FlagSecureReason.FlagSecureCon
     public final void onClick(int key, float x, float y) {
         a(x, y, key);
     }
+
+    @Override // org.telegram.ui.Components.StarRatingView.Delegate
+    public final void onUpdateState(float f) {
+        this.b.lambda$createView$42(f);
+    }
 }

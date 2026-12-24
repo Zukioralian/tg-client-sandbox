@@ -213,11 +213,11 @@ public final /* synthetic */ class b04 implements Runnable {
                 }
                 break;
             case 20:
-                TLRPC.TL_auth_authorization tL_auth_authorization = (TLObject) obj2;
+                TLObject tL_auth_authorization = (TLObject) obj2;
                 xx3 xx3Var = (xx3) obj3;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj;
                 if (tL_auth_authorization instanceof TLRPC.TL_auth_authorization) {
-                    xx3Var.i(tL_auth_authorization, null);
+                    xx3Var.i((TLRPC.TL_auth_authorization) tL_auth_authorization, null);
                     break;
                 } else {
                     xx3Var.i(null, tL_error2);
@@ -225,10 +225,10 @@ public final /* synthetic */ class b04 implements Runnable {
                 }
             case 21:
                 bd4 bd4Var = (bd4) obj3;
-                TL_bots.TL_botMenuButton tL_botMenuButton = (TLObject) obj2;
+                TLObject tL_botMenuButton = (TLObject) obj2;
                 TLRPC.TL_error tL_error3 = (TLRPC.TL_error) obj;
                 if (tL_botMenuButton instanceof TL_bots.TL_botMenuButton) {
-                    TL_bots.TL_botMenuButton tL_botMenuButton2 = tL_botMenuButton;
+                    TL_bots.TL_botMenuButton tL_botMenuButton2 = (TL_bots.TL_botMenuButton) tL_botMenuButton;
                     bd4Var.b = true;
                     bd4Var.c = true;
                     String str5 = tL_botMenuButton2.text;

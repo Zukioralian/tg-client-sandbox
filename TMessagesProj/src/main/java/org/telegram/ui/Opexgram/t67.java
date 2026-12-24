@@ -7,15 +7,14 @@ import java.util.Collections;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import org.telegram.ui.Components.inset.WindowAnimatedInsetsProvider;
 
 public final class t67 extends WindowInsetsAnimation.Callback {
-    public final WindowAnimatedInsetsProvider a;
+    public final p67 a;
     public List b;
     public ArrayList c;
     public final HashMap d;
 
-    public t67(WindowAnimatedInsetsProvider windowAnimatedInsetsProvider) {
+    public t67(p67 windowAnimatedInsetsProvider) {
         super(windowAnimatedInsetsProvider.getDispatchMode());
         this.d = new HashMap();
         this.a = windowAnimatedInsetsProvider;

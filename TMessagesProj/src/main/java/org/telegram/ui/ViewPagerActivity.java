@@ -204,6 +204,11 @@ public abstract class ViewPagerActivity extends BaseFragment {
         return WindowInsetsCompat.CONSUMED;
     }
 
+    public org.telegram.ui.Opexgram.l77 onApplyWindowInsets(View view, org.telegram.ui.Opexgram.l77 insets) {
+        onApplyWindowInsets(view, WindowInsetsCompat.toWindowInsetsCompat(insets.g(), view));
+        return org.telegram.ui.Opexgram.l77.b;
+    }
+
     public BaseFragment getCurrentVisibleFragment() {
         if (viewPager == null) {
             return null;

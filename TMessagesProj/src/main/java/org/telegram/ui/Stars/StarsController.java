@@ -5061,7 +5061,7 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
             AccountInstance accountInstance = AccountInstance.getInstance(UserConfig.selectedAccount);
             ni3 ni3Var = new ni3((byte) 9, false);
             ni3Var.I((n15) list.get(0));
-            billingController.launchBillingFlow(activity, accountInstance, tL_inputStorePaymentStarsGiveaway, Collections.singletonList(ni3Var.d()));
+            billingController.launchBillingFlow(activity, accountInstance, tL_inputStorePaymentStarsGiveaway, Collections.singletonList(com.android.billingclient.api.BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(com.android.billingclient.api.OpexgramProductDetailsFactory.fromJsonUnchecked(ni3Var.d().a.a)).setOfferToken(ni3Var.d().b).build()));
             return;
         }
         if (tLObject instanceof TLRPC.TL_boolFalse) {
@@ -5089,9 +5089,9 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
             BillingController.getInstance().setOnCanceled(new b70(callback2, (byte) 10));
             BillingController billingController = BillingController.getInstance();
             AccountInstance accountInstance = AccountInstance.getInstance(UserConfig.selectedAccount);
-            ni3 ni3Var = new ni3((byte) 9, (boolean) (0 == true ? 1 : 0));
+            ni3 ni3Var = new ni3((byte) 9, false);
             ni3Var.I((n15) list.get(0));
-            billingController.launchBillingFlow(activity, accountInstance, tL_inputStorePaymentStarsGift, Collections.singletonList(ni3Var.d()));
+            billingController.launchBillingFlow(activity, accountInstance, tL_inputStorePaymentStarsGift, Collections.singletonList(com.android.billingclient.api.BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(com.android.billingclient.api.OpexgramProductDetailsFactory.fromJsonUnchecked(ni3Var.d().a.a)).setOfferToken(ni3Var.d().b).build()));
             return;
         }
         if (tLObject instanceof TLRPC.TL_boolFalse) {

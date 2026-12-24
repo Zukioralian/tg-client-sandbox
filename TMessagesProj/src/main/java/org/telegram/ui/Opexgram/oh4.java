@@ -117,7 +117,7 @@ public final /* synthetic */ class oh4 implements Runnable {
             case 2:
                 om4 om4Var = (om4) this.b;
                 String str3 = (String) this.c;
-                TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLObject) this.d;
+                TLObject tL_payments_paymentResult = (TLObject) this.d;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.e;
                 mm4 e = om4Var.e(str3);
                 boolean z = false;
@@ -241,11 +241,11 @@ public final /* synthetic */ class oh4 implements Runnable {
                 ((QuickRepliesController) this.b).lambda$sendQuickReplyTo$26((ArrayList) this.c, (QuickRepliesController.QuickReply) this.d, (TLRPC.TL_messages_sendQuickReplyMessages) this.e);
                 break;
             case 22:
-                su2 su2Var = (iu2) this.b;
+                iu2 iu2Var = (iu2) this.b;
                 IOnDoneCallback iOnDoneCallback = (IOnDoneCallback) this.d;
                 String str4 = (String) this.c;
                 wb5 wb5Var = (wb5) this.e;
-                if (su2Var != null && su2Var.b.compareTo(hu2.c) >= 0) {
+                if (iu2Var != null && ((su2) iu2Var).b.compareTo(hu2.c) >= 0) {
                     try {
                         new pi1(iOnDoneCallback, wb5Var.a(), str4, (byte) 20).mo71call();
                     } catch (RuntimeException e1) {

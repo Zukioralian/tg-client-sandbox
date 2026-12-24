@@ -86,7 +86,7 @@ public final /* synthetic */ class ez implements AlertDialog.OnButtonClickListen
                             botCommand = new TLRPC.TL_botCommand();
                             arrayList.add(botCommand);
                         } else {
-                            botCommand = (TLRPC.BotCommand) arrayList.get(i5);
+                            botCommand = (TLRPC.TL_botCommand) arrayList.get(i5);
                         }
                         botCommand.command = lowerCase;
                         botCommand.description = description;

@@ -6,13 +6,12 @@ import android.view.ViewGroup;
 import android.view.WindowInsets;
 import java.util.Objects;
 import java.util.WeakHashMap;
-import org.telegram.ui.Components.inset.WindowAnimatedInsetsProvider;
 
 public final class r67 implements View.OnApplyWindowInsetsListener {
-    public final WindowAnimatedInsetsProvider a;
+    public final p67 a;
     public l77 b;
 
-    public r67(ViewGroup viewGroup, WindowAnimatedInsetsProvider windowAnimatedInsetsProvider) {
+    public r67(ViewGroup viewGroup, p67 windowAnimatedInsetsProvider) {
         l77 l77Var;
         this.a = windowAnimatedInsetsProvider;
         WeakHashMap weakHashMap = mw6.a;

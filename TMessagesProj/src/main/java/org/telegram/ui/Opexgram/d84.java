@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLRPC.TL_messages_getReplies;
 public abstract class d84 {
     /* JADX WARN: Multi-variable type inference failed */
     public static void a(final int i, final int i2, final int i3, int i4, final long j, final yb ybVar, final b84 b84Var, final c84 c84Var, final ArrayList arrayList, final TLRPC.InputPeer inputPeer) {
-        TLRPC.TL_messages_getHistory tLRPC$TL_messages_getHistory;
+        TLObject tLRPC$TL_messages_getHistory;
         if (c84Var.c) {
             arrayList.clear();
             return;
@@ -52,9 +52,9 @@ public abstract class d84 {
                     public final void run() {
                         int i9;
                         String a;
-                        c84 c84Var3 = c84.this;
+                        c84 c84Var3 = c84Var2;
                         ArrayList arrayList3 = arrayList2;
-                        TLRPC.messages_Messages messages_messages = tLObject;
+                        TLObject messages_messages = tLObject;
                         b84 b84Var3 = b84Var2;
                         TLRPC.TL_error tL_error2 = tL_error;
                         int i10 = i5;
@@ -80,7 +80,7 @@ public abstract class d84 {
                             b84Var3.a(a, arrayList3);
                             return;
                         }
-                        TLRPC.messages_Messages messages_messages2 = messages_messages;
+                        TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) messages_messages;
                         MessagesController messagesController = MessagesController.getInstance(i10);
                         boolean z = false;
                         messagesController.putUsers(messages_messages2.users, false);

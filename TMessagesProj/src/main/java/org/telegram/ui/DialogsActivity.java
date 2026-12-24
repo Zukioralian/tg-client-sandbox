@@ -13959,6 +13959,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         return WindowInsetsCompat.CONSUMED;
     }
 
+    public org.telegram.ui.Opexgram.l77 onApplyWindowInsets(View view, org.telegram.ui.Opexgram.l77 insets) {
+        onApplyWindowInsets(view, WindowInsetsCompat.toWindowInsetsCompat(insets.g(), view));
+        return org.telegram.ui.Opexgram.l77.b;
+    }
+
 
     /* Animations */
 

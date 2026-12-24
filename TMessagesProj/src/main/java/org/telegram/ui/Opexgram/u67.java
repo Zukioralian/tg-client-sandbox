@@ -1,7 +1,6 @@
 package org.telegram.ui.Opexgram;
 import android.view.ViewGroup;
 import android.view.WindowInsetsAnimation;
-import org.telegram.ui.Components.inset.WindowAnimatedInsetsProvider;
 
 public final class u67 extends v67 {
     public final WindowInsetsAnimation e;
@@ -19,7 +18,7 @@ public final class u67 extends v67 {
         return ml2.c(bounds.getLowerBound());
     }
 
-    public static void g(ViewGroup viewGroup, WindowAnimatedInsetsProvider windowAnimatedInsetsProvider) {
+    public static void g(ViewGroup viewGroup, p67 windowAnimatedInsetsProvider) {
         viewGroup.setWindowInsetsAnimationCallback(new t67(windowAnimatedInsetsProvider));
     }
 

@@ -3875,80 +3875,8 @@ public static void o(org.telegram.ui.LoginActivity.PhoneView p0, org.telegram.ui
             LoginActivity.this.setPage(6, true, bundle, false);
         }
 
-
-        public /* synthetic */ void lambda$onNextPressed$22(TLRPC.TL_error tL_error, String str, TLObject tLObject) {
-            LoginActivityEmailCodeView loginActivityEmailCodeView;
-            CodeNumberField[] codeNumberFieldArr;
-            byte b = 0;
-            LoginActivity.this.needHideProgress(false);
-            if (tL_error == null) {
-                this.nextPressed = false;
-                LoginActivity.this.showDoneButton(false, true);
-                Bundle bundle = new Bundle();
-                bundle.putString("phone", this.phone);
-                bundle.putString("ephone", this.emailPhone);
-                bundle.putString("phoneFormated", this.requestPhone);
-                bundle.putString("phoneHash", this.phoneHash);
-                bundle.putString("code", str);
-                if (tLObject instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
-                    TLRPC.TL_help_termsOfService tL_help_termsOfService = ((TLRPC.TL_auth_authorizationSignUpRequired) tLObject).terms_of_service;
-                    if (tL_help_termsOfService != null) {
-                        LoginActivity.this.currentTermsOfService = tL_help_termsOfService;
-                    }
-                    animateSuccess(new q13(this, bundle, b));
-                    loginActivityEmailCodeView = this;
-                } else {
-                    loginActivityEmailCodeView = this;
-                    loginActivityEmailCodeView.animateSuccess(new wr2(loginActivityEmailCodeView, tLObject, bundle, false, (byte) 16));
-                }
-            } else {
-                loginActivityEmailCodeView = this;
-                byte b2 = 1;
-                if (tL_error.text.contains("SESSION_PASSWORD_NEEDED")) {
-                    ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(new TL_account.getPassword(), new k13(loginActivityEmailCodeView, str, b2), 10);
-                } else {
-                    loginActivityEmailCodeView.nextPressed = false;
-                    LoginActivity.this.showDoneButton(false, true);
-                    if (tL_error.text.contains("EMAIL_ADDRESS_INVALID")) {
-                        LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString(R.string.EmailAddressInvalid));
-                    } else if (tL_error.text.contains("PHONE_NUMBER_INVALID")) {
-                        LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("InvalidPhoneNumber", R.string.InvalidPhoneNumber));
-                    } else if (tL_error.text.contains("CODE_EMPTY") || tL_error.text.contains("CODE_INVALID") || tL_error.text.contains("EMAIL_CODE_INVALID") || tL_error.text.contains("PHONE_CODE_INVALID")) {
-                        loginActivityEmailCodeView.shakeWrongCode();
-                    } else if (tL_error.text.contains("EMAIL_NOT_ALLOWED")) {
-                        LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString(R.string.EmailNotAllowed));
-                    } else if (tL_error.text.contains("EMAIL_TOKEN_INVALID")) {
-                        LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString(R.string.EmailTokenInvalid));
-                    } else if (tL_error.text.contains("EMAIL_VERIFY_EXPIRED")) {
-                        loginActivityEmailCodeView.onBackPressed(true);
-                        LoginActivity.this.setPage(0, true, null, true);
-                        LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("CodeExpired", R.string.CodeExpired));
-                    } else {
-                        boolean startsWith = tL_error.text.startsWith("FLOOD_WAIT");
-                        LoginActivity loginActivity = LoginActivity.this;
-                        int i = R.string.RestorePasswordNoEmailTitle;
-                        if (startsWith) {
-                            loginActivity.needShowAlert(LocaleController.getString(i), LocaleController.getString("FloodWait", R.string.FloodWait));
-                        } else {
-                            loginActivity.needShowAlert(LocaleController.getString(i), LocaleController.getString("ErrorOccurred", R.string.ErrorOccurred) + "\n" + tL_error.text);
-                        }
-                    }
-                    if (loginActivityEmailCodeView.codeFieldContainer.codeField != null) {
-                        int i2 = 0;
-                        while (true) {
-                            codeNumberFieldArr = loginActivityEmailCodeView.codeFieldContainer.codeField;
-                            if (i2 >= codeNumberFieldArr.length) {
-                                break;
-                            }
-                            codeNumberFieldArr[i2].setText("");
-                            i2++;
-                        }
-                        codeNumberFieldArr[0].requestFocus();
-                    }
-                    loginActivityEmailCodeView.codeFieldContainer.isFocusSuppressed = false;
-                }
-            }
-            loginActivityEmailCodeView.googleAccount = null;
+        public /* synthetic */ void lambda$onNextPressed$22(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+            AndroidUtilities.runOnUIThread(new g33((Object) this, (Object) tL_error, (Object) tLObject, (Object) str, (byte) 0));
         }
 
 
@@ -8246,6 +8174,82 @@ public static void h(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
         public /* synthetic */ void lambda$onNextPressed$21(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
             AndroidUtilities.runOnUIThread(new m13(this, tL_error, tLObject, str));
         }
+
+
+        public /* synthetic */ void lambda$onNextPressed$22(TLRPC.TL_error tL_error, String str, TLObject tLObject) {
+            LoginActivityEmailCodeView loginActivityEmailCodeView;
+            CodeNumberField[] codeNumberFieldArr;
+            byte b = 0;
+            LoginActivity.this.needHideProgress(false);
+            if (tL_error == null) {
+                this.nextPressed = false;
+                LoginActivity.this.showDoneButton(false, true);
+                Bundle bundle = new Bundle();
+                bundle.putString("phone", this.phone);
+                bundle.putString("ephone", this.emailPhone);
+                bundle.putString("phoneFormated", this.requestPhone);
+                bundle.putString("phoneHash", this.phoneHash);
+                bundle.putString("code", str);
+                if (tLObject instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
+                    TLRPC.TL_help_termsOfService tL_help_termsOfService = ((TLRPC.TL_auth_authorizationSignUpRequired) tLObject).terms_of_service;
+                    if (tL_help_termsOfService != null) {
+                        LoginActivity.this.currentTermsOfService = tL_help_termsOfService;
+                    }
+                    animateSuccess(new q13(this, bundle, b));
+                    loginActivityEmailCodeView = this;
+                } else {
+                    loginActivityEmailCodeView = this;
+                    loginActivityEmailCodeView.animateSuccess(new wr2(loginActivityEmailCodeView, tLObject, bundle, false, (byte) 16));
+                }
+            } else {
+                loginActivityEmailCodeView = this;
+                byte b2 = 1;
+                if (tL_error.text.contains("SESSION_PASSWORD_NEEDED")) {
+                    ConnectionsManager.getInstance(((BaseFragment) LoginActivity.this).currentAccount).sendRequest(new TL_account.getPassword(), new k13(loginActivityEmailCodeView, str, b2), 10);
+                } else {
+                    loginActivityEmailCodeView.nextPressed = false;
+                    LoginActivity.this.showDoneButton(false, true);
+                    if (tL_error.text.contains("EMAIL_ADDRESS_INVALID")) {
+                        LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString(R.string.EmailAddressInvalid));
+                    } else if (tL_error.text.contains("PHONE_NUMBER_INVALID")) {
+                        LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("InvalidPhoneNumber", R.string.InvalidPhoneNumber));
+                    } else if (tL_error.text.contains("CODE_EMPTY") || tL_error.text.contains("CODE_INVALID") || tL_error.text.contains("EMAIL_CODE_INVALID") || tL_error.text.contains("PHONE_CODE_INVALID")) {
+                        loginActivityEmailCodeView.shakeWrongCode();
+                    } else if (tL_error.text.contains("EMAIL_NOT_ALLOWED")) {
+                        LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString(R.string.EmailNotAllowed));
+                    } else if (tL_error.text.contains("EMAIL_TOKEN_INVALID")) {
+                        LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString(R.string.EmailTokenInvalid));
+                    } else if (tL_error.text.contains("EMAIL_VERIFY_EXPIRED")) {
+                        loginActivityEmailCodeView.onBackPressed(true);
+                        LoginActivity.this.setPage(0, true, null, true);
+                        LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("CodeExpired", R.string.CodeExpired));
+                    } else {
+                        boolean startsWith = tL_error.text.startsWith("FLOOD_WAIT");
+                        LoginActivity loginActivity = LoginActivity.this;
+                        int i = R.string.RestorePasswordNoEmailTitle;
+                        if (startsWith) {
+                            loginActivity.needShowAlert(LocaleController.getString(i), LocaleController.getString("FloodWait", R.string.FloodWait));
+                        } else {
+                            loginActivity.needShowAlert(LocaleController.getString(i), LocaleController.getString("ErrorOccurred", R.string.ErrorOccurred) + "\n" + tL_error.text);
+                        }
+                    }
+                    if (loginActivityEmailCodeView.codeFieldContainer.codeField != null) {
+                        int i2 = 0;
+                        while (true) {
+                            codeNumberFieldArr = loginActivityEmailCodeView.codeFieldContainer.codeField;
+                            if (i2 >= codeNumberFieldArr.length) {
+                                break;
+                            }
+                            codeNumberFieldArr[i2].setText("");
+                            i2++;
+                        }
+                        codeNumberFieldArr[0].requestFocus();
+                    }
+                    loginActivityEmailCodeView.codeFieldContainer.isFocusSuppressed = false;
+                }
+            }
+            loginActivityEmailCodeView.googleAccount = null;
+        }
 }
 
     public class LoginActivityRecoverView extends SlideView {
@@ -8572,22 +8576,24 @@ public static void a(org.telegram.ui.LoginActivity.LoginActivityRecoverView p0, 
 
 public static void i(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.LoginActivity.LoginActivityRecoverView p3) {
         p3.lambda$onNextPressed$8(p0, p1, p2);
-    }
-
-
-        public /* synthetic */ void lambda$new$4() {
-            this.avatar = null;
-            this.avatarBig = null;
-            showAvatarProgress(false, true);
-            this.avatarImage.setImage((ImageLocation) null, (String) null, this.avatarDrawable, (Object) null);
-            this.avatarEditor.setAnimation(this.cameraDrawable);
-            this.cameraDrawable.setCurrentFrame(0);
-            this.isCameraWaitAnimationAllowed = true;
+    }        public /* synthetic */ void lambda$new$2(AlertDialog alertDialog, int i) {
+            LoginActivity.this.setPage(6, true, new Bundle(), true);
         }
 
+        public /* synthetic */ void lambda$new$3(AlertDialog alertDialog, int i) {
+            LoginActivity.this.tryResetAccount(this.requestPhone, this.phoneHash, this.phoneCode);
+        }
 
-        public /* synthetic */ void lambda$onNextPressed$8(TLObject tLObject, TLRPC.TL_error tL_error) {
-            AndroidUtilities.runOnUIThread(new x13(this, tL_error, tLObject, (byte) 0));
+        public /* synthetic */ void lambda$new$4(View view) {
+            final byte b = 0;
+            final byte b2 = 1;
+            Dialog showDialog = LoginActivity.this.showDialog(new AlertDialog.Builder(LoginActivity.this.getParentActivity()).setTitle(LocaleController.getString("RestorePasswordNoEmailTitle", R.string.RestorePasswordNoEmailTitle)).setMessage(LocaleController.getString("RestoreEmailTroubleText", R.string.RestoreEmailTroubleText)).setPositiveButton(LocaleController.getString(R.string.OK), new org.telegram.ui.Opexgram.f23(this, (byte) 0)).setNegativeButton(LocaleController.getString(R.string.ResetAccount), new org.telegram.ui.Opexgram.f23(this, (byte) 1)).create());
+            if (showDialog != null) {
+                showDialog.setCanceledOnTouchOutside(false);
+                showDialog.setCancelable(false);
+            }
+        }        public /* synthetic */ void lambda$onNextPressed$8(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+            AndroidUtilities.runOnUIThread(new ui1((Object) this, (Object) tLObject, str, (Object) tL_error, (byte) 26));
         }
 
 

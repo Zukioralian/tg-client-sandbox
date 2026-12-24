@@ -18196,6 +18196,16 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return WindowInsetsCompat.CONSUMED;
     }
 
+    public org.telegram.ui.Opexgram.l77 onApplyWindowInsets(View view, org.telegram.ui.Opexgram.l77 insets) {
+        onApplyWindowInsets(view, WindowInsetsCompat.toWindowInsetsCompat(insets.g(), view));
+        return org.telegram.ui.Opexgram.l77.b;
+    }
+
+    public /* synthetic */ void lambda$createView$42(float f) {
+        onlineTextView.setTranslationX(getOnlineTextViewTranslationXWithOffsets(lastOnlineTextViewX, lastOnlineTextRatingPadding));
+        onlineTextView.setTranslationY(getOnlineTextViewTranslationYWithOffsets(lastOnlineTextViewY));
+    }
+
     /* * */
 
     public static class Button2 extends FrameLayout {

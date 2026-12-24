@@ -155,7 +155,7 @@ public final /* synthetic */ class o13 implements Runnable {
             case 18:
                 om4 om4Var = (om4) this.e;
                 String str3 = (String) this.c;
-                TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift = (TLObject) this.b;
+                TLObject tL_payments_paymentFormStarGift = (TLObject) this.b;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) this.d;
                 TLRPC.TL_inputInvoiceStarGift tL_inputInvoiceStarGift = (TLRPC.TL_inputInvoiceStarGift) this.f;
                 mm4 e = om4Var.e(str3);
@@ -168,7 +168,7 @@ public final /* synthetic */ class o13 implements Runnable {
                         om4Var.b(e, a, false);
                         break;
                     } else {
-                        TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift2 = tL_payments_paymentFormStarGift;
+                        TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift2 = (TLRPC.TL_payments_paymentFormStarGift) tL_payments_paymentFormStarGift;
                         ArrayList arrayList = ((TLRPC.PaymentForm) tL_payments_paymentFormStarGift2).invoice.prices;
                         int size = arrayList.size();
                         long j = 0;

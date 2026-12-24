@@ -997,9 +997,9 @@ public static void l(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.ArrayLi
             BillingController billingController = BillingController.getInstance();
             Activity parentActivity = baseFragment.getParentActivity();
             AccountInstance accountInstance = AccountInstance.getInstance(UserConfig.selectedAccount);
-            ni3 ni3Var = new ni3((byte) 9, (boolean) (0 == true ? 1 : 0));
+            ni3 ni3Var = new ni3((byte) 9, false);
             ni3Var.I((n15) list.get(0));
-            billingController.launchBillingFlow(parentActivity, accountInstance, tL_inputStorePaymentPremiumGiftCode, Collections.singletonList(ni3Var.d()));
+            billingController.launchBillingFlow(parentActivity, accountInstance, tL_inputStorePaymentPremiumGiftCode, Collections.singletonList(com.android.billingclient.api.BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(com.android.billingclient.api.OpexgramProductDetailsFactory.fromJsonUnchecked(ni3Var.d().a.a)).setOfferToken(ni3Var.d().b).build()));
         }
     }
 
@@ -1027,7 +1027,7 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.messenger.Mess
             AccountInstance accountInstance = AccountInstance.getInstance(UserConfig.selectedAccount);
             ni3 ni3Var = new ni3((byte) 9, false);
             ni3Var.I((n15) list.get(0));
-            billingController.launchBillingFlow(parentActivity, accountInstance, tL_inputStorePaymentPremiumGiveaway, Collections.singletonList(ni3Var.d()));
+            billingController.launchBillingFlow(parentActivity, accountInstance, tL_inputStorePaymentPremiumGiveaway, Collections.singletonList(com.android.billingclient.api.BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(com.android.billingclient.api.OpexgramProductDetailsFactory.fromJsonUnchecked(ni3Var.d().a.a)).setOfferToken(ni3Var.d().b).build()));
         }
     }
 

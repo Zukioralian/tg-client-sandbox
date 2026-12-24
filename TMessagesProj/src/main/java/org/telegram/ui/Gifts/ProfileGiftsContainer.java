@@ -317,6 +317,41 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             ConnectionsManager.getInstance(currentAccount).sendRequest(req, null);
         }
 
+        public static void n(Page page, TL_stars.SavedStarGift savedStarGift, GiftSheet.GiftCell giftCell, GiftSheet.GiftCell giftCell2) {
+            page.lambda$onItemLongPress$12(savedStarGift, giftCell, giftCell2);
+        }
+
+        public /* synthetic */ BulletinFactory lambda$onItemLongPress$11(View view, boolean z) {
+            ((GiftSheet.GiftCell) view).setPinned(z, true);
+            this.listView.scrollToPosition(0);
+            return BulletinFactory.of(this.parent.fragment);
+        }
+
+        public /* synthetic */ void lambda$onItemLongPress$12(TL_stars.SavedStarGift savedStarGift, GiftSheet.GiftCell giftCell, final View view) {
+            if (savedStarGift.unsaved) {
+                savedStarGift.unsaved = false;
+                giftCell.setStarsGift(savedStarGift, true, false);
+                TL_stars.saveStarGift savestargift = new TL_stars.saveStarGift();
+                savestargift.stargift = this.list.getInput(savedStarGift);
+                savestargift.unsave = savedStarGift.unsaved;
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(savestargift, null, 64);
+            }
+            boolean z = savedStarGift.pinned_to_top;
+            final boolean z2 = !z;
+            if (this.list.togglePinned(savedStarGift, z2, false)) {
+                new UnpinSheet(getContext(), this.parent.dialogId, savedStarGift, Theme.getWindowsProvider(this.resourcesProvider), () -> this.lambda$onItemLongPress$11(view, z2)).show();
+                return;
+            }
+            ProfileGiftsContainer profileGiftsContainer = this.parent;
+            if (z) {
+                x93.t(R.string.Gift2Unpinned, BulletinFactory.of(profileGiftsContainer.fragment), R.raw.ic_unpin);
+            } else {
+                BulletinFactory.of(profileGiftsContainer.fragment).createSimpleBulletin(R.raw.ic_pin, LocaleController.getString(R.string.Gift2PinnedTitle), LocaleController.getString(R.string.Gift2PinnedSubtitle)).show();
+            }
+            ((GiftSheet.GiftCell) view).setPinned(z2, true);
+            this.listView.scrollToPosition(0);
+        }
+
 
         private final ProfileGiftsContainer parent;
         private final int currentAccount;
