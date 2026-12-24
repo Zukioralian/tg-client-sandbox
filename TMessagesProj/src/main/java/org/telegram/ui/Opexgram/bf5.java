@@ -8,8 +8,8 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.messenger.voip.VoIPDebugToSend;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
@@ -112,10 +112,10 @@ public final /* synthetic */ class bf5 implements Utilities.Callback {
                 ((StarGiftSheet) obj3).lambda$openWalletTransfer$175((GiftRecipientSheet[]) obj2, (Long) obj);
                 break;
             case 15:
-                ((StarGiftSheet.ResaleBuyTransferAlert) obj3).lambda$onUpdateCurrency$4((AmountUtils$Currency) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
+                ((StarGiftSheet.ResaleBuyTransferAlert) obj3).lambda$onUpdateCurrency$4((AmountUtils.Currency) obj2, (TLRPC.TL_payments_paymentFormStarGift) obj);
                 break;
             case 16:
-                StarsIntroActivity.lambda$showGiftResellPriceSheet$104((Utilities.Callback2) obj3, (SellGiftEnterPriceSheet[]) obj2, (AmountUtils$Amount) obj);
+                StarsIntroActivity.lambda$showGiftResellPriceSheet$104((Utilities.Callback2) obj3, (SellGiftEnterPriceSheet[]) obj2, (AmountUtils.Amount) obj);
                 break;
             case 17:
                 ((StoryEntry) obj3).lambda$setupGradient$8((Runnable) obj2, (int[]) obj);

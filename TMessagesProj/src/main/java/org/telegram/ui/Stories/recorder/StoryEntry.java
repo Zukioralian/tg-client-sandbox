@@ -1959,7 +1959,7 @@ public class StoryEntry {
             videoEditedInfo.estimatedDuration = j18 - j17;
             videoEditedInfo.volume = this.videoVolume;
             videoEditedInfo.muted = this.muted;
-            videoEditedInfo.estimatedSize = (long) x93.c(i7 / 1000.0f, extractRealEncoderBitrate, 8.0f, r1[5]);
+            videoEditedInfo.estimatedSize = (long) x93.c(i7 / 1000.0f, extractRealEncoderBitrate, 8.0f, iArr[0][5]);
             videoEditedInfo.estimatedSize = Math.max(this.file.length(), videoEditedInfo.estimatedSize);
             videoEditedInfo.filterState = this.filterState;
             File file6 = this.paintBlurFile;

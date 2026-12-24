@@ -50019,7 +50019,7 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
 
     public /* synthetic */ void lambda$processSelectedOption$401(TLRPC.SuggestedPost suggestedPost, MessageObject messageObject, boolean z, int i, int i2) {
         if (z) {
-            TLRPC.SuggestedPost tl = MessageSuggestionParams.of(AmountUtils$Amount.of(suggestedPost != null ? suggestedPost.price : null), i).toTl();
+            TLRPC.SuggestedPost tl = MessageSuggestionParams.of(AmountUtils.Amount.of(suggestedPost != null ? suggestedPost.price : null), i).toTl();
             if (messageObject == null || messageObject.messageOwner == null || tl == null) {
                 return;
             }
@@ -50561,18 +50561,18 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
         this.contentView.removeView(hintView2);
     }
 
-        public /* synthetic */ void lambda$checkStarsNeedSheet$404(AmountUtils$Amount amountUtils$Amount, Runnable runnable) {
+        public /* synthetic */ void lambda$checkStarsNeedSheet$404(AmountUtils.Amount amountUtils$Amount, Runnable runnable) {
         if (this.isFinished) {
             return;
         }
-        if (AmountUtils$Amount.ofSafe(StarsController.getInstance(this.currentAccount, amountUtils$Amount.currency).getBalance()).asNano() >= amountUtils$Amount.asNano()) {
+        if (AmountUtils.Amount.ofSafe(StarsController.getInstance(this.currentAccount, amountUtils$Amount.currency).getBalance()).asNano() >= amountUtils$Amount.asNano()) {
             runnable.run();
             return;
         }
-        AmountUtils$Currency amountUtils$Currency = amountUtils$Amount.currency;
-        if (amountUtils$Currency == AmountUtils$Currency.STARS) {
+        AmountUtils.Currency amountUtils$Currency = amountUtils$Amount.currency;
+        if (amountUtils$Currency == AmountUtils.Currency.STARS) {
             new StarsIntroActivity.StarsNeededSheet(getContext(), getResourceProvider(), amountUtils$Amount.asDecimal(), 13, ForumUtilities.getMonoForumTitle(this.currentAccount, getDialogId(), true), null, getDialogId()).show();
-        } else if (amountUtils$Currency == AmountUtils$Currency.TON) {
+        } else if (amountUtils$Currency == AmountUtils.Currency.TON) {
             new TONIntroActivity.StarsNeededSheet(getContext(), getResourceProvider(), amountUtils$Amount, null).show();
         }
     }

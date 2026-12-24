@@ -389,12 +389,12 @@ public class SellGiftEnterPriceSheet extends BottomSheet {
 
 
         public /* synthetic */ void lambda$new$1(View view) {
-        AmountUtils$Currency amountUtils$Currency = this.inputAmount.currency;
-        AmountUtils$Currency amountUtils$Currency2 = AmountUtils$Currency.TON;
+        AmountUtils.Currency amountUtils$Currency = this.inputAmount.currency;
+        AmountUtils.Currency amountUtils$Currency2 = AmountUtils.Currency.TON;
         if (amountUtils$Currency == amountUtils$Currency2) {
-            amountUtils$Currency2 = AmountUtils$Currency.STARS;
+            amountUtils$Currency2 = AmountUtils.Currency.STARS;
         }
-        setAmount(AmountUtils$Amount.fromNano(0L, amountUtils$Currency2), true, false, true);
+        setAmount(AmountUtils.Amount.fromNano(0L, amountUtils$Currency2), true, false, true);
         this.starsCountEditField.setText("");
     }
 }

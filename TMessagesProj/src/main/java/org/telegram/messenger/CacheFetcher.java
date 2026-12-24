@@ -189,7 +189,7 @@ public abstract class CacheFetcher<Args, R> {
     }
 
 
-        public /* synthetic */ void lambda$callCallbacks$3(Pair pair, Object obj, boolean z) {
+        public /* synthetic */ void lambda$callCallbacks$3(Pair pair, R r, boolean z) {
         ArrayList<Utilities.Callback<R>> arrayList;
         HashMap<Pair<Integer, Args>, ArrayList<Utilities.Callback<R>>> hashMap = this.loadingCallbacks;
         if (hashMap == null || (arrayList = hashMap.get(pair)) == null) {
@@ -200,7 +200,7 @@ public abstract class CacheFetcher<Args, R> {
         while (i < size) {
             Utilities.Callback<R> callback = arrayList.get(i);
             i++;
-            callback.run(obj);
+            callback.run(r);
         }
         if (z) {
             arrayList.clear();

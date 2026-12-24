@@ -12693,7 +12693,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         tL_starGiftUnique.flags &= -17;
         tL_starGiftUnique.resale_ton_only = false;
         tL_starGiftUnique.resell_amount = null;
-        this.topView.setResellPrice(AmountUtils$Amount.fromNano(0L, AmountUtils$Currency.STARS));
+        this.topView.setResellPrice(AmountUtils.Amount.fromNano(0L, AmountUtils.Currency.STARS));
         Runnable runnable = this.onGiftUpdatedListener;
         if (runnable != null) {
             runnable.run();

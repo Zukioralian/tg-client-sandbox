@@ -10053,31 +10053,6 @@ public class Theme {
 
 
 
-        private int locationPlaceholderColor(float f, int i, boolean z) {
-            if (z) {
-                return 520093695;
-            }
-            Color.colorToHSV(i, this.tempHSV);
-            float[] fArr = this.tempHSV;
-            if (fArr[1] > 0.0f) {
-                float f2 = fArr[2];
-                if (f2 < 1.0f && f2 > 0.0f) {
-                    fArr[0] = fv8.a(fArr[0] + 0.22f, 0.0f, 1.0f);
-                    float[] fArr2 = this.tempHSV;
-                    fArr2[1] = fv8.a(fArr2[1] - 0.35f, 0.0f, 1.0f);
-                    float[] fArr3 = this.tempHSV;
-                    fArr3[2] = fv8.a(fArr3[2] - 0.65f, 0.0f, 1.0f);
-                    return Color.HSVToColor(90, this.tempHSV);
-                }
-            }
-            fArr[0] = f;
-            fArr[1] = 0.2f;
-            float[] fArr32 = this.tempHSV;
-            fArr32[2] = fv8.a(fArr32[2] - 0.65f, 0.0f, 1.0f);
-            return Color.HSVToColor(90, this.tempHSV);
-        }
-
-
         public static /* synthetic */ void lambda$applyThemeInBackground$4(int i, Runnable runnable, Runnable runnable2, SparseIntArray sparseIntArray) {
         AndroidUtilities.runOnUIThread(new x65(i, (Object) runnable, (Object) sparseIntArray, (Object) runnable2, (byte) 15));
     }
