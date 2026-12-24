@@ -95,7 +95,7 @@ public class PasswordRequest {
         init(currentAccount, makeRequest, null, null, null, done, sheet, progress, new RequestScope(cleanup, cancelled));
     }
 
-    private static final class RequestScope {
+    static final class RequestScope {
         final Runnable cleanup;
         final Runnable cancelled;
         boolean finished;

@@ -60,7 +60,7 @@ public class yc1 extends rv5 {
     }
 
     @Override // rv5
-    public boolean animateChange(RecyclerView.ViewHolder qVar, RecyclerView.ViewHolder qVar2, RecyclerView.ItemHolderInfo h95Var, int i, int i2, int i3, int i4) {
+    public boolean animateChange(RecyclerView.ViewHolder qVar, RecyclerView.ViewHolder qVar2, RecyclerView.ItemAnimator.ItemHolderInfo h95Var, int i, int i2, int i3, int i4) {
         if (qVar == qVar2) {
             return animateMove(qVar, h95Var, i, i2, i3, i4);
         }
@@ -123,7 +123,7 @@ public class yc1 extends rv5 {
     }
 
     @Override // rv5
-    public boolean animateMove(RecyclerView.ViewHolder qVar, RecyclerView.ItemHolderInfo h95Var, int i, int i2, int i3, int i4) {
+    public boolean animateMove(RecyclerView.ViewHolder qVar, RecyclerView.ItemAnimator.ItemHolderInfo h95Var, int i, int i2, int i3, int i4) {
         View view = qVar.itemView;
         int translationX = i + ((int) view.getTranslationX());
         int translationY = i2 + ((int) qVar.itemView.getTranslationY());
@@ -171,7 +171,7 @@ public class yc1 extends rv5 {
     }
 
     @Override // rv5
-    public boolean animateRemove(RecyclerView.ViewHolder qVar, RecyclerView.ItemHolderInfo h95Var) {
+    public boolean animateRemove(RecyclerView.ViewHolder qVar, RecyclerView.ItemAnimator.ItemHolderInfo h95Var) {
         resetAnimation(qVar);
         this.mPendingRemovals.add(qVar);
         checkIsRunning();

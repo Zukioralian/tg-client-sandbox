@@ -96,7 +96,7 @@ public final class GramWalletStorageAuth {
         }
     }
 
-    private static final class Request {
+    static final class Request {
         final CountDownLatch latch = new CountDownLatch(1);
         volatile boolean expired;
         String error;

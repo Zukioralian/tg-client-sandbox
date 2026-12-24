@@ -576,7 +576,7 @@ public final class GramWalletWidget {
     }
 
     /** One window: settles its delegate once; closing it without a decision declines. */
-    private static final class Window {
+    static final class Window {
         final BottomSheet sheet;
         final Delegate delegate;
         final long opened = SystemClock.uptimeMillis();

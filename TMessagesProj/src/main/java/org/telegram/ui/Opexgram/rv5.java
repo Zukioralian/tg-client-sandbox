@@ -12,16 +12,16 @@ public abstract class rv5 extends RecyclerView.ItemAnimator {
     public abstract boolean animateAdd(RecyclerView.ViewHolder qVar);
 
     @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
-    public boolean animateAppearance(RecyclerView.ViewHolder qVar, RecyclerView.ItemHolderInfo h95Var, RecyclerView.ItemHolderInfo h95Var2) {
+    public boolean animateAppearance(RecyclerView.ViewHolder qVar, RecyclerView.ItemAnimator.ItemHolderInfo h95Var, RecyclerView.ItemAnimator.ItemHolderInfo h95Var2) {
         int i;
         int i2;
         return (this.disabledMoveAnimations || h95Var == null || ((i = h95Var.left) == (i2 = h95Var2.left) && h95Var.top == h95Var2.top && !this.alwaysCreateMoveAnimationIfPossible)) ? animateAdd(qVar) : animateMove(qVar, h95Var, i, h95Var.top, i2, h95Var2.top);
     }
 
-    public abstract boolean animateChange(RecyclerView.ViewHolder qVar, RecyclerView.ViewHolder qVar2, RecyclerView.ItemHolderInfo h95Var, int i, int i2, int i3, int i4);
+    public abstract boolean animateChange(RecyclerView.ViewHolder qVar, RecyclerView.ViewHolder qVar2, RecyclerView.ItemAnimator.ItemHolderInfo h95Var, int i, int i2, int i3, int i4);
 
     @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
-    public boolean animateChange(RecyclerView.ViewHolder qVar, RecyclerView.ViewHolder qVar2, RecyclerView.ItemHolderInfo h95Var, RecyclerView.ItemHolderInfo h95Var2) {
+    public boolean animateChange(RecyclerView.ViewHolder qVar, RecyclerView.ViewHolder qVar2, RecyclerView.ItemAnimator.ItemHolderInfo h95Var, RecyclerView.ItemAnimator.ItemHolderInfo h95Var2) {
         int i;
         int i2 = h95Var.left;
         int i3 = h95Var.top;
@@ -35,7 +35,7 @@ public abstract class rv5 extends RecyclerView.ItemAnimator {
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
-    public boolean animateDisappearance(RecyclerView recyclerView, RecyclerView.ViewHolder qVar, RecyclerView.ItemHolderInfo h95Var, RecyclerView.ItemHolderInfo h95Var2) {
+    public boolean animateDisappearance(RecyclerView recyclerView, RecyclerView.ViewHolder qVar, RecyclerView.ItemAnimator.ItemHolderInfo h95Var, RecyclerView.ItemAnimator.ItemHolderInfo h95Var2) {
         int i;
         int i2;
         RecyclerView.ViewHolder childViewHolder;
@@ -69,10 +69,10 @@ public abstract class rv5 extends RecyclerView.ItemAnimator {
         return animateRemove(qVar, h95Var);
     }
 
-    public abstract boolean animateMove(RecyclerView.ViewHolder qVar, RecyclerView.ItemHolderInfo h95Var, int i, int i2, int i3, int i4);
+    public abstract boolean animateMove(RecyclerView.ViewHolder qVar, RecyclerView.ItemAnimator.ItemHolderInfo h95Var, int i, int i2, int i3, int i4);
 
     @Override // androidx.recyclerview.widget.RecyclerView.ItemAnimator
-    public boolean animatePersistence(RecyclerView.ViewHolder qVar, RecyclerView.ItemHolderInfo h95Var, RecyclerView.ItemHolderInfo h95Var2) {
+    public boolean animatePersistence(RecyclerView.ViewHolder qVar, RecyclerView.ItemAnimator.ItemHolderInfo h95Var, RecyclerView.ItemAnimator.ItemHolderInfo h95Var2) {
         int i;
         int i2;
         if (!this.disabledMoveAnimations && ((i = h95Var.left) != (i2 = h95Var2.left) || h95Var.top != h95Var2.top)) {
@@ -82,7 +82,7 @@ public abstract class rv5 extends RecyclerView.ItemAnimator {
         return false;
     }
 
-    public abstract boolean animateRemove(RecyclerView.ViewHolder qVar, RecyclerView.ItemHolderInfo h95Var);
+    public abstract boolean animateRemove(RecyclerView.ViewHolder qVar, RecyclerView.ItemAnimator.ItemHolderInfo h95Var);
 
     public boolean canReuseUpdatedViewHolder(RecyclerView.ViewHolder qVar) {
         return !this.mSupportsChangeAnimations || qVar.isInvalid();

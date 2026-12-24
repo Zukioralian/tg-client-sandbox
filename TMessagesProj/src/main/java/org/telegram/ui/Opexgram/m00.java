@@ -28,7 +28,7 @@ public final /* synthetic */ class m00 implements Utilities.Callback3 {
         Object obj5 = this.b;
         switch (b) {
             case 0:
-                ((BotBiometry) obj5).lambda$requestToken$0((Utilities.Callback2) obj4, (Boolean) obj, (ix) obj2, (android.hardware.biometrics.BiometricPrompt.CryptoObject) obj3);
+                ((BotBiometry) obj5).lambda$requestToken$0((Utilities.Callback2) obj4, (Boolean) obj, (ix) obj2, (androidx.biometric.BiometricPrompt.CryptoObject) obj3);
                 break;
             case 1:
                 ((ChatEditActivity) obj5).lambda$createView$26((View) obj4, (Boolean) obj, (Boolean) obj2, (Boolean) obj3);

@@ -24,7 +24,7 @@ public final class yq7 extends lr7 {
     public final int indexOf(Object obj) {
         int lastIndexOf = this.n.lastIndexOf(obj);
         if (lastIndexOf >= 0) {
-            return (r1.size() - 1) - lastIndexOf;
+            return (this.n.size() - 1) - lastIndexOf;
         }
         return -1;
     }
@@ -33,7 +33,7 @@ public final class yq7 extends lr7 {
     public final int lastIndexOf(Object obj) {
         int indexOf = this.n.indexOf(obj);
         if (indexOf >= 0) {
-            return (r1.size() - 1) - indexOf;
+            return (this.n.size() - 1) - indexOf;
         }
         return -1;
     }

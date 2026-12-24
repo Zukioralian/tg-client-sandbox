@@ -27,9 +27,4 @@ public final class if8 extends od8 {
     public final int size() {
         return this.n.s;
     }
-
-    @Override
-    public final int w(Object[] objArr) {
-        throw new AbstractMethodError();
-    }
 }

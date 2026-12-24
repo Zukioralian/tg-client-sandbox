@@ -25,9 +25,4 @@ public final class ng8 extends od8 {
     public final int size() {
         return this.r;
     }
-
-    @Override
-    public final int w(Object[] objArr) {
-        throw new AbstractMethodError();
-    }
 }

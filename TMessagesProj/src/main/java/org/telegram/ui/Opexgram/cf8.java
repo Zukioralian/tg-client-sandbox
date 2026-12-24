@@ -11,41 +11,6 @@ public final class cf8 extends od8 {
         this.p = i;
     }
 
-    @Override
-    public int g(Object[] values) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public Object[] k() {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public int l(Object[] values) {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public int m() {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public Object[] o() {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public tr6 u() {
-        throw new AbstractMethodError();
-    }
-
-    @Override
-    public int w(Object[] values) {
-        throw new AbstractMethodError();
-    }
-
     @Override // java.util.List
     public final Object get(int i) {
         o79.a(i, this.p);

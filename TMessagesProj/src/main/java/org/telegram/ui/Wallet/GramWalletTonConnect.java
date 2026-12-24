@@ -515,7 +515,7 @@ public class GramWalletTonConnect {
     }
 
 
-    private static final class Prepared {
+    static final class Prepared {
         final String clientId;
         final byte[] challengeAnswer, body;
         TL_wallet.walletOwnershipProof proof;

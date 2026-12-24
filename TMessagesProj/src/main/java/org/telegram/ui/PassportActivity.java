@@ -8109,6 +8109,33 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
                 }
             }
         }
+
+        public /* synthetic */ void lambda$new$0(View view) {
+            if (this.nextPressed) {
+                return;
+            }
+            int i = this.nextType;
+            if ((i != 4 || this.verificationType != 2) && i != 0) {
+                resendCode();
+                return;
+            }
+            try {
+                PackageInfo packageInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
+                Locale locale = Locale.US;
+                String str = packageInfo.versionName + " (" + packageInfo.versionCode + ")";
+                Intent intent = new Intent("android.intent.action.SENDTO");
+                intent.setData(Uri.parse("mailto:"));
+                intent.putExtra("android.intent.extra.EMAIL", new String[]{"sms@telegram.org"});
+                intent.putExtra("android.intent.extra.SUBJECT", "Android registration/login issue " + str + " " + this.phone);
+                intent.putExtra("android.intent.extra.TEXT", "Phone: " + this.phone + "\nApp version: " + str + "\nOS version: SDK " + Build.VERSION.SDK_INT + "\nDevice Name: " + Build.MANUFACTURER + Build.MODEL + "\nLocale: " + Locale.getDefault() + "\nError: " + this.lastError);
+                getContext().startActivity(Intent.createChooser(intent, "Send email..."));
+            } catch (Exception unused) {
+                AlertsCreator.showSimpleAlert(PassportActivity.this, LocaleController.getString(R.string.NoMailInstalled));
+            }
+        }
+
+
+
 }
 
     private int appliedLineColor, appliedActiveLineColor, appliedErrorLineColor;
@@ -8678,31 +8705,6 @@ public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p
         }
         editTextBoldCursor.setText(String.format(Locale.US, "%02d.%02d.%d", Integer.valueOf(i4), Integer.valueOf(i3 + 1), Integer.valueOf(i2)));
     }
-
-
-        public /* synthetic */ void lambda$new$0(View view) {
-            if (this.nextPressed) {
-                return;
-            }
-            int i = this.nextType;
-            if ((i != 4 || this.verificationType != 2) && i != 0) {
-                resendCode();
-                return;
-            }
-            try {
-                PackageInfo packageInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
-                Locale locale = Locale.US;
-                String str = packageInfo.versionName + " (" + packageInfo.versionCode + ")";
-                Intent intent = new Intent("android.intent.action.SENDTO");
-                intent.setData(Uri.parse("mailto:"));
-                intent.putExtra("android.intent.extra.EMAIL", new String[]{"sms@telegram.org"});
-                intent.putExtra("android.intent.extra.SUBJECT", "Android registration/login issue " + str + " " + this.phone);
-                intent.putExtra("android.intent.extra.TEXT", "Phone: " + this.phone + "\nApp version: " + str + "\nOS version: SDK " + Build.VERSION.SDK_INT + "\nDevice Name: " + Build.MANUFACTURER + Build.MODEL + "\nLocale: " + Locale.getDefault() + "\nError: " + this.lastError);
-                getContext().startActivity(Intent.createChooser(intent, "Send email..."));
-            } catch (Exception unused) {
-                AlertsCreator.showSimpleAlert(PassportActivity.this, LocaleController.getString(R.string.NoMailInstalled));
-            }
-        }
 
 
     public /* synthetic */ void lambda$createPhoneInterface$27() {

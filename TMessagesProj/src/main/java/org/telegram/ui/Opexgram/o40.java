@@ -26,10 +26,10 @@ public abstract class o40 {
                 Locale locale = Locale.ROOT;
                 String upperCase = str.toUpperCase(locale);
                 upperCase.getClass();
-                Integer num = upperCase.equals("BAKLAVA") ? r1 : null;
+                Integer num = upperCase.equals("BAKLAVA") ? Integer.valueOf(0) : null;
                 String upperCase2 = "Tiramisu".toUpperCase(locale);
                 upperCase2.getClass();
-                r1 = upperCase2.equals("BAKLAVA") ? 0 : null;
+                Integer r1 = upperCase2.equals("BAKLAVA") ? Integer.valueOf(0) : null;
                 if (num != null) {
                     if (r1 == null || num.intValue() >= r1.intValue()) {
                         return true;

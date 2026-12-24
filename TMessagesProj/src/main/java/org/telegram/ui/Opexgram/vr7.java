@@ -30,6 +30,11 @@ public final class vr7 extends kp7 {
         return this.d;
     }
 
+    @Override // zn7
+    public final boolean l() {
+        return true;
+    }
+
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
         return this.c.h;

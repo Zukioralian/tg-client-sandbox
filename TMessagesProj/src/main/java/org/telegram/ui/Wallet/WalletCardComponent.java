@@ -409,7 +409,7 @@ public class WalletCardComponent extends FrameLayout implements NotificationCent
     /** Set while text is redrawn for its outline shadow; images in it are already drawn. */
     private boolean outlineShadowPass;
 
-    private interface ShadowLayer {
+    interface ShadowLayer {
         void set(float radius, float dx, float dy, int color);
     }
 

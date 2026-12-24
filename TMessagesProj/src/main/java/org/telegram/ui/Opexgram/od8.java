@@ -160,4 +160,39 @@ public abstract class od8 extends w87 implements List, RandomAccess {
         int i3 = i2 - i;
         return i3 == size() ? this : i3 == 0 ? cf8.r : new id8(this, i, i3);
     }
+
+    @Override // w87
+    public int g(Object[] objArr) {
+        return p(objArr);
+    }
+
+    @Override // w87
+    public Object[] k() {
+        return null;
+    }
+
+    @Override // w87
+    public int l(Object[] objArr) {
+        return p(objArr);
+    }
+
+    @Override // w87
+    public int m() {
+        return 0;
+    }
+
+    @Override // w87
+    public Object[] o() {
+        return null;
+    }
+
+    @Override // w87
+    public tr6 u() {
+        return listIterator(0);
+    }
+
+    @Override // w87
+    public int w(Object[] objArr) {
+        return p(objArr);
+    }
 }

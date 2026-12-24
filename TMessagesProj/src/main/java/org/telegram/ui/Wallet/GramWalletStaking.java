@@ -305,15 +305,15 @@ public class GramWalletStaking {
             prepared -> new TL_wallet.walletStakingActionWithdrawPending(), prepared -> 0, whenSent);
     }
 
-    private interface Check {
+    interface Check {
         String run(TL_wallet.walletStakingPrepared prepared);
     }
 
-    private interface ActionOf {
+    interface ActionOf {
         TL_wallet.WalletStakingAction run(TL_wallet.walletStakingPrepared prepared);
     }
 
-    private interface AmountOf {
+    interface AmountOf {
         long run(TL_wallet.walletStakingPrepared prepared);
     }
 
