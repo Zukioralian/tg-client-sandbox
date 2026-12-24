@@ -502,9 +502,6 @@ public class QrEmojiPanel extends FrameLayout implements NotificationCenter.Noti
                 return SNAP_TO_START; // the box starts below the grid's top padding: right under the tabs
 
 
-public static void b(org.telegram.ui.QrShare.QrEmojiPanel.Delegate p0, android.view.View p1, int p2) {
-        org.telegram.ui.QrShare.QrEmojiPanel.lambda$new$0(p0, p1, p2);
-    }
 }
         };
         scroller.setTargetPosition(sections.get(index).start);
@@ -903,5 +900,9 @@ public static void b(org.telegram.ui.QrShare.QrEmojiPanel.Delegate p0, android.v
 
 public static void a(org.telegram.ui.QrShare.QrEmojiPanel p0) {
         p0.reload();
+    }
+
+    public static void b(org.telegram.ui.QrShare.QrEmojiPanel.Delegate p0, android.view.View p1, int p2) {
+        org.telegram.ui.QrShare.QrEmojiPanel.lambda$new$0(p0, p1, p2);
     }
 }

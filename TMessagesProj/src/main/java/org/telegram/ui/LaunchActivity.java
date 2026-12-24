@@ -2858,20 +2858,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                         return pushOpened;
 
 
-public static void Y(java.lang.Runnable p0, org.telegram.ui.PaymentFormActivity.InvoiceStatus p1) {
-        org.telegram.ui.LaunchActivity.lambda$runLinkRequest$62(p0, p1);
-    }
-
-
-public static void c0(org.telegram.ui.LaunchActivity p0, int[] p1, org.telegram.messenger.LocationController.SharingLocationInfo p2) {
-        p0.lambda$handleIntent$17(p1, p2);
-    }
-
-
-public static void N1(org.telegram.ui.LaunchActivity p0, org.telegram.messenger.LocaleController.LocaleInfo[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$showLanguageAlertInternal$178(p1, p2, p3);
-    }
-} else if (url.startsWith("tg:stars") || url.startsWith("tg://stars")) {
+                                    } else if (url.startsWith("tg:stars") || url.startsWith("tg://stars")) {
                                         if (progress != null) {
                                             progress.end();
                                         }
@@ -10689,5 +10676,17 @@ public static void B(android.os.Bundle p0, java.lang.String p1, org.telegram.tgn
         } else {
             AlertsCreator.processError(this.currentAccount, tL_error, getActionBarLayout().getLastFragment(), sendconfirmphonecode, new Object[0]);
         }
+    }
+
+    public static void Y(java.lang.Runnable p0, org.telegram.ui.PaymentFormActivity.InvoiceStatus p1) {
+        org.telegram.ui.LaunchActivity.lambda$runLinkRequest$62(p0, p1);
+    }
+
+    public static void c0(org.telegram.ui.LaunchActivity p0, int[] p1, org.telegram.messenger.LocationController.SharingLocationInfo p2) {
+        p0.lambda$handleIntent$17(p1, p2);
+    }
+
+    public static void N1(org.telegram.ui.LaunchActivity p0, org.telegram.messenger.LocaleController.LocaleInfo[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$showLanguageAlertInternal$178(p1, p2, p3);
     }
 }
