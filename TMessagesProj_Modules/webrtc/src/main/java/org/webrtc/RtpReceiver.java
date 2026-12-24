@@ -86,14 +86,10 @@ public class RtpReceiver {
   }
 
   public static void c(RtpReceiver receiver, Observer observer, long j) {
-    receiver.lambda$SetObserver$4(observer, j);
-  }
-
-  public /* synthetic */ void lambda$SetObserver$4(Observer observer, long j) {
-    if (this.nativeObserver != 0) {
-      RtpReceiverJni.get().unsetObserver(j, this.nativeObserver);
+    if (receiver.nativeObserver != 0) {
+      RtpReceiverJni.get().unsetObserver(j, receiver.nativeObserver);
     }
-    this.nativeObserver = RtpReceiverJni.get().setObserver(j, observer);
+    receiver.nativeObserver = RtpReceiverJni.get().setObserver(j, observer);
   }
 
   public void setFrameDecryptor(FrameDecryptor frameDecryptor) {
