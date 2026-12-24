@@ -7,7 +7,7 @@ import android.util.Log;
 import java.util.ArrayDeque;
 
 public final class e50 implements Parcelable {
-    public static final Parcelable.Creator<e50> CREATOR = new d50(0);
+    public static final Parcelable.Creator<e50> CREATOR = new d50((byte) (0));
     public final Bundle a;
 
     public e50(Object obj) {

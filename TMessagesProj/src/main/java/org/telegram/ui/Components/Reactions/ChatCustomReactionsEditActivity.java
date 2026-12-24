@@ -135,7 +135,7 @@ public class ChatCustomReactionsEditActivity extends BaseFragment implements Not
         reactionSettingsShadows.add(shadow);
     }
 
-    private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+    public void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         if (enableReactionsCell == null || reactionsInfoCell == null) return;
 
         items.add(UItem.asCustom(1, enableReactionsCell));
@@ -1088,5 +1088,19 @@ public class ChatCustomReactionsEditActivity extends BaseFragment implements Not
             setCheckedEnableReactionCell(selectedType, true, true);
         }
         editText.updateAnimatedEmoji(true);
+    }
+
+
+        public /* synthetic */ void lambda$initSelectAnimatedEmojiDialog$10(AnimatedEmojiSpan animatedEmojiSpan, int i) {
+        Editable text = this.editText.getText();
+        int spanStart = text.getSpanStart(animatedEmojiSpan);
+        int spanEnd = text.getSpanEnd(animatedEmojiSpan);
+        int i2 = spanEnd - spanStart;
+        if (spanStart == -1 || spanEnd == -1) {
+            return;
+        }
+        this.editText.getText().delete(spanStart, spanEnd);
+        CustomReactionEditText customReactionEditText = this.editText;
+        customReactionEditText.setSelection(Math.min(i - i2, customReactionEditText.getText().length()));
     }
 }

@@ -3043,4 +3043,37 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
     }
+
+
+        public /* synthetic */ void lambda$updateSunTime$22(String str) {
+        RecyclerListView.Holder holder;
+        Theme.autoNightCityName = str;
+        if (str == null) {
+            Theme.autoNightCityName = String.format("(%.06f, %.06f)", Double.valueOf(Theme.autoNightLocationLatitude), Double.valueOf(Theme.autoNightLocationLongitude));
+        }
+        Theme.saveAutoNightThemeConfig();
+        RecyclerListView recyclerListView = this.listView;
+        if (recyclerListView == null || (holder = (RecyclerListView.Holder) recyclerListView.findViewHolderForAdapterPosition(this.scheduleUpdateLocationRow)) == null) {
+            return;
+        }
+        View view = holder.itemView;
+        if (view instanceof TextSettingsCell) {
+            ((TextSettingsCell) view).setTextAndValue(LocaleController.getString("AutoNightUpdateLocation", R.string.AutoNightUpdateLocation), Theme.autoNightCityName, false);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$didReceivedNotification$1(DialogInterface dialogInterface) {
+        this.sharingProgressDialog = null;
+        this.sharingTheme = null;
+        this.sharingAccent = null;
+    }
+
+
+        public /* synthetic */ void lambda$createView$8(View view) {
+        getMessagesController().setContentSettings(true);
+        if (view instanceof TextCheckCell) {
+            ((TextCheckCell) view).setChecked(getMessagesController().showSensitiveContent());
+        }
+    }
 }

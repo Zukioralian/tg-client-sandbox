@@ -13,7 +13,7 @@ public final /* synthetic */ class ua1 implements lx2, VoIpSwitchLayout.VoIpButt
     /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ ua1(Object obj, Object obj2, int i, Object obj3) {
         this.b = obj;
-        this.a = i;
+        this.a = (byte) i;
         this.c = obj2;
         this.d = obj3;
     }

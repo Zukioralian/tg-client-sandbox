@@ -78,6 +78,9 @@ import org.telegram.ui.Components.VerticalPositionAutoAnimator;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Locale;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.iz5;
+import org.telegram.ui.Opexgram.jo6;
 
 public class TwoStepVerificationActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1328,5 +1331,79 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+        public /* synthetic */ void lambda$processDone$33(TLRPC.TL_error tL_error) {
+        if ("SRP_ID_INVALID".equals(tL_error.text)) {
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.getPassword(), new jo6(this, (byte) 5), 8);
+            return;
+        }
+        needHideProgress();
+        if ("PASSWORD_HASH_INVALID".equals(tL_error.text)) {
+            onFieldError(this.passwordOutlineView, this.passwordEditText, true);
+        } else if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+            showAlertWithText(LocaleController.getString(R.string.AppName), tL_error.text);
+        } else {
+            int intValue = Utilities.parseInt(tL_error.text).intValue();
+            showAlertWithText(LocaleController.getString(R.string.AppName), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, intValue < 60 ? LocaleController.formatPluralString("Seconds", intValue, new Object[0]) : LocaleController.formatPluralString("Minutes", intValue / 60, new Object[0])));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processDone$35(byte[] bArr) {
+        TL_account.getPasswordSettings getpasswordsettings = new TL_account.getPasswordSettings();
+        TLRPC.PasswordKdfAlgo passwordKdfAlgo = this.currentPassword.current_algo;
+        byte[] x = passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow ? SRPHelper.getX(bArr, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo) : null;
+        iz5 iz5Var = new iz5(this, bArr, x, (byte) 7);
+        TL_account.Password password = this.currentPassword;
+        TLRPC.PasswordKdfAlgo passwordKdfAlgo2 = password.current_algo;
+        if (!(passwordKdfAlgo2 instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow)) {
+            TLRPC.TL_error tL_error = new TLRPC.TL_error();
+            tL_error.text = "PASSWORD_HASH_INVALID";
+            iz5Var.run(null, tL_error);
+            return;
+        }
+        TLRPC.TL_inputCheckPasswordSRP startCheck = SRPHelper.startCheck(x, password.srp_id, password.srp_B, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo2);
+        getpasswordsettings.password = startCheck;
+        if (startCheck != null) {
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(getpasswordsettings, iz5Var, 10);
+            return;
+        }
+        TLRPC.TL_error tL_error2 = new TLRPC.TL_error();
+        tL_error2.text = "ALGO_INVALID";
+        iz5Var.run(null, tL_error2);
+    }
+
+
+        public /* synthetic */ void lambda$createView$1(View view, boolean z) {
+        this.passwordOutlineView.animateSelection(z ? 1.0f : 0.0f);
+    }
+
+
+        public /* synthetic */ void lambda$clearPassword$27(TL_account.updatePasswordSettings updatepasswordsettings) {
+        if (updatepasswordsettings.password == null) {
+            if (this.currentPassword.current_algo == null) {
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.getPassword(), new jo6(this, (byte) 3), 8);
+                return;
+            }
+            updatepasswordsettings.password = getNewSrpPassword();
+        }
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(updatepasswordsettings, new jo6(this, (byte) 4), 10);
+    }
+
+
+        public /* synthetic */ boolean lambda$createView$2(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 5 && i != 6) {
+            return false;
+        }
+        processDone();
+        return true;
+    }
+
+
+        public /* synthetic */ void lambda$resetPassword$11(DialogInterface dialogInterface) {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, new Object[0]);
+        finishFragment();
     }
 }

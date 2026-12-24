@@ -81,7 +81,7 @@ public class RoundingSettingsFragment extends UniversalFragment {
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return getString(R.string.OpexgramRounding);
     }
 
@@ -286,7 +286,7 @@ public class RoundingSettingsFragment extends UniversalFragment {
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.id == ID_ENABLED) {
             OpexgramRounding.setEnabled(!OpexgramRounding.isEnabled());
             invalidatePreview();
@@ -308,7 +308,7 @@ public class RoundingSettingsFragment extends UniversalFragment {
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         if (item.id >= ID_CATEGORY_BASE && item.id < ID_CATEGORY_BASE + OpexgramRounding.CATEGORY_COUNT) {
             final int category = item.id - ID_CATEGORY_BASE;
             if (!OpexgramRounding.isFollowing(category)) {

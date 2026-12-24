@@ -2471,4 +2471,23 @@ public class SimpleActionBar extends FrameLayout implements FactorAnimator.Targe
             }
         }
     }
+
+
+        public /* synthetic */ boolean lambda$createSearchLayout$1(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 3) {
+            if (keyEvent == null) {
+                return false;
+            }
+            if ((keyEvent.getAction() != 1 || keyEvent.getKeyCode() != 84) && (keyEvent.getAction() != 0 || keyEvent.getKeyCode() != 66)) {
+                return false;
+            }
+        }
+        AndroidUtilities.hideKeyboard(this.searchField);
+        ActionBarMenuItem.ActionBarMenuItemSearchListener searchListener = getSearchListener();
+        if (searchListener == null) {
+            return false;
+        }
+        searchListener.onSearchPressed(this.searchField);
+        return false;
+    }
 }

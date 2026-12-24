@@ -22,7 +22,7 @@ public enum tl8 implements vx8 {
 
     /* JADX WARN: Multi-variable type inference failed */
     tl8(int i) {
-        this.a = i;
+        this.a = (byte) (i);
     }
 
     @Override // java.lang.Enum

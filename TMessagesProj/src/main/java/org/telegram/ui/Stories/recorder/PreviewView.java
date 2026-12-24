@@ -2027,4 +2027,30 @@ public class PreviewView extends FrameLayout {
             invalidate();
         }
     }
+
+
+        public /* synthetic */ Bitmap lambda$setupImage$3(StoryEntry storyEntry, long j, String str, BitmapFactory.Options options) {
+        if (!storyEntry.isVideo) {
+            return BitmapFactory.decodeFile(str, options);
+        }
+        String str2 = storyEntry.thumbPath;
+        if (str2 != null) {
+            return BitmapFactory.decodeFile(str2, options);
+        }
+        try {
+            return MediaStore.Video.Thumbnails.getThumbnail(getContext().getContentResolver(), j, 1, options);
+        } catch (Throwable unused) {
+            this.invalidate();
+            return null;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setupImage$5(org.telegram.ui.Stories.recorder.StoryEntry r14) {
+        /*
+            Method dump skipped, instructions count: 204
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Stories.recorder.PreviewView.lambda$setupImage$5(org.telegram.ui.Stories.recorder.StoryEntry):void");
+    }
 }

@@ -338,4 +338,9 @@ public final class WallpaperMaskStore {
         data.cleanup();
         return positions;
     }
+
+
+        public static /* synthetic */ InputStream lambda$loadBundled$0() {
+        return ApplicationLoader.applicationContext.getResources().openRawResource(R.raw.default_pattern);
+    }
 }

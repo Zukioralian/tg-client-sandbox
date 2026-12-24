@@ -74,6 +74,18 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 
 import java.util.ArrayList;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.k0;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q0;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.v;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.y9;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Business.BusinessLinksActivity;
+import org.telegram.ui.Components.UniversalRecyclerView;
 
 public class BusinessLinksActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -297,7 +309,7 @@ public class BusinessLinksActivity extends UniversalFragment implements Notifica
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return LocaleController.getString(R.string.BusinessLinks);
     }
 
@@ -395,7 +407,7 @@ public class BusinessLinksActivity extends UniversalFragment implements Notifica
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.id == BUTTON_ADD) {
             BusinessLinksController.getInstance(currentAccount).createEmptyLink();
         } else if (item.viewType == UniversalAdapter.VIEW_TYPE_BUSINESS_LINK && item.object instanceof BusinessLinkWrapper) {
@@ -409,7 +421,7 @@ public class BusinessLinksActivity extends UniversalFragment implements Notifica
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         if (item.viewType == UniversalAdapter.VIEW_TYPE_BUSINESS_LINK && item.object instanceof BusinessLinkWrapper) {
             TL_account.TL_businessChatLink link = ((BusinessLinkWrapper) item.object).link;
 
@@ -603,4 +615,7 @@ public class BusinessLinksActivity extends UniversalFragment implements Notifica
             }
         }
     }
+
+
+
 }

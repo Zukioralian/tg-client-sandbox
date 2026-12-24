@@ -42,6 +42,24 @@ import org.telegram.ui.Components.RecyclerListView;
 
 import java.util.ArrayList;
 import java.util.function.Consumer;
+import android.graphics.drawable.GradientDrawable;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.e65;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.y15;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.MessageObject;
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.UserConfig;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.QrShare.QrEmojiPanel;
 
 /**
  * The emoji keyboard of the QR screen's sheet: a glass strip of pack tabs over a grid of custom emoji (the presets, the
@@ -875,5 +893,10 @@ public class QrEmojiPanel extends FrameLayout implements NotificationCenter.Noti
                 drawEmoji(canvas, d);
             }
         }
+    }
+
+
+public static void a(org.telegram.ui.QrShare.QrEmojiPanel p0) {
+        p0.reload();
     }
 }

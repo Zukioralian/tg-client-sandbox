@@ -9,6 +9,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.telegram.messenger.Utilities;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.f67;
 
 /**
  * One show of one {@link PipContent}. Moves between the primary UI, the floating window
@@ -227,6 +229,18 @@ public final class PipSession {
     public void onRewindCanceled() {
         if (floating != null) {
             floating.onRewindCanceled();
+        }
+    }
+
+
+public static void a(org.telegram.utils.pip.PipSession p0) {
+        p0.lambda$expand$0();
+    }
+
+
+    public /* synthetic */ void lambda$expand$0() {
+        if (this.state == 1) {
+            this.content.onExpandRequested();
         }
     }
 }

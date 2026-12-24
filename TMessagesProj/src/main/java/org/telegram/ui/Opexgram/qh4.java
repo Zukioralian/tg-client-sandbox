@@ -25,10 +25,10 @@ public final class qh4 extends UniversalFragment {
     @Override
     public final View createView(Context context) {
         View createView = super.createView(context);
-        this.actionBar.createMenu()
+        this.getActionBar().createMenu()
                 .addItem(0, R.drawable.ic_ab_other)
                 .addSubItem(1, R.drawable.msg_reset, LocaleController.getString(R.string.OpexgramHapticsReset));
-        this.actionBar.setActionBarMenuOnItemClick(new ph4(this));
+        this.getActionBar().setActionBarMenuOnItemClick(new ph4(this));
         this.listView.setSections();
         return createView;
     }
@@ -80,14 +80,9 @@ public final class qh4 extends UniversalFragment {
                     1,
                     round3,
                     nh4.i != 100,
-                    val -> (val * 5) + "%",
-                    val -> nh4.k(val * 5),
-                    () -> {
-                        nh4.k(100);
-                        if (this.listView != null && this.listView.adapter != null) {
-                            this.listView.adapter.update(true);
-                        }
-                    }
+                    new m7((byte) 18),
+                    new jd4(this, (byte) 13),
+                    new e74(this, (byte) 9)
             ));
         }
         arrayList.add(UItem.asShadow(LocaleController.getString(R.string.OpexgramHapticsEnableInfo)));
@@ -211,13 +206,7 @@ public final class qh4 extends UniversalFragment {
             wd2 c2 = nh4.c(str);
             ItemOptions makeOptions = kh5.b(this, this.listView, view);
             for (wd2 wd2Var : wd2.values()) {
-                makeOptions.addChecked(c2 == wd2Var, LocaleController.getString(wd2Var.a), () -> {
-                    nh4.l(str, wd2Var);
-                    kh4.e(view, wd2Var);
-                    if (this.listView != null && this.listView.adapter != null) {
-                        this.listView.adapter.update(true);
-                    }
-                });
+                makeOptions.addChecked(c2 == wd2Var, LocaleController.getString(wd2Var.a), new oh4(this, str, wd2Var, view, (byte) 0));
             }
             makeOptions.show();
             return true;

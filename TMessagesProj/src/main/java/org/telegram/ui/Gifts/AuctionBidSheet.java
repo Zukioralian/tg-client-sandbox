@@ -87,6 +87,24 @@ import java.util.ArrayList;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d0;
+import org.telegram.ui.Opexgram.g;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p;
+import org.telegram.ui.Opexgram.sl;
+import org.telegram.ui.Opexgram.v;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wl;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.z9;
+import j$.util.Objects;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Stories.HighlightMessageSheet;
 
 public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements GiftAuctionController.OnAuctionUpdateListener {
 
@@ -1036,5 +1054,10 @@ public class AuctionBidSheet extends BottomSheetWithRecyclerListView implements 
         public void didReceivedNotification(int id, int account, Object... args) {
             placeTextView.invalidate();
         }
+    }
+
+
+public static void t0(org.telegram.ui.Gifts.AuctionBidSheet p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
     }
 }

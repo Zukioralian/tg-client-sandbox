@@ -7,6 +7,8 @@ import android.animation.ValueAnimator;
 import android.util.Log;
 import android.view.View;
 import android.view.animation.OvershootInterpolator;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.y4;
 
 public class ButtonBounce {
 
@@ -138,4 +140,15 @@ public class ButtonBounce {
         }
     }
 
+
+
+public static void a(org.telegram.ui.Components.ButtonBounce p0, android.animation.ValueAnimator p1) {
+        p0.lambda$setPressed$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$setPressed$0(ValueAnimator valueAnimator) {
+        this.pressedT = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        invalidate();
+    }
 }

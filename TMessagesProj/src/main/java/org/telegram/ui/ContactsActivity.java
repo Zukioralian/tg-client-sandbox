@@ -105,6 +105,19 @@ import java.util.ArrayList;
 import java.util.HashSet;
 
 import me.vkryl.android.animator.FactorAnimator;
+import org.telegram.ui.Opexgram.bw0;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.x01;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.MainTabsActivity;
 
 public class ContactsActivity extends BaseFragment implements FactorAnimator.Target, NotificationCenter.NotificationCenterDelegate, MainTabsActivity.TabFragmentDelegate, WindowAnimatedInsetsProvider.Listener {
     private static final int ANIMATOR_ID_SECTION_LETTERS = 0;
@@ -1445,7 +1458,7 @@ public class ContactsActivity extends BaseFragment implements FactorAnimator.Tar
             super.onThemeColorsChanged();
             cellDelegateThemeColors();
             applyThemeColorsHook();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -1497,4 +1510,9 @@ public class ContactsActivity extends BaseFragment implements FactorAnimator.Tar
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_windowBackgroundWhite);
     }
+
+
+
+
+
 }

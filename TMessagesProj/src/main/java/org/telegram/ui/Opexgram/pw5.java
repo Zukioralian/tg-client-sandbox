@@ -7,7 +7,7 @@ public final class pw5 implements su3 {
     /* JADX WARN: Multi-variable type inference failed */
     public pw5(float f, int i) {
         this.a = f;
-        this.b = i;
+        this.b = (short) (i);
     }
 
     @Override // su3

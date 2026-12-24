@@ -800,4 +800,168 @@ public class StoriesStorage {
             }
         });
     }
+
+
+        public void lambda$fillMessagesWithStories$13(List<MessageObject> list) {
+        try {
+            SQLiteDatabase database = this.storage.getDatabase();
+            if (list.isEmpty()) {
+                return;
+            }
+            SQLitePreparedStatement executeFast = database.executeFast("UPDATE messages_v2 SET replydata = ? WHERE mid = ? AND uid = ?");
+            SQLitePreparedStatement executeFast2 = database.executeFast("UPDATE messages_topics SET replydata = ? WHERE mid = ? AND uid = ?");
+            SQLitePreparedStatement executeFast3 = database.executeFast("UPDATE messages_v2 SET data = ? WHERE mid = ? AND uid = ?");
+            SQLitePreparedStatement executeFast4 = database.executeFast("UPDATE messages_topics SET data = ? WHERE mid = ? AND uid = ?");
+            for (int i = 0; i < list.size(); i++) {
+                MessageObject messageObject = list.get(i);
+                int i2 = 0;
+                while (i2 < 2) {
+                    if (messageObject.messageOwner.replyStory != null) {
+                        SQLitePreparedStatement sQLitePreparedStatement = i2 == 0 ? executeFast : executeFast2;
+                        if (sQLitePreparedStatement != null) {
+                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(messageObject.messageOwner.replyStory.getObjectSize());
+                            messageObject.messageOwner.replyStory.serializeToStream(nativeByteBuffer);
+                            sQLitePreparedStatement.requery();
+                            sQLitePreparedStatement.bindByteBuffer(1, nativeByteBuffer);
+                            sQLitePreparedStatement.bindInteger(2, messageObject.getId());
+                            sQLitePreparedStatement.bindLong(3, messageObject.getDialogId());
+                            sQLitePreparedStatement.step();
+                        }
+                    } else {
+                        SQLitePreparedStatement sQLitePreparedStatement2 = i2 == 0 ? executeFast3 : executeFast4;
+                        if (sQLitePreparedStatement2 != null) {
+                            NativeByteBuffer nativeByteBuffer2 = new NativeByteBuffer(messageObject.messageOwner.getObjectSize());
+                            messageObject.messageOwner.serializeToStream(nativeByteBuffer2);
+                            sQLitePreparedStatement2.requery();
+                            sQLitePreparedStatement2.bindByteBuffer(1, nativeByteBuffer2);
+                            sQLitePreparedStatement2.bindInteger(2, messageObject.getId());
+                            sQLitePreparedStatement2.bindLong(3, messageObject.getDialogId());
+                            sQLitePreparedStatement2.step();
+                        }
+                    }
+                    i2++;
+                }
+            }
+            executeFast.dispose();
+            executeFast2.dispose();
+            executeFast3.dispose();
+            executeFast4.dispose();
+        } catch (Throwable th) {
+            this.storage.checkSQLException(th);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processUpdate$9(org.telegram.tgnet.tl.TL_stories.TL_updateStory r14) {
+        /*
+            r13 = this;
+            java.lang.String r0 = "UPDATE stories_counter SET count = "
+            java.lang.String r1 = "SELECT count, max_read FROM stories_counter WHERE dialog_id = "
+            java.lang.String r2 = "SELECT story_id FROM stories WHERE dialog_id = "
+            java.lang.String r3 = "DELETE FROM stories WHERE dialog_id = "
+            java.lang.String r4 = "SELECT data, custom_params FROM stories WHERE dialog_id = "
+            org.telegram.messenger.MessagesStorage r5 = r13.storage
+            org.telegram.SQLite.SQLiteDatabase r5 = r5.getDatabase()
+            org.telegram.tgnet.TLRPC$Peer r6 = r14.peer     // Catch: java.lang.Throwable -> Lf5
+            long r6 = org.telegram.messenger.DialogObject.getPeerDialogId(r6)     // Catch: java.lang.Throwable -> Lf5
+            org.telegram.tgnet.tl.TL_stories$StoryItem r14 = r14.story     // Catch: java.lang.Throwable -> Lf5
+            int r8 = r14.id     // Catch: java.lang.Throwable -> Lf5
+            boolean r9 = r14 instanceof org.telegram.tgnet.tl.TL_stories.TL_storyItemDeleted     // Catch: java.lang.Throwable -> Lf5
+            java.lang.String r10 = " AND story_id = "
+            r11 = 1
+            r12 = 0
+            if (r9 == 0) goto L86
+            java.util.Locale r14 = java.util.Locale.US     // Catch: java.lang.Throwable -> Lf5
+            java.lang.StringBuilder r14 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Lf5
+            r14.<init>(r4)     // Catch: java.lang.Throwable -> Lf5
+            r14.append(r6)     // Catch: java.lang.Throwable -> Lf5
+            r14.append(r10)     // Catch: java.lang.Throwable -> Lf5
+            r14.append(r8)     // Catch: java.lang.Throwable -> Lf5
+            java.lang.String r14 = r14.toString()     // Catch: java.lang.Throwable -> Lf5
+            java.lang.Object[] r2 = new java.lang.Object[r12]     // Catch: java.lang.Throwable -> Lf5
+            org.telegram.SQLite.SQLiteCursor r14 = r5.queryFinalized(r14, r2)     // Catch: java.lang.Throwable -> Lf5
+            boolean r2 = r14.next()     // Catch: java.lang.Throwable -> Lf5
+            if (r2 == 0) goto L61
+            org.telegram.tgnet.NativeByteBuffer r2 = r14.byteBufferValue(r12)     // Catch: java.lang.Throwable -> Lf5
+            org.telegram.tgnet.NativeByteBuffer r4 = r14.byteBufferValue(r11)     // Catch: java.lang.Throwable -> Lf5
+            if (r2 == 0) goto L5a
+            int r9 = r2.readInt32(r11)     // Catch: java.lang.Throwable -> Lf5
+            org.telegram.tgnet.tl.TL_stories$StoryItem r9 = org.telegram.tgnet.tl.TL_stories.StoryItem.TLdeserialize(r2, r9, r11)     // Catch: java.lang.Throwable -> Lf5
+            org.telegram.ui.Stories.StoryCustomParamsHelper.readLocalParams(r9, r4)     // Catch: java.lang.Throwable -> Lf5
+            r2.reuse()     // Catch: java.lang.Throwable -> Lf5
+        L5a:
+            if (r4 == 0) goto L5f
+            r4.reuse()     // Catch: java.lang.Throwable -> Lf5
+        L5f:
+            r2 = r11
+            goto L62
+        L61:
+            r2 = r12
+        L62:
+            r14.dispose()     // Catch: java.lang.Throwable -> Lf5
+            java.lang.StringBuilder r14 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Lf5
+            r14.<init>(r3)     // Catch: java.lang.Throwable -> Lf5
+            r14.append(r6)     // Catch: java.lang.Throwable -> Lf5
+            r14.append(r10)     // Catch: java.lang.Throwable -> Lf5
+            r14.append(r8)     // Catch: java.lang.Throwable -> Lf5
+            java.lang.String r14 = r14.toString()     // Catch: java.lang.Throwable -> Lf5
+            org.telegram.SQLite.SQLitePreparedStatement r14 = r5.executeFast(r14)     // Catch: java.lang.Throwable -> Lf5
+            org.telegram.SQLite.SQLitePreparedStatement r14 = r14.stepThis()     // Catch: java.lang.Throwable -> Lf5
+            r14.dispose()     // Catch: java.lang.Throwable -> Lf5
+            if (r2 == 0) goto Lb2
+            r14 = -1
+            goto Lb3
+        L86:
+            boolean r3 = r14 instanceof org.telegram.tgnet.tl.TL_stories.TL_storyItem     // Catch: java.lang.Throwable -> Lf5
+            if (r3 == 0) goto Lb2
+            r13.lambda$updateStoryItem$7(r6, r14)     // Catch: java.lang.Throwable -> Lf5
+            java.util.Locale r14 = java.util.Locale.US     // Catch: java.lang.Throwable -> Lf5
+            java.lang.StringBuilder r14 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Lf5
+            r14.<init>(r2)     // Catch: java.lang.Throwable -> Lf5
+            r14.append(r6)     // Catch: java.lang.Throwable -> Lf5
+            r14.append(r10)     // Catch: java.lang.Throwable -> Lf5
+            r14.append(r8)     // Catch: java.lang.Throwable -> Lf5
+            java.lang.String r14 = r14.toString()     // Catch: java.lang.Throwable -> Lf5
+            java.lang.Object[] r2 = new java.lang.Object[r12]     // Catch: java.lang.Throwable -> Lf5
+            org.telegram.SQLite.SQLiteCursor r14 = r5.queryFinalized(r14, r2)     // Catch: java.lang.Throwable -> Lf5
+            boolean r2 = r14.next()     // Catch: java.lang.Throwable -> Lf5
+            r14.dispose()     // Catch: java.lang.Throwable -> Lf5
+            if (r2 != 0) goto Lb2
+            r14 = r11
+            goto Lb3
+        Lb2:
+            r14 = r12
+        Lb3:
+            java.lang.StringBuilder r2 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Lf5
+            r2.<init>(r1)     // Catch: java.lang.Throwable -> Lf5
+            r2.append(r6)     // Catch: java.lang.Throwable -> Lf5
+            java.lang.String r1 = r2.toString()     // Catch: java.lang.Throwable -> Lf5
+            java.lang.Object[] r2 = new java.lang.Object[r12]     // Catch: java.lang.Throwable -> Lf5
+            org.telegram.SQLite.SQLiteCursor r1 = r5.queryFinalized(r1, r2)     // Catch: java.lang.Throwable -> Lf5
+            boolean r2 = r1.next()     // Catch: java.lang.Throwable -> Lf5
+            if (r2 == 0) goto Lcf
+            int r12 = r1.intValue(r11)     // Catch: java.lang.Throwable -> Lf5
+        Lcf:
+            r1.dispose()     // Catch: java.lang.Throwable -> Lf5
+            java.util.Locale r1 = java.util.Locale.US     // Catch: java.lang.Throwable -> Lf5
+            int r12 = r12 + r14
+            java.lang.StringBuilder r14 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> Lf5
+            r14.<init>(r0)     // Catch: java.lang.Throwable -> Lf5
+            r14.append(r12)     // Catch: java.lang.Throwable -> Lf5
+            java.lang.String r0 = " WHERE dialog_id = "
+            r14.append(r0)     // Catch: java.lang.Throwable -> Lf5
+            r14.append(r6)     // Catch: java.lang.Throwable -> Lf5
+            java.lang.String r14 = r14.toString()     // Catch: java.lang.Throwable -> Lf5
+            org.telegram.SQLite.SQLitePreparedStatement r14 = r5.executeFast(r14)     // Catch: java.lang.Throwable -> Lf5
+            org.telegram.SQLite.SQLitePreparedStatement r14 = r14.stepThis()     // Catch: java.lang.Throwable -> Lf5
+            r14.dispose()     // Catch: java.lang.Throwable -> Lf5
+            return
+        Lf5:
+            r14 = move-exception
+            org.telegram.messenger.MessagesStorage r13 = r13.storage
+            r13.checkSQLException(r14)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Stories.StoriesStorage.lambda$processUpdate$9(org.telegram.tgnet.tl.TL_stories$TL_updateStory):void");
+    }
 }

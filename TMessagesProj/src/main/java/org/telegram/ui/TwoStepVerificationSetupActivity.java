@@ -2194,4 +2194,23 @@ public class TwoStepVerificationSetupActivity extends BaseFragment {
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
     }
+
+
+        public /* synthetic */ void lambda$animateSuccess$22(Runnable runnable) {
+        for (CodeNumberField codeNumberField : this.codeFieldContainer.codeField) {
+            codeNumberField.animateSuccessProgress(0.0f);
+        }
+        runnable.run();
+    }
+
+
+        public /* synthetic */ void lambda$processNext$29(String str) {
+        TwoStepVerificationSetupActivity twoStepVerificationSetupActivity = new TwoStepVerificationSetupActivity(this.currentAccount, 0, this.currentPassword);
+        twoStepVerificationSetupActivity.fromRegistration = this.fromRegistration;
+        twoStepVerificationSetupActivity.fragmentsToClose.addAll(this.fragmentsToClose);
+        twoStepVerificationSetupActivity.addFragmentToClose(this);
+        twoStepVerificationSetupActivity.setCurrentEmailCode(str);
+        twoStepVerificationSetupActivity.setBlockingAlert(this.otherwiseReloginDays);
+        presentFragment(twoStepVerificationSetupActivity, true);
+    }
 }

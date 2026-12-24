@@ -174,6 +174,50 @@ import java.util.HashMap;
 import java.util.Locale;
 
 import me.vkryl.android.animator.BoolAnimator;
+import android.content.DialogInterface;
+import android.util.Log;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.a36;
+import org.telegram.ui.Opexgram.at5;
+import org.telegram.ui.Opexgram.au6;
+import org.telegram.ui.Opexgram.b4;
+import org.telegram.ui.Opexgram.c16;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.dt3;
+import org.telegram.ui.Opexgram.fa;
+import org.telegram.ui.Opexgram.fl5;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.jm5;
+import org.telegram.ui.Opexgram.ld5;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p06;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.qg5;
+import org.telegram.ui.Opexgram.rh1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sk3;
+import org.telegram.ui.Opexgram.w35;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x65;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xb0;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import j$.util.Objects;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.ChatEditActivity;
+import org.telegram.ui.Stars.StarGiftSheet;
+import org.telegram.ui.Stars.StarsController;
+import org.telegram.ui.Stars.StarsIntroActivity;
+import org.telegram.ui.TON.GramEarningsWithdraw;
+import org.telegram.ui.Wallet.GramWallet;
+import org.telegram.ui.Wallet.TransactionCell;
+import org.telegram.ui.Wallet.WalletActivity;
 
 public class StarsIntroActivity extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
 
@@ -6142,5 +6186,150 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
             }
         }
         return ssb;
+    }
+
+
+    public static /* synthetic */ void lambda$showTransactionSheet$68(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].lambda$new$0();
+    }
+
+
+    public static /* synthetic */ void lambda$showSoldOutGiftSheet$105(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].lambda$new$0();
+    }
+
+
+    public static /* synthetic */ void lambda$showBoostsSheet$90(BottomSheet[] bottomSheetArr, View view) {
+        BottomSheet bottomSheet = bottomSheetArr[0];
+        if (bottomSheet != null) {
+            bottomSheet.lambda$new$0();
+        }
+    }
+
+
+        public void lambda$new$0() {
+            super.lambda$new$0();
+        }
+
+
+        public static /* synthetic */ void lambda$openStarsChannelInviteSheet$25(Context context) {
+        Browser.openUrl(context, LocaleController.getString(R.string.StarsSubscribeInfoLink));
+    }
+
+
+        public static /* synthetic */ void lambda$showTransactionSheet$41(Context context, int i, String str) {
+        Browser.openUrl(context, "https://" + MessagesController.getInstance(i).linkPrefix + "/nft/" + str);
+    }
+
+
+        public static /* synthetic */ void lambda$setGiftImage$33(Runnable runnable, Runnable runnable2) {
+        runnable.run();
+        runnable2.run();
+    }
+
+
+        public static /* synthetic */ void lambda$showTransactionSheet$65(BottomSheet[] bottomSheetArr, Theme.ResourcesProvider resourcesProvider) {
+        BulletinFactory.of(bottomSheetArr[0].topBulletinContainer, resourcesProvider).createSimpleBulletin(R.raw.copy, LocaleController.getString(R.string.StarsTransactionIDCopied)).show(false);
+    }
+
+
+        public static /* synthetic */ void lambda$openConfirmPurchaseSheet$19(Context context) {
+        Browser.openUrl(context, LocaleController.getString(R.string.StarsTOSLink));
+    }
+
+
+        public static /* synthetic */ void lambda$showSubscriptionSheet$69(Context context) {
+        Browser.openUrl(context, LocaleController.getString(R.string.StarsTOSLink));
+    }
+
+
+        public static /* synthetic */ void lambda$showTransactionSheet$59(BottomSheet[] bottomSheetArr, TL_stars.StarsTransaction starsTransaction, long j) {
+        bottomSheetArr[0].lambda$new$0();
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            if ((starsTransaction.flags & TLObject.FLAG_13) != 0) {
+                safeLastFragment.presentFragment(ChatActivity.of(j, starsTransaction.giveaway_post_id));
+            } else {
+                safeLastFragment.presentFragment(ChatActivity.of(j));
+            }
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$showTransactionSheet$66(Context context) {
+        Browser.openUrl(context, LocaleController.getString(R.string.StarsTOSLink));
+    }
+
+
+        public static /* synthetic */ void lambda$showBoostsSheet$89(Context context) {
+        Browser.openUrl(context, LocaleController.getString(R.string.StarsTOSLink));
+    }
+
+
+        public static /* synthetic */ void lambda$showMediaPriceSheet$93(Context context) {
+        Browser.openUrl(context, LocaleController.getString(R.string.PaidContentInfoLink));
+    }
+
+
+        public static /* synthetic */ void lambda$showTransactionSheet$48(BottomSheet[] bottomSheetArr, TL_stars.StarsTransaction starsTransaction, long j) {
+        bottomSheetArr[0].lambda$new$0();
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            if ((starsTransaction.flags & TLObject.FLAG_13) != 0) {
+                safeLastFragment.presentFragment(ChatActivity.of(j, starsTransaction.giveaway_post_id));
+            } else {
+                safeLastFragment.presentFragment(ChatActivity.of(j));
+            }
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$showTransactionSheet$57(BottomSheet[] bottomSheetArr, TL_stars.StarsTransaction starsTransaction, long j) {
+        bottomSheetArr[0].lambda$new$0();
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            if ((starsTransaction.flags & TLObject.FLAG_13) != 0) {
+                safeLastFragment.presentFragment(ChatActivity.of(j, starsTransaction.giveaway_post_id));
+            } else {
+                safeLastFragment.presentFragment(ChatActivity.of(j));
+            }
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$showTransactionSheet$63(BottomSheet[] bottomSheetArr, long j, TL_stars.StarsTransaction starsTransaction) {
+        bottomSheetArr[0].lambda$new$0();
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            Bundle bundle = new Bundle();
+            bundle.putLong("chat_id", -j);
+            bundle.putInt("message_id", starsTransaction.msg_id);
+            safeLastFragment.presentFragment(new ChatActivity(bundle));
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$showTransactionSheet$44(BottomSheet[] bottomSheetArr, TL_stars.StarsTransaction starsTransaction, long j) {
+        bottomSheetArr[0].lambda$new$0();
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            if ((starsTransaction.flags & TLObject.FLAG_13) != 0) {
+                safeLastFragment.presentFragment(ChatActivity.of(j, starsTransaction.giveaway_post_id));
+            } else {
+                safeLastFragment.presentFragment(ChatActivity.of(j));
+            }
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$createView$2(Context context) {
+        new ExplainStarsSheet(context).show();
+    }
+
+
+        public static /* synthetic */ void lambda$showMediaPriceSheet$98(boolean[] zArr, EditTextBoldCursor editTextBoldCursor, BottomSheet[] bottomSheetArr) {
+        zArr[0] = false;
+        AndroidUtilities.hideKeyboard(editTextBoldCursor);
+        bottomSheetArr[0].lambda$new$0();
     }
 }

@@ -72,6 +72,8 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Locale;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.ui.Opexgram.q92;
 
 public class WalletSendSelectSender extends UniversalFragment {
 
@@ -241,7 +243,7 @@ public class WalletSendSelectSender extends UniversalFragment {
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return collectible == null ? LocaleController.getString(R.string.WalletSendGrams) : LocaleController.getString(R.string.WalletTransferCollectible);
     }
 
@@ -338,7 +340,7 @@ public class WalletSendSelectSender extends UniversalFragment {
             private final GradientClip gradientClip = new GradientClip();
 
             @Override
-            protected void onDraw(Canvas canvas) {
+            public void onDraw(Canvas canvas) {
                 if (length() == 0) {
                     super.onDraw(canvas);
                     return;
@@ -748,7 +750,7 @@ public class WalletSendSelectSender extends UniversalFragment {
     }
 
     @Override
-    protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+    public void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         if (recipientRow == null) {
             return;
         }
@@ -863,7 +865,7 @@ public class WalletSendSelectSender extends UniversalFragment {
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.object instanceof TLRPC.User) {
             final TLRPC.User user = (TLRPC.User) item.object;
             DialogsSearchAdapter.putRecentSearch(currentAccount, user.id);
@@ -873,7 +875,7 @@ public class WalletSendSelectSender extends UniversalFragment {
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 
@@ -912,5 +914,38 @@ public class WalletSendSelectSender extends UniversalFragment {
                 lastBottom = bottom;
             }
         }
+    }
+
+
+        public static /* synthetic */ void lambda$animateRecipientButton$11(View view, boolean z) {
+        view.setVisibility(z ? 0 : 8);
+    }
+
+
+        public /* synthetic */ void lambda$selectRecipient$1(GramWallet gramWallet, TLRPC.User user, String str, String str2, Boolean bool, Utilities.Callback callback) {
+        if (GramWallet.addressEquals(this.sourceAddress, gramWallet.getAddress())) {
+            gramWallet.sendNFT(user, str, this.collectible, str2, new bf5(this, callback, (byte) 27));
+        } else {
+            callback.run("WALLET_CHANGED");
+        }
+    }
+
+
+        public /* synthetic */ void lambda$selectRecipient$4(GramWallet gramWallet, TLRPC.User user, String str) {
+        if (this.destroyed) {
+            return;
+        }
+        if (!TextUtils.isEmpty(str) && GramWallet.addressEquals(this.sourceAddress, gramWallet.getAddress())) {
+            this.cancelEmulation = gramWallet.emulateSendNFT(str, this.collectible, new q92(this, gramWallet, user, str));
+            return;
+        }
+        this.selectingRecipient = false;
+        this.continueButton.setLoading(false);
+        BulletinFactory.of(this).showForError(TextUtils.isEmpty(str) ? LocaleController.getString(R.string.WalletRecipientUnavailable) : "WALLET_CHANGED");
+    }
+
+
+        public static /* synthetic */ void lambda$fillItems$23(TLRPC.User user, CharSequence charSequence, CharSequence charSequence2, View view) {
+        ((ProfileSearchCell) view).setData(user, null, charSequence, charSequence2, false, false);
     }
 }

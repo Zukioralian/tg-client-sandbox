@@ -15,8 +15,8 @@ public final class aw6 {
         this.e = b;
         this.a = i;
         this.b = cls;
-        this.d = i2;
-        this.c = i3;
+        this.d = (byte) (i2);
+        this.c = (byte) (i3);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:26:0x0073, code lost:

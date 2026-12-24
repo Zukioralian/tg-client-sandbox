@@ -1034,4 +1034,20 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
         }
         return super.onTextContextMenuItem(id);
     }
+
+
+        public /* synthetic */ void lambda$showInputDialog$5(EditTextBoldCursor editTextBoldCursor, Runnable runnable, View view) {
+        CharSequence charSequence;
+        try {
+            charSequence = ((ClipboardManager) getContext().getSystemService("clipboard")).getPrimaryClip().getItemAt(0).coerceToText(getContext());
+        } catch (Exception e) {
+            FileLog.e(e);
+            charSequence = null;
+        }
+        if (charSequence != null) {
+            editTextBoldCursor.setText(charSequence);
+            editTextBoldCursor.setSelection(0, editTextBoldCursor.getText().length());
+        }
+        runnable.run();
+    }
 }

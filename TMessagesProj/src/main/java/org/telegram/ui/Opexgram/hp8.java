@@ -49,7 +49,7 @@ public abstract class hp8 {
         byte b3 = 0;
         if (unsafe != null) {
             if (l) {
-                to8Var = new to8(unsafe, c2 == true ? 1 : 0);
+                to8Var = new to8(unsafe, (byte) 1);
             } else if (l2) {
                 to8Var = new to8(unsafe, b3);
             }

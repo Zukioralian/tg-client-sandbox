@@ -4,7 +4,7 @@ import android.os.Parcelable;
 import java.util.ArrayList;
 
 public final class y19 extends x2 {
-    public static final Parcelable.Creator<y19> CREATOR = new vn8(28);
+    public static final Parcelable.Creator<y19> CREATOR = new vn8((byte) 28);
     public final String a;
     public final nm9 b;
     public final int c;
@@ -14,68 +14,22 @@ public final class y19 extends x2 {
         ArrayList arrayList = new ArrayList();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0047  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0061 A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x0062  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0018  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public y19(String str, nm9 nm9Var, int i, byte[] bArr) {
-        String str2;
-        String str3;
-        String str4;
-        boolean z = true;
-        if (i != -1) {
-            if (i >= 0) {
-                String[] strArr = kj9.a;
-                if (i < 10) {
-                    str4 = strArr[i];
-                    if (str4 == null) {
-                        z = false;
-                    }
-                }
-            } else {
-                String[] strArr2 = kj9.a;
-            }
-            str4 = null;
-            if (str4 == null) {
-            }
-        }
-        StringBuilder sb = new StringBuilder(32);
-        sb.append("Invalid section type ");
-        sb.append(i);
-        vy8.a(sb.toString(), z);
+        String[] tags = kj9.a;
+        boolean valid = i == -1 || (i >= 0 && i < tags.length && tags[i] != null);
+        vy8.a("Invalid section type " + i, valid);
         this.a = str;
         this.b = nm9Var;
         this.c = i;
         this.d = bArr;
         if (i != -1) {
-            if (i >= 0) {
-                String[] strArr3 = kj9.a;
-                if (i < 10) {
-                    str3 = strArr3[i];
-                    if (str3 == null) {
-                        StringBuilder sb2 = new StringBuilder(32);
-                        sb2.append("Invalid section type ");
-                        sb2.append(i);
-                        str2 = sb2.toString();
-                        if (str2 != null) {
-                            return;
-                        }
-                        bq2.j(str2);
-                        throw null;
-                    }
-                }
-            } else {
-                String[] strArr4 = kj9.a;
-            }
-            str3 = null;
-            if (str3 == null) {
+            String tag = (i >= 0 && i < tags.length) ? tags[i] : null;
+            if (tag == null) {
+                throw new IllegalArgumentException("Invalid section type " + i);
             }
         }
-        str2 = (str == null || bArr == null) ? null : "Both content and blobContent set";
-        if (str2 != null) {
+        if (str != null && bArr != null) {
+            throw new IllegalArgumentException("Both content and blobContent set");
         }
     }
 

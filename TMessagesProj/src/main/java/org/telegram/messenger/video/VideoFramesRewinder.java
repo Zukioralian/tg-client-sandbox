@@ -18,6 +18,9 @@ import java.util.Iterator;
 import java.util.TreeSet;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
+import org.telegram.ui.Opexgram.gr6;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.ou6;
 
 public class VideoFramesRewinder {
 
@@ -260,6 +263,37 @@ public class VideoFramesRewinder {
     private void invalidate() {
         if (parentView != null) {
             parentView.invalidate();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$1(ArrayList arrayList, long j) {
+        FileLog.d("[VideoFramesRewinder] total prepare of " + arrayList.size() + " took " + (System.currentTimeMillis() - j) + "ms");
+        if (!arrayList.isEmpty()) {
+            FileLog.d("[VideoFramesRewinder] prepared from " + ((Frame) arrayList.get(0)).position + "ms to " + ((Frame) arrayList.get(arrayList.size() - 1)).position + "ms (requested up to " + this.prepareToMs + "ms)");
+        }
+        this.isPreparing = false;
+        Iterator<Frame> it = this.frames.iterator();
+        while (it.hasNext()) {
+            Frame next = it.next();
+            if (this.currentFrame != next && next.position > this.lastSeek) {
+                if (this.freeFrames.size() > 20) {
+                    AndroidUtilities.recycleBitmap(next.bitmap);
+                } else {
+                    this.freeFrames.add(next);
+                }
+                it.remove();
+            }
+        }
+        while (!arrayList.isEmpty() && this.frames.size() < this.maxFramesCount) {
+            this.frames.add((Frame) nv1.h(1, arrayList));
+        }
+        if (arrayList.size() > 0) {
+            FileLog.d("[VideoFramesRewinder] prepared " + arrayList.size() + " more frames than I could fit :(");
+        }
+        if (this.destroyAfterPrepare) {
+            release();
+            this.stop.set(false);
         }
     }
 }

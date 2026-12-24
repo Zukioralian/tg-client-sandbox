@@ -55,6 +55,17 @@ import org.telegram.ui.Stories.recorder.KeyboardNotifier;
 import org.telegram.ui.Stories.recorder.PreviewView;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.g;
+import org.telegram.ui.Opexgram.o;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.v;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.Business.BusinessIntroActivity;
+import org.telegram.ui.Components.UniversalRecyclerView;
 
 public class BusinessIntroActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -89,7 +100,7 @@ public class BusinessIntroActivity extends UniversalFragment implements Notifica
     private SimpleActionBarDoneButton doneButton;
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return getString(R.string.BusinessIntro);
     }
 
@@ -364,7 +375,7 @@ public class BusinessIntroActivity extends UniversalFragment implements Notifica
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.id == BUTTON_STICKER) {
             EmojiBottomSheet sheet = new EmojiBottomSheet(getContext(), true, getResourceProvider(), true);
             sheet.whenDocumentSelected((parentObject, document, a) -> {
@@ -392,7 +403,7 @@ public class BusinessIntroActivity extends UniversalFragment implements Notifica
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 
@@ -590,5 +601,38 @@ public class BusinessIntroActivity extends UniversalFragment implements Notifica
     @Override
     protected RecyclerListView getListViewForSimpleGlass() {
         return listView;
+    }
+
+
+public static void h(org.telegram.ui.Business.BusinessIntroActivity p0, java.lang.String p1, org.telegram.tgnet.TLRPC.InputDocument p2) {
+        p0.setCustomSticker(p1, p2);
+    }
+
+
+        public /* synthetic */ void lambda$createView$1(Integer num) {
+        boolean z = num.intValue() > AndroidUtilities.dp(20.0f);
+        if (this.keyboardVisible != z) {
+            this.keyboardVisible = z;
+            if (z) {
+                return;
+            }
+            this.listView.smoothScrollToPosition(0);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processDone$3(TLRPC.TL_error tL_error, TLObject tLObject) {
+        if (tL_error != null) {
+            this.doneButton.setLoading(false, true);
+            BulletinFactory.showError(tL_error);
+        } else if (tLObject instanceof TLRPC.TL_boolFalse) {
+            this.doneButton.setLoading(false, true);
+            w80.w(BulletinFactory.of(this), R.string.UnknownError);
+        } else {
+            if (this.inputSticker != null) {
+                getMessagesController().loadFullUser(getUserConfig().getCurrentUser(), 0, true);
+            }
+            finishFragment();
+        }
     }
 }

@@ -77,6 +77,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Set;
+import android.view.MotionEvent;
 
 public class SearchViewPager extends ViewPagerFixed implements FilteredSearchView.UiCallback, NotificationCenter.NotificationCenterDelegate, IBlur3Capture {
 
@@ -1690,5 +1691,10 @@ public class SearchViewPager extends ViewPagerFixed implements FilteredSearchVie
         if (dialogsSearchAdapter != null) {
             dialogsSearchAdapter.resetFilter();
         }
+    }
+
+
+        public static /* synthetic */ boolean lambda$showActionMode$1(View view, MotionEvent motionEvent) {
+        return true;
     }
 }

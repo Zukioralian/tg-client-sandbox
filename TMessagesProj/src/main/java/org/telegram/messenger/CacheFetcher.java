@@ -187,4 +187,24 @@ public abstract class CacheFetcher<Args, R> {
             }
         });
     }
+
+
+        public /* synthetic */ void lambda$callCallbacks$3(Pair pair, Object obj, boolean z) {
+        ArrayList<Utilities.Callback<R>> arrayList;
+        HashMap<Pair<Integer, Args>, ArrayList<Utilities.Callback<R>>> hashMap = this.loadingCallbacks;
+        if (hashMap == null || (arrayList = hashMap.get(pair)) == null) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Utilities.Callback<R> callback = arrayList.get(i);
+            i++;
+            callback.run(obj);
+        }
+        if (z) {
+            arrayList.clear();
+            this.loadingCallbacks.remove(pair);
+        }
+    }
 }

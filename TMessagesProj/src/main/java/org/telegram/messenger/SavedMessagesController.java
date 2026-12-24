@@ -21,6 +21,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Objects;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.dt3;
 
 public class SavedMessagesController {
 
@@ -1204,5 +1206,71 @@ public class SavedMessagesController {
                 }
             }
         }));
+    }
+
+
+        public static /* synthetic */ int lambda$updatePinnedOrder$4(SavedDialog savedDialog, SavedDialog savedDialog2) {
+        return savedDialog2.getDate() - savedDialog.getDate();
+    }
+
+
+        public /* synthetic */ void lambda$updateDialogsLastMessage$9(org.telegram.messenger.MessagesStorage r20, java.util.ArrayList r21, long r22) {
+        /*
+            Method dump skipped, instructions count: 239
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.SavedMessagesController.lambda$updateDialogsLastMessage$9(org.telegram.messenger.MessagesStorage, java.util.ArrayList, long):void");
+    }
+
+
+        public /* synthetic */ void lambda$loadCache$7(org.telegram.messenger.MessagesStorage r36, long r37, java.lang.Runnable r39) {
+        /*
+            Method dump skipped, instructions count: 458
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.SavedMessagesController.lambda$loadCache$7(org.telegram.messenger.MessagesStorage, long, java.lang.Runnable):void");
+    }
+
+
+        public /* synthetic */ void lambda$hasSavedMessages$14(TLObject tLObject, long j) {
+        if (tLObject instanceof TLRPC.messages_Messages) {
+            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+            int size = messages_messages.messages.size();
+            if (messages_messages instanceof TLRPC.TL_messages_messagesSlice) {
+                size = ((TLRPC.TL_messages_messagesSlice) messages_messages).count;
+            }
+            MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
+            MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(messages_messages.users, messages_messages.chats, true, true);
+            boolean z = size > 0;
+            if (size > 0) {
+                if (updatedDialogCount(j, size, true)) {
+                    update();
+                } else if (!messages_messages.messages.isEmpty()) {
+                    SavedDialog fromMessage = SavedDialog.fromMessage(this.currentAccount, messages_messages.messages.get(0), true);
+                    fromMessage.messagesCount = size;
+                    fromMessage.messagesCountLoaded = true;
+                    this.cachedDialogs.add(fromMessage);
+                    update();
+                }
+            }
+            ArrayList arrayList = (ArrayList) this.checkMessagesCallbacks.f(j);
+            this.checkMessagesCallbacks.l(j);
+            if (arrayList != null) {
+                for (int i = 0; i < arrayList.size(); i++) {
+                    ((Utilities.Callback) arrayList.get(i)).run(Boolean.valueOf(z));
+                }
+            }
+        }
+    }
+
+
+        public static /* synthetic */ int lambda$updatePinnedOrder$5(SavedDialog savedDialog, SavedDialog savedDialog2) {
+        return savedDialog.pinnedOrder - savedDialog2.pinnedOrder;
+    }
+
+
+        public /* synthetic */ void lambda$hasSavedMessages$15(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dt3((Object) this, (Object) tLObject, j, (byte) 14));
     }
 }

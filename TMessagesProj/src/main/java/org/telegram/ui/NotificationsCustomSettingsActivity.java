@@ -2311,4 +2311,23 @@ public class NotificationsCustomSettingsActivity extends BaseFragment implements
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
     }
+
+
+        public /* synthetic */ void lambda$loadExceptions$19(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, ArrayList arrayList4, ArrayList arrayList5, ArrayList arrayList6, ArrayList arrayList7, ArrayList arrayList8) {
+        getMessagesController().putUsers(arrayList, true);
+        getMessagesController().putChats(arrayList2, true);
+        getMessagesController().putEncryptedChats(arrayList3, true);
+        int i = this.currentType;
+        if (i == 1) {
+            this.exceptions = arrayList4;
+        } else if (i == 0) {
+            this.exceptions = arrayList5;
+        } else if (i == 3) {
+            this.exceptions = arrayList6;
+            this.autoExceptions = arrayList7;
+        } else {
+            this.exceptions = arrayList8;
+        }
+        updateRows(true);
+    }
 }

@@ -61,6 +61,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
+import org.telegram.ui.Opexgram.v20;
 
 public class ChannelBoostLayout extends FrameLayout {
 
@@ -658,5 +659,24 @@ public class ChannelBoostLayout extends FrameLayout {
         progressLayout.addView(loadingSubtitle, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL));
 
         addView(progressLayout, LayoutHelper.createFrame(240, LayoutHelper.WRAP_CONTENT, Gravity.CENTER, 0, 0, 0, 30));
+    }
+
+
+        public /* synthetic */ void lambda$loadStatistic$1(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        this.boostsStatus = tL_premium_boostsStatus;
+        this.progressLayout.animate().cancel();
+        this.progressLayout.animate().alpha(0.0f).setDuration(100L).setStartDelay(0L).setListener(new AnimatorListenerAdapter() { // from class: org.telegram.ui.ChannelBoostLayout.2
+            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            public void onAnimationEnd(Animator animator) {
+                ChannelBoostLayout.this.progressLayout.setVisibility(8);
+            }
+        });
+        updateRows(true);
+        loadUsers(null);
+    }
+
+
+        public /* synthetic */ void lambda$loadStatistic$2(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        AndroidUtilities.runOnUIThread(new v20(this, tL_premium_boostsStatus, (byte) 26));
     }
 }

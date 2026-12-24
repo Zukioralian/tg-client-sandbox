@@ -54,6 +54,10 @@ import org.telegram.ui.LaunchActivity;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import org.telegram.messenger.R;
+import org.telegram.ui.Opexgram.rz;
+import org.telegram.ui.Opexgram.uk1;
+import org.telegram.ui.Opexgram.x93;
 
 public class FactCheckController {
 
@@ -593,4 +597,113 @@ public class FactCheckController {
         }));
     }
 
+
+
+        public /* synthetic */ void lambda$applyFactCheck$15(TLObject tLObject, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z, AlertDialog alertDialog) {
+        int i;
+        int i2;
+        if (tLObject instanceof TLRPC.Updates) {
+            Utilities.stageQueue.postRunnable(new uk1(this, (TLRPC.Updates) tLObject, (byte) 10));
+            BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+            if (safeLastFragment != null) {
+                boolean z2 = tL_textWithEntities == null || TextUtils.isEmpty(tL_textWithEntities.text);
+                if (z2 || !z) {
+                    BulletinFactory of = BulletinFactory.of(safeLastFragment);
+                    if (z2) {
+                        i = R.raw.ic_delete;
+                        i2 = R.string.FactCheckDeleted;
+                    } else {
+                        i = R.raw.contact_check;
+                        i2 = R.string.FactCheckEdited;
+                    }
+                    x93.t(i2, of, i);
+                }
+            }
+        }
+        alertDialog.dismiss();
+    }
+
+
+        public /* synthetic */ void lambda$applyFactCheck$14(TLObject tLObject) {
+        MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+    }
+
+
+        public static /* synthetic */ void lambda$saveToDatabase$6(MessagesStorage messagesStorage, TLRPC.TL_factCheck tL_factCheck) {
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            try {
+                sQLitePreparedStatement = messagesStorage.getDatabase().executeFast("REPLACE INTO fact_checks VALUES(?, ?, ?)");
+                sQLitePreparedStatement.requery();
+                sQLitePreparedStatement.bindLong(1, tL_factCheck.hash);
+                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_factCheck.getObjectSize());
+                tL_factCheck.serializeToStream(nativeByteBuffer);
+                sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer);
+                sQLitePreparedStatement.bindLong(3, System.currentTimeMillis() + 889032704);
+                sQLitePreparedStatement.step();
+                sQLitePreparedStatement.dispose();
+            } catch (Exception e) {
+                FileLog.e(e);
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+            }
+        } catch (Throwable th) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th;
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$getFromDatabase$5(MessagesStorage messagesStorage, ArrayList arrayList, Utilities.Callback callback) {
+        ArrayList arrayList2 = new ArrayList();
+        SQLiteCursor sQLiteCursor = null;
+        try {
+            try {
+                SQLiteDatabase database = messagesStorage.getDatabase();
+                ArrayList arrayList3 = new ArrayList();
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    Object obj = arrayList.get(i);
+                    i++;
+                    arrayList3.add(Long.valueOf(((Key) obj).hash));
+                    arrayList2.add(null);
+                }
+                sQLiteCursor = database.queryFinalized("SELECT data FROM fact_checks WHERE hash IN (" + TextUtils.join(", ", arrayList3) + ")", new Object[0]);
+                while (true) {
+                    if (!sQLiteCursor.next()) {
+                        break;
+                    }
+                    NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
+                    TLRPC.TL_factCheck TLdeserialize = TLRPC.TL_factCheck.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                    if (TLdeserialize != null) {
+                        int i2 = -1;
+                        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                            if (TLdeserialize.hash == ((Key) arrayList.get(i3)).hash) {
+                                i2 = i3;
+                            }
+                        }
+                        if (i2 >= 0 && i2 < arrayList2.size()) {
+                            arrayList2.set(i2, TLdeserialize);
+                        }
+                    }
+                }
+                sQLiteCursor.dispose();
+            } catch (Exception e) {
+                FileLog.e(e);
+                if (sQLiteCursor != null) {
+                    sQLiteCursor.dispose();
+                }
+            }
+            AndroidUtilities.runOnUIThread(new rz(callback, arrayList2, (byte) 3));
+        } catch (Throwable th) {
+            if (sQLiteCursor != null) {
+                sQLiteCursor.dispose();
+            }
+            throw th;
+        }
+    }
 }

@@ -716,4 +716,75 @@ public class FileUploadOperation {
             startUploadRequests();
         });
     }
+
+
+        public /* synthetic */ void lambda$checkNewDataAvailable$4(java.lang.Float r7, long r8, long r10) {
+        /*
+            r6 = this;
+            r0 = 0
+            if (r7 == 0) goto L43
+            long r2 = r6.estimatedSize
+            int r2 = (r2 > r0 ? 1 : (r2 == r0 ? 0 : -1))
+            if (r2 == 0) goto L43
+            int r2 = (r8 > r0 ? 1 : (r8 == r0 ? 0 : -1))
+            if (r2 != 0) goto L43
+            float r2 = r7.floatValue()
+            r3 = 1061158912(0x3f400000, float:0.75)
+            int r2 = (r2 > r3 ? 1 : (r2 == r3 ? 0 : -1))
+            r3 = 0
+            r4 = 1
+            if (r2 <= 0) goto L23
+            boolean[] r2 = r6.recalculatedEstimatedSize
+            boolean r5 = r2[r3]
+            if (r5 != 0) goto L23
+            r2[r3] = r4
+            r3 = r4
+        L23:
+            float r2 = r7.floatValue()
+            r5 = 1064514355(0x3f733333, float:0.95)
+            int r2 = (r2 > r5 ? 1 : (r2 == r5 ? 0 : -1))
+            if (r2 <= 0) goto L37
+            boolean[] r2 = r6.recalculatedEstimatedSize
+            boolean r5 = r2[r4]
+            if (r5 != 0) goto L37
+            r2[r4] = r4
+            goto L38
+        L37:
+            r4 = r3
+        L38:
+            if (r4 == 0) goto L43
+            float r2 = (float) r10
+            float r7 = r7.floatValue()
+            float r2 = r2 / r7
+            long r2 = (long) r2
+            r6.estimatedSize = r2
+        L43:
+            long r2 = r6.estimatedSize
+            int r7 = (r2 > r0 ? 1 : (r2 == r0 ? 0 : -1))
+            if (r7 == 0) goto L5f
+            int r7 = (r8 > r0 ? 1 : (r8 == r0 ? 0 : -1))
+            if (r7 == 0) goto L5f
+            r6.estimatedSize = r0
+            r6.totalFileSize = r8
+            r6.calcTotalPartsCount()
+            boolean r7 = r6.uploadFirstPartLater
+            if (r7 != 0) goto L5f
+            boolean r7 = r6.started
+            if (r7 == 0) goto L5f
+            r6.storeFileUploadInfo()
+        L5f:
+            int r7 = (r8 > r0 ? 1 : (r8 == r0 ? 0 : -1))
+            if (r7 > 0) goto L64
+            r8 = r10
+        L64:
+            r6.availableSize = r8
+            int r7 = r6.currentUploadRequetsCount
+            int r8 = r6.maxRequestsCount
+            if (r7 >= r8) goto L6f
+            r6.startUploadRequest()
+        L6f:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.FileUploadOperation.lambda$checkNewDataAvailable$4(java.lang.Float, long, long):void");
+    }
 }

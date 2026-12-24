@@ -22,6 +22,13 @@ import java.util.HashSet;
 import java.util.Iterator;
 
 import me.vkryl.core.BitwiseUtils;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.iw7;
+import org.telegram.ui.Opexgram.ti1;
+import org.telegram.ui.Opexgram.wq2;
+import org.telegram.messenger.SvgHelper;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
 public class LiteMode {
 
@@ -430,4 +437,19 @@ public class LiteMode {
             onBatteryChanged(intent);
         }
     }
+
+
+public static void c() {
+        org.telegram.messenger.LiteMode.lambda$setBatteryLevel$0();
+    }
+
+
+public static void a() {
+        org.telegram.messenger.LiteMode.queryBatteryLevel();
+    }
+
+    public static void lambda$setBatteryLevel$0() {
+        getValue(false);
+    }
+
 }

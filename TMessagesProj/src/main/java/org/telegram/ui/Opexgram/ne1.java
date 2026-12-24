@@ -66,7 +66,7 @@ public final class ne1 extends le1 {
         boolean z6;
         ie1 ie1Var2;
         t02 t02Var;
-        boolean z7;
+        int z7;
         String c;
         int i11;
         t02 t02Var2;
@@ -158,14 +158,14 @@ public final class ne1 extends le1 {
                             switch (str2.hashCode()) {
                                 case -1851077871:
                                     if (str2.equals("video/dolby-vision")) {
-                                        z7 = false;
+                                        z7 = 0;
                                         break;
                                     }
                                     z7 = -1;
                                     break;
                                 case -1662735862:
                                     if (str2.equals("video/av01")) {
-                                        z7 = true;
+                                        z7 = 1;
                                         break;
                                     }
                                     z7 = -1;
@@ -196,16 +196,19 @@ public final class ne1 extends le1 {
                                     break;
                             }
                             switch (z7) {
-                                case false:
+                                case 0:
                                     b = 5;
                                     break;
-                                case true:
+                                case 1:
+                                    b = 4;
+                                    break;
+                                case 2:
                                     b = 3;
                                     break;
-                                case true:
+                                case 3:
                                     b = 1;
                                     break;
-                                case true:
+                                case 4:
                                     b = 2;
                                     break;
                             }

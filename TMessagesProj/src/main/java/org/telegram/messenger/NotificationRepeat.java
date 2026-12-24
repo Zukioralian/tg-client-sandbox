@@ -10,6 +10,7 @@ package org.telegram.messenger;
 
 import android.app.IntentService;
 import android.content.Intent;
+import org.telegram.ui.Opexgram.g30;
 
 public class NotificationRepeat extends IntentService {
 
@@ -27,5 +28,10 @@ public class NotificationRepeat extends IntentService {
             return;
         }
         AndroidUtilities.runOnUIThread(() -> NotificationsController.getInstance(currentAccount).repeatNotificationMaybe());
+    }
+
+
+    public static /* synthetic */ void lambda$onHandleIntent$0(int i) {
+        NotificationsController.getInstance(i).repeatNotificationMaybe();
     }
 }

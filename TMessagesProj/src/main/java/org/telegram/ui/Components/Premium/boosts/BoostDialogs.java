@@ -61,6 +61,21 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import android.content.DialogInterface;
+import android.graphics.Point;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.da;
+import org.telegram.ui.Opexgram.g0;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p8;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.v;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.ui.Opexgram.zy;
+import org.telegram.ui.Components.Premium.boosts.BoostDialogs;
 
 public class BoostDialogs {
 
@@ -897,5 +912,22 @@ public class BoostDialogs {
             dialog.dismiss();
         });
         builder.show();
+    }
+
+
+public static void m(org.telegram.tgnet.TLRPC.TL_error p0) {
+        org.telegram.ui.Components.Premium.boosts.BoostDialogs.lambda$showBulletinAbout$27(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$showBulletinAbout$27(TLRPC.TL_error tL_error) {
+    }
+
+
+        public static /* synthetic */ void lambda$showPrivateChannelAlert$21(AtomicBoolean atomicBoolean, Runnable runnable, DialogInterface dialogInterface) {
+        if (atomicBoolean.get()) {
+            return;
+        }
+        runnable.run();
     }
 }

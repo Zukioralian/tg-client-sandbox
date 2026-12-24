@@ -297,4 +297,20 @@ public class CreateGroupCallBottomSheet extends BottomSheetWithRecyclerListView 
             addView(description, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 28, 0, 28, 17));
         }
     }
+
+
+        public /* synthetic */ void lambda$new$2(View view, int i) {
+        if (i > 3) {
+            this.selectedPeer = this.chats.get(i - 4);
+            if (view instanceof GroupCreateUserCell) {
+                ((GroupCreateUserCell) view).setChecked(true, true);
+            }
+            for (int i2 = 0; i2 < this.recyclerListView.getChildCount(); i2++) {
+                View childAt = this.recyclerListView.getChildAt(i2);
+                if (childAt != view && (childAt instanceof GroupCreateUserCell)) {
+                    ((GroupCreateUserCell) childAt).setChecked(false, true);
+                }
+            }
+        }
+    }
 }

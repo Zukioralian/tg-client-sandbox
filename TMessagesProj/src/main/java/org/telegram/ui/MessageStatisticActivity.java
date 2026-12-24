@@ -89,6 +89,8 @@ import org.telegram.ui.Stories.StoriesUtilities;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.o13;
+import org.telegram.ui.Opexgram.s23;
 
 public class MessageStatisticActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1274,5 +1276,34 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
         keys.add(Theme.key_listSelector);
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_statisticChartLineEmpty);
+    }
+
+
+        public /* synthetic */ void lambda$loadStat$9(TLRPC.TL_error tL_error, ChartData chartData, String str, TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph) {
+        this.statsLoaded = true;
+        if (tL_error != null || chartData == null) {
+            updateRows();
+            return;
+        }
+        this.childDataCache.put(str, chartData);
+        StatisticActivity.ChartViewData chartViewData = this.interactionsViewData;
+        chartViewData.childChartData = chartData;
+        chartViewData.activeZoom = tL_loadAsyncGraph.x;
+        updateRows();
+    }
+
+
+        public /* synthetic */ void lambda$loadStat$10(String str, TL_stats.TL_loadAsyncGraph tL_loadAsyncGraph, TLObject tLObject, TLRPC.TL_error tL_error) {
+        ChartData chartData = null;
+        if (tLObject instanceof TL_stats.TL_statsGraph) {
+            try {
+                chartData = StatisticActivity.createChartData(new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data), 1, false);
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+        } else if (tLObject instanceof TL_stats.TL_statsGraphError) {
+            AndroidUtilities.runOnUIThread(new s23((Object) this, tLObject, (byte) 27));
+        }
+        AndroidUtilities.runOnUIThread(new o13((NotificationCenter.NotificationCenterDelegate) this, tL_error, (Object) chartData, (Object) str, (Object) tL_loadAsyncGraph, (byte) 5));
     }
 }

@@ -175,6 +175,58 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import android.graphics.Point;
+import org.telegram.ui.Opexgram.ab;
+import org.telegram.ui.Opexgram.ca;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.da;
+import org.telegram.ui.Opexgram.e7;
+import org.telegram.ui.Opexgram.ec;
+import org.telegram.ui.Opexgram.fa;
+import org.telegram.ui.Opexgram.ja;
+import org.telegram.ui.Opexgram.kb;
+import org.telegram.ui.Opexgram.lo4;
+import org.telegram.ui.Opexgram.m7;
+import org.telegram.ui.Opexgram.n01;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o9;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.p8;
+import org.telegram.ui.Opexgram.q7;
+import org.telegram.ui.Opexgram.qa;
+import org.telegram.ui.Opexgram.r8;
+import org.telegram.ui.Opexgram.r9;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.tb;
+import org.telegram.ui.Opexgram.u8;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Opexgram.w8;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wb;
+import org.telegram.ui.Opexgram.x01;
+import org.telegram.ui.Opexgram.x4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y9;
+import org.telegram.ui.Opexgram.ya;
+import org.telegram.ui.Opexgram.yb;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.ui.Opexgram.z9;
+import org.telegram.ui.Opexgram.za;
+import org.telegram.ui.Opexgram.zh4;
+import org.telegram.messenger.ImageLocation;
+import org.telegram.ui.Components.AlertsCreator;
+import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Components.NumberPicker;
+import org.telegram.ui.DialogsActivity;
+import org.telegram.ui.PassportActivity;
+import org.telegram.utils.server.config.ConfigTime;
+import org.telegram.ui.Opexgram.j9;
+import org.telegram.ui.Opexgram.k9;
 
 public class AlertsCreator {
 
@@ -9325,5 +9377,564 @@ public class AlertsCreator {
                 onClick.run();
             }
         });
+    }
+
+
+public static void p3(boolean p0, android.content.Context p1, java.util.concurrent.atomic.AtomicBoolean p2, org.telegram.ui.Opexgram.n01 p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
+        org.telegram.ui.Components.AlertsCreator.lambda$createWebViewPermissionsRequestDialog$3(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ String lambda$createSoundFrequencyPickerDialog$183(int i) {
+        return LocaleController.formatPluralString("Times", i + 1, new Object[0]);
+    }
+
+
+    public static /* synthetic */ String lambda$createSuggestedMessageDatePickerDialog$252(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+    public static /* synthetic */ String lambda$createSoundFrequencyPickerDialog$184(int i) {
+        return LocaleController.formatPluralString("Minutes", i + 1, new Object[0]);
+    }
+
+
+    public static /* synthetic */ String lambda$createDatePickerDialog$142(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+public static java.lang.CharSequence F3(java.lang.Integer p0) {
+        return org.telegram.ui.Components.AlertsCreator.lambda$createFormattedDatePickerDialog$160(p0);
+    }
+
+
+    public static /* synthetic */ String lambda$createDatePickerDialog$141(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+    public static /* synthetic */ String lambda$createScheduleDatePickerDialog$129(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+public static java.lang.CharSequence I3(java.lang.Integer p0) {
+        return org.telegram.ui.Components.AlertsCreator.lambda$createFormattedDatePickerDialog$158(p0);
+    }
+
+
+    public static /* synthetic */ String lambda$createScheduleDatePickerDialog$128(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+    public static /* synthetic */ String lambda$createSuggestedMessageDatePickerDialog$253(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+    public static /* synthetic */ String lambda$createDatePickerDialog$139(int i) {
+        if (i == 0) {
+            return LocaleController.getString(R.string.MessageScheduleToday);
+        }
+        Calendar calendar = Calendar.getInstance();
+        int i2 = calendar.get(1);
+        calendar.add(6, i);
+        long timeInMillis = calendar.getTimeInMillis();
+        return calendar.get(1) == i2 ? LocaleController.getInstance().getFormatterScheduleDay().format(timeInMillis) : LocaleController.getInstance().getFormatterScheduleYear().format(timeInMillis);
+    }
+
+
+    public static /* synthetic */ String lambda$createScheduleDatePickerDialog$126(int i) {
+        if (i == 0) {
+            return LocaleController.getString(R.string.MessageScheduleToday);
+        }
+        Calendar calendar = Calendar.getInstance();
+        int i2 = calendar.get(1);
+        calendar.add(6, i);
+        long timeInMillis = calendar.getTimeInMillis();
+        if (calendar.get(1) != i2) {
+            return LocaleController.getInstance().getFormatterScheduleYear().format(timeInMillis);
+        }
+        return LocaleController.getInstance().getFormatterWeek().format(timeInMillis) + ", " + LocaleController.getInstance().getFormatterScheduleDay().format(timeInMillis);
+    }
+
+
+    public static /* synthetic */ String lambda$createBirthdayPickerDialog$148(int i) {
+        switch (i) {
+            case 0:
+                return LocaleController.getString(R.string.January);
+            case 1:
+                return LocaleController.getString(R.string.February);
+            case 2:
+                return LocaleController.getString(R.string.March);
+            case 3:
+                return LocaleController.getString(R.string.April);
+            case 4:
+                return LocaleController.getString(R.string.May);
+            case 5:
+                return LocaleController.getString(R.string.June);
+            case 6:
+                return LocaleController.getString(R.string.July);
+            case 7:
+                return LocaleController.getString(R.string.August);
+            case 8:
+                return LocaleController.getString(R.string.September);
+            case 9:
+                return LocaleController.getString(R.string.October);
+            case 10:
+                return LocaleController.getString(R.string.November);
+            default:
+                return LocaleController.getString(R.string.December);
+        }
+    }
+
+
+    public static /* synthetic */ String lambda$createDatePickerDialog$117(int i) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(5, 1);
+        calendar.set(2, i);
+        return calendar.getDisplayName(2, 1, Locale.getDefault());
+    }
+
+
+    public static /* synthetic */ void lambda$createWebViewPermissionsRequestDialog$3(boolean z, Context context, AtomicBoolean atomicBoolean, n01 n01Var, AlertDialog alertDialog, int i) {
+        if (!z) {
+            atomicBoolean.set(true);
+            n01Var.accept(Boolean.TRUE);
+            return;
+        }
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + ApplicationLoader.applicationContext.getPackageName()));
+            context.startActivity(intent);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+    public static /* synthetic */ CharSequence lambda$createFormattedDatePickerDialog$160(Integer num) {
+        return LocaleController.formatPluralString("Minutes", num.intValue(), new Object[0]);
+    }
+
+
+    public static /* synthetic */ CharSequence lambda$createFormattedDatePickerDialog$158(Integer num) {
+        return LocaleController.formatPluralString("Hours", num.intValue(), new Object[0]);
+    }
+
+
+        public static /* synthetic */ String lambda$createPollCloseDatePickerDialog$169(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+        public static /* synthetic */ void lambda$createThemeCreateDialog$236(AlertDialog alertDialog, int i) {
+    }
+
+
+        public static /* synthetic */ void lambda$createSingleChoiceDialog$217(AlertDialog.Builder builder, DialogInterface.OnClickListener onClickListener, View view) {
+        int intValue = ((Integer) view.getTag()).intValue();
+        builder.getDismissRunnable().run();
+        onClickListener.onClick(null, intValue);
+    }
+
+
+        public static /* synthetic */ void lambda$createScheduleDatePickerDialog$130(int[] iArr, int[] iArr2, String[] strArr, TextView textView) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) LocaleController.getString(R.string.MessageScheduledRepeatOption));
+        spannableStringBuilder.append((CharSequence) " ");
+        int length = spannableStringBuilder.length();
+        int i = 0;
+        while (true) {
+            if (i >= iArr.length) {
+                break;
+            }
+            if (iArr2[0] == iArr[i]) {
+                spannableStringBuilder.append((CharSequence) strArr[i]);
+                spannableStringBuilder.setSpan(new TypefaceSpan(AndroidUtilities.bold()), length, spannableStringBuilder.length(), 33);
+                break;
+            }
+            i++;
+        }
+        spannableStringBuilder.append((CharSequence) " v");
+        if (UserConfig.getInstance(UserConfig.selectedAccount).isPremium()) {
+            ColoredImageSpan coloredImageSpan = new ColoredImageSpan(R.drawable.arrows_select);
+            coloredImageSpan.spaceScaleX = 0.7f;
+            coloredImageSpan.translate(AndroidUtilities.dp(-1.33f), AndroidUtilities.dp(0.0f));
+            coloredImageSpan.setAlpha(0.75f);
+            spannableStringBuilder.setSpan(coloredImageSpan, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+        } else {
+            ColoredImageSpan coloredImageSpan2 = new ColoredImageSpan(R.drawable.mini_switch_lock);
+            coloredImageSpan2.spaceScaleX = 0.7f;
+            coloredImageSpan2.translate(AndroidUtilities.dp(-1.33f), AndroidUtilities.dp(0.0f));
+            coloredImageSpan2.setAlpha(0.75f);
+            spannableStringBuilder.setSpan(coloredImageSpan2, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+        }
+        textView.setText(spannableStringBuilder);
+    }
+
+
+        public static /* synthetic */ void lambda$showAddBrowserException$24(ThemedCursorEditText themedCursorEditText, Utilities.Callback callback, AlertDialog[] alertDialogArr, View view) {
+        String trim = themedCursorEditText.getText().toString().trim();
+        Uri parse = Uri.parse(trim);
+        if (parse == null || parse.getHost() == null) {
+            parse = Uri.parse("https://" + trim);
+        }
+        if (parse == null || parse.getHost() == null) {
+            AndroidUtilities.shakeView(themedCursorEditText);
+            return;
+        }
+        String lowerCase = parse.getHost().toLowerCase();
+        if (lowerCase.startsWith("www.")) {
+            lowerCase = lowerCase.substring(4);
+        }
+        callback.run(lowerCase);
+        AlertDialog alertDialog = alertDialogArr[0];
+        if (alertDialog != null) {
+            alertDialog.dismiss();
+        }
+        if (view != null) {
+            view.requestFocus();
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$createTimePickerDialog$115(Utilities.Callback callback, NumberPicker numberPicker, NumberPicker numberPicker2, DialogInterface dialogInterface) {
+        callback.run(Integer.valueOf(numberPicker2.getValue() + (numberPicker.getValue() * 60)));
+    }
+
+
+        public static /* synthetic */ String lambda$createFormattedDatePickerDialog$159(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+        public static /* synthetic */ void lambda$createSimpleTextInputAlert$16(ThemedCursorEditText themedCursorEditText, BaseFragment baseFragment, Activity activity, DialogInterface dialogInterface) {
+        AndroidUtilities.hideKeyboard(themedCursorEditText);
+        if (baseFragment != null) {
+            AndroidUtilities.requestAdjustResize(activity, baseFragment.getClassGuid());
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$showSecretLocationAlert$41(ArrayList arrayList, Runnable runnable, AlertDialog.Builder builder, View view) {
+        SharedConfig.setSecretMapPreviewType(((Integer) arrayList.get(((Integer) view.getTag()).intValue())).intValue());
+        if (runnable != null) {
+            runnable.run();
+        }
+        builder.getDismissRunnable().run();
+    }
+
+
+        public static /* synthetic */ String lambda$createPollCloseDatePickerDialog$167(int i) {
+        if (i == 0) {
+            return LocaleController.getString(R.string.MessageScheduleToday);
+        }
+        Calendar calendar = Calendar.getInstance();
+        int i2 = calendar.get(1);
+        calendar.add(6, i);
+        long timeInMillis = calendar.getTimeInMillis();
+        if (calendar.get(1) != i2) {
+            return LocaleController.getInstance().getFormatterScheduleYear().format(timeInMillis);
+        }
+        return LocaleController.getInstance().getFormatterWeek().format(timeInMillis) + ", " + LocaleController.getInstance().getFormatterScheduleDay().format(timeInMillis);
+    }
+
+
+        public static /* synthetic */ String lambda$createStatusUntilDatePickerDialog$176(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+        public static /* synthetic */ void lambda$createClearOrDeleteDialogAlertImpl$73(boolean[] zArr, Runnable runnable, View view) {
+        boolean z = !zArr[0];
+        zArr[0] = z;
+        ((CheckBoxCell) view).setChecked(z, true);
+        runnable.run();
+    }
+
+
+        public static /* synthetic */ void lambda$createSuggestedMessageDatePickerDialog$255(boolean[] zArr, ScheduleDatePickerDelegate scheduleDatePickerDelegate, BottomSheet.Builder builder, View view) {
+        zArr[0] = false;
+        scheduleDatePickerDelegate.didSelectDate(true, -1, 0);
+        builder.getDismissRunnable().run();
+    }
+
+
+        public static /* synthetic */ String lambda$createFormattedDatePickerDialog$161(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+        public static /* synthetic */ String lambda$createCalendarPickerDialog$197(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+        public static /* synthetic */ String lambda$createCalendarPickerDialog$196(int i) {
+        switch (i) {
+            case 0:
+                return LocaleController.getString(R.string.January);
+            case 1:
+                return LocaleController.getString(R.string.February);
+            case 2:
+                return LocaleController.getString(R.string.March);
+            case 3:
+                return LocaleController.getString(R.string.April);
+            case 4:
+                return LocaleController.getString(R.string.May);
+            case 5:
+                return LocaleController.getString(R.string.June);
+            case 6:
+                return LocaleController.getString(R.string.July);
+            case 7:
+                return LocaleController.getString(R.string.August);
+            case 8:
+                return LocaleController.getString(R.string.September);
+            case 9:
+                return LocaleController.getString(R.string.October);
+            case 10:
+                return LocaleController.getString(R.string.November);
+            default:
+                return LocaleController.getString(R.string.December);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$checkRestrictedInviteUsers$100(int i, TLRPC.Chat chat, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        BaseFragment lastFragment;
+        if (!LaunchActivity.isActive || (lastFragment = LaunchActivity.getLastFragment()) == null || lastFragment.getParentActivity() == null) {
+            return;
+        }
+        LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(lastFragment, lastFragment.getParentActivity(), 11, i, null);
+        limitReachedBottomSheet.setRestrictedUsers(chat, arrayList, arrayList2, arrayList3, null);
+        limitReachedBottomSheet.show();
+    }
+
+
+        public static /* synthetic */ String lambda$createTimePickerDialog$109(int i) {
+        boolean z = LocaleController.is24HourFormat;
+        String format = String.format("%02d", Integer.valueOf((i % 12 != 0 || z) ? i % (z ? 24 : 12) : 12));
+        return i >= 24 ? LocaleController.formatString(R.string.BusinessHoursNextDayPicker, format) : format;
+    }
+
+
+        public static /* synthetic */ void lambda$createImportDialogAlert$51(Runnable runnable, AlertDialog alertDialog, int i) {
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+        public static /* synthetic */ String lambda$createTTLAlert$218(int i) {
+        return i == 0 ? LocaleController.getString(R.string.ShortMessageLifetimeForever) : (i < 1 || i >= 16) ? i == 16 ? LocaleController.formatTTLString(30) : i == 17 ? LocaleController.formatTTLString(60) : i == 18 ? LocaleController.formatTTLString(3600) : i == 19 ? LocaleController.formatTTLString(86400) : i == 20 ? LocaleController.formatTTLString(604800) : "" : LocaleController.formatTTLString(i);
+    }
+
+
+        public static /* synthetic */ void lambda$createSoundFrequencyPickerDialog$187(NumberPicker numberPicker, int i, int i2) {
+    }
+
+
+        public static /* synthetic */ void lambda$showDisableSharingInfo$267(boolean[] zArr, Runnable runnable) {
+        if (!zArr[0] || runnable == null) {
+            return;
+        }
+        runnable.run();
+    }
+
+
+        public static /* synthetic */ void lambda$createMuteForPickerDialog$191(NumberPicker numberPicker, int i, int i2) {
+    }
+
+
+        public static /* synthetic */ void lambda$createScheduleDatePickerDialog$124(ActionBarMenuItem actionBarMenuItem, ScheduleDatePickerColors scheduleDatePickerColors, View view) {
+        actionBarMenuItem.toggleSubMenu();
+        actionBarMenuItem.setPopupItemsColor(scheduleDatePickerColors.subMenuTextColor, false);
+        actionBarMenuItem.setupPopupRadialSelectors(scheduleDatePickerColors.subMenuSelectorColor);
+        actionBarMenuItem.redrawPopup(scheduleDatePickerColors.subMenuBackgroundColor);
+    }
+
+
+        public static /* synthetic */ void lambda$createSimpleConfirmAlert$30(Runnable runnable, AlertDialog alertDialog, int i) {
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+        public static /* synthetic */ String lambda$createStatusUntilDatePickerDialog$177(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+        public static /* synthetic */ void lambda$createWebViewPermissionsRequestDialog$5(AtomicBoolean atomicBoolean, n01 n01Var, DialogInterface dialogInterface) {
+        if (atomicBoolean.get()) {
+            return;
+        }
+        n01Var.accept(Boolean.FALSE);
+    }
+
+
+        public static /* synthetic */ String lambda$createPollCloseDatePickerDialog$170(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+        public static /* synthetic */ void lambda$showDisableSharingInfo$266(boolean[] zArr, Runnable runnable, View view) {
+        zArr[0] = true;
+        runnable.run();
+    }
+
+
+        public static /* synthetic */ void lambda$createChangeNameAlert$94(EditText editText, EditText editText2, DialogInterface dialogInterface) {
+        AndroidUtilities.hideKeyboard(editText);
+        AndroidUtilities.hideKeyboard(editText2);
+    }
+
+
+        public static /* synthetic */ void lambda$createBirthdayPickerDialog$153(NumberPicker numberPicker, int i, Runnable runnable, View view) {
+        numberPicker.setValue(i);
+        runnable.run();
+    }
+
+
+        public static /* synthetic */ String lambda$createSoundFrequencyPickerDialog$185(int i) {
+        return LocaleController.getString(R.string.NotificationsFrequencyDivider);
+    }
+
+
+        public static /* synthetic */ String lambda$createTimePickerDialog$111(int i) {
+        return String.format("%02d", Integer.valueOf(i));
+    }
+
+
+        public static /* synthetic */ void lambda$createSimpleAlert$12(Runnable runnable, AlertDialog alertDialog, int i) {
+        alertDialog.dismiss();
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$createScheduleDatePickerDialog$134(int[] iArr, int i, Runnable runnable) {
+        iArr[0] = i;
+        runnable.run();
+    }
+
+
+        public static /* synthetic */ void lambda$createAccountSelectDialog$220(AlertDialog[] alertDialogArr, Runnable runnable, AccountSelectDelegate accountSelectDelegate, View view) {
+        AlertDialog alertDialog = alertDialogArr[0];
+        if (alertDialog != null) {
+            alertDialog.setOnDismissListener(null);
+        }
+        runnable.run();
+        accountSelectDelegate.didSelectAccount(((AccountSelectCell) view).getAccountNumber());
+    }
+
+
+        public static /* synthetic */ String lambda$createStatusUntilDatePickerDialog$174(int i) {
+        if (i == 0) {
+            return LocaleController.getString(R.string.MessageScheduleToday);
+        }
+        Calendar calendar = Calendar.getInstance();
+        int i2 = calendar.get(1);
+        calendar.add(6, i);
+        long timeInMillis = calendar.getTimeInMillis();
+        if (calendar.get(1) != i2) {
+            return LocaleController.getInstance().getFormatterScheduleYear().format(timeInMillis);
+        }
+        if (i >= 7) {
+            return LocaleController.getInstance().getFormatterScheduleDay().format(timeInMillis);
+        }
+        return LocaleController.getInstance().getFormatterWeek().format(timeInMillis) + ", " + LocaleController.getInstance().getFormatterScheduleDay().format(timeInMillis);
+    }
+
+
+        public static /* synthetic */ void lambda$createBotLaunchAlert$53(Runnable runnable, AlertDialog alertDialog, int i) {
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$showBanGroupCreatorFromCommunityConfirmAlert$32(Runnable runnable, AlertDialog alertDialog, int i) {
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$performAskAQuestion$48(SharedPreferences sharedPreferences, TLRPC.TL_help_support tL_help_support, AlertDialog alertDialog, int i, BaseFragment baseFragment) {
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        edit.putLong("support_id2", tL_help_support.user.id);
+        SerializedData serializedData = new SerializedData();
+        tL_help_support.user.serializeToStream(serializedData);
+        edit.putString("support_user", Base64.encodeToString(serializedData.toByteArray(), 0));
+        edit.commit();
+        serializedData.cleanup();
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        ArrayList arrayList = new ArrayList();
+        arrayList.add(tL_help_support.user);
+        MessagesStorage.getInstance(i).putUsersAndChats(arrayList, null, true, true);
+        MessagesController.getInstance(i).putUser(tL_help_support.user, false);
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", tL_help_support.user.id);
+        baseFragment.presentFragment(new ChatActivity(bundle));
+    }
+
+
+        public static /* synthetic */ void lambda$createDeleteMessagesAlert$230(AlertDialog[] alertDialogArr, int[] iArr, int i, Runnable runnable, BaseFragment baseFragment) {
+        byte b = 0;
+        AlertDialog alertDialog = alertDialogArr[0];
+        if (alertDialog == null) {
+            return;
+        }
+        alertDialog.setOnCancelListener(new j9(iArr, i, runnable, b));
+        baseFragment.showDialog(alertDialogArr[0]);
+    }
+
+
+        public static /* synthetic */ void lambda$createBirthdayPickerDialog$155(BottomSheet.Builder builder, Utilities.Callback callback, View view) {
+        builder.getDismissRunnable().run();
+        callback.run(null);
+    }
+
+
+        public static /* synthetic */ void lambda$showAddLinkToPoll$21(Runnable runnable, AlertDialog alertDialog, int i) {
+        runnable.run();
+        alertDialog.dismiss();
+    }
+
+
+        public static /* synthetic */ void lambda$createThemeCreateDialog$242(BaseFragment baseFragment, ThemedCursorEditText themedCursorEditText, Theme.ThemeAccent themeAccent, Theme.ThemeInfo themeInfo, AlertDialog alertDialog, View view) {
+        if (baseFragment.getParentActivity() == null) {
+            return;
+        }
+        if (themedCursorEditText.length() == 0) {
+            Vibrator vibrator = (Vibrator) ApplicationLoader.applicationContext.getSystemService("vibrator");
+            if (vibrator != null) {
+                vibrator.vibrate(200L);
+            }
+            AndroidUtilities.shakeView(themedCursorEditText);
+            return;
+        }
+        if (baseFragment instanceof ThemePreviewActivity) {
+            Theme.applyPreviousTheme();
+            baseFragment.finishFragment();
+        }
+        if (themeAccent == null) {
+            processCreate(themedCursorEditText, alertDialog, baseFragment);
+            return;
+        }
+        themeInfo.setCurrentAccentId(themeAccent.id);
+        Theme.refreshThemeColors();
+        Utilities.searchQueue.postRunnable(new k9(themedCursorEditText, alertDialog, baseFragment, (byte) 0));
     }
 }

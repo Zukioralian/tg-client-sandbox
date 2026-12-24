@@ -34,6 +34,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.stream.Stream;
+import org.telegram.messenger.R;
+import org.telegram.ui.Opexgram.gd;
+import org.telegram.ui.Opexgram.nv1;
 
 @RequiresApi(api = Build.VERSION_CODES.R)
 public class FilesMigrationService extends Service {
@@ -336,5 +339,11 @@ public class FilesMigrationService extends Service {
             stopForeground(true);
         } catch (Throwable ignore) {}
         stopSelf();
+    }
+
+
+        public /* synthetic */ void lambda$updateProgress$1(int i) {
+        nv1.p();
+        ((NotificationManager) getSystemService("notification")).notify(301, gd.a(this, NotificationsController.OTHER_NOTIFICATIONS_CHANNEL).setContentTitle(LocaleController.getString(R.string.MigratingFiles)).setContentText(i + "/" + this.totalFilesCount).setSmallIcon(R.drawable.notification).setAutoCancel(false).setProgress(this.totalFilesCount, i, false).build());
     }
 }

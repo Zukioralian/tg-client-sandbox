@@ -611,4 +611,51 @@ public class VideoPlayerHolderBase {
         dispatchQueue.postRunnable(updateSeek);
         return currentSeek;
     }
+
+
+        public /* synthetic */ void lambda$setAudioEnabled$8(boolean z, boolean z2) {
+        VideoPlayer videoPlayer = this.videoPlayer;
+        if (videoPlayer == null) {
+            return;
+        }
+        boolean isPlaying = videoPlayer.isPlaying();
+        if (!z || this.videoPlayer.createdWithAudioTrack()) {
+            this.videoPlayer.setVolume(z ? 1.0f : 0.0f);
+            return;
+        }
+        this.videoPlayer.pause();
+        long currentPosition = this.videoPlayer.getCurrentPosition();
+        this.videoPlayer.releasePlayer(false);
+        this.videoPlayer = null;
+        ensurePlayerCreated(this.audioDisabled);
+        Uri uri = this.uri;
+        if (uri == null) {
+            uri = this.contentUri;
+        }
+        FileLog.d("videoplayerholderbase.setAudioEnabled(): repreparePlayer as audio track is enabled back uri=" + uri);
+        this.videoPlayer.preparePlayer(uri, "other");
+        this.videoPlayer.setWorkerQueue(this.dispatchQueue);
+        if (!z2) {
+            Surface surface = this.surface;
+            if (surface != null) {
+                this.videoPlayer.setSurface(surface);
+            } else {
+                SurfaceView surfaceView = this.surfaceView;
+                VideoPlayer videoPlayer2 = this.videoPlayer;
+                if (surfaceView != null) {
+                    videoPlayer2.setSurfaceView(surfaceView);
+                } else {
+                    videoPlayer2.setTextureView(this.textureView);
+                }
+            }
+        }
+        this.videoPlayer.seekTo(currentPosition + 50);
+        if (!isPlaying || z2) {
+            this.videoPlayer.setPlayWhenReady(false);
+            this.videoPlayer.pause();
+        } else {
+            this.videoPlayer.setPlayWhenReady(true);
+            this.videoPlayer.play();
+        }
+    }
 }

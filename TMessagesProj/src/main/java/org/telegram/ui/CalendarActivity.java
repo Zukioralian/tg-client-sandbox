@@ -75,6 +75,20 @@ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 import java.time.YearMonth;
 import java.util.ArrayList;
 import java.util.Calendar;
+import org.telegram.ui.Opexgram.a62;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.xu0;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.CalendarActivity;
 
 public class CalendarActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1817,5 +1831,23 @@ public class CalendarActivity extends BaseFragment implements NotificationCenter
         themedColor2 = c2;
         themedColor3 = c3;
         updateColors();
+    }
+
+
+    public /* synthetic */ void lambda$animateSelection$4(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        for (int i = 0; i < this.listView.getChildCount(); i++) {
+            ((MonthView) this.listView.getChildAt(i)).setSelectionValue(floatValue);
+        }
+    }
+
+
+public static void g(java.util.Calendar p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.CalendarActivity p3) {
+        p3.lambda$loadNext$3(p0, p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$loadNext$3(Calendar calendar, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.l((Object) this, (Object) tL_error, (Object) tLObject, (Object) calendar, (byte) 8));
     }
 }

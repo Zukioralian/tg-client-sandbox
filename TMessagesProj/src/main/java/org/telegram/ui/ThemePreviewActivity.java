@@ -163,6 +163,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.HashMap;
 import java.util.List;
+import java.io.InputStream;
 
 public class ThemePreviewActivity extends BaseFragment implements DownloadController.FileDownloadProgressListener, NotificationCenter.NotificationCenterDelegate {
 
@@ -6389,5 +6390,30 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_actionBarDefaultSelector);
         keys.add(Theme.key_actionBarDefaultSubtitle);
+    }
+
+
+        public static /* synthetic */ InputStream lambda$saveAccentWallpaper$26(File file) {
+        if (file.exists()) {
+            return new FileInputStream(file);
+        }
+        return null;
+    }
+
+
+        public /* synthetic */ void lambda$showAnimationHint$34(SharedPreferences sharedPreferences) {
+        if (this.colorType != 3) {
+            return;
+        }
+        sharedPreferences.edit().putBoolean("bganimationhint", true).commit();
+        this.animationHint.showForView(this.messagesCheckBoxView[0], true);
+    }
+
+
+        public static /* synthetic */ InputStream lambda$applyWallpaperBackground$21(File file) {
+        if (file.exists()) {
+            return new FileInputStream(file);
+        }
+        return null;
     }
 }

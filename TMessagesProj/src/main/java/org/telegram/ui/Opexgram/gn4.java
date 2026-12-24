@@ -51,7 +51,7 @@ public final class gn4 extends UniversalFragment {
         this.a = new fn4(context, getResourceProvider());
         View view = super.createView(context);
         this.listView.setSections();
-        this.b = this.actionBar.createMenu()
+        this.b = this.getActionBar().createMenu()
                 .addItem(1, R.drawable.outline_header_search)
                 .setIsSearchField(true)
                 .setActionBarMenuItemSearchListener(new en4(this));
@@ -155,15 +155,15 @@ public final class gn4 extends UniversalFragment {
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return LocaleController.getString(R.string.OpexgramSettings);
     }
 
     @Override
     public boolean onBackPressed(boolean invoked) {
-        if (this.actionBar != null && this.actionBar.isSearchFieldVisible()) {
+        if (this.actionBar != null && this.getActionBar().isSearchFieldVisible()) {
             if (invoked) {
-                this.actionBar.closeSearchField();
+                this.getActionBar().closeSearchField();
             }
             return false;
         }
@@ -171,7 +171,7 @@ public final class gn4 extends UniversalFragment {
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.object instanceof ProfileActivity.SearchAdapter.SearchResult) {
             ((ProfileActivity.SearchAdapter.SearchResult) item.object).open(getParentLayout());
             return;
@@ -215,7 +215,7 @@ public final class gn4 extends UniversalFragment {
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 

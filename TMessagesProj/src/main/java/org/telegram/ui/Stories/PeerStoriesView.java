@@ -219,6 +219,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
+import org.telegram.ui.Opexgram.ca2;
+import org.telegram.ui.Opexgram.hu4;
 
 public class PeerStoriesView extends SizeNotifierFrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -8467,5 +8469,39 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
     public StoriesController getStoriesController() {
         return MessagesController.getInstance(currentAccount)
                 .getStoriesController();
+    }
+
+
+        public /* synthetic */ void lambda$openRepostStory$38(Activity activity) {
+        StoryViewer.VideoPlayerHolder videoPlayerHolder;
+        StoryRecorder storyRecorder = StoryRecorder.getInstance(activity, this.currentAccount);
+        VideoPlayerSharedScope videoPlayerSharedScope = this.playerSharedScope;
+        storyRecorder.openForward(StoryRecorder.SourceView.fromStoryViewer(this.storyViewer), StoryEntry.repostStoryItem(this.currentStory.getPath(), this.currentStory.storyItem), (videoPlayerSharedScope == null || (videoPlayerHolder = videoPlayerSharedScope.player) == null) ? 0L : videoPlayerHolder.currentPosition, true);
+        storyRecorder.setOnFullyOpenListener(new hu4(this, (byte) 12));
+        storyRecorder.setOnPrepareCloseListener(new ca2(this, storyRecorder, (byte) 1));
+    }
+
+
+        public /* synthetic */ void lambda$showPaidMessageHint$29(HintView2 hintView2) {
+        removeView(hintView2);
+        if (this.highlightMessageHintView == hintView2) {
+            this.highlightMessageHintView = null;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$8(Theme.ResourcesProvider resourcesProvider, StoryViewer storyViewer, Context context, SharedResources sharedResources, View view) {
+        this.delegate.setPopupIsVisible(true);
+        this.editStoryItem = null;
+        boolean[] zArr = {false};
+        if (this.isSelf) {
+            MessagesController.getInstance(this.currentAccount).getStoriesController().loadBlocklistAtFirst();
+            MessagesController.getInstance(this.currentAccount).getStoriesController().loadSendAs();
+            MessagesController.getInstance(this.currentAccount).getStoriesController().getDraftsController().load();
+        }
+        boolean z = this.isSelf || MessagesController.getInstance(this.currentAccount).getStoriesController().canEditStory(this.currentStory.storyItem);
+        AnonymousClass8 anonymousClass8 = new AnonymousClass8(getContext(), resourcesProvider, true, resourcesProvider, storyViewer, this.currentStory.isVideo, this.isSelf || ((this.isChannel || isBotsPreview()) && z), z, context, sharedResources, zArr);
+        this.popupMenu = anonymousClass8;
+        anonymousClass8.show(this.optionsIconView, 0, AndroidUtilities.dp(6.0f) + (-ActionBar.getCurrentActionBarHeight()));
     }
 }

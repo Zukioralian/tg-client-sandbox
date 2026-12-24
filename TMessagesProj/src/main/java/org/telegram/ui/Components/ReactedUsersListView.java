@@ -480,4 +480,22 @@ public class ReactedUsersListView extends FrameLayout {
         this.onCustomEmojiSelectedListener = onCustomEmojiSelectedListener;
         return this;
     }
+
+
+        public /* synthetic */ void lambda$new$0(View view, int i) {
+        OnCustomEmojiSelectedListener onCustomEmojiSelectedListener;
+        int itemViewType = this.adapter.getItemViewType(i);
+        if (itemViewType == 0) {
+            OnProfileSelectedListener onProfileSelectedListener = this.onProfileSelectedListener;
+            if (onProfileSelectedListener != null) {
+                onProfileSelectedListener.onProfileSelected(this, MessageObject.getPeerId(this.userReactions.get(i).peer_id), this.userReactions.get(i));
+                return;
+            }
+            return;
+        }
+        if (itemViewType != 1 || (onCustomEmojiSelectedListener = this.onCustomEmojiSelectedListener) == null) {
+            return;
+        }
+        onCustomEmojiSelectedListener.showCustomEmojiAlert(this, this.customEmojiStickerSets);
+    }
 }

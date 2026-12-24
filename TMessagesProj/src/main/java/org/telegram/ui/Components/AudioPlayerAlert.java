@@ -129,6 +129,59 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import android.graphics.Path;
+import android.view.SurfaceView;
+import android.view.TextureView;
+import android.view.ViewPropertyAnimator;
+import android.view.animation.DecelerateInterpolator;
+import androidx.car.app.hardware.info.EnergyProfile;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.dj4;
+import org.telegram.ui.Opexgram.e53;
+import org.telegram.ui.Opexgram.e74;
+import org.telegram.ui.Opexgram.ej4;
+import org.telegram.ui.Opexgram.fi4;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.gf;
+import org.telegram.ui.Opexgram.gi4;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hn2;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.iz0;
+import org.telegram.ui.Opexgram.jd;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.li7;
+import org.telegram.ui.Opexgram.m43;
+import org.telegram.ui.Opexgram.mn;
+import org.telegram.ui.Opexgram.mn2;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o43;
+import org.telegram.ui.Opexgram.ok4;
+import org.telegram.ui.Opexgram.pa0;
+import org.telegram.ui.Opexgram.q7;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rj;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wb;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.wl;
+import org.telegram.ui.Opexgram.wn;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.Components.AnimationProperties;
+import org.telegram.ui.Components.AudioPlayerAlert;
+import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.BulletinFactory;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.SeekBarView;
+import org.telegram.ui.TopicsFragment;
 
 public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate, DownloadController.FileDownloadProgressListener {
 
@@ -538,7 +591,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
 
         playerShadow = new View(context);
         ThemeBind.backgroundColor(playerShadow, Theme.key_dialogShadowLine, resourcesProvider);
-        
+
         playerLayout = new FrameLayout(context) {
             @Override
             protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
@@ -1778,7 +1831,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
             if (UserConfig.selectedAccount != currentAccount) {
                 parentActivity.switchToAccount(currentAccount, true);
             }
-            
+
             Bundle args = new Bundle();
             long did = messageObject.getDialogId();
             if (DialogObject.isEncryptedDialog(did)) {
@@ -3769,5 +3822,76 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
         keys.add(Theme.key_chat_inLoaderSelected);
         keys.add(Theme.key_chat_outLoader);
         keys.add(Theme.key_chat_inLoader);
+    }
+
+
+    public /* synthetic */ void lambda$onSubItemClick$21(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o(this, alertDialog, tLObject, (byte) 4));
+    }
+
+
+        public /* synthetic */ void lambda$saveToProfile$27() {
+        BulletinFactory.of((FrameLayout) this.containerView, this.resourcesProvider).createErrorBulletin(LocaleController.formatString(R.string.UnknownErrorCode, "CLIENT_MESSAGE_NOT_FOUND")).show();
+    }
+
+
+        public /* synthetic */ void lambda$saveToProfile$30() {
+        BulletinFactory.of((FrameLayout) this.containerView, this.resourcesProvider).createErrorBulletin(LocaleController.formatString(R.string.UnknownErrorCode, "CLIENT_MESSAGE_NOT_FOUND")).show();
+    }
+
+
+        public /* synthetic */ void lambda$onSubItemClick$18() {
+        MediaController.getInstance().cleanup();
+        lambda$new$0();
+    }
+
+
+        public /* synthetic */ void lambda$toggleLyrics$15() {
+        toggleLyrics(false);
+    }
+
+
+        public /* synthetic */ void lambda$new$3(float[] fArr, View view) {
+        float playbackSpeed = MediaController.getInstance().getPlaybackSpeed(true);
+        int i = 0;
+        while (true) {
+            if (i >= fArr.length) {
+                i = -1;
+                break;
+            } else if (playbackSpeed - 0.1f <= fArr[i]) {
+                break;
+            } else {
+                i++;
+            }
+        }
+        int i2 = i + 1;
+        MediaController.getInstance().setPlaybackSpeed(true, fArr[i2 < fArr.length ? i2 : 0]);
+        checkSpeedHint();
+    }
+
+
+            public /* synthetic */ void lambda$new$0(int i, ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+            if (i == this.activeIndex) {
+                onImageUpdated(imageReceiver);
+            }
+        }
+
+
+        public static /* synthetic */ void lambda$new$7(View view) {
+        if (MediaController.getInstance().isDownloadingCurrentMessage()) {
+            return;
+        }
+        kh4.c(view, "player_toggle");
+        if (MediaController.getInstance().isMessagePaused()) {
+            MediaController.getInstance().playMessage(MediaController.getInstance().getPlayingMessageObject());
+        } else {
+            MediaController.getInstance().lambda$startAudioAgain$6(MediaController.getInstance().getPlayingMessageObject());
+        }
+    }
+
+
+        public /* synthetic */ void lambda$showMenuOptions$41(ItemOptions itemOptions, View view) {
+        itemOptions.dismiss();
+        onSubItemClick(6);
     }
 }

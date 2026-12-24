@@ -340,4 +340,9 @@ public class NativeInstance {
     public native boolean hasVideoCapturer();
     public native void setConferenceCallId(long call_id);
     public static native String[] getAllVersions();
+
+
+        public /* synthetic */ void lambda$onNetworkStateUpdated$0(boolean z, boolean z2) {
+        this.onStateUpdatedListener.onStateUpdated(z ? 1 : 0, z2);
+    }
 }

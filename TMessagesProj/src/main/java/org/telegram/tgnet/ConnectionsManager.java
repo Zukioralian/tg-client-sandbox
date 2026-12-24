@@ -81,6 +81,33 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import javax.net.ssl.SSLException;
+import org.telegram.ui.Opexgram.a01;
+import org.telegram.ui.Opexgram.b01;
+import org.telegram.ui.Opexgram.bj;
+import org.telegram.ui.Opexgram.g30;
+import org.telegram.ui.Opexgram.gb1;
+import org.telegram.ui.Opexgram.js0;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.li7;
+import org.telegram.ui.Opexgram.n;
+import org.telegram.ui.Opexgram.nb4;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oz0;
+import org.telegram.ui.Opexgram.rk0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.rs0;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Opexgram.w;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.Set;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.AppGlobalConfig;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Opexgram.cd4;
+import org.telegram.ui.Opexgram.xz0;
 public class ConnectionsManager extends BaseController {
 
     public final static int ConnectionTypeGeneric = 1;
@@ -196,7 +223,7 @@ public class ConnectionsManager extends BaseController {
     private static HashMap<String, ResolvedDomain> dnsCache = new HashMap<>();
 
     private static int lastClassGuid = 1;
-    
+
     private static final ConnectionsManager[] Instance = new ConnectionsManager[UserConfig.MAX_ACCOUNT_COUNT];
     public static ConnectionsManager getInstance(int num) {
         ConnectionsManager localInstance = Instance[num];
@@ -1599,4 +1626,104 @@ public class ConnectionsManager extends BaseController {
     public static native byte[] nativeTestGenerateClientHello(String domain);
 
 
+
+
+public static void g(java.util.concurrent.Executor p0, org.telegram.messenger.Utilities.Callback2 p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        org.telegram.tgnet.ConnectionsManager.lambda$sendRequestTyped$3(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$onSessionCreated$15(int i) {
+        AccountInstance.getInstance(i).getMessagesController().getDifference();
+    }
+
+
+    public static /* synthetic */ void lambda$onUpdate$14(int i) {
+        AccountInstance.getInstance(i).getMessagesController().updateTimerProc();
+    }
+
+
+    public static /* synthetic */ void lambda$onLogout$17(int i) {
+        AccountInstance accountInstance = AccountInstance.getInstance(i);
+        if (accountInstance.getUserConfig().getClientUserId() != 0) {
+            accountInstance.getUserConfig().clearConfig();
+            accountInstance.getMessagesController().performLogout(0);
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$sendRequestTyped$3(Executor executor, Utilities.Callback2 callback2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (executor != null) {
+            executor.execute(new d01(callback2, tLObject, tL_error, (byte) 0));
+        } else {
+            callback2.run(tLObject, tL_error);
+        }
+    }
+
+
+        public static void lambda$sendRequestInternal$7(RequestDelegate requestDelegate, RequestDelegateTimestamp requestDelegateTimestamp) {
+        Set set = cd4.a;
+        TLRPC.TL_error tL_error = new TLRPC.TL_error();
+        tL_error.code = 400;
+        tL_error.text = li7.a(-51700542084648L);
+        if (requestDelegate != null) {
+            requestDelegate.run(null, tL_error);
+        } else if (requestDelegateTimestamp != null) {
+            requestDelegateTimestamp.run(null, tL_error, 0L);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$onIntegrityCheckClassic$28(int i, String str, String str2, int i2) {
+        long currentTimeMillis = System.currentTimeMillis();
+        StringBuilder sb = new StringBuilder("account");
+        sb.append(i);
+        sb.append(": server requests integrity classic check with project = ");
+        sb.append(str);
+        sb.append(" nonce = ");
+        of4.u(str2, sb);
+        try {
+            IntegrityManagerFactory.create(ApplicationLoader.applicationContext).requestIntegrityToken(IntegrityTokenRequest.builder().setNonce(str2).setCloudProjectNumber(Long.parseLong(str)).build()).addOnSuccessListener(new xz0(i, i2, currentTimeMillis, str2)).addOnFailureListener(new xz0(i, i2, currentTimeMillis, str2));
+        } catch (Exception unused) {
+            FileLog.d("account" + i + ": integrity check failes to parse project id");
+            native_receivedIntegrityCheckClassic(i, i2, str2, "PLAYINTEGRITY_FAILED_EXCEPTION_NOPROJECT");
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$cancelRequest$10(Runnable runnable) {
+        Utilities.stageQueue.postRunnable(runnable);
+    }
+
+
+        public static /* synthetic */ void lambda$getHostByName$21(String str, long j) {
+        ResolvedDomain resolvedDomain = dnsCache.get(str);
+        if (resolvedDomain != null && SystemClock.elapsedRealtime() - resolvedDomain.ttl < 300000) {
+            native_onHostNameResolved(str, j, resolvedDomain.getAddress());
+            return;
+        }
+        ResolveHostByNameTask resolveHostByNameTask = resolvingHostnameTasks.get(str);
+        if (resolveHostByNameTask == null) {
+            resolveHostByNameTask = new ResolveHostByNameTask(str);
+            try {
+                resolveHostByNameTask.executeOnExecutor(DNS_THREAD_POOL_EXECUTOR, null, null, null);
+                resolvingHostnameTasks.put(str, resolveHostByNameTask);
+            } catch (Throwable th) {
+                FileLog.e(th);
+                native_onHostNameResolved(str, j, "");
+                return;
+            }
+        }
+        resolveHostByNameTask.addAddress(j);
+    }
+
+
+        public /* synthetic */ void lambda$discardConnection$0(int i, int i2) {
+        native_discardConnection(this.currentAccount, i, i2);
+    }
+
+
+        public static /* synthetic */ void lambda$onUpdateConfig$22(int i, TLRPC.TL_config tL_config) {
+        AccountInstance.getInstance(i).getMessagesController().updateConfig(tL_config);
+    }
 }

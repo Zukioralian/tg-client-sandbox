@@ -134,4 +134,8 @@ public final /* synthetic */ class m7 implements Utilities.CallbackReturn {
     public /* synthetic */ m7(byte b) {
         this.a = b;
     }
+
+    public /* synthetic */ m7(lm4 lm4Var) {
+        this.a = (byte) 23;
+    }
 }

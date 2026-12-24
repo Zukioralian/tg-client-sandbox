@@ -309,4 +309,9 @@ public class ArchivedStickerSetCell extends FrameLayout implements Checkable {
         void onCheckedChanged(ArchivedStickerSetCell cell, boolean isChecked);
     }
     //endregion
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        toggle();
+    }
 }

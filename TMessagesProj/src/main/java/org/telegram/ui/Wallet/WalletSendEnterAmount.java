@@ -1015,7 +1015,7 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return createTitle();
     }
 
@@ -2220,11 +2220,11 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 

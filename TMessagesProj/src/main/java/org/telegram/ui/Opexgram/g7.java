@@ -83,7 +83,7 @@ public final class g7 implements in1 {
                     b = b5;
                     b2 = bArr[i7];
                     int i9 = b2 & 255;
-                    if (this.l != 512 || (((65280 | ((((byte) i9) & 255) == true ? 1 : 0)) == true ? 1 : 0) & 65526) != 65520) {
+                    if (this.l != 512 || (((65280 | ((((byte) i9) & 255)))) & 65526) != 65520) {
                         r4 = i6;
                     } else {
                         if (this.n) {
@@ -146,7 +146,7 @@ public final class g7 implements in1 {
                                                 break;
                                             }
                                             byte b7 = bArr5[i16];
-                                            if ((((65280 | ((b7 & 255) == true ? 1 : 0)) == true ? 1 : 0) & 65526) == 65520 && ((b7 & 8) >> 3) == f) {
+                                            if ((((65280 | ((b7 & 255)))) & 65526) == 65520 && ((b7 & 8) >> 3) == f) {
                                                 break;
                                             }
                                         }

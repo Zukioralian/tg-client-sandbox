@@ -54,7 +54,7 @@ public final class cs4 {
         this.n = new float[2];
         this.o = new int[2];
         int i = SharedConfig.getDevicePerformanceClass() == 0 ? 400 : 1200;
-        this.a = i;
+        this.a = (short) (i);
         this.b = new zr4[i];
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);

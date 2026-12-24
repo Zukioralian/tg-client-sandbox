@@ -269,6 +269,25 @@ import java.util.concurrent.atomic.AtomicReference;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.core.BitwiseUtils;
+import org.telegram.ui.Opexgram.c75;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.tk0;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.Iterator;
+import org.telegram.ui.Cells.BaseCell;
+import org.telegram.ui.Cells.TextSelectionHelper;
+import org.telegram.ui.Components.VideoPlayer;
 
 public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate, ImageReceiver.ImageReceiverDelegate,
         DownloadController.FileDownloadProgressListener, TextSelectionHelper.SelectableView,
@@ -975,7 +994,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         public int selectorDrawableColor;
         public Drawable selectorDrawable;
         public PollButtonDrawable pollButtonDrawable;
-        
+
         AvatarDrawable avatarDrawable;
         ImageReceiver avatarImageReceiver;
 
@@ -15415,12 +15434,12 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         if (!currentMessageObject.isDice()) {
             return false;
         }
-        
+
         Drawable drawable = photoImage.getDrawable();
         if (!(drawable instanceof RLottieDiceDrawable)) {
             return false;
         }
-        
+
         RLottieDiceDrawable lottieDrawable = (RLottieDiceDrawable) drawable;
         String emoji = currentMessageObject.getDiceEmoji();
         TLRPC.TL_messages_stickerSet stickerSet = MediaDataController.getInstance(currentAccount).getStickerSetByEmojiOrName(emoji);
@@ -15428,7 +15447,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             MediaDataController.getInstance(currentAccount).loadStickersByEmojiOrName(emoji, true, true);
             return false;
         }
-        
+
         int value = currentMessageObject.getDiceValue();
         if ("\uD83C\uDFB0".equals(currentMessageObject.getDiceEmoji())) {
             if (value >= 0 && value <= 64) {
@@ -23616,7 +23635,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     public float getEventX(MotionEvent event) {
         return event.getX();
     }
-    
+
     public float getEventY(MotionEvent event) {
         return event.getY() - starsPriceTopPadding - topicSeparatorTopPadding - suggestionOfferTopPadding;
     }
@@ -24649,8 +24668,8 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
 
     private TL_stars.StarGift instantViewTypeIsGiftAuction;
 
-    
-    
+
+
     private static boolean isSmallImageLinkPreviewType(String type) {
         return "app".equals(type) || "profile".equals(type) ||
                 "article".equals(type) || "telegram_bot".equals(type) || "telegram_botinvite".equals(type) ||
@@ -24659,7 +24678,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 "telegram_livestream".equals(type) || "telegram_channel_boost".equals(type) || "telegram_group_boost".equals(type) ||
                 "telegram_aicomposetone".equals(type);
     }
-    
+
     public boolean getPollAddButtonBounds(Rect bounds) {
         if (poll != null && poll.addButtonDrawable != null && poll.allowAdding) {
             bounds.set(poll.addButtonDrawable.getBounds());
@@ -24677,5 +24696,11 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             bitmap.recycle();
             blurredPhotoImage.setImageBitmap((Bitmap) null);
         }
+    }
+
+
+    public /* synthetic */ void lambda$startRevealMedia$13(ValueAnimator valueAnimator) {
+        this.mediaSpoilerRevealProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        invalidate();
     }
 }

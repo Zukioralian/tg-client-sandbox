@@ -1000,4 +1000,47 @@ public final class WebProxyTransport implements ForegroundDetector.Listener {
             value = path.isEmpty() ? host : host + "/" + path;
         }
     }
+
+
+        public void lambda$onWebMessage$4(byte[] bArr) {
+        int i = 0;
+        while (i < bArr.length) {
+            if (bArr.length - i < 8) {
+                failCarrier();
+                return;
+            }
+            int i2 = bArr[i] & 255;
+            int i3 = ((bArr[i + 1] & 255) << 16) | ((bArr[i + 2] & 255) << 8) | (bArr[i + 3] & 255);
+            long j = ((bArr[i + 4] & 255) << 24) | ((bArr[i + 5] & 255) << 16) | ((bArr[i + 6] & 255) << 8) | (bArr[i + 7] & 255);
+            int i4 = i + 8;
+            long j2 = i4 + j;
+            if (j > 1048576 || j2 > bArr.length) {
+                failCarrier();
+                return;
+            }
+            int i5 = (int) j;
+            byte[] bArr2 = new byte[i5];
+            System.arraycopy(bArr, i4, bArr2, 0, i5);
+            if (!processFrame(i2, i3, bArr2)) {
+                failCarrier();
+                return;
+            }
+            i = (int) j2;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$onWebMessage$3(String str) {
+        try {
+            byte[] decode = Base64.decode(str.substring(14), 2);
+            if (decode.length < 8 || decode.length > 1048584) {
+                failCarrier();
+            } else {
+                lambda$onWebMessage$4(decode);
+            }
+        } catch (IllegalArgumentException e) {
+            FileLog.e(e);
+            failCarrier();
+        }
+    }
 }

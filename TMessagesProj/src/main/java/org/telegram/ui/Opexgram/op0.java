@@ -72,7 +72,7 @@ public final /* synthetic */ class op0 implements Runnable {
                     long elapsedRealtime = SystemClock.elapsedRealtime();
                     FileLoader fileLoader = FileLoader.getInstance(sp0Var.a);
                     ArrayList arrayList2 = new ArrayList();
-                    for (Map.Entry entry : sp0Var.h.entrySet()) {
+                    for (Map.Entry entry : ((Map<?, ?>) sp0Var.h).entrySet()) {
                         if (elapsedRealtime - ((Long) entry.getValue()).longValue() >= 5000 && !fileLoader.isLoadingFile((String) entry.getKey())) {
                             FileLog.e("ChatExport: FileLoader is no longer loading " + ((String) entry.getKey()) + " and never said so; resolving it from disk");
                             arrayList2.add((String) entry.getKey());

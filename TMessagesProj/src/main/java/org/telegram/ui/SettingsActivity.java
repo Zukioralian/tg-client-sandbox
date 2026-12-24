@@ -150,6 +150,9 @@ import java.util.Set;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.dl5;
+import org.telegram.ui.Opexgram.js5;
 
 public class SettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate, MainTabsActivity.TabFragmentDelegate, FactorAnimator.Target {
 
@@ -1820,5 +1823,20 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             listView.adapter.update(true);
         });
         showDialog(builder.create());
+    }
+
+
+        public /* synthetic */ void lambda$didUploadPhoto$19(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new js5((Object) this, (Object) tL_error, (Object) tLObject, (Object) str, (byte) 0));
+    }
+
+
+        public /* synthetic */ void lambda$onClick$14(TLRPC.TL_attachMenuBot tL_attachMenuBot, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dl5(this, tL_attachMenuBot, (byte) 12));
+    }
+
+
+        public /* synthetic */ void lambda$createView$3(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        updateAvatarHide();
     }
 }

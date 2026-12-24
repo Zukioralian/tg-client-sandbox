@@ -54,7 +54,7 @@ public final class k55 implements xs1 {
         int i;
         long j;
         int i2;
-        int r4;
+        boolean r4;
         int i3;
         long j2;
         in1 in1Var;
@@ -146,7 +146,7 @@ public final class k55 implements xs1 {
             i = i4;
             j = 0;
             i2 = 4;
-            r4 = 1;
+            r4 = true;
             i3 = 0;
         } else {
             this.k = true;
@@ -156,7 +156,7 @@ public final class k55 implements xs1 {
                 i2 = 4;
                 i = i4;
                 i3 = 0;
-                r4 = 1;
+                r4 = true;
                 fy1 fy1Var = new fy1(new do9(), new pr1(qg6Var), j7, 1 + j7, 0L, length, 188L, 1000);
                 this.i = fy1Var;
                 this.j.seekMap(fy1Var.a);
@@ -164,7 +164,7 @@ public final class k55 implements xs1 {
                 i = i4;
                 j = 0;
                 i2 = 4;
-                r4 = 1;
+                r4 = true;
                 i3 = 0;
                 this.j.seekMap(new ks(j7));
             }

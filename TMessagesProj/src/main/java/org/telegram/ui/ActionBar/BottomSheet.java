@@ -2725,4 +2725,13 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
     protected WindowInsetsCompat onApplyWindowInsetsToRoot(@NonNull View v, @NonNull WindowInsetsCompat insets) {
         return insets;
     }
+
+
+        public void lambda$new$0() {
+        /*
+            Method dump skipped, instructions count: 360
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.ActionBar.BottomSheet.lambda$new$0():void");
+    }
 }

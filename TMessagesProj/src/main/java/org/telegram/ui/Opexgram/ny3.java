@@ -8,7 +8,7 @@ public final class ny3 {
     /* JADX WARN: Multi-variable type inference failed */
     public ny3(int i, int i2, int i3) {
         this.a = i;
-        this.b = i2;
+        this.b = (byte) (i2);
         this.c = i3;
     }
 }

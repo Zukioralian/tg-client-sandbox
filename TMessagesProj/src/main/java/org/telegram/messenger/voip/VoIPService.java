@@ -170,6 +170,14 @@ import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.ui.Opexgram.f86;
+import org.telegram.ui.Opexgram.h05;
+import org.telegram.ui.Opexgram.ny6;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oy6;
+import org.telegram.ui.Opexgram.py6;
+import org.telegram.ui.Opexgram.th1;
+import org.telegram.ui.Opexgram.w80;
 
 @SuppressLint("NewApi")
 public class VoIPService extends Service implements SensorEventListener, AudioManager.OnAudioFocusChangeListener, NotificationCenter.NotificationCenterDelegate, VoIPServiceState {
@@ -6169,4 +6177,201 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 		}
 		return 0;
 	}
+
+
+        public /* synthetic */ void lambda$startConferenceGroupCall$59(Runnable runnable) {
+        ConferenceCall conferenceCall = this.conference;
+        if (conferenceCall != null) {
+            conferenceCall.generateAddSelfBlock();
+            runnable.run();
+            for (int i = 0; i < 2; i++) {
+                NativeInstance nativeInstance = this.tgVoip[i];
+                if (nativeInstance != null) {
+                    nativeInstance.setConferenceCallId(this.conference.getCallId());
+                }
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$startScreenCapture$61(TLRPC.Updates updates) {
+        if (this.tgVoip[1] != null) {
+            long selfId = getSelfId();
+            int size = updates.updates.size();
+            for (int i = 0; i < size; i++) {
+                TLRPC.Update update = updates.updates.get(i);
+                if (update instanceof TL_update.TL_updateGroupCallConnection) {
+                    TL_update.TL_updateGroupCallConnection tL_updateGroupCallConnection = (TL_update.TL_updateGroupCallConnection) update;
+                    if (tL_updateGroupCallConnection.presentation) {
+                        this.tgVoip[1].setJoinResponsePayload(tL_updateGroupCallConnection.params.data);
+                    }
+                } else if (update instanceof TL_update.TL_updateGroupCallParticipants) {
+                    TL_update.TL_updateGroupCallParticipants tL_updateGroupCallParticipants = (TL_update.TL_updateGroupCallParticipants) update;
+                    int size2 = tL_updateGroupCallParticipants.participants.size();
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 < size2) {
+                            TLRPC.GroupCallParticipant groupCallParticipant = tL_updateGroupCallParticipants.participants.get(i2);
+                            if (MessageObject.getPeerId(groupCallParticipant.peer) == selfId) {
+                                TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo = groupCallParticipant.presentation;
+                                if (tL_groupCallParticipantVideo != null) {
+                                    if ((tL_groupCallParticipantVideo.flags & 2) != 0) {
+                                        this.mySource[1] = tL_groupCallParticipantVideo.audio_source;
+                                    } else {
+                                        int size3 = tL_groupCallParticipantVideo.source_groups.size();
+                                        for (int i3 = 0; i3 < size3; i3++) {
+                                            TLRPC.TL_groupCallParticipantVideoSourceGroup tL_groupCallParticipantVideoSourceGroup = groupCallParticipant.presentation.source_groups.get(i3);
+                                            if (tL_groupCallParticipantVideoSourceGroup.sources.size() > 0) {
+                                                this.mySource[1] = tL_groupCallParticipantVideoSourceGroup.sources.get(0).intValue();
+                                            }
+                                        }
+                                    }
+                                }
+                            } else {
+                                i2++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+        public void lambda$createGroupInstance$76(boolean z, boolean z2) {
+        ChatObject.Call call;
+        if (z2 || isRtmpStreamCall()) {
+            return;
+        }
+        if (!z) {
+            stopBroadcastListenerSession();
+            return;
+        }
+        NativeInstance nativeInstance = this.tgVoip[0];
+        if (this.broadcastListenerSession != null || nativeInstance == null || (call = this.groupCall) == null) {
+            return;
+        }
+        BroadcastListenerSession broadcastListenerSession = new BroadcastListenerSession(this.currentAccount, call.getInputGroupCall(), getStreamDatacenterId(), nativeInstance, new f86(this, call, nativeInstance, (byte) 3));
+        this.broadcastListenerSession = broadcastListenerSession;
+        broadcastListenerSession.setNetworkClass(ApplicationLoader.isConnectedToWiFi());
+        updateBroadcastVideoRequests();
+        this.broadcastListenerSession.start();
+    }
+
+
+        public /* synthetic */ void lambda$startGroupCall$32(int i, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = 0;
+        if (tLObject == null) {
+            AndroidUtilities.runOnUIThread(new py6(this, tL_error, b));
+            return;
+        }
+        AndroidUtilities.runOnUIThread(new ny6(this, i, b));
+        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        long selfId = getSelfId();
+        int size = updates.updates.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            TLRPC.Update update = updates.updates.get(i2);
+            if (update instanceof TL_update.TL_updateGroupCallParticipants) {
+                TL_update.TL_updateGroupCallParticipants tL_updateGroupCallParticipants = (TL_update.TL_updateGroupCallParticipants) update;
+                int size2 = tL_updateGroupCallParticipants.participants.size();
+                int i3 = 0;
+                while (true) {
+                    if (i3 < size2) {
+                        TLRPC.GroupCallParticipant groupCallParticipant = tL_updateGroupCallParticipants.participants.get(i3);
+                        if (MessageObject.getPeerId(groupCallParticipant.peer) == selfId) {
+                            AndroidUtilities.runOnUIThread(new oy6(this, groupCallParticipant, b));
+                            if (BuildVars.LOGS_ENABLED) {
+                                w80.p(groupCallParticipant.source, new StringBuilder("join source = "));
+                            }
+                        } else {
+                            i3++;
+                        }
+                    }
+                }
+            } else if (update instanceof TL_update.TL_updateGroupCallConnection) {
+                TL_update.TL_updateGroupCallConnection tL_updateGroupCallConnection = (TL_update.TL_updateGroupCallConnection) update;
+                if (!tL_updateGroupCallConnection.presentation) {
+                    this.myParams = tL_updateGroupCallConnection.params;
+                }
+            }
+        }
+        MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396(updates, false);
+        AndroidUtilities.runOnUIThread(new h05((byte) 17, (Object) this, z));
+        startGroupCheckShortpoll();
+    }
+
+
+        public /* synthetic */ void lambda$startGroupCall$24(TL_update.TL_updateGroupCall tL_updateGroupCall) {
+        if (sharedInstance == null) {
+            return;
+        }
+        TLRPC.GroupCall groupCall = this.groupCall.call;
+        TLRPC.GroupCall groupCall2 = tL_updateGroupCall.call;
+        groupCall.access_hash = groupCall2.access_hash;
+        groupCall.id = groupCall2.id;
+        MessagesController messagesController = MessagesController.getInstance(this.currentAccount);
+        ChatObject.Call call = this.groupCall;
+        messagesController.putGroupCall(call.chatId, call);
+        startGroupCall(0, null, false);
+    }
+
+
+        public /* synthetic */ void lambda$acknowledgeCall$12(TLObject tLObject, TLRPC.TL_error tL_error, boolean z) {
+        if (sharedInstance != null) {
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.w("receivedCall response = " + tLObject);
+            }
+            if (tL_error != null) {
+                if (BuildVars.LOGS_ENABLED) {
+                    FileLog.e("error on receivedCall: " + tL_error);
+                }
+                stopSelf();
+                return;
+            }
+            if (USE_CONNECTION_SERVICE) {
+                ContactsController contactsController = ContactsController.getInstance(this.currentAccount);
+                TLRPC.User user = this.user;
+                contactsController.createOrUpdateConnectionServiceContact(user.id, user.first_name, user.last_name);
+                ((TelecomManager) getSystemService("telecom")).addNewIncomingCall(addAccountToTelecomManager(), of4.k(1, "call_type"));
+            }
+            if (z) {
+                startRinging();
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$startConferenceGroupCall$58(String str, int i, boolean z) {
+        TL_phone.joinGroupCall joingroupcall = new TL_phone.joinGroupCall();
+        joingroupcall.muted = this.micMute;
+        joingroupcall.video_stopped = this.videoState[0] != 2;
+        ConferenceCall conferenceCall = this.conference;
+        if (conferenceCall != null) {
+            joingroupcall.call = conferenceCall.inputGroupCall;
+            joingroupcall.flags |= 8;
+            joingroupcall.public_key = conferenceCall.getMyPublicKey();
+            joingroupcall.block = this.conference.getLastBlock();
+        } else {
+            ChatObject.Call call = this.groupCall;
+            if (call != null) {
+                joingroupcall.call = call.getInputGroupCall();
+            }
+        }
+        TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
+        joingroupcall.params = tL_dataJSON;
+        tL_dataJSON.data = str;
+        if (!TextUtils.isEmpty(this.joinHash)) {
+            joingroupcall.invite_hash = this.joinHash;
+            joingroupcall.flags |= 2;
+        }
+        TLRPC.InputPeer inputPeer = this.groupCallPeer;
+        if (inputPeer != null) {
+            joingroupcall.join_as = inputPeer;
+        } else {
+            TLRPC.TL_inputPeerUser tL_inputPeerUser = new TLRPC.TL_inputPeerUser();
+            joingroupcall.join_as = tL_inputPeerUser;
+            tL_inputPeerUser.user_id = AccountInstance.getInstance(this.currentAccount).getUserConfig().getClientUserId();
+        }
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(joingroupcall, new th1(i, str, this, z));
+    }
 }

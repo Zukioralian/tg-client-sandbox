@@ -140,7 +140,7 @@ public final class m2 extends AbstractCollection {
                 try {
                     return super.remove(obj);
                 } catch (UnsupportedOperationException unused) {
-                    for (Map.Entry entry2 : abstractMap.entrySet()) {
+                    for (Map.Entry entry2 : ((Map<?, ?>) abstractMap).entrySet()) {
                         if (nx8.a(obj, entry2.getValue())) {
                             abstractMap.remove(entry2.getKey());
                             return true;
@@ -153,7 +153,7 @@ public final class m2 extends AbstractCollection {
                 try {
                     return super.remove(obj);
                 } catch (UnsupportedOperationException unused2) {
-                    for (Map.Entry entry3 : a2Var.entrySet()) {
+                    for (Map.Entry entry3 : ((Map<?, ?>) a2Var).entrySet()) {
                         if (j79.a(obj, entry3.getValue())) {
                             a2Var.remove(entry3.getKey());
                             return true;
@@ -166,7 +166,7 @@ public final class m2 extends AbstractCollection {
                 try {
                     return super.remove(obj);
                 } catch (UnsupportedOperationException unused3) {
-                    for (Map.Entry entry4 : a2Var2.entrySet()) {
+                    for (Map.Entry entry4 : ((Map<?, ?>) a2Var2).entrySet()) {
                         if (n99.a(obj, entry4.getValue())) {
                             a2Var2.remove(entry4.getKey());
                             return true;
@@ -191,7 +191,7 @@ public final class m2 extends AbstractCollection {
                     return super.removeAll(collection);
                 } catch (UnsupportedOperationException unused) {
                     HashSet hashSet = new HashSet();
-                    for (Map.Entry entry : abstractMap.entrySet()) {
+                    for (Map.Entry entry : ((Map<?, ?>) abstractMap).entrySet()) {
                         if (collection.contains(entry.getValue())) {
                             hashSet.add(entry.getKey());
                         }
@@ -211,7 +211,7 @@ public final class m2 extends AbstractCollection {
                     throw null;
                 } catch (UnsupportedOperationException unused2) {
                     HashSet hashSet2 = new HashSet();
-                    for (Map.Entry entry2 : a2Var.entrySet()) {
+                    for (Map.Entry entry2 : ((Map<?, ?>) a2Var).entrySet()) {
                         if (collection.contains(entry2.getValue())) {
                             hashSet2.add(entry2.getKey());
                         }
@@ -227,7 +227,7 @@ public final class m2 extends AbstractCollection {
                     throw null;
                 } catch (UnsupportedOperationException unused3) {
                     HashSet hashSet3 = new HashSet();
-                    for (Map.Entry entry3 : a2Var2.entrySet()) {
+                    for (Map.Entry entry3 : ((Map<?, ?>) a2Var2).entrySet()) {
                         if (collection.contains(entry3.getValue())) {
                             hashSet3.add(entry3.getKey());
                         }
@@ -249,7 +249,7 @@ public final class m2 extends AbstractCollection {
                     return super.retainAll(collection);
                 } catch (UnsupportedOperationException unused) {
                     HashSet hashSet = new HashSet();
-                    for (Map.Entry entry : abstractMap.entrySet()) {
+                    for (Map.Entry entry : ((Map<?, ?>) abstractMap).entrySet()) {
                         if (collection.contains(entry.getValue())) {
                             hashSet.add(entry.getKey());
                         }
@@ -269,7 +269,7 @@ public final class m2 extends AbstractCollection {
                     throw null;
                 } catch (UnsupportedOperationException unused2) {
                     HashSet hashSet2 = new HashSet();
-                    for (Map.Entry entry2 : a2Var.entrySet()) {
+                    for (Map.Entry entry2 : ((Map<?, ?>) a2Var).entrySet()) {
                         if (collection.contains(entry2.getValue())) {
                             hashSet2.add(entry2.getKey());
                         }
@@ -285,7 +285,7 @@ public final class m2 extends AbstractCollection {
                     throw null;
                 } catch (UnsupportedOperationException unused3) {
                     HashSet hashSet3 = new HashSet();
-                    for (Map.Entry entry3 : a2Var2.entrySet()) {
+                    for (Map.Entry entry3 : ((Map<?, ?>) a2Var2).entrySet()) {
                         if (collection.contains(entry3.getValue())) {
                             hashSet3.add(entry3.getKey());
                         }

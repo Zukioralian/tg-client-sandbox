@@ -14000,4 +14000,25 @@ public class MessageObject {
         }
         return total;
     }
+
+
+        public static /* synthetic */ int lambda$addEntitiesToText$2(TLRPC.MessageEntity messageEntity, TLRPC.MessageEntity messageEntity2) {
+        int i = messageEntity.offset;
+        int i2 = messageEntity2.offset;
+        if (i > i2) {
+            return 1;
+        }
+        return i < i2 ? -1 : 0;
+    }
+
+
+        public /* synthetic */ void lambda$loadAnimatedEmojiDocument$0(TLRPC.Document document) {
+        this.emojiAnimatedSticker = document;
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.animatedEmojiDocumentLoaded, this);
+    }
+
+
+        public static /* synthetic */ int lambda$handleFoundWords$3(String str, String str2) {
+        return str2.length() - str.length();
+    }
 }

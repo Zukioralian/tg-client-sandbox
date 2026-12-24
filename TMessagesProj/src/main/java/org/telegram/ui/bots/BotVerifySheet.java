@@ -417,4 +417,12 @@ public class BotVerifySheet {
             .show();
     }
 
+
+
+        public static /* synthetic */ void lambda$openRemoveVerify$6(boolean[] zArr, TLObject tLObject, Utilities.Callback callback) {
+        zArr[0] = false;
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            callback.run(Boolean.TRUE);
+        }
+    }
 }

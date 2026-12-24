@@ -1070,4 +1070,31 @@ public class SiblingRecyclerPagerLayout extends FrameLayout implements NestedScr
         getViewTreeObserver().removeOnPreDrawListener(preDrawListener);
         super.onDetachedFromWindow();
     }
+
+
+        public /* synthetic */ boolean lambda$new$0() {
+        SiblingRecyclerPagerLayout siblingRecyclerPagerLayout;
+        RecyclerView recyclerView;
+        if (!this.debugLoggingEnabled || this.debugTraceFrames <= 0) {
+            siblingRecyclerPagerLayout = this;
+        } else {
+            siblingRecyclerPagerLayout = this;
+            siblingRecyclerPagerLayout.debugEvent("PRE_DRAW_BEFORE", null, 0, 0, true);
+        }
+        siblingRecyclerPagerLayout.onPagerChanged();
+        if (siblingRecyclerPagerLayout.alignBoundaryPending && (recyclerView = siblingRecyclerPagerLayout.commonView) != null && !recyclerView.isComputingLayout()) {
+            float nativeBoundaryTop = siblingRecyclerPagerLayout.nativeBoundaryTop();
+            if (!Float.isInfinite(nativeBoundaryTop)) {
+                siblingRecyclerPagerLayout.alignBoundaryPending = false;
+                siblingRecyclerPagerLayout.scrollOther(siblingRecyclerPagerLayout.commonView, Math.round(nativeBoundaryTop - siblingRecyclerPagerLayout.pinTop));
+                siblingRecyclerPagerLayout.updateGeometry();
+            }
+        }
+        if (siblingRecyclerPagerLayout.debugLoggingEnabled && siblingRecyclerPagerLayout.debugTraceFrames > 0) {
+            siblingRecyclerPagerLayout.debugEvent("PRE_DRAW_AFTER", null, 0, 0, true);
+            siblingRecyclerPagerLayout.debugTraceFrames--;
+            siblingRecyclerPagerLayout.debugDrawSequence++;
+        }
+        return true;
+    }
 }

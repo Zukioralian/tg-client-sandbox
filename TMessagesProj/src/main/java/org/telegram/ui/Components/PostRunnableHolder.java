@@ -40,4 +40,10 @@ public class PostRunnableHolder {
         }
         wrappedRunnable.clear();
     }
+
+
+        public /* synthetic */ void lambda$post$0(Runnable runnable) {
+        runnable.run();
+        this.wrappedRunnable.remove(runnable);
+    }
 }

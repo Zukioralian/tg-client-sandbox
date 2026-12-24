@@ -74,7 +74,7 @@ public final class z11 implements y11, b21 {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // y11
     public final void d(int i) {
-        this.d = i;
+        this.d = i != 0;
     }
 
     @Override // b21
@@ -110,7 +110,7 @@ public final class z11 implements y11, b21 {
                 return;
             }
             this.d = true;
-            this.c = i;
+            this.c = (byte) (i);
             Iterator it2 = ((CopyOnWriteArrayList) this.e).iterator();
             while (it2.hasNext()) {
                 wz3 wz3Var2 = (wz3) it2.next();

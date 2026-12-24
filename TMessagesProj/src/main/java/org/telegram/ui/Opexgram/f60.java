@@ -32,7 +32,7 @@ public final /* synthetic */ class f60 implements UsersSelectActivity.FilterUser
     public /* synthetic */ f60(ix4 ix4Var, int i) {
         this.a = (byte) 3;
         this.c = ix4Var;
-        this.b = i;
+        this.b = i != 0;
     }
 
     @Override // m01

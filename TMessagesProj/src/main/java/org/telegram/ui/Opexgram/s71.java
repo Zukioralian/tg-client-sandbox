@@ -71,7 +71,7 @@ public final class s71 extends bv {
         this.k = ni3Var;
         this.m = jl1Var;
         this.n = kf9Var;
-        this.p = (int) j;
+        this.p = (short) ((int) j);
         this.q = (int) j2;
         this.l = wf8Var;
         this.o = new ir5((byte) 6);

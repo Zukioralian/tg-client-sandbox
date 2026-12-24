@@ -370,15 +370,15 @@ public abstract class ip1 {
                                 throw new wo("data bits cannot fit in the QR Code" + qxVar.b + " > " + i8);
                             }
                             for (int i42 = i; i42 < 4 && qxVar.b < i8; i42++) {
-                                qxVar.a(i);
+                                qxVar.a(i != 0);
                             }
-                            boolean z6 = i;
+                            boolean z6 = i != 0;
                             int i43 = qxVar.b & 7;
                             if (i43 > 0) {
                                 while (i43 < i21) {
                                     qxVar.a(z6);
                                     i43++;
-                                    z6 = 0;
+                                    z6 = false;
                                 }
                             }
                             int e2 = i41 - qxVar.e();

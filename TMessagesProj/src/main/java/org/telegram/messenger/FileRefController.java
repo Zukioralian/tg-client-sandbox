@@ -2367,4 +2367,30 @@ public class FileRefController extends BaseController {
     public static boolean isFileRefErrorCover(String error) {
         return error != null && isFileRefError(error) && error.endsWith("COVER_EXPIRED");
     }
+
+
+        public static /* synthetic */ void lambda$onUpdateObjectReference$38(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+
+
+        public static /* synthetic */ void lambda$onUpdateObjectReference$39(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+
+
+        public /* synthetic */ void lambda$onRequestComplete$51(TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        getMediaDataController().replaceStickerSet(tL_messages_stickerSet);
+    }
+
+
+        public static /* synthetic */ void lambda$onUpdateObjectReference$40(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+
+
+        public static /* synthetic */ void lambda$onUpdateObjectReference$41(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+
+
+        public /* synthetic */ void lambda$onRequestComplete$48(TLRPC.User user) {
+        getMessagesController().putUser(user, false);
+    }
 }

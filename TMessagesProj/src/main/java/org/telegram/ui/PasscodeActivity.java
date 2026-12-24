@@ -94,6 +94,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.concurrent.atomic.AtomicBoolean;
+import android.view.KeyEvent;
 
 public class PasscodeActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
     public final static int TYPE_MANAGE_CODE_SETTINGS = 0,
@@ -1377,5 +1378,55 @@ public class PasscodeActivity extends BaseFragment implements NotificationCenter
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+        public static /* synthetic */ void lambda$createView$5(View view, boolean z, Boolean bool) {
+        if (bool.booleanValue()) {
+            ((TextCheckCell) view).setChecked(!z);
+        }
+    }
+
+
+        public /* synthetic */ boolean lambda$createView$11(TextView textView, int i, KeyEvent keyEvent) {
+        int i2 = this.passcodeSetStep;
+        if (i2 == 0) {
+            processNext();
+            return true;
+        }
+        if (i2 != 1) {
+            return false;
+        }
+        processDone();
+        return true;
+    }
+
+
+        public /* synthetic */ void lambda$createView$10(AtomicBoolean atomicBoolean, View view) {
+        atomicBoolean.set(!atomicBoolean.get());
+        int selectionStart = this.passwordEditText.getSelectionStart();
+        int selectionEnd = this.passwordEditText.getSelectionEnd();
+        this.passwordEditText.setInputType((atomicBoolean.get() ? 144 : 128) | 1);
+        this.passwordEditText.setSelection(selectionStart, selectionEnd);
+        ThemeBind.colorFilter(this.passwordButton, atomicBoolean.get() ? Theme.key_windowBackgroundWhiteInputFieldActivated : Theme.key_windowBackgroundWhiteHintText, PorterDuff.Mode.SRC_ATOP);
+    }
+
+
+        public /* synthetic */ void lambda$createView$9(View view, boolean z) {
+        this.outlinePasswordView.animateSelection(z ? 1.0f : 0.0f);
+    }
+
+
+        public /* synthetic */ void lambda$createView$13(View view) {
+        int i = this.type;
+        if (i != 1) {
+            if (i == 2) {
+                processDone();
+            }
+        } else if (this.passcodeSetStep == 0) {
+            processNext();
+        } else {
+            processDone();
+        }
     }
 }

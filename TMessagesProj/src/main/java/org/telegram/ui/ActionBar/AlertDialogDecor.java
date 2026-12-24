@@ -256,4 +256,9 @@ public class AlertDialogDecor extends AlertDialog {
             return new AlertDialogDecor(context, progressViewStyle, resourcesProvider);
         }
     }
+
+
+        public /* synthetic */ void lambda$show$1(View view) {
+        dismiss();
+    }
 }

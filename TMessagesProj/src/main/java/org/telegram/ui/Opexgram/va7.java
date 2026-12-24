@@ -252,7 +252,7 @@ public final class va7 implements bb7 {
     }
 
     public final boolean k(int i) {
-        if (this.h == i) {
+        if ((this.h ? 1 : 0) == i) {
             return true;
         }
         ya7 ya7Var = this.a.o;

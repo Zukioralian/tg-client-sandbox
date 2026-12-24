@@ -32,7 +32,7 @@ public final class gk5 extends BottomSheetWithRecyclerListView implements nm4 {
         this.topPadding = 0.25f;
         fixNavigationBar();
         this.recyclerListView.setOnItemClickListener((view, position) -> m0(position, view));
-        this.actionBar.setTitle(LocaleController.getString(R.string.OpexgramScheduledGiftsTitle));
+        this.getActionBar().setTitle(LocaleController.getString(R.string.OpexgramScheduledGiftsTitle));
         this.c.update(false);
     }
 

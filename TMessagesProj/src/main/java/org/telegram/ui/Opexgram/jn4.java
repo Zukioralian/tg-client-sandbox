@@ -11,7 +11,7 @@ public final /* synthetic */ class jn4 implements Utilities.Callback {
 
     /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ jn4(int i, int[] iArr) {
-        this.b = i;
+        this.b = (byte) (i);
         this.c = iArr;
     }
 
@@ -45,6 +45,6 @@ public final /* synthetic */ class jn4 implements Utilities.Callback {
     /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ jn4(BulletinFactory bulletinFactory, int i) {
         this.c = bulletinFactory;
-        this.b = i;
+        this.b = (byte) (i);
     }
 }

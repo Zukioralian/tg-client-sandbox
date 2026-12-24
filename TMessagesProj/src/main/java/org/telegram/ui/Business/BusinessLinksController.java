@@ -21,6 +21,12 @@ import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.BulletinFactory;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.a4;
+import org.telegram.ui.Opexgram.d7;
+import org.telegram.ui.Opexgram.l;
+import org.telegram.ui.Opexgram.o;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.tgnet.TLObject;
 
 public class BusinessLinksController {
 
@@ -315,5 +321,35 @@ public class BusinessLinksController {
         }
 
         return null;
+    }
+
+
+public static void f(org.telegram.ui.Business.BusinessLinksController p0, org.telegram.tgnet.tl.TL_account.TL_businessChatLink p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$deleteLinkUndoable$8(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$deleteLinkUndoable$8(TL_account.TL_businessChatLink tL_businessChatLink, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o(this, tLObject, tL_businessChatLink, (byte) 21));
+    }
+
+
+        public /* synthetic */ void lambda$deleteLinkUndoable$9(String str, TL_account.TL_businessChatLink tL_businessChatLink) {
+        TL_account.deleteBusinessChatLink deletebusinesschatlink = new TL_account.deleteBusinessChatLink();
+        deletebusinesschatlink.slug = str;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(deletebusinesschatlink, new wd(this, tL_businessChatLink, (byte) 6));
+    }
+
+
+        public /* synthetic */ void lambda$deleteLinkUndoable$7(TLObject tLObject, TL_account.TL_businessChatLink tL_businessChatLink) {
+        if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+            FileLog.e(new RuntimeException("Unexpected response from server!"));
+            return;
+        }
+        if (this.links.contains(tL_businessChatLink)) {
+            this.links.remove(tL_businessChatLink);
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.businessLinksUpdated, new Object[0]);
+        }
+        saveToCache();
     }
 }

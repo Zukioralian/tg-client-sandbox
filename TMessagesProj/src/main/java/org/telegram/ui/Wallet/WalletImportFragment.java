@@ -418,4 +418,22 @@ public class WalletImportFragment extends BaseFragment {
             }
         }
     }
+
+
+        public /* synthetic */ void lambda$rebuildCells$6(int i, WalletWordCell walletWordCell) {
+        int i2 = i + 1;
+        if (i2 < this.cells.size()) {
+            this.cells.get(i2).requestFieldFocus();
+        } else {
+            AndroidUtilities.hideKeyboard(walletWordCell);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$onImportPressed$8(BaseFragment baseFragment) {
+        if ((baseFragment instanceof WalletActivity) && BulletinFactory.canShowBulletin(baseFragment)) {
+            BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.WalletImported), LocaleController.getString(R.string.WalletImportedInfo)).show();
+        }
+        finishFragment();
+    }
 }

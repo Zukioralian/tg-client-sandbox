@@ -109,6 +109,9 @@ import java.util.Arrays;
 import java.util.Collections;
 
 import me.vkryl.android.animator.BoolAnimator;
+import j$.util.Objects;
+import org.telegram.ui.Opexgram.i46;
+import org.telegram.ui.Opexgram.y26;
 
 public class StarsReactionsSheet extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2252,4 +2255,38 @@ public class StarsReactionsSheet extends BottomSheet implements NotificationCent
 
     }
 
+
+
+        public /* synthetic */ void lambda$animate3dIcon$14(LiveCommentsView.LiveCommentView[] liveCommentViewArr, int[] iArr, RectF rectF, View view, ReactionsLayoutInBubble reactionsLayoutInBubble, ReactionsLayoutInBubble.ReactionButton reactionButton) {
+        if (this.liveStories) {
+            LiveCommentsView.LiveCommentView liveCommentView = liveCommentViewArr[0];
+            if (liveCommentView == null) {
+                liveCommentView = this.commentsView.findComment(this.sentMessageId);
+                liveCommentViewArr[0] = liveCommentView;
+            }
+            if (liveCommentView != null) {
+                liveCommentView.setDrawStar(false);
+                liveCommentView.getLocationInWindow(iArr);
+                liveCommentView.getStarLocation(rectF);
+                rectF.offset(iArr[0], iArr[1]);
+                return;
+            }
+            return;
+        }
+        view.getLocationInWindow(iArr);
+        rectF.set(AndroidUtilities.dp(4.0f) + iArr[0] + reactionsLayoutInBubble.x + reactionButton.x, ((reactionButton.height - AndroidUtilities.dp(22.0f)) / 2.0f) + iArr[1] + reactionsLayoutInBubble.y + reactionButton.y, AndroidUtilities.dp(26.0f) + iArr[0] + reactionsLayoutInBubble.x + reactionButton.x, ((AndroidUtilities.dp(22.0f) + reactionButton.height) / 2.0f) + iArr[1] + reactionsLayoutInBubble.y + reactionButton.y);
+    }
+
+
+        public static /* synthetic */ void lambda$new$10(Context context) {
+        Browser.openUrl(context, LocaleController.getString(R.string.StarsReactionTermsLink));
+    }
+
+
+        public /* synthetic */ void lambda$new$5(StarsController.PendingPaidReactions pendingPaidReactions) {
+        this.sending = true;
+        Objects.requireNonNull(pendingPaidReactions);
+        animate3dIcon(new y26(pendingPaidReactions, (byte) 2));
+        AndroidUtilities.runOnUIThread(new i46(this, (byte) 1), 240L);
+    }
 }

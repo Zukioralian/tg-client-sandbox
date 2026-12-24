@@ -35,6 +35,12 @@ import org.telegram.ui.Components.RLottieDrawable;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import android.graphics.Point;
+import android.graphics.drawable.Drawable;
+import android.util.SparseArray;
+import org.telegram.ui.Opexgram.ja;
+import org.telegram.ui.Opexgram.lo1;
+import org.telegram.ui.ActionBar.Theme;
 
 public class EmojiThemes {
 
@@ -891,4 +897,11 @@ public class EmojiThemes {
         //});
     }
 
+
+
+    public static /* synthetic */ void lambda$loadWallpaper$0(ResultCallback resultCallback, long j, WallpaperBitmapHolder wallpaperBitmapHolder) {
+        if (resultCallback != null) {
+            resultCallback.onComplete(new Pair(Long.valueOf(j), wallpaperBitmapHolder));
+        }
+    }
 }

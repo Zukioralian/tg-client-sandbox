@@ -228,4 +228,14 @@ public class WalletTestPhraseFragment extends BaseFragment {
             closeButton.setLayoutParams(lp);
         }
     }
+
+
+        public /* synthetic */ void lambda$createView$2(int i, WalletWordCell walletWordCell) {
+        int i2 = i + 1;
+        if (i2 < this.cells.size()) {
+            this.cells.get(i2).requestFieldFocus();
+        } else {
+            AndroidUtilities.hideKeyboard(walletWordCell);
+        }
+    }
 }

@@ -169,6 +169,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 import me.vkryl.core.BitwiseUtils;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.pe0;
+import org.telegram.ui.Opexgram.zc0;
 
 public class ChatActionCell extends BaseCell implements DownloadController.FileDownloadProgressListener, NotificationCenter.NotificationCenterDelegate, IMessageCell {
     private final static boolean USE_PREMIUM_GIFT_LOCAL_STICKER = false;
@@ -4665,5 +4668,80 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
             return;
         }
         currentMessageObject.markReactionsAsRead();
+    }
+
+
+        public /* synthetic */ void lambda$openGramTransaction$7(TL_wallet.walletTransaction wallettransaction, Runnable runnable) {
+        WalletActivity.openTransactionSheet(getContext(), this.currentAccount, wallettransaction, null, null, null, runnable, this.themeDelegate);
+    }
+
+
+        public /* synthetic */ void lambda$openGramTransaction$6() {
+        ChatActionCellDelegate chatActionCellDelegate = this.delegate;
+        BaseFragment baseFragment = chatActionCellDelegate != null ? chatActionCellDelegate.getBaseFragment() : null;
+        if (baseFragment == null) {
+            baseFragment = LaunchActivity.getSafeLastFragment();
+        }
+        if (baseFragment == null) {
+            return;
+        }
+        baseFragment.presentFragment(new WalletActivity());
+    }
+
+
+        public /* synthetic */ void lambda$onTouchEvent$3() {
+        post(new pe0(this, (byte) 6));
+    }
+
+
+        public /* synthetic */ void lambda$setMessageObject$1() {
+        ChatActionCellDelegate chatActionCellDelegate = this.delegate;
+        if (chatActionCellDelegate != null) {
+            chatActionCellDelegate.onTopicClick(this);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$onTouchEvent$2() {
+        this.isSpoilerRevealing = false;
+        getMessageObject().isSpoilersRevealed = true;
+        List<SpoilerEffect> list = this.giftPremiumText.spoilers;
+        if (list != null) {
+            list.clear();
+        }
+        invalidate();
+    }
+
+
+        public /* synthetic */ void lambda$openPremiumGiftPreview$5(TLRPC.TL_premiumGiftOption tL_premiumGiftOption, String str) {
+        this.delegate.didOpenPremiumGift(this, tL_premiumGiftOption, str, false);
+    }
+
+
+        public /* synthetic */ void lambda$didPressCustomBotButton$12(BaseFragment baseFragment) {
+        TL_payments.TL_resolveStarGiftOffer tL_resolveStarGiftOffer = new TL_payments.TL_resolveStarGiftOffer();
+        tL_resolveStarGiftOffer.offer_msg_id = getMessageObject().getId();
+        tL_resolveStarGiftOffer.decline = true;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequestTyped(tL_resolveStarGiftOffer, new ij(this, baseFragment, (byte) 3));
+    }
+
+
+        public /* synthetic */ void lambda$openPremiumGiftChannel$4(TLRPC.TL_messageActionGiftCode tL_messageActionGiftCode) {
+        this.delegate.didOpenPremiumGiftChannel(this, tL_messageActionGiftCode.slug, false);
+    }
+
+
+        public static /* synthetic */ void lambda$didPressCustomBotButton$10(BaseFragment baseFragment, TLRPC.TL_error tL_error) {
+        BulletinFactory.of(baseFragment).showForError(tL_error);
+    }
+
+
+        public /* synthetic */ void lambda$didPressCustomBotButton$11(BaseFragment baseFragment, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+        if (updates != null) {
+            MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396(updates, false);
+        }
+        if (tL_error != null) {
+            AndroidUtilities.runOnUIThread(new zc0(baseFragment, tL_error, (byte) 5));
+        }
     }
 }

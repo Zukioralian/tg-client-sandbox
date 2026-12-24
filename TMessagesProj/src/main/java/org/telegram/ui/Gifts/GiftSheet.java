@@ -3728,4 +3728,9 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             FileLog.e(e);
         }
     }
+
+
+        public static /* synthetic */ void lambda$new$3(Context context) {
+        new ExplainStarsSheet(context).show();
+    }
 }

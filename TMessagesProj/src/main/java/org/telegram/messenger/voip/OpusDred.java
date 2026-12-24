@@ -22,6 +22,15 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.security.MessageDigest;
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.a01;
+import org.telegram.ui.Opexgram.g30;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.tf4;
+import org.telegram.ui.Opexgram.ti1;
+import org.telegram.ui.Opexgram.ua3;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.tgnet.TLObject;
 
 /**
  * Opus DRED (Deep REDundancy) in calls: every Opus packet carries up to 1 s of neural redundancy, from which a receiver
@@ -357,5 +366,63 @@ public final class OpusDred {
         markSaved(target);
         loaded.delete();
         return true;
+    }
+
+
+public static void a() {
+        org.telegram.messenger.voip.OpusDred.downloadEnded();
+    }
+
+
+public static void k(int p0) {
+        org.telegram.messenger.voip.OpusDred.lambda$prefetch$6(p0);
+    }
+
+
+public static void b(int p0) {
+        org.telegram.messenger.voip.OpusDred.lambda$prefetch$3(p0);
+    }
+
+
+
+
+
+public static void m(int p0) {
+        org.telegram.messenger.voip.OpusDred.lambda$prefetch$5(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$prefetch$6(int i) {
+        if (verifiedPath != null || downloading) {
+            return;
+        }
+        if (lastFailureTime == 0 || SystemClock.elapsedRealtime() - lastFailureTime >= RETRY_AFTER_MS) {
+            downloading = true;
+            int i2 = downloadGeneration + 1;
+            downloadGeneration = i2;
+            AndroidUtilities.runOnUIThread(new g30(i2, (byte) 20), DOWNLOAD_TIMEOUT_MS);
+            Utilities.globalQueue.postRunnable(new g30(i, (byte) 17));
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$prefetch$3(int i) {
+        if (downloading && downloadGeneration == i) {
+            failed("timed out");
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$prefetch$5(int i) {
+        if (!checkedOnDisk) {
+            checkedOnDisk = true;
+            File weightsFile = weightsFile();
+            if (isSavedBlob(weightsFile) || (weightsFile.exists() && isTheBlob(weightsFile) && markSaved(weightsFile))) {
+                verifiedPath = weightsFile.getAbsolutePath();
+                AndroidUtilities.runOnUIThread(new tf4((byte) 18));
+                return;
+            }
+        }
+        AndroidUtilities.runOnUIThread(new g30(i, (byte) 19));
     }
 }

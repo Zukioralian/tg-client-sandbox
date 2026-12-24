@@ -148,4 +148,51 @@ public final class WidgetProfileDebug {
         deflater.end();
         return out.toByteArray();
     }
+
+
+        public static /* synthetic */ void lambda$watch$0(WidgetSandboxSession widgetSandboxSession, boolean[] zArr, String str, String str2) {
+        try {
+            JSONObject jSONObject = new JSONObject(str2);
+            if ("awaiting".equals(jSONObject.optString("status"))) {
+                taps(widgetSandboxSession, jSONObject);
+                return;
+            }
+            if (!"done".equals(jSONObject.optString("status")) || zArr[0]) {
+                return;
+            }
+            zArr[0] = true;
+            StringBuilder sb = new StringBuilder("profile ");
+            sb.append(str);
+            sb.append(" · done");
+            JSONObject optJSONObject = jSONObject.optJSONObject("n");
+            String[] strArr = {"pass", "fail", "xfail", "xpass", "skip", "pending"};
+            for (int i = 0; i < 6; i++) {
+                String str3 = strArr[i];
+                if (optJSONObject != null && optJSONObject.optInt(str3) > 0) {
+                    sb.append(" · ");
+                    sb.append(str3);
+                    sb.append(' ');
+                    sb.append(optJSONObject.optInt(str3));
+                }
+            }
+            JSONArray optJSONArray = jSONObject.optJSONArray("checks");
+            for (int i2 = 0; optJSONArray != null && i2 < optJSONArray.length(); i2++) {
+                JSONArray optJSONArray2 = optJSONArray.optJSONArray(i2);
+                String optString = optJSONArray2 == null ? "" : optJSONArray2.optString(2);
+                if (optString.equals("fail") || optString.equals("xpass") || optString.equals("pending")) {
+                    sb.append("\n    ");
+                    sb.append(optString);
+                    sb.append(" · ");
+                    sb.append(optJSONArray2.optString(0));
+                    sb.append(" · ");
+                    sb.append(optJSONArray2.optString(1));
+                    sb.append(" · ");
+                    sb.append(optJSONArray2.optString(3));
+                }
+            }
+            Log.i("WidgetConformance", sb.toString());
+        } catch (Exception e) {
+            Log.e("WidgetConformance", "profile " + str + ": " + e);
+        }
+    }
 }

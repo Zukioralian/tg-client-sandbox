@@ -19,6 +19,8 @@ import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.Theme;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.y4;
 
 public class AttachBotIntroTopView extends View {
 
@@ -96,5 +98,16 @@ public class AttachBotIntroTopView extends View {
 
         attachDrawable.setBounds(getWidth() / 2 + AndroidUtilities.dp(ICONS_SIDE_PADDING), getHeight() / 2 - AndroidUtilities.dp(ICONS_SIZE_DP) / 2, getWidth() / 2 + AndroidUtilities.dp(ICONS_SIDE_PADDING + ICONS_SIZE_DP), getHeight() / 2 + AndroidUtilities.dp(ICONS_SIZE_DP) / 2);
         attachDrawable.draw(canvas);
+    }
+
+
+public static void b(org.telegram.ui.Components.AttachBotIntroTopView p0, android.animation.ValueAnimator p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(ValueAnimator valueAnimator) {
+        this.imageReceiver.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+        invalidate();
     }
 }

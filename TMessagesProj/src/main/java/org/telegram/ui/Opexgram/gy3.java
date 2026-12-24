@@ -10,7 +10,7 @@ public final class gy3 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public gy3(int i) {
-        this.a = i;
+        this.a = (short) (i);
         byte[] bArr = new byte[131];
         this.d = bArr;
         bArr[2] = 1;

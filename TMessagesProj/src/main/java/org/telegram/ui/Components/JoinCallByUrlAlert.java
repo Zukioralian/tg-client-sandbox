@@ -137,4 +137,10 @@ public class JoinCallByUrlAlert extends BottomSheet {
             onJoin();
         }
     }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        this.joinAfterDismiss = true;
+        lambda$new$0();
+    }
 }

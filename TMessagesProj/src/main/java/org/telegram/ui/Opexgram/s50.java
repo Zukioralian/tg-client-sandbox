@@ -326,7 +326,7 @@ public abstract class s50 {
         Bundle bundle = new Bundle(2);
         ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
         int i = 0;
-        for (Map.Entry entry : map.entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) map).entrySet()) {
             Bundle bundle2 = new Bundle(2);
             bundle2.putBundle("tag_1", o(entry.getKey(), "<key " + i + ">", q50Var));
             if (entry.getValue() != null) {

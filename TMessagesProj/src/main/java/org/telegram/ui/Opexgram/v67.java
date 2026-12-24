@@ -11,7 +11,7 @@ public abstract class v67 {
     public v67(int i, long j, Interpolator interpolator) {
         this.a = i;
         this.c = interpolator;
-        this.d = (int) j;
+        this.d = (short) ((int) j);
     }
 
     public long a() {

@@ -59,6 +59,8 @@ import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
 
 public class StoryEntry {
 
@@ -1775,5 +1777,327 @@ public class StoryEntry {
         }
         if (attr == null) return 0;
         return (long) (attr.video_start_ts * 1000L);
+    }
+
+
+        public /* synthetic */ void lambda$getVideoEditedInfo$9(String str, int[][] iArr, Utilities.Callback callback) {
+        float f;
+        long j;
+        long j2;
+        MediaController.CropState cropState;
+        long j3;
+        long j4;
+        long j5;
+        long j6;
+        ArrayList<VideoEditedInfo.MediaEntity> arrayList;
+        VideoEditedInfo videoEditedInfo = new VideoEditedInfo();
+        videoEditedInfo.isStory = true;
+        videoEditedInfo.fromCamera = this.fromCamera;
+        videoEditedInfo.originalWidth = this.width;
+        videoEditedInfo.originalHeight = this.height;
+        videoEditedInfo.resultWidth = this.resultWidth;
+        videoEditedInfo.resultHeight = this.resultHeight;
+        File file = this.paintFile;
+        videoEditedInfo.paintPath = file == null ? null : file.getPath();
+        File file2 = this.messageFile;
+        videoEditedInfo.messagePath = file2 == null ? null : file2.getPath();
+        File file3 = this.messageVideoMaskFile;
+        videoEditedInfo.messageVideoMaskPath = file3 == null ? null : file3.getPath();
+        File file4 = this.backgroundFile;
+        videoEditedInfo.backgroundPath = file4 == null ? null : file4.getPath();
+        int extractRealEncoderBitrate = MediaController.extractRealEncoderBitrate(videoEditedInfo.resultWidth, videoEditedInfo.resultHeight, videoEditedInfo.bitrate, true);
+        float f2 = 8.0f;
+        int i = 0;
+        if (!this.isVideo || str == null || isCollage()) {
+            File file5 = this.filterFile;
+            if (file5 != null) {
+                videoEditedInfo.originalPath = file5.getAbsolutePath();
+            } else {
+                videoEditedInfo.originalPath = str;
+            }
+            videoEditedInfo.isPhoto = true;
+            videoEditedInfo.collage = this.collage;
+            if (isCollage()) {
+                boolean z = false;
+                for (int i2 = 0; i2 < this.collageContent.size(); i2++) {
+                    StoryEntry storyEntry = this.collageContent.get(i2);
+                    if (storyEntry.isVideo) {
+                        storyEntry.width = Math.max(storyEntry.width, iArr[i2][1]);
+                        storyEntry.height = Math.max(storyEntry.height, iArr[i2][2]);
+                        storyEntry.duration = Math.max(storyEntry.duration, iArr[i2][4]);
+                        z = true;
+                    }
+                }
+                ArrayList<VideoEditedInfo.Part> parts = VideoEditedInfo.Part.toParts(this);
+                videoEditedInfo.collageParts = parts;
+                if (z) {
+                    int size = parts.size();
+                    int i3 = 0;
+                    VideoEditedInfo.Part part = null;
+                    long j7 = 0;
+                    while (i3 < size) {
+                        VideoEditedInfo.Part part2 = parts.get(i3);
+                        int i4 = i3 + 1;
+                        VideoEditedInfo.Part part3 = part2;
+                        float f3 = f2;
+                        if (part3.isVideo) {
+                            long j8 = part3.duration;
+                            if (j8 > j7) {
+                                j7 = j8;
+                                part = part3;
+                            }
+                        }
+                        i3 = i4;
+                        f2 = f3;
+                    }
+                    f = f2;
+                    if (part != null) {
+                        long j9 = part.duration;
+                        float f4 = part.right;
+                        float f5 = part.left;
+                        long j10 = (long) ((f4 - f5) * j9);
+                        this.duration = j10;
+                        videoEditedInfo.originalDuration = j10;
+                        videoEditedInfo.estimatedDuration = j10;
+                        long j11 = -(part.offset + ((long) (f5 * j9)));
+                        part.offset = j11;
+                        ArrayList<VideoEditedInfo.Part> arrayList2 = videoEditedInfo.collageParts;
+                        int size2 = arrayList2.size();
+                        int i5 = 0;
+                        while (i5 < size2) {
+                            VideoEditedInfo.Part part4 = arrayList2.get(i5);
+                            i5++;
+                            VideoEditedInfo.Part part5 = part4;
+                            if (!part5.isVideo || part5 == part) {
+                                j2 = j11;
+                            } else {
+                                j2 = j11;
+                                part5.offset += j2;
+                            }
+                            j11 = j2;
+                        }
+                        j = j11;
+                        videoEditedInfo.startTime = -1L;
+                        videoEditedInfo.endTime = -1L;
+                        videoEditedInfo.muted = true;
+                        videoEditedInfo.originalBitrate = -1;
+                        videoEditedInfo.volume = 1.0f;
+                        videoEditedInfo.bitrate = -1;
+                        videoEditedInfo.framerate = 30;
+                        videoEditedInfo.estimatedSize = (long) (((this.duration / 1000.0f) * extractRealEncoderBitrate) / f);
+                        videoEditedInfo.filterState = null;
+                    }
+                } else {
+                    long j12 = this.averageDuration;
+                    this.duration = j12;
+                    videoEditedInfo.originalDuration = j12;
+                    videoEditedInfo.estimatedDuration = j12;
+                    f = 8.0f;
+                }
+            } else {
+                f = 8.0f;
+                if (this.round != null) {
+                    long j13 = (long) ((this.roundRight - this.roundLeft) * this.roundDuration);
+                    this.duration = j13;
+                    videoEditedInfo.originalDuration = j13;
+                    videoEditedInfo.estimatedDuration = j13;
+                } else if (this.audioPath != null) {
+                    long j14 = (long) ((this.audioRight - this.audioLeft) * this.audioDuration);
+                    this.duration = j14;
+                    videoEditedInfo.originalDuration = j14;
+                    videoEditedInfo.estimatedDuration = j14;
+                } else {
+                    long j15 = this.averageDuration;
+                    this.duration = j15;
+                    videoEditedInfo.originalDuration = j15;
+                    videoEditedInfo.estimatedDuration = j15;
+                }
+            }
+            j = 0;
+            videoEditedInfo.startTime = -1L;
+            videoEditedInfo.endTime = -1L;
+            videoEditedInfo.muted = true;
+            videoEditedInfo.originalBitrate = -1;
+            videoEditedInfo.volume = 1.0f;
+            videoEditedInfo.bitrate = -1;
+            videoEditedInfo.framerate = 30;
+            videoEditedInfo.estimatedSize = (long) (((this.duration / 1000.0f) * extractRealEncoderBitrate) / f);
+            videoEditedInfo.filterState = null;
+        } else {
+            videoEditedInfo.originalPath = str;
+            videoEditedInfo.isPhoto = false;
+            videoEditedInfo.framerate = Math.min(59, iArr[0][7]);
+            int videoBitrate = MediaController.getVideoBitrate(str);
+            if (videoBitrate == -1) {
+                videoBitrate = iArr[0][3];
+            }
+            videoEditedInfo.originalBitrate = videoBitrate;
+            if (videoBitrate >= 1000000 || (arrayList = this.mediaEntities) == null || arrayList.isEmpty()) {
+                int i6 = videoEditedInfo.originalBitrate;
+                if (i6 < 500000) {
+                    videoEditedInfo.bitrate = 2500000;
+                    videoEditedInfo.originalBitrate = -1;
+                } else {
+                    videoEditedInfo.bitrate = Utilities.clamp(i6, 3000000, 500000);
+                }
+            } else {
+                videoEditedInfo.bitrate = 2000000;
+                videoEditedInfo.originalBitrate = -1;
+            }
+            StringBuilder sb = new StringBuilder("story bitrate, original = ");
+            sb.append(videoEditedInfo.originalBitrate);
+            sb.append(" => ");
+            w80.p(videoEditedInfo.bitrate, sb);
+            int i7 = iArr[0][4];
+            long j16 = i7;
+            this.duration = j16;
+            videoEditedInfo.originalDuration = j16 * 1000;
+            long j17 = ((long) (this.left * j16)) * 1000;
+            videoEditedInfo.startTime = j17;
+            long j18 = ((long) (this.right * j16)) * 1000;
+            videoEditedInfo.endTime = j18;
+            videoEditedInfo.estimatedDuration = j18 - j17;
+            videoEditedInfo.volume = this.videoVolume;
+            videoEditedInfo.muted = this.muted;
+            videoEditedInfo.estimatedSize = (long) x93.c(i7 / 1000.0f, extractRealEncoderBitrate, 8.0f, r1[5]);
+            videoEditedInfo.estimatedSize = Math.max(this.file.length(), videoEditedInfo.estimatedSize);
+            videoEditedInfo.filterState = this.filterState;
+            File file6 = this.paintBlurFile;
+            videoEditedInfo.blurPath = file6 == null ? null : file6.getPath();
+            j = 0;
+        }
+        videoEditedInfo.account = this.currentAccount;
+        videoEditedInfo.wallpaperPeerId = this.backgroundWallpaperPeerId;
+        videoEditedInfo.isDark = this.isDark;
+        videoEditedInfo.avatarStartTime = -1L;
+        MediaController.CropState cropState2 = this.crop;
+        if (cropState2 != null) {
+            cropState = cropState2.clone();
+            videoEditedInfo.cropState = cropState;
+        } else {
+            cropState = new MediaController.CropState();
+            videoEditedInfo.cropState = cropState;
+        }
+        cropState.useMatrix = new Matrix();
+        videoEditedInfo.cropState.useMatrix.set(this.matrix);
+        videoEditedInfo.mediaEntities = this.mediaEntities;
+        videoEditedInfo.gradientTopColor = Integer.valueOf(this.gradientTopColor);
+        videoEditedInfo.gradientBottomColor = Integer.valueOf(this.gradientBottomColor);
+        videoEditedInfo.forceFragmenting = true;
+        videoEditedInfo.hdrInfo = this.hdrInfo;
+        videoEditedInfo.mixedSoundInfos.clear();
+        if (isCollage() && !this.muted) {
+            ArrayList<VideoEditedInfo.Part> arrayList3 = videoEditedInfo.collageParts;
+            int size3 = arrayList3.size();
+            while (i < size3) {
+                VideoEditedInfo.Part part6 = arrayList3.get(i);
+                i++;
+                VideoEditedInfo.Part part7 = part6;
+                if (part7.isVideo && part7.volume > 0.0f && !part7.muted) {
+                    MediaCodecVideoConvertor.MixedSoundInfo mixedSoundInfo = new MediaCodecVideoConvertor.MixedSoundInfo(part7.path);
+                    mixedSoundInfo.volume = part7.volume;
+                    float f6 = part7.left;
+                    long j19 = part7.duration;
+                    mixedSoundInfo.audioOffset = ((long) (j19 * f6)) * 1000;
+                    mixedSoundInfo.startTime = part7.offset * 1000;
+                    mixedSoundInfo.duration = ((long) ((part7.right - f6) * j19)) * 1000;
+                    videoEditedInfo.mixedSoundInfos.add(mixedSoundInfo);
+                }
+            }
+        }
+        File file7 = this.round;
+        if (file7 != null) {
+            MediaCodecVideoConvertor.MixedSoundInfo mixedSoundInfo2 = new MediaCodecVideoConvertor.MixedSoundInfo(file7.getAbsolutePath());
+            mixedSoundInfo2.volume = this.roundVolume;
+            float f7 = this.roundLeft;
+            long j20 = this.roundDuration;
+            long j21 = ((long) (j20 * f7)) * 1000;
+            mixedSoundInfo2.audioOffset = j21;
+            if (this.isVideo) {
+                long j22 = ((long) (this.roundOffset - (this.left * this.duration))) * 1000;
+                mixedSoundInfo2.startTime = j22;
+                j6 = j22;
+                j5 = 0;
+            } else {
+                j5 = 0;
+                mixedSoundInfo2.startTime = 0L;
+                j6 = 0;
+            }
+            long j23 = j6 + j;
+            mixedSoundInfo2.startTime = j23;
+            if (j23 < j5) {
+                mixedSoundInfo2.audioOffset = j21 - j23;
+                mixedSoundInfo2.startTime = j5;
+            }
+            mixedSoundInfo2.duration = ((long) ((this.roundRight - f7) * j20)) * 1000;
+            videoEditedInfo.mixedSoundInfos.add(mixedSoundInfo2);
+        }
+        String str2 = this.audioPath;
+        if (str2 != null) {
+            MediaCodecVideoConvertor.MixedSoundInfo mixedSoundInfo3 = new MediaCodecVideoConvertor.MixedSoundInfo(str2);
+            mixedSoundInfo3.volume = this.audioVolume;
+            float f8 = this.audioLeft;
+            long j24 = this.audioDuration;
+            long j25 = ((long) (j24 * f8)) * 1000;
+            mixedSoundInfo3.audioOffset = j25;
+            if (this.isVideo) {
+                long j26 = ((long) (this.audioOffset - (this.left * this.duration))) * 1000;
+                mixedSoundInfo3.startTime = j26;
+                j4 = j26;
+                j3 = 0;
+            } else {
+                j3 = 0;
+                mixedSoundInfo3.startTime = 0L;
+                j4 = 0;
+            }
+            long j27 = j4 + j;
+            mixedSoundInfo3.startTime = j27;
+            if (j27 < j3) {
+                mixedSoundInfo3.audioOffset = j25 - j27;
+                mixedSoundInfo3.startTime = j3;
+            }
+            mixedSoundInfo3.duration = ((long) ((this.audioRight - f8) * j24)) * 1000;
+            videoEditedInfo.mixedSoundInfos.add(mixedSoundInfo3);
+        }
+        callback.run(videoEditedInfo);
+    }
+
+
+        public /* synthetic */ void lambda$checkStickers$14(TLObject tLObject) {
+        this.checkStickersReqId = 0;
+        if (tLObject instanceof Vector) {
+            this.editStickers = new ArrayList();
+            Vector vector = (Vector) tLObject;
+            for (int i = 0; i < vector.objects.size(); i++) {
+                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) vector.objects.get(i);
+                TLRPC.Document document = stickerSetCovered.cover;
+                if (document == null && !stickerSetCovered.covers.isEmpty()) {
+                    document = stickerSetCovered.covers.get(0);
+                }
+                if (document == null && (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered)) {
+                    TLRPC.TL_stickerSetFullCovered tL_stickerSetFullCovered = (TLRPC.TL_stickerSetFullCovered) stickerSetCovered;
+                    if (!tL_stickerSetFullCovered.documents.isEmpty()) {
+                        document = tL_stickerSetFullCovered.documents.get(0);
+                    }
+                }
+                if (document != null) {
+                    TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+                    tL_inputDocument.id = document.id;
+                    tL_inputDocument.access_hash = document.access_hash;
+                    tL_inputDocument.file_reference = document.file_reference;
+                    this.editStickers.add(tL_inputDocument);
+                }
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setupGradient$7(Bitmap bitmap, Runnable runnable, int[] iArr) {
+        this.gradientTopColor = iArr[0];
+        this.gradientBottomColor = iArr[1];
+        bitmap.recycle();
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 }

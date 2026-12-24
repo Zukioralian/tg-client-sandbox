@@ -41,6 +41,13 @@ import org.telegram.ui.Opexgram.ha6;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import org.telegram.ui.Opexgram.ax7;
+import org.telegram.ui.Opexgram.e94;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.ja6;
+import org.telegram.ui.Opexgram.kl2;
+import org.telegram.ui.Opexgram.m19;
+import org.telegram.ui.Opexgram.wm;
 
 public class PhotoView extends EntityView {
 
@@ -667,5 +674,20 @@ public class PhotoView extends EntityView {
         if (bitmap == null) return;
         bitmapPaint.setAlpha((int) (0xFF));
         canvas.drawBitmap(bitmap, 0, 0, bitmapPaint);
+    }
+
+
+        public void lambda$segmentImage$2(Bitmap bitmap) {
+        if (this.segmentingLoaded || this.segmentingLoading || bitmap == null) {
+            return;
+        }
+        byte b = 24;
+        if (Build.VERSION.SDK_INT >= 24) {
+            wm wmVar = new wm();
+            wmVar.a = true;
+            ax7 a = m19.a(new ja6(wmVar));
+            this.segmentingLoading = true;
+            a.c(kl2.a(bitmap, this.orientation)).addOnSuccessListener(new gs4((Object) this, (byte) 6)).addOnFailureListener(new e94(this, bitmap, b));
+        }
     }
 }

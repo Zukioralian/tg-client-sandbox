@@ -124,6 +124,68 @@ import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
+import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
+import android.graphics.ColorFilter;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Matrix;
+import android.graphics.Point;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import android.text.TextWatcher;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.b04;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.gk3;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.j43;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oo3;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.v10;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xt3;
+import org.telegram.ui.Opexgram.yb;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
+import org.telegram.messenger.LiteMode;
+import org.telegram.messenger.TranslateController;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
+import org.telegram.ui.Components.ColoredImageSpan;
+import org.telegram.ui.Components.RLottieDrawable;
+import org.telegram.ui.Components.TypefaceSpan;
+import org.telegram.ui.Components.URLSpanMono;
+import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundProvider;
+import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundProviderBuilder;
+import org.telegram.ui.MainTabsActivity;
+import org.telegram.ui.NewsActivity;
+import org.telegram.ui.NewsAds;
+import org.telegram.ui.NewsSettingsActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.Stories.recorder.HintView2;
 
 public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFragmentDelegate, NotificationCenter.NotificationCenterDelegate, WindowAnimatedInsetsProvider.Listener {
 
@@ -4568,6 +4630,31 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
             tabs.selectTabWithId(current, 1f);
         } else {
             tabs.selectTabWithId(position > current ? current + 1 : current - 1, offset);
+        }
+    }
+
+
+public static void R(org.telegram.ui.NewsActivity p0, org.telegram.tgnet.tl.TL_feed.TL_feed_setInterestCategories p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$saveCategories$38(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$saveCategories$38(TL_feed.TL_feed_setInterestCategories tL_feed_setInterestCategories, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new b04((Object) this, (Object) tLObject, (Object) tL_feed_setInterestCategories, (byte) 1));
+    }
+
+
+        public /* synthetic */ void lambda$createSearchField$70(View view, boolean z) {
+        if (z) {
+            openSearch();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$previewItem$64(Runnable runnable, View view) {
+        finishPreviewFragment();
+        if (runnable != null) {
+            runnable.run();
         }
     }
 }

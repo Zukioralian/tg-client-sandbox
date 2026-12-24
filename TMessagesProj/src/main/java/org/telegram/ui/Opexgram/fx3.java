@@ -240,7 +240,7 @@ public final class fx3 implements xs1 {
                     tu3Var = null;
                 }
                 ArrayList arrayList8 = new ArrayList();
-                boolean z4 = this.I == 1 ? 1 : i;
+                boolean z4 = this.I == 1;
                 r52 r52Var = new r52();
                 bx3 e = ax3Var.e(1969517665);
                 if (e != null) {
@@ -256,10 +256,10 @@ public final class fx3 implements xs1 {
                 tu3 tu3Var5 = new tu3(su3VarArr3);
                 if ((i12 & 1) != 0) {
                     i2 = i12;
-                    z2 = 1;
+                    z2 = true;
                 } else {
                     i2 = i12;
-                    z2 = i;
+                    z2 = false;
                 }
                 int i17 = i2;
                 ArrayList arrayList9 = arrayList7;
@@ -267,7 +267,7 @@ public final class fx3 implements xs1 {
                 arrayDeque = arrayDeque2;
                 ArrayList j4 = z30.j(ax3Var, r52Var, -9223372036854775807L, null, z2, z4, new g32(this, (byte) 1), this.c);
                 if (this.A) {
-                    boolean z5 = arrayList.size() == j4.size() ? 1 : i;
+                    boolean z5 = arrayList.size() == j4.size();
                     Locale locale = Locale.US;
                     wy8.o("The number of auxiliary track types from metadata (" + arrayList.size() + ") is not same as the number of auxiliary tracks (" + j4.size() + ")", z5);
                 }

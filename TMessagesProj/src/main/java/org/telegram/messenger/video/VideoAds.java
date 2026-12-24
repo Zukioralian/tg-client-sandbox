@@ -75,6 +75,7 @@ import org.telegram.ui.Stories.DarkThemeResourceProvider;
 
 import java.util.ArrayList;
 import java.util.Objects;
+import org.telegram.tgnet.TLObject;
 
 public class VideoAds {
 
@@ -891,4 +892,43 @@ public static VideoAds make(
         }
     }
 
+
+
+        public /* synthetic */ void lambda$show$16(Utilities.Callback callback) {
+        callback.run(Boolean.FALSE);
+        this.currentMenu = null;
+        checkPopupShownCallback();
+    }
+
+
+        public /* synthetic */ void lambda$showPremium$19(PremiumFeatureBottomSheet premiumFeatureBottomSheet) {
+        if (premiumFeatureBottomSheet == this.premiumSheet) {
+            this.premiumSheet = null;
+            checkPopupShownCallback();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$load$0(TLObject tLObject) {
+        if (this.loading) {
+            if (tLObject instanceof TLRPC.TL_messages_sponsoredMessages) {
+                TLRPC.TL_messages_sponsoredMessages tL_messages_sponsoredMessages = (TLRPC.TL_messages_sponsoredMessages) tLObject;
+                MessagesController.getInstance(this.currentAccount).putUsers(tL_messages_sponsoredMessages.users, false);
+                MessagesController.getInstance(this.currentAccount).putChats(tL_messages_sponsoredMessages.chats, false);
+                this.ads.addAll(tL_messages_sponsoredMessages.messages);
+                this.start_delay = tL_messages_sponsoredMessages.start_delay;
+                this.between_delay = tL_messages_sponsoredMessages.between_delay;
+                this.cache.ads.clear();
+                this.cache.ads.addAll(tL_messages_sponsoredMessages.messages);
+                VideoAdsCache videoAdsCache = this.cache;
+                videoAdsCache.startDelay = tL_messages_sponsoredMessages.start_delay;
+                videoAdsCache.betweenDelay = tL_messages_sponsoredMessages.between_delay;
+            }
+            this.cache.loadTime = System.currentTimeMillis();
+            this.cache.loaded = true;
+            this.loaded = true;
+            this.loading = false;
+            schedule();
+        }
+    }
 }

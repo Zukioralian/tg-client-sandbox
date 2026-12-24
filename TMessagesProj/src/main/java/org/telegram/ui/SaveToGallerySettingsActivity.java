@@ -708,4 +708,13 @@ public class SaveToGallerySettingsActivity extends BaseFragment {
             }
         }
     }
+
+
+        public /* synthetic */ void lambda$createView$4(ActionBarPopupWindow actionBarPopupWindow, SaveToGallerySettingsHelper.DialogException dialogException, View view) {
+        actionBarPopupWindow.dismiss();
+        LongSparseArray<SaveToGallerySettingsHelper.DialogException> saveGalleryExceptions = getUserConfig().getSaveGalleryExceptions(this.type);
+        saveGalleryExceptions.remove(dialogException.dialogId);
+        getUserConfig().updateSaveGalleryExceptions(this.type, saveGalleryExceptions);
+        updateRows();
+    }
 }

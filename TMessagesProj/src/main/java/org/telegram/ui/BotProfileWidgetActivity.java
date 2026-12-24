@@ -55,6 +55,22 @@ import org.telegram.utils.twidget.WidgetProfileDebug;
 import org.telegram.utils.twidget.WidgetSandboxSession;
 
 import java.util.List;
+import android.graphics.Bitmap;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.MotionEvent;
+import android.view.PixelCopy;
+import android.view.RoundedCorner;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.SimpleTextView;
 
 /**
  * A bot's profile page (widget-sandbox docs/integration.md, "The bot's profile page"; docs/sdk-v1.md §2.19, §5.15): the
@@ -797,5 +813,10 @@ public class BotProfileWidgetActivity extends BaseFragment implements Notificati
             view.draw(canvas);
             canvas.restore();
         }
+    }
+
+
+    public /* synthetic */ void lambda$onCustomTransitionAnimation$6(ValueAnimator valueAnimator) {
+        setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 }

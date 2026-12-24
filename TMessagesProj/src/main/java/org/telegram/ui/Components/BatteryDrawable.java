@@ -15,6 +15,8 @@ import android.graphics.drawable.Drawable;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.messenger.AndroidUtilities;
 
 public class BatteryDrawable extends Drawable {
 
@@ -188,5 +190,16 @@ public class BatteryDrawable extends Drawable {
     @Override
     public int getIntrinsicHeight() {
         return dp(24 * scale);
+    }
+
+
+public static void a(org.telegram.ui.Components.BatteryDrawable p0, android.animation.ValueAnimator p1) {
+        p0.lambda$setFillValue$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$setFillValue$0(ValueAnimator valueAnimator) {
+        this.fillValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        invalidateSelf();
     }
 }

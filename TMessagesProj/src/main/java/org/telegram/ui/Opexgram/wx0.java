@@ -4,7 +4,7 @@ import android.os.Parcelable;
 import java.util.Arrays;
 
 public final class wx0 extends x2 {
-    public static final Parcelable.Creator<wx0> CREATOR = new vp7(6);
+    public static final Parcelable.Creator<wx0> CREATOR = new vp7((byte) (6));
     public final int a;
     public final int b;
     public final int c;

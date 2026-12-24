@@ -16,7 +16,7 @@ public final class x19 {
     public sa0 h;
     public boolean i;
     public final ya5 e = new ya5(Looper.getMainLooper(), (byte) 3);
-    public final sx7 d = new sx7(this, 1);
+    public final sx7 d = new sx7(this, (byte) (1));
 
     public x19(SharedPreferences sharedPreferences, ag8 ag8Var, dg7 dg7Var, Bundle bundle, String str) {
         this.f = sharedPreferences;

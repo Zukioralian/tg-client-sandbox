@@ -41,6 +41,8 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.LinkSpanDrawable;
 import org.telegram.ui.Components.RLottieImageView;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
+import android.view.View;
+import org.telegram.ui.Opexgram.of4;
 
 public class FragmentUsernameBottomSheet {
 
@@ -181,4 +183,25 @@ public class FragmentUsernameBottomSheet {
         sheet.show();
     }
 
+
+
+        public static /* synthetic */ void lambda$open$0(String str, int i, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
+        AndroidUtilities.addToClipboard(str);
+        if (i == 1) {
+            of4.w(BulletinFactory.of(bottomSheet.getContainer(), resourcesProvider), R.string.PhoneCopied);
+        } else {
+            BulletinFactory.of(bottomSheet.getContainer(), resourcesProvider).createCopyLinkBulletin().show();
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$open$2(Runnable runnable, BottomSheet bottomSheet, View view) {
+        runnable.run();
+        bottomSheet.lambda$new$0();
+    }
+
+
+        public static /* synthetic */ void lambda$open$1(Context context, TL_fragment.TL_collectibleInfo tL_collectibleInfo, View view) {
+        Browser.openUrl(context, tL_collectibleInfo.url);
+    }
 }

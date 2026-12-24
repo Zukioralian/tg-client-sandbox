@@ -25,7 +25,7 @@ public enum ht8 implements kg7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     ht8(int i) {
-        this.a = i;
+        this.a = (byte) i;
     }
 
     @Override // kg7

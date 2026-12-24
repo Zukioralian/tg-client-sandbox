@@ -40,6 +40,14 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.telegram.ui.Opexgram.g;
+import org.telegram.ui.Opexgram.w80;
+import java.util.HashSet;
+import org.telegram.messenger.LocaleController;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Gifts.ActiveAuctionsSheet;
 
 public class ActiveAuctionsSheet extends BottomSheetWithRecyclerListView implements GiftAuctionController.OnActiveAuctionsUpdateListeners {
     private final UItem headerItem;
@@ -270,5 +278,10 @@ public class ActiveAuctionsSheet extends BottomSheetWithRecyclerListView impleme
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void l0(org.telegram.ui.Gifts.ActiveAuctionsSheet p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
     }
 }

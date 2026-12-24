@@ -16,7 +16,7 @@ import java.util.Objects;
 import java.util.ArrayList;
 
 public final class d50 implements Parcelable.Creator {
-    public static final d50 b = new d50(1);
+    public static final d50 b = new d50((byte) (1));
     public final /* synthetic */ byte a;
 
     public /* synthetic */ d50(byte b2) {

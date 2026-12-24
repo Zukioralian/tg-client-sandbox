@@ -185,6 +185,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Objects;
+import org.telegram.ui.Opexgram.b25;
 
 @SuppressWarnings("unchecked")
 public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, DialogCell.DialogCellDelegate, RecyclerListView.SectionContentAboveTop {
@@ -13435,5 +13436,27 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         colors.add(Theme.key_inappPlayerPlayPause);
         colors.add(Theme.key_chat_mediaTimeText);
         colors.add(Theme.key_chat_mediaTimeBackground);
+    }
+
+
+        public /* synthetic */ void lambda$onItemLongClick$57(MessageObject messageObject, View view, int i) {
+        onItemLongClick(messageObject, view, i, false);
+    }
+
+
+        public /* synthetic */ void lambda$onItemLongClick$60(int i, TL_stories.StoryItem storyItem, String str) {
+        b25 b25Var = new b25((Object) this, i, (Object) storyItem, (byte) 11);
+        getStoriesController().removeStoryFromAlbum(this.dialog_id, i, storyItem);
+        BulletinFactory.of(this.profileActivity).createSimpleBulletin(R.raw.chats_archived, AndroidUtilities.replaceTags(LocaleController.formatPluralString("StoryRemovedFromAlbumTitle", 1, str)), LocaleController.getString(R.string.UndoNoCaps), b25Var).show();
+    }
+
+
+        public /* synthetic */ void lambda$new$19(int i, TLRPC.TL_error tL_error, TLRPC.TL_messages_editMessage tL_messages_editMessage) {
+        AlertsCreator.processError(i, tL_error, this.profileActivity, tL_messages_editMessage, new Object[0]);
+    }
+
+
+        public static /* synthetic */ boolean lambda$new$28(View view, MotionEvent motionEvent) {
+        return true;
     }
 }

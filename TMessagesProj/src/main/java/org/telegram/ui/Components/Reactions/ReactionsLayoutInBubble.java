@@ -1893,4 +1893,13 @@ public class ReactionsLayoutInBubble {
         path.cubicTo(x2a, ty2a, x1a, bounds.top, x1, bounds.top);
         path.close();
     }
+
+
+        public /* synthetic */ void lambda$checkTouchEvent$1(ReactionButton reactionButton) {
+        didPressReaction(reactionButton.reactionCount, true, 0.0f, 0.0f);
+        reactionButton.bounce.setPressed(false);
+        this.lastSelectedButton = null;
+        this.pressed = false;
+        this.longPressRunnable = null;
+    }
 }

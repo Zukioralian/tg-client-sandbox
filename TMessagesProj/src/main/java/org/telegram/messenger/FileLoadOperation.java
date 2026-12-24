@@ -2757,4 +2757,98 @@ public class FileLoadOperation {
     private int getMaxCancelledBytesPerConnection() {
         return isStory && !DownloadSpeedEstimator.isFast() ? 256 * 1024 : 1024 * 1024;
     }
+
+
+        public /* synthetic */ void lambda$onFinishLoadingFile$21(java.io.File r5, java.io.File r6, java.io.File r7, java.io.File r8, boolean r9) {
+        /*
+            Method dump skipped, instructions count: 403
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.FileLoadOperation.lambda$onFinishLoadingFile$21(java.io.File, java.io.File, java.io.File, java.io.File, boolean):void");
+    }
+
+
+        public /* synthetic */ void lambda$start$12(boolean[] zArr) {
+        boolean z = this.isPreloadVideoOperation && zArr[0];
+        int i = this.preloadPrefixSize;
+        boolean z2 = i > 0 && this.downloadedBytes >= ((long) i) && canFinishPreload();
+        long j = this.totalBytesCount;
+        if (j == 0 || !(z || this.downloadedBytes == j || z2)) {
+            startDownloadRequest(-1);
+            return;
+        }
+        try {
+            onFinishLoadingFile(false, 1, true);
+        } catch (Exception unused) {
+            onFail(true, 0);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$addPart$3(ArrayList arrayList) {
+        long currentTimeMillis = System.currentTimeMillis();
+        try {
+        } catch (Exception e) {
+            FileLog.e((Throwable) e, false);
+            if (AndroidUtilities.isENOSPC(e)) {
+                LaunchActivity.checkFreeDiscSpaceStatic(1);
+            } else if (AndroidUtilities.isEROFS(e)) {
+                SharedConfig.checkSdCard(this.cacheFileFinal);
+            }
+        }
+        if (this.filePartsStream == null) {
+            return;
+        }
+        int size = arrayList.size();
+        int i = (size << 4) + 4;
+        ImmutableByteArrayOutputStream immutableByteArrayOutputStream = filesQueueByteBuffer;
+        if (immutableByteArrayOutputStream == null) {
+            filesQueueByteBuffer = new ImmutableByteArrayOutputStream(i);
+        } else {
+            immutableByteArrayOutputStream.reset();
+        }
+        filesQueueByteBuffer.writeInt(size);
+        for (int i2 = 0; i2 < size; i2++) {
+            Range range = (Range) arrayList.get(i2);
+            filesQueueByteBuffer.writeLong(range.start);
+            filesQueueByteBuffer.writeLong(range.end);
+        }
+        synchronized (this) {
+            RandomAccessFile randomAccessFile = this.filePartsStream;
+            if (randomAccessFile == null) {
+                return;
+            }
+            randomAccessFile.seek(0L);
+            this.filePartsStream.write(filesQueueByteBuffer.buf, 0, i);
+            this.writingToFilePartsStream = false;
+            if (this.closeFilePartsStreamOnWriteEnd) {
+                try {
+                    this.filePartsStream.getChannel().close();
+                } catch (Exception e2) {
+                    FileLog.e(e2);
+                }
+                this.filePartsStream.close();
+                this.filePartsStream = null;
+            }
+            this.totalTime = (System.currentTimeMillis() - currentTimeMillis) + this.totalTime;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$getCurrentFile$4(File[] fileArr, CountDownLatch countDownLatch) {
+        if (this.state != 3 || this.preloadFinished) {
+            fileArr[0] = this.cacheFileTemp;
+        } else {
+            fileArr[0] = this.cacheFileFinal;
+        }
+        countDownLatch.countDown();
+    }
+
+
+        public static /* synthetic */ int lambda$removePart$2(Range range, Range range2) {
+        if (range.start > range2.start) {
+            return 1;
+        }
+        return range.start < range2.start ? -1 : 0;
+    }
 }

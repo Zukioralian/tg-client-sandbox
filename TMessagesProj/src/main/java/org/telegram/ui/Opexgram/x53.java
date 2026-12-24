@@ -55,7 +55,7 @@ public final class x53 extends LinkedHashMap {
         if (size() != map.size()) {
             return false;
         }
-        for (Map.Entry entry : entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) this).entrySet()) {
             if (!map.containsKey(entry.getKey())) {
                 return false;
             }
@@ -72,7 +72,7 @@ public final class x53 extends LinkedHashMap {
     public final int hashCode() {
         int hashCode;
         int i = 0;
-        for (Map.Entry entry : entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) this).entrySet()) {
             Object key = entry.getKey();
             int i2 = 1;
             if (key instanceof byte[]) {

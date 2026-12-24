@@ -75,6 +75,21 @@ import org.telegram.ui.community.CommunityUtils;
 
 import java.util.Locale;
 import java.util.HashSet;
+import android.view.View;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.ca4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.ga4;
+import org.telegram.ui.Opexgram.u73;
+import org.telegram.ui.Opexgram.ua4;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y73;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.OpexgramStatusDrawable;
 
 public class ProfileSearchCell extends BaseCell implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -1276,5 +1291,15 @@ public class ProfileSearchCell extends BaseCell implements NotificationCenter.No
         colors.add(Theme.key_chats_name);
         colors.add(Theme.key_windowBackgroundWhiteGrayText3);
         colors.add(Theme.key_windowBackgroundWhiteBlueText3);
+    }
+
+
+    public /* synthetic */ void lambda$buildLayout$0() {
+        if (!(getParent() instanceof RecyclerListView)) {
+            callOnClick();
+        } else {
+            RecyclerListView recyclerListView = (RecyclerListView) getParent();
+            recyclerListView.getOnItemClickListener().onItemClick(this, recyclerListView.getChildAdapterPosition(this));
+        }
     }
 }

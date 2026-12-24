@@ -36,6 +36,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+import android.os.Bundle;
+import org.telegram.ui.Opexgram.e40;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.uh0;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.chat.ChatActivityMessageMetricsView;
 
 /**
  * A chat's reads: its posts in the viewport the chat's bars leave, an album as one post (by its grouped id, reported under
@@ -377,5 +384,15 @@ public class ChatActivityMessageMetricsView extends View implements ViewTreeObse
         if (!DRAW_DEBUG) return;
         canvas.drawRect(viewPort, Theme.DEBUG_RED_STROKE);
         for (int a = 0; a < rows.size(); a++) canvas.drawRect(rows.valueAt(a).rect, Theme.DEBUG_GREEN_STROKE);
+    }
+
+
+public static int c(org.telegram.ui.Components.chat.ChatActivityMessageMetricsView p0, org.telegram.messenger.MessageObject.GroupedMessages p1, org.telegram.messenger.MessageObject.GroupedMessages p2) {
+        return p0.lambda$albumLayout$3(p1, p2);
+    }
+
+
+    public /* synthetic */ int lambda$albumLayout$3(MessageObject.GroupedMessages groupedMessages, MessageObject.GroupedMessages groupedMessages2) {
+        return Integer.compare(lowestId(groupedMessages), lowestId(groupedMessages2));
     }
 }

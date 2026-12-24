@@ -54,6 +54,29 @@ import org.telegram.ui.web.HttpGetFileTask;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.style.CharacterStyle;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.a4;
+import org.telegram.ui.Opexgram.k0;
+import org.telegram.ui.Opexgram.m10;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.n10;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Cells.TextSelectionHelper;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
+import org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController;
+import org.telegram.ui.PinchToZoomHelper;
+import org.telegram.ui.TopicsFragment;
+import org.telegram.ui.bots.BotShareSheet;
 
 public class BotShareSheet extends BottomSheetWithRecyclerListView {
 
@@ -747,6 +770,24 @@ public class BotShareSheet extends BottomSheetWithRecyclerListView {
             }
         } catch (Exception e) {
             FileLog.e(e);
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$share$3(File[] fileArr, Runnable runnable, File file) {
+        fileArr[0] = file;
+        runnable.run();
+    }
+
+
+        public static /* synthetic */ void lambda$loadWebPagePreview$8(int[] iArr, int i, NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr) {
+        if (iArr[0] >= 0) {
+            ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+            iArr[0] = -1;
+        }
+        if (notificationCenterDelegateArr[0] != null) {
+            NotificationCenter.getInstance(i).removeObserver(notificationCenterDelegateArr[0], NotificationCenter.didReceivedWebpagesInUpdates);
+            notificationCenterDelegateArr[0] = null;
         }
     }
 }

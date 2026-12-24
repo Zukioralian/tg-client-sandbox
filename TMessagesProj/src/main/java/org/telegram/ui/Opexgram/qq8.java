@@ -13,7 +13,7 @@ public enum qq8 implements mh7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     qq8(int i) {
-        this.a = i;
+        this.a = (byte) (i);
     }
 
     @Override // mh7

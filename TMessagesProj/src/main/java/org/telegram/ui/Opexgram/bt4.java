@@ -4,7 +4,7 @@ import android.os.Parcelable;
 import java.util.Arrays;
 
 public class bt4 extends x2 {
-    public static final Parcelable.Creator<bt4> CREATOR = new vn8(9);
+    public static final Parcelable.Creator<bt4> CREATOR = new vn8((byte) (9));
     public final int a;
     public final Float b;
 

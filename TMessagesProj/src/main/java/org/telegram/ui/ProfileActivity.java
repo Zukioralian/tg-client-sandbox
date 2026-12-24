@@ -365,6 +365,112 @@ import java.util.zip.ZipOutputStream;
 import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.core.reference.ReferenceList;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.text.method.LinkMovementMethod;
+import android.view.TextureView;
+import android.view.ViewPropertyAnimator;
+import androidx.car.app.hardware.info.EnergyProfile;
+import androidx.car.app.navigation.model.Maneuver;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.bk4;
+import org.telegram.ui.Opexgram.bx6;
+import org.telegram.ui.Opexgram.ca4;
+import org.telegram.ui.Opexgram.ck4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.dk4;
+import org.telegram.ui.Opexgram.e40;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.eu4;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.g74;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.h05;
+import org.telegram.ui.Opexgram.h74;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.ia4;
+import org.telegram.ui.Opexgram.ii;
+import org.telegram.ui.Opexgram.jq4;
+import org.telegram.ui.Opexgram.k72;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.lb4;
+import org.telegram.ui.Opexgram.li7;
+import org.telegram.ui.Opexgram.ll7;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.mj0;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.np4;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o13;
+import org.telegram.ui.Opexgram.o15;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.oj1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.r10;
+import org.telegram.ui.Opexgram.r15;
+import org.telegram.ui.Opexgram.rm0;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.sh4;
+import org.telegram.ui.Opexgram.to4;
+import org.telegram.ui.Opexgram.ua4;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.v15;
+import org.telegram.ui.Opexgram.v84;
+import org.telegram.ui.Opexgram.v92;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.vn4;
+import org.telegram.ui.Opexgram.w15;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wv4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xm2;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.y15;
+import org.telegram.ui.Opexgram.ya;
+import org.telegram.ui.Opexgram.yb;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yj;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z10;
+import org.telegram.ui.Opexgram.zh4;
+import org.telegram.ui.Opexgram.zy;
+import j$.util.Comparator$CC;
+import j$.util.Comparator$EL;
+import j$.util.Objects;
+import java.util.Calendar;
+import java.util.Iterator;
+import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ChatActivity;
+import org.telegram.ui.ChatRightsEditActivity;
+import org.telegram.ui.Components.OpexgramStatusDrawable;
+import org.telegram.ui.DialogsActivity;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.FilterCreateActivity;
+import org.telegram.ui.Gifts.ProfileGiftsContainer;
+import org.telegram.ui.MainTabsActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PinchToZoomHelper;
+import org.telegram.ui.ProfileActivity;
+import org.telegram.ui.ProfileBirthdayEffect;
+import org.telegram.ui.SelectAnimatedEmojiDialog;
+import org.telegram.ui.Opexgram.h30;
+import org.telegram.ui.Opexgram.m25;
+import org.telegram.ui.Opexgram.wv2;
 
 public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate {
 
@@ -15942,64 +16048,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             final TLRPC.TL_messages_getWebPage req2 = new TLRPC.TL_messages_getWebPage();
             req2.url = LocaleController.getString(R.string.TelegramFaqUrl);
             req2.hash = 0;
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (response2, error2) -> {
-                if (response2 instanceof TLRPC.TL_messages_webPage) {
-                    TLRPC.TL_messages_webPage res = (TLRPC.TL_messages_webPage) response2;
-                    MessagesController.getInstance(currentAccount).putUsers(res.users, false);
-                    MessagesController.getInstance(currentAccount).putChats(res.chats, false);
-                    response2 = res.webpage;
-                }
-                if (response2 instanceof TLRPC.WebPage) {
-                    ArrayList<MessagesController.FaqSearchResult> arrayList = new ArrayList<>();
-                    TLRPC.WebPage page = (TLRPC.WebPage) response2;
-                    if (page.cached_page != null) {
-                        for (int a = 0, N = page.cached_page.blocks.size(); a < N; a++) {
-                            TL_iv.PageBlock block = page.cached_page.blocks.get(a);
-                            if (block instanceof TL_iv.pageBlockList) {
-                                String paragraph = null;
-                                if (a != 0) {
-                                    TL_iv.PageBlock prevBlock = page.cached_page.blocks.get(a - 1);
-                                    if (prevBlock instanceof TL_iv.pageBlockParagraph) {
-                                        TL_iv.pageBlockParagraph pageBlockParagraph = (TL_iv.pageBlockParagraph) prevBlock;
-                                        paragraph = ArticleViewer.getPlainText(pageBlockParagraph.text).toString();
-                                    }
-                                }
-                                TL_iv.pageBlockList list = (TL_iv.pageBlockList) block;
-                                for (int b = 0, N2 = list.items.size(); b < N2; b++) {
-                                    TL_iv.PageListItem item = list.items.get(b);
-                                    if (item instanceof TL_iv.TL_pageListItemText) {
-                                        TL_iv.TL_pageListItemText itemText = (TL_iv.TL_pageListItemText) item;
-                                        String url = ArticleViewer.getUrl(itemText.text);
-                                        String text = ArticleViewer.getPlainText(itemText.text).toString();
-                                        if (TextUtils.isEmpty(url) || TextUtils.isEmpty(text)) {
-                                            continue;
-                                        }
-                                        String[] path;
-                                        if (paragraph != null) {
-                                            path = new String[]{LocaleController.getString(R.string.SettingsSearchFaq), paragraph};
-                                        } else {
-                                            path = new String[]{LocaleController.getString(R.string.SettingsSearchFaq)};
-                                        }
-                                        arrayList.add(new MessagesController.FaqSearchResult(text, path, url));
-                                    }
-                                }
-                            } else if (block instanceof TL_iv.pageBlockAnchor) {
-                                break;
-                            }
-                        }
-                        faqWebPage = page;
-                    }
-                    AndroidUtilities.runOnUIThread(() -> {
-                        faqSearchArray.addAll(arrayList);
-                        MessagesController.getInstance(currentAccount).faqSearchArray = arrayList;
-                        MessagesController.getInstance(currentAccount).faqWebPage = faqWebPage;
-                        if (!searchWas) {
-                            notifyDataSetChanged();
-                        }
-                    });
-                }
-                loadingFaqPage = false;
-            });
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req2, new gn3(this, (byte) 16));
         }
 
         @Override
@@ -16320,7 +16369,228 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         public boolean isSearchWas() {
             return searchWas;
         }
-    }
+
+
+            public /* synthetic */ void lambda$loadFaqWebPage$151(ArrayList arrayList) {
+            this.faqSearchArray.addAll(arrayList);
+            MessagesController.getInstance(this.currentAccount).faqSearchArray = arrayList;
+            MessagesController.getInstance(this.currentAccount).faqWebPage = this.faqWebPage;
+            if (this.searchWas) {
+                return;
+            }
+            notifyDataSetChanged();
+        }
+
+        public /* synthetic */ void lambda$loadFaqWebPage$152(TLObject response2, TLRPC.TL_error error2) {
+            if (response2 instanceof TLRPC.TL_messages_webPage) {
+                TLRPC.TL_messages_webPage res = (TLRPC.TL_messages_webPage) response2;
+                MessagesController.getInstance(currentAccount).putUsers(res.users, false);
+                MessagesController.getInstance(currentAccount).putChats(res.chats, false);
+                response2 = res.webpage;
+            }
+            if (response2 instanceof TLRPC.WebPage) {
+                ArrayList<MessagesController.FaqSearchResult> arrayList = new ArrayList<>();
+                TLRPC.WebPage page = (TLRPC.WebPage) response2;
+                if (page.cached_page != null) {
+                    for (int a = 0, N = page.cached_page.blocks.size(); a < N; a++) {
+                        TL_iv.PageBlock block = page.cached_page.blocks.get(a);
+                        if (block instanceof TL_iv.pageBlockList) {
+                            String paragraph = null;
+                            if (a != 0) {
+                                TL_iv.PageBlock prevBlock = page.cached_page.blocks.get(a - 1);
+                                if (prevBlock instanceof TL_iv.pageBlockParagraph) {
+                                    TL_iv.pageBlockParagraph pageBlockParagraph = (TL_iv.pageBlockParagraph) prevBlock;
+                                    paragraph = ArticleViewer.getPlainText(pageBlockParagraph.text).toString();
+                                }
+                            }
+                            TL_iv.pageBlockList list = (TL_iv.pageBlockList) block;
+                            for (int b = 0, N2 = list.items.size(); b < N2; b++) {
+                                TL_iv.PageListItem item = list.items.get(b);
+                                if (item instanceof TL_iv.TL_pageListItemText) {
+                                    TL_iv.TL_pageListItemText itemText = (TL_iv.TL_pageListItemText) item;
+                                    String url = ArticleViewer.getUrl(itemText.text);
+                                    String text = ArticleViewer.getPlainText(itemText.text).toString();
+                                    if (TextUtils.isEmpty(url) || TextUtils.isEmpty(text)) {
+                                        continue;
+                                    }
+                                    String[] path;
+                                    if (paragraph != null) {
+                                        path = new String[]{LocaleController.getString(R.string.SettingsSearchFaq), paragraph};
+                                    } else {
+                                        path = new String[]{LocaleController.getString(R.string.SettingsSearchFaq)};
+                                    }
+                                    arrayList.add(new MessagesController.FaqSearchResult(text, path, url));
+                                }
+                            }
+                        } else if (block instanceof TL_iv.pageBlockAnchor) {
+                            break;
+                        }
+                    }
+                    faqWebPage = page;
+                }
+                AndroidUtilities.runOnUIThread(new y15(this, arrayList, (byte) 10));
+            }
+            loadingFaqPage = false;
+        }
+
+
+            public /* synthetic */ void lambda$search$153(String str, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+            if (str.equals(this.lastSearchString)) {
+                if (!this.searchWas) {
+                    BaseFragment baseFragment = this.fragment;
+                    if (baseFragment instanceof ProfileActivity) {
+                        try {
+                            ((ProfileActivity) baseFragment).emptyView.stickerView.getImageReceiver().startAnimation();
+                            ((ProfileActivity) this.fragment).emptyView.title.setText(LocaleController.getString(R.string.SettingsNoResults));
+                        } catch (Exception e) {
+                            FileLog.e(e);
+                        }
+                    }
+                }
+                this.searchWas = true;
+                this.searchResults = arrayList;
+                this.faqSearchResults = arrayList2;
+                this.resultNames = arrayList3;
+                notifyDataSetChanged();
+                BaseFragment baseFragment2 = this.fragment;
+                if (baseFragment2 instanceof ProfileActivity) {
+                    try {
+                        ((ProfileActivity) baseFragment2).emptyView.stickerView.getImageReceiver().startAnimation();
+                    } catch (Exception e2) {
+                        FileLog.e(e2);
+                    }
+                }
+            }
+        }
+
+
+            public /* synthetic */ void lambda$search$154(String str) {
+            SpannableStringBuilder spannableStringBuilder;
+            String str2;
+            String str3;
+            String[] strArr;
+            String str4;
+            ArrayList arrayList = new ArrayList();
+            ArrayList arrayList2 = new ArrayList();
+            ArrayList arrayList3 = new ArrayList();
+            String str5 = " ";
+            String[] split = str.split(" ");
+            String[] strArr2 = new String[split.length];
+            int i = 0;
+            while (true) {
+                spannableStringBuilder = null;
+                if (i >= split.length) {
+                    break;
+                }
+                String translitString = LocaleController.getInstance().getTranslitString(split[i]);
+                strArr2[i] = translitString;
+                if (translitString.equals(split[i])) {
+                    strArr2[i] = null;
+                }
+                i++;
+            }
+            int i2 = 0;
+            while (true) {
+                SearchResult[] searchResultArr = this.searchArray;
+                if (i2 >= searchResultArr.length) {
+                    break;
+                }
+                SearchResult searchResult = searchResultArr[i2];
+                if (searchResult != null) {
+                    String str6 = " " + searchResult.searchTitle.toLowerCase();
+                    SpannableStringBuilder spannableStringBuilder2 = spannableStringBuilder;
+                    int i3 = 0;
+                    while (i3 < split.length) {
+                        if (split[i3].length() != 0) {
+                            String str7 = split[i3];
+                            int indexOf = str6.indexOf(" " + str7);
+                            if (indexOf < 0 && (str4 = strArr2[i3]) != null) {
+                                indexOf = str6.indexOf(" ".concat(str4));
+                                str7 = str4;
+                            }
+                            if (indexOf >= 0) {
+                                if (spannableStringBuilder2 == null) {
+                                    spannableStringBuilder2 = new SpannableStringBuilder(searchResult.searchTitle);
+                                }
+                                strArr = strArr2;
+                                spannableStringBuilder2.setSpan(new ForegroundColorSpan(this.fragment.getThemedColor(Theme.key_windowBackgroundWhiteBlueText4)), indexOf, str7.length() + indexOf, 33);
+                            }
+                        } else {
+                            strArr = strArr2;
+                        }
+                        if (spannableStringBuilder2 != null && i3 == split.length - 1 && isSearchResultAvailable(this.currentAccount, searchResult.guid)) {
+                            if (searchResult.guid == 502) {
+                                int i4 = 0;
+                                while (true) {
+                                    if (i4 >= 5) {
+                                        i4 = -1;
+                                        break;
+                                    } else if (!UserConfig.getInstance(i4).isClientActivated()) {
+                                        break;
+                                    } else {
+                                        i4++;
+                                    }
+                                }
+                                if (i4 < 0) {
+                                }
+                            }
+                            arrayList.add(searchResult);
+                            arrayList3.add(spannableStringBuilder2);
+                        }
+                        i3++;
+                        strArr2 = strArr;
+                    }
+                }
+                i2++;
+                strArr2 = strArr2;
+                spannableStringBuilder = null;
+            }
+            String[] strArr3 = strArr2;
+            if (this.faqWebPage != null) {
+                int size = this.faqSearchArray.size();
+                int i5 = 0;
+                while (i5 < size) {
+                    MessagesController.FaqSearchResult faqSearchResult = this.faqSearchArray.get(i5);
+                    String str8 = str5 + faqSearchResult.title.toLowerCase();
+                    int i6 = 0;
+                    SpannableStringBuilder spannableStringBuilder3 = null;
+                    while (i6 < split.length) {
+                        if (split[i6].length() != 0) {
+                            String str9 = split[i6];
+                            int indexOf2 = str8.indexOf(str5 + str9);
+                            if (indexOf2 < 0 && (str3 = strArr3[i6]) != null) {
+                                indexOf2 = str8.indexOf(str5.concat(str3));
+                                str9 = str3;
+                            }
+                            if (indexOf2 >= 0) {
+                                if (spannableStringBuilder3 == null) {
+                                    spannableStringBuilder3 = new SpannableStringBuilder(faqSearchResult.title);
+                                }
+                                str2 = str5;
+                                spannableStringBuilder3.setSpan(new ForegroundColorSpan(this.fragment.getThemedColor(Theme.key_windowBackgroundWhiteBlueText4)), indexOf2, str9.length() + indexOf2, 33);
+                            }
+                        } else {
+                            str2 = str5;
+                        }
+                        if (spannableStringBuilder3 != null && i6 == split.length - 1) {
+                            arrayList2.add(faqSearchResult);
+                            arrayList3.add(spannableStringBuilder3);
+                        }
+                        i6++;
+                        str5 = str2;
+                    }
+                    i5++;
+                    str5 = str5;
+                }
+            }
+            AndroidUtilities.runOnUIThread(new o13((Object) this, (Object) str, (Object) arrayList, (Object) arrayList2, (Object) arrayList3, (byte) 29));
+        }
+
+
+            public static /* synthetic */ void lambda$onCreateSearchArray$1(BaseFragment baseFragment, Theme.ResourcesProvider resourcesProvider) {
+            baseFragment.presentFragment(new ChangeNameActivity(resourcesProvider));
+        }
+}
 
     private void openUrl(String url, Browser.Progress progress) {
         if (url.startsWith("@")) {
@@ -16560,7 +16830,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-    private void onTextDetailCellImageClicked(View view) {
+    public void onTextDetailCellImageClicked(View view) {
         View parent = (View) view.getParent();
         if (parent.getTag() != null && ((int) parent.getTag()) == usernameRow) {
             Bundle args = new Bundle();
@@ -17700,7 +17970,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             .start();
     }
 
-    private void showStarRatingBottomSheet(View ignoreView) {
+    public void showStarRatingBottomSheet(View ignoreView) {
         final Context context = getContext();
         final TLRPC.UserFull userFull = getUserInfo();
         if (userFull == null || userFull.stars_rating == null) {
@@ -18008,7 +18278,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             themeDelegateThemeColors();
             updateThemeColorsExtra();
             applyProfileHeaderColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -18136,5 +18406,849 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         keys.add(Theme.key_profile_title);
         keys.add(Theme.key_chat_lockIcon);
         keys.add(Theme.key_avatar_actionBarSelectorBlue);
+    }
+
+
+    public /* synthetic */ void lambda$updateProfileData$115(View view) {
+        MessagePrivateSeenView.showSheet(getContext(), this.currentAccount, getDialogId(), true, null, new wv2(this, (byte) 24), this.resourcesProvider);
+    }
+
+
+    public /* synthetic */ void lambda$createActionBar$4(View view) {
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", this.chatId);
+        bundle.putLong("user_id", this.userId);
+        presentFragment(new QrShareActivity(bundle));
+    }
+
+
+    public /* synthetic */ void lambda$createView$45(View view) {
+        finishPreviewFragment();
+    }
+
+
+    public /* synthetic */ void lambda$createView$43(View view) {
+        if (this.writeButton.getTag() != null) {
+            return;
+        }
+        onWriteButtonClick();
+    }
+
+
+    public /* synthetic */ void lambda$createView$40(View view) {
+        TLRPC.Document findDocument;
+        Bulletin createContainsEmojiBulletin;
+        if (this.avatarBig == null) {
+            if (!this.isTopic || getMessagesController().premiumFeaturesBlocked()) {
+                if (expandAvatar()) {
+                    return;
+                }
+                openAvatar();
+                return;
+            }
+            ArrayList<TLRPC.TL_forumTopic> topics = getMessagesController().getTopicsController().getTopics(this.chatId);
+            if (topics != null) {
+                TLRPC.TL_forumTopic tL_forumTopic = null;
+                int i = 0;
+                while (tL_forumTopic == null) {
+                    if (i >= topics.size()) {
+                        return;
+                    }
+                    TLRPC.TL_forumTopic tL_forumTopic2 = topics.get(i);
+                    if (tL_forumTopic2 != null && tL_forumTopic2.id == this.topicId) {
+                        tL_forumTopic = tL_forumTopic2;
+                    }
+                    i++;
+                }
+                long j = tL_forumTopic.icon_emoji_id;
+                if (j == 0 || (findDocument = AnimatedEmojiDrawable.findDocument(this.currentAccount, j)) == null || (createContainsEmojiBulletin = BulletinFactory.of(this).createContainsEmojiBulletin(findDocument, 1, new r15(this, (byte) 4))) == null) {
+                    return;
+                }
+                createContainsEmojiBulletin.show();
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createView$13(View view) {
+        TLRPC.UserFull userFull = this.userInfo;
+        if (userFull == null || userFull.wallet_card == null || getParentActivity() == null) {
+            return;
+        }
+        showDialog(new ProfileWalletCardDialog(this, this.balanceView, getMessagesController().getUser(Long.valueOf(this.userId)), this.userInfo.wallet_card));
+    }
+
+
+    public /* synthetic */ void lambda$createView$14(View view) {
+        boolean z;
+        TLRPC.Document document;
+        if (this.savedMusicList == null) {
+            if (MediaController.getInstance().currentSavedMusicList != null && MediaController.getInstance().currentSavedMusicList.currentAccount == this.currentAccount && MediaController.getInstance().currentSavedMusicList.dialogId == getDialogId()) {
+                this.savedMusicList = MediaController.getInstance().currentSavedMusicList;
+            } else {
+                MessagesController.SavedMusicList savedMusicList = new MessagesController.SavedMusicList(this.currentAccount, getDialogId());
+                this.savedMusicList = savedMusicList;
+                TLRPC.UserFull userFull = this.userInfo;
+                if (userFull != null && (document = userFull.saved_music) != null) {
+                    savedMusicList.setup(document);
+                }
+            }
+        }
+        if (this.savedMusicList.list.isEmpty()) {
+            return;
+        }
+        if (MediaController.getInstance().currentSavedMusicList == this.savedMusicList && MediaController.getInstance().isPlayingMessage(this.savedMusicList.list.get(0))) {
+            z = true;
+        } else {
+            MediaController.getInstance().cleanup();
+            z = false;
+        }
+        MediaController.getInstance().currentSavedMusicList = this.savedMusicList;
+        MediaController.getInstance().getPlaylist().clear();
+        MediaController.getInstance().getPlaylist().addAll(this.savedMusicList.list);
+        if (!z) {
+            MediaController.getInstance().playMessage(this.savedMusicList.list.get(0));
+        }
+        showDialog(new AudioPlayerAlert(getContext(), getResourceProvider()));
+    }
+
+
+    public static /* synthetic */ void lambda$onMemberClick$68(Utilities.Callback callback) {
+        callback.run(0);
+    }
+
+
+
+
+    public /* synthetic */ void lambda$updateProfileData$120(View view) {
+        goToForum();
+    }
+
+
+    public /* synthetic */ void lambda$updateProfileData$118(View view) {
+        showStatusSelect();
+    }
+
+
+    public /* synthetic */ void lambda$updateProfileData$116(View view) {
+        showStatusSelect();
+    }
+
+
+    public /* synthetic */ void lambda$createView$46(View view) {
+        stopTabsReorder();
+    }
+
+
+        public /* synthetic */ void lambda$showDiscardReorderAlert$108(AlertDialog alertDialog, int i) {
+        SharedMediaLayout sharedMediaLayout = this.sharedMediaLayout;
+        if (sharedMediaLayout != null) {
+            sharedMediaLayout.discardReorder();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$36(TLObject tLObject) {
+        this.currentChannelParticipant = ((TLRPC.TL_channels_channelParticipant) tLObject).participant;
+    }
+
+
+        public /* synthetic */ void lambda$createView$11(boolean[] zArr) {
+        Runnable runnable;
+        if (!zArr[0] && (runnable = this.applyBulletin) != null) {
+            runnable.run();
+        }
+        this.applyBulletin = null;
+    }
+
+
+        public /* synthetic */ void lambda$processOnClickOrPress$78(TLObject tLObject, String str, TLRPC.User user, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TL_fragment.TL_collectibleInfo) {
+            FragmentUsernameBottomSheet.open(getContext(), 1, str, user, (TL_fragment.TL_collectibleInfo) tLObject, getResourceProvider());
+        } else {
+            BulletinFactory.showError(tL_error);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$30(TLObject tLObject, TLRPC.TL_error tL_error, int[] iArr) {
+        if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+            BulletinFactory.of(this).showForError(tL_error);
+        }
+        if (this.botPermissionEmojiStatusReqId == iArr[0]) {
+            this.botPermissionEmojiStatusReqId = 0;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processOnClickOrPress$79(String str, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o13((Object) this, tLObject, (Object) str, (Object) user, tL_error, (byte) 26));
+    }
+
+
+        public /* synthetic */ void lambda$onBlockContactClicked$55(AlertDialog alertDialog, int i) {
+        getMessagesController().blockPeer(this.userId);
+        if (BulletinFactory.canShowBulletin(this)) {
+            BulletinFactory.createBanBulletin(this, true).show();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$19(int i, float f, float f2) {
+        byte b = 0;
+        switch (i) {
+            case 0:
+                if (!this.isTopic) {
+                    if (this.userId == 0) {
+                        if (this.chatId != 0) {
+                            if (!ChatObject.isForum(getMessagesController().getChat(Long.valueOf(this.chatId)))) {
+                                openGroup();
+                                break;
+                            } else {
+                                openForum();
+                                break;
+                            }
+                        }
+                    } else {
+                        openChat();
+                        break;
+                    }
+                } else {
+                    openTopic();
+                    break;
+                }
+                break;
+            case 1:
+                onNotificationsClicked(true, f, f2, this.actionsView);
+                break;
+            case 2:
+                openDiscussion();
+                break;
+            case 3:
+                onGiftPermiumClicked();
+                break;
+            case 4:
+                onShareClicked();
+                break;
+            case 5:
+            case 10:
+            case 11:
+                onCallClicked(false);
+                break;
+            case 6:
+                onCallClicked(true);
+                break;
+            case 7:
+                onJoinClicked(true);
+                break;
+            case 8:
+                ReportBottomSheet.openChat(this, getDialogId());
+                break;
+            case 9:
+                leaveChatPressed(false);
+                break;
+            case 12:
+                getMessagesController().getMainSettings().edit().putBoolean("story_keep", true).apply();
+                AlertDialog alertDialog = new AlertDialog(getContext(), 3, this.resourcesProvider);
+                alertDialog.showDelayed(200L);
+                MessagesController.getInstance(this.currentAccount).getStoriesController().canSendStoryFor(getDialogId(), new k72(this, alertDialog, (byte) 25), true, this.resourcesProvider);
+                break;
+            case 13:
+                onBlockContactClicked(true);
+                break;
+            case 14:
+                onWriteButtonClick();
+                break;
+            case 15:
+                TLRPC.User currentUser = getUserConfig().getCurrentUser();
+                if (currentUser != null) {
+                    ItemOptions makeOptions = ItemOptions.makeOptions(this, this.actionsView);
+                    makeOptions.setLongPressSelectionEnabled(false);
+                    makeOptions.setGravity(3);
+                    makeOptions.add(R.drawable.msg_qrcode, LocaleController.getString(R.string.QrCode), new wv2(this, (byte) 27));
+                    makeOptions.add(R.drawable.msg_copy, LocaleController.getString(R.string.ProfileCopyUsername), new m25(currentUser, b));
+                    makeOptions.add(R.drawable.msg_edit, LocaleController.getString(R.string.ProfileUsernameEdit), new wv2(this, (byte) 28));
+                    makeOptions.forceBottom(true);
+                    makeOptions.translate(f - AndroidUtilities.dp(8.0f), this.actionsView.getMeasuredHeight() - AndroidUtilities.dp(16.0f));
+                    makeOptions.show();
+                    break;
+                }
+                break;
+            case 16:
+                presentFragment(new UserInfoActivity());
+                break;
+            case 17:
+                presentFragment(new SettingsActivity());
+                break;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$52(int i, float f, float f2, ht1 ht1Var) {
+        updateBottomButtonY();
+    }
+
+
+        public /* synthetic */ void lambda$onMemberClick$70(TLRPC.ChannelParticipant channelParticipant, TLRPC.ChatParticipant chatParticipant, TLRPC.User user, Utilities.Callback callback) {
+        if ((channelParticipant instanceof TLRPC.TL_channelParticipantAdmin) || (chatParticipant instanceof TLRPC.TL_chatParticipantAdmin)) {
+            showDialog(new AlertDialog.Builder(getParentActivity(), this.resourcesProvider).setTitle(LocaleController.getString(R.string.AppName)).setMessage(LocaleController.formatString(R.string.AdminWillBeRemoved, ContactsController.formatName(user.first_name, user.last_name))).setPositiveButton(LocaleController.getString(R.string.OK), new rm0(callback, (byte) 6)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).create());
+        } else {
+            callback.run(1);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processOnClickOrPress$75(TLRPC.TL_username tL_username, ShareAlert shareAlert, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o13((Object) this, tLObject, (Object) tL_username, (Object) shareAlert, tL_error, (byte) 27));
+    }
+
+
+        public /* synthetic */ void lambda$onFragmentCreate$1(CountDownLatch countDownLatch) {
+        this.currentChat = getMessagesStorage().getChat(this.chatId);
+        countDownLatch.countDown();
+    }
+
+
+        public /* synthetic */ void lambda$processOnClickOrPress$72(TL_fragment.TL_collectibleInfo tL_collectibleInfo) {
+        Bulletin.hideVisible();
+        Browser.openUrl(getContext(), tL_collectibleInfo.url);
+    }
+
+
+        public /* synthetic */ boolean lambda$setParentLayout$7() {
+        return this.currentEncryptedChat != null || isPeerNoForwards();
+    }
+
+
+        public /* synthetic */ void lambda$processOnClickOrPress$73(TL_fragment.TL_collectibleInfo tL_collectibleInfo, View view) {
+        Bulletin.hideVisible();
+        Browser.openUrl(getContext(), tL_collectibleInfo.url);
+    }
+
+
+        public /* synthetic */ void lambda$didUploadPhoto$123(TLRPC.TL_error tL_error, TLObject tLObject, String str) {
+        if (tL_error == null) {
+            TLRPC.User user = getMessagesController().getUser(Long.valueOf(getUserConfig().getClientUserId()));
+            if (user == null) {
+                user = getUserConfig().getCurrentUser();
+                if (user == null) {
+                    return;
+                } else {
+                    getMessagesController().putUser(user, false);
+                }
+            } else {
+                getUserConfig().setCurrentUser(user);
+            }
+            TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
+            ArrayList<TLRPC.PhotoSize> arrayList = tL_photos_photo.photo.sizes;
+            TLRPC.PhotoSize closestPhotoSizeWithSize = FileLoader.getClosestPhotoSizeWithSize(arrayList, 150);
+            TLRPC.PhotoSize closestPhotoSizeWithSize2 = FileLoader.getClosestPhotoSizeWithSize(arrayList, 800);
+            TLRPC.VideoSize closestVideoSizeWithSize = tL_photos_photo.photo.video_sizes.isEmpty() ? null : FileLoader.getClosestVideoSizeWithSize(tL_photos_photo.photo.video_sizes, 1000);
+            TLRPC.TL_userProfilePhoto tL_userProfilePhoto = new TLRPC.TL_userProfilePhoto();
+            user.photo = tL_userProfilePhoto;
+            tL_userProfilePhoto.photo_id = tL_photos_photo.photo.id;
+            if (closestPhotoSizeWithSize != null) {
+                tL_userProfilePhoto.photo_small = closestPhotoSizeWithSize.location;
+            }
+            if (closestPhotoSizeWithSize2 != null) {
+                tL_userProfilePhoto.photo_big = closestPhotoSizeWithSize2.location;
+            }
+            if (closestPhotoSizeWithSize != null && this.avatar != null) {
+                FileLoader.getInstance(this.currentAccount).getPathToAttach(this.avatar, true).renameTo(FileLoader.getInstance(this.currentAccount).getPathToAttach(closestPhotoSizeWithSize, true));
+                StringBuilder sb = new StringBuilder();
+                sb.append(this.avatar.volume_id);
+                sb.append("_");
+                String p = rq5.p(this.avatar.local_id, "@50_50", sb);
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(closestPhotoSizeWithSize.location.volume_id);
+                sb2.append("_");
+                ImageLoader.getInstance().replaceImageInCache(p, rq5.p(closestPhotoSizeWithSize.location.local_id, "@50_50", sb2), ImageLocation.getForUserOrChat(this.currentAccount, user, 1), false);
+            }
+            if (closestVideoSizeWithSize != null && str != null) {
+                new File(str).renameTo(FileLoader.getInstance(this.currentAccount).getPathToAttach(closestVideoSizeWithSize, "mp4", true));
+            } else if (closestPhotoSizeWithSize2 != null && this.avatarBig != null) {
+                FileLoader.getInstance(this.currentAccount).getPathToAttach(this.avatarBig, true).renameTo(FileLoader.getInstance(this.currentAccount).getPathToAttach(closestPhotoSizeWithSize2, true));
+            }
+            getMessagesController().getDialogPhotos(user.id).addPhotoAtStart(tL_photos_photo.photo);
+            ArrayList arrayList2 = new ArrayList();
+            arrayList2.add(user);
+            getMessagesStorage().putUsersAndChats(arrayList2, null, false, true);
+            TLRPC.UserFull userFull = getMessagesController().getUserFull(this.userId);
+            if (userFull != null) {
+                userFull.profile_photo = tL_photos_photo.photo;
+                getMessagesStorage().updateUserInfo(userFull, false);
+            }
+        }
+        this.allowPullingDown = (AndroidUtilities.isTablet() || this.isInLandscapeMode || !this.avatarImage.getImageReceiver().hasNotThumb() || AndroidUtilities.isAccessibilityScreenReaderEnabled()) ? false : true;
+        this.avatar = null;
+        this.avatarBig = null;
+        ProfileGalleryView profileGalleryView = this.avatarsViewPager;
+        profileGalleryView.scrolledByUser = true;
+        profileGalleryView.removeUploadingImage(this.uploadingImageLocation);
+        this.avatarsViewPager.setCreateThumbFromParent(false);
+        updateProfileData(true);
+        showAvatarProgress(false, true);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_ALL));
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.mainUserInfoChanged, new Object[0]);
+        getUserConfig().saveConfig(true);
+    }
+
+
+        public /* synthetic */ void lambda$setLoadingSpan$132(View view) {
+        if (view instanceof TextDetailCell) {
+            TextDetailCell textDetailCell = (TextDetailCell) view;
+            textDetailCell.textView.setLoading(this.loadingSpan);
+            textDetailCell.valueTextView.setLoading(this.loadingSpan);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$didReceivedNotification$104(Object[] objArr) {
+        NotificationCenter notificationCenter = getNotificationCenter();
+        int i = NotificationCenter.closeChats;
+        notificationCenter.removeObserver(this, i);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(i, new Object[0]);
+        TLRPC.EncryptedChat encryptedChat = (TLRPC.EncryptedChat) objArr[0];
+        Bundle bundle = new Bundle();
+        bundle.putInt("enc_id", encryptedChat.id);
+        presentFragment(new ChatActivity(bundle), true);
+    }
+
+
+        public /* synthetic */ boolean lambda$createView$35(View view, int i) {
+        if (this.searchAdapter.isSearchWas() || this.searchAdapter.recentSearches.isEmpty()) {
+            return false;
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), this.resourcesProvider);
+        builder.setTitle(LocaleController.getString(R.string.ClearSearchAlertTitle));
+        builder.setMessage(LocaleController.getString(R.string.ClearSearchAlert));
+        builder.setPositiveButton(LocaleController.getString(R.string.ClearButton), new o15(this, (byte) 1));
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+        AlertDialog create = builder.create();
+        showDialog(create);
+        TextView textView = (TextView) create.getButton(-1);
+        if (textView != null) {
+            ThemeBind.textColor(textView, Theme.key_text_RedBold);
+        }
+        return true;
+    }
+
+
+        public /* synthetic */ void lambda$createView$31(int[] iArr, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) tLObject, (Object) tL_error, (Object) iArr, (byte) 16));
+    }
+
+
+        public /* synthetic */ void lambda$openAddMember$103(ArrayList arrayList, int i) {
+        TLRPC.ChatParticipants chatParticipants;
+        HashSet hashSet = new HashSet();
+        ArrayList arrayList2 = new ArrayList();
+        TLRPC.ChatFull chatFull = this.chatInfo;
+        if (chatFull != null && (chatParticipants = chatFull.participants) != null && chatParticipants.participants != null) {
+            for (int i2 = 0; i2 < this.chatInfo.participants.participants.size(); i2++) {
+                hashSet.add(Long.valueOf(this.chatInfo.participants.participants.get(i2).user_id));
+            }
+        }
+        getMessagesController().addUsersToChat(this.currentChat, this, arrayList, i, new yj(arrayList2, (byte) 16), new yj(this, (byte) 17), new wv4((Object) this, (Object) arrayList2, (Object) hashSet, (byte) 4));
+    }
+
+
+        public /* synthetic */ void lambda$createView$20(Canvas canvas, RectF rectF, Float f, Float f2, Float f3) {
+        drawBackdropCard(canvas, this.listView, rectF, f.floatValue(), f2.floatValue(), f3.floatValue());
+    }
+
+
+        public /* synthetic */ void lambda$didUploadPhoto$124(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new oh4((byte) 13, (Object) tL_error, (Object) tLObject, str, (NotificationCenter.NotificationCenterDelegate) this));
+    }
+
+
+        public /* synthetic */ void lambda$editRow$162(TLRPC.Chat chat) {
+        AndroidUtilities.addToClipboard("https://" + getMessagesController().linkPrefix + "/" + ChatObject.getPublicUsername(chat));
+    }
+
+
+        public /* synthetic */ void lambda$createView$29(View view) {
+        ((TextCell) view).setChecked(this.botLocation.granted());
+    }
+
+
+        public /* synthetic */ void lambda$processOnClickOrPress$74(TLObject tLObject, TLRPC.TL_username tL_username, ShareAlert shareAlert, TLRPC.TL_error tL_error) {
+        if (!(tLObject instanceof TL_fragment.TL_collectibleInfo)) {
+            BulletinFactory.showError(tL_error);
+            return;
+        }
+        TL_fragment.TL_collectibleInfo tL_collectibleInfo = (TL_fragment.TL_collectibleInfo) tLObject;
+        if (this.userId != 0) {
+            getMessagesController().getUser(Long.valueOf(this.userId));
+        } else {
+            getMessagesController().getChat(Long.valueOf(this.chatId));
+        }
+        String str = "@" + tL_username.username;
+        String format = LocaleController.getInstance().getFormatterBoostExpired().format(new Date(tL_collectibleInfo.purchase_date * 1000));
+        String formatCurrency = BillingController.getInstance().formatCurrency(tL_collectibleInfo.crypto_amount, tL_collectibleInfo.crypto_currency);
+        String formatCurrency2 = BillingController.getInstance().formatCurrency(tL_collectibleInfo.amount, tL_collectibleInfo.currency);
+        BulletinFactory.of(shareAlert.bulletinContainer2, this.resourcesProvider).createImageBulletin(R.drawable.filled_username, AndroidUtilities.withLearnMore(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.FragmentChannelUsername, str, format, formatCurrency, TextUtils.isEmpty(formatCurrency2) ? "" : x93.j("(", formatCurrency2, ")"))), new y15(this, tL_collectibleInfo, (byte) 2))).setOnClickListener(new v84(this, tL_collectibleInfo, (byte) 16)).show(false);
+    }
+
+
+        public /* synthetic */ void lambda$processOnClickOrPress$77(TLRPC.TL_username tL_username, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) tLObject, (Object) tL_username, (Object) tL_error, (byte) 15));
+    }
+
+
+        public /* synthetic */ void lambda$createView$28(AlertDialog alertDialog, int i) {
+        SharedConfig.pushAuthKey = null;
+        SharedConfig.pushAuthKeyId = null;
+        SharedConfig.saveConfig();
+        getConnectionsManager().switchBackend(true);
+    }
+
+
+        public /* synthetic */ void lambda$createView$23(Boolean bool) {
+        long j = this.userId;
+        if (j == 0) {
+            long j2 = this.chatId;
+            j = j2 != 0 ? -j2 : this.dialogId;
+        }
+        long j3 = j;
+        boolean booleanValue = bool.booleanValue();
+        int i = this.currentAccount;
+        if (booleanValue) {
+            MessagesController.getInstance(i).deleteAllReactionsFrom(this.reportReactionFromDialogId, j3);
+        } else {
+            MessagesController.getInstance(i).deleteReactionsFromMessage(this.reportReactionFromDialogId, j3, this.reportReactionMessageId);
+        }
+        this.reportReactionMessageId = 0;
+        updateListAnimated(false);
+        Bulletin.LottieLayout lottieLayout = new Bulletin.LottieLayout(getContext(), this.resourcesProvider);
+        lottieLayout.setAnimation(R.raw.chats_infotip, new String[0]);
+        lottieLayout.textView.setText(LocaleController.getString(R.string.ReactionDeleteSent));
+        BulletinFactory.of(this).create(lottieLayout, 1500).show();
+    }
+
+
+        public /* synthetic */ void lambda$processOnClickOrPress$87(String[] strArr, String str, String str2) {
+        if (AndroidUtilities.isContextSafe(getContext())) {
+            TranslateAlert2.showAlert(getContext(), this, this.currentAccount, strArr[0], str, str2, null, false, new h30(this, (byte) 7), null);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processOnClickOrPress$88(View view, String str, int i, boolean[] zArr, String[] strArr, String str2) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        ItemOptions.makeOptions(this, view).setScrimViewBackground(this.listView.getClipBackground(view)).setLongPressSelectionEnabled(false).add(R.drawable.msg_copy, LocaleController.getString(R.string.Copy), new b25((Object) this, (Object) str, i, (byte) 0)).addIf(zArr[0], R.drawable.msg_translate, LocaleController.getString(R.string.TranslateMessage), new oh4((Object) this, (Object) strArr, str2, (Object) str, (byte) 14)).show();
+    }
+
+
+        public /* synthetic */ void lambda$processOnClickOrPress$76(TLObject tLObject, TLRPC.TL_username tL_username, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TL_fragment.TL_collectibleInfo) {
+            FragmentUsernameBottomSheet.open(getContext(), 0, tL_username.username, this.userId != 0 ? getMessagesController().getUser(Long.valueOf(this.userId)) : getMessagesController().getChat(Long.valueOf(this.chatId)), (TL_fragment.TL_collectibleInfo) tLObject, getResourceProvider());
+        } else {
+            BulletinFactory.showError(tL_error);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$sendLogs$126(AlertDialog alertDialog, boolean[] zArr, Activity activity, File file) {
+        Uri fromFile;
+        try {
+            alertDialog.dismiss();
+        } catch (Exception unused) {
+        }
+        if (!zArr[0]) {
+            if (activity != null) {
+                Toast.makeText(activity, LocaleController.getString(R.string.ErrorOccurred), 0).show();
+                return;
+            }
+            return;
+        }
+        int i = Build.VERSION.SDK_INT;
+        if (i >= 24) {
+            fromFile = FileProvider.c(activity, ApplicationLoader.getApplicationId() + ".provider", file);
+        } else {
+            fromFile = Uri.fromFile(file);
+        }
+        Intent intent = new Intent("android.intent.action.SEND");
+        if (i >= 24) {
+            intent.addFlags(1);
+        }
+        intent.setType("message/rfc822");
+        intent.putExtra("android.intent.extra.EMAIL", "");
+        intent.putExtra("android.intent.extra.SUBJECT", "Logs from " + LocaleController.getInstance().getFormatterStats().format(System.currentTimeMillis()));
+        intent.putExtra("android.intent.extra.STREAM", fromFile);
+        if (activity != null) {
+            try {
+                activity.startActivityForResult(Intent.createChooser(intent, "Select email application."), 500);
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$onCustomTransitionAnimation$110(ChatAvatarContainer chatAvatarContainer) {
+        this.prevAvatarTranslation = computePreviousAvatarX(chatAvatarContainer);
+        fixAvatarImageInCenter();
+    }
+
+
+        public /* synthetic */ void lambda$onWriteButtonClick$64(DialogInterface dialogInterface) {
+        boolean isUploadingImage = this.imageUpdater.isUploadingImage();
+        RLottieDrawable rLottieDrawable = this.cameraDrawable;
+        if (isUploadingImage) {
+            rLottieDrawable.setCurrentFrame(0, false);
+            this.cellCameraDrawable.setCurrentFrame(0, false);
+            return;
+        }
+        rLottieDrawable.setCustomEndFrame(86);
+        this.cellCameraDrawable.setCustomEndFrame(86);
+        ProfileActionsView profileActionsView = this.actionsView;
+        if (profileActionsView != null) {
+            profileActionsView.startCameraAnimation();
+        } else {
+            this.writeButton.playAnimation();
+        }
+        TextCell textCell = this.setAvatarCell;
+        if (textCell != null) {
+            textCell.getImageView().playAnimation();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$editRow$154(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o13((Object) this, tLObject, (Object) userFull, (Object) tL_birthday, tL_error, (byte) 28));
+    }
+
+
+        public /* synthetic */ void lambda$createView$38(TLRPC.Chat chat, View view) {
+        long j = this.userId;
+        long j2 = this.banFromGroup;
+        TLRPC.TL_chatBannedRights tL_chatBannedRights = chat.default_banned_rights;
+        TLRPC.ChannelParticipant channelParticipant = this.currentChannelParticipant;
+        ChatRightsEditActivity chatRightsEditActivity = new ChatRightsEditActivity(j, j2, null, tL_chatBannedRights, channelParticipant != null ? channelParticipant.banned_rights : null, "", 1, true, false, null);
+        chatRightsEditActivity.setDelegate(new AnonymousClass20(chat, chatRightsEditActivity));
+        presentFragment(chatRightsEditActivity);
+    }
+
+
+        public /* synthetic */ void lambda$leaveChatPressed$92(boolean z) {
+        this.playProfileAnimation = 0;
+        NotificationCenter notificationCenter = getNotificationCenter();
+        int i = NotificationCenter.closeChats;
+        notificationCenter.removeObserver(this, i);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(i, new Object[0]);
+        finishFragment();
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.needDeleteDialog, Long.valueOf(-this.currentChat.id), null, this.currentChat, Boolean.valueOf(z));
+    }
+
+
+        public /* synthetic */ void lambda$createView$34(AlertDialog alertDialog, int i) {
+        this.searchAdapter.clearRecent();
+    }
+
+
+        public /* synthetic */ void lambda$createView$39(TLRPC.InputStickerSet inputStickerSet) {
+        ArrayList arrayList = new ArrayList(1);
+        arrayList.add(inputStickerSet);
+        showDialog(new EmojiPacksAlert(this, getParentActivity(), this.resourcesProvider, arrayList));
+    }
+
+
+        public /* synthetic */ void lambda$updatedPeerColor$121(View view) {
+        if (view instanceof HeaderCell) {
+            ((HeaderCell) view).setTextColor(dontApplyPeerColor(getThemedColor(Theme.key_windowBackgroundWhiteBlueHeader), false));
+        } else if (view instanceof TextDetailCell) {
+            ((TextDetailCell) view).updateColors();
+        } else if (view instanceof TextCell) {
+            ((TextCell) view).updateColors();
+        } else if (view instanceof AboutLinkCell) {
+            ((AboutLinkCell) view).updateColors();
+        } else if (view instanceof NotificationsCheckCell) {
+            ((NotificationsCheckCell) view).getCheckBox().invalidate();
+        } else if (view instanceof ProfileHoursCell) {
+            ((ProfileHoursCell) view).updateColors();
+        } else if (view instanceof ProfileChannelCell) {
+            ((ProfileChannelCell) view).updateColors();
+        }
+        this.listAdapter.setBackground(view, this.listAdapter.getItemViewType(this.listView.getChildAdapterPosition(view)));
+    }
+
+
+        public /* synthetic */ void lambda$editRow$153(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
+        String str;
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.PrivacyBirthdaySetDone)).setDuration(5000).show();
+            return;
+        }
+        if (userFull != null) {
+            int i = userFull.flags2;
+            if (tL_birthday == null) {
+                userFull.flags2 = i & (-33);
+            } else {
+                userFull.flags2 = i | 32;
+            }
+            userFull.birthday = tL_birthday;
+            getMessagesStorage().updateUserInfo(userFull, false);
+        }
+        if (tL_error == null || (str = tL_error.text) == null || !str.startsWith("FLOOD_WAIT_")) {
+            x93.t(R.string.UnknownError, BulletinFactory.of(this), R.raw.error);
+        } else if (getContext() != null) {
+            showDialog(new AlertDialog.Builder(getContext(), this.resourceProvider).setTitle(LocaleController.getString(R.string.PrivacyBirthdayTooOftenTitle)).setMessage(LocaleController.getString(R.string.PrivacyBirthdayTooOftenMessage)).setPositiveButton(LocaleController.getString(R.string.OK), null).create());
+        }
+    }
+
+
+        public /* synthetic */ void lambda$updateProfileData$114() {
+        getMessagesController().reloadUser(getDialogId());
+    }
+
+
+        public /* synthetic */ void lambda$editRow$137() {
+        openLocation(false);
+    }
+
+
+        public /* synthetic */ void lambda$createView$18() {
+        presentFragment(new ChangeUsernameActivity());
+    }
+
+
+        public /* synthetic */ void lambda$editRow$152() {
+        presentFragment(new ActionIntroActivity(3));
+    }
+
+
+        public /* synthetic */ void lambda$editRow$150() {
+        presentFragment(new ChangeUsernameActivity());
+    }
+
+
+        public /* synthetic */ void lambda$onWriteButtonClick$63() {
+        MessagesController.getInstance(this.currentAccount).deleteUserPhoto(null);
+        this.cameraDrawable.setCurrentFrame(0);
+        this.cellCameraDrawable.setCurrentFrame(0);
+    }
+
+
+        public /* synthetic */ void lambda$didReceivedNotification$106() {
+        SharedMediaLayout sharedMediaLayout = this.sharedMediaLayout;
+        if (sharedMediaLayout != null) {
+            sharedMediaLayout.updateTabs(true);
+            this.sharedMediaLayout.updateAdapters();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$didReceivedNotification$107() {
+        ListAdapter listAdapter;
+        if (this.listView.isComputingLayout() || (listAdapter = this.listAdapter) == null) {
+            return;
+        }
+        listAdapter.notifyDataSetChanged();
+    }
+
+
+        public /* synthetic */ void lambda$didReceivedNotification$105() {
+        updateListAnimated(false);
+    }
+
+
+        public /* synthetic */ void lambda$setUserInfo$113() {
+        updateListAnimated(false);
+    }
+
+
+        public /* synthetic */ void lambda$collapseAvatarInstant$58() {
+        needLayout(true);
+        if (this.expandAnimator.isRunning()) {
+            this.expandAnimator.cancel();
+        }
+        setAvatarExpandProgress(1.0f);
+    }
+
+
+        public /* synthetic */ void lambda$checkSharedMediaDragMode$130() {
+        scrollToSharedMedia(true);
+    }
+
+
+        public /* synthetic */ void lambda$createView$16() {
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", this.chatId);
+        bundle.putLong("user_id", this.userId);
+        presentFragment(new QrShareActivity(bundle));
+    }
+
+
+        public /* synthetic */ void lambda$editRow$156() {
+        BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
+        bottomSheetParams.transitionFromLeft = true;
+        bottomSheetParams.allowNestedScroll = false;
+        showAsSheet(new PrivacyControlActivity(11), bottomSheetParams);
+    }
+
+
+        public /* synthetic */ void lambda$editRow$163() {
+        presentFragment(new UserInfoActivity());
+    }
+
+
+        public /* synthetic */ void lambda$editRow$140() {
+        presentFragment(new OpeningHoursActivity());
+    }
+
+
+        public /* synthetic */ void lambda$editRow$151() {
+        presentFragment(new UserInfoActivity());
+    }
+
+
+        public /* synthetic */ void lambda$loadJoinDate$60() {
+        if (this.listAdapter != null) {
+            if (this.joinDateRow < 0 || this.subscriptionRow < 0) {
+                updateListAnimated(false);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$editRow$138() {
+        openLocation(true);
+    }
+
+
+        public /* synthetic */ void lambda$editRow$145() {
+        presentFragment(new org.telegram.ui.Business.LocationActivity());
+    }
+
+
+        public /* synthetic */ void lambda$editNotes$133() {
+        TLRPC.UserFull userFull = this.userInfo;
+        if (userFull == null) {
+            return;
+        }
+        AndroidUtilities.addToClipboard(MessageObject.formatTextWithEntities(userFull.note, false));
+        of4.w(BulletinFactory.of(this), R.string.TextCopied);
+    }
+
+
+        public /* synthetic */ void lambda$onMemberClick$71(TLRPC.ChatParticipant chatParticipant) {
+        kickUser(this.selectedUser, chatParticipant);
+    }
+
+
+        public /* synthetic */ void lambda$stopTabsReorder$51() {
+        this.bottomButton2Container.setVisibility(8);
+    }
+
+
+        public /* synthetic */ void lambda$editNotes$134() {
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", this.userId);
+        bundle.putBoolean("focus_notes", true);
+        presentFragment(new ContactAddActivity(bundle, this.resourcesProvider));
     }
 }

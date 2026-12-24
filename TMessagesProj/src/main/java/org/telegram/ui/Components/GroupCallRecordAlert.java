@@ -368,4 +368,10 @@ public class GroupCallRecordAlert extends BottomSheet {
             }
         }
     }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        onStartRecord(this.currentPage);
+        lambda$new$0();
+    }
 }

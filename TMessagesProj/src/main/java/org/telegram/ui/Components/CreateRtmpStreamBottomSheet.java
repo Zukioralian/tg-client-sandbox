@@ -40,6 +40,8 @@ import org.telegram.ui.Cells.TextDetailCell;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.js0;
+import org.telegram.ui.Opexgram.s41;
 
 public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView {
 
@@ -349,5 +351,10 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
                 Toast.makeText(context, getString(R.string.TextCopied), Toast.LENGTH_SHORT).show();
             }
         }
+    }
+
+
+        public /* synthetic */ void lambda$new$2(Utilities.Callback callback, ButtonWithCounterView buttonWithCounterView, View view) {
+        callback.run(new Browser.Progress(new s41(buttonWithCounterView, (byte) 0), new js0(this, buttonWithCounterView, (byte) 27)));
     }
 }

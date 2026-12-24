@@ -419,4 +419,18 @@ public class HashtagActivity extends BaseFragment implements NotificationCenter.
         int color = Theme.getColor(Theme.key_windowBackgroundWhite, null, true);
         return ColorUtils.calculateLuminance(color) > 0.7f;
     }
+
+
+        public /* synthetic */ void lambda$updateStoriesVisible$2(boolean z) {
+        if (z) {
+            return;
+        }
+        this.storiesView.setVisibility(8);
+    }
+
+
+        public /* synthetic */ void lambda$createView$0(View view) {
+        transit(!this.storiesVisible, true);
+        this.storiesView.transition(this.storiesVisible);
+    }
 }

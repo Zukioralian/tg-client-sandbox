@@ -315,4 +315,18 @@ public class ImportingAlert extends BottomSheet implements NotificationCenter.No
             FileLog.e(e);
         }
     }
+
+
+        public /* synthetic */ void lambda$new$1(View view) {
+        lambda$new$0();
+    }
+
+
+        public /* synthetic */ void lambda$new$0() {
+        if (this.completed) {
+            this.imageView.getAnimatedDrawable().setAutoRepeat(0);
+            this.imageView.setAnimation(this.completedDrawable);
+            this.imageView.playAnimation();
+        }
+    }
 }

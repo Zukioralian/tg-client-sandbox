@@ -24,6 +24,17 @@ import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.Opexgram.u04;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.ya;
+import java.util.ArrayList;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.ui.TopicsFragment;
+import org.telegram.ui.iv.RichEditorListView;
+import org.telegram.ui.iv.RichInlineButtonEditor;
 
 /** Dialog and picker flow shared by inline and block buttons in both rich-editor surfaces. */
 public final class RichInlineButtonEditor {
@@ -349,5 +360,25 @@ public final class RichInlineButtonEditor {
         } else {
             fragment.presentFragment(picker);
         }
+    }
+
+
+public static void i(boolean p0, org.telegram.ui.Opexgram.u04 p1, org.telegram.ui.Components.EditTextBoldCursor p2, org.telegram.ui.iv.RichEditorListView.BlockButtonEdit p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
+        org.telegram.ui.iv.RichInlineButtonEditor.lambda$showBlockProfileDialog$14(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$showBlockProfileDialog$14(boolean z, Runnable runnable, EditTextBoldCursor editTextBoldCursor, RichEditorListView.BlockButtonEdit blockButtonEdit, AlertDialog alertDialog, int i) {
+        if (!z) {
+            runnable.run();
+            return;
+        }
+        String trim = editTextBoldCursor.getText().toString().trim();
+        if (TextUtils.isEmpty(trim) || blockButtonEdit.getUserId() <= 0) {
+            return;
+        }
+        TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
+        tL_inlineButtonTypeUserProfile.user_id = blockButtonEdit.getUserId();
+        blockButtonEdit.apply(trim, tL_inlineButtonTypeUserProfile);
     }
 }

@@ -3,7 +3,7 @@ import android.app.Application;
 import java.lang.reflect.InvocationTargetException;
 
 public final class tw6 extends ke2 {
-    public static final su0 E = new su0(24);
+    public static final su0 E = new su0((byte) (24));
     public static tw6 z;
     public final Application y;
 

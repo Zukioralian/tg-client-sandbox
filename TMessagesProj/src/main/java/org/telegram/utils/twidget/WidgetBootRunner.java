@@ -15,6 +15,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
+import org.telegram.ui.Opexgram.o76;
 
 /**
  * Development: how long a widget takes to its first frame. Starts `burst` sessions at once, as a chat that opens on
@@ -156,5 +157,17 @@ public final class WidgetBootRunner {
     private void line(String text) {
         Log.i(TAG, text);
         main.post(() -> progress.onLine(text));
+    }
+
+
+        public static /* synthetic */ void lambda$run$1(WidgetSandboxSession[] widgetSandboxSessionArr) {
+        for (WidgetSandboxSession widgetSandboxSession : widgetSandboxSessionArr) {
+            widgetSandboxSession.close();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$line$2(String str) {
+        ((o76) this.progress).c(str);
     }
 }

@@ -258,7 +258,7 @@ public class SpeechSettingsActivity extends UniversalFragment {
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return org.telegram.messenger.LocaleController.getString(org.telegram.messenger.R.string.SpeechToTextPageTitle); // user 11-27: the page is "Transcription"
     }
 
@@ -388,7 +388,7 @@ public class SpeechSettingsActivity extends UniversalFragment {
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         switch (item.id) {
             case ID_TRANSCRIBE_DEVICE:
             case ID_TRANSCRIBE_CLOUD: {
@@ -445,7 +445,7 @@ public class SpeechSettingsActivity extends UniversalFragment {
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 
@@ -912,5 +912,13 @@ public class SpeechSettingsActivity extends UniversalFragment {
                 canvas.drawLine(rtl ? 0 : dp(21), getHeight() - 1, rtl ? getWidth() - dp(21) : getWidth(), getHeight() - 1, Theme.dividerPaint);
             }
         }
+    }
+
+
+        public /* synthetic */ void lambda$showVariants$8(Canvas canvas) {
+        canvas.save();
+        canvas.translate(this.listView.getX(), this.listView.getY());
+        this.listView.draw(canvas);
+        canvas.restore();
     }
 }

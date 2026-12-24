@@ -308,4 +308,11 @@ public final class PrismaHighlightingService implements AutoCloseable {
             worker.shutdown();
         }
     }
+
+
+        public static /* synthetic */ Thread lambda$new$0(Runnable runnable) {
+        Thread thread = new Thread(runnable, "PrismaHighlight");
+        thread.setDaemon(true);
+        return thread;
+    }
 }

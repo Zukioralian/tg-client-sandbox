@@ -59,6 +59,24 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.tk0;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ChatAttachAlert;
+import org.telegram.ui.Components.ChatAttachAlertAudioLayout;
+import org.telegram.ui.Components.UItem;
 
 @SuppressLint("ViewConstructor")
 public class ChatAttachAlertAudioLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
@@ -283,7 +301,7 @@ public class ChatAttachAlertAudioLayout extends ChatAttachAlert.AttachAlertLayou
     private int LOAD_MORE_SEARCH_GLOBAL = 2;
     private int LOAD_MORE_SEARCH_PROFILE = 3;
 
-    private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+    public void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         items.add(UItem.asSpace(-100, dp(1)));
         int firstIndex = items.size();
         if (TextUtils.isEmpty(query)) {
@@ -1154,5 +1172,16 @@ public class ChatAttachAlertAudioLayout extends ChatAttachAlert.AttachAlertLayou
     public boolean tabsFollowKeyboard() {
         // the keyboard is for the search: the tabs stay behind it
         return false;
+    }
+
+
+    public /* synthetic */ void lambda$searchGlobal$7(MessagesController messagesController, Long l) {
+        this.resolvingGlobalAudioBot = false;
+        TLRPC.User user = l == null ? null : messagesController.getUser(l);
+        this.globalAudioBot = user;
+        this.failedToResolveGlobalAudioBot = user == null;
+        if (user != null) {
+            searchGlobal();
+        }
     }
 }

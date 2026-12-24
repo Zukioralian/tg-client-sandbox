@@ -137,6 +137,38 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import android.app.Dialog;
+import android.content.SharedPreferences;
+import android.util.Property;
+import org.telegram.ui.Opexgram.e40;
+import org.telegram.ui.Opexgram.e7;
+import org.telegram.ui.Opexgram.fi;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.li7;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.n01;
+import org.telegram.ui.Opexgram.oj1;
+import org.telegram.ui.Opexgram.s80;
+import org.telegram.ui.Opexgram.tk0;
+import org.telegram.ui.Opexgram.ub0;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.concurrent.atomic.AtomicLong;
+import org.telegram.messenger.camera.CameraSessionWrapper;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.AttachSheetDialog;
+import org.telegram.ui.Components.AvatarConstructorFragment;
+import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.ChatAttachAlert;
+import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
+import org.telegram.ui.Components.MessagePreviewView;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.ShutterButton;
 
 @SuppressLint("ViewConstructor")
 public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
@@ -5630,5 +5662,30 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
                 }
             }
         }
+    }
+
+
+    public /* synthetic */ void lambda$onMenuItemClick$29(Long l, Runnable runnable) {
+        runnable.run();
+        setStarsPrice(l.longValue());
+    }
+
+
+public static int c(java.util.List p0, org.telegram.utils.gallery.GalleryAlbum p1, org.telegram.utils.gallery.GalleryAlbum p2) {
+        return org.telegram.ui.Components.ChatAttachAlertPhotoLayout.lambda$updateAlbumsDropDown$13(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ int lambda$updateAlbumsDropDown$13(List list, GalleryAlbum galleryAlbum, GalleryAlbum galleryAlbum2) {
+        int indexOf;
+        int indexOf2;
+        int i = galleryAlbum.bucketId;
+        if (i == 0 && galleryAlbum2.bucketId != 0) {
+            return -1;
+        }
+        if ((i == 0 || galleryAlbum2.bucketId != 0) && (indexOf = list.indexOf(galleryAlbum)) <= (indexOf2 = list.indexOf(galleryAlbum2))) {
+            return indexOf < indexOf2 ? -1 : 0;
+        }
+        return 1;
     }
 }

@@ -95,6 +95,27 @@ import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.egl.EGLContext;
 import javax.microedition.khronos.egl.EGLDisplay;
 import javax.microedition.khronos.egl.EGLSurface;
+import android.graphics.Point;
+import android.media.MediaCrypto;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.a4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.h12;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.n4;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.v20;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.ui.Opexgram.yz4;
+import j$.util.Objects;
+import java.lang.reflect.Array;
+import java.nio.Buffer;
+import org.telegram.messenger.camera.CameraController;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.webrtc.EglBase;
 
 @SuppressLint("NewApi")
 public class CameraView extends FrameLayout implements TextureView.SurfaceTextureListener, CameraController.ICameraView, CameraController.ErrorCallback  {
@@ -3398,5 +3419,44 @@ public class CameraView extends FrameLayout implements TextureView.SurfaceTextur
     @Override
     public void onError(int errorId, Camera camera, CameraSessionWrapper cameraSession) {
 
+    }
+
+
+public static void c(org.telegram.messenger.camera.CameraView p0, android.animation.ValueAnimator p1) {
+        p0.lambda$showTexture$6(p1);
+    }
+
+
+    public /* synthetic */ void lambda$showTexture$6(ValueAnimator valueAnimator) {
+        this.textureView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+    }
+
+
+        public /* synthetic */ void lambda$createCamera$11(int i, SurfaceTexture surfaceTexture) {
+        CameraGLThread cameraGLThread = this.cameraThread;
+        if (cameraGLThread != null) {
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.d("CameraView create camera session " + i);
+            }
+            if (this.previewSize[i] == null) {
+                updateCameraInfoSize(i);
+            }
+            Size size = this.previewSize[i];
+            if (size == null) {
+                return;
+            }
+            surfaceTexture.setDefaultBufferSize(size.getWidth(), this.previewSize[i].getHeight());
+            CameraSession cameraSession = new CameraSession(this.info[i], this.previewSize[i], this.pictureSize[i], 256, false);
+            cameraSession.setCurrentFlashMode("off");
+            this.cameraSession[i] = CameraSessionWrapper.of(cameraSession);
+            cameraGLThread.setCurrentSession(this.cameraSession[i], i);
+            requestLayout();
+            CameraController.getInstance().open(cameraSession, surfaceTexture, new n4((Object) this, i, (Object) cameraSession, (Object) cameraGLThread, (byte) 8), new a4((Object) this, (Object) cameraGLThread, i, (byte) 9));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createCamera$10(CameraGLThread cameraGLThread, int i) {
+        cameraGLThread.setCurrentSession(this.cameraSession[i], i);
     }
 }

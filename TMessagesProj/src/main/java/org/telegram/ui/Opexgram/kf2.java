@@ -15,7 +15,7 @@ public final class kf2 {
         }
         wy8.p(z);
         this.a = str;
-        this.b = i;
+        this.b = (byte) (i);
         this.d = str2;
         this.c = 0.0d;
     }

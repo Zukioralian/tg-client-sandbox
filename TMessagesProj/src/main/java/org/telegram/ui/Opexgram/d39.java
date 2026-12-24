@@ -17,82 +17,51 @@ import org.telegram.tgnet.ConnectionsManager;
 
 public abstract class d39 {
     public static boolean a(File file, Resources resources, int i) {
-        InputStream inputStream;
+        InputStream inputStream = null;
         try {
             inputStream = resources.openRawResource(i);
-        } catch (Throwable th) {
-            th = th;
-            inputStream = null;
-        }
-        try {
-            boolean b = b(inputStream, file);
+            return b(inputStream, file);
+        } finally {
             if (inputStream != null) {
                 try {
                     inputStream.close();
                 } catch (IOException unused) {
                 }
             }
-            return b;
-        } catch (Throwable th2) {
-            th = th2;
-            if (inputStream != null) {
-                try {
-                    inputStream.close();
-                } catch (IOException unused2) {
-                }
-            }
-            throw th;
         }
     }
 
     public static boolean b(InputStream inputStream, File file) {
-        FileOutputStream fileOutputStream;
         StrictMode.ThreadPolicy allowThreadDiskWrites = StrictMode.allowThreadDiskWrites();
-        FileOutputStream fileOutputStream2 = null;
+        FileOutputStream fileOutputStream = null;
         try {
-            try {
-                fileOutputStream = new FileOutputStream(file, false);
-            } catch (IOException e) {
-                e = e;
-            }
-        } catch (Throwable th) {
-            th = th;
-        }
-        try {
+            fileOutputStream = new FileOutputStream(file, false);
             byte[] bArr = new byte[ConnectionsManager.RequestFlagDoNotWaitFloodWait];
             while (true) {
                 int read = inputStream.read(bArr);
-                if (read != -1) {
-                    fileOutputStream.write(bArr, 0, read);
-                } else {
-                    try {
-                        break;
-                    } catch (IOException unused) {
-                    }
+                if (read == -1) {
+                    break;
                 }
+                fileOutputStream.write(bArr, 0, read);
             }
             fileOutputStream.close();
             StrictMode.setThreadPolicy(allowThreadDiskWrites);
             return true;
-        } catch (IOException e2) {
-            e = e2;
-            fileOutputStream2 = fileOutputStream;
+        } catch (IOException e) {
             Log.e("TypefaceCompatUtil", "Error copying resource contents to temp file: " + e.getMessage());
-            if (fileOutputStream2 != null) {
+            if (fileOutputStream != null) {
                 try {
-                    fileOutputStream2.close();
-                } catch (IOException unused2) {
+                    fileOutputStream.close();
+                } catch (IOException unused) {
                 }
             }
             StrictMode.setThreadPolicy(allowThreadDiskWrites);
             return false;
-        } catch (Throwable th2) {
-            th = th2;
-            fileOutputStream2 = fileOutputStream;
-            if (fileOutputStream2 != null) {
+        } catch (Throwable th) {
+            if (fileOutputStream != null) {
                 try {
-                    fileOutputStream2.close();
-                } catch (IOException unused3) {
+                    fileOutputStream.close();
+                } catch (IOException unused2) {
                 }
             }
             StrictMode.setThreadPolicy(allowThreadDiskWrites);

@@ -29,6 +29,8 @@ import org.telegram.ui.TwoStepVerificationSetupActivity;
 import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.TransactionCell;
 import org.telegram.ui.Wallet.WalletActivity;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 /**
  * Withdraws Gram Earnings of the own account straight to the built-in wallet (payments.withdrawStarsRevenueToWallet,
@@ -547,5 +549,57 @@ public class GramEarningsWithdraw {
                 items.add(StarsIntroActivity.StarsTransactionView.Factory.asTransaction(tx, false));
             }
         }
+    }
+
+
+        public static /* synthetic */ void lambda$loadStatus$3(Utilities.Callback2 callback2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        callback2.run(tLObject instanceof TLRPC.TL_payments_starsRevenueStats ? ((TLRPC.TL_payments_starsRevenueStats) tLObject).status : null, tL_error);
+    }
+
+
+        public static /* synthetic */ void lambda$showAvailable$0(org.telegram.ui.Stories.recorder.ButtonWithCounterView r2, org.telegram.ui.ActionBar.BaseFragment r3, org.telegram.tgnet.TLRPC.TL_starsRevenueStatus r4, org.telegram.tgnet.TLRPC.TL_error r5) {
+        /*
+            r0 = 0
+            r2.setLoading(r0)
+            android.content.Context r2 = r3.getContext()
+            if (r2 == 0) goto L4a
+            android.app.Activity r2 = r3.getParentActivity()
+            if (r2 == 0) goto L4a
+            if (r5 == 0) goto L16
+            org.telegram.ui.Components.BulletinFactory.showError(r5)
+            return
+        L16:
+            r0 = 0
+            if (r4 == 0) goto L35
+            boolean r2 = r4.withdrawal_enabled
+            if (r2 != 0) goto L2a
+            org.telegram.ui.Components.BulletinFactory r2 = org.telegram.ui.Components.BulletinFactory.of(r3)
+            int r3 = org.telegram.messenger.R.raw.error
+            int r4 = org.telegram.messenger.R.string.GramEarningsWithdrawDisabled
+            org.telegram.ui.Opexgram.x93.t(r4, r2, r3)
+            return
+        L2a:
+            org.telegram.tgnet.tl.TL_stars$StarsAmount r2 = r4.available_balance
+            if (r2 == 0) goto L35
+            long r4 = r2.amount
+            long r4 = java.lang.Math.max(r0, r4)
+            goto L36
+        L35:
+            r4 = r0
+        L36:
+            int r2 = (r4 > r0 ? 1 : (r4 == r0 ? 0 : -1))
+            if (r2 > 0) goto L46
+            org.telegram.ui.Components.BulletinFactory r2 = org.telegram.ui.Components.BulletinFactory.of(r3)
+            int r3 = org.telegram.messenger.R.raw.error
+            int r4 = org.telegram.messenger.R.string.GramEarningsWithdrawNothing
+            org.telegram.ui.Opexgram.x93.t(r4, r2, r3)
+            return
+        L46:
+            r2 = 0
+            show(r3, r4, r2)
+        L4a:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.TON.GramEarningsWithdraw.lambda$showAvailable$0(org.telegram.ui.Stories.recorder.ButtonWithCounterView, org.telegram.ui.ActionBar.BaseFragment, org.telegram.tgnet.TLRPC$TL_starsRevenueStatus, org.telegram.tgnet.TLRPC$TL_error):void");
     }
 }

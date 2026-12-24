@@ -88,6 +88,30 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
+import org.telegram.ui.Opexgram.a01;
+import org.telegram.ui.Opexgram.bl0;
+import org.telegram.ui.Opexgram.c16;
+import org.telegram.ui.Opexgram.dt3;
+import org.telegram.ui.Opexgram.e40;
+import org.telegram.ui.Opexgram.fl5;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.h76;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.k11;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.kj3;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.nb4;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oj5;
+import org.telegram.ui.Opexgram.w15;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x65;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yz4;
+import j$.util.Comparator$CC;
+import org.telegram.messenger.ChannelBoostsController;
+import org.telegram.ui.Stories.StoriesController;
 
 public class StoriesController {
 
@@ -5310,5 +5334,54 @@ public class StoriesController {
                 mainSettings.edit().putStringSet("unsupported_stories_checked", unsupportedStoriesChecked).apply();
             }
         }));
+    }
+
+
+    public /* synthetic */ int lambda$new$23(TL_stories.PeerStories peerStories, TL_stories.PeerStories peerStories2) {
+        long peerDialogId = DialogObject.getPeerDialogId(peerStories.peer);
+        long peerDialogId2 = DialogObject.getPeerDialogId(peerStories2.peer);
+        boolean hasUploadingStories = hasUploadingStories(peerDialogId);
+        boolean hasUploadingStories2 = hasUploadingStories(peerDialogId2);
+        boolean hasUnreadStories = hasUnreadStories(peerDialogId);
+        boolean hasUnreadStories2 = hasUnreadStories(peerDialogId2);
+        boolean hasLiveStory = hasLiveStory(peerDialogId);
+        boolean hasLiveStory2 = hasLiveStory(peerDialogId2);
+        int i = hasUploadingStories ? 1 : 0;
+        int i2 = hasUploadingStories2 ? 1 : 0;
+        if (hasLiveStory != hasLiveStory2) {
+            return (hasLiveStory2 ? 1 : 0) - (hasLiveStory ? 1 : 0);
+        }
+        if (hasUploadingStories == hasUploadingStories2) {
+            if (hasUnreadStories != hasUnreadStories2) {
+                return (hasUnreadStories2 ? 1 : 0) - (hasUnreadStories ? 1 : 0);
+            }
+            boolean isService = UserObject.isService(peerDialogId);
+            boolean isService2 = UserObject.isService(peerDialogId2);
+            i = isService ? 1 : 0;
+            i2 = isService2 ? 1 : 0;
+            if (isService == isService2) {
+                boolean isPremium = isPremium(peerDialogId);
+                boolean isPremium2 = isPremium(peerDialogId2);
+                if (isPremium != isPremium2) {
+                    return (isPremium2 ? 1 : 0) - (isPremium ? 1 : 0);
+                }
+                return (peerStories2.stories.isEmpty() ? 0 : ((TL_stories.StoryItem) w80.i(1, peerStories2.stories)).date) - (peerStories.stories.isEmpty() ? 0 : ((TL_stories.StoryItem) w80.i(1, peerStories.stories)).date);
+            }
+        }
+        return i2 - i;
+    }
+
+
+        public /* synthetic */ void lambda$checkStoryLimit$28(TLObject tLObject, TLRPC.TL_error tL_error) {
+        this.storyLimitFetched = true;
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            this.storyLimitCached = null;
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesLimitUpdate, new Object[0]);
+        } else if (!(tLObject instanceof TL_stories.canSendStoryCount)) {
+            checkStoryError(tL_error);
+        } else {
+            this.storyLimitCached = new StoryLimit(1, ((TL_stories.canSendStoryCount) tLObject).count_remains, -1L);
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesLimitUpdate, new Object[0]);
+        }
     }
 }

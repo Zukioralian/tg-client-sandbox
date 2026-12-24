@@ -10,7 +10,7 @@ public final class cs {
 
     /* JADX WARN: Multi-variable type inference failed */
     public cs(String str, int i, int i2, int i3, int i4) {
-        this.a = i;
+        this.a = (byte) (i);
         this.e = str;
         this.b = i2;
         this.c = i3;

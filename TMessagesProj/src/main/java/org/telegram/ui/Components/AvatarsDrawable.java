@@ -36,6 +36,8 @@ import org.telegram.ui.Cells.GroupCallUserCell;
 import org.telegram.ui.Stories.StoriesGradientTools;
 
 import java.util.Random;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.y4;
 
 public class AvatarsDrawable {
 
@@ -732,5 +734,16 @@ public class AvatarsDrawable {
 
     public void setShowSavedMessages(boolean showSavedMessages) {
         this.showSavedMessages = showSavedMessages;
+    }
+
+
+public static void a(org.telegram.ui.Components.AvatarsDrawable p0, android.animation.ValueAnimator p1) {
+        p0.lambda$commitTransition$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$commitTransition$0(ValueAnimator valueAnimator) {
+        this.transitionProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        invalidate();
     }
 }

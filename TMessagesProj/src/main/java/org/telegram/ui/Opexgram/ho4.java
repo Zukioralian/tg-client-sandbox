@@ -34,7 +34,7 @@ public final class ho4 extends pp4 {
                     for (int j = 0; j < e.length; j++) {
                         go4 cell = e[j];
                         boolean selected = j == idx;
-                        cell.t = selected;
+                        cell.n = selected;
                         cell.c.set(selected, false);
                         cell.invalidate();
                     }

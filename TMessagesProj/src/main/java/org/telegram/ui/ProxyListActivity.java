@@ -75,6 +75,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Collections;
 import java.util.List;
+import org.telegram.ui.Opexgram.f55;
 
 public class ProxyListActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
     private final static boolean IS_PROXY_ROTATION_AVAILABLE = true;
@@ -1094,5 +1095,10 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_windowBackgroundWhite);
+    }
+
+
+        public static /* synthetic */ void lambda$checkProxyList$5(SharedConfig.ProxyInfo proxyInfo, long j) {
+        AndroidUtilities.runOnUIThread(new f55(proxyInfo, j, (byte) 0));
     }
 }

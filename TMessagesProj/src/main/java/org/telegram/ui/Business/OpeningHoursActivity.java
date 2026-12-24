@@ -44,6 +44,17 @@ import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
+import org.telegram.ui.Opexgram.b04;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.e74;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.k72;
+import org.telegram.ui.Opexgram.oo3;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xt3;
+import org.telegram.ui.Opexgram.xx3;
+import org.telegram.tgnet.TLObject;
 
 public class OpeningHoursActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -621,5 +632,21 @@ public class OpeningHoursActivity extends BaseFragment implements NotificationCe
     @Override
     protected RecyclerListView getListViewForSimpleGlass() {
         return listView;
+    }
+
+
+public static void f(org.telegram.ui.Business.OpeningHoursActivity p0) {
+        p0.lambda$onClick$4();
+    }
+
+
+    public /* synthetic */ void lambda$onClick$4() {
+        this.listView.adapter.update(true);
+        checkDone(true);
+    }
+
+
+        public /* synthetic */ void lambda$processDone$2(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new b04((BaseFragment) this, tL_error, tLObject, (byte) 11));
     }
 }

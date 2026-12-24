@@ -115,7 +115,7 @@ public final class pz1 implements xs1 {
                     return -1;
                 }
                 sr4Var2.N(0);
-                this.k = sr4Var2.A();
+                this.k = (short) (sr4Var2.A());
                 this.l = sr4Var2.D();
                 this.m = sr4Var2.D();
                 this.m = ((sr4Var2.A() << 24) | this.m) * 1000;

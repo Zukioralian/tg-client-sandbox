@@ -12,6 +12,10 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.telegram.ui.Opexgram.e40;
+import j$.util.Comparator$CC;
+import java.lang.reflect.Array;
+import java.util.Iterator;
 
 public class TableModel {
 
@@ -538,5 +542,12 @@ public class TableModel {
             for (int c = oldLen; c < newCols; c++) dst[r][c] = fill;
         }
         return dst;
+    }
+
+
+    public /* synthetic */ int lambda$mergeCells$0(TL_iv.pageTableCell pagetablecell, TL_iv.pageTableCell pagetablecell2) {
+        int anchorRowOf = anchorRowOf(pagetablecell);
+        int anchorRowOf2 = anchorRowOf(pagetablecell2);
+        return anchorRowOf != anchorRowOf2 ? Integer.compare(anchorRowOf, anchorRowOf2) : Integer.compare(anchorColOf(pagetablecell), anchorColOf(pagetablecell2));
     }
 }

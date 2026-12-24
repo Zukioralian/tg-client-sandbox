@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public abstract class ev implements is1 {
-    public static final mm g = new mm(3);
+    public static final mm g = new mm((byte) (3));
     public final bm6 a;
     public final int b;
     public final int[] c;

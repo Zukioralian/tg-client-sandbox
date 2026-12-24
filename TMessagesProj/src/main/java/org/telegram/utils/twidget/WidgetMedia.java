@@ -44,6 +44,23 @@ import java.util.zip.GZIPInputStream;
 import java.util.zip.InflaterInputStream;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.RichWidgetBlock;
+import android.app.Activity;
+import android.os.SystemClock;
+import org.telegram.ui.Opexgram.cx0;
+import org.telegram.ui.Opexgram.g30;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.or6;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.z10;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.utils.twidget.WidgetMedia;
+import org.telegram.utils.twidget.WidgetSandboxMessage;
 
 /**
  * Widget messages (layer 233, `messageMediaWidget`) in chats (widget-sandbox docs/integration.md,
@@ -1461,5 +1478,32 @@ public final class WidgetMedia {
                 .create();
         dialog.setOnDismissListener(d -> linkDialogShown = false);
         if (fragment.showDialog(dialog) == null) linkDialogShown = false;
+    }
+
+
+public static void k(int p0) {
+        org.telegram.utils.twidget.WidgetMedia.lambda$onHeightsCleared$6(p0);
+    }
+
+
+
+        @Override // org.telegram.utils.twidget.WidgetSandboxMessage.Events
+        public void onLoadedFrame(WidgetSandboxMessage widgetSandboxMessage) {
+            WidgetMedia.checkShownHeights();
+            Entry entryOf = WidgetMedia.entryOf(widgetSandboxMessage);
+            if (entryOf != null) {
+                WidgetMedia.onMeasured(entryOf);
+            }
+        }
+
+
+    public static /* synthetic */ void lambda$onHeightsCleared$6(int i) {
+        WidgetSandboxMessage widgetSandboxMessage;
+        removeAccount(heights.keySet(), xu0.q(i, "/"));
+        for (Entry entry : entries.values()) {
+            if (entry.account == i && entry.attached.isEmpty() && (widgetSandboxMessage = entry.message) != null) {
+                widgetSandboxMessage.forget();
+            }
+        }
     }
 }

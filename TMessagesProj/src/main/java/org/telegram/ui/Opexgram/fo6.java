@@ -515,7 +515,7 @@ public final class fo6 implements wa6 {
     public static ho6 h(XmlPullParser xmlPullParser, ho6 ho6Var) {
         char c2;
         int r9;
-        boolean z;
+        int z;
         char c3;
         ge6 ge6Var;
         int i;
@@ -745,14 +745,14 @@ public final class fo6 implements wa6 {
                     switch (c6.hashCode()) {
                         case -1461280213:
                             if (c6.equals("nounderline")) {
-                                z = false;
+                                z = 0;
                                 break;
                             }
                             z = -1;
                             break;
                         case -1026963764:
                             if (c6.equals("underline")) {
-                                z = true;
+                                z = 1;
                                 break;
                             }
                             z = -1;
@@ -776,19 +776,19 @@ public final class fo6 implements wa6 {
                             break;
                     }
                     switch (z) {
-                        case false:
+                        case 0:
                             ho6Var2 = a(ho6Var2);
                             ho6Var2.g = 0;
                             break;
-                        case true:
+                        case 1:
                             ho6Var2 = a(ho6Var2);
                             ho6Var2.g = 1;
                             break;
-                        case true:
+                        case 2:
                             ho6Var2 = a(ho6Var2);
                             ho6Var2.f = 0;
                             break;
-                        case true:
+                        case 3:
                             ho6Var2 = a(ho6Var2);
                             ho6Var2.f = 1;
                             break;

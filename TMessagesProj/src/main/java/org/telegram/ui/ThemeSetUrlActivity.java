@@ -63,6 +63,10 @@ import org.telegram.ui.Components.LayoutHelper;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.h76;
+import org.telegram.ui.Opexgram.w15;
 
 public class ThemeSetUrlActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -719,5 +723,50 @@ public class ThemeSetUrlActivity extends BaseFragment implements NotificationCen
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+        public /* synthetic */ void lambda$saveTheme$10(TLRPC.TL_theme tL_theme) {
+        try {
+            this.progressDialog.dismiss();
+            this.progressDialog = null;
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        Theme.setThemeUploadInfo(this.themeInfo, this.themeAccent, tL_theme, this.currentAccount, false);
+        finishFragment();
+    }
+
+
+        public /* synthetic */ void lambda$saveTheme$12(TL_account.updateTheme updatetheme, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TLRPC.TL_theme) {
+            AndroidUtilities.runOnUIThread(new d86(this, (TLRPC.TL_theme) tLObject, (byte) 8));
+        } else {
+            AndroidUtilities.runOnUIThread(new h76(this, tL_error, updatetheme, (byte) 9));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$3(View view, boolean z) {
+        TextInfoPrivacyCell textInfoPrivacyCell = this.helpInfoCell;
+        if (z) {
+            textInfoPrivacyCell.setText(AndroidUtilities.replaceTags(LocaleController.getString(R.string.ThemeCreateHelp2)));
+        } else {
+            textInfoPrivacyCell.setText(AndroidUtilities.replaceTags(LocaleController.getString(R.string.ThemeCreateHelp)));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$checkUrl$7(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new h76(this, str, tL_error, (byte) 10));
+    }
+
+
+        public /* synthetic */ void lambda$checkUrl$8(String str) {
+        TL_account.createTheme createtheme = new TL_account.createTheme();
+        createtheme.slug = str;
+        createtheme.title = "";
+        createtheme.document = new TLRPC.TL_inputDocumentEmpty();
+        this.checkReqId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(createtheme, new w15(this, str, (byte) 26), 2);
     }
 }

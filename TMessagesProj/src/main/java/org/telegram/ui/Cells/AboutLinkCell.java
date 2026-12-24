@@ -883,4 +883,25 @@ public class AboutLinkCell extends FrameLayout implements Theme.Colorable {
     public void setMoreButtonDisabled(boolean moreButtonDisabled) {
         this.moreButtonDisabled = moreButtonDisabled;
     }
+
+
+        public /* synthetic */ void lambda$updateCollapse$1(AtomicReference atomicReference, float f, float f2, SpringInterpolator springInterpolator, ValueAnimator valueAnimator) {
+        Float f3 = (Float) valueAnimator.getAnimatedValue();
+        float floatValue = (f3.floatValue() - ((Float) atomicReference.getAndSet(f3)).floatValue()) * 1000.0f * 8.0f;
+        this.rawCollapseT = AndroidUtilities.lerp(f, f2, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+        float lerp = AndroidUtilities.lerp(f, f2, springInterpolator.getValue(floatValue));
+        this.expandT = lerp;
+        if (lerp > 0.8f && this.container.getBackground() == null) {
+            this.container.setBackground(this.rippleBackground);
+        }
+        this.showMoreTextBackgroundView.setAlpha(1.0f - this.expandT);
+        this.bottomShadow.setAlpha((float) Math.pow(1.0f - this.expandT, 2.0d));
+        updateHeight();
+        this.container.invalidate();
+    }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        updateCollapse(true, true);
+    }
 }

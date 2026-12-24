@@ -10,7 +10,7 @@ public final class qn1 implements Runnable {
     public qn1(List list, int i, Throwable th) {
         yy8.a(list, "initCallbacks cannot be null");
         this.a = new ArrayList(list);
-        this.b = i;
+        this.b = (byte) (i);
     }
 
     @Override // java.lang.Runnable

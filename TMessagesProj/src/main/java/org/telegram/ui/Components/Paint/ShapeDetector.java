@@ -15,6 +15,7 @@ import org.telegram.ui.ActionBar.AlertDialog;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.telegram.ui.Opexgram.rq5;
 
 public class ShapeDetector {
 
@@ -545,5 +546,20 @@ public class ShapeDetector {
                 }
             }).show();
         toSave = null;
+    }
+
+
+        public /* synthetic */ void lambda$new$1(Shape shape, int i, ArrayList arrayList) {
+        boolean z = shape != null;
+        this.shapeDetected = z;
+        if (!z || i < 0 || i >= this.templates.size()) {
+            this.toSave = arrayList;
+        } else {
+            this.templatesUsageScore++;
+            this.templates.get(i).score++;
+            this.preferences.edit().putInt(rq5.o(i, "score"), this.templates.get(i).score).putInt("scoreall", this.templatesUsageScore).apply();
+            this.toSave = null;
+        }
+        this.onShapeDetected.run(shape);
     }
 }

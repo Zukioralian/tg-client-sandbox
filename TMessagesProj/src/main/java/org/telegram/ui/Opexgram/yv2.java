@@ -14,7 +14,7 @@ public final /* synthetic */ class yv2 implements Runnable {
         this.c = fi4Var;
         this.d = hr2Var;
         this.e = b43Var;
-        this.b = i;
+        this.b = (byte) (i);
     }
 
     @Override // java.lang.Runnable
@@ -40,7 +40,7 @@ public final /* synthetic */ class yv2 implements Runnable {
     public /* synthetic */ yv2(LinkManager linkManager, NotificationsSettingsActivity notificationsSettingsActivity, int i, String str) {
         this.c = linkManager;
         this.d = notificationsSettingsActivity;
-        this.b = i;
+        this.b = (byte) (i);
         this.e = str;
     }
 }

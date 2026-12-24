@@ -136,7 +136,7 @@ public final class od4 extends UniversalFragment {
         if (this.actionBar == null || this.b == null) {
             return;
         }
-        this.actionBar.setSubtitle(TextUtils.concat(
+        this.getActionBar().setSubtitle(TextUtils.concat(
                 LocaleController.getString(R.string.StarsBalance),
                 ": ",
                 StarsIntroActivity.replaceStarsWithPlain("⭐️" + LocaleController.formatNumber(this.b.amount, ','), 0.6f)

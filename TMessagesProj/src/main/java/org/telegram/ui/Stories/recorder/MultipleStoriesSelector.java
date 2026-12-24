@@ -49,6 +49,7 @@ import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalRecyclerView;
 
 import java.util.ArrayList;
+import android.animation.ValueAnimator;
 
 public class MultipleStoriesSelector extends FrameLayout {
 
@@ -707,5 +708,10 @@ public class MultipleStoriesSelector extends FrameLayout {
                 return item;
             }
         }
+    }
+
+
+        public /* synthetic */ void lambda$showList$4(ValueAnimator valueAnimator) {
+        invalidate();
     }
 }

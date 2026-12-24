@@ -78,6 +78,33 @@ import java.nio.charset.StandardCharsets;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
+import android.graphics.drawable.ShapeDrawable;
+import android.os.SystemClock;
+import android.view.KeyEvent;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.b8;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.s80;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.tk0;
+import org.telegram.ui.Opexgram.u40;
+import org.telegram.ui.Opexgram.w8;
+import org.telegram.ui.Opexgram.wn;
+import org.telegram.ui.Opexgram.x4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.Components.AnimatedTextView;
+import org.telegram.ui.Components.ChatAttachAlert;
+import org.telegram.ui.Components.ChatAttachAlertGramLayout;
+import org.telegram.ui.Components.LinkSpanDrawable;
 
 public class ChatAttachAlertGramLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1862,5 +1889,47 @@ public class ChatAttachAlertGramLayout extends ChatAttachAlert.AttachAlertLayout
         final ActionBarMenu menu = parentAlert.actionBar.createMenu();
         menu.removeView(moreItem);
         parentAlert.hideSoftInput(amountEdit);
+    }
+
+
+public static void s(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, android.animation.ValueAnimator p1) {
+        p0.lambda$updateFeeVisibility$31(p1);
+    }
+
+
+public static void p(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.ui.Components.EditTextBoldCursor p1, org.telegram.ui.Cells.CheckBoxCell p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        p0.lambda$showAddCommentAlert$21(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$updateFeeVisibility$31(ValueAnimator valueAnimator) {
+        setFeeVisibilityProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+    }
+
+
+    public /* synthetic */ void lambda$showAddCommentAlert$21(EditTextBoldCursor editTextBoldCursor, CheckBoxCell checkBoxCell, AlertDialog alertDialog, int i) {
+        if (editTextBoldCursor.getText().toString().getBytes(StandardCharsets.UTF_8).length > 960) {
+            int i2 = -this.shakeDp;
+            this.shakeDp = i2;
+            AndroidUtilities.shakeViewSpring(editTextBoldCursor, i2);
+            return;
+        }
+        String trim = editTextBoldCursor.getText().toString().trim();
+        if (TextUtils.isEmpty(trim)) {
+            trim = null;
+        }
+        this.comment = trim;
+        this.commentEncrypted = !checkBoxCell.isChecked();
+        boolean isEmpty = TextUtils.isEmpty(this.comment);
+        TextView textView = this.commentView;
+        if (isEmpty) {
+            textView.setVisibility(8);
+        } else {
+            textView.setText(this.comment);
+            this.commentView.setVisibility(0);
+        }
+        updateCenterBottom();
+        alertDialog.dismiss();
+        loadFee();
     }
 }

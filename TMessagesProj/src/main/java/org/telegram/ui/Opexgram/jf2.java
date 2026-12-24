@@ -461,7 +461,7 @@ public final class jf2 implements re3, bg2 {
                 is1 is1Var2 = gf2Var2.s;
                 boolean z8 = z;
                 is1 is1Var3 = is1Var2;
-                r9 = z5;
+                r9 = z5 ? 1 : 0;
                 while (r9 < length4) {
                     int i18 = r9;
                     is1 is1Var4 = is1VarArr4[i18];
@@ -666,7 +666,7 @@ public final class jf2 implements re3, bg2 {
             is1 is1Var22 = gf2Var2.s;
             boolean z82 = z;
             is1 is1Var32 = is1Var22;
-            r9 = z5;
+            r9 = z5 ? 1 : 0;
             while (r9 < length4) {
             }
             int i212 = length4;

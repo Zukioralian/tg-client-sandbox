@@ -52,6 +52,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.telegram.ui.Opexgram.im1;
 
 public class SenderSelectPopup extends ActionBarPopupWindow {
     public final static float SPRING_STIFFNESS = 750f;
@@ -564,5 +565,11 @@ public class SenderSelectPopup extends ActionBarPopupWindow {
             }
             return super.dispatchKeyEvent(event);
         }
+    }
+
+
+        public /* synthetic */ void lambda$startDismissAnimation$9(im1 im1Var, boolean z, float f, float f2) {
+        this.runningCustomSprings = false;
+        dismiss();
     }
 }

@@ -29,7 +29,7 @@ public class yc1 extends rv5 {
     protected ArrayList<RecyclerView.ViewHolder> mRemoveAnimations = new ArrayList<>();
     protected ArrayList<RecyclerView.ViewHolder> mChangeAnimations = new ArrayList<>();
     protected boolean delayAnimations = true;
-    private long delayIncrement = 0;
+    public long delayIncrement = 0;
 
     @Override // rv5
     public boolean animateAdd(RecyclerView.ViewHolder qVar) {
@@ -106,28 +106,7 @@ public class yc1 extends rv5 {
                 startDelay.scaleX(1.0f - animateByScale(view)).scaleY(1.0f - animateByScale(view));
             }
             final byte b = 0;
-            startDelay.setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: rc1
-                public final /* synthetic */ yc1 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b2 = b;
-                    wc1 wc1Var2 = wc1Var;
-                    yc1 yc1Var = this.b;
-                    switch (b2) {
-                        case 0:
-                            yc1Var.d(wc1Var2);
-                            break;
-                        default:
-                            yc1Var.e(wc1Var2);
-                            break;
-                    }
-                }
-            });
+            startDelay.setUpdateListener(valueAnimator -> d(wc1Var));
             startDelay.setStartDelay(j).setInterpolator(getChangeInterpolator()).setListener(new vc1(this, wc1Var, startDelay, view, (byte) 0)).start();
         }
         if (view2 != null) {
@@ -138,28 +117,7 @@ public class yc1 extends rv5 {
                 animate.scaleX(1.0f).scaleY(1.0f);
             }
             final byte b2 = 1;
-            animate.setUpdateListener(new ValueAnimator.AnimatorUpdateListener(this) { // from class: rc1
-                public final /* synthetic */ yc1 b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-                public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-                    byte b22 = b2;
-                    wc1 wc1Var2 = wc1Var;
-                    yc1 yc1Var = this.b;
-                    switch (b22) {
-                        case 0:
-                            yc1Var.d(wc1Var2);
-                            break;
-                        default:
-                            yc1Var.e(wc1Var2);
-                            break;
-                    }
-                }
-            });
+            animate.setUpdateListener(valueAnimator -> e(wc1Var));
             animate.setListener(new vc1(this, wc1Var, animate, view2, (byte) 1)).start();
         }
     }
@@ -172,7 +130,7 @@ public class yc1 extends rv5 {
         resetAnimation(qVar);
         int i5 = i4 - translationY;
         if (i3 - translationX != 0) {
-            view.setTranslationX(-r10);
+            view.setTranslationX(-(i3 - translationX));
         } else if (i5 == 0) {
             dispatchMoveFinished(qVar);
             return false;
@@ -541,7 +499,6 @@ public class yc1 extends rv5 {
         ArrayList<RecyclerView.ViewHolder> arrayList = this.mPendingRemovals;
         int size = arrayList.size();
         byte b = 0;
-        Object[] objArr = 0;
         int i = 0;
         while (i < size) {
             RecyclerView.ViewHolder qVar = arrayList.get(i);
@@ -570,7 +527,7 @@ public class yc1 extends rv5 {
             arrayList3.addAll(this.mPendingChanges);
             this.mChangesList.add(arrayList3);
             this.mPendingChanges.clear();
-            gv7 gv7Var = new gv7((Object) this, (Object) arrayList3, (boolean) (objArr == true ? 1 : 0), b2);
+            gv7 gv7Var = new gv7((Object) this, (Object) arrayList3, false, b2);
             if (!this.delayAnimations || isEmpty) {
                 gv7Var.run();
             } else {
@@ -611,6 +568,11 @@ public class yc1 extends rv5 {
     }
 
     public void checkIsRunning() {
+    }
+
+    @Override
+    public void listenToAnimationUpdates(Runnable listener) {
+        this.animationUpdatesListener = listener;
     }
 
     public void onAllAnimationsDone() {

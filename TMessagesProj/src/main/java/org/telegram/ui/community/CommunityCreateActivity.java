@@ -49,6 +49,13 @@ import org.telegram.ui.community.sheet.CommunityAddOptionsSheet;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.k0;
+import org.telegram.ui.Opexgram.ya;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.messenger.LocaleController;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_communities;
 
 public class CommunityCreateActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -339,5 +346,25 @@ public class CommunityCreateActivity extends BaseFragment implements Notificatio
         public void setSubtitle(CharSequence text) {
             subtitleView.setText(text);
         }
+    }
+
+
+public static void j(org.telegram.ui.community.CommunityCreateActivity p0, java.lang.String p1, java.lang.Boolean p2) {
+        p0.lambda$onClick$1(p1, p2);
+    }
+
+
+public static void l(org.telegram.ui.community.CommunityCreateActivity p0, org.telegram.tgnet.TLRPC.Chat p1, java.lang.Boolean p2) {
+        p0.lambda$onClick$3(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$onClick$1(String str, Boolean bool) {
+        createNewCommunity(str, bool.booleanValue());
+    }
+
+
+    public /* synthetic */ void lambda$onClick$3(TLRPC.Chat chat, Boolean bool) {
+        linkToCommunity(chat.id, bool.booleanValue());
     }
 }

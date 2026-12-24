@@ -7,6 +7,6 @@ public final class mg3 {
     /* JADX WARN: Multi-variable type inference failed */
     public mg3(Object obj, int i) {
         this.a = obj;
-        this.b = i;
+        this.b = (byte) i;
     }
 }

@@ -242,7 +242,7 @@ public class NewsSettingsActivity extends UniversalFragment implements Notificat
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return getString(R.string.NewsSettings);
     }
 
@@ -388,7 +388,7 @@ public class NewsSettingsActivity extends UniversalFragment implements Notificat
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         final int id = item.id;
         if (id == ID_HIDDEN_PAGE) {
             presentFragment(new NewsHiddenChannelsActivity(count -> {
@@ -418,7 +418,7 @@ public class NewsSettingsActivity extends UniversalFragment implements Notificat
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 

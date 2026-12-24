@@ -103,6 +103,40 @@ import java.util.HashSet;
 import java.util.Collections;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.DialogInterface;
+import android.graphics.RectF;
+import android.text.style.CharacterStyle;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.e94;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.o13;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.oj1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.s47;
+import org.telegram.ui.Opexgram.tf4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yb;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Cells.TextSelectionHelper;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
+import org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController;
+import org.telegram.ui.GroupCreateActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PrivacyControlActivity;
+import org.telegram.ui.bots.AffiliateProgramFragment;
+import org.telegram.ui.Opexgram.os4;
 
 public class PrivacyControlActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate {
 
@@ -2488,5 +2522,109 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_windowBackgroundWhite);
+    }
+
+
+public static void F() {
+        org.telegram.ui.PrivacyControlActivity.lambda$createView$4();
+    }
+
+
+    public static /* synthetic */ void lambda$createView$4() {
+    }
+
+
+        public /* synthetic */ void lambda$applyCurrentPrivacySettings$16(TLRPC.TL_error tL_error, boolean[] zArr, TLRPC.GlobalPrivacySettings globalPrivacySettings, TL_account.setGlobalPrivacySettings setglobalprivacysettings) {
+        if (tL_error != null) {
+            showErrorAlert();
+            return;
+        }
+        zArr[1] = true;
+        if (globalPrivacySettings != null) {
+            TLRPC.GlobalPrivacySettings globalPrivacySettings2 = setglobalprivacysettings.settings;
+            globalPrivacySettings.new_noncontact_peers_require_premium = globalPrivacySettings2.new_noncontact_peers_require_premium;
+            int i = globalPrivacySettings2.flags;
+            globalPrivacySettings.flags = i;
+            globalPrivacySettings.disallowed_stargifts = globalPrivacySettings2.disallowed_stargifts;
+            long j = globalPrivacySettings2.noncontact_peers_paid_stars;
+            if (j > 0) {
+                globalPrivacySettings.flags = i | 32;
+                globalPrivacySettings.noncontact_peers_paid_stars = j;
+            } else {
+                globalPrivacySettings.flags = i & (-33);
+                globalPrivacySettings.noncontact_peers_paid_stars = 0L;
+            }
+        }
+        if (zArr[0]) {
+            finished();
+        }
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.privacyRulesUpdated, new Object[0]);
+    }
+
+
+        public /* synthetic */ void lambda$didUploadPhoto$1(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new os4(this, tLObject, (byte) 24));
+    }
+
+
+        public /* synthetic */ void lambda$createView$5(DialogInterface dialogInterface) {
+        boolean isUploadingImage = this.imageUpdater.isUploadingImage();
+        RLottieDrawable rLottieDrawable = this.cameraDrawable;
+        if (isUploadingImage) {
+            rLottieDrawable.setCurrentFrame(0, false);
+        } else {
+            rLottieDrawable.setCustomEndFrame(86);
+            this.setAvatarCell.imageView.playAnimation();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$applyCurrentPrivacySettings$14(TLRPC.TL_error tL_error, TLObject tLObject, boolean[] zArr) {
+        if (tL_error != null) {
+            showErrorAlert();
+            return;
+        }
+        TL_account.privacyRules privacyrules = (TL_account.privacyRules) tLObject;
+        MessagesController.getInstance(this.currentAccount).putUsers(privacyrules.users, false);
+        MessagesController.getInstance(this.currentAccount).putChats(privacyrules.chats, false);
+        ContactsController.getInstance(this.currentAccount).setPrivacyRules(privacyrules.rules, 13);
+        AndroidUtilities.runOnUIThread(new os4(this, zArr, (byte) 25));
+    }
+
+
+        public /* synthetic */ void lambda$applyCurrentPrivacySettings$13(boolean[] zArr) {
+        zArr[0] = true;
+        if (zArr[1]) {
+            finished();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$didUploadPhoto$0(TLObject tLObject) {
+        if (tLObject != null) {
+            TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
+            TLRPC.UserFull userFull = getMessagesController().getUserFull(getUserConfig().clientUserId);
+            userFull.flags |= TLObject.FLAG_22;
+            userFull.fallback_photo = tL_photos_photo.photo;
+            getMessagesStorage().updateUserInfo(userFull, true);
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadDialogPhotos, new Object[0]);
+            TLRPC.PhotoSize closestPhotoSizeWithSize = FileLoader.getClosestPhotoSizeWithSize(tL_photos_photo.photo.sizes, 100);
+            TLRPC.PhotoSize closestPhotoSizeWithSize2 = FileLoader.getClosestPhotoSizeWithSize(tL_photos_photo.photo.sizes, 1000);
+            if (closestPhotoSizeWithSize != null && this.avatarForRest != null) {
+                FileLoader.getInstance(this.currentAccount).getPathToAttach(this.avatarForRest, true).renameTo(FileLoader.getInstance(this.currentAccount).getPathToAttach(closestPhotoSizeWithSize, true));
+                StringBuilder sb = new StringBuilder();
+                sb.append(this.avatarForRest.location.volume_id);
+                sb.append("_");
+                String p = rq5.p(this.avatarForRest.location.local_id, "@50_50", sb);
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(closestPhotoSizeWithSize.location.volume_id);
+                sb2.append("_");
+                ImageLoader.getInstance().replaceImageInCache(p, rq5.p(closestPhotoSizeWithSize.location.local_id, "@50_50", sb2), ImageLocation.getForLocal(closestPhotoSizeWithSize.location), false);
+            }
+            if (closestPhotoSizeWithSize2 == null || this.avatarForRest == null) {
+                return;
+            }
+            FileLoader.getInstance(this.currentAccount).getPathToAttach(this.avatarForRest.location, true).renameTo(FileLoader.getInstance(this.currentAccount).getPathToAttach(closestPhotoSizeWithSize2, true));
+        }
     }
 }

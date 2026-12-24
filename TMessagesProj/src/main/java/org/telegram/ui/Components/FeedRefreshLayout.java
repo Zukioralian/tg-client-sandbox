@@ -221,4 +221,13 @@ public class FeedRefreshLayout extends FrameLayout implements Theme.Colorable {
         if (!refreshing) resetIndicator();
         super.onDetachedFromWindow();
     }
+
+
+        public /* synthetic */ boolean lambda$new$0(Runnable runnable, View view, org.telegram.ui.Opexgram.r3 r3Var) {
+        if (!this.refreshing) {
+            setRefreshing(true);
+            runnable.run();
+        }
+        return true;
+    }
 }

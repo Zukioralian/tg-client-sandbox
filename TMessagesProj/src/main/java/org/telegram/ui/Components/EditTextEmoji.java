@@ -1254,4 +1254,45 @@ public class EditTextEmoji extends FrameLayout implements NotificationCenter.Not
             emojiView.emojiCacheType = cacheType;
         }
     }
+
+
+        public /* synthetic */ void lambda$new$1(SizeNotifierFrameLayout sizeNotifierFrameLayout, Theme.ResourcesProvider resourcesProvider, View view) {
+        if (!this.emojiButton.isEnabled() || this.emojiButton.getAlpha() < 0.5f) {
+            return;
+        }
+        if (this.shownFormatButton) {
+            ItemOptions itemOptions = this.formatOptions;
+            if (itemOptions != null) {
+                itemOptions.dismiss();
+                this.formatOptions = null;
+                return;
+            }
+            this.editText.hideActionMode();
+            ItemOptions makeOptions = ItemOptions.makeOptions(sizeNotifierFrameLayout, resourcesProvider, this.emojiButton, false, false, true);
+            makeOptions.setMaxHeight(AndroidUtilities.dp(280.0f));
+            EditTextCaption editTextCaption = this.editText;
+            editTextCaption.extendActionMode(null, new MenuToItemOptions(makeOptions, editTextCaption));
+            makeOptions.forceTop(true);
+            makeOptions.show();
+            return;
+        }
+        if (isPopupShowing()) {
+            if (this.emojiExpanded) {
+                hidePopup(true);
+                this.emojiExpanded = false;
+                onEmojiKeyboardUpdate();
+            }
+            openKeyboardInternal();
+            return;
+        }
+        showPopup(1);
+        boolean isFocused = this.editText.isFocused();
+        this.emojiView.onOpen(this.editText.length() > 0, false);
+        this.editText.requestFocus();
+        if (isFocused) {
+            return;
+        }
+        EditTextCaption editTextCaption2 = this.editText;
+        editTextCaption2.setSelection(editTextCaption2.length());
+    }
 }

@@ -35,6 +35,9 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.OutlineTextContainerView;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
+import android.view.View;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
 
 public class SellGiftEnterPriceSheet extends BottomSheet {
     private final OutlineTextContainerView starsCountEditOutline;
@@ -382,5 +385,16 @@ public class SellGiftEnterPriceSheet extends BottomSheet {
     public void show() {
         super.show();
         AndroidUtilities.runOnUIThread(() -> AndroidUtilities.showKeyboard(starsCountEditField), 50);
+    }
+
+
+        public /* synthetic */ void lambda$new$1(View view) {
+        AmountUtils$Currency amountUtils$Currency = this.inputAmount.currency;
+        AmountUtils$Currency amountUtils$Currency2 = AmountUtils$Currency.TON;
+        if (amountUtils$Currency == amountUtils$Currency2) {
+            amountUtils$Currency2 = AmountUtils$Currency.STARS;
+        }
+        setAmount(AmountUtils$Amount.fromNano(0L, amountUtils$Currency2), true, false, true);
+        this.starsCountEditField.setText("");
     }
 }

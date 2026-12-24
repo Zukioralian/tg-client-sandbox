@@ -102,6 +102,22 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Opexgram.c16;
+import org.telegram.ui.Opexgram.e40;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.s47;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y9;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.StickersActivity;
+import org.telegram.ui.Opexgram.p66;
 
 public class StickersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1063,5 +1079,43 @@ public class StickersActivity extends BaseFragment implements NotificationCenter
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+public static int i(org.telegram.ui.StickersActivity p0, org.telegram.tgnet.TLRPC.TL_messages_stickerSet p1, org.telegram.tgnet.TLRPC.TL_messages_stickerSet p2) {
+        return p0.lambda$whenReordered$3(p1, p2);
+    }
+
+
+    public /* synthetic */ int lambda$whenReordered$3(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, TLRPC.TL_messages_stickerSet tL_messages_stickerSet2) {
+        int indexOf = this.sets.indexOf(tL_messages_stickerSet);
+        int indexOf2 = this.sets.indexOf(tL_messages_stickerSet2);
+        if (indexOf < 0 || indexOf2 < 0) {
+            return 0;
+        }
+        return indexOf - indexOf2;
+    }
+
+
+        public /* synthetic */ void lambda$sendReorder$6(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new p66(this, (byte) 1));
+    }
+
+
+        public static /* synthetic */ void lambda$onClick$2(View view) {
+        SharedConfig.setSuggestStickers(2);
+        ((TextSettingsCell) view).setValue(LocaleController.getString(R.string.SuggestStickersNone), true);
+    }
+
+
+        public static /* synthetic */ void lambda$onClick$0(View view) {
+        SharedConfig.setSuggestStickers(0);
+        ((TextSettingsCell) view).setValue(LocaleController.getString(R.string.SuggestStickersAll), true);
+    }
+
+
+        public static /* synthetic */ void lambda$onClick$1(View view) {
+        SharedConfig.setSuggestStickers(1);
+        ((TextSettingsCell) view).setValue(LocaleController.getString(R.string.SuggestStickersInstalled), true);
     }
 }

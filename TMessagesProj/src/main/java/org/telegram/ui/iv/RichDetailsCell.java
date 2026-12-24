@@ -324,4 +324,14 @@ public class RichDetailsCell extends FrameLayout implements Theme.Colorable, Tex
             return false;
         }
     }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        BlockRow blockRow;
+        Delegate delegate = this.delegate;
+        if (delegate == null || (blockRow = this.currentRow) == null) {
+            return;
+        }
+        delegate.onToggle(blockRow);
+    }
 }

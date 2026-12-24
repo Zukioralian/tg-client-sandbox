@@ -71,6 +71,13 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
 import java.util.Objects;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.ub0;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ImageUpdater;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class AvatarConstructorFragment extends BaseFragment {
 
@@ -1625,5 +1632,22 @@ public class AvatarConstructorFragment extends BaseFragment {
     public void onResume() {
         super.onResume();
         AndroidUtilities.requestAdjustResize(getParentActivity(), getClassGuid());
+    }
+
+
+public static void m(org.telegram.ui.Components.AvatarConstructorFragment p0, android.animation.ValueAnimator p1) {
+        p0.lambda$isLightStatusBar$7(p1);
+    }
+
+
+    public /* synthetic */ void lambda$isLightStatusBar$7(ValueAnimator valueAnimator) {
+        setProgressToLightStatusBar(((Float) valueAnimator.getAnimatedValue()).floatValue());
+    }
+
+
+        public /* synthetic */ void lambda$showColorPicker$6(boolean[] zArr, View view) {
+        zArr[0] = true;
+        this.backgroundSelectView.selectGradient(this.colorPickerGradient);
+        this.bottomSheet.lambda$new$0();
     }
 }

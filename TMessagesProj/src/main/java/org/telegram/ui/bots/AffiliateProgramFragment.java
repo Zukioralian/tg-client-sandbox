@@ -60,6 +60,25 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import android.graphics.drawable.ShapeDrawable;
+import org.telegram.ui.Opexgram.a0;
+import org.telegram.ui.Opexgram.b0;
+import org.telegram.ui.Opexgram.g0;
+import org.telegram.ui.Opexgram.j7;
+import org.telegram.ui.Opexgram.m;
+import org.telegram.ui.Opexgram.m7;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Premium.boosts.cells.selector.SelectorUserCell;
+import org.telegram.ui.Opexgram.k7;
 
 public class AffiliateProgramFragment extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
 
@@ -789,5 +808,46 @@ public class AffiliateProgramFragment extends GradientHeaderActivity implements 
         listView.setPadding(0, 0, 0, dp(10 + 48 + 10 + 16) + bottom);
         listView.setClipToPadding(false);
         buttonLayout.setPadding(0, 0, 0, bottom);
+    }
+
+
+    public static /* synthetic */ CharSequence lambda$fillItems$11(Integer num) {
+        return String.format(Locale.US, "%.1f%%", Float.valueOf(num.intValue() / 10.0f));
+    }
+
+
+        public /* synthetic */ void lambda$new$7() {
+        this.button.setSubText(this.program.end_date == 0 ? null : SelectorUserCell.buildCountDownTime((r1 - getConnectionsManager().getCurrentTime()) * 1000), true);
+        if (this.program.end_date == 0 || !this.attached) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(this.updateTimerRunnable, 1000L);
+    }
+
+
+        public /* synthetic */ void lambda$createView$2() {
+        TL_bots.updateStarRefProgram updatestarrefprogram = new TL_bots.updateStarRefProgram();
+        updatestarrefprogram.bot = getMessagesController().getInputUser(this.bot_id);
+        TL_payments.starRefProgram starrefprogram = this.program;
+        updatestarrefprogram.commission_permille = starrefprogram.commission_permille;
+        int i = starrefprogram.duration_months;
+        updatestarrefprogram.duration_months = i;
+        int i2 = updatestarrefprogram.flags;
+        byte b = 1;
+        if (i > 0) {
+            updatestarrefprogram.flags = i2 | 1;
+            starrefprogram.duration_months = i | 1;
+        } else {
+            updatestarrefprogram.flags = i2 & (-2);
+            starrefprogram.duration_months = i & (-2);
+        }
+        AlertDialog alertDialog = new AlertDialog(getContext(), 3);
+        alertDialog.showDelayed(150L);
+        getConnectionsManager().sendRequest(updatestarrefprogram, new k7(this, alertDialog, b));
+    }
+
+
+        public /* synthetic */ void lambda$update$6() {
+        Browser.openUrl(getContext(), LocaleController.getString((this.new_program || this.program.end_date != 0) ? R.string.AffiliateProgramUpdateInfoLink : R.string.AffiliateProgramStartInfoLink));
     }
 }

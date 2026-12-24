@@ -63,6 +63,19 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import android.app.Activity;
+import android.os.Parcelable;
+import android.view.View;
+import org.telegram.ui.Opexgram.b04;
+import org.telegram.ui.Opexgram.g33;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.j43;
+import org.telegram.ui.Opexgram.pn;
+import org.telegram.ui.Opexgram.rh0;
+import org.telegram.ui.Opexgram.w04;
+import org.telegram.ui.Opexgram.x04;
+import org.telegram.ui.Opexgram.xf0;
+import org.telegram.ui.Opexgram.xt3;
 
 /**
  * [NEWS-LINKS] Taps and long presses on the links of a News post, as in a chat (ChatActivity.didPressMessageUrl and its
@@ -752,5 +765,200 @@ public class NewsLinks {
             thisPhone = "+" + regionCode + thisPhone;
         }
         return thisPhone;
+    }
+
+
+        public /* synthetic */ void lambda$showPhoneMenu$49(LinkSpanDrawable.LinksTextView linksTextView, String str, TLRPC.TL_contact tL_contact, ContactsController contactsController, CharacterStyle characterStyle, final TLRPC.User user) {
+        SpannableString spannableString;
+        if (this.fragment.getParentActivity() == null) {
+            return;
+        }
+        final TLRPC.UserFull userFull = user != null ? controller().getUserFull(user.id) : null;
+        ItemOptions makeOptions = ItemOptions.makeOptions(this.fragment, (View) linksTextView, true);
+        ScrimOptions scrimOptions = new ScrimOptions(this.fragment.getContext(), this.resourcesProvider);
+        makeOptions.setOnDismiss(new xf0(scrimOptions, (byte) 1));
+        gj gjVar = new gj(this, user, str, (byte) 25);
+        ItemOptions makeSwipeback = makeOptions.makeSwipeback();
+        final byte b = 0;
+        makeSwipeback.add(R.drawable.ic_ab_back, LocaleController.getString(R.string.Back), new rh0(makeOptions, b));
+        makeSwipeback.addGap();
+        makeSwipeback.add(R.drawable.msg_addbot, LocaleController.getString(R.string.CreateNewContact), new b04((Object) this, (Object) makeOptions, (Object) str, (byte) 4));
+        makeSwipeback.add(R.drawable.menu_contact_existing, LocaleController.getString(R.string.AddToExistingContact), new j43(gjVar, (byte) 22));
+        if (tL_contact == null && (user == null || !contactsController.contactsDict.containsKey(Long.valueOf(user.id)))) {
+            makeOptions.add(R.drawable.msg_contact_add, LocaleController.getString(R.string.AddToContacts), new pn(makeOptions, makeSwipeback, (byte) 7));
+            makeOptions.addGap();
+        }
+        byte b2 = 3;
+        if (user == null) {
+            makeOptions.add(R.drawable.menu_invit_telegram, LocaleController.getString(R.string.InviteToTelegramShort), new b04((Object) this, (Object) str, (Object) contactsController, (byte) 5));
+            makeOptions.add(R.drawable.msg_calls_regular, LocaleController.getString(R.string.VoiceCallViaCarrier), new w04(this, str, (byte) 2));
+            makeOptions.add(R.drawable.msg_copy, LocaleController.getString(R.string.CopyNumber), new w04(this, str, b2));
+            makeOptions.addGap();
+            makeOptions.addText(LocaleController.getString(R.string.NumberNotOnTelegram), 13);
+        } else {
+            makeOptions.add(R.drawable.msg_discussion, LocaleController.getString(R.string.SendMessage), new xt3(this, user, (byte) 15));
+            if (!UserObject.isUserSelf(user)) {
+                makeOptions.add(R.drawable.msg_calls, LocaleController.getString(R.string.VoiceCallViaTelegram), new Runnable(this) { // from class: v04
+                    public final /* synthetic */ NewsLinks b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b;
+                        TLRPC.UserFull userFull2 = userFull;
+                        TLRPC.User user2 = user;
+                        NewsLinks newsLinks = this.b;
+                        switch (b3) {
+                            case 0:
+                                newsLinks.lambda$showPhoneMenu$44(user2, userFull2);
+                                break;
+                            default:
+                                newsLinks.lambda$showPhoneMenu$45(user2, userFull2);
+                                break;
+                        }
+                    }
+                });
+                final byte b3 = 1;
+                makeOptions.add(R.drawable.msg_videocall, LocaleController.getString(R.string.VideoCallViaTelegram), new Runnable(this) { // from class: v04
+                    public final /* synthetic */ NewsLinks b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLRPC.UserFull userFull2 = userFull;
+                        TLRPC.User user2 = user;
+                        NewsLinks newsLinks = this.b;
+                        switch (b32) {
+                            case 0:
+                                newsLinks.lambda$showPhoneMenu$44(user2, userFull2);
+                                break;
+                            default:
+                                newsLinks.lambda$showPhoneMenu$45(user2, userFull2);
+                                break;
+                        }
+                    }
+                });
+            }
+            makeOptions.add(R.drawable.msg_calls_regular, LocaleController.getString(R.string.VoiceCallViaCarrier), new w04(this, str, b));
+            makeOptions.add(R.drawable.msg_copy, LocaleController.getString(R.string.CopyNumber), new w04(this, str, (byte) 1));
+            makeOptions.addGap();
+            makeOptions.addProfile(user, LocaleController.getString(R.string.ViewProfile), new b04(this, scrimOptions, user, b2));
+        }
+        if (characterStyle instanceof URLSpanReplacement) {
+            String url = ((URLSpanReplacement) characterStyle).getURL();
+            if (url == null) {
+                url = "";
+            }
+            String trim = url.trim();
+            if (trim.startsWith("tel:")) {
+                trim = trim.substring(4);
+            }
+            if (trim.length() > 204) {
+                trim = trim.substring(0, 204).concat("…");
+            }
+            SpannableString spannableString2 = new SpannableString(trim);
+            spannableString2.setSpan(characterStyle, 0, spannableString2.length(), 33);
+            spannableString = spannableString2;
+        } else {
+            spannableString = null;
+        }
+        show(scrimOptions, makeOptions, linksTextView, characterStyle, spannableString);
+    }
+
+
+        public /* synthetic */ void lambda$showPhoneMenu$53(Browser.Progress progress, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new g33((Object) this, (Object) progress, (Object) tLObject, (Object) callback, (byte) 27));
+    }
+
+
+        public /* synthetic */ void lambda$showPhoneMenu$36(TLRPC.User user, String str, Boolean bool) {
+        Intent intent;
+        if (this.fragment.getParentActivity() == null) {
+            return;
+        }
+        if (bool.booleanValue()) {
+            intent = new Intent("android.intent.action.INSERT");
+            intent.setType("vnd.android.cursor.dir/raw_contact");
+        } else {
+            intent = new Intent("android.intent.action.INSERT_OR_EDIT");
+            intent.setType("vnd.android.cursor.item/contact");
+        }
+        if (user != null) {
+            intent.putExtra("name", ContactsController.formatName(user.first_name, user.last_name));
+        }
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+        ContentValues contentValues = new ContentValues();
+        contentValues.put("mimetype", "vnd.android.cursor.item/phone_v2");
+        contentValues.put("data1", withCountryCode(str));
+        contentValues.put("data2", (Integer) 2);
+        arrayList.add(contentValues);
+        intent.putExtra("finishActivityOnSaveCompleted", true);
+        intent.putParcelableArrayListExtra("data", arrayList);
+        this.fragment.getParentActivity().startActivity(intent);
+    }
+
+
+        public /* synthetic */ void lambda$showDateMenu$20(ItemOptions itemOptions, MessageObject messageObject, String str, TLRPC.TL_messageEntityFormattedDate tL_messageEntityFormattedDate, ScrimOptions scrimOptions) {
+        itemOptions.dontDismiss();
+        if (!TextUtils.isEmpty(messageObject.caption)) {
+            str = messageObject.caption.toString();
+        } else if (!TextUtils.isEmpty(messageObject.messageText)) {
+            str = messageObject.messageText.toString();
+        }
+        String str2 = str;
+        boolean z = false;
+        String concat = str2.length() > 21 ? str2.substring(0, 21).concat("...") : str2;
+        Activity parentActivity = this.fragment.getParentActivity();
+        long j = 1000 * tL_messageEntityFormattedDate.date;
+        if (!tL_messageEntityFormattedDate.long_time && !tL_messageEntityFormattedDate.short_time) {
+            z = true;
+        }
+        AndroidUtilities.createCalendarEvent(parentActivity, j, concat, str2, z);
+        scrimOptions.dismiss();
+    }
+
+
+        public /* synthetic */ void lambda$showCardMenu$33(Browser.Progress progress, LinkSpanDrawable.LinksTextView linksTextView, String str, TLObject tLObject, CharacterStyle characterStyle) {
+        progress.end();
+        if (this.fragment.getParentActivity() == null) {
+            return;
+        }
+        ItemOptions makeOptions = ItemOptions.makeOptions(this.fragment, (View) linksTextView, true);
+        ScrimOptions makeScrim = makeScrim(makeOptions);
+        makeOptions.add(R.drawable.msg_copy, LocaleController.getString(R.string.CopyCardNumber), new x04(this, makeScrim, str, (byte) 2));
+        if (tLObject instanceof TLRPC.TL_payments_bankCardData) {
+            TLRPC.TL_payments_bankCardData tL_payments_bankCardData = (TLRPC.TL_payments_bankCardData) tLObject;
+            ArrayList<TLRPC.TL_bankCardOpenUrl> arrayList = tL_payments_bankCardData.open_urls;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                TLRPC.TL_bankCardOpenUrl tL_bankCardOpenUrl = arrayList.get(i);
+                i++;
+                TLRPC.TL_bankCardOpenUrl tL_bankCardOpenUrl2 = tL_bankCardOpenUrl;
+                makeOptions.add(R.drawable.msg_payment_card, tL_bankCardOpenUrl2.name, new xt3(this, tL_bankCardOpenUrl2, (byte) 17));
+            }
+            if (!TextUtils.isEmpty(tL_payments_bankCardData.title)) {
+                makeOptions.addGap();
+                makeOptions.addText(tL_payments_bankCardData.title, 13, AndroidUtilities.dp(200.0f));
+            }
+        }
+        show(makeScrim, makeOptions, linksTextView, characterStyle, null);
+    }
+
+
+        public /* synthetic */ void lambda$showPhoneMenu$44(TLRPC.User user, TLRPC.UserFull userFull) {
+        VoIPHelper.startCall(user, false, userFull != null && userFull.video_calls_available, this.fragment.getParentActivity(), userFull, this.fragment.getAccountInstance());
+    }
+
+
+        public /* synthetic */ void lambda$showPhoneMenu$45(TLRPC.User user, TLRPC.UserFull userFull) {
+        VoIPHelper.startCall(user, true, userFull != null && userFull.video_calls_available, this.fragment.getParentActivity(), userFull, this.fragment.getAccountInstance());
     }
 }

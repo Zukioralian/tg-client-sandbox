@@ -460,7 +460,7 @@ public final class f73 implements xs1 {
                     }
                 }
                 i3++;
-                z4 = z ? 1 : 0;
+                z4 = z;
                 j6 = j14;
                 j11 = j15;
                 j12 = j18;
@@ -581,7 +581,7 @@ public final class f73 implements xs1 {
                             ys1Var.readFully(sr4Var2.a, 0, 1);
                             this.h0++;
                             sr4Var2.N(0);
-                            this.n0 = sr4Var2.A();
+                            this.n0 = (short) (sr4Var2.A());
                             this.m0 = true;
                         }
                         int i8 = this.n0 << 2;

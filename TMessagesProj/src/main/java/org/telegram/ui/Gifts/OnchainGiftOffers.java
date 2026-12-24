@@ -22,6 +22,30 @@ import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Wallet.GramWallet;
+import android.content.DialogInterface;
+import android.os.SystemClock;
+import org.telegram.ui.Opexgram.a01;
+import org.telegram.ui.Opexgram.b04;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.ua3;
+import org.telegram.ui.Opexgram.wq2;
+import org.telegram.ui.Opexgram.x93;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Locale;
+import org.telegram.messenger.DialogObject;
+import org.telegram.messenger.FileLog;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.messenger.UserConfig;
+import org.telegram.messenger.browser.Browser;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.Components.ButtonSpan;
+import org.telegram.ui.Gifts.OnchainGiftOffers;
+import org.telegram.ui.LaunchActivity;
 
 /**
  * Direct TON offers on on-chain gifts (layer 234): the buyer funds an offer escrow, the owner accepts or declines it
@@ -731,5 +755,15 @@ public class OnchainGiftOffers {
     private static BulletinFactory globalBulletins() {
         final org.telegram.ui.ActionBar.BaseFragment fragment = org.telegram.ui.LaunchActivity.getSafeLastFragment();
         return fragment != null ? BulletinFactory.of(fragment) : BulletinFactory.global();
+    }
+
+
+public static void v() {
+        org.telegram.ui.Gifts.OnchainGiftOffers.lambda$showSaleConfirm$17();
+    }
+
+
+    public static /* synthetic */ void lambda$showSaleConfirm$17() {
+        globalBulletins().createErrorBulletin(LocaleController.getString(R.string.GiftOnchainOfferStatusExpired)).ignoreDetach().show();
     }
 }

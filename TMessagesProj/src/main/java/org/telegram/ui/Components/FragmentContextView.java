@@ -2918,4 +2918,9 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
             }
         }
     }
+
+
+        public static /* synthetic */ void lambda$checkCreateView$2(View view) {
+        MediaController.getInstance().updateSilent(false);
+    }
 }

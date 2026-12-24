@@ -67,4 +67,9 @@ public final class ContactsLoadingObserver {
         }
         return false;
     }
+
+
+        public /* synthetic */ void lambda$new$1() {
+        onContactsLoadingStateUpdated(this.currentAccount, true);
+    }
 }

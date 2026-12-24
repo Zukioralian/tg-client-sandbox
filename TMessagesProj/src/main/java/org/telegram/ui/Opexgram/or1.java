@@ -8,7 +8,7 @@ public final /* synthetic */ class or1 implements lx2, nk3 {
     /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ or1(rk3 rk3Var, int i, ok3 ok3Var) {
         this.b = rk3Var;
-        this.a = i;
+        this.a = (byte) (i);
         this.c = ok3Var;
     }
 
@@ -27,7 +27,7 @@ public final /* synthetic */ class or1 implements lx2, nk3 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ or1(yx4 yx4Var, yx4 yx4Var2, int i) {
-        this.a = i;
+        this.a = (byte) (i);
         this.b = yx4Var;
         this.c = yx4Var2;
     }

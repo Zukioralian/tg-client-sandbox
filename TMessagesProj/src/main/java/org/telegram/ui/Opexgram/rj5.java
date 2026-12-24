@@ -38,7 +38,7 @@ public final class rj5 implements vj5 {
         if (bundle2 != null) {
             bundle.putAll(bundle2);
         }
-        for (Map.Entry entry : ((sj5) this.d.a()).b.entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) ((sj5) this.d.a()).b).entrySet()) {
             String str = (String) entry.getKey();
             Bundle saveState = ((pj5) entry.getValue()).e.saveState();
             if (!em2.a(saveState, Bundle.EMPTY)) {

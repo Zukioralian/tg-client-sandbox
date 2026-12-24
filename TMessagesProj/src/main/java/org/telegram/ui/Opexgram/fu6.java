@@ -11,7 +11,7 @@ public final class fu6 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public fu6(int i, int i2) {
-        this.a = i;
-        this.b = i2;
+        this.a = (byte) (i);
+        this.b = (byte) (i2);
     }
 }

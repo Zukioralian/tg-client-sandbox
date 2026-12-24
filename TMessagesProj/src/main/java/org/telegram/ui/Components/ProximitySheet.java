@@ -650,4 +650,9 @@ public class ProximitySheet extends FrameLayout {
         }
         onDismissCallback.run();
     }
+
+
+        public static /* synthetic */ boolean lambda$new$0(View view, MotionEvent motionEvent) {
+        return true;
+    }
 }

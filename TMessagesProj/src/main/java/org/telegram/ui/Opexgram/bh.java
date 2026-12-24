@@ -55,36 +55,19 @@ public final class bh extends Spinner {
             this.b = context;
         }
         int i = -1;
-        TypedArray typedArray3 = null;
+        TypedArray typedArray = null;
         try {
             typedArray = context.obtainStyledAttributes(attributeSet, n, 2130968938, 0);
-            try {
-                try {
-                    if (typedArray.hasValue(0)) {
-                        i = typedArray.getInt(0, 0);
-                    }
-                } catch (Exception e) {
-                    e = e;
-                    Log.i("AppCompatSpinner", "Could not read android:spinnerMode", e);
-                }
-            } catch (Throwable th) {
-                th = th;
-                typedArray3 = typedArray;
-                if (typedArray3 != null) {
-                    typedArray3.recycle();
-                }
-                throw th;
+            if (typedArray.hasValue(0)) {
+                i = typedArray.getInt(0, 0);
             }
-        } catch (Exception e2) {
-            e = e2;
-            typedArray = null;
-        } catch (Throwable th2) {
-            th = th2;
-            if (typedArray3 != null) {
+        } catch (Exception e) {
+            Log.i("AppCompatSpinner", "Could not read android:spinnerMode", e);
+        } finally {
+            if (typedArray != null) {
+                typedArray.recycle();
             }
-            throw th;
         }
-        typedArray.recycle();
         if (i == 0) {
             ug ugVar = new ug(this);
             this.f = ugVar;

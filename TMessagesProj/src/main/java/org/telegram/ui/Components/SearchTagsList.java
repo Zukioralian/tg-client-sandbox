@@ -966,4 +966,9 @@ public class SearchTagsList extends FrameLayout implements NotificationCenter.No
             }
         }
     }
+
+
+        public /* synthetic */ void lambda$updateTags$12() {
+        this.premiumLayout.setVisibility(8);
+    }
 }

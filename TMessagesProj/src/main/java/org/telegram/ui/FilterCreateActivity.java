@@ -109,6 +109,28 @@ import org.telegram.ui.Components.spoilers.SpoilersTextView;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Collections;
+import android.graphics.RectF;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.cx0;
+import org.telegram.ui.Opexgram.dg4;
+import org.telegram.ui.Opexgram.f60;
+import org.telegram.ui.Opexgram.gq0;
+import org.telegram.ui.Opexgram.nu1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.uk1;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.yc1;
+import java.util.HashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.BottomSheet;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.FilterCreateActivity;
+import org.telegram.ui.PeerColorActivity;
+import org.telegram.ui.Opexgram.iw1;
 
 public class FilterCreateActivity extends BaseFragment {
 
@@ -2123,14 +2145,14 @@ public class FilterCreateActivity extends BaseFragment {
                 (lastInvite != null && TextUtils.isEmpty(lastInvite.title) ? "\n\n" + lastInvite.url : "")
             );
         }
-    
+
         @Override
         public void updateColors() {
             try {
                 paint.setColor(Theme.getColor(Theme.key_featuredStickers_addButton));
                 revokedPaint.setColor(Theme.getColor(Theme.key_color_red));
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -2360,7 +2382,7 @@ public class FilterCreateActivity extends BaseFragment {
         if (showedUpdateBulletin) {
             return;
         }
-        
+
         if (filter != null && filter.isChatlist() && filter.isMyChatlist()) {
             showedUpdateBulletin = true;
             showBulletinOnResume = () -> {
@@ -3015,5 +3037,29 @@ public class FilterCreateActivity extends BaseFragment {
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+public static void x(org.telegram.ui.FilterCreateActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$deleteFolder$17(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$deleteFolder$17(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new uk1(this, alertDialog, (byte) 24));
+    }
+
+
+        public /* synthetic */ void lambda$onClickCreateLink$11(TLRPC.TL_error tL_error, TLObject tLObject) {
+        if (processErrors(tL_error, this, BulletinFactory.of(this)) && (tLObject instanceof TL_chatlists.TL_chatlists_exportedChatlistInvite)) {
+            hideNew(0);
+            getMessagesController().loadRemoteFilters(true);
+            TL_chatlists.TL_chatlists_exportedChatlistInvite tL_chatlists_exportedChatlistInvite = (TL_chatlists.TL_chatlists_exportedChatlistInvite) tLObject;
+            FilterChatlistActivity filterChatlistActivity = new FilterChatlistActivity(this.filter, tL_chatlists_exportedChatlistInvite.invite);
+            filterChatlistActivity.setOnEdit(new iw1(this, (byte) 1));
+            filterChatlistActivity.setOnDelete(new iw1(this, (byte) 2));
+            presentFragment(filterChatlistActivity);
+            AndroidUtilities.runOnUIThread(new uk1(this, tL_chatlists_exportedChatlistInvite, (byte) 25), 200L);
+        }
     }
 }

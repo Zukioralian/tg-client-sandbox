@@ -97,6 +97,7 @@ import org.telegram.ui.Components.URLSpanNoUnderline;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.m80;
 
 public class CameraScanActivity extends BaseFragment {
 
@@ -1463,5 +1464,27 @@ public class CameraScanActivity extends BaseFragment {
         themeDescriptions.add(new ThemeDescription(descriptionText, ThemeDescription.FLAG_AB_SELECTORCOLOR, null, null, null, null, Theme.key_windowBackgroundWhiteGrayText6));
 
         return themeDescriptions;
+    }
+
+
+        public /* synthetic */ void lambda$processShot$11(MrzRecognizer.Result result) {
+        this.recognizedMrzView.setText(result.rawMRZ);
+        this.recognizedMrzView.animate().setDuration(200L).alpha(1.0f).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+        CameraScanActivityDelegate cameraScanActivityDelegate = this.delegate;
+        if (cameraScanActivityDelegate != null) {
+            cameraScanActivityDelegate.didFindMrzInfo(result);
+        }
+        AndroidUtilities.runOnUIThread(new m80(this, (byte) 4), 1200L);
+    }
+
+
+        public /* synthetic */ void lambda$processShot$15(String str) {
+        CameraScanActivityDelegate cameraScanActivityDelegate = this.delegate;
+        if (cameraScanActivityDelegate != null) {
+            cameraScanActivityDelegate.didFindQr(str);
+        }
+        if (this.currentType != 3) {
+            finishFragment();
+        }
     }
 }

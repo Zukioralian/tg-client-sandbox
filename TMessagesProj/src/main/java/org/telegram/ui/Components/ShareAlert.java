@@ -140,6 +140,7 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
 import me.vkryl.core.BitwiseUtils;
+import org.telegram.ui.Opexgram.im1;
 
 public class ShareAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3997,5 +3998,20 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
             final View child = layout.getItemAt(a);
             ThemeBind.selectorBackground(child, Theme.createRadSelectorDrawable(color, a == 0 ? 6 : 0, a == count - 1 ? 6 : 0), null, ThemeBind.of(key), resourcesProvider);
         }
+    }
+
+
+        public static /* synthetic */ boolean lambda$new$17(View view, MotionEvent motionEvent) {
+        return true;
+    }
+
+
+        public /* synthetic */ void lambda$collapseTopics$25(im1 im1Var, boolean z, float f, float f2) {
+        this.topicsGridView.setVisibility(8);
+        this.topicsBackActionBar.setVisibility(8);
+        this.shareTopicsAdapter.topics = null;
+        this.shareTopicsAdapter.notifyDataSetChanged();
+        this.topicsAnimation = null;
+        this.searchWasVisibleBeforeTopics = false;
     }
 }

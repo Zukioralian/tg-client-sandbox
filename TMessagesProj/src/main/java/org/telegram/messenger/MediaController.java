@@ -141,6 +141,65 @@ import java.util.Timer;
 import java.util.TimerTask;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
+import android.content.DialogInterface;
+import android.os.Looper;
+import org.telegram.ui.Opexgram.ak7;
+import org.telegram.ui.Opexgram.ar1;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.cn1;
+import org.telegram.ui.Opexgram.dw;
+import org.telegram.ui.Opexgram.fm;
+import org.telegram.ui.Opexgram.g30;
+import org.telegram.ui.Opexgram.g33;
+import org.telegram.ui.Opexgram.gb5;
+import org.telegram.ui.Opexgram.he3;
+import org.telegram.ui.Opexgram.hx4;
+import org.telegram.ui.Opexgram.jr1;
+import org.telegram.ui.Opexgram.jx4;
+import org.telegram.ui.Opexgram.kg6;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.km6;
+import org.telegram.ui.Opexgram.li7;
+import org.telegram.ui.Opexgram.me1;
+import org.telegram.ui.Opexgram.n61;
+import org.telegram.ui.Opexgram.nm6;
+import org.telegram.ui.Opexgram.o13;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.pm;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.s23;
+import org.telegram.ui.Opexgram.sw3;
+import org.telegram.ui.Opexgram.tu3;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.uv6;
+import org.telegram.ui.Opexgram.vx4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wc;
+import org.telegram.ui.Opexgram.wr4;
+import org.telegram.ui.Opexgram.ws0;
+import org.telegram.ui.Opexgram.wx4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xm7;
+import org.telegram.ui.Opexgram.xr1;
+import org.telegram.ui.Opexgram.xx4;
+import org.telegram.ui.Opexgram.yx4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.zd3;
+import java.io.Serializable;
+import java.util.concurrent.atomic.AtomicLong;
+import org.telegram.messenger.AudioRecorderV2Controller;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.MediaDataController;
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.VideoEditedInfo;
+import org.telegram.utils.gallery.GalleryItem;
+import org.telegram.utils.settings.BooleanSetting;
+import org.webrtc.MediaStreamTrack;
+import org.xmlpull.v1.XmlPullParserException;
 
 public class MediaController implements AudioManager.OnAudioFocusChangeListener, NotificationCenter.NotificationCenterDelegate, SensorEventListener {
 
@@ -3078,7 +3137,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         playMusicAgain = true;
         playMessage(currentPlayList.get(currentPlaylistNum));
     }
-    
+
     // saved music lists are stored top to bottom, while chat playlists are stored oldest first
     private boolean isPlaylistOrderReversed() {
         return currentSavedMusicList != null ? !SharedConfig.playOrderReversed : SharedConfig.playOrderReversed;
@@ -4293,7 +4352,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     private boolean canStartMusicPlayerService() {
         return playingMessageObject != null && (playingMessageObject.isMusic() || playingMessageObject.isVoice() || playingMessageObject.isRoundVideo()) && !playingMessageObject.isVoiceOnce() && !playingMessageObject.isRoundOnce();
     }
-    
+
     public void updateSilent(boolean value) {
         isSilent = value;
         if (videoPlayer != null) {
@@ -7347,6 +7406,160 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
 
             report();
             audio = null;
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$loadGalleryPhotosAlbums$55(int i) {
+        GalleryStore.getInstance().load(i);
+    }
+
+
+        public static /* synthetic */ void lambda$playEmojiSound$15(AccountInstance accountInstance, TLRPC.Document document) {
+        accountInstance.getFileLoader().loadFile(document, null, 1, 1);
+    }
+
+
+        public static /* synthetic */ int lambda$sortPlaylist$12(MessageObject messageObject, MessageObject messageObject2) {
+        int compare;
+        int id = messageObject.getId();
+        int id2 = messageObject2.getId();
+        long j = messageObject.messageOwner.grouped_id;
+        long j2 = messageObject2.messageOwner.grouped_id;
+        if (id >= 0 || id2 >= 0) {
+            if (j == 0 || j != j2) {
+                return Integer.compare(id, id2);
+            }
+            compare = Integer.compare(id2, id);
+        } else {
+            if (j == 0 || j != j2) {
+                return Integer.compare(id2, id);
+            }
+            compare = Integer.compare(id, id2);
+        }
+        return -compare;
+    }
+
+
+            public /* synthetic */ void lambda$new$0(DialogInterface dialogInterface) {
+            this.cancelled = true;
+        }
+
+
+        public boolean lambda$startAudioAgain$6(MessageObject messageObject) {
+        return pauseMessage(messageObject, true);
+    }
+
+
+        public static /* synthetic */ void lambda$saveFile$46(AlertDialog alertDialog, int i) {
+        try {
+            alertDialog.setProgress(i);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$playEmojiSound$16(MessagesController.EmojiSound emojiSound, AccountInstance accountInstance, boolean z) {
+        TLRPC.TL_document tL_document = new TLRPC.TL_document();
+        tL_document.access_hash = emojiSound.accessHash;
+        tL_document.id = emojiSound.id;
+        tL_document.mime_type = "sound/ogg";
+        tL_document.file_reference = emojiSound.fileReference;
+        tL_document.dc_id = accountInstance.getConnectionsManager().getCurrentDatacenterId();
+        File pathToAttach = FileLoader.getInstance(accountInstance.getCurrentAccount()).getPathToAttach(tL_document, true);
+        if (!pathToAttach.exists()) {
+            AndroidUtilities.runOnUIThread(new s23((Object) accountInstance, (Object) tL_document, (byte) 10));
+        } else {
+            if (z) {
+                return;
+            }
+            AndroidUtilities.runOnUIThread(new s23((Object) this, (Object) pathToAttach, (byte) 9));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$toggleRecordingPause$25(File file, boolean z, TLRPC.TL_document tL_document) {
+        boolean exists = file.exists();
+        if (!exists && BuildVars.DEBUG_VERSION) {
+            FileLog.e(new RuntimeException("file not found :( recordTimeCount " + this.recordTimeCount + " writedFrames" + this.writtenFrame));
+        }
+        if (exists) {
+            MediaDataController.getInstance(this.recordingCurrentAccount).pushDraftVoiceMessage(this.recordDialogId, this.recordTopicId, MediaDataController.DraftVoice.of(this, file.getAbsolutePath(), z, 0.0f, 1.0f));
+        }
+        tL_document.date = ConnectionsManager.getInstance(this.recordingCurrentAccount).getCurrentTime();
+        tL_document.size = (int) file.length();
+        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
+        tL_documentAttributeAudio.voice = true;
+        byte[] waveform = getWaveform(file.getAbsolutePath());
+        tL_documentAttributeAudio.waveform = waveform;
+        if (waveform != null) {
+            tL_documentAttributeAudio.flags |= 4;
+        }
+        tL_documentAttributeAudio.duration = this.recordTimeCount / 1000.0d;
+        tL_document.attributes.clear();
+        tL_document.attributes.add(tL_documentAttributeAudio);
+        NotificationCenter.getInstance(this.recordingCurrentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.recordPaused, new Object[0]);
+        NotificationCenter.getInstance(this.recordingCurrentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.audioDidSent, Integer.valueOf(this.recordingGuid), tL_document, file.getAbsolutePath());
+        requestRecordAudioFocus(false);
+    }
+
+
+        public /* synthetic */ void lambda$generateWaveform$38(String str, String str2, MessageObject messageObject) {
+        try {
+            AndroidUtilities.runOnUIThread(new g33((byte) 3, (Object) getWaveform(str), (Object) messageObject, str2, (NotificationCenter.NotificationCenterDelegate) this));
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$generateWaveform$37(String str, byte[] bArr, MessageObject messageObject) {
+        MessageObject remove = this.generatingWaveform.remove(str);
+        if (remove == null || bArr == null || remove.getDocument() == null) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            if (i >= remove.getDocument().attributes.size()) {
+                break;
+            }
+            TLRPC.DocumentAttribute documentAttribute = remove.getDocument().attributes.get(i);
+            if (documentAttribute instanceof TLRPC.TL_documentAttributeAudio) {
+                documentAttribute.waveform = bArr;
+                documentAttribute.flags |= 4;
+                break;
+            }
+            i++;
+        }
+        TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
+        tL_messages_messages.messages.add(remove.messageOwner);
+        MessagesStorage.getInstance(remove.currentAccount).putMessages((TLRPC.messages_Messages) tL_messages_messages, remove.getDialogId(), -1, 0, false, messageObject.scheduled ? 1 : 0, 0L);
+        NotificationCenter.getInstance(remove.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.replaceMessagesObjects, Long.valueOf(remove.getDialogId()), x93.n(remove));
+    }
+
+
+        public /* synthetic */ void lambda$playEmojiSound$14(File file) {
+        try {
+            int i = this.emojiSoundPlayerNum + 1;
+            this.emojiSoundPlayerNum = i;
+            VideoPlayer videoPlayer = this.emojiSoundPlayer;
+            if (videoPlayer != null) {
+                videoPlayer.releasePlayer(true);
+            }
+            VideoPlayer videoPlayer2 = new VideoPlayer(false, false);
+            this.emojiSoundPlayer = videoPlayer2;
+            videoPlayer2.setDelegate(new AnonymousClass8(i));
+            this.emojiSoundPlayer.preparePlayer(Uri.fromFile(file), "other");
+            this.emojiSoundPlayer.setStreamType(3);
+            this.emojiSoundPlayer.play();
+        } catch (Exception e) {
+            FileLog.e(e);
+            VideoPlayer videoPlayer3 = this.emojiSoundPlayer;
+            if (videoPlayer3 != null) {
+                videoPlayer3.releasePlayer(true);
+                this.emojiSoundPlayer = null;
+            }
         }
     }
 }

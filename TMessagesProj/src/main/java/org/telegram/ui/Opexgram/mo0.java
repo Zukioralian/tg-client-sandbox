@@ -72,24 +72,24 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
         this.r = Math.max(0, Math.min(7, df4.b().getInt("message_limit_step", 7)));
         this.s = Math.max(0, df4.b().getInt("message_limit_custom", 0));
         this.t = df4.b().getBoolean("use_takeout", true);
-        ((BottomSheetWithRecyclerListView) this).ignoreTouchActionBar = false;
-        ((BottomSheetWithRecyclerListView) this).centerTitle = true;
-        ((BottomSheetWithRecyclerListView) this).headerMoveTop = AndroidUtilities.dp(12.0f);
+        this.ignoreTouchActionBar = false;
+        this.centerTitle = true;
+        this.headerMoveTop = AndroidUtilities.dp(12.0f);
         setShowHandle(true);
-        ((BottomSheetWithRecyclerListView) this).actionBar.setTitle(getTitle());
-        setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundGray, ((BottomSheet) this).resourcesProvider));
+        this.getActionBar().setTitle(getTitle());
+        setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundGray, this.resourcesProvider));
         Context context = getContext();
         LinearLayout g = w80.g(context, 1, 1);
         g.setPadding(AndroidUtilities.dp(16.0f), AndroidUtilities.dp(4.0f), AndroidUtilities.dp(16.0f), AndroidUtilities.dp(6.0f));
-        View backupImageView = new BackupImageView(context);
+        BackupImageView backupImageView = new BackupImageView(context);
         g.addView(backupImageView, LayoutHelper.createLinear(72, 72, 1));
-        TextView makeTextView = TextHelper.makeTextView(context, 18.0f, Theme.key_windowBackgroundWhiteBlackText, true, ((BottomSheet) this).resourcesProvider);
+        TextView makeTextView = TextHelper.makeTextView(context, 18.0f, Theme.key_windowBackgroundWhiteBlackText, true, this.resourcesProvider);
         makeTextView.setGravity(17);
         makeTextView.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         makeTextView.setEllipsize(truncateAt);
         g.addView(makeTextView, LayoutHelper.createLinear(-1, -2, 0.0f, 10.0f, 0.0f, 0.0f));
-        TextView makeTextView2 = TextHelper.makeTextView(context, 14.0f, Theme.key_windowBackgroundWhiteGrayText, false, ((BottomSheet) this).resourcesProvider);
+        TextView makeTextView2 = TextHelper.makeTextView(context, 14.0f, Theme.key_windowBackgroundWhiteGrayText, false, this.resourcesProvider);
         makeTextView2.setGravity(17);
         makeTextView2.setSingleLine(true);
         makeTextView2.setEllipsize(truncateAt);
@@ -169,16 +169,16 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
                 str3 = LocaleController.formatString(R.string.OpexgramExportSpace, new Object[]{ip0.c(d), ip0.c(j)});
             }
             this.d = str3;
-            RecyclerListView recyclerListView = ((BottomSheetWithRecyclerListView) this).recyclerListView;
-            int i5 = ((BottomSheet) this).backgroundPaddingLeft;
+            RecyclerListView recyclerListView = this.recyclerListView;
+            int i5 = this.backgroundPaddingLeft;
             recyclerListView.setPadding(i5, 0, i5, AndroidUtilities.dp(64.0f) + AndroidUtilities.navigationBarHeight);
-            ((BottomSheetWithRecyclerListView) this).recyclerListView.setSections();
-            ((BottomSheetWithRecyclerListView) this).recyclerListView.setClipToPadding(false);
-            ((BottomSheetWithRecyclerListView) this).recyclerListView.setOnItemClickListener(new b0(this, (byte) 8));
-            View buttonWithCounterView = new ButtonWithCounterView(getContext(), ((BottomSheet) this).resourcesProvider);
+            this.recyclerListView.setSections();
+            this.recyclerListView.setClipToPadding(false);
+            this.recyclerListView.setOnItemClickListener(new b0(this, (byte) 8));
+            View buttonWithCounterView = new ButtonWithCounterView(getContext(), this.resourcesProvider);
             buttonWithCounterView.setText(LocaleController.getString(R.string.OpexgramExportStart), false);
             buttonWithCounterView.setOnClickListener(new lo0(this, (byte) 0));
-            ((BottomSheet) this).containerView.addView(buttonWithCounterView, LayoutHelper.createFrameMarginPx(-1, 48.0f, 80, AndroidUtilities.dp(f) + ((BottomSheet) this).backgroundPaddingLeft, 0, AndroidUtilities.dp(f) + ((BottomSheet) this).backgroundPaddingLeft, AndroidUtilities.dp(f) + AndroidUtilities.navigationBarHeight));
+            this.containerView.addView(buttonWithCounterView, LayoutHelper.createFrameMarginPx(-1, 48.0f, 80, AndroidUtilities.dp(f) + this.backgroundPaddingLeft, 0, AndroidUtilities.dp(f) + this.backgroundPaddingLeft, AndroidUtilities.dp(f) + AndroidUtilities.navigationBarHeight));
             this.e.update(false);
         }
         j = 0;
@@ -186,16 +186,16 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
             str3 = LocaleController.formatString(R.string.OpexgramExportSpace, new Object[]{ip0.c(d), ip0.c(j)});
         }
         this.d = str3;
-        RecyclerListView recyclerListView2 = ((BottomSheetWithRecyclerListView) this).recyclerListView;
-        int i52 = ((BottomSheet) this).backgroundPaddingLeft;
+        RecyclerListView recyclerListView2 = this.recyclerListView;
+        int i52 = this.backgroundPaddingLeft;
         recyclerListView2.setPadding(i52, 0, i52, AndroidUtilities.dp(64.0f) + AndroidUtilities.navigationBarHeight);
-        ((BottomSheetWithRecyclerListView) this).recyclerListView.setSections();
-        ((BottomSheetWithRecyclerListView) this).recyclerListView.setClipToPadding(false);
-        ((BottomSheetWithRecyclerListView) this).recyclerListView.setOnItemClickListener(new b0(this, (byte) 8));
-        View buttonWithCounterView2 = new ButtonWithCounterView(getContext(), ((BottomSheet) this).resourcesProvider);
+        this.recyclerListView.setSections();
+        this.recyclerListView.setClipToPadding(false);
+        this.recyclerListView.setOnItemClickListener(new b0(this, (byte) 8));
+        View buttonWithCounterView2 = new ButtonWithCounterView(getContext(), this.resourcesProvider);
         buttonWithCounterView2.setText(LocaleController.getString(R.string.OpexgramExportStart), false);
         buttonWithCounterView2.setOnClickListener(new lo0(this, (byte) 0));
-        ((BottomSheet) this).containerView.addView(buttonWithCounterView2, LayoutHelper.createFrameMarginPx(-1, 48.0f, 80, AndroidUtilities.dp(f) + ((BottomSheet) this).backgroundPaddingLeft, 0, AndroidUtilities.dp(f) + ((BottomSheet) this).backgroundPaddingLeft, AndroidUtilities.dp(f) + AndroidUtilities.navigationBarHeight));
+        this.containerView.addView(buttonWithCounterView2, LayoutHelper.createFrameMarginPx(-1, 48.0f, 80, AndroidUtilities.dp(f) + this.backgroundPaddingLeft, 0, AndroidUtilities.dp(f) + this.backgroundPaddingLeft, AndroidUtilities.dp(f) + AndroidUtilities.navigationBarHeight));
         this.e.update(false);
     }
 
@@ -213,7 +213,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
 
     /* JADX WARN: Multi-variable type inference failed */
     public final RecyclerListView.SelectionAdapter createAdapter(RecyclerListView recyclerListView) {
-        UniversalAdapter universalAdapter = new UniversalAdapter(((BottomSheetWithRecyclerListView) this).recyclerListView, getContext(), ((BottomSheet) this).currentAccount, 0, false, new g(this, (byte) 29), ((BottomSheet) this).resourcesProvider);
+        UniversalAdapter universalAdapter = new UniversalAdapter(this.recyclerListView, getContext(), this.currentAccount, 0, false, new g(this, (byte) 29), this.resourcesProvider);
         this.e = universalAdapter;
         universalAdapter.setApplyBackground(false);
         return this.e;
@@ -227,7 +227,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
     /* JADX WARN: Multi-variable type inference failed */
     public final void l0() {
         Context context = getContext();
-        Theme.ResourcesProvider resourcesProvider = ((BottomSheet) this).resourcesProvider;
+        Theme.ResourcesProvider resourcesProvider = this.resourcesProvider;
         int i = R.string.OpexgramExportCountTitle;
         int i2 = this.s;
         wh4.a(context, resourcesProvider, i, i2 > 0 ? String.valueOf(i2) : "", LocaleController.getString(R.string.OpexgramExportCountHint), 2, false, new ko0(this, (byte) 0));
@@ -241,7 +241,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
         if (item != null) {
             int i3 = item.id;
             if (i3 == 100) {
-                ItemOptions a = kh5.a(ItemOptions.makeOptions(this.container, ((BottomSheet) this).resourcesProvider, view), ((BottomSheetWithRecyclerListView) this).recyclerListView, view, (im4) null);
+                ItemOptions a = kh5.a(ItemOptions.makeOptions(this.container, this.resourcesProvider, view), this.recyclerListView, view, (im4) null);
                 for (int i4 = 0; i4 < 3; i4++) {
                     int i5 = x[i4];
                     a.addChecked(this.f == i5, i5 == 3 ? LocaleController.getString(R.string.OpexgramExportFormatBoth) : li7.a(i5 == 2 ? -53968284816936L : -53989759653416L), new io0(this, i5, (byte) 1));
@@ -251,7 +251,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
             }
             int i6 = 7;
             if (i3 == 101) {
-                ItemOptions a2 = kh5.a(ItemOptions.makeOptions(this.container, ((BottomSheet) this).resourcesProvider, view), ((BottomSheetWithRecyclerListView) this).recyclerListView, view, (im4) null);
+                ItemOptions a2 = kh5.a(ItemOptions.makeOptions(this.container, this.resourcesProvider, view), this.recyclerListView, view, (im4) null);
                 while (i6 >= 0) {
                     boolean z2 = this.s == 0 && this.r == i6;
                     int i7 = aq0.j[i6];
@@ -275,7 +275,7 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
                 return;
             }
             if (i3 == 102) {
-                ItemOptions a3 = kh5.a(ItemOptions.makeOptions(this.container, ((BottomSheet) this).resourcesProvider, view), ((BottomSheetWithRecyclerListView) this).recyclerListView, view, (im4) null);
+                ItemOptions a3 = kh5.a(ItemOptions.makeOptions(this.container, this.resourcesProvider, view), this.recyclerListView, view, (im4) null);
                 a3.addChecked(this.v == 0 && this.w == 0, LocaleController.getString(R.string.OpexgramExportRangeAll), new jo0(this, (byte) 1));
                 int i10 = this.v;
                 a3.addChecked(i10 != 0, p0(R.string.OpexgramExportRangeStart, i10), new jo0(this, (byte) 2));
@@ -320,6 +320,6 @@ public final class mo0 extends BottomSheetWithRecyclerListView {
         if (getContext() == null) {
             return;
         }
-        AlertsCreator.createCalendarPickerDialog(getContext(), 0L, new tg0((byte) 2, this, z2), ((BottomSheet) this).resourcesProvider).show();
+        AlertsCreator.createCalendarPickerDialog(getContext(), 0L, new tg0((byte) 2, this, z2), this.resourcesProvider).show();
     }
 }

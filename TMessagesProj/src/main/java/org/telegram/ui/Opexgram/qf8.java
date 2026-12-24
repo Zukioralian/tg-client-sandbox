@@ -4,7 +4,7 @@ import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
 
 public final class qf8 extends x2 implements oe5 {
-    public static final Parcelable.Creator<qf8> CREATOR = new z68(22);
+    public static final Parcelable.Creator<qf8> CREATOR = new z68((byte) 22);
     public final Status a;
 
     public qf8(Status status) {

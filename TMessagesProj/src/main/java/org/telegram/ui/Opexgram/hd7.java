@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
 
 public final class hd7 extends i82 {
-    public static final ve m = new ve("Auth.Api.Identity.SignIn.API", new bm2(8), new ue());
+    public static final ve m = new ve("Auth.Api.Identity.SignIn.API", new bm2((byte) (8)), new ue());
     public final String l;
 
     public hd7(Context context, be7 be7Var) {

@@ -66,7 +66,7 @@ public class OpexgramCategoryFragment extends UniversalFragment {
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         switch (category) {
             case CATEGORY_CHATS:
                 return getString(R.string.OpexgramCategoryChats);
@@ -148,7 +148,7 @@ public class OpexgramCategoryFragment extends UniversalFragment {
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.id == ID_AI_CONNECTION) {
             presentFragment(new j84());
         } else if (item.id == ID_ROUNDING) {
@@ -248,7 +248,7 @@ public class OpexgramCategoryFragment extends UniversalFragment {
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 }

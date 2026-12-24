@@ -46,6 +46,7 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.telegram.tgnet.TLObject;
 
 public class PostsSearchContainer extends FrameLayout {
 
@@ -629,4 +630,19 @@ public class PostsSearchContainer extends FrameLayout {
         }
     }
 
+
+
+        public /* synthetic */ void lambda$loadFlood$5(TLObject tLObject) {
+        this.floodLoading = false;
+        if (tLObject instanceof TLRPC.SearchPostsFlood) {
+            TLRPC.SearchPostsFlood searchPostsFlood = (TLRPC.SearchPostsFlood) tLObject;
+            this.flood = searchPostsFlood;
+            if (searchPostsFlood.query_is_free) {
+                load(false);
+            } else {
+                updateEmptyView();
+                this.listView.adapter.update(true);
+            }
+        }
+    }
 }

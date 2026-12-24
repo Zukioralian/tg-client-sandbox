@@ -1064,4 +1064,49 @@ public class PollItemMenu extends Dialog {
         open2Animator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
         open2Animator.start();
     }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        dismiss();
+    }
+
+
+        public /* synthetic */ void lambda$prepareBlur$14(View view, Bitmap bitmap, Bitmap bitmap2) {
+        if (view != null) {
+            view.setVisibility(0);
+        }
+        this.blurBitmap = bitmap;
+        Paint paint = new Paint(1);
+        this.blurBitmapPaint = paint;
+        Bitmap bitmap3 = this.blurBitmap;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        BitmapShader bitmapShader = new BitmapShader(bitmap3, tileMode, tileMode);
+        this.blurBitmapShader = bitmapShader;
+        paint.setShader(bitmapShader);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        AndroidUtilities.adjustSaturationColorMatrix(colorMatrix, Theme.isCurrentThemeDark() ? 0.05f : 0.25f);
+        AndroidUtilities.adjustBrightnessColorMatrix(colorMatrix, Theme.isCurrentThemeDark() ? -0.02f : -0.04f);
+        this.blurBitmapPaint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        this.blurMatrix = new Matrix();
+        this.iBlur3SourceBitmap.setBitmap(bitmap2);
+        checkBitmapMatrix();
+    }
+
+
+        public /* synthetic */ void lambda$setCell$8(byte[] bArr) {
+        SendMessagesHelper.getInstance(this.messageObject.currentAccount).deletePollOption(this.messageObject, bArr);
+        dismiss(true);
+    }
+
+
+        public /* synthetic */ void lambda$setCell$7(TLRPC.PollAnswer pollAnswer) {
+        AndroidUtilities.addToClipboard(MessageObject.formatTextWithEntities(pollAnswer.text, false));
+        dismiss(true);
+    }
+
+
+        public /* synthetic */ void lambda$setCell$6(String str) {
+        AndroidUtilities.addToClipboard(str);
+        dismiss(true);
+    }
 }

@@ -649,4 +649,9 @@ public final class RichWidgetBlock extends RichMessageLayout.RichBlock
     public void disallowParentIntercept(boolean disallow) {
         requestDisallowParentIntercept(disallow);
     }
+
+
+        public /* synthetic */ void lambda$run$0(boolean z) {
+        relayout(false, z ? "shown after a change away" : "shown, height differs");
+    }
 }

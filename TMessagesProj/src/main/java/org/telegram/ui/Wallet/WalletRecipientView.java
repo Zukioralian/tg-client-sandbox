@@ -412,4 +412,10 @@ public class WalletRecipientView extends FrameLayout {
         }
     }
 
+
+
+        public static /* synthetic */ void lambda$new$0(AlertDialog[] alertDialogArr, Runnable runnable) {
+        alertDialogArr[0].dismiss();
+        runnable.run();
+    }
 }

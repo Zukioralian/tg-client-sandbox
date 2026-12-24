@@ -13,7 +13,7 @@ public enum m29 implements mt7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     m29(int i) {
-        this.a = i;
+        this.a = (byte) (i);
     }
 
     @Override // mt7

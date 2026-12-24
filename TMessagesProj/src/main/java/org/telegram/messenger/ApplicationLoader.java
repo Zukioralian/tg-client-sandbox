@@ -58,6 +58,9 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.Map;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.Opexgram.q7;
+import org.telegram.utils.twidget.WidgetSandboxSession;
 
 public class ApplicationLoader extends Application {
 
@@ -875,5 +878,34 @@ public class ApplicationLoader extends Application {
     }
     public File getDownloadedUpdateFile() {
         return null;
+    }
+
+
+        public static /* synthetic */ void lambda$postInitApplication$0() {
+        WidgetSandboxSession.prewarmEngine(applicationContext);
+        DictationLid.ensureOnStartup(applicationContext);
+    }
+
+
+        public static /* synthetic */ void lambda$initPushServices$4() {
+        if (getPushProvider().hasServices()) {
+            getPushProvider().onRequestPushToken();
+            return;
+        }
+        if (BuildVars.LOGS_ENABLED) {
+            FileLog.d("No valid " + getPushProvider().getLogTitle() + " APK found.");
+        }
+        SharedConfig.pushStringStatus = "__NO_GOOGLE_PLAY_SERVICES__";
+        PushListenerController.sendRegistrationToServer(getPushProvider().getPushType(), null);
+    }
+
+
+        public static /* synthetic */ void lambda$postInitApplication$1() {
+        Utilities.globalQueue.postRunnable(new q7((byte) 8));
+    }
+
+
+        public static /* synthetic */ void lambda$new$3() {
+        AndroidUtilities.runOnUIThread(new q7((byte) 9));
     }
 }

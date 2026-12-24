@@ -1685,4 +1685,13 @@ public final class BulletinFactory {
         public Runnable onUndo;
         public Runnable onAction;
     }
+
+
+        public static /* synthetic */ void lambda$createForwardedBulletin$6(boolean[] zArr, Runnable runnable) {
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        runnable.run();
+    }
 }

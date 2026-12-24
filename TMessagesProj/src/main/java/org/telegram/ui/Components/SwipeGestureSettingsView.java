@@ -23,6 +23,12 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
 public class SwipeGestureSettingsView extends FrameLayout implements Theme.Colorable {
 
@@ -376,5 +382,11 @@ public class SwipeGestureSettingsView extends FrameLayout implements Theme.Color
             setContentDescription(strings[newValue]);
             picker.changeValueByOne(true);
         }
+    }
+
+
+    public /* synthetic */ void lambda$swapIcons$2() {
+        this.swapIconRunnable = null;
+        swapIcons();
     }
 }

@@ -6,7 +6,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 public final class nt6 extends x2 {
-    public static final Parcelable.Creator<nt6> CREATOR = new py7(9);
+    public static final Parcelable.Creator<nt6> CREATOR = new py7((byte) (9));
     public final String a;
     public final String b;
 

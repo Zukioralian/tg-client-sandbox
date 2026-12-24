@@ -168,6 +168,56 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Scanner;
+import android.graphics.drawable.Drawable;
+import android.os.Parcelable;
+import android.util.Property;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.b04;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.dt4;
+import org.telegram.ui.Opexgram.e94;
+import org.telegram.ui.Opexgram.ea0;
+import org.telegram.ui.Opexgram.et4;
+import org.telegram.ui.Opexgram.g09;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.h82;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.i07;
+import org.telegram.ui.Opexgram.ih6;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.io7;
+import org.telegram.ui.Opexgram.k29;
+import org.telegram.ui.Opexgram.k95;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.nt1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o13;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.p81;
+import org.telegram.ui.Opexgram.pi1;
+import org.telegram.ui.Opexgram.qm2;
+import org.telegram.ui.Opexgram.rd6;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.sd6;
+import org.telegram.ui.Opexgram.sk3;
+import org.telegram.ui.Opexgram.sm;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.u04;
+import org.telegram.ui.Opexgram.ua3;
+import org.telegram.ui.Opexgram.vn5;
+import org.telegram.ui.Opexgram.vy8;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.zq;
+import java.util.Collection;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.CountrySelectActivity;
+import org.telegram.ui.Opexgram.ft4;
+import org.telegram.ui.Opexgram.lt4;
+import org.telegram.ui.Opexgram.gt4;
+import org.telegram.ui.Opexgram.rp3;
 
 public class PaymentFormActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
     private final static List<String> WEBVIEW_PROTOCOLS = Arrays.asList(
@@ -501,7 +551,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
     private void setDelegate(PaymentFormActivityDelegate paymentFormActivityDelegate) {
         delegate = paymentFormActivityDelegate;
     }
-    
+
     public void setResourcesProvider(Theme.ResourcesProvider provider) {
         resourcesProvider = provider;
     }
@@ -4973,5 +5023,535 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+public static void B0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet.TLRPC.TL_payments_sendPaymentForm p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$sendData$69(p1, p2, p3);
+    }
+
+
+public static void w0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.tgnet.tl.TL_account.getTmpPassword p2, org.telegram.ui.PaymentFormActivity p3) {
+        p3.lambda$checkPassword$71(p2, p0, p1);
+    }
+
+
+public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$sendForm$55(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$sendData$69(TLRPC.TL_payments_sendPaymentForm tL_payments_sendPaymentForm, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject == null) {
+            Utilities.CallbackReturn<TLRPC.TL_error, Boolean> callbackReturn = this.customErrorReceiver;
+            if (callbackReturn == null || !callbackReturn.run(tL_error).booleanValue()) {
+                AndroidUtilities.runOnUIThread(new b04((Object) this, (Object) tL_error, (Object) tL_payments_sendPaymentForm, (byte) 28));
+                return;
+            }
+            return;
+        }
+        byte b = 1;
+        if (!(tLObject instanceof TLRPC.TL_payments_paymentResult)) {
+            if (tLObject instanceof TLRPC.TL_payments_paymentVerificationNeeded) {
+                AndroidUtilities.runOnUIThread(new mt4(this, tLObject, b));
+                return;
+            }
+            return;
+        }
+        Utilities.Callback<TLRPC.TL_payments_paymentResult> callback = this.customResultReceiver;
+        if (callback != null) {
+            callback.run((TLRPC.TL_payments_paymentResult) tLObject);
+            return;
+        }
+        TLRPC.Updates updates = ((TLRPC.TL_payments_paymentResult) tLObject).updates;
+        TLRPC.Message[] messageArr = new TLRPC.Message[1];
+        int size = updates.updates.size();
+        int i = 0;
+        while (true) {
+            if (i >= size) {
+                break;
+            }
+            TLRPC.Update update = updates.updates.get(i);
+            if (update instanceof TL_update.TL_updateNewMessage) {
+                messageArr[0] = ((TL_update.TL_updateNewMessage) update).message;
+                break;
+            } else {
+                if (update instanceof TL_update.TL_updateNewChannelMessage) {
+                    messageArr[0] = ((TL_update.TL_updateNewChannelMessage) update).message;
+                    break;
+                }
+                i++;
+            }
+        }
+        getMessagesController().lambda$processUpdates$396(updates, false);
+        AndroidUtilities.runOnUIThread(new os4(this, messageArr, (byte) 7));
+    }
+
+
+    public /* synthetic */ void lambda$checkPassword$71(TL_account.getTmpPassword gettmppassword, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) tLObject, (Object) tL_error, (Object) gettmppassword, (byte) 5));
+    }
+
+
+    public /* synthetic */ void lambda$sendForm$55(TLObject tLObject, TLObject tLObject2, TLRPC.TL_error tL_error) {
+        if (tLObject2 instanceof TLRPC.TL_payments_validatedRequestedInfo) {
+            AndroidUtilities.runOnUIThread(new os4(this, (TLRPC.TL_payments_validatedRequestedInfo) tLObject2, (byte) 6));
+        } else {
+            AndroidUtilities.runOnUIThread(new lt4(this, tL_error, tLObject, (byte) 1));
+        }
+    }
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$sendForm$52(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+
+
+
+
+        public /* synthetic */ void lambda$sendData$64(Bulletin bulletin, boolean z, TLRPC.Message message, View view) {
+        bulletin.hide();
+        if (z) {
+            BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+            if (safeLastFragment != null) {
+                safeLastFragment.presentFragment(ChatActivity.of(MessageObject.getDialogId(message), message.id));
+                return;
+            }
+            return;
+        }
+        TLRPC.TL_payments_getPaymentReceipt tL_payments_getPaymentReceipt = new TLRPC.TL_payments_getPaymentReceipt();
+        tL_payments_getPaymentReceipt.msg_id = message.id;
+        tL_payments_getPaymentReceipt.peer = MessagesController.getInstance(this.currentAccount).getInputPeer(message.peer_id);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_payments_getPaymentReceipt, new ft4(this, (byte) 3), 2);
+    }
+
+
+        public /* synthetic */ void lambda$sendData$65(INavigationLayout iNavigationLayout, Activity activity, TLRPC.Message message) {
+        boolean z;
+        boolean z2;
+        String str;
+        TLRPC.Chat chat;
+        String string;
+        String formatString;
+        PaymentFormCallback paymentFormCallback;
+        PaymentFormCallback paymentFormCallback2;
+        this.paymentStatusSent = true;
+        this.invoiceStatus = InvoiceStatus.PAID;
+        onCheckoutSuccess(iNavigationLayout, activity);
+        TLRPC.InputInvoice inputInvoice = this.invoiceInput;
+        boolean z3 = inputInvoice instanceof TLRPC.TL_inputInvoiceStars;
+        if (z3 && (((TLRPC.TL_inputInvoiceStars) inputInvoice).purpose instanceof TLRPC.TL_inputStorePaymentStarsGift)) {
+            z = z3;
+            z2 = true;
+        } else {
+            z = z3;
+            z2 = false;
+        }
+        boolean z4 = z && (((TLRPC.TL_inputInvoiceStars) inputInvoice).purpose instanceof TLRPC.TL_inputStorePaymentStarsGiveaway);
+        if (!z && (paymentFormCallback2 = this.paymentFormCallback) != null) {
+            paymentFormCallback2.onInvoiceStatusChanged(this.invoiceStatus);
+        }
+        goToNextStep();
+        if (z && (paymentFormCallback = this.paymentFormCallback) != null) {
+            paymentFormCallback.onInvoiceStatusChanged(this.invoiceStatus);
+        }
+        long starsGiftUserId = getStarsGiftUserId();
+        if (starsGiftUserId > 0) {
+            str = UserObject.getForcedFirstName(getMessagesController().getUser(Long.valueOf(starsGiftUserId)));
+        } else {
+            str = "";
+            if (starsGiftUserId < 0 && (chat = getMessagesController().getChat(Long.valueOf(-starsGiftUserId))) != null) {
+                str = chat.title;
+            }
+        }
+        long stars = getStars();
+        int i = z ? (z2 || z4) ? R.raw.stars_send : R.raw.stars_topup : R.raw.payment_success;
+        if (z) {
+            string = LocaleController.getString(z4 ? R.string.StarsGiveawaySentPopup : z2 ? R.string.StarsGiftSentPopup : R.string.StarsAcquired);
+        } else {
+            string = null;
+        }
+        String str2 = string;
+        byte b = 2;
+        if (!z) {
+            formatString = LocaleController.formatString(R.string.PaymentInfoHint, this.totalPrice[0], this.currentItemName);
+        } else if (z4) {
+            formatString = LocaleController.formatPluralStringComma("StarsGiveawaySentPopupInfo", (int) stars);
+        } else {
+            formatString = LocaleController.formatPluralStringComma(z2 ? "StarsGiftSentPopupInfo" : "StarsAcquiredInfo", (int) stars, str);
+        }
+        SpannableStringBuilder replaceTags = AndroidUtilities.replaceTags(formatString);
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        BulletinFactory of = BulletinFactory.of(safeLastFragment);
+        Bulletin createSimpleBulletin = (starsGiftUserId == 0 || str2 == null || z4) ? str2 != null ? of.createSimpleBulletin(i, str2, replaceTags) : of.createSimpleBulletin(i, replaceTags) : of.createSimpleBulletin(i, str2, replaceTags, LocaleController.getString(R.string.ViewInChat), new sk3(b, starsGiftUserId));
+        createSimpleBulletin.hideAfterBottomSheet = false;
+        createSimpleBulletin.setDuration(5000);
+        if (message != null) {
+            createSimpleBulletin.setOnClickListener(new p81(this, createSimpleBulletin, z2, message, (byte) 4));
+        }
+        createSimpleBulletin.show(z4);
+    }
+
+
+        public /* synthetic */ void lambda$checkPassword$73(TLRPC.TL_error tL_error, TLObject tLObject, String str, TL_account.getPassword getpassword) {
+        if (tL_error != null) {
+            AlertsCreator.processError(this.currentAccount, tL_error, this, getpassword, new Object[0]);
+            showEditDoneProgress(true, false);
+            setDonePressed(false);
+            return;
+        }
+        TL_account.Password password = (TL_account.Password) tLObject;
+        if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, false)) {
+            AlertsCreator.showUpdateAppAlert(getParentActivity(), LocaleController.getString(R.string.UpdateAppAlert), true);
+        } else if (password.has_password) {
+            Utilities.globalQueue.postRunnable(new b04((Object) this, (Object) password, (Object) AndroidUtilities.getStringBytes(str), (byte) 27));
+        } else {
+            this.passwordOk = false;
+            goToNextStep();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$sendSavedForm$51(Runnable runnable, TLObject tLObject, TLObject tLObject2, TLRPC.TL_error tL_error) {
+        if (tLObject2 instanceof TLRPC.TL_payments_validatedRequestedInfo) {
+            AndroidUtilities.runOnUIThread(new b04((Object) this, tLObject2, (Object) runnable, (byte) 26));
+        } else {
+            AndroidUtilities.runOnUIThread(new lt4(this, tL_error, tLObject, (byte) 2));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$checkPassword$70(TLObject tLObject, TLRPC.TL_error tL_error, TL_account.getTmpPassword gettmppassword) {
+        showEditDoneProgress(true, false);
+        setDonePressed(false);
+        if (tLObject != null) {
+            this.passwordOk = true;
+            UserConfig.getInstance(this.currentAccount).tmpPassword = (TL_account.tmpPassword) tLObject;
+            UserConfig.getInstance(this.currentAccount).saveConfig(false);
+            goToNextStep();
+            return;
+        }
+        if (!tL_error.text.equals("PASSWORD_HASH_INVALID")) {
+            AlertsCreator.processError(this.currentAccount, tL_error, this, gettmppassword, new Object[0]);
+            return;
+        }
+        try {
+            this.inputFields[1].performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        AndroidUtilities.shakeViewSpring(this.inputFields[1], 3.25f);
+        this.inputFields[1].setText("");
+    }
+
+
+        public /* synthetic */ void lambda$createView$23(java.lang.String r23, android.view.View r24) {
+        /*
+            Method dump skipped, instructions count: 516
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.PaymentFormActivity.lambda$createView$23(java.lang.String, android.view.View):void");
+    }
+
+
+        public /* synthetic */ void lambda$sendData$59(Bulletin bulletin, boolean z, TLRPC.Message[] messageArr, View view) {
+        bulletin.hide();
+        byte b = 0;
+        if (z) {
+            BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+            if (safeLastFragment != null) {
+                safeLastFragment.presentFragment(ChatActivity.of(MessageObject.getDialogId(messageArr[0]), messageArr[0].id));
+                return;
+            }
+            return;
+        }
+        TLRPC.TL_payments_getPaymentReceipt tL_payments_getPaymentReceipt = new TLRPC.TL_payments_getPaymentReceipt();
+        tL_payments_getPaymentReceipt.msg_id = messageArr[0].id;
+        tL_payments_getPaymentReceipt.peer = MessagesController.getInstance(this.currentAccount).getInputPeer(messageArr[0].peer_id);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_payments_getPaymentReceipt, new ft4(this, b), 2);
+    }
+
+
+        public /* synthetic */ void lambda$checkPassword$74(String str, TL_account.getPassword getpassword, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o13((NotificationCenter.NotificationCenterDelegate) this, tL_error, (Object) tLObject, (Object) str, (Object) getpassword, (byte) 21));
+    }
+
+
+        public /* synthetic */ void lambda$sendSavePassword$41(TLRPC.TL_error tL_error) {
+        showEditDoneProgress(true, false);
+        if (tL_error == null) {
+            if (getParentActivity() == null) {
+                return;
+            }
+            Runnable runnable = this.shortPollRunnable;
+            if (runnable != null) {
+                AndroidUtilities.cancelRunOnUIThread(runnable);
+                this.shortPollRunnable = null;
+            }
+            goToNextStep();
+            return;
+        }
+        if (tL_error.text.startsWith("CODE_INVALID")) {
+            shakeView(this.codeFieldCell);
+            this.codeFieldCell.setText("", false);
+        } else if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+            showAlertWithText(LocaleController.getString(R.string.AppName), tL_error.text);
+        } else {
+            int intValue = Utilities.parseInt(tL_error.text).intValue();
+            showAlertWithText(LocaleController.getString(R.string.AppName), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, intValue < 60 ? LocaleController.formatPluralString("Seconds", intValue, new Object[0]) : LocaleController.formatPluralString("Minutes", intValue / 60, new Object[0])));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$sendData$60(TLRPC.Message[] messageArr) {
+        TLRPC.InputInvoice inputInvoice;
+        boolean z;
+        String str;
+        TLRPC.Chat chat;
+        String string;
+        String formatString;
+        PaymentFormCallback paymentFormCallback;
+        PaymentFormCallback paymentFormCallback2;
+        Context context = getContext();
+        if (context == null) {
+            context = ApplicationLoader.applicationContext;
+        }
+        if (context == null) {
+            context = LaunchActivity.instance;
+        }
+        if (context != null) {
+            this.paymentStatusSent = true;
+            InvoiceStatus invoiceStatus = InvoiceStatus.PAID;
+            this.invoiceStatus = invoiceStatus;
+            TLRPC.InputInvoice inputInvoice2 = this.invoiceInput;
+            boolean z2 = inputInvoice2 instanceof TLRPC.TL_inputInvoiceStars;
+            if (z2 && (((TLRPC.TL_inputInvoiceStars) inputInvoice2).purpose instanceof TLRPC.TL_inputStorePaymentStarsGift)) {
+                inputInvoice = inputInvoice2;
+                z = true;
+            } else {
+                inputInvoice = inputInvoice2;
+                z = false;
+            }
+            boolean z3 = z2 && (((TLRPC.TL_inputInvoiceStars) inputInvoice).purpose instanceof TLRPC.TL_inputStorePaymentStarsGiveaway);
+            if (!z2 && (paymentFormCallback2 = this.paymentFormCallback) != null) {
+                paymentFormCallback2.onInvoiceStatusChanged(invoiceStatus);
+            }
+            goToNextStep();
+            if (z2 && (paymentFormCallback = this.paymentFormCallback) != null) {
+                paymentFormCallback.onInvoiceStatusChanged(this.invoiceStatus);
+            }
+            long starsGiftUserId = getStarsGiftUserId();
+            if (starsGiftUserId > 0) {
+                str = UserObject.getForcedFirstName(getMessagesController().getUser(Long.valueOf(starsGiftUserId)));
+            } else {
+                str = "";
+                if (starsGiftUserId < 0 && (chat = getMessagesController().getChat(Long.valueOf(-starsGiftUserId))) != null) {
+                    str = chat.title;
+                }
+            }
+            long stars = getStars();
+            int i = z2 ? (z || z3) ? R.raw.stars_send : R.raw.stars_topup : R.raw.payment_success;
+            if (z2) {
+                string = LocaleController.getString(z3 ? R.string.StarsGiveawaySentPopup : z ? R.string.StarsGiftSentPopup : R.string.StarsAcquired);
+            } else {
+                string = null;
+            }
+            String str2 = string;
+            if (!z2) {
+                formatString = LocaleController.formatString(R.string.PaymentInfoHint, this.totalPrice[0], this.currentItemName);
+            } else if (z3) {
+                formatString = LocaleController.formatPluralStringComma("StarsGiveawaySentPopupInfo", (int) stars);
+            } else {
+                formatString = LocaleController.formatPluralStringComma(z ? "StarsGiftSentPopupInfo" : "StarsAcquiredInfo", (int) stars, str);
+            }
+            SpannableStringBuilder replaceTags = AndroidUtilities.replaceTags(formatString);
+            BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+            if (safeLastFragment == null) {
+                return;
+            }
+            BulletinFactory of = BulletinFactory.of(safeLastFragment);
+            Bulletin createSimpleBulletin = (starsGiftUserId == 0 || str2 == null || z3) ? str2 != null ? of.createSimpleBulletin(i, str2, replaceTags) : of.createSimpleBulletin(i, replaceTags) : of.createSimpleBulletin(i, str2, replaceTags, LocaleController.getString(R.string.ViewInChat), new sk3((byte) 3, starsGiftUserId));
+            createSimpleBulletin.hideAfterBottomSheet = false;
+            createSimpleBulletin.setDuration(5000);
+            if (messageArr[0] != null) {
+                createSimpleBulletin.setOnClickListener(new p81(this, createSimpleBulletin, z, messageArr, (byte) 5));
+            }
+            createSimpleBulletin.show(z3);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadPasswordInfo$34(TLRPC.TL_error tL_error, TLObject tLObject) {
+        this.loadingPasswordInfo = false;
+        if (tL_error == null) {
+            TL_account.Password password = (TL_account.Password) tLObject;
+            this.currentPassword = password;
+            boolean canHandleCurrentPassword = TwoStepVerificationActivity.canHandleCurrentPassword(password, false);
+            byte b = 1;
+            if (!canHandleCurrentPassword) {
+                AlertsCreator.showUpdateAppAlert(getParentActivity(), LocaleController.getString(R.string.UpdateAppAlert), true);
+                return;
+            }
+            TLRPC.PaymentForm paymentForm = this.paymentForm;
+            if (paymentForm != null && this.currentPassword.has_password) {
+                paymentForm.password_missing = false;
+                paymentForm.can_save_credentials = true;
+                updateSavePaymentField();
+            }
+            TwoStepVerificationActivity.initPasswordNewAlgo(this.currentPassword);
+            PaymentFormActivity paymentFormActivity = this.passwordFragment;
+            if (paymentFormActivity != null) {
+                paymentFormActivity.setCurrentPassword(this.currentPassword);
+            }
+            if (this.currentPassword.has_password || this.shortPollRunnable != null) {
+                return;
+            }
+            gt4 gt4Var = new gt4(this, b);
+            this.shortPollRunnable = gt4Var;
+            AndroidUtilities.runOnUIThread(gt4Var, 5000L);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$sendData$67(TLObject tLObject) {
+        Utilities.Callback<TLRPC.payments_PaymentResult> callback = this.customAnyResultReceiver;
+        if (callback != null) {
+            callback.run((TLRPC.TL_payments_paymentVerificationNeeded) tLObject);
+        }
+        setDonePressed(false);
+        this.webviewLoading = true;
+        showEditDoneProgress(true, true);
+        ContextProgressView contextProgressView = this.progressView;
+        if (contextProgressView != null) {
+            contextProgressView.setVisibility(0);
+        }
+        ActionBarMenuItem actionBarMenuItem = this.doneItem;
+        if (actionBarMenuItem != null) {
+            actionBarMenuItem.setEnabled(false);
+            this.doneItem.getContentView().setVisibility(4);
+        }
+        INavigationLayout parentLayout = getParentLayout();
+        Activity parentActivity = getParentActivity();
+        getMessagesController().newMessageCallback = new pi1((Object) this, (Object) parentLayout, (Object) parentActivity, (byte) 10);
+        WebView webView = this.webView;
+        if (webView != null) {
+            webView.setVisibility(0);
+            WebView webView2 = this.webView;
+            String str = ((TLRPC.TL_payments_paymentVerificationNeeded) tLObject).url;
+            this.webViewUrl = str;
+            webView2.loadUrl(str);
+        }
+        this.paymentStatusSent = true;
+        InvoiceStatus invoiceStatus = InvoiceStatus.PENDING;
+        this.invoiceStatus = invoiceStatus;
+        PaymentFormCallback paymentFormCallback = this.paymentFormCallback;
+        if (paymentFormCallback != null) {
+            paymentFormCallback.onInvoiceStatusChanged(invoiceStatus);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$21(View view) {
+        setDonePressed(false);
+        view.callOnClick();
+    }
+
+
+        public /* synthetic */ void lambda$sendForm$54(TLRPC.TL_error tL_error, TLObject tLObject) {
+        setDonePressed(false);
+        showEditDoneProgress(true, false);
+        if (tL_error != null) {
+            String str = tL_error.text;
+            str.getClass();
+            switch (str) {
+                case "ADDRESS_CITY_INVALID":
+                    shakeField(2);
+                    break;
+                case "ADDRESS_STREET_LINE1_INVALID":
+                    shakeField(0);
+                    break;
+                case "ADDRESS_COUNTRY_INVALID":
+                    shakeField(4);
+                    break;
+                case "REQ_INFO_NAME_INVALID":
+                    shakeField(6);
+                    break;
+                case "ADDRESS_POSTCODE_INVALID":
+                    shakeField(5);
+                    break;
+                case "ADDRESS_STATE_INVALID":
+                    shakeField(3);
+                    break;
+                case "REQ_INFO_PHONE_INVALID":
+                    shakeField(9);
+                    break;
+                case "ADDRESS_STREET_LINE2_INVALID":
+                    shakeField(1);
+                    break;
+                case "REQ_INFO_EMAIL_INVALID":
+                    shakeField(7);
+                    break;
+                default:
+                    AlertsCreator.processError(this.currentAccount, tL_error, this, tLObject, new Object[0]);
+                    break;
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$sendForm$53(TLObject tLObject) {
+        this.requestedInfo = (TLRPC.TL_payments_validatedRequestedInfo) tLObject;
+        if (this.paymentForm.saved_info != null && !this.saveShippingInfo) {
+            TLRPC.TL_payments_clearSavedInfo tL_payments_clearSavedInfo = new TLRPC.TL_payments_clearSavedInfo();
+            tL_payments_clearSavedInfo.info = true;
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_payments_clearSavedInfo, new rp3((byte) 21), this.allowUnregistered ? 8 : 0);
+        }
+        goToNextStep();
+        setDonePressed(false);
+        showEditDoneProgress(true, false);
+    }
+
+
+        public /* synthetic */ void lambda$sendData$57(TLObject tLObject) {
+        BaseFragment lastFragment;
+        if (tLObject instanceof TLRPC.TL_payments_paymentReceiptStars) {
+            StarsIntroActivity.showTransactionSheet(getContext(), false, this.currentAccount, (TLRPC.TL_payments_paymentReceiptStars) tLObject, getResourceProvider());
+            return;
+        }
+        if (!(tLObject instanceof TLRPC.PaymentReceipt) || (lastFragment = LaunchActivity.getLastFragment()) == null) {
+            return;
+        }
+        BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
+        bottomSheetParams.transitionFromLeft = true;
+        bottomSheetParams.allowNestedScroll = false;
+        lastFragment.showAsSheet(new PaymentFormActivity((TLRPC.PaymentReceipt) tLObject).setCustomResultReceiver(this.customResultReceiver).setCustomAnyResultReceiver(this.customAnyResultReceiver), bottomSheetParams);
+    }
+
+
+        public /* synthetic */ void lambda$sendData$62(TLObject tLObject) {
+        BaseFragment lastFragment;
+        if (tLObject instanceof TLRPC.TL_payments_paymentReceiptStars) {
+            StarsIntroActivity.showTransactionSheet(getContext(), false, this.currentAccount, (TLRPC.TL_payments_paymentReceiptStars) tLObject, getResourceProvider());
+            return;
+        }
+        if (!(tLObject instanceof TLRPC.PaymentReceipt) || (lastFragment = LaunchActivity.getLastFragment()) == null) {
+            return;
+        }
+        BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
+        bottomSheetParams.transitionFromLeft = true;
+        bottomSheetParams.allowNestedScroll = false;
+        lastFragment.showAsSheet(new PaymentFormActivity((TLRPC.PaymentReceipt) tLObject).setCustomResultReceiver(this.customResultReceiver).setCustomAnyResultReceiver(this.customAnyResultReceiver), bottomSheetParams);
+    }
+
+
+        public /* synthetic */ void lambda$sendSavedForm$50(TLRPC.TL_error tL_error, TLObject tLObject) {
+        setDonePressed(false);
+        showEditDoneProgress(true, false);
+        if (tL_error != null) {
+            AlertsCreator.processError(this.currentAccount, tL_error, this, tLObject, new Object[0]);
+        }
     }
 }

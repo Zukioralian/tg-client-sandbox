@@ -167,7 +167,7 @@ public final class oc1 extends ku {
         hashMap.putAll(this.e.H());
         hashMap.putAll(this.f.H());
         hashMap.putAll(map);
-        for (Map.Entry entry : hashMap.entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) hashMap).entrySet()) {
             httpURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
         }
         Pattern pattern = eh2.a;

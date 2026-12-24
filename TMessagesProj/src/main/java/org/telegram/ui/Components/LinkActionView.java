@@ -51,6 +51,18 @@ import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Cells.DialogCell;
 
 import java.util.ArrayList;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ui1;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.LinkActionView;
 
 public class LinkActionView extends LinearLayout {
 
@@ -640,5 +652,15 @@ public class LinkActionView extends LinearLayout {
 
     public void setCanEdit(boolean canEdit) {
         this.canEdit = canEdit;
+    }
+
+
+public static void l(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_chatInviteExported p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.LinkActionView p3) {
+        p3.lambda$loadUsers$12(p1, p0, p2);
+    }
+
+
+    public /* synthetic */ void lambda$loadUsers$12(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new ui1((Object) this, (Object) tL_chatInviteExported, (Object) tL_error, (Object) tLObject, (byte) 21));
     }
 }

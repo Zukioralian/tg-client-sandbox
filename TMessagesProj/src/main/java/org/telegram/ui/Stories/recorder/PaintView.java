@@ -162,6 +162,45 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.HashSet;
+import android.content.DialogInterface;
+import android.graphics.Point;
+import android.os.Bundle;
+import android.util.Property;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.cv8;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.di;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hm1;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.ii;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.k72;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.ls;
+import org.telegram.ui.Opexgram.n53;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.ra4;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.tf4;
+import org.telegram.ui.Opexgram.ua3;
+import org.telegram.ui.Opexgram.v84;
+import org.telegram.ui.Opexgram.wn;
+import org.telegram.ui.Opexgram.x41;
+import org.telegram.ui.Opexgram.yj;
+import org.telegram.ui.Opexgram.yz4;
+import j$.util.Objects;
+import java.nio.ByteBuffer;
+import org.telegram.messenger.SharedConfig;
+import org.telegram.ui.Components.TrendingStickersLayout;
+import org.telegram.ui.Stories.recorder.CaptionsController;
+import org.telegram.ui.Stories.recorder.PaintView;
+import org.telegram.ui.Stories.recorder.PreviewView;
+import org.telegram.ui.Stories.recorder.StoryRecorder;
+import org.telegram.ui.Stories.recorder.Weather;
+import org.telegram.ui.Opexgram.uq4;
 
 public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPaintView, PaintToolsView.Delegate, EntityView.EntityViewDelegate, PaintTextOptionsView.Delegate, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, StoryRecorder.Touchable {
 
@@ -5683,5 +5722,113 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
 
     protected void onPhotoEntityCropClick(PhotoView photoView) {
 
+    }
+
+
+public static void J() {
+        org.telegram.ui.Stories.recorder.PaintView.lambda$shutdown$35();
+    }
+
+
+    public static /* synthetic */ void lambda$shutdown$35() {
+        Looper myLooper = Looper.myLooper();
+        if (myLooper != null) {
+            myLooper.quit();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$8(View view, int i) {
+        PaintTypeface paintTypeface = PaintTypeface.get().get(i);
+        this.textOptionsView.setTypeface(paintTypeface.getKey());
+        onTypefaceSelected(paintTypeface);
+        showTypefaceMenu(false);
+    }
+
+
+        public /* synthetic */ void lambda$showTypefaceMenu$38(im1 im1Var, float f, float f2) {
+        float f3 = f / 1000.0f;
+        this.typefaceMenuTransformProgress = f3;
+        this.typefaceListView.setAlpha(f3);
+        this.typefaceListView.invalidate();
+        this.overlayLayout.invalidate();
+        this.textOptionsView.getTypefaceCell().setAlpha(1.0f - this.typefaceMenuTransformProgress);
+    }
+
+
+        public /* synthetic */ void lambda$updateTextDim$67(boolean z) {
+        if (z) {
+            return;
+        }
+        this.textDim.setVisibility(8);
+    }
+
+
+        public /* synthetic */ Boolean lambda$openStickersView$29(boolean[] zArr, EmojiBottomSheet emojiBottomSheet, Integer num) {
+        byte b = 20;
+        if (num.intValue() == 0) {
+            zArr[0] = false;
+            showLocationAlert(null, new be2(this, b));
+            return Boolean.TRUE;
+        }
+        if (num.intValue() == 5) {
+            zArr[0] = false;
+            Weather.fetch(true, new k72(this, emojiBottomSheet, b));
+            return Boolean.FALSE;
+        }
+        if (num.intValue() == 6) {
+            CaptionsController captionsController = this.captions;
+            if (captionsController != null) {
+                captionsController.add();
+            }
+            return Boolean.TRUE;
+        }
+        byte b2 = 2;
+        if (num.intValue() == 2) {
+            emojiBottomSheet.lambda$new$0();
+            onGalleryClick();
+            return Boolean.TRUE;
+        }
+        if (num.intValue() == 1) {
+            zArr[0] = false;
+            showAudioAlert(new kc4((Object) this, (byte) 7));
+            return Boolean.TRUE;
+        }
+        if (num.intValue() == 3) {
+            this.forceChanges = true;
+            appearAnimation(createReactionWidget(true));
+            return Boolean.TRUE;
+        }
+        if (num.intValue() != 4) {
+            return Boolean.FALSE;
+        }
+        if (!UserConfig.getInstance(this.currentAccount).isPremium()) {
+            try {
+                emojiBottomSheet.container.performHapticFeedback(3);
+            } catch (Exception unused) {
+            }
+            BulletinFactory.of(emojiBottomSheet.container, this.resourcesProvider).createSimpleBulletin(R.raw.star_premium_2, AndroidUtilities.premiumText(LocaleController.getString(R.string.StoryLinkPremium), new uq4(this, b2))).show(true);
+            return Boolean.FALSE;
+        }
+        int i = 0;
+        for (int i2 = 0; i2 < this.entitiesView.getChildCount(); i2++) {
+            if (this.entitiesView.getChildAt(i2) instanceof LinkView) {
+                i++;
+            }
+        }
+        if (i >= 3) {
+            BulletinFactory.of(emojiBottomSheet.container, this.resourcesProvider).createSimpleBulletin(R.raw.linkbroken, LocaleController.getString(R.string.StoryLinkLimitTitle), LocaleController.formatPluralString("StoryLinkLimitMessage", 3, new Object[0])).show(true);
+            return Boolean.FALSE;
+        }
+        zArr[0] = false;
+        showLinkAlert(null);
+        emojiBottomSheet.lambda$new$0();
+        return Boolean.TRUE;
+    }
+
+
+        public /* synthetic */ void lambda$showMenuForEntity$50(EntityView entityView, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+        ((LocationView) entityView).setLocation(this.currentAccount, messageMedia, mediaArea);
+        appearAnimation(entityView);
     }
 }

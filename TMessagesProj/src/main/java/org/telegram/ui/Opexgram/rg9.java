@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 
 public final class rg9 extends vo9 {
-    private static final zo9 zzb = new dc9(28);
+    private static final zo9 zzb = new dc9((byte) (28));
     private static final rg9 zzd;
     private int zze;
     private boolean zzg;

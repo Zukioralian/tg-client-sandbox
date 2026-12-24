@@ -342,4 +342,14 @@ public class SharingLocationsAlert extends BottomSheet implements NotificationCe
             FileLog.e(e);
         }
     }
+
+
+        public /* synthetic */ void lambda$new$0(View view, int i) {
+        int i2 = i - 1;
+        if (i2 < 0 || i2 >= LocationController.getLocationsCount()) {
+            return;
+        }
+        this.delegate.didSelectLocation(getLocation(i2));
+        lambda$new$0();
+    }
 }

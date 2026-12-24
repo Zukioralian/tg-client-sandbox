@@ -22,6 +22,9 @@ import com.google.android.gms.location.LocationSettingsStatusCodes;
 import com.google.android.gms.location.SettingsClient;
 
 import java.util.HashMap;
+import com.google.android.gms.tasks.Task;
+import org.telegram.ui.Opexgram.n01;
+import org.telegram.ui.Opexgram.we;
 
 @SuppressLint("MissingPermission")
 public class GoogleLocationProvider implements ILocationServiceProvider {
@@ -174,6 +177,29 @@ public class GoogleLocationProvider implements ILocationServiceProvider {
         @Override
         public void disconnect() {
             apiClient.disconnect();
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$getLastLocation$0(n01 n01Var, Task task) {
+        if (task.getException() != null) {
+            return;
+        }
+        n01Var.accept((Location) task.getResult());
+    }
+
+
+        public static /* synthetic */ void lambda$checkLocationSettings$1(n01 n01Var, Task task) {
+        try {
+            task.getResult(we.class);
+            n01Var.accept(0);
+        } catch (we e) {
+            int statusCode = e.getStatusCode();
+            if (statusCode == 6) {
+                n01Var.accept(1);
+            } else if (statusCode == 8502) {
+                n01Var.accept(2);
+            }
         }
     }
 }

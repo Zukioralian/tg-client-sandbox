@@ -8,6 +8,9 @@ import org.telegram.tgnet.tl.TL_aicompose;
 
 import java.util.ArrayList;
 import java.util.Base64;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.tgnet.TLRPC;
 
 public final class AiTonesController {
 
@@ -150,6 +153,26 @@ public final class AiTonesController {
         }
         if (!has) {
             tones.add(0, tone);
+            save();
+            notifyUpdate();
+        }
+    }
+
+
+public static void a(org.telegram.messenger.AiTonesController p0, org.telegram.tgnet.tl.TL_aicompose.Tones p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$request$0(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$request$0(TL_aicompose.Tones tones, TLRPC.TL_error tL_error) {
+        this.requestId = -1;
+        this.requestedTime = System.currentTimeMillis();
+        if (tones instanceof TL_aicompose.TL_tones) {
+            MessagesController.getInstance(this.currentAccount).putUsers(tones.users, false);
+            this.tones.clear();
+            TL_aicompose.TL_tones tL_tones = (TL_aicompose.TL_tones) tones;
+            this.tones.addAll(tL_tones.tones);
+            this.hash = tL_tones.hash;
             save();
             notifyUpdate();
         }

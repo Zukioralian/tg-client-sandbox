@@ -1155,4 +1155,11 @@ public class CustomEmojiReactionsWindow {
     public SelectAnimatedEmojiDialog getSelectAnimatedEmojiDialog() {
         return selectAnimatedEmojiDialog;
     }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        if (this.enterTransitionFinished) {
+            dismiss();
+        }
+    }
 }

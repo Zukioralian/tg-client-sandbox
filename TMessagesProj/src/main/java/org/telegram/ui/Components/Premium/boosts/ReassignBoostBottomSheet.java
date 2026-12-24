@@ -582,4 +582,25 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
             invalidate();
         }
     }
+
+
+        public /* synthetic */ void lambda$new$4(TLRPC.Chat chat, View view, int i) {
+        if (view instanceof SelectorUserCell) {
+            SelectorUserCell selectorUserCell = (SelectorUserCell) view;
+            if (selectorUserCell.getBoost().cooldown_until_date > 0) {
+                BulletinFactory.of(this.container, this.resourcesProvider).createSimpleBulletin(R.raw.chats_infotip, AndroidUtilities.replaceTags(LocaleController.formatPluralString("BoostingWaitWarningPlural", BoostRepository.boostsPerSentGift(), new Object[0])), 5).show(true);
+                return;
+            }
+            boolean contains = this.selectedBoosts.contains(selectorUserCell.getBoost());
+            List<TL_stories.TL_myBoost> list = this.selectedBoosts;
+            if (contains) {
+                list.remove(selectorUserCell.getBoost());
+            } else {
+                list.add(selectorUserCell.getBoost());
+            }
+            selectorUserCell.setChecked(this.selectedBoosts.contains(selectorUserCell.getBoost()), true);
+            updateActionButton(true);
+            this.topCell.showBoosts(this.selectedBoosts, chat);
+        }
+    }
 }

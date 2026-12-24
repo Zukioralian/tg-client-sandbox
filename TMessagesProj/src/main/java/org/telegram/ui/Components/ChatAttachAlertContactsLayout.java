@@ -57,6 +57,8 @@ import java.util.Objects;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import java.io.File;
+import org.telegram.ui.Opexgram.el0;
 
 @SuppressLint("ViewConstructor")
 public class ChatAttachAlertContactsLayout extends ChatAttachAlert.AttachAlertLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
@@ -1279,5 +1281,63 @@ public class ChatAttachAlertContactsLayout extends ChatAttachAlert.AttachAlertLa
     public boolean tabsFollowKeyboard() {
         // the keyboard is for the search: the tabs stay behind it
         return false;
+    }
+
+
+        public /* synthetic */ void lambda$new$1(Theme.ResourcesProvider resourcesProvider, View view, int i) {
+        Object item;
+        ContactsController.Contact contact;
+        String str;
+        String str2;
+        String str3;
+        String str4;
+        androidx.recyclerview.widget.i adapter = this.listView.getAdapter();
+        ShareSearchAdapter shareSearchAdapter = this.searchAdapter;
+        if (adapter == shareSearchAdapter) {
+            item = shareSearchAdapter.getItem(i);
+        } else {
+            int sectionForPosition = this.listAdapter.getSectionForPosition(i);
+            int positionInSectionForPosition = this.listAdapter.getPositionInSectionForPosition(i);
+            if (positionInSectionForPosition < 0 || sectionForPosition < 0) {
+                return;
+            } else {
+                item = this.listAdapter.getItem(sectionForPosition, positionInSectionForPosition);
+            }
+        }
+        if (item != null) {
+            if (!this.selectedContacts.isEmpty()) {
+                addOrRemoveSelectedContact((UserCell) view, item);
+                return;
+            }
+            if (item instanceof ContactsController.Contact) {
+                ContactsController.Contact contact2 = (ContactsController.Contact) item;
+                TLRPC.User user = contact2.user;
+                if (user != null) {
+                    str3 = user.first_name;
+                    str4 = user.last_name;
+                } else {
+                    str3 = contact2.first_name;
+                    str4 = contact2.last_name;
+                }
+                contact = contact2;
+                str2 = str4;
+                str = str3;
+            } else {
+                TLRPC.User user2 = (TLRPC.User) item;
+                ContactsController.Contact contact3 = new ContactsController.Contact();
+                String str5 = user2.first_name;
+                contact3.first_name = str5;
+                String str6 = user2.last_name;
+                contact3.last_name = str6;
+                contact3.phones.add(user2.phone);
+                contact3.user = user2;
+                contact = contact3;
+                str = str5;
+                str2 = str6;
+            }
+            PhonebookShareAlert phonebookShareAlert = new PhonebookShareAlert(this.parentAlert.baseFragment, contact, (TLRPC.User) null, (Uri) null, (File) null, str, str2, resourcesProvider);
+            phonebookShareAlert.setDelegate(new el0(this));
+            phonebookShareAlert.show();
+        }
     }
 }

@@ -263,6 +263,71 @@ import java.util.regex.Pattern;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.HashSet;
+import android.content.DialogInterface;
+import android.graphics.Point;
+import android.media.AudioAttributes;
+import org.telegram.ui.Opexgram.a01;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.b52;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.bl4;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.ct2;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.da;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.g30;
+import org.telegram.ui.Opexgram.jb2;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ln1;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nu1;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.o72;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.os2;
+import org.telegram.ui.Opexgram.p20;
+import org.telegram.ui.Opexgram.p8;
+import org.telegram.ui.Opexgram.pa4;
+import org.telegram.ui.Opexgram.pk0;
+import org.telegram.ui.Opexgram.py1;
+import org.telegram.ui.Opexgram.r9;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.s42;
+import org.telegram.ui.Opexgram.s47;
+import org.telegram.ui.Opexgram.ui1;
+import org.telegram.ui.Opexgram.uj;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wl;
+import org.telegram.ui.Opexgram.wq2;
+import org.telegram.ui.Opexgram.x01;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.xx8;
+import org.telegram.ui.Opexgram.xz;
+import org.telegram.ui.Opexgram.yb;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.za;
+import j$.util.function.Consumer$CC;
+import java.util.Iterator;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.tl.TL_payments;
+import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.ChatRightsEditActivity;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.DialogsActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PaymentFormActivity;
+import org.telegram.ui.SelectAnimatedEmojiDialog;
+import org.telegram.ui.WallpapersListActivity;
+import org.webrtc.MediaStreamTrack;
+import org.telegram.ui.Opexgram.vy1;
 
 public class LaunchActivity extends BasePermissionsActivity implements INavigationLayout.INavigationLayoutDelegate, NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate {
     public final static String EXTRA_FORCE_NOT_INTERNAL_APPS = "force_not_internal_apps";
@@ -366,8 +431,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     public Runnable navigateToPremiumGiftCallback;
 
     private Runnable lockRunnable;
-
-    private List<Runnable> onUserLeaveHintListeners = new ArrayList<>();
 
     private static final int PLAY_SERVICES_REQUEST_CHECK_SETTINGS = 140;
     public static final int SCREEN_CAPTURE_REQUEST_CODE = 520;
@@ -1108,14 +1171,6 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             }
         }
         FloatingDebugController.setActive(this, SharedConfig.isFloatingDebugActive, false);
-    }
-
-    public void addOnUserLeaveHintListener(Runnable callback) {
-        onUserLeaveHintListeners.add(callback);
-    }
-
-    public void removeOnUserLeaveHintListener(Runnable callback) {
-        onUserLeaveHintListeners.remove(callback);
     }
 
     private BaseFragment getClientNotActivatedFragment() {
@@ -7228,10 +7283,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     @Override
     protected void onUserLeaveHint() {
+        super.onUserLeaveHint();
         PipCoordinator.getInstance().onUserLeaveHint();
-        for (Runnable callback : onUserLeaveHintListeners) {
-            callback.run();
-        }
         if (actionBarLayout != null) {
             actionBarLayout.onUserLeaveHint();
         }
@@ -9557,6 +9610,629 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         @Override
         public WindowInsets dispatchApplyWindowInsets(WindowInsets insets) {
             return AndroidUtilities.fixedDispatchApplyWindowInsets(insets, this);
+        }
+    }
+
+
+public static void d2() {
+        org.telegram.ui.LaunchActivity.lambda$onResume$152();
+    }
+
+
+public static void p2(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionBar.Theme.ThemeInfo p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$didReceivedNotification$164(p1, p2, p3);
+    }
+
+
+public static void T0(int p0) {
+        org.telegram.ui.LaunchActivity.lambda$onPause$151(p0);
+    }
+
+
+public static void l2(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.ActionIntroActivity p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        org.telegram.ui.LaunchActivity.lambda$handleIntent$25(p0, p2, p1, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$onResume$152() {
+        ApplicationLoader.mainInterfacePausedStageQueue = false;
+        ApplicationLoader.mainInterfacePausedStageQueueTime = System.currentTimeMillis();
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$164(Theme.ThemeInfo themeInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new wr2(this, tLObject, themeInfo, false, (byte) 1));
+    }
+
+
+    public static /* synthetic */ void lambda$onPause$151(int i) {
+        ApplicationLoader.mainInterfacePausedStageQueue = true;
+        ApplicationLoader.mainInterfacePausedStageQueueTime = 0L;
+        if (VoIPService.getSharedInstance() == null) {
+            MessagesController.getInstance(i).ignoreSetOnline = false;
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$handleIntent$25(AlertDialog alertDialog, ActionIntroActivity actionIntroActivity, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new ui1((Object) alertDialog, (Object) tLObject, (Object) actionIntroActivity, (Object) tL_error, (byte) 20));
+    }
+
+
+        public /* synthetic */ void lambda$runLinkRequest$106(Runnable runnable, TLObject tLObject, TLRPC.TL_wallPaper tL_wallPaper, TLRPC.TL_error tL_error) {
+        try {
+            runnable.run();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (!(tLObject instanceof TLRPC.TL_wallPaper)) {
+            StringBuilder sb = new StringBuilder();
+            w80.o(R.string.ErrorOccurred, "\n", sb);
+            sb.append(tL_error.text);
+            showAlertDialog(AlertsCreator.createSimpleAlert(this, sb.toString()));
+            return;
+        }
+        TLRPC.TL_wallPaper tL_wallPaper2 = (TLRPC.TL_wallPaper) tLObject;
+        if (tL_wallPaper2.pattern) {
+            String str = tL_wallPaper2.slug;
+            TLRPC.WallPaperSettings wallPaperSettings = tL_wallPaper.settings;
+            WallpapersListActivity.ColorWallpaper colorWallpaper = new WallpapersListActivity.ColorWallpaper(str, wallPaperSettings.background_color, wallPaperSettings.second_background_color, wallPaperSettings.third_background_color, wallPaperSettings.fourth_background_color, AndroidUtilities.getWallpaperRotation(wallPaperSettings.rotation, false), r11.intensity / 100.0f, tL_wallPaper.settings.motion, null);
+            colorWallpaper.pattern = tL_wallPaper2;
+            tL_wallPaper2 = colorWallpaper;
+        }
+        ThemePreviewActivity themePreviewActivity = new ThemePreviewActivity(tL_wallPaper2, null, true, false);
+        TLRPC.WallPaperSettings wallPaperSettings2 = tL_wallPaper.settings;
+        themePreviewActivity.setInitialModes(wallPaperSettings2.blur, wallPaperSettings2.motion, wallPaperSettings2.intensity);
+        lambda$runLinkRequest$105(themePreviewActivity);
+    }
+
+
+        public /* synthetic */ void lambda$runLinkRequest$78(int i, TLRPC.Chat chat, DialogsActivity dialogsActivity) {
+        NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.closeChats, new Object[0]);
+        Bundle bundle = new Bundle();
+        bundle.putBoolean("scrollToTopOnResume", true);
+        bundle.putLong("chat_id", chat.id);
+        if (MessagesController.getInstance(this.currentAccount).checkCanOpenChat(bundle, dialogsActivity)) {
+            presentFragment(new ChatActivity(bundle), true, false);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$runLinkRequest$103(Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        try {
+            runnable.run();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (tLObject instanceof TLRPC.TL_langPackLanguage) {
+            showAlertDialog(AlertsCreator.createLanguageAlert(this, (TLRPC.TL_langPackLanguage) tLObject));
+            return;
+        }
+        if (tL_error != null) {
+            if ("LANG_CODE_NOT_SUPPORTED".equals(tL_error.text)) {
+                showAlertDialog(AlertsCreator.createSimpleAlert(this, LocaleController.getString(R.string.LanguageUnsupportedError)));
+                return;
+            }
+            StringBuilder sb = new StringBuilder();
+            w80.o(R.string.ErrorOccurred, "\n", sb);
+            sb.append(tL_error.text);
+            showAlertDialog(AlertsCreator.createSimpleAlert(this, sb.toString()));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processAttachMenuBot$133(TLObject tLObject, int i, DialogsActivity dialogsActivity, BaseFragment baseFragment, TLRPC.User user, String str) {
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            MediaDataController.getInstance(i).loadAttachMenuBots(false, true, new o20((Object) this, (Object) dialogsActivity, (Object) baseFragment, (Object) user, str, (byte) 25));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$showPasscodeActivity$6(Runnable runnable) {
+        this.actionBarLayout.getView().setVisibility(4);
+        if (AndroidUtilities.isTablet()) {
+            ActionBarLayout actionBarLayout = this.layersActionBarLayout;
+            if (actionBarLayout != null && actionBarLayout.getView() != null && this.layersActionBarLayout.getView().getVisibility() == 0) {
+                this.layersActionBarLayout.getView().setVisibility(4);
+            }
+            ActionBarLayout actionBarLayout2 = this.rightActionBarLayout;
+            if (actionBarLayout2 != null && actionBarLayout2.getView() != null) {
+                this.rightActionBarLayout.getView().setVisibility(4);
+            }
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processAttachMenuBot$132(DialogsActivity dialogsActivity, BaseFragment baseFragment, TLRPC.User user, String str) {
+        if (dialogsActivity == null) {
+            if (baseFragment instanceof ChatActivity) {
+                ((ChatActivity) baseFragment).openAttachBotLayout(user.id, str, true);
+                return;
+            }
+            return;
+        }
+        if (baseFragment != null) {
+            baseFragment.dismissCurrentDialog();
+        }
+        int i = 0;
+        while (true) {
+            int size = this.visibleDialogs.size();
+            ArrayList<Dialog> arrayList = this.visibleDialogs;
+            if (i >= size) {
+                arrayList.clear();
+                lambda$runLinkRequest$105(dialogsActivity);
+                return;
+            } else {
+                if (arrayList.get(i).isShowing()) {
+                    this.visibleDialogs.get(i).dismiss();
+                }
+                i++;
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$handleIntent$10(Browser.Progress progress, int[] iArr, Long l) {
+        if (progress != null) {
+            progress.end();
+        }
+        if ((l == null ? null : MessagesController.getInstance(this.currentAccount).getUserOrChat(l.longValue())) != null) {
+            new GiftSheet(this, iArr[0], l.longValue(), null).show();
+            return;
+        }
+        BaseFragment lastFragment = getLastFragment();
+        if (lastFragment == null || !(lastFragment instanceof ChatActivity)) {
+            return;
+        }
+        ((ChatActivity) lastFragment).shakeContent();
+    }
+
+
+        public /* synthetic */ void lambda$runLinkRequest$108(Browser.Progress progress) {
+        this.loadingThemeFileName = null;
+        this.loadingThemeWallpaperName = null;
+        this.loadingThemeWallpaper = null;
+        this.loadingThemeInfo = null;
+        this.loadingThemeProgressDialog = null;
+        this.loadingTheme = null;
+        if (progress != null) {
+            progress.end();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$openNoPaidMessagesContactLink$44(TLObject tLObject, Browser.Progress progress, TLRPC.TL_error tL_error, MessagesController messagesController, int i, String str) {
+        if (tLObject instanceof TLRPC.User) {
+            TLRPC.User user = (TLRPC.User) tLObject;
+            messagesController.putUser(user, false);
+            if (!UserObject.isUserSelf(user)) {
+                importNoPaidMessagesToken(i, user, str, progress);
+                return;
+            }
+            if (progress != null) {
+                progress.end();
+            }
+            openNoPaidMessagesChat(i, user.id, null);
+            return;
+        }
+        if (progress != null) {
+            progress.end();
+        }
+        StringBuilder sb = new StringBuilder("cant import contact token, err=");
+        sb.append(tL_error != null ? tL_error.text : null);
+        FileLog.e(sb.toString());
+        BaseFragment lastFragment = getLastFragment();
+        if (lastFragment != null) {
+            w80.w(BulletinFactory.of(lastFragment), R.string.NoUsernameFound);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$runLinkRequest$51(Browser.Progress progress, AlertDialog alertDialog) {
+        if (progress != null) {
+            progress.end();
+        }
+        if (alertDialog != null) {
+            alertDialog.dismiss();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$runLinkRequest$63(TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, Runnable runnable, int i, String str) {
+        PaymentFormActivity paymentFormActivity;
+        if (tL_error != null) {
+            boolean equalsIgnoreCase = "SUBSCRIPTION_ALREADY_ACTIVE".equalsIgnoreCase(tL_error.text);
+            ArrayList<BaseFragment> arrayList = this.mainFragmentsStack;
+            if (equalsIgnoreCase) {
+                w80.w(BulletinFactory.of((BaseFragment) w80.i(1, arrayList)), R.string.PaymentInvoiceSubscriptionLinkAlreadyPaid);
+            } else {
+                w80.w(BulletinFactory.of((BaseFragment) w80.i(1, arrayList)), R.string.PaymentInvoiceLinkInvalid);
+            }
+        } else if (!isFinishing()) {
+            if (tLObject instanceof TLRPC.TL_payments_paymentFormStars) {
+                Runnable runnable2 = this.navigateToPremiumGiftCallback;
+                this.navigateToPremiumGiftCallback = null;
+                StarsController.getInstance(this.currentAccount).openPaymentForm(null, tL_inputInvoiceSlug, (TLRPC.TL_payments_paymentFormStars) tLObject, new a01(runnable, (byte) 4), new ln1(runnable2, (byte) 2));
+                return;
+            }
+            if (tLObject instanceof TLRPC.PaymentForm) {
+                TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
+                MessagesController.getInstance(i).putUsers(paymentForm.users, false);
+                paymentFormActivity = new PaymentFormActivity(paymentForm, str, getActionBarLayout().getLastFragment());
+            } else {
+                paymentFormActivity = tLObject instanceof TLRPC.PaymentReceipt ? new PaymentFormActivity((TLRPC.PaymentReceipt) tLObject) : null;
+            }
+            if (paymentFormActivity != null) {
+                Runnable runnable3 = this.navigateToPremiumGiftCallback;
+                if (runnable3 != null) {
+                    this.navigateToPremiumGiftCallback = null;
+                    paymentFormActivity.setPaymentFormCallback(new p8(runnable3, (byte) 27));
+                }
+                lambda$runLinkRequest$105(paymentFormActivity);
+            }
+        }
+        try {
+            runnable.run();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$handleIntent$13(TLObject tLObject, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String str, TLRPC.TL_error tL_error) {
+        BaseFragment safeLastFragment = getSafeLastFragment();
+        if (tLObject == null) {
+            if (tL_error != null) {
+                if ("URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                    OAuthSheet.getBulletinFactory().createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.BotAuthLoggedInFailTitle), LocaleController.getString(R.string.BotAuthLoggedInFailNoDomain)).show();
+                    return;
+                } else {
+                    OAuthSheet.getBulletinFactory().showForError(tL_error);
+                    return;
+                }
+            }
+            return;
+        }
+        if (tLObject instanceof TLRPC.TL_urlAuthResultRequest) {
+            OAuthSheet.handle(false, this.currentAccount, tL_messages_requestUrlAuth, (TLRPC.TL_urlAuthResultRequest) tLObject);
+        } else if (tLObject instanceof TLRPC.TL_urlAuthResultAccepted) {
+            OAuthSheet.handle(false, this.currentAccount, tL_messages_requestUrlAuth, (TLRPC.TL_urlAuthResultAccepted) tLObject);
+        } else if (tLObject instanceof TLRPC.TL_urlAuthResultDefault) {
+            AlertsCreator.showOpenUrlAlert(safeLastFragment, str, false, true);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$openNoPaidMessagesChat$47(TLRPC.TL_error tL_error, ChatActivity chatActivity, TLRPC.User user) {
+        if (tL_error != null) {
+            BulletinFactory.of(chatActivity).showForError(tL_error);
+        } else {
+            if (user == null || UserObject.isUserSelf(user)) {
+                return;
+            }
+            BulletinFactory.of(chatActivity).createSimpleBulletin(R.raw.contact_check, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.NoPaidMessagesTokenImported, UserObject.getFirstName(user)))).show();
+        }
+    }
+
+
+        public void lambda$runLinkRequest$105(BaseFragment baseFragment) {
+        getActionBarLayout().presentFragment(baseFragment);
+    }
+
+
+        public /* synthetic */ void lambda$processBoostDialog$130(Browser.Progress progress, Runnable runnable, ChannelBoostsController channelBoostsController, Long l, ChatMessageCell chatMessageCell, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        if (tL_premium_boostsStatus != null) {
+            channelBoostsController.userCanBoostChannel(l.longValue(), tL_premium_boostsStatus, new jb2(this, progress, l, tL_premium_boostsStatus, chatMessageCell, runnable, (byte) 3));
+            return;
+        }
+        if (progress != null) {
+            progress.end();
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$runLinkRequest$91(org.telegram.tgnet.TLRPC.TL_error r7, org.telegram.tgnet.TLObject r8, int r9, org.telegram.ui.ActionBar.AlertDialog r10, final java.lang.Runnable r11, java.lang.String r12) {
+        /*
+            Method dump skipped, instructions count: 373
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.lambda$runLinkRequest$91(org.telegram.tgnet.TLRPC$TL_error, org.telegram.tgnet.TLObject, int, org.telegram.ui.ActionBar.AlertDialog, java.lang.Runnable, java.lang.String):void");
+    }
+
+
+        public static /* synthetic */ void lambda$handleIntent$24(AlertDialog alertDialog, TLObject tLObject, ActionIntroActivity actionIntroActivity, TLRPC.TL_error tL_error) {
+        try {
+            alertDialog.dismiss();
+        } catch (Exception unused) {
+        }
+        if (tLObject instanceof TLRPC.TL_authorization) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(new ct2(actionIntroActivity, tL_error, (byte) 0));
+    }
+
+
+        public static /* synthetic */ void lambda$showLanguageAlertInternal$176(LocaleController.LocaleInfo[] localeInfoArr, LanguageCell[] languageCellArr, View view) {
+        Integer num = (Integer) view.getTag();
+        localeInfoArr[0] = ((LanguageCell) view).getCurrentLocale();
+        int i = 0;
+        while (i < languageCellArr.length) {
+            languageCellArr[i].setLanguageSelected(i == num.intValue(), true);
+            i++;
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$handleIntent$23(ActionIntroActivity actionIntroActivity, TLRPC.TL_error tL_error) {
+        String string = LocaleController.getString(R.string.AuthAnotherClient);
+        StringBuilder sb = new StringBuilder();
+        w80.o(R.string.ErrorOccurred, "\n", sb);
+        sb.append(tL_error.text);
+        AlertsCreator.showSimpleAlert(actionIntroActivity, string, sb.toString());
+    }
+
+
+        public /* synthetic */ void lambda$runLinkRequest$109(TLObject tLObject, AlertDialog alertDialog, Runnable runnable, TLRPC.TL_error tL_error) {
+        char c;
+        if (tLObject instanceof TLRPC.TL_theme) {
+            TLRPC.TL_theme tL_theme = (TLRPC.TL_theme) tLObject;
+            TLRPC.TL_wallPaper tL_wallPaper = null;
+            c = 0;
+            TLRPC.ThemeSettings themeSettings = tL_theme.settings.size() > 0 ? tL_theme.settings.get(0) : null;
+            if (themeSettings != null) {
+                Theme.ThemeInfo theme = Theme.getTheme(Theme.getBaseThemeKey(themeSettings));
+                if (theme != null) {
+                    TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
+                    if (wallPaper instanceof TLRPC.TL_wallPaper) {
+                        tL_wallPaper = (TLRPC.TL_wallPaper) wallPaper;
+                        if (!FileLoader.getInstance(this.currentAccount).getPathToAttach(tL_wallPaper.document, true).exists()) {
+                            this.loadingThemeProgressDialog = alertDialog;
+                            this.loadingThemeAccent = true;
+                            this.loadingThemeInfo = theme;
+                            this.loadingTheme = tL_theme;
+                            this.loadingThemeWallpaper = tL_wallPaper;
+                            this.loadingThemeWallpaperName = FileLoader.getAttachFileName(tL_wallPaper.document);
+                            FileLoader.getInstance(this.currentAccount).loadFile(tL_wallPaper.document, tL_wallPaper, 1, 1);
+                            return;
+                        }
+                    }
+                    try {
+                        runnable.run();
+                    } catch (Exception e) {
+                        FileLog.e(e);
+                    }
+                    openThemeAccentPreview(tL_theme, tL_wallPaper, theme);
+                }
+                c = 1;
+            } else {
+                TLRPC.Document document = tL_theme.document;
+                if (document != null) {
+                    this.loadingThemeAccent = false;
+                    this.loadingTheme = tL_theme;
+                    this.loadingThemeFileName = FileLoader.getAttachFileName(document);
+                    this.loadingThemeProgressDialog = alertDialog;
+                    FileLoader.getInstance(this.currentAccount).loadFile(this.loadingTheme.document, tL_theme, 1, 1);
+                }
+                c = 1;
+            }
+        } else {
+            if (tL_error == null || !"THEME_FORMAT_INVALID".equals(tL_error.text)) {
+                c = 2;
+            }
+            c = 1;
+        }
+        if (c != 0) {
+            try {
+                runnable.run();
+            } catch (Exception e2) {
+                FileLog.e(e2);
+            }
+            int i = R.string.Theme;
+            if (c == 1) {
+                showAlertDialog(AlertsCreator.createSimpleAlert(this, LocaleController.getString(i), LocaleController.getString(R.string.ThemeNotSupported)));
+            } else {
+                showAlertDialog(AlertsCreator.createSimpleAlert(this, LocaleController.getString(i), LocaleController.getString(R.string.ThemeNotFound)));
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$handleIntent$8(String str) {
+        if (this.actionBarLayout.getFragmentStack().isEmpty()) {
+            return;
+        }
+        this.actionBarLayout.getFragmentStack().get(0).presentFragment(new PremiumPreviewFragment(Uri.parse(str).getQueryParameter("ref")));
+    }
+
+
+        public /* synthetic */ void lambda$checkAppUpdate$141(TLRPC.TL_help_appUpdate tL_help_appUpdate, int i, Browser.Progress progress) {
+        BaseFragment lastFragment;
+        TLRPC.TL_help_appUpdate tL_help_appUpdate2 = SharedConfig.pendingAppUpdate;
+        if (tL_help_appUpdate2 == null || !tL_help_appUpdate2.version.equals(tL_help_appUpdate.version)) {
+            boolean newAppVersionAvailable = SharedConfig.setNewAppVersionAvailable(tL_help_appUpdate);
+            if (newAppVersionAvailable) {
+                if (tL_help_appUpdate.can_not_skip) {
+                    showUpdateActivity(i, tL_help_appUpdate, false);
+                } else if (ApplicationLoader.isStandaloneBuild() || BuildVars.DEBUG_VERSION) {
+                    ApplicationLoader.applicationLoaderInstance.showUpdateAppPopup(this, tL_help_appUpdate, i);
+                }
+                NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.appUpdateAvailable, new Object[0]);
+            }
+            if (progress != null) {
+                progress.end();
+                if (newAppVersionAvailable || (lastFragment = getLastFragment()) == null) {
+                    return;
+                }
+                x93.t(R.string.YourVersionIsLatest, BulletinFactory.of(lastFragment), R.raw.chats_infotip);
+            }
+        }
+    }
+
+
+        public void lambda$handleIntent$19(TL_account.Password password) {
+        String str;
+        LoginActivity changeEmail = new LoginActivity().changeEmail(new vy1(this, (byte) 2));
+        if (password == null || (str = password.login_email_pattern) == null) {
+            lambda$runLinkRequest$105(changeEmail);
+            return;
+        }
+        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(str);
+        int indexOf = password.login_email_pattern.indexOf(42);
+        int lastIndexOf = password.login_email_pattern.lastIndexOf(42);
+        if (indexOf != lastIndexOf && indexOf != -1 && lastIndexOf != -1) {
+            TextStyleSpan.TextStyleRun textStyleRun = new TextStyleSpan.TextStyleRun();
+            textStyleRun.flags |= 256;
+            textStyleRun.start = indexOf;
+            int i = lastIndexOf + 1;
+            textStyleRun.end = i;
+            valueOf.setSpan(new TextStyleSpan(textStyleRun), indexOf, i, 0);
+        }
+        of4.r(R.string.Cancel, new AlertDialog.Builder(this).setTitle(valueOf).setMessage(LocaleController.getString(R.string.EmailLoginChangeMessage)).setPositiveButton(LocaleController.getString(R.string.ChangeEmail), new x01(this, changeEmail, (byte) 28)), null);
+    }
+
+
+        public /* synthetic */ void lambda$processBoostDialog$129(org.telegram.messenger.browser.Browser.Progress r7, java.lang.Long r8, org.telegram.tgnet.tl.TL_stories.TL_premium_boostsStatus r9, org.telegram.ui.Cells.ChatMessageCell r10, java.lang.Runnable r11, org.telegram.messenger.ChannelBoostsController.CanApplyBoost r12) {
+        /*
+            r6 = this;
+            if (r7 == 0) goto L5
+            r7.end()
+        L5:
+            org.telegram.ui.ActionBar.BaseFragment r1 = getLastFragmentIncludeMainTabs()
+            if (r1 == 0) goto L7f
+            org.telegram.ui.ActionBar.Theme$ResourcesProvider r7 = r1.getResourceProvider()
+            org.telegram.ui.Stories.StoryViewer r0 = r1.getLastStoryViewer()
+            if (r0 == 0) goto L27
+            org.telegram.ui.Stories.StoryViewer r0 = r1.getLastStoryViewer()
+            boolean r0 = r0.isFullyVisible()
+            if (r0 == 0) goto L27
+            org.telegram.ui.Stories.StoryViewer r7 = r1.getLastStoryViewer()
+            org.telegram.ui.ActionBar.Theme$ResourcesProvider r7 = r7.getResourceProvider()
+        L27:
+            r5 = r7
+            org.telegram.ui.Components.Premium.LimitReachedBottomSheet r0 = new org.telegram.ui.Components.Premium.LimitReachedBottomSheet
+            r3 = 19
+            int r4 = r6.currentAccount
+            r2 = r6
+            r0.<init>(r1, r2, r3, r4, r5)
+            r0.setCanApplyBoost(r12)
+            boolean r6 = r1 instanceof org.telegram.ui.ChatActivity
+            r7 = 1
+            r12 = 0
+            if (r6 == 0) goto L4b
+            r6 = r1
+            org.telegram.ui.ChatActivity r6 = (org.telegram.ui.ChatActivity) r6
+            long r2 = r6.getDialogId()
+            long r4 = r8.longValue()
+            int r6 = (r2 > r4 ? 1 : (r2 == r4 ? 0 : -1))
+            if (r6 != 0) goto L62
+            goto L63
+        L4b:
+            boolean r6 = r1 instanceof org.telegram.ui.DialogsActivity
+            if (r6 == 0) goto L64
+            r6 = r1
+            org.telegram.ui.DialogsActivity r6 = (org.telegram.ui.DialogsActivity) r6
+            org.telegram.ui.RightSlidingDialogContainer r6 = r6.rightSlidingDialogContainer
+            if (r6 == 0) goto L62
+            long r2 = r6.getCurrentFragmetDialogId()
+            long r4 = r8.longValue()
+            int r6 = (r2 > r4 ? 1 : (r2 == r4 ? 0 : -1))
+            if (r6 == 0) goto L63
+        L62:
+            r7 = r12
+        L63:
+            r12 = r7
+        L64:
+            r0.setBoostsStats(r9, r12)
+            long r6 = r8.longValue()
+            r0.setDialogId(r6)
+            r0.setChatMessageCell(r10)
+            r1.showDialog(r0)
+            if (r11 == 0) goto L7f
+            r11.run()     // Catch: java.lang.Exception -> L7a
+            return
+        L7a:
+            r0 = move-exception
+            r6 = r0
+            org.telegram.messenger.FileLog.e(r6)
+        L7f:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.LaunchActivity.lambda$processBoostDialog$129(org.telegram.messenger.browser.Browser$Progress, java.lang.Long, org.telegram.tgnet.tl.TL_stories$TL_premium_boostsStatus, org.telegram.ui.Cells.ChatMessageCell, java.lang.Runnable, org.telegram.messenger.ChannelBoostsController$CanApplyBoost):void");
+    }
+
+
+        public /* synthetic */ void lambda$didReceivedNotification$172(Bulletin bulletin) {
+        if (this.finished || !isResumed) {
+            return;
+        }
+        bulletin.show();
+    }
+
+
+        public /* synthetic */ void lambda$processAttachedMenuBotFromShortcut$127(TLRPC.User user, Utilities.Callback callback) {
+        MessagesController.getInstance(this.currentAccount).putUser(user, true);
+        callback.run(user);
+    }
+
+
+        public /* synthetic */ void lambda$runLinkRequest$99(Runnable runnable, TLRPC.TL_error tL_error) {
+        try {
+            runnable.run();
+            if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
+                AlertsCreator.showUpdateAppAlert(this, LocaleController.getString(R.string.UpdateAppAlert), true);
+                return;
+            }
+            showAlertDialog(AlertsCreator.createSimpleAlert(this, LocaleController.getString(R.string.ErrorOccurred) + "\n" + tL_error.text));
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$didReceivedNotification$166(Theme.ThemeInfo themeInfo, File file) {
+        themeInfo.createBackground(file, themeInfo.pathToWallpaper);
+        AndroidUtilities.runOnUIThread(new vy1(this, (byte) 12));
+    }
+
+
+        public /* synthetic */ void lambda$didReceivedNotification$163(TLObject tLObject, Theme.ThemeInfo themeInfo) {
+        if (!(tLObject instanceof TLRPC.TL_wallPaper)) {
+            onThemeLoadFinish();
+            return;
+        }
+        TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) tLObject;
+        this.loadingThemeInfo = themeInfo;
+        this.loadingThemeWallpaperName = FileLoader.getAttachFileName(tL_wallPaper.document);
+        this.loadingThemeWallpaper = tL_wallPaper;
+        FileLoader.getInstance(themeInfo.account).loadFile(tL_wallPaper.document, tL_wallPaper, 1, 1);
+    }
+
+
+        public /* synthetic */ void lambda$runLinkRequest$101(Runnable runnable, TLObject tLObject) {
+        try {
+            runnable.run();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (tLObject instanceof TLRPC.TL_help_deepLinkInfo) {
+            TLRPC.TL_help_deepLinkInfo tL_help_deepLinkInfo = (TLRPC.TL_help_deepLinkInfo) tLObject;
+            AlertsCreator.showUpdateAppAlert(this, tL_help_deepLinkInfo.message, tL_help_deepLinkInfo.update_app);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$openStories$187(int[] iArr, long[] jArr) {
+        int i = iArr[0] - 1;
+        iArr[0] = i;
+        if (i == 0) {
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
+            openStories(jArr, false);
         }
     }
 }

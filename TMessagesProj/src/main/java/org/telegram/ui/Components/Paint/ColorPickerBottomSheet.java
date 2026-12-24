@@ -51,6 +51,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Pattern;
+import android.view.KeyEvent;
 
 public class ColorPickerBottomSheet extends BottomSheet {
     private final static int FROM_PICKER = 0,
@@ -1074,4 +1075,14 @@ public class ColorPickerBottomSheet extends BottomSheet {
         boolean isPipetteAvailable();
         void onColorSelected(int color);
     }
+
+
+            public static /* synthetic */ boolean lambda$new$1(TextView textView, int i, KeyEvent keyEvent) {
+            if (i != 6) {
+                return false;
+            }
+            textView.clearFocus();
+            AndroidUtilities.hideKeyboard(textView);
+            return false;
+        }
 }

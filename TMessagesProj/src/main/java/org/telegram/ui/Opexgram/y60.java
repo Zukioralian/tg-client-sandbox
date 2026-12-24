@@ -4,7 +4,7 @@ import android.os.Parcelable;
 import java.util.Arrays;
 
 public final class y60 implements Parcelable {
-    public static final Parcelable.Creator<y60> CREATOR = new t99(17);
+    public static final Parcelable.Creator<y60> CREATOR = new t99((byte) (17));
     public final qc a;
 
     public y60(qc qcVar) {

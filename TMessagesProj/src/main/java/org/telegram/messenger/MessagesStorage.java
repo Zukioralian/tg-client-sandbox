@@ -81,6 +81,16 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
 import me.vkryl.core.BitwiseUtils;
+import org.telegram.messenger.R;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.ui.Opexgram.et1;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.ns3;
+import org.telegram.ui.Opexgram.r9;
+import org.telegram.ui.Opexgram.st3;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xt3;
+import org.telegram.ui.Opexgram.ys3;
 
 public class MessagesStorage extends BaseController {
 
@@ -20279,6 +20289,1602 @@ public class MessagesStorage extends BaseController {
                     "dialogId=" + dialogId +
                     ", topicId=" + topicId +
                     '}';
+        }
+    }
+
+
+        public void lambda$saveStoryAlbumsCache$292(long r6, java.util.List<org.telegram.ui.Stories.StoriesController.StoryAlbum> r8) {
+        /*
+            r5 = this;
+            java.lang.String r0 = "DELETE FROM profile_stories_albums WHERE dialog_id = "
+            r1 = 0
+            org.telegram.SQLite.SQLiteDatabase r2 = r5.database     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r2.beginTransaction()     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            org.telegram.SQLite.SQLiteDatabase r2 = r5.database     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            java.lang.StringBuilder r3 = new java.lang.StringBuilder     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r3.<init>(r0)     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r3.append(r6)     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            java.lang.String r0 = r3.toString()     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            org.telegram.SQLite.SQLitePreparedStatement r0 = r2.executeFast(r0)     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            org.telegram.SQLite.SQLitePreparedStatement r0 = r0.stepThis()     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r0.dispose()     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            org.telegram.SQLite.SQLiteDatabase r0 = r5.database     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            java.lang.String r2 = "REPLACE INTO profile_stories_albums VALUES(?, ?, ?, ?)"
+            org.telegram.SQLite.SQLitePreparedStatement r1 = r0.executeFast(r2)     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r0 = 0
+        L2a:
+            int r2 = r8.size()     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            if (r0 >= r2) goto L64
+            java.lang.Object r2 = r8.get(r0)     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            org.telegram.ui.Stories.StoriesController$StoryAlbum r2 = (org.telegram.ui.Stories.StoriesController.StoryAlbum) r2     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r1.requery()     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r3 = 1
+            r1.bindLong(r3, r6)     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            int r3 = r2.album_id     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r4 = 2
+            r1.bindInteger(r4, r3)     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r3 = 3
+            r1.bindInteger(r3, r0)     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            org.telegram.tgnet.tl.TL_stories$TL_storyAlbum r2 = r2.toTl()     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            org.telegram.tgnet.NativeByteBuffer r3 = new org.telegram.tgnet.NativeByteBuffer     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            int r4 = r2.getObjectSize()     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r3.<init>(r4)     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r2.serializeToStream(r3)     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r2 = 4
+            r1.bindByteBuffer(r2, r3)     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r1.step()     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            r3.reuse()     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L76
+            int r0 = r0 + 1
+            goto L2a
+        L64:
+            if (r1 == 0) goto L70
+            goto L6d
+        L67:
+            r6 = move-exception
+            r5.checkSQLException(r6)     // Catch: java.lang.Throwable -> L76
+            if (r1 == 0) goto L70
+        L6d:
+            r1.dispose()
+        L70:
+            org.telegram.SQLite.SQLiteDatabase r5 = r5.database
+            r5.commitTransaction()
+            return
+        L76:
+            r6 = move-exception
+            if (r1 == 0) goto L7c
+            r1.dispose()
+        L7c:
+            org.telegram.SQLite.SQLiteDatabase r5 = r5.database
+            r5.commitTransaction()
+            throw r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$saveStoryAlbumsCache$292(long, java.util.List):void");
+    }
+
+
+        public /* synthetic */ void lambda$deleteAllReactionsFromChat$100(SparseArray sparseArray, long j) {
+        if (sparseArray.size() != 0) {
+            int min = Math.min(sparseArray.size(), 100);
+            for (int i = 0; i < min; i++) {
+                getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didUpdateReactions, Long.valueOf(j), Integer.valueOf(sparseArray.keyAt(i)), (TLRPC.TL_messageReactions) sparseArray.valueAt(i));
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createPendingTask$16(long j, NativeByteBuffer nativeByteBuffer) {
+        try {
+            try {
+                SQLitePreparedStatement executeFast = this.database.executeFast("REPLACE INTO pending_tasks VALUES(?, ?)");
+                executeFast.bindLong(1, j);
+                executeFast.bindByteBuffer(2, nativeByteBuffer);
+                executeFast.step();
+                executeFast.dispose();
+            } catch (Exception e) {
+                checkSQLException(e);
+            }
+        } finally {
+            nativeByteBuffer.reuse();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$overwriteChannel$210(long j, TLRPC.TL_updates_channelDifferenceTooLong tL_updates_channelDifferenceTooLong) {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.removeAllMessagesFromDialog, Long.valueOf(j), Boolean.TRUE, tL_updates_channelDifferenceTooLong);
+    }
+
+
+        public /* synthetic */ void lambda$saveDialogFilter$91(MessagesController.DialogFilter dialogFilter, boolean z, boolean z2) {
+        saveDialogFilterInternal(dialogFilter, z, z2);
+        calcUnreadCounters(false);
+        AndroidUtilities.runOnUIThread(new et1(this, (byte) 15));
+    }
+
+
+        public void lambda$putUsersAndChats$202(List<TLRPC.User> list, List<TLRPC.Chat> list2, boolean z) {
+        try {
+            if (z) {
+                try {
+                    this.database.beginTransaction();
+                } catch (Exception e) {
+                    checkSQLException(e);
+                    SQLiteDatabase sQLiteDatabase = this.database;
+                    if (sQLiteDatabase != null) {
+                        sQLiteDatabase.commitTransaction();
+                        return;
+                    }
+                    return;
+                }
+            }
+            putUsersInternal(list);
+            putChatsInternal(list2);
+            SQLiteDatabase sQLiteDatabase2 = this.database;
+            if (sQLiteDatabase2 != null) {
+                sQLiteDatabase2.commitTransaction();
+            }
+        } catch (Throwable th) {
+            SQLiteDatabase sQLiteDatabase3 = this.database;
+            if (sQLiteDatabase3 != null) {
+                sQLiteDatabase3.commitTransaction();
+            }
+            throw th;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$updateMessagePollResults$118(long r27, org.telegram.tgnet.TLRPC.Poll r29, org.telegram.tgnet.TLRPC.PollResults r30) {
+        /*
+            Method dump skipped, instructions count: 887
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$updateMessagePollResults$118(long, org.telegram.tgnet.TLRPC$Poll, org.telegram.tgnet.TLRPC$PollResults):void");
+    }
+
+
+        public /* synthetic */ void lambda$isDialogHasTopMessage$196(long r6, java.lang.Runnable r8) {
+        /*
+            r5 = this;
+            java.lang.String r0 = "SELECT last_mid FROM dialogs WHERE did = "
+            r1 = 0
+            r2 = 0
+            org.telegram.SQLite.SQLiteDatabase r3 = r5.database     // Catch: java.lang.Exception -> L28 java.lang.Throwable -> L37
+            java.util.Locale r4 = java.util.Locale.US     // Catch: java.lang.Exception -> L28 java.lang.Throwable -> L37
+            java.lang.StringBuilder r4 = new java.lang.StringBuilder     // Catch: java.lang.Exception -> L28 java.lang.Throwable -> L37
+            r4.<init>(r0)     // Catch: java.lang.Exception -> L28 java.lang.Throwable -> L37
+            r4.append(r6)     // Catch: java.lang.Exception -> L28 java.lang.Throwable -> L37
+            java.lang.String r6 = r4.toString()     // Catch: java.lang.Exception -> L28 java.lang.Throwable -> L37
+            java.lang.Object[] r7 = new java.lang.Object[r1]     // Catch: java.lang.Exception -> L28 java.lang.Throwable -> L37
+            org.telegram.SQLite.SQLiteCursor r2 = r3.queryFinalized(r6, r7)     // Catch: java.lang.Exception -> L28 java.lang.Throwable -> L37
+            boolean r6 = r2.next()     // Catch: java.lang.Exception -> L28 java.lang.Throwable -> L37
+            if (r6 == 0) goto L2e
+            int r5 = r2.intValue(r1)     // Catch: java.lang.Exception -> L28 java.lang.Throwable -> L37
+            if (r5 == 0) goto L2e
+            r1 = 1
+            goto L2e
+        L28:
+            r6 = move-exception
+            r5.checkSQLException(r6)     // Catch: java.lang.Throwable -> L37
+            if (r2 == 0) goto L31
+        L2e:
+            r2.dispose()
+        L31:
+            if (r1 != 0) goto L36
+            org.telegram.messenger.AndroidUtilities.runOnUIThread(r8)
+        L36:
+            return
+        L37:
+            r5 = move-exception
+            if (r2 == 0) goto L3d
+            r2.dispose()
+        L3d:
+            throw r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$isDialogHasTopMessage$196(long, java.lang.Runnable):void");
+    }
+
+
+        public /* synthetic */ void lambda$saveSecretParams$13(int i, int i2, byte[] bArr) {
+        try {
+            SQLitePreparedStatement executeFast = this.database.executeFast("UPDATE params SET lsv = ?, sg = ?, pbytes = ? WHERE id = 1");
+            executeFast.bindInteger(1, i);
+            executeFast.bindInteger(2, i2);
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(bArr != null ? bArr.length : 1);
+            if (bArr != null) {
+                nativeByteBuffer.writeBytes(bArr);
+            }
+            executeFast.bindByteBuffer(3, nativeByteBuffer);
+            executeFast.step();
+            executeFast.dispose();
+            nativeByteBuffer.reuse();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$getWallpapers$97(ArrayList arrayList) {
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.wallpapersDidLoad, arrayList);
+    }
+
+
+        public /* synthetic */ void lambda$getUnreadMention$177(long j, long j2, IntCallback intCallback) {
+        SQLiteCursor queryFinalized;
+        SQLiteCursor sQLiteCursor = null;
+        try {
+            try {
+                SQLiteDatabase sQLiteDatabase = this.database;
+                if (j != 0) {
+                    Locale locale = Locale.US;
+                    queryFinalized = sQLiteDatabase.queryFinalized("SELECT MIN(+mid) FROM messages_topics WHERE uid = " + j2 + " AND topic_id = " + j + " AND mention = 1 AND read_state IN(0, 1)", new Object[0]);
+                } else {
+                    Locale locale2 = Locale.US;
+                    queryFinalized = sQLiteDatabase.queryFinalized("SELECT MIN(+mid) FROM messages_v2 WHERE uid = " + j2 + " AND mention = 1 AND read_state IN(0, 1)", new Object[0]);
+                }
+                sQLiteCursor = queryFinalized;
+                int intValue = sQLiteCursor.next() ? sQLiteCursor.intValue(0) : 0;
+                sQLiteCursor.dispose();
+                AndroidUtilities.runOnUIThread(new ys3(intCallback, intValue, (byte) 1));
+                sQLiteCursor.dispose();
+            } catch (Exception e) {
+                checkSQLException(e);
+                if (sQLiteCursor != null) {
+                    sQLiteCursor.dispose();
+                }
+            }
+        } catch (Throwable th) {
+            if (sQLiteCursor != null) {
+                sQLiteCursor.dispose();
+            }
+            throw th;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$putCachedPhoneBook$170(java.util.HashMap r12, boolean r13) {
+        /*
+            Method dump skipped, instructions count: 336
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$putCachedPhoneBook$170(java.util.HashMap, boolean):void");
+    }
+
+
+        public /* synthetic */ void lambda$updateNewsFeedState$53(int r5, org.telegram.tgnet.tl.TL_feed.FeedPosition r6, org.telegram.tgnet.tl.TL_feed.FeedPosition r7) {
+        /*
+            r4 = this;
+            r0 = 0
+            org.telegram.SQLite.SQLiteDatabase r1 = r4.database     // Catch: java.lang.Throwable -> L71 java.lang.Exception -> L75
+            java.lang.String r2 = "REPLACE INTO news_feed_state VALUES(?, ?, ?, ?)"
+            org.telegram.SQLite.SQLitePreparedStatement r1 = r1.executeFast(r2)     // Catch: java.lang.Throwable -> L71 java.lang.Exception -> L75
+            r1.requery()     // Catch: java.lang.Throwable -> L6b java.lang.Exception -> L6e
+            r2 = 1
+            r1.bindInteger(r2, r5)     // Catch: java.lang.Throwable -> L6b java.lang.Exception -> L6e
+            r5 = 2
+            if (r6 == 0) goto L27
+            org.telegram.tgnet.TLRPC$Peer r2 = r6.peer     // Catch: java.lang.Throwable -> L6b java.lang.Exception -> L6e
+            if (r2 == 0) goto L27
+            org.telegram.tgnet.NativeByteBuffer r2 = new org.telegram.tgnet.NativeByteBuffer     // Catch: java.lang.Throwable -> L6b java.lang.Exception -> L6e
+            int r3 = r6.getObjectSize()     // Catch: java.lang.Throwable -> L6b java.lang.Exception -> L6e
+            r2.<init>(r3)     // Catch: java.lang.Throwable -> L6b java.lang.Exception -> L6e
+            r6.serializeToStream(r2)     // Catch: java.lang.Throwable -> L65 java.lang.Exception -> L68
+            r1.bindByteBuffer(r5, r2)     // Catch: java.lang.Throwable -> L65 java.lang.Exception -> L68
+            goto L2b
+        L27:
+            r1.bindNull(r5)     // Catch: java.lang.Throwable -> L6b java.lang.Exception -> L6e
+            r2 = r0
+        L2b:
+            r5 = 3
+            if (r7 == 0) goto L49
+            org.telegram.tgnet.TLRPC$Peer r6 = r7.peer     // Catch: java.lang.Throwable -> L65 java.lang.Exception -> L68
+            if (r6 == 0) goto L49
+            org.telegram.tgnet.NativeByteBuffer r6 = new org.telegram.tgnet.NativeByteBuffer     // Catch: java.lang.Throwable -> L65 java.lang.Exception -> L68
+            int r3 = r7.getObjectSize()     // Catch: java.lang.Throwable -> L65 java.lang.Exception -> L68
+            r6.<init>(r3)     // Catch: java.lang.Throwable -> L65 java.lang.Exception -> L68
+            r7.serializeToStream(r6)     // Catch: java.lang.Throwable -> L43 java.lang.Exception -> L46
+            r1.bindByteBuffer(r5, r6)     // Catch: java.lang.Throwable -> L43 java.lang.Exception -> L46
+            r0 = r6
+            goto L4c
+        L43:
+            r4 = move-exception
+        L44:
+            r0 = r2
+            goto L8c
+        L46:
+            r5 = move-exception
+        L47:
+            r0 = r2
+            goto L78
+        L49:
+            r1.bindNull(r5)     // Catch: java.lang.Throwable -> L65 java.lang.Exception -> L68
+        L4c:
+            long r5 = java.lang.System.currentTimeMillis()     // Catch: java.lang.Throwable -> L65 java.lang.Exception -> L68
+            r7 = 4
+            r1.bindLong(r7, r5)     // Catch: java.lang.Throwable -> L65 java.lang.Exception -> L68
+            r1.step()     // Catch: java.lang.Throwable -> L65 java.lang.Exception -> L68
+            if (r2 == 0) goto L5c
+            r2.reuse()
+        L5c:
+            if (r0 == 0) goto L61
+            r0.reuse()
+        L61:
+            r1.dispose()
+            return
+        L65:
+            r4 = move-exception
+            r6 = r0
+            goto L44
+        L68:
+            r5 = move-exception
+            r6 = r0
+            goto L47
+        L6b:
+            r4 = move-exception
+            r6 = r0
+            goto L8c
+        L6e:
+            r5 = move-exception
+            r6 = r0
+            goto L78
+        L71:
+            r4 = move-exception
+            r6 = r0
+            r1 = r6
+            goto L8c
+        L75:
+            r5 = move-exception
+            r6 = r0
+            r1 = r6
+        L78:
+            r4.checkSQLException(r5)     // Catch: java.lang.Throwable -> L8b
+            if (r0 == 0) goto L80
+            r0.reuse()
+        L80:
+            if (r6 == 0) goto L85
+            r6.reuse()
+        L85:
+            if (r1 == 0) goto L8a
+            r1.dispose()
+        L8a:
+            return
+        L8b:
+            r4 = move-exception
+        L8c:
+            if (r0 == 0) goto L91
+            r0.reuse()
+        L91:
+            if (r6 == 0) goto L96
+            r6.reuse()
+        L96:
+            if (r1 == 0) goto L9b
+            r1.dispose()
+        L9b:
+            throw r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$updateNewsFeedState$53(int, org.telegram.tgnet.tl.TL_feed$FeedPosition, org.telegram.tgnet.tl.TL_feed$FeedPosition):void");
+    }
+
+
+        public /* synthetic */ void lambda$updateMessageCustomParams$130(TLRPC.Message message, long j) {
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            try {
+                this.database.beginTransaction();
+                TLRPC.Message messageWithCustomParamsOnlyInternal = getMessageWithCustomParamsOnlyInternal(message.id, j);
+                MessageCustomParamsHelper.copyParams(message, messageWithCustomParamsOnlyInternal);
+                int i = 0;
+                while (i < 2) {
+                    SQLiteDatabase sQLiteDatabase = this.database;
+                    SQLitePreparedStatement executeFast = i == 0 ? sQLiteDatabase.executeFast("UPDATE messages_v2 SET custom_params = ? WHERE mid = ? AND uid = ?") : sQLiteDatabase.executeFast("UPDATE messages_topics SET custom_params = ? WHERE mid = ? AND uid = ?");
+                    try {
+                        executeFast.requery();
+                        NativeByteBuffer writeLocalParams = MessageCustomParamsHelper.writeLocalParams(messageWithCustomParamsOnlyInternal);
+                        if (writeLocalParams != null) {
+                            executeFast.bindByteBuffer(1, writeLocalParams);
+                        } else {
+                            executeFast.bindNull(1);
+                        }
+                        executeFast.bindInteger(2, message.id);
+                        executeFast.bindLong(3, j);
+                        executeFast.step();
+                        executeFast.dispose();
+                        if (writeLocalParams != null) {
+                            writeLocalParams.reuse();
+                        }
+                        i++;
+                    } catch (Exception e) {
+                        e = e;
+                        sQLitePreparedStatement = executeFast;
+                        checkSQLException(e);
+                        SQLiteDatabase sQLiteDatabase2 = this.database;
+                        if (sQLiteDatabase2 != null) {
+                            sQLiteDatabase2.commitTransaction();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th) {
+                        th = th;
+                        sQLitePreparedStatement = executeFast;
+                        SQLiteDatabase sQLiteDatabase3 = this.database;
+                        if (sQLiteDatabase3 != null) {
+                            sQLiteDatabase3.commitTransaction();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                        }
+                        throw th;
+                    }
+                }
+                this.database.commitTransaction();
+                SQLiteDatabase sQLiteDatabase4 = this.database;
+                if (sQLiteDatabase4 != null) {
+                    sQLiteDatabase4.commitTransaction();
+                }
+            } catch (Throwable th2) {
+                th = th2;
+            }
+        } catch (Exception e2) {
+            e = e2;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadPendingTasks$27(long j, TLRPC.InputPeer inputPeer, long j2) {
+        getMessagesController().markDialogAsUnread(j, inputPeer, j2);
+    }
+
+
+        public /* synthetic */ void lambda$loadPendingTasks$20(TLRPC.Dialog dialog, TLRPC.InputPeer inputPeer, long j) {
+        getMessagesController().checkLastDialogMessage(dialog, inputPeer, j);
+    }
+
+
+        public /* synthetic */ void lambda$prewarmForDeferredIndex$5(java.io.File r6, long r7) {
+        /*
+            r5 = this;
+            long r0 = android.os.SystemClock.elapsedRealtime()
+            r2 = 0
+            java.io.FileInputStream r3 = new java.io.FileInputStream     // Catch: java.lang.Throwable -> L31
+            r3.<init>(r6)     // Catch: java.lang.Throwable -> L31
+            r6 = 1048576(0x100000, float:1.469368E-39)
+            byte[] r6 = new byte[r6]     // Catch: java.lang.Throwable -> L27
+        Le:
+            boolean r4 = org.telegram.messenger.ApplicationLoader.mainInterfacePaused     // Catch: java.lang.Throwable -> L27
+            if (r4 == 0) goto L20
+            org.telegram.messenger.voip.VoIPService r4 = org.telegram.messenger.voip.VoIPService.getSharedInstance()     // Catch: java.lang.Throwable -> L27
+            if (r4 != 0) goto L20
+            int r4 = r3.read(r6)     // Catch: java.lang.Throwable -> L27
+            if (r4 >= 0) goto Le
+            r6 = 1
+            goto L21
+        L20:
+            r6 = r2
+        L21:
+            r3.close()     // Catch: java.lang.Throwable -> L25
+            goto L36
+        L25:
+            r3 = move-exception
+            goto L33
+        L27:
+            r6 = move-exception
+            r3.close()     // Catch: java.lang.Throwable -> L2c
+            goto L30
+        L2c:
+            r3 = move-exception
+            r6.addSuppressed(r3)     // Catch: java.lang.Throwable -> L31
+        L30:
+            throw r6     // Catch: java.lang.Throwable -> L31
+        L31:
+            r3 = move-exception
+            r6 = r2
+        L33:
+            org.telegram.messenger.FileLog.e(r3)     // Catch: java.lang.Throwable -> L78
+        L36:
+            java.util.concurrent.atomic.AtomicBoolean r3 = org.telegram.messenger.MessagesStorage.deferredIndexGlobalBusy
+            r3.set(r2)
+            java.lang.StringBuilder r2 = new java.lang.StringBuilder
+            java.lang.String r3 = "deferred index prewarm "
+            r2.<init>(r3)
+            if (r6 == 0) goto L47
+            java.lang.String r3 = "read "
+            goto L49
+        L47:
+            java.lang.String r3 = "stopped, "
+        L49:
+            r2.append(r3)
+            r3 = 1024(0x400, double:5.06E-321)
+            long r7 = r7 / r3
+            long r7 = r7 / r3
+            r2.append(r7)
+            java.lang.String r7 = "MB in "
+            r2.append(r7)
+            long r7 = android.os.SystemClock.elapsedRealtime()
+            long r7 = r7 - r0
+            r2.append(r7)
+            java.lang.String r7 = "ms"
+            r2.append(r7)
+            java.lang.String r7 = r2.toString()
+            org.telegram.messenger.FileLog.d(r7)
+            org.telegram.messenger.DispatchQueue2 r7 = r5.storageQueue
+            st3 r8 = new st3
+            r0 = 2
+            r8.<init>(r5, r6, r0)
+            r7.postRunnable(r8)
+            return
+        L78:
+            r5 = move-exception
+            java.util.concurrent.atomic.AtomicBoolean r6 = org.telegram.messenger.MessagesStorage.deferredIndexGlobalBusy
+            r6.set(r2)
+            throw r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$prewarmForDeferredIndex$5(java.io.File, long):void");
+    }
+
+
+        public /* synthetic */ void lambda$replaceMessageIfExists$255(org.telegram.tgnet.TLRPC.Message r27, boolean r28, java.util.ArrayList r29, java.util.ArrayList r30) {
+        /*
+            Method dump skipped, instructions count: 853
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$replaceMessageIfExists$255(org.telegram.tgnet.TLRPC$Message, boolean, java.util.ArrayList, java.util.ArrayList):void");
+    }
+
+
+        public static /* synthetic */ int lambda$getMessagesInternal$180(TLRPC.Message message, TLRPC.Message message2) {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        if (MessageObject.isEphemeralMessageId(message.id) || MessageObject.isEphemeralMessageId(message2.id)) {
+            int i5 = message.date;
+            int i6 = message2.date;
+            if (i5 > i6) {
+                return -1;
+            }
+            if (i5 < i6) {
+                return 1;
+            }
+            if (MessageObject.isEphemeralMessageId(message.id) && !MessageObject.isEphemeralMessageId(message2.id)) {
+                return -1;
+            }
+            if ((MessageObject.isEphemeralMessageId(message.id) || !MessageObject.isEphemeralMessageId(message2.id)) && (i = message.id) <= (i2 = message2.id)) {
+                return i < i2 ? -1 : 0;
+            }
+            return 1;
+        }
+        int i7 = message.id;
+        if (i7 <= 0 || (i4 = message2.id) <= 0) {
+            if (i7 >= 0 || (i3 = message2.id) >= 0) {
+                int i8 = message.date;
+                int i9 = message2.date;
+                if (i8 > i9) {
+                    return -1;
+                }
+                if (i8 < i9) {
+                    return 1;
+                }
+            } else {
+                if (i7 < i3) {
+                    return -1;
+                }
+                if (i7 > i3) {
+                    return 1;
+                }
+            }
+        } else {
+            if (i7 > i4) {
+                return -1;
+            }
+            if (i7 < i4) {
+                return 1;
+            }
+        }
+        return 0;
+    }
+
+
+        public static /* synthetic */ void lambda$deleteLocalVoiceTranscriptions$128(Utilities.Callback callback, int i) {
+        callback.run(Integer.valueOf(i));
+    }
+
+
+        public /* synthetic */ void lambda$removeOnchainOfferIntents$51(String str) {
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            try {
+                sQLitePreparedStatement = this.database.executeFast("DELETE FROM onchain_offer_intents WHERE slug = ?");
+                sQLitePreparedStatement.bindString(1, str);
+                sQLitePreparedStatement.step();
+                sQLitePreparedStatement.dispose();
+            } catch (Exception e) {
+                checkSQLException(e);
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+            }
+        } catch (Throwable th) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th;
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$getMessages$182(Timer.Task task, Runnable runnable) {
+        Timer.done(task);
+        runnable.run();
+    }
+
+
+        public void lambda$markMessagesAsRead$240(org.telegram.messenger.support.LongSparseIntArray r19, org.telegram.messenger.support.LongSparseIntArray r20, android.util.SparseIntArray r21) {
+        /*
+            Method dump skipped, instructions count: 286
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$markMessagesAsRead$240(org.telegram.messenger.support.LongSparseIntArray, org.telegram.messenger.support.LongSparseIntArray, android.util.SparseIntArray):void");
+    }
+
+
+        public /* synthetic */ void lambda$putEncryptedChat$199(org.telegram.tgnet.TLRPC.EncryptedChat r17, org.telegram.tgnet.TLRPC.User r18, org.telegram.tgnet.TLRPC.Dialog r19) {
+        /*
+            Method dump skipped, instructions count: 413
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$putEncryptedChat$199(org.telegram.tgnet.TLRPC$EncryptedChat, org.telegram.tgnet.TLRPC$User, org.telegram.tgnet.TLRPC$Dialog):void");
+    }
+
+
+        public /* synthetic */ void lambda$putChannelViews$212(org.telegram.ui.Opexgram.m33 r24, org.telegram.ui.Opexgram.m33 r25, org.telegram.ui.Opexgram.m33 r26, boolean r27) {
+        /*
+            Method dump skipped, instructions count: 626
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$putChannelViews$212(m33, m33, m33, boolean):void");
+    }
+
+
+        public void lambda$deleteDialogFilter$89(MessagesController.DialogFilter dialogFilter) {
+        try {
+            this.dialogFilters.remove(dialogFilter);
+            this.dialogFiltersMap.remove(dialogFilter.id);
+            this.database.executeFast("DELETE FROM dialog_filter WHERE id = " + dialogFilter.id).stepThis().dispose();
+            this.database.executeFast("DELETE FROM dialog_filter_ep WHERE id = " + dialogFilter.id).stepThis().dispose();
+            this.database.executeFast("DELETE FROM dialog_filter_pin_v2 WHERE id = " + dialogFilter.id).stepThis().dispose();
+            this.database.executeFast("DELETE FROM dialog_filter_cache WHERE filter_id = " + dialogFilter.id).stepThis().dispose();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$putDialogs$276(TLRPC.messages_Dialogs messages_dialogs, int i) {
+        putDialogsInternal(messages_dialogs, i);
+        try {
+            loadUnreadMessages();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$deleteUserChatHistory$102(ArrayList arrayList, long j, ArrayList arrayList2) {
+        getFileLoader().cancelLoadFiles(arrayList);
+        getMessagesController().markDialogMessageAsDeleted(j, arrayList2);
+    }
+
+
+        public /* synthetic */ void lambda$markMessageAsSendError$230(int i, TLRPC.Message message) {
+        try {
+            long j = message.id;
+            if (MessageObject.isQuickReply(message)) {
+                i = 5;
+            } else if (MessageObject.isWelcomeMessage(message)) {
+                i = 9;
+            }
+            if (i == 9) {
+                SQLiteDatabase sQLiteDatabase = this.database;
+                Locale locale = Locale.US;
+                sQLiteDatabase.executeFast("UPDATE welcome_messages SET send_state = 2 WHERE mid = " + j + " AND dialog_id = " + MessageObject.getDialogId(message)).stepThis().dispose();
+                return;
+            }
+            if (i == 5) {
+                SQLiteDatabase sQLiteDatabase2 = this.database;
+                Locale locale2 = Locale.US;
+                sQLiteDatabase2.executeFast("UPDATE quick_replies_messages SET send_state = 2 WHERE mid = " + j + " AND topic_id = " + MessageObject.getQuickReplyId(this.currentAccount, message)).stepThis().dispose();
+                return;
+            }
+            SQLiteDatabase sQLiteDatabase3 = this.database;
+            if (i == 1) {
+                Locale locale3 = Locale.US;
+                sQLiteDatabase3.executeFast("UPDATE scheduled_messages_v2 SET send_state = 2 WHERE mid = " + j + " AND uid = " + MessageObject.getDialogId(message)).stepThis().dispose();
+                return;
+            }
+            Locale locale4 = Locale.US;
+            sQLiteDatabase3.executeFast("UPDATE messages_v2 SET send_state = 2 WHERE mid = " + j + " AND uid = " + MessageObject.getDialogId(message)).stepThis().dispose();
+            this.database.executeFast("UPDATE messages_topics SET send_state = 2 WHERE mid = " + j + " AND uid = " + MessageObject.getDialogId(message)).stepThis().dispose();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$containsLocalDialog$200(long r5, java.lang.Boolean[] r7, java.util.concurrent.CountDownLatch r8) {
+        /*
+            r4 = this;
+            java.lang.String r0 = "SELECT date FROM dialogs WHERE did = "
+            r1 = 0
+            org.telegram.SQLite.SQLiteDatabase r2 = r4.database     // Catch: java.lang.Exception -> L23 java.lang.Throwable -> L30
+            java.lang.StringBuilder r3 = new java.lang.StringBuilder     // Catch: java.lang.Exception -> L23 java.lang.Throwable -> L30
+            r3.<init>(r0)     // Catch: java.lang.Exception -> L23 java.lang.Throwable -> L30
+            r3.append(r5)     // Catch: java.lang.Exception -> L23 java.lang.Throwable -> L30
+            java.lang.String r5 = r3.toString()     // Catch: java.lang.Exception -> L23 java.lang.Throwable -> L30
+            r6 = 0
+            java.lang.Object[] r0 = new java.lang.Object[r6]     // Catch: java.lang.Exception -> L23 java.lang.Throwable -> L30
+            org.telegram.SQLite.SQLiteCursor r1 = r2.queryFinalized(r5, r0)     // Catch: java.lang.Exception -> L23 java.lang.Throwable -> L30
+            boolean r5 = r1.next()     // Catch: java.lang.Exception -> L23 java.lang.Throwable -> L30
+            java.lang.Boolean r5 = java.lang.Boolean.valueOf(r5)     // Catch: java.lang.Exception -> L23 java.lang.Throwable -> L30
+            r7[r6] = r5     // Catch: java.lang.Exception -> L23 java.lang.Throwable -> L30
+            goto L29
+        L23:
+            r5 = move-exception
+            r4.checkSQLException(r5)     // Catch: java.lang.Throwable -> L30
+            if (r1 == 0) goto L2c
+        L29:
+            r1.dispose()
+        L2c:
+            r8.countDown()
+            return
+        L30:
+            r4 = move-exception
+            if (r1 == 0) goto L36
+            r1.dispose()
+        L36:
+            throw r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$containsLocalDialog$200(long, java.lang.Boolean[], java.util.concurrent.CountDownLatch):void");
+    }
+
+
+        public /* synthetic */ void lambda$broadcastScheduledMessagesChange$243(Long l, int i) {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.scheduledMessagesUpdated, l, Integer.valueOf(i), Boolean.TRUE);
+    }
+
+
+        public /* synthetic */ void lambda$updateEncryptedChatSeq$192(TLRPC.EncryptedChat encryptedChat, boolean z) {
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            try {
+                sQLitePreparedStatement = this.database.executeFast("UPDATE enc_chats SET seq_in = ?, seq_out = ?, use_count = ?, in_seq_no = ?, mtproto_seq = ? WHERE uid = ?");
+                sQLitePreparedStatement.bindInteger(1, encryptedChat.seq_in);
+                sQLitePreparedStatement.bindInteger(2, encryptedChat.seq_out);
+                sQLitePreparedStatement.bindInteger(3, (encryptedChat.key_use_count_in << 16) | encryptedChat.key_use_count_out);
+                sQLitePreparedStatement.bindInteger(4, encryptedChat.in_seq_no);
+                sQLitePreparedStatement.bindInteger(5, encryptedChat.mtproto_seq);
+                sQLitePreparedStatement.bindInteger(6, encryptedChat.id);
+                sQLitePreparedStatement.step();
+                if (z && encryptedChat.in_seq_no != 0) {
+                    long encryptedChatId = DialogObject.getEncryptedChatId(encryptedChat.id);
+                    SQLiteDatabase sQLiteDatabase = this.database;
+                    Locale locale = Locale.US;
+                    sQLiteDatabase.executeFast("DELETE FROM messages_v2 WHERE mid IN (SELECT m.mid FROM messages_v2 as m LEFT JOIN messages_seq as s ON m.mid = s.mid WHERE m.uid = " + encryptedChatId + " AND m.date = 0 AND m.mid < 0 AND s.seq_out <= " + encryptedChat.in_seq_no + ") AND uid = " + encryptedChatId).stepThis().dispose();
+                }
+                sQLitePreparedStatement.dispose();
+            } catch (Exception e) {
+                checkSQLException(e);
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+            }
+        } catch (Throwable th) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$onReactionsUpdate$124(TLRPC.TL_messageReactions tL_messageReactions, TLRPC.TL_messageReactions tL_messageReactions2, long j) {
+        m33 m33Var = new m33();
+        m33 m33Var2 = new m33();
+        if (tL_messageReactions != null && tL_messageReactions.results != null && tL_messageReactions.reactions_as_tags) {
+            for (int i = 0; i < tL_messageReactions.results.size(); i++) {
+                ReactionsLayoutInBubble.VisibleReaction fromTL = ReactionsLayoutInBubble.VisibleReaction.fromTL(tL_messageReactions.results.get(i).reaction);
+                m33Var.k(fromTL.hash, fromTL);
+            }
+        }
+        if (tL_messageReactions2 != null && tL_messageReactions2.results != null && tL_messageReactions2.reactions_as_tags) {
+            for (int i2 = 0; i2 < tL_messageReactions2.results.size(); i2++) {
+                ReactionsLayoutInBubble.VisibleReaction fromTL2 = ReactionsLayoutInBubble.VisibleReaction.fromTL(tL_messageReactions2.results.get(i2).reaction);
+                m33Var2.k(fromTL2.hash, fromTL2);
+            }
+        }
+        boolean z = false;
+        for (int i3 = 0; i3 < m33Var.m(); i3++) {
+            long j2 = m33Var.j(i3);
+            ReactionsLayoutInBubble.VisibleReaction visibleReaction = (ReactionsLayoutInBubble.VisibleReaction) m33Var.n(i3);
+            if (!m33Var2.d(j2)) {
+                z = getMessagesController().updateSavedReactionTags(j, visibleReaction, false, false) || z;
+            }
+        }
+        for (int i4 = 0; i4 < m33Var2.m(); i4++) {
+            long j3 = m33Var2.j(i4);
+            ReactionsLayoutInBubble.VisibleReaction visibleReaction2 = (ReactionsLayoutInBubble.VisibleReaction) m33Var2.n(i4);
+            if (!m33Var.d(j3)) {
+                z = getMessagesController().updateSavedReactionTags(j, visibleReaction2, true, false) || z;
+            }
+        }
+        if (z) {
+            if (j != 0) {
+                getMessagesController().updateSavedReactionTags(0L);
+            }
+            getMessagesController().updateSavedReactionTags(j);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$getChannelPtsSync$280(long r5, java.lang.Integer[] r7, java.util.concurrent.CountDownLatch r8) {
+        /*
+            r4 = this;
+            java.lang.String r0 = "SELECT pts FROM dialogs WHERE did = "
+            r1 = 0
+            org.telegram.SQLite.SQLiteDatabase r2 = r4.database     // Catch: java.lang.Exception -> L2a java.lang.Throwable -> L3c
+            java.lang.StringBuilder r3 = new java.lang.StringBuilder     // Catch: java.lang.Exception -> L2a java.lang.Throwable -> L3c
+            r3.<init>(r0)     // Catch: java.lang.Exception -> L2a java.lang.Throwable -> L3c
+            long r5 = -r5
+            r3.append(r5)     // Catch: java.lang.Exception -> L2a java.lang.Throwable -> L3c
+            java.lang.String r5 = r3.toString()     // Catch: java.lang.Exception -> L2a java.lang.Throwable -> L3c
+            r6 = 0
+            java.lang.Object[] r0 = new java.lang.Object[r6]     // Catch: java.lang.Exception -> L2a java.lang.Throwable -> L3c
+            org.telegram.SQLite.SQLiteCursor r1 = r2.queryFinalized(r5, r0)     // Catch: java.lang.Exception -> L2a java.lang.Throwable -> L3c
+            boolean r5 = r1.next()     // Catch: java.lang.Exception -> L2a java.lang.Throwable -> L3c
+            if (r5 == 0) goto L30
+            int r5 = r1.intValue(r6)     // Catch: java.lang.Exception -> L2a java.lang.Throwable -> L3c
+            java.lang.Integer r5 = java.lang.Integer.valueOf(r5)     // Catch: java.lang.Exception -> L2a java.lang.Throwable -> L3c
+            r7[r6] = r5     // Catch: java.lang.Exception -> L2a java.lang.Throwable -> L3c
+            goto L30
+        L2a:
+            r5 = move-exception
+            r4.checkSQLException(r5)     // Catch: java.lang.Throwable -> L3c
+            if (r1 == 0) goto L33
+        L30:
+            r1.dispose()
+        L33:
+            r8.countDown()     // Catch: java.lang.Exception -> L37
+            goto L3b
+        L37:
+            r5 = move-exception
+            r4.checkSQLException(r5)
+        L3b:
+            return
+        L3c:
+            r4 = move-exception
+            if (r1 == 0) goto L42
+            r1.dispose()
+        L42:
+            throw r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$getChannelPtsSync$280(long, java.lang.Integer[], java.util.concurrent.CountDownLatch):void");
+    }
+
+
+        public void lambda$updateUsers$236(ArrayList<TLRPC.User> arrayList, boolean z, boolean z2) {
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            try {
+                if (z) {
+                    if (z2) {
+                        this.database.beginTransaction();
+                    }
+                    SQLitePreparedStatement executeFast = this.database.executeFast("UPDATE users SET status = ? WHERE uid = ?");
+                    try {
+                        int size = arrayList.size();
+                        for (int i = 0; i < size; i++) {
+                            TLRPC.User user = arrayList.get(i);
+                            executeFast.requery();
+                            TLRPC.UserStatus userStatus = user.status;
+                            if (userStatus != null) {
+                                executeFast.bindInteger(1, userStatus.expires);
+                            } else {
+                                executeFast.bindInteger(1, 0);
+                            }
+                            executeFast.bindLong(2, user.id);
+                            executeFast.step();
+                        }
+                        executeFast.dispose();
+                        if (z2) {
+                            this.database.commitTransaction();
+                        }
+                    } catch (Exception e) {
+                        e = e;
+                        sQLitePreparedStatement = executeFast;
+                        checkSQLException(e);
+                        SQLiteDatabase sQLiteDatabase = this.database;
+                        if (sQLiteDatabase != null) {
+                            sQLiteDatabase.commitTransaction();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th) {
+                        th = th;
+                        sQLitePreparedStatement = executeFast;
+                        SQLiteDatabase sQLiteDatabase2 = this.database;
+                        if (sQLiteDatabase2 != null) {
+                            sQLiteDatabase2.commitTransaction();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                        }
+                        throw th;
+                    }
+                } else {
+                    ArrayList<Long> arrayList2 = new ArrayList<>();
+                    m33 m33Var = new m33();
+                    int size2 = arrayList.size();
+                    for (int i2 = 0; i2 < size2; i2++) {
+                        TLRPC.User user2 = arrayList.get(i2);
+                        arrayList2.add(Long.valueOf(user2.id));
+                        m33Var.k(user2.id, user2);
+                    }
+                    ArrayList<TLRPC.User> arrayList3 = new ArrayList<>();
+                    getUsersInternal(arrayList2, arrayList3);
+                    int size3 = arrayList3.size();
+                    for (int i3 = 0; i3 < size3; i3++) {
+                        TLRPC.User user3 = arrayList3.get(i3);
+                        TLRPC.User user4 = (TLRPC.User) m33Var.f(user3.id);
+                        if (user4 != null) {
+                            if (user4.first_name == null || user4.last_name == null) {
+                                TLRPC.UserProfilePhoto userProfilePhoto = user4.photo;
+                                if (userProfilePhoto != null) {
+                                    user3.photo = userProfilePhoto;
+                                } else {
+                                    String str = user4.phone;
+                                    if (str != null) {
+                                        user3.phone = str;
+                                    }
+                                }
+                            } else {
+                                if (!UserObject.isContact(user3)) {
+                                    user3.first_name = user4.first_name;
+                                    user3.last_name = user4.last_name;
+                                }
+                                user3.username = user4.username;
+                            }
+                        }
+                    }
+                    if (!arrayList3.isEmpty()) {
+                        if (z2) {
+                            this.database.beginTransaction();
+                        }
+                        putUsersInternal(arrayList3);
+                        if (z2) {
+                            this.database.commitTransaction();
+                        }
+                    }
+                }
+                SQLiteDatabase sQLiteDatabase3 = this.database;
+                if (sQLiteDatabase3 != null) {
+                    sQLiteDatabase3.commitTransaction();
+                }
+            } catch (Throwable th2) {
+                th = th2;
+            }
+        } catch (Exception e2) {
+            e = e2;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$putGiftChatThemes$288(List list) {
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            try {
+                sQLitePreparedStatement = this.database.executeFast("REPLACE INTO gift_themes VALUES(?, ?)");
+                Iterator it = list.iterator();
+                while (it.hasNext()) {
+                    TLRPC.ChatTheme chatTheme = (TLRPC.ChatTheme) it.next();
+                    if (chatTheme instanceof TLRPC.TL_chatThemeUniqueGift) {
+                        TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = (TLRPC.TL_chatThemeUniqueGift) chatTheme;
+                        sQLitePreparedStatement.requery();
+                        sQLitePreparedStatement.bindString(1, tL_chatThemeUniqueGift.gift.slug);
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_chatThemeUniqueGift.getObjectSize());
+                        tL_chatThemeUniqueGift.serializeToStream(nativeByteBuffer);
+                        sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer);
+                        nativeByteBuffer.reuse();
+                        sQLitePreparedStatement.step();
+                    }
+                }
+                sQLitePreparedStatement.dispose();
+            } catch (SQLiteException e) {
+                checkSQLException(e);
+                if (sQLitePreparedStatement == null) {
+                    return;
+                }
+                sQLitePreparedStatement.dispose();
+            } catch (Exception e2) {
+                FileLog.e(e2);
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+            }
+        } catch (Throwable th) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$getBotCache$147(int r5, java.lang.String r6, org.telegram.tgnet.RequestDelegate r7) {
+        /*
+            r4 = this;
+            java.lang.String r0 = "DELETE FROM botcache WHERE date < "
+            r1 = 0
+            org.telegram.SQLite.SQLiteDatabase r2 = r4.database     // Catch: java.lang.Throwable -> L6c java.lang.Exception -> L6e
+            java.lang.StringBuilder r3 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> L6c java.lang.Exception -> L6e
+            r3.<init>(r0)     // Catch: java.lang.Throwable -> L6c java.lang.Exception -> L6e
+            r3.append(r5)     // Catch: java.lang.Throwable -> L6c java.lang.Exception -> L6e
+            java.lang.String r5 = r3.toString()     // Catch: java.lang.Throwable -> L6c java.lang.Exception -> L6e
+            org.telegram.SQLite.SQLitePreparedStatement r5 = r2.executeFast(r5)     // Catch: java.lang.Throwable -> L6c java.lang.Exception -> L6e
+            org.telegram.SQLite.SQLitePreparedStatement r5 = r5.stepThis()     // Catch: java.lang.Throwable -> L6c java.lang.Exception -> L6e
+            r5.dispose()     // Catch: java.lang.Throwable -> L6c java.lang.Exception -> L6e
+            org.telegram.SQLite.SQLiteDatabase r5 = r4.database     // Catch: java.lang.Throwable -> L6c java.lang.Exception -> L6e
+            java.lang.String r0 = "SELECT data FROM botcache WHERE id = ?"
+            r2 = 1
+            java.lang.Object[] r2 = new java.lang.Object[r2]     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L6c
+            r3 = 0
+            r2[r3] = r6     // Catch: java.lang.Exception -> L67 java.lang.Throwable -> L6c
+            org.telegram.SQLite.SQLiteCursor r5 = r5.queryFinalized(r0, r2)     // Catch: java.lang.Throwable -> L6c java.lang.Exception -> L6e
+            boolean r6 = r5.next()     // Catch: java.lang.Throwable -> L5e java.lang.Exception -> L61
+            if (r6 == 0) goto L54
+            org.telegram.tgnet.NativeByteBuffer r6 = r5.byteBufferValue(r3)     // Catch: java.lang.Exception -> L4e java.lang.Throwable -> L5e
+            if (r6 == 0) goto L54
+            int r0 = r6.readInt32(r3)     // Catch: java.lang.Exception -> L4e java.lang.Throwable -> L5e
+            r2 = 911761060(0x36585ea4, float:3.2241596E-6)
+            if (r0 != r2) goto L44
+            org.telegram.tgnet.TLRPC$TL_messages_botCallbackAnswer r0 = org.telegram.tgnet.TLRPC.TL_messages_botCallbackAnswer.TLdeserialize(r6, r0, r3)     // Catch: java.lang.Exception -> L4e java.lang.Throwable -> L5e
+            goto L48
+        L44:
+            org.telegram.tgnet.TLRPC$messages_BotResults r0 = org.telegram.tgnet.TLRPC.messages_BotResults.TLdeserialize(r6, r0, r3)     // Catch: java.lang.Exception -> L4e java.lang.Throwable -> L5e
+        L48:
+            r6.reuse()     // Catch: java.lang.Exception -> L4c java.lang.Throwable -> L7c
+            goto L55
+        L4c:
+            r6 = move-exception
+            goto L50
+        L4e:
+            r6 = move-exception
+            r0 = r1
+        L50:
+            r4.checkSQLException(r6)     // Catch: java.lang.Exception -> L5c java.lang.Throwable -> L7c
+            goto L55
+        L54:
+            r0 = r1
+        L55:
+            r5.dispose()     // Catch: java.lang.Exception -> L5c java.lang.Throwable -> L7c
+            r7.run(r0, r1)
+            goto L7b
+        L5c:
+            r6 = move-exception
+            goto L70
+        L5e:
+            r4 = move-exception
+            r0 = r1
+            goto L7d
+        L61:
+            r6 = move-exception
+            r0 = r1
+            goto L70
+        L64:
+            r5 = r1
+            r0 = r5
+            goto L7d
+        L67:
+            r5 = move-exception
+            r6 = r5
+        L69:
+            r5 = r1
+            r0 = r5
+            goto L70
+        L6c:
+            r4 = move-exception
+            goto L64
+        L6e:
+            r6 = move-exception
+            goto L69
+        L70:
+            r4.checkSQLException(r6)     // Catch: java.lang.Throwable -> L7c
+            r7.run(r0, r1)
+            if (r5 == 0) goto L7b
+            r5.dispose()
+        L7b:
+            return
+        L7c:
+            r4 = move-exception
+        L7d:
+            r7.run(r0, r1)
+            if (r5 == 0) goto L85
+            r5.dispose()
+        L85:
+            throw r4
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$getBotCache$147(int, java.lang.String, org.telegram.tgnet.RequestDelegate):void");
+    }
+
+
+        public /* synthetic */ void lambda$getEncryptedChat$198(long j, ArrayList arrayList, CountDownLatch countDownLatch) {
+        try {
+            try {
+                ArrayList<Long> arrayList2 = new ArrayList<>();
+                ArrayList<TLRPC.EncryptedChat> arrayList3 = new ArrayList<>();
+                getEncryptedChatsInternal(String.valueOf(j), arrayList3, arrayList2);
+                if (!arrayList3.isEmpty() && !arrayList2.isEmpty()) {
+                    ArrayList<TLRPC.User> arrayList4 = new ArrayList<>();
+                    getUsersInternal(arrayList2, arrayList4);
+                    if (!arrayList4.isEmpty()) {
+                        arrayList.add(arrayList3.get(0));
+                        arrayList.add(arrayList4.get(0));
+                    }
+                }
+            } catch (Exception e) {
+                checkSQLException(e);
+            }
+        } finally {
+            countDownLatch.countDown();
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$updateWidgets$186(ArrayList arrayList) {
+        AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(ApplicationLoader.applicationContext);
+        for (int i = 0; i < arrayList.size(); i++) {
+            appWidgetManager.notifyAppWidgetViewDataChanged(((Integer) arrayList.get(i)).intValue(), R.id.list_view);
+        }
+    }
+
+
+        public static /* synthetic */ int lambda$localSearch$283(DialogsSearchAdapter.DialogSearchResult dialogSearchResult, DialogsSearchAdapter.DialogSearchResult dialogSearchResult2) {
+        int i = dialogSearchResult.date;
+        int i2 = dialogSearchResult2.date;
+        if (i < i2) {
+            return 1;
+        }
+        return i > i2 ? -1 : 0;
+    }
+
+
+        public /* synthetic */ void lambda$updateTopicsWithReadMessages$76(HashMap hashMap) {
+        for (TopicKey topicKey : hashMap.keySet()) {
+            Integer num = (Integer) hashMap.get(topicKey);
+            num.intValue();
+            try {
+                SQLiteDatabase sQLiteDatabase = this.database;
+                Locale locale = Locale.US;
+                sQLiteDatabase.executeFast("UPDATE topics SET read_outbox = max((SELECT read_outbox FROM topics WHERE did = " + topicKey.dialogId + " AND topic_id = " + topicKey.topicId + "), " + num + ") WHERE did = " + topicKey.dialogId + " AND topic_id = " + topicKey.topicId).stepThis().dispose();
+            } catch (SQLiteException e) {
+                checkSQLException(e);
+            }
+        }
+    }
+
+
+        public static /* synthetic */ int lambda$loadDialogFilters$83(MessagesController.DialogFilter dialogFilter, MessagesController.DialogFilter dialogFilter2) {
+        int i = dialogFilter.order;
+        int i2 = dialogFilter2.order;
+        if (i > i2) {
+            return 1;
+        }
+        return i < i2 ? -1 : 0;
+    }
+
+
+        public /* synthetic */ void lambda$getNewsFeedCache$55(int i, Utilities.Callback callback) {
+        NewsFeedCache newsFeedCache = new NewsFeedCache();
+        SQLiteCursor sQLiteCursor = null;
+        try {
+            try {
+                SQLiteCursor queryFinalized = this.database.queryFinalized("SELECT offset_pos, read_pos, updated_at FROM news_feed_state WHERE feed_type = " + i, new Object[0]);
+                try {
+                    if (queryFinalized.next()) {
+                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(0);
+                        if (byteBufferValue != null) {
+                            newsFeedCache.offset = TL_feed.FeedPosition.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                            byteBufferValue.reuse();
+                        }
+                        NativeByteBuffer byteBufferValue2 = queryFinalized.byteBufferValue(1);
+                        if (byteBufferValue2 != null) {
+                            newsFeedCache.readPosition = TL_feed.FeedPosition.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), false);
+                            byteBufferValue2.reuse();
+                        }
+                        newsFeedCache.updatedAt = queryFinalized.longValue(2);
+                    }
+                    queryFinalized.dispose();
+                    ArrayList<Long> arrayList = new ArrayList<>();
+                    ArrayList arrayList2 = new ArrayList();
+                    SQLiteCursor queryFinalized2 = this.database.queryFinalized("SELECT data FROM news_feed_messages WHERE feed_type = " + i + " ORDER BY pos ASC", new Object[0]);
+                    while (queryFinalized2.next()) {
+                        try {
+                            NativeByteBuffer byteBufferValue3 = queryFinalized2.byteBufferValue(0);
+                            if (byteBufferValue3 != null) {
+                                TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue3, byteBufferValue3.readInt32(false), false);
+                                byteBufferValue3.reuse();
+                                if (TLdeserialize != null && !(TLdeserialize instanceof TLRPC.TL_messageEmpty) && TLdeserialize.peer_id != null) {
+                                    newsFeedCache.messages.add(TLdeserialize);
+                                    addLoadPeerInfo(TLdeserialize.peer_id, arrayList, arrayList2);
+                                    addUsersAndChatsFromMessage(TLdeserialize, arrayList, arrayList2, null);
+                                }
+                            }
+                        } catch (Exception e) {
+                            sQLiteCursor = queryFinalized2;
+                            e = e;
+                            checkSQLException(e);
+                            if (sQLiteCursor != null) {
+                                sQLiteCursor.dispose();
+                            }
+                            AndroidUtilities.runOnUIThread(new xt3(callback, newsFeedCache, (byte) 3));
+                        } catch (Throwable th) {
+                            th = th;
+                            sQLiteCursor = queryFinalized2;
+                            if (sQLiteCursor != null) {
+                                sQLiteCursor.dispose();
+                            }
+                            throw th;
+                        }
+                    }
+                    queryFinalized2.dispose();
+                    if (!arrayList2.isEmpty()) {
+                        getChatsInternal(TextUtils.join(",", arrayList2), newsFeedCache.chats);
+                    }
+                    if (!arrayList.isEmpty()) {
+                        getUsersInternal(arrayList, newsFeedCache.users);
+                    }
+                } catch (Exception e2) {
+                    e = e2;
+                    sQLiteCursor = queryFinalized;
+                } catch (Throwable th2) {
+                    th = th2;
+                    sQLiteCursor = queryFinalized;
+                }
+            } catch (Throwable th3) {
+                th = th3;
+            }
+        } catch (Exception e3) {
+            e = e3;
+        }
+        AndroidUtilities.runOnUIThread(new xt3(callback, newsFeedCache, (byte) 3));
+    }
+
+
+        public /* synthetic */ void lambda$getDialogReadMax$279(boolean r6, long r7, java.lang.Integer[] r9, java.util.concurrent.CountDownLatch r10) {
+        /*
+            r5 = this;
+            java.lang.String r0 = "SELECT last_mid, inbox_max FROM dialogs WHERE did = "
+            java.lang.String r1 = "SELECT outbox_max FROM dialogs WHERE did = "
+            r2 = 0
+            org.telegram.SQLite.SQLiteDatabase r3 = r5.database     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            r4 = 0
+            if (r6 == 0) goto L2d
+            java.lang.StringBuilder r6 = new java.lang.StringBuilder     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            r6.<init>(r1)     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            r6.append(r7)     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            java.lang.String r6 = r6.toString()     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            java.lang.Object[] r7 = new java.lang.Object[r4]     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            org.telegram.SQLite.SQLiteCursor r2 = r3.queryFinalized(r6, r7)     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            boolean r6 = r2.next()     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            if (r6 == 0) goto L64
+            int r6 = r2.intValue(r4)     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            java.lang.Integer r6 = java.lang.Integer.valueOf(r6)     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            r9[r4] = r6     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            goto L64
+        L2d:
+            java.lang.StringBuilder r6 = new java.lang.StringBuilder     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            r6.<init>(r0)     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            r6.append(r7)     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            java.lang.String r6 = r6.toString()     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            java.lang.Object[] r7 = new java.lang.Object[r4]     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            org.telegram.SQLite.SQLiteCursor r2 = r3.queryFinalized(r6, r7)     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            boolean r6 = r2.next()     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            if (r6 == 0) goto L64
+            int r6 = r2.intValue(r4)     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            r7 = 1
+            int r7 = r2.intValue(r7)     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            if (r7 <= r6) goto L57
+            java.lang.Integer r6 = java.lang.Integer.valueOf(r4)     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            r9[r4] = r6     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            goto L64
+        L57:
+            java.lang.Integer r6 = java.lang.Integer.valueOf(r7)     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            r9[r4] = r6     // Catch: java.lang.Exception -> L5e java.lang.Throwable -> L6b
+            goto L64
+        L5e:
+            r6 = move-exception
+            r5.checkSQLException(r6)     // Catch: java.lang.Throwable -> L6b
+            if (r2 == 0) goto L67
+        L64:
+            r2.dispose()
+        L67:
+            r10.countDown()
+            return
+        L6b:
+            r5 = move-exception
+            if (r2 == 0) goto L71
+            r2.dispose()
+        L71:
+            throw r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$getDialogReadMax$279(boolean, long, java.lang.Integer[], java.util.concurrent.CountDownLatch):void");
+    }
+
+
+        public /* synthetic */ void lambda$loadPendingTasks$18(TLRPC.Chat chat, long j) {
+        getMessagesController().loadUnknownChannel(chat, j);
+    }
+
+
+        public /* synthetic */ void lambda$getChatSync$282(TLRPC.Chat[] chatArr, long j, CountDownLatch countDownLatch) {
+        chatArr[0] = getChat(j);
+        countDownLatch.countDown();
+    }
+
+
+        public /* synthetic */ void lambda$putStoryPushMessage$44(NotificationsController.StoryNotification storyNotification) {
+        try {
+            this.database.executeFast("DELETE FROM story_pushes WHERE uid = " + storyNotification.dialogId).stepThis().dispose();
+            SQLitePreparedStatement executeFast = this.database.executeFast("REPLACE INTO story_pushes VALUES(?, ?, ?, ?, ?, ?)");
+            for (Map.Entry<Integer, Pair<Long, Long>> entry : storyNotification.dateByIds.entrySet()) {
+                int intValue = entry.getKey().intValue();
+                long longValue = ((Long) entry.getValue().first).longValue();
+                long longValue2 = ((Long) entry.getValue().second).longValue();
+                executeFast.requery();
+                executeFast.bindLong(1, storyNotification.dialogId);
+                executeFast.bindInteger(2, intValue);
+                executeFast.bindLong(3, longValue);
+                String str = storyNotification.localName;
+                if (str == null) {
+                    str = "";
+                    storyNotification.localName = "";
+                }
+                executeFast.bindString(4, str);
+                executeFast.bindInteger(5, storyNotification.hidden ? 1 : 0);
+                executeFast.bindLong(6, longValue2);
+                executeFast.step();
+            }
+            executeFast.dispose();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadPendingTasks$35(long j, long j2, TLObject tLObject) {
+        getMessagesController().deleteMessages(null, null, null, j, true, 1, false, j2, tLObject, 0);
+    }
+
+
+        public static /* synthetic */ int lambda$processLoadedFilterPeersInternal$87(MessagesController.DialogFilter dialogFilter, MessagesController.DialogFilter dialogFilter2) {
+        int i = dialogFilter.order;
+        int i2 = dialogFilter2.order;
+        if (i > i2) {
+            return 1;
+        }
+        return i < i2 ? -1 : 0;
+    }
+
+
+        public /* synthetic */ void lambda$updateUserInfo$151(org.telegram.tgnet.TLRPC.UserFull r10, boolean r11) {
+        /*
+            r9 = this;
+            java.lang.String r0 = "SELECT uid FROM user_settings WHERE uid = "
+            org.telegram.tgnet.TLRPC$User r1 = r10.user
+            if (r1 == 0) goto L9
+            long r1 = r1.id
+            goto Lb
+        L9:
+            long r1 = r10.id
+        Lb:
+            r3 = 0
+            if (r11 == 0) goto L31
+            org.telegram.SQLite.SQLiteDatabase r11 = r9.database     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            java.lang.StringBuilder r4 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            r4.<init>(r0)     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            r4.append(r1)     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            java.lang.String r0 = r4.toString()     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            r4 = 0
+            java.lang.Object[] r4 = new java.lang.Object[r4]     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            org.telegram.SQLite.SQLiteCursor r11 = r11.queryFinalized(r0, r4)     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            boolean r0 = r11.next()     // Catch: java.lang.Exception -> L2e java.lang.Throwable -> Lb7
+            r11.dispose()     // Catch: java.lang.Exception -> L2e java.lang.Throwable -> Lb7
+            if (r0 != 0) goto L31
+            goto Lb6
+        L2e:
+            r10 = move-exception
+            goto La9
+        L31:
+            org.telegram.SQLite.SQLiteDatabase r11 = r9.database     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            java.lang.String r0 = "REPLACE INTO user_settings VALUES(?, ?, ?)"
+            org.telegram.SQLite.SQLitePreparedStatement r11 = r11.executeFast(r0)     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            org.telegram.tgnet.NativeByteBuffer r0 = new org.telegram.tgnet.NativeByteBuffer     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            int r4 = r10.getObjectSize()     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r0.<init>(r4)     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r10.serializeToStream(r0)     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r4 = 1
+            r11.bindLong(r4, r1)     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r5 = 2
+            r11.bindByteBuffer(r5, r0)     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            int r6 = r10.pinned_msg_id     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r7 = 3
+            r11.bindInteger(r7, r6)     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r11.step()     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r11.dispose()     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r0.reuse()     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            int r11 = r10.flags     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            r11 = r11 & 2048(0x800, float:2.87E-42)
+            if (r11 == 0) goto L7d
+            org.telegram.SQLite.SQLiteDatabase r11 = r9.database     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            java.lang.String r0 = "UPDATE dialogs SET folder_id = ? WHERE did = ?"
+            org.telegram.SQLite.SQLitePreparedStatement r11 = r11.executeFast(r0)     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            int r0 = r10.folder_id     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r11.bindInteger(r4, r0)     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r11.bindLong(r5, r1)     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r11.step()     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r11.dispose()     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            m33 r11 = r9.unknownDialogsIds     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            r11.l(r1)     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+        L7d:
+            int r11 = r10.flags     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            r11 = r11 & 16384(0x4000, float:2.2959E-41)
+            if (r11 == 0) goto Lb6
+            org.telegram.SQLite.SQLiteDatabase r11 = r9.database     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            java.lang.String r0 = "UPDATE dialogs SET ttl_period = ? WHERE did = ?"
+            org.telegram.SQLite.SQLitePreparedStatement r11 = r11.executeFast(r0)     // Catch: java.lang.Throwable -> La4 java.lang.Exception -> La7
+            int r10 = r10.ttl_period     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r11.bindInteger(r4, r10)     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r11.bindLong(r5, r1)     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r11.step()     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            r11.dispose()     // Catch: java.lang.Throwable -> L9a java.lang.Exception -> L9f
+            return
+        L9a:
+            r9 = move-exception
+            r8 = r3
+            r3 = r11
+            r11 = r8
+            goto Lb8
+        L9f:
+            r10 = move-exception
+            r8 = r3
+            r3 = r11
+            r11 = r8
+            goto La9
+        La4:
+            r9 = move-exception
+            r11 = r3
+            goto Lb8
+        La7:
+            r10 = move-exception
+            r11 = r3
+        La9:
+            r9.checkSQLException(r10)     // Catch: java.lang.Throwable -> Lb7
+            if (r3 == 0) goto Lb1
+            r3.dispose()
+        Lb1:
+            if (r11 == 0) goto Lb6
+            r11.dispose()
+        Lb6:
+            return
+        Lb7:
+            r9 = move-exception
+        Lb8:
+            if (r3 == 0) goto Lbd
+            r3.dispose()
+        Lbd:
+            if (r11 == 0) goto Lc2
+            r11.dispose()
+        Lc2:
+            throw r9
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$updateUserInfo$151(org.telegram.tgnet.TLRPC$UserFull, boolean):void");
+    }
+
+
+        public /* synthetic */ void lambda$updateChatInfo$155(org.telegram.tgnet.TLRPC.ChatFull r13, boolean r14) {
+        /*
+            Method dump skipped, instructions count: 365
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$updateChatInfo$155(org.telegram.tgnet.TLRPC$ChatFull, boolean):void");
+    }
+
+
+        public /* synthetic */ void lambda$deleteEphemeralMessages$227(m33 m33Var, boolean z) {
+        byte b;
+        TLRPC.Message messageInternal;
+        m33 deleteEphemeralMessagesInternal = deleteEphemeralMessagesInternal(m33Var, z);
+        m33 m33Var2 = new m33();
+        int i = 0;
+        while (true) {
+            b = 1;
+            if (i >= deleteEphemeralMessagesInternal.m()) {
+                break;
+            }
+            long j = deleteEphemeralMessagesInternal.j(i);
+            ArrayList arrayList = (ArrayList) deleteEphemeralMessagesInternal.n(i);
+            int size = arrayList.size();
+            ArrayList arrayList2 = null;
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                TL_ephemeral.EphemeralMessage ephemeralMessage = (TL_ephemeral.EphemeralMessage) obj;
+                int i3 = ephemeralMessage.anchor_msg_id;
+                if (i3 != 0) {
+                    this.ephemeralWelcomeAnchorsState.remove(j, i3, ephemeralMessage.id);
+                }
+                int i4 = ephemeralMessage.anchor_msg_id;
+                if (i4 != 0 && (messageInternal = getMessageInternal(j, i4)) != null) {
+                    if (arrayList2 == null) {
+                        arrayList2 = x93.m(j, m33Var2);
+                    }
+                    arrayList2.add(new MessageObject(this.currentAccount, messageInternal, true, true));
+                }
+            }
+            i++;
+        }
+        if (m33Var2.i()) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(new ns3(this, m33Var2, b));
+    }
+
+
+        public /* synthetic */ void lambda$getUserSync$281(TLRPC.User[] userArr, long j, CountDownLatch countDownLatch) {
+        userArr[0] = getUser(j);
+        countDownLatch.countDown();
+    }
+
+
+        public /* synthetic */ void lambda$addRecentLocalFile$99(TLRPC.Document document, String str, String str2) {
+        SQLitePreparedStatement executeFast;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            try {
+                SQLiteDatabase sQLiteDatabase = this.database;
+                if (document != null) {
+                    executeFast = sQLiteDatabase.executeFast("UPDATE web_recent_v3 SET document = ? WHERE image_url = ?");
+                    executeFast.requery();
+                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(document.getObjectSize());
+                    document.serializeToStream(nativeByteBuffer);
+                    executeFast.bindByteBuffer(1, nativeByteBuffer);
+                    executeFast.bindString(2, str);
+                    executeFast.step();
+                    executeFast.dispose();
+                    nativeByteBuffer.reuse();
+                } else {
+                    executeFast = sQLiteDatabase.executeFast("UPDATE web_recent_v3 SET local_url = ? WHERE image_url = ?");
+                    executeFast.requery();
+                    executeFast.bindString(1, str2);
+                    executeFast.bindString(2, str);
+                    executeFast.step();
+                    executeFast.dispose();
+                }
+                executeFast.dispose();
+            } catch (Exception e) {
+                checkSQLException(e);
+                if (0 != 0) {
+                    sQLitePreparedStatement.dispose();
+                }
+            }
+        } catch (Throwable th) {
+            if (0 != 0) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th;
         }
     }
 }

@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 
 public final class gb6 implements db6 {
-    public static final mp d = new mp(7);
+    public static final mp d = new mp((byte) (7));
     public final Object a = new Object();
     public volatile db6 b;
     public Object c;

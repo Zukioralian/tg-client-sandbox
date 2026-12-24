@@ -38,6 +38,7 @@ import org.telegram.ui.Components.voip.VoIPButtonsLayout;
 import org.telegram.ui.Components.voip.VoIPToggleButton;
 import org.telegram.ui.GroupCallActivity;
 import org.telegram.ui.LaunchActivity;
+import android.view.View;
 
 public class GroupCallPipAlertView extends LinearLayout implements VoIPService.StateListener, NotificationCenter.NotificationCenterDelegate {
 
@@ -425,6 +426,15 @@ public class GroupCallPipAlertView extends LinearLayout implements VoIPService.S
                     invalidate();
                 }
             }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        if (VoIPService.getSharedInstance() != null) {
+            Intent action = new Intent(getContext(), (Class<?>) LaunchActivity.class).setAction("voip_chat");
+            action.putExtra("currentAccount", VoIPService.getSharedInstance().getAccount());
+            getContext().startActivity(action);
         }
     }
 }

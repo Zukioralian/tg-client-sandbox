@@ -81,6 +81,27 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import android.content.DialogInterface;
+import android.graphics.drawable.ShapeDrawable;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.da;
+import org.telegram.ui.Opexgram.k72;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.mc3;
+import org.telegram.ui.Opexgram.me1;
+import org.telegram.ui.Opexgram.os2;
+import org.telegram.ui.Opexgram.pi1;
+import org.telegram.ui.Opexgram.s23;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.yz4;
+import j$.util.List;
+import j$.util.Map;
+import java.io.Serializable;
+import java.util.HashSet;
+import org.telegram.messenger.FileLog;
+import org.telegram.ui.Adapters.MentionsAdapter;
+import org.telegram.ui.Adapters.SearchAdapterHelper;
+import org.telegram.ui.PremiumPreviewFragment;
 
 public class MentionsAdapter extends RecyclerListView.SelectionAdapter implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2353,5 +2374,15 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
         protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
             super.onMeasure(MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY), heightMeasureSpec);
         }
+    }
+
+
+public static void c(org.telegram.ui.Adapters.MentionsAdapter p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$searchServerStickers$1(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$searchServerStickers$1(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new mc3((byte) 8, (Object) this, (Object) tLObject, str));
     }
 }

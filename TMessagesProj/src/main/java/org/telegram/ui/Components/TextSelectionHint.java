@@ -337,7 +337,7 @@ public class TextSelectionHint extends View {
         hideInternal();
     }
 
-    private void hideInternal() {
+    public void hideInternal() {
         if (a != null) {
             a.removeAllListeners();
             a.cancel();

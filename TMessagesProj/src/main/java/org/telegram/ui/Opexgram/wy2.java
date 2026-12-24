@@ -1,7 +1,7 @@
 package org.telegram.ui.Opexgram;
 
 public class wy2 extends sw6 {
-    public static final wv3 d = new wv3(19);
+    public static final wv3 d = new wv3((byte) (19));
     public final jx5 b = new jx5();
     public boolean c = false;
 

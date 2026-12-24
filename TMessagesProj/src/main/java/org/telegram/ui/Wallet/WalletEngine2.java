@@ -1630,4 +1630,23 @@ public class WalletEngine2 implements AutoCloseable {
         }
     }
 
+
+
+        public /* synthetic */ void lambda$close$56() {
+        ScheduledFuture<?> scheduledFuture = this.resolutionTask;
+        if (scheduledFuture != null) {
+            scheduledFuture.cancel(false);
+        }
+        try {
+            nativeClose(this.ptr);
+        } finally {
+            this.ptr = 0L;
+            this.worker.shutdown();
+        }
+    }
+
+
+        public static /* synthetic */ Thread lambda$new$0(Runnable runnable) {
+        return new Thread(runnable, "WalletEngine2");
+    }
 }

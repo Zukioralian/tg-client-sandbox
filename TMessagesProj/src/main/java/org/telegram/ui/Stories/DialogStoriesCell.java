@@ -104,6 +104,30 @@ import java.util.Objects;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.android.animator.ReplaceAnimator;
+import android.graphics.RectF;
+import android.view.ViewParent;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.f60;
+import org.telegram.ui.Opexgram.ff4;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.i31;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.jd;
+import org.telegram.ui.Opexgram.kc5;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.me1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rs0;
+import org.telegram.ui.Opexgram.to4;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.zy;
+import org.telegram.ui.Stories.DialogStoriesCell;
+import org.telegram.ui.Stories.StoriesController;
+import org.telegram.ui.Stories.StoriesUtilities;
 
 @SuppressLint("ViewConstructor")
 public class DialogStoriesCell extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
@@ -2269,4 +2293,36 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
             subtitleOverlayContainer.setVisibility(progress > 0 ? VISIBLE : GONE);
         }
     }
+
+
+public static void d(android.view.View p0) {
+        org.telegram.ui.Stories.DialogStoriesCell.lambda$setProgressToCollapse$11(p0);
+    }
+
+
+public static void l(android.view.View p0) {
+        org.telegram.ui.Stories.DialogStoriesCell.lambda$updateCurrentState$16(p0);
+    }
+
+
+public static void c(android.view.View p0) {
+        org.telegram.ui.Stories.DialogStoriesCell.lambda$updateColors$13(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$updateCurrentState$16(View view) {
+        view.setAlpha(1.0f);
+        view.setTranslationX(0.0f);
+        view.setTranslationY(0.0f);
+    }
+
+
+    public static /* synthetic */ void lambda$updateColors$13(View view) {
+        ((StoryCell) view).invalidate();
+    }
+
+    public static void lambda$setProgressToCollapse$11(View view) {
+        view.setTranslationY(0.0f);
+    }
+
 }

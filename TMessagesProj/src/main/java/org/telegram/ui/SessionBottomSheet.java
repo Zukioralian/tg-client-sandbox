@@ -37,6 +37,9 @@ import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RLottieImageView;
 import org.telegram.ui.Components.Switch;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import org.telegram.ui.Opexgram.of4;
 
 public class SessionBottomSheet extends BottomSheet {
 
@@ -458,5 +461,11 @@ public class SessionBottomSheet extends BottomSheet {
     public void show() {
         super.show();
         imageView.playAnimation();
+    }
+
+
+        public /* synthetic */ void lambda$copyText$1(String str, DialogInterface dialogInterface, int i) {
+        ((ClipboardManager) ApplicationLoader.applicationContext.getSystemService("clipboard")).setPrimaryClip(ClipData.newPlainText("label", str));
+        of4.w(BulletinFactory.of(getContainer(), null), R.string.TextCopied);
     }
 }

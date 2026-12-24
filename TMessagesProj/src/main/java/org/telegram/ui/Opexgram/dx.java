@@ -25,7 +25,7 @@ public class dx extends m12 {
     public final void g(int i) {
         if (i == 3 || !this.b.o) {
             if (k()) {
-                this.b.j = i;
+                this.b.j = (byte) (i);
                 if (i == 1) {
                     n(10, tm8.a(getContext(), 10));
                 }

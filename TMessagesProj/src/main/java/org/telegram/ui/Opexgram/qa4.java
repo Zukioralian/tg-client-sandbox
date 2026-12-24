@@ -115,7 +115,7 @@ public abstract class qa4 {
         JSONObject jSONObject4 = new JSONObject();
         JSONObject jSONObject5 = new JSONObject();
         JSONObject jSONObject6 = new JSONObject();
-        for (Map.Entry entry : map.entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) map).entrySet()) {
             String str = (String) entry.getKey();
             Object value = entry.getValue();
             if (str != null && value != null && (z || !c(str))) {

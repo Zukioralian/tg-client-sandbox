@@ -62,7 +62,7 @@ public enum eb9 {
 
     /* JADX WARN: Multi-variable type inference failed */
     eb9(int i) {
-        this.a = i;
+        this.a = (byte) i;
     }
 
     @Override // java.lang.Enum

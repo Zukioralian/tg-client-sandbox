@@ -109,6 +109,27 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.HashSet;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.ViewParent;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.sc0;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.wb0;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.messenger.SharedConfig;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.ChannelColorActivity;
+import org.telegram.ui.PeerColorActivity;
+import org.telegram.ui.SelectAnimatedEmojiDialog;
+import org.telegram.ui.ThemePreviewActivity;
 
 public class ChannelColorActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2754,4 +2775,68 @@ public class ChannelColorActivity extends BaseFragment implements NotificationCe
         return false;
     }
 
+
+
+public static void x(org.telegram.ui.ChannelColorActivity p0, org.telegram.tgnet.TLRPC.Chat p1, org.telegram.tgnet.tl.TL_stories.TL_premium_boostsStatus p2) {
+        p0.lambda$new$0(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(TLRPC.Chat chat, TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        this.boostsStatus = tL_premium_boostsStatus;
+        if (tL_premium_boostsStatus != null) {
+            int i = tL_premium_boostsStatus.level;
+            this.currentLevel = i;
+            if (chat != null) {
+                chat.flags |= 1024;
+                chat.level = i;
+            }
+        }
+        updateButton(true);
+        ButtonWithCounterView buttonWithCounterView = this.button;
+        if (buttonWithCounterView != null) {
+            buttonWithCounterView.setLoading(false);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$showLimit$12(TLRPC.Chat chat) {
+        presentFragment(StatisticActivity.create(chat));
+    }
+
+
+        public /* synthetic */ void lambda$buttonClick$6(boolean[] zArr, int[] iArr, int[] iArr2, TLRPC.TL_error tL_error) {
+        int i;
+        if (zArr[0] || (i = iArr[0]) >= iArr2[0]) {
+            return;
+        }
+        if (tL_error != null) {
+            zArr[0] = true;
+            if ("BOOSTS_REQUIRED".equals(tL_error.text)) {
+                showLimit();
+                return;
+            } else {
+                this.button.setLoading(false);
+                x93.u(R.string.UnknownErrorCode, new Object[]{tL_error.text}, BulletinFactory.of(this), R.raw.error);
+                return;
+            }
+        }
+        int i2 = i + 1;
+        iArr[0] = i2;
+        if (i2 == iArr2[0]) {
+            finishFragment();
+            showBulletin();
+            this.button.setLoading(false);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$5(View view) {
+        buttonClick();
+    }
+
+
+        public /* synthetic */ void lambda$buttonClick$7(boolean[] zArr, int[] iArr, int[] iArr2, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) zArr, (Object) iArr, (Object) iArr2, tL_error, (byte) 6));
+    }
 }

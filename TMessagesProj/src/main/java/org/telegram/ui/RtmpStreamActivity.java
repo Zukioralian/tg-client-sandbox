@@ -107,6 +107,7 @@ import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundProvider
 import org.telegram.ui.Components.voip.RtmpStreamPipContent;
 import org.telegram.ui.Stories.DarkThemeResourceProvider;
 import org.telegram.utils.glass.source.GlassSourceColor;
+import org.telegram.ui.Opexgram.wv4;
 
 /**
  * The screen of an RTMP live stream (a group call with {@code rtmp_stream}). It is a sheet over
@@ -2288,5 +2289,15 @@ public class RtmpStreamActivity extends Dialog implements NotificationCenter.Not
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;
         }
+    }
+
+
+        public /* synthetic */ void lambda$getLink$21(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new wv4((Object) this, (Object) tLObject, (Object) str, (byte) 26));
+    }
+
+
+        public /* synthetic */ void lambda$getLink$23(TLRPC.ChatFull chatFull, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new wv4((Object) this, (Object) tLObject, (Object) chatFull, (byte) 27));
     }
 }

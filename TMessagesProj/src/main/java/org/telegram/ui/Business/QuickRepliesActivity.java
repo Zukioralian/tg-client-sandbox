@@ -84,6 +84,21 @@ import org.telegram.ui.Components.spoilers.SpoilersTextView;
 import org.telegram.ui.LaunchActivity;
 
 import java.util.ArrayList;
+import android.content.DialogInterface;
+import android.graphics.RectF;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.eu4;
+import org.telegram.ui.Opexgram.jd;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.sc0;
+import org.telegram.ui.Opexgram.w80;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.Business.QuickRepliesActivity;
+import org.telegram.ui.Business.QuickRepliesController;
 
 public class QuickRepliesActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -876,5 +891,34 @@ public class QuickRepliesActivity extends BaseFragment implements NotificationCe
     @Override
     protected RecyclerListView getListViewForSimpleGlass() {
         return listView;
+    }
+
+
+    public static /* synthetic */ void lambda$openRenameReplyAlert$4(Utilities.Callback callback) {
+        callback.run(Boolean.FALSE);
+    }
+
+
+        public static /* synthetic */ void lambda$openRenameReplyAlert$3(Runnable[] runnableArr, ValueAnimator[] valueAnimatorArr, TextView textView, TextView textView2, Boolean bool) {
+        AndroidUtilities.cancelRunOnUIThread(runnableArr[0]);
+        ValueAnimator valueAnimator = valueAnimatorArr[0];
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(textView.getAlpha(), bool.booleanValue() ? 1.0f : 0.0f);
+        valueAnimatorArr[0] = ofFloat;
+        ofFloat.addUpdateListener(new jd(textView, textView2, (byte) 22));
+        valueAnimatorArr[0].setDuration(320L);
+        valueAnimatorArr[0].setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
+        valueAnimatorArr[0].start();
+        if (bool.booleanValue()) {
+            AndroidUtilities.runOnUIThread(runnableArr[0], 5320L);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$openRenameReplyAlert$2(TextView textView, TextView textView2, ValueAnimator valueAnimator) {
+        textView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+        textView2.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 }

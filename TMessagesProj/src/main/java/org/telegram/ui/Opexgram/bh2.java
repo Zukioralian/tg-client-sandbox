@@ -16,7 +16,7 @@ public class bh2 extends v81 {
         if (i == 2000 && i2 == 1) {
             i = 2001;
         }
-        this.b = i2;
+        this.b = (byte) (i2);
     }
 
     public static bh2 a(IOException iOException, int i) {

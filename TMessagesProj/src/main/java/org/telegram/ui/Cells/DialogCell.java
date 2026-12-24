@@ -151,6 +151,16 @@ import java.util.Stack;
 
 import me.vkryl.android.animator.BoolAnimator;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.z4;
+import j$.util.Comparator$CC;
+import org.telegram.ui.Cells.ShareDialogCell;
+import org.telegram.ui.Components.OpexgramStatusDrawable;
 
 public class DialogCell extends BaseCell implements StoriesListPlaceProvider.AvatarOverlaysView, Theme.Colorable {
 
@@ -6618,5 +6628,17 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             }
             invalidate();
         }
+    }
+
+
+    public boolean isHiddenArchiveCollapsed() {
+        PullForegroundDrawable pullForegroundDrawable;
+        DialogsActivity dialogsActivity;
+        return isDialogFolder() && this.translationX == 0.0f && (pullForegroundDrawable = this.archivedChatsDrawable) != null && pullForegroundDrawable.getPullProgress() <= 0.0f && (dialogsActivity = this.parentFragment) != null && dialogsActivity.hasHiddenArchive();
+    }
+
+
+        public /* synthetic */ void lambda$showPremiumBlocked$5(Object[] objArr) {
+        updatePremiumBlocked(true);
     }
 }

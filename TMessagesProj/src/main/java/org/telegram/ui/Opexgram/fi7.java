@@ -4,7 +4,7 @@ import android.os.Parcelable;
 import java.util.ArrayList;
 
 public final class fi7 extends x2 implements h90 {
-    public static final Parcelable.Creator<fi7> CREATOR = new ke7(26);
+    public static final Parcelable.Creator<fi7> CREATOR = new ke7((byte) (26));
     public final String a;
     public final ArrayList b;
 

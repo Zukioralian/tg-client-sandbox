@@ -71,6 +71,33 @@ import org.telegram.ui.MainTabsActivity;
 
 import java.util.ArrayList;
 import java.util.List;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.aw6;
+import org.telegram.ui.Opexgram.d7;
+import org.telegram.ui.Opexgram.g70;
+import org.telegram.ui.Opexgram.gq0;
+import org.telegram.ui.Opexgram.ii;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nu1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.py1;
+import org.telegram.ui.Opexgram.rm0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.rr1;
+import org.telegram.ui.Opexgram.ui1;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.xz;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.HashSet;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.BottomSheet;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
+import org.telegram.ui.Components.AnimatedTextView;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
 
@@ -954,9 +981,9 @@ public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
             info.setClassName("android.widget.Button");
             info.setContentDescription(text.getText() + (lastCount > 0 ? ", " + formatPluralString("Chats", lastCount) : ""));
         }
-    
+
         private int lastButtonColor;
-    
+
         private boolean lastButtonDark = Theme.isCurrentThemeDark();
 
         @Override
@@ -1491,7 +1518,7 @@ public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
                 countText.setText(count > 0 ? "+" + count : "", animated);
                 invalidate();
             }
-        
+
             @Override
             public void updateColors() {
                 if (paint == null || selectedTextPaint == null || selectedPaint == null) {
@@ -1570,6 +1597,99 @@ public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
                     ((GroupCreateUserCell) child).setChecked(selectedPeers.contains((long) tag),true);
                 }
             }
+        }
+    }
+
+
+public static void o0(org.telegram.ui.Components.FolderBottomSheet p0, android.util.Pair p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$onJoinButtonClicked$9(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$onJoinButtonClicked$11(ArrayList arrayList, BaseFragment baseFragment) {
+        if (this.updates != null || (this.invite instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready)) {
+            BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.folder_in, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.FolderLinkUpdatedTitle, this.escapedTitle)), arrayList.size() <= 0 ? LocaleController.formatPluralString("FolderLinkUpdatedSubtitle", this.alreadyJoined.size(), new Object[0]) : LocaleController.formatPluralString("FolderLinkUpdatedJoinedSubtitle", arrayList.size(), new Object[0])).setDuration(5000).show();
+        } else {
+            BulletinFactory.of(baseFragment).createSimpleBulletin(R.raw.contact_check, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.FolderLinkAddedTitle, this.escapedTitle)), LocaleController.formatPluralString("FolderLinkAddedSubtitle", arrayList.size(), new Object[0])).setDuration(5000).show();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$onJoinButtonClicked$18(Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new ui1((Object) this, (Object) tL_error, (Object) tLObject, (Object) callback, (byte) 4));
+    }
+
+
+    public /* synthetic */ void lambda$onJoinButtonClicked$9(Pair pair, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new py1(this, pair, (byte) 1));
+    }
+
+
+        public /* synthetic */ void lambda$updateHeaderCell$20(boolean z) {
+        deselectAll(this.headerCell, z);
+    }
+
+
+        public static /* synthetic */ void lambda$showForDeletion$2(int i, BaseFragment baseFragment, Utilities.Callback callback) {
+        TL_chatlists.TL_chatlists_getLeaveChatlistSuggestions tL_chatlists_getLeaveChatlistSuggestions = new TL_chatlists.TL_chatlists_getLeaveChatlistSuggestions();
+        TL_chatlists.TL_inputChatlistDialogFilter tL_inputChatlistDialogFilter = new TL_chatlists.TL_inputChatlistDialogFilter();
+        tL_chatlists_getLeaveChatlistSuggestions.chatlist = tL_inputChatlistDialogFilter;
+        tL_inputChatlistDialogFilter.filter_id = i;
+        baseFragment.getConnectionsManager().sendRequest(tL_chatlists_getLeaveChatlistSuggestions, new xz((Object) baseFragment, i, (Object) callback, (byte) 4));
+    }
+
+
+        public /* synthetic */ void lambda$init$5(View view) {
+        onJoinButtonClicked();
+    }
+
+
+        public /* synthetic */ void lambda$onViewCreated$19(View view, int i) {
+        int i2;
+        String str;
+        if (!(view instanceof GroupCreateUserCell) || (i2 = (i - 1) - this.usersStartRow) < 0 || i2 >= this.peers.size()) {
+            return;
+        }
+        long peerDialogId = DialogObject.getPeerDialogId(this.peers.get(i2));
+        if (!this.selectedPeers.contains(Long.valueOf(peerDialogId))) {
+            this.selectedPeers.add(Long.valueOf(peerDialogId));
+            ((GroupCreateUserCell) view).setChecked(true, true);
+        } else {
+            if (this.alreadyJoined.contains(Long.valueOf(peerDialogId))) {
+                int i3 = -this.shiftDp;
+                this.shiftDp = i3;
+                AndroidUtilities.shakeViewSpring(view, i3);
+                BotWebViewVibrationEffect.APP_ERROR.vibrate();
+                ArrayList arrayList = new ArrayList();
+                if (peerDialogId >= 0) {
+                    arrayList.add(getBaseFragment().getMessagesController().getUser(Long.valueOf(peerDialogId)));
+                    str = "beep boop.";
+                } else {
+                    TLRPC.Chat chat = getBaseFragment().getMessagesController().getChat(Long.valueOf(-peerDialogId));
+                    String string = ChatObject.isChannelAndNotMegaGroup(chat) ? LocaleController.getString(R.string.FolderLinkAlreadySubscribed) : LocaleController.getString(R.string.FolderLinkAlreadyJoined);
+                    arrayList.add(chat);
+                    str = string;
+                }
+                if (this.lastClickedDialogId != peerDialogId || System.currentTimeMillis() - this.lastClicked > 1500) {
+                    this.lastClickedDialogId = peerDialogId;
+                    this.lastClicked = System.currentTimeMillis();
+                    BulletinFactory.of(this.bulletinContainer, null).createChatsBulletin(arrayList, str, null).setDuration(1500).show();
+                    return;
+                }
+                return;
+            }
+            this.selectedPeers.remove(Long.valueOf(peerDialogId));
+            ((GroupCreateUserCell) view).setChecked(false, true);
+        }
+        updateCount(true);
+        updateHeaderCell(true);
+        announceSelection(false);
+    }
+
+
+        public static /* synthetic */ void lambda$showForDeletion$3(Utilities.Callback callback, AlertDialog alertDialog, int i) {
+        if (callback != null) {
+            callback.run(Boolean.FALSE);
         }
     }
 }

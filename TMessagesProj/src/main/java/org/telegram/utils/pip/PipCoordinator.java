@@ -14,6 +14,9 @@ import org.telegram.messenger.FileLog;
 import org.telegram.messenger.utils.WindowVisibilityManager;
 
 import java.util.ArrayList;
+import android.view.View;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.tgnet.TLObject;
 
 /**
  * Process-wide owner of all PiP sessions and the only bridge between PiP and the activity.
@@ -258,5 +261,10 @@ public final class PipCoordinator {
 
     static void log(String message) {
         Log.d(TAG, "[utils.pip] " + message);
+    }
+
+
+public static void a(org.telegram.utils.pip.PipCoordinator p0) {
+        p0.onPermissionsChanged();
     }
 }

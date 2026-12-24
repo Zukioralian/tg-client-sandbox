@@ -37,6 +37,19 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import android.media.session.MediaSession;
+import android.support.v4.media.session.MediaSessionCompat$QueueItem;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.bi3;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.h76;
+import org.telegram.ui.Opexgram.hr2;
+import org.telegram.ui.Opexgram.j53;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.oi3;
+import org.telegram.ui.Opexgram.zh3;
+import org.telegram.SQLite.SQLiteDatabase;
 
 @SuppressLint("StaticFieldLeak")
 public class TelegramMediaSession {
@@ -783,5 +796,13 @@ public class TelegramMediaSession {
                 updateShuffleMode();
             }
         }
+    }
+
+
+
+
+
+        public /* synthetic */ void lambda$loadBrowseChildren$3(BrowseChildrenCallback browseChildrenCallback, String str) {
+        ((hr2) browseChildrenCallback).i(loadChildrenSync(str));
     }
 }

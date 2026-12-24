@@ -316,7 +316,7 @@ public abstract class jw0 {
                                                         notification.flags = (notification.flags & (-2)) | i3;
                                                     }
                                                     boolean k = zd7Var.k("gcm.n.default_sound");
-                                                    boolean z = k;
+                                                    int z = k ? 1 : 0;
                                                     if (zd7Var.k("gcm.n.default_vibrate_timings")) {
                                                         z = (k ? 1 : 0) | 2;
                                                     }
@@ -338,7 +338,7 @@ public abstract class jw0 {
                                                 if (iArr != null) {
                                                 }
                                                 boolean k2 = zd7Var.k("gcm.n.default_sound");
-                                                boolean z2 = k2;
+                                                int z2 = k2 ? 1 : 0;
                                                 if (zd7Var.k("gcm.n.default_vibrate_timings")) {
                                                 }
                                                 r0 = z2;
@@ -362,7 +362,7 @@ public abstract class jw0 {
                                             if (iArr != null) {
                                             }
                                             boolean k22 = zd7Var.k("gcm.n.default_sound");
-                                            boolean z22 = k22;
+                                            int z22 = k22 ? 1 : 0;
                                             if (zd7Var.k("gcm.n.default_vibrate_timings")) {
                                             }
                                             r0 = z22;
@@ -392,7 +392,7 @@ public abstract class jw0 {
                                         if (iArr != null) {
                                         }
                                         boolean k222 = zd7Var.k("gcm.n.default_sound");
-                                        boolean z222 = k222;
+                                        int z222 = k222 ? 1 : 0;
                                         if (zd7Var.k("gcm.n.default_vibrate_timings")) {
                                         }
                                         r0 = z222;
@@ -428,7 +428,7 @@ public abstract class jw0 {
                                     if (iArr != null) {
                                     }
                                     boolean k2222 = zd7Var.k("gcm.n.default_sound");
-                                    boolean z2222 = k2222;
+                                    int z2222 = k2222 ? 1 : 0;
                                     if (zd7Var.k("gcm.n.default_vibrate_timings")) {
                                     }
                                     r0 = z2222;
@@ -470,7 +470,7 @@ public abstract class jw0 {
                                 if (iArr != null) {
                                 }
                                 boolean k22222 = zd7Var.k("gcm.n.default_sound");
-                                boolean z22222 = k22222;
+                                int z22222 = k22222 ? 1 : 0;
                                 if (zd7Var.k("gcm.n.default_vibrate_timings")) {
                                 }
                                 r0 = z22222;
@@ -518,7 +518,7 @@ public abstract class jw0 {
                             if (iArr != null) {
                             }
                             boolean k222222 = zd7Var.k("gcm.n.default_sound");
-                            boolean z222222 = k222222;
+                            int z222222 = k222222 ? 1 : 0;
                             if (zd7Var.k("gcm.n.default_vibrate_timings")) {
                             }
                             r0 = z222222;
@@ -583,7 +583,7 @@ public abstract class jw0 {
                             if (iArr != null) {
                             }
                             boolean k2222222 = zd7Var.k("gcm.n.default_sound");
-                            boolean z2222222 = k2222222;
+                            int z2222222 = k2222222 ? 1 : 0;
                             if (zd7Var.k("gcm.n.default_vibrate_timings")) {
                             }
                             r0 = z2222222;
@@ -642,7 +642,7 @@ public abstract class jw0 {
                         if (iArr != null) {
                         }
                         boolean k22222222 = zd7Var.k("gcm.n.default_sound");
-                        boolean z22222222 = k22222222;
+                        int z22222222 = k22222222 ? 1 : 0;
                         if (zd7Var.k("gcm.n.default_vibrate_timings")) {
                         }
                         r0 = z22222222;
@@ -734,7 +734,7 @@ public abstract class jw0 {
                     if (iArr != null) {
                     }
                     boolean k222222222 = zd7Var.k("gcm.n.default_sound");
-                    boolean z222222222 = k222222222;
+                    int z222222222 = k222222222 ? 1 : 0;
                     if (zd7Var.k("gcm.n.default_vibrate_timings")) {
                     }
                     r0 = z222222222;
@@ -844,7 +844,7 @@ public abstract class jw0 {
                     if (iArr != null) {
                     }
                     boolean k2222222222 = zd7Var.k("gcm.n.default_sound");
-                    boolean z2222222222 = k2222222222;
+                    int z2222222222 = k2222222222 ? 1 : 0;
                     if (zd7Var.k("gcm.n.default_vibrate_timings")) {
                     }
                     r0 = z2222222222;
@@ -961,7 +961,7 @@ public abstract class jw0 {
                 if (iArr != null) {
                 }
                 boolean k22222222222 = zd7Var.k("gcm.n.default_sound");
-                boolean z22222222222 = k22222222222;
+                int z22222222222 = k22222222222 ? 1 : 0;
                 if (zd7Var.k("gcm.n.default_vibrate_timings")) {
                 }
                 r0 = z22222222222;
@@ -1068,7 +1068,7 @@ public abstract class jw0 {
         if (iArr != null) {
         }
         boolean k222222222222 = zd7Var.k("gcm.n.default_sound");
-        boolean z222222222222 = k222222222222;
+        int z222222222222 = k222222222222 ? 1 : 0;
         if (zd7Var.k("gcm.n.default_vibrate_timings")) {
         }
         r0 = z222222222222;

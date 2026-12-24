@@ -14,6 +14,7 @@ import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalRecyclerView;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.v8;
 
 @SuppressLint("ViewConstructor")
 public class FoundEmojiPacksRecyclerView extends UniversalRecyclerView {
@@ -51,5 +52,10 @@ public class FoundEmojiPacksRecyclerView extends UniversalRecyclerView {
                 });
             });
         }
+    }
+
+
+        public /* synthetic */ void lambda$scrollOnSelect$1(View view, int i) {
+        view.postOnAnimation(new v8((Object) this, i, (byte) 28));
     }
 }

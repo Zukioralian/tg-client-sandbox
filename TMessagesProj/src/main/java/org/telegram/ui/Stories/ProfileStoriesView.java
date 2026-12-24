@@ -1216,4 +1216,14 @@ public class ProfileStoriesView extends View implements NotificationCenter.Notif
     public float getFragmentTransitionProgress() {
         return fragmentTransitionProgress;
     }
+
+
+        public /* synthetic */ void lambda$animateBounce$3(ValueAnimator valueAnimator) {
+        ProfileActivity.AvatarImageView avatarImageView = this.avatarImage;
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.bounceScale = floatValue;
+        avatarImageView.bounceScale = floatValue;
+        this.avatarImage.invalidate();
+        invalidate();
+    }
 }

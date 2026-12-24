@@ -78,6 +78,24 @@ import org.telegram.utils.pip.PipTextureView;
 
 import java.util.HashMap;
 import java.util.Locale;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.graphics.Bitmap;
+import android.graphics.Point;
+import android.util.Property;
+import org.telegram.ui.Opexgram.am0;
+import org.telegram.ui.Opexgram.c8;
+import org.telegram.ui.Opexgram.cn1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.zx4;
+import org.telegram.ui.Opexgram.zy;
+import j$.util.Objects;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.EmbedBottomSheet;
+import org.telegram.ui.Components.WebPlayerView;
 
 @SuppressLint("WrongConstant")
 public class EmbedBottomSheet extends BottomSheet {
@@ -1301,5 +1319,24 @@ public class EmbedBottomSheet extends BottomSheet {
                 container.invalidate();
             }
         }
+    }
+
+
+public static void p0(android.graphics.SurfaceTexture p0) {
+        org.telegram.ui.Components.EmbedBottomSheet.lambda$completePipExpand$0(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$completePipExpand$0(SurfaceTexture surfaceTexture) {
+    }
+
+
+        public static /* synthetic */ boolean lambda$new$2(View view, MotionEvent motionEvent) {
+        return true;
+    }
+
+
+        public static /* synthetic */ boolean lambda$new$1(View view, MotionEvent motionEvent) {
+        return true;
     }
 }

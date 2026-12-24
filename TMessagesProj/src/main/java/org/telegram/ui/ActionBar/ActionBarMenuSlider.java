@@ -51,6 +51,17 @@ import org.telegram.ui.Components.FloatSeekBarAccessibilityDelegate;
 import org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable;
 import org.telegram.ui.Components.SeekBarAccessibilityDelegate;
 import org.telegram.ui.Components.SpeedIconDrawable;
+import android.graphics.RectF;
+import android.text.TextPaint;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.p;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.ui.Opexgram.z4;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.Theme;
 
 public class ActionBarMenuSlider extends FrameLayout implements Theme.Colorable {
 
@@ -657,5 +668,35 @@ public class ActionBarMenuSlider extends FrameLayout implements Theme.Colorable 
                 stops[i] = (stops[i] - MIN_SPEED) / (MAX_SPEED - MIN_SPEED);
             super.setStops(stops);
         }
+    }
+
+
+    public /* synthetic */ void lambda$setValue$0(ValueAnimator valueAnimator) {
+        this.value = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        invalidate();
+    }
+
+
+        public /* synthetic */ void lambda$new$1(Bitmap bitmap) {
+        this.preparingBlur = false;
+        this.blurBitmap = bitmap;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        this.blurBitmapShader = new BitmapShader(bitmap, tileMode, tileMode);
+        Matrix matrix = this.blurBitmapMatrix;
+        if (matrix == null) {
+            this.blurBitmapMatrix = new Matrix();
+        } else {
+            matrix.reset();
+        }
+        this.blurBitmapMatrix.postScale(8.0f, 8.0f);
+        Matrix matrix2 = this.blurBitmapMatrix;
+        int[] iArr = this.location;
+        matrix2.postTranslate(-iArr[0], -iArr[1]);
+        this.blurBitmapShader.setLocalMatrix(this.blurBitmapMatrix);
+        this.blurPaint.setShader(this.blurBitmapShader);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        AndroidUtilities.adjustSaturationColorMatrix(colorMatrix, -0.2f);
+        this.blurPaint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        invalidate();
     }
 }

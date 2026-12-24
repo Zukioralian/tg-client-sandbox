@@ -394,8 +394,9 @@ public final class kh {
                 eu4.f();
                 return;
             }
-            if (dimensionPixelSize3 != textView.getPaint().getFontMetricsInt(null)) {
-                textView.setLineSpacing(dimensionPixelSize3 - r0, 1.0f);
+            int fontHeight = textView.getPaint().getFontMetricsInt(null);
+            if (dimensionPixelSize3 != fontHeight) {
+                textView.setLineSpacing(dimensionPixelSize3 - fontHeight, 1.0f);
             }
         }
     }

@@ -42,6 +42,7 @@ import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
 public class RichAIComposeSheet extends BottomSheetWithRecyclerListView {
 
@@ -227,5 +228,22 @@ public class RichAIComposeSheet extends BottomSheetWithRecyclerListView {
         }
         AndroidUtilities.hideKeyboard(promptCell.editText);
         super.dismiss();
+    }
+
+
+        public /* synthetic */ void lambda$show$2() {
+        AndroidUtilities.showKeyboard(this.promptCell.editText);
+    }
+
+
+        public /* synthetic */ void lambda$onButtonClick$3(TLObject tLObject) {
+        this.loading = false;
+        this.reqId = 0;
+        this.button.setLoading(false);
+        if (tLObject instanceof TLRPC.TL_composedRichMessageWithAI) {
+            showResult(((TLRPC.TL_composedRichMessageWithAI) tLObject).result);
+        } else {
+            AndroidUtilities.shakeViewSpring(this.button, 4.0f);
+        }
     }
 }

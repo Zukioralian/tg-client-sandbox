@@ -49,6 +49,22 @@ import org.telegram.ui.ContentPreviewViewer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import android.graphics.ColorFilter;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.at5;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.g30;
+import org.telegram.ui.Opexgram.h5;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.x65;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Opexgram.cb;
 
 public class SuggestEmojiView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -428,7 +444,7 @@ public class SuggestEmojiView extends FrameLayout implements NotificationCenter.
         AndroidUtilities.runOnUIThread(updateRunnable = this::update, 16);
     }
 
-    private void update() {
+    public void update() {
         updateRunnable = null;
         if (enterView == null || enterView.getEditField() == null || enterView.getFieldText() == null) {
             show = false;
@@ -1140,5 +1156,52 @@ public class SuggestEmojiView extends FrameLayout implements NotificationCenter.
         public int getItemCount() {
             return suggestEmojiView.keywordResults == null ? 0 : suggestEmojiView.keywordResults.size();
         }
+    }
+
+
+public static void c(int p0) {
+        org.telegram.ui.Components.SuggestEmojiView.lambda$new$0(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$new$0(int i) {
+        MediaDataController.getInstance(i).checkStickers(5);
+    }
+
+
+        public /* synthetic */ void lambda$searchAnimated$5(int i, String str, ArrayList arrayList) {
+        if (i == this.lastQueryId) {
+            this.lastQuery = str;
+            this.lastQueryType = 2;
+            arrayList.remove(arrayList.size() - 1);
+            if (arrayList.isEmpty()) {
+                this.clear = true;
+                forceClose();
+                return;
+            }
+            this.clear = false;
+            this.forceClose = false;
+            createListView();
+            FrameLayout frameLayout = this.containerView;
+            if (frameLayout != null) {
+                frameLayout.setVisibility(0);
+                this.containerView.invalidate();
+            }
+            this.keywordResults = arrayList;
+            Adapter adapter = this.adapter;
+            if (adapter != null) {
+                adapter.notifyDataSetChanged();
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$searchKeywords$4(String[] strArr, String str, int i) {
+        MediaDataController.getInstance(this.currentAccount).getEmojiSuggestions(strArr, str, true, new cb((Object) this, i, (Object) str, (Object) new HashSet(), (Object) new ArrayList(), (byte) 6), SharedConfig.suggestAnimatedEmoji && UserConfig.getInstance(this.currentAccount).isPremium());
+    }
+
+
+        public /* synthetic */ void lambda$createListView$1(View view, int i) {
+        onClick(((EmojiImageView) view).emoji);
     }
 }

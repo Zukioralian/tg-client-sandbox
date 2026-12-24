@@ -1033,7 +1033,7 @@ public final class QrScanOverlay extends FrameLayout {
         }
     }
 
-    static boolean isTelegramLink(@Nullable String text) {
+    public static boolean isTelegramLink(@Nullable String text) {
         return !TextUtils.isEmpty(text) && (text.startsWith("tg:") || Browser.isInternalUrl(text, null));
     }
 
@@ -1057,5 +1057,11 @@ public final class QrScanOverlay extends FrameLayout {
             close();
             listener.onScanned(scanned.link);
         }, outlined ? FOUND_DELAY : 0);
+    }
+
+
+        public /* synthetic */ void lambda$animate$5(ValueAnimator valueAnimator) {
+        this.progress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        applyProgress();
     }
 }

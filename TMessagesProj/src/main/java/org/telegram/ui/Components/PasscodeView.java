@@ -89,6 +89,7 @@ import java.util.List;
 import java.util.concurrent.Executor;
 
 import me.vkryl.core.reference.ReferenceList;
+import android.view.MotionEvent;
 
 public class PasscodeView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
     private final static float BACKGROUND_SPRING_STIFFNESS = 300f;
@@ -2007,5 +2008,10 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
             super.onInitializeAccessibilityNodeInfo(info);
             info.setClassName("android.widget.Button");
         }
+    }
+
+
+        public static /* synthetic */ boolean lambda$onShow$17(View view, MotionEvent motionEvent) {
+        return true;
     }
 }

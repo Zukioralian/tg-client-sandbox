@@ -44,7 +44,7 @@ public final /* synthetic */ class d7 implements Runnable {
         this.a = (byte) 6;
         this.c = chatActivity;
         this.d = arrayList;
-        this.b = i;
+        this.b = i != 0;
     }
 
     @Override // java.lang.Runnable

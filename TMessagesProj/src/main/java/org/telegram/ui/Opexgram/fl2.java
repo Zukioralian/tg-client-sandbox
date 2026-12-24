@@ -86,45 +86,36 @@ public final class fl2 extends InputConnectionWrapper {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
     public final boolean performPrivateCommand(String str, Bundle bundle) {
-        Object[] objArr;
-        ResultReceiver resultReceiver;
         switch (this.a) {
             case 0:
                 gl2 gl2Var = (gl2) this.b;
                 boolean z = false;
-                z = false;
-                z = false;
-                z = false;
                 if (bundle != null) {
+                    boolean old = false;
                     if (TextUtils.equals("androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                        objArr = false;
+                        old = false;
                     } else if (TextUtils.equals("android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
-                        objArr = true;
+                        old = true;
                     }
+                    ResultReceiver resultReceiver = null;
                     try {
-                        resultReceiver = (ResultReceiver) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER");
-                        try {
-                            Uri uri = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI");
-                            ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION");
-                            Uri uri2 = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI");
-                            int i = bundle.getInt(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS");
-                            Bundle bundle2 = (Bundle) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS");
-                            if (uri != null && clipDescription != null) {
-                                z = gl2Var.a(new jl2(uri, clipDescription, uri2), i, bundle2);
-                            }
-                            if (resultReceiver != null) {
-                                resultReceiver.send(z ? 1 : 0, null);
-                            }
-                        } catch (Throwable th) {
-                            th = th;
-                            if (resultReceiver != null) {
-                                resultReceiver.send(0, null);
-                            }
-                            throw th;
+                        resultReceiver = (ResultReceiver) bundle.getParcelable(old ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER");
+                        Uri uri = (Uri) bundle.getParcelable(old ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI");
+                        ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(old ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION");
+                        Uri uri2 = (Uri) bundle.getParcelable(old ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI");
+                        int i = bundle.getInt(old ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS");
+                        Bundle bundle2 = (Bundle) bundle.getParcelable(old ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS");
+                        if (uri != null && clipDescription != null) {
+                            z = gl2Var.a(new jl2(uri, clipDescription, uri2), i, bundle2);
                         }
-                    } catch (Throwable th2) {
-                        th = th2;
-                        resultReceiver = null;
+                        if (resultReceiver != null) {
+                            resultReceiver.send(z ? 1 : 0, null);
+                        }
+                    } catch (Throwable th) {
+                        if (resultReceiver != null) {
+                            resultReceiver.send(0, null);
+                        }
+                        throw th;
                     }
                 }
                 if (z) {

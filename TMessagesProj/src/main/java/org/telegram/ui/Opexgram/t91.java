@@ -58,70 +58,73 @@ public final class t91 extends qb6 implements j42 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
-        Throwable th;
-        h56 h56Var;
-        boolean z;
-        boolean z2;
-        Object obj2;
         byte b = this.a;
         int i = this.e;
         c31 c31Var = c31.a;
         z91 z91Var = this.d;
         switch (b) {
-            case 0:
-                boolean z3 = this.b;
-                try {
-                } catch (Throwable th2) {
-                    th = th2;
-                    if (z3 != 0) {
-                        yv5 b2 = z91Var.b();
-                        this.f = th;
-                        this.c = z3;
-                        this.b = (byte) 2;
-                        Integer a = b2.a();
-                        if (a == c31Var) {
-                            return c31Var;
-                        }
-                        obj = a;
-                        th = th;
-                        z3 = z3;
-                    }
-                }
-                if (z3 == 0) {
-                    a09.b(obj);
-                    boolean z4 = this.c;
-                    this.c = z4;
-                    this.b = (byte) 1;
-                    obj = z91Var.h(z4, this);
-                    z3 = z4;
-                    if (obj == c31Var) {
-                        return c31Var;
-                    }
-                } else {
-                    if (z3 != 1) {
-                        if (z3 != 2) {
+            case 0: {
+                byte state = this.b;
+                boolean z3;
+                if (state != 0) {
+                    if (state != 1) {
+                        if (state != 2) {
                             le6.f("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        boolean z5 = this.c;
-                        th = (Throwable) this.f;
+                        z3 = this.c;
+                        Throwable th = (Throwable) this.f;
                         a09.b(obj);
-                        z3 = z5;
                         i = ((Number) obj).intValue();
-                        th = th;
-                        h56Var = new r85(i, th);
-                        z = z3;
-                        return new gr4(h56Var, Boolean.valueOf(z));
+                        return new gr4(new r85(i, th), Boolean.valueOf(z3));
                     }
-                    boolean z6 = this.c;
-                    a09.b(obj);
-                    z3 = z6;
+                    z3 = this.c;
+                    try {
+                        a09.b(obj);
+                    } catch (Throwable th2) {
+                        if (z3) {
+                            yv5 b2 = z91Var.b();
+                            this.f = th2;
+                            this.c = z3;
+                            this.b = (byte) 2;
+                            Integer a = b2.a();
+                            if (a == c31Var) {
+                                return c31Var;
+                            }
+                            i = a.intValue();
+                        }
+                        return new gr4(new r85(i, th2), Boolean.valueOf(z3));
+                    }
+                    return new gr4((h56) obj, Boolean.valueOf(z3));
                 }
-                h56Var = (h56) obj;
-                z = z3;
-                return new gr4(h56Var, Boolean.valueOf(z));
-            default:
+                a09.b(obj);
+                z3 = this.c;
+                try {
+                    this.c = z3;
+                    this.b = (byte) 1;
+                    obj = z91Var.h(z3, this);
+                    if (obj == c31Var) {
+                        return c31Var;
+                    }
+                } catch (Throwable th2) {
+                    if (z3) {
+                        yv5 b3 = z91Var.b();
+                        this.f = th2;
+                        this.c = z3;
+                        this.b = (byte) 2;
+                        Integer a2 = b3.a();
+                        if (a2 == c31Var) {
+                            return c31Var;
+                        }
+                        i = a2.intValue();
+                    }
+                    return new gr4(new r85(i, th2), Boolean.valueOf(z3));
+                }
+                return new gr4((h56) obj, Boolean.valueOf(z3));
+            }
+            default: {
                 byte b3 = this.b;
+                boolean z2;
                 if (b3 == 0) {
                     a09.b(obj);
                     z2 = this.c;
@@ -137,7 +140,7 @@ public final class t91 extends qb6 implements j42 {
                             le6.f("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        obj2 = this.f;
+                        Object obj2 = this.f;
                         a09.b(obj);
                         i = ((Number) obj).intValue();
                         obj = obj2;
@@ -150,17 +153,17 @@ public final class t91 extends qb6 implements j42 {
                     yv5 b4 = z91Var.b();
                     this.f = obj;
                     this.b = (byte) 2;
-                    Integer a2 = b4.a();
-                    if (a2 == c31Var) {
+                    Integer a3 = b4.a();
+                    if (a3 == c31Var) {
                         return c31Var;
                     }
                     Object obj3 = obj;
-                    obj = a2;
-                    obj2 = obj3;
+                    obj = a3;
                     i = ((Number) obj).intValue();
-                    obj = obj2;
+                    obj = obj3;
                 }
                 return new u71(obj, obj == null ? obj.hashCode() : 0, i);
+            }
         }
     }
 }

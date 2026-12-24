@@ -2042,9 +2042,9 @@ public final class j49 implements q69 {
                     i6 = i13;
                     length2 = i;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_AND_EXIT_CCW_WITH_ANGLE /* 35 */:
-                    boolean z8 = i15;
+                    boolean z8 = i15 != 0;
                     y69.g(iArr[i9], (List) unsafe.getObject(obj, j), vn5Var, z8);
-                    i4 = z8;
+                    i4 = z8 ? 1 : 0;
                     i3 = i4;
                     i9 += 3;
                     f99Var = f99Var2;
@@ -2052,9 +2052,9 @@ public final class j49 implements q69 {
                     i6 = i13;
                     length2 = i;
                 case Maneuver.TYPE_STRAIGHT /* 36 */:
-                    boolean z9 = i15;
+                    boolean z9 = i15 != 0;
                     y69.n(iArr[i9], (List) unsafe.getObject(obj, j), vn5Var, z9);
-                    i4 = z9;
+                    i4 = z9 ? 1 : 0;
                     i3 = i4;
                     i9 += 3;
                     f99Var = f99Var2;
@@ -2062,9 +2062,9 @@ public final class j49 implements q69 {
                     i6 = i13;
                     length2 = i;
                 case Maneuver.TYPE_FERRY_BOAT /* 37 */:
-                    boolean z10 = i15;
+                    boolean z10 = i15 != 0;
                     y69.q(iArr[i9], (List) unsafe.getObject(obj, j), vn5Var, z10);
-                    i4 = z10;
+                    i4 = z10 ? 1 : 0;
                     i3 = i4;
                     i9 += 3;
                     f99Var = f99Var2;
@@ -2072,9 +2072,9 @@ public final class j49 implements q69 {
                     i6 = i13;
                     length2 = i;
                 case Maneuver.TYPE_FERRY_TRAIN /* 38 */:
-                    boolean z11 = i15;
+                    boolean z11 = i15 != 0;
                     y69.s(iArr[i9], (List) unsafe.getObject(obj, j), vn5Var, z11);
-                    i4 = z11;
+                    i4 = z11 ? 1 : 0;
                     i3 = i4;
                     i9 += 3;
                     f99Var = f99Var2;
@@ -2082,9 +2082,9 @@ public final class j49 implements q69 {
                     i6 = i13;
                     length2 = i;
                 case Maneuver.TYPE_DESTINATION /* 39 */:
-                    boolean z12 = i15;
+                    boolean z12 = i15 != 0;
                     y69.B(iArr[i9], (List) unsafe.getObject(obj, j), vn5Var, z12);
-                    i4 = z12;
+                    i4 = z12 ? 1 : 0;
                     i3 = i4;
                     i9 += 3;
                     f99Var = f99Var2;
@@ -2092,9 +2092,9 @@ public final class j49 implements q69 {
                     i6 = i13;
                     length2 = i;
                 case Maneuver.TYPE_DESTINATION_STRAIGHT /* 40 */:
-                    boolean z13 = i15;
+                    boolean z13 = i15 != 0;
                     y69.w(iArr[i9], (List) unsafe.getObject(obj, j), vn5Var, z13);
-                    i4 = z13;
+                    i4 = z13 ? 1 : 0;
                     i3 = i4;
                     i9 += 3;
                     f99Var = f99Var2;
@@ -2102,9 +2102,9 @@ public final class j49 implements q69 {
                     i6 = i13;
                     length2 = i;
                 case Maneuver.TYPE_DESTINATION_LEFT /* 41 */:
-                    boolean z14 = i15;
+                    boolean z14 = i15 != 0;
                     y69.G(iArr[i9], (List) unsafe.getObject(obj, j), vn5Var, z14);
-                    i4 = z14;
+                    i4 = z14 ? 1 : 0;
                     i3 = i4;
                     i9 += 3;
                     f99Var = f99Var2;
@@ -2112,9 +2112,9 @@ public final class j49 implements q69 {
                     i6 = i13;
                     length2 = i;
                 case Maneuver.TYPE_DESTINATION_RIGHT /* 42 */:
-                    boolean z15 = i15;
+                    boolean z15 = i15 != 0;
                     y69.J(iArr[i9], (List) unsafe.getObject(obj, j), vn5Var, z15);
-                    i4 = z15;
+                    i4 = z15 ? 1 : 0;
                     i3 = i4;
                     i9 += 3;
                     f99Var = f99Var2;
@@ -2122,9 +2122,9 @@ public final class j49 implements q69 {
                     i6 = i13;
                     length2 = i;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_CW /* 43 */:
-                    boolean z16 = i15;
+                    boolean z16 = i15 != 0;
                     y69.E(iArr[i9], (List) unsafe.getObject(obj, j), vn5Var, z16);
-                    i4 = z16;
+                    i4 = z16 ? 1 : 0;
                     i3 = i4;
                     i9 += 3;
                     f99Var = f99Var2;
@@ -2132,9 +2132,9 @@ public final class j49 implements q69 {
                     i6 = i13;
                     length2 = i;
                 case Maneuver.TYPE_ROUNDABOUT_EXIT_CW /* 44 */:
-                    boolean z17 = i15;
+                    boolean z17 = i15 != 0;
                     y69.I(iArr[i9], (List) unsafe.getObject(obj, j), vn5Var, z17);
-                    i4 = z17;
+                    i4 = z17 ? 1 : 0;
                     i3 = i4;
                     i9 += 3;
                     f99Var = f99Var2;
@@ -2142,9 +2142,9 @@ public final class j49 implements q69 {
                     i6 = i13;
                     length2 = i;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_CCW /* 45 */:
-                    boolean z18 = i15;
+                    boolean z18 = i15 != 0;
                     y69.H(iArr[i9], (List) unsafe.getObject(obj, j), vn5Var, z18);
-                    i4 = z18;
+                    i4 = z18 ? 1 : 0;
                     i3 = i4;
                     i9 += 3;
                     f99Var = f99Var2;
@@ -2152,9 +2152,9 @@ public final class j49 implements q69 {
                     i6 = i13;
                     length2 = i;
                 case Maneuver.TYPE_ROUNDABOUT_EXIT_CCW /* 46 */:
-                    boolean z19 = i15;
+                    boolean z19 = i15 != 0;
                     y69.y(iArr[i9], (List) unsafe.getObject(obj, j), vn5Var, z19);
-                    i4 = z19;
+                    i4 = z19 ? 1 : 0;
                     i3 = i4;
                     i9 += 3;
                     f99Var = f99Var2;
@@ -2162,9 +2162,9 @@ public final class j49 implements q69 {
                     i6 = i13;
                     length2 = i;
                 case Maneuver.TYPE_FERRY_BOAT_LEFT /* 47 */:
-                    boolean z20 = i15;
+                    boolean z20 = i15 != 0;
                     y69.F(iArr[i9], (List) unsafe.getObject(obj, j), vn5Var, z20);
-                    i4 = z20;
+                    i4 = z20 ? 1 : 0;
                     i3 = i4;
                     i9 += 3;
                     f99Var = f99Var2;

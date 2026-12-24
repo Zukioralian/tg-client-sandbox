@@ -81,6 +81,7 @@ import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.view.KeyEvent;
 
 public class ProxySettingsActivity extends BaseFragment {
 
@@ -923,5 +924,94 @@ public class ProxySettingsActivity extends BaseFragment {
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+        public /* synthetic */ boolean lambda$createView$1(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 5) {
+            if (i != 6) {
+                return false;
+            }
+            finishFragment();
+            return true;
+        }
+        int intValue = ((Integer) textView.getTag()).intValue() + 1;
+        EditTextBoldCursor[] editTextBoldCursorArr = this.inputFields;
+        if (intValue < editTextBoldCursorArr.length) {
+            editTextBoldCursorArr[intValue].requestFocus();
+        }
+        return true;
+    }
+
+
+        public /* synthetic */ void lambda$createView$4(Context context, View view) {
+        String str;
+        StringBuilder sb = new StringBuilder();
+        String obj = this.inputFields[0].getText().toString();
+        String obj2 = this.inputFields[3].getText().toString();
+        String obj3 = this.inputFields[2].getText().toString();
+        String obj4 = this.inputFields[1].getText().toString();
+        String obj5 = this.inputFields[4].getText().toString();
+        try {
+            if (this.currentType == ProxySettings.Type.WEB) {
+                showShareQrCode(context, ProxySettings.builder().setType(this.currentType).setAddress(obj).setSecret(obj5).build().getLink());
+                return;
+            }
+            if (!TextUtils.isEmpty(obj)) {
+                sb.append("server=");
+                sb.append(URLEncoder.encode(obj, "UTF-8"));
+            }
+            if (!TextUtils.isEmpty(obj4)) {
+                if (sb.length() != 0) {
+                    sb.append("&");
+                }
+                sb.append("port=");
+                sb.append(URLEncoder.encode(obj4, "UTF-8"));
+            }
+            if (this.currentType == ProxySettings.Type.MTPROTO) {
+                str = "https://t.me/proxy?";
+                if (sb.length() != 0) {
+                    sb.append("&");
+                }
+                sb.append("secret=");
+                sb.append(URLEncoder.encode(obj5, "UTF-8"));
+            } else {
+                str = "https://t.me/socks?";
+                if (!TextUtils.isEmpty(obj3)) {
+                    if (sb.length() != 0) {
+                        sb.append("&");
+                    }
+                    sb.append("user=");
+                    sb.append(URLEncoder.encode(obj3, "UTF-8"));
+                }
+                if (!TextUtils.isEmpty(obj2)) {
+                    if (sb.length() != 0) {
+                        sb.append("&");
+                    }
+                    sb.append("pass=");
+                    sb.append(URLEncoder.encode(obj2, "UTF-8"));
+                }
+            }
+            if (sb.length() != 0) {
+                showShareQrCode(context, str.concat(sb.toString()));
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$2(ProxySettings.Type type) {
+        AndroidUtilities.hideKeyboard(this.inputFieldsContainer.findFocus());
+        int i = 0;
+        while (true) {
+            EditTextBoldCursor[] editTextBoldCursorArr = this.inputFields;
+            if (i >= editTextBoldCursorArr.length) {
+                return;
+            }
+            if (i != 0 && ((type != ProxySettings.Type.WEB || i != 4) && ((type != ProxySettings.Type.MTPROTO || (i != 4 && i != 1)) && (type != ProxySettings.Type.SOCKS5 || (i != 1 && i != 2 && i != 3))))) {
+                editTextBoldCursorArr[i].setText((CharSequence) null);
+            }
+            i++;
+        }
     }
 }

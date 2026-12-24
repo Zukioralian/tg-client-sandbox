@@ -39,6 +39,14 @@ import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalRecyclerView;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.g;
+import org.telegram.ui.Opexgram.o;
+import org.telegram.ui.Opexgram.p;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Business.AwayMessagesActivity;
+import org.telegram.ui.Business.QuickRepliesController;
 
 public class AwayMessagesActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -411,5 +419,23 @@ public class AwayMessagesActivity extends BaseFragment implements NotificationCe
     @Override
     protected RecyclerListView getListViewForSimpleGlass() {
         return listView;
+    }
+
+
+public static void l(org.telegram.ui.Business.AwayMessagesActivity p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
+    }
+
+
+        public /* synthetic */ void lambda$processDone$1(TLRPC.TL_error tL_error, TLObject tLObject) {
+        if (tL_error != null) {
+            this.doneButton.setLoading(false, true);
+            BulletinFactory.showError(tL_error);
+        } else if (!(tLObject instanceof TLRPC.TL_boolFalse)) {
+            finishFragment();
+        } else {
+            this.doneButton.setLoading(false, true);
+            w80.w(BulletinFactory.of(this), R.string.UnknownError);
+        }
     }
 }

@@ -1068,4 +1068,42 @@ public class StarGiftPreviewSheet extends BottomSheetWithRecyclerListView {
     private enum Mode {
         RANDOM, SELECTED
     }
+
+
+        public /* synthetic */ void lambda$new$6(View view) {
+        lambda$new$0();
+    }
+
+
+        public /* synthetic */ void lambda$updateTranslationHeader$10(boolean z) {
+        if (z) {
+            return;
+        }
+        this.gradientTop.setVisibility(8);
+    }
+
+
+        public static /* synthetic */ void lambda$new$3(View view) {
+    }
+
+
+            public /* synthetic */ void lambda$new$0(int i, View view) {
+            selectTab(i);
+        }
+
+
+        public static /* synthetic */ void lambda$new$1(View view) {
+    }
+
+
+        public static /* synthetic */ void lambda$new$5(View view) {
+    }
+
+
+        public static /* synthetic */ void lambda$new$4(View view) {
+    }
+
+
+        public static /* synthetic */ void lambda$new$2(View view) {
+    }
 }

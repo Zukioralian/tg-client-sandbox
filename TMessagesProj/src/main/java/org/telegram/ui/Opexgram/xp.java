@@ -6,7 +6,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 public final class xp extends x2 {
-    public static final Parcelable.Creator<xp> CREATOR = new vp7(7);
+    public static final Parcelable.Creator<xp> CREATOR = new vp7((byte) 7);
     public final gt6 a;
     public final p88 b;
     public final yp c;

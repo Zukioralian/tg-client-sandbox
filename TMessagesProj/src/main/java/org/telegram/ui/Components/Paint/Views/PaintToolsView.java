@@ -215,4 +215,11 @@ public class PaintToolsView extends LinearLayout {
         void onAddButtonPressed(View btn);
         PersistColorPalette onGetPalette();
     }
+
+
+        public /* synthetic */ void lambda$new$1(int i, Brush brush, View view) {
+        animateNextIndex(i);
+        this.delegate.onGetPalette().setCurrentBrush(i - 1);
+        this.delegate.onBrushSelected(brush);
+    }
 }

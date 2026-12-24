@@ -20,23 +20,23 @@ public final class z46 extends BottomSheetWithRecyclerListView {
 
     public z46(Context context, int i, String str, SpannableStringBuilder spannableStringBuilder, ArrayList arrayList, Theme.ResourcesProvider resourcesProvider) {
         super(context, (BaseFragment) null, false, false, false, resourcesProvider);
-        ((BottomSheet) this).currentAccount = i;
+        this.currentAccount = i;
         this.a = str;
         this.b = spannableStringBuilder;
         this.c = arrayList;
-        ((BottomSheetWithRecyclerListView) this).topPadding = 0.3f;
+        this.topPadding = 0.3f;
         fixNavigationBar();
-        RecyclerListView recyclerListView = ((BottomSheetWithRecyclerListView) this).recyclerListView;
-        int i2 = ((BottomSheet) this).backgroundPaddingLeft;
+        RecyclerListView recyclerListView = this.recyclerListView;
+        int i2 = this.backgroundPaddingLeft;
         recyclerListView.setPadding(i2, 0, i2, 0);
-        ((BottomSheetWithRecyclerListView) this).recyclerListView.setOnItemClickListener(new f0(this, resourcesProvider, (byte) 20));
-        ((BottomSheetWithRecyclerListView) this).actionBar.setTitle(str);
+        this.recyclerListView.setOnItemClickListener(new f0(this, resourcesProvider, (byte) 20));
+        this.getActionBar().setTitle(str);
         this.d.update(false);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final RecyclerListView.SelectionAdapter createAdapter(RecyclerListView recyclerListView) {
-        UniversalAdapter universalAdapter = new UniversalAdapter(recyclerListView, getContext(), ((BottomSheet) this).currentAccount, 0, true, new ld5(this, (byte) 21), ((BottomSheet) this).resourcesProvider);
+        UniversalAdapter universalAdapter = new UniversalAdapter(recyclerListView, getContext(), this.currentAccount, 0, true, new ld5(this, (byte) 21), this.resourcesProvider);
         this.d = universalAdapter;
         return universalAdapter;
     }
@@ -51,6 +51,6 @@ public final class z46 extends BottomSheetWithRecyclerListView {
         if (item == null || !(item.object instanceof TL_stars.StarsTransaction)) {
             return;
         }
-        StarsIntroActivity.showTransactionSheet(getContext(), false, 0L, ((BottomSheet) this).currentAccount, (TL_stars.StarsTransaction) item.object, resourcesProvider);
+        StarsIntroActivity.showTransactionSheet(getContext(), false, 0L, this.currentAccount, (TL_stars.StarsTransaction) item.object, resourcesProvider);
     }
 }

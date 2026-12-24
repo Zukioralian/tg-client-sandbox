@@ -36,6 +36,7 @@ import org.telegram.ui.Components.SectionsScrollView;
 import org.telegram.ui.Components.StickerImageView;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.sl;
 
 public class AutoDeleteMessagesActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -353,5 +354,24 @@ public class AutoDeleteMessagesActivity extends BaseFragment implements Notifica
                 break;
             }
         }
+    }
+
+
+        public /* synthetic */ void lambda$updateItems$2(View view) {
+        if (view == this.customTimeButton) {
+            AlertsCreator.createAutoDeleteDatePickerDialog(getContext(), 1, null, new AnonymousClass3());
+            return;
+        }
+        int i = ((RadioCellInternal) view).time;
+        if (getSelectedTime() != 0 || i <= 0) {
+            selectRadioButton(view, true);
+            return;
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
+        builder.setTitle(LocaleController.getString(R.string.MessageLifetime));
+        builder.setMessage(LocaleController.formatString("AutoDeleteConfirmMessage", R.string.AutoDeleteConfirmMessage, LocaleController.formatTTLString(i * 60)));
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), new sl((byte) 8));
+        builder.setPositiveButton(LocaleController.getString(R.string.Enable), new org.telegram.ui.Opexgram.v(this, view, (byte) 13));
+        builder.show();
     }
 }

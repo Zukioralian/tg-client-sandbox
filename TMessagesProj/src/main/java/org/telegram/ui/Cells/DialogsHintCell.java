@@ -211,4 +211,12 @@ public class DialogsHintCell extends FrameLayout implements Theme.Colorable {
         imageView.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2f);
         chevronView.setTranslationY((getPaddingBottom() - getPaddingTop()) / 2f);
     }
+
+
+        public /* synthetic */ void lambda$setOnClickListener$0(View.OnClickListener onClickListener, View view) {
+        if (getAlpha() <= 0.5f || onClickListener == null) {
+            return;
+        }
+        onClickListener.onClick(view);
+    }
 }

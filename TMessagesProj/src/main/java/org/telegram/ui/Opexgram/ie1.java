@@ -113,7 +113,7 @@ public final class ie1 extends km6 {
                 return c;
             }
             int keyAt = sparseArray2.keyAt(i);
-            for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
+            for (Map.Entry entry : ((Map<?, ?>) ((Map) sparseArray2.valueAt(i))).entrySet()) {
                 if (entry.getValue() != null) {
                     be4.c();
                     return null;
@@ -159,7 +159,7 @@ public final class ie1 extends km6 {
                                         Map map = (Map) sparseArray2.valueAt(i2);
                                         Map map2 = (Map) sparseArray.valueAt(indexOfKey);
                                         if (map2.size() == map.size()) {
-                                            for (Map.Entry entry : map.entrySet()) {
+                                            for (Map.Entry entry : ((Map<?, ?>) map).entrySet()) {
                                                 cm6 cm6Var = (cm6) entry.getKey();
                                                 if (map2.containsKey(cm6Var) && Objects.equals(entry.getValue(), map2.get(cm6Var))) {
                                                 }

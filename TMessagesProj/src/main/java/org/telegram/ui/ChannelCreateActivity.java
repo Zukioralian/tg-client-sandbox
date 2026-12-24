@@ -93,6 +93,24 @@ import org.telegram.ui.Components.TypefaceSpan;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.content.DialogInterface;
+import android.util.Property;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ub0;
+import org.telegram.ui.Opexgram.v20;
+import org.telegram.ui.Opexgram.wb0;
+import org.telegram.ui.Opexgram.zc0;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarMenuItem;
+import org.telegram.ui.ChannelCreateActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.Opexgram.ad0;
+import org.telegram.ui.Opexgram.j20;
 
 public class ChannelCreateActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate {
 
@@ -1444,7 +1462,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
         try {
             super.onThemeColorsChanged();
             cellDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -1497,5 +1515,117 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
         keys.add(Theme.key_actionBarDefaultSelector);
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+    public /* synthetic */ void lambda$updateDoneProgress$4(ValueAnimator valueAnimator) {
+        this.doneButtonDrawable.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+        this.doneButtonDrawable.invalidateSelf();
+    }
+
+
+        public /* synthetic */ void lambda$generateLink$13(TLRPC.TL_error tL_error, TLObject tLObject) {
+        if (tL_error == null) {
+            this.invite = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvites) tLObject).invites.get(0);
+        }
+        this.loadingInvite = false;
+        LinkActionView linkActionView = this.permanentLinkView;
+        TLRPC.TL_chatInviteExported tL_chatInviteExported = this.invite;
+        linkActionView.setLink(tL_chatInviteExported != null ? tL_chatInviteExported.link : null);
+    }
+
+
+        public /* synthetic */ void lambda$checkUserName$24(String str) {
+        TLRPC.TL_channels_checkUsername tL_channels_checkUsername = new TLRPC.TL_channels_checkUsername();
+        tL_channels_checkUsername.username = str;
+        tL_channels_checkUsername.channel = MessagesController.getInstance(this.currentAccount).getInputChannel(this.chatId);
+        this.checkReqId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_checkUsername, new j20(this, str, tL_channels_checkUsername, (byte) 6), 2);
+    }
+
+
+        public /* synthetic */ void lambda$loadAdminedChannels$20(TLObject tLObject) {
+        byte b = 0;
+        this.loadingAdminedChannels = false;
+        if (tLObject == null || getParentActivity() == null) {
+            return;
+        }
+        for (int i = 0; i < this.adminedChannelCells.size(); i++) {
+            this.linearLayout.removeView(this.adminedChannelCells.get(i));
+        }
+        this.adminedChannelCells.clear();
+        TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject;
+        for (int i2 = 0; i2 < tL_messages_chats.chats.size(); i2++) {
+            AdminedChannelCell adminedChannelCell = new AdminedChannelCell(getParentActivity(), new ad0(this, b), false, 0);
+            TLRPC.Chat chat = tL_messages_chats.chats.get(i2);
+            boolean z = true;
+            if (i2 != tL_messages_chats.chats.size() - 1) {
+                z = false;
+            }
+            adminedChannelCell.setChannel(chat, z);
+            this.adminedChannelCells.add(adminedChannelCell);
+            this.adminnedChannelsLayout.addView(adminedChannelCell, LayoutHelper.createLinear(-1, 72));
+        }
+        updatePrivatePublic();
+    }
+
+
+        public /* synthetic */ void lambda$new$0(TLRPC.TL_error tL_error) {
+        this.canCreatePublic = tL_error == null || !tL_error.text.equals("CHANNELS_ADMIN_PUBLIC_TOO_MUCH");
+    }
+
+
+        public /* synthetic */ void lambda$checkUserName$22(String str, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_checkUsername tL_channels_checkUsername) {
+        this.checkReqId = 0;
+        String str2 = this.lastCheckName;
+        if (str2 == null || !str2.equals(str)) {
+            return;
+        }
+        if (tL_error == null) {
+            if (tLObject instanceof TLRPC.TL_boolTrue) {
+                this.checkTextView.setText(LocaleController.formatString("LinkAvailable", R.string.LinkAvailable, str));
+                TextView textView = this.checkTextView;
+                int i = Theme.key_windowBackgroundWhiteGreenText;
+                textView.setTag(Integer.valueOf(i));
+                ThemeBind.textColor(this.checkTextView, i);
+                this.lastNameAvailable = true;
+                return;
+            }
+        } else if ("USERNAME_INVALID".equals(tL_error.text) && tL_channels_checkUsername.username.length() == 4) {
+            this.checkTextView.setText(LocaleController.getString(R.string.UsernameInvalidShort));
+            ThemeBind.textColor(this.checkTextView, Theme.key_text_RedRegular);
+            this.lastNameAvailable = false;
+        }
+        if (tL_error != null) {
+            if ("USERNAME_PURCHASE_AVAILABLE".equals(tL_error.text)) {
+                int length = tL_channels_checkUsername.username.length();
+                TextView textView2 = this.checkTextView;
+                if (length == 4) {
+                    textView2.setText(LocaleController.getString(R.string.UsernameInvalidShortPurchase));
+                } else {
+                    textView2.setText(LocaleController.getString(R.string.UsernameInUsePurchase));
+                }
+                ThemeBind.textColor(this.checkTextView, Theme.key_windowBackgroundWhiteGrayText8);
+            } else if ("CHANNELS_ADMIN_PUBLIC_TOO_MUCH".equals(tL_error.text)) {
+                ThemeBind.textColor(this.checkTextView, Theme.key_text_RedRegular);
+                this.canCreatePublic = false;
+                showPremiumIncreaseLimitDialog();
+            }
+            this.lastNameAvailable = false;
+        }
+        ThemeBind.textColor(this.checkTextView, Theme.key_text_RedRegular);
+        this.checkTextView.setText(LocaleController.getString(R.string.LinkInUse));
+        this.lastNameAvailable = false;
+    }
+
+
+        public /* synthetic */ void lambda$createView$7(DialogInterface dialogInterface) {
+        boolean isUploadingImage = this.imageUpdater.isUploadingImage();
+        RLottieDrawable rLottieDrawable = this.cameraDrawable;
+        if (isUploadingImage) {
+            rLottieDrawable.setCurrentFrame(0, false);
+        } else {
+            rLottieDrawable.setCustomEndFrame(86);
+            this.avatarEditor.playAnimation();
+        }
     }
 }

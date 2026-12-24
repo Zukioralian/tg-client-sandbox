@@ -331,4 +331,9 @@ public class HintDialogCell extends FrameLayout implements Theme.Colorable {
             FileLog.e(e);
         }
     }
+
+
+        public /* synthetic */ void lambda$showPremiumBlocked$1(Object[] objArr) {
+        updatePremiumBlocked(true);
+    }
 }

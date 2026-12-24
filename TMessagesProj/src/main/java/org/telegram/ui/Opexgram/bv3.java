@@ -3,7 +3,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 public final class bv3 extends x2 {
-    public static final Parcelable.Creator<bv3> CREATOR = new na7(13);
+    public static final Parcelable.Creator<bv3> CREATOR = new na7((byte) (13));
     public final int a;
     public final int b;
     public final int c;

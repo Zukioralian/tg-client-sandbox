@@ -76,6 +76,29 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.concurrent.ConcurrentHashMap;
+import android.view.ViewParent;
+import org.telegram.ui.Opexgram.b0;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.bj;
+import org.telegram.ui.Opexgram.fi1;
+import org.telegram.ui.Opexgram.g30;
+import org.telegram.ui.Opexgram.i51;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.lg1;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.me1;
+import org.telegram.ui.Opexgram.n4;
+import org.telegram.ui.Opexgram.oz0;
+import org.telegram.ui.Opexgram.r9;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xz;
+import org.telegram.ui.Opexgram.yc1;
+import java.util.Iterator;
+import org.telegram.ui.Adapters.DialogsSearchAdapter;
+import org.telegram.ui.Adapters.FiltersView;
+import org.telegram.ui.Adapters.SearchAdapterHelper;
 
 public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 
@@ -2563,5 +2586,106 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         TLRPC.TL_messages_clickSponsoredMessage req = new TLRPC.TL_messages_clickSponsoredMessage();
         req.random_id = sponsoredPeer.random_id;
         ConnectionsManager.getInstance(currentAccount).sendRequest(req, null);
+    }
+
+
+public static void a(int p0) {
+        org.telegram.ui.Adapters.DialogsSearchAdapter.lambda$clearRecentSearch$10(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$clearRecentSearch$10(int i) {
+        try {
+            MessagesStorage.getInstance(i).getDatabase().executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$onBindViewHolder$34(ArrayList arrayList, int i, GraySectionCell graySectionCell) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (elapsedRealtime - this.lastShowMoreUpdate < 300) {
+            return;
+        }
+        this.lastShowMoreUpdate = elapsedRealtime;
+        int size = this.sponsoredPeers.size();
+        int size2 = arrayList.size();
+        int i2 = (arrayList.isEmpty() && this.sponsoredPeers.isEmpty()) ? 0 : size2 + size;
+        int min = Math.min(3, size2) + size;
+        boolean z = getItemCount() > ((this.globalSearchCollapsed ? min : i2) + i) + 1;
+        yc1 yc1Var = this.itemAnimator;
+        if (yc1Var != null) {
+            yc1Var.setAddDuration(z ? 45L : 200L);
+            this.itemAnimator.setRemoveDuration(z ? 80L : 200L);
+            this.itemAnimator.setRemoveDelay(z ? 270L : 0L);
+        }
+        this.globalSearchCollapsed = !this.globalSearchCollapsed;
+        graySectionCell.setRightTextMargin(16);
+        graySectionCell.setRightText(LocaleController.getString(this.globalSearchCollapsed ? R.string.ShowMore : R.string.ShowLess), this.globalSearchCollapsed);
+        this.showMoreHeader = null;
+        View view = (View) graySectionCell.getParent();
+        if (view instanceof RecyclerView) {
+            RecyclerView recyclerView = (RecyclerView) view;
+            int i3 = (!this.globalSearchCollapsed ? i + min : i2 + i) + 1;
+            int i4 = 0;
+            while (true) {
+                if (i4 >= recyclerView.getChildCount()) {
+                    break;
+                }
+                View childAt = recyclerView.getChildAt(i4);
+                if (recyclerView.getChildAdapterPosition(childAt) == i3) {
+                    this.showMoreHeader = childAt;
+                    break;
+                }
+                i4++;
+            }
+        }
+        int i5 = i + min;
+        int i6 = i5 + 1;
+        int max = Math.max(0, size2 - 3);
+        if (this.globalSearchCollapsed) {
+            notifyItemRangeRemoved(i6, max);
+            if (z) {
+                AndroidUtilities.runOnUIThread(new v8((Object) this, i5, (byte) 19), 350L);
+            } else {
+                notifyItemChanged(i5);
+            }
+        } else {
+            notifyItemChanged(i5);
+            notifyItemRangeInserted(i6, max);
+        }
+        Runnable runnable = this.cancelShowMoreAnimation;
+        if (runnable != null) {
+            AndroidUtilities.cancelRunOnUIThread(runnable);
+        }
+        if (!z) {
+            this.showMoreAnimation = false;
+            return;
+        }
+        this.showMoreAnimation = true;
+        i51 i51Var = new i51(this, view, (byte) 17);
+        this.cancelShowMoreAnimation = i51Var;
+        AndroidUtilities.runOnUIThread(i51Var, 400L);
+    }
+
+
+        public /* synthetic */ void lambda$searchDialogs$21(int i, TLObject tLObject, String str) {
+        if (i == this.lastSearchId && (tLObject instanceof TLRPC.messages_Messages)) {
+            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+            this.publicPostsTotalCount = messages_messages instanceof TLRPC.TL_messages_messages ? ((TLRPC.TL_messages_messages) messages_messages).messages.size() : messages_messages instanceof TLRPC.TL_messages_messagesSlice ? ((TLRPC.TL_messages_messagesSlice) messages_messages).count : 0;
+            this.publicPostsLastRate = messages_messages.next_rate;
+            this.publicPostsHashtag = str;
+            MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
+            for (int i2 = 0; i2 < messages_messages.messages.size(); i2++) {
+                this.publicPosts.add(new MessageObject(this.currentAccount, messages_messages.messages.get(i2), false, true));
+            }
+            DialogsSearchAdapterDelegate dialogsSearchAdapterDelegate = this.delegate;
+            if (dialogsSearchAdapterDelegate != null) {
+                dialogsSearchAdapterDelegate.searchStateChanged(this.waitingResponseCount > 0, true);
+            }
+            notifyDataSetChanged();
+        }
     }
 }

@@ -92,6 +92,30 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.Locale;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.a0;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.r10;
+import org.telegram.ui.Opexgram.v10;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.x4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.Charts.data.ChartData;
+import org.telegram.ui.ChatEditActivity;
+import org.telegram.ui.Stars.BotStarsActivity;
+import org.telegram.ui.Stars.StarsIntroActivity;
+import org.telegram.utils.glass.GlassEngine;
+import org.telegram.ui.Opexgram.o10;
 
 public class BotStarsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1192,5 +1216,37 @@ public class BotStarsActivity extends BaseFragment implements NotificationCenter
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void E(org.telegram.ui.Stars.BotStarsActivity p0, android.content.Context p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$createView$6(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$createView$6(Context context, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o(this, tLObject, context));
+    }
+
+
+        public /* synthetic */ void lambda$createView$1(View view, boolean z) {
+        this.balanceEditTextContainer.animateSelection(z ? 1.0f : 0.0f);
+    }
+
+
+        public /* synthetic */ boolean lambda$createView$2(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 5) {
+            return false;
+        }
+        withdraw();
+        return true;
+    }
+
+
+        public /* synthetic */ void lambda$createView$5(TLObject tLObject, Context context) {
+        if (tLObject instanceof TLRPC.TL_payments_starsRevenueAdsAccountUrl) {
+            Browser.openUrl(context, ((TLRPC.TL_payments_starsRevenueAdsAccountUrl) tLObject).url);
+        }
+        AndroidUtilities.runOnUIThread(new o10(this, (byte) 5), 1000L);
     }
 }

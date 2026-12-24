@@ -34,6 +34,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Locale;
 import java.util.concurrent.ConcurrentHashMap;
+import org.telegram.SQLite.SQLiteDatabase;
+import org.telegram.ui.Opexgram.oj5;
+import org.telegram.ui.Opexgram.zl5;
 
 public class SecretChatHelper extends BaseController {
 
@@ -2063,6 +2066,149 @@ public class SecretChatHelper extends BaseController {
             progressDialog.show();
         } catch (Exception e) {
             //don't promt
+        }
+    }
+
+
+        public /* synthetic */ void lambda$resendMessages$15(long j, TLRPC.EncryptedChat encryptedChat, long j2) {
+        byte b = 2;
+        byte b2 = 1;
+        TLRPC.EncryptedChat encryptedChat2;
+        byte b3;
+        byte b4;
+        long j3;
+        ArrayList<TLRPC.Message> arrayList;
+        SQLiteCursor sQLiteCursor;
+        TLRPC.Message createDeleteMessage;
+        TLRPC.EncryptedChat encryptedChat3 = encryptedChat;
+        try {
+            long j4 = 0;
+            long j5 = (encryptedChat3.admin_id == getUserConfig().getClientUserId() && (j & 1) == 0) ? j + 1 : j;
+            if (j5 <= j2) {
+                int i = (int) j5;
+                int i2 = (int) j2;
+                SQLiteDatabase database = getMessagesStorage().getDatabase();
+                Locale locale = Locale.US;
+                SQLiteCursor queryFinalized = database.queryFinalized("SELECT uid FROM requested_holes WHERE uid = " + encryptedChat3.id + " AND ((seq_out_start >= " + i + " AND " + i + " <= seq_out_end) OR (seq_out_start >= " + i2 + " AND " + i2 + " <= seq_out_end))", new Object[0]);
+                boolean next = queryFinalized.next();
+                queryFinalized.dispose();
+                if (next) {
+                    return;
+                }
+                long makeEncryptedDialogId = DialogObject.makeEncryptedDialogId(encryptedChat3.id);
+                SparseArray sparseArray = new SparseArray();
+                ArrayList<TLRPC.Message> arrayList2 = new ArrayList<>();
+                while (j5 <= j2) {
+                    sparseArray.put((int) j5, null);
+                    j5 += 2;
+                }
+                SQLiteDatabase database2 = getMessagesStorage().getDatabase();
+                Locale locale2 = Locale.US;
+                SQLiteCursor sQLiteCursor2 = database2.queryFinalized("SELECT m.data, r.random_id, s.seq_in, s.seq_out, m.ttl, s.mid FROM messages_seq as s LEFT JOIN randoms_v2 as r ON r.mid = s.mid LEFT JOIN messages_v2 as m ON m.mid = s.mid WHERE m.uid = " + makeEncryptedDialogId + " AND m.out = 1 AND s.seq_out >= " + i + " AND s.seq_out <= " + i2 + " ORDER BY seq_out ASC", new Object[0]);
+                while (true) {
+                    b = 2;
+                    b2 = 1;
+                    if (!sQLiteCursor2.next()) {
+                        break;
+                    }
+                    long longValue = sQLiteCursor2.longValue(1);
+                    if (longValue == j4) {
+                        longValue = Utilities.random.nextLong();
+                    }
+                    long j6 = longValue;
+                    int intValue = sQLiteCursor2.intValue(2);
+                    int intValue2 = sQLiteCursor2.intValue(3);
+                    int intValue3 = sQLiteCursor2.intValue(5);
+                    NativeByteBuffer byteBufferValue = sQLiteCursor2.byteBufferValue(0);
+                    if (byteBufferValue != null) {
+                        createDeleteMessage = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                        createDeleteMessage.readAttachPath(byteBufferValue, getUserConfig().clientUserId);
+                        byteBufferValue.reuse();
+                        createDeleteMessage.random_id = j6;
+                        j3 = makeEncryptedDialogId;
+                        createDeleteMessage.dialog_id = j3;
+                        createDeleteMessage.seq_in = intValue;
+                        createDeleteMessage.seq_out = intValue2;
+                        createDeleteMessage.ttl = sQLiteCursor2.intValue(4);
+                        sQLiteCursor = sQLiteCursor2;
+                        arrayList = arrayList2;
+                    } else {
+                        j3 = makeEncryptedDialogId;
+                        arrayList = arrayList2;
+                        sQLiteCursor = sQLiteCursor2;
+                        createDeleteMessage = createDeleteMessage(intValue3, intValue2, intValue, j6, encryptedChat3);
+                    }
+                    arrayList.add(createDeleteMessage);
+                    sparseArray.remove(intValue2);
+                    encryptedChat3 = encryptedChat;
+                    arrayList2 = arrayList;
+                    sQLiteCursor2 = sQLiteCursor;
+                    makeEncryptedDialogId = j3;
+                    j4 = 0;
+                }
+                ArrayList<TLRPC.Message> arrayList3 = arrayList2;
+                sQLiteCursor2.dispose();
+                if (sparseArray.size() != 0) {
+                    int i3 = 0;
+                    while (i3 < sparseArray.size()) {
+                        byte b5 = b;
+                        int keyAt = sparseArray.keyAt(i3);
+                        arrayList3.add(createDeleteMessage(getUserConfig().getNewMessageId(), keyAt, keyAt + 1, Utilities.random.nextLong(), encryptedChat));
+                        i3++;
+                        b = b5;
+                    }
+                    encryptedChat2 = encryptedChat;
+                    b3 = b;
+                    b4 = b2;
+                    getUserConfig().saveConfig(false);
+                } else {
+                    encryptedChat2 = encryptedChat;
+                    b3 = 2;
+                    b4 = 1;
+                }
+                Collections.sort(arrayList3, new oj5(b3));
+                ArrayList<TLRPC.EncryptedChat> arrayList4 = new ArrayList<>();
+                arrayList4.add(encryptedChat2);
+                AndroidUtilities.runOnUIThread(new zl5(this, arrayList3, b4));
+                getSendMessagesHelper().processUnsentMessages(arrayList3, null, new ArrayList<>(), new ArrayList<>(), arrayList4);
+                SQLiteDatabase database3 = getMessagesStorage().getDatabase();
+                Locale locale3 = Locale.US;
+                database3.executeFast("REPLACE INTO requested_holes VALUES(" + encryptedChat2.id + ", " + i + ", " + i2 + ")").stepThis().dispose();
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$startSecretChat$24(Context context, AlertDialog alertDialog) {
+        try {
+            if (((Activity) context).isFinishing()) {
+                return;
+            }
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processUpdateEncryption$1(TLRPC.Dialog dialog, long j) {
+        if (dialog.folder_id == 1) {
+            SharedPreferences.Editor edit = MessagesController.getNotificationsSettings(this.currentAccount).edit();
+            edit.putBoolean("dialog_bar_archived" + j, true);
+            edit.commit();
+        }
+        getMessagesController().dialogs_dict.k(dialog.id, dialog);
+        getMessagesController().allDialogs.add(dialog);
+        getMessagesController().sortDialogs(null);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogsNeedReload, new Object[0]);
+    }
+
+
+        public /* synthetic */ void lambda$declineSecretChat$20(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (j != 0) {
+            getMessagesStorage().removePendingTask(j);
         }
     }
 }

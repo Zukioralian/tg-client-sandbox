@@ -100,6 +100,27 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.function.Consumer;
+import org.telegram.ui.Opexgram.b34;
+import org.telegram.ui.Opexgram.bj;
+import org.telegram.ui.Opexgram.dt3;
+import org.telegram.ui.Opexgram.e24;
+import org.telegram.ui.Opexgram.gd;
+import org.telegram.ui.Opexgram.gk3;
+import org.telegram.ui.Opexgram.j24;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.mo;
+import org.telegram.ui.Opexgram.o13;
+import org.telegram.ui.Opexgram.u04;
+import org.telegram.ui.Opexgram.ut8;
+import org.telegram.ui.Opexgram.wq2;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xt3;
+import org.telegram.ui.Opexgram.zh4;
+import j$.util.Comparator$CC;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.tgnet.TLObject;
+import org.webrtc.MediaStreamTrack;
+import org.telegram.messenger.R;
 
 public class NotificationsController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -6501,6 +6522,259 @@ public class NotificationsController extends BaseController implements Notificat
             return ForumUtilities.getMonoForumTitle(currentAccount, chat);
         } else {
             return chat.title;
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$dismissNotification$38() {
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.pushMessagesUpdated, new Object[0]);
+    }
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$forceShowPopupForReply$7(ArrayList arrayList) {
+        this.popupReplyMessages = arrayList;
+        Intent intent = new Intent(ApplicationLoader.applicationContext, (Class<?>) PopupNotificationActivity.class);
+        intent.putExtra("force", true);
+        intent.putExtra("currentAccount", this.currentAccount);
+        intent.setFlags(268763140);
+        ApplicationLoader.applicationContext.startActivity(intent);
+        ApplicationLoader.applicationContext.sendBroadcast(new Intent("android.intent.action.CLOSE_SYSTEM_DIALOGS"));
+    }
+
+
+
+
+        public static /* synthetic */ void lambda$loadTopicsNotificationsExceptions$54(Consumer consumer, HashSet hashSet) {
+        if (consumer != null) {
+            consumer.x(hashSet);
+        }
+    }
+
+
+        public void lambda$deleteNotificationChannel$43(long j, long j2, int i) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            try {
+                SharedPreferences notificationsSettings = getAccountInstance().getNotificationsSettings();
+                SharedPreferences.Editor edit = notificationsSettings.edit();
+                if (i == 0 || i == -1) {
+                    String str = "org.telegram.key" + j;
+                    if (j2 != 0) {
+                        str = str + ".topic" + j2;
+                    }
+                    String string = notificationsSettings.getString(str, null);
+                    if (string != null) {
+                        edit.remove(str).remove(str.concat("_s"));
+                        try {
+                            systemNotificationManager.deleteNotificationChannel(string);
+                        } catch (Exception e) {
+                            FileLog.e(e);
+                        }
+                        if (BuildVars.LOGS_ENABLED) {
+                            FileLog.d("delete channel internal ".concat(string));
+                        }
+                    }
+                }
+                if (i == 1 || i == -1) {
+                    String str2 = "org.telegram.keyia" + j;
+                    String string2 = notificationsSettings.getString(str2, null);
+                    if (string2 != null) {
+                        edit.remove(str2).remove(str2.concat("_s"));
+                        try {
+                            systemNotificationManager.deleteNotificationChannel(string2);
+                        } catch (Exception e2) {
+                            FileLog.e(e2);
+                        }
+                        if (BuildVars.LOGS_ENABLED) {
+                            FileLog.d("delete channel internal ".concat(string2));
+                        }
+                    }
+                }
+                edit.commit();
+            } catch (Exception e3) {
+                FileLog.e(e3);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$didReceivedNotification$39(String str) {
+        if (this.pendingVoiceLoads.remove(str)) {
+            showOrUpdateNotification(true);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$showExtraNotifications$46(Uri uri, File file) {
+        try {
+            ApplicationLoader.applicationContext.revokeUriPermission(uri, 1);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (file != null) {
+            try {
+                file.delete();
+            } catch (Exception e2) {
+                FileLog.e(e2);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processEditedMessages$23(m33 m33Var) {
+        long j;
+        int m = m33Var.m();
+        boolean z = false;
+        for (int i = 0; i < m; i++) {
+            m33Var.j(i);
+            ArrayList arrayList = (ArrayList) m33Var.n(i);
+            int size = arrayList.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                MessageObject messageObject = (MessageObject) arrayList.get(i2);
+                if (messageObject.isStoryReactionPush) {
+                    j = messageObject.getDialogId();
+                } else {
+                    long j2 = messageObject.messageOwner.peer_id.channel_id;
+                    j = j2 != 0 ? -j2 : 0L;
+                }
+                SparseArray sparseArray = (SparseArray) this.pushMessagesDict.f(j);
+                if (sparseArray != null) {
+                    MessageObject messageObject2 = (MessageObject) sparseArray.get(messageObject.getId());
+                    if (messageObject2 != null && (messageObject2.isReactionPush || messageObject2.isStoryReactionPush)) {
+                        messageObject2 = null;
+                    }
+                    if (messageObject2 != null) {
+                        sparseArray.put(messageObject.getId(), messageObject);
+                        int indexOf = this.pushMessages.indexOf(messageObject2);
+                        if (indexOf >= 0) {
+                            this.pushMessages.set(indexOf, messageObject);
+                        }
+                        int indexOf2 = this.delayedPushMessages.indexOf(messageObject2);
+                        if (indexOf2 >= 0) {
+                            this.delayedPushMessages.set(indexOf2, messageObject);
+                        }
+                        z = true;
+                    }
+                }
+            }
+        }
+        if (z) {
+            showOrUpdateNotification(false);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadTopicsNotificationsExceptions$55(long j, Consumer consumer) {
+        HashSet hashSet = new HashSet();
+        Iterator<Map.Entry<String, ?>> it = MessagesController.getNotificationsSettings(this.currentAccount).getAll().entrySet().iterator();
+        while (it.hasNext()) {
+            String key = it.next().getKey();
+            if (key.startsWith("notify2_" + j)) {
+                Integer parseInt = Utilities.parseInt(key.replace("notify2_" + j, ""));
+                int intValue = parseInt.intValue();
+                if (intValue != 0 && getMessagesController().isDialogMuted(j, intValue) != getMessagesController().isDialogMuted(j, 0L)) {
+                    hashSet.add(parseInt);
+                }
+            }
+        }
+        AndroidUtilities.runOnUIThread(new xt3(consumer, hashSet, (byte) 22));
+    }
+
+
+        public void lambda$deleteNotificationChannelGlobal$44(int i, int i2) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            try {
+                SharedPreferences notificationsSettings = getAccountInstance().getNotificationsSettings();
+                SharedPreferences.Editor edit = notificationsSettings.edit();
+                if (i2 == 0 || i2 == -1) {
+                    String str = i == 2 ? "channels" : i == 0 ? "groups" : i == 3 ? "stories" : (i == 4 || i == 5) ? "reactions" : "private";
+                    String string = notificationsSettings.getString(str, null);
+                    if (string != null) {
+                        edit.remove(str).remove(str.concat("_s"));
+                        try {
+                            systemNotificationManager.deleteNotificationChannel(string);
+                        } catch (Exception e) {
+                            FileLog.e(e);
+                        }
+                        if (BuildVars.LOGS_ENABLED) {
+                            FileLog.d("delete channel global internal ".concat(string));
+                        }
+                    }
+                }
+                if (i2 == 1 || i2 == -1) {
+                    String str2 = i == 2 ? "channels_ia" : i == 0 ? "groups_ia" : i == 3 ? "stories_ia" : (i == 4 || i == 5) ? "reactions_ia" : "private_ia";
+                    String string2 = notificationsSettings.getString(str2, null);
+                    if (string2 != null) {
+                        edit.remove(str2).remove(str2.concat("_s"));
+                        try {
+                            systemNotificationManager.deleteNotificationChannel(string2);
+                        } catch (Exception e2) {
+                            FileLog.e(e2);
+                        }
+                        if (BuildVars.LOGS_ENABLED) {
+                            FileLog.d("delete channel global internal ".concat(string2));
+                        }
+                    }
+                }
+                edit.remove(i == 2 ? "overwrite_channel" : i == 0 ? "overwrite_group" : i == 3 ? "overwrite_stories" : (i == 4 || i == 5) ? "overwrite_reactions" : "overwrite_private");
+                edit.commit();
+            } catch (Exception e3) {
+                FileLog.e(e3);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processNewMessages$26(ArrayList arrayList, int i) {
+        this.popupMessages.addAll(0, arrayList);
+        if (ApplicationLoader.mainInterfacePaused || !ApplicationLoader.isScreenOn) {
+            if (i == 3 || ((i == 1 && ApplicationLoader.isScreenOn) || (i == 2 && !ApplicationLoader.isScreenOn))) {
+                Intent intent = new Intent(ApplicationLoader.applicationContext, (Class<?>) PopupNotificationActivity.class);
+                intent.setFlags(268763140);
+                try {
+                    ApplicationLoader.applicationContext.startActivity(intent);
+                } catch (Throwable unused) {
+                }
+            }
+        }
+    }
+
+
+        public void lambda$showTonConnectNotification$2(String str, long j) {
+        if (getUserConfig().isClientActivated()) {
+            if (SharedConfig.showNotificationsForAllAccounts || this.currentAccount == UserConfig.selectedAccount) {
+                try {
+                    String str2 = "wallet_tonconnect_" + this.currentAccount;
+                    if (Build.VERSION.SDK_INT >= 26) {
+                        NotificationManager notificationManager2 = systemNotificationManager;
+                        gd.g();
+                        notificationManager2.createNotificationChannel(new NotificationChannel(str2, "TON Connect", 3));
+                    }
+                    String string = (TextUtils.isEmpty(str) || (AndroidUtilities.needShowPasscode() || SharedConfig.isWaitingForPasscodeEnter || !getAccountInstance().getNotificationsSettings().getBoolean("EnablePreviewAll", true))) ? LocaleController.getString(R.string.NotificationWalletTonConnectRequest) : LocaleController.formatString(R.string.NotificationWalletTonConnectRequestDapp, str);
+                    Intent intent = new Intent(ApplicationLoader.applicationContext, (Class<?>) LaunchActivity.class);
+                    intent.setAction("android.intent.action.VIEW");
+                    intent.setData(Uri.parse("tg://resolve?domain=sendgrams"));
+                    intent.putExtra("currentAccount", this.currentAccount);
+                    intent.addFlags(67108864);
+                    PendingIntent activity = PendingIntent.getActivity(ApplicationLoader.applicationContext, this.currentAccount, intent, 201326592);
+                    j24 j24Var = new j24(ApplicationLoader.applicationContext, str2);
+                    j24Var.F.icon = R.drawable.notification;
+                    j24Var.e = j24.c(LocaleController.getString(R.string.AppName));
+                    j24Var.f = j24.c(string);
+                    e24 e24Var = new e24((byte) 0);
+                    e24Var.f = j24.c(string);
+                    j24Var.j(e24Var);
+                    j24Var.u = "event";
+                    j24Var.x = 0;
+                    j24Var.F.when = j;
+                    j24Var.f(16, true);
+                    j24Var.g = activity;
+                    notificationManager.e("wallet_tonconnect", this.currentAccount, j24Var.b());
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            }
         }
     }
 }

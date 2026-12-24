@@ -15,7 +15,7 @@ import java.math.RoundingMode;
 import java.util.List;
 
 public final class np implements fn {
-    public static final db6 k = n19.a(new mp(0));
+    public static final db6 k = n19.a(new mp((byte) (0)));
     public final Context a;
     public final wv3 b;
     public final ya1 c;

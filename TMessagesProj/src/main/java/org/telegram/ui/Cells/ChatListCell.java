@@ -19,6 +19,7 @@ import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RadioButton;
+import android.view.View;
 
 public class ChatListCell extends LinearLayout {
 
@@ -136,5 +137,13 @@ public class ChatListCell extends LinearLayout {
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         super.onMeasure(MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(123), MeasureSpec.EXACTLY));
+    }
+
+
+        public /* synthetic */ void lambda$new$0(boolean z, View view) {
+        for (int i = 0; i < 2; i++) {
+            this.listView[i].button.setChecked(this.listView[i] == view, true);
+        }
+        didSelectChatType(z);
     }
 }

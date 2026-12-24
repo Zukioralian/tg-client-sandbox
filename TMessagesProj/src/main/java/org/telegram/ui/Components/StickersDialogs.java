@@ -40,6 +40,16 @@ import org.telegram.ui.Stories.DarkThemeResourceProvider;
 import org.telegram.ui.Stories.recorder.EmojiBottomSheet;
 
 import java.util.ArrayList;
+import android.text.Spanned;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.c16;
+import org.telegram.ui.Opexgram.uj;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.y9;
+import org.telegram.ui.Opexgram.ya;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 
 public class StickersDialogs {
     private static int getThemedColor(int key, Theme.ResourcesProvider resourcesProvider) {
@@ -282,5 +292,54 @@ public class StickersDialogs {
         view.getLocationInWindow(pos);
         popupWindow.showAtLocation(view, 0, pos[0] + (view.getMeasuredWidth() / 2) - (previewMenu.getMeasuredWidth() / 2), pos[1] + (view.getMeasuredHeight() / 2) - (previewMenu.getMeasuredHeight() / 2));
         popupWindow.dimBehind();
+    }
+
+
+public static void b(org.telegram.ui.Components.EditTextBoldCursor p0, org.telegram.messenger.Utilities.Callback2 p1, android.content.Context p2, boolean p3, org.telegram.ui.ActionBar.AlertDialog p4, int p5) {
+        org.telegram.ui.Components.StickersDialogs.lambda$showNameEditorDialog$2(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$showNameEditorDialog$2(EditTextBoldCursor editTextBoldCursor, Utilities.Callback2 callback2, Context context, boolean z, AlertDialog alertDialog, int i) {
+        String trim = editTextBoldCursor.getText().toString().trim();
+        if (TextUtils.isEmpty(trim) || TextUtils.isEmpty(AndroidUtilities.translitSafe(trim.toString()))) {
+            editTextBoldCursor.setErrorText(".");
+            AndroidUtilities.shakeViewSpring(editTextBoldCursor, -6.0f);
+            BotWebViewVibrationEffect.APP_ERROR.vibrate();
+            AndroidUtilities.showKeyboard(editTextBoldCursor);
+            return;
+        }
+        AndroidUtilities.hideKeyboard(editTextBoldCursor);
+        if (callback2 == null) {
+            return;
+        }
+        AlertDialog alertDialog2 = new AlertDialog(context, 3, z ? null : new DarkThemeResourceProvider());
+        alertDialog2.showDelayed(250L);
+        callback2.run(trim, new ck5(alertDialog2, alertDialog, editTextBoldCursor, (byte) 6));
+    }
+
+
+        public static /* synthetic */ void lambda$showNameEditorDialog$1(AlertDialog alertDialog, AlertDialog alertDialog2, EditTextBoldCursor editTextBoldCursor, Boolean bool) {
+        alertDialog.dismiss();
+        if (bool.booleanValue()) {
+            alertDialog2.dismiss();
+            return;
+        }
+        editTextBoldCursor.setErrorText(".");
+        AndroidUtilities.shakeViewSpring(editTextBoldCursor, -6.0f);
+        BotWebViewVibrationEffect.APP_ERROR.vibrate();
+        AndroidUtilities.showKeyboard(editTextBoldCursor);
+    }
+
+
+        public static /* synthetic */ void lambda$showAddStickerDialog$12(ActionBarPopupWindow actionBarPopupWindow, ArrayList arrayList, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, BaseFragment baseFragment, Theme.ResourcesProvider resourcesProvider, View view) {
+        int intValue = ((Integer) view.getTag()).intValue();
+        actionBarPopupWindow.dismiss();
+        if (((Integer) arrayList.get(intValue)).intValue() == 1) {
+            openStickerPickerDialog(tL_messages_stickerSet, baseFragment, resourcesProvider);
+        } else {
+            ((ChatActivity) baseFragment).openAttachMenuForCreatingSticker();
+            ContentPreviewViewer.getInstance().setStickerSetForCustomSticker(tL_messages_stickerSet);
+        }
     }
 }

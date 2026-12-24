@@ -124,6 +124,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Objects;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.v20;
 
 public class CacheControlActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3279,5 +3281,29 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+        public /* synthetic */ void lambda$cleanupDialogFiles$25(AlertDialog alertDialog) {
+        FileLoader.getInstance(this.currentAccount).checkCurrentDownloadsFiles();
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$cleanupFoldersInternal$13(Utilities.Callback2 callback2, int[] iArr, int i, Float f) {
+        float f2 = i;
+        callback2.run(Float.valueOf((fv8.a(f.floatValue(), 0.0f, 1.0f) * (1.0f / f2)) + (iArr[0] / f2)), Boolean.FALSE);
+    }
+
+
+        public /* synthetic */ void lambda$cleanupDialogFiles$26(ArrayList arrayList, AlertDialog alertDialog) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((CacheModel.FileInfo) arrayList.get(i)).file.delete();
+        }
+        AndroidUtilities.runOnUIThread(new v20(this, alertDialog, (byte) 10));
     }
 }

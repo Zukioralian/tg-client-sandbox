@@ -105,4 +105,12 @@ public class SelectPeerView extends FrameLayout {
         }
     }
 
+
+
+        public /* synthetic */ void lambda$setShowing$0(boolean z) {
+        if (z) {
+            return;
+        }
+        setVisibility(8);
+    }
 }

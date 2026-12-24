@@ -75,6 +75,21 @@ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.gq0;
+import org.telegram.ui.Opexgram.hn2;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.mn2;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.rr1;
+import org.telegram.ui.Opexgram.s47;
+import org.telegram.ui.Opexgram.uk1;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.x01;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.FilterCreateActivity;
+import org.telegram.ui.FiltersSetupActivity;
 
 public class FiltersSetupActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -260,13 +275,13 @@ public class FiltersSetupActivity extends BaseFragment implements NotificationCe
             info.setText(addButton.getText());
             info.setClassName("android.widget.Button");
         }
-    
+
         @Override
         public void updateColors() {
             try {
                 addButton.setProgressColor(Theme.getColor(Theme.key_featuredStickers_buttonProgress));
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -1403,5 +1418,15 @@ public class FiltersSetupActivity extends BaseFragment implements NotificationCe
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+public static void m(org.telegram.ui.FiltersSetupActivity p0, org.telegram.tgnet.TLRPC.TL_messages_toggleDialogFilterTags p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$createView$4(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$createView$4(TLRPC.TL_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new uk1(this, tL_messages_toggleDialogFilterTags, (byte) 28));
     }
 }

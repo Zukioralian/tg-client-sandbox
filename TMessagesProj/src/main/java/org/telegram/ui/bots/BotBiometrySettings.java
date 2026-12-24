@@ -29,6 +29,9 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.ui.bots.BotBiometry;
 
 public class BotBiometrySettings extends BaseFragment {
 
@@ -102,4 +105,9 @@ public class BotBiometrySettings extends BaseFragment {
         return false;
     }
 
+
+
+public static void f(org.telegram.ui.bots.BotBiometrySettings p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
+    }
 }

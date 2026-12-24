@@ -3373,7 +3373,14 @@ public class RichMessageLayout {
         public boolean isAttached() {
             return this.view != null;
         }
-    }
+
+
+            public /* synthetic */ void lambda$drawFade$1(View view, int i, Canvas canvas) {
+            SpoilerEffect.renderWithRipple(view, false, i, 0, this.spoilersPatchedTextLayout, 0, this.layout, this.spoilers, canvas, false);
+            SquigglyLinesSpan.drawOnText(canvas, this.layout);
+            AnimatedEmojiSpan.drawAnimatedEmojis(canvas, this.layout, this.animatedEmojiStack, 0.0f, this.spoilers, 0.0f, 0.0f, 0.0f, 1.0f);
+        }
+}
 
     public static class RichTextBlock extends RichBlock {
 
@@ -10372,5 +10379,18 @@ public class RichMessageLayout {
             @Override
             public CharSequence getText() { return inner.getText(); }
         }
+
+
+            public /* synthetic */ void lambda$onTouchEvent$0() {
+            RichMessageLayout richMessageLayout = this.layout;
+            if (richMessageLayout == null || !richMessageLayout.isPressingLink()) {
+                this.textSelectionHelper.trySelect(this);
+            }
+        }
+}
+
+
+        public static /* synthetic */ int lambda$quotesFor$0(QuoteBackground quoteBackground, QuoteBackground quoteBackground2) {
+        return quoteBackground.level - quoteBackground2.level;
     }
 }

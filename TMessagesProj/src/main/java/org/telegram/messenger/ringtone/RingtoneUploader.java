@@ -99,4 +99,15 @@ public class RingtoneUploader implements NotificationCenter.NotificationCenterDe
             });
         }
     }
+
+
+        public /* synthetic */ void lambda$error$2(TLRPC.TL_error tL_error) {
+        if (tL_error.text.equals("RINGTONE_DURATION_TOO_LONG")) {
+            NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 4, LocaleController.formatString("TooLongError", R.string.TooLongError, new Object[0]), LocaleController.formatString("ErrorRingtoneDurationTooLong", R.string.ErrorRingtoneDurationTooLong, Integer.valueOf(MessagesController.getInstance(this.currentAccount).config.ringtoneDurationMax.get())));
+        } else if (tL_error.text.equals("RINGTONE_SIZE_TOO_BIG")) {
+            NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 4, LocaleController.formatString("TooLargeError", R.string.TooLargeError, new Object[0]), LocaleController.formatString("ErrorRingtoneSizeTooBig", R.string.ErrorRingtoneSizeTooBig, Integer.valueOf(MessagesController.getInstance(this.currentAccount).config.ringtoneSizeMax.get() / 1024)));
+        } else {
+            NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 4, LocaleController.formatString("InvalidFormatError", R.string.InvalidFormatError, new Object[0]), LocaleController.getString(R.string.ErrorRingtoneInvalidFormat));
+        }
+    }
 }

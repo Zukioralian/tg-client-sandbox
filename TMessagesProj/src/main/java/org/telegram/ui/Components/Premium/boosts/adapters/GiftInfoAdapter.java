@@ -254,4 +254,9 @@ public abstract class GiftInfoAdapter extends RecyclerListView.SelectionAdapter 
     public int getItemCount() {
         return 5;
     }
+
+
+        public /* synthetic */ void lambda$onBindViewHolder$3(View view) {
+        dismiss();
+    }
 }

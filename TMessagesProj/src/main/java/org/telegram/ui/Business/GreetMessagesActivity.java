@@ -36,6 +36,8 @@ import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalRecyclerView;
 
 import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.w80;
 
 public class GreetMessagesActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -341,5 +343,18 @@ public class GreetMessagesActivity extends BaseFragment implements NotificationC
     @Override
     public boolean isSupportEdgeToEdge() {
         return true;
+    }
+
+
+        public /* synthetic */ void lambda$processDone$1(TLRPC.TL_error tL_error, TLObject tLObject) {
+        if (tL_error != null) {
+            this.doneButton.setLoading(false, true);
+            BulletinFactory.showError(tL_error);
+        } else if (!(tLObject instanceof TLRPC.TL_boolFalse)) {
+            finishFragment();
+        } else {
+            this.doneButton.setLoading(false, true);
+            w80.w(BulletinFactory.of(this), R.string.UnknownError);
+        }
     }
 }

@@ -197,7 +197,7 @@ public abstract class ik7 {
                         if (i43 < qxVar.b) {
                             boolean d4 = qxVar.d(i43);
                             i43++;
-                            i4 = d4;
+                            i4 = d4 ? 1 : 0;
                         } else {
                             i4 = i2;
                         }

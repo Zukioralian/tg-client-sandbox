@@ -170,6 +170,12 @@ import java.util.HashMap;
 import java.util.HashSet;
 
 import me.vkryl.core.BitwiseUtils;
+import android.app.Dialog;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.dw;
+import org.telegram.ui.Opexgram.pb0;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
 
 public class ChannelAdminLogActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -4440,5 +4446,166 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
         keys.add(Theme.key_actionBarDefaultSubtitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+        public /* synthetic */ void lambda$processSelectedOption$19(TLRPC.User user) {
+        BulletinFactory.of(this).createSimpleBulletin(R.raw.ic_ban, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.RestrictedParticipantSending, UserObject.getFirstName(user)))).show(false);
+        lambda$processSelectedOption$20();
+    }
+
+
+        public /* synthetic */ void lambda$processSelectedOption$17(TLObject tLObject) {
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            x93.t(R.string.ChannelAntiSpamFalsePositiveReported, BulletinFactory.of(this), R.raw.msg_antispam);
+        } else if (tLObject instanceof TLRPC.TL_boolFalse) {
+            x93.t(R.string.UnknownError, BulletinFactory.of(this), R.raw.error);
+        } else {
+            x93.t(R.string.UnknownError, BulletinFactory.of(this), R.raw.error);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadAdmins$21(TLRPC.TL_error tL_error, TLObject tLObject) {
+        TLRPC.ChatFull chatFull;
+        if (tL_error == null) {
+            TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
+            getMessagesController().putUsers(tL_channels_channelParticipants.users, false);
+            getMessagesController().putChats(tL_channels_channelParticipants.chats, false);
+            this.admins = tL_channels_channelParticipants.participants;
+            if (this.currentChat != null && (chatFull = getMessagesController().getChatFull(this.currentChat.id)) != null && chatFull.antispam) {
+                TLRPC.ChannelParticipant channelParticipant = new TLRPC.ChannelParticipant() { // from class: org.telegram.ui.ChannelAdminLogActivity.18
+                };
+                channelParticipant.user_id = getMessagesController().telegramAntispamUserId;
+                channelParticipant.peer = getMessagesController().getPeer(channelParticipant.user_id);
+                loadAntispamUser(getMessagesController().telegramAntispamUserId);
+                this.admins.add(0, channelParticipant);
+            }
+            Dialog dialog = this.visibleDialog;
+            if (dialog instanceof AdminLogFilterAlert2) {
+                ((AdminLogFilterAlert2) dialog).setCurrentAdmins(this.admins);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createMenu$15(org.telegram.tgnet.TLRPC.ChannelParticipant r9, java.util.ArrayList r10, java.util.ArrayList r11, java.util.ArrayList r12, java.lang.Runnable r13) {
+        /*
+            r8 = this;
+            r8.selectedParticipant = r9
+            if (r9 == 0) goto La2
+            org.telegram.tgnet.TLRPC$Peer r0 = r9.peer
+            boolean r0 = r0 instanceof org.telegram.tgnet.TLRPC.TL_peerUser
+            if (r0 == 0) goto L70
+            org.telegram.tgnet.TLRPC$Chat r0 = r8.currentChat
+            boolean r0 = org.telegram.messenger.ChatObject.isChannel(r0)
+            if (r0 == 0) goto L2f
+            org.telegram.messenger.MessagesController r0 = r8.getMessagesController()
+            org.telegram.tgnet.TLRPC$Peer r1 = r9.peer
+            long r1 = r1.user_id
+            org.telegram.tgnet.TLRPC$Chat r3 = r8.currentChat
+            long r3 = r3.id
+            org.telegram.tgnet.TLRPC$ChannelParticipant r0 = r0.getAdminInChannel(r1, r3)
+            if (r0 == 0) goto L70
+            boolean r1 = r0 instanceof org.telegram.tgnet.TLRPC.TL_channelParticipantCreator
+            if (r1 != 0) goto L66
+            org.telegram.tgnet.TLRPC$TL_chatAdminRights r0 = r0.admin_rights
+            boolean r0 = r0.manage_call
+            if (r0 == 0) goto L70
+            goto L66
+        L2f:
+            org.telegram.messenger.MessagesController r0 = r8.getMessagesController()
+            org.telegram.tgnet.TLRPC$Chat r1 = r8.currentChat
+            long r1 = r1.id
+            org.telegram.tgnet.TLRPC$ChatFull r0 = r0.getChatFull(r1)
+            if (r0 == 0) goto L70
+            org.telegram.tgnet.TLRPC$ChatParticipants r1 = r0.participants
+            if (r1 == 0) goto L70
+            java.util.ArrayList<org.telegram.tgnet.TLRPC$ChatParticipant> r1 = r1.participants
+            int r1 = r1.size()
+            r2 = 0
+        L48:
+            if (r2 >= r1) goto L70
+            org.telegram.tgnet.TLRPC$ChatParticipants r3 = r0.participants
+            java.util.ArrayList<org.telegram.tgnet.TLRPC$ChatParticipant> r3 = r3.participants
+            java.lang.Object r3 = r3.get(r2)
+            org.telegram.tgnet.TLRPC$ChatParticipant r3 = (org.telegram.tgnet.TLRPC.ChatParticipant) r3
+            long r4 = r3.user_id
+            org.telegram.tgnet.TLRPC$Peer r6 = r9.peer
+            long r6 = r6.user_id
+            int r4 = (r4 > r6 ? 1 : (r4 == r6 ? 0 : -1))
+            if (r4 != 0) goto L6d
+            boolean r0 = r3 instanceof org.telegram.tgnet.TLRPC.TL_chatParticipantAdmin
+            if (r0 != 0) goto L66
+            boolean r0 = r3 instanceof org.telegram.tgnet.TLRPC.TL_chatParticipantCreator
+            if (r0 == 0) goto L70
+        L66:
+            org.telegram.tgnet.TLRPC$Chat r0 = r8.currentChat
+            boolean r0 = r0.creator
+            if (r0 == 0) goto La2
+            goto L70
+        L6d:
+            int r2 = r2 + 1
+            goto L48
+        L70:
+            org.telegram.tgnet.TLRPC$Chat r0 = r8.currentChat
+            r1 = 6
+            boolean r0 = org.telegram.messenger.ChatObject.canUserDoAction(r0, r9, r1)
+            if (r0 != 0) goto L82
+            org.telegram.tgnet.TLRPC$Chat r8 = r8.currentChat
+            r0 = 7
+            boolean r8 = org.telegram.messenger.ChatObject.canUserDoAction(r8, r9, r0)
+            if (r8 == 0) goto L92
+        L82:
+            int r8 = org.telegram.messenger.R.string.Restrict
+            java.lang.String r8 = org.telegram.messenger.LocaleController.getString(r8)
+            r10.add(r8)
+            int r8 = org.telegram.messenger.R.drawable.msg_block2
+            r9 = 33
+            org.telegram.ui.Opexgram.w80.n(r8, r9, r11, r12)
+        L92:
+            int r8 = org.telegram.messenger.R.string.Ban
+            java.lang.String r8 = org.telegram.messenger.LocaleController.getString(r8)
+            r10.add(r8)
+            int r8 = org.telegram.messenger.R.drawable.msg_block
+            r9 = 35
+            org.telegram.ui.Opexgram.w80.n(r8, r9, r11, r12)
+        La2:
+            r13.run()
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.ChannelAdminLogActivity.lambda$createMenu$15(org.telegram.tgnet.TLRPC$ChannelParticipant, java.util.ArrayList, java.util.ArrayList, java.util.ArrayList, java.lang.Runnable):void");
+    }
+
+
+        public /* synthetic */ void lambda$createMenu$16(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, Runnable runnable, TLRPC.ChannelParticipant channelParticipant) {
+        AndroidUtilities.runOnUIThread(new dw(this, channelParticipant, arrayList, arrayList2, arrayList3, runnable, (byte) 4));
+    }
+
+
+        public void lambda$processSelectedOption$20() {
+        if (this.reloadingLastMessages) {
+            return;
+        }
+        this.reloadingLastMessages = true;
+        TLRPC.TL_channels_getAdminLog tL_channels_getAdminLog = new TLRPC.TL_channels_getAdminLog();
+        tL_channels_getAdminLog.channel = MessagesController.getInputChannel(this.currentChat);
+        tL_channels_getAdminLog.q = this.searchQuery;
+        tL_channels_getAdminLog.limit = 10;
+        tL_channels_getAdminLog.max_id = 0L;
+        tL_channels_getAdminLog.min_id = 0L;
+        TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter = this.currentFilter;
+        if (tL_channelAdminLogEventsFilter != null) {
+            tL_channels_getAdminLog.flags |= 1;
+            tL_channels_getAdminLog.events_filter = tL_channelAdminLogEventsFilter;
+        }
+        byte b = 0;
+        if (this.selectedAdmins != null) {
+            tL_channels_getAdminLog.flags |= 2;
+            for (int i = 0; i < this.selectedAdmins.m(); i++) {
+                tL_channels_getAdminLog.admins.add(MessagesController.getInstance(this.currentAccount).getInputUser((TLRPC.User) this.selectedAdmins.n(i)));
+            }
+        }
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_getAdminLog, new pb0(this, b));
     }
 }

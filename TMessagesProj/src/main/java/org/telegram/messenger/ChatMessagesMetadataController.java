@@ -7,6 +7,7 @@ import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Stories.StoriesStorage;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.tk0;
 
 public class ChatMessagesMetadataController {
 
@@ -179,5 +180,25 @@ public class ChatMessagesMetadataController {
             chatActivity.getConnectionsManager().cancelRequest(extendedMediaRequests.get(i), false);
         }
         extendedMediaRequests.clear();
+    }
+
+
+        public /* synthetic */ void lambda$loadStoriesForMessages$1(MessageObject messageObject, long j, TL_stories.StoryItem storyItem) {
+        boolean isExpiredStory = messageObject.isExpiredStory();
+        StoriesStorage.applyStory(this.chatActivity.getCurrentAccount(), j, messageObject, storyItem);
+        ArrayList<MessageObject> arrayList = new ArrayList<>();
+        messageObject.forceUpdate = true;
+        arrayList.add(messageObject);
+        this.chatActivity.getMessagesStorage().getStorageQueue().postRunnable(new tk0(this, arrayList, (byte) 26));
+        if (!isExpiredStory && messageObject.isExpiredStory() && messageObject.type == 24) {
+            this.chatActivity.updateMessages(arrayList, true);
+        } else {
+            this.chatActivity.updateMessages(arrayList, false);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadStoriesForMessages$0(ArrayList arrayList) {
+        this.chatActivity.getMessagesController().getStoriesController().getStoriesStorage().lambda$fillMessagesWithStories$13(arrayList);
     }
 }

@@ -18,6 +18,11 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import org.telegram.ui.Stories.recorder.GallerySheet;
 import org.telegram.ui.Stories.recorder.TimelineView;
+import android.view.View;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.ui.Opexgram.xr1;
+import org.telegram.ui.Components.BlurringShader;
 
 public class PhotoViewerCoverEditor extends FrameLayout {
 
@@ -141,4 +146,14 @@ public class PhotoViewerCoverEditor extends FrameLayout {
         timelineView.setVideo(false, null, 0, 0);
     }
 
+
+
+public static void b(org.telegram.ui.Components.PhotoViewerCoverEditor p0) {
+        p0.lambda$new$0();
+    }
+
+
+    public /* synthetic */ void lambda$new$0() {
+        this.gallerySheet = null;
+    }
 }

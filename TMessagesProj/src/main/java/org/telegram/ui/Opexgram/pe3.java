@@ -819,7 +819,7 @@ public final class pe3 implements xc {
         if (i == 1) {
             this.H = true;
         }
-        this.s = i;
+        this.s = (byte) (i);
     }
 
     @Override // xc

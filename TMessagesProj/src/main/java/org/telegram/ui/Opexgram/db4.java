@@ -53,8 +53,8 @@ public final class db4 extends UniversalFragment {
         if (jb4Var != null) {
             this.l.setText(jb4Var.d);
         }
-        this.actionBar.setActionBarMenuOnItemClick(new ab4(this));
-        ActionBarMenuItem addItem = this.actionBar.createMenu().addItem(1, R.drawable.ic_ab_done);
+        this.getActionBar().setActionBarMenuOnItemClick(new ab4(this));
+        ActionBarMenuItem addItem = this.getActionBar().createMenu().addItem(1, R.drawable.ic_ab_done);
         this.n = addItem;
         addItem.setContentDescription(LocaleController.getString(R.string.Done));
         this.n.setVisibility(8);

@@ -127,4 +127,11 @@ public class VoIPTimerView extends View {
         isDrawCallIcon = true;
         invalidate();
     }
+
+
+        public /* synthetic */ void lambda$new$0() {
+        if (getVisibility() == 0) {
+            updateTimer();
+        }
+    }
 }

@@ -57,6 +57,12 @@ import org.telegram.ui.Stars.StarGiftSheet;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.g;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.FileLog;
+import org.telegram.ui.Gifts.AuctionBidSheet;
+import org.telegram.ui.Gifts.GiftSheet;
 
 public class AuctionWearingSheet extends BottomSheetWithRecyclerListView implements GiftAuctionController.OnAuctionUpdateListener {
     private final TL_stars.StarGift starGift;
@@ -564,5 +570,10 @@ public class AuctionWearingSheet extends BottomSheetWithRecyclerListView impleme
             ThemeBind.colorFilter(cell.imageView, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider, PorterDuff.Mode.SRC_ATOP);
             linearLayout.addView(cell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 6, 0, 6, 14));
         }
+    }
+
+
+public static void p0(org.telegram.ui.Gifts.AuctionWearingSheet p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
     }
 }

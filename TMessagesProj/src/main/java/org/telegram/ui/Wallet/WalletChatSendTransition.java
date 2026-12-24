@@ -306,4 +306,9 @@ public final class WalletChatSendTransition {
         final ViewGroup cleanupRoot = particleRoot;
         org.telegram.messenger.AndroidUtilities.runOnUIThread(() -> cleanupRoot.removeView(overlay), 650);
     }
+
+
+        public /* synthetic */ void lambda$finish$2(ViewGroup viewGroup) {
+        viewGroup.removeView(this.overlay);
+    }
 }

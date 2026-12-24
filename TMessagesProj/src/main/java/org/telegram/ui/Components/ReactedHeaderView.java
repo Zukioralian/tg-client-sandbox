@@ -33,6 +33,8 @@ import org.telegram.ui.ActionBar.ThemeBind;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Iterator;
+import org.telegram.ui.Opexgram.n01;
 
 public class ReactedHeaderView extends FrameLayout {
     private FlickerLoadingView flickerLoadingView;
@@ -365,5 +367,32 @@ public class ReactedHeaderView extends FrameLayout {
         } else {
             super.onMeasure(widthMeasureSpec, heightMeasureSpec);
         }
+    }
+
+
+        public /* synthetic */ void lambda$onAttachedToWindow$0(List list) {
+        this.seenUsers.addAll(list);
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            UserSeen userSeen = (UserSeen) it.next();
+            int i = 0;
+            while (true) {
+                int size = this.users.size();
+                List<UserSeen> list2 = this.users;
+                if (i >= size) {
+                    list2.add(userSeen);
+                    break;
+                } else if (MessageObject.getObjectPeerId(list2.get(i).user) != MessageObject.getObjectPeerId(userSeen.user)) {
+                    i++;
+                } else if (userSeen.date > 0) {
+                    this.users.get(i).date = userSeen.date;
+                }
+            }
+        }
+        n01 n01Var = this.seenCallback;
+        if (n01Var != null) {
+            n01Var.accept(list);
+        }
+        loadReactions();
     }
 }

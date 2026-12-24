@@ -91,6 +91,29 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Calendar;
 import java.util.Locale;
+import android.graphics.Paint;
+import android.widget.TimePicker;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ti0;
+import org.telegram.ui.Opexgram.ub0;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.ChatRightsEditActivity;
+import org.telegram.ui.Opexgram.d00;
+import org.telegram.ui.Opexgram.gr0;
+import org.telegram.ui.Opexgram.kr0;
 
 public class ChatRightsEditActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2665,7 +2688,7 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
         try {
             super.onThemeColorsChanged();
             cellDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -2703,5 +2726,235 @@ public class ChatRightsEditActivity extends BaseFragment implements Notification
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_windowBackgroundWhite);
+    }
+
+
+    public /* synthetic */ void lambda$updateAsAdmin$31(ValueAnimator valueAnimator) {
+        this.asAdminT = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        FrameLayout frameLayout = this.addBotButton;
+        if (frameLayout != null) {
+            frameLayout.invalidate();
+        }
+    }
+
+
+
+
+public static void A(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ChatRightsEditActivity p2, org.telegram.ui.TwoStepVerificationActivity p3) {
+        p2.lambda$initTransfer$18(p3, p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$initTransfer$18(TwoStepVerificationActivity twoStepVerificationActivity, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.l((Object) this, (Object) tL_error, (Object) tLObject, (Object) twoStepVerificationActivity, (byte) 26));
+    }
+
+
+        public /* synthetic */ void lambda$initTransfer$19(TLRPC.TL_error tL_error, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator) {
+        int i;
+        if (tL_error == null) {
+            if (inputCheckPasswordSRP != null) {
+                this.delegate.didChangeOwner(this.currentUser);
+                removeSelfFromStack();
+                twoStepVerificationActivity.needHideProgress();
+                twoStepVerificationActivity.finishFragment();
+                return;
+            }
+            return;
+        }
+        if (getParentActivity() != null) {
+            byte b = 5;
+            if ("PASSWORD_HASH_INVALID".equals(tL_error.text)) {
+                if (inputCheckPasswordSRP == null) {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+                    if (this.isChannel) {
+                        builder.setTitle(LocaleController.getString(R.string.EditAdminChannelTransfer));
+                    } else {
+                        builder.setTitle(LocaleController.getString(R.string.EditAdminGroupTransfer));
+                    }
+                    builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.EditAdminTransferReadyAlertText, this.currentChat.title, UserObject.getFirstName(this.currentUser))));
+                    builder.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferChangeOwner), new gr0(this, b));
+                    builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+                    showDialog(builder.create());
+                    return;
+                }
+                return;
+            }
+            if (!"PASSWORD_MISSING".equals(tL_error.text) && !tL_error.text.startsWith("PASSWORD_TOO_FRESH_") && !tL_error.text.startsWith("SESSION_TOO_FRESH_")) {
+                if ("SRP_ID_INVALID".equals(tL_error.text)) {
+                    ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.getPassword(), new wd(this, twoStepVerificationActivity, (byte) 19), 8);
+                    return;
+                }
+                if (!tL_error.text.equals("CHANNELS_TOO_MUCH")) {
+                    if (twoStepVerificationActivity != null) {
+                        twoStepVerificationActivity.needHideProgress();
+                        twoStepVerificationActivity.finishFragment();
+                    }
+                    AlertsCreator.showAddUserAlert(tL_error, this, this.isChannel, this.isCommunity, tL_channels_editCreator);
+                    return;
+                }
+                if (getParentActivity() == null || AccountInstance.getInstance(this.currentAccount).getUserConfig().isPremium()) {
+                    presentFragment(new TooManyCommunitiesActivity(1));
+                    return;
+                } else {
+                    showDialog(new LimitReachedBottomSheet(this, getParentActivity(), 5, this.currentAccount, null));
+                    return;
+                }
+            }
+            if (twoStepVerificationActivity != null) {
+                twoStepVerificationActivity.needHideProgress();
+            }
+            AlertDialog.Builder builder2 = new AlertDialog.Builder(getParentActivity());
+            builder2.setTitle(LocaleController.getString(R.string.EditAdminTransferAlertTitle));
+            LinearLayout linearLayout = new LinearLayout(getParentActivity());
+            linearLayout.setPadding(AndroidUtilities.dp(24.0f), AndroidUtilities.dp(2.0f), AndroidUtilities.dp(24.0f), 0);
+            linearLayout.setOrientation(1);
+            builder2.setView(linearLayout);
+            TextView textView = new TextView(getParentActivity());
+            int i2 = Theme.key_dialogTextBlack;
+            ThemeBind.textColor(textView, i2);
+            textView.setTextSize(1, 16.0f);
+            textView.setGravity((LocaleController.isRTL ? 5 : 3) | 48);
+            if (this.isChannel) {
+                textView.setText(AndroidUtilities.replaceTags(LocaleController.formatString("EditChannelAdminTransferAlertText", R.string.EditChannelAdminTransferAlertText, UserObject.getFirstName(this.currentUser))));
+            } else {
+                textView.setText(AndroidUtilities.replaceTags(LocaleController.formatString("EditAdminTransferAlertText", R.string.EditAdminTransferAlertText, UserObject.getFirstName(this.currentUser))));
+            }
+            linearLayout.addView(textView, LayoutHelper.createLinear(-1, -2));
+            LinearLayout linearLayout2 = new LinearLayout(getParentActivity());
+            linearLayout2.setOrientation(0);
+            linearLayout.addView(linearLayout2, LayoutHelper.createLinear(-1, -2, 0.0f, 11.0f, 0.0f, 0.0f));
+            ImageView imageView = new ImageView(getParentActivity());
+            imageView.setImageResource(R.drawable.list_circle);
+            imageView.setPadding(LocaleController.isRTL ? AndroidUtilities.dp(11.0f) : 0, AndroidUtilities.dp(9.0f), LocaleController.isRTL ? 0 : AndroidUtilities.dp(11.0f), 0);
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            ThemeBind.colorFilter(imageView, i2, mode);
+            TextView textView2 = new TextView(getParentActivity());
+            ThemeBind.textColor(textView2, i2);
+            textView2.setTextSize(1, 16.0f);
+            textView2.setGravity((LocaleController.isRTL ? 5 : 3) | 48);
+            nv1.t(textView2, R.string.EditAdminTransferAlertText1);
+            if (LocaleController.isRTL) {
+                linearLayout2.addView(textView2, LayoutHelper.createLinear(-1, -2));
+                linearLayout2.addView(imageView, LayoutHelper.createLinear(-2, -2, 5));
+            } else {
+                linearLayout2.addView(imageView, LayoutHelper.createLinear(-2, -2));
+                linearLayout2.addView(textView2, LayoutHelper.createLinear(-1, -2));
+            }
+            LinearLayout linearLayout3 = new LinearLayout(getParentActivity());
+            linearLayout3.setOrientation(0);
+            linearLayout.addView(linearLayout3, LayoutHelper.createLinear(-1, -2, 0.0f, 11.0f, 0.0f, 0.0f));
+            ImageView imageView2 = new ImageView(getParentActivity());
+            imageView2.setImageResource(R.drawable.list_circle);
+            imageView2.setPadding(LocaleController.isRTL ? AndroidUtilities.dp(11.0f) : 0, AndroidUtilities.dp(9.0f), LocaleController.isRTL ? 0 : AndroidUtilities.dp(11.0f), 0);
+            ThemeBind.colorFilter(imageView2, i2, mode);
+            TextView textView3 = new TextView(getParentActivity());
+            ThemeBind.textColor(textView3, i2);
+            textView3.setTextSize(1, 16.0f);
+            textView3.setGravity((LocaleController.isRTL ? 5 : 3) | 48);
+            nv1.t(textView3, R.string.EditAdminTransferAlertText2);
+            if (LocaleController.isRTL) {
+                linearLayout3.addView(textView3, LayoutHelper.createLinear(-1, -2));
+                i = 5;
+                linearLayout3.addView(imageView2, LayoutHelper.createLinear(-2, -2, 5));
+            } else {
+                i = 5;
+                linearLayout3.addView(imageView2, LayoutHelper.createLinear(-2, -2));
+                linearLayout3.addView(textView3, LayoutHelper.createLinear(-1, -2));
+            }
+            if ("PASSWORD_MISSING".equals(tL_error.text)) {
+                builder2.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferSetPassword), new gr0(this, (byte) 6));
+                builder2.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+            } else {
+                TextView textView4 = new TextView(getParentActivity());
+                ThemeBind.textColor(textView4, i2);
+                textView4.setTextSize(1, 16.0f);
+                textView4.setGravity((LocaleController.isRTL ? i : 3) | 48);
+                textView4.setText(LocaleController.getString(R.string.EditAdminTransferAlertText3));
+                linearLayout.addView(textView4, LayoutHelper.createLinear(-1, -2, 0.0f, 11.0f, 0.0f, 0.0f));
+                builder2.setNegativeButton(LocaleController.getString(R.string.OK), null);
+            }
+            showDialog(builder2.create());
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$5(BottomSheet.Builder builder, View view) {
+        int intValue = ((Integer) view.getTag()).intValue();
+        byte b = 0;
+        if (intValue == 0) {
+            this.bannedRights.until_date = 0;
+            this.listViewAdapter.notifyItemChanged(this.untilDateRow);
+        } else if (intValue != 1) {
+            byte b2 = 2;
+            if (intValue == 2) {
+                this.bannedRights.until_date = ConnectionsManager.getInstance(this.currentAccount).getCurrentTime() + 604800;
+                this.listViewAdapter.notifyItemChanged(this.untilDateRow);
+            } else if (intValue == 3) {
+                this.bannedRights.until_date = ConnectionsManager.getInstance(this.currentAccount).getCurrentTime() + 2592000;
+                this.listViewAdapter.notifyItemChanged(this.untilDateRow);
+            } else if (intValue == 4) {
+                Calendar calendar = Calendar.getInstance();
+                try {
+                    DatePickerDialog datePickerDialog = new DatePickerDialog(getParentActivity(), new DatePickerDialog.OnDateSetListener() { // from class: jr0
+                        @Override // android.app.DatePickerDialog.OnDateSetListener
+                        public final void onDateSet(DatePicker datePicker, int i, int i2, int i3) {
+                            ChatRightsEditActivity.this.lambda$createView$2(datePicker, i, i2, i3);
+                        }
+                    }, calendar.get(1), calendar.get(2), calendar.get(5));
+                    DatePicker datePicker = datePickerDialog.getDatePicker();
+                    Calendar calendar2 = Calendar.getInstance();
+                    calendar2.setTimeInMillis(System.currentTimeMillis());
+                    calendar2.set(11, calendar2.getMinimum(11));
+                    calendar2.set(12, calendar2.getMinimum(12));
+                    calendar2.set(13, calendar2.getMinimum(13));
+                    calendar2.set(14, calendar2.getMinimum(14));
+                    datePicker.setMinDate(calendar2.getTimeInMillis());
+                    calendar2.setTimeInMillis(System.currentTimeMillis() + 31536000000L);
+                    calendar2.set(11, calendar2.getMaximum(11));
+                    calendar2.set(12, calendar2.getMaximum(12));
+                    calendar2.set(13, calendar2.getMaximum(13));
+                    calendar2.set(14, calendar2.getMaximum(14));
+                    datePicker.setMaxDate(calendar2.getTimeInMillis());
+                    datePickerDialog.setButton(-1, LocaleController.getString(R.string.Set), datePickerDialog);
+                    datePickerDialog.setButton(-2, LocaleController.getString(R.string.Cancel), new kr0(b));
+                    datePickerDialog.setOnShowListener(new d00(datePicker, b2));
+                    showDialog(datePickerDialog);
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            }
+        } else {
+            this.bannedRights.until_date = ConnectionsManager.getInstance(this.currentAccount).getCurrentTime() + 86400;
+            this.listViewAdapter.notifyItemChanged(this.untilDateRow);
+        }
+        builder.getDismissRunnable().run();
+    }
+
+
+        public /* synthetic */ void lambda$createView$2(DatePicker datePicker, int i, int i2, int i3) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.clear();
+        calendar.set(i, i2, i3);
+        final int time = (int) (calendar.getTime().getTime() / 1000);
+        try {
+            TimePickerDialog timePickerDialog = new TimePickerDialog(getParentActivity(), new TimePickerDialog.OnTimeSetListener() { // from class: lr0
+                @Override // android.app.TimePickerDialog.OnTimeSetListener
+                public final void onTimeSet(TimePicker timePicker, int i4, int i5) {
+                    ChatRightsEditActivity.this.lambda$createView$0(time, timePicker, i4, i5);
+                }
+            }, 0, 0, true);
+            timePickerDialog.setButton(-1, LocaleController.getString(R.string.Set), timePickerDialog);
+            timePickerDialog.setButton(-2, LocaleController.getString(R.string.Cancel), new kr0((byte) 1));
+            showDialog(timePickerDialog);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$0(int i, TimePicker timePicker, int i2, int i3) {
+        this.bannedRights.until_date = (i3 * 60) + (i2 * 3600) + i;
+        this.listViewAdapter.notifyItemChanged(this.untilDateRow);
     }
 }

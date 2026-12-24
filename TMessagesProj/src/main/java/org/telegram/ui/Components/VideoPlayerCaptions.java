@@ -274,4 +274,22 @@ public class VideoPlayerCaptions {
         final float y = host.getCaptionsBottom() - dp(8) - textView.getHeight();
         if (textView.getTranslationY() != y) textView.setTranslationY(y);
     }
+
+
+        public /* synthetic */ void lambda$setVideo$0(StoryCaptions[] storyCaptionsArr) {
+        if (this.captions != storyCaptionsArr[0]) {
+            return;
+        }
+        if (isWanted() && this.captions.isModelReady()) {
+            start();
+        }
+        this.host.onCaptionsStateChanged();
+    }
+
+
+        public /* synthetic */ void lambda$start$2(StoryCaptions storyCaptions) {
+        if (this.captions == storyCaptions && this.active) {
+            toggle();
+        }
+    }
 }

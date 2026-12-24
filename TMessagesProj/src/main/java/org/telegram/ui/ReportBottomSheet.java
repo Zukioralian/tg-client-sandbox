@@ -1308,4 +1308,81 @@ public class ReportBottomSheet extends BottomSheet {
         });
     }
 
+
+
+        public static /* synthetic */ void lambda$openSponsoredPeer$23(TLObject tLObject, Context context, Theme.ResourcesProvider resourcesProvider, byte[] bArr, BaseFragment baseFragment, Runnable runnable) {
+        new ReportBottomSheet(context, resourcesProvider, 0L, bArr).setReportChooseOption((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject).setListener(new AnonymousClass6(baseFragment, context, resourcesProvider, runnable)).show();
+    }
+
+
+        public /* synthetic */ void lambda$submitOption$3(TLObject tLObject, CharSequence charSequence, TLRPC.TL_error tL_error, byte[] bArr, String str) {
+        Listener listener;
+        Listener listener2;
+        if (this.viewPager.getCurrentView() instanceof Page) {
+            Page page = (Page) this.viewPager.getCurrentView();
+            if (page.button != null) {
+                page.button.setLoading(false);
+            }
+        }
+        if (tLObject == null) {
+            if (tL_error != null) {
+                if (!this.sponsored && "MESSAGE_ID_REQUIRED".equals(tL_error.text)) {
+                    ChatActivity.openReportChat(this.dialogId, charSequence.toString(), bArr, str);
+                } else if ("PREMIUM_ACCOUNT_REQUIRED".equals(tL_error.text)) {
+                    Listener listener3 = this.listener;
+                    if (listener3 != null) {
+                        listener3.onPremiumRequired();
+                    }
+                } else if ("AD_EXPIRED".equals(tL_error.text) && (listener = this.listener) != null) {
+                    listener.onReported();
+                }
+                lambda$new$0();
+                return;
+            }
+            return;
+        }
+        boolean z = tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption;
+        if (z || (tLObject instanceof TLRPC.TL_reportResultChooseOption) || (tLObject instanceof TLRPC.TL_reportResultAddComment)) {
+            ViewPagerFixed viewPagerFixed = this.viewPager;
+            viewPagerFixed.scrollToPosition(viewPagerFixed.currentPosition + 1);
+            Page page2 = (Page) this.viewPager.getViewPages()[1];
+            if (page2 != null) {
+                if (tLObject instanceof TLRPC.TL_reportResultChooseOption) {
+                    page2.setOption((TLRPC.TL_reportResultChooseOption) tLObject);
+                } else if (tLObject instanceof TLRPC.TL_reportResultAddComment) {
+                    page2.setOption((TLRPC.TL_reportResultAddComment) tLObject);
+                } else if (z) {
+                    page2.setOption((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) tLObject);
+                }
+                if (charSequence != null) {
+                    page2.setHeaderText(charSequence);
+                    return;
+                }
+                return;
+            }
+            return;
+        }
+        if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
+            MessagesController.getInstance(this.currentAccount).disableAds(false);
+            Listener listener4 = this.listener;
+            if (listener4 != null) {
+                listener4.onHidden();
+                lambda$new$0();
+                return;
+            }
+            return;
+        }
+        if (((tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) || (tLObject instanceof TLRPC.TL_reportResultReported)) && (listener2 = this.listener) != null) {
+            listener2.onReported();
+            lambda$new$0();
+        }
+    }
+
+
+                public /* synthetic */ void lambda$new$0(View view) {
+                Runnable runnable = this.onBackClickListener;
+                if (runnable != null) {
+                    runnable.run();
+                }
+            }
 }

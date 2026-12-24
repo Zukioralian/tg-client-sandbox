@@ -12,7 +12,7 @@ public final class qt0 {
 
     public qt0(HashMap hashMap) {
         this.b = hashMap;
-        for (Map.Entry entry : hashMap.entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) hashMap).entrySet()) {
             gu2 gu2Var = (gu2) entry.getValue();
             List list = (List) this.a.get(gu2Var);
             if (list == null) {

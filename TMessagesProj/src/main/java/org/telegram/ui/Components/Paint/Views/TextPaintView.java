@@ -34,6 +34,13 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.Paint.PaintTypeface;
 import org.telegram.ui.Components.Paint.Swatch;
 import org.telegram.ui.Components.RectOld;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.xu0;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Paint.Views.EntityView;
 
 public class TextPaintView extends EntityView {
 
@@ -405,7 +412,7 @@ public class TextPaintView extends EntityView {
     }
 
     public class TextViewSelectionView extends SelectionView {
-        
+
         private final Paint clearPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         public TextViewSelectionView(Context context) {
@@ -494,5 +501,10 @@ public class TextPaintView extends EntityView {
 
             canvas.restoreToCount(count);
         }
+    }
+
+
+    public /* synthetic */ void lambda$beginEditing$0() {
+        AndroidUtilities.showKeyboard(this.editText);
     }
 }

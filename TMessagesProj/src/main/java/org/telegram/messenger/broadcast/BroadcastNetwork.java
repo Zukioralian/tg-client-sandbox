@@ -6,6 +6,10 @@ import org.telegram.tgnet.tl.TL_phone;
 
 import java.util.ArrayList;
 import java.util.concurrent.Executor;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.g40;
+import org.telegram.ui.Opexgram.qg5;
+import org.telegram.ui.Opexgram.v20;
 
 /**
  * Broadcast parts and the live edge over MTProto: upload.getFile on
@@ -122,5 +126,39 @@ public final class BroadcastNetwork {
         }
         // TIME_INVALID, TIME_TOO_SMALL, any CHANNEL_INVALID, any other error
         return BroadcastController.PartAnswer.resync(responseTime);
+    }
+
+
+        public /* synthetic */ void lambda$loadPart$5(int i) {
+        connections().cancelRequest(i, true);
+    }
+
+
+        public void lambda$requestLiveEdge$1(ArrayList arrayList, BroadcastController.LiveEdgeCallback liveEdgeCallback, long j) {
+        StreamChannelsListener streamChannelsListener;
+        if (arrayList != null && (streamChannelsListener = this.channelsListener) != null) {
+            ((RtmpStreamPlayer) ((qg5) streamChannelsListener).b).lambda$new$0(arrayList);
+        }
+        liveEdgeCallback.onLiveEdge(j);
+    }
+
+
+        public /* synthetic */ void lambda$loadPart$4(BroadcastController.PartCallback partCallback, TLObject tLObject, TLRPC.TL_error tL_error, long j) {
+        this.executor.execute(new v20(partCallback, mapAnswer(tLObject, tL_error, j), (byte) 6));
+    }
+
+
+        public /* synthetic */ void lambda$requestLiveEdge$2(BroadcastController.LiveEdgeCallback liveEdgeCallback, TLObject tLObject, TLRPC.TL_error tL_error, long j) {
+        ArrayList<TL_phone.TL_groupCallStreamChannel> arrayList;
+        long j2 = 0;
+        if (tLObject instanceof TL_phone.groupCallStreamChannels) {
+            arrayList = ((TL_phone.groupCallStreamChannels) tLObject).channels;
+            if (!arrayList.isEmpty() && arrayList.get(0).last_timestamp_ms > 0) {
+                j2 = arrayList.get(0).last_timestamp_ms + 1000;
+            }
+        } else {
+            arrayList = null;
+        }
+        this.executor.execute(new g40((Object) this, (Object) arrayList, (Object) liveEdgeCallback, j2, (byte) 0));
     }
 }

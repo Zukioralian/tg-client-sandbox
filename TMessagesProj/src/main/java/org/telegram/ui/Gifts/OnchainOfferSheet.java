@@ -334,4 +334,12 @@ public class OnchainOfferSheet extends BottomSheet {
             AndroidUtilities.showKeyboard(amountField);
         }, 50);
     }
+
+
+        public static /* synthetic */ void lambda$new$2(View view) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            safeLastFragment.presentFragment(new WalletActivity());
+        }
+    }
 }

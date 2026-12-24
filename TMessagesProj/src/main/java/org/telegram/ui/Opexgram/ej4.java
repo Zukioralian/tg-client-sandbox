@@ -814,7 +814,7 @@ public final class ej4 {
         boolean z = aj4Var2 != null && this.M && this.F;
         this.t = z;
         this.u = 0.0f;
-        this.r = (int) (z ? 250L : 360L);
+        this.r = (short) ((int) (z ? 250L : 360L));
         if (aj4Var2 == null) {
             j = 0;
         }

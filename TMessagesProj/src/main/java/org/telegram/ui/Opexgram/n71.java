@@ -256,7 +256,7 @@ public final class n71 implements re3, zq5 {
                 s02Var3.a = k;
                 s02Var3.s = ev3.n("application/x-emsg");
                 s02Var3.m = l;
-                t02[] t02VarArr6 = new t02[z3];
+                t02[] t02VarArr6 = new t02[1];
                 t02VarArr6[0] = new t02(s02Var3);
                 bm6VarArr[i24] = new bm6(k, t02VarArr6);
                 m71 m71Var = new m71(5, 1, iArr7, i26, -1, -1, -1, -1, null);
@@ -430,6 +430,7 @@ public final class n71 implements re3, zq5 {
         long j2;
         boolean z2;
         boolean z3;
+        boolean r13;
         is1[] is1VarArr2 = is1VarArr;
         int[] iArr4 = new int[is1VarArr2.length];
         int i6 = 0;
@@ -521,16 +522,16 @@ public final class n71 implements re3, zq5 {
                             z = z;
                             while (i15 < m71Var.h) {
                                 m71[] m71VarArr = this.r;
-                                boolean z4 = z == true ? 1 : 0;
+                                boolean z4 = z;
                                 t02 t02Var = m71VarArr[m71Var.g + i15].i;
                                 if (t02Var != null) {
                                     p.c(t02Var);
                                 }
                                 i15++;
-                                z = z4 ? 1 : 0;
+                                z = z4;
                             }
                         }
-                        int i16 = z;
+                        int i16 = z ? 1 : 0;
                         gb5 f = p.f();
                         int i17 = i4 + f.d;
                         int i18 = i12;
@@ -597,12 +598,12 @@ public final class n71 implements re3, zq5 {
                             for (int i25 = i14; i25 < is1Var2.length(); i25++) {
                                 t02 t02Var3 = ((xc5) f3.get(is1Var2.j(i25))).a;
                                 if (!ev3.a(t02Var3.t, t02Var3.l)) {
-                                    r13 = i16;
+                                    r13 = i16 != 0;
                                     break;
                                 }
                             }
                         }
-                        r13 = i14;
+                        r13 = i14 != 0;
                         ni3 ni3Var = this.b;
                         ty2 ty2Var = this.l;
                         j71 j71Var3 = this.G;
@@ -621,36 +622,27 @@ public final class n71 implements re3, zq5 {
                         iArr2 = iArr3;
                         ht0 ht0Var = new ht0(m71Var.b, iArr5, t02VarArr, new kb1((k50) ni3Var.c, ty2Var, j71Var3, ir5Var, i26, iArr8, is1Var2, i27, createDataSource, j5, r29, f2, by4Var), this, this.n, j, this.d, this.x, this.e, this.w, r13, j4, null);
                         long j6 = this.M;
+                        z2 = false;
                         if (ht0Var.N) {
                             long j7 = ht0Var.M;
                             if (j7 != Long.MIN_VALUE && (j6 == Long.MIN_VALUE || j6 > j7)) {
                                 z2 = true;
-                                ht0Var.M = j6;
-                                ht0Var.t.D(j6);
-                                for (gj5 gj5Var : ht0Var.v) {
-                                    gj5Var.D(j6);
-                                }
-                                i2 = 0;
-                                if (z2) {
-                                    ht0Var.N = false;
-                                    ht0Var.f.b(ht0Var);
-                                }
-                                synchronized (this) {
-                                    this.v.put(ht0Var, by4Var2);
-                                }
-                                ij5VarArr[i3] = ht0Var;
                             }
                         }
-                        z2 = false;
                         ht0Var.M = j6;
                         ht0Var.t.D(j6);
-                        while (r9 < r6) {
+                        for (gj5 gj5Var : ht0Var.v) {
+                            gj5Var.D(j6);
                         }
                         i2 = 0;
                         if (z2) {
+                            ht0Var.N = false;
+                            ht0Var.f.b(ht0Var);
                         }
                         synchronized (this) {
+                            this.v.put(ht0Var, by4Var2);
                         }
+                        ij5VarArr[i3] = ht0Var;
                     } else {
                         iArr2 = iArr4;
                         i2 = i6;
@@ -736,7 +728,7 @@ public final class n71 implements re3, zq5 {
         wf8Var.getClass();
         this.F = new ty0(arrayList, b2);
         if (this.J) {
-            this.J = r1;
+            this.J = false;
             this.L = j;
             if (!this.K) {
                 ht0[] ht0VarArr2 = this.z;

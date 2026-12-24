@@ -34,6 +34,7 @@ import org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundPro
 import org.telegram.ui.Stories.DarkThemeResourceProvider;
 import org.telegram.ui.Stories.recorder.CaptionContainerView;
 import org.telegram.ui.Stories.recorder.HintView2;
+import org.telegram.ui.Opexgram.v8;
 
 public class CaptionPhotoViewer extends CaptionContainerView {
 
@@ -578,5 +579,31 @@ public class CaptionPhotoViewer extends CaptionContainerView {
                 aiHint = null;
             }
         }
+    }
+
+
+        public /* synthetic */ void lambda$new$4(FrameLayout frameLayout, View view) {
+        ItemOptions itemOptions = this.timerPopup;
+        if (itemOptions != null && itemOptions.isShown()) {
+            this.timerPopup.dismiss();
+            this.timerPopup = null;
+            return;
+        }
+        this.hint.hide();
+        ItemOptions makeOptions = ItemOptions.makeOptions(frameLayout, new DarkThemeResourceProvider(), this.timerButton);
+        this.timerPopup = makeOptions;
+        makeOptions.setDimAlpha(0);
+        this.timerPopup.addText(LocaleController.getString(R.string.TimerPeriodHint), 13, AndroidUtilities.dp(200.0f));
+        this.timerPopup.addGap();
+        int[] iArr = this.values;
+        int length = iArr.length;
+        for (int i = 0; i < length; i++) {
+            int i2 = iArr[i];
+            this.timerPopup.add(0, i2 == 0 ? LocaleController.getString(R.string.TimerPeriodDoNotDelete) : i2 == Integer.MAX_VALUE ? LocaleController.getString(R.string.TimerPeriodOnce) : LocaleController.formatPluralString("Seconds", i2, new Object[0]), new v8((Object) this, i2, (byte) 10));
+            if (this.timer == i2) {
+                this.timerPopup.putCheck();
+            }
+        }
+        this.timerPopup.show();
     }
 }

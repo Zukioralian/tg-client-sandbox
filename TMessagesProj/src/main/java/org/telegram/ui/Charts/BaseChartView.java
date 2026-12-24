@@ -1664,4 +1664,40 @@ public abstract class BaseChartView<T extends ChartData, L extends LineViewData>
     public void fillTransitionParams(TransitionParams params) {
 
     }
+
+
+        public /* synthetic */ void lambda$updateDates$3(ChartBottomSignatureData chartBottomSignatureData, ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        ArrayList<ChartBottomSignatureData> arrayList = this.bottomSignatureDate;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            ChartBottomSignatureData chartBottomSignatureData2 = arrayList.get(i);
+            i++;
+            ChartBottomSignatureData chartBottomSignatureData3 = chartBottomSignatureData2;
+            if (chartBottomSignatureData3 == chartBottomSignatureData) {
+                chartBottomSignatureData.alpha = (int) (255.0f * floatValue);
+            } else {
+                chartBottomSignatureData3.alpha = (int) ((1.0f - floatValue) * chartBottomSignatureData3.fixedAlpha);
+            }
+        }
+        invalidate();
+    }
+
+
+        public /* synthetic */ void lambda$setMaxMinValue$2(ChartHorizontalLinesData chartHorizontalLinesData, ValueAnimator valueAnimator) {
+        chartHorizontalLinesData.alpha = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        ArrayList<ChartHorizontalLinesData> arrayList = this.horizontalLines;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            ChartHorizontalLinesData chartHorizontalLinesData2 = arrayList.get(i);
+            i++;
+            ChartHorizontalLinesData chartHorizontalLinesData3 = chartHorizontalLinesData2;
+            if (chartHorizontalLinesData3 != chartHorizontalLinesData) {
+                chartHorizontalLinesData3.alpha = (int) ((chartHorizontalLinesData3.fixedAlpha / 255.0f) * (255 - chartHorizontalLinesData.alpha));
+            }
+        }
+        invalidate();
+    }
 }

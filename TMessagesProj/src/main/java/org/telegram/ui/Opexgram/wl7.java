@@ -573,7 +573,7 @@ public abstract class wl7 {
 
     public static void k(ByteArrayOutputStream byteArrayOutputStream, wf1 wf1Var) {
         byte[] bArr = new byte[(((wf1Var.g << 1) + 7) & (-8)) / 8];
-        for (Map.Entry entry : wf1Var.i.entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) wf1Var.i).entrySet()) {
             int intValue = ((Integer) entry.getKey()).intValue();
             int intValue2 = ((Integer) entry.getValue()).intValue();
             if ((intValue2 & 2) != 0) {
@@ -591,7 +591,7 @@ public abstract class wl7 {
 
     public static void l(ByteArrayOutputStream byteArrayOutputStream, wf1 wf1Var) {
         int i = 0;
-        for (Map.Entry entry : wf1Var.i.entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) wf1Var.i).entrySet()) {
             int intValue = ((Integer) entry.getKey()).intValue();
             if ((((Integer) entry.getValue()).intValue() & 1) != 0) {
                 gm8.f(byteArrayOutputStream, intValue - i);

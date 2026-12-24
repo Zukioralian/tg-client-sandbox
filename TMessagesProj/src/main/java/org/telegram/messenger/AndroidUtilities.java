@@ -242,6 +242,56 @@ import java.util.regex.Pattern;
 import java.util.zip.GZIPOutputStream;
 
 import me.vkryl.core.BitwiseUtils;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.os.Handler;
+import android.os.HandlerThread;
+import org.telegram.ui.Opexgram.ar1;
+import org.telegram.ui.Opexgram.cn1;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.f67;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.gd;
+import org.telegram.ui.Opexgram.gh4;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.h82;
+import org.telegram.ui.Opexgram.hx6;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.i77;
+import org.telegram.ui.Opexgram.id;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.in7;
+import org.telegram.ui.Opexgram.iw7;
+import org.telegram.ui.Opexgram.jd;
+import org.telegram.ui.Opexgram.kd;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.nt1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o9;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rd6;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sd6;
+import org.telegram.ui.Opexgram.te;
+import org.telegram.ui.Opexgram.tl4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wf8;
+import org.telegram.ui.Opexgram.wt1;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.za;
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.messenger.SharedConfig;
+import org.telegram.messenger.Utilities;
+import org.webrtc.MediaStreamTrack;
+import org.telegram.ui.Opexgram.nd;
 
 public class AndroidUtilities {
     public final static int REPLACING_TAG_TYPE_LINK = 0;
@@ -7166,5 +7216,68 @@ public class AndroidUtilities {
                 return doc;
         }
         return null;
+    }
+
+
+    public static /* synthetic */ int lambda$scrollToFragmentRow$24(BaseFragment baseFragment, String str, RecyclerListView recyclerListView) {
+        int i = -1;
+        try {
+            Field declaredField = baseFragment.getClass().getDeclaredField(str);
+            declaredField.setAccessible(true);
+            androidx.recyclerview.widget.LinearLayoutManager fVar = (androidx.recyclerview.widget.LinearLayoutManager) recyclerListView.getLayoutManager();
+            i = declaredField.getInt(baseFragment);
+            fVar.scrollToPositionWithOffset(i, dp(60.0f));
+            declaredField.setAccessible(false);
+            return i;
+        } catch (Throwable unused) {
+            return i;
+        }
+    }
+
+
+
+    public static void h(View view, ValueAnimator valueAnimator) {
+        lambda$shakeView$13(view, valueAnimator);
+    }
+
+    private static void lambda$shakeView$13(View view, ValueAnimator valueAnimator) {
+        float x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        float v = x * 4.0f;
+        float v2 = (1.0f - x) * v;
+        double d = v2;
+        double d2 = x * Math.PI * 4.0;
+        double sin = Math.sin(d2);
+        view.setTranslationX((float) (sin * d * ((double) dp(4.0f))));
+    }
+
+
+        public static /* synthetic */ void lambda$recycleBitmaps$0(ArrayList arrayList) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            Bitmap bitmap = (Bitmap) ((WeakReference) arrayList.get(i)).get();
+            ((WeakReference) arrayList.get(i)).clear();
+            if (bitmap != null && !bitmap.isRecycled()) {
+                try {
+                    bitmap.recycle();
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            }
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$showProxyAlert$18(boolean[] zArr, ButtonSpan.TextViewButtons[] textViewButtonsArr, long j) {
+        runOnUIThread(new nd((Object) zArr, j, (Object) textViewButtonsArr, (byte) 0));
+    }
+
+
+        public static /* synthetic */ void lambda$recycleBitmaps$1(ArrayList arrayList) {
+        Utilities.globalQueue.postRunnable(new o9(arrayList, (byte) 1));
+    }
+
+
+        public static /* synthetic */ void lambda$showProxyAlert$20(SharedPreferences sharedPreferences, Runnable runnable, AlertDialog alertDialog, int i) {
+        sharedPreferences.edit().putBoolean("proxycheckstatusip", true).apply();
+        runnable.run();
     }
 }

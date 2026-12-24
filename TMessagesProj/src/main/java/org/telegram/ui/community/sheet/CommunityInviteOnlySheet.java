@@ -29,6 +29,7 @@ import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
+import android.view.View;
 
 public class CommunityInviteOnlySheet extends BottomSheetWithRecyclerListView {
     private CommunityPendingInviteOnlyCell cell;
@@ -135,5 +136,16 @@ public class CommunityInviteOnlySheet extends BottomSheetWithRecyclerListView {
             textView.setGravity(Gravity.CENTER);
             addView(textView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
         }
+    }
+
+
+        public /* synthetic */ void lambda$new$1(Runnable runnable, View view) {
+        runnable.run();
+        lambda$new$0();
+    }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        lambda$new$0();
     }
 }

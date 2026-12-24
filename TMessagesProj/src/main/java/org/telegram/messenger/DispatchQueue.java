@@ -148,4 +148,10 @@ public class DispatchQueue extends Thread {
     public Handler getHandler() {
         return handler;
     }
+
+
+        public /* synthetic */ boolean lambda$run$0(Message message) {
+        handleMessage(message);
+        return true;
+    }
 }

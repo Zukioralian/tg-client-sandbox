@@ -48,6 +48,13 @@ import org.telegram.ui.Components.RecyclerListView;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.PrivacyUsersActivity;
 
 public class PrivacyUsersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -73,9 +80,9 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
     public int rulesType;
 
     private PrivacyActivityDelegate delegate;
-    
+
     private int currentType;
-    
+
     public static final int TYPE_PRIVACY = 0;
     public static final int TYPE_BLOCKED = 1;
     public static final int TYPE_FILTER = 2;
@@ -594,7 +601,7 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
         try {
             super.onThemeColorsChanged();
             cellDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -626,5 +633,12 @@ public class PrivacyUsersActivity extends BaseFragment implements NotificationCe
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+    public /* synthetic */ void lambda$createView$1() {
+        this.uidArray.clear();
+        updateRows();
+        finishFragment();
     }
 }

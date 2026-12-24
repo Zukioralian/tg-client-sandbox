@@ -6,7 +6,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 public final class nx7 extends x2 {
-    public static final Parcelable.Creator<nx7> CREATOR = new vp7(28);
+    public static final Parcelable.Creator<nx7> CREATOR = new vp7((byte) (28));
     public final int a;
     public final IBinder b;
     public final IBinder c;

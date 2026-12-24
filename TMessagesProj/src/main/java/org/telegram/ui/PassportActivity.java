@@ -145,6 +145,9 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 import javax.crypto.Cipher;
+import org.telegram.ui.Opexgram.e94;
+import org.telegram.ui.Opexgram.ec;
+import org.telegram.ui.Opexgram.y9;
 
 public class PassportActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -8084,5 +8087,358 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+        public /* synthetic */ boolean lambda$createIdentityInterface$49(Context context, View view, MotionEvent motionEvent) {
+        String string;
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        int i6;
+        if (getParentActivity() == null) {
+            return false;
+        }
+        if (motionEvent.getAction() == 1) {
+            Calendar calendar = Calendar.getInstance();
+            calendar.get(1);
+            calendar.get(2);
+            calendar.get(5);
+            try {
+                EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) view;
+                int intValue = ((Integer) editTextBoldCursor.getTag()).intValue();
+                byte b = 8;
+                if (intValue == 8) {
+                    string = LocaleController.getString(R.string.PassportSelectExpiredDate);
+                    i2 = 0;
+                    i3 = 0;
+                    i = 20;
+                } else {
+                    string = LocaleController.getString(R.string.PassportSelectBithdayDate);
+                    i = 0;
+                    i2 = -120;
+                    i3 = -18;
+                }
+                String str = string;
+                String[] split = editTextBoldCursor.getText().toString().split("\\.");
+                if (split.length == 3) {
+                    int intValue2 = Utilities.parseInt(split[0]).intValue();
+                    int intValue3 = Utilities.parseInt(split[1]).intValue();
+                    i6 = Utilities.parseInt(split[2]).intValue();
+                    i4 = intValue2;
+                    i5 = intValue3;
+                } else {
+                    i4 = -1;
+                    i5 = -1;
+                    i6 = -1;
+                }
+                AlertDialog.Builder createDatePickerDialog = AlertsCreator.createDatePickerDialog(context, i2, i, i3, i4, i5, i6, str, intValue == 8, new y9((Object) this, intValue, (Object) editTextBoldCursor, (byte) 12));
+                if (intValue == 8) {
+                    createDatePickerDialog.setNegativeButton(LocaleController.getString(R.string.PassportSelectNotExpire), new e94(this, editTextBoldCursor, b));
+                }
+                showDialog(createDatePickerDialog.create());
+                return true;
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+        return true;
+    }
+
+
+        public /* synthetic */ void lambda$addField$64(final ArrayList arrayList, final TLRPC.TL_secureRequiredType tL_secureRequiredType, final boolean z, View view) {
+        TLRPC.TL_secureRequiredType tL_secureRequiredType2;
+        if (arrayList != null) {
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                tL_secureRequiredType2 = (TLRPC.TL_secureRequiredType) arrayList.get(i);
+                if (getValueByType(tL_secureRequiredType2, false) != null || size == 1) {
+                    break;
+                }
+            }
+        }
+        tL_secureRequiredType2 = null;
+        TLRPC.SecureValueType secureValueType = tL_secureRequiredType.type;
+        if (!(secureValueType instanceof TLRPC.TL_secureValueTypePersonalDetails) && !(secureValueType instanceof TLRPC.TL_secureValueTypeAddress)) {
+            boolean z2 = secureValueType instanceof TLRPC.TL_secureValueTypePhone;
+            if ((z2 || (secureValueType instanceof TLRPC.TL_secureValueTypeEmail)) && getValueByType(tL_secureRequiredType, false) != null) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+                builder.setPositiveButton(LocaleController.getString(R.string.OK), new ec((Object) this, (Object) tL_secureRequiredType, z, (byte) 6));
+                builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+                builder.setTitle(LocaleController.getString(R.string.AppName));
+                builder.setMessage(LocaleController.getString(z2 ? R.string.PassportDeletePhoneAlert : R.string.PassportDeleteEmailAlert));
+                showDialog(builder.create());
+                return;
+            }
+        } else if (tL_secureRequiredType2 == null && arrayList != null && !arrayList.isEmpty()) {
+            AlertDialog.Builder builder2 = new AlertDialog.Builder(getParentActivity());
+            builder2.setPositiveButton(LocaleController.getString(R.string.Cancel), null);
+            TLRPC.SecureValueType secureValueType2 = tL_secureRequiredType.type;
+            if (secureValueType2 instanceof TLRPC.TL_secureValueTypePersonalDetails) {
+                builder2.setTitle(LocaleController.getString(R.string.PassportIdentityDocument));
+            } else if (secureValueType2 instanceof TLRPC.TL_secureValueTypeAddress) {
+                builder2.setTitle(LocaleController.getString(R.string.PassportAddress));
+            }
+            ArrayList arrayList2 = new ArrayList();
+            int size2 = arrayList.size();
+            for (int i2 = 0; i2 < size2; i2++) {
+                TLRPC.SecureValueType secureValueType3 = ((TLRPC.TL_secureRequiredType) arrayList.get(i2)).type;
+                if (secureValueType3 instanceof TLRPC.TL_secureValueTypeDriverLicense) {
+                    arrayList2.add(LocaleController.getString(R.string.PassportAddLicence));
+                } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypePassport) {
+                    arrayList2.add(LocaleController.getString(R.string.PassportAddPassport));
+                } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeInternalPassport) {
+                    arrayList2.add(LocaleController.getString(R.string.PassportAddInternalPassport));
+                } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeIdentityCard) {
+                    arrayList2.add(LocaleController.getString(R.string.PassportAddCard));
+                } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeUtilityBill) {
+                    arrayList2.add(LocaleController.getString(R.string.PassportAddBill));
+                } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeBankStatement) {
+                    arrayList2.add(LocaleController.getString(R.string.PassportAddBank));
+                } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeRentalAgreement) {
+                    arrayList2.add(LocaleController.getString(R.string.PassportAddAgreement));
+                } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypeTemporaryRegistration) {
+                    arrayList2.add(LocaleController.getString(R.string.PassportAddTemporaryRegistration));
+                } else if (secureValueType3 instanceof TLRPC.TL_secureValueTypePassportRegistration) {
+                    arrayList2.add(LocaleController.getString(R.string.PassportAddPassportRegistration));
+                }
+            }
+            builder2.setItems((CharSequence[]) arrayList2.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() { // from class: ws4
+                @Override // android.content.DialogInterface.OnClickListener
+                public final void onClick(DialogInterface dialogInterface, int i3) {
+                    this.lambda$addField$61(tL_secureRequiredType, arrayList, z, dialogInterface, i3);
+                }
+            });
+            showDialog(builder2.create());
+            return;
+        }
+        openTypeActivity(tL_secureRequiredType, tL_secureRequiredType2, arrayList, z);
+    }
+
+
+        public /* synthetic */ void lambda$openAddDocumentAlert$23(java.util.ArrayList r2, android.content.DialogInterface r3, int r4) {
+        /*
+            r1 = this;
+            r3 = 0
+            org.telegram.tgnet.TLRPC$TL_secureRequiredType r0 = new org.telegram.tgnet.TLRPC$TL_secureRequiredType     // Catch: java.lang.Exception -> L15
+            r0.<init>()     // Catch: java.lang.Exception -> L15
+            java.lang.Object r2 = r2.get(r4)     // Catch: java.lang.Exception -> L16
+            java.lang.Class r2 = (java.lang.Class) r2     // Catch: java.lang.Exception -> L16
+            java.lang.Object r2 = r2.newInstance()     // Catch: java.lang.Exception -> L16
+            org.telegram.tgnet.TLRPC$SecureValueType r2 = (org.telegram.tgnet.TLRPC.SecureValueType) r2     // Catch: java.lang.Exception -> L16
+            r0.type = r2     // Catch: java.lang.Exception -> L16
+            goto L16
+        L15:
+            r0 = r3
+        L16:
+            org.telegram.tgnet.TLRPC$SecureValueType r2 = r0.type
+            boolean r2 = r1.isPersonalDocument(r2)
+            r4 = 1
+            if (r2 == 0) goto L32
+            r0.selfie_required = r4
+            r0.translation_required = r4
+            org.telegram.tgnet.TLRPC$TL_secureRequiredType r2 = new org.telegram.tgnet.TLRPC$TL_secureRequiredType
+            r2.<init>()
+            org.telegram.tgnet.TLRPC$TL_secureValueTypePersonalDetails r3 = new org.telegram.tgnet.TLRPC$TL_secureValueTypePersonalDetails
+            r3.<init>()
+            r2.type = r3
+        L2f:
+            r3 = r0
+            r0 = r2
+            goto L47
+        L32:
+            org.telegram.tgnet.TLRPC$SecureValueType r2 = r0.type
+            boolean r2 = r1.isAddressDocument(r2)
+            if (r2 == 0) goto L47
+            org.telegram.tgnet.TLRPC$TL_secureRequiredType r2 = new org.telegram.tgnet.TLRPC$TL_secureRequiredType
+            r2.<init>()
+            org.telegram.tgnet.TLRPC$TL_secureValueTypeAddress r3 = new org.telegram.tgnet.TLRPC$TL_secureValueTypeAddress
+            r3.<init>()
+            r2.type = r3
+            goto L2f
+        L47:
+            java.util.ArrayList r2 = new java.util.ArrayList
+            r2.<init>()
+            if (r3 != 0) goto L4f
+            r4 = 0
+        L4f:
+            r1.openTypeActivity(r0, r3, r2, r4)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.PassportActivity.lambda$openAddDocumentAlert$23(java.util.ArrayList, android.content.DialogInterface, int):void");
+    }
+
+
+        public /* synthetic */ void lambda$addField$61(TLRPC.TL_secureRequiredType tL_secureRequiredType, ArrayList arrayList, boolean z, DialogInterface dialogInterface, int i) {
+        openTypeActivity(tL_secureRequiredType, (TLRPC.TL_secureRequiredType) arrayList.get(i), arrayList, z);
+    }
+
+
+        public /* synthetic */ void lambda$loadPasswordInfo$3(TLObject tLObject) {
+        if (tLObject != null) {
+            TL_account.Password password = (TL_account.Password) tLObject;
+            this.currentPassword = password;
+            if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, false)) {
+                AlertsCreator.showUpdateAppAlert(getParentActivity(), LocaleController.getString(R.string.UpdateAppAlert), true);
+                return;
+            }
+            TwoStepVerificationActivity.initPasswordNewAlgo(this.currentPassword);
+            updatePasswordInterface();
+            if (this.inputFieldContainers[0].getVisibility() == 0) {
+                this.inputFields[0].requestFocus();
+                AndroidUtilities.showKeyboard(this.inputFields[0]);
+            }
+            if (this.usingSavedPassword == 1) {
+                onPasswordDone(true);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processSelectedFiles$71(MrzRecognizer.Result result) {
+        int i;
+        int i2;
+        int i3 = result.type;
+        if (i3 == 2) {
+            if (!(this.currentDocumentsType.type instanceof TLRPC.TL_secureValueTypeIdentityCard)) {
+                int size = this.availableDocumentTypes.size();
+                int i4 = 0;
+                while (true) {
+                    if (i4 >= size) {
+                        break;
+                    }
+                    TLRPC.TL_secureRequiredType tL_secureRequiredType = this.availableDocumentTypes.get(i4);
+                    if (tL_secureRequiredType.type instanceof TLRPC.TL_secureValueTypeIdentityCard) {
+                        this.currentDocumentsType = tL_secureRequiredType;
+                        updateInterfaceStringsForDocumentType();
+                        break;
+                    }
+                    i4++;
+                }
+            }
+        } else if (i3 == 1) {
+            if (!(this.currentDocumentsType.type instanceof TLRPC.TL_secureValueTypePassport)) {
+                int size2 = this.availableDocumentTypes.size();
+                int i5 = 0;
+                while (true) {
+                    if (i5 >= size2) {
+                        break;
+                    }
+                    TLRPC.TL_secureRequiredType tL_secureRequiredType2 = this.availableDocumentTypes.get(i5);
+                    if (tL_secureRequiredType2.type instanceof TLRPC.TL_secureValueTypePassport) {
+                        this.currentDocumentsType = tL_secureRequiredType2;
+                        updateInterfaceStringsForDocumentType();
+                        break;
+                    }
+                    i5++;
+                }
+            }
+        } else if (i3 == 3) {
+            if (!(this.currentDocumentsType.type instanceof TLRPC.TL_secureValueTypeInternalPassport)) {
+                int size3 = this.availableDocumentTypes.size();
+                int i6 = 0;
+                while (true) {
+                    if (i6 >= size3) {
+                        break;
+                    }
+                    TLRPC.TL_secureRequiredType tL_secureRequiredType3 = this.availableDocumentTypes.get(i6);
+                    if (tL_secureRequiredType3.type instanceof TLRPC.TL_secureValueTypeInternalPassport) {
+                        this.currentDocumentsType = tL_secureRequiredType3;
+                        updateInterfaceStringsForDocumentType();
+                        break;
+                    }
+                    i6++;
+                }
+            }
+        } else if (i3 == 4 && !(this.currentDocumentsType.type instanceof TLRPC.TL_secureValueTypeDriverLicense)) {
+            int size4 = this.availableDocumentTypes.size();
+            int i7 = 0;
+            while (true) {
+                if (i7 >= size4) {
+                    break;
+                }
+                TLRPC.TL_secureRequiredType tL_secureRequiredType4 = this.availableDocumentTypes.get(i7);
+                if (tL_secureRequiredType4.type instanceof TLRPC.TL_secureValueTypeDriverLicense) {
+                    this.currentDocumentsType = tL_secureRequiredType4;
+                    updateInterfaceStringsForDocumentType();
+                    break;
+                }
+                i7++;
+            }
+        }
+        if (!TextUtils.isEmpty(result.firstName)) {
+            this.inputFields[0].setText(result.firstName);
+        }
+        if (!TextUtils.isEmpty(result.middleName)) {
+            this.inputFields[1].setText(result.middleName);
+        }
+        if (!TextUtils.isEmpty(result.lastName)) {
+            this.inputFields[2].setText(result.lastName);
+        }
+        if (!TextUtils.isEmpty(result.number)) {
+            this.inputFields[7].setText(result.number);
+        }
+        int i8 = result.gender;
+        if (i8 != 0) {
+            if (i8 == 1) {
+                this.currentGender = "male";
+                this.inputFields[4].setText(LocaleController.getString(R.string.PassportMale));
+            } else if (i8 == 2) {
+                this.currentGender = "female";
+                this.inputFields[4].setText(LocaleController.getString(R.string.PassportFemale));
+            }
+        }
+        if (!TextUtils.isEmpty(result.nationality)) {
+            String str = result.nationality;
+            this.currentCitizeship = str;
+            String str2 = this.languageMap.get(str);
+            if (str2 != null) {
+                this.inputFields[5].setText(str2);
+            }
+        }
+        if (!TextUtils.isEmpty(result.issuingCountry)) {
+            String str3 = result.issuingCountry;
+            this.currentResidence = str3;
+            String str4 = this.languageMap.get(str3);
+            if (str4 != null) {
+                this.inputFields[6].setText(str4);
+            }
+        }
+        int i9 = result.birthDay;
+        if (i9 > 0 && result.birthMonth > 0 && result.birthYear > 0) {
+            this.inputFields[3].setText(String.format(Locale.US, "%02d.%02d.%d", Integer.valueOf(i9), Integer.valueOf(result.birthMonth), Integer.valueOf(result.birthYear)));
+        }
+        int i10 = result.expiryDay;
+        if (i10 <= 0 || (i = result.expiryMonth) <= 0 || (i2 = result.expiryYear) <= 0) {
+            int[] iArr = this.currentExpireDate;
+            iArr[2] = 0;
+            iArr[1] = 0;
+            iArr[0] = 0;
+            this.inputFields[8].setText(LocaleController.getString(R.string.PassportNoExpireDate));
+            return;
+        }
+        int[] iArr2 = this.currentExpireDate;
+        iArr2[0] = i2;
+        iArr2[1] = i;
+        iArr2[2] = i10;
+        this.inputFields[8].setText(String.format(Locale.US, "%02d.%02d.%d", Integer.valueOf(i10), Integer.valueOf(result.expiryMonth), Integer.valueOf(result.expiryYear)));
+    }
+
+
+        public /* synthetic */ void lambda$createRequestInterface$14(TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            this.ignoreOnFailure = true;
+            callCallback(true);
+            finishFragment();
+        } else {
+            showEditDoneProgress(false, false);
+            if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
+                AlertsCreator.showUpdateAppAlert(getParentActivity(), LocaleController.getString(R.string.UpdateAppAlert), true);
+            } else {
+                showAlertWithText(LocaleController.getString(R.string.AppName), tL_error.text);
+            }
+        }
     }
 }

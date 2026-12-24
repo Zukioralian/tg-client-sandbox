@@ -173,4 +173,9 @@ public class MenuToItemOptions implements Menu {
     public void setQwertyMode(boolean isQwerty) {
 
     }
+
+
+        public /* synthetic */ void lambda$add$0(int i) {
+        this.onMenuClicked.run(Integer.valueOf(i));
+    }
 }

@@ -67,4 +67,13 @@ public class RecyclerListViewScroller {
     public boolean isRunning() {
         return valueAnimator != null;
     }
+
+
+        public /* synthetic */ void lambda$smoothScrollBy$0(int[] iArr, ValueAnimator valueAnimator) {
+        int intValue = ((Integer) valueAnimator.getAnimatedValue()).intValue();
+        int i = intValue - this.lastScrolled;
+        this.recyclerListView.scrollBy(0, i);
+        iArr[0] = iArr[0] + i;
+        this.lastScrolled = intValue;
+    }
 }

@@ -229,4 +229,13 @@ public class HorizontalRoundTabsLayout extends HorizontalScrollView {
             return item;
         }
     }
+
+
+        public /* synthetic */ void lambda$setTabs$2(int i, MessagesStorage.IntCallback intCallback, View view) {
+        this.selectedIndex = i;
+        this.selectorStartX.set(view.getLeft(), false);
+        this.selectorEndX.set(view.getRight(), false);
+        intCallback.run(i);
+        invalidate();
+    }
 }

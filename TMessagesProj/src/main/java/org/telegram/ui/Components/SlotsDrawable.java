@@ -16,6 +16,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Cells.ChatMessageCell;
 
 import java.io.File;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.iw5;
+import org.telegram.ui.Opexgram.jw5;
 
 public final class SlotsDrawable extends RLottieDiceDrawable {
 
@@ -435,5 +438,61 @@ public final class SlotsDrawable extends RLottieDiceDrawable {
                 secondLottieNatives[a] = null;
             }
         }
+    }
+
+
+        public /* synthetic */ void lambda$setBaseDice$4(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, int i, MessageObject messageObject, ChatMessageCell chatMessageCell) {
+        byte b;
+        byte b2 = 2;
+        if (this.destroyAfterLoading) {
+            AndroidUtilities.runOnUIThread(new iw5(this, b2));
+            return;
+        }
+        boolean z = false;
+        int i2 = 0;
+        while (true) {
+            RLottieNative[] rLottieNativeArr = this.lottieNatives;
+            b = 3;
+            if (i2 >= rLottieNativeArr.length) {
+                break;
+            }
+            if (rLottieNativeArr[i2] == null) {
+                int i3 = i2 == 0 ? 1 : i2 == 1 ? 8 : i2 == 2 ? 14 : i2 == 3 ? 20 : 2;
+                if (i3 < tL_messages_stickerSet.documents.size()) {
+                    TLRPC.Document document = tL_messages_stickerSet.documents.get(i3);
+                    String readRes = AndroidUtilities.readRes(FileLoader.getInstance(UserConfig.selectedAccount).getPathToAttach(document, true), 0);
+                    if (TextUtils.isEmpty(readRes)) {
+                        AndroidUtilities.runOnUIThread(new jw5(document, i, messageObject, chatMessageCell, tL_messages_stickerSet, (byte) 1));
+                        z = true;
+                    } else {
+                        this.lottieNatives[i2] = RLottieNative.createFromRawJson(readRes, this.metaData);
+                        this.frameCounts[i2] = this.metaData[0];
+                    }
+                }
+            }
+            i2++;
+        }
+        if (z) {
+            AndroidUtilities.runOnUIThread(new iw5(this, b));
+        } else {
+            AndroidUtilities.runOnUIThread(new b25((Object) this, i, (Object) chatMessageCell, (byte) 12));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setDiceNumber$8(boolean z, int i, ChatMessageCell chatMessageCell) {
+        if (z && bothRenderingBitmapsAreNull() && this.loadFrameTask == null) {
+            this.isDice = 2;
+            this.setLastFrame = true;
+        }
+        this.secondLoadingInBackground = false;
+        if (!this.loadingInBackground && this.destroyAfterLoading) {
+            recycle(true);
+            return;
+        }
+        this.secondNativePtr = this.secondLottieNatives[0];
+        DownloadController.getInstance(i).removeLoadingFileObserver(chatMessageCell);
+        scheduleNextGetFrame();
+        invalidateInternal();
     }
 }

@@ -5,6 +5,6 @@ public final class pw2 extends l03 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public pw2(int i) {
-        this.d = i;
+        this.d = (byte) (i);
     }
 }

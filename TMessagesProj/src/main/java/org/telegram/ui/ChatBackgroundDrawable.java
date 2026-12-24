@@ -32,6 +32,10 @@ import org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable;
 
 import java.util.ArrayList;
 import java.util.Objects;
+import android.graphics.Point;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.utils.wallpaper.WallpaperBitmapHolder;
 
 public class ChatBackgroundDrawable extends Drawable {
 
@@ -292,5 +296,21 @@ public class ChatBackgroundDrawable extends Drawable {
             return "";
         }
         return String.valueOf(Objects.hash(settings.blur, settings.motion, settings.intensity, settings.background_color, settings.second_background_color, settings.third_background_color, settings.fourth_background_color));
+    }
+
+
+public static void a(org.telegram.ui.ChatBackgroundDrawable p0, org.telegram.tgnet.TLRPC.WallPaper p1, org.telegram.utils.wallpaper.WallpaperBitmapHolder p2) {
+        p0.lambda$new$0(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(TLRPC.WallPaper wallPaper, WallpaperBitmapHolder wallpaperBitmapHolder) {
+        this.motionBackgroundDrawable.setPatternBitmap(wallPaper.settings.intensity, wallpaperBitmapHolder.bitmap);
+        MotionBackgroundDrawable motionBackgroundDrawable = this.motionBackgroundDrawable;
+        motionBackgroundDrawable.setPatternColorFilter(motionBackgroundDrawable.getPatternColor());
+        View view = this.parent;
+        if (view != null) {
+            view.invalidate();
+        }
     }
 }

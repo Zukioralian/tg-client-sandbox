@@ -910,4 +910,14 @@ public class VoIPPiPView implements VoIPService.StateListener, NotificationCente
             AndroidUtilities.runOnUIThread(VoIPPipContent::update);
         }
     };
+
+
+        public static /* synthetic */ void lambda$new$1(View view) {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            sharedInstance.hangUp();
+        } else {
+            finish();
+        }
+    }
 }

@@ -28,11 +28,11 @@ public final class sc4 extends UniversalFragment {
     public final void fillItems(ArrayList arrayList, UniversalAdapter universalAdapter) {
         ArrayList arrayList2 = this.a;
         arrayList2.clear();
-        qc4 a = rc4.a(((BaseFragment) this).currentAccount);
+        qc4 a = rc4.a(getCurrentAccount());
         if (a == null || !a.c) {
             x93.D(R.string.Loading, -1, arrayList);
         } else {
-            int i = ((BaseFragment) this).currentAccount;
+            int i = getCurrentAccount();
             ArrayList arrayList3 = new ArrayList();
             qc4 a2 = rc4.a(i);
             if (a2 != null) {
@@ -45,7 +45,7 @@ public final class sc4 extends UniversalFragment {
             arrayList2.addAll(arrayList3);
             for (int i2 = 0; i2 < arrayList2.size(); i2++) {
                 String str2 = (String) arrayList2.get(i2);
-                qc4 a3 = rc4.a(((BaseFragment) this).currentAccount);
+                qc4 a3 = rc4.a(getCurrentAccount());
                 String str3 = null;
                 pc4 pc4Var = a3 != null ? (pc4) a3.e.get(str2) : null;
                 int i3 = i2 + 100;
@@ -86,7 +86,7 @@ public final class sc4 extends UniversalFragment {
             ArrayList arrayList2 = new ArrayList();
             ArrayList arrayList3 = new ArrayList();
             for (String str : rc4.a) {
-                if (!arrayList.contains(str) && (a = rc4.a(((BaseFragment) this).currentAccount)) != null && a.c && !a.f.contains(str)) {
+                if (!arrayList.contains(str) && (a = rc4.a(getCurrentAccount())) != null && a.c && !a.f.contains(str)) {
                     arrayList2.add(str);
                     arrayList3.add(rc4.b(str));
                 }
@@ -96,7 +96,7 @@ public final class sc4 extends UniversalFragment {
     }
 
     public final boolean onFragmentCreate() {
-        int i = ((BaseFragment) this).currentAccount;
+        int i = getCurrentAccount();
         e74 e74Var = new e74(this, (byte) 4);
         qc4 a = rc4.a(i);
         if (a != null) {

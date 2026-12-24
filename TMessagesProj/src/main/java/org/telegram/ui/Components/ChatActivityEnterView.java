@@ -235,6 +235,118 @@ import java.util.Locale;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import android.app.Application;
+import android.content.DialogInterface;
+import android.graphics.BlendMode;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Point;
+import android.graphics.RadialGradient;
+import android.graphics.Region;
+import android.os.Handler;
+import android.util.SparseArray;
+import android.view.ViewParent;
+import android.view.animation.AnimationUtils;
+import android.view.animation.Interpolator;
+import android.view.animation.LinearInterpolator;
+import android.widget.ScrollView;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Opexgram.aa4;
+import org.telegram.ui.Opexgram.aj0;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.bl2;
+import org.telegram.ui.Opexgram.br8;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.dm1;
+import org.telegram.ui.Opexgram.dn1;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.g8;
+import org.telegram.ui.Opexgram.gm1;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hm1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.il2;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.jl2;
+import org.telegram.ui.Opexgram.kg0;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.lo4;
+import org.telegram.ui.Opexgram.ls1;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o40;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.pj0;
+import org.telegram.ui.Opexgram.q43;
+import org.telegram.ui.Opexgram.r43;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.s43;
+import org.telegram.ui.Opexgram.sc0;
+import org.telegram.ui.Opexgram.t43;
+import org.telegram.ui.Opexgram.ti0;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.uh0;
+import org.telegram.ui.Opexgram.v43;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wj0;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xe4;
+import org.telegram.ui.Opexgram.xl4;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.ui.Opexgram.zc0;
+import j$.util.Objects;
+import java.lang.reflect.Method;
+import java.util.Iterator;
+import org.telegram.messenger.MessagePreviewParams;
+import org.telegram.messenger.SendMessageChatArguments;
+import org.telegram.ui.Components.AiAlways;
+import org.telegram.ui.Components.AlertsCreator;
+import org.telegram.ui.Components.AnimatedEmojiDrawable;
+import org.telegram.ui.Components.AnimatedTextView;
+import org.telegram.ui.Components.ChannelMembershipMenu;
+import org.telegram.ui.Components.ChatActivityEnterView;
+import org.telegram.ui.Components.ChatActivityEnterViewAnimatedIconView;
+import org.telegram.ui.Components.EmojiView;
+import org.telegram.ui.Components.ItemOptions;
+import org.telegram.ui.Components.MessagePreviewView;
+import org.telegram.ui.Components.QuoteSpan;
+import org.telegram.ui.Components.RecordedAudioPlayerView;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.SenderSelectPopup;
+import org.telegram.ui.Components.SizeNotifierFrameLayout;
+import org.telegram.ui.Components.StickersAlert;
+import org.telegram.ui.Components.SuggestEmojiView;
+import org.telegram.ui.Components.TextStyleSpan;
+import org.telegram.ui.Components.VideoTimelineView;
+import org.telegram.ui.Components.chat.ChatInputViewsContainer;
+import org.telegram.ui.Components.voice.NewVoice;
+import org.telegram.ui.Components.voice.VoiceRimWaves;
+import org.telegram.ui.Components.voice.VoiceTextPanel;
+import org.telegram.ui.Dictation.Dictation;
+import org.telegram.ui.Dictation.DictationAi;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationController;
+import org.telegram.ui.Dictation.DictationGlow;
+import org.telegram.ui.Dictation.DictationRebuild;
+import org.telegram.ui.Dictation.SpeechSettingsActivity;
+import org.telegram.ui.Gifts.GiftMarketMorphMenu;
+import org.telegram.ui.TopicsFragment;
+import org.telegram.ui.VoiceLive.VoiceFieldOverlay;
+import org.telegram.ui.VoiceLive.VoiceLive;
+import org.telegram.ui.VoiceLive.VoiceLiveController;
+import org.telegram.ui.VoiceLive.VoiceLiveOverlay;
+import org.telegram.ui.Opexgram.y5;
+import org.telegram.ui.Opexgram.lj0;
+import org.telegram.ui.Opexgram.tj0;
 
 public class ChatActivityEnterView extends FrameLayout implements
     NotificationCenter.NotificationCenterDelegate,
@@ -296,7 +408,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     public interface ChatActivityEnterViewDelegate {
 
         default void onEditTextScroll() {}
-        
+
         default void onContextMenuOpen() {}
 
         default void onContextMenuClose() {}
@@ -9511,7 +9623,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         AndroidUtilities.runOnUIThread(this::voiceLiveSync); // after recordingAudioVideo / the lock state settle
     }
 
-    private void voiceLiveSync() {
+    public void voiceLiveSync() {
         if (voiceLive == null && !org.telegram.ui.VoiceLive.VoiceLive.isAvailable(dialog_id)) return;
         if (destroyed || dictHoldMode) return;
         ensureVoiceLive().sync();
@@ -10633,7 +10745,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         return slowModeTimer > 0 ? slowModeButton.getText() : null;
     }
 
-    private void updateSlowModeText() {
+    public void updateSlowModeText() {
         int serverTime = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
         AndroidUtilities.cancelRunOnUIThread(updateSlowModeRunnable);
         updateSlowModeRunnable = null;
@@ -15800,7 +15912,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         }
     }
 
-    private void setBirthdayHintText() {
+    public void setBirthdayHintText() {
         if (birthdayHint == null) return;
         birthdayHint.setText(Emoji.replaceWithRestrictedEmoji(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.UserBirthdayHint, UserObject.getFirstName(parentFragment.getCurrentUser()))), birthdayHint.getTextPaint().getFontMetricsInt(), this::setBirthdayHintText));
         birthdayHint.setMaxWidthPx(HintView2.cutInFancyHalf(birthdayHint.getText(), birthdayHint.getTextPaint()));
@@ -20694,7 +20806,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         text.text = message[0].toString();
         return text;
     }
-    
+
     private WindowInsetsInAppController windowInsetsInAppController;
 
     public void setInAppInsetsController(WindowInsetsInAppController inAppInsetsController) {
@@ -20909,5 +21021,645 @@ public class ChatActivityEnterView extends FrameLayout implements
         InputFilter[] newFilters = Arrays.copyOf(oldFilters, oldFilters.length + 1);
         newFilters[oldFilters.length] = noNewLinesFilter;
         editText.setFilters(newFilters);
+    }
+
+
+    public /* synthetic */ void lambda$new$43() {
+        MessageSendPreview messageSendPreview = this.messageSendPreview;
+        if (messageSendPreview != null) {
+            messageSendPreview.dismiss(this.dismissSendPreviewSent);
+            this.messageSendPreview = null;
+        }
+    }
+
+
+
+
+    public /* synthetic */ void lambda$openWebViewMenu$40() {
+        AndroidUtilities.hideKeyboard(this);
+        int i = this.currentAccount;
+        long j = this.dialog_id;
+        String str = this.botMenuWebViewTitle;
+        String str2 = this.botMenuWebViewUrl;
+        ChatActivity chatActivity = this.parentFragment;
+        WebViewRequestProps of = WebViewRequestProps.of(i, j, j, str, str2, 2, 0, chatActivity == null ? 0L : chatActivity.getSendMonoForumPeerId(), false, null, false, null, null, 0, false, false);
+        LaunchActivity launchActivity = LaunchActivity.instance;
+        if (launchActivity != null && launchActivity.getBottomSheetTabs() != null && LaunchActivity.instance.getBottomSheetTabs().tryReopenTab(of) != null) {
+            BotCommandsMenuView botCommandsMenuView = this.botCommandsMenuButton;
+            if (botCommandsMenuView != null) {
+                botCommandsMenuView.setOpened(false);
+                return;
+            }
+            return;
+        }
+        if (LinkManager.isWebAppLink(this.botMenuWebViewUrl)) {
+            Browser.Progress progress = new Browser.Progress();
+            progress.onEnd(new aj0(this, (byte) 14));
+            Browser.openAsInternalIntent(getContext(), this.botMenuWebViewUrl, false, false, progress);
+            return;
+        }
+        TLRPC.User user = MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(this.dialog_id));
+        String restrictionReason = MessagesController.getInstance(this.currentAccount).getRestrictionReason(user == null ? null : user.restriction_reason);
+        if (!TextUtils.isEmpty(restrictionReason)) {
+            MessagesController.getInstance(this.currentAccount);
+            MessagesController.showCantOpenAlert(this.parentFragment, restrictionReason);
+            return;
+        }
+        BotWebViewSheet botWebViewSheet = new BotWebViewSheet(getContext(), this.resourcesProvider);
+        botWebViewSheet.setDefaultFullsize(false);
+        botWebViewSheet.setNeedsContext(true);
+        botWebViewSheet.setParentActivity(this.parentActivity);
+        botWebViewSheet.requestWebView(this.parentFragment, of);
+        botWebViewSheet.show();
+        BotCommandsMenuView botCommandsMenuView2 = this.botCommandsMenuButton;
+        if (botCommandsMenuView2 != null) {
+            botCommandsMenuView2.setOpened(false);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$sendVoiceAsText$29() {
+        RecordCircle recordCircle = this.recordCircle;
+        if (recordCircle != null) {
+            recordCircle.setSendButtonInvisible();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$aiRebuildTo$78() {
+        if (this.dictWinCurve == DictationRebuild.CURVE) {
+            this.dictWinEnd = this.aiRebuild.endUptime();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$aiRebuildTo$79() {
+        this.dictWinEnd = 0L;
+        this.dictWinCurve = null;
+    }
+
+
+    public /* synthetic */ void lambda$openWebViewMenu$42() {
+        if (this.botCommandsMenuButton == null || SharedPrefsHelper.isWebViewConfirmShown(this.currentAccount, this.dialog_id)) {
+            return;
+        }
+        this.botCommandsMenuButton.setOpened(false);
+    }
+
+
+    public /* synthetic */ void lambda$openRichEditorWithHtml$121() {
+        EditTextCaption editTextCaption = this.messageEditText;
+        if (editTextCaption != null) {
+            editTextCaption.setText("");
+        }
+    }
+
+
+    public /* synthetic */ void lambda$openRichEditorWithHtml$122() {
+        EditTextCaption editTextCaption = this.messageEditText;
+        if (editTextCaption != null) {
+            editTextCaption.setText("");
+        }
+        checkSendButton(true);
+    }
+
+
+    public /* synthetic */ void lambda$createSenderSelectView$31() {
+        this.senderSelectView.callOnClick();
+    }
+
+
+    public /* synthetic */ void lambda$createSenderSelectView$30() {
+        this.senderSelectView.callOnClick();
+    }
+
+
+public static void U0(org.telegram.ui.Components.ChatActivityEnterView p0, org.telegram.messenger.MessageObject p1, org.telegram.tgnet.tl.TL_keyboard.KeyboardButtonProto p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        p0.lambda$didPressedBotButton$132(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$openWebViewMenu$39() {
+        AndroidUtilities.runOnUIThread(new aj0(this, (byte) 21));
+    }
+
+
+    public /* synthetic */ void lambda$setFieldFocused$118() {
+        EditTextCaption editTextCaption;
+        ViewGroup viewGroup = null;
+        this.focusRunnable = null;
+        boolean z = true;
+        if (AndroidUtilities.isTablet()) {
+            Activity activity = this.parentActivity;
+            if (activity instanceof LaunchActivity) {
+                LaunchActivity launchActivity = (LaunchActivity) activity;
+                if (launchActivity != null && launchActivity.getLayersActionBarLayout() != null) {
+                    viewGroup = launchActivity.getLayersActionBarLayout().getView();
+                }
+                if (viewGroup != null && viewGroup.getVisibility() == 0) {
+                    z = false;
+                }
+            }
+        }
+        if (this.isPaused || !z || (editTextCaption = this.messageEditText) == null) {
+            return;
+        }
+        try {
+            editTextCaption.requestFocus();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$hideRecordedAudioPanel$96() {
+        earlyClipReturn(true);
+    }
+
+
+    public /* synthetic */ void lambda$doneEditingMessage$107() {
+        this.waitingForKeyboardOpenAfterAnimation = false;
+        openKeyboardInternal();
+    }
+
+
+    public /* synthetic */ void lambda$checkStickresExpandHeight$145() {
+        EmojiView emojiView = this.emojiView;
+        if (emojiView != null) {
+            if (this.windowInsetsInAppController == null) {
+                emojiView.getLayoutParams().height = this.stickersExpandedHeight;
+            }
+            this.emojiView.setLayerType(0, null);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$showCaptionLimitBulletin$105() {
+        ChatActivity chatActivity = this.parentFragment;
+        if (chatActivity != null) {
+            chatActivity.presentFragment(new PremiumPreviewFragment("caption_limit"));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$aiAlwaysIntercept$76() {
+        AiAlways.SendFx sendFx;
+        if (!this.aiBusy || (sendFx = this.aiFx) == null) {
+            return;
+        }
+        sendFx.setBusy(false);
+    }
+
+
+    public /* synthetic */ void lambda$onSendLongClick$58() {
+        ChatActivityEnterViewDelegate chatActivityEnterViewDelegate = this.delegate;
+        if (chatActivityEnterViewDelegate != null) {
+            chatActivityEnterViewDelegate.didPressSuggestionButton();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$onSendLongClick$52() {
+        lambda$openAiEditorFor$66(false);
+    }
+
+
+    public /* synthetic */ void lambda$new$90() {
+        if (this.dictSendPress != 1 || this.destroyed) {
+            return;
+        }
+        this.dictSendPress = 2;
+        if (this.recordingAudioVideo) {
+            dictRecordingStop();
+            this.dictSendOptionsTries = 0;
+            AndroidUtilities.cancelRunOnUIThread(this.dictSendOptions);
+            AndroidUtilities.runOnUIThread(this.dictSendOptions, 150L);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$sendMessageInternal$99() {
+        RecordCircle recordCircle = this.recordCircle;
+        if (recordCircle != null) {
+            recordCircle.setSendButtonInvisible();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$voiceLiveApply$86() {
+        if (this.destroyed) {
+            return;
+        }
+        checkSendButton(true);
+    }
+
+
+    public /* synthetic */ void lambda$openAiEditorFor$68(Utilities.Callback callback, CharSequence charSequence) {
+        callback.run(charSequence);
+        EditTextCaption editTextCaption = this.messageEditText;
+        Editable text = editTextCaption != null ? editTextCaption.getText() : null;
+        this.aiAppliedText = text != null ? text.toString() : null;
+    }
+
+
+    public /* synthetic */ void lambda$sendMessageInternal$100() {
+        RecordCircle recordCircle = this.recordCircle;
+        if (recordCircle != null) {
+            recordCircle.setSendButtonInvisible();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$openWebViewMenu$38() {
+        BotCommandsMenuView botCommandsMenuView = this.botCommandsMenuButton;
+        if (botCommandsMenuView != null) {
+            botCommandsMenuView.setOpened(false);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$0() {
+        ChatActivity chatActivity = this.parentFragment;
+        if (chatActivity == null || this.destroyed) {
+            return;
+        }
+        updateRecordButton(chatActivity.getCurrentChat(), this.parentFragment.getCurrentUserInfo());
+    }
+
+
+    public /* synthetic */ void lambda$onSendLongClick$54() {
+        if (this.destroyed || !canOpenAiEditor()) {
+            return;
+        }
+        openAiEditor();
+    }
+
+
+    public /* synthetic */ void lambda$didPressedBotButton$132(MessageObject messageObject, TL_keyboard.KeyboardButtonProto keyboardButtonProto, AlertDialog alertDialog, int i) {
+        if (this.parentActivity.checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") == 0) {
+            SendMessagesHelper.getInstance(this.currentAccount).sendCurrentLocation(messageObject, keyboardButtonProto);
+            return;
+        }
+        this.parentActivity.requestPermissions(new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, 2);
+        this.pendingMessageObject = messageObject;
+        this.pendingLocationButton = keyboardButtonProto;
+    }
+
+
+
+
+        public /* synthetic */ boolean lambda$setEditingMessageObject$115(MessageObject messageObject, MessageObject.GroupedMessages groupedMessages, View view) {
+        EditTextCaption editTextCaption;
+        int i;
+        if (messageObject.isMediaEmpty() || (editTextCaption = this.messageEditText) == null || TextUtils.isEmpty(editTextCaption.getTextToUse()) || ((groupedMessages != null && (!groupedMessages.hasCaption || groupedMessages.isDocuments)) || !((i = messageObject.type) == 1 || i == 3 || i == 8))) {
+            return false;
+        }
+        MessageSendPreview messageSendPreview = new MessageSendPreview(getContext(), this.resourcesProvider);
+        messageSendPreview.allowRelayout = true;
+        ArrayList<MessageObject> arrayList = new ArrayList<>();
+        if (groupedMessages != null) {
+            int i2 = 0;
+            while (i2 < groupedMessages.messages.size()) {
+                arrayList.add(editingMessageObjectPreview(groupedMessages.messages.get(i2), i2 == 0));
+                i2++;
+            }
+        } else {
+            arrayList.add(editingMessageObjectPreview(messageObject, true));
+        }
+        messageSendPreview.setMessageObjects(arrayList);
+        ItemOptions makeOptions = ItemOptions.makeOptions(this.sizeNotifierLayout, this.resourcesProvider, this.doneButton);
+        MessagePreviewView.ToggleButton toggleButton = new MessagePreviewView.ToggleButton(getContext(), R.raw.position_below, LocaleController.getString(R.string.CaptionAbove), R.raw.position_above, LocaleController.getString(R.string.CaptionBelow), this.resourcesProvider);
+        toggleButton.setState(!this.captionAbove, false);
+        toggleButton.setOnClickListener(new y5((Object) this, (Object) arrayList, (Object) toggleButton, (Object) messageSendPreview, (byte) 6));
+        makeOptions.addView(toggleButton);
+        makeOptions.setupSelectors();
+        messageSendPreview.setItemOptions(makeOptions);
+        messageSendPreview.setSendButton(this.doneButton, false, new y5((Object) this, (Object) groupedMessages, (Object) messageObject, (Object) messageSendPreview, (byte) 7));
+        messageSendPreview.show();
+        return true;
+    }
+
+
+        public /* synthetic */ void lambda$voiceLiveSendPreview$81(Boolean bool, Integer num, Integer num2) {
+        sendMessageInternal(bool.booleanValue(), num.intValue(), num2.intValue(), 0L, true);
+    }
+
+
+        public /* synthetic */ void lambda$onSendLongClick$49(Canvas canvas) {
+        drawBackground(canvas, false);
+    }
+
+
+        public /* synthetic */ void lambda$onSendLongClick$51(AiAlways.SendFx sendFx, SendButton sendButton, DialogInterface dialogInterface) {
+        sendFx.removeMirror(sendButton);
+        this.messageSendPreview = null;
+    }
+
+
+        public /* synthetic */ void lambda$askAi$61(String str) {
+        EditTextCaption editTextCaption = this.messageEditText;
+        if (editTextCaption == null || !TextUtils.isEmpty(editTextCaption.getText())) {
+            return;
+        }
+        setFieldText(str);
+    }
+
+
+        public /* synthetic */ void lambda$openAiEditor$65(CharSequence charSequence) {
+        this.messageEditText.setText(charSequence);
+        this.messageEditText.setSelection(charSequence.length(), charSequence.length());
+    }
+
+
+        public void lambda$createSenderSelectView$34(final SimpleAvatarView simpleAvatarView, int[] iArr, SenderSelectPopup.SenderView senderView) {
+        gy5 gy5Var;
+        float f;
+        gy5 gy5Var2;
+        if (this.senderSelectPopupWindow == null) {
+            return;
+        }
+        final Dialog dialog = new Dialog(getContext(), R.style.TransparentDialogNoAnimation);
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        frameLayout.addView(simpleAvatarView, LayoutHelper.createFrame(40, 40, 3));
+        dialog.setContentView(frameLayout);
+        dialog.getWindow().setLayout(-1, -1);
+        dialog.getWindow().clearFlags(1024);
+        dialog.getWindow().clearFlags(67108864);
+        dialog.getWindow().clearFlags(TLObject.FLAG_27);
+        dialog.getWindow().addFlags(TLObject.FLAG_31);
+        dialog.getWindow().addFlags(512);
+        dialog.getWindow().addFlags(131072);
+        dialog.getWindow().getAttributes().windowAnimations = 0;
+        dialog.getWindow().getDecorView().setSystemUiVisibility(1792);
+        dialog.getWindow().setStatusBarColor(0);
+        dialog.getWindow().setNavigationBarColor(0);
+        AndroidUtilities.setLightStatusBar(dialog, Theme.getColor(Theme.key_actionBarDefault, null, true) == -1);
+        if (Build.VERSION.SDK_INT >= 26) {
+            AndroidUtilities.setLightNavigationBar(dialog, AndroidUtilities.computePerceivedBrightness(Theme.getColor(Theme.key_windowBackgroundGray, null, true)) >= 0.721f);
+        }
+        this.popupX = getRootWindowInsets().getSystemWindowInsetLeft() + this.popupX;
+        this.senderSelectView.getLocationInWindow(this.location);
+        int[] iArr2 = this.location;
+        final float f2 = iArr2[0];
+        float f3 = iArr2[1];
+        float dp = AndroidUtilities.dp(5.0f);
+        float dp2 = iArr[0] + this.popupX + dp + AndroidUtilities.dp(4.0f) + 0.0f;
+        float f4 = iArr[1] + this.popupY + dp + 0.0f;
+        simpleAvatarView.setTranslationX(dp2);
+        simpleAvatarView.setTranslationY(f4);
+        float scaleX = (this.senderSelectView.getLayoutParams().width * (this.isLiveComment ? this.senderSelectView.getScaleX() : 1.0f)) / AndroidUtilities.dp(40.0f);
+        simpleAvatarView.setPivotX(0.0f);
+        simpleAvatarView.setPivotY(0.0f);
+        simpleAvatarView.setScaleX(0.75f);
+        simpleAvatarView.setScaleY(0.75f);
+        simpleAvatarView.getViewTreeObserver().addOnDrawListener(new AnonymousClass41(simpleAvatarView, senderView));
+        dialog.show();
+        if (!this.isLiveComment) {
+            this.senderSelectView.setScaleX(1.0f);
+            this.senderSelectView.setScaleY(1.0f);
+        }
+        this.senderSelectView.setAlpha(1.0f);
+        SenderSelectPopup senderSelectPopup = this.senderSelectPopupWindow;
+        boolean z = this.isLiveComment;
+        dm1 dm1Var = im1.o;
+        if (z) {
+            gy5Var = null;
+        } else {
+            gy5 gy5Var3 = new gy5(this.senderSelectView, dm1Var);
+            gy5Var3.u = nv1.f(0.5f, 750.0f, 1.0f);
+            gy5Var = gy5Var3;
+        }
+        boolean z2 = this.isLiveComment;
+        dm1 dm1Var2 = im1.p;
+        if (z2) {
+            f = f3;
+            gy5Var2 = null;
+        } else {
+            f = f3;
+            gy5 gy5Var4 = new gy5(this.senderSelectView, dm1Var2);
+            gy5Var4.u = nv1.f(0.5f, 750.0f, 1.0f);
+            gy5Var2 = gy5Var4;
+        }
+        gy5 gy5Var5 = new gy5(this.senderSelectView, im1.t);
+        gy5Var5.u = nv1.f(0.0f, 750.0f, 1.0f);
+        final byte b = 0;
+        final float f5 = f;
+        gy5Var5.a(new gm1(this) { // from class: qj0
+            public final /* synthetic */ ChatActivityEnterView b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // org.telegram.ui.Opexgram.gm1
+            public final void onAnimationEnd(im1 im1Var, boolean z3, float f6, float f7) {
+                switch (b) {
+                    case 0:
+                        this.b.lambda$createSenderSelectView$32(dialog, simpleAvatarView, f2, f5, im1Var, z3, f6, f7);
+                        break;
+                    default:
+                        this.b.lambda$createSenderSelectView$33(dialog, simpleAvatarView, f2, f5, im1Var, z3, f6, f7);
+                        break;
+                }
+            }
+        });
+        gy5 gy5Var6 = new gy5(simpleAvatarView, im1.m);
+        gy5Var6.b = fv8.a(dp2, f2 - AndroidUtilities.dp(6.0f), dp2);
+        gy5Var6.c = true;
+        gy5Var6.u = nv1.f(f2, 700.0f, 0.75f);
+        gy5Var6.h = f2 - AndroidUtilities.dp(6.0f);
+        gy5 gy5Var7 = new gy5(simpleAvatarView, im1.n);
+        gy5Var7.b = fv8.a(f4, f4, AndroidUtilities.dp(6.0f) + f5);
+        gy5Var7.c = true;
+        gy5Var7.u = nv1.f(f5, 700.0f, 0.75f);
+        gy5Var7.g = AndroidUtilities.dp(6.0f) + f5;
+        gy5Var7.b(new hm1() { // from class: org.telegram.ui.Components.ChatActivityEnterView.43
+            boolean performedHapticFeedback = false;
+
+            @Override // org.telegram.ui.Opexgram.hm1
+            public void onAnimationUpdate(im1 im1Var, float f6, float f7) {
+                if (this.performedHapticFeedback || f6 < f5) {
+                    return;
+                }
+                this.performedHapticFeedback = true;
+                try {
+                    simpleAvatarView.performHapticFeedback(3, 2);
+                } catch (Exception unused) {
+                }
+            }
+        });
+        final byte b2 = 1;
+        gy5Var7.a(new gm1(this) { // from class: qj0
+            public final /* synthetic */ ChatActivityEnterView b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // org.telegram.ui.Opexgram.gm1
+            public final void onAnimationEnd(im1 im1Var, boolean z3, float f6, float f7) {
+                switch (b2) {
+                    case 0:
+                        this.b.lambda$createSenderSelectView$32(dialog, simpleAvatarView, f2, f5, im1Var, z3, f6, f7);
+                        break;
+                    default:
+                        this.b.lambda$createSenderSelectView$33(dialog, simpleAvatarView, f2, f5, im1Var, z3, f6, f7);
+                        break;
+                }
+            }
+        });
+        gy5 gy5Var8 = new gy5(simpleAvatarView, dm1Var);
+        gy5Var8.u = nv1.f(scaleX, 1000.0f, 1.0f);
+        gy5 gy5Var9 = new gy5(simpleAvatarView, dm1Var2);
+        gy5Var9.u = nv1.f(scaleX, 1000.0f, 1.0f);
+        senderSelectPopup.startDismissAnimation(gy5Var, gy5Var2, gy5Var5, gy5Var6, gy5Var7, gy5Var8, gy5Var9);
+    }
+
+
+        public void lambda$openAiEditorFor$66(boolean z) {
+        if (this.destroyed || this.sendButton == null || getWidth() == 0) {
+            return;
+        }
+        EditTextCaption editTextCaption = this.messageEditText;
+        Editable text = editTextCaption != null ? editTextCaption.getText() : null;
+        if (text == null || TextUtils.isEmpty(text.toString().trim()) || this.audioToSend != null || isRecordingAudioVideo()) {
+            return;
+        }
+        String str = (z ? "airewritehint_on_" : "airewritehint_off_") + installStamp();
+        SharedPreferences globalMainSettings = MessagesController.getGlobalMainSettings();
+        byte b = 0;
+        if (globalMainSettings.getInt(str, 0) < 2) {
+            HintView2 hintView2 = this.autoRewriteHint;
+            if (hintView2 != null && hintView2.shown() && this.autoRewriteHintOn == z) {
+                return;
+            }
+            globalMainSettings.edit().putInt(str, globalMainSettings.getInt(str, 0) + 1).apply();
+            this.autoRewriteHintOn = z;
+            HintView2 hintView22 = this.autoRewriteHint;
+            if (hintView22 != null) {
+                hintView22.hide();
+                this.autoRewriteHint = null;
+            }
+            final HintView2 hintView23 = new HintView2(getContext(), 3);
+            this.autoRewriteHint = hintView23;
+            hintView23.setRounding(13.0f);
+            setHintGlass(hintView23);
+            hintView23.setMultilineText(true);
+            hintView23.setText(AndroidUtilities.replaceTags(LocaleController.getString(z ? R.string.AIAutoRewriteOnHint : R.string.AIAutoRewriteOffHint)));
+            addView(hintView23, LayoutHelper.createFrame(-1, 200.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+            placeAutoRewriteHint(hintView23);
+            getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() { // from class: org.telegram.ui.Components.ChatActivityEnterView.60
+                @Override // android.view.ViewTreeObserver.OnPreDrawListener
+                public boolean onPreDraw() {
+                    ViewParent parent = hintView23.getParent();
+                    ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
+                    if (parent != null) {
+                        chatActivityEnterView.placeAutoRewriteHint(hintView23);
+                        return true;
+                    }
+                    if (chatActivityEnterView.getViewTreeObserver().isAlive()) {
+                        ChatActivityEnterView.this.getViewTreeObserver().removeOnPreDrawListener(this);
+                    }
+                    return true;
+                }
+            });
+            hintView23.setOnHiddenListener(new lj0(this, hintView23, b));
+            hintView23.setDuration(3500L);
+            hintView23.show();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$aiAlwaysIntercept$77(String str, CharSequence charSequence, TLRPC.TL_error tL_error) {
+        this.aiReqId = -1;
+        if (this.aiBusy) {
+            EditTextCaption editTextCaption = this.messageEditText;
+            Editable text = editTextCaption != null ? editTextCaption.getText() : null;
+            if (text == null || !str.equals(text.toString())) {
+                aiAlwaysCancel(false);
+                return;
+            }
+            if (charSequence == null) {
+                aiAlwaysCancel(true);
+                return;
+            }
+            long aiRebuildTo = aiRebuildTo(charSequence);
+            AndroidUtilities.runOnUIThread(new aj0(this, (byte) 19), Math.max(0L, aiRebuildTo - 260));
+            Runnable runnable = new Runnable() { // from class: org.telegram.ui.Components.ChatActivityEnterView.61
+                @Override // java.lang.Runnable
+                public void run() {
+                    long doneUptime = (ChatActivityEnterView.this.aiRebuild == null || !ChatActivityEnterView.this.aiRebuild.isActive()) ? 0L : ChatActivityEnterView.this.aiRebuild.doneUptime() - SystemClock.uptimeMillis();
+                    if (doneUptime > 0) {
+                        AndroidUtilities.runOnUIThread(this, doneUptime + 16);
+                        return;
+                    }
+                    ChatActivityEnterView.this.aiSendRunnable = null;
+                    ChatActivityEnterView.this.aiBusy = false;
+                    ChatActivityEnterView.this.aiBypass = true;
+                    ChatActivityEnterView.this.aiSentUptime = SystemClock.uptimeMillis();
+                    if (ChatActivityEnterView.this.aiRebuild != null) {
+                        ChatActivityEnterView.this.aiRebuild.cancel();
+                    }
+                    try {
+                        ChatActivityEnterView.this.sendMessage();
+                    } finally {
+                        ChatActivityEnterView.this.aiBypass = false;
+                        AndroidUtilities.runOnUIThread(new tj0(ChatActivityEnterView.this, (byte) 27), 450L);
+                    }
+                }
+            };
+            this.aiSendRunnable = runnable;
+            AndroidUtilities.runOnUIThread(runnable, aiRebuildTo + 140);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createSenderSelectView$32(final Dialog dialog, SimpleAvatarView simpleAvatarView, float f, float f2, im1 im1Var, boolean z, float f3, float f4) {
+        if (dialog.isShowing()) {
+            simpleAvatarView.setTranslationX(f);
+            simpleAvatarView.setTranslationY(f2);
+            this.senderSelectView.setProgress(0.0f, false);
+            if (!this.isLiveComment) {
+                this.senderSelectView.setScaleX(1.0f);
+                this.senderSelectView.setScaleY(1.0f);
+            }
+            this.senderSelectView.setAlpha(1.0f);
+            this.senderSelectView.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() { // from class: org.telegram.ui.Components.ChatActivityEnterView.42
+                @Override // android.view.ViewTreeObserver.OnPreDrawListener
+                public boolean onPreDraw() {
+                    ChatActivityEnterView.this.senderSelectView.getViewTreeObserver().removeOnPreDrawListener(this);
+                    SenderSelectView senderSelectView = ChatActivityEnterView.this.senderSelectView;
+                    Dialog dialog2 = dialog;
+                    Objects.requireNonNull(dialog2);
+                    senderSelectView.postDelayed(new uh0(dialog2, (byte) 5), 100L);
+                    return true;
+                }
+            });
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createSenderSelectView$33(final Dialog dialog, SimpleAvatarView simpleAvatarView, float f, float f2, im1 im1Var, boolean z, float f3, float f4) {
+        if (dialog.isShowing()) {
+            simpleAvatarView.setTranslationX(f);
+            simpleAvatarView.setTranslationY(f2);
+            this.senderSelectView.setProgress(0.0f, false);
+            if (!this.isLiveComment) {
+                this.senderSelectView.setScaleX(1.0f);
+                this.senderSelectView.setScaleY(1.0f);
+            }
+            this.senderSelectView.setAlpha(1.0f);
+            this.senderSelectView.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() { // from class: org.telegram.ui.Components.ChatActivityEnterView.44
+                @Override // android.view.ViewTreeObserver.OnPreDrawListener
+                public boolean onPreDraw() {
+                    ChatActivityEnterView.this.senderSelectView.getViewTreeObserver().removeOnPreDrawListener(this);
+                    SenderSelectView senderSelectView = ChatActivityEnterView.this.senderSelectView;
+                    Dialog dialog2 = dialog;
+                    Objects.requireNonNull(dialog2);
+                    senderSelectView.postDelayed(new uh0(dialog2, (byte) 5), 100L);
+                    return true;
+                }
+            });
+        }
     }
 }

@@ -1035,4 +1035,23 @@ public class StickerCategoriesListView extends RecyclerListView implements Theme
             FileLog.e(e);
         }
     }
+
+
+        public void lambda$new$1(int i, View view) {
+        EmojiCategory[] emojiCategoryArr;
+        if (i < 1 || (emojiCategoryArr = this.categories) == null) {
+            return;
+        }
+        EmojiCategory emojiCategory = emojiCategoryArr[i - 1];
+        int dp = AndroidUtilities.dp(64.0f);
+        if (getMeasuredWidth() - view.getRight() < dp) {
+            smoothScrollBy(dp - (getMeasuredWidth() - view.getRight()), 0, CubicBezierInterpolator.EASE_OUT_QUINT);
+        } else if (view.getLeft() < dp) {
+            smoothScrollBy(-(dp - view.getLeft()), 0, CubicBezierInterpolator.EASE_OUT_QUINT);
+        }
+        Utilities.Callback<EmojiCategory> callback = this.onCategoryClick;
+        if (callback != null) {
+            callback.run(emojiCategory);
+        }
+    }
 }

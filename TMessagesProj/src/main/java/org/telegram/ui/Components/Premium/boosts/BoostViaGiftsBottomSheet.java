@@ -55,6 +55,9 @@ import org.telegram.ui.Stars.StarsIntroActivity;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.telegram.ui.Opexgram.zz;
+import org.telegram.ui.Opexgram.m;
+import org.telegram.ui.Opexgram.x93;
 
 public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView implements SelectorBottomSheet.SelectedObjectsListener, NotificationCenter.NotificationCenterDelegate {
 
@@ -806,5 +809,137 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
         selectedCountries.clear();
         selectedCountries.addAll(countries);
         updateRows(false, true);
+    }
+
+
+        public /* synthetic */ void lambda$new$2(BaseFragment baseFragment, View view, int i) {
+        ActionListener actionListener;
+        if (view instanceof SwitcherCell) {
+            SwitcherCell switcherCell = (SwitcherCell) view;
+            int type = switcherCell.getType();
+            boolean z = !switcherCell.isChecked();
+            switcherCell.setChecked(z);
+            if (type == SwitcherCell.TYPE_WINNERS) {
+                this.isShowWinnersSelected = z;
+                updateRows(false, false);
+            } else if (type == SwitcherCell.TYPE_ADDITION_PRIZE) {
+                switcherCell.setDivider(z);
+                this.isAdditionalPrizeSelected = z;
+                updateRows(false, false);
+                this.adapter.notifyAdditionalPrizeItem(z);
+                this.adapter.notifyAllVisibleTextDividers();
+                boolean z2 = this.isAdditionalPrizeSelected;
+                Runnable runnable = this.hideKeyboardRunnable;
+                if (z2) {
+                    AndroidUtilities.cancelRunOnUIThread(runnable);
+                } else {
+                    AndroidUtilities.runOnUIThread(runnable, 250L);
+                }
+            }
+        }
+        if (view instanceof BaseCell) {
+            if (view instanceof BoostTypeCell) {
+                int selectedType = ((BoostTypeCell) view).getSelectedType();
+                if (selectedType == BoostTypeCell.TYPE_PREMIUM || selectedType == BoostTypeCell.TYPE_STARS) {
+                    if (selectedType == BoostTypeCell.TYPE_PREMIUM && this.selectedBoostType == selectedType) {
+                        ActionListener actionListener2 = this.actionListener;
+                        if (actionListener2 != null) {
+                            actionListener2.onSelectUser(this.selectedUsers);
+                            return;
+                        }
+                        return;
+                    }
+                    this.selectedBoostType = selectedType;
+                    updateRows(true, true);
+                    updateActionButton(true);
+                    updateTitle();
+                } else if (selectedType == BoostTypeCell.TYPE_SPECIFIC_USERS) {
+                    ActionListener actionListener3 = this.actionListener;
+                    if (actionListener3 != null) {
+                        actionListener3.onSelectUser(this.selectedUsers);
+                    }
+                } else {
+                    this.selectedBoostSubType = selectedType;
+                    updateRows(true, true);
+                    updateActionButton(true);
+                    updateTitle();
+                }
+            } else {
+                ((BaseCell) view).markChecked(this.recyclerListView);
+            }
+        }
+        if (view instanceof ParticipantsTypeCell) {
+            int selectedType2 = ((ParticipantsTypeCell) view).getSelectedType();
+            if (this.selectedParticipantsType == selectedType2 && (actionListener = this.actionListener) != null) {
+                actionListener.onSelectCountries(this.selectedCountries);
+            }
+            this.selectedParticipantsType = selectedType2;
+            updateRows(false, false);
+            return;
+        }
+        if (view instanceof DurationCell) {
+            this.selectedMonths = ((TLRPC.TL_premiumGiftCodeOption) ((DurationCell) view).getGifCode()).months;
+            updateRows(false, false);
+            this.adapter.notifyAllVisibleTextDividers();
+            return;
+        }
+        if (view instanceof DateEndCell) {
+            BoostDialogs.showDatePicker(baseFragment.getContext(), this.selectedEndDate, new zz(this), this.resourcesProvider);
+            return;
+        }
+        if (view instanceof AddChannelCell) {
+            ActionListener actionListener4 = this.actionListener;
+            if (actionListener4 != null) {
+                actionListener4.onAddChat(this.selectedChats);
+                return;
+            }
+            return;
+        }
+        if (!(view instanceof StarGiveawayOptionCell)) {
+            if (view instanceof StarsIntroActivity.ExpandView) {
+                this.starOptionsExpanded = true;
+                updateRows(true, true);
+                return;
+            }
+            return;
+        }
+        TL_stars.TL_starsGiveawayOption option = ((StarGiveawayOptionCell) view).getOption();
+        if (option != null) {
+            this.selectedStars = option.stars;
+            updateRows(true, true);
+            updateActionButton(true);
+            updateTitle();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$12(TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption, Boolean bool, String str) {
+        this.actionBtn.button.setLoading(false);
+        if (getContext() != null) {
+            BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+            FireworksOverlay fireworksOverlay = LaunchActivity.instance.getFireworksOverlay();
+            if (safeLastFragment != null) {
+                if (!bool.booleanValue()) {
+                    if (str != null) {
+                        lambda$new$0();
+                        x93.u(R.string.UnknownErrorCode, new Object[]{str}, BulletinFactory.of(safeLastFragment), R.raw.error);
+                        return;
+                    }
+                    return;
+                }
+                lambda$new$0();
+                ChatActivity of = ChatActivity.of(-this.currentChat.id);
+                safeLastFragment.presentFragment(of);
+                safeLastFragment.whenFullyVisible(new m(of, tL_starsGiveawayOption, (byte) 22));
+                if (fireworksOverlay != null) {
+                    fireworksOverlay.start(true);
+                }
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$0() {
+        AndroidUtilities.hideKeyboard(this.recyclerListView);
     }
 }

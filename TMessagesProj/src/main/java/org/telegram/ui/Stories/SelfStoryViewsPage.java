@@ -1792,4 +1792,15 @@ public class SelfStoryViewsPage extends FrameLayout implements Theme.Colorable, 
             FileLog.e(e);
         }
     }
+
+
+            public /* synthetic */ void lambda$new$0(View view) {
+            SelfStoryViewsPage selfStoryViewsPage = SelfStoryViewsPage.this;
+            FiltersState filtersState = selfStoryViewsPage.state;
+            if (filtersState.contactsOnly) {
+                filtersState.contactsOnly = false;
+                selfStoryViewsPage.updateViewState(true);
+                SelfStoryViewsPage.this.reload();
+            }
+        }
 }

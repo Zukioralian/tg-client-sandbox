@@ -290,4 +290,13 @@ public class NotificationsSettingsFacade {
             editor.remove(PROPERTY_NOTIFY + dialogId);
         }
     }
+
+
+        public /* synthetic */ void lambda$applyDialogNotificationsSettings$1(long r19, long r21, org.telegram.tgnet.TLRPC.PeerNotifySettings r23) {
+        /*
+            Method dump skipped, instructions count: 417
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.NotificationsSettingsFacade.lambda$applyDialogNotificationsSettings$1(long, long, org.telegram.tgnet.TLRPC$PeerNotifySettings):void");
+    }
 }

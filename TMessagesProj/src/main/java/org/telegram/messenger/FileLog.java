@@ -647,4 +647,30 @@ public class FileLog {
         }
 
     }
+
+
+        public static /* synthetic */ void lambda$e$3(String str, Throwable th) {
+        try {
+            getInstance().streamWriter.write(getInstance().dateFormat.format(System.currentTimeMillis()) + " E/tmessages: " + str + "\n");
+            getInstance().streamWriter.write(th.toString());
+            StackTraceElement[] stackTrace = th.getStackTrace();
+            for (StackTraceElement stackTraceElement : stackTrace) {
+                getInstance().streamWriter.write(getInstance().dateFormat.format(System.currentTimeMillis()) + " E/tmessages: \tat " + stackTraceElement + "\n");
+            }
+            getInstance().streamWriter.flush();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$postProtocolDump$0(Runnable runnable) {
+        try {
+            runnable.run();
+        } finally {
+            try {
+            } finally {
+            }
+        }
+    }
 }

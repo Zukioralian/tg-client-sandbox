@@ -2,14 +2,14 @@ package org.telegram.ui.Opexgram;
 import java.util.Map;
 
 public final /* synthetic */ class hh7 implements l44 {
-    public static final /* synthetic */ hh7 b = new hh7(0);
-    public static final /* synthetic */ hh7 c = new hh7(1);
-    public static final /* synthetic */ hh7 d = new hh7(2);
-    public static final /* synthetic */ hh7 e = new hh7(3);
-    public static final /* synthetic */ hh7 f = new hh7(4);
-    public static final /* synthetic */ hh7 g = new hh7(5);
-    public static final /* synthetic */ hh7 h = new hh7(6);
-    public static final /* synthetic */ hh7 i = new hh7(7);
+    public static final /* synthetic */ hh7 b = new hh7((byte) 0);
+    public static final /* synthetic */ hh7 c = new hh7((byte) 1);
+    public static final /* synthetic */ hh7 d = new hh7((byte) 2);
+    public static final /* synthetic */ hh7 e = new hh7((byte) 3);
+    public static final /* synthetic */ hh7 f = new hh7((byte) 4);
+    public static final /* synthetic */ hh7 g = new hh7((byte) 5);
+    public static final /* synthetic */ hh7 h = new hh7((byte) 6);
+    public static final /* synthetic */ hh7 i = new hh7((byte) 7);
     public final /* synthetic */ byte a;
 
     public /* synthetic */ hh7(byte b2) {

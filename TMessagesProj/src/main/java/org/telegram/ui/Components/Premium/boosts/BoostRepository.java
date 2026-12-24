@@ -44,6 +44,23 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import android.app.Activity;
+import org.telegram.ui.Opexgram.d4;
+import org.telegram.ui.Opexgram.dz;
+import org.telegram.ui.Opexgram.ez;
+import org.telegram.ui.Opexgram.k15;
+import org.telegram.ui.Opexgram.kw;
+import org.telegram.ui.Opexgram.l;
+import org.telegram.ui.Opexgram.mm;
+import org.telegram.ui.Opexgram.n15;
+import org.telegram.ui.Opexgram.n4;
+import org.telegram.ui.Opexgram.ni3;
+import org.telegram.ui.Opexgram.o;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.xz;
+import j$.util.Objects;
+import java.util.Iterator;
 
 public class BoostRepository {
 
@@ -908,5 +925,19 @@ public class BoostRepository {
                 onDone.run(myBoosts);
             }
         }), ConnectionsManager.RequestFlagInvokeAfter | ConnectionsManager.RequestFlagFailOnServerErrors);
+    }
+
+
+    public static /* synthetic */ void lambda$loadChatParticipants$41(MessagesController messagesController, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o(tLObject, messagesController, callback, (byte) 11));
+    }
+
+
+        public static /* synthetic */ void lambda$getGiveawayInfo$46(TLRPC.TL_error tL_error, Utilities.Callback callback, TLObject tLObject, Utilities.Callback callback2) {
+        if (tL_error != null) {
+            callback.run(tL_error);
+        } else if (tLObject instanceof TLRPC.payments_GiveawayInfo) {
+            callback2.run((TLRPC.payments_GiveawayInfo) tLObject);
+        }
     }
 }

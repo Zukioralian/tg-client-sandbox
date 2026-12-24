@@ -90,6 +90,23 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.gq0;
+import org.telegram.ui.Opexgram.ne0;
+import org.telegram.ui.Opexgram.nu1;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.rr1;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.BottomSheet;
+import org.telegram.ui.Gifts.GiftRecipientSheet;
 
 /**
  * Who to send a gift to: Premium and gifts, or Stars. One tap opens the gift for that user.
@@ -1186,5 +1203,15 @@ public class GiftRecipientSheet extends BottomSheetWithRecyclerListView implemen
             item.checked = checked;
             return item;
         }
+    }
+
+
+public static void o0(org.telegram.ui.Gifts.GiftRecipientSheet p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$search$8(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$search$8(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new nu1(this, str, tLObject, (byte) 9));
     }
 }

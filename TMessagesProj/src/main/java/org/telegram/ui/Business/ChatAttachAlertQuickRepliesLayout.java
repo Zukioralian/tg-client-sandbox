@@ -61,6 +61,21 @@ import java.util.Locale;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Opexgram.b0;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.k0;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.ui.Opexgram.zy;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Business.QuickRepliesActivity;
+import org.telegram.ui.Business.QuickRepliesController;
 
 @SuppressLint("ViewConstructor")
 public class ChatAttachAlertQuickRepliesLayout extends ChatAttachAlert.AttachAlertLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
@@ -823,7 +838,7 @@ public class ChatAttachAlertQuickRepliesLayout extends ChatAttachAlert.AttachAle
     public void updateColors() {
         try {
             cellDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -860,5 +875,33 @@ public class ChatAttachAlertQuickRepliesLayout extends ChatAttachAlert.AttachAle
     public boolean tabsFollowKeyboard() {
         // the keyboard is for the search: the tabs stay behind it
         return false;
+    }
+
+
+public static void f(android.view.View p0) {
+        org.telegram.ui.Business.ChatAttachAlertQuickRepliesLayout.lambda$new$0(p0);
+    }
+
+
+public static void d(org.telegram.ui.Business.ChatAttachAlertQuickRepliesLayout p0, org.telegram.ui.Business.QuickRepliesController.QuickReply p1, java.lang.Long p2) {
+        p0.lambda$new$2(p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$new$0(View view) {
+        if (view instanceof QuickRepliesActivity.QuickReplyView) {
+            ((QuickRepliesActivity.QuickReplyView) view).invalidateEmojis();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$2(Object obj, Long l) {
+        QuickRepliesController.getInstance(this.parentAlert.currentAccount).sendQuickReplyTo(this.parentAlert.getDialogId(), (QuickRepliesController.QuickReply) obj);
+        this.parentAlert.dismiss();
+    }
+
+
+        public /* synthetic */ void lambda$new$1(Object[] objArr) {
+        AndroidUtilities.forEachViews((RecyclerView) this.listView, (Utilities.Callback<View>) new zy((byte) 4));
     }
 }

@@ -83,6 +83,27 @@ import org.telegram.ui.Stories.recorder.StoryRecorder;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import android.view.accessibility.AccessibilityNodeInfo;
+import org.telegram.ui.Opexgram.b0;
+import org.telegram.ui.Opexgram.g0;
+import org.telegram.ui.Opexgram.hn2;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.ii;
+import org.telegram.ui.Opexgram.m;
+import org.telegram.ui.Opexgram.mn2;
+import org.telegram.ui.Opexgram.n3;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.vg5;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.z4;
+import j$.util.Objects;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Stories.bots.BotPreviewsEditContainer;
 
 public class BotPreviewsEditContainer extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate {
 
@@ -2006,9 +2027,21 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
         try {
             setBackgroundColor(Theme.blendOver( Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider), Theme.multAlpha(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, resourcesProvider), 0.04f) ));
             invalidate();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void a(org.telegram.ui.Stories.bots.BotPreviewsEditContainer p0, android.animation.ValueAnimator p1) {
+        p0.lambda$updateTabs$3(p1);
+    }
+
+
+    public /* synthetic */ void lambda$updateTabs$3(ValueAnimator valueAnimator) {
+        this.tabsAlpha = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.tabsView.setTranslationY(AndroidUtilities.lerp(-AndroidUtilities.dp(42.0f), 0, this.tabsAlpha));
+        this.viewPager.setTranslationY(AndroidUtilities.lerp(0, AndroidUtilities.dp(42.0f), this.tabsAlpha));
     }
 }

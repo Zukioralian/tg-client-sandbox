@@ -1226,4 +1226,13 @@ public class WalletActionLayout {
         }
     }
 
+
+
+        public /* synthetic */ void lambda$releaseDiamond$5(float f, float f2, ValueAnimator valueAnimator) {
+        float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.diamondYaw = (f * floatValue) + getDiamondRestingYaw();
+        this.diamondPitch = (f2 * floatValue) + getDiamondRestingPitch();
+        this.diamondReturning = floatValue > 0.0f;
+        this.parentView.invalidate();
+    }
 }

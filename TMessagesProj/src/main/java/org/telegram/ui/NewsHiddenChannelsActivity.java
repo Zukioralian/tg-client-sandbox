@@ -195,7 +195,7 @@ public class NewsHiddenChannelsActivity extends UniversalFragment {
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return getString(R.string.NewsSettingsHidden);
     }
 
@@ -276,12 +276,12 @@ public class NewsHiddenChannelsActivity extends UniversalFragment {
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.dialogId != 0) openChannel(item.dialogId);
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 

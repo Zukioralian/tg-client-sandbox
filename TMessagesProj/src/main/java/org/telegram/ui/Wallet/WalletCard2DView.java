@@ -726,4 +726,11 @@ public class WalletCard2DView extends FrameLayout implements SensorEventListener
             canvas.restoreToCount(save);
         }
     }
+
+
+        public /* synthetic */ void lambda$animateBackFromDrag$3(float f, float f2, ValueAnimator valueAnimator) {
+        float floatValue = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.dragRotationX = f * floatValue;
+        this.dragRotationY = f2 * floatValue;
+    }
 }

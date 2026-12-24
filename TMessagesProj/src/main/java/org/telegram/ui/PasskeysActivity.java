@@ -53,6 +53,18 @@ import org.telegram.ui.Stars.ExplainStarsSheet;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
+import android.view.KeyEvent;
+import android.view.ViewParent;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.ez;
+import org.telegram.ui.Opexgram.fy2;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.ra4;
+import org.telegram.ui.Opexgram.w80;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
 @RequiresApi(api = 28)
 public class PasskeysActivity extends BaseFragment {
@@ -451,5 +463,10 @@ public class PasskeysActivity extends BaseFragment {
     @Override
     protected RecyclerListView getListViewForSimpleGlass() {
         return listView;
+    }
+
+
+    public /* synthetic */ void lambda$fillItems$0() {
+        showLearnSheet(getContext(), this.currentAccount, this.resourceProvider, this.passkeys.size() + 1 <= getMessagesController().config.passkeysAccountPasskeysMax.get());
     }
 }

@@ -98,6 +98,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.ui.Opexgram.m33;
 
 public class ChatUsersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -4213,5 +4214,151 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+        public static /* synthetic */ void lambda$createMenuForParticipant$11(Utilities.Callback callback) {
+        callback.run(0);
+    }
+
+
+        public /* synthetic */ void lambda$loadChatParticipants$31(ArrayList arrayList, ArrayList arrayList2) {
+        int i;
+        ArrayList<TLObject> arrayList3;
+        m33 m33Var;
+        int i2;
+        TLRPC.Chat chat;
+        m33 m33Var2;
+        boolean z = false;
+        int i3 = 0;
+        int i4 = 0;
+        while (i4 < arrayList.size()) {
+            TLRPC.TL_channels_getParticipants tL_channels_getParticipants = (TLRPC.TL_channels_getParticipants) arrayList.get(i4);
+            TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) arrayList2.get(i4);
+            if (tL_channels_getParticipants == null || tL_channels_channelParticipants == null) {
+                i = i4;
+            } else {
+                if (this.type == 1) {
+                    getMessagesController().processLoadedAdminsResponse(this.chatId, tL_channels_channelParticipants);
+                }
+                getMessagesController().putUsers(tL_channels_channelParticipants.users, z);
+                getMessagesController().putChats(tL_channels_channelParticipants.chats, z);
+                long clientUserId = getUserConfig().getClientUserId();
+                if (this.selectType != 0) {
+                    int r12 = 0;
+                    while (true) {
+                        if (r12 >= tL_channels_channelParticipants.participants.size()) {
+                            break;
+                        }
+                        if (MessageObject.getPeerId(tL_channels_channelParticipants.participants.get(r12).peer) == clientUserId) {
+                            tL_channels_channelParticipants.participants.remove((int) r12);
+                            break;
+                        }
+                        r12++;
+                    }
+                }
+                if (this.type == 2) {
+                    this.delayResults--;
+                    TLRPC.ChannelParticipantsFilter channelParticipantsFilter = tL_channels_getParticipants.filter;
+                    if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsContacts) {
+                        arrayList3 = this.contacts;
+                        m33Var = this.contactsMap;
+                    } else if (channelParticipantsFilter instanceof TLRPC.TL_channelParticipantsBots) {
+                        arrayList3 = this.bots;
+                        m33Var = this.botsMap;
+                    } else {
+                        arrayList3 = this.participants;
+                        m33Var = this.participantsMap;
+                    }
+                } else {
+                    arrayList3 = this.participants;
+                    m33Var = this.participantsMap;
+                    m33Var.b();
+                }
+                arrayList3.clear();
+                arrayList3.addAll(tL_channels_channelParticipants.participants);
+                int size = tL_channels_channelParticipants.participants.size();
+                for (int r14 = 0; r14 < size; r14++) {
+                    TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(r14);
+                    int i5 = i4;
+                    if (channelParticipant.user_id == clientUserId) {
+                        arrayList3.remove(channelParticipant);
+                    } else {
+                        m33Var.k(MessageObject.getPeerId(channelParticipant.peer), channelParticipant);
+                    }
+                    i4 = i5;
+                }
+                i = i4;
+                int size2 = arrayList3.size() + i3;
+                if (this.type == 2) {
+                    int size3 = this.participants.size();
+                    int i6 = 0;
+                    while (i6 < size3) {
+                        TLObject tLObject = this.participants.get(i6);
+                        if (tLObject instanceof TLRPC.ChannelParticipant) {
+                            long peerId = MessageObject.getPeerId(((TLRPC.ChannelParticipant) tLObject).peer);
+                            if (this.contactsMap.f(peerId) != null || this.botsMap.f(peerId) != null || ((this.selectType == 1 && peerId > 0 && UserObject.isDeleted(getMessagesController().getUser(Long.valueOf(peerId)))) || ((m33Var2 = this.ignoredUsers) != null && m33Var2.h(peerId) >= 0))) {
+                                this.participants.remove(i6);
+                                this.participantsMap.l(peerId);
+                            }
+                            i6++;
+                        } else {
+                            this.participants.remove(i6);
+                        }
+                        i6--;
+                        size3--;
+                        i6++;
+                    }
+                }
+                try {
+                    i2 = this.type;
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+                if ((i2 == 0 || i2 == 3 || i2 == 2) && (chat = this.currentChat) != null && chat.megagroup) {
+                    TLRPC.ChatFull chatFull = this.info;
+                    if ((chatFull instanceof TLRPC.TL_channelFull) && chatFull.participants_count <= 200) {
+                        sortUsers(arrayList3);
+                        i3 = size2;
+                    }
+                }
+                if (i2 == 1) {
+                    sortAdmins(this.participants);
+                }
+                i3 = size2;
+            }
+            i4 = i + 1;
+            z = false;
+        }
+        if (this.type != 2 || this.delayResults <= 0) {
+            ListAdapter listAdapter = this.listViewAdapter;
+            showItemsAnimated(listAdapter != null ? listAdapter.getItemCount() : 0);
+            this.loadingUsers = false;
+            this.firstLoaded = true;
+            ActionBarMenuItem actionBarMenuItem = this.searchItem;
+            if (actionBarMenuItem != null) {
+                actionBarMenuItem.setVisibility((this.type != 0 || i3 > 5) ? 0 : 8);
+            }
+        }
+        updateRows();
+        if (this.listViewAdapter != null) {
+            this.listView.setAnimateEmptyView(this.openTransitionStarted, 0);
+            this.listViewAdapter.notifyDataSetChanged();
+            if (this.emptyView != null && this.listViewAdapter.getItemCount() == 0 && this.firstLoaded) {
+                this.emptyView.showProgress(false, true);
+            }
+        }
+        resumeDelayedFragmentAnimation();
+    }
+
+
+        public static /* synthetic */ void lambda$loadChatParticipants$32(TLRPC.TL_error tL_error, TLObject tLObject, ArrayList arrayList, int i, AtomicInteger atomicInteger, ArrayList arrayList2, Runnable runnable) {
+        if (tL_error == null && (tLObject instanceof TLRPC.TL_channels_channelParticipants)) {
+            arrayList.set(i, (TLRPC.TL_channels_channelParticipants) tLObject);
+        }
+        atomicInteger.getAndIncrement();
+        if (atomicInteger.get() == arrayList2.size()) {
+            runnable.run();
+        }
     }
 }

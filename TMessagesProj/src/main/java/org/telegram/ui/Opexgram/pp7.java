@@ -3,7 +3,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 public final class pp7 extends x2 {
-    public static final Parcelable.Creator<pp7> CREATOR = new vp7(0);
+    public static final Parcelable.Creator<pp7> CREATOR = new vp7((byte) (0));
     public final int a;
 
     public pp7(int i) {

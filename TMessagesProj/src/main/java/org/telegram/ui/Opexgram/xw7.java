@@ -5,7 +5,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 public final class xw7 implements Parcelable {
-    public static final Parcelable.Creator<xw7> CREATOR = new yi7(17);
+    public static final Parcelable.Creator<xw7> CREATOR = new yi7((byte) 17);
     public final Messenger a;
 
     public xw7(IBinder iBinder) {

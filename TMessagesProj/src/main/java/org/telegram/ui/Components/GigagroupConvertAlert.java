@@ -28,6 +28,7 @@ import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
+import org.telegram.ui.Opexgram.rr1;
 
 public class GigagroupConvertAlert extends BottomSheet {
 
@@ -164,5 +165,27 @@ public class GigagroupConvertAlert extends BottomSheet {
 
     protected void onCancel() {
 
+    }
+
+
+        public /* synthetic */ void lambda$new$2(View view) {
+        onCancel();
+        lambda$new$0();
+    }
+
+
+        public /* synthetic */ void lambda$new$1(Context context, BaseFragment baseFragment, View view) {
+        lambda$new$0();
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setTitle(LocaleController.getString(R.string.GigagroupConvertAlertTitle));
+        builder.setMessage(AndroidUtilities.replaceTags(LocaleController.getString(R.string.GigagroupConvertAlertText)));
+        builder.setPositiveButton(LocaleController.getString(R.string.GigagroupConvertAlertConver), new rr1(this, (byte) 19));
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+        baseFragment.showDialog(builder.create());
+    }
+
+
+        public /* synthetic */ void lambda$new$0(AlertDialog alertDialog, int i) {
+        onCovert();
     }
 }

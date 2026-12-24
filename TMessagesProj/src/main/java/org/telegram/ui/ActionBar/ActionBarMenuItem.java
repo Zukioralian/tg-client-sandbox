@@ -2918,4 +2918,41 @@ public class ActionBarMenuItem extends FrameLayout {
         cell.setLayoutParams(layoutParams);
         return cell;
     }
+
+
+        public /* synthetic */ boolean lambda$checkCreateSearchField$13(TextView textView, int i, KeyEvent keyEvent) {
+        if (keyEvent == null) {
+            return false;
+        }
+        if ((keyEvent.getAction() != 1 || keyEvent.getKeyCode() != 84) && (keyEvent.getAction() != 0 || keyEvent.getKeyCode() != 66)) {
+            return false;
+        }
+        AndroidUtilities.hideKeyboard(this.searchField);
+        ActionBarMenuItemSearchListener actionBarMenuItemSearchListener = this.listener;
+        if (actionBarMenuItemSearchListener == null) {
+            return false;
+        }
+        actionBarMenuItemSearchListener.onSearchPressed(this.searchField);
+        return false;
+    }
+
+
+        public /* synthetic */ void lambda$addSubItem$5(boolean z, View view) {
+        if (isSubMenuShowing() && z) {
+            if (this.processedPopupClick) {
+                return;
+            }
+            this.processedPopupClick = true;
+            dismissSubMenuOnClick();
+        }
+        ActionBarMenu actionBarMenu = this.parentMenu;
+        if (actionBarMenu != null) {
+            actionBarMenu.onItemClick(((Integer) view.getTag()).intValue());
+            return;
+        }
+        ActionBarMenuItemDelegate actionBarMenuItemDelegate = this.delegate;
+        if (actionBarMenuItemDelegate != null) {
+            actionBarMenuItemDelegate.onItemClick(((Integer) view.getTag()).intValue());
+        }
+    }
 }

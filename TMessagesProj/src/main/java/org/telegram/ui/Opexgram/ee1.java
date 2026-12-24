@@ -52,7 +52,7 @@ public final class ee1 extends le1 implements Comparable {
         ie1 ie1Var2;
         boolean z4;
         im6 im6Var;
-        boolean z5;
+        int z5;
         this.l = ie1Var;
         boolean z6 = ie1Var.z0;
         gb5 gb5Var = ie1Var.v;
@@ -94,14 +94,14 @@ public final class ee1 extends le1 implements Comparable {
             switch (str.hashCode()) {
                 case -2123537834:
                     if (str.equals("audio/eac3-joc")) {
-                        z5 = false;
+                        z5 = 0;
                         break;
                     }
                     z5 = -1;
                     break;
                 case 187078297:
                     if (str.equals("audio/ac4")) {
-                        z5 = true;
+                        z5 = 1;
                         break;
                     }
                     z5 = -1;
@@ -118,9 +118,9 @@ public final class ee1 extends le1 implements Comparable {
                     break;
             }
             switch (z5) {
-                case false:
-                case true:
-                case true:
+                case 0:
+                case 1:
+                case 2:
                     z2 = true;
                     break;
             }

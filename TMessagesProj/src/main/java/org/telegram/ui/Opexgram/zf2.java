@@ -1561,7 +1561,7 @@ public final class zf2 implements xr4 {
                                                         long j50 = j5;
                                                         long j51 = j14;
                                                         long j52 = j15;
-                                                        arrayList5.add(new pf2(m, pf2Var2 != null ? pf2Var2 : pf2Var6, str15, j52, i, j51, bl1Var3, str, str42, j3, j50, i10, arrayList4));
+                                                        arrayList5.add(new pf2(m, pf2Var2 != null ? pf2Var2 : pf2Var6, str15, j52, i, j51, bl1Var3, str, str42, j3, j50, i10 != 0, arrayList4));
                                                         long j53 = j51 + j52;
                                                         ArrayList arrayList38 = new ArrayList();
                                                         if (j5 != -1) {

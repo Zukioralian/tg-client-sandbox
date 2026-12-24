@@ -90,6 +90,27 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import android.util.Property;
+import android.view.ViewOutlineProvider;
+import org.telegram.ui.Opexgram.am0;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.g8;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.s80;
+import org.telegram.ui.Opexgram.sc0;
+import org.telegram.ui.Opexgram.ti0;
+import org.telegram.ui.Opexgram.tk0;
+import org.telegram.ui.Opexgram.ub0;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w00;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.ActionBar.ActionBarMenu;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.Components.ChatAttachAlert;
+import org.telegram.ui.Components.ChatAttachAlertLocationLayout;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate {
 
@@ -1924,7 +1945,7 @@ public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLa
     public void updateColors() {
         try {
             cellDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -1993,5 +2014,23 @@ public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLa
     public boolean tabsFollowKeyboard() {
         // the keyboard is for the search: the tabs stay behind it
         return false;
+    }
+
+
+
+
+        public /* synthetic */ boolean lambda$new$28() {
+        float headerAlpha = this.parentAlert.getHeaderAlpha();
+        if (headerAlpha == this.headerAlpha) {
+            return true;
+        }
+        this.headerAlpha = headerAlpha;
+        updateClipView();
+        return true;
+    }
+
+
+        public static /* synthetic */ boolean lambda$new$3(View view, MotionEvent motionEvent) {
+        return true;
     }
 }

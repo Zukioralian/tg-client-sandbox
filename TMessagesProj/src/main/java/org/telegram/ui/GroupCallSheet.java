@@ -307,4 +307,9 @@ public class GroupCallSheet {
         }
     };
 
+
+
+        public static /* synthetic */ Long lambda$show$3(TLRPC.GroupCallParticipant groupCallParticipant) {
+        return Long.valueOf(DialogObject.getPeerDialogId(groupCallParticipant.peer));
+    }
 }

@@ -47,6 +47,22 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.stream.Collectors;
+import android.graphics.Rect;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.gq0;
+import org.telegram.ui.Opexgram.nm;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.r9;
+import org.telegram.ui.Opexgram.t00;
+import org.telegram.ui.Opexgram.x01;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import j$.util.Collection;
+import j$.util.DesugarArrays;
+import org.telegram.ui.ActionBar.BottomSheet;
+import org.telegram.ui.Components.BottomSheetWithRecyclerListView;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Opexgram.tf0;
 
 public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
     private UniversalAdapter adapter;
@@ -1302,4 +1318,71 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
         }
     }
     private int lastThemedBackgroundColor;
+
+
+public static void M0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, java.util.ArrayList p1, java.util.ArrayList p2, org.telegram.tgnet.TLObject p3, int p4) {
+        p0.lambda$performDelete$17(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$performDelete$17(ArrayList arrayList, ArrayList arrayList2, TLObject tLObject, int i) {
+        long dialogId = DialogObject.getDialogId(tLObject);
+        int size = arrayList.size();
+        int i2 = 0;
+        for (int i3 = 0; i3 < size; i3++) {
+            MessagesController.getInstance(this.currentAccount).deleteReactionsFromMessage(-this.inChat.id, dialogId, ((Integer) arrayList.get(i3)).intValue());
+        }
+        int size2 = arrayList2.size();
+        while (i2 < size2) {
+            Object obj = arrayList2.get(i2);
+            i2++;
+            MessagesController.getInstance(this.currentAccount).deleteReactionsFromMessage(this.mergeDialogId, dialogId, ((Integer) obj).intValue());
+        }
+    }
+
+
+        public /* synthetic */ void lambda$updateParticipantMessageCounts$6(TLObject tLObject, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
+        byte b = 1;
+        if (tLObject instanceof TLRPC.TL_messages_channelMessages) {
+            this.participantMessageCounts[i] = ((TLRPC.TL_messages_channelMessages) tLObject).count - ((int) Collection.EL.stream(this.messages).filter(new tf0(inputPeer, b)).count());
+        }
+        int i2 = iArr[0] - 1;
+        iArr[0] = i2;
+        if (i2 == 0) {
+            this.participantMessageCountsLoading = false;
+            this.participantMessageCountsLoaded = true;
+            updateTitleAnimated();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$1(View view) {
+        proceed();
+    }
+
+
+        public /* synthetic */ void lambda$fillItems$11(int i, UniversalAdapter universalAdapter, View view) {
+        if (allDefaultMediaBanned()) {
+            new AlertDialog.Builder(getContext()).setTitle(LocaleController.getString(R.string.UserRestrictionsCantModify)).setMessage(LocaleController.getString(R.string.UserRestrictionsCantModifyDisabled)).setPositiveButton(LocaleController.getString(R.string.OK), null).create().show();
+            return;
+        }
+        boolean z = i <= 0;
+        TLRPC.TL_chatBannedRights tL_chatBannedRights = this.bannedRights;
+        tL_chatBannedRights.send_media = !z;
+        tL_chatBannedRights.send_photos = !z;
+        tL_chatBannedRights.send_videos = !z;
+        tL_chatBannedRights.send_stickers = !z;
+        tL_chatBannedRights.send_gifs = !z;
+        tL_chatBannedRights.send_inline = !z;
+        tL_chatBannedRights.send_games = !z;
+        tL_chatBannedRights.send_audios = !z;
+        tL_chatBannedRights.send_docs = !z;
+        tL_chatBannedRights.send_voices = !z;
+        tL_chatBannedRights.send_roundvideos = !z;
+        tL_chatBannedRights.embed_links = !z;
+        tL_chatBannedRights.send_polls = !z;
+        tL_chatBannedRights.send_reactions = !z;
+        onRestrictionsChanged();
+        universalAdapter.update(true);
+    }
 }

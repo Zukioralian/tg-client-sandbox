@@ -7,6 +7,10 @@ public final class fd extends x03 {
     public final /* synthetic */ byte a;
     public Object b;
 
+    fd(byte b) {
+        this.a = b;
+    }
+
     @Override // x03
     public final void b(String str) {
         switch (this.a) {

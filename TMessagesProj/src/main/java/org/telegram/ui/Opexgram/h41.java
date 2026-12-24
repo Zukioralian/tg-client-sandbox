@@ -132,7 +132,7 @@ public final /* synthetic */ class h41 implements v32 {
                     long longValue2 = ((Long) js8.a(by3Var, pz4Var2, 0L)).longValue();
                     Set hashSet2 = new HashSet();
                     String str4 = null;
-                    for (Map.Entry entry : by3Var.a().entrySet()) {
+                    for (Map.Entry entry : ((Map<?, ?>) by3Var.a()).entrySet()) {
                         if (entry.getValue() instanceof Set) {
                             Set<String> set = (Set) entry.getValue();
                             for (String str5 : set) {

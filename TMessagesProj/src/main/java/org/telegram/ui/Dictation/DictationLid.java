@@ -393,4 +393,14 @@ public final class DictationLid {
     private static native String[] nativeLanguages(long model);
     private static native boolean nativePredict(long model, byte[] pcm, int offset, int length, boolean exact, float[] probs);
     private static native boolean nativeRestrict(long model, float[] probs, String langs);
+
+
+        public static /* synthetic */ Thread lambda$static$0(Runnable runnable) {
+        return new Thread(runnable, "DictationLid");
+    }
+
+
+        public static /* synthetic */ void lambda$measureSpeech$10(Utilities.Callback callback, int i) {
+        callback.run(Integer.valueOf(i));
+    }
 }

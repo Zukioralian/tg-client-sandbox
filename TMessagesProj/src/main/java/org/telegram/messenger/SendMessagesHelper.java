@@ -129,6 +129,55 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
+import androidx.car.app.hardware.info.EnergyProfile;
+import org.telegram.ui.Opexgram.a01;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.dw;
+import org.telegram.ui.Opexgram.fl5;
+import org.telegram.ui.Opexgram.i80;
+import org.telegram.ui.Opexgram.jl2;
+import org.telegram.ui.Opexgram.jm5;
+import org.telegram.ui.Opexgram.k11;
+import org.telegram.ui.Opexgram.ld5;
+import org.telegram.ui.Opexgram.lo4;
+import org.telegram.ui.Opexgram.m11;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.qa;
+import org.telegram.ui.Opexgram.rh1;
+import org.telegram.ui.Opexgram.rj;
+import org.telegram.ui.Opexgram.rk0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.t15;
+import org.telegram.ui.Opexgram.uj;
+import org.telegram.ui.Opexgram.v92;
+import org.telegram.ui.Opexgram.w15;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z10;
+import org.telegram.ui.Opexgram.zr0;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.messenger.MediaController;
+import org.telegram.messenger.MessageObject;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.VideoEditedInfo;
+import org.telegram.tgnet.QuickAckDelegate;
+import org.telegram.messenger.R;
+import org.telegram.ui.Opexgram.jp5;
+import org.telegram.ui.Opexgram.ms0;
+import org.telegram.ui.Opexgram.zj0;
 
 public class SendMessagesHelper extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -322,7 +371,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 uploadSet.remove(path);
             }
         }
-        
+
         private void addUploadProgress(String path, long sz, float progress) {
             uploadProgresses.put(path, progress);
             uploadSize.put(path, sz);
@@ -849,7 +898,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 retriedToSendArray[index] = value;
             }
         }
-        
+
         public int topMessageId;
 
         public TLRPC.InputMedia inputUploadMedia;
@@ -12622,5 +12671,360 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             }
             out.force(true);
         }}
+    }
+
+
+    public /* synthetic */ void lambda$performSendDelayedMessage$52(TLObject tLObject, DelayedMessage delayedMessage, boolean z, int i) {
+        if (!(tLObject instanceof TLRPC.TL_messageMediaDocument)) {
+            delayedMessage.markAsError();
+            return;
+        }
+        TLRPC.TL_messageMediaDocument tL_messageMediaDocument = (TLRPC.TL_messageMediaDocument) tLObject;
+        TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = new TLRPC.TL_inputMediaUploadedPhoto();
+        tL_inputMediaUploadedPhoto.live_photo = true;
+        tL_inputMediaUploadedPhoto.file = delayedMessage.coverFile;
+        tL_inputMediaUploadedPhoto.spoiler = z;
+        if (i != 0) {
+            tL_inputMediaUploadedPhoto.ttl_seconds = i;
+            tL_inputMediaUploadedPhoto.flags |= 2;
+        }
+        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+        tL_inputMediaUploadedPhoto.video = tL_inputDocument;
+        TLRPC.Document document = tL_messageMediaDocument.document;
+        tL_inputDocument.id = document.id;
+        tL_inputDocument.access_hash = document.access_hash;
+        tL_inputDocument.file_reference = document.file_reference;
+        TLObject tLObject2 = delayedMessage.sendRequest;
+        if (tLObject2 instanceof TLRPC.TL_messages_sendMedia) {
+            ((TLRPC.TL_messages_sendMedia) tLObject2).media = tL_inputMediaUploadedPhoto;
+        } else if (tLObject2 instanceof TL_ephemeral.TL_sendMessage) {
+            ((TL_ephemeral.TL_sendMessage) tLObject2).media = tL_inputMediaUploadedPhoto;
+        } else if (tLObject2 instanceof TLRPC.TL_messages_addPollAnswer) {
+            ((TLRPC.TL_messages_addPollAnswer) tLObject2).answer.input_media = tL_inputMediaUploadedPhoto;
+        } else {
+            ((TLRPC.TL_messages_editMessage) tLObject2).media = tL_inputMediaUploadedPhoto;
+        }
+        performSendMessageRequest(tLObject2, delayedMessage.obj, delayedMessage.originalPath, delayedMessage, delayedMessage.parentObject, null, delayedMessage.scheduled);
+    }
+
+
+        public /* synthetic */ void lambda$performSendMessageRequest$85(TLRPC.Message message, boolean z, TLObject tLObject, DelayedMessage delayedMessage) {
+        removeFromSendingMessages(message.id, z);
+        if (tLObject instanceof TLRPC.TL_messages_addPollAnswer) {
+            TLRPC.PollAnswer pollAnswer = ((TLRPC.TL_messages_addPollAnswer) tLObject).answer;
+            TLRPC.InputMedia inputMedia = pollAnswer.input_media;
+            if (inputMedia instanceof TLRPC.TL_inputMediaPhoto) {
+                pollAnswer.input_media = delayedMessage.inputUploadMedia;
+            } else if (inputMedia instanceof TLRPC.TL_inputMediaDocument) {
+                pollAnswer.input_media = delayedMessage.inputUploadMedia;
+            }
+        } else if (tLObject instanceof TLRPC.TL_messages_sendMedia) {
+            TLRPC.TL_messages_sendMedia tL_messages_sendMedia = (TLRPC.TL_messages_sendMedia) tLObject;
+            TLRPC.InputMedia inputMedia2 = tL_messages_sendMedia.media;
+            if (inputMedia2 instanceof TLRPC.TL_inputMediaPhoto) {
+                tL_messages_sendMedia.media = delayedMessage.inputUploadMedia;
+            } else if (inputMedia2 instanceof TLRPC.TL_inputMediaDocument) {
+                tL_messages_sendMedia.media = delayedMessage.inputUploadMedia;
+            }
+        } else if (tLObject instanceof TL_ephemeral.TL_sendMessage) {
+            TLObject tLObject2 = delayedMessage.sendRequest;
+            if (tLObject2 instanceof TLRPC.TL_messages_sendMedia) {
+                TLRPC.TL_messages_sendMedia tL_messages_sendMedia2 = (TLRPC.TL_messages_sendMedia) tLObject2;
+                TLRPC.InputMedia inputMedia3 = tL_messages_sendMedia2.media;
+                if (inputMedia3 instanceof TLRPC.TL_inputMediaPhoto) {
+                    tL_messages_sendMedia2.media = delayedMessage.inputUploadMedia;
+                } else if (inputMedia3 instanceof TLRPC.TL_inputMediaDocument) {
+                    tL_messages_sendMedia2.media = delayedMessage.inputUploadMedia;
+                }
+            }
+            TL_ephemeral.TL_sendMessage tL_sendMessage = (TL_ephemeral.TL_sendMessage) tLObject;
+            TLRPC.InputMedia inputMedia4 = tL_sendMessage.media;
+            if (inputMedia4 instanceof TLRPC.TL_inputMediaPhoto) {
+                tL_sendMessage.media = delayedMessage.inputUploadMedia;
+            } else if (inputMedia4 instanceof TLRPC.TL_inputMediaDocument) {
+                tL_sendMessage.media = delayedMessage.inputUploadMedia;
+            }
+        } else if (tLObject instanceof TLRPC.TL_messages_editMessage) {
+            TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) tLObject;
+            TLRPC.InputMedia inputMedia5 = tL_messages_editMessage.media;
+            if (inputMedia5 instanceof TLRPC.TL_inputMediaPhoto) {
+                tL_messages_editMessage.media = delayedMessage.inputUploadMedia;
+            } else if (inputMedia5 instanceof TLRPC.TL_inputMediaDocument) {
+                tL_messages_editMessage.media = delayedMessage.inputUploadMedia;
+            }
+        }
+        delayedMessage.performMediaUpload = true;
+        performSendDelayedMessage(delayedMessage);
+    }
+
+
+        public /* synthetic */ void lambda$sendCallback$44(boolean z, MessageObject messageObject, TL_keyboard.KeyboardButtonProto keyboardButtonProto, ChatActivity chatActivity, AlertDialog alertDialog, int i) {
+        TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+        twoStepVerificationActivity.setDelegate(0, new zj0(messageObject, this, keyboardButtonProto, chatActivity, twoStepVerificationActivity, z));
+        chatActivity.presentFragment(twoStepVerificationActivity);
+    }
+
+
+        public /* synthetic */ void lambda$performSendMessageRequest$108(TLRPC.Message message) {
+        AndroidUtilities.runOnUIThread(new jp5(this, message, message.id, (byte) 1));
+    }
+
+
+        public int lambda$sendEditRichMessageRequest$26(TLRPC.TL_messages_editMessage tL_messages_editMessage, MessageObject messageObject, BaseFragment baseFragment, boolean z) {
+        TLRPC.Message message;
+        int sendRequest = getConnectionsManager().sendRequest(tL_messages_editMessage, new ms0(this, messageObject, tL_messages_editMessage, baseFragment, z, (byte) 4));
+        if (messageObject != null && (message = messageObject.messageOwner) != null) {
+            message.reqId = sendRequest;
+        }
+        return sendRequest;
+    }
+
+
+        public /* synthetic */ void lambda$prepareImportHistory$115(ArrayList arrayList, long j, Uri uri, final MessagesStorage.LongCallback longCallback) {
+        int i;
+        ZipInputStream zipInputStream;
+        ArrayList arrayList2 = arrayList != null ? arrayList : new ArrayList();
+        ImportingHistory importingHistory = new ImportingHistory();
+        importingHistory.mediaPaths = arrayList2;
+        importingHistory.dialogId = j;
+        importingHistory.peer = getMessagesController().getInputPeer(j);
+        HashMap hashMap = new HashMap();
+        int size = arrayList2.size();
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            final byte b = 1;
+            if (i3 >= size + 1) {
+                AndroidUtilities.runOnUIThread(new z10((Object) this, (Object) hashMap, j, (Object) importingHistory, (Object) longCallback, (byte) 15));
+                return;
+            }
+            Uri uri2 = i3 == 0 ? uri : (Uri) arrayList2.get(i3 - 1);
+            if (uri2 == null || AndroidUtilities.isInternalUri(uri2)) {
+                i = i3;
+                if (i == 0) {
+                    final byte b2 = 0;
+                    AndroidUtilities.runOnUIThread(new Runnable() { // from class: oq5
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b3 = b2;
+                            MessagesStorage.LongCallback longCallback2 = longCallback;
+                            switch (b3) {
+                                case 0:
+                                    longCallback2.run(0L);
+                                    break;
+                                case 1:
+                                    longCallback2.run(0L);
+                                    break;
+                                default:
+                                    SendMessagesHelper.lambda$prepareImportHistory$113(longCallback2);
+                                    break;
+                            }
+                        }
+                    });
+                    return;
+                }
+            } else {
+                String fixFileName = FileLoader.fixFileName(MediaController.getFileName(uri));
+                String str = (fixFileName == null || !fixFileName.endsWith(".zip")) ? "txt" : "zip";
+                String copyFileToCache = MediaController.copyFileToCache(uri2, str);
+                if ("zip".equals(str)) {
+                    File file = new File(copyFileToCache);
+                    try {
+                        try {
+                            zipInputStream = new ZipInputStream(new FileInputStream(file));
+                        } catch (IOException e) {
+                            FileLog.e(e);
+                        }
+                    } catch (Exception e2) {
+                        FileLog.e(e2);
+                    }
+                    try {
+                        ZipEntry nextEntry = zipInputStream.getNextEntry();
+                        while (true) {
+                            if (nextEntry == null) {
+                                break;
+                            }
+                            String name = nextEntry.getName();
+                            if (name == null) {
+                                nextEntry = zipInputStream.getNextEntry();
+                            } else {
+                                int lastIndexOf = name.lastIndexOf("/");
+                                if (lastIndexOf >= 0) {
+                                    name = name.substring(lastIndexOf + 1);
+                                }
+                                if (name.endsWith(".txt")) {
+                                    File createFileInCache = MediaController.createFileInCache(name, "txt");
+                                    copyFileToCache = createFileInCache.getAbsolutePath();
+                                    FileOutputStream fileOutputStream = new FileOutputStream(createFileInCache);
+                                    byte[] bArr = new byte[1024];
+                                    while (true) {
+                                        int read = zipInputStream.read(bArr);
+                                        if (read <= 0) {
+                                            break;
+                                        } else {
+                                            fileOutputStream.write(bArr, i2, read);
+                                        }
+                                    }
+                                    fileOutputStream.close();
+                                } else {
+                                    nextEntry = zipInputStream.getNextEntry();
+                                }
+                            }
+                        }
+                        zipInputStream.closeEntry();
+                        zipInputStream.close();
+                        try {
+                            file.delete();
+                        } catch (Exception e3) {
+                            FileLog.e(e3);
+                        }
+                    } finally {
+                    }
+                }
+                if (copyFileToCache == null) {
+                    i = i3;
+                    i3 = i + 1;
+                } else {
+                    File file2 = new File(copyFileToCache);
+                    if (file2.exists()) {
+                        long length = file2.length();
+                        if (length != 0) {
+                            i = i3;
+                            importingHistory.totalSize += length;
+                            if (i != 0) {
+                                importingHistory.uploadMedia.add(copyFileToCache);
+                            } else {
+                                if (length > 33554432) {
+                                    file2.delete();
+                                    final byte b3 = 2;
+                                    AndroidUtilities.runOnUIThread(new Runnable() { // from class: oq5
+                                        @Override // java.lang.Runnable
+                                        public final void run() {
+                                            byte b32 = b3;
+                                            MessagesStorage.LongCallback longCallback2 = longCallback;
+                                            switch (b32) {
+                                                case 0:
+                                                    longCallback2.run(0L);
+                                                    break;
+                                                case 1:
+                                                    longCallback2.run(0L);
+                                                    break;
+                                                default:
+                                                    SendMessagesHelper.lambda$prepareImportHistory$113(longCallback2);
+                                                    break;
+                                            }
+                                        }
+                                    });
+                                    return;
+                                }
+                                importingHistory.historyPath = copyFileToCache;
+                            }
+                            importingHistory.uploadSet.add(copyFileToCache);
+                            hashMap.put(copyFileToCache, importingHistory);
+                        }
+                    }
+                    i = i3;
+                    if (i == 0) {
+                        AndroidUtilities.runOnUIThread(new Runnable() { // from class: oq5
+                            @Override // java.lang.Runnable
+                            public final void run() {
+                                byte b32 = b;
+                                MessagesStorage.LongCallback longCallback2 = longCallback;
+                                switch (b32) {
+                                    case 0:
+                                        longCallback2.run(0L);
+                                        break;
+                                    case 1:
+                                        longCallback2.run(0L);
+                                        break;
+                                    default:
+                                        SendMessagesHelper.lambda$prepareImportHistory$113(longCallback2);
+                                        break;
+                                }
+                            }
+                        });
+                        return;
+                    }
+                }
+            }
+            i2 = 0;
+            i3 = i + 1;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$prepareImportHistory$110(Uri uri, ArrayList arrayList, MessagesStorage.LongCallback longCallback, long j) {
+        if (j != 0) {
+            prepareImportHistory(-j, uri, arrayList, longCallback);
+        } else {
+            longCallback.run(0L);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$requestUrlAuth$39(TLObject tLObject, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, ChatActivity chatActivity, String str, boolean z) {
+        if (tLObject == null) {
+            AlertsCreator.showOpenUrlAlert(chatActivity, str, false, z);
+            return;
+        }
+        if (tLObject instanceof TLRPC.TL_urlAuthResultRequest) {
+            OAuthSheet.handle(false, this.currentAccount, tL_messages_requestUrlAuth, (TLRPC.TL_urlAuthResultRequest) tLObject);
+        } else if (tLObject instanceof TLRPC.TL_urlAuthResultAccepted) {
+            OAuthSheet.handle(false, this.currentAccount, tL_messages_requestUrlAuth, (TLRPC.TL_urlAuthResultAccepted) tLObject);
+        } else if (tLObject instanceof TLRPC.TL_urlAuthResultDefault) {
+            AlertsCreator.showOpenUrlAlert(chatActivity, str, false, z);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$sendGame$50(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        }
+        if (j != 0) {
+            getMessagesStorage().removePendingTask(j);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$handleError$124(int i, AccountInstance accountInstance) {
+        try {
+            if (i == 1) {
+                NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 1, LocaleController.getString(R.string.UnsupportedAttachment));
+            } else if (i == 2) {
+                NotificationCenter.getInstance(accountInstance.getCurrentAccount()).lambda$postNotificationNameOnUIThread$1(NotificationCenter.currentUserShowLimitReachedDialog, 6);
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$prepareImportHistory$114(HashMap hashMap, long j, ImportingHistory importingHistory, MessagesStorage.LongCallback longCallback) {
+        this.importingHistoryFiles.putAll(hashMap);
+        this.importingHistoryMap.k(j, importingHistory);
+        getFileLoader().uploadFile(importingHistory.historyPath, false, true, 0L, 67108864, true);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.historyImportProgressChanged, Long.valueOf(j));
+        longCallback.run(j);
+        try {
+            ApplicationLoader.applicationContext.startService(new Intent(ApplicationLoader.applicationContext, (Class<?>) ImportingService.class));
+        } catch (Throwable th) {
+            FileLog.e(th);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$performSendMessageRequestMulti$69(org.telegram.tgnet.TLObject r9, int r10, org.telegram.messenger.SendMessagesHelper.DelayedMessage r11, java.util.ArrayList r12, boolean r13) {
+        /*
+            Method dump skipped, instructions count: 333
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.SendMessagesHelper.lambda$performSendMessageRequestMulti$69(org.telegram.tgnet.TLObject, int, org.telegram.messenger.SendMessagesHelper$DelayedMessage, java.util.ArrayList, boolean):void");
+    }
+
+
+        public static /* synthetic */ void lambda$prepareImportHistory$113(MessagesStorage.LongCallback longCallback) {
+        Toast.makeText(ApplicationLoader.applicationContext, LocaleController.getString(R.string.ImportFileTooLarge), 0).show();
+        longCallback.run(0L);
     }
 }

@@ -27,6 +27,9 @@ import org.telegram.ui.Components.TranslateAlert2;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
+import android.view.KeyEvent;
+import android.widget.TextView;
+import org.telegram.messenger.AndroidUtilities;
 
 /** [NEWS-TRANSLATE] Language menu with a pinned search: single choice (the target) or multiple (Don't translate). */
 public class NewsLanguageMenu {
@@ -330,5 +333,23 @@ public class NewsLanguageMenu {
             });
         }
         list.addView(item, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+    }
+
+
+        public static /* synthetic */ boolean lambda$show$0(EditTextBoldCursor editTextBoldCursor, TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 3) {
+            return false;
+        }
+        AndroidUtilities.hideKeyboard(editTextBoldCursor);
+        return true;
+    }
+
+
+        public static /* synthetic */ void lambda$addItem$6(ItemOptions itemOptions, boolean z, Utilities.Callback callback, String str, View view) {
+        itemOptions.dismiss();
+        if (z || callback == null) {
+            return;
+        }
+        callback.run(str);
     }
 }

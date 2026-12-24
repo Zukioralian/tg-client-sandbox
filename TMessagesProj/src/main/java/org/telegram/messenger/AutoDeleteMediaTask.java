@@ -274,4 +274,13 @@ public class AutoDeleteMediaTask {
         usingFilePaths.remove(file);
     }
 
+
+
+        public static /* synthetic */ void lambda$run$1(int r29, java.io.File r30) {
+        /*
+            Method dump skipped, instructions count: 787
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.AutoDeleteMediaTask.lambda$run$1(int, java.io.File):void");
+    }
 }

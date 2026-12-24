@@ -797,4 +797,15 @@ public abstract class PrivateVideoPreviewDialogNew extends FrameLayout implement
             textureView.renderer.setMirror(VoIPService.getSharedInstance().isFrontFaceCamera());
         }
     }
+
+
+        public /* synthetic */ void lambda$new$2(float f, float f2, ValueAnimator valueAnimator) {
+        this.openProgress1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        float dp = f + AndroidUtilities.dp(28.0f);
+        float dp2 = f2 + AndroidUtilities.dp(52.0f);
+        float f3 = this.openProgress1;
+        this.openTranslationX = dp - (dp * f3);
+        this.openTranslationY = dp2 - (f3 * dp2);
+        invalidate();
+    }
 }

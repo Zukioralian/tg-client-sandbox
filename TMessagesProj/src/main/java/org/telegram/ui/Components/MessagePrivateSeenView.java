@@ -47,6 +47,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.Date;
+import org.telegram.ui.Opexgram.j43;
 
 public class MessagePrivateSeenView extends FrameLayout {
 
@@ -398,5 +399,10 @@ public class MessagePrivateSeenView extends FrameLayout {
         }
 
         super.onMeasure(MeasureSpec.makeMeasureSpec(width, widthMode), heightMeasureSpec);
+    }
+
+
+        public /* synthetic */ void lambda$request$0(View view) {
+        showSheet(getContext(), this.currentAccount, this.dialogId, false, this.dismiss, new j43(this, (byte) 11), this.resourcesProvider);
     }
 }

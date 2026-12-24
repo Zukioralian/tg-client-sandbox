@@ -23,7 +23,7 @@ public abstract class fz3 {
     private static final Pattern CONTENT_TYPE_PATTERN = Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
     private static final Pattern CONTENT_DISPOSITION_ATTRIBUTE_PATTERN = Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
     private static final Logger LOG = Logger.getLogger(fz3.class.getName());
-    private dz3 serverSocketFactory = new cp9(19);
+    private dz3 serverSocketFactory = new cp9((byte) (19));
     private final String hostname = null;
     private final int myPort = 61578;
 

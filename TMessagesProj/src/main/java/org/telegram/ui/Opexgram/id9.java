@@ -25,7 +25,7 @@ public enum id9 implements hr7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     id9(int i) {
-        this.a = i;
+        this.a = (byte) i;
     }
 
     @Override // hr7

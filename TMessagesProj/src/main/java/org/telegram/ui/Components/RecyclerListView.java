@@ -95,6 +95,42 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import android.graphics.Outline;
+import android.view.ViewOutlineProvider;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.a85;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.c95;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.hr2;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.li7;
+import org.telegram.ui.Opexgram.m7;
+import org.telegram.ui.Opexgram.n01;
+import org.telegram.ui.Opexgram.n73;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oj1;
+import org.telegram.ui.Opexgram.oo3;
+import org.telegram.ui.Opexgram.p95;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.v95;
+import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Cells.DialogCell;
+import org.telegram.ui.Cells.EmptyCell;
+import org.telegram.ui.Cells.HeaderCell;
+import org.telegram.ui.Charts.view_data.ChartHeaderView;
+import org.telegram.ui.Components.EdgeEffectTrackerFactory;
+import org.telegram.ui.Components.GestureDetectorFixDoubleTap;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.UniversalAdapter;
+import org.telegram.ui.DialogsActivity;
 
 @SuppressWarnings("JavaReflectionMemberAccess")
 public class RecyclerListView extends RecyclerView implements IBlur3Capture {
@@ -4494,5 +4530,51 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
     }
 
     public interface SectionPresence {
+    }
+
+
+public static java.lang.Boolean m(android.view.View p0) {
+        return org.telegram.ui.Components.RecyclerListView.lambda$setSections$2(p0);
+    }
+
+
+    public static /* synthetic */ Boolean lambda$setSections$2(View view) {
+        return Boolean.valueOf(((view instanceof TextInfoPrivacyCell) || (view instanceof ShadowSectionCell) || (view instanceof FiltersSetupActivity.HintInnerCell) || (view instanceof GraySectionCell) || (view instanceof CollapseTextCell) || Objects.equals(view.getTag(), -33024)) ? false : true);
+    }
+
+
+        public /* synthetic */ void lambda$highlightRowInternal$0() {
+        this.removeHighlighSelectionRunnable = null;
+        this.pendingHighlightPosition = null;
+        Drawable drawable = this.selectorDrawable;
+        if (drawable != null) {
+            Drawable current = drawable.getCurrent();
+            if (current instanceof TransitionDrawable) {
+                ((TransitionDrawable) current).resetTransition();
+            }
+        }
+        Drawable drawable2 = this.selectorDrawable;
+        if (drawable2 == null || !drawable2.isStateful()) {
+            return;
+        }
+        this.selectorDrawable.setState(StateSet.NOTHING);
+    }
+
+
+        public static /* synthetic */ Boolean lambda$cachedIsViewTypeShadow$3(RecyclerListView recyclerListView, Utilities.CallbackReturn callbackReturn, SparseIntArray sparseIntArray, View view) {
+        try {
+            if (view.getParent() != recyclerListView) {
+                return Boolean.FALSE;
+            }
+            Boolean bool = (Boolean) callbackReturn.run(view);
+            boolean booleanValue = bool.booleanValue();
+            androidx.recyclerview.widget.q childViewHolder = recyclerListView.getChildViewHolder(view);
+            if (childViewHolder != null) {
+                sparseIntArray.put(childViewHolder.getItemViewType(), booleanValue ? 1 : 0);
+            }
+            return bool;
+        } catch (Exception unused) {
+            return Boolean.FALSE;
+        }
     }
 }

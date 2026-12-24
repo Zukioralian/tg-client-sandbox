@@ -101,6 +101,8 @@ import org.telegram.ui.Stories.StoryViewer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.telegram.ui.Opexgram.vy4;
+import org.telegram.ui.Opexgram.w80;
 
 public class ActionBarLayout extends FrameLayout implements INavigationLayout, FloatingDebugProvider {
 
@@ -3839,5 +3841,182 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
         }
 
         return WindowInsetsCompat.CONSUMED;
+    }
+
+
+        public /* synthetic */ void lambda$closeLastFragment$3(BaseFragment baseFragment, BaseFragment baseFragment2) {
+        ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout = this.previewMenu;
+        if (actionBarPopupWindowLayout != null) {
+            vy4.e(actionBarPopupWindowLayout);
+            ViewGroup viewGroup = (ViewGroup) this.previewMenu.getParent();
+            if (viewGroup != null) {
+                viewGroup.removeView(this.previewMenu);
+            }
+        }
+        if (this.inPreviewMode || this.transitionAnimationPreviewMode) {
+            this.containerViewBack.setScaleX(1.0f);
+            this.containerViewBack.setScaleY(1.0f);
+            this.inPreviewMode = false;
+            this.previewMenu = null;
+            this.transitionAnimationPreviewMode = false;
+        } else {
+            this.containerViewBack.setTranslationX(0.0f);
+        }
+        closeLastFragmentInternalRemoveOld(baseFragment);
+        baseFragment.setRemovingFromStack(false);
+        baseFragment.onTransitionAnimationEnd(false, true);
+        baseFragment2.onTransitionAnimationEnd(true, true);
+        baseFragment2.onBecomeFullyVisible();
+    }
+
+
+        public /* synthetic */ void lambda$animateThemedValues$7(int i, final INavigationLayout.ThemeAnimationSettings themeAnimationSettings, Runnable runnable) {
+        BaseFragment baseFragment;
+        boolean z = false;
+        for (int i2 = 0; i2 < i; i2++) {
+            if (i2 == 0) {
+                baseFragment = getLastFragment();
+            } else {
+                if ((this.inPreviewMode || this.transitionAnimationPreviewMode) && this.fragmentsStack.size() > 1) {
+                    baseFragment = (BaseFragment) w80.j(2, this.fragmentsStack);
+                }
+            }
+            if (baseFragment != null) {
+                if (themeAnimationSettings.resourcesProvider != null) {
+                    if (this.messageDrawableOutStart == null) {
+                        MessageDrawable messageDrawable = new MessageDrawable(0, true, false, this.startColorsProvider);
+                        this.messageDrawableOutStart = messageDrawable;
+                        messageDrawable.isCrossfadeBackground = true;
+                        MessageDrawable messageDrawable2 = new MessageDrawable(1, true, false, this.startColorsProvider);
+                        this.messageDrawableOutMediaStart = messageDrawable2;
+                        messageDrawable2.isCrossfadeBackground = true;
+                    }
+                    this.startColorsProvider.saveColors(themeAnimationSettings.resourcesProvider);
+                }
+                ArrayList<ThemeDescription> themeDescriptions = baseFragment.getThemeDescriptions();
+                addStartDescriptions(themeDescriptions);
+                Dialog dialog = baseFragment.visibleDialog;
+                if (dialog instanceof BottomSheet) {
+                    addStartDescriptions(((BottomSheet) dialog).getThemeDescriptions());
+                } else if (dialog instanceof AttachSheetDialog) {
+                    addStartDescriptions(((AttachSheetDialog) dialog).getThemeDescriptions());
+                } else if (dialog instanceof AlertDialog) {
+                    addStartDescriptions(((AlertDialog) dialog).getThemeDescriptions());
+                }
+                if (i2 == 0) {
+                    if (themeAnimationSettings.afterStartDescriptionsAddedRunnable != null) {
+                        Theme.ResourcesProvider resourcesProvider = themeAnimationSettings.resourcesProvider;
+                        if (resourcesProvider != null) {
+                            snapshotThemeKeysStart(resourcesProvider);
+                        }
+                        themeAnimationSettings.afterStartDescriptionsAddedRunnable.run();
+                    }
+                    snapshotThemeKeysEnd(themeAnimationSettings.resourcesProvider);
+                }
+                addEndDescriptions(themeDescriptions);
+                Dialog dialog2 = baseFragment.visibleDialog;
+                if (dialog2 instanceof BottomSheet) {
+                    addEndDescriptions(((BottomSheet) dialog2).getThemeDescriptions());
+                } else if (dialog2 instanceof AttachSheetDialog) {
+                    addEndDescriptions(((AttachSheetDialog) dialog2).getThemeDescriptions());
+                } else if (dialog2 instanceof AlertDialog) {
+                    addEndDescriptions(((AlertDialog) dialog2).getThemeDescriptions());
+                }
+                z = true;
+            }
+        }
+        if (z) {
+            if (!themeAnimationSettings.onlyTopFragment) {
+                int size = this.fragmentsStack.size() - ((this.inPreviewMode || this.transitionAnimationPreviewMode) ? 2 : 1);
+                for (int i3 = 0; i3 < size; i3++) {
+                    BaseFragment baseFragment2 = this.fragmentsStack.get(i3);
+                    baseFragment2.clearViews();
+                    baseFragment2.setParentLayout(this);
+                }
+            }
+            if (themeAnimationSettings.instant) {
+                setThemeAnimationValue(1.0f);
+                this.themeAnimatorDescriptions.clear();
+                this.animateStartColors.clear();
+                this.animateEndColors.clear();
+                this.themeAnimatorDelegate.clear();
+                clearAnimatedThemeKeys();
+                this.presentingFragmentDescriptions = null;
+                this.animationProgressListener = null;
+                Runnable runnable2 = themeAnimationSettings.afterAnimationRunnable;
+                if (runnable2 != null) {
+                    runnable2.run();
+                }
+                if (runnable != null) {
+                    runnable.run();
+                    return;
+                }
+                return;
+            }
+            Theme.setAnimatingColor(true);
+            setThemeAnimationValue(0.0f);
+            Runnable runnable3 = themeAnimationSettings.beforeAnimationRunnable;
+            if (runnable3 != null) {
+                runnable3.run();
+            }
+            INavigationLayout.ThemeAnimationSettings.onAnimationProgress onanimationprogress = themeAnimationSettings.animationProgress;
+            this.animationProgressListener = onanimationprogress;
+            if (onanimationprogress != null) {
+                onanimationprogress.setProgress(0.0f);
+            }
+            this.notificationsLocker.lock();
+            AnimatorSet animatorSet = new AnimatorSet();
+            this.themeAnimatorSet = animatorSet;
+            animatorSet.addListener(new AnimatorListenerAdapter() { // from class: org.telegram.ui.ActionBar.ActionBarLayout.12
+                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                public void onAnimationCancel(Animator animator) {
+                    if (animator.equals(ActionBarLayout.this.themeAnimatorSet)) {
+                        ActionBarLayout.this.themeAnimatorDescriptions.clear();
+                        ActionBarLayout.this.animateStartColors.clear();
+                        ActionBarLayout.this.animateEndColors.clear();
+                        ActionBarLayout.this.themeAnimatorDelegate.clear();
+                        ActionBarLayout.this.clearAnimatedThemeKeys();
+                        ActionBarLayout.this.clearAnimatedThemeKeys();
+                        Theme.setAnimatingColor(false);
+                        ActionBarLayout.this.presentingFragmentDescriptions = null;
+                        ActionBarLayout actionBarLayout = ActionBarLayout.this;
+                        actionBarLayout.animationProgressListener = null;
+                        actionBarLayout.themeAnimatorSet = null;
+                        Runnable runnable4 = themeAnimationSettings.afterAnimationRunnable;
+                        if (runnable4 != null) {
+                            runnable4.run();
+                        }
+                    }
+                }
+
+                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                public void onAnimationEnd(Animator animator) {
+                    ActionBarLayout.this.notificationsLocker.unlock();
+                    if (animator.equals(ActionBarLayout.this.themeAnimatorSet)) {
+                        ActionBarLayout.this.themeAnimatorDescriptions.clear();
+                        ActionBarLayout.this.animateStartColors.clear();
+                        ActionBarLayout.this.animateEndColors.clear();
+                        ActionBarLayout.this.themeAnimatorDelegate.clear();
+                        ActionBarLayout.this.clearAnimatedThemeKeys();
+                        ActionBarLayout.this.clearAnimatedThemeKeys();
+                        Theme.setAnimatingColor(false);
+                        ActionBarLayout.this.presentingFragmentDescriptions = null;
+                        ActionBarLayout actionBarLayout = ActionBarLayout.this;
+                        actionBarLayout.animationProgressListener = null;
+                        actionBarLayout.themeAnimatorSet = null;
+                        Runnable runnable4 = themeAnimationSettings.afterAnimationRunnable;
+                        if (runnable4 != null) {
+                            runnable4.run();
+                        }
+                    }
+                }
+            });
+            this.themeAnimatorSet.playTogether(ObjectAnimator.ofFloat(this, "themeAnimationValue", 0.0f, 1.0f));
+            this.themeAnimatorSet.setDuration(themeAnimationSettings.duration);
+            this.themeAnimatorSet.start();
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 }

@@ -379,4 +379,16 @@ public class VideoCapturerDevice {
     }
 
     private static native CapturerObserver nativeGetJavaVideoCapturerObserver(long ptr);
+
+
+        public /* synthetic */ void lambda$new$0(boolean z) {
+        if (eglBase == null) {
+            eglBase = org.webrtc.c.a(null, EglBase.CONFIG_PLAIN);
+        }
+        instance[z ? 1 : 0] = this;
+        HandlerThread handlerThread = new HandlerThread("CallThread");
+        this.thread = handlerThread;
+        handlerThread.start();
+        this.handler = new Handler(this.thread.getLooper());
+    }
 }

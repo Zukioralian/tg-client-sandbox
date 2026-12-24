@@ -49,6 +49,7 @@ import org.telegram.ui.community.sheet.CommunityAddOptionsSheet;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.telegram.ui.Opexgram.ax0;
 
 public class CommunityUtils {
     public static final boolean COLLAPSED_SUPPORT = true;
@@ -796,5 +797,10 @@ public class CommunityUtils {
             item.object2 = delegate;
             return item;
         }
+    }
+
+
+        public static /* synthetic */ void lambda$showChatsToAddSheet$3(BaseFragment baseFragment, TLRPC.Chat chat, int i, TLRPC.Chat chat2) {
+        baseFragment.showDialog(new CommunityAddOptionsSheet(baseFragment.getContext(), chat, -chat2.id, new ax0((Object) baseFragment, i, (Object) chat2, (Object) chat, (byte) 0)));
     }
 }

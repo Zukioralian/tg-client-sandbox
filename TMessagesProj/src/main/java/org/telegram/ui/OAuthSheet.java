@@ -67,6 +67,26 @@ import org.telegram.ui.web.BotWebViewContainer;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.ar0;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.f44;
+import org.telegram.ui.Opexgram.fa;
+import org.telegram.ui.Opexgram.fy2;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.ui.Opexgram.jb2;
+import org.telegram.ui.Opexgram.k72;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oo3;
+import org.telegram.ui.Opexgram.ta2;
+import org.telegram.ui.Opexgram.wq2;
+import org.telegram.ui.Opexgram.xb0;
+import org.telegram.ui.Opexgram.xt3;
+import java.util.Arrays;
+import java.util.Iterator;
+import org.telegram.messenger.LocaleController;
+import org.telegram.ui.OAuthSheet;
 
 public class OAuthSheet {
 
@@ -781,4 +801,79 @@ public class OAuthSheet {
         return BulletinFactory.of(fragment);
     }
 
+
+
+public static void s() {
+        org.telegram.ui.OAuthSheet.lambda$handle$13();
+    }
+
+
+    public static /* synthetic */ void lambda$handle$13() {
+    }
+
+
+        public static /* synthetic */ void lambda$handle$5(Utilities.Callback callback, int i) {
+        callback.run(Integer.valueOf(i));
+    }
+
+
+        public static /* synthetic */ void lambda$handle$21(TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, BottomSheet bottomSheet, BottomSheet[] bottomSheetArr, Context context, int[] iArr, Theme.ResourcesProvider resourcesProvider, boolean[] zArr, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, Runnable runnable) {
+        if (!tL_urlAuthResultRequest.request_wallet) {
+            showing = bottomSheet;
+            bottomSheet.show();
+        } else {
+            BottomSheet showOauthConnectSheet = GramWalletTonConnect.showOauthConnectSheet(context, iArr[0], tL_urlAuthResultRequest, resourcesProvider, new jb2(bottomSheetArr, zArr, inputtonconnectoauthsessionArr, tL_urlAuthResultRequest, bottomSheet, runnable, (byte) 5), new xt3(bottomSheetArr, zArr, (byte) 25));
+            bottomSheetArr[0] = showOauthConnectSheet;
+            showing = showOauthConnectSheet;
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$showMatchCodeSheet$27(ButtonWithCounterView buttonWithCounterView, BottomSheet[] bottomSheetArr, Runnable runnable, View view) {
+        BottomSheet bottomSheet;
+        if (buttonWithCounterView.isLoading() || (bottomSheet = bottomSheetArr[0]) == null) {
+            return;
+        }
+        bottomSheet.lambda$new$0();
+        bottomSheetArr[0] = null;
+        runnable.run();
+    }
+
+
+        public static /* synthetic */ void lambda$handle$19(BottomSheet[] bottomSheetArr, boolean[] zArr, TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, BottomSheet bottomSheet, Runnable runnable, TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession) {
+        bottomSheetArr[0] = null;
+        showing = null;
+        if (zArr[0]) {
+            Arrays.fill(inputtonconnectoauthsession.challenge_answer, (byte) 0);
+            return;
+        }
+        inputtonconnectoauthsessionArr[0] = inputtonconnectoauthsession;
+        if (!tL_urlAuthResultRequest.request_write_access && !tL_urlAuthResultRequest.request_phone_number) {
+            runnable.run();
+        } else {
+            showing = bottomSheet;
+            bottomSheet.show();
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$handle$2(TextCheckCell textCheckCell, View view) {
+        textCheckCell.setChecked(!textCheckCell.isChecked());
+    }
+
+
+        public static /* synthetic */ void lambda$showMatchCodeSheet$25(BottomSheet[] bottomSheetArr, Utilities.Callback callback, String str, View view) {
+        BottomSheet bottomSheet = bottomSheetArr[0];
+        if (bottomSheet != null) {
+            bottomSheet.lambda$new$0();
+            bottomSheetArr[0] = null;
+            callback.run(str);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$handle$7(boolean[] zArr, BottomSheet bottomSheet, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+        zArr[0] = true;
+        bottomSheet.lambda$new$0();
+    }
 }

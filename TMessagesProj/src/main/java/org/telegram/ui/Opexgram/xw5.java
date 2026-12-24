@@ -19,15 +19,15 @@ public final class xw5 {
     public xw5(SocketFactory socketFactory, z6 z6Var, int i, int i2, int i3) {
         this.a = socketFactory;
         this.b = z6Var;
-        this.c = i;
+        this.c = (short) (i);
         this.d = i2;
-        this.e = i3;
+        this.e = (short) (i3);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     public final Socket a(InetAddress[] inetAddressArr) {
         int i = 0;
-        ir5 ir5Var = new ir5((byte) 22, (boolean) (0 == true ? 1 : 0));
+        ir5 ir5Var = new ir5((byte) 22, false);
         ArrayList arrayList = new ArrayList(inetAddressArr.length);
         i8 i8Var = null;
         int i2 = 0;

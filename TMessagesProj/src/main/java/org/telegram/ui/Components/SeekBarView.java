@@ -916,4 +916,9 @@ public class SeekBarView extends FrameLayout implements Theme.Colorable {
     private int getThemedColor(int key) {
         return Theme.getColor(key, resourcesProvider);
     }
+
+
+        public /* synthetic */ void lambda$onTouch$0() {
+        this.pressedDelayed = false;
+    }
 }

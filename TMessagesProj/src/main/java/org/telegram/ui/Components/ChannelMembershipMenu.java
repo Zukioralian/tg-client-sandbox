@@ -211,4 +211,12 @@ public class ChannelMembershipMenu implements MenuOverlayHost {
     public boolean isMenuFromPillBelow() {
         return true;
     }
+
+
+        public /* synthetic */ void lambda$add$0(Runnable runnable, View view) {
+        if (this.overlay.isOpened()) {
+            this.pendingAction = runnable;
+            this.overlay.close(true);
+        }
+    }
 }

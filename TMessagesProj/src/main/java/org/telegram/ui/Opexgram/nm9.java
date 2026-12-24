@@ -4,7 +4,7 @@ import android.os.Parcelable;
 import java.util.Arrays;
 
 public final class nm9 extends x2 {
-    public static final Parcelable.Creator<nm9> CREATOR = new t99(28);
+    public static final Parcelable.Creator<nm9> CREATOR = new t99((byte) 28);
     public final String a;
     public final String b;
     public final boolean c;

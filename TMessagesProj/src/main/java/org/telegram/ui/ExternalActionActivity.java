@@ -49,6 +49,7 @@ import org.telegram.ui.Components.PasscodeView;
 import org.telegram.ui.Components.SizeNotifierFrameLayout;
 
 import java.util.ArrayList;
+import android.content.DialogInterface;
 
 public class ExternalActionActivity extends Activity implements INavigationLayout.INavigationLayoutDelegate {
 
@@ -674,5 +675,11 @@ public class ExternalActionActivity extends Activity implements INavigationLayou
                 actionBarLayout.rebuildAllFragmentViews(last, last);
             }
         }
+    }
+
+
+        public /* synthetic */ void lambda$handleIntent$4(DialogInterface dialogInterface) {
+        setResult(0);
+        finish();
     }
 }

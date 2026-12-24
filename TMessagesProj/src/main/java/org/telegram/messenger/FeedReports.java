@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import org.telegram.ui.Opexgram.v8;
 
 /** FeedTelemetry on the app: a screen's reads sent per channel, and each user's feed-event outbox. */
 public final class FeedReports {
@@ -417,5 +418,16 @@ public final class FeedReports {
                 if (token[0] != 0) cancelSent(slot, token[0]);
             });
         }
+    }
+
+
+        public static /* synthetic */ void lambda$sendAs$5(int i, int[] iArr, RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new v8(i, (Object) iArr, (byte) 26));
+        requestDelegate.run(tLObject, tL_error);
+    }
+
+
+        public static /* synthetic */ void lambda$sendAs$4(int i, int[] iArr) {
+        inFlight.answered(i, iArr[0]);
     }
 }

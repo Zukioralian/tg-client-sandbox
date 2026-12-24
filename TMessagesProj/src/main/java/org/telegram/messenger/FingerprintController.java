@@ -141,4 +141,9 @@ public class FingerprintController {
         config.setLocale(locale);
         resources.updateConfiguration(config, resources.getDisplayMetrics());
     }
+
+
+        public static /* synthetic */ void lambda$generateNewKey$0(boolean z) {
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didGenerateFingerprintKeyPair, Boolean.valueOf(z));
+    }
 }

@@ -11,7 +11,7 @@ public final class bw6 implements ViewTreeObserver.OnGlobalLayoutListener, View.
     @Override // android.view.ViewTreeObserver.OnGlobalLayoutListener
     public final void onGlobalLayout() {
         if (Build.VERSION.SDK_INT < 28) {
-            for (Map.Entry entry : this.a.entrySet()) {
+            for (Map.Entry entry : ((Map<?, ?>) this.a).entrySet()) {
                 View view = (View) entry.getKey();
                 boolean booleanValue = ((Boolean) entry.getValue()).booleanValue();
                 boolean z = view.isShown() && view.getWindowVisibility() == 0;

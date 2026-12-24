@@ -3,105 +3,90 @@ import android.os.Build;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.os.WorkSource;
+import com.google.android.gms.internal.location.zzd;
 import com.google.android.gms.location.LocationRequest;
+import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 
 public final class ay7 extends x2 {
-    public static final Parcelable.Creator<ay7> CREATOR = new vp7(29);
+    public static final Parcelable.Creator<ay7> CREATOR = new vp7((byte) 29);
     public final LocationRequest a;
 
-    /* JADX WARN: Removed duplicated region for block: B:11:0x006e  */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0075  */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0086  */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x008a  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0097  */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00b0  */
-    /* JADX WARN: Removed duplicated region for block: B:34:0x00c2  */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x00b2  */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x007c  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x006a  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public ay7(LocationRequest locationRequest, ArrayList arrayList, boolean z, boolean z2, String str, boolean z3, boolean z4, String str2, long j) {
-        rw7 rw7Var;
-        long j2;
-        int i = locationRequest.a;
-        long j3 = locationRequest.b;
-        long j4 = locationRequest.c;
-        long j5 = locationRequest.d;
-        long j6 = locationRequest.e;
-        int i2 = locationRequest.f;
-        float f = locationRequest.h;
-        boolean z5 = locationRequest.l;
-        long j7 = locationRequest.n;
-        boolean z6 = z5;
-        int i3 = locationRequest.p;
-        int i4 = locationRequest.r;
-        String str3 = locationRequest.s;
-        boolean z7 = locationRequest.t;
-        WorkSource workSource = locationRequest.v;
-        rw7 rw7Var2 = locationRequest.w;
-        if (arrayList == null) {
-            rw7Var = rw7Var2;
-        } else {
-            if (!arrayList.isEmpty()) {
+        int i = locationRequest.getPriority();
+        long j3 = locationRequest.getIntervalMillis();
+        long j4 = locationRequest.getMinUpdateIntervalMillis();
+        long j5 = locationRequest.getMaxUpdateDelayMillis();
+        long j6 = locationRequest.getDurationMillis();
+        int i2 = locationRequest.getMaxUpdates();
+        float f = locationRequest.getMinUpdateDistanceMeters();
+        boolean z5 = locationRequest.isWaitForAccurateLocation();
+        long j7 = locationRequest.getMaxUpdateAgeMillis();
+        int i3 = locationRequest.getGranularity();
+        int i4 = locationRequest.zza();
+        String str3 = locationRequest.zzd();
+        boolean z6 = locationRequest.zze();
+        WorkSource workSource = locationRequest.zzb();
+        zzd zzdVar = locationRequest.zzc();
+        if (arrayList != null) {
+            if (arrayList.isEmpty()) {
+                workSource = null;
+            } else {
                 workSource = new WorkSource();
-                rw7Var = rw7Var2;
-                j2 = j6;
-                int i5 = 0;
-                for (int size = arrayList.size(); i5 < size; size = size) {
-                    Object obj = arrayList.get(i5);
-                    i5++;
-                    gu0 gu0Var = (gu0) obj;
+                int size = arrayList.size();
+                for (int i5 = 0; i5 < size; i5++) {
+                    gu0 gu0Var = (gu0) arrayList.get(i5);
                     d87.a(workSource, gu0Var.a, gu0Var.b);
                 }
-                boolean z8 = true;
-                i3 = z ? 1 : i3;
-                i4 = z2 ? 2 : i4;
-                if (str == null) {
-                    if (Build.VERSION.SDK_INT < 30) {
-                        str3 = str;
-                    }
-                } else if (str2 != null && Build.VERSION.SDK_INT < 30) {
-                    str3 = str2;
-                }
-                z7 = z3 ? true : z7;
-                z6 = z4 ? true : z6;
-                if (j != Long.MAX_VALUE) {
-                    if (j != -1 && j < 0) {
-                        z8 = false;
-                    }
-                    vy8.a("maxUpdateAgeMillis must be greater than or equal to 0, or IMPLICIT_MAX_UPDATE_AGE", z8);
-                    j7 = j;
-                }
-                if (j4 != -1) {
-                    j4 = j3;
-                } else if (i != 105) {
-                    j4 = Math.min(j4, j3);
-                }
-                this.a = new LocationRequest(i, j3, j4, Math.max(j5, j3), Long.MAX_VALUE, j2, i2, f, z6, j7 == -1 ? j3 : j7, i3, i4, str3, z7, new WorkSource(workSource), rw7Var);
             }
-            rw7Var = rw7Var2;
-            workSource = null;
         }
-        j2 = j6;
-        boolean z82 = true;
         if (z) {
+            i3 = 1;
         }
         if (z2) {
+            i4 = 2;
         }
-        if (str == null) {
+        if (str != null) {
+            if (Build.VERSION.SDK_INT < 30) {
+                str3 = str;
+            }
+        } else if (str2 != null && Build.VERSION.SDK_INT < 30) {
+            str3 = str2;
         }
         if (z3) {
+            z6 = true;
         }
         if (z4) {
+            z5 = true;
         }
         if (j != Long.MAX_VALUE) {
+            boolean z8 = true;
+            if (j != -1 && j < 0) {
+                z8 = false;
+            }
+            vy8.a("maxUpdateAgeMillis must be greater than or equal to 0, or IMPLICIT_MAX_UPDATE_AGE", z8);
+            j7 = j;
         }
-        if (j4 != -1) {
+        if (j4 == -1) {
+            j4 = j3;
+        } else if (i != 105) {
+            j4 = Math.min(j4, j3);
         }
-        this.a = new LocationRequest(i, j3, j4, Math.max(j5, j3), Long.MAX_VALUE, j2, i2, f, z6, j7 == -1 ? j3 : j7, i3, i4, str3, z7, new WorkSource(workSource), rw7Var);
+        long j8 = Math.max(j5, j3);
+        if (j7 == -1) {
+            j7 = j3;
+        }
+        this.a = create(i, j3, j4, j8, Long.MAX_VALUE, j6, i2, f, z5, j7, i3, i4, str3, z6, new WorkSource(workSource), zzdVar);
+    }
+
+    private static LocationRequest create(int i, long j, long j2, long j3, long j4, long j5, int i2, float f, boolean z, long j6, int i3, int i4, String str, boolean z2, WorkSource workSource, zzd zzdVar) {
+        try {
+            Constructor<LocationRequest> constructor = LocationRequest.class.getDeclaredConstructor(Integer.TYPE, Long.TYPE, Long.TYPE, Long.TYPE, Long.TYPE, Long.TYPE, Integer.TYPE, Float.TYPE, Boolean.TYPE, Long.TYPE, Integer.TYPE, Integer.TYPE, String.class, Boolean.TYPE, WorkSource.class, zzd.class);
+            constructor.setAccessible(true);
+            return constructor.newInstance(Integer.valueOf(i), Long.valueOf(j), Long.valueOf(j2), Long.valueOf(j3), Long.valueOf(j4), Long.valueOf(j5), Integer.valueOf(i2), Float.valueOf(f), Boolean.valueOf(z), Long.valueOf(j6), Integer.valueOf(i3), Integer.valueOf(i4), str, Boolean.valueOf(z2), workSource, zzdVar);
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public final boolean equals(Object obj) {

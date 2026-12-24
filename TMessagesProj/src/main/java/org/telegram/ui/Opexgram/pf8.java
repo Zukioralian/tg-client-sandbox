@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import java.util.Arrays;
 
 public final class pf8 extends x2 {
-    public static final Parcelable.Creator<pf8> CREATOR = new z68(21);
+    public static final Parcelable.Creator<pf8> CREATOR = new z68((byte) 21);
     public final y19[] a;
     public final String b;
     public final boolean c;

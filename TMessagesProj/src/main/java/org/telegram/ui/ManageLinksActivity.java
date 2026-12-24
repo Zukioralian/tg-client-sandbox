@@ -1830,4 +1830,11 @@ public class ManageLinksActivity extends BaseFragment implements NotificationCen
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_windowBackgroundWhite);
     }
+
+
+        public /* synthetic */ void lambda$deleteLink$13(TLRPC.TL_error tL_error, TLRPC.TL_chatInviteExported tL_chatInviteExported) {
+        if (tL_error == null) {
+            this.linkEditActivityCallback.onLinkRemoved(tL_chatInviteExported);
+        }
+    }
 }

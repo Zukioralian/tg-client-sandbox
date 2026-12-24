@@ -382,4 +382,12 @@ public class AvatarPreviewPagerIndicator extends View implements ProfileGalleryV
     public ProfileGalleryView getProfileGalleryView() {
         return profileGalleryView;
     }
+
+
+    public /* synthetic */ void lambda$new$0(ValueAnimator valueAnimator) {
+        float[] fArr = this.animatorValues;
+        float animatedFraction = valueAnimator.getAnimatedFraction();
+        this.currentAnimationValue = animatedFraction;
+        setAlphaValue(AndroidUtilities.lerp(fArr, animatedFraction), true);
+    }
 }

@@ -85,6 +85,26 @@ import org.telegram.ui.Stars.StarsIntroActivity;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.a0;
+import org.telegram.ui.Opexgram.f0;
+import org.telegram.ui.Opexgram.l;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q0;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ub0;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.v20;
+import org.telegram.ui.Opexgram.wb0;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.bots.AffiliateProgramFragment;
+import org.telegram.ui.bots.ChannelAffiliateProgramsFragment;
 
 public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1226,5 +1246,20 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
 
         sheet.show();
         return sheet;
+    }
+
+
+public static void Q(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$createView$5(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$createView$5(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new wb0(this, tLObject, alertDialog, (byte) 1));
+    }
+
+
+        public static /* synthetic */ void lambda$showConnectAffiliateAlert$9(Context context) {
+        Browser.openUrl(context, LocaleController.getString(R.string.ChannelAffiliateProgramJoinButtonInfoLink));
     }
 }

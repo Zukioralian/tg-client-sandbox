@@ -115,6 +115,36 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import android.graphics.Point;
+import android.graphics.drawable.ColorDrawable;
+import android.widget.ImageView;
+import org.telegram.ui.Opexgram.a0;
+import org.telegram.ui.Opexgram.ca;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.g30;
+import org.telegram.ui.Opexgram.gm1;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.i77;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.n;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.q7;
+import org.telegram.ui.Opexgram.v20;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yj;
+import j$.util.Objects;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.ui.TopicsFragment;
+import org.telegram.ui.bots.BotButtons;
+import org.telegram.ui.bots.BotDownloads;
+import org.telegram.ui.bots.BotWebViewSheet;
+import org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout;
+import org.telegram.ui.Opexgram.f30;
 
 public class BotWebViewSheet extends Dialog implements NotificationCenter.NotificationCenterDelegate, BottomSheetTabsOverlay.Sheet {
     public final static int TYPE_WEB_VIEW_BUTTON = 0,
@@ -193,7 +223,7 @@ public class BotWebViewSheet extends Dialog implements NotificationCenter.Notifi
     private final Rect navInsets = new Rect();
     private final Rect insets = new Rect();
     private int keyboardInset = 0;
-    
+
     private BottomSheetTabs bottomTabs;
     private BottomSheetTabs.ClipTools bottomTabsClip;
 
@@ -2865,6 +2895,37 @@ public class BotWebViewSheet extends Dialog implements NotificationCenter.Notifi
             AndroidUtilities.lockOrientation(getActivity());
         } else {
             AndroidUtilities.unlockOrientation(getActivity());
+        }
+    }
+
+
+public static void O(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.tgnet.TLRPC.TL_webViewResultUrl p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$requestWebView$33(p1, p2);
+    }
+
+
+
+
+    public /* synthetic */ void lambda$requestWebView$33(TLRPC.TL_webViewResultUrl tL_webViewResultUrl, TLRPC.TL_error tL_error) {
+        WebViewRequestProps webViewRequestProps;
+        if (tL_error != null || (webViewRequestProps = this.requestProps) == null) {
+            return;
+        }
+        webViewRequestProps.applyResponse(tL_webViewResultUrl);
+        loadFromResponse();
+    }
+
+
+        public static /* synthetic */ void lambda$deleteBot$47(int i, long j, TLRPC.TL_attachMenuBot tL_attachMenuBot, Runnable runnable, AlertDialog alertDialog, int i2) {
+        TLRPC.TL_messages_toggleBotInAttachMenu tL_messages_toggleBotInAttachMenu = new TLRPC.TL_messages_toggleBotInAttachMenu();
+        tL_messages_toggleBotInAttachMenu.bot = MessagesController.getInstance(i).getInputUser(j);
+        tL_messages_toggleBotInAttachMenu.enabled = false;
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_toggleBotInAttachMenu, new f30(i, (byte) 0), 66);
+        tL_attachMenuBot.show_in_side_menu = false;
+        NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.attachMenuBotsDidLoad, new Object[0]);
+        MediaDataController.getInstance(i).uninstallShortcut(j, MediaDataController.SHORTCUT_TYPE_ATTACHED_BOT);
+        if (runnable != null) {
+            runnable.run();
         }
     }
 }

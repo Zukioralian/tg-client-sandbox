@@ -1673,4 +1673,20 @@ class ScrollableHorizontalScrollView extends HorizontalScrollView {
     public boolean isTouch() {
         return touch;
     }
+
+
+        public /* synthetic */ void lambda$updateClickListeners$3(View view) {
+        Runnable runnable = this.onSettingsOpenRunnable;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$showGifts$0(boolean z) {
+        if (z) {
+            return;
+        }
+        this.giftsTab.setVisibility(8);
+    }
 }

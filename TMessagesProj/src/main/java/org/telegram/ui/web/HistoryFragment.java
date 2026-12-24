@@ -223,7 +223,7 @@ public class HistoryFragment extends UniversalFragment {
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return getString(R.string.WebHistory);
     }
 
@@ -280,7 +280,7 @@ public class HistoryFragment extends UniversalFragment {
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.instanceOf(AddressBarList.BookmarkView.Factory.class)) {
             if (actionBar.isActionModeShowed()) {
                 clickSelect(item, view);
@@ -310,7 +310,7 @@ public class HistoryFragment extends UniversalFragment {
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
 //        if (item.instanceOf(AddressBarList.BookmarkView.Factory.class)) {
 //            clickSelect(item, view);
 //            return true;

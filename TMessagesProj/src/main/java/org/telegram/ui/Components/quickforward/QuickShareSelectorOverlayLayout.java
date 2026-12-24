@@ -224,4 +224,10 @@ public class QuickShareSelectorOverlayLayout extends View {
         }
         return result;
     }
+
+
+        public /* synthetic */ void lambda$open$0(String str) {
+        this.drawablesForRemove.add(str);
+        invalidate();
+    }
 }

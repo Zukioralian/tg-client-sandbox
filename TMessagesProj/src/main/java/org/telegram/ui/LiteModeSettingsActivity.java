@@ -1120,4 +1120,9 @@ public class LiteModeSettingsActivity extends BaseFragment {
     public boolean isSupportEdgeToEdge() {
         return true;
     }
+
+
+        public /* synthetic */ void lambda$new$1(Boolean bool) {
+        updateValues();
+    }
 }

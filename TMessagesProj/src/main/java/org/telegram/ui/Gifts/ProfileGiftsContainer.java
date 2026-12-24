@@ -2162,4 +2162,18 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             return true;
         });
     }
+
+
+        public /* synthetic */ void lambda$new$6(int i, TL_stars.TL_starGiftCollection tL_starGiftCollection) {
+        if (i != -1) {
+            this.collections.removeCollection(tL_starGiftCollection.collection_id);
+            fillTabs(true);
+            ViewPagerFixed.TabsView tabsView = this.tabsView;
+            if (i < this.collections.getCollections().size()) {
+                i++;
+            }
+            tabsView.scrollToTab(-1, i);
+            updateTabsShown(true);
+        }
+    }
 }

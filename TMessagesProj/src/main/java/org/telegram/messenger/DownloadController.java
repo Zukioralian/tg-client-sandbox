@@ -34,6 +34,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Locale;
+import org.telegram.tgnet.TLObject;
 
 public class DownloadController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1769,5 +1770,77 @@ public class DownloadController extends BaseController implements NotificationCe
             preset = getCurrentMobilePreset();
         }
         return preset.preloadStories;
+    }
+
+
+        public /* synthetic */ void lambda$loadAutoDownloadConfig$1(TLObject tLObject) {
+        this.loadingAutoDownloadConfig = false;
+        getUserConfig().autoDownloadConfigLoadTime = System.currentTimeMillis();
+        getUserConfig().saveConfig(false);
+        if (tLObject != null) {
+            TL_account.autoDownloadSettings autodownloadsettings = (TL_account.autoDownloadSettings) tLObject;
+            this.lowPreset.set(autodownloadsettings.low);
+            this.lowPreset.preloadStories = false;
+            this.mediumPreset.set(autodownloadsettings.medium);
+            this.highPreset.set(autodownloadsettings.high);
+            int i = 0;
+            while (i < 3) {
+                Preset preset = i == 0 ? this.mobilePreset : i == 1 ? this.wifiPreset : this.roamingPreset;
+                if (preset.equals(this.lowPreset)) {
+                    preset.set(autodownloadsettings.low);
+                    preset.preloadStories = false;
+                } else if (preset.equals(this.mediumPreset)) {
+                    preset.set(autodownloadsettings.medium);
+                } else if (preset.equals(this.highPreset)) {
+                    preset.set(autodownloadsettings.high);
+                }
+                i++;
+            }
+            SharedPreferences.Editor edit = MessagesController.getMainSettings(this.currentAccount).edit();
+            edit.putString("mobilePreset", this.mobilePreset.toString());
+            edit.putString("wifiPreset", this.wifiPreset.toString());
+            edit.putString("roamingPreset", this.roamingPreset.toString());
+            edit.putString("preset0", this.lowPreset.toString());
+            edit.putString("preset1", this.mediumPreset.toString());
+            edit.putString("preset2", this.highPreset.toString());
+            edit.commit();
+            this.lowPreset.toString();
+            this.mediumPreset.toString();
+            this.highPreset.toString();
+            checkAutodownloadSettings();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$deleteRecentFiles$13(ArrayList arrayList) {
+        try {
+            SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("DELETE FROM downloading_documents WHERE hash = ? AND id = ?");
+            for (int i = 0; i < arrayList.size(); i++) {
+                executeFast.requery();
+                executeFast.bindInteger(1, ((MessageObject) arrayList.get(i)).getDocument().dc_id);
+                executeFast.bindLong(2, ((MessageObject) arrayList.get(i)).getDocument().id);
+                executeFast.step();
+                try {
+                    FileLoader.getInstance(this.currentAccount).getPathToMessage(((MessageObject) arrayList.get(i)).messageOwner).delete();
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            }
+            executeFast.dispose();
+        } catch (Exception e2) {
+            FileLog.e(e2);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$savePresetToServer$3(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+
+
+        public /* synthetic */ void lambda$loadDownloadingFiles$10(ArrayList arrayList, ArrayList arrayList2) {
+        this.downloadingFiles.clear();
+        this.downloadingFiles.addAll(arrayList);
+        this.recentDownloadingFiles.clear();
+        this.recentDownloadingFiles.addAll(arrayList2);
     }
 }

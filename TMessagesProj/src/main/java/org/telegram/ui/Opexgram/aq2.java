@@ -88,7 +88,7 @@ public final class aq2 implements m44, jt6 {
             }
             if (obj instanceof Map) {
                 jsonWriter.beginObject();
-                for (Map.Entry entry : ((Map) obj).entrySet()) {
+                for (Map.Entry entry : ((Map<?, ?>) ((Map) obj)).entrySet()) {
                     Object key = entry.getKey();
                     try {
                         f(entry.getValue(), (String) key);

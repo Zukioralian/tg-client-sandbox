@@ -11,7 +11,7 @@ public abstract class k49 {
             return tg8.l;
         }
         HashMap hashMap = new HashMap();
-        for (Map.Entry entry : map.entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) map).entrySet()) {
             if (entry != null && entry.getKey() != null && entry.getValue() != null) {
                 hashMap.put((Integer) entry.getKey(), (Integer) entry.getValue());
             }

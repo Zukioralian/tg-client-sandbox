@@ -97,6 +97,38 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.LinearSmoothScroller;
 import androidx.recyclerview.widget.RecyclerView;
+import android.view.animation.Interpolator;
+import android.widget.ImageView;
+import org.telegram.ui.Opexgram.b8;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.hn2;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.mn2;
+import org.telegram.ui.Opexgram.n10;
+import org.telegram.ui.Opexgram.q7;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rj;
+import org.telegram.ui.Opexgram.rm0;
+import org.telegram.ui.Opexgram.sc0;
+import org.telegram.ui.Opexgram.sm0;
+import org.telegram.ui.Opexgram.ub0;
+import org.telegram.ui.Opexgram.uh0;
+import org.telegram.ui.Opexgram.um0;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.AlertsCreator;
+import org.telegram.ui.Components.ChatActivityEnterViewAnimatedIconView;
+import org.telegram.ui.Components.ChatAttachAlert;
+import org.telegram.ui.Components.ChatAttachAlertDocumentLayout;
+import org.telegram.ui.Components.ChatAttachAlertPollLayout;
+import org.telegram.ui.Components.EmojiView;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.SizeNotifierFrameLayout;
+import org.telegram.ui.Components.SuggestEmojiView;
+import org.telegram.ui.recyclerview.ChatListItemAnimator;
 
 public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout implements Theme.Colorable, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, NotificationCenter.NotificationCenterDelegate {
 
@@ -3289,7 +3321,7 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
             checkboxPaint.setColor(getThemedColor(Theme.key_telegram_color));
             updateAddOptionColors();
             invalidate();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -3334,5 +3366,324 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
             // the suggestions belong to the typing (the poll's emoji panel in place of the keyboard keeps them)
             suggestEmojiPanel.forceClose();
         }
+    }
+
+
+public static void A(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, org.telegram.tgnet.TLRPC.TL_messageMediaToDo p1, java.lang.Long p2, boolean p3, int p4, int p5) {
+        p0.lambda$onTodoDoneButtonClick$5(p1, p2, p3, p4, p5);
+    }
+
+
+public static void o(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, android.view.View p1, org.telegram.ui.Cells.PollEditTextCell p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        p0.lambda$deletePollAnswerView$16(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$onTodoDoneButtonClick$5(TLRPC.TL_messageMediaToDo tL_messageMediaToDo, Long l, boolean z, int i, int i2) {
+        this.delegate.sendPoll(tL_messageMediaToDo, null, null, null, z, i, l.longValue());
+        this.parentAlert.dismiss(true);
+    }
+
+
+    public /* synthetic */ void lambda$deletePollAnswerView$16(View view, PollEditTextCell pollEditTextCell, AlertDialog alertDialog, int i) {
+        view.setTag(null);
+        deletePollAnswerView(view, pollEditTextCell, false);
+    }
+
+
+        public static /* synthetic */ Drawable lambda$openEditOrReplaceMenu$19(String str, String str2, PollAttachedMediaMusic pollAttachedMediaMusic, View view) {
+        return PollAttachedMediaFile.createMessagePreviewDrawable(view, str, str2, pollAttachedMediaMusic.messageObject.getDocument(), pollAttachedMediaMusic.messageObject);
+    }
+
+
+        public /* synthetic */ void lambda$new$3(Context context, View view, Theme.ResourcesProvider resourcesProvider) {
+        AlertsCreator.createPollCloseDatePickerDialog(context, this.pollLimitDeadline, new ub0(this, view, (byte) 15), new q7((byte) 28), new AlertsCreator.ScheduleDatePickerColors(resourcesProvider), resourcesProvider);
+    }
+
+
+        public /* synthetic */ void lambda$new$0(int i, View view) {
+        this.pollLimitDeadline = 0;
+        this.pollLimitDuration = i;
+        if (view instanceof TextCell) {
+            checkDurationInfoRow((TextCell) view, true);
+        } else {
+            this.listAdapter.notifyItemChanged(this.poll2vLimitDurationTimeRow);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$4(Theme.ResourcesProvider resourcesProvider, ChatAttachAlert chatAttachAlert, Context context, View view, int i) {
+        boolean z;
+        boolean z2;
+        if (i == this.poll2vLimitByCountryListRow) {
+            CountrySelectBottomSheet countrySelectBottomSheet = new CountrySelectBottomSheet(getContext(), resourcesProvider);
+            countrySelectBottomSheet.setListener(new CountrySelectBottomSheet.Listener() { // from class: org.telegram.ui.Components.ChatAttachAlertPollLayout.5
+                @Override // org.telegram.ui.Components.poll.sheets.CountrySelectBottomSheet.Listener
+                public void onCountrySelected(List<String> list) {
+                    ChatAttachAlertPollLayout.this.countriesList.clear();
+                    ChatAttachAlertPollLayout.this.countriesList.addAll(list);
+                    if (ChatAttachAlertPollLayout.this.poll2vLimitByCountryListRow >= 0) {
+                        ChatAttachAlertPollLayout.this.listAdapter.notifyItemChanged(ChatAttachAlertPollLayout.this.poll2vLimitByCountryListRow);
+                    }
+                }
+            });
+            countrySelectBottomSheet.prepare(this.countriesList);
+            countrySelectBottomSheet.show();
+            return;
+        }
+        if (i != this.poll2vLimitDurationTimeRow) {
+            if (i == this.addAnswerRow) {
+                addNewField();
+                return;
+            }
+            boolean z3 = view instanceof TextCheckCell;
+            if (z3 || (view instanceof PollCreateCheckCell)) {
+                boolean z4 = this.quizPoll;
+                SuggestEmojiView suggestEmojiView = this.suggestEmojiPanel;
+                if (suggestEmojiView != null) {
+                    suggestEmojiView.forceClose();
+                }
+                ToggleRow[] toggleRowArr = this.toggleRows;
+                int length = toggleRowArr.length;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= length) {
+                        z = false;
+                        z2 = false;
+                        break;
+                    }
+                    ToggleRow toggleRow = toggleRowArr[i2];
+                    if (i == toggleRow.row) {
+                        boolean z5 = toggleRow.checked;
+                        boolean z6 = !z5;
+                        toggleRow.checked = z6;
+                        if (i == this.poll2vLimitByCountryRow.row) {
+                            this.listView.setItemAnimator(this.itemAnimator);
+                            this.poll2vLimitByCountryRow.setDivider(z6);
+                            ToggleRow toggleRow2 = this.poll2vLimitByCountryRow;
+                            if (z5) {
+                                toggleRow2.removeRows(1);
+                            } else {
+                                toggleRow2.addRows(1);
+                            }
+                            updateRows();
+                        }
+                        z = true;
+                        z2 = z6;
+                    } else {
+                        i2++;
+                    }
+                }
+                if (!z) {
+                    if (i == this.poll2vAnonymousRow) {
+                        z2 = this.anonymousPoll;
+                        this.anonymousPoll = !z2;
+                        checkAllowAddingOptionsRow();
+                    } else {
+                        int i3 = this.allowAddingRow;
+                        if (i == i3) {
+                            z2 = !this.allowAdding;
+                            this.allowAdding = z2;
+                        } else if (i == this.poll2vAllowAddingRow) {
+                            if (!this.quizPoll && !this.anonymousPoll) {
+                                this.allowAddingOptions = !this.allowAddingOptions;
+                            }
+                            z2 = this.allowAddingOptions;
+                        } else if (i == this.poll2vShuffleRow) {
+                            z2 = !this.shuffleOptions;
+                            this.shuffleOptions = z2;
+                        } else if (i == this.poll2vLimitDurationRow) {
+                            if (this.pollLimitDuration == 0 && this.pollLimitDeadline == 0) {
+                                this.pollLimitDuration = 86400;
+                                this.pollLimitDeadline = 0;
+                                int i4 = this.poll2vLimitDurationTimeRow;
+                                updateRows();
+                                if (i4 < 0) {
+                                    androidx.recyclerview.widget.q findViewHolderForAdapterPosition = this.listView.findViewHolderForAdapterPosition(this.poll2vLimitDurationRow);
+                                    if (findViewHolderForAdapterPosition != null) {
+                                        View view2 = findViewHolderForAdapterPosition.itemView;
+                                        if (view2 instanceof PollCreateCheckCell) {
+                                            ((PollCreateCheckCell) view2).setDivider(true);
+                                        }
+                                    }
+                                    this.listView.setItemAnimator(this.itemAnimator);
+                                    this.listAdapter.notifyItemRangeInserted(this.poll2vLimitDurationTimeRow, 3);
+                                }
+                            } else {
+                                this.pollLimitDuration = 0;
+                                this.pollLimitDeadline = 0;
+                                int i5 = this.poll2vLimitDurationTimeRow;
+                                updateRows();
+                                this.listView.setItemAnimator(this.itemAnimator);
+                                this.listAdapter.notifyItemRangeRemoved(i5, 3);
+                                androidx.recyclerview.widget.q findViewHolderForAdapterPosition2 = this.listView.findViewHolderForAdapterPosition(this.poll2vLimitDurationRow);
+                                if (findViewHolderForAdapterPosition2 != null) {
+                                    View view3 = findViewHolderForAdapterPosition2.itemView;
+                                    if (view3 instanceof PollCreateCheckCell) {
+                                        ((PollCreateCheckCell) view3).setDivider(false);
+                                    }
+                                }
+                            }
+                            z2 = !(this.pollLimitDuration == 0 && this.pollLimitDeadline == 0);
+                        } else if (i == this.poll2vAllowRevotingRow) {
+                            z2 = !this.allowRevoting;
+                            this.allowRevoting = z2;
+                        } else if (i == this.allowMarkingRow) {
+                            z2 = !this.allowMarking;
+                            this.allowMarking = z2;
+                            updateRows();
+                            int i6 = this.allowAddingRow;
+                            if (i6 >= 0 && i3 < 0) {
+                                this.listView.setItemAnimator(this.itemAnimator);
+                                this.listAdapter.notifyItemInserted(this.allowAddingRow);
+                            } else if (i3 >= 0 && i6 < 0) {
+                                this.listView.setItemAnimator(this.itemAnimator);
+                                this.listAdapter.notifyItemRemoved(i3);
+                            }
+                        } else if (i == this.poll2vMultipleRow) {
+                            boolean z7 = this.multipleChoise;
+                            z2 = !z7;
+                            this.multipleChoise = z2;
+                            if (z7 && this.quizPoll) {
+                                int i7 = 0;
+                                boolean z8 = false;
+                                while (true) {
+                                    boolean[] zArr = this.answersChecks;
+                                    if (i7 >= zArr.length) {
+                                        break;
+                                    }
+                                    if (z8) {
+                                        zArr[i7] = false;
+                                    } else if (zArr[i7]) {
+                                        z8 = true;
+                                    }
+                                    i7++;
+                                    z8 = z8;
+                                }
+                            }
+                            int childCount = this.listView.getChildCount();
+                            while (r1 < childCount) {
+                                RecyclerListView recyclerListView = this.listView;
+                                androidx.recyclerview.widget.q childViewHolder = recyclerListView.getChildViewHolder(recyclerListView.getChildAt(r1));
+                                if (childViewHolder.getItemViewType() == 5) {
+                                    ((PollEditTextCell) childViewHolder.itemView).setCheckboxMultiselect(this.multipleChoise, true);
+                                }
+                                r1++;
+                            }
+                        } else if (i == this.poll2vLimitDurationHideResultsRow) {
+                            z2 = !this.hideResults;
+                            this.hideResults = z2;
+                        } else if (i == this.poll2vQuizRow) {
+                            if (this.quizOnly) {
+                                return;
+                            }
+                            this.listView.setItemAnimator(this.itemAnimator);
+                            z2 = !this.quizPoll;
+                            this.quizPoll = z2;
+                            int i8 = this.solutionRowHeader;
+                            updateRows();
+                            boolean z9 = this.quizPoll;
+                            ListAdapter listAdapter = this.listAdapter;
+                            if (z9) {
+                                listAdapter.notifyItemRangeInserted(this.solutionRowHeader, 3);
+                            } else {
+                                listAdapter.notifyItemRangeRemoved(i8, 3);
+                            }
+                            this.listAdapter.notifyItemChanged(this.emptyRow);
+                            if (this.quizPoll) {
+                                this.allowRevoting = false;
+                                int i9 = this.poll2vAllowRevotingRow;
+                                if (i9 >= 0) {
+                                    androidx.recyclerview.widget.q findViewHolderForAdapterPosition3 = this.listView.findViewHolderForAdapterPosition(i9);
+                                    if (findViewHolderForAdapterPosition3 != null) {
+                                        ((PollCreateCheckCell) findViewHolderForAdapterPosition3.itemView).setChecked(false);
+                                    } else {
+                                        this.listAdapter.notifyItemChanged(this.poll2vAllowRevotingRow);
+                                    }
+                                }
+                            } else {
+                                int i10 = this.poll2vAllowRevotingRow;
+                                if (i10 >= 0 && this.listView.findViewHolderForAdapterPosition(i10) == null) {
+                                    this.listAdapter.notifyItemChanged(this.poll2vAllowRevotingRow);
+                                }
+                            }
+                            checkAllowAddingOptionsRow();
+                            if (this.quizPoll && !this.multipleChoise) {
+                                int i11 = 0;
+                                boolean z10 = false;
+                                while (true) {
+                                    boolean[] zArr2 = this.answersChecks;
+                                    if (i11 >= zArr2.length) {
+                                        break;
+                                    }
+                                    if (z10) {
+                                        zArr2[i11] = false;
+                                    } else if (zArr2[i11]) {
+                                        z10 = true;
+                                    }
+                                    i11++;
+                                    z10 = z10;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (this.hintShowed && !this.quizPoll) {
+                    this.listView.getChildCount();
+                    this.hintView.hide();
+                }
+                for (int i12 = this.answerStartRow; i12 < this.answerStartRow + this.answersCount; i12++) {
+                    androidx.recyclerview.widget.q findViewHolderForAdapterPosition4 = this.listView.findViewHolderForAdapterPosition(i12);
+                    if (findViewHolderForAdapterPosition4 != null) {
+                        View view4 = findViewHolderForAdapterPosition4.itemView;
+                        if (view4 instanceof PollEditTextCell) {
+                            PollEditTextCell pollEditTextCell = (PollEditTextCell) view4;
+                            pollEditTextCell.setShowCheckBox(this.quizPoll, true);
+                            pollEditTextCell.setChecked(this.answersChecks[i12 - this.answerStartRow], z4);
+                            if (pollEditTextCell.getTop() > AndroidUtilities.dp(40.0f) && i == this.poll2vQuizRow && !this.hintShowed) {
+                                this.hintView.setText(LocaleController.getString(R.string.PollTapToSelect));
+                                this.hintView.showForView(pollEditTextCell.getCheckBox(), true);
+                                this.hintShowed = true;
+                            }
+                        }
+                    }
+                }
+                if (z3) {
+                    ((TextCheckCell) view).setChecked(z2);
+                } else if (view instanceof PollCreateCheckCell) {
+                    ((PollCreateCheckCell) view).setChecked(z2);
+                }
+                checkDoneButton();
+                return;
+            }
+            return;
+        }
+        ItemOptions makeOptions = ItemOptions.makeOptions(chatAttachAlert.container, resourcesProvider, view);
+        int i13 = 0;
+        while (true) {
+            int[] iArr = this.POLL_DURATION_OPTIONS;
+            if (i13 >= iArr.length) {
+                makeOptions.add(R.drawable.msg_customize, LocaleController.getString(R.string.PollV2PollDurationOptionCustom), new org.telegram.ui.Opexgram.l((NotificationCenter.NotificationCenterDelegate) this, context, (Object) view, (Object) resourcesProvider, (byte) 22));
+                makeOptions.setDrawScrim(false);
+                makeOptions.setDimAlpha(0);
+                makeOptions.show();
+                return;
+            }
+            int i14 = iArr[i13];
+            TimerDrawable ttlIcon = TimerDrawable.getTtlIcon(i14);
+            ThemeBind.drawableColorFilter(this, ttlIcon, Theme.key_actionBarDefaultSubmenuItemIcon, resourcesProvider, PorterDuff.Mode.SRC_IN);
+            makeOptions.add(ttlIcon, LocaleController.formatPluralString("Hours", i14 / 3600, new Object[0]), new org.telegram.ui.Opexgram.a4((Object) this, i14, (Object) view, (byte) 13));
+            i13++;
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$openPollAttachMenu$24(Utilities.Callback callback, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        callback.run(new PollAttachedMediaLocation(messageMedia));
+    }
+
+
+        public /* synthetic */ void lambda$setAttachedMedia$28(PollAttachedMedia pollAttachedMedia, TLRPC.WebPage webPage, TLObject tLObject) {
+        checkPollLinkMedia((PollAttachedMediaLink) pollAttachedMedia, true);
     }
 }

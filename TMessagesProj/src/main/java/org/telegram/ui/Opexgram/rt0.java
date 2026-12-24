@@ -7,7 +7,7 @@ public final class rt0 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public rt0(int i, Method method) {
-        this.a = i;
+        this.a = (byte) (i);
         this.b = method;
         method.setAccessible(true);
     }

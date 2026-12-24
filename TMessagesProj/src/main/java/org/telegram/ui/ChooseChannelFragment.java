@@ -95,7 +95,7 @@ class ChooseChannelFragment extends UniversalFragment {
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return getString(R.string.EditProfileChannelTitle);
     }
 
@@ -153,7 +153,7 @@ class ChooseChannelFragment extends UniversalFragment {
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.id == BUTTON_REMOVE) {
             whenSelected.run(null);
             finishFragment();
@@ -175,7 +175,7 @@ class ChooseChannelFragment extends UniversalFragment {
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 

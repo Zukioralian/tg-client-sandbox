@@ -6,6 +6,10 @@ import sun.misc.Unsafe;
 public final class n1 implements PrivilegedExceptionAction {
     public final /* synthetic */ byte a;
 
+    public /* synthetic */ n1(byte b) {
+        this.a = b;
+    }
+
     @Override // java.security.PrivilegedExceptionAction
     public final Object run() {
         int i = 0;

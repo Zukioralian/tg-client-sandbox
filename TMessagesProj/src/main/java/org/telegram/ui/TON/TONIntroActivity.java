@@ -76,6 +76,26 @@ import org.telegram.ui.Wallet.WalletDiamondView;
 import java.util.ArrayList;
 
 import me.vkryl.android.animator.BoolAnimator;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.at5;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.ld5;
+import org.telegram.ui.Opexgram.o76;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xb0;
+import org.telegram.ui.Opexgram.yc1;
+import j$.util.Objects;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.Components.ViewPagerFixed;
+import org.telegram.ui.TON.TONIntroActivity;
 
 public class TONIntroActivity extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
 
@@ -896,5 +916,24 @@ public class TONIntroActivity extends GradientHeaderActivity implements Notifica
                 addView(subtitleView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 0, 9, 0, 18));
             }
         }
+    }
+
+
+public static void F(org.telegram.ui.TON.TONIntroActivity p0) {
+        p0.lambda$new$0();
+    }
+
+
+        public void lambda$new$0() {
+            super.lambda$new$0();
+            HeaderView headerView = this.headerView;
+            if (headerView != null) {
+                headerView.iconView.setPaused(true);
+            }
+        }
+
+
+        public static /* synthetic */ void lambda$createView$1(Context context) {
+        new ExplainStarsSheet(context).show();
     }
 }

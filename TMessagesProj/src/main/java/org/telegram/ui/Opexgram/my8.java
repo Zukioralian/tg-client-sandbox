@@ -512,10 +512,10 @@ public abstract class my8 {
                     float f42 = fArr[i2 + 2];
                     if (fArr[i2 + 3] != 0.0f) {
                         at4Var2 = at4Var3;
-                        z = 1;
+                        z = true;
                     } else {
                         at4Var2 = at4Var3;
-                        z = i6;
+                        z = i6 != 0;
                     }
                     at4Var = at4Var2;
                     float f43 = f19;

@@ -91,6 +91,28 @@ import java.util.ArrayList;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import android.graphics.RectF;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import androidx.car.app.hardware.info.EnergyProfile;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.js0;
+import org.telegram.ui.Opexgram.k0;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.community.CommunitySheet;
+import org.telegram.ui.community.CommunityUtils;
 
 public class CommunitySheet extends BottomSheet implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target, DialogCell.DialogCellDelegate {
 
@@ -1416,5 +1438,15 @@ public class CommunitySheet extends BottomSheet implements NotificationCenter.No
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void x0(org.telegram.ui.community.CommunitySheet p0, org.telegram.tgnet.TLRPC.Chat p1, java.lang.Boolean p2) {
+        p0.lambda$onClickChatToAdd$3(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$onClickChatToAdd$3(TLRPC.Chat chat, Boolean bool) {
+        linkToCommunity(chat, this.communityId, bool.booleanValue());
     }
 }

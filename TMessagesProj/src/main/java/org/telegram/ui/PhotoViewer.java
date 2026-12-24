@@ -343,6 +343,96 @@ import java.util.Objects;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.core.reference.ReferenceList;
+import android.graphics.ColorFilter;
+import android.graphics.Point;
+import android.graphics.RecordingCanvas;
+import android.view.ViewPropertyAnimator;
+import androidx.car.app.hardware.info.EnergyProfile;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.aw4;
+import org.telegram.ui.Opexgram.b04;
+import org.telegram.ui.Opexgram.bl4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.di;
+import org.telegram.ui.Opexgram.dj4;
+import org.telegram.ui.Opexgram.e94;
+import org.telegram.ui.Opexgram.ej4;
+import org.telegram.ui.Opexgram.eu4;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.f84;
+import org.telegram.ui.Opexgram.fy2;
+import org.telegram.ui.Opexgram.g40;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.iy4;
+import org.telegram.ui.Opexgram.jd;
+import org.telegram.ui.Opexgram.jr1;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ls;
+import org.telegram.ui.Opexgram.lv4;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nk4;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.oe0;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.pa0;
+import org.telegram.ui.Opexgram.rf;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.rv4;
+import org.telegram.ui.Opexgram.sm0;
+import org.telegram.ui.Opexgram.su6;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.t02;
+import org.telegram.ui.Opexgram.tf4;
+import org.telegram.ui.Opexgram.ti4;
+import org.telegram.ui.Opexgram.u40;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.ui4;
+import org.telegram.ui.Opexgram.v84;
+import org.telegram.ui.Opexgram.v92;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wc;
+import org.telegram.ui.Opexgram.wn;
+import org.telegram.ui.Opexgram.wv4;
+import org.telegram.ui.Opexgram.wy8;
+import org.telegram.ui.Opexgram.x41;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xr1;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z10;
+import org.telegram.ui.Opexgram.zx4;
+import java.lang.reflect.Array;
+import java.util.Iterator;
+import java.util.RandomAccess;
+import java.util.WeakHashMap;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.ui.ChatActivity;
+import org.telegram.ui.Components.AttachSheetDialog;
+import org.telegram.ui.Components.Crop.CropAreaView;
+import org.telegram.ui.Components.EditTextEmoji;
+import org.telegram.ui.Components.FilterGLThread;
+import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Components.MentionsContainerView;
+import org.telegram.ui.Components.Paint.Views.PaintCancelView;
+import org.telegram.ui.Components.Paint.Views.PaintDoneView;
+import org.telegram.ui.Components.Paint.Views.PaintWeightChooserView;
+import org.telegram.ui.Components.VideoPlayerCaptions;
+import org.telegram.ui.Components.voip.LiveCaptionsDrawable;
+import org.telegram.ui.ContentPreviewViewer;
+import org.telegram.ui.Dictation.SpeechSettingsActivity;
+import org.telegram.ui.PhotoViewer;
+import org.webrtc.MediaStreamTrack;
 
 @SuppressLint("WrongConstant")
 @SuppressWarnings("unchecked")
@@ -2233,7 +2323,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
     /** The video being watched (not one being edited), for its captions: a file here, or the stream the player plays. */
-    private void updatePlayerCaptionsVideo() {
+    public void updatePlayerCaptionsVideo() {
         if (containerView == null) return;
         org.telegram.ui.Stories.recorder.StoryCaptions.Source source = null;
         if (videoPlayer != null && !isCurrentVideo && !inPreview && sendPhotoType == 0 && !centerImageIsLivePhoto) {
@@ -8664,7 +8754,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
     private int lastQualityIndexSelected;
-    private void updateQualityItems() {
+    public void updateQualityItems() {
         if (playerCaptionsQualityUri == null && currentPlayingVideoFile == null && currentPlayingVideoQualityFiles != null) {
             updatePlayerCaptionsVideo(); // which quality is played is known now: the captions hear that one
         }
@@ -15392,7 +15482,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         }
     }
 
-    private void updateCaptionTranslated() {
+    public void updateCaptionTranslated() {
         if (!imagesArr.isEmpty()) {
             if (switchingToIndex < 0 || switchingToIndex >= imagesArr.size()) {
                 return;
@@ -24270,5 +24360,467 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                 }
             }
         }
+    }
+
+
+
+
+    public /* synthetic */ void lambda$sendPressed$92() {
+        closePhoto(true, false);
+    }
+
+
+    public /* synthetic */ void lambda$showCaptionLimitBulletin$87() {
+        this.limitBulletin = null;
+    }
+
+
+    public /* synthetic */ void lambda$openPhoto$148() {
+        Activity activity = this.parentActivity;
+        if (activity instanceof LaunchActivity) {
+            ((LaunchActivity) activity).onBackPressed();
+        } else if (isVisible()) {
+            closePhoto(true, false);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$172() {
+        this.pipVideoRectUpdateScheduled = false;
+        invalidatePipSession();
+    }
+
+
+    public /* synthetic */ void lambda$showCaptionLimitBulletin$86() {
+        closePhoto(false, false);
+        ChatAttachAlert chatAttachAlert = this.parentAlert;
+        if (chatAttachAlert != null) {
+            chatAttachAlert.dismiss(true);
+        }
+        BaseFragment baseFragment = this.parentFragment;
+        if (baseFragment != null) {
+            baseFragment.presentFragment(new PremiumPreviewFragment("caption_limit"));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$65() {
+        lambda$showScheduleDatePickerDialog$89(false, 0, 0);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$63() {
+        sendPressed(true, 0, 0, false, true, false);
+    }
+
+
+            public /* synthetic */ void lambda$new$0(Utilities.Callback2 callback2, ClickableSpan clickableSpan) {
+            callback2.run(clickableSpan, this);
+        }
+
+
+        public /* synthetic */ void lambda$setParentActivity$31() {
+        this.coverEditor.button.setLoading(false);
+        switchToEditMode(0);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$76() {
+        this.cropTransform.setViewTransform(this.previousHasTransform, this.previousCropPx, this.previousCropPy, this.previousCropRotation, this.previousCropOrientation, this.previousCropScale, scale1(), scale1(), this.previousCropPw, this.previousCropPh, 0.0f, 0.0f, this.previousCropMirrored);
+        switchToEditMode(0);
+    }
+
+
+        public /* synthetic */ void lambda$showAlertDialog$108(DialogInterface dialogInterface) {
+        this.visibleDialog = null;
+    }
+
+
+        public l77 lambda$setParentActivity$7(View view, l77 l77Var) {
+        Rect rect = new Rect(this.insets);
+        ml2 defaultWindowInsets = AndroidUtilities.getDefaultWindowInsets(l77Var, false);
+        int i = l77Var.a.f(647).d;
+        Rect rect2 = this.insets;
+        int i2 = defaultWindowInsets.a;
+        int i3 = defaultWindowInsets.b;
+        int i4 = defaultWindowInsets.c;
+        rect2.set(i2, i3, i4, i);
+        Rect rect3 = this.insets;
+        int i5 = rect3.top;
+        if (!rect.equals(rect3)) {
+            int i6 = this.animationInProgress;
+            if (i6 == 1 || i6 == 3) {
+                ClippingImageView clippingImageView = this.animatingImageView;
+                clippingImageView.setTranslationX(clippingImageView.getTranslationX() - getLeftInset());
+                this.animationValues[0][2] = this.animatingImageView.getTranslationX();
+            }
+            FrameLayout frameLayout = this.windowView;
+            if (frameLayout != null) {
+                frameLayout.requestLayout();
+            }
+        }
+        View view2 = this.navigationBar;
+        if (view2 != null) {
+            this.navigationBarHeight = this.insets.bottom;
+            ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) view2.getLayoutParams();
+            int i7 = this.navigationBarHeight;
+            marginLayoutParams.height = i7;
+            marginLayoutParams.bottomMargin = (-i7) / 2;
+            this.navigationBar.setLayoutParams(marginLayoutParams);
+        }
+        this.containerView.setPadding(defaultWindowInsets.a, 0, i4, 0);
+        if (this.actionBar != null) {
+            AndroidUtilities.cancelRunOnUIThread(this.updateContainerFlagsRunnable);
+            if (this.isVisible && this.animationInProgress == 0) {
+                AndroidUtilities.runOnUIThread(this.updateContainerFlagsRunnable, 200L);
+            }
+        }
+        return l77.b;
+    }
+
+
+        public /* synthetic */ void lambda$onDraw$160() {
+        switchToNextIndex(1, false);
+    }
+
+
+        public /* synthetic */ void lambda$onDraw$161() {
+        switchToNextIndex(-1, false);
+    }
+
+
+        public /* synthetic */ void lambda$closePaintMode$128() {
+        switchToEditMode(0);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$24() {
+        this.coverEditor.button.setLoading(false);
+        switchToEditMode(0);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$81(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        PhotoViewerProvider photoViewerProvider;
+        int i;
+        Bitmap bitmap;
+        int i2;
+        if (imageReceiver == this.centerImage && z && !z2) {
+            if (!this.isCurrentVideo && ((this.currentEditMode == 1 || (i2 = this.sendPhotoType) == 1 || i2 == 11) && this.photoCropView != null && (bitmap = imageReceiver.getBitmap()) != null)) {
+                PhotoCropView photoCropView = this.photoCropView;
+                int orientation = imageReceiver.getOrientation();
+                int i3 = this.sendPhotoType;
+                photoCropView.setBitmap(bitmap, orientation, (i3 == 1 || i3 == 11) ? false : true, true, this.paintingOverlay, this.cropTransform, null, null);
+            }
+            if (this.paintingOverlay.getVisibility() == 0) {
+                this.containerView.requestLayout();
+            }
+            detectFaces();
+        }
+        if (imageReceiver == this.centerImage && z) {
+            this.mediaGlow.r();
+        }
+        if (imageReceiver != this.centerImage || !z || (photoViewerProvider = this.placeProvider) == null || !photoViewerProvider.scaleToFill() || this.ignoreDidSetImage || (i = this.sendPhotoType) == 1 || i == 11) {
+            return;
+        }
+        if (this.wasLayout) {
+            setScaleToFill();
+        } else {
+            this.dontResetZoomOnFirstLayout = true;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$switchToEditMode$118(AlertDialog alertDialog, int i) {
+        switchToEditMode(0);
+    }
+
+
+        public /* synthetic */ void lambda$setImageIndex$141() {
+        if (!this.ads.isPopupShown()) {
+            VideoPlayer videoPlayer = this.videoPlayer;
+            if (videoPlayer == null || !this.ads.videoWasPlaying) {
+                return;
+            }
+            videoPlayer.play();
+            return;
+        }
+        VideoAds videoAds = this.ads;
+        VideoPlayer videoPlayer2 = this.videoPlayer;
+        videoAds.videoWasPlaying = videoPlayer2 == null ? true : videoPlayer2.isPlaying();
+        VideoPlayer videoPlayer3 = this.videoPlayer;
+        if (videoPlayer3 != null) {
+            videoPlayer3.pause();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$5() {
+        if (this.isVisible && this.animationInProgress == 0) {
+            updateContainerFlags(this.isActionBarVisible);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$66() {
+        closePhoto(false, false);
+    }
+
+
+        public /* synthetic */ void lambda$switchToPip$99(Bitmap bitmap, boolean[] zArr, Runnable runnable) {
+        ImageView imageView = this.textureImageView;
+        if (imageView != null) {
+            imageView.setImageBitmap(bitmap);
+            this.textureImageView.setVisibility(0);
+            SurfaceView surfaceView = this.videoSurfaceView;
+            if (surfaceView != null) {
+                surfaceView.setVisibility(4);
+            }
+            if (zArr[0]) {
+                return;
+            }
+            zArr[0] = true;
+            runnable.run();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createPaintView$124() {
+        this.paintingOverlay.hideBitmap();
+    }
+
+
+        public /* synthetic */ void lambda$completePipExpand$176() {
+        if (this.waitingForFirstTextureUpload == 2) {
+            checkChangedTextureView(false);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$23() {
+        switchToEditMode(0);
+    }
+
+
+        public void lambda$showScheduleDatePickerDialog$89(boolean z, int i, int i2) {
+        sendPressed(z, i, i2, false, false, false);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$79() {
+        this.photoCropView.reset(true);
+    }
+
+
+        public /* synthetic */ void lambda$openAdsMenu$163(ItemOptions itemOptions, View view) {
+        if (this.currentMessageObject == null) {
+            return;
+        }
+        itemOptions.dismiss();
+        BaseFragment baseFragment = this.parentFragment;
+        if (baseFragment instanceof ChatActivity) {
+            ((ChatActivity) baseFragment).logSponsoredClicked(this.currentMessageObject, false, true);
+        }
+        Browser.openUrl(this.activityContext, Uri.parse(this.currentMessageObject.sponsoredUrl), true, false, false, null, null, false, MessagesController.getInstance(this.currentAccount).config.sponsoredLinksInappAllow.get(), false);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$32() {
+        this.coverEditor.button.setLoading(false);
+        switchToEditMode(0);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$34(MediaController.PhotoEntry photoEntry, MediaController.PhotoEntry photoEntry2, String str) {
+        Bitmap decodeFile = BitmapFactory.decodeFile(photoEntry.path);
+        if (decodeFile == null) {
+            AndroidUtilities.runOnUIThread(new lv4(this, (byte) 10));
+            return;
+        }
+        byte b = 11;
+        int[] iArr = new int[11];
+        AnimatedFileNative.getVideoInfo(photoEntry2.path, iArr, 0L);
+        int max = Math.max(iArr[1], photoEntry2.width);
+        int max2 = Math.max(iArr[2], photoEntry2.height);
+        if ((iArr[8] / 90) % 2 == 1) {
+            max2 = max;
+            max = max2;
+        }
+        float f = max;
+        float f2 = max2;
+        float max3 = Math.max(decodeFile.getWidth() / f, decodeFile.getHeight() / f2);
+        Bitmap.Config config = Bitmap.Config.ARGB_8888;
+        Bitmap createBitmap = Bitmap.createBitmap((int) (f * max3), (int) (f2 * max3), config);
+        Canvas canvas = new Canvas(createBitmap);
+        Paint paint = new Paint(3);
+        canvas.translate(createBitmap.getWidth() / 2, createBitmap.getHeight() / 2);
+        float max4 = Math.max(createBitmap.getWidth() / decodeFile.getWidth(), createBitmap.getHeight() / decodeFile.getHeight());
+        canvas.scale(max4, max4);
+        canvas.drawBitmap(decodeFile, (-decodeFile.getWidth()) / 2, (-decodeFile.getHeight()) / 2, paint);
+        try {
+            FileOutputStream fileOutputStream = new FileOutputStream(new File(str));
+            createBitmap.compress(Bitmap.CompressFormat.JPEG, 90, fileOutputStream);
+            fileOutputStream.close();
+            Bitmap createBitmap2 = Bitmap.createBitmap(AndroidUtilities.dp(26.0f), AndroidUtilities.dp(26.0f), config);
+            Canvas canvas2 = new Canvas(createBitmap2);
+            canvas2.translate(createBitmap2.getWidth() / 2.0f, createBitmap2.getHeight() / 2.0f);
+            float max5 = Math.max(createBitmap2.getWidth() / createBitmap.getWidth(), createBitmap2.getHeight() / createBitmap.getHeight());
+            canvas2.scale(max5, max5);
+            canvas2.drawBitmap(createBitmap, (-createBitmap.getWidth()) / 2.0f, (-createBitmap.getHeight()) / 2.0f, paint);
+            AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) photoEntry2, str, (Object) createBitmap2, (byte) 6));
+        } catch (Exception e) {
+            FileLog.e(e);
+            AndroidUtilities.runOnUIThread(new lv4(this, b));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createPaintView$125() {
+        this.savedState = null;
+        applyCurrentEditMode();
+        switchToEditMode(0);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$25() {
+        this.coverEditor.button.setLoading(false);
+        switchToEditMode(0);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$64() {
+        lambda$showScheduleDatePickerDialog$89(true, 0, 0);
+    }
+
+
+        public /* synthetic */ void lambda$completePipExpand$175() {
+        checkChangedTextureView(false);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$33(MediaController.PhotoEntry photoEntry, String str, Bitmap bitmap) {
+        if (photoEntry.coverPath != null) {
+            try {
+                new File(photoEntry.coverPath).delete();
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+        photoEntry.coverSavedPosition = -1L;
+        photoEntry.coverPath = str;
+        photoEntry.coverPhoto = null;
+        photoEntry.coverPhotoParentObject = null;
+        this.coverEditor.button.setLoading(false);
+        PhotoViewerProvider photoViewerProvider = this.placeProvider;
+        if (photoViewerProvider != null) {
+            photoViewerProvider.updatePhotoAtIndex(this.currentIndex);
+        }
+        EditCoverButton editCoverButton = this.editCoverButton;
+        if (editCoverButton != null) {
+            editCoverButton.lambda$setImage$0(bitmap);
+        }
+        switchToEditMode(0);
+        if (this.checkImageView.isChecked()) {
+            return;
+        }
+        this.checkImageView.callOnClick();
+    }
+
+
+        public /* synthetic */ void lambda$createVideoControlsInterface$104() {
+        if (this.needShowOnReady) {
+            showVideoSeekPreviewPosition(true);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$checkChangedTextureView$4(View view, ValueAnimator valueAnimator) {
+        this.inlineOutAnimationProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        view.invalidateOutline();
+        ImageView imageView = this.textureImageView;
+        if (imageView != null) {
+            imageView.invalidateOutline();
+        }
+        FirstFrameView firstFrameView = this.firstFrameView;
+        if (firstFrameView != null) {
+            firstFrameView.invalidateOutline();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$74(Activity activity, View view) {
+        if (isCaptionOpen() || this.muteVideo) {
+            return;
+        }
+        int i = this.currentIndex;
+        if (i >= 0 && i < this.imagesArrLocals.size()) {
+            Object obj = this.imagesArrLocals.get(this.currentIndex);
+            if (obj instanceof MediaController.PhotoEntry) {
+                MediaController.PhotoEntry photoEntry = (MediaController.PhotoEntry) obj;
+                if (!photoEntry.isVideo || photoEntry.isLivePhoto()) {
+                    photoEntry.highQuality = Boolean.valueOf(!photoEntry.isHighQuality());
+                    this.compressItem.setPhotoState(photoEntry.isHighQuality());
+                    showPhotoQualityHint(photoEntry.isHighQuality());
+                    SharedConfig.photoHighQualityDefault = photoEntry.isHighQuality();
+                    ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", 0).edit().putBoolean("photoHighQualityDefault", SharedConfig.photoHighQualityDefault).apply();
+                    return;
+                }
+            }
+        }
+        if (this.compressItem.getTag() != null) {
+            showQualityView(true);
+            requestVideoPreview(1);
+        } else if (this.videoConvertSupported) {
+            Tooltip tooltip = this.tooltip;
+            if (tooltip == null) {
+                tooltip = new Tooltip(activity, this.containerView, -871296751, -1);
+                this.tooltip = tooltip;
+            }
+            tooltip.setText(LocaleController.getString("VideoQualityIsTooLow", R.string.VideoQualityIsTooLow));
+            this.tooltip.show(this.compressItem);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$53() {
+        this.stickerMakerView.isThanosInProgress = false;
+    }
+
+    public static void lambda$showPhotoQualityHint$178(View view) {
+        AndroidUtilities.removeFromParent(view);
+    }
+
+
+
+        public /* synthetic */ void lambda$openAdsMenu$169(Theme.ResourcesProvider resourcesProvider) {
+        RevenueSharingAdsInfoBottomSheet.showAlert(this.activityContext, this.parentFragment, false, resourcesProvider);
+    }
+
+
+        public static /* synthetic */ void lambda$switchToPip$97(AnimatedFileDrawable animatedFileDrawable, Bitmap bitmap) {
+        if (animatedFileDrawable == null) {
+            return;
+        }
+        animatedFileDrawable.replaceAnimatedBitmap(bitmap);
+        animatedFileDrawable.invalidateInternal();
+    }
+
+
+        public /* synthetic */ void lambda$closePhoto$149(MaskPaintView maskPaintView) {
+        maskPaintView.shutdown();
+        this.containerView.removeView(this.maskPaintView);
+    }
+
+
+        public /* synthetic */ void lambda$showShareAlert$93(ShareAlert shareAlert) {
+        if (shareAlert == null || shareAlert.getWindow() == null) {
+            return;
+        }
+        shareAlert.setFocusable(true);
+        ChatActivity chatActivity = this.parentChatActivity;
+        if (chatActivity == null || chatActivity.getChatActivityEnterView() == null) {
+            return;
+        }
+        this.parentChatActivity.getChatActivityEnterView().hidePopup(false);
     }
 }

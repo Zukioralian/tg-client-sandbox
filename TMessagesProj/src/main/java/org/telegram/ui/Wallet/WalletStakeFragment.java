@@ -105,7 +105,7 @@ public class WalletStakeFragment extends UniversalFragment implements Notificati
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return getString(unstake ? R.string.WalletUnstakeTitle : R.string.WalletStakeTitle);
     }
 
@@ -630,11 +630,11 @@ public class WalletStakeFragment extends UniversalFragment implements Notificati
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 

@@ -95,7 +95,7 @@ public final class ki4 extends View implements Theme.Colorable {
         textPaint.setTypeface(AndroidUtilities.bold());
         textPaint.setTextAlign(Paint.Align.LEFT);
         textPaint2.setTextSize(AndroidUtilities.dp(16.0f));
-        this.l = context.getDrawable(R.drawable.msg_check_s).mutate();
+        this.l = context.getDrawable(org.telegram.messenger.R.drawable.msg_check_s).mutate();
         updateColors();
     }
 

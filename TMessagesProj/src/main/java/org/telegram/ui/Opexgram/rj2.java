@@ -62,8 +62,4 @@ public final class rj2 extends sj2 {
         return this.e.subList(i + i3, i2 + i3);
     }
 
-    @Override // sj2, java.util.List
-    public final /* bridge */ /* synthetic */ ListIterator listIterator(int i) {
-        return listIterator(i);
-    }
 }

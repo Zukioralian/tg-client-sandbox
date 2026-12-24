@@ -9,7 +9,7 @@ public final class jf7 extends kp9 {
     public jf7(int i, Object[] objArr) {
         super((byte) 3);
         this.h = objArr;
-        this.l = i;
+        this.l = i != 0;
         this.n = true;
     }
 

@@ -545,4 +545,13 @@ public class Weather {
         });
     }
 
+
+
+        public static /* synthetic */ void lambda$fetch$8(int[] iArr, ConnectionsManager connectionsManager) {
+        int i = iArr[0];
+        if (i != 0) {
+            connectionsManager.cancelRequest(i, true);
+            iArr[0] = 0;
+        }
+    }
 }

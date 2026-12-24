@@ -115,6 +115,47 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.HashSet;
+import android.content.DialogInterface;
+import android.graphics.ColorFilter;
+import android.graphics.Point;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Opexgram.a4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.di;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hm1;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.ii;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.ls;
+import org.telegram.ui.Opexgram.m72;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p8;
+import org.telegram.ui.Opexgram.py1;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.v92;
+import org.telegram.ui.Opexgram.wl;
+import org.telegram.ui.Opexgram.wn;
+import org.telegram.ui.Opexgram.wq2;
+import org.telegram.ui.Opexgram.x41;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yz4;
+import j$.util.Objects;
+import java.nio.ByteBuffer;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Paint.Views.EntitiesContainerView;
+import org.telegram.ui.Components.Paint.Views.EntityView;
+import org.telegram.ui.Components.Paint.Views.LPhotoPaintView;
+import org.telegram.ui.Components.Paint.Views.PaintTextOptionsView;
+import org.telegram.ui.Components.Paint.Views.PaintToolsView;
+import org.telegram.ui.Components.Paint.Views.PaintWeightChooserView;
+import org.telegram.ui.Components.TrendingStickersLayout;
 
 public class LPhotoPaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPaintView, PaintToolsView.Delegate, EntityView.EntityViewDelegate, PaintTextOptionsView.Delegate, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, NotificationCenter.NotificationCenterDelegate {
     public PaintCancelView cancelButton;
@@ -4063,5 +4104,59 @@ public class LPhotoPaintView extends SizeNotifierFrameLayoutPhoto implements IPh
                 canvas.restore();
             }
         }
+    }
+
+
+public static void U() {
+        org.telegram.ui.Components.Paint.Views.LPhotoPaintView.lambda$shutdown$27();
+    }
+
+
+public static void o0() {
+        org.telegram.ui.Components.Paint.Views.LPhotoPaintView.lambda$onSwitchSegmentedAnimation$52();
+    }
+
+
+    public static /* synthetic */ void lambda$shutdown$27() {
+        Looper myLooper = Looper.myLooper();
+        if (myLooper != null) {
+            myLooper.quit();
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$onSwitchSegmentedAnimation$52() {
+    }
+
+
+        public static /* synthetic */ void lambda$new$4(View view) {
+        PhotoViewer.getInstance().zoomOut();
+    }
+
+
+        public /* synthetic */ void lambda$showTypefaceMenu$29(im1 im1Var, float f, float f2) {
+        float f3 = f / 1000.0f;
+        this.typefaceMenuTransformProgress = f3;
+        this.typefaceListView.setAlpha(f3);
+        this.typefaceListView.invalidate();
+        this.overlayLayout.invalidate();
+        this.textOptionsView.getTypefaceCell().setAlpha(1.0f - this.typefaceMenuTransformProgress);
+    }
+
+
+        public /* synthetic */ void lambda$onAddButtonPressed$35(Brush.Shape shape, int i) {
+        if (this.renderView.getCurrentBrush() instanceof Brush.Shape) {
+            this.ignoreToolChangeAnimationOnce = true;
+        }
+        onBrushSelected(shape);
+        this.paintToolsView.animatePlusToIcon(i);
+    }
+
+
+        public /* synthetic */ void lambda$new$8(View view, int i) {
+        PaintTypeface paintTypeface = PaintTypeface.get().get(i);
+        this.textOptionsView.setTypeface(paintTypeface.getKey());
+        onTypefaceSelected(paintTypeface);
+        showTypefaceMenu(false);
     }
 }

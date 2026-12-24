@@ -15,7 +15,7 @@ public final class m71 {
     public m71(int i, int i2, int[] iArr, int i3, int i4, int i5, int i6, int i7, t02 t02Var) {
         this.b = i;
         this.a = iArr;
-        this.c = i2;
+        this.c = (byte) (i2);
         this.e = i3;
         this.f = i4;
         this.g = i5;

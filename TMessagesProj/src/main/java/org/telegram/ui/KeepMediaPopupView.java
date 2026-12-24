@@ -29,6 +29,8 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.LinkSpanDrawable;
 
 import java.util.ArrayList;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.Opexgram.x01;
 
 public class KeepMediaPopupView extends ActionBarPopupWindow.ActionBarPopupWindowLayout implements Theme.Colorable {
 
@@ -316,5 +318,34 @@ public class KeepMediaPopupView extends ActionBarPopupWindow.ActionBarPopupWindo
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+        public /* synthetic */ void lambda$new$2(BaseFragment baseFragment, View view) {
+        this.window.dismiss();
+        if (!this.exceptions.isEmpty()) {
+            Bundle bundle = new Bundle();
+            bundle.putInt(TeXSymbolParser.TYPE_ATTR, this.currentType);
+            CacheChatsExceptionsFragment cacheChatsExceptionsFragment = new CacheChatsExceptionsFragment(bundle);
+            cacheChatsExceptionsFragment.setExceptions(this.exceptions);
+            baseFragment.presentFragment(cacheChatsExceptionsFragment);
+            return;
+        }
+        Bundle bundle2 = new Bundle();
+        bundle2.putBoolean("onlySelect", true);
+        bundle2.putBoolean("onlySelect", true);
+        bundle2.putBoolean("checkCanWrite", false);
+        int i = this.currentType;
+        if (i == 1) {
+            bundle2.putInt("dialogsType", 6);
+        } else if (i == 2) {
+            bundle2.putInt("dialogsType", 5);
+        } else {
+            bundle2.putInt("dialogsType", 4);
+        }
+        bundle2.putBoolean("allowGlobalSearch", false);
+        DialogsActivity dialogsActivity = new DialogsActivity(bundle2);
+        dialogsActivity.setDelegate(new x01(this, dialogsActivity, (byte) 25));
+        baseFragment.presentFragment(dialogsActivity);
     }
 }

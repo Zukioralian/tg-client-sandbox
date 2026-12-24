@@ -127,7 +127,7 @@ public class TypingDotsDrawable extends StatusDrawable {
         checkUpdate();
     }
 
-    private void checkUpdate() {
+    public void checkUpdate() {
         if (started) {
             if (!NotificationCenter.getInstance(currentAccount).isAnimationInProgress() || ignoreAnimationLocks) {
                 update();

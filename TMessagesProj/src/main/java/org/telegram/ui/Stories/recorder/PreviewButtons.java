@@ -380,4 +380,10 @@ public class PreviewButtons extends FrameLayout {
             info.setClassName("android.widget.Button");
         }
     }
+
+
+        public /* synthetic */ void lambda$appear$0(ValueAnimator valueAnimator) {
+        this.appearT = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        updateAppearT();
+    }
 }

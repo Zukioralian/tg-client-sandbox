@@ -122,4 +122,21 @@ public class ViewsForPeerStoriesRequester {
 
         return true;
     }
+
+
+        public void lambda$new$0() {
+        if (this.isRunning) {
+            long currentTimeMillis = 10000 - (System.currentTimeMillis() - lastRequestTime);
+            if (currentTimeMillis > 0) {
+                AndroidUtilities.cancelRunOnUIThread(this.scheduleRequestRunnable);
+                AndroidUtilities.runOnUIThread(this.scheduleRequestRunnable, currentTimeMillis);
+            } else {
+                if (requestInternal()) {
+                    return;
+                }
+                this.currentReqId = 0;
+                this.isRunning = false;
+            }
+        }
+    }
 }

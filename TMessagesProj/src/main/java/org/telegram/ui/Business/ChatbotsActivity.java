@@ -60,6 +60,7 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 import org.telegram.ui.LaunchActivity;
 
 import java.util.ArrayList;
+import android.view.KeyEvent;
 
 public class ChatbotsActivity extends BaseFragment {
 
@@ -868,5 +869,46 @@ public class ChatbotsActivity extends BaseFragment {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+        public /* synthetic */ void lambda$setValue$21(TL_account.connectedBots connectedbots) {
+        UniversalAdapter universalAdapter;
+        this.currentValue = connectedbots;
+        TL_account.TL_connectedBot tL_connectedBot = (connectedbots == null || connectedbots.connected_bots.isEmpty()) ? null : this.currentValue.connected_bots.get(0);
+        this.currentBot = tL_connectedBot;
+        this.selectedBot = tL_connectedBot == null ? null : getMessagesController().getUser(Long.valueOf(this.currentBot.bot_id));
+        TL_account.TL_connectedBot tL_connectedBot2 = this.currentBot;
+        this.rights = tL_connectedBot2 != null ? TL_account.TL_businessBotRights.clone(tL_connectedBot2.rights) : TL_account.TL_businessBotRights.makeDefault();
+        TL_account.TL_connectedBot tL_connectedBot3 = this.currentBot;
+        this.exclude = tL_connectedBot3 != null ? tL_connectedBot3.recipients.exclude_selected : true;
+        BusinessRecipientsHelper businessRecipientsHelper = this.recipientsHelper;
+        if (businessRecipientsHelper != null) {
+            businessRecipientsHelper.setValue(tL_connectedBot3 != null ? tL_connectedBot3.recipients : null);
+        }
+        UniversalRecyclerView universalRecyclerView = this.listView;
+        if (universalRecyclerView != null && (universalAdapter = universalRecyclerView.adapter) != null) {
+            universalAdapter.update(true);
+        }
+        checkDone(true);
+        this.valueSet = true;
+    }
+
+
+        public /* synthetic */ boolean lambda$createView$0(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
+        }
+        this.scheduledLoading = false;
+        AndroidUtilities.cancelRunOnUIThread(this.search);
+        if (TextUtils.isEmpty(this.editText.getText())) {
+            this.lastQuery = null;
+            this.searchHelper.clear();
+            this.listView.adapter.update(true);
+        } else {
+            AndroidUtilities.runOnUIThread(this.search);
+        }
+        updateSearchLoading();
+        return true;
     }
 }

@@ -228,6 +228,86 @@ import java.util.TimerTask;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
+import android.animation.TimeInterpolator;
+import android.content.DialogInterface;
+import android.graphics.Point;
+import android.util.Property;
+import android.view.ViewPropertyAnimator;
+import com.google.android.gms.common.api.Scope;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.opexgram.core.OpexgramSecrets;
+import org.telegram.ui.Opexgram.a01;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.ab;
+import org.telegram.ui.Opexgram.b99;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.bj5;
+import org.telegram.ui.Opexgram.ct2;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.dz;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.ec;
+import org.telegram.ui.Opexgram.eh9;
+import org.telegram.ui.Opexgram.eu6;
+import org.telegram.ui.Opexgram.g33;
+import org.telegram.ui.Opexgram.hr2;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.j95;
+import org.telegram.ui.Opexgram.je7;
+import org.telegram.ui.Opexgram.k15;
+import org.telegram.ui.Opexgram.ka8;
+import org.telegram.ui.Opexgram.kb7;
+import org.telegram.ui.Opexgram.kw;
+import org.telegram.ui.Opexgram.m72;
+import org.telegram.ui.Opexgram.n10;
+import org.telegram.ui.Opexgram.n15;
+import org.telegram.ui.Opexgram.ni3;
+import org.telegram.ui.Opexgram.nm;
+import org.telegram.ui.Opexgram.nr1;
+import org.telegram.ui.Opexgram.o13;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.o72;
+import org.telegram.ui.Opexgram.oe5;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.os2;
+import org.telegram.ui.Opexgram.p20;
+import org.telegram.ui.Opexgram.ql7;
+import org.telegram.ui.Opexgram.r9;
+import org.telegram.ui.Opexgram.rj;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.s23;
+import org.telegram.ui.Opexgram.ui1;
+import org.telegram.ui.Opexgram.uj;
+import org.telegram.ui.Opexgram.uo8;
+import org.telegram.ui.Opexgram.v10;
+import org.telegram.ui.Opexgram.v92;
+import org.telegram.ui.Opexgram.vc4;
+import org.telegram.ui.Opexgram.vy8;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wc4;
+import org.telegram.ui.Opexgram.we;
+import org.telegram.ui.Opexgram.wn;
+import org.telegram.ui.Opexgram.wq2;
+import org.telegram.ui.Opexgram.wt1;
+import org.telegram.ui.Opexgram.x82;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yb;
+import org.telegram.ui.Opexgram.yj;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z9;
+import j$.util.Collection;
+import j$.util.Comparator$CC;
+import java.util.Iterator;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.CountrySelectActivity;
+import org.telegram.ui.LoginActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.Opexgram.aj5;
+import org.telegram.ui.Opexgram.c13;
+import org.telegram.ui.Opexgram.d13;
+import org.telegram.ui.Opexgram.wr2;
 
 @SuppressLint("HardwareIds")
 public class LoginActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
@@ -471,7 +551,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 postInvalidateOnAnimation();
             }
         }
-    
+
         private int colorsGeneration = ThemeBind.generation();
 
         @Override
@@ -480,7 +560,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 paint.setColor(Theme.getColor(Theme.key_login_progressInner));
                 paint2.setColor(Theme.getColor(Theme.key_login_progressOuter));
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -9152,7 +9232,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             showProxyButton(false, animated);
         }
     }
-    
+
     private boolean proxyButtonVisible;
     private Runnable showProxyButtonDelayed;
     private void showProxyButtonDelayed() {
@@ -10714,5 +10794,276 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         }
         clearSheets();
         parentLayout = null;
+    }
+
+
+public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$resendCodeFromSafetyNet$21(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$resendCodeFromSafetyNet$21(Bundle bundle, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject == null || (((TLRPC.auth_SentCode) tLObject).type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms)) {
+            AndroidUtilities.runOnUIThread(new z03(this, (byte) 2));
+        } else {
+            AndroidUtilities.runOnUIThread(new wr2(this, bundle, tLObject, (byte) 15));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$tryResetAccount$32(TLRPC.TL_error tL_error, String str, String str2, String str3) {
+        needHideProgress(false);
+        if (tL_error == null) {
+            if (str == null || str2 == null || str3 == null) {
+                setPage(0, true, null, true);
+                return;
+            }
+            Bundle bundle = new Bundle();
+            bundle.putString("phoneFormated", str);
+            bundle.putString("phoneHash", str2);
+            bundle.putString("code", str3);
+            setPage(5, true, bundle, false);
+            return;
+        }
+        if (tL_error.text.equals("2FA_RECENT_CONFIRM")) {
+            needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("ResetAccountCancelledAlert", R.string.ResetAccountCancelledAlert));
+            return;
+        }
+        if (!tL_error.text.startsWith("2FA_CONFIRM_WAIT_")) {
+            needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), tL_error.text);
+            return;
+        }
+        Bundle bundle2 = new Bundle();
+        bundle2.putString("phoneFormated", str);
+        bundle2.putString("phoneHash", str2);
+        bundle2.putString("code", str3);
+        bundle2.putInt("startTime", ConnectionsManager.getInstance(this.currentAccount).getCurrentTime());
+        bundle2.putInt("waitTime", Utilities.parseInt(tL_error.text.replace("2FA_CONFIRM_WAIT_", "")).intValue());
+        setPage(8, true, bundle2, false);
+    }
+
+
+        public static /* synthetic */ void lambda$onFieldError$11(OutlineTextContainerView outlineTextContainerView, View view, EditText editText, TextWatcher textWatcher) {
+        outlineTextContainerView.animateError(0.0f);
+        view.setTag(R.id.timeout_callback, null);
+        if (editText != null) {
+            editText.post(new ct2(editText, textWatcher, (byte) 21));
+        }
+    }
+
+
+        public void lambda$resendCodeFromSafetyNet$18(Bundle bundle, TLRPC.auth_SentCode auth_sentcode) {
+        lambda$fillNextCodeParams$27(bundle, auth_sentcode, true);
+    }
+
+
+        public void lambda$open$22(String str, TLRPC.auth_SentCode auth_sentcode) {
+        if (this.fragmentView == null) {
+            this.pendingOpen = new wr2(this, str, auth_sentcode, (byte) 14);
+            return;
+        }
+        this.paid = true;
+        Bundle bundle = new Bundle();
+        bundle.putString("phone", "+" + str);
+        bundle.putString("ephone", "+" + str);
+        bundle.putString("phoneFormated", str);
+        lambda$fillNextCodeParams$27(bundle, auth_sentcode, true);
+    }
+
+
+        public /* synthetic */ void lambda$onDialogDismiss$9() {
+        this.needRequestPermissions = false;
+    }
+
+
+        public /* synthetic */ void lambda$showProxyButtonDelayed$35() {
+        this.proxyButtonVisible = false;
+        showProxyButton(true, true);
+    }
+
+
+        public /* synthetic */ void lambda$resendCodeFromSafetyNet$20() {
+        if (getParentActivity() == null || getParentActivity().isFinishing() || getContext() == null) {
+            return;
+        }
+        new AlertDialog.Builder(getContext()).setTitle(LocaleController.getString(R.string.RestorePasswordNoEmailTitle)).setMessage(LocaleController.getString(R.string.SafetyNetErrorOccurred)).setPositiveButton(LocaleController.getString(R.string.OK), new c13(this, (byte) 1)).show();
+    }
+
+
+        public void lambda$fillNextCodeParams$27(final Bundle bundle, final TLRPC.auth_SentCode auth_sentcode, boolean z) {
+        final byte b = 1;
+        if (auth_sentcode instanceof TLRPC.TL_auth_sentCodePaymentRequired) {
+            TLRPC.TL_auth_sentCodePaymentRequired tL_auth_sentCodePaymentRequired = (TLRPC.TL_auth_sentCodePaymentRequired) auth_sentcode;
+            bundle.putString("product", tL_auth_sentCodePaymentRequired.store_product);
+            bundle.putString("phoneHash", tL_auth_sentCodePaymentRequired.phone_code_hash);
+            bundle.putString("support_email_address", tL_auth_sentCodePaymentRequired.support_email_address);
+            bundle.putString("support_email_subject", tL_auth_sentCodePaymentRequired.support_email_subject);
+            bundle.putString("currency", tL_auth_sentCodePaymentRequired.currency);
+            bundle.putInt("premium_days", tL_auth_sentCodePaymentRequired.premium_days);
+            bundle.putLong("amount", tL_auth_sentCodePaymentRequired.amount);
+            setPage(18, true, bundle, true);
+            return;
+        }
+        TLRPC.auth_SentCodeType auth_sentcodetype = auth_sentcode.type;
+        final byte b2 = 0;
+        if ((auth_sentcodetype instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms) && !auth_sentcodetype.verifiedFirebase && !this.isRequestingFirebaseSms) {
+            if (!PushListenerController.GooglePushListenerServiceProvider.INSTANCE.hasServices()) {
+                FileLog.d("{GOOGLE_PLAY_SERVICES_NOT_AVAILABLE} Resend firebase sms because firebase is not available");
+                resendCodeFromSafetyNet(bundle, auth_sentcode, "GOOGLE_PLAY_SERVICES_NOT_AVAILABLE");
+                return;
+            }
+            TLRPC.TL_auth_sentCodeTypeFirebaseSms tL_auth_sentCodeTypeFirebaseSms = (TLRPC.TL_auth_sentCodeTypeFirebaseSms) auth_sentcode.type;
+            needShowProgress(0);
+            this.isRequestingFirebaseSms = true;
+            String string = bundle.getString("phoneFormated");
+            if (tL_auth_sentCodeTypeFirebaseSms.play_integrity_nonce != null) {
+                IntegrityManager create = IntegrityManagerFactory.create(getContext());
+                String str = new String(Base64.encode(tL_auth_sentCodeTypeFirebaseSms.play_integrity_nonce, 8));
+                FileLog.d("getting classic integrity with nonce = ".concat(str));
+                create.requestIntegrityToken(IntegrityTokenRequest.builder().setNonce(str).setCloudProjectNumber(tL_auth_sentCodeTypeFirebaseSms.play_integrity_project_id).build()).addOnSuccessListener(new d13(this, bundle, auth_sentcode, string, z)).addOnFailureListener(new OnFailureListener(this) { // from class: e13
+                    public final /* synthetic */ LoginActivity b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // com.google.android.gms.tasks.OnFailureListener
+                    public final void onFailure(Exception exc) {
+                        byte b3 = b2;
+                        TLRPC.auth_SentCode auth_sentcode2 = auth_sentcode;
+                        Bundle bundle2 = bundle;
+                        LoginActivity loginActivity = this.b;
+                        switch (b3) {
+                            case 0:
+                                loginActivity.lambda$fillNextCodeParams$26(bundle2, auth_sentcode2, exc);
+                                break;
+                            default:
+                                loginActivity.lambda$fillNextCodeParams$30(bundle2, auth_sentcode2, exc);
+                                break;
+                        }
+                    }
+                });
+                return;
+            }
+            wt1 wt1Var = new wt1(ApplicationLoader.applicationContext, aj5.a, null, new b99((byte) 13));
+            byte[] bArr = auth_sentcode.type.nonce;
+            String str2 = BuildVars.SAFETYNET_KEY;
+            kb7 kb7Var = wt1Var.i;
+            ka8 ka8Var = new ka8(kb7Var, bArr, str2);
+            kb7Var.b.d(0, ka8Var);
+            ql7.a(ka8Var, new j95((Object) new bj5(), (byte) 10)).addOnSuccessListener(new d13(this, string, auth_sentcode, bundle, z)).addOnFailureListener(new OnFailureListener(this) { // from class: e13
+                public final /* synthetic */ LoginActivity b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // com.google.android.gms.tasks.OnFailureListener
+                public final void onFailure(Exception exc) {
+                    byte b3 = b;
+                    TLRPC.auth_SentCode auth_sentcode2 = auth_sentcode;
+                    Bundle bundle2 = bundle;
+                    LoginActivity loginActivity = this.b;
+                    switch (b3) {
+                        case 0:
+                            loginActivity.lambda$fillNextCodeParams$26(bundle2, auth_sentcode2, exc);
+                            break;
+                        default:
+                            loginActivity.lambda$fillNextCodeParams$30(bundle2, auth_sentcode2, exc);
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        bundle.putString("phoneHash", auth_sentcode.phone_code_hash);
+        TLRPC.auth_CodeType auth_codetype = auth_sentcode.next_type;
+        if (auth_codetype instanceof TLRPC.TL_auth_codeTypeCall) {
+            bundle.putInt("nextType", 4);
+        } else if (auth_codetype instanceof TLRPC.TL_auth_codeTypeFlashCall) {
+            bundle.putInt("nextType", 3);
+        } else if (auth_codetype instanceof TLRPC.TL_auth_codeTypeSms) {
+            bundle.putInt("nextType", 2);
+        } else if (auth_codetype instanceof TLRPC.TL_auth_codeTypeMissedCall) {
+            bundle.putInt("nextType", 11);
+        } else if (auth_codetype instanceof TLRPC.TL_auth_codeTypeFragmentSms) {
+            bundle.putInt("nextType", 15);
+        }
+        if (auth_sentcode.type instanceof TLRPC.TL_auth_sentCodeTypeApp) {
+            bundle.putInt(TeXSymbolParser.TYPE_ATTR, 1);
+            bundle.putInt("length", auth_sentcode.type.length);
+            setPage(1, z, bundle, false);
+            return;
+        }
+        int i = auth_sentcode.timeout;
+        if (i == 0) {
+            i = BuildVars.DEBUG_PRIVATE_VERSION ? 5 : 60;
+            auth_sentcode.timeout = i;
+        }
+        bundle.putInt("timeout", i * 1000);
+        TLRPC.auth_SentCodeType auth_sentcodetype2 = auth_sentcode.type;
+        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeCall) {
+            bundle.putInt(TeXSymbolParser.TYPE_ATTR, 4);
+            bundle.putInt("length", auth_sentcode.type.length);
+            setPage(4, z, bundle, false);
+            return;
+        }
+        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeFlashCall) {
+            bundle.putInt(TeXSymbolParser.TYPE_ATTR, 3);
+            bundle.putString("pattern", auth_sentcode.type.pattern);
+            setPage(3, z, bundle, false);
+            return;
+        }
+        if ((auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSms) || (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms)) {
+            bundle.putInt(TeXSymbolParser.TYPE_ATTR, 2);
+            bundle.putInt("length", auth_sentcode.type.length);
+            bundle.putBoolean("firebase", auth_sentcode.type instanceof TLRPC.TL_auth_sentCodeTypeFirebaseSms);
+            setPage(2, z, bundle, false);
+            return;
+        }
+        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeFragmentSms) {
+            bundle.putInt(TeXSymbolParser.TYPE_ATTR, 15);
+            bundle.putString("url", auth_sentcode.type.url);
+            bundle.putInt("length", auth_sentcode.type.length);
+            setPage(15, z, bundle, false);
+            return;
+        }
+        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeMissedCall) {
+            bundle.putInt(TeXSymbolParser.TYPE_ATTR, 11);
+            bundle.putInt("length", auth_sentcode.type.length);
+            bundle.putString("prefix", auth_sentcode.type.prefix);
+            setPage(11, z, bundle, false);
+            return;
+        }
+        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSetUpEmailRequired) {
+            bundle.putBoolean("googleSignInAllowed", auth_sentcodetype2.google_signin_allowed);
+            setPage(12, z, bundle, false);
+            return;
+        }
+        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeEmailCode) {
+            bundle.putBoolean("googleSignInAllowed", auth_sentcodetype2.google_signin_allowed);
+            bundle.putString("emailPattern", auth_sentcode.type.email_pattern);
+            bundle.putInt("length", auth_sentcode.type.length);
+            bundle.putInt("nextPhoneLoginDate", auth_sentcode.type.next_phone_login_date);
+            bundle.putInt("resetAvailablePeriod", auth_sentcode.type.reset_available_period);
+            bundle.putInt("resetPendingDate", auth_sentcode.type.reset_pending_date);
+            setPage(14, z, bundle, false);
+            return;
+        }
+        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSmsWord) {
+            String str3 = auth_sentcodetype2.beginning;
+            if (str3 != null) {
+                bundle.putString("beginning", str3);
+            }
+            setPage(16, z, bundle, false);
+            return;
+        }
+        if (auth_sentcodetype2 instanceof TLRPC.TL_auth_sentCodeTypeSmsPhrase) {
+            String str4 = auth_sentcodetype2.beginning;
+            if (str4 != null) {
+                bundle.putString("beginning", str4);
+            }
+            setPage(17, z, bundle, false);
+        }
     }
 }

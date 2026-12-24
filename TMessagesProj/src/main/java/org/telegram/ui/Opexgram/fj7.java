@@ -302,7 +302,7 @@ public abstract class fj7 {
                         i12 = 1;
                         c2.n(3);
                         int i26 = i4;
-                        i13 = i26 == true ? 1 : 0;
+                        i13 = i26 != 0 ? 1 : 0;
                         i14 = i26;
                     }
                     boolean e5 = c2.e();

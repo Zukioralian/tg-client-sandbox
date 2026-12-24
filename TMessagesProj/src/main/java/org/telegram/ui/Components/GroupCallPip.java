@@ -1090,4 +1090,9 @@ public class GroupCallPip implements NotificationCenter.NotificationCenterDelega
         }
         return false;
     }
+
+
+        public /* synthetic */ void lambda$new$1(View view) {
+        showAlert(false);
+    }
 }

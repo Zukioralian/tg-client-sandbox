@@ -340,4 +340,14 @@ public class RichMapCell extends RichBlockCell
             return false;
         }
     }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        Delegate delegate;
+        BlockRow blockRow = this.currentRow;
+        if (blockRow == null || (delegate = this.delegate) == null) {
+            return;
+        }
+        delegate.onPickLocation(blockRow);
+    }
 }

@@ -33,13 +33,13 @@ public final class y44 {
         }
         if (z2 && sr4Var.C() == 1332176723) {
             if (sr4Var.A() == 0) {
-                this.a = sr4Var.A();
+                this.a = (short) (sr4Var.A());
                 this.b = sr4Var.p();
                 sr4Var.r();
                 sr4Var.r();
                 sr4Var.r();
                 int A = sr4Var.A();
-                this.c = A;
+                this.c = (short) (A);
                 this.d = A + 27;
                 sr4Var.K(A);
                 try {

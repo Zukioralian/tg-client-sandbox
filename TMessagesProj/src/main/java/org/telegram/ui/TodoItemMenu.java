@@ -1012,4 +1012,16 @@ public class TodoItemMenu extends Dialog {
         open2Animator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
         open2Animator.start();
     }
+
+
+        public /* synthetic */ void lambda$setCell$4(String str) {
+        AndroidUtilities.addToClipboard(str);
+        dismiss(true);
+    }
+
+
+        public /* synthetic */ void lambda$setCell$5(TLRPC.TodoItem todoItem) {
+        AndroidUtilities.addToClipboard(MessageObject.formatTextWithEntities(todoItem.title, false));
+        dismiss(true);
+    }
 }

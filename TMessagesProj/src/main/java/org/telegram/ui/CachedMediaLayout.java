@@ -1206,4 +1206,85 @@ public class CachedMediaLayout extends FrameLayout implements Theme.Colorable, N
             FileLog.e(e);
         }
     }
+
+
+        public /* synthetic */ void lambda$checkMessageObjectForAudio$2(CacheModel.FileInfo fileInfo, TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio, String str, String str2) {
+        CacheModel.FileInfo.FileMetadata fileMetadata = fileInfo.metadata;
+        fileMetadata.loading = false;
+        fileMetadata.title = str;
+        tL_documentAttributeAudio.title = str;
+        fileMetadata.author = str2;
+        tL_documentAttributeAudio.performer = str2;
+        updateRow(fileInfo, 3);
+    }
+
+
+        public /* synthetic */ void lambda$checkMessageObjectForAudio$3(org.telegram.ui.Storage.CacheModel.FileInfo r13, org.telegram.tgnet.TLRPC.TL_documentAttributeAudio r14) {
+        /*
+            r12 = this;
+            java.lang.String r1 = ""
+            r2 = 0
+            android.media.MediaMetadataRetriever r3 = new android.media.MediaMetadataRetriever     // Catch: java.lang.Exception -> L32 java.lang.Throwable -> L4b
+            r3.<init>()     // Catch: java.lang.Exception -> L32 java.lang.Throwable -> L4b
+            java.io.File r0 = r13.file     // Catch: java.lang.Throwable -> L2a java.lang.Exception -> L2e
+            android.net.Uri r0 = android.net.Uri.fromFile(r0)     // Catch: java.lang.Throwable -> L2a java.lang.Exception -> L2e
+            android.content.Context r2 = r12.getContext()     // Catch: java.lang.Throwable -> L2a java.lang.Exception -> L2e
+            r3.setDataSource(r2, r0)     // Catch: java.lang.Throwable -> L2a java.lang.Exception -> L2e
+            r0 = 7
+            java.lang.String r2 = r3.extractMetadata(r0)     // Catch: java.lang.Throwable -> L2a java.lang.Exception -> L2e
+            r0 = 2
+            java.lang.String r1 = r3.extractMetadata(r0)     // Catch: java.lang.Exception -> L25 java.lang.Throwable -> L2a
+            r3.release()     // Catch: java.lang.Throwable -> L22
+        L22:
+            r8 = r2
+        L23:
+            r9 = r1
+            goto L3e
+        L25:
+            r0 = move-exception
+            r11 = r3
+            r3 = r2
+            r2 = r11
+            goto L34
+        L2a:
+            r0 = move-exception
+            r12 = r0
+            r2 = r3
+            goto L4d
+        L2e:
+            r0 = move-exception
+            r2 = r3
+        L30:
+            r3 = r1
+            goto L34
+        L32:
+            r0 = move-exception
+            goto L30
+        L34:
+            org.telegram.messenger.FileLog.e(r0)     // Catch: java.lang.Throwable -> L4b
+            if (r2 == 0) goto L3c
+            r2.release()     // Catch: java.lang.Throwable -> L3c
+        L3c:
+            r8 = r3
+            goto L23
+        L3e:
+            o20 r4 = new o20
+            r10 = 3
+            r5 = r12
+            r6 = r13
+            r7 = r14
+            r4.<init>(r5, r6, r7, r8, r9, r10)
+            org.telegram.messenger.AndroidUtilities.runOnUIThread(r4)
+            return
+        L4b:
+            r0 = move-exception
+            r12 = r0
+        L4d:
+            if (r2 == 0) goto L52
+            r2.release()     // Catch: java.lang.Throwable -> L52
+        L52:
+            throw r12
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.CachedMediaLayout.lambda$checkMessageObjectForAudio$3(org.telegram.ui.Storage.CacheModel$FileInfo, org.telegram.tgnet.TLRPC$TL_documentAttributeAudio):void");
+    }
 }

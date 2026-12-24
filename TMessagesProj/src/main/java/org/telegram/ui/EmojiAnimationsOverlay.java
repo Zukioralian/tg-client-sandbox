@@ -46,6 +46,17 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Random;
+import android.app.Activity;
+import android.graphics.Point;
+import android.graphics.drawable.Drawable;
+import androidx.car.app.hardware.info.EnergyProfile;
+import org.telegram.ui.Opexgram.i31;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.oz0;
+import org.telegram.ui.Opexgram.uk1;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.tgnet.TLObject;
 
 public class EmojiAnimationsOverlay implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1135,4 +1146,14 @@ public class EmojiAnimationsOverlay implements NotificationCenter.NotificationCe
         return drawingObjects.get(drawingObjects.size() - 1).getProgress();
     }
 
+
+
+public static void c(org.telegram.ui.EmojiAnimationsOverlay p0, org.telegram.messenger.MessageObject p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$createDrawingObject$1(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$createDrawingObject$1(MessageObject messageObject, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new oz0((Object) this, (Object) tLObject, (Object) messageObject, (byte) 23));
+    }
 }

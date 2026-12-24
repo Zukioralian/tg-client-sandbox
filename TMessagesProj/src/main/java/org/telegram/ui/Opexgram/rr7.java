@@ -131,7 +131,7 @@ public abstract class rr7 implements Map, Serializable {
         StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
         sb.append('{');
         boolean z = true;
-        for (Map.Entry entry : bt7Var.entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) bt7Var).entrySet()) {
             if (!z) {
                 sb.append(", ");
             }

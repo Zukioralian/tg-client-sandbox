@@ -1971,4 +1971,28 @@ public class FileLoader extends BaseController {
         getNotificationCenter().addObserver(observer[0], NotificationCenter.fileUploadFailed);
         uploadFile(path, false, false, ConnectionsManager.FileTypeFile);
     }
+
+
+        public /* synthetic */ void lambda$cancelFileUpload$2(boolean z, String str) {
+        FileUploadOperation fileUploadOperation = !z ? this.uploadOperationPaths.get(str) : this.uploadOperationPathsEnc.get(str);
+        this.uploadSizes.remove(str);
+        if (fileUploadOperation != null) {
+            this.uploadOperationPathsEnc.remove(str);
+            this.uploadOperationQueue.remove(fileUploadOperation);
+            this.uploadSmallOperationQueue.remove(fileUploadOperation);
+            fileUploadOperation.cancel();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$uploadFile$21(NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr) {
+        getNotificationCenter().removeObserver(notificationCenterDelegateArr[0], NotificationCenter.fileUploaded);
+        getNotificationCenter().removeObserver(notificationCenterDelegateArr[0], NotificationCenter.fileUploadFailed);
+    }
+
+
+        public /* synthetic */ void lambda$checkCurrentDownloadsFiles$19(ArrayList arrayList) {
+        getDownloadController().recentDownloadingFiles.removeAll(arrayList);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDownloadingFilesChanged, new Object[0]);
+    }
 }

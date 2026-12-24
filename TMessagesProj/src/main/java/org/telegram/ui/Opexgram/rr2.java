@@ -199,7 +199,7 @@ public final class rr2 implements in1 {
                 } else {
                     int A2 = sr4Var.A();
                     if ((A2 & 224) == 224) {
-                        this.k = A2;
+                        this.k = (short) (A2);
                         this.h = (byte) 2;
                     } else if (A2 != 86) {
                         this.h = (byte) 0;

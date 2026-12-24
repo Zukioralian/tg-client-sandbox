@@ -401,7 +401,7 @@ public class StorageDiagramView extends View implements NotificationCenter.Notif
         }
     }
 
-    protected void onAvatarClick() {
+    public void onAvatarClick() {
 
     }
 

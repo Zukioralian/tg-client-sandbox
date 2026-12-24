@@ -12,7 +12,7 @@ public enum nu3 implements r45 {
 
     /* JADX WARN: Multi-variable type inference failed */
     nu3(int i) {
-        this.a = i;
+        this.a = (byte) (i);
     }
 
     @Override // r45

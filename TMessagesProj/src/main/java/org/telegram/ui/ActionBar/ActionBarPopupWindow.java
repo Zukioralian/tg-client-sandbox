@@ -59,6 +59,18 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashMap;
+import android.os.Build;
+import android.util.Property;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.h5;
+import org.telegram.ui.Opexgram.hy8;
+import org.telegram.ui.Opexgram.vy4;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.ui.Opexgram.yk4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
 
 public class ActionBarPopupWindow extends PopupWindow {
 
@@ -1207,5 +1219,35 @@ public class ActionBarPopupWindow extends PopupWindow {
                 shadowDrawable.draw(canvas);
             }
         }
+    }
+
+
+    public static /* synthetic */ void lambda$startAnimation$2(ActionBarPopupWindowLayout actionBarPopupWindowLayout, ValueAnimator valueAnimator) {
+        int itemsCount = actionBarPopupWindowLayout.getItemsCount();
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        for (int i = 0; i < itemsCount; i++) {
+            View itemAt = actionBarPopupWindowLayout.getItemAt(i);
+            if (!(itemAt instanceof GapView)) {
+                float cascade = AndroidUtilities.cascade(floatValue, actionBarPopupWindowLayout.shownFromBottom ? (itemsCount - 1) - i : i, itemsCount, 4.0f);
+                itemAt.setTranslationY((1.0f - cascade) * AndroidUtilities.dp(-6.0f));
+                itemAt.setAlpha(cascade * (itemAt.isEnabled() ? 1.0f : 0.5f));
+            }
+        }
+    }
+
+
+        public /* synthetic */ boolean lambda$init$1(View view, View view2, MotionEvent motionEvent) {
+        if (motionEvent.getAction() != 0) {
+            return false;
+        }
+        Drawable backgroundDrawable = ((ActionBarPopupWindowLayout) view).getBackgroundDrawable();
+        RectF rectF = AndroidUtilities.rectTmp;
+        rectF.set(backgroundDrawable.getBounds());
+        rectF.offset(view.getX(), view.getY());
+        if (rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+            return false;
+        }
+        dismiss();
+        return true;
     }
 }

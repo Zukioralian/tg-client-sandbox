@@ -9,7 +9,7 @@ public final class gl implements uw5 {
     public gl(int i, int i2, long j) {
         this.a = i;
         this.b = j;
-        this.c = i2;
+        this.c = (byte) (i2);
     }
 
     public final String toString() {

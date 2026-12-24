@@ -17,7 +17,7 @@ import java.util.List;
 
 public abstract class e02 {
     public static final y33 a = new y33(2);
-    public static final me1 b = new me1(8);
+    public static final me1 b = new me1((byte) (8));
 
     public static q02 a(Context context, List list) {
         q02 q02Var;

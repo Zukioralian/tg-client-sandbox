@@ -70,6 +70,17 @@ import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.RestrictedLanguagesSelectActivity;
 
 import java.util.ArrayList;
+import android.content.ClipboardManager;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.cv8;
+import org.telegram.ui.Opexgram.e40;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xu0;
+import java.util.Arrays;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Cells.TextSelectionHelper.SelectableView;
 
 public abstract class TextSelectionHelper<Cell extends TextSelectionHelper.SelectableView> {
 
@@ -4131,5 +4142,16 @@ public abstract class TextSelectionHelper<Cell extends TextSelectionHelper.Selec
 
     protected boolean canCopy() {
         return true;
+    }
+
+
+public static void a(org.telegram.ui.Cells.TextSelectionHelper p0) {
+        p0.lambda$new$1();
+    }
+
+
+    public /* synthetic */ void lambda$new$1() {
+        this.textSelectionOverlay.invalidate();
+        showActions();
     }
 }

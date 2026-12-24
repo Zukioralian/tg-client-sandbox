@@ -290,4 +290,12 @@ public class VoIPStatusTextView extends FrameLayout {
     public void setDrawCallIcon() {
         timerView.setDrawCallIcon();
     }
+
+
+        public /* synthetic */ void lambda$setText$0() {
+        TextView[] textViewArr = this.textView;
+        TextView textView = textViewArr[0];
+        textViewArr[0] = textViewArr[1];
+        textViewArr[1] = textView;
+    }
 }

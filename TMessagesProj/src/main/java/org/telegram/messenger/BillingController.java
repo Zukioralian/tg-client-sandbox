@@ -46,6 +46,43 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
+import android.text.TextUtils;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.br7;
+import org.telegram.ui.Opexgram.d4;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.dc9;
+import org.telegram.ui.Opexgram.eo7;
+import org.telegram.ui.Opexgram.ge7;
+import org.telegram.ui.Opexgram.hc1;
+import org.telegram.ui.Opexgram.hr4;
+import org.telegram.ui.Opexgram.hw;
+import org.telegram.ui.Opexgram.iw;
+import org.telegram.ui.Opexgram.j53;
+import org.telegram.ui.Opexgram.jw;
+import org.telegram.ui.Opexgram.k01;
+import org.telegram.ui.Opexgram.kw;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.n01;
+import org.telegram.ui.Opexgram.n15;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q65;
+import org.telegram.ui.Opexgram.qo7;
+import org.telegram.ui.Opexgram.r65;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wv;
+import org.telegram.ui.Opexgram.x55;
+import org.telegram.ui.Opexgram.xv;
+import org.telegram.ui.Opexgram.yv;
+import org.telegram.ui.Opexgram.z42;
+import org.telegram.ui.Opexgram.zd7;
+import org.telegram.ui.Opexgram.zr7;
+import org.telegram.ui.Opexgram.zv;
+import java.util.HashSet;
+import org.json.JSONObject;
+import org.telegram.messenger.BillingController;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 
 public class BillingController implements PurchasesUpdatedListener, BillingClientStateListener {
     public final static String PREMIUM_PRODUCT_ID = "telegram_premium";
@@ -589,5 +626,23 @@ public class BillingController implements PurchasesUpdatedListener, BillingClien
             case BillingClient.BillingResponseCode.NETWORK_ERROR:         return "NETWORK_ERROR";
         }
         return "BILLING_UNKNOWN_ERROR";
+    }
+
+
+    public static void lambda$consumeGiftPurchase$12(TLRPC.InputStorePaymentPurpose inputStorePaymentPurpose, Purchase purchase, Runnable runnable, kw kwVar, String str) {
+        StringBuilder sb = new StringBuilder("BillingController consumeGiftPurchase ");
+        sb.append(inputStorePaymentPurpose);
+        sb.append(" ");
+        sb.append(purchase.a());
+        sb.append(" ");
+        sb.append(purchase.b());
+        sb.append(" done: ");
+        int i = kwVar.a;
+        sb.append(i == 0 ? "OK" : Integer.valueOf(i));
+        sb.append(" ");
+        of4.u(kwVar.c, sb);
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 }

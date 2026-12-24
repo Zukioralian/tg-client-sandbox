@@ -2716,4 +2716,23 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
         return starSelectedGradientPaint;
     }
 
+
+
+        public /* synthetic */ void lambda$showCustomEmojiReactionDialog$3() {
+        this.reactionsWindow = null;
+        invalidateLoopViews();
+        ReactionsContainerDelegate reactionsContainerDelegate = this.delegate;
+        if (reactionsContainerDelegate != null) {
+            reactionsContainerDelegate.onEmojiWindowDismissed();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$0(View view, int i) {
+        ReactionsContainerDelegate reactionsContainerDelegate = this.delegate;
+        if (reactionsContainerDelegate == null || !(view instanceof ReactionHolderView)) {
+            return;
+        }
+        reactionsContainerDelegate.onReactionClicked(this, ((ReactionHolderView) view).currentReaction, false, false);
+    }
 }

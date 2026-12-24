@@ -66,6 +66,17 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.spoilers.SpoilerEffect;
 import org.telegram.ui.Components.spoilers.SpoilerEffect2;
 import org.telegram.ui.PhotoViewer;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.util.Property;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xm2;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.AnimatedEmojiDrawable;
 
 public class PhotoAttachPhotoCell extends FrameLayout {
 
@@ -879,5 +890,10 @@ public class PhotoAttachPhotoCell extends FrameLayout {
 
     protected int getThemedColor(int key) {
         return Theme.getColor(key, resourcesProvider);
+    }
+
+
+    public /* synthetic */ void lambda$new$0() {
+        this.imageView.invalidate();
     }
 }

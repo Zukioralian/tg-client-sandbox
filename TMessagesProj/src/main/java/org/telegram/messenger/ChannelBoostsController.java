@@ -16,6 +16,10 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.wb0;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
 public class ChannelBoostsController {
 
@@ -183,5 +187,18 @@ public class ChannelBoostsController {
                 canApply = false;
             }
         }
+    }
+
+
+    public static /* synthetic */ void lambda$userCanBoostChannel$3(CanApplyBoost canApplyBoost, Utilities.Callback callback, TLRPC.TL_error tL_error) {
+        boolean startsWith = tL_error.text.startsWith("FLOOD_WAIT");
+        String str = tL_error.text;
+        if (startsWith) {
+            canApplyBoost.floodWait = Utilities.parseInt(str).intValue();
+        } else if (str.startsWith("BOOSTS_EMPTY")) {
+            canApplyBoost.empty = true;
+        }
+        canApplyBoost.canApply = false;
+        callback.run(canApplyBoost);
     }
 }

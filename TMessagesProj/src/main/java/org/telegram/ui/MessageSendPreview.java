@@ -2028,4 +2028,15 @@ public class MessageSendPreview extends Dialog implements NotificationCenter.Not
         }
     }
 
+
+
+        public /* synthetic */ void lambda$allowEffectSelector$6(Integer num) {
+        boolean z = num.intValue() - this.insets.d > AndroidUtilities.dp(20.0f);
+        this.keyboardVisible = z;
+        float f = this.effectSelectorContainerY;
+        if (z) {
+            f = Math.min(f, (this.windowView.getHeight() - num.intValue()) - this.effectSelectorContainer.getMeasuredHeight());
+        }
+        this.effectSelectorContainer.animate().translationY(f - this.effectSelectorContainer.getTop()).setDuration(250L).setInterpolator(AdjustPanLayoutHelper.keyboardInterpolator).start();
+    }
 }

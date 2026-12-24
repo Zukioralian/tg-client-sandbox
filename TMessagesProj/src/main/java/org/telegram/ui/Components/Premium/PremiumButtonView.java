@@ -35,6 +35,12 @@ import org.telegram.ui.Components.Loadable;
 import org.telegram.ui.Components.RLottieImageView;
 import org.telegram.ui.Components.ScaleStateListAnimator;
 import org.telegram.ui.Components.voip.CellFlickerDrawable;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.xm2;
 
 public class PremiumButtonView extends FrameLayout implements Loadable {
 
@@ -436,5 +442,16 @@ public class PremiumButtonView extends FrameLayout implements Loadable {
             setClipChildren(false);
             addView(counterView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 24, Gravity.CENTER_VERTICAL));
         }
+    }
+
+
+public static void a(org.telegram.ui.Components.Premium.PremiumButtonView p0) {
+        p0.lambda$setIcon$1();
+    }
+
+
+    public /* synthetic */ void lambda$setIcon$1() {
+        this.iconView.getAnimatedDrawable().setCurrentFrame(0, true);
+        this.iconView.playAnimation();
     }
 }

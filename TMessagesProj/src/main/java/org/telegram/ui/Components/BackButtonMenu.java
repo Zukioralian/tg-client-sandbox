@@ -466,4 +466,101 @@ public class BackButtonMenu {
             }
         }
     }
+
+
+        public static /* synthetic */ void lambda$show$0(java.util.concurrent.atomic.AtomicReference r4, org.telegram.ui.Components.BackButtonMenu.PulledDialog r5, org.telegram.ui.ActionBar.INavigationLayout r6, org.telegram.tgnet.TLRPC.TL_forumTopic r7, org.telegram.ui.ActionBar.BaseFragment r8, android.view.View r9) {
+        /*
+            java.lang.Object r9 = r4.get()
+            r0 = 0
+            if (r9 == 0) goto L10
+            java.lang.Object r4 = r4.getAndSet(r0)
+            org.telegram.ui.ActionBar.ActionBarPopupWindow r4 = (org.telegram.ui.ActionBar.ActionBarPopupWindow) r4
+            r4.dismiss()
+        L10:
+            int r4 = r5.stackIndex
+            if (r4 < 0) goto Lc8
+            if (r6 == 0) goto L62
+            java.util.List r4 = r6.getFragmentStack()
+            if (r4 == 0) goto L62
+            int r4 = r5.stackIndex
+            java.util.List r9 = r6.getFragmentStack()
+            int r9 = r9.size()
+            if (r4 >= r9) goto L62
+            java.util.List r4 = r6.getFragmentStack()
+            int r9 = r5.stackIndex
+            java.lang.Object r4 = r4.get(r9)
+            org.telegram.ui.ActionBar.BaseFragment r4 = (org.telegram.ui.ActionBar.BaseFragment) r4
+            boolean r9 = r4 instanceof org.telegram.ui.ChatActivity
+            if (r9 == 0) goto L4b
+            org.telegram.ui.ChatActivity r4 = (org.telegram.ui.ChatActivity) r4
+            long r0 = r4.getDialogId()
+            java.lang.Long r0 = java.lang.Long.valueOf(r0)
+            long r1 = r4.getTopicId()
+            java.lang.Long r4 = java.lang.Long.valueOf(r1)
+            goto L63
+        L4b:
+            boolean r9 = r4 instanceof org.telegram.ui.ProfileActivity
+            if (r9 == 0) goto L62
+            org.telegram.ui.ProfileActivity r4 = (org.telegram.ui.ProfileActivity) r4
+            long r0 = r4.getDialogId()
+            java.lang.Long r0 = java.lang.Long.valueOf(r0)
+            long r1 = r4.getTopicId()
+            java.lang.Long r4 = java.lang.Long.valueOf(r1)
+            goto L63
+        L62:
+            r4 = r0
+        L63:
+            if (r0 == 0) goto L6f
+            long r0 = r0.longValue()
+            long r2 = r5.dialogId
+            int r9 = (r0 > r2 ? 1 : (r0 == r2 ? 0 : -1))
+            if (r9 != 0) goto L7e
+        L6f:
+            if (r7 == 0) goto L92
+            if (r4 == 0) goto L92
+            int r7 = r7.id
+            long r0 = (long) r7
+            long r2 = r4.longValue()
+            int r4 = (r0 > r2 ? 1 : (r0 == r2 ? 0 : -1))
+            if (r4 == 0) goto L92
+        L7e:
+            java.util.List r4 = r6.getFragmentStack()
+            int r4 = r4.size()
+            int r4 = r4 + (-2)
+        L88:
+            int r7 = r5.stackIndex
+            if (r4 <= r7) goto Lc8
+            r6.removeFragmentFromStack(r4)
+            int r4 = r4 + (-1)
+            goto L88
+        L92:
+            if (r6 == 0) goto Lc8
+            java.util.List r4 = r6.getFragmentStack()
+            if (r4 == 0) goto Lc8
+            java.util.ArrayList r4 = new java.util.ArrayList
+            java.util.List r7 = r6.getFragmentStack()
+            r4.<init>(r7)
+            int r7 = r4.size()
+            int r7 = r7 + (-2)
+        La9:
+            int r9 = r5.stackIndex
+            if (r7 <= r9) goto Lb9
+            java.lang.Object r9 = r4.get(r7)
+            org.telegram.ui.ActionBar.BaseFragment r9 = (org.telegram.ui.ActionBar.BaseFragment) r9
+            r9.removeSelfFromStack()
+            int r7 = r7 + (-1)
+            goto La9
+        Lb9:
+            java.util.List r4 = r6.getFragmentStack()
+            int r4 = r4.size()
+            if (r9 >= r4) goto Lc8
+            r4 = 1
+            r6.closeLastFragment(r4)
+            return
+        Lc8:
+            goToPulledDialog(r8, r5)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Components.BackButtonMenu.lambda$show$0(java.util.concurrent.atomic.AtomicReference, org.telegram.ui.Components.BackButtonMenu$PulledDialog, org.telegram.ui.ActionBar.INavigationLayout, org.telegram.tgnet.TLRPC$TL_forumTopic, org.telegram.ui.ActionBar.BaseFragment, android.view.View):void");
+    }
 }

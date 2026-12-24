@@ -40,6 +40,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 
 import java.io.File;
 import java.net.URLEncoder;
+import org.telegram.ui.Opexgram.os6;
 
 public class VideoScreenPreview extends FrameLayout implements PagerHeaderView, NotificationCenter.NotificationCenterDelegate {
 
@@ -625,5 +626,16 @@ public class VideoScreenPreview extends FrameLayout implements PagerHeaderView, 
             });
             videoPlayerBase = null;
         }
+    }
+
+
+        public /* synthetic */ void lambda$setVideo$0(File file) {
+        this.file = file;
+        checkVideo();
+    }
+
+
+        public /* synthetic */ void lambda$setVideo$1(TLRPC.Document document) {
+        AndroidUtilities.runOnUIThread(new os6(this, FileLoader.getInstance(this.currentAccount).getPathToAttach(document), (byte) 19));
     }
 }

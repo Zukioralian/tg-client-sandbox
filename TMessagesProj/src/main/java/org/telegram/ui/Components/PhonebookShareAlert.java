@@ -58,6 +58,8 @@ import org.telegram.ui.ChatActivity;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Locale;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.oj;
 
 public class PhonebookShareAlert extends BottomSheet {
 
@@ -1150,6 +1152,69 @@ public class PhonebookShareAlert extends BottomSheet {
             } else {
                 return 1;
             }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$2(int i, View view, View view2) {
+        AndroidUtilities.VcardItem vcardItem;
+        int i2 = this.phoneStartRow;
+        if (i < i2 || i >= this.phoneEndRow) {
+            int i3 = this.vcardStartRow;
+            vcardItem = (i < i3 || i >= this.vcardEndRow) ? null : this.other.get(i - i3);
+        } else {
+            vcardItem = this.phones.get(i - i2);
+        }
+        if (vcardItem == null) {
+            return;
+        }
+        boolean z = true;
+        if (!this.isImport) {
+            vcardItem.checked = !vcardItem.checked;
+            if (i >= this.phoneStartRow && i < this.phoneEndRow) {
+                int i4 = 0;
+                while (true) {
+                    if (i4 >= this.phones.size()) {
+                        z = false;
+                        break;
+                    } else if (this.phones.get(i4).checked) {
+                        break;
+                    } else {
+                        i4++;
+                    }
+                }
+                this.buttonTextView.setEnabled(z);
+                updateButtonTextColor();
+            }
+            ((TextCheckBoxCell) view).setChecked(vcardItem.checked);
+            return;
+        }
+        int i5 = vcardItem.type;
+        if (i5 == 0) {
+            try {
+                Intent intent = new Intent("android.intent.action.DIAL", Uri.parse("tel:" + vcardItem.getValue(false)));
+                intent.addFlags(TLObject.FLAG_28);
+                this.parentFragment.getParentActivity().startActivityForResult(intent, 500);
+                return;
+            } catch (Exception e) {
+                FileLog.e(e);
+                return;
+            }
+        }
+        if (i5 == 1) {
+            Browser.openUrl(this.parentFragment.getParentActivity(), "mailto:" + vcardItem.getValue(false));
+            return;
+        }
+        if (i5 != 3) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(this.parentFragment.getParentActivity());
+            builder.setItems(new CharSequence[]{LocaleController.getString(R.string.Copy)}, new oj(this, vcardItem, (byte) 6));
+            builder.show();
+        } else {
+            String value = vcardItem.getValue(false);
+            if (!value.startsWith("http")) {
+                value = "http://".concat(value);
+            }
+            Browser.openUrl(this.parentFragment.getParentActivity(), value);
         }
     }
 }

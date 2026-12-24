@@ -29,6 +29,11 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+import org.telegram.ui.Opexgram.be4;
+import org.telegram.ui.Opexgram.bh4;
+import org.telegram.ui.Opexgram.o9;
+import org.telegram.ui.Opexgram.tf4;
+import org.telegram.ui.Components.Paint.PaintTypeface;
 
 public class PaintTypeface {
     private final static boolean SYSTEM_FONTS_ENABLED = true;
@@ -344,5 +349,47 @@ public class PaintTypeface {
             }
         }
         return null;
+    }
+
+
+public static void i() {
+        org.telegram.ui.Components.Paint.PaintTypeface.lambda$load$8();
+    }
+
+
+    public static /* synthetic */ void lambda$load$8() {
+        FontData parseFont;
+        ArrayList arrayList = new ArrayList(BUILT_IN_FONTS);
+        if (Build.VERSION.SDK_INT >= 29) {
+            Iterator<Font> it = SystemFonts.getAvailableFonts().iterator();
+            HashMap hashMap = new HashMap();
+            while (it.hasNext()) {
+                Font b = be4.b(it.next());
+                if (!b.getFile().getName().contains("Noto") && (parseFont = parseFont(b)) != null) {
+                    Family family = (Family) hashMap.get(parseFont.family);
+                    if (family == null) {
+                        family = new Family();
+                        String str = parseFont.family;
+                        family.family = str;
+                        hashMap.put(str, family);
+                    }
+                    family.fonts.add(parseFont);
+                }
+            }
+            Iterator<String> it2 = preferable.iterator();
+            while (it2.hasNext()) {
+                Family family2 = (Family) hashMap.get(it2.next());
+                if (family2 != null) {
+                    FontData bold = family2.getBold();
+                    if (bold == null) {
+                        bold = family2.getRegular();
+                    }
+                    if (bold != null) {
+                        arrayList.add(new PaintTypeface(bold.font, bold.getName()));
+                    }
+                }
+            }
+        }
+        AndroidUtilities.runOnUIThread(new o9(arrayList, (byte) 7));
     }
 }

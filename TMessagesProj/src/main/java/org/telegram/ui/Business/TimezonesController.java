@@ -19,6 +19,8 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.h76;
 
 public class TimezonesController {
 
@@ -178,5 +180,10 @@ public class TimezonesController {
             }
         }
         return timeZone.getId().replace("/", ", ").replace("_", " ") + (offset != null ? ", " + offset : "");
+    }
+
+
+        public /* synthetic */ void lambda$load$1(SharedPreferences sharedPreferences, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new h76(this, tLObject, sharedPreferences, (byte) 12));
     }
 }

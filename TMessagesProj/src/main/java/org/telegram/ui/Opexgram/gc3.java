@@ -14,7 +14,7 @@ public final /* synthetic */ class gc3 implements Runnable {
 
     /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ gc3(int i, String str, String str2, no4 no4Var, jn4 jn4Var) {
-        this.b = i;
+        this.b = (byte) (i);
         this.c = str;
         this.d = str2;
         this.e = no4Var;
@@ -44,7 +44,7 @@ public final /* synthetic */ class gc3 implements Runnable {
         this.c = mediaDataController;
         this.d = zArr;
         this.e = arrayList;
-        this.b = i;
+        this.b = (byte) (i);
         this.f = iArr;
     }
 }

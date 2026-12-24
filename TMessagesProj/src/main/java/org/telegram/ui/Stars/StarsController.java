@@ -87,6 +87,17 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import j$.util.Comparator$CC;
+import j$.util.Comparator$EL;
+import java.util.Iterator;
+import org.telegram.ui.Opexgram.b70;
+import org.telegram.ui.Opexgram.ce;
+import org.telegram.ui.Opexgram.k15;
+import org.telegram.ui.Opexgram.kw;
+import org.telegram.ui.Opexgram.m16;
+import org.telegram.ui.Opexgram.n15;
+import org.telegram.ui.Opexgram.qz;
+import org.telegram.ui.Opexgram.x93;
 
 public class StarsController {
 
@@ -4614,5 +4625,204 @@ public class StarsController {
 
         AmountUtils.Amount balance = getInstance(currentAccount, amount.currency).getBalanceAmount();
         return balance.asNano() >= amount.asNano();
+    }
+
+
+        public /* synthetic */ void lambda$subscribeTo$74(boolean[] zArr, String str, TLRPC.ChatInvite chatInvite, boolean[] zArr2, Utilities.Callback2 callback2, Utilities.Callback callback) {
+        zArr[0] = true;
+        payAfterConfirmed(str, chatInvite, new m16(zArr2, callback2, callback));
+    }
+
+
+        public void lambda$buyGift$48(List list, Utilities.Callback2 callback2, TLRPC.TL_inputStorePaymentStarsGift tL_inputStorePaymentStarsGift, TL_stars.TL_starsGiftOption tL_starsGiftOption, kw kwVar, Activity activity) {
+        if (list.isEmpty()) {
+            AndroidUtilities.runOnUIThread(new b70(callback2, (byte) 6));
+            return;
+        }
+        n15 n15Var = (n15) list.get(0);
+        k15 a = n15Var.a();
+        if (a == null) {
+            AndroidUtilities.runOnUIThread(new b70(callback2, (byte) 7));
+            return;
+        }
+        tL_inputStorePaymentStarsGift.currency = a.c;
+        tL_inputStorePaymentStarsGift.amount = (long) (Math.pow(10.0d, BillingController.getInstance().getCurrencyExp(tL_starsGiftOption.currency)) * (a.b / 1000000.0d));
+        TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore = new TLRPC.TL_payments_canPurchaseStore();
+        tL_payments_canPurchaseStore.purpose = tL_inputStorePaymentStarsGift;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_payments_canPurchaseStore, new qz(n15Var, kwVar, callback2, activity, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentStarsGift, list, (byte) 5));
+    }
+
+
+        public /* synthetic */ void lambda$getStarGift$114(boolean[] zArr, NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr) {
+        zArr[0] = true;
+        NotificationCenter.getInstance(this.currentAccount).removeObserver(notificationCenterDelegateArr[0], NotificationCenter.starGiftsLoaded);
+    }
+
+
+        public /* synthetic */ void lambda$payAfterConfirmed$83(TLObject tLObject, MessageObject messageObject, TLRPC.InputInvoice inputInvoice, Utilities.Callback callback, BulletinFactory bulletinFactory, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TLRPC.TL_payments_paymentFormStars) {
+            payAfterConfirmed(messageObject, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, callback);
+            return;
+        }
+        if (callback != null) {
+            callback.run(Boolean.FALSE);
+        }
+        x93.u(R.string.UnknownErrorCode, new Object[]{tL_error != null ? tL_error.text : "FAILED_GETTING_FORM"}, bulletinFactory, R.raw.error);
+    }
+
+
+        public /* synthetic */ void lambda$subscribeTo$78(boolean[] zArr, Utilities.Callback2 callback2) {
+        this.paymentFormOpened = false;
+        if (zArr[0] || callback2 == null) {
+            return;
+        }
+        callback2.run("cancelled", 0L);
+        zArr[0] = true;
+    }
+
+
+        public /* synthetic */ void lambda$updateMediaPrice$93(TLObject tLObject) {
+        MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+    }
+
+
+        public /* synthetic */ void lambda$getBalance$0(TLObject tLObject, Runnable runnable) {
+        boolean z;
+        boolean z2;
+        boolean z3 = !this.balanceLoaded;
+        this.lastBalanceLoaded = System.currentTimeMillis();
+        if (tLObject instanceof TL_stars.StarsStatus) {
+            TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(starsStatus.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(starsStatus.chats, false);
+            if (!this.transactions[0].isEmpty() || this.loading[0]) {
+                z = false;
+            } else {
+                ArrayList<TL_stars.StarsTransaction> arrayList = starsStatus.history;
+                int size = arrayList.size();
+                int i = 0;
+                while (i < size) {
+                    TL_stars.StarsTransaction starsTransaction = arrayList.get(i);
+                    i++;
+                    TL_stars.StarsTransaction starsTransaction2 = starsTransaction;
+                    this.transactions[0].add(starsTransaction2);
+                    this.transactions[starsTransaction2.amount.amount > 0 ? (char) 1 : (char) 2].add(starsTransaction2);
+                }
+                for (int i2 = 0; i2 < 3; i2++) {
+                    this.transactionsExist[i2] = !this.transactions[i2].isEmpty() || this.transactionsExist[i2];
+                    boolean[] zArr = this.endReached;
+                    boolean z4 = (starsStatus.flags & 1) == 0;
+                    zArr[i2] = z4;
+                    if (z4) {
+                        this.loading[i2] = false;
+                    }
+                    this.offset[i2] = zArr[i2] ? null : starsStatus.next_offset;
+                }
+                z = true;
+            }
+            if (this.subscriptions.isEmpty()) {
+                this.subscriptions.addAll(starsStatus.subscriptions);
+                this.subscriptionsLoading = false;
+                this.subscriptionsOffset = starsStatus.subscriptions_next_offset;
+                this.subscriptionsEndReached = (starsStatus.flags & 4) == 0;
+                z2 = true;
+            } else {
+                z2 = false;
+            }
+            long j = this.balance.amount;
+            TL_stars.StarsAmount starsAmount = starsStatus.balance;
+            if (j != starsAmount.amount) {
+                z3 = true;
+            }
+            this.balance = starsAmount;
+            this.minus = 0L;
+        } else {
+            z = false;
+            z2 = false;
+        }
+        this.balanceLoading = false;
+        this.balanceLoaded = true;
+        if (z3) {
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.starBalanceUpdated, new Object[0]);
+        }
+        if (z) {
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.starTransactionsLoaded, new Object[0]);
+        }
+        if (z2) {
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.starSubscriptionsLoaded, new Object[0]);
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadTransactions$17(int i, TLObject tLObject) {
+        this.loading[i] = false;
+        if (tLObject instanceof TL_stars.StarsStatus) {
+            TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(starsStatus.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(starsStatus.chats, false);
+            this.transactions[i].addAll(starsStatus.history);
+            this.transactionsExist[i] = !this.transactions[i].isEmpty() || this.transactionsExist[i];
+            boolean[] zArr = this.endReached;
+            boolean z = (starsStatus.flags & 1) == 0;
+            zArr[i] = z;
+            this.offset[i] = z ? null : starsStatus.next_offset;
+            updateBalance(starsStatus.balance);
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.starTransactionsLoaded, new Object[0]);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadStarGifts$103(ArrayList arrayList, Integer num, Long l, ArrayList arrayList2, ArrayList arrayList3) {
+        MessagesController.getInstance(this.currentAccount).putUsers(arrayList2, true);
+        MessagesController.getInstance(this.currentAccount).putChats(arrayList3, true);
+        this.giftsCacheLoaded = true;
+        this.gifts.clear();
+        this.gifts.addAll(arrayList);
+        this.birthdaySortedGifts.clear();
+        this.birthdaySortedGifts.addAll(this.gifts);
+        Collections.sort(this.birthdaySortedGifts, Comparator$EL.thenComparingInt(Comparator$CC.comparingInt(new ce((byte) 12)), new ce((byte) 13)));
+        this.sortedGifts.clear();
+        this.sortedGifts.addAll(this.gifts);
+        Collections.sort(this.sortedGifts, Comparator$CC.comparingInt(new ce((byte) 14)));
+        this.giftsHash = num.intValue();
+        this.giftsRemoteTime = l.longValue();
+        this.giftsLoading = false;
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.starGiftsLoaded, new Object[0]);
+        loadStarGifts();
+    }
+
+
+        public /* synthetic */ void lambda$getResellingGiftForm$135(TLObject tLObject, TLRPC.TL_error tL_error, Utilities.Callback callback) {
+        if (tLObject instanceof TLRPC.TL_payments_paymentFormStarGift) {
+            callback.run((TLRPC.TL_payments_paymentFormStarGift) tLObject);
+        } else {
+            bulletinError(tL_error, "NO_PAYMENT_FORM");
+            callback.run(null);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$openPaymentForm$72(boolean[] zArr, Utilities.Callback callback) {
+        this.paymentFormOpened = false;
+        if (zArr[0] || callback == null) {
+            return;
+        }
+        callback.run("cancelled");
+        zArr[0] = true;
+    }
+
+
+        public /* synthetic */ void lambda$beforeSendingFinalRequest$153(HashSet hashSet, Runnable runnable) {
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            Integer num = (Integer) it.next();
+            num.intValue();
+            this.sendingPaidMessagesIds.remove(num);
+            this.postponedPaidMessages.remove(num);
+        }
+        runnable.run();
     }
 }

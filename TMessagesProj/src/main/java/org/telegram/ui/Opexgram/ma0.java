@@ -41,7 +41,7 @@ public final class ma0 extends jm3 implements View.OnKeyListener, PopupWindow.On
     public boolean z;
     public final ArrayList h = new ArrayList();
     public final ArrayList l = new ArrayList();
-    public final qg n = new qg(this, 2);
+    public final qg n = new qg(this, (byte) (2));
     public final ja0 p = new ja0(this, (byte) 0);
     public final vg5 r = new vg5((Object) this, (byte) 9);
     public int s = 0;
@@ -404,7 +404,7 @@ public final class ma0 extends jm3 implements View.OnKeyListener, PopupWindow.On
             }
             if (menuItem == null) {
                 view = null;
-                z2 = 0;
+                z2 = false;
             } else {
                 pl1 pl1Var = la0Var.a.c;
                 ListAdapter adapter = pl1Var.getAdapter();
@@ -418,8 +418,8 @@ public final class ma0 extends jm3 implements View.OnKeyListener, PopupWindow.On
                 }
                 int count = wl3Var.getCount();
                 int i7 = 0;
-                z2 = 0;
-                z2 = 0;
+                z2 = false;
+                z2 = false;
                 while (true) {
                     if (i7 >= count) {
                         i7 = -1;
@@ -433,7 +433,7 @@ public final class ma0 extends jm3 implements View.OnKeyListener, PopupWindow.On
                 view = (i7 == -1 || (firstVisiblePosition = (i7 + i4) - pl1Var.getFirstVisiblePosition()) < 0 || firstVisiblePosition >= pl1Var.getChildCount()) ? null : pl1Var.getChildAt(firstVisiblePosition);
             }
         } else {
-            z2 = 0;
+            z2 = false;
             view = null;
             la0Var = null;
         }
@@ -443,7 +443,7 @@ public final class ma0 extends jm3 implements View.OnKeyListener, PopupWindow.On
                 if (method != null) {
                     try {
                         Object[] objArr = new Object[1];
-                        objArr[z2] = Boolean.FALSE;
+                        objArr[z2 ? 1 : 0] = Boolean.FALSE;
                         method.invoke(jgVar, objArr);
                     } catch (Exception unused) {
                         Log.i("MenuPopupWindow", "Could not invoke setTouchModal() on PopupWindow. Oh well.");

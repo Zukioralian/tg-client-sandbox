@@ -110,4 +110,11 @@ public class PipTextureView extends TextureView implements TextureView.SurfaceTe
             callback.run();
         }
     }
+
+
+        public /* synthetic */ void lambda$onSurfaceTextureDestroyed$0(SurfaceTexture surfaceTexture) {
+        if (this.surfaceTexture == surfaceTexture && getSurfaceTexture() == null) {
+            setSurfaceTexture(surfaceTexture);
+        }
+    }
 }

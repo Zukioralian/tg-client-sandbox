@@ -2144,4 +2144,15 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
             FileLog.e(e);
         }
     }
+
+
+            public /* synthetic */ void lambda$new$4(View view) {
+            this.optionsButton.toggleSubMenu();
+        }
+
+
+            public /* synthetic */ void lambda$new$0(View view) {
+            EmojiPacksAlert.this.premiumButtonClicked = SystemClock.elapsedRealtime();
+            EmojiPacksAlert.this.showPremiumAlert();
+        }
 }

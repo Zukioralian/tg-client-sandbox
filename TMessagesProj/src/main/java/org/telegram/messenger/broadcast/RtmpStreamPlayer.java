@@ -47,6 +47,8 @@ import org.telegram.tgnet.tl.TL_phone;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
+import org.telegram.ui.Opexgram.jr1;
+import org.telegram.ui.Opexgram.xr1;
 
 /**
  * Plays an RTMP stream (unified broadcast parts) without the tgcalls engine:
@@ -516,4 +518,44 @@ public final class RtmpStreamPlayer implements BroadcastController.Host {
     }
 
     // endregion
+
+
+        public /* synthetic */ void lambda$schedule$6(Runnable runnable) {
+        if (this.released) {
+            return;
+        }
+        runnable.run();
+    }
+
+
+        public /* synthetic */ void lambda$release$5(Runnable runnable) {
+        if (!this.released) {
+            this.released = true;
+            this.controller.stop();
+            this.handler.removeCallbacks(this.playbackPoll);
+            jr1 jr1Var = this.player;
+            if (jr1Var != null) {
+                ((xr1) jr1Var).Y0();
+                this.player = null;
+            }
+            this.videoOutput = null;
+            this.thread.quitSafely();
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$schedule$7(Runnable runnable) {
+        this.handler.removeCallbacks(runnable);
+    }
+
+
+        public /* synthetic */ void lambda$new$0(ArrayList arrayList) {
+        Listener listener = this.listener;
+        if (listener != null) {
+            listener.onStreamChannels(arrayList);
+        }
+    }
 }

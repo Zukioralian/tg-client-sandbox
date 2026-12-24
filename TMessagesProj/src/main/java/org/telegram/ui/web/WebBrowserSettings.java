@@ -249,7 +249,7 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return LocaleController.getString(R.string.BrowserSettingsTitle);
     }
 
@@ -358,7 +358,7 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.id == 12) {
             SharedConfig.toggleBrowserAdaptableColors();
             ((TextCheckCell) view).setChecked(SharedConfig.adaptableColorInBrowser);
@@ -544,7 +544,7 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 
@@ -755,5 +755,11 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
     @Override
     public boolean isSupportEdgeToEdge() {
         return true;
+    }
+
+
+        public /* synthetic */ void lambda$onClick$10(boolean z, String str) {
+        getMessagesController().addWebBrowserException(str, z);
+        this.listView.adapter.update(true);
     }
 }

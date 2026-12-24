@@ -1493,4 +1493,10 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         keys.add(Theme.key_dialogBackground);
         keys.add(Theme.key_windowBackgroundWhite);
     }
+
+
+        public /* synthetic */ void lambda$openFoldersSelector$8(ItemOptions itemOptions, MessagesController.DialogFilter dialogFilter, View view) {
+        itemOptions.dismiss();
+        openFolder(dialogFilter.id);
+    }
 }

@@ -5,7 +5,7 @@ public final class qs7 implements yt7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public qs7(int i) {
-        this.a = i;
+        this.a = (byte) (i);
     }
 
     @Override // java.lang.annotation.Annotation

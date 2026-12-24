@@ -582,4 +582,10 @@ public class ChatGreetingsView extends LinearLayout implements Theme.Colorable {
         sheet.setCustomView(layout);
         sheet.show();
     }
+
+
+        public /* synthetic */ void lambda$setPremiumLock$0(View view) {
+        this.premiumIconView.setProgress(0.0f);
+        this.premiumIconView.playAnimation();
+    }
 }

@@ -149,6 +149,36 @@ import java.util.HashSet;
 import java.util.List;
 
 import me.vkryl.core.reference.ReferenceList;
+import org.telegram.ui.Opexgram.am0;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import j$.util.Objects;
+import java.util.Iterator;
+import java.util.WeakHashMap;
+import org.telegram.messenger.SharedConfig;
+import org.telegram.messenger.browser.Browser;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.PeerColorActivity;
+import org.telegram.ui.SelectAnimatedEmojiDialog;
 
 public class PeerColorActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -184,7 +214,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         ((Page.EmptyView) view).opexReloadGiftPage();
     }
 
-    private class Page extends FrameLayout {
+    public class Page extends FrameLayout {
 
         private ProfilePreview profilePreview;
 
@@ -4228,6 +4258,33 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
     private void invalidateAllGlassAttachedViews() {
         for (View v: glassAttachedViews) {
             v.invalidate();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$toggleTheme$14() {
+        this.isDark = !this.isDark;
+        updateThemeColors();
+        setForceDark(this.isDark, true);
+        updateColors();
+    }
+
+
+        public /* synthetic */ void lambda$apply$11(ArrayList arrayList) {
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            sendColorRequest((TL_account.updateColor) obj);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$buy$7(Browser.Progress progress, Utilities.Callback callback, Boolean bool, String str) {
+        progress.end();
+        if (callback != null) {
+            callback.run(bool);
         }
     }
 }

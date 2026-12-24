@@ -41,6 +41,11 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.telegram.ui.Opexgram.a0;
+import org.telegram.ui.Opexgram.g;
+import org.telegram.ui.Opexgram.q0;
+import org.telegram.messenger.LocaleController;
+import org.telegram.ui.Gifts.AcquiredGiftsSheet;
 
 public class AcquiredGiftsSheet extends BottomSheetWithRecyclerListView {
     private final List<TL_stars.TL_StarGiftAuctionAcquiredGift> gifts;
@@ -192,5 +197,10 @@ public class AcquiredGiftsSheet extends BottomSheetWithRecyclerListView {
                 return item;
             }
         }
+    }
+
+
+public static void o0(org.telegram.ui.Gifts.AcquiredGiftsSheet p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
     }
 }

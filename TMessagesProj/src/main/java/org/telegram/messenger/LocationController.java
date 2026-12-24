@@ -38,6 +38,20 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import org.telegram.ui.Opexgram.a4;
+import org.telegram.ui.Opexgram.k11;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.r9;
+import org.telegram.ui.Opexgram.ui1;
+import org.telegram.ui.Opexgram.wq2;
+import org.telegram.messenger.ILocationServiceProvider;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Opexgram.b03;
+import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.yz2;
 
 @SuppressLint("MissingPermission")
 public class LocationController extends BaseController implements NotificationCenter.NotificationCenterDelegate, ILocationServiceProvider.IAPIConnectionCallbacks, ILocationServiceProvider.IAPIOnConnectionFailedListener {
@@ -1444,5 +1458,66 @@ public class LocationController extends BaseController implements NotificationCe
             return "Pacific Ocean";
         }
         return null;
+    }
+
+
+    public static /* synthetic */ void lambda$setLastKnownLocation$10() {
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.newLocationAvailable, new Object[0]);
+    }
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$broadcastLastKnownLocation$6(SharingLocationInfo sharingLocationInfo) {
+        this.sharingLocationsUI.remove(sharingLocationInfo);
+        this.sharingLocationsMapUI.l(sharingLocationInfo.did);
+        if (this.sharingLocationsUI.isEmpty()) {
+            stopService();
+        }
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
+    }
+
+
+
+
+        public /* synthetic */ void lambda$loadLiveLocations$26(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error != null) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(new nd((Object) this, j, (Object) tLObject, (byte) 15));
+    }
+
+
+        public /* synthetic */ void lambda$removeSharingLocation$21(long j) {
+        SharingLocationInfo sharingLocationInfo = (SharingLocationInfo) this.sharingLocationsMap.f(j);
+        this.sharingLocationsMap.l(j);
+        if (sharingLocationInfo != null) {
+            TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
+            tL_messages_editMessage.peer = getMessagesController().getInputPeer(sharingLocationInfo.did);
+            tL_messages_editMessage.id = sharingLocationInfo.mid;
+            tL_messages_editMessage.flags |= TLObject.FLAG_14;
+            TLRPC.TL_inputMediaGeoLive tL_inputMediaGeoLive = new TLRPC.TL_inputMediaGeoLive();
+            tL_messages_editMessage.media = tL_inputMediaGeoLive;
+            tL_inputMediaGeoLive.stopped = true;
+            tL_inputMediaGeoLive.geo_point = new TLRPC.TL_inputGeoPointEmpty();
+            getConnectionsManager().sendRequest(tL_messages_editMessage, new yz2(this, (byte) 1));
+            this.sharingLocations.remove(sharingLocationInfo);
+            saveSharingLocation(sharingLocationInfo, 1);
+            AndroidUtilities.runOnUIThread(new b03(this, sharingLocationInfo, (byte) 0));
+            if (this.sharingLocations.isEmpty()) {
+                stop(true);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$addSharingLocation$11(SharingLocationInfo sharingLocationInfo, SharingLocationInfo sharingLocationInfo2) {
+        if (sharingLocationInfo != null) {
+            this.sharingLocationsUI.remove(sharingLocationInfo);
+        }
+        this.sharingLocationsUI.add(sharingLocationInfo2);
+        this.sharingLocationsMapUI.k(sharingLocationInfo2.did, sharingLocationInfo2);
+        startService();
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
     }
 }

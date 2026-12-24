@@ -62,7 +62,7 @@ public final class dj7 extends zm7 {
                     try {
                         MediaInfo mediaInfo2 = ee3Var.a;
                         if (mediaInfo2 != null) {
-                            jSONObject3.put("media", mediaInfo2.b());
+                            jSONObject3.put("media", mediaInfo2.zza());
                         }
                         if (xe3Var != null) {
                             jSONObject3.put("queueData", xe3Var.b());
@@ -123,7 +123,7 @@ public final class dj7 extends zm7 {
                 }
                 ni7Var3.n(l3, jSONObject4.toString());
                 ni7Var3.g = Long.valueOf(j2);
-                ni7Var3.m.a(l3, new ph7(ni7Var3, o3, z ? 1 : 0));
+                ni7Var3.m.a(l3, new ph7(ni7Var3, o3, (byte) 0));
                 break;
         }
     }

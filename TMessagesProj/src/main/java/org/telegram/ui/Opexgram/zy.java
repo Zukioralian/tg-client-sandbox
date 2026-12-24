@@ -21,6 +21,10 @@ import org.telegram.ui.Wallet.GramWalletWidget;
 public final /* synthetic */ class zy implements Utilities.Callback {
     public final /* synthetic */ byte a;
 
+    public /* synthetic */ zy(byte b) {
+        this.a = b;
+    }
+
     public final void run(Object obj) {
         String trim;
         switch (this.a) {

@@ -49,6 +49,14 @@ import org.telegram.ui.ActionBar.theme.ITheme;
 import org.telegram.ui.ChatBackgroundDrawable;
 
 import java.util.List;
+import android.util.Pair;
+import android.util.SparseArray;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.ca;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.x65;
+import java.util.HashSet;
+import org.telegram.ui.Components.ChatThemeBottomSheet;
 
 public class ThemeSmallPreviewView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -814,5 +822,22 @@ public class ThemeSmallPreviewView extends FrameLayout implements NotificationCe
         super.onInitializeAccessibilityNodeInfo(info);
         info.setEnabled(true);
         info.setSelected(isSelected);
+    }
+
+
+    public /* synthetic */ void lambda$playEmojiAnimation$5() {
+        this.animationCancelRunnable = null;
+        this.backupImageView.animate().scaleX(1.0f).scaleY(1.0f).setDuration(150L).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+    }
+
+
+        public /* synthetic */ void lambda$setItem$2(ChatThemeBottomSheet.ChatThemeItem chatThemeItem, int i, Bitmap bitmap) {
+        Drawable drawable = chatThemeItem.previewDrawable;
+        if (drawable instanceof MotionBackgroundDrawable) {
+            MotionBackgroundDrawable motionBackgroundDrawable = (MotionBackgroundDrawable) drawable;
+            motionBackgroundDrawable.setPatternBitmap(i, prescaleBitmap(bitmap), true);
+            motionBackgroundDrawable.setPatternColorFilter(this.patternColor);
+            invalidate();
+        }
     }
 }

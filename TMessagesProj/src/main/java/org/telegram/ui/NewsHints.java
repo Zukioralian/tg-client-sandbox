@@ -6,6 +6,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.UserConfig;
+import org.telegram.ui.Opexgram.g30;
 
 /**
  * [NEWS] What News has already shown or asked, kept on the device per account: the feed cards' questions answered
@@ -61,4 +62,17 @@ public class NewsHints {
             AndroidUtilities.runOnUIThread(() -> NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.newsSettingsUpdated));
         }
     }
+
+
+public static void a(int p0) {
+        org.telegram.ui.NewsHints.lambda$resetAll$0(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$resetAll$0(int i) {
+        NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.newsSettingsUpdated, new Object[0]);
+    }
+
+
+
 }

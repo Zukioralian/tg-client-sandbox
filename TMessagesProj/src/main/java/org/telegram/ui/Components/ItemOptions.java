@@ -3000,4 +3000,10 @@ public class ItemOptions {
             collectionsLayout.addView(subitem, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
         }
     }
+
+
+        public static /* synthetic */ boolean lambda$show$14(DimView dimView) {
+        dimView.invalidate();
+        return true;
+    }
 }

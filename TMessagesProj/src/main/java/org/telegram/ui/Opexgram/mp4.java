@@ -157,10 +157,10 @@ public final class mp4 extends UniversalFragment {
     @Override
     public final View createView(Context context) {
         FrameLayout frameLayout = (FrameLayout) super.createView(context);
-        this.actionBar.createMenu()
+        this.getActionBar().createMenu()
                 .addItem(0, R.drawable.ic_ab_other)
                 .addSubItem(1, R.drawable.msg_reset, LocaleController.getString(R.string.OpexgramTextAnimationReset));
-        this.actionBar.setActionBarMenuOnItemClick(new lp4(this));
+        this.getActionBar().setActionBarMenuOnItemClick(new lp4(this));
         kp4 kp4Var = new kp4(context, getResourceProvider());
         this.a = kp4Var;
         frameLayout.addView(kp4Var, LayoutHelper.createFrame(-1, 120, 48));

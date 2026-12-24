@@ -223,4 +223,13 @@ public class SelectStoriesBottomSheet extends BottomSheetWithRecyclerListView im
             storiesList.load(false, count);
         }
     }
+
+
+        public /* synthetic */ void lambda$new$0(Utilities.Callback callback, View view) {
+        if (this.storiesList.getCount() == 0) {
+            return;
+        }
+        callback.run(new ArrayList(this.selectedStoriesIds.values()));
+        lambda$new$0();
+    }
 }

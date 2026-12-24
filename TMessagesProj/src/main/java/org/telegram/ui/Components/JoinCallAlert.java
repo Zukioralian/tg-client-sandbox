@@ -774,4 +774,63 @@ public class JoinCallAlert extends BottomSheet {
             }
         }
     }
+
+
+        public static /* synthetic */ void lambda$open$3(AlertDialog alertDialog, TLObject tLObject, AccountInstance accountInstance, JoinCallAlertDelegate joinCallAlertDelegate, long j, Context context, BaseFragment baseFragment, int i, TLRPC.Peer peer) {
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (tLObject != null) {
+            TL_phone.joinAsPeers joinaspeers = (TL_phone.joinAsPeers) tLObject;
+            if (joinaspeers.peers.size() == 1) {
+                joinCallAlertDelegate.didSelectChat(accountInstance.getMessagesController().getInputPeer(MessageObject.getPeerId(joinaspeers.peers.get(0))), false, false, false);
+                return;
+            }
+            cachedChats = joinaspeers.peers;
+            lastCacheDid = j;
+            lastCacheTime = SystemClock.elapsedRealtime();
+            lastCachedAccount = accountInstance.getCurrentAccount();
+            accountInstance.getMessagesController().putChats(joinaspeers.chats, false);
+            accountInstance.getMessagesController().putUsers(joinaspeers.users, false);
+            showAlert(context, j, joinaspeers.peers, baseFragment, i, peer, joinCallAlertDelegate);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$8(View view) {
+        this.selectAfterDismiss = MessagesController.getInstance(this.currentAccount).getInputPeer(MessageObject.getPeerId(this.selectedPeer));
+        this.schedule = true;
+        dismiss();
+    }
+
+
+        public /* synthetic */ void lambda$new$6(TLRPC.Chat chat, View view, int i) {
+        if (this.animationInProgress || this.chats.get(i) == this.selectedPeer) {
+            return;
+        }
+        this.selectedPeer = this.chats.get(i);
+        boolean z = view instanceof GroupCreateUserCell;
+        if (z) {
+            ((GroupCreateUserCell) view).setChecked(true, true);
+        } else if (view instanceof ShareDialogCell) {
+            ((ShareDialogCell) view).setChecked(true, true);
+            view.invalidate();
+        }
+        int childCount = this.listView.getChildCount();
+        for (int i2 = 0; i2 < childCount; i2++) {
+            View childAt = this.listView.getChildAt(i2);
+            if (childAt != view) {
+                if (z) {
+                    ((GroupCreateUserCell) childAt).setChecked(false, true);
+                } else if (view instanceof ShareDialogCell) {
+                    ((ShareDialogCell) childAt).setChecked(false, true);
+                }
+            }
+        }
+        if (this.currentType != 0) {
+            updateDoneButton(true, chat);
+        }
+    }
 }

@@ -143,6 +143,28 @@ import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import android.content.DialogInterface;
+import android.transition.Transition;
+import android.util.Property;
+import android.view.ViewPropertyAnimator;
+import android.window.OnBackInvokedDispatcher;
+import androidx.car.app.hardware.info.EnergyProfile;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.os6;
+import org.telegram.ui.Opexgram.rf;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.t00;
+import org.telegram.ui.Opexgram.ua1;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.za;
+import j$.util.Objects;
+import java.util.HashSet;
+import java.util.WeakHashMap;
+import org.telegram.ui.VoIPFragment;
 
 public class VoIPFragment implements
     VoIPService.StateListener,
@@ -3212,6 +3234,16 @@ public class VoIPFragment implements
             if (dispatcher != null) {
                 dispatcher.unregisterOnBackInvokedCallback((android.window.OnBackInvokedCallback) callback);
             }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$setSpeakerPhoneAction$38(int i, VoIpSwitchLayout voIpSwitchLayout, VoIPService voIPService, View view) {
+        if (VoIPService.getSharedInstance() != null) {
+            AndroidUtilities.cancelRunOnUIThread(this.hideUIRunnable);
+            this.hideUiRunnableWaiting = false;
+            VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(this.activity, false, Integer.valueOf(i));
+            setSpeakerPhoneAction(voIpSwitchLayout, voIPService, true);
         }
     }
 }

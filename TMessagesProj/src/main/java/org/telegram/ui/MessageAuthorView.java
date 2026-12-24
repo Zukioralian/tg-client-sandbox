@@ -56,6 +56,7 @@ import org.telegram.ui.Components.StatusBadgeComponent;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import org.telegram.ui.Opexgram.ua3;
 
 public class MessageAuthorView extends FrameLayout implements Theme.Colorable {
 
@@ -167,5 +168,10 @@ public class MessageAuthorView extends FrameLayout implements Theme.Colorable {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+        public /* synthetic */ void lambda$new$1(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new ua3((Object) this, (Object) tLObject, i, (byte) 4));
     }
 }

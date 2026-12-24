@@ -1798,4 +1798,9 @@ public class RichTextCell extends FrameLayout implements Theme.Colorable, TextSe
             return false;
         }
     }
+
+
+        public static /* synthetic */ boolean lambda$updateLanguageButton$5(View view) {
+        return true;
+    }
 }

@@ -3,7 +3,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 public final class eg9 extends x2 {
-    public static final Parcelable.Creator<eg9> CREATOR = new t99(13);
+    public static final Parcelable.Creator<eg9> CREATOR = new t99((byte) (13));
     public final float a;
     public final int b;
 

@@ -150,6 +150,31 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.CountDownLatch;
+import android.graphics.Point;
+import org.telegram.ui.Opexgram.aa4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.fk7;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.h76;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.no4;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.oj5;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ti1;
+import org.telegram.ui.Opexgram.w15;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wq2;
+import org.telegram.ui.Opexgram.x65;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xl4;
+import org.telegram.ui.Opexgram.yz4;
+import java.lang.reflect.Array;
+import org.telegram.messenger.LocaleController;
+import org.telegram.tgnet.TLObject;
 
 public class Theme {
 
@@ -226,7 +251,7 @@ public class Theme {
         public OverrideWallpaperInfo overrideWallpaper;
         public boolean isDefault;
 
-        ThemeAccent() {
+        public ThemeAccent() {
 
         }
 
@@ -1107,7 +1132,7 @@ public class Theme {
         private final static int LIGHT = 0;
         private final static int UNKNOWN = -1;
 
-        ThemeInfo() {
+        public ThemeInfo() {
 
         }
 
@@ -10024,5 +10049,41 @@ public class Theme {
         DEBUG_GREEN_STROKE.setColor(0xff00ff00);
         DEBUG_GREEN_STROKE.setStrokeWidth(2);
         DEBUG_GREEN_STROKE.setStyle(Paint.Style.STROKE);
+    }
+
+
+
+        private int locationPlaceholderColor(float f, int i, boolean z) {
+            if (z) {
+                return 520093695;
+            }
+            Color.colorToHSV(i, this.tempHSV);
+            float[] fArr = this.tempHSV;
+            if (fArr[1] > 0.0f) {
+                float f2 = fArr[2];
+                if (f2 < 1.0f && f2 > 0.0f) {
+                    fArr[0] = fv8.a(fArr[0] + 0.22f, 0.0f, 1.0f);
+                    float[] fArr2 = this.tempHSV;
+                    fArr2[1] = fv8.a(fArr2[1] - 0.35f, 0.0f, 1.0f);
+                    float[] fArr3 = this.tempHSV;
+                    fArr3[2] = fv8.a(fArr3[2] - 0.65f, 0.0f, 1.0f);
+                    return Color.HSVToColor(90, this.tempHSV);
+                }
+            }
+            fArr[0] = f;
+            fArr[1] = 0.2f;
+            float[] fArr32 = this.tempHSV;
+            fArr32[2] = fv8.a(fArr32[2] - 0.65f, 0.0f, 1.0f);
+            return Color.HSVToColor(90, this.tempHSV);
+        }
+
+
+        public static /* synthetic */ void lambda$applyThemeInBackground$4(int i, Runnable runnable, Runnable runnable2, SparseIntArray sparseIntArray) {
+        AndroidUtilities.runOnUIThread(new x65(i, (Object) runnable, (Object) sparseIntArray, (Object) runnable2, (byte) 15));
+    }
+
+
+        public static /* synthetic */ InputStream lambda$getAccentPatternMask$14(File file) {
+        return new FileInputStream(file);
     }
 }

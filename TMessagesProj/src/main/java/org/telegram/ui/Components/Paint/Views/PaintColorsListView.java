@@ -18,6 +18,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.Paint.PersistColorPalette;
 import org.telegram.ui.Components.RecyclerListView;
+import androidx.recyclerview.widget.i;
 
 public class PaintColorsListView extends RecyclerListView {
     private static Paint checkerboardPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -201,5 +202,11 @@ public class PaintColorsListView extends RecyclerListView {
             this.mColor = color;
             invalidate();
         }
+    }
+
+
+        public /* synthetic */ void lambda$new$0(View view, int i) {
+        this.colorListener.accept(Integer.valueOf(this.colorPalette.getColor(i)));
+        this.colorPalette.setCurrentBrushColorByColorIndex(i);
     }
 }

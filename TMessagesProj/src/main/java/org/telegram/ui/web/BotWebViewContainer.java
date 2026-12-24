@@ -5599,4 +5599,70 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
         onVerifiedAge = callback;
     }
 
+
+
+        public /* synthetic */ void lambda$onEventReceived$35(int[] iArr, File file, AlertDialog alertDialog, String str, String str2, String str3) {
+        StoryRecorder.SourceView sourceView;
+        StoryEntry fromPhotoShoot;
+        BotWebViewContainer botWebViewContainer;
+        File file2;
+        if (iArr[4] > 0) {
+            int i = iArr[1];
+            int i2 = iArr[2];
+            int photoSize = i > AndroidUtilities.getPhotoSize() ? AndroidUtilities.getPhotoSize() : i;
+            int photoSize2 = i2 > AndroidUtilities.getPhotoSize() ? AndroidUtilities.getPhotoSize() : i2;
+            File makeCacheFile = StoryEntry.makeCacheFile(UserConfig.selectedAccount, "jpg");
+            sourceView = null;
+            AnimatedFileDrawable animatedFileDrawable = new AnimatedFileDrawable(file, true, 0L, 0, null, null, null, 0L, UserConfig.selectedAccount, true, photoSize, photoSize2, null);
+            Bitmap firstFrame = animatedFileDrawable.getFirstFrame(null);
+            animatedFileDrawable.recycle();
+            if (firstFrame != null) {
+                try {
+                    firstFrame.compress(Bitmap.CompressFormat.JPEG, 80, new FileOutputStream(makeCacheFile));
+                } catch (Exception e) {
+                    FileLog.e(e);
+                    file2 = null;
+                }
+            }
+            file2 = makeCacheFile;
+            fromPhotoShoot = StoryEntry.fromVideoShoot(file, file2 == null ? null : file2.getAbsolutePath(), iArr[4]);
+            fromPhotoShoot.width = i;
+            fromPhotoShoot.height = i2;
+            fromPhotoShoot.setupMatrix();
+        } else {
+            sourceView = null;
+            fromPhotoShoot = StoryEntry.fromPhotoShoot(file, ((Integer) AndroidUtilities.getImageOrientation(file).first).intValue());
+        }
+        if (fromPhotoShoot.width <= 0 || fromPhotoShoot.height <= 0) {
+            alertDialog.dismissUnless(500L);
+            return;
+        }
+        if (str != null) {
+            fromPhotoShoot.caption = str;
+        }
+        if (TextUtils.isEmpty(str2)) {
+            botWebViewContainer = this;
+        } else {
+            botWebViewContainer = this;
+            if (UserConfig.getInstance(botWebViewContainer.currentAccount).isPremium()) {
+                if (fromPhotoShoot.mediaEntities == null) {
+                    fromPhotoShoot.mediaEntities = new ArrayList<>();
+                }
+                VideoEditedInfo.MediaEntity mediaEntity = new VideoEditedInfo.MediaEntity();
+                mediaEntity.type = (byte) 7;
+                mediaEntity.subType = (byte) -1;
+                mediaEntity.color = -1;
+                LinkPreview.WebPagePreview webPagePreview = new LinkPreview.WebPagePreview();
+                mediaEntity.linkSettings = webPagePreview;
+                webPagePreview.url = str2;
+                if (str3 != null) {
+                    webPagePreview.flags |= 2;
+                    webPagePreview.name = str3;
+                }
+                fromPhotoShoot.mediaEntities.add(mediaEntity);
+            }
+        }
+        StoryRecorder.getInstance(botWebViewContainer.parentActivity, UserConfig.selectedAccount).openRepost(sourceView, fromPhotoShoot);
+        alertDialog.dismissUnless(500L);
+    }
 }

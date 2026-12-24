@@ -63,6 +63,14 @@ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.x01;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.INavigationLayout;
 
 public class DataSettingsActivity extends BaseFragment {
 
@@ -995,5 +1003,34 @@ public class DataSettingsActivity extends BaseFragment {
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+public static void m(org.telegram.ui.DataSettingsActivity p0, java.lang.String p1, org.telegram.ui.ActionBar.AlertDialog.Builder p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        p0.lambda$createView$4(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$createView$4(String str, AlertDialog.Builder builder, AlertDialog alertDialog, int i) {
+        setStorageDirectory(str);
+        builder.getDismissRunnable().run();
+    }
+
+
+        public /* synthetic */ void lambda$createView$5(String str, boolean z, AlertDialog.Builder builder, View view) {
+        if (TextUtils.equals(SharedConfig.storageCacheDir, str)) {
+            return;
+        }
+        if (z) {
+            setStorageDirectory(str);
+            builder.getDismissRunnable().run();
+            return;
+        }
+        AlertDialog.Builder builder2 = new AlertDialog.Builder(getContext());
+        builder2.setTitle(LocaleController.getString(R.string.DecreaseSpeed));
+        builder2.setMessage(LocaleController.getString(R.string.SdCardAlert));
+        builder2.setPositiveButton(LocaleController.getString(R.string.Proceed), new d9((Object) this, (Object) str, (Object) builder, (byte) 26));
+        builder2.setNegativeButton(LocaleController.getString(R.string.Back), null);
+        builder2.show();
     }
 }

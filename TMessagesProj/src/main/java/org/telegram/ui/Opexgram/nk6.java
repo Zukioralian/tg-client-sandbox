@@ -8,7 +8,7 @@ public final class nk6 extends p39 {
     /* JADX WARN: Multi-variable type inference failed */
     public nk6(ok6 ok6Var, int i) {
         this.c = ok6Var;
-        this.b = i;
+        this.b = (byte) (i);
     }
 
     @Override // p39, nx6

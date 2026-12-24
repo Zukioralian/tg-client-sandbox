@@ -67,6 +67,12 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.e27;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.or6;
+import org.telegram.ui.Opexgram.rj;
+import org.telegram.ui.Opexgram.u07;
+import org.telegram.ui.Opexgram.sc0;
 
 public class WalletKeysBackupFragment extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -74,7 +80,7 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
     private boolean destroyed;
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return LocaleController.getString(R.string.WalletKeysAndBackup);
     }
 
@@ -120,7 +126,7 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
     private final int BTN_DELETE = 4;
 
     @Override
-    protected void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+    public void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         final GramWallet wallet = GramWallet.getInstance(currentAccount);
 
         if (wallet.canExportPhrase() || wallet.cantAccessWallet()) {
@@ -389,7 +395,7 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.id == BTN_RECOVERY_PHRASE) {
             final GramWallet wallet = GramWallet.getInstance(currentAccount);
             if (wallet.cantAccessWallet()) {
@@ -708,7 +714,7 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 
@@ -792,7 +798,7 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
         }
 
         @Override
-        protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        public void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
             super.onMeasure(MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY), heightMeasureSpec);
         }
 
@@ -818,5 +824,94 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
                 return item;
             }
         }
+    }
+
+
+        public /* synthetic */ void lambda$onClick$26(Boolean bool, AlertDialog alertDialog, int i) {
+        alertDialog.dismiss();
+        presentFragment(new WalletImportFragment().setWipe(!bool.booleanValue()));
+    }
+
+
+        public /* synthetic */ void lambda$onClick$21(AlertDialog alertDialog, GramWallet gramWallet, Long l, String str) {
+        GramWallet gramWallet2;
+        CharSequence string;
+        alertDialog.dismiss();
+        if (l == null) {
+            BulletinFactory.of(this).showForError(str == null ? "NULL_ERROR" : str);
+            return;
+        }
+        Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        CheckBoxCell checkBoxCell = new CheckBoxCell(context, 1, getResourceProvider());
+        int i = Theme.key_listSelector;
+        ThemeBind.selectorBackground(checkBoxCell, Theme.createSelectorDrawable(getThemedColor(i), 7, AndroidUtilities.dp(12.0f)), null, ThemeBind.of(i), getResourceProvider());
+        checkBoxCell.setText(LocaleController.getString(R.string.WalletUpdateSecretPhrase), "", false, false);
+        checkBoxCell.setMultiline(true);
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) checkBoxCell.getCheckBoxView().getLayoutParams();
+        layoutParams.topMargin = 0;
+        layoutParams.gravity = (LocaleController.isRTL ? 5 : 3) | 16;
+        checkBoxCell.getCheckBoxView().setLayoutParams(layoutParams);
+        checkBoxCell.setPadding(LocaleController.isRTL ? AndroidUtilities.dp(4.0f) : 0, AndroidUtilities.dp(12.0f), LocaleController.isRTL ? 0 : AndroidUtilities.dp(4.0f), AndroidUtilities.dp(12.0f));
+        TextView n = of4.n(context, 1, 14.0f);
+        ThemeBind.textColor(n, Theme.key_dialogTextBlack, getResourceProvider());
+        n.setGravity(17);
+        int dp = AndroidUtilities.dp(10.0f);
+        int i2 = Theme.key_windowBackgroundGray;
+        ThemeBind.fillBackground(n, Theme.createRoundRectDrawable(dp, getThemedColor(i2)), ThemeBind.of(i2), getResourceProvider());
+        n.setPadding(AndroidUtilities.dp(16.0f), AndroidUtilities.dp(12.0f), AndroidUtilities.dp(16.0f), AndroidUtilities.dp(12.0f));
+        byte b = 2;
+        if (l.longValue() > 0) {
+            gramWallet2 = gramWallet;
+            string = LocaleController.formatSpannable(R.string.WalletUpdateSecretPhraseInfoWithFee, GramWallet.formatGramCapital(l.longValue()), gramWallet2.formatCurrency(l.longValue(), true));
+        } else {
+            gramWallet2 = gramWallet;
+            string = LocaleController.getString(R.string.WalletUpdateSecretPhraseInfo);
+        }
+        n.setText(string);
+        n.setVisibility(8);
+        checkBoxCell.setOnClickListener(new u07(checkBoxCell, n, b));
+        LinearLayout m = of4.m(context, 1);
+        m.addView(checkBoxCell, LayoutHelper.createLinear(-1, -2, 83, 8, 0, 8, 0));
+        m.addView(n, LayoutHelper.createLinear(-1, -2, 16.0f, 8.0f, 16.0f, 16.0f));
+        AlertDialog create = new AlertDialog.Builder(context, getResourceProvider()).setTitle(LocaleController.getString(R.string.WalletDisableBackupTitle)).setMessage(LocaleController.getString(R.string.WalletDisableBackupInfo)).setCustomViewOffset(6).setView(m).setWidth(AndroidUtilities.dp(312.0f)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).setPositiveButton(LocaleController.getString(R.string.WalletDisable), new rj((Object) this, (Object) checkBoxCell, (Object) gramWallet2, (Object) l, (byte) 25)).create();
+        showDialog(create);
+        create.makeRed(-1);
+    }
+
+
+        public static /* synthetic */ void lambda$showRecoveryPhraseAlert$4(Runnable runnable, BottomSheet bottomSheet, AlertDialog alertDialog, int i) {
+        runnable.run();
+        bottomSheet.lambda$new$0();
+    }
+
+
+        public /* synthetic */ void lambda$onClick$33(GramWalletStorage gramWalletStorage) {
+        gramWalletStorage.wipe();
+        this.listView.adapter.update(true);
+    }
+
+
+        public /* synthetic */ void lambda$onClick$12(GramWallet gramWallet) {
+        new AlertDialog.Builder(getContext(), getResourceProvider()).setTitle(LocaleController.getString(R.string.WalletDisableBackupTitle)).setMessage(LocaleController.getString(R.string.WalletDisableBackupExistingPhraseInfo)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).setPositiveButton(LocaleController.getString(R.string.WalletDisable), new or6(this, gramWallet, (byte) 7)).makeRed(-1).show();
+    }
+
+
+        public /* synthetic */ void lambda$onClick$15(AlertDialog alertDialog, int i) {
+        WalletActivity.openWalletQRAlert(getContext(), this.currentAccount, getResourceProvider());
+    }
+
+
+        public /* synthetic */ void lambda$onClick$11(GramWallet gramWallet, AlertDialog alertDialog, int i) {
+        Browser.Progress makeButtonLoading = alertDialog.makeButtonLoading(i);
+        makeButtonLoading.init();
+        gramWallet.disableBackupWithoutUpdatingPhrase(new e27(this, makeButtonLoading, (byte) 1));
+    }
+
+
+        public /* synthetic */ void lambda$onClick$32(GramWallet gramWallet, ArrayList arrayList, Utilities.Callback callback) {
+        gramWallet.makeSureSecretPhraseBackedUpLocally(true, false, new sc0(this, callback, arrayList, gramWallet, (byte) 18));
     }
 }

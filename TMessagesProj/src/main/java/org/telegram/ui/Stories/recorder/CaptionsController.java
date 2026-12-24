@@ -25,6 +25,13 @@ import org.telegram.ui.Dictation.DictationAsr;
 
 import java.io.File;
 import java.util.ArrayList;
+import android.view.ViewParent;
+import org.telegram.ui.Opexgram.v20;
+import j$.util.Objects;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Stories.recorder.CaptionsController;
+import org.telegram.ui.Stories.recorder.StoryCaptions;
 
 /**
  * The captions of a video in an editor — the story editor (PaintView) or a chat's video editor (LPhotoPaintView): hears
@@ -312,5 +319,19 @@ public class CaptionsController {
         switcher.startSwitch(delta, was, wasOrigin[0], wasOrigin[1], wasOrigin[2], view.neighbourText(-1), view.neighbourText(+1));
         view.getEditText().setAlpha(0f); // the flying text stands in for it
         view.setSelectionWidth(switchFromWidth);
+    }
+
+
+public static void a(org.telegram.ui.Stories.recorder.CaptionsController p0, org.telegram.ui.Components.Paint.Views.CaptionsView p1, java.lang.Boolean p2) {
+        p0.lambda$attach$1(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$attach$1(CaptionsView captionsView, Boolean bool) {
+        this.host.pauseVideo(bool.booleanValue());
+        if (!bool.booleanValue()) {
+            captionsView = null;
+        }
+        showNavigation(captionsView);
     }
 }

@@ -145,4 +145,10 @@ public class EditCoverButton extends View {
 
         return super.dispatchTouchEvent(event);
     }
+
+
+        public void lambda$setImage$0(Bitmap bitmap) {
+        this.imageReceiver.setImageBitmap(bitmap);
+        invalidate();
+    }
 }

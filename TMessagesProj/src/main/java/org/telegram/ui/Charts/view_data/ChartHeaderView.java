@@ -213,4 +213,10 @@ public class ChartHeaderView extends FrameLayout {
             title.setLayoutParams(LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.START | Gravity.CENTER_VERTICAL, 16, 0, textMargin, 0));
         }
     }
+
+
+        public /* synthetic */ void lambda$new$0(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        this.datesTmp.setPivotX(r1.getMeasuredWidth() * 0.7f);
+        this.dates.setPivotX(r0.getMeasuredWidth() * 0.7f);
+    }
 }

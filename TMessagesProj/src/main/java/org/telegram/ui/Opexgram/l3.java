@@ -47,7 +47,7 @@ public abstract class l3 {
             }
         }
         pj2 p = sj2.p();
-        for (Map.Entry entry : hashMap.entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) hashMap).entrySet()) {
             p.c(new hm(((Integer) entry.getKey()).intValue(), (Set) entry.getValue()));
         }
         return new im(p.f(), sj2Var, list);

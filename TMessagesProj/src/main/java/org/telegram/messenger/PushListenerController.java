@@ -30,6 +30,17 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.android.gms.tasks.Tasks;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.bj;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.j82;
+import org.telegram.ui.Opexgram.k82;
+import org.telegram.ui.Opexgram.kx1;
+import org.telegram.ui.Opexgram.uk1;
+import org.telegram.ui.Opexgram.yz4;
 
 @Keep
 public class PushListenerController {
@@ -1851,6 +1862,29 @@ public class PushListenerController {
                 }
             }
             return hasServices;
+        }
+    }
+
+
+public static void g(int p0) {
+        org.telegram.messenger.PushListenerController.lambda$processRemoteMessage$4(p0);
+    }
+
+
+public static void a(int p0) {
+        org.telegram.messenger.PushListenerController.lambda$processRemoteMessage$3(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$processRemoteMessage$4(int i) {
+        LocationController.getInstance(i).setNewLocationEndWatchTime();
+    }
+
+
+    public static /* synthetic */ void lambda$processRemoteMessage$3(int i) {
+        if (UserConfig.getInstance(i).getClientUserId() != 0) {
+            UserConfig.getInstance(i).clearConfig();
+            MessagesController.getInstance(i).performLogout(0);
         }
     }
 }

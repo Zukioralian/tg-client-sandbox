@@ -28,6 +28,20 @@ import java.util.Map;
 import java.util.UUID;
 
 import javax.microedition.khronos.opengles.GL10;
+import org.telegram.ui.Opexgram.b04;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.e74;
+import org.telegram.ui.Opexgram.kj3;
+import org.telegram.ui.Opexgram.ra4;
+import org.telegram.ui.Opexgram.rh1;
+import org.telegram.ui.Opexgram.u04;
+import org.telegram.ui.Opexgram.ua3;
+import java.nio.Buffer;
+import java.util.Iterator;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Paint.Brush;
+import org.telegram.ui.Opexgram.er4;
 
 public class Painting {
 
@@ -908,7 +922,7 @@ public class Painting {
                 GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, bluredTexture.texture());
             }
         }
-        
+
         GLES20.glBlendFunc(GLES20.GL_ONE, GLES20.GL_ONE_MINUS_SRC_ALPHA);
 
         GLES20.glVertexAttribPointer(0, 2, GLES20.GL_FLOAT, false, 8, vertexBuffer);
@@ -1246,5 +1260,47 @@ public class Painting {
 
     public void setupShaders() {
         shaders = ShaderSet.setup();
+    }
+
+
+public static void j(org.telegram.ui.Components.Paint.Painting p0) {
+        p0.lambda$clearShape$10();
+    }
+
+
+public static void m(org.telegram.ui.Components.Paint.Painting p0, org.telegram.ui.Components.Paint.Path p1, int p2, boolean p3, java.lang.Runnable p4) {
+        p0.lambda$commitPath$8(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$clearShape$10() {
+        this.activeShape = null;
+        PaintingDelegate paintingDelegate = this.delegate;
+        if (paintingDelegate != null) {
+            paintingDelegate.contentChanged();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$commitPath$8(Path path, int i, boolean z, Runnable runnable) {
+        commitPathInternal(path, i, z ? this.activeStrokeBounds : null);
+        if (z) {
+            this.activeStrokeBounds = null;
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$registerDoubleUndo$12(Slice slice, Slice slice2, boolean z) {
+        lambda$registerUndo$11(slice);
+        lambda$registerUndo$11(slice2);
+        this.hasBlur = z;
+    }
+
+
+        public void lambda$registerUndo$11(Slice slice) {
+        this.renderView.performInContext(new er4(this, slice, (byte) 0));
     }
 }

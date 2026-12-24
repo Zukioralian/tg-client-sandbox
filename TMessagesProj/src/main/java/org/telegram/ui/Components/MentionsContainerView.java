@@ -54,6 +54,26 @@ import org.telegram.ui.ContentPreviewViewer;
 import org.telegram.ui.PhotoViewer;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hm1;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.j43;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.zy;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.MentionsContainerView;
+import org.telegram.ui.Components.RecyclerListView;
+import org.webrtc.MediaStreamTrack;
 
 public class MentionsContainerView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1019,6 +1039,97 @@ public class MentionsContainerView extends FrameLayout implements NotificationCe
             listView.setPadding(0, 0, 0, 0);
         } else {
             listView.setPadding(dp(isGif ? 7 : 5), isGif ? dp(2) : 0, dp(isGif ? 7 : 5), isGif ? dp(2) : 0);
+        }
+    }
+
+
+
+
+        public /* synthetic */ void lambda$withDelegate$4(Delegate delegate, View view, int i) {
+        Paint.FontMetricsInt fontMetricsInt;
+        String str;
+        if (i == 0 || getAdapter().isBannedInline()) {
+            return;
+        }
+        int i2 = i - 1;
+        Object item = getAdapter().getItem(i2);
+        int resultStartPosition = getAdapter().getResultStartPosition();
+        int resultLength = getAdapter().getResultLength();
+        if (getAdapter().isLocalHashtagHint(i2)) {
+            TLRPC.Chat chat = getAdapter().chat;
+            if (chat == null && getAdapter().parentFragment != null) {
+                chat = getAdapter().parentFragment.getCurrentChat();
+            }
+            StringBuilder sb = new StringBuilder();
+            sb.append(getAdapter().getHashtagHint());
+            if (chat != null) {
+                str = "@" + ChatObject.getPublicUsername(chat);
+            } else {
+                str = "";
+            }
+            delegate.replaceText(resultStartPosition, resultLength, w80.m(sb, str, " "), false);
+            return;
+        }
+        if (getAdapter().isGlobalHashtagHint(i2)) {
+            delegate.replaceText(resultStartPosition, resultLength, getAdapter().getHashtagHint() + " ", false);
+            return;
+        }
+        if (item instanceof TLRPC.TL_document) {
+            if (view instanceof StickerCell) {
+                ((StickerCell) view).getSendAnimationData();
+            }
+            TLRPC.TL_document tL_document = (TLRPC.TL_document) item;
+            delegate.onStickerSelected(tL_document, MessageObject.findAnimatedEmojiEmoticon(tL_document), getAdapter().getItemParent(i2));
+        } else if (item instanceof TLRPC.Chat) {
+            String publicUsername = ChatObject.getPublicUsername((TLRPC.Chat) item);
+            if (publicUsername != null) {
+                delegate.replaceText(resultStartPosition, resultLength, x93.j("@", publicUsername, " "), false);
+            }
+        } else if (item instanceof TLRPC.User) {
+            TLRPC.User user = (TLRPC.User) item;
+            if (UserObject.getPublicUsername(user) != null) {
+                delegate.replaceText(resultStartPosition, resultLength, "@" + UserObject.getPublicUsername(user) + " ", false);
+            } else {
+                SpannableString spannableString = new SpannableString(nv1.k(UserObject.getFirstName(user, false), " "));
+                spannableString.setSpan(new URLSpanUserMention(String.valueOf(user.id), 3), 0, spannableString.length(), 33);
+                delegate.replaceText(resultStartPosition, resultLength, spannableString, false);
+            }
+        } else if (item instanceof String) {
+            delegate.replaceText(resultStartPosition, resultLength, item + " ", false);
+        } else if (item instanceof MediaDataController.KeywordResult) {
+            String str2 = ((MediaDataController.KeywordResult) item).emoji;
+            delegate.addEmojiToRecent(str2);
+            if (str2 == null || !str2.startsWith("animated_")) {
+                delegate.replaceText(resultStartPosition, resultLength, str2, true);
+            } else {
+                try {
+                    try {
+                        fontMetricsInt = delegate.getFontMetrics();
+                    } catch (Exception e) {
+                        FileLog.e((Throwable) e, false);
+                        fontMetricsInt = null;
+                    }
+                    long parseLong = Long.parseLong(str2.substring(9));
+                    TLRPC.Document findDocument = AnimatedEmojiDrawable.findDocument(UserConfig.selectedAccount, parseLong);
+                    SpannableString spannableString2 = new SpannableString(MessageObject.findAnimatedEmojiEmoticon(findDocument));
+                    spannableString2.setSpan(findDocument != null ? new AnimatedEmojiSpan(findDocument, fontMetricsInt) : new AnimatedEmojiSpan(parseLong, fontMetricsInt), 0, spannableString2.length(), 33);
+                    delegate.replaceText(resultStartPosition, resultLength, spannableString2, false);
+                } catch (Exception unused) {
+                    delegate.replaceText(resultStartPosition, resultLength, str2, true);
+                }
+            }
+            updateVisibility(false);
+        }
+        if (item instanceof TLRPC.BotInlineResult) {
+            TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) item;
+            if ((!botInlineResult.type.equals("photo") || (botInlineResult.photo == null && botInlineResult.content == null)) && ((!botInlineResult.type.equals("gif") || (botInlineResult.document == null && botInlineResult.content == null)) && (!botInlineResult.type.equals(MediaStreamTrack.VIDEO_TRACK_KIND) || botInlineResult.document == null))) {
+                delegate.sendBotInlineResult(botInlineResult, true, 0);
+                return;
+            }
+            ArrayList<Object> arrayList = new ArrayList<>(getAdapter().getSearchResultBotContext());
+            this.botContextResults = arrayList;
+            PhotoViewer.getInstance().setParentActivity(this.baseFragment, this.resourcesProvider);
+            PhotoViewer.getInstance().openPhotoForSelect(arrayList, getAdapter().getItemPosition(i2), 3, false, this.botContextProvider, null);
         }
     }
 }

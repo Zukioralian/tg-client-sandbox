@@ -713,4 +713,9 @@ public class GramWalletStorage {
             return out.toByteArray();
         }
     }
+
+
+        public static /* synthetic */ Thread lambda$static$0(Runnable runnable) {
+        return new Thread(runnable, "GramWalletStorage");
+    }
 }

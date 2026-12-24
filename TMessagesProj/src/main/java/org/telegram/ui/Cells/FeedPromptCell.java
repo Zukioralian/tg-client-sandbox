@@ -802,4 +802,46 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
             return TextUtils.equals((String) a.object2, (String) b.object2);
         }
     }
+
+
+        public /* synthetic */ void lambda$apply$5(ChipSpec chipSpec, View view) {
+        Utilities.Callback<String> callback;
+        lastChip = view;
+        Prompt prompt = this.bound;
+        if (prompt == null || (callback = prompt.onChip) == null) {
+            return;
+        }
+        callback.run(chipSpec.id);
+    }
+
+
+        public /* synthetic */ void lambda$updateInPlace$7(HashSet hashSet, ValueAnimator valueAnimator) {
+        this.heightProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        ArrayList<Chip> arrayList = this.chips;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Chip chip = arrayList.get(i);
+            i++;
+            Chip chip2 = chip;
+            if (!hashSet.contains(chip2.getTag())) {
+                chip2.setAlpha(Math.min(1.0f, this.heightProgress * 1.3f));
+            }
+        }
+        requestLayout();
+    }
+
+
+        public /* synthetic */ void lambda$foldAway$2(Runnable runnable, ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.fold = floatValue;
+        float max = Math.max(0.0f, (floatValue - 0.35f) / 0.65f);
+        for (int i = 0; i < getChildCount(); i++) {
+            getChildAt(i).setAlpha(max);
+        }
+        requestLayout();
+        if (this.fold * this.naturalHeight < 1.0f) {
+            runnable.run();
+        }
+    }
 }

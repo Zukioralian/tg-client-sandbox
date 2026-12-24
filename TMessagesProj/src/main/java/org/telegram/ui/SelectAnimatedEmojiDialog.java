@@ -142,6 +142,9 @@ import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.ck5;
+import org.telegram.ui.Opexgram.yz4;
 
 public class SelectAnimatedEmojiDialog extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -6509,5 +6512,88 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
 
     public long getDialogId() {
         return UserConfig.getInstance(currentAccount).getClientUserId();
+    }
+
+
+        public /* synthetic */ void lambda$search$29(java.lang.String r13, java.util.ArrayList r14, java.util.HashMap r15, java.lang.Runnable r16) {
+        /*
+            Method dump skipped, instructions count: 265
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.SelectAnimatedEmojiDialog.lambda$search$29(java.lang.String, java.util.ArrayList, java.util.HashMap, java.lang.Runnable):void");
+    }
+
+
+        public /* synthetic */ void lambda$onRecentLongClick$6(DialogInterface dialogInterface) {
+        setDim(0.0f, true);
+    }
+
+
+        public /* synthetic */ void lambda$search$25(String[] strArr, String str, LinkedHashSet linkedHashSet, Runnable runnable) {
+        if (ConnectionsManager.getInstance(this.currentAccount).getConnectionState() != 3) {
+            runnable.run();
+        } else {
+            MediaDataController.getInstance(this.currentAccount).searchStickers(true, (strArr == null || strArr.length == 0) ? "" : strArr[0], str, new ck5(this, linkedHashSet, runnable, (byte) 2));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$search$30(String str, ArrayList arrayList, Runnable runnable) {
+        TLRPC.StickerSet stickerSet;
+        ArrayList<TLRPC.Document> arrayList2;
+        TLRPC.StickerSet stickerSet2;
+        ArrayList<TLRPC.TL_messages_stickerSet> stickerSets = MediaDataController.getInstance(this.currentAccount).getStickerSets(5);
+        HashSet hashSet = new HashSet();
+        String translitSafe = AndroidUtilities.translitSafe(str);
+        String j = yz4.j(" ", translitSafe);
+        if (stickerSets != null) {
+            for (int i = 0; i < stickerSets.size(); i++) {
+                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = stickerSets.get(i);
+                if (tL_messages_stickerSet != null && (stickerSet2 = tL_messages_stickerSet.set) != null && stickerSet2.title != null && tL_messages_stickerSet.documents != null && !hashSet.contains(Long.valueOf(stickerSet2.id))) {
+                    String translitSafe2 = AndroidUtilities.translitSafe(tL_messages_stickerSet.set.title);
+                    if (translitSafe2.startsWith(translitSafe) || translitSafe2.contains(j)) {
+                        arrayList.add(new SetTitleDocument(translitSafe2));
+                        arrayList.addAll(tL_messages_stickerSet.documents);
+                        hashSet.add(Long.valueOf(tL_messages_stickerSet.set.id));
+                    }
+                }
+            }
+        }
+        ArrayList<TLRPC.StickerSetCovered> featuredEmojiSets = MediaDataController.getInstance(this.currentAccount).getFeaturedEmojiSets();
+        if (featuredEmojiSets != null) {
+            for (int i2 = 0; i2 < featuredEmojiSets.size(); i2++) {
+                TLRPC.StickerSetCovered stickerSetCovered = featuredEmojiSets.get(i2);
+                if (stickerSetCovered != null && (stickerSet = stickerSetCovered.set) != null && stickerSet.title != null && !hashSet.contains(Long.valueOf(stickerSet.id))) {
+                    String translitSafe3 = AndroidUtilities.translitSafe(stickerSetCovered.set.title);
+                    if (translitSafe3.startsWith(translitSafe) || translitSafe3.contains(j)) {
+                        if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
+                            TLRPC.TL_messages_stickerSet stickerSet3 = MediaDataController.getInstance(this.currentAccount).getStickerSet(MediaDataController.getInputStickerSet(stickerSetCovered.set), Integer.valueOf(stickerSetCovered.set.hash), true);
+                            arrayList2 = stickerSet3 != null ? stickerSet3.documents : null;
+                        } else {
+                            arrayList2 = stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered ? ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents : stickerSetCovered.covers;
+                        }
+                        if (arrayList2 != null && arrayList2.size() != 0) {
+                            arrayList.add(new SetTitleDocument(stickerSetCovered.set.title));
+                            arrayList.addAll(arrayList2);
+                            hashSet.add(Long.valueOf(stickerSetCovered.set.id));
+                        }
+                    }
+                }
+            }
+        }
+        runnable.run();
+    }
+
+
+        public /* synthetic */ void lambda$search$24(LinkedHashSet linkedHashSet, Runnable runnable, ArrayList arrayList) {
+        AnimatedEmojiDrawable.getDocumentFetcher(this.currentAccount).putDocuments(arrayList);
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            linkedHashSet.add(Long.valueOf(((TLRPC.Document) obj).id));
+        }
+        runnable.run();
     }
 }

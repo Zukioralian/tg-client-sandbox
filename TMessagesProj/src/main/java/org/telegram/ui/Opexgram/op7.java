@@ -5,7 +5,7 @@ public final class op7 implements ur7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public op7(int i) {
-        this.a = i;
+        this.a = (short) (i);
     }
 
     @Override // java.lang.annotation.Annotation

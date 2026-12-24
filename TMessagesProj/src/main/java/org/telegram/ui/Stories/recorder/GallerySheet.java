@@ -23,6 +23,7 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.SizeNotifierFrameLayout;
 import org.telegram.ui.Stories.DarkThemeResourceProvider;
+import org.telegram.ui.Opexgram.im1;
 
 public class GallerySheet extends BottomSheet {
 
@@ -136,4 +137,18 @@ public class GallerySheet extends BottomSheet {
         onGalleryListener = listener;
     }
 
+
+
+        public /* synthetic */ void lambda$animate$3(float f, Runnable runnable, im1 im1Var, boolean z, float f2, float f3) {
+        if (z) {
+            return;
+        }
+        this.listView.setTranslationY(f);
+        this.listView.ignoreScroll = false;
+        this.galleryOpenCloseSpringAnimator = null;
+        this.galleryListViewOpening = null;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

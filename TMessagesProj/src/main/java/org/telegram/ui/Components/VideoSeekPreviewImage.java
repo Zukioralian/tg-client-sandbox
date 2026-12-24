@@ -696,4 +696,42 @@ public class VideoSeekPreviewImage extends View implements NotificationCenter.No
             listen(-1);
         }
     }
+
+
+        public /* synthetic */ void lambda$setProgress$1(Bitmap bitmap) {
+        int i;
+        if (bitmap != null) {
+            if (this.bitmapToDraw != null) {
+                Bitmap bitmap2 = this.bitmapToRecycle;
+                if (bitmap2 != null) {
+                    bitmap2.recycle();
+                }
+                this.bitmapToRecycle = this.bitmapToDraw;
+            }
+            this.bitmapToDraw = bitmap;
+            Bitmap bitmap3 = this.bitmapToDraw;
+            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+            BitmapShader bitmapShader = new BitmapShader(bitmap3, tileMode, tileMode);
+            this.bitmapShader = bitmapShader;
+            bitmapShader.setLocalMatrix(this.matrix);
+            this.bitmapPaint.setShader(this.bitmapShader);
+            invalidate();
+            int dp = AndroidUtilities.dp(150.0f);
+            float width = bitmap.getWidth() / bitmap.getHeight();
+            if (width > 1.0f) {
+                i = (int) (dp / width);
+            } else {
+                dp = (int) (dp * width);
+                i = dp;
+            }
+            ViewGroup.LayoutParams layoutParams = getLayoutParams();
+            if (getVisibility() != 0 || layoutParams.width != dp || layoutParams.height != i) {
+                layoutParams.width = dp;
+                layoutParams.height = i;
+                setVisibility(0);
+                requestLayout();
+            }
+        }
+        this.progressRunnable = null;
+    }
 }

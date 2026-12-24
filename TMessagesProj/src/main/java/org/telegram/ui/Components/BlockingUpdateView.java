@@ -366,4 +366,31 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
         gradientDrawableBottom.draw(canvas);
     }
 
+
+
+        public /* synthetic */ void lambda$new$1(Context context, View view) {
+        if (!ApplicationLoader.isStandaloneBuild() && !BuildVars.DEBUG_VERSION) {
+            if (BuildVars.isHuaweiStoreApp()) {
+                Browser.openUrl(context, BuildVars.HUAWEI_STORE_URL);
+                return;
+            } else {
+                Browser.openUrl(context, BuildVars.PLAYSTORE_APP_URL);
+                return;
+            }
+        }
+        if (ApplicationLoader.applicationLoaderInstance.checkApkInstallPermissions(getContext())) {
+            TLRPC.TL_help_appUpdate tL_help_appUpdate = this.appUpdate;
+            if (!(tL_help_appUpdate.document instanceof TLRPC.TL_document)) {
+                if (tL_help_appUpdate.url != null) {
+                    Browser.openUrl(getContext(), this.appUpdate.url);
+                }
+            } else {
+                if (ApplicationLoader.applicationLoaderInstance.openApkInstall((Activity) getContext(), this.appUpdate.document)) {
+                    return;
+                }
+                FileLoader.getInstance(this.accountNum).loadFile(this.appUpdate.document, "update", 3, 1);
+                showProgress(true);
+            }
+        }
+    }
 }

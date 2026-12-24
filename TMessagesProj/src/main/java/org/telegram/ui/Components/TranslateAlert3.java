@@ -980,4 +980,42 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
             FileLog.e(e);
         }
     }
+
+
+        public /* synthetic */ void lambda$new$1(Theme.ResourcesProvider resourcesProvider, View view, int i) {
+        UItem item = this.adapter.getItem(i - 1);
+        if (item != null) {
+            int i2 = item.id;
+            if (i2 == 1) {
+                CharSequence charSequence = this.translated;
+                if (charSequence == null || this.translatedLoading) {
+                    return;
+                }
+                AndroidUtilities.addToClipboard(charSequence);
+                return;
+            }
+            if (i2 == 2) {
+                if (UserConfig.getInstance(this.currentAccount).isPremium()) {
+                    MessagesController.getInstance(this.currentAccount).getTranslateController().toggleTranslatingDialog(this.dialogId);
+                    lambda$new$0();
+                } else if (LaunchActivity.getSafeLastFragment() != null) {
+                    new PremiumFeatureBottomSheet(getContext(), 13, true, resourcesProvider).show();
+                }
+            }
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$addChecked$7(ItemOptions itemOptions, boolean z, Runnable runnable, View view) {
+        itemOptions.dismiss();
+        if (z || runnable == null) {
+            return;
+        }
+        runnable.run();
+    }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        lambda$new$0();
+    }
 }

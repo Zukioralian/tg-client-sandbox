@@ -4,7 +4,7 @@ import android.os.Parcelable;
 import java.util.Arrays;
 
 public final class mf7 extends x2 {
-    public static final Parcelable.Creator<mf7> CREATOR = new ke7(12);
+    public static final Parcelable.Creator<mf7> CREATOR = new ke7((byte) (12));
     public final int a;
     public final int b;
     public final long c;

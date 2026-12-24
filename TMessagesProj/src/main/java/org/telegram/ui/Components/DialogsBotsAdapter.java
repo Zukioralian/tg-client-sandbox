@@ -38,6 +38,18 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.telegram.ui.Opexgram.i51;
+import org.telegram.ui.Opexgram.oz0;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.rh1;
+import org.telegram.ui.Opexgram.rk0;
+import org.telegram.ui.Opexgram.s47;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.z10;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.DialogsBotsAdapter;
+import org.telegram.ui.Opexgram.th1;
 
 public class DialogsBotsAdapter extends UniversalAdapter {
 
@@ -596,4 +608,99 @@ public class DialogsBotsAdapter extends UniversalAdapter {
     }
 
 
+
+
+public static void j(org.telegram.ui.Components.DialogsBotsAdapter p0, int p1, org.telegram.tgnet.TLRPC.TL_messages_searchGlobal p2, boolean p3, org.telegram.tgnet.TLObject p4) {
+        p0.lambda$searchMessages$3(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$searchMessages$3(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject) {
+        if (i == this.searchBotsId && TextUtils.equals(tL_messages_searchGlobal.q, this.query)) {
+            this.loadingMessages = false;
+            if (!z) {
+                this.searchMessages.clear();
+            }
+            if (tLObject instanceof TLRPC.messages_Messages) {
+                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(messages_messages.users, messages_messages.chats, true, true);
+                MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
+                MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
+                ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    TLRPC.Message message = arrayList.get(i2);
+                    i2++;
+                    MessageObject messageObject = new MessageObject(this.currentAccount, message, false, true);
+                    messageObject.setQuery(this.query);
+                    this.searchMessages.add(messageObject);
+                }
+                this.hasMore = messages_messages instanceof TLRPC.TL_messages_messagesSlice;
+                this.allCount = Math.max(this.searchMessages.size(), messages_messages.count);
+                this.nextRate = messages_messages.next_rate;
+            }
+            update(true);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$searchMessages$5(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z) {
+        if (i == this.searchBotsId && TextUtils.equals(tL_messages_searchGlobal.q, this.query)) {
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_searchGlobal, new th1(this, i, tL_messages_searchGlobal, z, (byte) 0));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$searchMessages$6(TLRPC.TL_contacts_search tL_contacts_search, TLRPC.TL_contacts_found tL_contacts_found, TLRPC.TL_error tL_error) {
+        TLRPC.User user;
+        TLRPC.User user2;
+        if (!TextUtils.equals(tL_contacts_search.q, this.query) || TextUtils.isEmpty(this.query)) {
+            return;
+        }
+        this.loadingBots = false;
+        if (tL_contacts_found != null) {
+            MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(tL_contacts_found.users, tL_contacts_found.chats, true, true);
+            MessagesController.getInstance(this.currentAccount).putUsers(tL_contacts_found.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(tL_contacts_found.chats, false);
+        } else {
+            tL_contacts_found = null;
+        }
+        HashSet hashSet = new HashSet();
+        this.searchMine.clear();
+        if (tL_contacts_found != null) {
+            ArrayList<TLRPC.Peer> arrayList = tL_contacts_found.my_results;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                TLRPC.Peer peer = arrayList.get(i);
+                i++;
+                TLRPC.Peer peer2 = peer;
+                if ((peer2 instanceof TLRPC.TL_peerUser) && (user2 = MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(peer2.user_id))) != null && user2.bot && !hashSet.contains(Long.valueOf(user2.id))) {
+                    hashSet.add(Long.valueOf(user2.id));
+                    this.searchMine.add(user2);
+                }
+            }
+        }
+        this.searchGlobal.clear();
+        if (tL_contacts_found != null) {
+            ArrayList<TLRPC.Peer> arrayList2 = tL_contacts_found.results;
+            int size2 = arrayList2.size();
+            int i2 = 0;
+            while (i2 < size2) {
+                TLRPC.Peer peer3 = arrayList2.get(i2);
+                i2++;
+                TLRPC.Peer peer4 = peer3;
+                if ((peer4 instanceof TLRPC.TL_peerUser) && (user = MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(peer4.user_id))) != null && user.bot && !hashSet.contains(Long.valueOf(user.id))) {
+                    hashSet.add(Long.valueOf(user.id));
+                    this.searchGlobal.add(user);
+                }
+            }
+        }
+        RecyclerListView recyclerListView = this.listView;
+        if (recyclerListView != null) {
+            recyclerListView.scrollToPosition(0);
+        }
+        update(true);
+    }
 }

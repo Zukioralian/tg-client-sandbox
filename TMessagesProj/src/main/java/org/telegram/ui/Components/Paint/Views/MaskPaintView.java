@@ -37,6 +37,16 @@ import org.telegram.ui.Components.Paint.UndoStore;
 import org.telegram.ui.Components.Size;
 
 import java.util.ArrayList;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.wq2;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xm2;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Paint.Views.PaintWeightChooserView;
 
 public class MaskPaintView extends FrameLayout {
 
@@ -455,4 +465,17 @@ public class MaskPaintView extends FrameLayout {
         });
     }
 
+
+
+public static void a() {
+        org.telegram.ui.Components.Paint.Views.MaskPaintView.lambda$shutdown$0();
+    }
+
+
+    public static /* synthetic */ void lambda$shutdown$0() {
+        Looper myLooper = Looper.myLooper();
+        if (myLooper != null) {
+            myLooper.quit();
+        }
+    }
 }

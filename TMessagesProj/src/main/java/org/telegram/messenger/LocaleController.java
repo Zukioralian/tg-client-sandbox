@@ -66,6 +66,18 @@ import java.util.Iterator;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.TimeZone;
+import androidx.car.app.navigation.model.Maneuver;
+import org.telegram.ui.Opexgram.ec2;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rk0;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.Arrays;
+import java.util.Map;
+import org.telegram.messenger.LocaleController;
 
 public class LocaleController {
 
@@ -4846,5 +4858,29 @@ public class LocaleController {
             }
             localizationInternalPending = false;
         }
+    }
+
+
+    public static /* synthetic */ void lambda$applyLanguage$9() {
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadInterface, new Object[0]);
+    }
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ void lambda$applyRemoteLanguage$14(int[] iArr, int[] iArr2, Runnable runnable) {
+        int i = iArr[0] + 1;
+        iArr[0] = i;
+        if (i < iArr2[0] || runnable == null) {
+            return;
+        }
+        runnable.run();
+    }
+
+
+
+
+        public /* synthetic */ void lambda$applyLanguage$7(LocaleInfo localeInfo, int i, Runnable runnable) {
+        applyRemoteLanguage(localeInfo, null, true, i, runnable);
     }
 }

@@ -10,7 +10,7 @@ public final class xq1 {
     public xq1(String str, int i, int i2) {
         this.b = str;
         this.a = i;
-        this.c = i2;
+        this.c = (byte) (i2);
         this.d = -1;
     }
 
@@ -18,7 +18,7 @@ public final class xq1 {
     public xq1(String str, int i, int i2, int i3) {
         this.b = str;
         this.a = i;
-        this.c = i2;
+        this.c = (byte) (i2);
         this.d = i3;
     }
 }

@@ -911,4 +911,22 @@ public class ScrimOptions extends Dialog {
         }
     }
 
+
+
+        public /* synthetic */ void lambda$prepareBlur$6(View view, Bitmap bitmap, Bitmap bitmap2) {
+        if (view != null) {
+            view.setVisibility(0);
+        }
+        this.blurBitmap = bitmap;
+        Paint paint = new Paint(1);
+        this.blurBitmapPaint = paint;
+        Bitmap bitmap3 = this.blurBitmap;
+        Shader.TileMode tileMode = Shader.TileMode.CLAMP;
+        BitmapShader bitmapShader = new BitmapShader(bitmap3, tileMode, tileMode);
+        this.blurBitmapShader = bitmapShader;
+        paint.setShader(bitmapShader);
+        this.blurMatrix = new Matrix();
+        this.iBlur3SourceBitmap.setBitmap(bitmap2);
+        checkBitmapMatrix();
+    }
 }

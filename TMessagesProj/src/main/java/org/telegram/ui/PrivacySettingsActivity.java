@@ -82,6 +82,22 @@ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.app.Dialog;
+import android.graphics.Paint;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.e94;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.v84;
+import org.telegram.messenger.UserConfig;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.Opexgram.os4;
 
 public class PrivacySettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1481,5 +1497,79 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+public static void h(org.telegram.ui.PrivacySettingsActivity p0, org.telegram.ui.Cells.TextCheckCell p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$createView$12(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$createView$12(TextCheckCell textCheckCell, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new os4(this, textCheckCell, (byte) 27));
+    }
+
+
+        public /* synthetic */ void lambda$loadPasswordSettings$22(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject != null) {
+            AndroidUtilities.runOnUIThread(new os4(this, (TL_account.Password) tLObject, (byte) 26));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$5(AlertDialog alertDialog, TL_account.setAccountTTL setaccountttl, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) alertDialog, (Object) tLObject, (Object) setaccountttl, (byte) 12));
+    }
+
+
+        public /* synthetic */ void lambda$createView$6(AlertDialog.Builder builder, View view) {
+        builder.getDismissRunnable().run();
+        Integer num = (Integer) view.getTag();
+        int i = num.intValue() == 0 ? 30 : num.intValue() == 1 ? 90 : num.intValue() == 2 ? 182 : num.intValue() == 3 ? 365 : num.intValue() == 4 ? 548 : num.intValue() == 5 ? 730 : 0;
+        AlertDialog alertDialog = new AlertDialog(getParentActivity(), 3);
+        alertDialog.setCanCancel(false);
+        alertDialog.show();
+        TL_account.setAccountTTL setaccountttl = new TL_account.setAccountTTL();
+        TLRPC.TL_accountDaysTTL tL_accountDaysTTL = new TLRPC.TL_accountDaysTTL();
+        setaccountttl.ttl = tL_accountDaysTTL;
+        tL_accountDaysTTL.days = i;
+        getConnectionsManager().sendRequest(setaccountttl, new sa3(this, alertDialog, setaccountttl, (byte) 17));
+    }
+
+
+        public /* synthetic */ void lambda$createView$4(AlertDialog alertDialog, TLObject tLObject, TL_account.setAccountTTL setaccountttl) {
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            this.deleteAccountUpdate = true;
+            getContactsController().setDeleteAccountTTL(setaccountttl.ttl.days);
+            this.listAdapter.notifyDataSetChanged();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$15(View view) {
+        CheckBoxCell checkBoxCell = (CheckBoxCell) view;
+        int intValue = ((Integer) checkBoxCell.getTag()).intValue();
+        boolean[] zArr = this.clear;
+        boolean z = !zArr[intValue];
+        zArr[intValue] = z;
+        checkBoxCell.setChecked(z, true);
+    }
+
+
+        public /* synthetic */ void lambda$createView$11(TextCheckCell textCheckCell) {
+        boolean z = !this.newSuggest;
+        this.newSuggest = z;
+        textCheckCell.setChecked(z);
+    }
+
+
+        public /* synthetic */ void lambda$loadPasswordSettings$21(TL_account.Password password) {
+        this.currentPassword = password;
+        initPassword();
     }
 }

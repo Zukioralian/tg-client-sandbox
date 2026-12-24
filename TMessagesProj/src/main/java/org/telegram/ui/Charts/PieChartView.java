@@ -579,4 +579,10 @@ public class PieChartView extends StackLinearChartView<PieChartViewData> {
             params.angle[i] = p * 360 - 180;
         }
     }
+
+
+        public /* synthetic */ void lambda$updateCharValues$0(PieChartViewData pieChartViewData, ValueAnimator valueAnimator) {
+        pieChartViewData.drawingPart = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        invalidate();
+    }
 }

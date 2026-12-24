@@ -150,4 +150,17 @@ public class GuardBotReplaceSheet extends BottomSheetWithRecyclerListView {
     ) {
         new GuardBotReplaceSheet(context, resourcesProvider, currentAccount, currentBot, newBot, onUseNew).show();
     }
+
+
+        public /* synthetic */ void lambda$new$1(View view) {
+        lambda$new$0();
+    }
+
+
+        public /* synthetic */ void lambda$new$0(Runnable runnable, View view) {
+        if (runnable != null) {
+            runnable.run();
+        }
+        lambda$new$0();
+    }
 }

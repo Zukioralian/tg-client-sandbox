@@ -91,10 +91,10 @@ public final /* synthetic */ class e94 implements AlertDialog.OnButtonClickListe
                                         }
                                         SharedPreferences.Editor edit = sp.edit();
                                         edit.clear();
-                                        for (Map.Entry entry2 : qa4.f(prefsObj).entrySet()) {
+                                        for (Map.Entry entry2 : ((Map<?, ?>) qa4.f(prefsObj)).entrySet()) {
                                             qa4.d(edit, (String) entry2.getKey(), entry2.getValue());
                                         }
-                                        for (Map.Entry entry3 : keep.entrySet()) {
+                                        for (Map.Entry entry3 : ((Map<?, ?>) keep).entrySet()) {
                                             qa4.d(edit, (String) entry3.getKey(), entry3.getValue());
                                         }
                                         ok |= edit.commit();

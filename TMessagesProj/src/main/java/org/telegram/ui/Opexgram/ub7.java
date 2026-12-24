@@ -13,6 +13,6 @@ public final class ub7 {
         this.a = kx2Var;
         this.b = nt1VarArr;
         this.c = z;
-        this.d = i;
+        this.d = (short) (i);
     }
 }

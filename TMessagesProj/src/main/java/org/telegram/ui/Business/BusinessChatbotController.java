@@ -9,6 +9,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_account;
 
 import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
 
 public class BusinessChatbotController {
 
@@ -83,5 +84,18 @@ public class BusinessChatbotController {
         if (reload) {
             load(null);
         }
+    }
+
+
+        public /* synthetic */ void lambda$load$0(TLObject tLObject) {
+        this.loading = false;
+        TL_account.connectedBots connectedbots = tLObject instanceof TL_account.connectedBots ? (TL_account.connectedBots) tLObject : null;
+        this.value = connectedbots;
+        if (connectedbots != null) {
+            MessagesController.getInstance(this.currentAccount).putUsers(this.value.users, false);
+        }
+        this.lastTime = System.currentTimeMillis();
+        this.loaded = true;
+        notifyUpdate();
     }
 }

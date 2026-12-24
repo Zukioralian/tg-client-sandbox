@@ -873,4 +873,16 @@ public class MusicPlayerService extends Service implements NotificationCenter.No
             }
         }
     }
+
+
+        public /* synthetic */ void lambda$onCreate$0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (!z || TextUtils.isEmpty(this.loadingFilePath)) {
+            return;
+        }
+        MessageObject playingMessageObject = MediaController.getInstance().getPlayingMessageObject();
+        if (playingMessageObject != null) {
+            createNotification(playingMessageObject, true);
+        }
+        this.loadingFilePath = null;
+    }
 }

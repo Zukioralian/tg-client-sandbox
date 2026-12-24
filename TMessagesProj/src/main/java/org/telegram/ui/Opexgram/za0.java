@@ -118,7 +118,7 @@ public final class za0 extends gb0 {
             int A2 = b == 2 ? -4 : sr4Var.A();
             int A3 = sr4Var.A();
             int A4 = sr4Var.A();
-            if ((A2 & 2) == 0 && (A2 & 1) == this.j) {
+            if ((A2 & 2) == 0 && (A2 & 1) == (this.j ? 1 : 0)) {
                 byte b3 = (byte) (A3 & 127);
                 byte b4 = (byte) (A4 & 127);
                 if (b3 != 0 || b4 != 0) {
@@ -164,7 +164,7 @@ public final class za0 extends gb0 {
                                     if (i == 0) {
                                         this.w = (b3 >> 3) & 1;
                                     }
-                                    if (this.w == this.k) {
+                                    if (this.w == (this.k ? 1 : 0)) {
                                         if (i == 0) {
                                             int i2 = b3 & 247;
                                             if (i2 == 17 && (b4 & 240) == 48) {
@@ -380,7 +380,7 @@ public final class za0 extends gb0 {
         if (b == i) {
             return;
         }
-        this.q = i;
+        this.q = (byte) i;
         if (i != 3) {
             k();
             if (b == 3 || i == 1 || i == 0) {
@@ -395,7 +395,7 @@ public final class za0 extends gb0 {
             if (i2 >= arrayList.size()) {
                 return;
             }
-            ((ya0) arrayList.get(i2)).g = i;
+            ((ya0) arrayList.get(i2)).g = (byte) i;
             i2++;
         }
     }

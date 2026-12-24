@@ -39,6 +39,63 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.BulletinFactory;
 
 import java.util.ArrayList;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.TimeInterpolator;
+import android.animation.ValueAnimator;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.text.Layout;
+import android.text.SpannableStringBuilder;
+import android.text.StaticLayout;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.ReplacementSpan;
+import android.view.KeyEvent;
+import android.view.ViewParent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.animation.Interpolator;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.LinearLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.i51;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.oz0;
+import org.telegram.ui.Opexgram.r10;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wa1;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.ya;
+import org.telegram.ui.Opexgram.z4;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Locale;
+import org.telegram.messenger.DialogObject;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.TranslateController;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.Components.AiButtonDrawable;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.SizeNotifierFrameLayout;
+import org.telegram.ui.Components.TranslateAlert2;
+import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorProvider;
+import org.telegram.ui.Dictation.DictationAi;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationControlsView;
+import org.telegram.ui.Dictation.DictationGlowConfig;
+import org.telegram.ui.Dictation.DictationOverlay;
+import org.telegram.ui.Dictation.DictationRecognizer;
 
 public class DictationController implements DictationRecognizer.Listener, DictationControlsView.Delegate, DictationOverlay.Delegate {
 
@@ -1933,5 +1990,32 @@ public class DictationController implements DictationRecognizer.Listener, Dictat
                 canvas.drawLine(x - dp(1.5f), cy + dp(3.5f), x + dp(5.5f), cy - dp(4), checkPaint);
             }
         }
+    }
+
+
+public static void t(org.telegram.ui.Dictation.DictationController p0, org.telegram.ui.Dictation.DictationAi.Style p1, boolean p2, org.telegram.ui.Dictation.DictationAi.Style p3, java.lang.String p4, org.telegram.tgnet.TLRPC.TL_error p5) {
+        p0.lambda$apply$32(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$apply$32(DictationAi.Style style, boolean z, DictationAi.Style style2, String str, TLRPC.TL_error tL_error) {
+        if (this.state != 4) {
+            return;
+        }
+        if (str != null) {
+            AndroidUtilities.runOnUIThread(new oz0((Object) this, (Object) str, (Object) style2, (byte) 15), Math.max(0L, (this.busyStart + 1200) - SystemClock.uptimeMillis()));
+            return;
+        }
+        setState(3);
+        this.lastStyle = style;
+        this.textAnimator.setShimmer(false);
+        endBusyButton(0L, 240L);
+        if (!z) {
+            this.original = null;
+        }
+        this.overlay.setLabel(style.title(), false);
+        this.overlay.setRevert(this.original != null);
+        setGlow(false);
+        showAiError(tL_error);
     }
 }

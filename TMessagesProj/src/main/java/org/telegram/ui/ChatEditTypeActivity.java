@@ -94,6 +94,7 @@ import java.util.HashSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
+import org.telegram.tgnet.TLObject;
 
 public class ChatEditTypeActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1697,5 +1698,45 @@ public class ChatEditTypeActivity extends BaseFragment implements NotificationCe
         keys.add(Theme.key_windowBackgroundWhiteBlueHeader);
         keys.add(Theme.key_actionBarDefaultSelector);
         keys.add(Theme.key_actionBarDefaultTitle);
+    }
+
+
+        public /* synthetic */ void lambda$checkUserName$22(String str, TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_checkUsername tL_channels_checkUsername) {
+        this.checkReqId = 0;
+        String str2 = this.lastCheckName;
+        if (str2 == null || !str2.equals(str)) {
+            return;
+        }
+        if (tL_error == null) {
+            if (tLObject instanceof TLRPC.TL_boolTrue) {
+                this.checkTextView.setText(LocaleController.formatString("LinkAvailable", R.string.LinkAvailable, str));
+                this.checkTextView.setTextColorByKey(Theme.key_windowBackgroundWhiteGreenText);
+                this.lastNameAvailable = true;
+                return;
+            }
+        } else if ("USERNAME_INVALID".equals(tL_error.text) && tL_channels_checkUsername.username.length() == 4) {
+            this.checkTextView.setText(LocaleController.getString(R.string.UsernameInvalidShort));
+            ThemeBind.textColor(this.checkTextView.getTextView(), Theme.key_text_RedRegular);
+            this.lastNameAvailable = false;
+        }
+        if (tL_error != null) {
+            if ("USERNAME_PURCHASE_AVAILABLE".equals(tL_error.text)) {
+                int length = tL_channels_checkUsername.username.length();
+                TextInfoPrivacyCell textInfoPrivacyCell = this.checkTextView;
+                if (length == 4) {
+                    textInfoPrivacyCell.setText(LocaleController.getString(R.string.UsernameInvalidShortPurchase));
+                } else {
+                    textInfoPrivacyCell.setText(LocaleController.getString(R.string.UsernameInUsePurchase));
+                }
+                ThemeBind.textColor(this.checkTextView.getTextView(), Theme.key_windowBackgroundWhiteGrayText8);
+            } else if ("CHANNELS_ADMIN_PUBLIC_TOO_MUCH".equals(tL_error.text)) {
+                this.canCreatePublic = false;
+                showPremiumIncreaseLimitDialog();
+            }
+            this.lastNameAvailable = false;
+        }
+        this.checkTextView.setText(LocaleController.getString(R.string.LinkInUse));
+        this.checkTextView.setTextColorByKey(Theme.key_text_RedRegular);
+        this.lastNameAvailable = false;
     }
 }

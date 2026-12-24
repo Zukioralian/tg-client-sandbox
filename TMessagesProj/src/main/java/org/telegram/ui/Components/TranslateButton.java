@@ -57,6 +57,15 @@ import org.telegram.ui.Stories.recorder.HintView2;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.ta2;
+import org.telegram.ui.Opexgram.w8;
+import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Components.TranslateButton;
+import org.telegram.ui.Stars.StarGiftSheet;
 
 public class TranslateButton extends FrameLayout implements Theme.Colorable {
 
@@ -526,5 +535,25 @@ public class TranslateButton extends FrameLayout implements Theme.Colorable {
         sheet[0] = builder.create();
         sheet[0].fixNavigationBar();
         sheet[0].show();
+    }
+
+
+    public /* synthetic */ void lambda$onMenuClick$7() {
+        this.fragment.presentFragment(new RestrictedLanguagesSelectActivity());
+    }
+
+
+        public static /* synthetic */ void lambda$onMenuClick$6(Runnable runnable, ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout, int i, View view) {
+        runnable.run();
+        actionBarPopupWindowLayout.getSwipeBack().openForeground(i);
+    }
+
+
+        public /* synthetic */ void lambda$onMenuClick$8(String str, TranslateController translateController, String str2, ActionBarPopupWindow actionBarPopupWindow, View view) {
+        RestrictedLanguagesSelectActivity.toggleLanguage(str, true);
+        translateController.checkRestrictedLanguagesUpdate();
+        translateController.setHideTranslateDialog(this.dialogId, true);
+        BulletinFactory.of(this.fragment).createSimpleBulletin(R.raw.msg_translate, TranslateAlert2.capitalFirst(AndroidUtilities.replaceTags(this.accusative[0] ? LocaleController.formatString(R.string.AddedToDoNotTranslate, str2) : LocaleController.formatString(R.string.AddedToDoNotTranslateOther, str2))), LocaleController.getString(R.string.Settings), new h66(this, (byte) 27)).show();
+        actionBarPopupWindow.dismiss();
     }
 }

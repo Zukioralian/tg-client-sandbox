@@ -18,7 +18,7 @@ public final class lf7 extends f82 {
     public lf7(int i, ny0 ny0Var, l82 l82Var, m82 m82Var, Context context, Looper looper) {
         super(4, ny0Var, l82Var, m82Var, context, looper);
         this.F = context;
-        this.G = i;
+        this.G = (byte) (i);
         this.H = null;
         this.I = true;
         this.J = true;

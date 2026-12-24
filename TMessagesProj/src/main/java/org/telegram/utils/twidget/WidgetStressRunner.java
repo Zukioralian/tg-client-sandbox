@@ -688,4 +688,10 @@ public final class WidgetStressRunner {
         public void disallowParentIntercept(boolean disallow) {
         }
     }
+
+
+        public static /* synthetic */ Object lambda$uiRun$6(Runnable runnable) {
+        runnable.run();
+        return null;
+    }
 }

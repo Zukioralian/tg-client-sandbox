@@ -488,4 +488,37 @@ public class JoinGroupAlert extends BottomSheet {
             fragment.presentFragment(chatActivity, fragment instanceof ChatActivity);
         }
     }
+
+
+        public /* synthetic */ void lambda$new$10(TLRPC.TL_error tL_error, TLRPC.Updates updates, int i, TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite) {
+        TLRPC.ChatInvite chatInvite;
+        TLRPC.Chat chat;
+        BaseFragment baseFragment = this.fragment;
+        if (baseFragment == null || baseFragment.getParentActivity() == null) {
+            return;
+        }
+        if (tL_error != null) {
+            if (!"USER_ALREADY_PARTICIPANT".equals(tL_error.text) || i != 0 || (chatInvite = this.chatInvite) == null || (chat = chatInvite.chat) == null) {
+                AlertsCreator.processError(this.currentAccount, tL_error, this.fragment, tL_messages_importChatInvite, new Object[0]);
+                return;
+            } else {
+                openChat(chat.id, false);
+                return;
+            }
+        }
+        if (updates == null || updates.chats.isEmpty()) {
+            return;
+        }
+        TLRPC.Chat chat2 = updates.chats.get(0);
+        chat2.left = false;
+        chat2.kicked = false;
+        MessagesController.getInstance(this.currentAccount).putUsers(updates.users, false);
+        MessagesController.getInstance(this.currentAccount).putChats(updates.chats, false);
+        openChat(chat2.id, !ChatObject.isChannelAndNotMegaGroup(chat2));
+    }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        lambda$new$0();
+    }
 }

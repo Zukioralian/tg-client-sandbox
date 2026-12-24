@@ -163,6 +163,52 @@ import java.util.List;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.concurrent.atomic.AtomicBoolean;
+import android.app.Dialog;
+import android.content.DialogInterface;
+import android.graphics.drawable.InsetDrawable;
+import android.view.ViewParent;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.b4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.da;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.ui.Opexgram.gd;
+import org.telegram.ui.Opexgram.ii;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.pz6;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w00;
+import org.telegram.ui.Opexgram.w8;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xb0;
+import org.telegram.ui.Opexgram.xp1;
+import org.telegram.ui.Opexgram.yz4;
+import java.math.BigInteger;
+import java.util.Iterator;
+import java.util.Locale;
+import org.telegram.messenger.ImageLocation;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.Vector;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.Cells.FeedPinchArt;
+import org.telegram.ui.Components.BackupImageView;
+import org.telegram.ui.Components.ForegroundColorSpanThemable;
+import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundProvider;
+import org.telegram.ui.Wallet.CollectibleCell;
+import org.telegram.ui.Wallet.CollectibleFlickerCell;
+import org.telegram.ui.Wallet.GramWallet;
+import org.telegram.ui.Wallet.GramWalletStaking;
+import org.telegram.ui.Wallet.TransactionCell;
+import org.telegram.ui.Wallet.WalletActivity;
+import org.telegram.ui.Wallet.WalletGiftCell;
+import org.telegram.ui.Wallet.WalletGiftStickers;
+import org.telegram.ui.Wallet.WalletStakingUI;
+import org.telegram.ui.Opexgram.ay6;
+import org.telegram.ui.Opexgram.r62;
 
 public class WalletActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -284,7 +330,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     };
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return LocaleController.getString(R.string.WalletTitle);
     }
 
@@ -4279,7 +4325,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.object instanceof TL_wallet.nftItem) {
             openWalletCollectible((TL_wallet.nftItem) item.object);
             return;
@@ -4331,7 +4377,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         if (view instanceof WalletGiftCell && giftStickers != null) {
             giftStickers.showMenu((WalletGiftCell) view);
             return true;
@@ -5017,5 +5063,158 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             lp.bottomMargin = dp(24) + bottom;
             tosText.setLayoutParams(lp);
         }
+    }
+
+
+    public static /* synthetic */ void lambda$openWalletFirstGramsAlert$56(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].lambda$new$0();
+    }
+
+
+    public static /* synthetic */ void lambda$openWalletHowItWorksAlert$55(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].lambda$new$0();
+    }
+
+
+        public /* synthetic */ void lambda$new$0() {
+            AndroidUtilities.runOnUIThread(new e17(this, (byte) 1));
+        }
+
+
+        public static /* synthetic */ void lambda$openTransactionSheet$60(Utilities.Callback2 callback2, TL_wallet.walletTransaction wallettransaction) {
+        callback2.run(wallettransaction.comment, Boolean.valueOf(wallettransaction.comment_encrypted));
+    }
+
+
+        public static /* synthetic */ void lambda$createTransactionSheetContent$71(NewBottomSheet[] newBottomSheetArr, TLRPC.User user) {
+        newBottomSheetArr[0].setOnDismissListener(new ay6(user, (byte) 1));
+        newBottomSheetArr[0].lambda$new$0();
+    }
+
+
+        public static /* synthetic */ void lambda$createTransactionSheetContent$95(Context context, int i, TL_wallet.walletTransaction[] wallettransactionArr) {
+        openTransactionInExplorer(context, i, wallettransactionArr[0].tx_hash);
+    }
+
+
+        public static /* synthetic */ void lambda$openWalletHowItWorksAlert$54(Context context) {
+        Browser.openUrlInSystemBrowser(context, LocaleController.getString(R.string.TermsOfServiceUrl));
+    }
+
+
+        public static /* synthetic */ void lambda$createTransactionSheetContent$64(Runnable[] runnableArr, TextView[] textViewArr, int i, Theme.ResourcesProvider resourcesProvider, TL_wallet.walletTransaction wallettransaction, String str) {
+        runnableArr[0] = null;
+        TextView textView = textViewArr[0];
+        if (textView == null || wallettransaction == null) {
+            return;
+        }
+        long j = wallettransaction.fee;
+        if (j > 0) {
+            textView.setText(formatTransactionFee(i, j, resourcesProvider));
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$openOnramp$48(Utilities.Callback callback, GramWallet gramWallet, ConnectionsManager connectionsManager, Vector vector, TLRPC.TL_error tL_error) {
+        TL_toncenter.onrampProviderInfo onrampproviderinfo;
+        String str;
+        String str2;
+        if (vector == null) {
+            String str3 = "NULL_ERROR";
+            if (tL_error == null || (str = tL_error.text) == null) {
+                str = "NULL_ERROR";
+            }
+            callback.run(str);
+            if (tL_error != null && (str2 = tL_error.text) != null) {
+                str3 = str2;
+            }
+            BulletinFactory.showError(str3);
+            return;
+        }
+        if (vector.objects.size() <= 0) {
+            callback.run("NO_PROVIDERS");
+            BulletinFactory.showError("NO_PROVIDERS");
+            return;
+        }
+        ArrayList<T> arrayList = vector.objects;
+        int size = arrayList.size();
+        byte b = 0;
+        int i = 0;
+        while (true) {
+            if (i >= size) {
+                onrampproviderinfo = null;
+                break;
+            }
+            Object obj = arrayList.get(i);
+            i++;
+            onrampproviderinfo = (TL_toncenter.onrampProviderInfo) obj;
+            if (onrampproviderinfo.supports_base_currencies && (onrampproviderinfo.crypto_currencies.contains("GRAM") || onrampproviderinfo.crypto_currencies.contains("gram"))) {
+                break;
+            }
+        }
+        if (onrampproviderinfo == null) {
+            callback.run("NO_SUITABLE_PROVIDER");
+            BulletinFactory.showError("NO_SUITABLE_PROVIDER");
+            return;
+        }
+        TL_toncenter.createOnrampSession createonrampsession = new TL_toncenter.createOnrampSession();
+        createonrampsession.address = gramWallet.getAddress();
+        createonrampsession.crypto_currency = "gram";
+        createonrampsession.base_currency = gramWallet.currencies.getCurrency();
+        createonrampsession.provider = onrampproviderinfo.id;
+        connectionsManager.sendRequestTyped(createonrampsession, new p7(b), new r62(callback, (byte) 4));
+    }
+
+
+        public static /* synthetic */ void lambda$createTransactionSheetContent$63(TextView[] textViewArr, SpannableString[] spannableStringArr) {
+        if (textViewArr[0] == null) {
+            return;
+        }
+        if (spannableStringArr[0] == null) {
+            SpannableString spannableString = new SpannableString(LocaleController.getString(R.string.Loading));
+            spannableStringArr[0] = spannableString;
+            spannableString.setSpan(new LoadingSpan(textViewArr[0], AndroidUtilities.dp(150.0f)), 0, spannableStringArr[0].length(), 33);
+        }
+        textViewArr[0].setText(spannableStringArr[0]);
+    }
+
+
+        public static /* synthetic */ void lambda$createTransactionSheetContent$88(Utilities.Callback callback, TL_wallet.walletTransaction[] wallettransactionArr) {
+        callback.run(wallettransactionArr[0]);
+    }
+
+
+        public static /* synthetic */ void lambda$createView$28(Context context) {
+        Browser.openUrlInSystemBrowser(context, LocaleController.getString(R.string.TermsOfServiceUrl));
+    }
+
+
+        public static /* synthetic */ void lambda$openOnramp$49(int i, Utilities.Callback callback, GramWallet gramWallet) {
+        ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i);
+        connectionsManager.sendRequestTyped(new TL_toncenter.getOnrampProviders(), new p7((byte) 0), new org.telegram.ui.Opexgram.w(callback, gramWallet, connectionsManager, (byte) 20));
+    }
+
+
+        public static /* synthetic */ void lambda$createTransactionSheetContent$90(ButtonWithCounterView buttonWithCounterView, NewBottomSheet[] newBottomSheetArr, Theme.ResourcesProvider resourcesProvider, String str) {
+        buttonWithCounterView.setLoading(false);
+        if (GramWallet.isCancelled(str)) {
+            return;
+        }
+        if (TextUtils.isEmpty(str)) {
+            newBottomSheetArr[0].lambda$new$0();
+        } else {
+            BulletinFactory.of(newBottomSheetArr[0].topBulletinContainer, resourcesProvider).showForError(str);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$createTransactionSheetContent$89(TL_wallet.walletTransaction wallettransaction, Utilities.Callback callback, TL_wallet.walletTransaction[] wallettransactionArr, TL_wallet.walletTransaction wallettransaction2) {
+        if (wallettransaction2 == null) {
+            return;
+        }
+        wallettransaction2.incoming = wallettransaction.incoming;
+        wallettransaction2.peer = wallettransaction.peer;
+        wallettransactionArr[0] = wallettransaction2;
+        callback.run(wallettransaction2);
     }
 }

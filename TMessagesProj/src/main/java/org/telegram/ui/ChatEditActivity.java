@@ -121,6 +121,31 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
+import android.content.DialogInterface;
+import android.graphics.drawable.Drawable;
+import android.util.Property;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.widget.TextView;
+import org.telegram.ui.Opexgram.jd;
+import org.telegram.ui.Opexgram.n10;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.tk0;
+import org.telegram.ui.Opexgram.ub0;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wb0;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.yz4;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.ChannelBoostsController;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.ChatEditActivity;
+import org.telegram.ui.FilterCreateActivity;
+import org.telegram.ui.PeerColorActivity;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.Opexgram.m00;
+import org.telegram.ui.Opexgram.un0;
 
 public class ChatEditActivity extends BaseFragment implements ImageUpdater.ImageUpdaterDelegate, NotificationCenter.NotificationCenterDelegate {
 
@@ -2745,7 +2770,7 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
                 ThemeBind.cursorColor(descriptionTextView, Theme.key_windowBackgroundWhiteBlackText);
             }
             cellDelegateThemeColors();
-    
+
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -2779,5 +2804,195 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
         keys.add(Theme.key_actionBarDefaultSelector);
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
+    }
+
+
+public static void V(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.TLRPC.Bool p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$createView$47(p1, p2);
+    }
+
+
+public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl.TL_bots.setBotInfo p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$processDone$65(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$createView$47(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+        if (tL_error != null) {
+            BulletinFactory.of(this).showForError(tL_error);
+        }
+        AndroidUtilities.removeFromParent(this.communityGapView);
+        AndroidUtilities.removeFromParent(this.communityLinkView);
+        AndroidUtilities.removeFromParent(this.communityUnlinkCell);
+    }
+
+
+    public /* synthetic */ void lambda$processDone$65(TL_bots.setBotInfo setbotinfo, TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.UserFull userFull = this.userInfo;
+        if (userFull != null) {
+            userFull.about = setbotinfo.about;
+            getMessagesStorage().updateUserInfo(this.userInfo, false);
+        }
+        AndroidUtilities.runOnUIThread(new wn0(this, (byte) 2));
+    }
+
+
+        public /* synthetic */ boolean lambda$createView$5(TextView textView, int i, KeyEvent keyEvent) {
+        SimpleActionBarDoneButton simpleActionBarDoneButton;
+        if (i != 6 || (simpleActionBarDoneButton = this.doneButton) == null) {
+            return false;
+        }
+        simpleActionBarDoneButton.performClick();
+        return true;
+    }
+
+
+        public /* synthetic */ void lambda$createView$27(FrameLayout frameLayout, View view) {
+        if (this.canForum) {
+            EnableTopicsActivity enableTopicsActivity = new EnableTopicsActivity(-this.chatId);
+            enableTopicsActivity.setResourceProvider(this.resourceProvider);
+            enableTopicsActivity.setOnForumChanged(this.forum, this.forumTabs, this.forumSidebar, new m00(this, view, (byte) 1));
+            presentFragment(enableTopicsActivity);
+            return;
+        }
+        TLRPC.ChatFull chatFull = this.info;
+        BulletinFactory.of(this).createSimpleBulletin(R.raw.topics, (chatFull == null || chatFull.linked_chat_id == 0) ? AndroidUtilities.replaceTags(LocaleController.formatPluralString("ChannelTopicsForbidden", getMessagesController().config.forumUpgradeParticipantsMin.get(), new Object[0])) : AndroidUtilities.replaceTags(LocaleController.getString("ChannelTopicsDiscussionForbidden", R.string.ChannelTopicsDiscussionForbidden))).show();
+        try {
+            frameLayout.performHapticFeedback(3);
+        } catch (Exception unused) {
+        }
+    }
+
+
+        public /* synthetic */ void lambda$updateHistoryShow$69(ArrayList arrayList, ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.historyCell.setAlpha(floatValue);
+        float f = 1.0f - floatValue;
+        this.historyCell.setTranslationY(((-r0.getHeight()) / 2.0f) * f);
+        this.historyCell.setScaleY((floatValue * 0.8f) + 0.2f);
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((View) arrayList.get(i)).setTranslationY((-this.historyCell.getHeight()) * f);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadLinksCount$0(TLRPC.TL_error tL_error, TLObject tLObject) {
+        if (tL_error == null) {
+            this.info.invitesCount = ((TLRPC.TL_messages_exportedChatInvites) tLObject).count;
+            getMessagesStorage().saveChatLinksCount(this.chatId, this.info.invitesCount);
+            updateFields(false, false);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$22(Context context, View view) {
+        BottomSheet.Builder builder = new BottomSheet.Builder(context);
+        builder.setApplyTopPadding(false);
+        LinearLayout m = of4.m(context, 1);
+        HeaderCell headerCell = new HeaderCell(context, Theme.key_dialogTextBlue2, 23, 15, false);
+        headerCell.setHeight(47);
+        headerCell.setText(LocaleController.getString("ChatHistory", R.string.ChatHistory));
+        m.addView(headerCell);
+        LinearLayout m2 = of4.m(context, 1);
+        m.addView(m2, LayoutHelper.createLinear(-1, -2));
+        RadioButtonCell[] radioButtonCellArr = new RadioButtonCell[2];
+        for (int i = 0; i < 2; i++) {
+            RadioButtonCell radioButtonCell = new RadioButtonCell(context, true);
+            radioButtonCellArr[i] = radioButtonCell;
+            radioButtonCell.setTag(Integer.valueOf(i));
+            ThemeBind.selectorBackground(radioButtonCellArr[i], Theme.getSelectorDrawable(false), null, ThemeBind.of(Theme.key_listSelector));
+            if (i == 0) {
+                radioButtonCellArr[i].setTextAndValue(LocaleController.getString("ChatHistoryVisible", R.string.ChatHistoryVisible), LocaleController.getString("ChatHistoryVisibleInfo", R.string.ChatHistoryVisibleInfo), true, !this.historyHidden);
+            } else {
+                boolean isChannel = ChatObject.isChannel(this.currentChat);
+                int i2 = R.string.ChatHistoryHidden;
+                if (isChannel) {
+                    radioButtonCellArr[i].setTextAndValue(LocaleController.getString("ChatHistoryHidden", i2), LocaleController.getString("ChatHistoryHiddenInfo", R.string.ChatHistoryHiddenInfo), false, this.historyHidden);
+                } else {
+                    radioButtonCellArr[i].setTextAndValue(LocaleController.getString("ChatHistoryHidden", i2), LocaleController.getString("ChatHistoryHiddenInfo2", R.string.ChatHistoryHiddenInfo2), false, this.historyHidden);
+                }
+            }
+            m2.addView(radioButtonCellArr[i], LayoutHelper.createLinear(-1, -2));
+            radioButtonCellArr[i].setOnClickListener(new org.telegram.ui.Opexgram.d0(this, radioButtonCellArr, builder, (byte) 18));
+        }
+        builder.setCustomView(m);
+        showDialog(builder.create());
+    }
+
+
+        public /* synthetic */ void lambda$processDone$68(DialogInterface dialogInterface) {
+        this.createAfterUpload = false;
+        this.progressDialog = null;
+        this.donePressed = false;
+    }
+
+
+        public /* synthetic */ void lambda$openSetPhotoAlert$56(DialogInterface dialogInterface) {
+        boolean isUploadingImage = this.imageUpdater.isUploadingImage();
+        RLottieDrawable rLottieDrawable = this.cameraDrawable;
+        if (isUploadingImage) {
+            rLottieDrawable.setCurrentFrame(0, false);
+        } else {
+            rLottieDrawable.setCustomEndFrame(86);
+            this.setAvatarCell.imageView.playAnimation();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$openSetPhotoAlert$53() {
+        this.avatarImage.setImageDrawable(this.avatarDrawable);
+        this.setAvatarCell.setTextAndIcon((CharSequence) LocaleController.getString("ChatSetPhotoOrVideo", R.string.ChatSetPhotoOrVideo), R.drawable.msg_addphoto, true);
+        TLRPC.User user = this.currentUser;
+        if (user != null) {
+            user.photo = null;
+            getMessagesController().putUser(this.currentUser, true);
+        }
+        this.hasUploadedPhoto = true;
+        if (this.cameraDrawable == null) {
+            this.cameraDrawable = new RLottieDrawable(R.raw.camera_outline, AndroidUtilities.dp(50.0f), AndroidUtilities.dp(50.0f), false, null);
+        }
+        this.setAvatarCell.imageView.setTranslationX(-AndroidUtilities.dp(8.0f));
+        this.setAvatarCell.imageView.setAnimation(this.cameraDrawable);
+    }
+
+
+        public /* synthetic */ void lambda$openSetPhotoAlert$55() {
+        this.avatar = null;
+        if (this.userId == 0) {
+            MessagesController.getInstance(this.currentAccount).changeChatAvatar(this.chatId, null, null, null, null, 0.0d, null, null, null, null);
+        } else {
+            TLRPC.TL_photos_updateProfilePhoto tL_photos_updateProfilePhoto = new TLRPC.TL_photos_updateProfilePhoto();
+            tL_photos_updateProfilePhoto.bot = getMessagesController().getInputUser(this.userId);
+            tL_photos_updateProfilePhoto.flags |= 2;
+            tL_photos_updateProfilePhoto.id = new TLRPC.TL_inputPhotoEmpty();
+            getConnectionsManager().sendRequest(tL_photos_updateProfilePhoto, new un0(this, (byte) 2));
+        }
+        showAvatarProgress(false, true);
+        BackupImageView backupImageView = this.avatarImage;
+        AvatarDrawable avatarDrawable = this.avatarDrawable;
+        Object obj = this.currentUser;
+        if (obj == null) {
+            obj = this.currentChat;
+        }
+        backupImageView.setImage((ImageLocation) null, (String) null, avatarDrawable, obj);
+        this.cameraDrawable.setCurrentFrame(0);
+        this.setAvatarCell.imageView.playAnimation();
+    }
+
+
+        public /* synthetic */ void lambda$createView$17() {
+        this.autoTranslationCell.setChecked(this.currentChat.autotranslation);
+    }
+
+
+        public /* synthetic */ void lambda$didUploadPhoto$57() {
+        this.hasUploadedPhoto = true;
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_AVATAR));
+    }
+
+
+        public /* synthetic */ void lambda$processDone$64() {
+        this.progressDialog.dismiss();
+        finishFragment();
     }
 }

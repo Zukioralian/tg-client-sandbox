@@ -28,7 +28,7 @@ public final class oc4 extends UniversalFragment {
 
     public oc4(String str) {
         this.a = str;
-        qc4 a = rc4.a(((BaseFragment) this).currentAccount);
+        qc4 a = rc4.a(((BaseFragment) this).getCurrentAccount());
         pc4 pc4Var = a != null ? (pc4) a.e.get(str) : null;
         this.b = pc4Var == null ? new pc4("", "", "") : pc4Var;
     }
@@ -44,7 +44,7 @@ public final class oc4 extends UniversalFragment {
     @Override // org.telegram.ui.Components.UniversalFragment
     public final View createView(Context context) {
         pc4 pc4Var;
-        qc4 a = rc4.a(((BaseFragment) this).currentAccount);
+        qc4 a = rc4.a(((BaseFragment) this).getCurrentAccount());
         if (a == null || (pc4Var = a.d) == null) {
             pc4Var = new pc4();
         }
@@ -57,8 +57,8 @@ public final class oc4 extends UniversalFragment {
         f.setShowLimitWhenNear(ConnectionsManager.RequestFlagNeedQuickAck);
         View createView = super.createView(context);
         this.listView.setSections();
-        ((BaseFragment) this).actionBar.setActionBarMenuOnItemClick(new mc4(this));
-        ActionBarMenuItem addItem = ((BaseFragment) this).actionBar.createMenu().addItem(1, R.drawable.ic_ab_done);
+        ((BaseFragment) this).getActionBar().setActionBarMenuOnItemClick(new mc4(this));
+        ActionBarMenuItem addItem = ((BaseFragment) this).getActionBar().createMenu().addItem(1, R.drawable.ic_ab_done);
         this.f = addItem;
         addItem.setContentDescription(LocaleController.getString(R.string.Done));
         k();
@@ -85,7 +85,7 @@ public final class oc4 extends UniversalFragment {
         x93.s(R.string.DescriptionPlaceholder, arrayList);
         arrayList.add(UItem.asCustom(this.e));
         w80.q(R.string.OpexgramBotLanguagesInfo, arrayList);
-        qc4 a = rc4.a(((BaseFragment) this).currentAccount);
+        qc4 a = rc4.a(((BaseFragment) this).getCurrentAccount());
         if ((a != null ? (pc4) a.e.get(this.a) : null) != null) {
             arrayList.add(UItem.asButton(2, R.drawable.msg_delete, LocaleController.getString(R.string.OpexgramBotLanguageDelete)).red());
             arrayList.add(UItem.asShadow((CharSequence) null));
@@ -104,7 +104,7 @@ public final class oc4 extends UniversalFragment {
             BulletinFactory.of(this).showForError(tL_error);
             return;
         }
-        qc4 a = rc4.a(((BaseFragment) this).currentAccount);
+        qc4 a = rc4.a(((BaseFragment) this).getCurrentAccount());
         if (a != null) {
             HashMap hashMap = a.e;
             boolean isEmpty = TextUtils.isEmpty(pc4Var.a);

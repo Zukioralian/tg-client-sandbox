@@ -12,6 +12,7 @@ import android.widget.TextView;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Opexgram.h66;
 
 public class Tooltip extends TextView {
 
@@ -111,5 +112,17 @@ public class Tooltip extends TextView {
             dismissRunnable.run();
         }
         showing = false;
+    }
+
+
+    public /* synthetic */ void lambda$new$0() {
+        ViewPropertyAnimator duration = animate().alpha(0.0f).setListener(new AnimatorListenerAdapter() { // from class: org.telegram.ui.Components.Tooltip.1
+            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            public void onAnimationEnd(Animator animator) {
+                Tooltip.this.setVisibility(8);
+            }
+        }).setDuration(300L);
+        this.animator = duration;
+        duration.start();
     }
 }

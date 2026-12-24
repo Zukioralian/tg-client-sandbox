@@ -170,7 +170,7 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
                         sQLiteDatabase.insert("event_payloads", null, contentValues3);
                     }
                 }
-                for (Map.Entry entry : Collections.unmodifiableMap(hrVar.f).entrySet()) {
+                for (Map.Entry entry : ((Map<?, ?>) Collections.unmodifiableMap(hrVar.f)).entrySet()) {
                     ContentValues contentValues4 = new ContentValues();
                     contentValues4.put("event_id", Long.valueOf(insert2));
                     contentValues4.put("name", (String) entry.getKey());
@@ -297,7 +297,7 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
                     i4 = 3;
                     i7 = 0;
                 }
-                for (Map.Entry entry2 : hashMap.entrySet()) {
+                for (Map.Entry entry2 : ((Map<?, ?>) hashMap).entrySet()) {
                     int i15 = u03.c;
                     arrayList3.add(new u03((String) entry2.getKey(), Collections.unmodifiableList((List) entry2.getValue())));
                 }

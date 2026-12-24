@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 public class se5 implements Parcelable {
-    public static final Parcelable.Creator<se5> CREATOR = new ji3(18);
+    public static final Parcelable.Creator<se5> CREATOR = new ji3((byte) (18));
     public zh2 a;
 
     @Override // android.os.Parcelable

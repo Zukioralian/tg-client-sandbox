@@ -63,6 +63,22 @@ import org.telegram.ui.Components.RecyclerListView;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.n10;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.tk0;
+import org.telegram.ui.Opexgram.ub0;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.GroupCreateFinalActivity;
 
 public class ChatLinkActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1174,5 +1190,19 @@ public class ChatLinkActivity extends BaseFragment implements NotificationCenter
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public /* synthetic */ void lambda$linkChat$14(int i, DialogInterface dialogInterface) {
+        ConnectionsManager.getInstance(this.currentAccount).cancelRequest(i, true);
+    }
+
+
+
+
+        public /* synthetic */ void lambda$showLinkAlert$7(DialogInterface dialogInterface) {
+        this.waitingForFullChat = null;
     }
 }

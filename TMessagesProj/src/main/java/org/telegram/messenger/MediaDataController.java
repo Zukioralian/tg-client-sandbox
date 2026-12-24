@@ -113,6 +113,65 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.a4;
+import org.telegram.ui.Opexgram.ab;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.bw0;
+import org.telegram.ui.Opexgram.d7;
+import org.telegram.ui.Opexgram.dz;
+import org.telegram.ui.Opexgram.fi1;
+import org.telegram.ui.Opexgram.fy2;
+import org.telegram.ui.Opexgram.g33;
+import org.telegram.ui.Opexgram.g40;
+import org.telegram.ui.Opexgram.gc3;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.ic3;
+import org.telegram.ui.Opexgram.j43;
+import org.telegram.ui.Opexgram.l15;
+import org.telegram.ui.Opexgram.m15;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.mc3;
+import org.telegram.ui.Opexgram.me1;
+import org.telegram.ui.Opexgram.mo;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.n15;
+import org.telegram.ui.Opexgram.nb4;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oo;
+import org.telegram.ui.Opexgram.p20;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.qu5;
+import org.telegram.ui.Opexgram.rk0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.s23;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.ua3;
+import org.telegram.ui.Opexgram.vu5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wb3;
+import org.telegram.ui.Opexgram.wq2;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.xz;
+import org.telegram.ui.Opexgram.yz4;
+import java.io.Serializable;
+import org.telegram.messenger.Emoji;
+import org.telegram.messenger.MediaDataController;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.Timer;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Opexgram.fb3;
+import org.telegram.ui.Opexgram.kc3;
+import org.telegram.ui.Opexgram.la3;
+import org.telegram.ui.Opexgram.lc3;
+import org.telegram.ui.Opexgram.na3;
+import org.telegram.ui.Opexgram.va3;
+import org.telegram.ui.Opexgram.wa3;
+import org.telegram.ui.Opexgram.jb3;
 
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {
@@ -10465,5 +10524,989 @@ public class MediaDataController extends BaseController {
                 callback.run(new ArrayList<>());
             }
         });
+    }
+
+
+    public /* synthetic */ void lambda$saveToRingtones$206(TLRPC.Document document, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new wr2(this, tLObject, document, false, (byte) 29));
+    }
+
+
+    public /* synthetic */ void lambda$removeRecentGif$24(TLRPC.TL_messages_saveGif tL_messages_saveGif, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null || !FileRefController.isFileRefError(tL_error.text)) {
+            return;
+        }
+        getFileRefController().requestReference("gif", tL_messages_saveGif);
+    }
+
+
+    public /* synthetic */ void lambda$loadAttachMenuBots$4(Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+        if (tLObject instanceof TLRPC.TL_attachMenuBotsNotModified) {
+            processLoadedMenuBots(null, 0L, currentTimeMillis, false);
+        } else if (tLObject instanceof TLRPC.TL_attachMenuBots) {
+            TLRPC.TL_attachMenuBots tL_attachMenuBots = (TLRPC.TL_attachMenuBots) tLObject;
+            processLoadedMenuBots(tL_attachMenuBots, tL_attachMenuBots.hash, currentTimeMillis, false);
+        }
+        if (runnable != null) {
+            AndroidUtilities.runOnUIThread(runnable);
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$cleanup$1() {
+        try {
+            vu5.n(ApplicationLoader.applicationContext);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$loadStickers$94(Utilities.Callback callback) {
+        if (callback != null) {
+            callback.run(null);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$putDiceStickersToCache$90(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, String str, int i) {
+        try {
+            if (tL_messages_stickerSet == null) {
+                SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("UPDATE stickers_dice SET date = ?");
+                executeFast.requery();
+                executeFast.bindInteger(1, i);
+                executeFast.step();
+                executeFast.dispose();
+                return;
+            }
+            SQLitePreparedStatement executeFast2 = getMessagesStorage().getDatabase().executeFast("REPLACE INTO stickers_dice VALUES(?, ?, ?)");
+            executeFast2.requery();
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_messages_stickerSet.getObjectSize());
+            tL_messages_stickerSet.serializeToStream(nativeByteBuffer);
+            executeFast2.bindString(1, str);
+            executeFast2.bindByteBuffer(2, nativeByteBuffer);
+            executeFast2.bindInteger(3, i);
+            executeFast2.step();
+            nativeByteBuffer.reuse();
+            executeFast2.dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$fillWithAnimatedEmoji$227(java.lang.Integer r24, java.util.ArrayList r25, boolean r26, boolean r27, java.util.ArrayList[] r28, java.lang.Runnable r29) {
+        /*
+            Method dump skipped, instructions count: 972
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MediaDataController.lambda$fillWithAnimatedEmoji$227(java.lang.Integer, java.util.ArrayList, boolean, boolean, java.util.ArrayList[], java.lang.Runnable):void");
+    }
+
+
+        public /* synthetic */ void lambda$loadHints$147(TLRPC.TL_contacts_topPeers tL_contacts_topPeers) {
+        try {
+            getMessagesStorage().getDatabase().executeFast("DELETE FROM chat_hints WHERE 1").stepThis().dispose();
+            getMessagesStorage().getDatabase().beginTransaction();
+            getMessagesStorage().putUsersAndChats(tL_contacts_topPeers.users, tL_contacts_topPeers.chats, false, false);
+            SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("REPLACE INTO chat_hints VALUES(?, ?, ?, ?)");
+            for (int i = 0; i < tL_contacts_topPeers.categories.size(); i++) {
+                TLRPC.TL_topPeerCategoryPeers tL_topPeerCategoryPeers = tL_contacts_topPeers.categories.get(i);
+                TLRPC.TopPeerCategory topPeerCategory = tL_topPeerCategoryPeers.category;
+                int i2 = topPeerCategory instanceof TLRPC.TL_topPeerCategoryBotsInline ? 1 : topPeerCategory instanceof TLRPC.TL_topPeerCategoryBotsApp ? 2 : topPeerCategory instanceof TLRPC.TL_topPeerCategoryBotsGuestChat ? 3 : 0;
+                for (int i3 = 0; i3 < tL_topPeerCategoryPeers.peers.size(); i3++) {
+                    TLRPC.TL_topPeer tL_topPeer = tL_topPeerCategoryPeers.peers.get(i3);
+                    executeFast.requery();
+                    executeFast.bindLong(1, MessageObject.getPeerId(tL_topPeer.peer));
+                    executeFast.bindInteger(2, i2);
+                    executeFast.bindDouble(3, tL_topPeer.rating);
+                    executeFast.bindInteger(4, 0);
+                    executeFast.step();
+                }
+            }
+            executeFast.dispose();
+            getMessagesStorage().getDatabase().commitTransaction();
+            AndroidUtilities.runOnUIThread(new na3(this, (byte) 6));
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$removePeer$154(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+
+
+        public /* synthetic */ void lambda$loadStickersByEmojiOrName$84(TLRPC.TL_error tL_error, TLObject tLObject, String str, boolean z) {
+        if (tLObject instanceof TLRPC.TL_messages_stickerSet) {
+            processLoadedDiceStickers(str, z, (TLRPC.TL_messages_stickerSet) tLObject, false, (int) (System.currentTimeMillis() / 1000));
+        } else {
+            processLoadedDiceStickers(str, z, null, false, (int) (System.currentTimeMillis() / 1000));
+        }
+    }
+
+
+        public static /* synthetic */ int lambda$getTextStyleRunsLegacy$181(TLRPC.MessageEntity messageEntity, TLRPC.MessageEntity messageEntity2) {
+        return Integer.compare(messageEntity.offset, messageEntity2.offset);
+    }
+
+
+        public static /* synthetic */ void lambda$loadBotInfo$200(Utilities.Callback callback) {
+        if (callback != null) {
+            callback.run(null);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$removeWebapp$153(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+
+
+        public void lambda$buildShortcuts$143(boolean r25, java.util.ArrayList r26) {
+        /*
+            Method dump skipped, instructions count: 897
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MediaDataController.lambda$buildShortcuts$143(boolean, java.util.ArrayList):void");
+    }
+
+
+        public /* synthetic */ void lambda$loadStickers$93(int r10, org.telegram.messenger.Utilities.Callback r11) {
+        /*
+            r9 = this;
+            java.lang.String r0 = "SELECT data, date, hash FROM stickers_v2 WHERE id = "
+            java.util.ArrayList r3 = new java.util.ArrayList
+            r3.<init>()
+            r1 = 0
+            r4 = 0
+            r2 = 0
+            org.telegram.messenger.MessagesStorage r6 = r9.getMessagesStorage()     // Catch: java.lang.Throwable -> L5a
+            org.telegram.SQLite.SQLiteDatabase r6 = r6.getDatabase()     // Catch: java.lang.Throwable -> L5a
+            java.lang.StringBuilder r7 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> L5a
+            r7.<init>(r0)     // Catch: java.lang.Throwable -> L5a
+            int r0 = r10 + 1
+            r7.append(r0)     // Catch: java.lang.Throwable -> L5a
+            java.lang.String r0 = r7.toString()     // Catch: java.lang.Throwable -> L5a
+            java.lang.Object[] r7 = new java.lang.Object[r1]     // Catch: java.lang.Throwable -> L5a
+            org.telegram.SQLite.SQLiteCursor r2 = r6.queryFinalized(r0, r7)     // Catch: java.lang.Throwable -> L5a
+            boolean r0 = r2.next()     // Catch: java.lang.Throwable -> L5a
+            if (r0 == 0) goto L54
+            org.telegram.tgnet.NativeByteBuffer r0 = r2.byteBufferValue(r1)     // Catch: java.lang.Throwable -> L5a
+            if (r0 == 0) goto L4b
+            int r6 = r0.readInt32(r1)     // Catch: java.lang.Throwable -> L5a
+            r7 = r1
+        L38:
+            if (r7 >= r6) goto L48
+            int r8 = r0.readInt32(r1)     // Catch: java.lang.Throwable -> L5a
+            org.telegram.tgnet.TLRPC$TL_messages_stickerSet r8 = org.telegram.tgnet.TLRPC.messages_StickerSet.TLdeserialize(r0, r8, r1)     // Catch: java.lang.Throwable -> L5a
+            r3.add(r8)     // Catch: java.lang.Throwable -> L5a
+            int r7 = r7 + 1
+            goto L38
+        L48:
+            r0.reuse()     // Catch: java.lang.Throwable -> L5a
+        L4b:
+            r0 = 1
+            int r1 = r2.intValue(r0)     // Catch: java.lang.Throwable -> L5a
+            long r4 = calcStickersHash(r3)     // Catch: java.lang.Throwable -> L5a
+        L54:
+            r2.dispose()
+        L57:
+            r6 = r4
+            r5 = r1
+            goto L61
+        L5a:
+            r0 = move-exception
+            org.telegram.messenger.FileLog.e(r0)     // Catch: java.lang.Throwable -> L6e
+            if (r2 == 0) goto L57
+            goto L54
+        L61:
+            rz r8 = new rz
+            r0 = 4
+            r8.<init>(r11, r3, r0)
+            r4 = 1
+            r1 = r9
+            r2 = r10
+            r1.processLoadedStickers(r2, r3, r4, r5, r6, r8)
+            return
+        L6e:
+            r0 = move-exception
+            r9 = r0
+            if (r2 == 0) goto L75
+            r2.dispose()
+        L75:
+            throw r9
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MediaDataController.lambda$loadStickers$93(int, org.telegram.messenger.Utilities$Callback):void");
+    }
+
+
+        public /* synthetic */ void lambda$getMediaCounts$131(long j, long j2, int i) {
+        int i2;
+        SQLiteCursor queryFinalized;
+        long j3 = j2;
+        int i3 = 9;
+        try {
+            int[] iArr = new int[9];
+            int i4 = 0;
+            iArr[0] = -1;
+            iArr[1] = -1;
+            iArr[2] = -1;
+            iArr[3] = -1;
+            iArr[4] = -1;
+            iArr[5] = -1;
+            iArr[6] = -1;
+            iArr[7] = -1;
+            int i5 = 7;
+            iArr[8] = -1;
+            int i6 = 8;
+            int[] iArr2 = new int[9];
+            iArr2[0] = -1;
+            iArr2[1] = -1;
+            iArr2[2] = -1;
+            iArr2[3] = -1;
+            iArr2[4] = -1;
+            iArr2[5] = -1;
+            iArr2[6] = -1;
+            iArr2[7] = -1;
+            iArr2[8] = -1;
+            int i7 = 6;
+            int[] iArr3 = new int[9];
+            iArr3[0] = 0;
+            iArr3[1] = 0;
+            iArr3[2] = 0;
+            iArr3[3] = 0;
+            iArr3[4] = 0;
+            iArr3[5] = 0;
+            iArr3[6] = 0;
+            iArr3[7] = 0;
+            iArr3[8] = 0;
+            if (j != 0) {
+                SQLiteDatabase database = getMessagesStorage().getDatabase();
+                Locale locale = Locale.US;
+                i2 = 4;
+                queryFinalized = database.queryFinalized("SELECT type, count, old FROM media_counts_topics WHERE uid = " + j3 + " AND topic_id = " + j, new Object[0]);
+            } else {
+                i2 = 4;
+                SQLiteDatabase database2 = getMessagesStorage().getDatabase();
+                Locale locale2 = Locale.US;
+                queryFinalized = database2.queryFinalized("SELECT type, count, old FROM media_counts_v2 WHERE uid = " + j3, new Object[0]);
+            }
+            while (queryFinalized.next()) {
+                int intValue = queryFinalized.intValue(0);
+                if (intValue >= 0 && intValue < 9) {
+                    int intValue2 = queryFinalized.intValue(1);
+                    iArr[intValue] = intValue2;
+                    iArr2[intValue] = intValue2;
+                    iArr3[intValue] = queryFinalized.intValue(2);
+                }
+            }
+            queryFinalized.dispose();
+            if (DialogObject.isEncryptedDialog(j3)) {
+                int i8 = 0;
+                while (i8 < 9) {
+                    if (iArr[i8] == -1) {
+                        SQLiteDatabase database3 = getMessagesStorage().getDatabase();
+                        Locale locale3 = Locale.US;
+                        SQLiteCursor queryFinalized2 = database3.queryFinalized("SELECT COUNT(mid) FROM media_v4 WHERE uid = " + j3 + " AND type = " + i8 + " LIMIT 1", new Object[0]);
+                        if (queryFinalized2.next()) {
+                            iArr[i8] = queryFinalized2.intValue(0);
+                        } else {
+                            iArr[i8] = 0;
+                        }
+                        queryFinalized2.dispose();
+                        putMediaCountDatabase(j3, j, i8, iArr[i8]);
+                    }
+                    i8++;
+                    j3 = j2;
+                }
+                AndroidUtilities.runOnUIThread(new va3(this, j2, j, iArr, (byte) 0));
+                return;
+            }
+            TLRPC.TL_messages_getSearchCounters tL_messages_getSearchCounters = new TLRPC.TL_messages_getSearchCounters();
+            tL_messages_getSearchCounters.peer = getMessagesController().getInputPeer(j3);
+            if (j != 0) {
+                if (j3 == getUserConfig().getClientUserId()) {
+                    tL_messages_getSearchCounters.saved_peer_id = getMessagesController().getInputPeer(j);
+                    tL_messages_getSearchCounters.flags |= 4;
+                } else {
+                    tL_messages_getSearchCounters.top_msg_id = (int) j;
+                    tL_messages_getSearchCounters.flags |= 1;
+                }
+            }
+            int i9 = 0;
+            boolean z = false;
+            while (i9 < i3) {
+                if (tL_messages_getSearchCounters.peer == null) {
+                    iArr[i9] = i4;
+                } else if (iArr[i9] == -1 || iArr3[i9] == 1) {
+                    if (i9 == 0) {
+                        tL_messages_getSearchCounters.filters.add(new TLRPC.TL_inputMessagesFilterPhotoVideo());
+                    } else if (i9 == 1) {
+                        tL_messages_getSearchCounters.filters.add(new TLRPC.TL_inputMessagesFilterDocument());
+                    } else if (i9 == 2) {
+                        tL_messages_getSearchCounters.filters.add(new TLRPC.TL_inputMessagesFilterRoundVoice());
+                    } else if (i9 == 3) {
+                        tL_messages_getSearchCounters.filters.add(new TLRPC.TL_inputMessagesFilterUrl());
+                    } else if (i9 == i2) {
+                        tL_messages_getSearchCounters.filters.add(new TLRPC.TL_inputMessagesFilterMusic());
+                    } else if (i9 == i7) {
+                        tL_messages_getSearchCounters.filters.add(new TLRPC.TL_inputMessagesFilterPhotos());
+                    } else {
+                        ArrayList<TLRPC.MessagesFilter> arrayList = tL_messages_getSearchCounters.filters;
+                        if (i9 == i5) {
+                            arrayList.add(new TLRPC.TL_inputMessagesFilterVideo());
+                        } else if (i9 == i6) {
+                            arrayList.add(new TLRPC.TL_inputMessagesFilterPoll());
+                        } else {
+                            arrayList.add(new TLRPC.TL_inputMessagesFilterGif());
+                        }
+                    }
+                    if (iArr[i9] == -1) {
+                        z = true;
+                    } else if (iArr3[i9] == 1) {
+                        iArr[i9] = -1;
+                    }
+                }
+                i9++;
+                i3 = 9;
+                i4 = 0;
+                i5 = 7;
+                i6 = 8;
+                i7 = 6;
+                i2 = 4;
+            }
+            if (!tL_messages_getSearchCounters.filters.isEmpty()) {
+                getConnectionsManager().bindRequestToGuid(getConnectionsManager().sendRequest(tL_messages_getSearchCounters, new wa3(this, iArr, j3, j, (byte) 0)), i);
+            }
+            if (z && getConnectionsManager().getConnectionState() == 3) {
+                return;
+            }
+            AndroidUtilities.runOnUIThread(new va3(this, j2, j, iArr2, (byte) 1));
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$loadStickers$98(Utilities.Callback callback) {
+        if (callback != null) {
+            callback.run(null);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$saveDraftReplyMessage$194(long j, long j2, TLRPC.Message message) {
+        TLRPC.InputReplyTo inputReplyTo;
+        String sb;
+        m33 m33Var = (m33) this.drafts.f(j);
+        TLRPC.DraftMessage draftMessage = m33Var != null ? (TLRPC.DraftMessage) m33Var.f(j2) : null;
+        if (draftMessage == null || (inputReplyTo = draftMessage.reply_to) == null || inputReplyTo.reply_to_msg_id != message.id) {
+            return;
+        }
+        m33 m33Var2 = (m33) this.draftMessages.f(j);
+        if (m33Var2 == null) {
+            m33Var2 = new m33();
+            this.draftMessages.k(j, m33Var2);
+        }
+        m33Var2.k(j2, message);
+        SerializedData serializedData = new SerializedData(message.getObjectSize());
+        message.serializeToStream(serializedData);
+        SharedPreferences.Editor edit = this.draftPreferences.edit();
+        if (j2 == 0) {
+            sb = x93.h(j, "r_");
+        } else {
+            StringBuilder k = yz4.k(j, "rt_", "_");
+            k.append(j2);
+            sb = k.toString();
+        }
+        edit.putString(sb, Utilities.bytesToHex(serializedData.toByteArray())).commit();
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.newDraftReceived, Long.valueOf(j));
+        serializedData.cleanup();
+    }
+
+
+        public /* synthetic */ void lambda$broadcastPinnedMessage$167(ArrayList arrayList, boolean z, ArrayList arrayList2) {
+        getMessagesController().putUsers(arrayList, z);
+        getMessagesController().putChats(arrayList2, z);
+    }
+
+
+        public static /* synthetic */ int lambda$increaseInlineRating$150(TLRPC.TL_topPeer tL_topPeer, TLRPC.TL_topPeer tL_topPeer2) {
+        double d = tL_topPeer.rating;
+        double d2 = tL_topPeer2.rating;
+        if (d > d2) {
+            return -1;
+        }
+        return d < d2 ? 1 : 0;
+    }
+
+
+        public /* synthetic */ void lambda$toggleStickerSetInternal$117(TLRPC.StickerSet stickerSet, int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new ua3((Object) this, (Object) stickerSet, i, (byte) 3));
+    }
+
+
+        public /* synthetic */ void lambda$loadPinnedMessages$163(long j, long j2, ArrayList arrayList) {
+        loadPinnedMessageInternal(j, j2, arrayList, false);
+    }
+
+
+        public /* synthetic */ void lambda$loadSavedReactions$241(TLRPC.TL_error tL_error, TLObject tLObject, SharedPreferences sharedPreferences) {
+        if (tL_error == null && (tLObject instanceof TLRPC.TL_messages_reactions)) {
+            TLRPC.TL_messages_reactions tL_messages_reactions = (TLRPC.TL_messages_reactions) tLObject;
+            this.savedReactions.clear();
+            this.savedReactions.addAll(tL_messages_reactions.reactions);
+            saveReactionsToPref(sharedPreferences, tL_messages_reactions.hash, tL_messages_reactions.reactions);
+            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.savedReactionTagsUpdate, 0L);
+        }
+        this.loadingSavedReactions = false;
+    }
+
+
+        public /* synthetic */ void lambda$processLoadStickersResponse$73(TLObject tLObject, ArrayList arrayList, int i, m33 m33Var, TLRPC.StickerSet stickerSet, TLRPC.TL_messages_allStickers tL_messages_allStickers, int i2) {
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
+        arrayList.set(i, tL_messages_stickerSet);
+        m33Var.k(stickerSet.id, tL_messages_stickerSet);
+        if (m33Var.m() == tL_messages_allStickers.sets.size()) {
+            int i3 = 0;
+            while (i3 < arrayList.size()) {
+                if (arrayList.get(i3) == null) {
+                    arrayList.remove(i3);
+                    i3--;
+                }
+                i3++;
+            }
+            processLoadedStickers(i2, arrayList, false, (int) (System.currentTimeMillis() / 1000), tL_messages_allStickers.hash2);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$markFeaturedStickersByIdAsRead$66(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+
+
+        public /* synthetic */ void lambda$loadBotKeyboard$198(MessagesStorage.TopicKey topicKey, boolean z) {
+        SQLiteCursor queryFinalized;
+        TLRPC.Message message;
+        NativeByteBuffer byteBufferValue;
+        try {
+            if (topicKey.topicId != 0) {
+                SQLiteDatabase database = getMessagesStorage().getDatabase();
+                Locale locale = Locale.US;
+                queryFinalized = database.queryFinalized("SELECT info FROM bot_keyboard_topics WHERE uid = " + topicKey.dialogId + " AND tid = " + topicKey.topicId, new Object[0]);
+            } else {
+                SQLiteDatabase database2 = getMessagesStorage().getDatabase();
+                Locale locale2 = Locale.US;
+                queryFinalized = database2.queryFinalized("SELECT info FROM bot_keyboard WHERE uid = " + topicKey.dialogId, new Object[0]);
+            }
+            if (!queryFinalized.next() || queryFinalized.isNull(0) || (byteBufferValue = queryFinalized.byteBufferValue(0)) == null) {
+                message = null;
+            } else {
+                message = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                byteBufferValue.reuse();
+            }
+            queryFinalized.dispose();
+            if (message != null || z) {
+                AndroidUtilities.runOnUIThread(new fb3(this, message, topicKey));
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public static /* synthetic */ int lambda$static$160(TLRPC.MessageEntity messageEntity, TLRPC.MessageEntity messageEntity2) {
+        int i = messageEntity.offset;
+        int i2 = messageEntity2.offset;
+        if (i > i2) {
+            return 1;
+        }
+        return i < i2 ? -1 : 0;
+    }
+
+
+        public static /* synthetic */ int lambda$increaseWebappRating$151(TLRPC.TL_topPeer tL_topPeer, TLRPC.TL_topPeer tL_topPeer2) {
+        double d = tL_topPeer.rating;
+        double d2 = tL_topPeer2.rating;
+        if (d > d2) {
+            return -1;
+        }
+        return d < d2 ? 1 : 0;
+    }
+
+
+        public /* synthetic */ void lambda$processLoadedStickers$106(int i, int i2) {
+        this.loadDate[i] = i2;
+    }
+
+
+        public static /* synthetic */ void lambda$markFeaturedStickersAsRead$65(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+
+
+        public static /* synthetic */ void lambda$loadStickers$99(Utilities.Callback callback) {
+        if (callback != null) {
+            callback.run(null);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$removeInline$152(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+
+
+        public static /* synthetic */ TLRPC.MessageEntity lambda$getEntities$184(Void r0) {
+        return new TLRPC.TL_messageEntitySpoiler();
+    }
+
+
+        public static /* synthetic */ int lambda$increasePeerRaiting$155(TLRPC.TL_topPeer tL_topPeer, TLRPC.TL_topPeer tL_topPeer2) {
+        double d = tL_topPeer.rating;
+        double d2 = tL_topPeer2.rating;
+        if (d > d2) {
+            return -1;
+        }
+        return d < d2 ? 1 : 0;
+    }
+
+
+        public /* synthetic */ void lambda$updateEmojiStatuses$236(int i, TL_account.TL_emojiStatuses tL_emojiStatuses) {
+        try {
+            getMessagesStorage().getDatabase().executeFast("DELETE FROM emoji_statuses WHERE type = " + i).stepThis().dispose();
+            SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("INSERT INTO emoji_statuses VALUES(?, ?)");
+            executeFast.requery();
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_emojiStatuses.getObjectSize());
+            tL_emojiStatuses.serializeToStream(nativeByteBuffer);
+            executeFast.bindByteBuffer(1, nativeByteBuffer);
+            executeFast.bindInteger(2, i);
+            executeFast.step();
+            nativeByteBuffer.reuse();
+            executeFast.dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        this.emojiStatusesFetching[i] = false;
+    }
+
+
+        public static /* synthetic */ int lambda$getTextStyleRunsSafe$180(TLRPC.MessageEntity messageEntity, TLRPC.MessageEntity messageEntity2) {
+        int i = messageEntity.offset;
+        int i2 = messageEntity2.offset;
+        if (i > i2) {
+            return 1;
+        }
+        return i < i2 ? -1 : 0;
+    }
+
+
+        public static /* synthetic */ void lambda$loadStickers$95(Utilities.Callback callback) {
+        if (callback != null) {
+            callback.run(null);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadHints$148(TLRPC.contacts_TopPeers contacts_toppeers, TLRPC.TL_error tL_error) {
+        if (!(contacts_toppeers instanceof TLRPC.TL_contacts_topPeers)) {
+            if (contacts_toppeers instanceof TLRPC.TL_contacts_topPeersDisabled) {
+                getUserConfig().suggestContacts = false;
+                getUserConfig().lastHintsSyncTime = (int) (System.currentTimeMillis() / 1000);
+                getUserConfig().saveConfig(false);
+                clearTopPeers();
+                return;
+            }
+            return;
+        }
+        TLRPC.TL_contacts_topPeers tL_contacts_topPeers = (TLRPC.TL_contacts_topPeers) contacts_toppeers;
+        getMessagesController().putUsers(tL_contacts_topPeers.users, false);
+        getMessagesController().putChats(tL_contacts_topPeers.chats, false);
+        int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+        for (int i = 0; i < tL_contacts_topPeers.categories.size(); i++) {
+            TLRPC.TL_topPeerCategoryPeers tL_topPeerCategoryPeers = tL_contacts_topPeers.categories.get(i);
+            TLRPC.TopPeerCategory topPeerCategory = tL_topPeerCategoryPeers.category;
+            if (topPeerCategory instanceof TLRPC.TL_topPeerCategoryBotsInline) {
+                this.inlineBots = tL_topPeerCategoryPeers.peers;
+                getUserConfig().botRatingLoadTime = currentTimeMillis;
+            } else {
+                boolean z = topPeerCategory instanceof TLRPC.TL_topPeerCategoryBotsApp;
+                ArrayList<TLRPC.TL_topPeer> arrayList = tL_topPeerCategoryPeers.peers;
+                if (z) {
+                    this.webapps = arrayList;
+                    getUserConfig().webappRatingLoadTime = currentTimeMillis;
+                } else if (topPeerCategory instanceof TLRPC.TL_topPeerCategoryBotsGuestChat) {
+                    this.guestBots = arrayList;
+                    getUserConfig().botGuestRatingLoadTime = currentTimeMillis;
+                } else {
+                    this.hints = arrayList;
+                    long clientUserId = getUserConfig().getClientUserId();
+                    int i2 = 0;
+                    while (true) {
+                        if (i2 >= this.hints.size()) {
+                            break;
+                        }
+                        if (this.hints.get(i2).peer.user_id == clientUserId) {
+                            this.hints.remove(i2);
+                            break;
+                        }
+                        i2++;
+                    }
+                    getUserConfig().ratingLoadTime = (int) (System.currentTimeMillis() / 1000);
+                }
+            }
+        }
+        getUserConfig().saveConfig(false);
+        buildShortcuts();
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadHints, new Object[0]);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadInlineHints, new Object[0]);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadGuestBotHints, new Object[0]);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadWebappsHints, new Object[0]);
+        getMessagesStorage().getStorageQueue().postRunnable(new s23((Object) this, (Object) tL_contacts_topPeers, (byte) 15));
+    }
+
+
+        public static /* synthetic */ void lambda$getAnimatedEmojiByKeywords$218(String str, ArrayList arrayList, ArrayList arrayList2, Utilities.Callback callback) {
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = new ArrayList();
+        String lowerCase = str.toLowerCase();
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords != null) {
+                ArrayList<TLRPC.TL_stickerKeyword> arrayList5 = ((TLRPC.TL_messages_stickerSet) arrayList.get(i)).keywords;
+                for (int i2 = 0; i2 < arrayList5.size(); i2++) {
+                    for (int i3 = 0; i3 < arrayList5.get(i2).keyword.size(); i3++) {
+                        String str2 = arrayList5.get(i2).keyword.get(i3);
+                        if (lowerCase.equals(str2)) {
+                            arrayList3.add(Long.valueOf(arrayList5.get(i2).document_id));
+                        } else if (lowerCase.contains(str2) || str2.contains(lowerCase)) {
+                            arrayList4.add(Long.valueOf(arrayList5.get(i2).document_id));
+                        }
+                    }
+                }
+            }
+        }
+        for (int i4 = 0; i4 < arrayList2.size(); i4++) {
+            if ((arrayList2.get(i4) instanceof TLRPC.TL_stickerSetFullCovered) && ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords != null) {
+                ArrayList<TLRPC.TL_stickerKeyword> arrayList6 = ((TLRPC.TL_stickerSetFullCovered) arrayList2.get(i4)).keywords;
+                for (int i5 = 0; i5 < arrayList6.size(); i5++) {
+                    for (int i6 = 0; i6 < arrayList6.get(i5).keyword.size(); i6++) {
+                        String str3 = arrayList6.get(i5).keyword.get(i6);
+                        if (lowerCase.equals(str3)) {
+                            arrayList3.add(Long.valueOf(arrayList6.get(i5).document_id));
+                        } else if (lowerCase.contains(str3) || str3.contains(lowerCase)) {
+                            arrayList4.add(Long.valueOf(arrayList6.get(i5).document_id));
+                        }
+                    }
+                }
+            }
+        }
+        arrayList3.addAll(arrayList4);
+        if (callback != null) {
+            callback.run(arrayList3);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$saveReplyMessages$178(boolean z, ArrayList arrayList, m33 m33Var) {
+        SQLitePreparedStatement executeFast;
+        SQLitePreparedStatement executeFast2;
+        ArrayList arrayList2;
+        try {
+            getMessagesStorage().getDatabase().beginTransaction();
+            if (z) {
+                executeFast = getMessagesStorage().getDatabase().executeFast("UPDATE scheduled_messages_v2 SET replydata = ?, reply_to_message_id = ? WHERE mid = ? AND uid = ?");
+                executeFast2 = null;
+            } else {
+                executeFast = getMessagesStorage().getDatabase().executeFast("UPDATE messages_v2 SET replydata = ?, reply_to_message_id = ? WHERE mid = ? AND uid = ?");
+                executeFast2 = getMessagesStorage().getDatabase().executeFast("UPDATE messages_topics SET replydata = ?, reply_to_message_id = ? WHERE mid = ? AND uid = ?");
+            }
+            for (int i = 0; i < arrayList.size(); i++) {
+                TLRPC.Message message = (TLRPC.Message) arrayList.get(i);
+                SparseArray sparseArray = (SparseArray) m33Var.f(MessageObject.getDialogId(message));
+                if (sparseArray != null && (arrayList2 = (ArrayList) sparseArray.get(message.id)) != null) {
+                    MessageObject.normalizeFlags(message);
+                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
+                    message.serializeToStream(nativeByteBuffer);
+                    for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+                        MessageObject messageObject = (MessageObject) arrayList2.get(i2);
+                        int i3 = 0;
+                        while (i3 < 2) {
+                            SQLitePreparedStatement sQLitePreparedStatement = i3 == 0 ? executeFast : executeFast2;
+                            if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.requery();
+                                sQLitePreparedStatement.bindByteBuffer(1, nativeByteBuffer);
+                                sQLitePreparedStatement.bindInteger(2, message.id);
+                                sQLitePreparedStatement.bindInteger(3, messageObject.getId());
+                                sQLitePreparedStatement.bindLong(4, messageObject.getDialogId());
+                                sQLitePreparedStatement.step();
+                            }
+                            i3++;
+                        }
+                    }
+                    nativeByteBuffer.reuse();
+                }
+            }
+            executeFast.dispose();
+            if (executeFast2 != null) {
+                executeFast2.dispose();
+            }
+            getMessagesStorage().getDatabase().commitTransaction();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$fillWithAnimatedEmoji$230(boolean[] zArr, Runnable runnable) {
+        if (zArr[0]) {
+            return;
+        }
+        runnable.run();
+        zArr[0] = true;
+    }
+
+
+        public /* synthetic */ void lambda$loadArchivedStickersCount$71(TLRPC.TL_error tL_error, TLObject tLObject, int i) {
+        if (tL_error == null) {
+            TLRPC.TL_messages_archivedStickers tL_messages_archivedStickers = (TLRPC.TL_messages_archivedStickers) tLObject;
+            this.archivedStickersCount[i] = tL_messages_archivedStickers.count;
+            MessagesController.getNotificationsSettings(this.currentAccount).edit().putInt(rq5.o(i, "archivedStickersCount"), tL_messages_archivedStickers.count).commit();
+            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.archivedStickersCountDidLoad, Integer.valueOf(i));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$fillWithAnimatedEmoji$229(boolean[] zArr, ArrayList[] arrayListArr, Runnable runnable) {
+        loadStickers(5, true, false, false, new gj(zArr, arrayListArr, runnable, (byte) 22));
+    }
+
+
+        public static /* synthetic */ void lambda$getEmojiSuggestions$224(CountDownLatch countDownLatch, KeywordResultCallback keywordResultCallback, ArrayList arrayList, String str) {
+        if (countDownLatch == null) {
+            AndroidUtilities.runOnUIThread(new kc3(keywordResultCallback, arrayList, str, (byte) 1));
+        } else {
+            keywordResultCallback.run(arrayList, str);
+            countDownLatch.countDown();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$putPremiumPromoToCache$10(TLRPC.TL_help_premiumPromo tL_help_premiumPromo, int i) {
+        try {
+            if (tL_help_premiumPromo == null) {
+                SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("UPDATE premium_promo SET date = ?");
+                executeFast.requery();
+                executeFast.bindInteger(1, i);
+                executeFast.step();
+                executeFast.dispose();
+                return;
+            }
+            getMessagesStorage().getDatabase().executeFast("DELETE FROM premium_promo").stepThis().dispose();
+            SQLitePreparedStatement executeFast2 = getMessagesStorage().getDatabase().executeFast("REPLACE INTO premium_promo VALUES(?, ?)");
+            executeFast2.requery();
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_help_premiumPromo.getObjectSize());
+            tL_help_premiumPromo.serializeToStream(nativeByteBuffer);
+            executeFast2.bindByteBuffer(1, nativeByteBuffer);
+            executeFast2.bindInteger(2, i);
+            executeFast2.step();
+            nativeByteBuffer.reuse();
+            executeFast2.dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadGroupStickerSet$44(TLRPC.StickerSet stickerSet) {
+        TLRPC.StickerSet stickerSet2;
+        NativeByteBuffer byteBufferValue;
+        try {
+            SQLiteCursor queryFinalized = getMessagesStorage().getDatabase().queryFinalized("SELECT document FROM web_recent_v3 WHERE id = 's_" + stickerSet.id + "'", new Object[0]);
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = null;
+            if (queryFinalized.next() && !queryFinalized.isNull(0) && (byteBufferValue = queryFinalized.byteBufferValue(0)) != null) {
+                tL_messages_stickerSet = TLRPC.messages_StickerSet.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                byteBufferValue.reuse();
+            }
+            queryFinalized.dispose();
+            if (tL_messages_stickerSet == null || (stickerSet2 = tL_messages_stickerSet.set) == null || stickerSet2.hash != stickerSet.hash) {
+                loadGroupStickerSet(stickerSet, false);
+            }
+            if (tL_messages_stickerSet == null || tL_messages_stickerSet.set == null) {
+                return;
+            }
+            AndroidUtilities.runOnUIThread(new la3(this, tL_messages_stickerSet, (byte) 1));
+        } catch (Throwable th) {
+            FileLog.e(th);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$toggleStickerSetInternal$116(TLRPC.StickerSet stickerSet, int i) {
+        this.removingStickerSetsUndos.l(stickerSet.id);
+        loadStickers(i, false, true, false, new lc3(this, stickerSet, (byte) 1));
+    }
+
+
+        public static /* synthetic */ TLRPC.MessageEntity lambda$getEntities$185(Void r0) {
+        return new TLRPC.TL_messageEntityStrike();
+    }
+
+
+        public /* synthetic */ void lambda$loadStickers$97(int i, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (!(tLObject instanceof TLRPC.TL_messages_stickerSet)) {
+            processLoadedStickers(i, null, false, (int) (System.currentTimeMillis() / 1000), 0L, new dz(callback, (byte) 16));
+            return;
+        }
+        ArrayList<TLRPC.TL_messages_stickerSet> arrayList = new ArrayList<>();
+        arrayList.add((TLRPC.TL_messages_stickerSet) tLObject);
+        processLoadedStickers(i, arrayList, false, (int) (System.currentTimeMillis() / 1000), calcStickersHash(arrayList), new dz(callback, (byte) 15));
+    }
+
+
+        public /* synthetic */ void lambda$getEmojiSuggestions$221(String[] strArr, KeywordResultCallback keywordResultCallback, ArrayList arrayList) {
+        for (String str : strArr) {
+            if (this.currentFetchingEmoji.get(str) != null) {
+                return;
+            }
+        }
+        keywordResultCallback.run(arrayList, null);
+    }
+
+
+        public /* synthetic */ void lambda$removeMultipleStickerSets$110(boolean[] zArr, ArrayList arrayList, int i, int[] iArr) {
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            markSetUninstalling(((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.id, false);
+            ((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.archived = false;
+            this.stickerSets[i].add(iArr[i2], (TLRPC.TL_messages_stickerSet) arrayList.get(i2));
+            this.stickerSetsById.k(((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.id, (TLRPC.TL_messages_stickerSet) arrayList.get(i2));
+            this.installedStickerSetsById.k(((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.id, (TLRPC.TL_messages_stickerSet) arrayList.get(i2));
+            this.stickerSetsByName.put(((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.short_name, (TLRPC.TL_messages_stickerSet) arrayList.get(i2));
+            this.removingStickerSetsUndos.l(((TLRPC.TL_messages_stickerSet) arrayList.get(i2)).set.id);
+        }
+        ArrayList<TLRPC.TL_messages_stickerSet> arrayList2 = this.stickerSets[i];
+        int i3 = this.loadDate[i];
+        long[] jArr = this.loadHash;
+        long calcStickersHash = calcStickersHash(arrayList2);
+        jArr[i] = calcStickersHash;
+        putStickersToCache(i, arrayList2, i3, calcStickersHash);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.stickersDidLoad, Integer.valueOf(i), Boolean.TRUE);
+    }
+
+
+        public static /* synthetic */ void lambda$loadStickers$96(Utilities.Callback callback) {
+        if (callback != null) {
+            callback.run(null);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadReplyMessagesForMessages$170(Timer.Task task, long j, ArrayList arrayList) {
+        Timer.done(task);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.replyMessagesDidLoad, Long.valueOf(j), arrayList, null);
+    }
+
+
+        public /* synthetic */ void lambda$loadAvatarConstructor$243(TLObject tLObject, SharedPreferences sharedPreferences, boolean z) {
+        if (tLObject instanceof TLRPC.TL_emojiList) {
+            SerializedData serializedData = new SerializedData(tLObject.getObjectSize());
+            tLObject.serializeToStream(serializedData);
+            SharedPreferences.Editor edit = sharedPreferences.edit();
+            if (z) {
+                this.profileAvatarConstructorDefault = (TLRPC.TL_emojiList) tLObject;
+                edit.putString("profile", Utilities.bytesToHex(serializedData.toByteArray()));
+                edit.putLong("profile_last_check", System.currentTimeMillis());
+            } else {
+                this.groupAvatarConstructorDefault = (TLRPC.TL_emojiList) tLObject;
+                edit.putString("group", Utilities.bytesToHex(serializedData.toByteArray()));
+                edit.putLong("group_last_check", System.currentTimeMillis());
+            }
+            edit.apply();
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$loadReplyMessagesForMessages$172(AtomicInteger atomicInteger, Runnable runnable) {
+        if (atomicInteger.decrementAndGet() != 0 || runnable == null) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(runnable);
+    }
+
+
+        public static /* synthetic */ void lambda$saveDraft$190(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+
+
+        public /* synthetic */ void lambda$clearBotKeyboard$195(ArrayList arrayList, MessagesStorage.TopicKey topicKey) {
+        if (arrayList == null) {
+            if (topicKey != null) {
+                this.botKeyboards.remove(topicKey);
+                this.botDialogKeyboards.l(topicKey.dialogId);
+                getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.botKeyboardDidLoad, null, topicKey);
+                return;
+            }
+            return;
+        }
+        for (int i = 0; i < arrayList.size(); i++) {
+            int intValue = ((Integer) arrayList.get(i)).intValue();
+            long j = intValue;
+            MessagesStorage.TopicKey topicKey2 = (MessagesStorage.TopicKey) this.botKeyboardsByMids.f(j);
+            if (topicKey2 != null) {
+                this.botKeyboards.remove(topicKey2);
+                ArrayList arrayList2 = (ArrayList) this.botDialogKeyboards.f(topicKey2.dialogId);
+                if (arrayList2 != null) {
+                    int i2 = 0;
+                    while (i2 < arrayList2.size()) {
+                        TLRPC.Message message = (TLRPC.Message) arrayList2.get(i2);
+                        if (message == null || message.id == intValue) {
+                            arrayList2.remove(i2);
+                            i2--;
+                        }
+                        i2++;
+                    }
+                    if (arrayList2.isEmpty()) {
+                        this.botDialogKeyboards.l(topicKey2.dialogId);
+                    }
+                }
+                this.botKeyboardsByMids.l(j);
+                getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.botKeyboardDidLoad, null, topicKey2);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$saveToRingtones$205(TLObject tLObject, TLRPC.Document document) {
+        if (tLObject != null) {
+            boolean z = tLObject instanceof TL_account.TL_savedRingtoneConverted;
+            RingtoneDataStore ringtoneDataStore = this.ringtoneDataStore;
+            if (z) {
+                ringtoneDataStore.addTone(((TL_account.TL_savedRingtoneConverted) tLObject).document);
+            } else {
+                ringtoneDataStore.addTone(document);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processLoadedDiceStickers$88(String str, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        this.diceStickerSetsByEmoji.put(str, tL_messages_stickerSet);
+        this.diceEmojiStickerSetsById.k(tL_messages_stickerSet.set.id, str);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.diceStickersDidLoad, str);
+    }
+
+
+        public void lambda$verifyAnimatedStickerMessage$68(TLRPC.Message message, String str) {
+        ArrayList<TLRPC.Message> arrayList = this.verifyingMessages.get(str);
+        if (arrayList == null) {
+            arrayList = new ArrayList<>();
+            this.verifyingMessages.put(str, arrayList);
+        }
+        arrayList.add(message);
+        TLRPC.TL_messages_getStickerSet tL_messages_getStickerSet = new TLRPC.TL_messages_getStickerSet();
+        tL_messages_getStickerSet.stickerset = MessageObject.getInputStickerSet(message);
+        getConnectionsManager().sendRequest(tL_messages_getStickerSet, new jb3(this, str, (byte) 0));
     }
 }

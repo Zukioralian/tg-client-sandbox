@@ -28,7 +28,7 @@ public final class oe2 {
     }
 
     public static pz4 d(by3 by3Var, String str) {
-        for (Map.Entry entry : by3Var.a().entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) by3Var.a()).entrySet()) {
             if (entry.getValue() instanceof Set) {
                 Iterator it = ((Set) entry.getValue()).iterator();
                 while (it.hasNext()) {
@@ -66,7 +66,7 @@ public final class oe2 {
         ArrayList arrayList;
         arrayList = new ArrayList();
         String c2 = c(System.currentTimeMillis());
-        for (Map.Entry entry : ((Map) mw7.a(new f91(this.a, null, (byte) 1))).entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) ((Map) mw7.a(new f91(this.a, null, (byte) 1)))).entrySet()) {
             if (entry.getValue() instanceof Set) {
                 HashSet hashSet = new HashSet((Set) entry.getValue());
                 hashSet.remove(c2);

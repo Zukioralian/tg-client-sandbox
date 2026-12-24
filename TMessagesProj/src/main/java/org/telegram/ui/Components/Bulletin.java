@@ -88,6 +88,7 @@ import org.telegram.ui.ViewPagerActivity;
 import java.lang.annotation.Retention;
 import java.util.ArrayList;
 import java.util.List;
+import org.telegram.ui.Opexgram.im1;
 
 public class Bulletin {
 
@@ -2690,6 +2691,19 @@ public class Bulletin {
             public void updateLayout() {
                 BulletinWindow.this.getWindow().setAttributes(params);
             }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$show$0(im1 im1Var, float f, float f2) {
+        this.lastBottomOffset = (int) f;
+        updatePosition();
+    }
+
+
+        public /* synthetic */ void lambda$show$1(im1 im1Var, boolean z, float f, float f2) {
+        if (this.bottomOffsetSpring == im1Var) {
+            this.bottomOffsetSpring = null;
         }
     }
 }

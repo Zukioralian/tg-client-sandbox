@@ -45,6 +45,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.fl5;
 
 @SuppressLint("ViewConstructor")
 public class SearchDownloadsContainer extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
@@ -809,5 +810,26 @@ public class SearchDownloadsContainer extends FrameLayout implements Notificatio
                     parentFragment.presentFragment(new PremiumPreviewFragment(isUpload ? "upload_speed" : "download_speed"));
                 }), boldN)
         ).setDuration(8000).show(false);
+    }
+
+
+        public /* synthetic */ void lambda$checkFilesExist$3() {
+        ArrayList<MessageObject> arrayList = new ArrayList<>();
+        ArrayList<MessageObject> arrayList2 = new ArrayList<>();
+        ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = new ArrayList();
+        FileLoader.getInstance(this.currentAccount).getCurrentLoadingFiles(arrayList);
+        FileLoader.getInstance(this.currentAccount).getRecentLoadingFiles(arrayList2);
+        for (int i = 0; i < arrayList.size(); i++) {
+            if (FileLoader.getInstance(this.currentAccount).getPathToMessage(arrayList.get(i).messageOwner).exists()) {
+                arrayList3.add(arrayList.get(i));
+            }
+        }
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            if (!FileLoader.getInstance(this.currentAccount).getPathToMessage(arrayList2.get(i2).messageOwner).exists()) {
+                arrayList4.add(arrayList2.get(i2));
+            }
+        }
+        AndroidUtilities.runOnUIThread(new fl5(this, arrayList3, arrayList4, (byte) 1));
     }
 }

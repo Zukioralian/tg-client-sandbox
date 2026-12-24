@@ -46,6 +46,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import org.telegram.ui.Opexgram.pu1;
 
 public class StoryPrivacySelector extends View {
 
@@ -501,5 +502,10 @@ public class StoryPrivacySelector extends View {
         } else {
             entry.period = 86400;
         }
+    }
+
+
+        public static /* synthetic */ void lambda$getSaved$5(MessagesStorage messagesStorage, HashSet hashSet, int i) {
+        AndroidUtilities.runOnUIThread(new pu1(i, messagesStorage.getUsers(new ArrayList<>(hashSet))));
     }
 }

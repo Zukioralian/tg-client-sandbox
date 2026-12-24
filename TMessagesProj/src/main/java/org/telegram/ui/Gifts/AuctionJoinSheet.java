@@ -76,6 +76,23 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import org.telegram.ui.Stories.recorder.HintView2;
 
 import java.util.ArrayList;
+import android.graphics.Paint;
+import org.telegram.ui.Opexgram.d0;
+import org.telegram.ui.Opexgram.g;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.ii;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p8;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w;
+import org.telegram.ui.Opexgram.wl;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.SimpleTextView;
+import org.telegram.ui.Gifts.AuctionJoinSheet;
+import org.telegram.ui.Gifts.GiftSheet;
+import org.telegram.ui.Opexgram.nb;
 
 public class AuctionJoinSheet extends BottomSheetWithRecyclerListView implements GiftAuctionController.OnAuctionUpdateListener {
     private final TL_stars.StarGift starGift;
@@ -742,5 +759,47 @@ public class AuctionJoinSheet extends BottomSheetWithRecyclerListView implements
             .setNegativeButton(getString(R.string.Cancel), null)
             .create()
             .show();
+    }
+
+
+public static void D0(org.telegram.ui.Gifts.AuctionJoinSheet p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
+    }
+
+
+        public /* synthetic */ void lambda$new$2(HintView2[] hintView2Arr, FrameLayout frameLayout, View view, CharSequence charSequence) {
+        ButtonSpan buttonSpan;
+        HintView2 hintView2 = hintView2Arr[0];
+        if (hintView2 != null) {
+            hintView2.hide();
+        }
+        CharSequence replaceTags = AndroidUtilities.replaceTags(charSequence);
+        float x = ((View) ((View) view.getParent()).getParent()).getX() + ((View) view.getParent()).getX() + view.getX();
+        float y = ((View) ((View) view.getParent()).getParent()).getY() + ((View) view.getParent()).getY() + view.getY();
+        if (view instanceof ButtonSpan.TextViewButtons) {
+            Layout layout = ((ButtonSpan.TextViewButtons) view).getLayout();
+            CharSequence text = layout.getText();
+            if (text instanceof Spanned) {
+                Spanned spanned = (Spanned) text;
+                ButtonSpan[] buttonSpanArr = (ButtonSpan[]) spanned.getSpans(0, text.length(), ButtonSpan.class);
+                if (buttonSpanArr.length > 0 && (buttonSpan = buttonSpanArr[0]) != null) {
+                    x += layout.getPrimaryHorizontal(spanned.getSpanStart(buttonSpan)) + (buttonSpanArr[0].getSize() / 2);
+                    y += layout.getLineTop(layout.getLineForOffset(r4));
+                }
+            }
+        }
+        HintView2 hintView22 = new HintView2(getContext(), 3);
+        hintView2Arr[0] = hintView22;
+        hintView22.setMultilineText(true);
+        hintView22.setInnerPadding(11.0f, 8.0f, 11.0f, 7.0f);
+        hintView22.setRounding(10.0f);
+        hintView22.setText(replaceTags);
+        hintView22.setOnHiddenListener(new nb(hintView22, (byte) 1));
+        hintView22.setTranslationY((-AndroidUtilities.dp(100.0f)) + y);
+        hintView22.setMaxWidthPx(AndroidUtilities.dp(300.0f));
+        hintView22.setPadding(AndroidUtilities.dp(4.0f), AndroidUtilities.dp(4.0f), AndroidUtilities.dp(4.0f), AndroidUtilities.dp(4.0f));
+        hintView22.setJointPx(0.0f, x - AndroidUtilities.dp(4.0f));
+        frameLayout.addView(hintView22, LayoutHelper.createFrame(-1, 100, 55));
+        hintView22.show();
     }
 }

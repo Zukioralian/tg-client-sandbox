@@ -9,7 +9,7 @@ public final class yr7 extends qo7 {
     /* JADX WARN: Multi-variable type inference failed */
     public yr7(int i, int i2, Object[] objArr) {
         this.c = objArr;
-        this.d = i;
+        this.d = i != 0;
         this.e = i2;
     }
 

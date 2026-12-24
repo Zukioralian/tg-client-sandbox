@@ -8,6 +8,8 @@ import androidx.annotation.UiThread;
 import org.telegram.ui.Components.Reactions.HwEmojis;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.i51;
+import org.telegram.ui.Opexgram.o9;
 
 public class DispatchQueuePoolBackground {
 
@@ -158,5 +160,37 @@ public class DispatchQueuePoolBackground {
             });
         });
 
+    }
+
+
+        public /* synthetic */ void lambda$execute$0(DispatchQueue dispatchQueue) {
+        this.totalTasksCount--;
+        int i = this.busyQueuesMap.get(dispatchQueue.index) - 1;
+        SparseIntArray sparseIntArray = this.busyQueuesMap;
+        if (i != 0) {
+            sparseIntArray.put(dispatchQueue.index, i);
+            return;
+        }
+        sparseIntArray.delete(dispatchQueue.index);
+        this.busyQueues.remove(dispatchQueue);
+        this.queues.add(dispatchQueue);
+    }
+
+
+        public static /* synthetic */ void lambda$finishCollectUpdateRunnables$2(ArrayList arrayList) {
+        freeCollections.add(arrayList);
+    }
+
+
+        public /* synthetic */ void lambda$execute$1(Runnable runnable, DispatchQueue dispatchQueue) {
+        runnable.run();
+        Utilities.globalQueue.postRunnable(new i51(this, dispatchQueue, (byte) 28));
+    }
+
+
+        public static /* synthetic */ void lambda$finishCollectUpdateRunnables$3(ArrayList arrayList) {
+        backgroundQueue.execute((ArrayList<Runnable>) arrayList);
+        arrayList.clear();
+        AndroidUtilities.runOnUIThread(new o9(arrayList, (byte) 4));
     }
 }

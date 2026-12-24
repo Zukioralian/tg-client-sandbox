@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import org.telegram.ui.Opexgram.o76;
 
 /**
  * Debug: widget-sandbox's attack corpus (corpus/attacks; `twidget-run --attacks` on the desktop) on the chat's
@@ -275,5 +276,10 @@ public final class WidgetAttackRunner {
             while ((n = in.read(buffer)) > 0) out.write(buffer, 0, n);
             return out.toString("UTF-8");
         }
+    }
+
+
+        public /* synthetic */ void lambda$line$5(String str) {
+        ((o76) this.progress).c(str);
     }
 }

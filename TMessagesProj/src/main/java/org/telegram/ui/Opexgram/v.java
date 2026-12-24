@@ -102,7 +102,7 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
         int i = CarAppPermissionActivity.a;
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
-        for (Map.Entry entry : ((Map) obj).entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) ((Map) obj)).entrySet()) {
             Boolean bool = (Boolean) entry.getValue();
             if (bool == null || !bool.booleanValue()) {
                 arrayList2.add((String) entry.getKey());

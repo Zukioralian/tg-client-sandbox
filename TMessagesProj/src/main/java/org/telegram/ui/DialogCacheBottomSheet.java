@@ -126,7 +126,7 @@ public class DialogCacheBottomSheet extends BottomSheetWithRecyclerListView {
         if (entities != null) {
             circleDiagramView = new StorageDiagramView(getContext(), entities.dialogId) {
                 @Override
-                protected void onAvatarClick() {
+                public void onAvatarClick() {
                     delegate.onAvatarClick();
                 }
             };
@@ -334,5 +334,29 @@ public class DialogCacheBottomSheet extends BottomSheetWithRecyclerListView {
         void onAvatarClick();
 
         void cleanupDialogFiles(CacheControlActivity.DialogFileEntities entities, StorageDiagramView.ClearViewData[] clearViewData, CacheModel cacheModel);
+    }
+
+
+        public /* synthetic */ void lambda$new$0(CacheModel cacheModel, View view) {
+        int i = 0;
+        while (true) {
+            StorageDiagramView.ClearViewData[] clearViewDataArr = this.clearViewData;
+            if (i >= clearViewDataArr.length) {
+                CheckBoxCell checkBoxCell = (CheckBoxCell) view;
+                int intValue = ((Integer) checkBoxCell.getTag()).intValue();
+                this.clearViewData[intValue].setClear(!r1.clear);
+                checkBoxCell.setChecked(this.clearViewData[intValue].clear, true);
+                cacheModel.allFilesSelcetedByType(intValue, this.clearViewData[intValue].clear);
+                this.cachedMediaLayout.update();
+                this.button.setSize(true, this.circleDiagramView.updateDescription());
+                this.circleDiagramView.update(true);
+                return;
+            }
+            StorageDiagramView.ClearViewData clearViewData = clearViewDataArr[i];
+            if (clearViewData != null) {
+                boolean z = clearViewData.clear;
+            }
+            i++;
+        }
     }
 }

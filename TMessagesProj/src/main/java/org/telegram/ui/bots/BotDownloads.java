@@ -65,6 +65,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.r43;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.v43;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.bots.BotDownloads;
 
 public class BotDownloads {
 
@@ -888,4 +900,29 @@ public class BotDownloads {
         instances.clear();
     }
 
+
+
+public static void b(org.telegram.ui.Components.AnimatedTextView p0, java.lang.String p1, java.lang.Long p2) {
+        org.telegram.ui.bots.BotDownloads.lambda$showAlert$0(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$showAlert$0(AnimatedTextView animatedTextView, String str, Long l) {
+        StringBuilder sb = new StringBuilder();
+        if (l.longValue() > 0) {
+            sb.append("~");
+            sb.append(AndroidUtilities.formatFileSize(l.longValue()));
+        }
+        String upperCase = str == null ? null : getExt(str).toUpperCase();
+        if (!TextUtils.isEmpty(upperCase)) {
+            if (sb.length() > 0) {
+                sb.append(" ");
+            }
+            sb.append(upperCase.toUpperCase());
+        }
+        if (sb.length() <= 0) {
+            sb.append(LocaleController.getString(R.string.AttachDocument));
+        }
+        animatedTextView.setText(sb);
+    }
 }

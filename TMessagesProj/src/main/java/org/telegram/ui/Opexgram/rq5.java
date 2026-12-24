@@ -31,9 +31,9 @@ public abstract /* synthetic */ class rq5 {
 
     public static void e(androidx.recyclerview.widget.RecyclerView recyclerView) {
         recyclerView.stopScroll();
-        androidx.recyclerview.widget.k layoutManager = recyclerView.getLayoutManager();
-        if (layoutManager instanceof androidx.recyclerview.widget.f) {
-            ((androidx.recyclerview.widget.f) layoutManager).scrollToPositionWithOffset(0, 0);
+        androidx.recyclerview.widget.RecyclerView.LayoutManager layoutManager = recyclerView.getLayoutManager();
+        if (layoutManager instanceof androidx.recyclerview.widget.LinearLayoutManager) {
+            ((androidx.recyclerview.widget.LinearLayoutManager) layoutManager).scrollToPositionWithOffset(0, 0);
         } else {
             recyclerView.scrollToPosition(0);
         }

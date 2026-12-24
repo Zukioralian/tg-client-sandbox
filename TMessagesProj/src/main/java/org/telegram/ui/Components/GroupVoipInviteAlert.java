@@ -45,6 +45,14 @@ import org.telegram.ui.ChatUsersActivity;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.ui1;
+import java.util.HashMap;
+import org.telegram.ui.ActionBar.BottomSheet;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class GroupVoipInviteAlert extends UsersAlertBase {
 
@@ -957,5 +965,29 @@ public class GroupVoipInviteAlert extends UsersAlertBase {
     @Override
     protected void onSearchViewTouched(MotionEvent ev, EditTextBoldCursor searchEditText) {
         delegate.needOpenSearch(ev, searchEditText);
+    }
+
+
+public static void o0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_channels_getParticipants p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.GroupVoipInviteAlert p3) {
+        p3.lambda$loadChatParticipants$4(p1, p0, p2);
+    }
+
+
+    public /* synthetic */ void lambda$loadChatParticipants$4(TLRPC.TL_channels_getParticipants tL_channels_getParticipants, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new ui1((Object) this, (Object) tL_error, (Object) tLObject, (Object) tL_channels_getParticipants, (byte) 17));
+    }
+
+
+        public /* synthetic */ void lambda$new$0(View view, int i) {
+        if (i == this.addNewRow) {
+            this.delegate.copyInviteLink();
+            lambda$new$0();
+        } else if (view instanceof ManageChatUserCell) {
+            ManageChatUserCell manageChatUserCell = (ManageChatUserCell) view;
+            if (this.invitedUsers.contains(Long.valueOf(manageChatUserCell.getUserId()))) {
+                return;
+            }
+            this.delegate.inviteUser(manageChatUserCell.getUserId());
+        }
     }
 }

@@ -25,6 +25,20 @@ import org.telegram.ui.ChatActivity;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.g40;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.oo3;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.tf4;
+import org.telegram.ui.Opexgram.w65;
+import org.telegram.ui.Opexgram.x65;
+import org.telegram.ui.Opexgram.y15;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.js3;
+import org.telegram.ui.Opexgram.v65;
 
 public class QuickRepliesController {
 
@@ -823,4 +837,254 @@ public class QuickRepliesController {
         });
     }
 
+
+
+public static void o() {
+        org.telegram.ui.Business.QuickRepliesController.lambda$deleteReplies$12();
+    }
+
+
+    public /* synthetic */ void lambda$checkLocalMessages$23() {
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+    }
+
+
+public static void z() {
+        org.telegram.ui.Business.QuickRepliesController.lambda$renameReply$10();
+    }
+
+
+public static void r() {
+        org.telegram.ui.Business.QuickRepliesController.lambda$reorder$8();
+    }
+
+
+    public static /* synthetic */ void lambda$deleteReplies$12() {
+    }
+
+
+
+
+
+    public static /* synthetic */ void lambda$renameReply$10() {
+    }
+
+
+    public static /* synthetic */ void lambda$reorder$8() {
+    }
+
+
+        public /* synthetic */ void lambda$sendQuickReplyTo$25(ArrayList arrayList, TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new v65(arrayList, tLObject, tL_error, tL_messages_sendQuickReplyMessages, this));
+    }
+
+
+        public /* synthetic */ void lambda$load$3(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new y15(this, tLObject, (byte) 29));
+    }
+
+
+        public /* synthetic */ void lambda$processUpdate$21(TLRPC.Update update) {
+        QuickReply findReply = findReply(((TL_update.TL_updateDeleteQuickReply) update).shortcut_id);
+        if (findReply != null) {
+            this.replies.remove(findReply);
+            deleteLocalReply(findReply.name);
+            int i = findReply.id;
+            MessagesStorage messagesStorage = MessagesStorage.getInstance(this.currentAccount);
+            messagesStorage.getStorageQueue().postRunnable(new js3(messagesStorage, i, (byte) 8));
+            saveToCache();
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$addReply$5(MessagesStorage messagesStorage, QuickReply quickReply) {
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            try {
+                sQLitePreparedStatement = messagesStorage.getDatabase().executeFast("REPLACE INTO business_replies VALUES(?, ?, ?, ?);");
+                sQLitePreparedStatement.requery();
+                sQLitePreparedStatement.bindInteger(1, quickReply.id);
+                sQLitePreparedStatement.bindString(2, quickReply.name);
+                sQLitePreparedStatement.bindInteger(3, quickReply.order);
+                sQLitePreparedStatement.bindInteger(4, quickReply.messagesCount);
+                sQLitePreparedStatement.step();
+                sQLitePreparedStatement.dispose();
+            } catch (Exception e) {
+                FileLog.e(e);
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+            }
+        } catch (Throwable th) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$processUpdate$19(TLRPC.Update update) {
+        TLRPC.TL_quickReply tL_quickReply = ((TL_update.TL_updateNewQuickReply) update).quick_reply;
+        QuickReply findReply = findReply(tL_quickReply.shortcut_id);
+        if (findReply != null) {
+            findReply.name = tL_quickReply.shortcut;
+            findReply.messagesCount = tL_quickReply.count;
+            findReply.topMessageId = tL_quickReply.top_message;
+            MessageObject messageObject = findReply.topMessage;
+            if (messageObject != null && messageObject.getId() != tL_quickReply.top_message) {
+                findReply.topMessage = null;
+                updateTopMessage(findReply);
+                return;
+            }
+        } else {
+            QuickReply quickReply = new QuickReply();
+            quickReply.id = tL_quickReply.shortcut_id;
+            quickReply.name = tL_quickReply.shortcut;
+            quickReply.messagesCount = tL_quickReply.count;
+            quickReply.topMessageId = tL_quickReply.top_message;
+            updateOrder();
+            this.replies.add(quickReply);
+            deleteLocalReply(quickReply.name);
+        }
+        saveToCache();
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+    }
+
+
+        public /* synthetic */ void lambda$sendQuickReplyTo$27(org.telegram.messenger.MessagesStorage r7, org.telegram.ui.Business.QuickRepliesController.QuickReply r8, org.telegram.tgnet.TLRPC.TL_messages_sendQuickReplyMessages r9) {
+        /*
+            r6 = this;
+            java.util.ArrayList r2 = new java.util.ArrayList
+            r2.<init>()
+            r1 = 0
+            org.telegram.SQLite.SQLiteDatabase r7 = r7.getDatabase()     // Catch: java.lang.Exception -> L2e java.lang.Throwable -> L46
+            java.lang.String r0 = "SELECT id FROM quick_replies_messages WHERE topic_id = ?"
+            int r3 = r8.id     // Catch: java.lang.Exception -> L2e java.lang.Throwable -> L46
+            java.lang.Integer r3 = java.lang.Integer.valueOf(r3)     // Catch: java.lang.Exception -> L2e java.lang.Throwable -> L46
+            r4 = 1
+            java.lang.Object[] r4 = new java.lang.Object[r4]     // Catch: java.lang.Exception -> L2e java.lang.Throwable -> L46
+            r5 = 0
+            r4[r5] = r3     // Catch: java.lang.Exception -> L2e java.lang.Throwable -> L46
+            org.telegram.SQLite.SQLiteCursor r1 = r7.queryFinalized(r0, r4)     // Catch: java.lang.Exception -> L2e java.lang.Throwable -> L46
+        L1c:
+            boolean r7 = r1.next()     // Catch: java.lang.Exception -> L2e java.lang.Throwable -> L46
+            if (r7 == 0) goto L35
+            int r7 = r1.intValue(r5)     // Catch: java.lang.Exception -> L2e java.lang.Throwable -> L46
+            java.lang.Integer r7 = java.lang.Integer.valueOf(r7)     // Catch: java.lang.Exception -> L2e java.lang.Throwable -> L46
+            r2.add(r7)     // Catch: java.lang.Exception -> L2e java.lang.Throwable -> L46
+            goto L1c
+        L2e:
+            r0 = move-exception
+            r7 = r0
+            org.telegram.messenger.FileLog.e(r7)     // Catch: java.lang.Throwable -> L46
+            if (r1 == 0) goto L38
+        L35:
+            r1.dispose()
+        L38:
+            oh4 r0 = new oh4
+            r5 = 21
+            r1 = r6
+            r3 = r8
+            r4 = r9
+            r0.<init>(r1, r2, r3, r4, r5)
+            org.telegram.messenger.AndroidUtilities.runOnUIThread(r0)
+            return
+        L46:
+            r0 = move-exception
+            r6 = r0
+            if (r1 == 0) goto L4d
+            r1.dispose()
+        L4d:
+            throw r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Business.QuickRepliesController.lambda$sendQuickReplyTo$27(org.telegram.messenger.MessagesStorage, org.telegram.ui.Business.QuickRepliesController$QuickReply, org.telegram.tgnet.TLRPC$TL_messages_sendQuickReplyMessages):void");
+    }
+
+
+        public /* synthetic */ void lambda$processUpdate$22(TLRPC.Update update) {
+        TL_update.TL_updateDeleteQuickReplyMessages tL_updateDeleteQuickReplyMessages = (TL_update.TL_updateDeleteQuickReplyMessages) update;
+        QuickReply findReply = findReply(tL_updateDeleteQuickReplyMessages.shortcut_id);
+        if (findReply != null) {
+            int size = findReply.messagesCount - tL_updateDeleteQuickReplyMessages.messages.size();
+            findReply.messagesCount = size;
+            if (size <= 0) {
+                this.replies.remove(findReply);
+            }
+            if (tL_updateDeleteQuickReplyMessages.messages.contains(Integer.valueOf(findReply.getTopMessageId())) || findReply.topMessage == null) {
+                findReply.topMessage = null;
+                updateTopMessage(findReply);
+            } else {
+                saveToCache();
+                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$sendQuickReplyTo$26(ArrayList arrayList, QuickReply quickReply, TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages) {
+        if (arrayList.isEmpty() || arrayList.size() < quickReply.getMessagesCount()) {
+            TLRPC.TL_messages_getQuickReplyMessages tL_messages_getQuickReplyMessages = new TLRPC.TL_messages_getQuickReplyMessages();
+            tL_messages_getQuickReplyMessages.shortcut_id = quickReply.id;
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_getQuickReplyMessages, new sa3(this, arrayList, tL_messages_sendQuickReplyMessages, (byte) 21));
+        } else {
+            tL_messages_sendQuickReplyMessages.id = arrayList;
+            for (int i = 0; i < arrayList.size(); i++) {
+                tL_messages_sendQuickReplyMessages.random_id.add(Long.valueOf(Utilities.random.nextLong()));
+            }
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_sendQuickReplyMessages, null);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$load$2(TLObject tLObject) {
+        TLRPC.Message message;
+        ArrayList arrayList = null;
+        if (tLObject instanceof TLRPC.TL_messages_quickReplies) {
+            TLRPC.TL_messages_quickReplies tL_messages_quickReplies = (TLRPC.TL_messages_quickReplies) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(tL_messages_quickReplies.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(tL_messages_quickReplies.chats, false);
+            MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(tL_messages_quickReplies.users, tL_messages_quickReplies.chats, true, true);
+            ArrayList arrayList2 = new ArrayList();
+            for (int i = 0; i < tL_messages_quickReplies.quick_replies.size(); i++) {
+                TLRPC.TL_quickReply tL_quickReply = tL_messages_quickReplies.quick_replies.get(i);
+                QuickReply quickReply = new QuickReply();
+                quickReply.id = tL_quickReply.shortcut_id;
+                quickReply.name = tL_quickReply.shortcut;
+                quickReply.messagesCount = tL_quickReply.count;
+                quickReply.topMessageId = tL_quickReply.top_message;
+                quickReply.order = i;
+                int i2 = 0;
+                while (true) {
+                    if (i2 >= tL_messages_quickReplies.messages.size()) {
+                        message = null;
+                        break;
+                    }
+                    message = tL_messages_quickReplies.messages.get(i2);
+                    if (message.id == tL_quickReply.top_message) {
+                        break;
+                    } else {
+                        i2++;
+                    }
+                }
+                if (message != null) {
+                    MessageObject messageObject = new MessageObject(this.currentAccount, message, false, true);
+                    quickReply.topMessage = messageObject;
+                    messageObject.generateThumbs(false);
+                    quickReply.topMessage.applyQuickReply(tL_quickReply.shortcut, tL_quickReply.shortcut_id);
+                }
+                arrayList2.add(quickReply);
+            }
+            arrayList = arrayList2;
+        }
+        this.loading = false;
+        if (arrayList != null) {
+            this.replies.clear();
+            this.replies.addAll(arrayList);
+        }
+        this.loaded = true;
+        saveToCache();
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+    }
 }

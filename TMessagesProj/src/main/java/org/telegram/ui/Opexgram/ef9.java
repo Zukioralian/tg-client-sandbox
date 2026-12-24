@@ -16,7 +16,7 @@ public final class ef9 {
     public final HashSet f = new HashSet();
     public final HashSet g = new HashSet();
     public final ya5 e = new ya5(Looper.getMainLooper(), (byte) 3);
-    public final sx7 d = new sx7(this, 2);
+    public final sx7 d = new sx7(this, (byte) 2);
 
     public ef9(SharedPreferences sharedPreferences, ag8 ag8Var, String str) {
         this.b = sharedPreferences;

@@ -79,7 +79,7 @@ public final /* synthetic */ class h66 implements Runnable {
                 ((SuggestEmojiView) obj).update();
                 break;
             case 11:
-                ((rb6) obj).n();
+                ((OpexgramSwipeOverlay) obj).n();
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
                 ((SwipeGestureSettingsView) obj).lambda$swapIcons$2();

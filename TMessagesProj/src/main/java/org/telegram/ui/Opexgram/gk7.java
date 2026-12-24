@@ -97,7 +97,7 @@ public final class gk7 extends xg3 {
         synchronized (this.c) {
             y03Var.b("appIdToRouteInfo has these appId route keys: ".concat(String.valueOf(this.c.keySet())), new Object[0]);
             z2 = false;
-            for (Map.Entry entry : this.c.entrySet()) {
+            for (Map.Entry entry : ((Map<?, ?>) this.c).entrySet()) {
                 String str = (String) entry.getKey();
                 xj7 xj7Var = (xj7) entry.getValue();
                 if (ch3Var.h(xj7Var.b)) {

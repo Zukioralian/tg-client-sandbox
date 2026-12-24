@@ -99,6 +99,9 @@ import org.telegram.ui.Stories.recorder.HintView2;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.os.SystemClock;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.p7;
 
 public class AIEditorAlert extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1122,7 +1125,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         applyScrolledPosition(true);
     }
 
-    private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+    public void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
         items.add(UItem.asShadow(null));
         items.add(UItem.asCustomShadow(tabsContainer));
         items.add(UItem.asShadow(null));
@@ -2391,7 +2394,42 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
                 colors.add(Theme.key_featuredStickers_addButton);
                 colors.add(Theme.key_listSelector);
             }
-        }
+
+
+                public /* synthetic */ void lambda$set$0(String str, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+                TLRPC.Document document;
+                if (tL_messages_stickerSet == null || tL_messages_stickerSet.set == null) {
+                    return;
+                }
+                String replace = str.replace("️", "");
+                int i = 0;
+                int i2 = 0;
+                while (true) {
+                    document = null;
+                    if (i2 >= tL_messages_stickerSet.packs.size()) {
+                        break;
+                    }
+                    if (tL_messages_stickerSet.packs.get(i2).documents.isEmpty() || !TextUtils.equals(tL_messages_stickerSet.packs.get(i2).emoticon.replace("️", ""), replace)) {
+                        i2++;
+                    } else {
+                        long longValue = tL_messages_stickerSet.packs.get(i2).documents.get(0).longValue();
+                        while (true) {
+                            if (i >= tL_messages_stickerSet.documents.size()) {
+                                break;
+                            }
+                            if (tL_messages_stickerSet.documents.get(i).id == longValue) {
+                                document = tL_messages_stickerSet.documents.get(i);
+                                break;
+                            }
+                            i++;
+                        }
+                    }
+                }
+                if (document != null) {
+                    this.imageView.setImage(ImageLocation.getForDocument(document), "24_24", ImageLocation.getForDocument(FileLoader.getClosestPhotoSizeWithSize(document.thumbs, 24), document), "24_24", Emoji.getEmojiDrawable(str), (Object) null);
+                }
+            }
+}
 
     }
 
@@ -2762,7 +2800,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             return adapter;
         }
 
-        private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        public void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
             items.add(UItem.asShadow(null));
             items.add(UItem.asCustomShadow(iconCell));
             items.add(UItem.asShadow(null));
@@ -2781,7 +2819,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         protected CharSequence getTitle() {
             return editing != null ? getString(R.string.AIEditorEditStyle) : getString(R.string.AIEditorNewStyle);
         }
-    
+
         private int themedGrayColor;
         @Override
         public void onThemeColorsChanged() {
@@ -2793,7 +2831,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
                     setBackgroundColor(themedGray);
                     buttonContainer.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { Theme.multAlpha(themedGray, 0.0f), themedGray, themedGray }));
                 }
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -3061,7 +3099,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             adapter.update(true);
         }
 
-        private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        public void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
             adapter.itemsOffset = 1;
             items.add(UItem.asShadow(null));
             items.add(UItem.asCustomShadow(iconCell, true));
@@ -3106,7 +3144,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         protected CharSequence getTitle() {
             return tone == null ? "" : tone.title;
         }
-    
+
         private int themedGrayColor;
         @Override
         public void onThemeColorsChanged() {
@@ -3118,7 +3156,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
                     setBackgroundColor(themedGray);
                     buttonContainer.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { Theme.multAlpha(themedGray, 0.0f), themedGray, themedGray }));
                 }
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
@@ -3137,9 +3175,260 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
                 setBackgroundColor(themedGray);
                 buttonContainer.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { Theme.multAlpha(themedGray, 0.0f), themedGray, themedGray }));
             }
-    
+
         } catch (Exception e) {
             FileLog.e(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setText$25(String str) {
+        this.from_lang = str;
+        this.adapter.update(true);
+    }
+
+
+        public /* synthetic */ void lambda$new$9(View view) {
+        runSend(0, 0, true);
+        lambda$new$0();
+    }
+
+
+        public /* synthetic */ void lambda$updateButton$18(View view) {
+        if (this.onUseRichListener != null) {
+            TL_iv.RichMessage resultRich = getResultRich();
+            if (resultRich != null) {
+                this.onUseRichListener.run(resultRich);
+            }
+        } else if (this.onUseListener != null && getResultText() != null) {
+            this.onUseListener.run(getResultText());
+        }
+        lambda$new$0();
+    }
+
+
+            public /* synthetic */ void lambda$new$0(View view) {
+            lambda$new$0();
+        }
+
+
+        public /* synthetic */ void lambda$updateButton$17(View view) {
+        AndroidUtilities.hideKeyboard(this.promptCell.editText);
+        this.promptText = this.promptCell.getText().toString();
+        updatePromptEditText();
+        updateButton(true);
+        request();
+    }
+
+
+        public /* synthetic */ void lambda$updateButton$19(View view) {
+        lambda$new$0();
+    }
+
+
+            public /* synthetic */ void lambda$new$3(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+            progress.end();
+            alertDialog.dismiss();
+            lambda$new$0();
+            MessagesController.getInstance(this.currentAccount).getTonesController().remove(this.editing);
+        }
+
+
+        public /* synthetic */ void lambda$setButtonLoading$15(boolean z) {
+        this.buttonLoadingRunnable = null;
+        this.buttonLoadingShown = z;
+        if (z) {
+            this.buttonLoadingShownAt = SystemClock.uptimeMillis();
+        }
+        this.button.setLoading(z);
+    }
+
+
+        public /* synthetic */ void lambda$ensureAlwaysCell$29(View view) {
+        if (AiAlways.get(this.currentAccount, this.dialogId) != null) {
+            AiAlways.set(this.currentAccount, this.dialogId, null);
+        } else {
+            AiAlways.Setting currentAlways = currentAlways();
+            if (currentAlways == null) {
+                AndroidUtilities.shakeViewSpring(this.alwaysCell, 4.0f);
+                return;
+            }
+            AiAlways.set(this.currentAccount, this.dialogId, currentAlways);
+        }
+        updateAlways();
+        Runnable runnable = this.onAlwaysChanged;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$selectStyle$24(TL_aicompose.AiComposeTone aiComposeTone) {
+        this.tonesController.tones.add(0, aiComposeTone);
+        updateStyles();
+        BulletinFactory.of(this.bulletinContainer, this.resourcesProvider).createEmojiBulletin(aiComposeTone.emoji_id, LocaleController.formatString(R.string.AIEditorToneCreatedTitle, aiComposeTone.title), LocaleController.getString(R.string.AIEditorToneCreatedText)).show();
+    }
+
+
+            public /* synthetic */ void lambda$new$1(View view) {
+            openIconDialog();
+        }
+
+
+        public /* synthetic */ void lambda$selectStyle$23() {
+        AndroidUtilities.showKeyboard(this.promptCell.editText);
+    }
+
+
+        public /* synthetic */ void lambda$setText$27(String str) {
+        this.from_lang = str;
+        this.adapter.update(true);
+    }
+
+
+        public static /* synthetic */ boolean lambda$onToLangMenu$30(EditTextBoldCursor editTextBoldCursor, TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 3) {
+            return false;
+        }
+        AndroidUtilities.hideKeyboard(editTextBoldCursor);
+        return true;
+    }
+
+
+        public /* synthetic */ boolean lambda$new$12(Theme.ResourcesProvider resourcesProvider, Context context, View view) {
+        if (this.editing || !hasSendResult()) {
+            return false;
+        }
+        boolean z = this.dialogId == UserConfig.getInstance(this.currentAccount).getClientUserId();
+        ItemOptions.makeOptions(this.container, resourcesProvider, this.sendButton).addIf(!z, R.drawable.input_notify_off, LocaleController.getString(R.string.SendWithoutSound), new org.telegram.ui.Opexgram.f(this, (byte) 3)).add(R.drawable.msg_calendar2, LocaleController.getString(z ? R.string.SetReminder : R.string.ScheduleMessage), new org.telegram.ui.Opexgram.o(this, context, resourcesProvider, (byte) 0)).show();
+        return true;
+    }
+
+
+        public /* synthetic */ void lambda$new$14(View view, int i) {
+        this.adapter.getItem(i - 1);
+    }
+
+
+        public /* synthetic */ void lambda$updateButton$16(View view) {
+        lambda$new$0();
+    }
+
+
+            public /* synthetic */ void lambda$new$8(final Theme.ResourcesProvider resourcesProvider, View view) {
+            if (this.button.isLoading()) {
+                return;
+            }
+            if (!this.button.isEnabled()) {
+                if (this.emoji_id == null) {
+                    openIconDialog();
+                    return;
+                }
+                return;
+            }
+            this.button.setLoading(true);
+            if (this.editing == null) {
+                TL_aicompose.createTone createtone = new TL_aicompose.createTone();
+                createtone.display_author = this.checkbox.isChecked();
+                createtone.emoji_id = this.emoji_id.longValue();
+                createtone.title = this.titleCell.getText().toString();
+                createtone.prompt = this.promptCell.getText().toString();
+                final byte b = 1;
+                ConnectionsManager.getInstance(this.currentAccount).sendRequestTyped(createtone, new p7((byte) 0), new Utilities.Callback2(this) { // from class: h0
+                    public final /* synthetic */ AIEditorAlert.CreateAiStyleAlert b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // org.telegram.messenger.Utilities.Callback2
+                    public final void run(Object obj, Object obj2) {
+                        byte b2 = b;
+                        Theme.ResourcesProvider resourcesProvider2 = resourcesProvider;
+                        AIEditorAlert.CreateAiStyleAlert createAiStyleAlert = this.b;
+                        TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
+                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                        switch (b2) {
+                            case 0:
+                                createAiStyleAlert.lambda$new$6(resourcesProvider2, aiComposeTone, tL_error);
+                                break;
+                            default:
+                                createAiStyleAlert.lambda$new$7(resourcesProvider2, aiComposeTone, tL_error);
+                                break;
+                        }
+                    }
+                });
+                return;
+            }
+            TL_aicompose.updateTone updatetone = new TL_aicompose.updateTone();
+            updatetone.flags |= 1;
+            updatetone.display_author = this.checkbox.isChecked();
+            updatetone.tone = TL_aicompose.InputAiComposeTone.from(this.editing);
+            updatetone.flags |= 2;
+            updatetone.emoji_id = this.emoji_id.longValue();
+            updatetone.flags |= 4;
+            updatetone.title = this.titleCell.getText().toString();
+            updatetone.flags |= 8;
+            updatetone.prompt = this.promptCell.getText().toString();
+            final byte b2 = 0;
+            ConnectionsManager.getInstance(this.currentAccount).sendRequestTyped(updatetone, new p7((byte) 0), new Utilities.Callback2(this) { // from class: h0
+                public final /* synthetic */ AIEditorAlert.CreateAiStyleAlert b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // org.telegram.messenger.Utilities.Callback2
+                public final void run(Object obj, Object obj2) {
+                    byte b22 = b2;
+                    Theme.ResourcesProvider resourcesProvider2 = resourcesProvider;
+                    AIEditorAlert.CreateAiStyleAlert createAiStyleAlert = this.b;
+                    TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
+                    TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                    switch (b22) {
+                        case 0:
+                            createAiStyleAlert.lambda$new$6(resourcesProvider2, aiComposeTone, tL_error);
+                            break;
+                        default:
+                            createAiStyleAlert.lambda$new$7(resourcesProvider2, aiComposeTone, tL_error);
+                            break;
+                    }
+                }
+            });
+        }
+
+
+        public /* synthetic */ void lambda$updateButton$20() {
+        if (this.showLimit) {
+            return;
+        }
+        this.allButton.setVisibility(8);
+    }
+
+
+        public /* synthetic */ void lambda$new$13(Theme.ResourcesProvider resourcesProvider, View view) {
+        new PremiumFeatureBottomSheet(getContext(), 42, true, resourcesProvider).show();
+    }
+
+
+        public static /* synthetic */ void lambda$addChecked$37(ItemOptions itemOptions, boolean z, Runnable runnable, View view) {
+        itemOptions.dismiss();
+        if (z || runnable == null) {
+            return;
+        }
+        runnable.run();
+    }
+
+
+        public /* synthetic */ void lambda$new$10() {
+        runSend(0, 0, false);
+        lambda$new$0();
+    }
+
+
+        public /* synthetic */ void lambda$updateButton$21() {
+        if (this.showLimit) {
+            this.buttonContainer.setVisibility(8);
         }
     }
 }

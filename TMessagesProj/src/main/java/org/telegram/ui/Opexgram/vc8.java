@@ -2,14 +2,14 @@ package org.telegram.ui.Opexgram;
 import androidx.car.app.navigation.model.Maneuver;
 
 public final class vc8 {
-    public static final vc8 b = new vc8(0);
-    public static final vc8 c = new vc8(1);
-    public static final vc8 d = new vc8(2);
-    public static final vc8 e = new vc8(3);
-    public static final vc8 f = new vc8(4);
-    public static final vc8 g = new vc8(5);
-    public static final vc8 h = new vc8(6);
-    public static final vc8 i = new vc8(7);
+    public static final vc8 b = new vc8((byte) 0);
+    public static final vc8 c = new vc8((byte) 1);
+    public static final vc8 d = new vc8((byte) 2);
+    public static final vc8 e = new vc8((byte) 3);
+    public static final vc8 f = new vc8((byte) 4);
+    public static final vc8 g = new vc8((byte) 5);
+    public static final vc8 h = new vc8((byte) 6);
+    public static final vc8 i = new vc8((byte) 7);
     public final /* synthetic */ byte a;
 
     public /* synthetic */ vc8(byte b2) {

@@ -19,7 +19,6 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.UiThread;
-import androidx.collection.MutableIntList;
 
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
@@ -30,6 +29,21 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
+import androidx.car.app.hardware.info.EnergyProfile;
+import org.telegram.ui.Opexgram.b01;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.h12;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.r9;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ua3;
+import org.telegram.ui.Opexgram.wq2;
+import java.util.Iterator;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Cells.FeedPinchArt;
 
 public class NotificationCenter {
 
@@ -604,6 +618,10 @@ public class NotificationCenter {
         AndroidUtilities.runOnUIThread(() -> postNotificationName(id, args));
     }
 
+    public void lambda$postNotificationNameOnUIThread$1(int i, Object... objArr) {
+        postNotificationName(i, objArr);
+    }
+
     public void postNotificationName(final int id, Object... args) {
         boolean allowDuringAnimation = id == startAllHeavyOperations || id == stopAllHeavyOperations || id == didReplacedPhotoInMemCache || id == closeChats || id == invalidateMotionBackground || id == needCheckSystemBarColors || id == messageReceivedByServer2;
         ArrayList<Integer> expiredIndices = null;
@@ -743,7 +761,7 @@ public class NotificationCenter {
     private static final class ObserversGroupImpl implements ObserversGroup {
         private NotificationCenter notificationCenter;
         private NotificationCenterDelegate delegate;
-        private final MutableIntList ids = new MutableIntList();
+        private final ArrayList<Integer> ids = new ArrayList<>();
         private ObserversGroupImpl globalGroup;
 
         private ObserversGroupImpl(NotificationCenter center, NotificationCenterDelegate delegate) {
@@ -787,7 +805,7 @@ public class NotificationCenter {
                 globalGroup = null;
             }
 
-            for (int a = 0, N = ids.getSize(); a < N; a++) {
+            for (int a = 0, N = ids.size(); a < N; a++) {
                 notificationCenter.removeObserver(delegate, ids.get(a));
             }
             ids.clear();
@@ -1278,4 +1296,6 @@ public class NotificationCenter {
             }
         }
     }
+
+
 }

@@ -84,6 +84,8 @@ import org.telegram.ui.Stories.recorder.HintView2;
 import org.telegram.ui.TON.TONIntroActivity;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.ui1;
 
 /**
  * "Offer to Buy" for an off-chain gift: Stars or Grams through Telegram. Laid out like the on-chain one
@@ -799,5 +801,21 @@ public class GiftOfferSheet extends BottomSheet {
             MessagesController.getInstance(currentAccount).config.tonStarGiftResaleCommissionPermille.get();
 
         return AmountUtils.Amount.fromNano(amount.asNano() * permille / 1000, currency);
+    }
+
+
+        public static /* synthetic */ void lambda$openOfferAcceptAlert$10(int i, BaseFragment baseFragment, Browser.Progress progress, AlertDialog alertDialog, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+        if (updates != null && tL_error == null) {
+            MessagesController.getInstance(i).lambda$processUpdates$396(updates, false);
+        }
+        AndroidUtilities.runOnUIThread(new ui1((Object) baseFragment, (Object) tL_error, (Object) progress, (Object) alertDialog, (byte) 6));
+    }
+
+
+        public /* synthetic */ void lambda$openConfirmAlert$7(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
+        if (updates != null && tL_error == null) {
+            MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396(updates, false);
+        }
+        AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) progress, (Object) alertDialog, (Object) updates, tL_error, (byte) 16));
     }
 }

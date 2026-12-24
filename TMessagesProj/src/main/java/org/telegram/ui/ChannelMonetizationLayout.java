@@ -104,6 +104,30 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Locale;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.i80;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.s80;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.v10;
+import org.telegram.ui.Opexgram.w8;
+import org.telegram.ui.Opexgram.wb0;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.zc0;
+import java.util.HashSet;
+import org.telegram.messenger.ChannelBoostsController;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.ChannelMonetizationLayout;
+import org.telegram.ui.Charts.data.ChartData;
+import org.telegram.ui.StatisticActivity;
+import org.telegram.ui.Opexgram.hd0;
 
 public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implements Theme.Colorable {
 
@@ -2141,5 +2165,86 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
     public boolean isTransactionTouch(float x, float y) {
         return progress.getVisibility() != VISIBLE && canStartPageSwipe()
                 && x >= 0f && x < getWidth() && y >= getTabsTop() && y < getHeight();
+    }
+
+
+public static void W(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.ui.Components.Premium.LimitReachedBottomSheet p1, org.telegram.messenger.ChannelBoostsController.CanApplyBoost p2) {
+        p0.lambda$onClick$36(p1, p2);
+    }
+
+
+public static void Z(org.telegram.ui.ChannelMonetizationLayout p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
+    }
+
+
+
+
+    public /* synthetic */ void lambda$onClick$36(LimitReachedBottomSheet limitReachedBottomSheet, ChannelBoostsController.CanApplyBoost canApplyBoost) {
+        limitReachedBottomSheet.setCanApplyBoost(canApplyBoost);
+        this.fragment.showDialog(limitReachedBottomSheet);
+    }
+
+
+        public /* synthetic */ void lambda$initLevel$32(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        AndroidUtilities.runOnUIThread(new zc0(this, tL_premium_boostsStatus, (byte) 1));
+    }
+
+
+        public /* synthetic */ void lambda$initLevel$31(TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus) {
+        UniversalAdapter universalAdapter;
+        this.boostsStatus = tL_premium_boostsStatus;
+        if (tL_premium_boostsStatus != null) {
+            this.currentBoostLevel = tL_premium_boostsStatus.level;
+        }
+        UniversalRecyclerView universalRecyclerView = this.listView;
+        if (universalRecyclerView == null || (universalAdapter = universalRecyclerView.adapter) == null) {
+            return;
+        }
+        universalAdapter.update(true);
+    }
+
+
+        public static /* synthetic */ void lambda$new$0(BaseFragment baseFragment, Context context, Theme.ResourcesProvider resourcesProvider) {
+        baseFragment.showDialog(makeLearnSheet(context, false, resourcesProvider));
+    }
+
+
+        public /* synthetic */ void lambda$new$7(View view, boolean z) {
+        this.starsBalanceEditTextContainer.animateSelection(z ? 1.0f : 0.0f);
+    }
+
+
+        public void lambda$loadStarsStats$27(TLRPC.TL_payments_starsRevenueStats tL_payments_starsRevenueStats) {
+        FrameLayout frameLayout;
+        ChartData chartData;
+        ArrayList<ChartData.Line> arrayList;
+        boolean z = this.starsRevenueChart == null;
+        this.stars_rate = tL_payments_starsRevenueStats.usd_rate;
+        StatisticActivity.ChartViewData createViewData = StatisticActivity.createViewData(tL_payments_starsRevenueStats.revenue_graph, LocaleController.getString(R.string.MonetizationGraphStarsRevenue), 2);
+        this.starsRevenueChart = createViewData;
+        if (createViewData != null && (chartData = createViewData.chartData) != null && (arrayList = chartData.lines) != null && !arrayList.isEmpty() && this.starsRevenueChart.chartData.lines.get(0) != null) {
+            this.starsRevenueChart.chartData.lines.get(0).colorKey = Theme.key_statisticChartLine_golden;
+            this.starsRevenueChart.chartData.yRate = (float) ((1.0d / this.stars_rate) / 100.0d);
+        }
+        setupBalances(false, tL_payments_starsRevenueStats.status);
+        if (!this.tonRevenueAvailable && (frameLayout = this.progress) != null) {
+            frameLayout.animate().alpha(0.0f).setDuration(380L).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).withEndAction(new hd0(this, (byte) 6)).start();
+        }
+        UniversalRecyclerView universalRecyclerView = this.listView;
+        if (universalRecyclerView != null) {
+            universalRecyclerView.adapter.update(!z);
+            if (z) {
+                this.listView.scrollToPosition(0);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$13(TLObject tLObject, Context context) {
+        if (tLObject instanceof TLRPC.TL_payments_starsRevenueAdsAccountUrl) {
+            Browser.openUrl(context, ((TLRPC.TL_payments_starsRevenueAdsAccountUrl) tLObject).url);
+        }
+        AndroidUtilities.runOnUIThread(new hd0(this, (byte) 4), 1000L);
     }
 }

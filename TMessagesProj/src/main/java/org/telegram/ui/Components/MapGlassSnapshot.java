@@ -18,6 +18,9 @@ import android.view.ViewGroup;
 import androidx.annotation.Nullable;
 
 import org.telegram.messenger.FileLog;
+import android.graphics.Rect;
+import org.telegram.ui.Opexgram.j43;
+import org.telegram.ui.Opexgram.m32;
 
 /**
  * A copy of a map's GL surface for the glass over the map: the glass captures views, not surfaces, so the surface is
@@ -198,5 +201,11 @@ public class MapGlassSnapshot {
             copying = false;
             FileLog.e(e);
         }
+    }
+
+
+    public /* synthetic */ void lambda$new$0(long j) {
+        this.scheduledFrame = false;
+        tick();
     }
 }

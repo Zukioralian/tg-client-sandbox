@@ -128,7 +128,7 @@ public final class ah4 extends UniversalFragment {
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return LocaleController.getString(R.string.OpexgramFont);
     }
 
@@ -144,7 +144,7 @@ public final class ah4 extends UniversalFragment {
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.id == 1) {
             String title = LocaleController.getString(R.string.OpexgramFontAdd);
             int unused = xg4.a;
@@ -183,7 +183,7 @@ public final class ah4 extends UniversalFragment {
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         if (item.object instanceof String && listView != null) {
             og4 font = og4.b((String) item.object);
             if (font != null && font.c) {

@@ -140,7 +140,7 @@ public class DebugSettingsActivity extends UniversalFragment {
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return getString(R.string.DebugMenu);
     }
 
@@ -249,7 +249,7 @@ public class DebugSettingsActivity extends UniversalFragment {
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         switch (item.id) {
             case ID_IMPORT_CONTACTS:
                 getUserConfig().syncContacts = true;
@@ -502,7 +502,7 @@ public class DebugSettingsActivity extends UniversalFragment {
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 

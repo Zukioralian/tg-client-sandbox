@@ -225,7 +225,7 @@ public final class r5 implements tm3 {
                 }
                 em3Var2.f(z);
                 z2 = z;
-            } else if ((i12 & 1) == z) {
+            } else if ((i12 & 1) == (z ? 1 : 0)) {
                 boolean z6 = sparseBooleanArray.get(i13);
                 boolean z7 = ((i9 > 0 || z6) && i4 > 0) ? z : false;
                 if (z7) {

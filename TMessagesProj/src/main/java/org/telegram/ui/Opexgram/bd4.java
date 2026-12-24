@@ -52,8 +52,8 @@ public final class bd4 extends UniversalFragment {
 
         View view = super.createView(context);
         this.listView.setSections();
-        this.actionBar.setActionBarMenuOnItemClick(new ad4(this));
-        ActionBarMenuItem addItem = this.actionBar.createMenu().addItem(1, R.drawable.ic_ab_done);
+        this.getActionBar().setActionBarMenuOnItemClick(new ad4(this));
+        ActionBarMenuItem addItem = this.getActionBar().createMenu().addItem(1, R.drawable.ic_ab_done);
         this.n = addItem;
         addItem.setContentDescription(LocaleController.getString(R.string.Done));
         g();

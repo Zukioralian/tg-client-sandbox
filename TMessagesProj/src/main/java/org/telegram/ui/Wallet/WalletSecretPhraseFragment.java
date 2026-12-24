@@ -176,4 +176,13 @@ public class WalletSecretPhraseFragment extends BaseFragment {
             closeButton.setLayoutParams(lp);
         }
     }
+
+
+        public /* synthetic */ void lambda$onContinuePressed$2() {
+        removeSelfFromStack();
+        Runnable runnable = this.onTested;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

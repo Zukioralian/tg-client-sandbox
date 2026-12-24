@@ -480,4 +480,11 @@ public class WidgetEngineService extends Service {
             return out.toByteArray();
         }
     }
+
+
+        public static /* synthetic */ Thread lambda$static$1(Runnable runnable) {
+        Thread thread = new Thread(runnable, "widget-engine-destroy");
+        thread.setDaemon(true);
+        return thread;
+    }
 }

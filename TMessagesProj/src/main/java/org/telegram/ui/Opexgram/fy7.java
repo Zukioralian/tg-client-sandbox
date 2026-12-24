@@ -60,7 +60,7 @@ public final class fy7 extends x71 {
                 if (isLoggable && !hashMap.isEmpty()) {
                     sb.append(", assets=[");
                     String str2 = "";
-                    for (Map.Entry entry : hashMap.entrySet()) {
+                    for (Map.Entry entry : ((Map<?, ?>) hashMap).entrySet()) {
                         sb.append(str2 + ((String) entry.getKey()) + ": " + ((e81) entry.getValue()).getId());
                         str2 = ", ";
                     }

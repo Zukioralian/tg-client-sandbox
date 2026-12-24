@@ -1,8 +1,8 @@
 package org.telegram.ui.Opexgram;
 
 public final class tx0 implements j21 {
-    public static final tx0 b = new tx0(0);
-    public static final tx0 c = new tx0(1);
+    public static final tx0 b = new tx0((byte) (0));
+    public static final tx0 c = new tx0((byte) (1));
     public final /* synthetic */ byte a;
 
     public /* synthetic */ tx0(byte b2) {

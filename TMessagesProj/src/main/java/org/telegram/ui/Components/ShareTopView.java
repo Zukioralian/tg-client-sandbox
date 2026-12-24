@@ -34,6 +34,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.regex.Matcher;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.lg1;
 
 public class ShareTopView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -706,5 +708,81 @@ public class ShareTopView extends FrameLayout implements NotificationCenter.Noti
             closeButton.setOnClickListener(v -> dismissWebPagePreview());
             container.addView(closeButton, LayoutHelper.createLinear(36, 36, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 0, 0, 4, 0));
         }
+    }
+
+
+        public /* synthetic */ void lambda$requestLinkPreview$1(int r4, org.telegram.tgnet.TLObject r5, java.lang.String r6) {
+        /*
+            r3 = this;
+            int r0 = r3.linkRequestSerial
+            if (r4 != r0) goto L87
+            r4 = 0
+            r3.linkRequestId = r4
+            boolean r0 = r5 instanceof org.telegram.tgnet.tl.TL_account.webPagePreview
+            r1 = 0
+            if (r0 == 0) goto L2f
+            org.telegram.tgnet.tl.TL_account$webPagePreview r5 = (org.telegram.tgnet.tl.TL_account.webPagePreview) r5
+            int r0 = r3.currentAccount
+            org.telegram.messenger.MessagesController r0 = org.telegram.messenger.MessagesController.getInstance(r0)
+            java.util.ArrayList<org.telegram.tgnet.TLRPC$User> r2 = r5.users
+            r0.putUsers(r2, r4)
+            int r0 = r3.currentAccount
+            org.telegram.messenger.MessagesController r0 = org.telegram.messenger.MessagesController.getInstance(r0)
+            java.util.ArrayList<org.telegram.tgnet.TLRPC$Chat> r2 = r5.chats
+            r0.putChats(r2, r4)
+            org.telegram.tgnet.TLRPC$MessageMedia r5 = r5.media
+            boolean r0 = r5 instanceof org.telegram.tgnet.TLRPC.TL_messageMediaWebPage
+            if (r0 == 0) goto L2f
+            org.telegram.tgnet.TLRPC$TL_messageMediaWebPage r5 = (org.telegram.tgnet.TLRPC.TL_messageMediaWebPage) r5
+            org.telegram.tgnet.TLRPC$WebPage r5 = r5.webpage
+            goto L30
+        L2f:
+            r5 = r1
+        L30:
+            boolean r0 = r5 instanceof org.telegram.tgnet.TLRPC.TL_webPage
+            if (r0 == 0) goto L6b
+            java.util.HashMap<java.lang.String, org.telegram.tgnet.TLRPC$WebPage> r4 = r3.linkPreviewCache
+            int r4 = r4.size()
+            r0 = 5
+            if (r4 <= r0) goto L5c
+            java.util.HashMap<java.lang.String, org.telegram.tgnet.TLRPC$WebPage> r4 = r3.linkPreviewCache
+            java.util.Set r4 = r4.keySet()
+            java.util.Iterator r4 = r4.iterator()
+        L47:
+            boolean r1 = r4.hasNext()
+            if (r1 == 0) goto L5c
+            java.util.HashMap<java.lang.String, org.telegram.tgnet.TLRPC$WebPage> r1 = r3.linkPreviewCache
+            int r1 = r1.size()
+            if (r1 <= r0) goto L5c
+            r4.next()
+            r4.remove()
+            goto L47
+        L5c:
+            java.util.HashMap<java.lang.String, org.telegram.tgnet.TLRPC$WebPage> r4 = r3.linkPreviewCache
+            r4.put(r6, r5)
+            r3.loadedWebPage = r5
+            org.telegram.ui.Components.ShareTopView$Layout r4 = r3.current()
+            r3.bindLinkLoaded(r4, r5, r6)
+            return
+        L6b:
+            boolean r6 = r5 instanceof org.telegram.tgnet.TLRPC.TL_webPagePending
+            if (r6 == 0) goto L72
+            r3.loadedWebPage = r5
+            return
+        L72:
+            boolean r5 = r5 instanceof org.telegram.tgnet.TLRPC.TL_webPageEmpty
+            if (r5 == 0) goto L87
+            r3.loadedWebPage = r1
+            int r5 = r3.currentMode
+            if (r5 == 0) goto L87
+            r3.currentMode = r4
+            org.telegram.ui.Components.ShareTopView$OnModeChangeListener r3 = r3.modeChangeListener
+            if (r3 == 0) goto L87
+            lg1 r3 = (org.telegram.ui.Opexgram.lg1) r3
+            r3.d(r5, r4)
+        L87:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Components.ShareTopView.lambda$requestLinkPreview$1(int, org.telegram.tgnet.TLObject, java.lang.String):void");
     }
 }

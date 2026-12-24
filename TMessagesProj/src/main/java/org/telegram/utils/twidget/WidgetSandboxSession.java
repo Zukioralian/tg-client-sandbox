@@ -1101,4 +1101,35 @@ public final class WidgetSandboxSession {
             return true;
         }
     }
+
+
+        public /* synthetic */ void lambda$onWorkerSignal$8(int i, String str) {
+        Listener listener;
+        if (this.closed || (listener = this.listener) == null) {
+            return;
+        }
+        if (i == 13) {
+            listener.onCopyText(str);
+        } else {
+            listener.onWatchPublicData("1".equals(str));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$engineGone$14(boolean z) {
+        if (this.closed || this.session == 0) {
+            return;
+        }
+        this.session = 0L;
+        this.tickInFlight.set(false);
+        this.failure = "Widget engine stopped";
+        Listener listener = this.listener;
+        if (listener != null) {
+            if (z) {
+                listener.onEngineEvicted();
+            } else {
+                listener.onEngineDied();
+            }
+        }
+    }
 }

@@ -35,6 +35,13 @@ import org.telegram.ui.ManageLinksActivity;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.u04;
+import org.telegram.tgnet.TLObject;
 
 public class PermanentLinkBottomSheet extends BottomSheet {
 
@@ -252,5 +259,35 @@ public class PermanentLinkBottomSheet extends BottomSheet {
         super.addThemeColorKeys(keys);
         keys.add(Theme.key_windowBackgroundWhiteBlueText);
         keys.add(Theme.key_featuredStickers_buttonText);
+    }
+
+
+public static void m0(org.telegram.ui.Components.PermanentLinkBottomSheet p0) {
+        p0.lambda$show$5();
+    }
+
+
+    public /* synthetic */ void lambda$show$5() {
+        this.linkIcon.start();
+    }
+
+
+        public /* synthetic */ void lambda$generateLink$3(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+        if (tL_error == null) {
+            this.invite = (TLRPC.TL_chatInviteExported) tLObject;
+            TLRPC.ChatFull chatFull = MessagesController.getInstance(this.currentAccount).getChatFull(this.chatId);
+            if (chatFull != null) {
+                chatFull.exported_invite = this.invite;
+            }
+            this.linkActionView.setLink(this.invite.link);
+            if (z && this.fragment != null) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
+                builder.setMessage(LocaleController.getString(R.string.RevokeAlertNewLink));
+                builder.setTitle(LocaleController.getString(R.string.RevokeLink));
+                builder.setNegativeButton(LocaleController.getString(R.string.OK), null);
+                this.fragment.showDialog(builder.create());
+            }
+        }
+        this.linkGenerating = false;
     }
 }

@@ -18,6 +18,8 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.UserConfig;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.rq5;
 
 public class PlayingGameDrawable extends StatusDrawable {
 
@@ -148,5 +150,10 @@ public class PlayingGameDrawable extends StatusDrawable {
     @Override
     public int getIntrinsicHeight() {
         return AndroidUtilities.dp(18);
+    }
+
+
+public static void a(org.telegram.ui.Components.PlayingGameDrawable p0) {
+        p0.checkUpdate();
     }
 }

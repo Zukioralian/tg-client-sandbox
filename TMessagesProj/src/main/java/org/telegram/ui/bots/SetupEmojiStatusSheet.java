@@ -51,6 +51,7 @@ import org.telegram.ui.Components.Premium.PremiumFeatureBottomSheet;
 import org.telegram.ui.Components.Text;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.tgnet.TLObject;
 
 public class SetupEmojiStatusSheet {
 
@@ -512,4 +513,22 @@ public class SetupEmojiStatusSheet {
         }
     }
 
+
+
+        public static /* synthetic */ void lambda$askPermission$10(TLObject tLObject, boolean[] zArr, Utilities.Callback2 callback2, TLRPC.UserFull userFull) {
+        if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+            if (zArr[0]) {
+                return;
+            }
+            zArr[0] = true;
+            callback2.run(Boolean.TRUE, "cancelled");
+            return;
+        }
+        userFull.bot_can_manage_emoji_status = true;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        callback2.run(Boolean.TRUE, "allowed");
+    }
 }

@@ -13,7 +13,7 @@ public final class eo1 {
     /* JADX WARN: Multi-variable type inference failed */
     public eo1(di diVar, int i, int i2, int i3, String str) {
         this.f = diVar;
-        this.a = i;
+        this.a = (byte) (i);
         this.b = i2;
         this.c = i3;
         this.d = str;

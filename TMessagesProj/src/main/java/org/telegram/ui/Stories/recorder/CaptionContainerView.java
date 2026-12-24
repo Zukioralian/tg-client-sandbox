@@ -87,6 +87,15 @@ import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorPro
 import org.telegram.ui.Components.blur3.drawable.color.impl.BlurredBackgroundProviderImpl;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Stories.DarkThemeResourceProvider;
+import android.os.SystemClock;
+import android.util.Property;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Stories.recorder.CaptionContainerView;
 
 public class CaptionContainerView extends FrameLayout {
 
@@ -1736,4 +1745,31 @@ public class CaptionContainerView extends FrameLayout {
         return false;
     }
 
+
+
+public static void d(org.telegram.ui.Stories.recorder.CaptionContainerView p0, android.graphics.Canvas p1, java.lang.Runnable p2) {
+        p0.drawHint(p1, p2);
+    }
+
+
+public static void b(org.telegram.ui.Stories.recorder.CaptionContainerView p0, android.animation.ValueAnimator p1) {
+        p0.lambda$updateShowKeyboard$3(p1);
+    }
+
+
+    public /* synthetic */ void lambda$updateShowKeyboard$3(ValueAnimator valueAnimator) {
+        this.keyboardT = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.editText.getEditText().setTranslationX(AndroidUtilities.lerp(getEditTextLeft() + AndroidUtilities.dp(-26.0f), AndroidUtilities.dp(2.0f), this.keyboardT));
+        this.limitTextContainer.setTranslationX(AndroidUtilities.lerp(-AndroidUtilities.dp(8.0f), AndroidUtilities.dp(2.0f), this.keyboardT));
+        this.limitTextContainer.setTranslationY(AndroidUtilities.lerp(-AndroidUtilities.dp(8.0f), 0, this.keyboardT));
+        this.editText.getEmojiButton().setAlpha(this.keyboardT);
+        this.applyButton.setAlpha((float) Math.pow(this.keyboardT, 16.0d));
+        onUpdateShowKeyboard(this.keyboardT);
+        MentionsContainerView mentionsContainerView = this.mentionContainer;
+        if (mentionsContainerView != null) {
+            mentionsContainerView.setAlpha((float) Math.pow(this.keyboardT, 4.0d));
+        }
+        this.editText.getEditText().invalidate();
+        invalidate();
+    }
 }

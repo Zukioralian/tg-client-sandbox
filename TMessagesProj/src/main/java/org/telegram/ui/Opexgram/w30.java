@@ -42,7 +42,7 @@ public final class w30 implements u30 {
             return this.e & 15;
         }
         int A = sr4Var.A();
-        this.e = A;
+        this.e = (short) (A);
         return (A & 240) >> 4;
     }
 }

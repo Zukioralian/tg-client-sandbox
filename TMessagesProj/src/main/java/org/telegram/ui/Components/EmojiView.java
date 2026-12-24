@@ -10473,4 +10473,9 @@ public class EmojiView extends FrameLayout implements
             setFoundPackButtonText(view, stickerSet, set, sticker, isEmoji, true);
         });
     }
+
+
+        public /* synthetic */ void lambda$showStickerBanHint$22(boolean z, boolean z2) {
+        showStickerBanHint(false, z, z2);
+    }
 }

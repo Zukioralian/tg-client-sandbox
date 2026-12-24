@@ -1,5 +1,6 @@
 package org.telegram.ui.Opexgram;
 import java.util.Collection;
+import java.util.Iterator;
 import java.util.Spliterators;
 import java.io.Serializable;
 import java.util.AbstractCollection;
@@ -40,7 +41,7 @@ public abstract class mj2 extends AbstractCollection implements Serializable, Co
     }
 
     public int i(int i, Object[] objArr) {
-        tr6 it = iterator();
+        Iterator it = iterator();
         while (it.hasNext()) {
             objArr[i] = it.next();
             i++;
@@ -61,9 +62,6 @@ public abstract class mj2 extends AbstractCollection implements Serializable, Co
     }
 
     public abstract boolean m();
-
-    /* renamed from: n */
-    public abstract tr6 iterator();
 
     @Override // java.util.AbstractCollection, java.util.Collection
     public final boolean remove(Object obj) {

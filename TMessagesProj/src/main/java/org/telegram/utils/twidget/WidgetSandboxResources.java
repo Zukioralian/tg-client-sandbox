@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import org.telegram.ui.Opexgram.io;
 
 /** Makes the repository's exact JS/bytecode files available to SandboxResources::fromDirectory. */
 public final class WidgetSandboxResources {
@@ -85,4 +86,11 @@ public final class WidgetSandboxResources {
     }
 
     private WidgetSandboxResources() {}
+
+
+        public static /* synthetic */ Thread lambda$static$0(Runnable runnable) {
+        Thread thread = new Thread(runnable, "widget-sandbox-io");
+        thread.setDaemon(true);
+        return thread;
+    }
 }

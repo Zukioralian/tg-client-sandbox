@@ -100,7 +100,7 @@ public final class fm4 extends View {
         boolean z = xl4.h;
         int i2 = this.r;
         gm4 gm4Var = this.x;
-        if (i2 == i && this.s == 0 && this.t == gm4Var.w && this.v == z) {
+        if (i2 == i && this.s == 0 && this.t == gm4Var.w && this.v == (z ? 1 : 0)) {
             return;
         }
         this.r = i;

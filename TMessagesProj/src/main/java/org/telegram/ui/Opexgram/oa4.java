@@ -23,7 +23,7 @@ public final class oa4 extends UniversalFragment {
     @Override // org.telegram.ui.Components.UniversalFragment
     public final View createView(Context context) {
         FrameLayout frameLayout = (FrameLayout) super.createView(context);
-        ma4 ma4Var = new ma4(context, ((BaseFragment) this).currentAccount, getResourceProvider());
+        ma4 ma4Var = new ma4(context, ((BaseFragment) this).getCurrentAccount(), getResourceProvider());
         this.b = ma4Var;
         frameLayout.addView(ma4Var, LayoutHelper.createFrame(-1, 216, 48));
         this.listView.setSections();
@@ -50,45 +50,16 @@ public final class oa4 extends UniversalFragment {
         x93.s(R.string.OpexgramAvatarShapeKind, arrayList);
         int i = this.a;
         final byte b2 = 0;
-        Utilities.Callback callback = new Utilities.Callback(this) { // from class: na4
-            public final /* synthetic */ oa4 b;
-
-            {
-                this.b = this;
+        Utilities.Callback callback = obj -> {
+            int intValue = ((Integer) obj).intValue();
+            this.a = intValue;
+            ma4 ma4Var = this.b;
+            if (ma4Var != null) {
+                ma4Var.setKind(intValue);
             }
-
-            public final void run(Object obj) {
-                byte b3 = b2;
-                oa4 oa4Var = this.b;
-                Integer num = (Integer) obj;
-                switch (b3) {
-                    case 0:
-                        int intValue = num.intValue();
-                        oa4Var.a = intValue;
-                        ma4 ma4Var = oa4Var.b;
-                        if (ma4Var != null) {
-                            ma4Var.setKind(intValue);
-                        }
-                        UniversalRecyclerView universalRecyclerView = oa4Var.listView;
-                        if (universalRecyclerView != null) {
-                            universalRecyclerView.adapter.update(false);
-                            break;
-                        }
-                        break;
-                    default:
-                        ga4.f(oa4Var.a, num.intValue());
-                        ma4 ma4Var2 = oa4Var.b;
-                        if (ma4Var2 != null) {
-                            ma4Var2.b.g(true);
-                            ma4Var2.invalidate();
-                        }
-                        UniversalRecyclerView universalRecyclerView2 = oa4Var.listView;
-                        if (universalRecyclerView2 != null) {
-                            universalRecyclerView2.adapter.update(false);
-                            break;
-                        }
-                        break;
-                }
+            UniversalRecyclerView universalRecyclerView = this.listView;
+            if (universalRecyclerView != null) {
+                universalRecyclerView.adapter.update(false);
             }
         };
         int i2 = ja4.a;
@@ -99,45 +70,17 @@ public final class oa4 extends UniversalFragment {
         arrayList.add(ofFactory);
         x93.s(R.string.OpexgramAvatarShapeChoose, arrayList);
         int g = ga4.g(this.a);
-        Utilities.Callback callback2 = new Utilities.Callback(this) { // from class: na4
-            public final /* synthetic */ oa4 b;
-
-            {
-                this.b = this;
+        Utilities.Callback callback2 = obj -> {
+            int intValue = ((Integer) obj).intValue();
+            ga4.f(this.a, intValue);
+            ma4 ma4Var2 = this.b;
+            if (ma4Var2 != null) {
+                ma4Var2.b.g(true);
+                ma4Var2.invalidate();
             }
-
-            public final void run(Object obj) {
-                byte b3 = b;
-                oa4 oa4Var = this.b;
-                Integer num = (Integer) obj;
-                switch (b3) {
-                    case 0:
-                        int intValue = num.intValue();
-                        oa4Var.a = intValue;
-                        ma4 ma4Var = oa4Var.b;
-                        if (ma4Var != null) {
-                            ma4Var.setKind(intValue);
-                        }
-                        UniversalRecyclerView universalRecyclerView = oa4Var.listView;
-                        if (universalRecyclerView != null) {
-                            universalRecyclerView.adapter.update(false);
-                            break;
-                        }
-                        break;
-                    default:
-                        ga4.f(oa4Var.a, num.intValue());
-                        ma4 ma4Var2 = oa4Var.b;
-                        if (ma4Var2 != null) {
-                            ma4Var2.b.g(true);
-                            ma4Var2.invalidate();
-                        }
-                        UniversalRecyclerView universalRecyclerView2 = oa4Var.listView;
-                        if (universalRecyclerView2 != null) {
-                            universalRecyclerView2.adapter.update(false);
-                            break;
-                        }
-                        break;
-                }
+            UniversalRecyclerView universalRecyclerView2 = this.listView;
+            if (universalRecyclerView2 != null) {
+                universalRecyclerView2.adapter.update(false);
             }
         };
         int i3 = da4.a;

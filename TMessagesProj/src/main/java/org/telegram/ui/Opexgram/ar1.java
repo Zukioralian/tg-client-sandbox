@@ -1171,7 +1171,7 @@ public final class ar1 {
             StringBuilder r2 = rq5.r(i, "The size of tag group[", "]: ");
             r2.append(hashMapArr[i].size());
             Log.d("ExifInterface", r2.toString());
-            for (Map.Entry entry : hashMapArr[i].entrySet()) {
+            for (Map.Entry entry : ((Map<?, ?>) hashMapArr[i]).entrySet()) {
                 wq1 wq1Var = (wq1) entry.getValue();
                 Log.d("ExifInterface", "tagName: " + ((String) entry.getKey()) + ", tagType: " + wq1Var.toString() + ", tagValue: '" + wq1Var.f(this.g) + "'");
             }

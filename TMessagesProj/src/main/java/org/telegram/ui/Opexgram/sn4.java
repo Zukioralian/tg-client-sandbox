@@ -122,7 +122,7 @@ public final class sn4 extends UniversalFragment {
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return LocaleController.getString(R.string.OpexgramSettingsMenu);
     }
 
@@ -160,7 +160,7 @@ public final class sn4 extends UniversalFragment {
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         int id = item.id;
         if (id == b) {
             if (getContext() != null && listView != null) {
@@ -215,7 +215,7 @@ public final class sn4 extends UniversalFragment {
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 

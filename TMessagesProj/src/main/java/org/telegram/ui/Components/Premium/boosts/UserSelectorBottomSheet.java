@@ -1129,4 +1129,44 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
             getBaseFragment().showAsSheet(new PrivacyControlActivity(PrivacyControlActivity.PRIVACY_RULES_TYPE_BIRTHDAY), params);
         }, false, false, resourcesProvider).show();
     }
+
+
+        public /* synthetic */ void lambda$search$0(TLObject tLObject) {
+        TLObject userOrChat;
+        TLObject userOrChat2;
+        this.searchResult.clear();
+        this.runningRequest = -1;
+        if (tLObject instanceof TLRPC.TL_contacts_found) {
+            TLRPC.TL_contacts_found tL_contacts_found = (TLRPC.TL_contacts_found) tLObject;
+            MessagesController messagesController = MessagesController.getInstance(this.currentAccount);
+            int i = 0;
+            messagesController.putUsers(tL_contacts_found.users, false);
+            messagesController.putChats(tL_contacts_found.chats, false);
+            HashSet hashSet = new HashSet();
+            ArrayList<TLRPC.Peer> arrayList = tL_contacts_found.my_results;
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                TLRPC.Peer peer = arrayList.get(i2);
+                i2++;
+                long peerDialogId = DialogObject.getPeerDialogId(peer);
+                if (!hashSet.contains(Long.valueOf(peerDialogId)) && (userOrChat2 = messagesController.getUserOrChat(peerDialogId)) != null) {
+                    this.searchResult.add(userOrChat2);
+                    hashSet.add(Long.valueOf(peerDialogId));
+                }
+            }
+            ArrayList<TLRPC.Peer> arrayList2 = tL_contacts_found.results;
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                TLRPC.Peer peer2 = arrayList2.get(i);
+                i++;
+                long peerDialogId2 = DialogObject.getPeerDialogId(peer2);
+                if (!hashSet.contains(Long.valueOf(peerDialogId2)) && (userOrChat = messagesController.getUserOrChat(peerDialogId2)) != null) {
+                    this.searchResult.add(userOrChat);
+                    hashSet.add(Long.valueOf(peerDialogId2));
+                }
+            }
+        }
+        updateList(true, true);
+    }
 }

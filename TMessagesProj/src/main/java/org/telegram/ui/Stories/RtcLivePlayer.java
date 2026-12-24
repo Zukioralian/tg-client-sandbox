@@ -556,4 +556,20 @@ public class RtcLivePlayer extends LivePlayer implements AudioManager.OnAudioFoc
         }
         return result;
     }
+
+
+        public /* synthetic */ void lambda$setWatchedEndpoint$11(String str) {
+        this.watchedEndpoint = str;
+        updateBroadcastVideoRequests();
+    }
+
+
+        public /* synthetic */ void lambda$startBroadcastListenerSession$9(NativeInstance nativeInstance) {
+        if (this.destroyed || this.instance != nativeInstance) {
+            return;
+        }
+        FileLog.d("[LivePlayer] broadcast asks to rejoin");
+        this.broadcastListenerRejoining = true;
+        this.instance.resetGroupInstance(true, false);
+    }
 }

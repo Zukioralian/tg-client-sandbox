@@ -21,7 +21,7 @@ public final class pu3 {
         this.d = nu3Var;
         this.e = str3;
         this.f = str4;
-        this.g = i;
+        this.g = (byte) (i);
         this.h = i2;
         this.i = str5;
         this.j = str6;

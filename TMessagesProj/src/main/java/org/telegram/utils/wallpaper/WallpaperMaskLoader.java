@@ -22,6 +22,13 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
+import org.telegram.ui.Opexgram.no4;
+import org.telegram.ui.Opexgram.rh1;
+import org.telegram.ui.Opexgram.yz4;
+import java.io.InputStream;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.utils.wallpaper.WallpaperMaskStore;
 
 /**
  * Gets a screen sized pattern mask on demand: from {@link WallpaperMaskStore}, or by resolving the pattern by its slug,
@@ -225,5 +232,15 @@ public final class WallpaperMaskLoader implements NotificationCenter.Notificatio
             // the document we were given may be stale: ask the server for the pattern again
             requestWallpaper(job);
         }
+    }
+
+
+public static void b(int p0, java.lang.String p1, boolean p2, org.telegram.tgnet.TLRPC.WallPaper p3, org.telegram.messenger.Utilities.Callback p4) {
+        org.telegram.utils.wallpaper.WallpaperMaskLoader.lambda$load$0(p0, p1, p2, p3, p4);
+    }
+
+
+    public static /* synthetic */ void lambda$load$0(int i, String str, boolean z, TLRPC.WallPaper wallPaper, Utilities.Callback callback) {
+        getInstance(i).loadInternal(str, z, wallPaper.document, wallPaper, callback);
     }
 }

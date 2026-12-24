@@ -1637,4 +1637,14 @@ public final class RoundVideoSession {
             throw new IllegalStateException("RoundVideoSession must be used from the main thread");
         }
     }
+
+
+        public static /* synthetic */ Thread lambda$new$1(Runnable runnable) {
+        return new Thread(runnable, "RoundVideoOutput");
+    }
+
+
+        public static /* synthetic */ Thread lambda$new$0(Runnable runnable) {
+        return new Thread(runnable, "RoundVideoFiles");
+    }
 }

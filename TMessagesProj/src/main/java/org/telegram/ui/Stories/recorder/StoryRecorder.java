@@ -7930,4 +7930,36 @@ public class StoryRecorder implements NotificationCenter.NotificationCenterDeleg
         windowView.addView(cropInlineEditor.contentView);//, windowView.indexOfChild(containerView));
         windowView.addView(cropInlineEditor);
     }
+
+
+        public /* synthetic */ void lambda$onNavigateStart$81(Boolean bool, Float f) {
+        long duration = this.previewView.getDuration() < 100 ? this.outputEntry.duration : this.previewView.getDuration();
+        float floatValue = ((f.floatValue() / 0.96f) * 0.04f) + f.floatValue();
+        StoryEntry storyEntry = this.outputEntry;
+        float f2 = storyEntry.right;
+        float f3 = storyEntry.left;
+        float f4 = (f2 - f3) * floatValue;
+        float f5 = duration;
+        long j = (long) (f4 * f5);
+        PreviewView previewView = this.previewView;
+        long j2 = (long) ((f3 * f5) + j);
+        this.coverValue = j2;
+        previewView.seekTo(j2, false);
+        PaintView paintView = this.paintView;
+        if (paintView != null) {
+            paintView.setCoverTime(this.coverValue);
+        }
+        StoryEntry storyEntry2 = this.outputEntry;
+        if (storyEntry2 == null || !storyEntry2.isEdit) {
+            return;
+        }
+        storyEntry2.editedMedia = true;
+    }
+
+
+        public /* synthetic */ void lambda$animateContainerBack$70(float f, float f2, ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        this.containerView.setTranslationY(f * floatValue);
+        this.containerView.setTranslationY2(f2 * floatValue);
+    }
 }

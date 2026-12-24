@@ -27,7 +27,7 @@ public final class ea6 extends IllegalStateException {
             }
             j = nv1.j(i2, "Player stuck suppressed for ", " ms");
         }
-        this.a = i;
+        this.a = (byte) (i);
         this.b = i2;
     }
 

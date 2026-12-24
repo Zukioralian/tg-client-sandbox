@@ -21,7 +21,7 @@ import org.telegram.ui.Components.LayoutHelper;
 
 public final class gh5 extends FrameLayout {
     public static final int[] U = {5, 3, 1};
-    public static final int[] V = {R.drawable.menu_reply, R.drawable.msg_copy, R.drawable.msg_delete};
+    public static final int[] V = {org.telegram.messenger.R.drawable.menu_reply, org.telegram.messenger.R.drawable.msg_copy, org.telegram.messenger.R.drawable.msg_delete};
     public final int E;
     public final int F;
     public final int G;
@@ -77,17 +77,17 @@ public final class gh5 extends FrameLayout {
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeCap(Paint.Cap.ROUND);
         paint.setStrokeJoin(Paint.Join.ROUND);
-        setContentDescription(LocaleController.getString(R.string.OpexgramRounding));
-        this.c = context.getResources().getDrawable(R.drawable.ic_ab_back).mutate();
-        this.d = context.getResources().getDrawable(R.drawable.ic_ab_other).mutate();
-        this.e = context.getResources().getDrawable(R.drawable.input_smile).mutate();
-        this.f = context.getResources().getDrawable(R.drawable.input_mic).mutate();
-        this.h = context.getResources().getDrawable(R.drawable.msg_search).mutate();
+        setContentDescription(LocaleController.getString(org.telegram.messenger.R.string.OpexgramRounding));
+        this.c = context.getResources().getDrawable(org.telegram.messenger.R.drawable.ic_ab_back).mutate();
+        this.d = context.getResources().getDrawable(org.telegram.messenger.R.drawable.ic_ab_other).mutate();
+        this.e = context.getResources().getDrawable(org.telegram.messenger.R.drawable.input_smile).mutate();
+        this.f = context.getResources().getDrawable(org.telegram.messenger.R.drawable.input_mic).mutate();
+        this.h = context.getResources().getDrawable(org.telegram.messenger.R.drawable.msg_search).mutate();
         this.l = new Drawable[3];
         for (int i = 0; i < 3; i++) {
             this.l[i] = context.getResources().getDrawable(V[i]).mutate();
         }
-        fh5 fh5Var = new fh5(context, new int[]{R.drawable.msg_discussion, R.drawable.msg_topics, R.drawable.msg_list}, new String[]{LocaleController.getString(R.string.OpexgramRoundingTabChat), LocaleController.getString(R.string.OpexgramRoundingTabList), LocaleController.getString(R.string.OpexgramRoundingTabMenu)}, resourcesProvider, new kc4((Object) this, (byte) 28));
+        fh5 fh5Var = new fh5(context, new int[]{org.telegram.messenger.R.drawable.msg_discussion, org.telegram.messenger.R.drawable.msg_topics, org.telegram.messenger.R.drawable.msg_list}, new String[]{LocaleController.getString(org.telegram.messenger.R.string.OpexgramRoundingTabChat), LocaleController.getString(org.telegram.messenger.R.string.OpexgramRoundingTabList), LocaleController.getString(org.telegram.messenger.R.string.OpexgramRoundingTabMenu)}, resourcesProvider, new kc4((Object) this, (byte) 28));
         this.b = fh5Var;
         addView(fh5Var, LayoutHelper.createFrame(48, -1.0f, (LocaleController.isRTL ? 3 : 5) | 48, 12.0f, 4.0f, 12.0f, 8.0f));
         int i2 = Theme.key_windowBackgroundWhite;

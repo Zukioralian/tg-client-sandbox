@@ -20,17 +20,17 @@ public final class cp4 extends UniversalFragment {
     public static final int c = "opexgram_swipe_enabled".hashCode();
     public static final int d = "opexgram_swipe_compact".hashCode();
     public static final int e = "opexgram_swipe_threshold".hashCode();
-    public ap4 a;
+    public OpexgramSwipePreviewView a;
     public final HashMap b = new HashMap();
 
     @Override
     public final View createView(Context context) {
         FrameLayout frameLayout = (FrameLayout) super.createView(context);
-        this.actionBar.createMenu()
+        this.getActionBar().createMenu()
                 .addItem(0, R.drawable.ic_ab_other)
                 .addSubItem(1, R.drawable.msg_reset, LocaleController.getString(R.string.OpexgramSwipeActionsReset));
-        this.actionBar.setActionBarMenuOnItemClick(new bp4(this));
-        ap4 ap4Var = new ap4(context, this.currentAccount, getResourceProvider());
+        this.getActionBar().setActionBarMenuOnItemClick(new bp4(this));
+        OpexgramSwipePreviewView ap4Var = new OpexgramSwipePreviewView(context, this.currentAccount, getResourceProvider());
         this.a = ap4Var;
         frameLayout.addView(ap4Var, LayoutHelper.createFrame(-1, 180, 48));
         this.listView.setSections();
@@ -42,7 +42,7 @@ public final class cp4 extends UniversalFragment {
     }
 
     public final void f() {
-        ap4 ap4Var = this.a;
+        OpexgramSwipePreviewView ap4Var = this.a;
         if (ap4Var != null) {
             ap4Var.d();
         }

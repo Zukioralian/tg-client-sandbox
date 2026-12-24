@@ -65,6 +65,18 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import android.graphics.RectF;
+import android.os.Build;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wn;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.tgnet.TLObject;
 
 public class TransactionCell extends FrameLayout implements Theme.Colorable {
 
@@ -936,5 +948,8 @@ public class TransactionCell extends FrameLayout implements Theme.Colorable {
             return true;
         }
     }
+
+
+
 
 }

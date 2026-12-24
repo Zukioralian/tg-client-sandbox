@@ -268,4 +268,14 @@ public class RLottieDiceDrawable extends RLottieDrawable {
     protected boolean ignoreScheduleNextGetFrame() {
         return loadingInBackground;
     }
+
+
+        public static /* synthetic */ void lambda$recycleNativePtr$5(RLottieNative rLottieNative, RLottieNative rLottieNative2) {
+        if (rLottieNative != null) {
+            rLottieNative.recycle();
+        }
+        if (rLottieNative2 != null) {
+            rLottieNative2.recycle();
+        }
+    }
 }

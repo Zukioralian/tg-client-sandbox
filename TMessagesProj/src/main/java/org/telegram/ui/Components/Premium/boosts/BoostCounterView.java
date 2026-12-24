@@ -18,6 +18,11 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.AnimatedTextView;
 import org.telegram.ui.Components.CubicBezierInterpolator;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.tgnet.TLObject;
 
 @SuppressLint("ViewConstructor")
 public class BoostCounterView extends View {
@@ -119,5 +124,16 @@ public class BoostCounterView extends View {
             canvas.restore();
         }
         canvas.restore();
+    }
+
+
+public static void a(org.telegram.ui.Components.Premium.boosts.BoostCounterView p0, android.animation.ValueAnimator p1) {
+        p0.lambda$animateCount$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$animateCount$0(ValueAnimator valueAnimator) {
+        this.countScale = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
+        invalidate();
     }
 }

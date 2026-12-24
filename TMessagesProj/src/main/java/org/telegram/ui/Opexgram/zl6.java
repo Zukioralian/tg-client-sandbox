@@ -22,7 +22,7 @@ public final class zl6 {
         wy8.g((i == 0) ^ (bArr2 == null));
         this.a = z;
         this.b = str;
-        this.d = i;
+        this.d = (short) (i);
         this.e = bArr2;
         if (str != null) {
             switch (str.hashCode()) {

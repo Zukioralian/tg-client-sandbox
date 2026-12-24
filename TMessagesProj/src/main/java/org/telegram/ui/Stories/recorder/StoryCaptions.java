@@ -904,4 +904,21 @@ public class StoryCaptions {
             }
         }
     }
+
+
+        public /* synthetic */ void lambda$new$0(DictationAsr.Route route) {
+        Runnable runnable;
+        if (route != null) {
+            cacheKey = this.key;
+            cacheRoute = route;
+        }
+        if (this.destroyed) {
+            return;
+        }
+        this.route = route;
+        if (route == null || (runnable = this.onAvailable) == null) {
+            return;
+        }
+        runnable.run();
+    }
 }

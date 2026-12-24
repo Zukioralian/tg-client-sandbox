@@ -28,6 +28,8 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import org.telegram.ui.Opexgram.dt3;
+import org.telegram.ui.Opexgram.m33;
 
 public class TopicsController extends BaseController {
 
@@ -1528,5 +1530,77 @@ public class TopicsController extends BaseController {
         }
 
         return hash;
+    }
+
+
+        public /* synthetic */ void lambda$loadTopIcons$20(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dt3((Object) this, j, (Object) tLObject, (byte) 26));
+    }
+
+
+        public /* synthetic */ void lambda$loadTopIcons$19(long j, TLObject tLObject) {
+        this.topIconsLoading.delete(j);
+        if (tLObject instanceof TLRPC.TL_messages_forumTopics) {
+            ArrayList<Long> arrayList = ((TLRPC.TL_messages_forumTopics) tLObject).top_icons;
+            if (arrayList == null) {
+                arrayList = new ArrayList<>();
+            }
+            putTopIcons(j, arrayList);
+            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.topicsDidLoaded, Long.valueOf(j), Boolean.FALSE);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$updateMentionsUnread$25(long j, long j2, int i) {
+        long j3 = -j;
+        TLRPC.TL_forumTopic findTopic = findTopic(j3, j2);
+        if (findTopic != null) {
+            findTopic.unread_mentions_count = i;
+            sortTopics(j3, true);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadTopics$4(long j, TLRPC.TL_messages_savedDialogsNotModified tL_messages_savedDialogsNotModified) {
+        this.topicsIsLoading.put(j, 0);
+        if ((getTopics(j) != null ? r0.size() : 0L) >= tL_messages_savedDialogsNotModified.count) {
+            this.endIsReached.put(j, 1);
+            getUserConfig().getPreferences().edit().putBoolean("topics_end_reached_" + j, true).apply();
+        }
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.topicsDidLoaded, Long.valueOf(j), Boolean.FALSE);
+    }
+
+
+        public /* synthetic */ void lambda$updateTopicsWithDeletedMessages$10(ArrayList arrayList, long j) {
+        boolean z = false;
+        ArrayList<TLRPC.TL_forumTopic> arrayList2 = null;
+        for (int i = 0; i < arrayList.size(); i++) {
+            TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) arrayList.get(i);
+            m33 m33Var = (m33) this.topicsMapByChatId.f(j);
+            if (m33Var != null) {
+                TLRPC.TL_forumTopic tL_forumTopic2 = (TLRPC.TL_forumTopic) m33Var.f(tL_forumTopic.id);
+                if (tL_forumTopic2 != null && tL_forumTopic.top_message != -1 && tL_forumTopic.topMessage != null) {
+                    this.topicsByTopMsgId.l(messageHash(tL_forumTopic2.top_message, j));
+                    TLRPC.Message message = tL_forumTopic.topMessage;
+                    int i2 = message.id;
+                    tL_forumTopic2.top_message = i2;
+                    tL_forumTopic2.topMessage = message;
+                    tL_forumTopic2.groupedMessages = tL_forumTopic.groupedMessages;
+                    this.topicsByTopMsgId.k(messageHash(i2, j), tL_forumTopic2);
+                    z = true;
+                } else if (tL_forumTopic.top_message == -1 || tL_forumTopic.topMessage == null) {
+                    if (arrayList2 == null) {
+                        arrayList2 = new ArrayList<>();
+                    }
+                    arrayList2.add(tL_forumTopic);
+                }
+            }
+        }
+        if (z) {
+            sortTopics(j);
+        }
+        if (arrayList2 != null) {
+            reloadTopics(j, arrayList2, null);
+        }
     }
 }

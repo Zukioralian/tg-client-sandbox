@@ -25,6 +25,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_update;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.dy2;
 
 /**
  * A live story's call as the story UI sees it: identity, joining and leaving, polling, call
@@ -581,4 +582,29 @@ public abstract class LivePlayer implements NotificationCenter.NotificationCente
     public ArrayList<LiveCommentsView.Message> messages;
     public ArrayList<LiveCommentsView.TopSender> topMessages;
 
+
+
+        public /* synthetic */ void lambda$poll2$9(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (this.destroyed) {
+            return;
+        }
+        if (tLObject instanceof TL_phone.groupCall) {
+            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(groupcall.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(groupcall.chats, false);
+            this.call = groupcall.call;
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveStoryUpdated, Long.valueOf(this.call.id));
+        } else if (tL_error != null && "GROUPCALL_INVALID".equalsIgnoreCase(tL_error.text)) {
+            AndroidUtilities.runOnUIThread(new dy2(this, (byte) 4));
+        }
+        if (this.polling) {
+            Runnable runnable = this.poll2Runnable;
+            if (runnable != null) {
+                AndroidUtilities.cancelRunOnUIThread(runnable);
+            }
+            dy2 dy2Var = new dy2(this, (byte) 5);
+            this.poll2Runnable = dy2Var;
+            AndroidUtilities.runOnUIThread(dy2Var, pollingGroupCallInterval());
+        }
+    }
 }

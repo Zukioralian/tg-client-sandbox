@@ -78,6 +78,7 @@ import org.telegram.ui.Components.VerticalPositionAutoAnimator;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.concurrent.CountDownLatch;
+import android.content.DialogInterface;
 
 public class GroupCreateFinalActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate {
 
@@ -1153,5 +1154,23 @@ public class GroupCreateFinalActivity extends BaseFragment implements Notificati
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_windowBackgroundWhite);
+    }
+
+
+        public /* synthetic */ void lambda$onFragmentCreate$0(ArrayList arrayList, ArrayList arrayList2, CountDownLatch countDownLatch) {
+        arrayList.addAll(MessagesStorage.getInstance(this.currentAccount).getUsers(arrayList2));
+        countDownLatch.countDown();
+    }
+
+
+        public /* synthetic */ void lambda$createView$3(DialogInterface dialogInterface) {
+        boolean isUploadingImage = this.imageUpdater.isUploadingImage();
+        RLottieDrawable rLottieDrawable = this.cameraDrawable;
+        if (isUploadingImage) {
+            rLottieDrawable.setCurrentFrame(0, false);
+        } else {
+            rLottieDrawable.setCustomEndFrame(86);
+            this.avatarEditor.playAnimation();
+        }
     }
 }

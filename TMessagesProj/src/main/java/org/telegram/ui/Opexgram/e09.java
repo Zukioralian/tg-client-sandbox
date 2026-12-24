@@ -25,7 +25,7 @@ public enum e09 implements mt7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     e09(int i) {
-        this.a = i;
+        this.a = (byte) (i);
     }
 
     @Override // mt7

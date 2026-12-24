@@ -25,6 +25,7 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
+import android.view.MotionEvent;
 
 public class EmptyTextProgressView extends FrameLayout {
 
@@ -197,5 +198,10 @@ public class EmptyTextProgressView extends FrameLayout {
 
     private int getThemedColor(int key) {
         return Theme.getColor(key, resourcesProvider);
+    }
+
+
+        public static /* synthetic */ boolean lambda$new$0(View view, MotionEvent motionEvent) {
+        return true;
     }
 }

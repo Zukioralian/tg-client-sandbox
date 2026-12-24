@@ -142,4 +142,10 @@ public class LiveCaptionsDrawable extends Drawable {
     public int getIntrinsicHeight() {
         return dp(24);
     }
+
+
+        public /* synthetic */ void lambda$setOn$0(ValueAnimator valueAnimator) {
+        this.progress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        invalidateSelf();
+    }
 }

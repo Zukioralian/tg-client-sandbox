@@ -1241,5 +1241,15 @@ public final class AudioRecordingSession {
             this.file = file;
         }
     }
+
+
+        public static /* synthetic */ Thread lambda$new$1(Runnable runnable) {
+        return new Thread(runnable, "AudioRecorderOutput");
+    }
+
+
+        public static /* synthetic */ Thread lambda$new$0(Runnable runnable) {
+        return new Thread(runnable, "AudioRecorderFiles");
+    }
 }
 

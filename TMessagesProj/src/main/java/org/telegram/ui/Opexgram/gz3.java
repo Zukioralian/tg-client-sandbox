@@ -2,8 +2,8 @@ package org.telegram.ui.Opexgram;
 import java.io.Serializable;
 
 public final class gz3 extends cq4 implements Serializable {
-    public static final gz3 b = new gz3(0);
-    public static final gz3 c = new gz3(1);
+    public static final gz3 b = new gz3((byte) (0));
+    public static final gz3 c = new gz3((byte) (1));
     public final /* synthetic */ byte a;
 
     public /* synthetic */ gz3(byte b2) {

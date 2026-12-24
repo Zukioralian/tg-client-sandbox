@@ -28,6 +28,7 @@ import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.ProfileNotificationsActivity;
 
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.oo;
 
 public class ChatNotificationsPopupWrapper {
 
@@ -433,4 +434,88 @@ public class ChatNotificationsPopupWrapper {
         return options;
     }
 
+
+
+        public static /* synthetic */ void lambda$addAsItemOptions$12(ItemOptions itemOptions, int i, long j, long j2, BaseFragment baseFragment, Theme.ResourcesProvider resourcesProvider, Integer num) {
+        itemOptions.dismiss();
+        if (num.intValue() != 0) {
+            NotificationsController.getInstance(i).muteUntil(j, j2, num.intValue());
+            if (BulletinFactory.canShowBulletin(baseFragment)) {
+                BulletinFactory.createMuteBulletin(baseFragment, 5, num.intValue(), resourcesProvider).show();
+                return;
+            }
+            return;
+        }
+        if (MessagesController.getInstance(i).isDialogMuted(j, j2)) {
+            NotificationsController.getInstance(i).muteDialog(j, j2, false);
+        }
+        if (BulletinFactory.canShowBulletin(baseFragment)) {
+            BulletinFactory.createMuteBulletin(baseFragment, 4, num.intValue(), resourcesProvider).show();
+        }
+    }
+
+
+        public void lambda$update$11(long j, long j2, HashSet<Integer> hashSet) {
+        int i;
+        int i2;
+        int i3;
+        if (System.currentTimeMillis() - this.lastDismissTime < 200) {
+            AndroidUtilities.runOnUIThread(new oo((Object) this, j, j2, (Object) hashSet, (byte) 1));
+            return;
+        }
+        boolean isDialogMuted = MessagesController.getInstance(this.currentAccount).isDialogMuted(j, j2);
+        ActionBarMenuSubItem actionBarMenuSubItem = this.muteUnmuteButton;
+        if (isDialogMuted) {
+            actionBarMenuSubItem.setTextAndIcon(LocaleController.getString(R.string.UnmuteNotifications), R.drawable.msg_unmute);
+            i = Theme.key_windowBackgroundWhiteGreenText2;
+            this.soundToggle.setVisibility(8);
+        } else {
+            actionBarMenuSubItem.setTextAndIcon(LocaleController.getString(R.string.MuteNotifications), R.drawable.msg_mute);
+            i = Theme.key_text_RedBold;
+            this.soundToggle.setVisibility(0);
+            boolean isDialogNotificationsSoundEnabled = MessagesController.getInstance(this.currentAccount).isDialogNotificationsSoundEnabled(j, j2);
+            ActionBarMenuSubItem actionBarMenuSubItem2 = this.soundToggle;
+            if (isDialogNotificationsSoundEnabled) {
+                actionBarMenuSubItem2.setTextAndIcon(LocaleController.getString(R.string.SoundOff), R.drawable.msg_tone_off);
+            } else {
+                actionBarMenuSubItem2.setTextAndIcon(LocaleController.getString(R.string.SoundOn), R.drawable.msg_tone_on);
+            }
+        }
+        if (this.type == 1) {
+            this.backItem.setVisibility(8);
+        }
+        if (isDialogMuted || this.type == 1) {
+            i2 = 0;
+            i3 = 0;
+        } else {
+            SharedPreferences notificationsSettings = MessagesController.getNotificationsSettings(this.currentAccount);
+            i3 = notificationsSettings.getInt("last_selected_mute_until_time", 0);
+            i2 = notificationsSettings.getInt("last_selected_mute_until_time2", 0);
+        }
+        if (i3 != 0) {
+            this.muteForLastSelected1Time = i3;
+            this.muteForLastSelected.setVisibility(0);
+            this.muteForLastSelected.getImageView().setImageDrawable(TimerDrawable.getTtlIcon(i3));
+            this.muteForLastSelected.setText(formatMuteForTime(i3));
+        } else {
+            this.muteForLastSelected.setVisibility(8);
+        }
+        if (i2 != 0) {
+            this.muteForLastSelected2Time = i2;
+            this.muteForLastSelected2.setVisibility(0);
+            this.muteForLastSelected2.getImageView().setImageDrawable(TimerDrawable.getTtlIcon(i2));
+            this.muteForLastSelected2.setText(formatMuteForTime(i2));
+        } else {
+            this.muteForLastSelected2.setVisibility(8);
+        }
+        setMuteButtonColorKey(this.muteUnmuteButton, i);
+        if (hashSet == null || hashSet.isEmpty()) {
+            this.gap.setVisibility(8);
+            this.topicsExceptionsTextView.setVisibility(8);
+        } else {
+            this.gap.setVisibility(0);
+            this.topicsExceptionsTextView.setVisibility(0);
+            this.topicsExceptionsTextView.setText(AndroidUtilities.replaceSingleTag(LocaleController.formatPluralString("TopicNotificationsExceptions", hashSet.size(), new Object[0]), Theme.key_windowBackgroundWhiteBlueText, 1, null));
+        }
+    }
 }

@@ -661,4 +661,66 @@ public class FilePathDatabase {
         public int messageType;
         public long messageSize;
     }
+
+
+        public /* synthetic */ void lambda$removeFiles$6(java.util.List r5) {
+        /*
+            r4 = this;
+            r0 = 0
+            r4.ensureDatabaseCreated()     // Catch: java.lang.Throwable -> L38
+            org.telegram.SQLite.SQLiteDatabase r1 = r4.database     // Catch: java.lang.Throwable -> L38
+            r1.beginTransaction()     // Catch: java.lang.Throwable -> L38
+            org.telegram.SQLite.SQLiteDatabase r1 = r4.database     // Catch: java.lang.Throwable -> L38
+            java.lang.String r2 = "DELETE FROM paths_by_dialog_id WHERE path = ?"
+            org.telegram.SQLite.SQLitePreparedStatement r0 = r1.executeFast(r2)     // Catch: java.lang.Throwable -> L38
+            r1 = 0
+        L12:
+            int r2 = r5.size()     // Catch: java.lang.Throwable -> L38
+            if (r1 >= r2) goto L35
+            r0.requery()     // Catch: java.lang.Throwable -> L38
+            java.lang.Object r2 = r5.get(r1)     // Catch: java.lang.Throwable -> L38
+            org.telegram.ui.Storage.CacheModel$FileInfo r2 = (org.telegram.ui.Storage.CacheModel.FileInfo) r2     // Catch: java.lang.Throwable -> L38
+            java.io.File r2 = r2.file     // Catch: java.lang.Throwable -> L38
+            java.lang.String r2 = r2.getPath()     // Catch: java.lang.Throwable -> L38
+            java.lang.String r2 = r4.shield(r2)     // Catch: java.lang.Throwable -> L38
+            r3 = 1
+            r0.bindString(r3, r2)     // Catch: java.lang.Throwable -> L38
+            r0.step()     // Catch: java.lang.Throwable -> L38
+            int r1 = r1 + 1
+            goto L12
+        L35:
+            if (r0 == 0) goto L41
+            goto L3e
+        L38:
+            r5 = move-exception
+            org.telegram.messenger.FileLog.e(r5)     // Catch: java.lang.Throwable -> L47
+            if (r0 == 0) goto L41
+        L3e:
+            r0.dispose()
+        L41:
+            org.telegram.SQLite.SQLiteDatabase r4 = r4.database
+            r4.commitTransaction()
+            return
+        L47:
+            r5 = move-exception
+            if (r0 == 0) goto L4d
+            r0.dispose()
+        L4d:
+            org.telegram.SQLite.SQLiteDatabase r4 = r4.database
+            r4.commitTransaction()
+            throw r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.FilePathDatabase.lambda$removeFiles$6(java.util.List):void");
+    }
+
+
+        public /* synthetic */ void lambda$clear$3() {
+        ensureDatabaseCreated();
+        try {
+            this.database.executeFast("DELETE FROM paths WHERE 1").stepThis().dispose();
+            this.database.executeFast("DELETE FROM paths_by_dialog_id WHERE 1").stepThis().dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
 }

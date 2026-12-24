@@ -194,4 +194,18 @@ public final class BroadcastListenerSession implements BroadcastController.Host 
             return stopped;
         }
     }
+
+
+        public static /* synthetic */ void lambda$loadPart$4(BroadcastController.PartRequest partRequest, BroadcastController.PartCallback partCallback, BroadcastController.PartAnswer partAnswer) {
+        if (partAnswer.type == 0 && partRequest.videoChannel == 0) {
+            partCallback.onAnswer(withAudioInfo(partAnswer));
+        } else {
+            partCallback.onAnswer(partAnswer);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$schedule$3(Runnable runnable) {
+        this.handler.removeCallbacks(runnable);
+    }
 }

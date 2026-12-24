@@ -85,7 +85,7 @@ public class WalletTonConnectSessionsFragment extends UniversalFragment implemen
     }
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return LocaleController.getString(R.string.WalletConnectedApps);
     }
 
@@ -105,7 +105,7 @@ public class WalletTonConnectSessionsFragment extends UniversalFragment implemen
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.object instanceof TL_wallet.tonConnectSession) {;
             final TL_wallet.tonConnectSession session = (TL_wallet.tonConnectSession) item.object;
             openSessionSheet(getContext(), session, getResourceProvider(), done -> {
@@ -115,7 +115,7 @@ public class WalletTonConnectSessionsFragment extends UniversalFragment implemen
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 
@@ -297,4 +297,14 @@ public class WalletTonConnectSessionsFragment extends UniversalFragment implemen
         }
     }
 
+
+
+        public static /* synthetic */ void lambda$openSessionSheet$2(ButtonWithCounterView buttonWithCounterView, NewBottomSheet newBottomSheet, Theme.ResourcesProvider resourcesProvider, String str) {
+        buttonWithCounterView.setLoading(false);
+        if (str == null) {
+            newBottomSheet.lambda$new$0();
+        } else {
+            BulletinFactory.showError(str, newBottomSheet.topBulletinContainer, resourcesProvider);
+        }
+    }
 }

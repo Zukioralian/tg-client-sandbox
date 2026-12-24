@@ -47,6 +47,7 @@ import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import org.telegram.messenger.voip.CallAudioDevice;
 
 public class CameraController implements MediaRecorder.OnInfoListener {
 
@@ -960,5 +961,92 @@ public class CameraController implements MediaRecorder.OnInfoListener {
                 }
             }
         };
+    }
+
+
+        public static /* synthetic */ void lambda$close$5(Runnable runnable, CameraSession cameraSession, CountDownLatch countDownLatch, Runnable runnable2) {
+        if (runnable != null) {
+            runnable.run();
+        }
+        Camera camera = cameraSession.cameraInfo.camera;
+        if (camera != null) {
+            try {
+                camera.stopPreview();
+                cameraSession.cameraInfo.camera.setPreviewCallbackWithBuffer(null);
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+            try {
+                cameraSession.cameraInfo.camera.release();
+            } catch (Exception e2) {
+                FileLog.e(e2);
+            }
+            cameraSession.cameraInfo.camera = null;
+        }
+        if (countDownLatch != null) {
+            countDownLatch.countDown();
+        }
+        if (runnable2 != null) {
+            AndroidUtilities.runOnUIThread(runnable2);
+        }
+    }
+
+
+        public void lambda$recordVideo$11(boolean r12) {
+        /*
+            Method dump skipped, instructions count: 212
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.camera.CameraController.lambda$recordVideo$11(boolean):void");
+    }
+
+
+        public static /* synthetic */ void lambda$openRound$9(CameraSession cameraSession, Runnable runnable, SurfaceTexture surfaceTexture, Runnable runnable2) {
+        Camera camera = cameraSession.cameraInfo.camera;
+        try {
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.d("start creating round camera session");
+            }
+            if (camera == null) {
+                CameraInfo cameraInfo = cameraSession.cameraInfo;
+                Camera open = Camera.open(cameraInfo.cameraId);
+                cameraInfo.camera = open;
+                camera = open;
+            }
+            Camera.Parameters parameters = camera.getParameters();
+            List<String> supportedFlashModes = parameters.getSupportedFlashModes();
+            cameraSession.availableFlashModes.clear();
+            if (supportedFlashModes != null) {
+                for (int i = 0; i < supportedFlashModes.size(); i++) {
+                    String str = supportedFlashModes.get(i);
+                    if (str.equals("off") || str.equals("on") || str.equals(CallAudioDevice.NAME_AUTO)) {
+                        cameraSession.availableFlashModes.add(str);
+                    }
+                }
+                if (TextUtils.equals(cameraSession.getCurrentFlashMode(), parameters.getFlashMode()) && cameraSession.availableFlashModes.contains(cameraSession.getCurrentFlashMode())) {
+                    cameraSession.checkFlashMode(cameraSession.getCurrentFlashMode());
+                } else {
+                    cameraSession.checkFlashMode(cameraSession.availableFlashModes.get(0));
+                }
+            }
+            cameraSession.configureRoundCamera(true);
+            if (runnable != null) {
+                runnable.run();
+            }
+            camera.setPreviewTexture(surfaceTexture);
+            camera.startPreview();
+            if (runnable2 != null) {
+                AndroidUtilities.runOnUIThread(runnable2);
+            }
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.d("round camera session created");
+            }
+        } catch (Exception e) {
+            cameraSession.cameraInfo.camera = null;
+            if (camera != null) {
+                camera.release();
+            }
+            FileLog.e(e);
+        }
     }
 }

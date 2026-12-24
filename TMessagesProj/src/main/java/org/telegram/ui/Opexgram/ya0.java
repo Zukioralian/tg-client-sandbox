@@ -25,14 +25,14 @@ public final class ya0 {
         this.b = arrayList2;
         StringBuilder sb = new StringBuilder();
         this.c = sb;
-        this.g = i;
+        this.g = (byte) i;
         arrayList.clear();
         arrayList2.clear();
         sb.setLength(0);
         this.d = 15;
         this.e = 0;
         this.f = 0;
-        this.h = i2;
+        this.h = (byte) i2;
     }
 
     public final void a(char c) {

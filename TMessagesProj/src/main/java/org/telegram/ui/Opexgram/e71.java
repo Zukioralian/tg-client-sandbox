@@ -15,7 +15,7 @@ public final class e71 implements ThreadFactory {
     /* JADX WARN: Multi-variable type inference failed */
     public e71(String str, int i, StrictMode.ThreadPolicy threadPolicy) {
         this.b = str;
-        this.c = i;
+        this.c = (byte) (i);
         this.d = threadPolicy;
     }
 

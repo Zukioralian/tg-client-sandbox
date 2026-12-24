@@ -148,6 +148,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import org.telegram.ui.Opexgram.wv4;
 
 public class PremiumPreviewFragment extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2682,5 +2683,28 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+        public /* synthetic */ void lambda$createView$3(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new wv4((Object) this, (Object) tL_error, (Object) tLObject, (byte) 3));
+    }
+
+
+        public /* synthetic */ void lambda$createView$4(PremiumFeatureCell premiumFeatureCell, Long l, Integer num) {
+        TLRPC.EmojiStatus emojiStatus;
+        if (l == null) {
+            emojiStatus = new TLRPC.TL_emojiStatusEmpty();
+        } else {
+            TLRPC.TL_emojiStatus tL_emojiStatus = new TLRPC.TL_emojiStatus();
+            tL_emojiStatus.document_id = l.longValue();
+            if (num != null) {
+                tL_emojiStatus.flags |= 1;
+                tL_emojiStatus.until = num.intValue();
+            }
+            emojiStatus = tL_emojiStatus;
+        }
+        getMessagesController().updateEmojiStatus(emojiStatus);
+        premiumFeatureCell.setEmoji(l == null ? 0L : l.longValue(), true);
     }
 }

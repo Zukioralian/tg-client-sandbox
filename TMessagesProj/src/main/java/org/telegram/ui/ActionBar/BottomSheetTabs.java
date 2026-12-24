@@ -65,6 +65,25 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.cw6;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.k3;
+import org.telegram.ui.Opexgram.ls1;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.n3;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.ui.Opexgram.zy;
+import java.util.Iterator;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.EmptyBaseFragment;
 
 public class BottomSheetTabs extends FrameLayout {
 
@@ -1133,4 +1152,44 @@ public class BottomSheetTabs extends FrameLayout {
         relayoutListeners.remove(relayout);
     }
 
+
+
+public static void a(java.lang.Boolean p0) {
+        org.telegram.ui.ActionBar.BottomSheetTabs.lambda$touchEvent$6(p0);
+    }
+
+
+
+
+    public /* synthetic */ void lambda$updateVisibility$7(ValueAnimator valueAnimator) {
+        this.bottomTabsProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        Iterator<Runnable> it = this.invalidateListeners.iterator();
+        while (it.hasNext()) {
+            it.next().run();
+        }
+        invalidate();
+    }
+
+
+    public static /* synthetic */ void lambda$touchEvent$6(Boolean bool) {
+    }
+
+
+        public /* synthetic */ void lambda$openTab$1(BaseFragment baseFragment, BaseFragment baseFragment2) {
+        baseFragment.presentFragment(baseFragment2);
+        this.doNotDismiss = false;
+    }
+
+
+        public /* synthetic */ void lambda$removeTab$5(ArrayList arrayList, WebTabData webTabData) {
+        int i = 0;
+        while (i < arrayList.size()) {
+            if (((TabDrawable) arrayList.get(i)).tab == webTabData) {
+                arrayList.remove(i);
+                i--;
+            }
+            i++;
+        }
+        invalidate();
+    }
 }

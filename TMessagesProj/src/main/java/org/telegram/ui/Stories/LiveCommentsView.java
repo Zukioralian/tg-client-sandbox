@@ -1064,7 +1064,7 @@ public class LiveCommentsView extends FrameLayout implements NotificationCenter.
     }
 
     private int lastNow;
-    private int sortTopMessages(TopSender a, TopSender b) {
+    public int sortTopMessages(TopSender a, TopSender b) {
         return b.lastSentDate - a.lastSentDate;
         // return b.getStars(lastNow) - a.getStars(lastNow);
     }
@@ -2155,4 +2155,49 @@ public class LiveCommentsView extends FrameLayout implements NotificationCenter.
         sheet.show();
     }
 
+
+
+        public /* synthetic */ void lambda$pollStars$10(TL_phone.getGroupCallStars getgroupcallstars, TL_phone.groupCallStars groupcallstars, TLRPC.TL_error tL_error) {
+        boolean z;
+        this.polling = false;
+        TLRPC.InputGroupCall inputGroupCall = this.inputCall;
+        if (inputGroupCall == null || inputGroupCall.id != getgroupcallstars.call.id) {
+            return;
+        }
+        if (groupcallstars != null) {
+            MessagesController.getInstance(this.currentAccount).putUsers(groupcallstars.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(groupcallstars.chats, false);
+            int i = 0;
+            while (true) {
+                if (i >= groupcallstars.top_donors.size()) {
+                    break;
+                }
+                if (!groupcallstars.top_donors.get(i).my) {
+                    i++;
+                } else if (groupcallstars.top_donors.get(i).stars > 0) {
+                    z = true;
+                }
+            }
+            z = false;
+            long j = groupcallstars.total_stars;
+            boolean z2 = (j == this.totalStars && this.sentStars == z) ? false : true;
+            this.totalStars = j;
+            this.topDonors = groupcallstars.top_donors;
+            this.sentStars = z;
+            if (z2) {
+                onStarsCountUpdated();
+            }
+            updateMessagesPlaces();
+        }
+        if (isAttachedToWindow()) {
+            AndroidUtilities.cancelRunOnUIThread(this.pollStarsRunnable);
+            AndroidUtilities.runOnUIThread(this.pollStarsRunnable, 5000L);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$openDeleteMessage$22(CheckBoxCell checkBoxCell, CheckBoxCell checkBoxCell2, CheckBoxCell checkBoxCell3, Utilities.Callback3 callback3, BottomSheet bottomSheet, View view) {
+        callback3.run(Boolean.valueOf(checkBoxCell.isChecked()), Boolean.valueOf(checkBoxCell2.isChecked()), Boolean.valueOf(checkBoxCell3.isChecked()));
+        bottomSheet.lambda$new$0();
+    }
 }

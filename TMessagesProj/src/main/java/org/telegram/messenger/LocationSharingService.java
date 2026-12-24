@@ -25,6 +25,12 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.b34;
+import org.telegram.ui.Opexgram.e24;
+import org.telegram.ui.Opexgram.j24;
+import org.telegram.ui.Opexgram.wq2;
+import org.telegram.messenger.LocationController;
+import org.telegram.messenger.NotificationCenter;
 
 public class LocationSharingService extends Service implements NotificationCenter.NotificationCenterDelegate {
 
@@ -232,5 +238,12 @@ public class LocationSharingService extends Service implements NotificationCente
 
     public static void hidePausedNotification() {
         NotificationManagerCompat.from(ApplicationLoader.applicationContext).cancel(PAUSED_NOTIFICATION_TAG, 6);
+    }
+
+
+    public static /* synthetic */ void lambda$onCreate$0() {
+        for (int i = 0; i < 5; i++) {
+            LocationController.getInstance(i).update();
+        }
     }
 }

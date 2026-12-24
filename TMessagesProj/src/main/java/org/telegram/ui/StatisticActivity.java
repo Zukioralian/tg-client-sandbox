@@ -3612,4 +3612,10 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
         keys.add(Theme.key_dialogTextBlack);
         keys.add(Theme.key_windowBackgroundWhiteGrayText3);
     }
+
+
+        public /* synthetic */ void lambda$createView$6(int i, View view) {
+        this.viewPagerFixed.scrollToPosition(i);
+        selectTab(i, true);
+    }
 }

@@ -23,6 +23,7 @@ import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Components.CombinedDrawable;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Stories.RoundRectOutlineProvider;
+import android.view.View;
 
 @SuppressLint("ViewConstructor")
 public class BackSpaceButtonView extends FrameLayout {
@@ -129,5 +130,9 @@ public class BackSpaceButtonView extends FrameLayout {
             return resourcesProvider.getColor(key);
         }
         return Theme.getColor(key);
+    }
+
+
+        public static /* synthetic */ void lambda$new$0(View view) {
     }
 }

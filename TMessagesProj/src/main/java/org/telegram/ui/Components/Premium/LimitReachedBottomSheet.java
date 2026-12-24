@@ -3026,4 +3026,45 @@ public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView imp
         limitReachedBottomSheet.showStatisticButtonInLink(statisticAction);
         limitReachedBottomSheet.show();
     }
+
+
+        public /* synthetic */ void lambda$onViewCreated$5(View view, int i) {
+        int i2;
+        if (view instanceof AdminedChannelCell) {
+            AdminedChannelCell adminedChannelCell = (AdminedChannelCell) view;
+            TLRPC.Chat currentChannel = adminedChannelCell.getCurrentChannel();
+            boolean contains = this.selectedChats.contains(currentChannel);
+            HashSet<Object> hashSet = this.selectedChats;
+            if (contains) {
+                hashSet.remove(currentChannel);
+            } else {
+                hashSet.add(currentChannel);
+            }
+            adminedChannelCell.setChecked(this.selectedChats.contains(currentChannel), true);
+            updateButton();
+            return;
+        }
+        if (view instanceof GroupCreateUserCell) {
+            if (this.canSendLink || !((i2 = this.type) == 11 || i2 == 34)) {
+                GroupCreateUserCell groupCreateUserCell = (GroupCreateUserCell) view;
+                Object object = groupCreateUserCell.getObject();
+                if (groupCreateUserCell.isBlocked()) {
+                    if (object instanceof TLRPC.User) {
+                        showPremiumBlockedToast(groupCreateUserCell, ((TLRPC.User) object).id);
+                        return;
+                    }
+                    return;
+                }
+                boolean contains2 = this.selectedChats.contains(object);
+                HashSet<Object> hashSet2 = this.selectedChats;
+                if (contains2) {
+                    hashSet2.remove(object);
+                } else {
+                    hashSet2.add(object);
+                }
+                groupCreateUserCell.setChecked(this.selectedChats.contains(object), true);
+                updateButton();
+            }
+        }
+    }
 }

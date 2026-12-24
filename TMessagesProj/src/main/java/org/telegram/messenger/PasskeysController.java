@@ -34,6 +34,9 @@ import kotlin.Result;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.EmptyCoroutineContext;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.zw0;
 
 public class PasskeysController {
 
@@ -309,5 +312,27 @@ public class PasskeysController {
             sb.append(String.format("%02x", b));
         }
         return sb.toString();
+    }
+
+
+        public static /* synthetic */ void lambda$create$6(Context context, int i, TL_account.registerPasskey registerpasskey, Utilities.Callback2 callback2) {
+        AlertDialog alertDialog = new AlertDialog(context, 3);
+        alertDialog.showDelayed(500L);
+        alertDialog.setOnCancelListener(new zw0(i, ConnectionsManager.getInstance(i).sendRequestTyped(registerpasskey, new p7((byte) 0), new ij(alertDialog, callback2, (byte) 22)), callback2, (byte) 1));
+    }
+
+
+        public static /* synthetic */ void lambda$create$2(Utilities.Callback2 callback2, Throwable th) {
+        callback2.run(null, th.getMessage());
+    }
+
+
+        public static /* synthetic */ void lambda$create$4(AlertDialog alertDialog, Utilities.Callback2 callback2, TL_account.Passkey passkey, TLRPC.TL_error tL_error) {
+        alertDialog.dismiss();
+        if (tL_error != null) {
+            callback2.run(null, tL_error.text);
+        } else {
+            callback2.run(passkey, null);
+        }
     }
 }

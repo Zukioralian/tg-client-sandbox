@@ -222,6 +222,10 @@ import java.util.stream.Collectors;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import java.util.Iterator;
+import org.telegram.ui.Opexgram.j20;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.g10;
 
 public class GroupCallActivity extends BottomSheet implements NotificationCenter.NotificationCenterDelegate, VoIPService.StateListener, FactorAnimator.Target {
 
@@ -10594,5 +10598,137 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
             default:
                 return 3;
         }
+    }
+
+
+        public /* synthetic */ void lambda$new$18(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, String str) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(safeLastFragment, safeLastFragment.getContext(), 34, this.currentAccount, new DarkBlueThemeResourcesProvider());
+        limitReachedBottomSheet.setRestrictedUsers(null, arrayList, arrayList2, arrayList3, str);
+        limitReachedBottomSheet.show();
+    }
+
+
+        public /* synthetic */ void lambda$new$43(TLRPC.Chat chat, TLRPC.InputPeer inputPeer, TL_update.TL_updateGroupCall tL_updateGroupCall) {
+        ChatObject.Call call = new ChatObject.Call();
+        this.call = call;
+        call.call = new TLRPC.TL_groupCall();
+        ChatObject.Call call2 = this.call;
+        TLRPC.GroupCall groupCall = call2.call;
+        groupCall.participants_count = 0;
+        groupCall.version = 1;
+        groupCall.can_start_video = true;
+        groupCall.can_change_join_muted = true;
+        call2.chatId = chat == null ? 0L : chat.id;
+        groupCall.schedule_date = this.scheduleStartAt;
+        groupCall.flags |= 128;
+        call2.currentAccount = this.accountInstance;
+        call2.setSelfPeer(inputPeer);
+        ChatObject.Call call3 = this.call;
+        TLRPC.GroupCall groupCall2 = call3.call;
+        TLRPC.GroupCall groupCall3 = tL_updateGroupCall.call;
+        groupCall2.access_hash = groupCall3.access_hash;
+        groupCall2.id = groupCall3.id;
+        call3.createNoVideoParticipant();
+        this.fullscreenAdapter.setGroupCall(this.call);
+        this.renderersContainer.setGroupCall(this.call);
+        this.tabletGridAdapter.setGroupCall(this.call);
+        this.groupCallMessagesListView.setGroupCall(this.accountInstance.getCurrentAccount(), this.call.getInputGroupCall(false));
+        MessagesController messagesController = this.accountInstance.getMessagesController();
+        ChatObject.Call call4 = this.call;
+        messagesController.putGroupCall(call4.chatId, call4);
+    }
+
+
+        public /* synthetic */ void lambda$openShareConferenceLink$80(AlertDialog alertDialog, TLObject tLObject, TL_phone.exportGroupCallInvite exportgroupcallinvite, TLRPC.TL_error tL_error) {
+        TLRPC.GroupCall groupCall;
+        alertDialog.dismiss();
+        if (!(tLObject instanceof TL_phone.exportedGroupCallInvite)) {
+            if (tL_error != null) {
+                BulletinFactory.of(this.topBulletinContainer, new DarkBlueThemeResourcesProvider()).showForError(tL_error);
+                return;
+            }
+            return;
+        }
+        Context context = getContext();
+        int i = this.currentAccount;
+        TLRPC.InputGroupCall inputGroupCall = exportgroupcallinvite.call;
+        String str = ((TL_phone.exportedGroupCallInvite) tLObject).link;
+        Theme.ResourcesProvider resourcesProvider = this.resourcesProvider;
+        ChatObject.Call call = this.call;
+        CallLogActivity.showCallLinkSheet(context, i, inputGroupCall, str, resourcesProvider, false, (call == null || (groupCall = call.call) == null || !groupCall.creator) ? false : true);
+    }
+
+
+        public /* synthetic */ void lambda$new$21(HashSet hashSet, ChatObject.Call call, String str) {
+        TL_account.getRequirementsToContact getrequirementstocontact = new TL_account.getRequirementsToContact();
+        ArrayList arrayList = new ArrayList();
+        ArrayList arrayList2 = new ArrayList();
+        ArrayList arrayList3 = new ArrayList();
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            Long l = (Long) it.next();
+            long longValue = l.longValue();
+            if (call != null) {
+                call.removeInvitedUser(longValue);
+            }
+            arrayList.add(MessagesController.getInstance(this.currentAccount).getUser(l));
+            getrequirementstocontact.id.add(MessagesController.getInstance(this.currentAccount).getInputUser(longValue));
+        }
+        o20 o20Var = new o20((Object) this, (Object) arrayList, (Object) arrayList2, (Object) arrayList3, str, (byte) 23);
+        if (UserConfig.getInstance(this.currentAccount).isPremium()) {
+            o20Var.run();
+        } else {
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(getrequirementstocontact, new j20(arrayList, arrayList2, o20Var, (byte) 19));
+        }
+    }
+
+
+        public static /* synthetic */ Long lambda$new$16(TLRPC.GroupCallParticipant groupCallParticipant) {
+        return Long.valueOf(DialogObject.getPeerDialogId(groupCallParticipant.peer));
+    }
+
+
+        public /* synthetic */ void lambda$new$23(ChatObject.Call call, Boolean bool, HashSet hashSet) {
+        TLRPC.GroupCall groupCall;
+        VoIPService sharedInstance;
+        ChatObject.Call call2 = this.call;
+        if (call2 == null || (groupCall = call2.call) == null) {
+            return;
+        }
+        String str = groupCall.invite_link;
+        int size = hashSet.size();
+        AtomicInteger atomicInteger = new AtomicInteger(0);
+        HashSet hashSet2 = new HashSet();
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            long longValue = ((Long) it.next()).longValue();
+            this.call.addInvitedUser(longValue);
+            TL_phone.inviteConferenceCallParticipant inviteconferencecallparticipant = new TL_phone.inviteConferenceCallParticipant();
+            TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
+            inviteconferencecallparticipant.call = tL_inputGroupCall;
+            TLRPC.GroupCall groupCall2 = this.call.call;
+            tL_inputGroupCall.id = groupCall2.id;
+            tL_inputGroupCall.access_hash = groupCall2.access_hash;
+            inviteconferencecallparticipant.user_id = MessagesController.getInstance(this.currentAccount).getInputUser(longValue);
+            inviteconferencecallparticipant.video = bool.booleanValue();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(inviteconferencecallparticipant, new g10(this, longValue, hashSet2, atomicInteger, size, call, str));
+        }
+        applyCallParticipantUpdates(true);
+        if (!bool.booleanValue() || (sharedInstance = VoIPService.getSharedInstance()) == null || sharedInstance.getVideoState(false) == 2 || sharedInstance.getVideoState(false) == 1) {
+            return;
+        }
+        sharedInstance.createCaptureDevice(false);
+        if (!sharedInstance.isFrontFaceCamera()) {
+            sharedInstance.switchCamera();
+        }
+        sharedInstance.requestVideoCall(false);
+        sharedInstance.setVideoState(false, 2);
+        sharedInstance.setMicMute(false, false, true);
+        sharedInstance.switchToSpeaker();
+        updateState(true, true);
     }
 }

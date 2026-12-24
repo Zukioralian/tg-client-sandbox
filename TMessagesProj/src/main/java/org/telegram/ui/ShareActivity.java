@@ -29,6 +29,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.ShareAlert;
+import android.content.DialogInterface;
 
 public class ShareActivity extends Activity {
 
@@ -103,5 +104,13 @@ public class ShareActivity extends Activity {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+        public /* synthetic */ void lambda$onCreate$0(DialogInterface dialogInterface) {
+        if (!isFinishing()) {
+            finish();
+        }
+        this.visibleDialog = null;
     }
 }

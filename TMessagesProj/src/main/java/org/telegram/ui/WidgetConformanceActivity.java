@@ -16,6 +16,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.utils.twidget.WidgetAttackRunner;
 import org.telegram.utils.twidget.WidgetConformanceRunner;
 import org.telegram.utils.twidget.WidgetStressRunner;
+import org.telegram.ui.Opexgram.z57;
 
 /**
  * Development: runs widget-sandbox's automatic conformance set on the chat's widget renderer
@@ -199,5 +200,17 @@ public final class WidgetConformanceActivity extends Activity {
     protected void onDestroy() {
         if (worker != null) worker.interrupt();
         super.onDestroy();
+    }
+
+
+        public /* synthetic */ void lambda$start$3(String str) {
+        this.log.append(str + "\n");
+        this.scroll.post(new z57(this, (byte) 1));
+    }
+
+
+        public /* synthetic */ void lambda$start$5(Runnable runnable) {
+        runnable.run();
+        runOnUiThread(new z57(this, (byte) 0));
     }
 }

@@ -205,6 +205,16 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.ui.Opexgram.ck5;
+import org.telegram.ui.Opexgram.dl5;
+import org.telegram.ui.Opexgram.ez5;
+import org.telegram.ui.Opexgram.nb;
+import org.telegram.ui.Opexgram.q20;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.j72;
 
 public class StarGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -12627,5 +12637,264 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         public int getOpacity() {
             return PixelFormat.TRANSPARENT;
         }
+    }
+
+
+        public /* synthetic */ void lambda$onResellPressed$34(Browser.Progress progress, TLRPC.TL_error tL_error) {
+        progress.end();
+        getBulletinFactory().showForError(tL_error);
+    }
+
+
+        public /* synthetic */ void lambda$refreshWalletCollectibleGift$167(TLObject tLObject, TL_wallet.nftItem nftitem, String str) {
+        if (tLObject instanceof TL_stars.TL_payments_uniqueStarGift) {
+            TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
+            if ((tL_payments_uniqueStarGift.gift instanceof TL_stars.TL_starGiftUnique) && !isDismissed() && this.walletCollectible == nftitem && TextUtils.equals(this.slug, str)) {
+                MessagesController.getInstance(this.currentAccount).putUsers(tL_payments_uniqueStarGift.users, false);
+                MessagesController.getInstance(this.currentAccount).putChats(tL_payments_uniqueStarGift.chats, false);
+                TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) tL_payments_uniqueStarGift.gift;
+                nftitem.gift = tL_starGiftUnique;
+                set(str, tL_starGiftUnique, this.giftsList);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$toggleWear$26(boolean z) {
+        showHint(AndroidUtilities.replaceTags(LocaleController.formatString(z ? R.string.Gift2ActionWearDone : R.string.Gift2ActionWearOffDone, getGiftName())), this.ownerTextView, true);
+    }
+
+
+        public /* synthetic */ void lambda$doUpgrade$141(TLRPC.TL_error tL_error, TLObject tLObject, TL_stars.InputSavedStarGift inputSavedStarGift) {
+        if (tL_error != null || !(tLObject instanceof TLRPC.Updates)) {
+            getBulletinFactory().showForError(tL_error);
+            return;
+        }
+        this.upgradedOnce = true;
+        this.upgrade_form = null;
+        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        applyNewGiftFromUpdates(inputSavedStarGift, updates, new ez5(this, (byte) 13));
+        Utilities.stageQueue.postRunnable(new dl5(this, updates, (byte) 23));
+    }
+
+
+        public /* synthetic */ void lambda$addAttributeRow$47(boolean[] zArr, TL_stars.StarGiftAttribute starGiftAttribute, ButtonSpan.TextViewButtons[] textViewButtonsArr) {
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        TL_stars.StarGift gift = getGift();
+        GiftAuctionController.getInstance(this.currentAccount).requestAuctionUpgrades(gift.gift_id, new q20(this, gift, starGiftAttribute, textViewButtonsArr, zArr, (byte) 6));
+    }
+
+
+        public /* synthetic */ void lambda$onResellPressed$32(Browser.Progress progress, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        progress.end();
+        tL_starGiftUnique.flags &= -17;
+        tL_starGiftUnique.resale_ton_only = false;
+        tL_starGiftUnique.resell_amount = null;
+        this.topView.setResellPrice(AmountUtils$Amount.fromNano(0L, AmountUtils$Currency.STARS));
+        Runnable runnable = this.onGiftUpdatedListener;
+        if (runnable != null) {
+            runnable.run();
+        }
+        x93.u(R.string.Gift2ResaleDisable, new Object[]{getGiftName()}, getBulletinFactory(), R.raw.contact_check);
+    }
+
+
+        public /* synthetic */ void lambda$openTransfer$161(TLObject tLObject, Runnable runnable, TLRPC.TL_error tL_error) {
+        if (!(tLObject instanceof TLRPC.TL_messages_chatFull)) {
+            getBulletinFactory().makeForError(tL_error).ignoreDetach().show();
+            return;
+        }
+        TLRPC.TL_messages_chatFull tL_messages_chatFull = (TLRPC.TL_messages_chatFull) tLObject;
+        MessagesController.getInstance(this.currentAccount).putUsers(tL_messages_chatFull.users, false);
+        MessagesController.getInstance(this.currentAccount).putChats(tL_messages_chatFull.chats, false);
+        MessagesController.getInstance(this.currentAccount).putChatFull(tL_messages_chatFull.full_chat);
+        if (tL_messages_chatFull.full_chat.stargifts_available) {
+            runnable.run();
+        } else {
+            w80.s(R.string.OK, new AlertDialog.Builder(getContext(), this.resourcesProvider).setTitle(LocaleController.getString(R.string.Gift2ChannelDoesntSupportGiftsTitle)).setMessage(LocaleController.getString(R.string.Gift2ChannelDoesntSupportGiftsText)), null);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$repollMessage$108(TLObject tLObject, MessageObject messageObject) {
+        TLRPC.Message message;
+        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+        MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
+        MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
+        this.messageObjectRepolled = true;
+        this.messageObjectRepolling = false;
+        if (this.unsavedFromSavedStarGift != null && messageObject != null && (message = messageObject.messageOwner) != null) {
+            TLRPC.MessageAction messageAction = message.action;
+            if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
+                ((TLRPC.TL_messageActionStarGift) messageAction).saved = !r0.booleanValue();
+            } else if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
+                ((TLRPC.TL_messageActionStarGiftUnique) messageAction).saved = !r0.booleanValue();
+            }
+        }
+        set(messageObject);
+    }
+
+
+        public /* synthetic */ void lambda$openTransfer$160(Long l, GiftRecipientSheet[] giftRecipientSheetArr) {
+        openTransferAlert(l.longValue(), new ck5(this, l, giftRecipientSheetArr, (byte) 3));
+    }
+
+
+        public /* synthetic */ void lambda$set$65(TL_stars.TL_starGiftUnique tL_starGiftUnique, String str) {
+        openValueStats(tL_starGiftUnique.gift_id, tL_starGiftUnique.title, getGiftName(), str, tL_starGiftUnique.getDocument(), tL_starGiftUnique.slug);
+    }
+
+
+        public /* synthetic */ void lambda$show$128(AlertDialog alertDialog, MessageObject messageObject) {
+        alertDialog.dismiss();
+        this.messageObjectRepolled = true;
+        set(messageObject);
+        super.show();
+    }
+
+
+        public /* synthetic */ void lambda$openValueStats$233(HintView2[] hintView2Arr, FrameLayout frameLayout, View view, CharSequence charSequence) {
+        ButtonSpan buttonSpan;
+        HintView2 hintView2 = hintView2Arr[0];
+        if (hintView2 != null) {
+            hintView2.hide();
+        }
+        CharSequence replaceTags = AndroidUtilities.replaceTags(charSequence);
+        float x = ((View) ((View) view.getParent()).getParent()).getX() + ((View) view.getParent()).getX() + view.getX();
+        float y = ((View) ((View) view.getParent()).getParent()).getY() + ((View) view.getParent()).getY() + view.getY();
+        if (view instanceof ButtonSpan.TextViewButtons) {
+            Layout layout = ((ButtonSpan.TextViewButtons) view).getLayout();
+            CharSequence text = layout.getText();
+            if (text instanceof Spanned) {
+                Spanned spanned = (Spanned) text;
+                ButtonSpan[] buttonSpanArr = (ButtonSpan[]) spanned.getSpans(0, text.length(), ButtonSpan.class);
+                if (buttonSpanArr.length > 0 && (buttonSpan = buttonSpanArr[0]) != null) {
+                    x += layout.getPrimaryHorizontal(spanned.getSpanStart(buttonSpan)) + (buttonSpanArr[0].getSize() / 2);
+                    y += layout.getLineTop(layout.getLineForOffset(r4));
+                }
+            }
+        }
+        HintView2 hintView22 = new HintView2(getContext(), 3);
+        hintView2Arr[0] = hintView22;
+        hintView22.setMultilineText(true);
+        hintView22.setInnerPadding(11.0f, 8.0f, 11.0f, 7.0f);
+        hintView22.setRounding(10.0f);
+        hintView22.setText(replaceTags);
+        hintView22.setOnHiddenListener(new nb(hintView22, (byte) 8));
+        hintView22.setTranslationY((-AndroidUtilities.dp(100.0f)) + y);
+        hintView22.setMaxWidthPx(AndroidUtilities.dp(300.0f));
+        hintView22.setPadding(AndroidUtilities.dp(4.0f), AndroidUtilities.dp(4.0f), AndroidUtilities.dp(4.0f), AndroidUtilities.dp(4.0f));
+        hintView22.setJointPx(0.0f, x - AndroidUtilities.dp(4.0f));
+        frameLayout.addView(hintView22, LayoutHelper.createFrame(-1, 100, 55));
+        hintView22.show();
+    }
+
+
+        public /* synthetic */ void lambda$openCrafting$4(MessageObject messageObject, ArrayList arrayList, TL_stars.StarGift starGift) {
+        this.nextButtonCrafting = true;
+        set(messageObject);
+        switchPage(0, true);
+        FireworksOverlay fireworksOverlay = this.fireworksOverlay;
+        if (fireworksOverlay != null) {
+            fireworksOverlay.start(true);
+        }
+        StarsController.getInstance(this.currentAccount).invalidateBalance();
+        StarsController.GiftsList profileGiftsList = StarsController.getInstance(this.currentAccount).getProfileGiftsList(UserConfig.getInstance(this.currentAccount).getClientUserId(), false);
+        if (profileGiftsList != null) {
+            profileGiftsList.processCrafting(arrayList, starGift);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$openTONTransferPassword$197(Runnable runnable, Browser.Progress progress, TwoStepVerificationActivity twoStepVerificationActivity) {
+        runnable.run();
+        progress.end();
+        presentFragment(twoStepVerificationActivity);
+    }
+
+
+        public static /* synthetic */ void lambda$depositWalletGift$188(long j) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", j);
+        bundle.putBoolean("my_profile", true);
+        bundle.putBoolean("open_gifts", true);
+        safeLastFragment.presentFragment(new ProfileActivity(bundle));
+    }
+
+
+        public /* synthetic */ void lambda$onBuyPressed$219(GiftMessageBottomSheet giftMessageBottomSheet, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
+        if (giftMessageBottomSheet.isLoading()) {
+            return;
+        }
+        buyOnchain(tL_starGiftUnique, j, tL_textWithEntities, z, giftMessageBottomSheet);
+    }
+
+
+        public static /* synthetic */ void lambda$showGiftMovedBulletin$192(Runnable runnable, TLRPC.Document document, CharSequence charSequence) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        BulletinFactory of = safeLastFragment != null ? BulletinFactory.of(safeLastFragment) : BulletinFactory.global();
+        (runnable == null ? document != null ? of.createEmojiBulletin(document, charSequence) : of.createSimpleBulletin(R.raw.contact_check, charSequence) : document != null ? of.createEmojiBulletin(document, charSequence, LocaleController.getString(R.string.Gift2UniqueView), runnable) : of.createSimpleBulletin(R.raw.contact_check, charSequence, LocaleController.getString(R.string.Gift2UniqueView), runnable)).ignoreDetach().show();
+    }
+
+
+        public /* synthetic */ void lambda$depositWalletGift$186(Browser.Progress progress, GiftRecipientSheet giftRecipientSheet, String str) {
+        progress.end();
+        if (GramWallet.isCancelled(str)) {
+            return;
+        }
+        if (str != null) {
+            (giftRecipientSheet != null ? BulletinFactory.of(giftRecipientSheet.container, this.resourcesProvider) : getBulletinFactory()).showForError(str);
+            return;
+        }
+        if (giftRecipientSheet != null) {
+            giftRecipientSheet.lambda$new$0();
+        }
+        lambda$new$0();
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment instanceof WalletActivity) {
+            ((WalletActivity) safeLastFragment).showTransactions();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$openTransfer$159(Long l, GiftRecipientSheet[] giftRecipientSheetArr, Browser.Progress progress) {
+        progress.init();
+        doTransfer(l.longValue(), new ck5(this, progress, giftRecipientSheetArr, (byte) 5));
+    }
+
+
+        public /* synthetic */ void lambda$openTransfer$158(Browser.Progress progress, GiftRecipientSheet[] giftRecipientSheetArr, TLRPC.TL_error tL_error) {
+        progress.end();
+        giftRecipientSheetArr[0].lambda$new$0();
+        if (tL_error != null) {
+            AndroidUtilities.runOnUIThread(new j72(this, tL_error, (byte) 1));
+        } else {
+            lambda$new$0();
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$openMoveToMyGiftsAlert$181(TextView textView, long[] jArr, TL_wallet.walletTransaction wallettransaction, String str) {
+        if (wallettransaction != null) {
+            long j = wallettransaction.fee;
+            if (j > 0) {
+                jArr[0] = j;
+                textView.setText(LocaleController.formatSpannable(R.string.WalletNetworkFeeAmount, GramWallet.formatGramsWithUnit(j)));
+                return;
+            }
+        }
+        textView.setVisibility(8);
+    }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        toggleWalletDisplay();
     }
 }

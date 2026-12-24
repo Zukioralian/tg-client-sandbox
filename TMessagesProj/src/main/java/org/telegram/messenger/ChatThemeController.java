@@ -27,6 +27,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Iterator;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.tk0;
+import org.telegram.ui.Opexgram.wr0;
 
 public class ChatThemeController extends BaseController {
 
@@ -879,5 +883,84 @@ public class ChatThemeController extends BaseController {
                 }
             });
         }
+    }
+
+
+        public /* synthetic */ void lambda$requestNextChatThemes$15(TL_account.Tl_chatThemes tl_chatThemes, List list, List list2, ResultCallback resultCallback) {
+        this.giftsThemeList.offset = tl_chatThemes.next_offset;
+        this.giftsThemeList.hash = tl_chatThemes.hash;
+        this.giftsThemeList.lastReloadTimeMs = System.currentTimeMillis();
+        List list3 = this.giftsThemeList.themes;
+        ThemeList themeList = this.giftsThemeList;
+        if (list3 == null) {
+            themeList.themes = new ArrayList(list);
+        } else {
+            themeList.themes.addAll(list);
+        }
+        if (TextUtils.isEmpty(tl_chatThemes.next_offset)) {
+            this.giftsThemeList.completed = true;
+        }
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            EmojiThemes emojiThemes = (EmojiThemes) it.next();
+            this.allChatGiftThemes.put(emojiThemes.getEmoticonOrSlug(), emojiThemes);
+        }
+        Iterator it2 = list2.iterator();
+        while (it2.hasNext()) {
+            TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = (TLRPC.TL_chatThemeUniqueGift) it2.next();
+            setGiftThemeUser(tL_chatThemeUniqueGift.gift.slug, DialogObject.getPeerDialogId(tL_chatThemeUniqueGift.gift.theme_peer));
+        }
+        resultCallback.onComplete(null);
+    }
+
+
+        public /* synthetic */ void lambda$init$0(List list) {
+        if (list != null) {
+            Iterator it = list.iterator();
+            while (it.hasNext()) {
+                TLRPC.TL_chatThemeUniqueGift tL_chatThemeUniqueGift = (TLRPC.TL_chatThemeUniqueGift) it.next();
+                this.allChatGiftThemes.put(tL_chatThemeUniqueGift.gift.slug, new EmojiThemes(this.currentAccount, tL_chatThemeUniqueGift));
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$requestNextChatThemes$17(ResultCallback resultCallback, TL_account.ChatThemes chatThemes, TLRPC.TL_error tL_error) {
+        byte b = 1;
+        if (tL_error != null) {
+            AndroidUtilities.runOnUIThread(new wr0(resultCallback, tL_error, b));
+            return;
+        }
+        ArrayList arrayList = new ArrayList();
+        if (!(chatThemes instanceof TL_account.Tl_chatThemes)) {
+            if (chatThemes instanceof TL_account.TL_chatThemesNotModified) {
+                AndroidUtilities.runOnUIThread(new tk0(this, resultCallback, (byte) 27));
+                return;
+            }
+            return;
+        }
+        TL_account.Tl_chatThemes tl_chatThemes = (TL_account.Tl_chatThemes) chatThemes;
+        getMessagesStorage().putGiftChatThemes(tl_chatThemes.themes);
+        getMessagesStorage().putUsersAndChats(tl_chatThemes.users, tl_chatThemes.chats, true, true);
+        getMessagesController().putUsers(tl_chatThemes.users, false);
+        getMessagesController().putChats(tl_chatThemes.chats, false);
+        ArrayList<TLRPC.ChatTheme> arrayList2 = tl_chatThemes.themes;
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            TLRPC.ChatTheme chatTheme = arrayList2.get(i);
+            i++;
+            TLRPC.ChatTheme chatTheme2 = chatTheme;
+            if (chatTheme2 instanceof TLRPC.TL_chatThemeUniqueGift) {
+                arrayList.add((TLRPC.TL_chatThemeUniqueGift) chatTheme2);
+            }
+        }
+        ArrayList arrayList3 = new ArrayList(arrayList.size());
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            EmojiThemes emojiThemes = new EmojiThemes(this.currentAccount, (TLRPC.TL_chatThemeUniqueGift) arrayList.get(i2));
+            emojiThemes.preloadWallpaper();
+            arrayList3.add(emojiThemes);
+        }
+        AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) tl_chatThemes, (Object) arrayList3, (Object) arrayList, (Object) resultCallback, (byte) 12));
     }
 }

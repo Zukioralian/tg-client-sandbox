@@ -9,7 +9,7 @@ public final class vn7 extends pj7 {
     public vn7(int i, Object[] objArr) {
         super((byte) 0);
         this.h = objArr;
-        this.l = i;
+        this.l = i != 0;
         this.n = true;
     }
 

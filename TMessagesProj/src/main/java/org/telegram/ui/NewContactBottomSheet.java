@@ -110,6 +110,25 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.b04;
+import org.telegram.ui.Opexgram.k72;
+import org.telegram.ui.Opexgram.mc3;
+import org.telegram.ui.Opexgram.o13;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xt3;
+import java.util.Iterator;
+import org.telegram.messenger.MrzRecognizer;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.CameraScanActivity;
+import org.telegram.ui.CountrySelectActivity;
+import org.telegram.ui.NewContactBottomSheet;
+import org.telegram.ui.Opexgram.xz3;
 
 public class NewContactBottomSheet extends BottomSheet implements AdapterView.OnItemSelectedListener {
 
@@ -1536,5 +1555,52 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
         keys.add(Theme.key_contextProgressInner2);
         keys.add(Theme.key_windowBackgroundWhiteInputFieldActivated);
         keys.add(Theme.key_windowBackgroundWhiteHintText);
+    }
+
+
+public static void p0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.ui.Opexgram.k72 p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$updatedPhone$20(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$updatedPhone$20(Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new b04((Object) this, (Object) tLObject, (Object) callback, (byte) 0));
+    }
+
+
+        public /* synthetic */ void lambda$done$22(TLRPC.TL_contacts_importedContacts tL_contacts_importedContacts, TLRPC.TL_inputPhoneContact tL_inputPhoneContact, TLRPC.TL_error tL_error, TLRPC.TL_contacts_importContacts tL_contacts_importContacts) {
+        this.donePressed = false;
+        if (tL_contacts_importedContacts == null) {
+            showEditDoneProgress(false, true);
+            AlertsCreator.processError(this.currentAccount, tL_error, this.parentFragment, tL_contacts_importContacts, new Object[0]);
+        } else if (!tL_contacts_importedContacts.users.isEmpty()) {
+            MessagesController.getInstance(this.currentAccount).putUsers(tL_contacts_importedContacts.users, false);
+            MessagesController.getInstance(this.currentAccount).openChatOrProfileWith(tL_contacts_importedContacts.users.get(0), null, this.parentFragment, 1, false);
+            lambda$new$0();
+        } else {
+            if (this.parentFragment.getParentActivity() == null) {
+                return;
+            }
+            showEditDoneProgress(false, true);
+            AlertsCreator.createContactInviteDialog(this.parentFragment, tL_inputPhoneContact.first_name, tL_inputPhoneContact.last_name, tL_inputPhoneContact.phone);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$doOnDone$21(Boolean bool) {
+        if (bool.booleanValue()) {
+            done();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$done$23(TLRPC.TL_inputPhoneContact tL_inputPhoneContact, TLRPC.TL_contacts_importContacts tL_contacts_importContacts, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o13((Object) this, tLObject, (Object) tL_inputPhoneContact, (Object) tL_error, (Object) tL_contacts_importContacts, (byte) 15));
+    }
+
+
+        public void lambda$new$0() {
+        super.lambda$new$0();
+        AndroidUtilities.runOnUIThread(new xz3(this, (byte) 0), 50L);
     }
 }

@@ -1051,4 +1051,25 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
             FileLog.e(e);
         }
     }
+
+
+        public void lambda$scheduleStarGift$7(Integer num, int i) {
+        SpannableStringBuilder replaceTags;
+        BulletinFactory parentBulletinFactory = getParentBulletinFactory();
+        if (parentBulletinFactory == null) {
+            return;
+        }
+        boolean z = num.intValue() == 2147483646;
+        if (i > 1) {
+            replaceTags = AndroidUtilities.replaceTags(z ? LocaleController.formatPluralString("OpexgramScheduledGiftsQueuedOnlineInfo", i, new Object[0]) : LocaleController.formatPluralString("OpexgramScheduledGiftsQueuedInfo", i, LocaleController.formatShortDateTime(num.intValue())));
+        } else {
+            replaceTags = AndroidUtilities.replaceTags(z ? LocaleController.formatString(R.string.OpexgramScheduledGiftQueuedOnlineInfo, this.name) : LocaleController.formatString(R.string.OpexgramScheduledGiftQueuedInfo, LocaleController.formatShortDateTime(num.intValue())));
+        }
+        parentBulletinFactory.createEmojiBulletin(this.starGift.getDocument(), LocaleController.getString(R.string.OpexgramScheduledGiftQueued), replaceTags).show();
+    }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        openRecipientsPicker();
+    }
 }

@@ -113,6 +113,37 @@ import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.dw;
+import org.telegram.ui.Opexgram.ec;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.fa;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.li4;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nm;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.uj;
+import org.telegram.ui.Opexgram.v20;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yz4;
+import j$.util.Collection;
+import j$.util.Objects;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
+import org.telegram.ui.ActionBar.SimpleActionBarMenuItem;
+import org.telegram.ui.CallLogActivity;
+import org.telegram.ui.MainTabsActivity;
+import org.telegram.utils.glass.GlassEngine;
+import org.telegram.ui.Opexgram.q70;
+import org.telegram.ui.Opexgram.v70;
 
 public class CallLogActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, MainTabsActivity.TabFragmentDelegate {
 
@@ -665,13 +696,13 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
 				return item;
 			}
 		}
-	
+
 	    @Override
 	    public void updateColors() {
 	        try {
     	        button.setProgressColor(Theme.getColor(Theme.key_featuredStickers_buttonProgress));
     	        invalidate();
-	    
+
 	        } catch (Exception e) {
 	            FileLog.e(e);
 	        }
@@ -1954,5 +1985,99 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+public static void z(org.telegram.ui.CallLogActivity p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
+    }
+
+
+        public static /* synthetic */ void lambda$showCallLinkSheet$21(TLObject tLObject, String[] strArr, FrameLayout frameLayout, final LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
+        if (tLObject instanceof TL_phone.exportedGroupCallInvite) {
+            String str = ((TL_phone.exportedGroupCallInvite) tLObject).link;
+            strArr[0] = str;
+            if (str.startsWith("https://")) {
+                str = str.substring(8);
+            }
+            final String str2 = str;
+            ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(220L);
+            final AtomicBoolean atomicBoolean = new AtomicBoolean();
+            duration.addUpdateListener(new q70(frameLayout, atomicBoolean, linksTextView, str2, (byte) 0));
+            duration.addListener(new AnimatorListenerAdapter() { // from class: org.telegram.ui.CallLogActivity.7
+                @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+                public void onAnimationEnd(Animator animator) {
+                    if (atomicBoolean.get()) {
+                        return;
+                    }
+                    atomicBoolean.set(true);
+                    linksTextView.setText(str2);
+                }
+            });
+            duration.start();
+            BulletinFactory.of(bottomSheet.topBulletinContainer, resourcesProvider).createSimpleBulletin(R.raw.linkbroken, LocaleController.getString(R.string.GroupCallCreatedLinkRevokedTitle), LocaleController.getString(R.string.GroupCallCreatedLinkRevokedText)).show();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$getCalls$14(org.telegram.tgnet.TLRPC.TL_error r17, org.telegram.tgnet.TLObject r18) {
+        /*
+            Method dump skipped, instructions count: 640
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.CallLogActivity.lambda$getCalls$14(org.telegram.tgnet.TLRPC$TL_error, org.telegram.tgnet.TLObject):void");
+    }
+
+
+        public static /* synthetic */ void lambda$showCallLinkSheet$26(Context context, String[] strArr) {
+        QRCodeBottomSheet qRCodeBottomSheet = new QRCodeBottomSheet(context, LocaleController.getString(R.string.InviteByQRCode), strArr[0], LocaleController.getString(R.string.QRCodeLinkGroupCall), false);
+        qRCodeBottomSheet.setCenterAnimation(R.raw.qr_code_logo);
+        qRCodeBottomSheet.show();
+    }
+
+
+        public static /* synthetic */ void lambda$createCallLink$30(TLObject tLObject, AlertDialog alertDialog, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, Theme.ResourcesProvider resourcesProvider, Runnable runnable) {
+        if (tLObject instanceof TL_phone.exportedGroupCallInvite) {
+            alertDialog.dismiss();
+            showCallLinkSheet(context, i, exportgroupcallinvite.call, ((TL_phone.exportedGroupCallInvite) tLObject).link, resourcesProvider, true, true);
+        } else {
+            alertDialog.dismiss();
+        }
+        AndroidUtilities.runOnUIThread(runnable);
+    }
+
+
+        public static /* synthetic */ void lambda$showCallLinkSheet$25(String[] strArr, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
+        AndroidUtilities.addToClipboard(strArr[0]);
+        of4.w(BulletinFactory.of(bottomSheet.topBulletinContainer, resourcesProvider), R.string.LinkCopied);
+    }
+
+
+        public static /* synthetic */ void lambda$showCallLinkSheet$24(TLRPC.InputGroupCall inputGroupCall, int i, String[] strArr, FrameLayout frameLayout, LinkSpanDrawable.LinksTextView linksTextView, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider) {
+        TL_phone.toggleGroupCallSettings togglegroupcallsettings = new TL_phone.toggleGroupCallSettings();
+        togglegroupcallsettings.call = inputGroupCall;
+        togglegroupcallsettings.reset_invite_hash = true;
+        ConnectionsManager.getInstance(i).sendRequest(togglegroupcallsettings, new v70(inputGroupCall, i, strArr, frameLayout, linksTextView, bottomSheet, resourcesProvider));
+    }
+
+
+        public static /* synthetic */ void lambda$showCallLinkSheet$28(Context context, String str, String[] strArr, Theme.ResourcesProvider resourcesProvider, final BottomSheet bottomSheet, View view) {
+        new ShareAlert(context, null, str, false, strArr[0], false, resourcesProvider) { // from class: org.telegram.ui.CallLogActivity.8
+            @Override // org.telegram.ui.Components.ShareAlert
+            public void onSend(m33 m33Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+                String formatString;
+                if (z) {
+                    if (m33Var == null || m33Var.m() != 1) {
+                        formatString = LocaleController.formatString(R.string.InvLinkToChats, LocaleController.formatPluralString("Chats", m33Var == null ? 1 : m33Var.m(), new Object[0]));
+                    } else {
+                        long j = ((TLRPC.Dialog) m33Var.n(0)).id;
+                        formatString = (j == 0 || j == UserConfig.getInstance(this.currentAccount).getClientUserId()) ? LocaleController.getString(R.string.InvLinkToSavedMessages) : LocaleController.formatString(R.string.InvLinkToUser, MessagesController.getInstance(this.currentAccount).getPeerName(j, true));
+                    }
+                    Bulletin createSimpleBulletin = BulletinFactory.of(bottomSheet.topBulletinContainer, this.resourcesProvider).createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(formatString));
+                    createSimpleBulletin.hideAfterBottomSheet = false;
+                    createSimpleBulletin.show();
+                }
+            }
+        }.show();
     }
 }

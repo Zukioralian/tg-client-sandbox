@@ -6,7 +6,7 @@ public final class l97 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public l97(int i, long j) {
-        this.a = i;
+        this.a = (byte) (i);
         this.b = j;
     }
 

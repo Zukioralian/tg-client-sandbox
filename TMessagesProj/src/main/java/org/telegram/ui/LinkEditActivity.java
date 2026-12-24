@@ -70,6 +70,9 @@ import org.telegram.ui.Stories.recorder.KeyboardNotifier;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.qv2;
+import org.telegram.ui.Opexgram.tv2;
 
 public class LinkEditActivity extends BaseFragment {
 
@@ -970,5 +973,83 @@ public class LinkEditActivity extends BaseFragment {
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_windowBackgroundWhiteGrayText4);
         keys.add(Theme.key_windowBackgroundWhiteBlueHeader);
+    }
+
+
+public static void j(java.lang.Integer p0) {
+        org.telegram.ui.LinkEditActivity.lambda$createView$11(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$createView$11(Integer num) {
+    }
+
+
+        public /* synthetic */ void lambda$createView$1(Context context, View view) {
+        AlertsCreator.createDatePickerDialog(context, LocaleController.getString(R.string.ExpireAfter), LocaleController.getString(R.string.SetTimeLimit), -1L, new qv2(this, (byte) 0));
+    }
+
+
+        public /* synthetic */ void lambda$createView$4(boolean z, View view) {
+        if (z) {
+            return;
+        }
+        TextCheckCell textCheckCell = this.subCell;
+        if (textCheckCell != null && textCheckCell.isChecked()) {
+            TextCheckCell textCheckCell2 = this.subCell;
+            int i = -this.shakeDp;
+            this.shakeDp = i;
+            AndroidUtilities.shakeViewSpring(textCheckCell2, i);
+            return;
+        }
+        TextCheckCell textCheckCell3 = (TextCheckCell) view;
+        boolean isChecked = textCheckCell3.isChecked();
+        textCheckCell3.setChecked(!isChecked);
+        setUsesVisible(isChecked);
+        this.firstLayout = true;
+        if (this.subCell != null) {
+            if (textCheckCell3.isChecked()) {
+                this.subCell.setChecked(false);
+                this.subCell.setCheckBoxIcon(R.drawable.permission_locked);
+                this.subEditPriceCell.setVisibility(8);
+            } else if (this.inviteToEdit == null) {
+                this.subCell.setCheckBoxIcon(0);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$7(Runnable[] runnableArr, View view) {
+        if (this.inviteToEdit != null) {
+            return;
+        }
+        if (this.approveCell.isChecked()) {
+            TextCheckCell textCheckCell = this.approveCell;
+            int i = -this.shakeDp;
+            this.shakeDp = i;
+            AndroidUtilities.shakeViewSpring(textCheckCell, i);
+            return;
+        }
+        TextCheckCell textCheckCell2 = (TextCheckCell) view;
+        byte b = 1;
+        textCheckCell2.setChecked(!textCheckCell2.isChecked());
+        this.subEditPriceCell.setVisibility(textCheckCell2.isChecked() ? 0 : 8);
+        AndroidUtilities.cancelRunOnUIThread(runnableArr[0]);
+        boolean isChecked = textCheckCell2.isChecked();
+        TextCheckCell textCheckCell3 = this.approveCell;
+        if (!isChecked) {
+            textCheckCell3.setCheckBoxIcon(0);
+            this.approveHintCell.setText(LocaleController.getString(R.string.ApproveNewMembersDescription2));
+            tv2 tv2Var = new tv2(this, (byte) 2);
+            runnableArr[0] = tv2Var;
+            AndroidUtilities.runOnUIThread(tv2Var);
+            return;
+        }
+        textCheckCell3.setChecked(false);
+        this.approveCell.setCheckBoxIcon(R.drawable.permission_locked);
+        this.approveHintCell.setText(LocaleController.getString(R.string.ApproveNewMembersDescriptionFrozen));
+        tv2 tv2Var2 = new tv2(this, b);
+        runnableArr[0] = tv2Var2;
+        AndroidUtilities.runOnUIThread(tv2Var2, 60L);
     }
 }

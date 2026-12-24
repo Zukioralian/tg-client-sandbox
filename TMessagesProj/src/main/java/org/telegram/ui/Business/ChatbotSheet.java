@@ -44,6 +44,19 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.b0;
+import org.telegram.ui.Opexgram.d0;
+import org.telegram.ui.Opexgram.js0;
+import org.telegram.ui.Opexgram.ti0;
+import org.telegram.ui.Opexgram.uh0;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wb0;
+import org.telegram.ui.Opexgram.wd;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Business.ChatbotSheet;
+import org.telegram.ui.Opexgram.j20;
 
 public class ChatbotSheet extends BottomSheetWithRecyclerListView {
 
@@ -361,5 +374,47 @@ public class ChatbotSheet extends BottomSheetWithRecyclerListView {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void r0(org.telegram.ui.Business.ChatbotSheet p0, java.lang.Runnable p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$new$3(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$new$3(Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new js0(this, runnable, (byte) 0));
+    }
+
+
+        public /* synthetic */ void lambda$new$7(TL_account.TL_connectedBot tL_connectedBot, View view) {
+        if (this.updateButton.isLoading()) {
+            return;
+        }
+        this.updateButton.setLoading(true);
+        TL_account.updateConnectedBot updateconnectedbot = new TL_account.updateConnectedBot();
+        updateconnectedbot.bot = MessagesController.getInstance(this.currentAccount).getInputUser(tL_connectedBot.bot_id);
+        updateconnectedbot.recipients = this.recipientsHelper.getBotInputValue();
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(updateconnectedbot, new j20(this, tL_connectedBot, this.recipientsHelper.getBotValue(), (byte) 11));
+    }
+
+
+        public /* synthetic */ void lambda$new$5(TL_account.TL_connectedBot tL_connectedBot, TL_account.TL_businessBotRecipients tL_businessBotRecipients) {
+        BusinessChatbotController.getInstance(this.currentAccount).invalidate(true);
+        lambda$new$0();
+        tL_connectedBot.recipients = tL_businessBotRecipients;
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            x93.u(R.string.BusinessBotUpdated, new Object[]{UserObject.getUserName(this.user)}, BulletinFactory.of(safeLastFragment), R.raw.contact_check);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$0() {
+        UniversalAdapter universalAdapter = this.adapter;
+        if (universalAdapter != null) {
+            universalAdapter.update(true);
+        }
+        checkDone(true);
     }
 }

@@ -5,7 +5,7 @@ public final class tf7 implements vg7 {
 
     /* JADX WARN: Multi-variable type inference failed */
     public tf7(int i) {
-        this.a = i;
+        this.a = (byte) i;
     }
 
     @Override // java.lang.annotation.Annotation

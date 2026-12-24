@@ -67,6 +67,27 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.SimpleFloatPropertyCompat;
 import org.telegram.ui.ReportBottomSheet;
 import org.telegram.ui.web.BotWebViewContainer;
+import android.graphics.Point;
+import org.telegram.ui.Opexgram.a4;
+import org.telegram.ui.Opexgram.a62;
+import org.telegram.ui.Opexgram.bl0;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hm1;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.oe0;
+import org.telegram.ui.Opexgram.s80;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.tk0;
+import org.telegram.ui.Opexgram.uh0;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.ui.Opexgram.yj;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.SimpleActionBarMenuItem;
+import org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout;
 
 public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
     private final static int POLL_PERIOD = 60000;
@@ -1332,16 +1353,26 @@ public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlert
                 canvas.drawLine(0, y, getWidth() * loadProgress, y, bluePaint);
             }
         }
-    
+
         @Override
         public void updateColors() {
             try {
                 bluePaint.setColor(getThemedColor(Theme.key_featuredStickers_addButton));
                 invalidate();
-        
+
             } catch (Exception e) {
                 FileLog.e(e);
             }
         }
 }
+
+
+public static void n(org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout p0, android.animation.ValueAnimator p1) {
+        p0.lambda$new$7(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$7(ValueAnimator valueAnimator) {
+        this.progressView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+    }
 }

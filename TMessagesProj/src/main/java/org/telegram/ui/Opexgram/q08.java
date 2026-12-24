@@ -2,14 +2,14 @@ package org.telegram.ui.Opexgram;
 import androidx.car.app.navigation.model.Maneuver;
 
 public final class q08 {
-    public static final q08 b = new q08(0);
-    public static final q08 c = new q08(1);
-    public static final q08 d = new q08(2);
-    public static final q08 e = new q08(3);
-    public static final q08 f = new q08(4);
-    public static final q08 g = new q08(5);
-    public static final q08 h = new q08(6);
-    public static final q08 i = new q08(7);
+    public static final q08 b = new q08((byte) (0));
+    public static final q08 c = new q08((byte) (1));
+    public static final q08 d = new q08((byte) (2));
+    public static final q08 e = new q08((byte) (3));
+    public static final q08 f = new q08((byte) (4));
+    public static final q08 g = new q08((byte) (5));
+    public static final q08 h = new q08((byte) (6));
+    public static final q08 i = new q08((byte) (7));
     public final /* synthetic */ byte a;
 
     public /* synthetic */ q08(byte b2) {

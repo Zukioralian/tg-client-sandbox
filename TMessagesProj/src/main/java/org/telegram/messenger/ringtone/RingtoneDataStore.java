@@ -22,6 +22,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.w65;
 
 public class RingtoneDataStore {
 
@@ -326,5 +328,42 @@ public class RingtoneDataStore {
         public String localUri;
         public int localId;
         public boolean uploading;
+    }
+
+
+        public /* synthetic */ void lambda$checkRingtoneSoundsLoaded$5(ArrayList arrayList) {
+        TLRPC.Document document;
+        File pathToAttach;
+        for (int i = 0; i < arrayList.size(); i++) {
+            CachedTone cachedTone = (CachedTone) arrayList.get(i);
+            if (cachedTone != null && ((TextUtils.isEmpty(cachedTone.localUri) || !new File(cachedTone.localUri).exists()) && (document = cachedTone.document) != null && ((pathToAttach = FileLoader.getInstance(this.currentAccount).getPathToAttach(document)) == null || !pathToAttach.exists()))) {
+                AndroidUtilities.runOnUIThread(new w65(this, document, (byte) 22));
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$checkRingtoneSoundsLoaded$4(TLRPC.Document document) {
+        FileLoader.getInstance(this.currentAccount).loadFile(document, document, 0, 0);
+    }
+
+
+        public /* synthetic */ void lambda$loadUserRingtones$1(TLObject tLObject) {
+        if (tLObject != null) {
+            if (tLObject instanceof TL_account.TL_savedRingtonesNotModified) {
+                loadFromPrefs(true);
+            } else if (tLObject instanceof TL_account.TL_savedRingtones) {
+                TL_account.TL_savedRingtones tL_savedRingtones = (TL_account.TL_savedRingtones) tLObject;
+                saveTones(tL_savedRingtones.ringtones);
+                SharedPreferences.Editor edit = getSharedPreferences().edit();
+                long j = tL_savedRingtones.hash;
+                queryHash = j;
+                SharedPreferences.Editor putLong = edit.putLong("hash", j);
+                long currentTimeMillis = System.currentTimeMillis();
+                lastReloadTimeMs = currentTimeMillis;
+                putLong.putLong("lastReload", currentTimeMillis).apply();
+            }
+            checkRingtoneSoundsLoaded();
+        }
     }
 }

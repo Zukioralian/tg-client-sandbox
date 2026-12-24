@@ -16,27 +16,17 @@ public abstract class hx0 implements Iterator {
         this.d = -1;
     }
 
-    public abstract Object a(int i);
+    public Object a(int i) {
+        throw new AbstractMethodError();
+    }
 
-    public abstract Object b(int i);
+    public Object b(int i) {
+        throw new AbstractMethodError();
+    }
 
-    @Override // java.util.Iterator
+    @Override
     public final boolean hasNext() {
-        switch (this.a) {
-            case 0:
-                if (this.c >= 0) {
-                }
-                break;
-            case 1:
-                if (this.c >= 0) {
-                }
-                break;
-            default:
-                if (this.c >= 0) {
-                }
-                break;
-        }
-        return false;
+        return this.c >= 0;
     }
 
     @Override // java.util.Iterator

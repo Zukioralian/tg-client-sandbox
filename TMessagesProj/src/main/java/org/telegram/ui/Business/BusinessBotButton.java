@@ -31,6 +31,7 @@ import org.telegram.ui.Components.ClickableAnimatedTextView;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
+import android.view.View;
 
 public class BusinessBotButton extends FrameLayout {
 
@@ -188,4 +189,25 @@ public class BusinessBotButton extends FrameLayout {
         pauseButton.setText(LocaleController.getString(paused ? R.string.BizBotStart : R.string.BizBotStop));
     }
 
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        boolean z = this.paused;
+        this.paused = !z;
+        this.pauseButton.setText(LocaleController.getString(!z ? R.string.BizBotStart : R.string.BizBotStop), true);
+        this.subtitleView.cancelAnimation();
+        this.subtitleView.setText(LocaleController.getString(this.paused ? R.string.BizBotStatusStopped : R.string.BizBotStatusManages), true);
+        boolean z2 = this.paused;
+        int i = this.flags;
+        if (z2) {
+            this.flags = i | 1;
+        } else {
+            this.flags = i & (-2);
+        }
+        MessagesController.getNotificationsSettings(this.currentAccount).edit().putInt("dialog_botflags" + this.dialogId, this.flags).apply();
+        TL_account.toggleConnectedBotPaused toggleconnectedbotpaused = new TL_account.toggleConnectedBotPaused();
+        toggleconnectedbotpaused.peer = MessagesController.getInstance(this.currentAccount).getInputPeer(this.dialogId);
+        toggleconnectedbotpaused.paused = this.paused;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(toggleconnectedbotpaused, null);
+    }
 }

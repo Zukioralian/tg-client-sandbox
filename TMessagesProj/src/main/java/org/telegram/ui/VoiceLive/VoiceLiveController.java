@@ -26,6 +26,7 @@ import org.telegram.ui.Dictation.DictationRecognizer;
 import org.telegram.ui.Components.LayoutHelper;
 
 import java.nio.ByteBuffer;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
 public class VoiceLiveController implements DictationRecognizer.Listener, VoiceLiveTap.Sink, VoiceLiveOverlay.Delegate {
 
@@ -1494,6 +1495,55 @@ public class VoiceLiveController implements DictationRecognizer.Listener, VoiceL
         if (overlay != null) {
             AndroidUtilities.removeFromParent(overlay);
             FileLog.d("VoiceLive: overlay removed");
+        }
+    }
+
+
+        public /* synthetic */ void lambda$fieldRestyle$4(String str) {
+        this.styling = false;
+        if (this.state == 0) {
+            VoiceFieldOverlay voiceFieldOverlay = this.fieldOverlay;
+            if (voiceFieldOverlay != null) {
+                voiceFieldOverlay.setBusy(false);
+                return;
+            }
+            return;
+        }
+        if (str == null || str.trim().isEmpty()) {
+            FileLog.d("VoiceLive: field: style failed");
+            VoiceFieldOverlay voiceFieldOverlay2 = this.fieldOverlay;
+            if (voiceFieldOverlay2 != null) {
+                voiceFieldOverlay2.setBusy(false);
+                return;
+            }
+            return;
+        }
+        this.frozen = str.trim();
+        this.frozenBase = allWords().size();
+        VoiceFieldOverlay voiceFieldOverlay3 = this.fieldOverlay;
+        if (voiceFieldOverlay3 != null) {
+            voiceFieldOverlay3.setRevertShown(true);
+            this.fieldOverlay.setRebuildNext(true);
+        }
+        pushWords();
+        VoiceFieldOverlay voiceFieldOverlay4 = this.fieldOverlay;
+        if (voiceFieldOverlay4 != null) {
+            voiceFieldOverlay4.setRebuildNext(false);
+            this.fieldOverlay.setBusy(false);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$handOff$1(VoiceFieldOverlay voiceFieldOverlay) {
+        if (this.state == 0 && this.fieldOverlay == voiceFieldOverlay) {
+            voiceFieldOverlay.hide();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$startEditing$3(EditTextBoldCursor editTextBoldCursor) {
+        if (this.editView == editTextBoldCursor) {
+            AndroidUtilities.showKeyboard(editTextBoldCursor);
         }
     }
 }

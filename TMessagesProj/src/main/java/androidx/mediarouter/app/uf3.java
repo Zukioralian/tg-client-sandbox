@@ -1,5 +1,10 @@
 package androidx.mediarouter.app;
 
+import org.telegram.ui.Opexgram.pv8;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.wg3;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.kv8;
 import org.telegram.ui.Opexgram.ch3;
 import org.telegram.ui.Opexgram.cn2;
 import org.telegram.ui.Opexgram.eh3;
@@ -134,10 +139,12 @@ public final class uf3 extends j8 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public uf3(Context context) {
-        super(r5, r1 == 0 ? pv8.e(r5) : r1);
+        this(pv8.a(context, true));
+    }
+
+    private uf3(ContextThemeWrapper a) {
+        super(a, pv8.g(a, 2130968876) == 0 ? pv8.e(a) : pv8.g(a, 2130968876));
         byte b = 1;
-        ContextThemeWrapper a = pv8.a(context, true);
-        int g = pv8.g(a, 2130968876);
         this.J = true;
         this.z0 = new cn2(this, (byte) 14);
         Context context2 = getContext();
@@ -462,9 +469,9 @@ public final class uf3 extends j8 {
     @Override // j8, zf, hy0, android.app.Dialog
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        getWindow().setBackgroundDrawableResource(R.color.transparent);
+        getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         setContentView(2131492930);
-        findViewById(R.id.button3).setVisibility(8);
+        findViewById(android.R.id.button3).setVisibility(8);
         pf3 pf3Var = new pf3(this, (byte) 0);
         FrameLayout frameLayout = (FrameLayout) findViewById(2131296562);
         this.y = frameLayout;
@@ -474,15 +481,15 @@ public final class uf3 extends j8 {
         linearLayout.setOnClickListener(new lf3());
         Context context = this.n;
         int f = pv8.f(context, 2130968731);
-        if (cw0.g(f, pv8.f(context, R.attr.colorBackground)) < 3.0d) {
+        if (cw0.g(f, pv8.f(context, android.R.attr.colorBackground)) < 3.0d) {
             f = pv8.f(context, 2130968724);
         }
-        Button button = (Button) findViewById(R.id.button2);
+        Button button = (Button) findViewById(android.R.id.button2);
         this.t = button;
         button.setText(2131689650);
         this.t.setTextColor(f);
         this.t.setOnClickListener(pf3Var);
-        Button button2 = (Button) findViewById(R.id.button1);
+        Button button2 = (Button) findViewById(android.R.id.button1);
         this.v = button2;
         button2.setText(2131689657);
         this.v.setTextColor(f);

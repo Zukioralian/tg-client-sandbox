@@ -33,6 +33,13 @@ import org.telegram.ui.LaunchActivity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import android.R;
+import android.view.WindowInsetsAnimation$Callback;
+import org.telegram.ui.Opexgram.f67;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.p;
+import org.telegram.ui.Opexgram.y4;
+import java.util.Iterator;
 
 public class AdjustPanLayoutHelper {
 
@@ -443,5 +450,13 @@ public class AdjustPanLayoutHelper {
                 }
             }
         );
+    }
+
+
+    public /* synthetic */ void lambda$animateHeight$0(ValueAnimator valueAnimator) {
+        if (this.usingInsetAnimator) {
+            return;
+        }
+        updateTransition(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 }

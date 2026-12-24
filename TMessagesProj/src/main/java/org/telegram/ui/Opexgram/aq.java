@@ -35,8 +35,9 @@ public final class aq extends cq {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final JSONObject b() {
-        long j;
-        long j2;
+        Exception e = null;
+        long j = 0;
+        long j2 = 0;
         mp8 mp8Var;
         byte[] bArr;
         String[] strArr = this.d;
@@ -61,7 +62,7 @@ public final class aq extends cq {
                         if (mp8Var2 == null) {
                             try {
                                 throw new IllegalArgumentException("attestation object missing authData");
-                            } catch (cp8 e) {
+                            } catch (cp8 e1) {
                                 e = e;
                                 throw new IllegalArgumentException("authData value has wrong type", e);
                             }

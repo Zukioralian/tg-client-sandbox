@@ -88,6 +88,8 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Stories.recorder.LivePlayerView;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ml2;
 
 public class StoryViewer implements NotificationCenter.NotificationCenterDelegate, BaseFragment.AttachedSheet {
 
@@ -3207,5 +3209,79 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
             liveView.setScope(0, null);
             dismiss();
         }
+    }
+
+
+        public /* synthetic */ void lambda$open$2() {
+        LaunchActivity launchActivity = LaunchActivity.instance;
+        if (launchActivity != null) {
+            launchActivity.onBackPressed();
+        } else {
+            onAttachedBackPressed();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$openViews$11() {
+        this.allowSelfStoriesView = true;
+        cancelSwipeToViews(true);
+    }
+
+
+        public /* synthetic */ void lambda$new$0() {
+        setLongPressed(true);
+    }
+
+
+        public /* synthetic */ void lambda$layoutAndFindView$7() {
+        updateTransitionParams();
+        ImageReceiver imageReceiver = this.transitionViewHolder.avatarImage;
+        if (imageReceiver != null) {
+            imageReceiver.setVisible(false, true);
+        }
+        ImageReceiver imageReceiver2 = this.transitionViewHolder.storyImage;
+        if (imageReceiver2 != null) {
+            imageReceiver2.setVisible(false, true);
+        }
+    }
+
+
+        public l77 lambda$open$1(View view, l77 l77Var) {
+        ml2 defaultWindowInsets = AndroidUtilities.getDefaultWindowInsets(l77Var, false);
+        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) this.containerView.getLayoutParams();
+        marginLayoutParams.topMargin = this.ATTACHED_FRAGMENT_IS_EDGE_TO_EDGE ? 0 : l77Var.d();
+        marginLayoutParams.bottomMargin = this.ATTACHED_FRAGMENT_IS_EDGE_TO_EDGE ? l77Var.a.f(2).d : l77Var.a();
+        marginLayoutParams.leftMargin = defaultWindowInsets.a;
+        marginLayoutParams.rightMargin = defaultWindowInsets.c;
+        SizeNotifierFrameLayout sizeNotifierFrameLayout = this.windowView;
+        if (sizeNotifierFrameLayout != null) {
+            sizeNotifierFrameLayout.requestLayout();
+        }
+        HwFrameLayout hwFrameLayout = this.containerView;
+        if (hwFrameLayout != null) {
+            hwFrameLayout.requestLayout();
+        }
+        return l77.b;
+    }
+
+
+        public /* synthetic */ void lambda$listenToAttachedSheet$5() {
+        this.currentSheet = null;
+        updatePlayingMode();
+    }
+
+
+        public /* synthetic */ void lambda$startCloseAnimation$10() {
+        if (this.openCloseAnimator == null) {
+            return;
+        }
+        HwFrameLayout hwFrameLayout = this.containerView;
+        if (hwFrameLayout != null) {
+            hwFrameLayout.enableHwAcceleration();
+        }
+        this.openCloseAnimator.addListener(new AnonymousClass10());
+        this.openCloseAnimator.setDuration(320L);
+        this.openCloseAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
+        this.openCloseAnimator.start();
     }
 }

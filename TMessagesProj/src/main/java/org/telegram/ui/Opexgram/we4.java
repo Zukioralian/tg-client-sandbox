@@ -1209,11 +1209,11 @@ public final class we4 extends UniversalFragment {
                 AndroidUtilities.runOnUIThread(w94.f, 250L);
                 if (this.actionBar != null) {
                     j73.c(this.actionBar, this);
-                    ViewParent parent = this.actionBar.getParent();
+                    ViewParent parent = this.getActionBar().getParent();
                     if (parent instanceof View) {
                         ((View) parent).requestLayout();
                     }
-                    this.actionBar.invalidate();
+                    this.getActionBar().invalidate();
                 }
                 w94.b();
                 checked = w94.d;

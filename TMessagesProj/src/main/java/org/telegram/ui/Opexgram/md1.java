@@ -4,7 +4,7 @@ import java.util.Iterator;
 import java.util.Random;
 
 public final class md1 {
-    public static final mp h = new mp(2);
+    public static final mp h = new mp((byte) (2));
     public static final Random i = new Random();
     public pe3 d;
     public String f;

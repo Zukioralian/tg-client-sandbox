@@ -167,13 +167,13 @@ public final class qa5 implements ap6 {
                                     i = length;
                                     str = str2;
                                     field = field2;
-                                    z4 = r3;
+                                    z4 = r3 != 0;
                                     fd2Var2 = fd2Var;
                                     zo6Var = kp2Var.a(ni3Var, fd2Var2, kq6Var2, ip2Var, false);
                                 } else {
                                     z3 = true;
                                     field = field2;
-                                    z4 = r3;
+                                    z4 = r3 != 0;
                                     fieldArr = declaredFields;
                                     i = length;
                                     fd2Var2 = fd2Var;
@@ -208,7 +208,7 @@ public final class qa5 implements ap6 {
                         }
                         boolean z7 = z6;
                         r14 = singletonList;
-                        r3 = z7;
+                        r3 = z7 ? 1 : 0;
                         String str22 = (String) r14.get(r3);
                         kq6Var2 = new kq6(j);
                         cls2 = kq6Var2.a;
@@ -243,7 +243,7 @@ public final class qa5 implements ap6 {
                     }
                     boolean z72 = z6;
                     r14 = singletonList;
-                    r3 = z72;
+                    r3 = z72 ? 1 : 0;
                     String str222 = (String) r14.get(r3);
                     kq6Var2 = new kq6(j2);
                     cls2 = kq6Var2.a;

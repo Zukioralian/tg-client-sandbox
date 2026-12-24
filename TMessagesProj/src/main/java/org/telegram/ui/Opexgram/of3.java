@@ -39,7 +39,7 @@ public final class of3 implements ViewTreeObserver.OnGlobalLayoutListener {
         }
         int size = hashSet.size() - uf3Var.T.size();
         boolean z = true;
-        kf3 kf3Var = new kf3(uf3Var, 1 == true ? 1 : 0);
+        kf3 kf3Var = new kf3(uf3Var, (byte) 1);
         int firstVisiblePosition = uf3Var.P.getFirstVisiblePosition();
         int i = 0;
         boolean z2 = false;
@@ -84,7 +84,8 @@ public final class of3 implements ViewTreeObserver.OnGlobalLayoutListener {
             hashMap2.remove(ch3Var3);
             i++;
         }
-        for (Map.Entry entry : hashMap2.entrySet()) {
+        for (Object o : hashMap2.entrySet()) {
+            Map.Entry entry = (Map.Entry) o;
             ch3 ch3Var4 = (ch3) entry.getKey();
             BitmapDrawable bitmapDrawable = (BitmapDrawable) entry.getValue();
             Rect rect2 = (Rect) hashMap.get(ch3Var4);

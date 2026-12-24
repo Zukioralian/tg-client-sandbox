@@ -17,12 +17,12 @@ public enum wp1 implements Parcelable {
     NOT_ALLOWED_ERR(35),
     ATTESTATION_NOT_PRIVATE_ERR(36);
 
-    public static final Parcelable.Creator<wp1> CREATOR = new up9(9);
+    public static final Parcelable.Creator<wp1> CREATOR = new up9((byte) 9);
     public final byte a;
 
     /* JADX WARN: Multi-variable type inference failed */
     wp1(int i) {
-        this.a = i;
+        this.a = (byte) i;
     }
 
     public static wp1 a(int i) {

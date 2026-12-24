@@ -67,6 +67,7 @@ import org.telegram.ui.Components.Forum.ForumUtilities;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.in4;
 
 /**
  * The topics as a panel that slides in from the right, over the chat it pushes aside: the sidebar, apart from the
@@ -1538,5 +1539,44 @@ public class TopicsSidePanel extends FrameLayout implements NotificationCenter.N
                 canvas.drawRect(left, getHeight() - 1, right, getHeight(), paint);
             }
         }
+    }
+
+
+        public /* synthetic */ void lambda$new$6(View view, int i) {
+        if (i < 0 || i >= this.tags.size()) {
+            return;
+        }
+        Tag tag = this.tags.get(i);
+        long j = tag.emojiId;
+        if (j != 0) {
+            if (this.chosenIcon == j) {
+                j = 0;
+            }
+            this.chosenIcon = j;
+        } else {
+            this.chosenClosed = tag.closed.equals(this.chosenClosed) ? null : tag.closed;
+        }
+        AndroidUtilities.forEachViews((RecyclerView) this.tagsView, (Utilities.Callback<View>) new in4((byte) 23));
+        scheduleServerSearch(false);
+        update();
+    }
+
+
+        public /* synthetic */ void lambda$new$3(Delegate delegate, View view, int i) {
+        Item item = this.adapter.items.get(i);
+        if (delegate != null) {
+            delegate.onTopicSelected(item.getId());
+        }
+        boolean isFiltered = isFiltered();
+        this.chosenIcon = 0L;
+        this.chosenClosed = null;
+        if (this.searchField.length() > 0) {
+            this.searchField.setText("");
+        } else if (isFiltered) {
+            scheduleServerSearch(false);
+            update();
+        }
+        this.searchField.clearFocus();
+        close();
     }
 }

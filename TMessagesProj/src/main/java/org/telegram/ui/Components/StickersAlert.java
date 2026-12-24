@@ -115,6 +115,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import android.util.Property;
+import org.telegram.ui.Opexgram.b8;
 
 public class StickersAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2747,5 +2749,172 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
         keys.add(Theme.key_actionBarDefaultSubmenuItem);
         keys.add(Theme.key_sheet_other);
         keys.add(Theme.key_dialogLinkSelection);
+    }
+
+
+        public /* synthetic */ void lambda$disableEditMode$52() {
+        this.adapter.notifyDataSetChanged();
+    }
+
+
+        public static /* synthetic */ void lambda$showNameEnterAlert$39(EditTextBoldCursor editTextBoldCursor) {
+        editTextBoldCursor.requestFocus();
+        AndroidUtilities.showKeyboard(editTextBoldCursor);
+    }
+
+
+        public /* synthetic */ void lambda$init$11(View view, int i) {
+        TLRPC.StickerSet stickerSet;
+        if (view instanceof AddStickerBtnView) {
+            StickersDialogs.showAddStickerDialog(this.stickerSet, view, this.parentFragment, this.resourcesProvider);
+            return;
+        }
+        if (this.isEditModeEnabled) {
+            return;
+        }
+        if (this.stickerSetCovereds != null) {
+            TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) this.adapter.positionsToSets.get(i);
+            if (stickerSetCovered != null) {
+                this.ignoreMasterDismiss = true;
+                lambda$new$0();
+                TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+                TLRPC.StickerSet stickerSet2 = stickerSetCovered.set;
+                tL_inputStickerSetID.access_hash = stickerSet2.access_hash;
+                tL_inputStickerSetID.id = stickerSet2.id;
+                StickersAlert stickersAlert = new StickersAlert(this.parentActivity, this.parentFragment, tL_inputStickerSetID, null, null, this.resourcesProvider, false);
+                if (this.masterDismissListener != null) {
+                    stickersAlert.setOnDismissListener(new b8(this, (byte) 26));
+                }
+                stickersAlert.show();
+                return;
+            }
+            return;
+        }
+        ArrayList<SendMessagesHelper.ImportingSticker> arrayList = this.importingStickersPaths;
+        if (arrayList != null) {
+            if (i < 0 || i >= arrayList.size()) {
+                return;
+            }
+            SendMessagesHelper.ImportingSticker importingSticker = this.importingStickersPaths.get(i);
+            this.selectedStickerPath = importingSticker;
+            if (importingSticker.validated) {
+                TextView textView = this.stickerEmojiTextView;
+                textView.setText(Emoji.replaceEmoji(importingSticker.emoji, textView.getPaint().getFontMetricsInt(), false));
+                this.stickerImageView.setImage(ImageLocation.getForPath(this.selectedStickerPath.path), (String) null, (ImageLocation) null, (String) null, (Drawable) null, (Bitmap) null, this.selectedStickerPath.animated ? "tgs" : null, 0, (Object) null);
+                FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.stickerPreviewLayout.getLayoutParams();
+                layoutParams.topMargin = this.scrollOffsetY;
+                this.stickerPreviewLayout.setLayoutParams(layoutParams);
+                this.stickerPreviewLayout.setVisibility(0);
+                AnimatorSet animatorSet = new AnimatorSet();
+                animatorSet.playTogether(ObjectAnimator.ofFloat(this.stickerPreviewLayout, (Property<FrameLayout, Float>) View.ALPHA, 0.0f, 1.0f));
+                animatorSet.setDuration(200L);
+                animatorSet.start();
+                return;
+            }
+            return;
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = this.stickerSet;
+        if (tL_messages_stickerSet == null || i < 0 || i >= tL_messages_stickerSet.documents.size()) {
+            return;
+        }
+        this.selectedSticker = this.stickerSet.documents.get(i);
+        int i2 = 0;
+        while (true) {
+            if (i2 >= this.selectedSticker.attributes.size()) {
+                break;
+            }
+            TLRPC.DocumentAttribute documentAttribute = this.selectedSticker.attributes.get(i2);
+            if (documentAttribute instanceof TLRPC.TL_documentAttributeSticker) {
+                String str = documentAttribute.alt;
+                if (str != null && str.length() > 0) {
+                    TextView textView2 = this.stickerEmojiTextView;
+                    textView2.setText(Emoji.replaceEmoji(documentAttribute.alt, textView2.getPaint().getFontMetricsInt(), false));
+                }
+            } else {
+                i2++;
+            }
+        }
+        this.stickerEmojiTextView.setText(Emoji.replaceEmoji(MediaDataController.getInstance(this.currentAccount).getEmojiForSticker(this.selectedSticker.id), this.stickerEmojiTextView.getPaint().getFontMetricsInt(), false));
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = this.stickerSet;
+        if ((tL_messages_stickerSet2 == null || (stickerSet = tL_messages_stickerSet2.set) == null || !stickerSet.emojis) && !ContentPreviewViewer.getInstance().showMenuFor(view)) {
+            this.stickerImageView.getImageReceiver().setImage(ImageLocation.getForDocument(this.selectedSticker), (String) null, ImageLocation.getForDocument(FileLoader.getClosestPhotoSizeWithSize(this.selectedSticker.thumbs, 90), this.selectedSticker), (String) null, "webp", this.stickerSet, 1);
+            FrameLayout.LayoutParams layoutParams2 = (FrameLayout.LayoutParams) this.stickerPreviewLayout.getLayoutParams();
+            layoutParams2.topMargin = this.scrollOffsetY;
+            this.stickerPreviewLayout.setLayoutParams(layoutParams2);
+            this.stickerPreviewLayout.setVisibility(0);
+            AnimatorSet animatorSet2 = new AnimatorSet();
+            animatorSet2.playTogether(ObjectAnimator.ofFloat(this.stickerPreviewLayout, (Property<FrameLayout, Float>) View.ALPHA, 0.0f, 1.0f));
+            animatorSet2.setDuration(200L);
+            animatorSet2.start();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$checkOptions$20() {
+        MessagesController.getInstance(this.currentAccount).openByUserName("stickers", this.parentFragment, 1);
+    }
+
+
+        public static /* synthetic */ void lambda$showNameEnterAlert$36(AlertDialog alertDialog, int i) {
+    }
+
+
+        public /* synthetic */ void lambda$checkOptions$18() {
+        lambda$new$0();
+        MediaDataController.getInstance(this.currentAccount).toggleStickerSet(getContext(), this.stickerSet, 1, this.parentFragment, false, false);
+    }
+
+
+        public /* synthetic */ void lambda$enableEditMode$50() {
+        this.adapter.notifyDataSetChanged();
+    }
+
+
+        public static /* synthetic */ boolean lambda$init$12(View view, MotionEvent motionEvent) {
+        return true;
+    }
+
+
+        public /* synthetic */ void lambda$onSubItemClick$25() {
+        lambda$new$0();
+        MediaDataController.getInstance(this.currentAccount).toggleStickerSet(getContext(), this.stickerSet, 1, this.parentFragment, false, false);
+    }
+
+
+        public void lambda$new$0() {
+        Runnable runnable;
+        super.lambda$new$0();
+        this.stickersShaker.stopShake(false);
+        if (!this.ignoreMasterDismiss && (runnable = this.masterDismissListener) != null) {
+            runnable.run();
+        }
+        Runnable runnable2 = this.onDismissListener;
+        if (runnable2 != null) {
+            runnable2.run();
+        }
+        if (this.reqId != 0) {
+            ConnectionsManager.getInstance(this.currentAccount).cancelRequest(this.reqId, true);
+            this.reqId = 0;
+        }
+        NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.emojiLoaded);
+        if (this.importingStickers != null) {
+            ArrayList<SendMessagesHelper.ImportingSticker> arrayList = this.importingStickersPaths;
+            if (arrayList != null) {
+                int size = arrayList.size();
+                for (int i = 0; i < size; i++) {
+                    SendMessagesHelper.ImportingSticker importingSticker = this.importingStickersPaths.get(i);
+                    if (!importingSticker.validated) {
+                        FileLoader.getInstance(this.currentAccount).cancelFileUpload(importingSticker.path, false);
+                    }
+                    if (importingSticker.animated) {
+                        new File(importingSticker.path).delete();
+                    }
+                }
+            }
+            NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.fileUploaded);
+            NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.fileUploadFailed);
+        }
+        NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.stickersDidLoad);
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.startAllHeavyOperations, 4);
     }
 }

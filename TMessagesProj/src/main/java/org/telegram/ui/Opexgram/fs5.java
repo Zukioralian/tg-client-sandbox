@@ -7,6 +7,10 @@ import java.util.Set;
 public abstract class fs5 extends AbstractSet {
     public final /* synthetic */ byte a;
 
+    fs5(byte b) {
+        this.a = b;
+    }
+
     @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
     public boolean removeAll(Collection collection) {
         switch (this.a) {

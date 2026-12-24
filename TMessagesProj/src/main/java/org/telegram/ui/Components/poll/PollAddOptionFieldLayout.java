@@ -48,6 +48,18 @@ import org.telegram.ui.Components.ScaleStateListAnimator;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import android.text.TextWatcher;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.ii;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.v84;
+import java.util.HashSet;
+import org.telegram.messenger.LocaleController;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
 @SuppressLint("ViewConstructor")
 public class PollAddOptionFieldLayout extends FrameLayout implements ViewTreeObserver.OnPreDrawListener, Theme.Colorable {
@@ -442,5 +454,15 @@ public class PollAddOptionFieldLayout extends FrameLayout implements ViewTreeObs
                 forceDrawChild = false;
             }
         }
+    }
+
+
+public static void d(org.telegram.ui.Components.poll.PollAddOptionFieldLayout p0) {
+        p0.lambda$new$0();
+    }
+
+
+    public /* synthetic */ void lambda$new$0() {
+        AndroidUtilities.showKeyboard(this.textView);
     }
 }

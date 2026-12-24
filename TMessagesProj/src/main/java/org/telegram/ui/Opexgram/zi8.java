@@ -127,7 +127,7 @@ public abstract class zi8 {
             }
             i4++;
         }
-        for (Map.Entry entry : treeMap.entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) treeMap).entrySet()) {
             String substring = ((String) entry.getKey()).substring(i2);
             if (!substring.endsWith("List") || substring.endsWith("OrBuilderList") || substring.equals("List") || (method2 = (Method) entry.getValue()) == null) {
                 i3 = i2;

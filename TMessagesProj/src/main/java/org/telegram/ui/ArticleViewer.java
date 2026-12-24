@@ -238,6 +238,48 @@ import java.util.WeakHashMap;
 import java.util.concurrent.atomic.AtomicReference;
 
 import org.telegram.ui.iv.Latex;
+import android.content.DialogInterface;
+import android.graphics.Point;
+import androidx.car.app.navigation.model.Maneuver;
+import org.telegram.ui.Opexgram.bj;
+import org.telegram.ui.Opexgram.bx6;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.fa;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.hx6;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.jq4;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oj;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.r9;
+import org.telegram.ui.Opexgram.rj;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.uj;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yj;
+import org.telegram.ui.Opexgram.yz4;
+import j$.util.Objects;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.ui.ActionBar.BackDrawable;
+import org.telegram.ui.ArticleViewer;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.LineProgressView;
+import org.telegram.ui.MultiLayoutTypingAnimator;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.PinchToZoomHelper;
+import org.telegram.ui.bots.BotSensors;
+import org.telegram.ui.Opexgram.yi;
 
 public class ArticleViewer extends IArticleViewer implements NotificationCenter.NotificationCenterDelegate {
 
@@ -15771,7 +15813,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                 pageLayout.webViewContainer.loadUrl(UserConfig.selectedAccount, lastUrl, false);
             }
         }
-        
+
         public void enrich(PageLayout pageLayout) {
             BotWebViewContainer.MyWebView webView = pageLayout.webViewContainer.getWebView();
             if (webView != null) {
@@ -16750,4 +16792,580 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
         destroyArticleViewer();
     }
 
+
+
+public static void b0(org.telegram.ui.ArticleViewer p0, android.app.Activity p1, java.lang.Integer p2) {
+        p0.lambda$setParentActivity$39(p1, p2);
+    }
+
+
+public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Activity p1, java.lang.String p2) {
+        org.telegram.ui.ArticleViewer.lambda$setParentActivity$23(p0, p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$setParentActivity$39(Activity activity, Integer num) {
+        WebInstantView.Loader loader;
+        String str;
+        File file;
+        String str2;
+        FrameLayout frameLayout;
+        String str3;
+        byte b = 0;
+        if ((this.pages[0].isArticle() && this.pages[0].adapter.currentPage == null) || this.parentActivity == null) {
+            return;
+        }
+        byte b2 = 1;
+        if (num.intValue() == 1) {
+            WebActionBar webActionBar = this.actionBar;
+            int dp = AndroidUtilities.dp(56.0f);
+            this.currentHeaderHeight = dp;
+            webActionBar.setHeight(dp);
+            this.actionBar.showSearch(true, true);
+            return;
+        }
+        byte b3 = 2;
+        String str4 = null;
+        str4 = null;
+        if (num.intValue() == 2) {
+            boolean isWeb = this.pages[0].isWeb();
+            PageLayout[] pageLayoutArr = this.pages;
+            if (isWeb) {
+                if (pageLayoutArr[0].getWebView() == null) {
+                    return;
+                } else {
+                    str3 = this.pages[0].getWebView().getUrl();
+                }
+            } else if (pageLayoutArr[0].adapter.currentPage == null) {
+                return;
+            } else {
+                str3 = this.pages[0].adapter.currentPage.url;
+            }
+            String magic2tonsite = BotWebViewContainer.magic2tonsite(str3);
+            showDialog(new ShareAlert(this.parentActivity, null, magic2tonsite, false, magic2tonsite, false, AndroidUtilities.computePerceivedBrightness(this.actionBar.getBackgroundColor()) < 0.721f ? new DarkThemeResourceProvider() : null));
+            return;
+        }
+        if (num.intValue() == 6) {
+            boolean isWeb2 = this.pages[0].isWeb();
+            PageLayout[] pageLayoutArr2 = this.pages;
+            if (isWeb2) {
+                if (pageLayoutArr2[0].getWebView() == null) {
+                    return;
+                }
+                str2 = this.pages[0].getWebView().getUrl();
+                frameLayout = this.pages[0].webViewContainer;
+            } else {
+                if (pageLayoutArr2[0].adapter.currentPage == null) {
+                    return;
+                }
+                str2 = this.pages[0].adapter.currentPage.url;
+                frameLayout = this.pages[0];
+            }
+            addBookmark(str2, this.currentAccount, frameLayout, this.sheet, getResourcesProvider());
+            return;
+        }
+        byte b4 = 3;
+        if (num.intValue() == 7) {
+            BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
+            bottomSheetParams.transitionFromLeft = true;
+            BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+            if (safeLastFragment != null) {
+                safeLastFragment.showAsSheet(new BookmarksFragment(this.sheet != null ? new yi(this, b4) : null, new vi(this, b3)), bottomSheetParams);
+                return;
+            }
+            return;
+        }
+        byte b5 = 4;
+        if (num.intValue() == 8) {
+            BaseFragment.BottomSheetParams bottomSheetParams2 = new BaseFragment.BottomSheetParams();
+            bottomSheetParams2.transitionFromLeft = true;
+            BaseFragment safeLastFragment2 = LaunchActivity.getSafeLastFragment();
+            if (safeLastFragment2 != null) {
+                safeLastFragment2.showAsSheet(new HistoryFragment(this.sheet != null ? new yi(this, b5) : null, new vi(this, b4)), bottomSheetParams2);
+                return;
+            }
+            return;
+        }
+        if (num.intValue() == 9) {
+            if (this.pages[0].getWebView() != null) {
+                this.pages[0].getWebView().goForward();
+                return;
+            }
+            return;
+        }
+        if (num.intValue() == 3) {
+            boolean isWeb3 = this.pages[0].isWeb();
+            PageLayout[] pageLayoutArr3 = this.pages;
+            if (isWeb3) {
+                if (pageLayoutArr3[0].getWebView() == null) {
+                    return;
+                }
+                str = this.pages[0].getWebView().getUrl();
+                file = null;
+                str4 = this.pages[0].getWebView().getOpenURL();
+            } else {
+                if (pageLayoutArr3[0].adapter.currentPage == null) {
+                    return;
+                }
+                String str5 = this.pages[0].adapter.currentPage.url;
+                if (this.pages[0].adapter.currentPage.cached_page != null) {
+                    str = str5;
+                    file = this.pages[0].adapter.currentPage.cached_page.local;
+                } else {
+                    str = str5;
+                    file = null;
+                }
+            }
+            Activity activity2 = this.parentActivity;
+            if (activity2 == null || activity2.isFinishing()) {
+                return;
+            }
+            if (file != null) {
+                AndroidUtilities.openForView(file, null, MarkdownParser.isExtensionDiff(FileLoader.getFileExtension(file)) ? "text/x-diff" : "text/markdown", this.parentActivity, getResourcesProvider(), true);
+                return;
+            }
+            if (str != null) {
+                String hostAuthority = AndroidUtilities.getHostAuthority(str4, true);
+                String hostAuthority2 = AndroidUtilities.getHostAuthority(str, true);
+                fj fjVar = new fj(this, str, b2);
+                gj gjVar = new gj(this, hostAuthority2, hostAuthority, b2);
+                if (this.pages[0].isWeb() && MessagesController.getInstance(this.currentAccount).isWebBrowserOpenInApp(hostAuthority2) && !MessagesController.getInstance(this.currentAccount).isWebBrowserExceptionsLimitReached(true)) {
+                    AlertsCreator.showOpenExternalBrowserAlert(activity, getResourcesProvider(), str, true, true, new ij(gjVar, fjVar, b));
+                    return;
+                } else {
+                    fjVar.run();
+                    return;
+                }
+            }
+            return;
+        }
+        if (num.intValue() != 4) {
+            if (num.intValue() == 5) {
+                if (!this.pages[0].isWeb() || this.pages[0].getWebView() == null) {
+                    return;
+                }
+                this.pages[0].getWebView().reload();
+                return;
+            }
+            if (num.intValue() != 10 || (loader = this.pages[0].currentInstantLoader) == null || loader.getWebPage() == null) {
+                return;
+            }
+            addPageToStack(loader.getWebPage(), null, 1);
+            return;
+        }
+        if (this.pages[0].isWeb()) {
+            openWebSettings();
+            return;
+        }
+        BottomSheet.Builder builder = new BottomSheet.Builder(this.parentActivity);
+        builder.setApplyTopPadding(false);
+        LinearLayout linearLayout = new LinearLayout(this.parentActivity);
+        linearLayout.setPadding(0, 0, 0, AndroidUtilities.dp(4.0f));
+        linearLayout.setOrientation(1);
+        HeaderCell headerCell = new HeaderCell(this.parentActivity, getResourcesProvider());
+        headerCell.setText(LocaleController.getString(R.string.FontSize));
+        linearLayout.addView(headerCell, LayoutHelper.createLinear(-2, -2, 51, 3, 1, 3, 0));
+        linearLayout.addView(new TextSizeCell(this.parentActivity), LayoutHelper.createLinear(-1, -2, 51, 3, 0, 3, 0));
+        HeaderCell headerCell2 = new HeaderCell(this.parentActivity, getResourcesProvider());
+        headerCell2.setText(LocaleController.getString(R.string.FontType));
+        linearLayout.addView(headerCell2, LayoutHelper.createLinear(-2, -2, 51, 3, 4, 3, 2));
+        int i = 0;
+        while (i < 2) {
+            this.fontCells[i] = new FontCell(this.parentActivity);
+            if (i == 0) {
+                this.fontCells[i].setTextAndTypeface(LocaleController.getString(R.string.Default), Typeface.DEFAULT);
+            } else if (i == 1) {
+                this.fontCells[i].setTextAndTypeface("Serif", Typeface.SERIF);
+            }
+            this.fontCells[i].select(i == this.selectedFont, false);
+            this.fontCells[i].setTag(Integer.valueOf(i));
+            this.fontCells[i].setOnClickListener(new wi(this, b5));
+            linearLayout.addView(this.fontCells[i], LayoutHelper.createLinear(-1, 50));
+            i++;
+        }
+        builder.setCustomView(linearLayout);
+        BottomSheet create = builder.create();
+        this.linkSheet = create;
+        showDialog(create);
+    }
+
+
+    public static /* synthetic */ void lambda$setParentActivity$23(PageLayout pageLayout, Activity activity, String str) {
+        if (TextUtils.isEmpty(str) || pageLayout.getWebView() == null) {
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str.trim());
+        AndroidUtilities.addLinksSafe(spannableStringBuilder, 1, false, true);
+        URLSpan[] uRLSpanArr = (URLSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), URLSpan.class);
+        int length = spannableStringBuilder.length();
+        int i = 0;
+        for (int i2 = 0; i2 < uRLSpanArr.length; i2++) {
+            length = Math.min(spannableStringBuilder.getSpanStart(uRLSpanArr[i2]), length);
+            i = Math.max(spannableStringBuilder.getSpanEnd(uRLSpanArr[i2]), i);
+        }
+        Uri uriParseSafe = Utilities.uriParseSafe(str);
+        if (uriParseSafe == null || !TextUtils.equals(uriParseSafe.getScheme(), "javascript")) {
+            if ((uRLSpanArr.length <= 0 || length != 0 || i <= 0) && (uriParseSafe == null || uriParseSafe.getScheme() == null)) {
+                AddressBarList.pushRecentSearch(activity, str);
+                pageLayout.getWebView().loadUrl(SearchEngine.getCurrent().getSearchURL(str));
+                return;
+            }
+            if (uriParseSafe != null && uriParseSafe.getScheme() == null && uriParseSafe.getHost() == null && uriParseSafe.getPath() != null) {
+                str = Browser.replace(uriParseSafe, "https", null, uriParseSafe.getEncodedPath(), "/");
+            }
+            pageLayout.getWebView().loadUrl(str);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$showCopyPopup$0(String str, DialogInterface dialogInterface, int i) {
+        String str2;
+        if (this.parentActivity != null) {
+            if (this.pages[0].adapter.currentPage != null) {
+                if (i != 0) {
+                    if (i != 1 || str == null) {
+                        return;
+                    }
+                    if (str.startsWith("mailto:")) {
+                        str = str.substring(7);
+                    } else if (str.startsWith("tel:")) {
+                        str = str.substring(4);
+                    }
+                    AndroidUtilities.addToClipboard(str);
+                    return;
+                }
+                int lastIndexOf = str.lastIndexOf(35);
+                if (lastIndexOf != -1) {
+                    boolean isEmpty = TextUtils.isEmpty(this.pages[0].adapter.currentPage.cached_page.url);
+                    PageLayout[] pageLayoutArr = this.pages;
+                    String lowerCase = !isEmpty ? pageLayoutArr[0].adapter.currentPage.cached_page.url.toLowerCase() : pageLayoutArr[0].adapter.currentPage.url.toLowerCase();
+                    try {
+                        str2 = URLDecoder.decode(str.substring(lastIndexOf + 1), "UTF-8");
+                    } catch (Exception unused) {
+                        str2 = "";
+                    }
+                    if (str.toLowerCase().contains(lowerCase)) {
+                        if (!TextUtils.isEmpty(str2)) {
+                            scrollToAnchor(str2, true);
+                            return;
+                        }
+                        androidx.recyclerview.widget.f fVar = this.pages[0].layoutManager;
+                        Sheet sheet = this.sheet;
+                        fVar.scrollToPositionWithOffset((sheet == null || !sheet.halfSize()) ? 0 : 1, this.sheet != null ? AndroidUtilities.dp(32.0f) : 0);
+                        checkScrollAnimated();
+                        return;
+                    }
+                }
+                Browser.openUrl(this.parentActivity, str);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$openWebpageUrlInternal$11(int i, Browser.Progress progress, TLObject tLObject, String str, Utilities.Callback0Return callback0Return, TLRPC.TL_messages_getWebPage tL_messages_getWebPage) {
+        if (this.openUrlReqId == 0 || i != this.lastReqId) {
+            return;
+        }
+        if (progress != null) {
+            progress.end();
+        }
+        this.openUrlReqId = 0;
+        showProgressView(true, false);
+        if (this.isVisible) {
+            if (!(tLObject instanceof TLRPC.TL_messages_webPage)) {
+                if (tLObject instanceof TLRPC.TL_webPage) {
+                    TLRPC.TL_webPage tL_webPage = (TLRPC.TL_webPage) tLObject;
+                    if (tL_webPage.cached_page instanceof TL_iv.TL_page) {
+                        addPageToStack(tL_webPage, str, 1);
+                        return;
+                    }
+                }
+                if (((Boolean) callback0Return.run()).booleanValue()) {
+                    return;
+                }
+                if (MessagesController.getInstance(this.currentAccount).isWebBrowserOpenInApp(tL_messages_getWebPage.url)) {
+                    addPageToStack(tL_messages_getWebPage.url, 1);
+                    return;
+                } else {
+                    Browser.openUrl(this.parentActivity, tL_messages_getWebPage.url);
+                    return;
+                }
+            }
+            TLRPC.TL_messages_webPage tL_messages_webPage = (TLRPC.TL_messages_webPage) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(tL_messages_webPage.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(tL_messages_webPage.chats, false);
+            TLRPC.WebPage webPage = tL_messages_webPage.webpage;
+            if (webPage != null && (webPage.cached_page instanceof TL_iv.TL_page)) {
+                addPageToStack(webPage, str, 1);
+            } else {
+                if (((Boolean) callback0Return.run()).booleanValue()) {
+                    return;
+                }
+                if (MessagesController.getInstance(this.currentAccount).isWebBrowserOpenInApp(tL_messages_getWebPage.url)) {
+                    addPageToStack(tL_messages_getWebPage.url, 1);
+                } else {
+                    Browser.openUrl(this.parentActivity, tL_messages_getWebPage.url);
+                }
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$36(String str, String str2, Boolean bool) {
+        MessagesController.getInstance(this.currentAccount).addWebBrowserException(str, true);
+        if (!TextUtils.isEmpty(str2) && !TextUtils.equals(str2, str)) {
+            MessagesController.getInstance(this.currentAccount).addWebBrowserException(str2, true);
+        }
+        if (bool.booleanValue()) {
+            LaunchActivity.whenResumed = new yi(this, (byte) 6);
+        } else {
+            showRestrictedWebsiteToast();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$20(PageLayout pageLayout, Activity activity, String str) {
+        if (TextUtils.isEmpty(str) || pageLayout.getWebView() == null) {
+            return;
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str.trim());
+        AndroidUtilities.addLinksSafe(spannableStringBuilder, 1, false, true);
+        URLSpan[] uRLSpanArr = (URLSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), URLSpan.class);
+        int length = spannableStringBuilder.length();
+        int i = 0;
+        for (int i2 = 0; i2 < uRLSpanArr.length; i2++) {
+            length = Math.min(spannableStringBuilder.getSpanStart(uRLSpanArr[i2]), length);
+            i = Math.max(spannableStringBuilder.getSpanEnd(uRLSpanArr[i2]), i);
+        }
+        this.actionBar.showAddress(false, true);
+        Uri uriParseSafe = Utilities.uriParseSafe(str);
+        if ((uRLSpanArr.length <= 0 || length != 0 || i <= 0) && (uriParseSafe == null || uriParseSafe.getScheme() == null)) {
+            AddressBarList.pushRecentSearch(activity, str);
+            pageLayout.getWebView().loadUrl(SearchEngine.getCurrent().getSearchURL(str));
+            return;
+        }
+        if (uriParseSafe != null && uriParseSafe.getScheme() == null && uriParseSafe.getHost() == null && uriParseSafe.getPath() != null) {
+            str = Browser.replace(uriParseSafe, "https", null, uriParseSafe.getEncodedPath(), "/");
+        }
+        pageLayout.getWebView().loadUrl(str);
+    }
+
+
+        public /* synthetic */ void lambda$processSearch$48(int i, ArrayList arrayList, String str) {
+        if (i == this.lastSearchIndex) {
+            showSearchPanel(true);
+            this.searchResults = arrayList;
+            this.searchText = str;
+            this.pages[0].adapter.searchTextOffset.clear();
+            this.pages[0].listView.invalidateViews();
+            scrollToSearchIndex(0);
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$joinChannel$61(BlockChannelCell blockChannelCell, int i, TLRPC.TL_error tL_error, TLRPC.TL_channels_joinChannel tL_channels_joinChannel) {
+        blockChannelCell.setState(0, false);
+        AlertsCreator.processError(i, tL_error, null, tL_channels_joinChannel, Boolean.TRUE);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$43(View view) {
+        if (!this.pages[0].isWeb()) {
+            scrollToSearchIndex(this.currentSearchIndex - 1);
+        } else if (this.pages[0].getWebView() != null) {
+            this.pages[0].getWebView().findNext(false);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$close$57() {
+        FrameLayout frameLayout = this.containerView;
+        if (frameLayout == null) {
+            return;
+        }
+        frameLayout.setLayerType(0, null);
+        this.animationInProgress = 0;
+        onClosed();
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$34() {
+        this.sheet.dismiss(true);
+    }
+
+
+        public /* synthetic */ void lambda$open$55() {
+        FrameLayout frameLayout = this.containerView;
+        if (frameLayout == null || this.windowView == null) {
+            return;
+        }
+        frameLayout.setLayerType(0, null);
+        this.animationInProgress = 0;
+        AndroidUtilities.hideKeyboard(this.parentActivity.getCurrentFocus());
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$19(String str) {
+        EditTextBoldCursor editTextBoldCursor = this.actionBar.addressEditText;
+        if (TextUtils.isEmpty(str)) {
+            str = "about:blank";
+        }
+        editTextBoldCursor.setText(str);
+        EditTextBoldCursor editTextBoldCursor2 = this.actionBar.addressEditText;
+        editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+        AndroidUtilities.showKeyboard(this.actionBar.addressEditText);
+    }
+
+
+        public /* synthetic */ void lambda$showPopup$4(View view) {
+        DrawingText drawingText = this.pressedLinkOwnerLayout;
+        if (drawingText != null) {
+            AndroidUtilities.addToClipboard(drawingText.getText());
+            if (AndroidUtilities.shouldShowClipboardToast()) {
+                Toast.makeText(this.parentActivity, LocaleController.getString(R.string.TextCopied), 0).show();
+            }
+        }
+        ActionBarPopupWindow actionBarPopupWindow = this.popupWindow;
+        if (actionBarPopupWindow == null || !actionBarPopupWindow.isShowing()) {
+            return;
+        }
+        this.popupWindow.dismiss(true);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$33() {
+        this.sheet.dismiss(true);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$25() {
+        float currentProgress = 0.7f - this.actionBar.lineProgressView.getCurrentProgress();
+        if (currentProgress > 0.0f) {
+            float f = currentProgress < 0.25f ? 0.01f : 0.02f;
+            LineProgressView lineProgressView = this.actionBar.lineProgressView;
+            lineProgressView.setProgress(lineProgressView.getCurrentProgress() + f, true);
+            AndroidUtilities.runOnUIThread(this.lineProgressTickRunnable, 100L);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$38(View view) {
+        int intValue = ((Integer) view.getTag()).intValue();
+        this.selectedFont = intValue;
+        int i = 0;
+        int i2 = 0;
+        while (i2 < 2) {
+            this.fontCells[i2].select(i2 == intValue, true);
+            i2++;
+        }
+        resources.updatePaintFonts(this.selectedFont);
+        while (true) {
+            PageLayout[] pageLayoutArr = this.pages;
+            if (i >= pageLayoutArr.length) {
+                return;
+            }
+            pageLayoutArr[i].adapter.notifyDataSetChanged();
+            i++;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$42(Integer num) {
+        FrameLayout frameLayout = this.searchPanel;
+        float f = -num.intValue();
+        this.searchPanelTranslation = f;
+        frameLayout.setTranslationY(((1.0f - this.searchPanelAlpha) * AndroidUtilities.dp(51.0f)) + f);
+    }
+
+
+        public /* synthetic */ void lambda$new$68() {
+        AndroidUtilities.runOnUIThread(new yi(this, (byte) 10));
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$21(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return;
+        }
+        this.actionBar.addressEditText.setText(str);
+        EditTextBoldCursor editTextBoldCursor = this.actionBar.addressEditText;
+        editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
+        AndroidUtilities.showKeyboard(this.actionBar.addressEditText);
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$35(String str) {
+        Browser.openInExternalBrowser(this.parentActivity, str, false);
+    }
+
+
+        public static /* synthetic */ void lambda$setParentActivity$37(Utilities.Callback callback, Runnable runnable, Boolean bool, Boolean bool2) {
+        if (bool.booleanValue()) {
+            if (bool2.booleanValue()) {
+                callback.run(Boolean.TRUE);
+            }
+            runnable.run();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$26(View view) {
+        boolean isSearching = this.actionBar.isSearching();
+        WebActionBar webActionBar = this.actionBar;
+        if (isSearching) {
+            webActionBar.showSearch(false, true);
+            return;
+        }
+        if (webActionBar.isAddressing()) {
+            this.actionBar.showAddress(false, true);
+            return;
+        }
+        if (isFirstArticle() && this.pages[0].hasBackButton()) {
+            this.pages[0].back();
+            return;
+        }
+        if (this.pagesStack.size() > 1) {
+            goBack();
+            return;
+        }
+        Sheet sheet = this.sheet;
+        if (sheet != null) {
+            sheet.dismiss(false);
+        } else {
+            close(true, true);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$67() {
+        AndroidUtilities.runOnUIThread(new yi(this, (byte) 10));
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$40(View view) {
+        Sheet sheet = this.sheet;
+        if (sheet != null) {
+            sheet.dismiss(true);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$onClosed$58() {
+        try {
+            if (this.windowView.getParent() != null) {
+                ((WindowManager) this.parentActivity.getSystemService("window")).removeView(this.windowView);
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setParentActivity$44(View view) {
+        if (!this.pages[0].isWeb()) {
+            scrollToSearchIndex(this.currentSearchIndex + 1);
+        } else if (this.pages[0].getWebView() != null) {
+            this.pages[0].getWebView().findNext(true);
+        }
+    }
 }

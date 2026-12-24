@@ -60,7 +60,7 @@ public final class l41 extends ResultReceiver {
                 int i2 = bundle.getInt("ACTIVITY_REQUEST_CODE");
                 Intent intent = (Intent) jx7.a(bundle);
                 boolean z2 = l51.c;
-                if (i2 != z2) {
+                if (i2 != (z2 ? 1 : 0)) {
                     Log.w("CreatePublicKey", "Returned request code " + (z2 ? 1 : 0) + " does not match what was given " + i2);
                     return;
                 }
@@ -175,7 +175,7 @@ public final class l41 extends ResultReceiver {
                 int i5 = bundle.getInt("ACTIVITY_REQUEST_CODE");
                 Intent intent2 = (Intent) bundle.getParcelable("RESULT_DATA");
                 boolean z3 = l51.c;
-                if (i5 != z3) {
+                if (i5 != (z3 ? 1 : 0)) {
                     Log.w("BeginSignIn", "Returned request code " + (z3 ? 1 : 0) + " which  does not match what was given " + i5);
                     return;
                 }
@@ -275,7 +275,7 @@ public final class l41 extends ResultReceiver {
                 int i6 = bundle.getInt("ACTIVITY_REQUEST_CODE");
                 Intent intent3 = (Intent) bundle.getParcelable("RESULT_DATA");
                 boolean z4 = l51.c;
-                if (i6 != z4) {
+                if (i6 != (z4 ? 1 : 0)) {
                     Log.w("CreatePublicKey", "Returned request code " + (z4 ? 1 : 0) + " does not match what was given " + i6);
                     return;
                 }

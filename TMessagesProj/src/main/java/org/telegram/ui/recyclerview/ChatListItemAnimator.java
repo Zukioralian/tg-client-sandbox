@@ -41,6 +41,16 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
+import android.graphics.Rect;
+import android.util.Property;
+import org.telegram.ui.Opexgram.h95;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.wb0;
+import org.telegram.ui.Opexgram.wc1;
+import org.telegram.ui.Opexgram.xc1;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.ui.Opexgram.yc1;
 
 public class ChatListItemAnimator extends DefaultItemAnimator {
 
@@ -1750,6 +1760,21 @@ public class ChatListItemAnimator extends DefaultItemAnimator {
     ) {
         this.supportsThanosEffectContainer = supportsThanosEffectContainer;
         this.getThanosEffectContainer = getThanosEffectContainer;
+    }
+
+
+public static void i(org.telegram.ui.recyclerview.ChatListItemAnimator p0, android.animation.ValueAnimator p1) {
+        p0.lambda$runPendingAnimations$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$runPendingAnimations$0(ValueAnimator valueAnimator) {
+        ChatActivity chatActivity = this.activity;
+        if (chatActivity != null) {
+            chatActivity.onListItemAnimatorTick();
+        } else {
+            this.recyclerListView.invalidate();
+        }
     }
 }
 

@@ -252,7 +252,7 @@ public abstract class q57 {
             Set set = n57Var.d;
             String str3 = n57Var.c;
             if (k57Var.a.isEmpty() && k57Var.b.isEmpty() && k57Var.c.isEmpty() && k57Var.d.isEmpty()) {
-                size = TextUtils.isEmpty(str2);
+                size = TextUtils.isEmpty(str2) ? 1 : 0;
             } else {
                 int a2 = k57.a(k57.a(k57.a(0, 1073741824, k57Var.a, str), 2, k57Var.b, str2), 4, k57Var.d, str3);
                 size = (a2 == -1 || !set.containsAll(k57Var.c)) ? 0 : a2 + (k57Var.c.size() << 2);
@@ -333,14 +333,14 @@ public abstract class q57 {
                     g(group2, p57Var);
                 } else {
                     char c2 = 5;
-                    boolean z = false;
+                    int z = 0;
                     if ("align".equals(group)) {
                         switch (group2.hashCode()) {
                             case -1364013995:
                                 break;
                             case -1074341483:
                                 if (group2.equals("middle")) {
-                                    z = true;
+                                    z = 1;
                                     break;
                                 }
                                 z = -1;
@@ -378,20 +378,20 @@ public abstract class q57 {
                                 break;
                         }
                         switch (z) {
-                            case false:
-                            case true:
+                            case 0:
+                            case 1:
                                 b2 = 2;
                                 break;
-                            case true:
+                            case 2:
                                 b2 = 3;
                                 break;
-                            case true:
+                            case 3:
                                 b2 = 4;
                                 break;
-                            case true:
+                            case 4:
                                 b2 = 5;
                                 break;
-                            case true:
+                            case 5:
                                 b2 = 1;
                                 break;
                             default:

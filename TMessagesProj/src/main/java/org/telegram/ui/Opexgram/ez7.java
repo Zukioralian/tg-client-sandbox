@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class ez7 extends x2 {
-    public static final Parcelable.Creator<ez7> CREATOR = new py7(2);
+    public static final Parcelable.Creator<ez7> CREATOR = new py7((byte) (2));
     public final Uri a;
     public final HashMap b;
     public final byte[] c;
@@ -58,7 +58,7 @@ public final class ez7 extends x2 {
         ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
         vy8.h(classLoader);
         bundle.setClassLoader(classLoader);
-        for (Map.Entry entry : this.b.entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) this.b).entrySet()) {
             bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((e81) entry.getValue()));
         }
         d09.b(parcel, 4, bundle);

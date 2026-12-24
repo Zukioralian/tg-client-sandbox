@@ -730,8 +730,8 @@ public abstract class ok7 {
                             j33Var.k(4);
                         }
                         j33Var.k(15);
-                        i9 = d6;
-                        i8 = d7;
+                        i9 = d6 ? 1 : 0;
+                        i8 = d7 ? 1 : 0;
                         i10 = 0;
                         while (i10 <= e2) {
                             boolean d8 = j33Var.d();
@@ -781,8 +781,8 @@ public abstract class ok7 {
                     z = false;
                 }
                 d2 = false;
-                i9 = z2;
-                i8 = z;
+                i9 = z2 ? 1 : 0;
+                i8 = z ? 1 : 0;
                 i10 = 0;
                 while (i10 <= e2) {
                 }

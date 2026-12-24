@@ -342,7 +342,7 @@ public final /* synthetic */ class ua3 implements Runnable {
                         break;
                     case 5:
                         ql4.c();
-                        int r6 = i4 == 1 ? 1 : 0;
+                        boolean r6 = i4 == 1;
                         if (ql4.i != r6) {
                             ql4.i = r6;
                             ql4.b().putInt("selection_button", r6);

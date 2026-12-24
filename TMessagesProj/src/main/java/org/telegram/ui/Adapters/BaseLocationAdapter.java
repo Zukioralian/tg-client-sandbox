@@ -378,4 +378,20 @@ public abstract class BaseLocationAdapter extends AdapterWithDiffUtils {
     protected void update(boolean animated) {
         notifyDataSetChanged();
     }
+
+
+        public /* synthetic */ void lambda$searchLocations$2(int i, String str, ArrayList arrayList) {
+        if (i != this.searchId) {
+            return;
+        }
+        this.searchInProgress = false;
+        this.lastFoundQuery = str;
+        this.locations.clear();
+        this.locations.addAll(arrayList);
+        BaseLocationAdapterDelegate baseLocationAdapterDelegate = this.delegate;
+        if (baseLocationAdapterDelegate != null) {
+            baseLocationAdapterDelegate.didLoadSearchResult(this.locations);
+        }
+        update(true);
+    }
 }

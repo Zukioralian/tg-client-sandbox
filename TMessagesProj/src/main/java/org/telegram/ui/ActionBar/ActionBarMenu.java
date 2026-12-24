@@ -716,4 +716,18 @@ public class ActionBarMenu extends LinearLayout {
     public boolean onTouchEvent(MotionEvent event) {
         return super.onTouchEvent(event);
     }
+
+
+        public /* synthetic */ void lambda$addItemAt$0(View view) {
+        ActionBarMenuItem actionBarMenuItem = (ActionBarMenuItem) view;
+        if (actionBarMenuItem.hasSubMenu()) {
+            if (this.parentActionBar.actionBarMenuOnItemClick.canOpenMenu()) {
+                actionBarMenuItem.toggleSubMenu();
+            }
+        } else if (actionBarMenuItem.isSearchField()) {
+            this.parentActionBar.onSearchFieldVisibilityChanged(actionBarMenuItem.toggleSearch(true));
+        } else {
+            onItemClick(((Integer) view.getTag()).intValue());
+        }
+    }
 }

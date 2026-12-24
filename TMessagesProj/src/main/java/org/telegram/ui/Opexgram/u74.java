@@ -223,7 +223,7 @@ public abstract class u74 {
     public static void n() {
         try {
             JSONArray jSONArray = new JSONArray();
-            for (Map.Entry entry : d.entrySet()) {
+            for (Map.Entry entry : ((Map<?, ?>) d).entrySet()) {
                 t74 t74Var = (t74) entry.getValue();
                 JSONObject jSONObject = new JSONObject();
                 jSONObject.put("key", entry.getKey());

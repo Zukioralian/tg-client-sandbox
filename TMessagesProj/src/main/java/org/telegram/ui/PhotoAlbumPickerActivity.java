@@ -78,6 +78,7 @@ import org.telegram.utils.gallery.GalleryStore;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.HashMap;
+import org.telegram.ui.Opexgram.dv4;
 
 public class PhotoAlbumPickerActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -933,5 +934,16 @@ public class PhotoAlbumPickerActivity extends BaseFragment implements Notificati
     public void addThemeColorKeys(HashSet<Integer> keys) {
         super.addThemeColorKeys(keys);
         keys.add(Theme.key_chat_attachEmptyImage);
+    }
+
+
+        public /* synthetic */ void lambda$createView$4(View view) {
+        ChatActivity chatActivity = this.chatActivity;
+        if (chatActivity != null && chatActivity.isInScheduleMode()) {
+            AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), this.chatActivity.getDialogId(), new dv4(this, (byte) 3));
+        } else {
+            sendSelectedPhotos(this.selectedPhotos, this.selectedPhotosOrder, true, 0);
+            finishFragment();
+        }
     }
 }

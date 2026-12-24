@@ -501,4 +501,23 @@ public class NewsTranslator {
             });
         }
     }
+
+
+        public /* synthetic */ void lambda$detect$4(TLRPC.Message message, String str, String str2, String str3) {
+        String normalize = normalize(str3);
+        if ((normalize.isEmpty() || "und".equals(normalize)) && mostlyOtherScript(message.message, str)) {
+            normalize = scriptLanguage(message.message);
+        }
+        this.languages.put(str2, normalize);
+        ArrayList<Runnable> remove = this.detecting.remove(str2);
+        if (remove != null) {
+            int size = remove.size();
+            int i = 0;
+            while (i < size) {
+                Runnable runnable = remove.get(i);
+                i++;
+                runnable.run();
+            }
+        }
+    }
 }

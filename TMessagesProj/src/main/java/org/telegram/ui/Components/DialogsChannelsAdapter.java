@@ -33,6 +33,14 @@ import org.telegram.ui.UserInfoActivity;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.i31;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.rh1;
+import org.telegram.ui.Opexgram.rk0;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Components.DialogsChannelsAdapter;
+import org.telegram.ui.Opexgram.th1;
 
 public class DialogsChannelsAdapter extends UniversalAdapter {
 
@@ -411,5 +419,126 @@ public class DialogsChannelsAdapter extends UniversalAdapter {
                 return true;
         }
         return false;
+    }
+
+
+public static void i(org.telegram.ui.Components.DialogsChannelsAdapter p0, int p1, org.telegram.tgnet.TLRPC.TL_messages_searchGlobal p2, boolean p3, org.telegram.tgnet.TLObject p4) {
+        p0.lambda$searchMessages$0(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$searchMessages$0(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z, TLObject tLObject) {
+        if (i == this.searchChannelsId && TextUtils.equals(tL_messages_searchGlobal.q, this.query)) {
+            this.loadingMessages = false;
+            if (!z) {
+                this.messages.clear();
+            }
+            if (tLObject instanceof TLRPC.messages_Messages) {
+                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(messages_messages.users, messages_messages.chats, true, true);
+                MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
+                MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
+                ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
+                int size = arrayList.size();
+                int i2 = 0;
+                while (i2 < size) {
+                    TLRPC.Message message = arrayList.get(i2);
+                    i2++;
+                    MessageObject messageObject = new MessageObject(this.currentAccount, message, false, true);
+                    messageObject.setQuery(this.query);
+                    this.messages.add(messageObject);
+                }
+                this.hasMore = messages_messages instanceof TLRPC.TL_messages_messagesSlice;
+                this.allCount = Math.max(this.messages.size(), messages_messages.count);
+                this.nextRate = messages_messages.next_rate;
+            }
+            update(true);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$searchMessages$2(int i, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, boolean z) {
+        if (i == this.searchChannelsId && TextUtils.equals(tL_messages_searchGlobal.q, this.query)) {
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_searchGlobal, new th1(this, i, tL_messages_searchGlobal, z, (byte) 1));
+        }
+    }
+
+
+        public /* synthetic */ void lambda$searchMessages$3(TLRPC.TL_contacts_search tL_contacts_search, TLRPC.TL_contacts_found tL_contacts_found, TLRPC.TL_error tL_error) {
+        TLRPC.Chat chat;
+        TLRPC.Chat chat2;
+        if (!TextUtils.equals(tL_contacts_search.q, this.query) || TextUtils.isEmpty(this.query)) {
+            return;
+        }
+        int i = 0;
+        this.loadingChannels = false;
+        if (tL_contacts_found != null) {
+            MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(tL_contacts_found.users, tL_contacts_found.chats, true, true);
+            MessagesController.getInstance(this.currentAccount).putUsers(tL_contacts_found.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(tL_contacts_found.chats, false);
+        } else {
+            tL_contacts_found = null;
+        }
+        HashSet hashSet = new HashSet();
+        this.searchMyChannels.clear();
+        if (tL_contacts_found != null) {
+            ArrayList<TLRPC.Peer> arrayList = tL_contacts_found.my_results;
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                TLRPC.Peer peer = arrayList.get(i2);
+                i2++;
+                TLRPC.Peer peer2 = peer;
+                if ((peer2 instanceof TLRPC.TL_peerChannel) && (chat2 = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(peer2.channel_id))) != null && ChatObject.isChannelAndNotMegaGroup(chat2) && !hashSet.contains(Long.valueOf(chat2.id))) {
+                    hashSet.add(Long.valueOf(chat2.id));
+                    this.searchMyChannels.add(chat2);
+                }
+            }
+        }
+        this.searchRecommendedChannels.clear();
+        String lowerCase = this.query.toLowerCase();
+        String translitSafe = AndroidUtilities.translitSafe(lowerCase);
+        MessagesController.ChannelRecommendations cachedChannelRecommendations = MessagesController.getInstance(this.currentAccount).getCachedChannelRecommendations(0L);
+        if (cachedChannelRecommendations != null && !cachedChannelRecommendations.chats.isEmpty()) {
+            ArrayList<TLObject> arrayList2 = cachedChannelRecommendations.chats;
+            int size2 = arrayList2.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                TLObject tLObject = arrayList2.get(i3);
+                i3++;
+                TLObject tLObject2 = tLObject;
+                if (tLObject2 instanceof TLRPC.Chat) {
+                    TLRPC.Chat chat3 = (TLRPC.Chat) tLObject2;
+                    if (ChatObject.isChannelAndNotMegaGroup(chat3)) {
+                        TLRPC.Chat chat4 = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(chat3.id));
+                        if (ChatObject.isNotInChat(chat3) && (chat4 == null || ChatObject.isNotInChat(chat4))) {
+                            String lowerCase2 = chat3.title.toLowerCase();
+                            String translitSafe2 = AndroidUtilities.translitSafe(lowerCase2);
+                            if (lowerCase2.startsWith(lowerCase) || of4.x(" ", lowerCase, lowerCase2) || translitSafe2.startsWith(translitSafe) || of4.x(" ", translitSafe, translitSafe2)) {
+                                if (!hashSet.contains(Long.valueOf(chat3.id))) {
+                                    hashSet.add(Long.valueOf(chat3.id));
+                                    this.searchRecommendedChannels.add(chat3);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        this.searchChannels.clear();
+        if (tL_contacts_found != null) {
+            ArrayList<TLRPC.Peer> arrayList3 = tL_contacts_found.results;
+            int size3 = arrayList3.size();
+            while (i < size3) {
+                TLRPC.Peer peer3 = arrayList3.get(i);
+                i++;
+                TLRPC.Peer peer4 = peer3;
+                if ((peer4 instanceof TLRPC.TL_peerChannel) && (chat = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(peer4.channel_id))) != null && ChatObject.isChannelAndNotMegaGroup(chat) && !hashSet.contains(Long.valueOf(chat.id))) {
+                    hashSet.add(Long.valueOf(chat.id));
+                    this.searchChannels.add(chat);
+                }
+            }
+        }
+        update(true);
     }
 }

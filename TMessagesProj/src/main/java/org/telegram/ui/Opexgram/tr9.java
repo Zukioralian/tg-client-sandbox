@@ -9,7 +9,7 @@ public final class tr9 extends bh9 {
     public tr9(int i, Object[] objArr) {
         super((byte) 2);
         this.h = objArr;
-        this.l = i;
+        this.l = i != 0;
         this.n = true;
     }
 

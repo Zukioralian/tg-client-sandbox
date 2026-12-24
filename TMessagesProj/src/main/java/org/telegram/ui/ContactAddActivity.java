@@ -79,6 +79,8 @@ import org.telegram.ui.LNavigation.NavigationExt;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Opexgram.v9;
 
 public class ContactAddActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate {
 
@@ -1064,5 +1066,18 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
         keys.add(Theme.key_windowBackgroundWhiteHintText);
         keys.add(Theme.key_actionBarDefaultSelector);
         keys.add(Theme.key_actionBarDefaultTitle);
+    }
+
+
+        public /* synthetic */ void lambda$createView$13(TL_account.TL_birthday tL_birthday) {
+        TLRPC.TL_users_suggestBirthday tL_users_suggestBirthday = new TLRPC.TL_users_suggestBirthday();
+        tL_users_suggestBirthday.id = getMessagesController().getInputUser(this.user_id);
+        tL_users_suggestBirthday.birthday = tL_birthday;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_users_suggestBirthday, new v9(this, (byte) 13));
+    }
+
+
+        public /* synthetic */ void lambda$createView$14(TLRPC.User user, View view) {
+        showDialog(AlertsCreator.createBirthdayPickerDialog(getContext(), LocaleController.formatString(R.string.UserSuggestBirthdayTitle, UserObject.getForcedFirstName(user)), LocaleController.getString(R.string.UserSuggestBirthdayButton), null, new org.telegram.ui.Opexgram.z4(this, (byte) 21), null, false, false, this.resourcesProvider).create());
     }
 }

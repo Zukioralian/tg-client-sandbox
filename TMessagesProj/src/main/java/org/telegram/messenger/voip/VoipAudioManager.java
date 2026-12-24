@@ -143,4 +143,9 @@ public class VoipAudioManager {
     private AudioManager getAudioManager() {
         return (AudioManager) ApplicationLoader.applicationContext.getSystemService(AUDIO_SERVICE);
     }
+
+
+        public static /* synthetic */ void lambda$isBluetoothAndSpeakerOnAsync$3(Utilities.Callback2 callback2, boolean z, boolean z2) {
+        callback2.run(Boolean.valueOf(z), Boolean.valueOf(z2));
+    }
 }

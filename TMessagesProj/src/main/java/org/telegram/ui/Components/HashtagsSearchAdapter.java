@@ -14,6 +14,8 @@ import org.telegram.ui.Adapters.MessagesSearchAdapter;
 import org.telegram.ui.Stories.StoriesController;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xz;
 
 public class HashtagsSearchAdapter extends UniversalAdapter {
 
@@ -203,4 +205,33 @@ public class HashtagsSearchAdapter extends UniversalAdapter {
 
     }
 
+
+
+        public /* synthetic */ void lambda$search$3(int i, String str) {
+        if (i != this.searchId) {
+            return;
+        }
+        String str2 = (this.cashtag[0] ? "$" : "#") + this.hashtagQuery;
+        StoriesController.SearchStoriesList searchStoriesList = this.list;
+        if (searchStoriesList == null || !TextUtils.equals(searchStoriesList.query, str2)) {
+            this.list = new StoriesController.SearchStoriesList(this.currentAccount, null, str2);
+        }
+        if (this.list.getLoadedCount() <= 0) {
+            this.list.load(true, 4);
+        }
+        this.hasList = true;
+        TLRPC.TL_channels_searchPosts tL_channels_searchPosts = new TLRPC.TL_channels_searchPosts();
+        tL_channels_searchPosts.flags |= 1;
+        this.hashtagQuery = str;
+        tL_channels_searchPosts.hashtag = str;
+        tL_channels_searchPosts.limit = 10;
+        if (this.messages.isEmpty()) {
+            tL_channels_searchPosts.offset_peer = new TLRPC.TL_inputPeerEmpty();
+        } else {
+            MessageObject messageObject = (MessageObject) w80.i(1, this.messages);
+            tL_channels_searchPosts.offset_rate = this.lastRate;
+            tL_channels_searchPosts.offset_peer = MessagesController.getInstance(this.currentAccount).getInputPeer(messageObject.messageOwner.peer_id);
+        }
+        this.reqId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_searchPosts, new xz((Object) this, i, (Object) str2, (byte) 5));
+    }
 }

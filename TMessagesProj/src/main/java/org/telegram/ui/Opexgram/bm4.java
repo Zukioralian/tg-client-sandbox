@@ -32,7 +32,7 @@ public final class bm4 extends UItem.UItemFactory {
         v.v = (cm4) item.object;
         v.a(item.text, item.iconResId, gm4.j(), item.clickCallback, sameId);
         xl4.h();
-        v.w = Math.max(1, xl4.l(xl4.h));
+        v.w = Math.max(1, xl4.l(xl4.h ? 1 : 0));
         if (!v.y && v.z == null) {
             xl4.h();
             v.x = xl4.i;

@@ -15,6 +15,6 @@ public final class pv3 extends Exception {
     public pv3(String str, int i) {
         super(str);
         vy8.g(str, "Provided message must not be empty.");
-        this.a = i;
+        this.a = (byte) (i);
     }
 }

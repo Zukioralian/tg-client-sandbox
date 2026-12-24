@@ -51,6 +51,23 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.util.Log;
+import org.telegram.ui.Opexgram.dt3;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.h76;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.nm;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.xu0;
+import j$.util.Comparator$CC;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.TranslateController;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
 
 public class TranslateController extends BaseController {
 
@@ -2541,4 +2558,48 @@ public class TranslateController extends BaseController {
 //        layout.subtitleTextView.setText(subtitle);
 //        layout.setProgress(percent);
 //    }
+
+
+public static void c(org.telegram.messenger.TranslateController p0) {
+        p0.loadTranslatingDialogsCached();
+    }
+
+
+        public /* synthetic */ void lambda$checkDialogMessageSure$10(ArrayList arrayList, ArrayList arrayList2) {
+        TLRPC.Message message;
+        boolean z = false;
+        for (int i = 0; i < Math.min(arrayList.size(), arrayList2.size()); i++) {
+            MessageObject messageObject = (MessageObject) arrayList2.get(i);
+            TLRPC.Message message2 = (TLRPC.Message) arrayList.get(i);
+            if (messageObject != null && (message = messageObject.messageOwner) != null && message2 != null) {
+                message.translatedText = message2.translatedText;
+                message.translatedPoll = message2.translatedPoll;
+                message.translatedToLanguage = message2.translatedToLanguage;
+                if (messageObject.updateTranslation(false)) {
+                    z = true;
+                }
+            }
+        }
+        if (z) {
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, 0);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$setDialogTranslateTo$0(long j, String str) {
+        Boolean bool;
+        synchronized (this) {
+            this.translateDialogLanguage.put(Long.valueOf(j), str);
+            LongSparseArray<Boolean> longSparseArray = this.translatingDialogs;
+            bool = Boolean.TRUE;
+            longSparseArray.put(j, bool);
+            saveTranslatingDialogsCache();
+        }
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogTranslate, Long.valueOf(j), bool);
+    }
+
+
+        public /* synthetic */ void lambda$invalidateTranslation$9(MessageObject messageObject, long j) {
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.messageTranslated, messageObject, Boolean.FALSE, Boolean.valueOf(isTranslatingDialog(j)));
+    }
 }

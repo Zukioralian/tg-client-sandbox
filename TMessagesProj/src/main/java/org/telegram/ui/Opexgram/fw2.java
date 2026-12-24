@@ -4,7 +4,7 @@ import java.util.AbstractMap;
 import java.util.Set;
 
 public final class fw2 extends AbstractMap implements Serializable {
-    public static final hf3 n = new hf3(8);
+    public static final hf3 n = new hf3((byte) 8);
     public final boolean b;
     public ew2 c;
     public final ew2 f;

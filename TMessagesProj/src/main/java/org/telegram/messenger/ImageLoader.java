@@ -90,6 +90,7 @@ import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 import java.util.zip.GZIPInputStream;
+import org.telegram.ui.Opexgram.py1;
 
 /**
  * image filter types
@@ -4803,6 +4804,49 @@ public class ImageLoader {
         public MessageThumb(String key, BitmapDrawable bitmapDrawable) {
             this.key = key;
             this.drawable = bitmapDrawable;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$cancelLoadingForImageReceiver$4(boolean z, ImageReceiver imageReceiver) {
+        int i = 0;
+        while (true) {
+            int i2 = 3;
+            if (i >= 3) {
+                return;
+            }
+            if (i > 0 && !z) {
+                return;
+            }
+            if (i == 0) {
+                i2 = 1;
+            } else if (i == 1) {
+                i2 = 0;
+            }
+            int tag = imageReceiver.getTag(i2);
+            if (tag != 0) {
+                if (i == 0) {
+                    removeFromWaitingForThumb(tag, imageReceiver);
+                }
+                CacheImage cacheImage = this.imageLoadingByTag.get(tag);
+                if (cacheImage != null) {
+                    cacheImage.removeImageReceiver(imageReceiver);
+                }
+            }
+            i++;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$checkMediaPaths$1(Runnable runnable) {
+        AndroidUtilities.runOnUIThread(new py1(createMediaPaths(), runnable, (byte) 19));
+    }
+
+
+        public static /* synthetic */ void lambda$checkMediaPaths$0(SparseArray sparseArray, Runnable runnable) {
+        FileLoader.setMediaDirs(sparseArray);
+        if (runnable != null) {
+            runnable.run();
         }
     }
 }

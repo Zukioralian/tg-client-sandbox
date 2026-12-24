@@ -77,7 +77,7 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
     private ArrayList<TL_account.TL_connectedBot> bots = new ArrayList<>();
 
     @Override
-    protected CharSequence getTitle() {
+    public CharSequence getTitle() {
         return getString(R.string.EditAccountInfo2);
     }
 
@@ -469,7 +469,7 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
     }
 
     @Override
-    protected void onClick(UItem item, View view, int position, float x, float y) {
+    public void onClick(UItem item, View view, int position, float x, float y) {
         if (item.id == BUTTON_ADD_ACCOUNT) {
             int freeAccounts = 0;
             Integer availableAccount = null;
@@ -555,7 +555,7 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
     }
 
     @Override
-    protected boolean onLongClick(UItem item, View view, int position, float x, float y) {
+    public boolean onLongClick(UItem item, View view, int position, float x, float y) {
         return false;
     }
 
@@ -952,5 +952,23 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
     @Override
     public boolean isSupportEdgeToEdge() {
         return true;
+    }
+
+
+        public /* synthetic */ void lambda$onResume$5() {
+        UniversalRecyclerView universalRecyclerView = this.listView;
+        if (universalRecyclerView != null) {
+            universalRecyclerView.adapter.update(true);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$0() {
+        checkDone(true);
+    }
+
+
+        public /* synthetic */ void lambda$fillItems$2() {
+        presentFragment(new PrivacyControlActivity(11));
     }
 }

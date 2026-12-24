@@ -32,8 +32,8 @@ public final class az5 extends jm3 implements PopupWindow.OnDismissListener, Vie
     public boolean x;
     public boolean y;
     public int z;
-    public final qg n = new qg(this, 4);
-    public final ja0 p = new ja0(this, 3);
+    public final qg n = new qg(this, (byte) (4));
+    public final ja0 p = new ja0(this, (byte) (3));
     public int E = 0;
 
     public az5(Context context, zl3 zl3Var, View view, int i, boolean z) {

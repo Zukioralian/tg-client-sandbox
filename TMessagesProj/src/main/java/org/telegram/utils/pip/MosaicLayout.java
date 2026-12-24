@@ -2,6 +2,9 @@ package org.telegram.utils.pip;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import org.telegram.ui.Opexgram.e40;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.tgnet.ConnectionsManager;
 
 /**
  * Splits a rectangle into a mosaic of tiles for several videos. Pure geometry, no Android.
@@ -404,5 +407,16 @@ public final class MosaicLayout {
 
     private static float clamp(float value, float min, float max) {
         return Math.max(min, Math.min(max, value));
+    }
+
+
+    public static /* synthetic */ int lambda$stableOrder$0(int[] iArr, Integer num, Integer num2) {
+        int i = iArr[num.intValue()];
+        int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        int i3 = i < 0 ? Integer.MAX_VALUE : iArr[num.intValue()];
+        if (iArr[num2.intValue()] >= 0) {
+            i2 = iArr[num2.intValue()];
+        }
+        return i3 != i2 ? Integer.compare(i3, i2) : Integer.compare(num.intValue(), num2.intValue());
     }
 }

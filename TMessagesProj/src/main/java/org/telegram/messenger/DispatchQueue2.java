@@ -225,4 +225,10 @@ public class DispatchQueue2 extends Thread {
         }
         Looper.loop();
     }
+
+
+        public /* synthetic */ boolean lambda$run$0(Message message) {
+        handleMessage(message);
+        return true;
+    }
 }

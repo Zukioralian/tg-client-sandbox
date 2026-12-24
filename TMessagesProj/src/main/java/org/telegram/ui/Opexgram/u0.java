@@ -5,7 +5,7 @@ import android.os.Parcelable;
 public abstract class u0 implements Parcelable {
     public final Parcelable a;
     public static final s0 b = new s0();
-    public static final Parcelable.Creator<u0> CREATOR = new t0(0);
+    public static final Parcelable.Creator<u0> CREATOR = new t0((byte) (0));
 
     public u0(Parcelable parcelable) {
         if (parcelable != null) {

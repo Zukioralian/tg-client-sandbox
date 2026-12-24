@@ -199,11 +199,11 @@ public final class lz6 implements wa6 {
                                         yz4.t(A, "Unrecognized command: ", "VobsubParser");
                                         break;
                                 }
-                                z4 = z6 ? 1 : 0;
+                                z4 = z6;
                                 z5 = z3;
                             }
-                            z3 = z6 ? 1 : 0;
-                            z4 = z6 ? 1 : 0;
+                            z3 = z6;
+                            z4 = z6;
                             z5 = z3;
                         }
                         z2 = z4;

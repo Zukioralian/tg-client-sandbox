@@ -32,6 +32,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.k72;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.Iterator;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.Components.spoilers.SpoilersTextView;
 
 public class ProfileBirthdayEffect extends View {
 
@@ -430,4 +437,19 @@ public class ProfileBirthdayEffect extends View {
         }
     }
 
+
+
+    public boolean lambda$onDraw$0() {
+        if (!this.fetcher.loaded || this.t < 1.0f) {
+            return false;
+        }
+        if (this.fetcher.interactionAsset.getLottieAnimation() != null) {
+            this.fetcher.interactionAsset.getLottieAnimation().setCurrentFrame(0, false);
+            this.fetcher.interactionAsset.getLottieAnimation().restart(true);
+        }
+        this.isPlaying = true;
+        this.t = 0.0f;
+        invalidate();
+        return true;
+    }
 }

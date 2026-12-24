@@ -170,4 +170,12 @@ public class PhotoPickerAlbumsCell extends FrameLayout {
 
         super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(4) + itemWidth, MeasureSpec.EXACTLY));
     }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        PhotoPickerAlbumsCellDelegate photoPickerAlbumsCellDelegate = this.delegate;
+        if (photoPickerAlbumsCellDelegate != null) {
+            ((org.telegram.ui.d) photoPickerAlbumsCellDelegate).a(this.albumEntries[((Integer) view.getTag()).intValue()]);
+        }
+    }
 }

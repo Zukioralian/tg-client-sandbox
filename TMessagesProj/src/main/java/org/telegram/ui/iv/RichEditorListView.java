@@ -7898,4 +7898,22 @@ public class RichEditorListView extends UniversalRecyclerView {
             host.editText.setSelection(Math.max(0, Math.min(finalFocusOffset, len)));
         });
     }
+
+
+        public static /* synthetic */ void lambda$applyEditInsideTable$91(RichTableCell richTableCell, TL_iv.pageTableCell pagetablecell, int i) {
+        RichTableCellHost hostForAnchor = richTableCell.getGrid().hostForAnchor(pagetablecell);
+        if (hostForAnchor == null) {
+            return;
+        }
+        hostForAnchor.editText.requestEditFocus();
+        hostForAnchor.editText.setSelection(Math.max(0, Math.min(i, hostForAnchor.editText.length())));
+    }
+
+
+        public static /* synthetic */ void lambda$new$0(RichEditorListView[] richEditorListViewArr, ArrayList arrayList, UniversalAdapter universalAdapter) {
+        RichEditorListView richEditorListView = richEditorListViewArr[0];
+        if (richEditorListView != null) {
+            richEditorListView.fillItems(arrayList, universalAdapter);
+        }
+    }
 }

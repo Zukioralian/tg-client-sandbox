@@ -9,7 +9,7 @@ public final class np7 extends am7 {
     public np7(int i, Object[] objArr) {
         super((byte) 1);
         this.h = objArr;
-        this.l = i;
+        this.l = i != 0;
         this.n = true;
     }
 

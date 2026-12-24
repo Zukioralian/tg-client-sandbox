@@ -1271,4 +1271,27 @@ public class RecordedAudioPlayerView extends View {
         }
         return trackPressed;
     }
+
+
+        public /* synthetic */ void lambda$new$0() {
+        VideoPlayer videoPlayer = this.player;
+        if (videoPlayer != null) {
+            boolean isPlaying = videoPlayer.isPlaying();
+            float currentPosition = this.player.getCurrentPosition() / this.player.getDuration();
+            float f = this.left;
+            if (currentPosition < f) {
+                this.player.seekTo((long) (f * r1.getDuration()));
+            } else if (currentPosition > this.right || (this.newStyle && !isPlaying && this.wasPlaying && this.player.getCurrentPosition() >= this.player.getDuration() - 50)) {
+                isPlaying = false;
+                setPlaying(false);
+            }
+            if (isPlaying) {
+                AndroidUtilities.runOnUIThread(this.progressUpdate, 16L);
+            }
+            if (this.newStyle) {
+                updateNewText(true);
+            }
+        }
+        invalidate();
+    }
 }

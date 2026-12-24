@@ -176,4 +176,16 @@ public class ChatActivityActionsButtonsLayout extends LinearLayout {
             checkHolderPositionsAndVisibility(this);
         }
     }
+
+
+        public static /* synthetic */ void lambda$new$2(View view) {
+    }
+
+
+        public static /* synthetic */ void lambda$new$1(View view) {
+    }
+
+
+        public static /* synthetic */ void lambda$new$0(View view) {
+    }
 }

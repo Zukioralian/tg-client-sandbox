@@ -60,6 +60,11 @@ import org.telegram.ui.Components.ReplaceableIconDrawable;
 import org.telegram.ui.Components.SizeNotifierFrameLayout;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.TopicCreateFragment;
 
 public class TopicCreateFragment extends BaseFragment {
 
@@ -623,5 +628,15 @@ public class TopicCreateFragment extends BaseFragment {
     public void showKeyboard() {
         editTextBoldCursor.requestFocus();
         AndroidUtilities.showKeyboard(editTextBoldCursor);
+    }
+
+
+public static void g(org.telegram.ui.TopicCreateFragment p0) {
+        p0.lambda$selectEmoji$2();
+    }
+
+
+    public /* synthetic */ void lambda$selectEmoji$2() {
+        new PremiumFeatureBottomSheet(this, 11, false).show();
     }
 }

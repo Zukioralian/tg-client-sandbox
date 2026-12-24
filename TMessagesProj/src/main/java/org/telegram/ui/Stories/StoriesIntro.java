@@ -31,6 +31,8 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RLottieDrawable;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.yz4;
 
 @SuppressLint("ViewConstructor")
 public class StoriesIntro extends FrameLayout {
@@ -286,5 +288,16 @@ public class StoriesIntro extends FrameLayout {
                 canvas.restore();
             }
         }
+    }
+
+
+public static void a(org.telegram.ui.Stories.StoriesIntro p0) {
+        p0.lambda$new$0();
+    }
+
+
+    public /* synthetic */ void lambda$new$0() {
+        updateCurrentAnimatedItem();
+        startAnimation(true);
     }
 }

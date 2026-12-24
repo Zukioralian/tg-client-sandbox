@@ -65,6 +65,11 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.v65;
+import org.telegram.ui.Opexgram.yz4;
 
 public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
 
@@ -747,5 +752,294 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+        public /* synthetic */ boolean lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
+        if (keyEvent == null) {
+            return false;
+        }
+        if ((keyEvent.getAction() != 1 || keyEvent.getKeyCode() != 84) && (keyEvent.getAction() != 0 || keyEvent.getKeyCode() != 66)) {
+            return false;
+        }
+        AndroidUtilities.hideKeyboard(this.searchEdit);
+        return false;
+    }
+
+
+        public /* synthetic */ void lambda$initTransfer$12(TLRPC.TL_error tL_error, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TLRPC.User user, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator) {
+        int i;
+        if (tL_error == null) {
+            if (inputCheckPasswordSRP != null) {
+                Runnable runnable = this.whenTransferred;
+                if (runnable != null) {
+                    runnable.run();
+                }
+                lambda$new$0();
+                twoStepVerificationActivity.needHideProgress();
+                twoStepVerificationActivity.finishFragment();
+                return;
+            }
+            return;
+        }
+        if (this.context != null) {
+            final byte b = 1;
+            final byte b2 = 0;
+            if ("PASSWORD_HASH_INVALID".equals(tL_error.text)) {
+                if (inputCheckPasswordSRP == null) {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(this.context);
+                    builder.setTitle(LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(this.chat) ? R.string.EditAdminChannelTransfer : R.string.EditAdminGroupTransfer));
+                    builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.EditAdminTransferReadyAlertText2, this.chat.title, UserObject.getFirstName(user))));
+                    builder.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferChangeOwner), new a25(this, user, (byte) 17));
+                    builder.setNegativeButton(LocaleController.getString(R.string.Cancel), new AlertDialog.OnButtonClickListener(this) { // from class: sn5
+                        public final /* synthetic */ SelectChatUserSheet b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
+                        public final void onClick(AlertDialog alertDialog, int i2) {
+                            byte b3 = b2;
+                            SelectChatUserSheet selectChatUserSheet = this.b;
+                            switch (b3) {
+                                case 0:
+                                    selectChatUserSheet.lambda$initTransfer$6(alertDialog, i2);
+                                    break;
+                                case 1:
+                                    selectChatUserSheet.lambda$initTransfer$7(alertDialog, i2);
+                                    break;
+                                case 2:
+                                    selectChatUserSheet.lambda$initTransfer$8(alertDialog, i2);
+                                    break;
+                                default:
+                                    selectChatUserSheet.lambda$initTransfer$9(alertDialog, i2);
+                                    break;
+                            }
+                        }
+                    });
+                    builder.show();
+                    return;
+                }
+                return;
+            }
+            if (!"PASSWORD_MISSING".equals(tL_error.text) && !tL_error.text.startsWith("PASSWORD_TOO_FRESH_") && !tL_error.text.startsWith("SESSION_TOO_FRESH_")) {
+                if ("SRP_ID_INVALID".equals(tL_error.text)) {
+                    ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.getPassword(), new sa3(this, twoStepVerificationActivity, user, (byte) 22), 8);
+                    return;
+                }
+                if (!tL_error.text.equals("CHANNELS_TOO_MUCH")) {
+                    if (twoStepVerificationActivity != null) {
+                        twoStepVerificationActivity.needHideProgress();
+                        twoStepVerificationActivity.finishFragment();
+                    }
+                    BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+                    if (safeLastFragment != null) {
+                        AlertsCreator.showAddUserAlert(tL_error, safeLastFragment, ChatObject.isChannelAndNotMegaGroup(this.chat), ChatObject.isCommunity(this.chat), tL_channels_editCreator);
+                        return;
+                    }
+                    return;
+                }
+                if (this.context != null && !AccountInstance.getInstance(this.currentAccount).getUserConfig().isPremium()) {
+                    BaseFragment safeLastFragment2 = LaunchActivity.getSafeLastFragment();
+                    if (safeLastFragment2 != null) {
+                        showDialog(new LimitReachedBottomSheet(safeLastFragment2, this.context, 5, this.currentAccount, null));
+                        return;
+                    }
+                    return;
+                }
+                BaseFragment safeLastFragment3 = LaunchActivity.getSafeLastFragment();
+                if (safeLastFragment3 != null) {
+                    lambda$new$0();
+                    safeLastFragment3.presentFragment(new TooManyCommunitiesActivity(1));
+                    return;
+                }
+                return;
+            }
+            if (twoStepVerificationActivity != null) {
+                twoStepVerificationActivity.needHideProgress();
+            }
+            AlertDialog.Builder builder2 = new AlertDialog.Builder(this.context);
+            builder2.setTitle(LocaleController.getString(R.string.EditAdminTransferAlertTitle));
+            LinearLayout linearLayout = new LinearLayout(this.context);
+            linearLayout.setPadding(AndroidUtilities.dp(24.0f), AndroidUtilities.dp(2.0f), AndroidUtilities.dp(24.0f), 0);
+            linearLayout.setOrientation(1);
+            builder2.setView(linearLayout);
+            TextView textView = new TextView(this.context);
+            int i2 = Theme.key_dialogTextBlack;
+            ThemeBind.textColor(textView, i2);
+            textView.setTextSize(1, 16.0f);
+            textView.setGravity((LocaleController.isRTL ? 5 : 3) | 48);
+            if (ChatObject.isChannelAndNotMegaGroup(this.chat)) {
+                yz4.v(R.string.EditChannelAdminTransferAlertText, new Object[]{UserObject.getFirstName(user)}, textView);
+            } else {
+                yz4.v(R.string.EditAdminTransferAlertText, new Object[]{UserObject.getFirstName(user)}, textView);
+            }
+            linearLayout.addView(textView, LayoutHelper.createLinear(-1, -2));
+            LinearLayout linearLayout2 = new LinearLayout(this.context);
+            linearLayout2.setOrientation(0);
+            linearLayout.addView(linearLayout2, LayoutHelper.createLinear(-1, -2, 0.0f, 11.0f, 0.0f, 0.0f));
+            ImageView imageView = new ImageView(this.context);
+            imageView.setImageResource(R.drawable.list_circle);
+            imageView.setPadding(LocaleController.isRTL ? AndroidUtilities.dp(11.0f) : 0, AndroidUtilities.dp(9.0f), LocaleController.isRTL ? 0 : AndroidUtilities.dp(11.0f), 0);
+            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+            ThemeBind.colorFilter(imageView, i2, mode);
+            TextView textView2 = new TextView(this.context);
+            ThemeBind.textColor(textView2, i2);
+            textView2.setTextSize(1, 16.0f);
+            textView2.setGravity((LocaleController.isRTL ? 5 : 3) | 48);
+            nv1.t(textView2, R.string.EditAdminTransferAlertText1);
+            if (LocaleController.isRTL) {
+                linearLayout2.addView(textView2, LayoutHelper.createLinear(-1, -2));
+                linearLayout2.addView(imageView, LayoutHelper.createLinear(-2, -2, 5));
+            } else {
+                linearLayout2.addView(imageView, LayoutHelper.createLinear(-2, -2));
+                linearLayout2.addView(textView2, LayoutHelper.createLinear(-1, -2));
+            }
+            LinearLayout linearLayout3 = new LinearLayout(this.context);
+            linearLayout3.setOrientation(0);
+            linearLayout.addView(linearLayout3, LayoutHelper.createLinear(-1, -2, 0.0f, 11.0f, 0.0f, 0.0f));
+            ImageView imageView2 = new ImageView(this.context);
+            imageView2.setImageResource(R.drawable.list_circle);
+            imageView2.setPadding(LocaleController.isRTL ? AndroidUtilities.dp(11.0f) : 0, AndroidUtilities.dp(9.0f), LocaleController.isRTL ? 0 : AndroidUtilities.dp(11.0f), 0);
+            ThemeBind.colorFilter(imageView2, i2, mode);
+            TextView textView3 = new TextView(this.context);
+            ThemeBind.textColor(textView3, i2);
+            textView3.setTextSize(1, 16.0f);
+            textView3.setGravity((LocaleController.isRTL ? 5 : 3) | 48);
+            nv1.t(textView3, R.string.EditAdminTransferAlertText2);
+            if (LocaleController.isRTL) {
+                linearLayout3.addView(textView3, LayoutHelper.createLinear(-1, -2));
+                i = 5;
+                linearLayout3.addView(imageView2, LayoutHelper.createLinear(-2, -2, 5));
+            } else {
+                i = 5;
+                linearLayout3.addView(imageView2, LayoutHelper.createLinear(-2, -2));
+                linearLayout3.addView(textView3, LayoutHelper.createLinear(-1, -2));
+            }
+            if ("PASSWORD_MISSING".equals(tL_error.text)) {
+                builder2.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferSetPassword), new AlertDialog.OnButtonClickListener(this) { // from class: sn5
+                    public final /* synthetic */ SelectChatUserSheet b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
+                    public final void onClick(AlertDialog alertDialog, int i22) {
+                        byte b3 = b;
+                        SelectChatUserSheet selectChatUserSheet = this.b;
+                        switch (b3) {
+                            case 0:
+                                selectChatUserSheet.lambda$initTransfer$6(alertDialog, i22);
+                                break;
+                            case 1:
+                                selectChatUserSheet.lambda$initTransfer$7(alertDialog, i22);
+                                break;
+                            case 2:
+                                selectChatUserSheet.lambda$initTransfer$8(alertDialog, i22);
+                                break;
+                            default:
+                                selectChatUserSheet.lambda$initTransfer$9(alertDialog, i22);
+                                break;
+                        }
+                    }
+                });
+                final byte b3 = 2;
+                builder2.setNegativeButton(LocaleController.getString(R.string.Cancel), new AlertDialog.OnButtonClickListener(this) { // from class: sn5
+                    public final /* synthetic */ SelectChatUserSheet b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
+                    public final void onClick(AlertDialog alertDialog, int i22) {
+                        byte b32 = b3;
+                        SelectChatUserSheet selectChatUserSheet = this.b;
+                        switch (b32) {
+                            case 0:
+                                selectChatUserSheet.lambda$initTransfer$6(alertDialog, i22);
+                                break;
+                            case 1:
+                                selectChatUserSheet.lambda$initTransfer$7(alertDialog, i22);
+                                break;
+                            case 2:
+                                selectChatUserSheet.lambda$initTransfer$8(alertDialog, i22);
+                                break;
+                            default:
+                                selectChatUserSheet.lambda$initTransfer$9(alertDialog, i22);
+                                break;
+                        }
+                    }
+                });
+            } else {
+                TextView textView4 = new TextView(this.context);
+                ThemeBind.textColor(textView4, i2);
+                textView4.setTextSize(1, 16.0f);
+                textView4.setGravity((LocaleController.isRTL ? i : 3) | 48);
+                textView4.setText(LocaleController.getString(R.string.EditAdminTransferAlertText3));
+                linearLayout.addView(textView4, LayoutHelper.createLinear(-1, -2, 0.0f, 11.0f, 0.0f, 0.0f));
+                final byte b4 = 3;
+                builder2.setNegativeButton(LocaleController.getString(R.string.OK), new AlertDialog.OnButtonClickListener(this) { // from class: sn5
+                    public final /* synthetic */ SelectChatUserSheet b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
+                    public final void onClick(AlertDialog alertDialog, int i22) {
+                        byte b32 = b4;
+                        SelectChatUserSheet selectChatUserSheet = this.b;
+                        switch (b32) {
+                            case 0:
+                                selectChatUserSheet.lambda$initTransfer$6(alertDialog, i22);
+                                break;
+                            case 1:
+                                selectChatUserSheet.lambda$initTransfer$7(alertDialog, i22);
+                                break;
+                            case 2:
+                                selectChatUserSheet.lambda$initTransfer$8(alertDialog, i22);
+                                break;
+                            default:
+                                selectChatUserSheet.lambda$initTransfer$9(alertDialog, i22);
+                                break;
+                        }
+                    }
+                });
+            }
+            builder2.show();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$initTransfer$11(TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new v65(this, tL_error, tLObject, twoStepVerificationActivity, user, (byte) 4));
+    }
+
+
+        public /* synthetic */ void lambda$initTransfer$8(AlertDialog alertDialog, int i) {
+        this.button.setLoading(false);
+    }
+
+
+        public /* synthetic */ void lambda$initTransfer$7(AlertDialog alertDialog, int i) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        lambda$new$0();
+        safeLastFragment.presentFragment(new TwoStepVerificationSetupActivity(6, null));
+    }
+
+
+        public /* synthetic */ void lambda$initTransfer$6(AlertDialog alertDialog, int i) {
+        this.button.setLoading(false);
+    }
+
+
+        public /* synthetic */ void lambda$initTransfer$9(AlertDialog alertDialog, int i) {
+        this.button.setLoading(false);
     }
 }

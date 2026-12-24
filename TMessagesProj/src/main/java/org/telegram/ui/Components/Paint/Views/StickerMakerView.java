@@ -80,6 +80,47 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import org.telegram.ui.Opexgram.a55;
+import org.telegram.ui.Opexgram.ag;
+import org.telegram.ui.Opexgram.ax7;
+import org.telegram.ui.Opexgram.c16;
+import org.telegram.ui.Opexgram.g70;
+import org.telegram.ui.Opexgram.ga6;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.ha6;
+import org.telegram.ui.Opexgram.i53;
+import org.telegram.ui.Opexgram.ja6;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.ka0;
+import org.telegram.ui.Opexgram.kl2;
+import org.telegram.ui.Opexgram.m19;
+import org.telegram.ui.Opexgram.m29;
+import org.telegram.ui.Opexgram.nt1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.ov3;
+import org.telegram.ui.Opexgram.p06;
+import org.telegram.ui.Opexgram.pv3;
+import org.telegram.ui.Opexgram.px3;
+import org.telegram.ui.Opexgram.qg5;
+import org.telegram.ui.Opexgram.rm0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.s47;
+import org.telegram.ui.Opexgram.vd9;
+import org.telegram.ui.Opexgram.vi2;
+import org.telegram.ui.Opexgram.vy8;
+import org.telegram.ui.Opexgram.w15;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wm;
+import org.telegram.ui.Opexgram.x29;
+import org.telegram.ui.Opexgram.x65;
+import org.telegram.ui.Opexgram.zi2;
+import org.telegram.ui.Opexgram.zk;
+import org.telegram.ui.Opexgram.zw7;
+import java.util.concurrent.Executor;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Paint.Views.PaintWeightChooserView;
+import org.telegram.ui.Components.Paint.Views.StickerMakerView;
 
 @SuppressLint("ViewConstructor")
 public class StickerMakerView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
@@ -1666,5 +1707,28 @@ public class StickerMakerView extends FrameLayout implements NotificationCenter.
         public Point(int x, int y, float scale) {
             super((int) (x * scale), (int) (y * scale));
         }
+    }
+
+
+    public static /* synthetic */ void lambda$afterUploadingMedia$23(StickerUploader stickerUploader) {
+        MediaDataController.getInstance(UserConfig.selectedAccount).addRecentSticker(2, null, stickerUploader.mediaDocument.document, (int) (System.currentTimeMillis() / 1000), false);
+    }
+
+
+        public /* synthetic */ void lambda$segment$8(Bitmap bitmap, int i, Utilities.Callback callback) {
+        segmentImage(bitmap, i, this.containerWidth, this.containerHeight, callback);
+    }
+
+
+        public static /* synthetic */ void lambda$segment$11(Exception exc) {
+    }
+
+
+        public static void lambda$segment$7(Utilities.Callback callback, ha6 ha6Var) {
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < ha6Var.a.size(); i++) {
+            arrayList.add(SubjectMock.of((ga6) ha6Var.a.get(i)));
+        }
+        callback.run(arrayList);
     }
 }

@@ -115,4 +115,8 @@ public class BotGuardHelper extends BaseController {
         }
         return localInstance;
     }
+
+
+        public static /* synthetic */ void lambda$openGuardBotWebApp$1() {
+    }
 }

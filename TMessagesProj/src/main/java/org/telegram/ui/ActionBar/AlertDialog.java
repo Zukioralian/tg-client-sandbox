@@ -93,6 +93,7 @@ import org.telegram.ui.Stars.StarsIntroActivity;
 
 import java.util.ArrayList;
 import java.util.Map;
+import org.telegram.ui.Opexgram.a8;
 
 public class AlertDialog extends Dialog implements Drawable.Callback, NotificationCenter.NotificationCenterDelegate {
 
@@ -2505,5 +2506,32 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
             alertDialog.customMaxHeight = true;
             return this;
         }
+    }
+
+
+        public /* synthetic */ void lambda$prepareBlurSnapshot$9(Bitmap bitmap) {
+        if (bitmap == null) {
+            return;
+        }
+        GlassSourceBitmap glassSourceBitmap = new GlassSourceBitmap();
+        this.blurSource = glassSourceBitmap;
+        glassSourceBitmap.setBitmap(bitmap);
+        Matrix matrix = new Matrix();
+        matrix.setScale(AndroidUtilities.displaySize.x / bitmap.getWidth(), ((AndroidUtilities.displaySize.y + AndroidUtilities.statusBarHeight) + AndroidUtilities.navigationBarHeight) / bitmap.getHeight());
+        this.blurSource.setMatrix(matrix);
+        this.blurDrawable = new BlurredBackgroundDrawableViewFactory(this.blurSource).create(this.containerView, new BlurredBackgroundProviderBuilder(this.resourcesProvider).setBackgroundColor(new a8(this)).setShadowColor(0, 0).setStrokeColorTop(0, 0).setStrokeColorBottom(0, 0));
+        this.containerView.invalidate();
+    }
+
+
+        public static /* synthetic */ void lambda$makeButtonLoading$10(View view) {
+        if (view instanceof TextViewWithLoading) {
+            ((TextViewWithLoading) view).setLoading(true, true);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$showCancelAlert$13(DialogInterface dialogInterface) {
+        this.cancelDialog = null;
     }
 }

@@ -35,6 +35,58 @@ import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.OrientationController;
 import org.telegram.ui.ProfileActivity;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Outline;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
+import android.view.MotionEvent;
+import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
+import android.view.Window;
+import android.view.animation.LinearInterpolator;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.m7;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.tf4;
+import org.telegram.ui.Opexgram.wv4;
+import org.telegram.ui.Opexgram.xm2;
+import org.telegram.ui.Opexgram.y15;
+import j$.util.function.Consumer$CC;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.List;
+import java.util.function.Consumer;
+import org.telegram.messenger.BuildVars;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.MrzRecognizer;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.SharedConfig;
+import org.telegram.ui.Gifts.GiftSheet;
+import org.telegram.ui.PremiumPreviewFragment;
+import org.telegram.ui.QrShare.EmojiPickOverlay;
+import org.telegram.ui.QrShare.QrEmojiPanel;
+import org.telegram.ui.QrShare.QrScanOverlay;
+import org.telegram.ui.QrShare.QrShareActivity;
+import org.telegram.ui.QrShare.QrShareServer;
+import org.telegram.ui.QrShare.QrShareView;
 
 /**
  * The QR code of a user or a chat (args "user_id" / "chat_id"): the iOS "share QR" screen with "Remove message fee".
@@ -1164,5 +1216,20 @@ public class QrShareActivity extends BaseFragment {
             server = null;
         }
         if (view != null) view.release();
+    }
+
+
+public static void q() {
+        org.telegram.ui.QrShare.QrShareActivity.lambda$showScanError$6();
+    }
+
+
+    public static /* synthetic */ void lambda$showScanError$6() {
+        BulletinFactory.global().createSimpleBulletin(LocaleController.getString(R.string.ScanQrCode), LocaleController.getString(R.string.ErrorOccurred)).show();
+    }
+
+
+        public /* synthetic */ void lambda$onCustomTransitionAnimation$9(ValueAnimator valueAnimator) {
+        this.view.setReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
     }
 }

@@ -63,6 +63,9 @@ import org.telegram.ui.ProfileActivity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import androidx.recyclerview.widget.f;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.im1;
 
 public class FloatingDebugView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
     private FrameLayout floatingButtonContainer;
@@ -663,5 +666,25 @@ public class FloatingDebugView extends FrameLayout implements NotificationCenter
         public boolean performAccessibilityAction(int action, Bundle arguments) {
             return super.performAccessibilityAction(action, arguments) || seekBar.getSeekBarAccessibilityDelegate().performAccessibilityActionInternal(this, action, arguments);
         }
+    }
+
+
+        public /* synthetic */ void lambda$new$1(View view, int i) {
+        Runnable runnable = this.debugItems.get(i).action;
+        if (runnable != null) {
+            runnable.run();
+            showBigMenu(false);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$showFab$9(im1 im1Var, float f, float f2) {
+        float f3 = f / 1000.0f;
+        this.floatingButtonContainer.setPivotX(AndroidUtilities.dp(28.0f));
+        this.floatingButtonContainer.setPivotY(AndroidUtilities.dp(28.0f));
+        this.floatingButtonContainer.setScaleX(f3);
+        this.floatingButtonContainer.setScaleY(f3);
+        this.floatingButtonContainer.setAlpha(fv8.a(f3, 0.0f, 1.0f));
+        invalidate();
     }
 }

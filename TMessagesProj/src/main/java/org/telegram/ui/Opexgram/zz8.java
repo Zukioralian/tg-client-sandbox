@@ -13,7 +13,7 @@ public abstract class zz8 {
         String string;
         Bundle bundle;
         boolean z = l51.c;
-        if (i != z) {
+        if (i != (z ? 1 : 0)) {
             Log.w("GetCredentialController", "Returned request code " + (z ? 1 : 0) + " which  does not match what was given " + i);
             return;
         }

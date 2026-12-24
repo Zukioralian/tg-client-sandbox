@@ -23,6 +23,7 @@ import org.telegram.messenger.UserObject;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Opexgram.im1;
 
 public class SenderSelectView extends View implements Theme.Colorable {
     private final static float SPRING_MULTIPLIER = 100f;
@@ -263,5 +264,17 @@ public class SenderSelectView extends View implements Theme.Colorable {
     public void jumpDrawablesToCurrentState() {
         super.jumpDrawablesToCurrentState();
         selectorDrawable.jumpToCurrentState();
+    }
+
+
+        public /* synthetic */ void lambda$setProgress$3(im1 im1Var, boolean z, float f, float f2) {
+        this.scaleIn = false;
+        this.scaleOut = false;
+        if (!z) {
+            im1Var.c();
+        }
+        if (im1Var == this.menuSpring) {
+            this.menuSpring = null;
+        }
     }
 }

@@ -1811,4 +1811,85 @@ public class ChatThemeBottomSheet extends BottomSheet implements NotificationCen
         super.addThemeColorKeys(keys);
         keys.add(Theme.key_dialogBackgroundGray);
     }
+
+
+        public static /* synthetic */ boolean lambda$setupLightDarkTheme$11(View view, MotionEvent motionEvent) {
+        return true;
+    }
+
+
+        public /* synthetic */ void lambda$new$2(View view, final int i) {
+        if (this.adapter.items.get(i) == this.selectedItem || this.changeDayNightView != null) {
+            return;
+        }
+        this.selectedItem = this.adapter.items.get(i);
+        previewSelectedTheme();
+        this.adapter.setSelectedItem(i);
+        this.containerView.postDelayed(new Runnable() { // from class: org.telegram.ui.Components.ChatThemeBottomSheet.3
+            @Override // java.lang.Runnable
+            public void run() {
+                androidx.recyclerview.widget.k layoutManager = ChatThemeBottomSheet.this.recyclerView.getLayoutManager();
+                if (layoutManager != null) {
+                    int i2 = i;
+                    int i3 = ChatThemeBottomSheet.this.prevSelectedPosition;
+                    int i4 = i;
+                    ChatThemeBottomSheet.this.scroller.setTargetPosition(i2 > i3 ? Math.min(i4 + 1, ChatThemeBottomSheet.this.adapter.items.size() - 1) : Math.max(i4 - 1, 0));
+                    layoutManager.startSmoothScroll(ChatThemeBottomSheet.this.scroller);
+                }
+                ChatThemeBottomSheet.this.prevSelectedPosition = i;
+            }
+        }, 100L);
+        for (int i2 = 0; i2 < this.recyclerView.getChildCount(); i2++) {
+            ThemeSmallPreviewView themeSmallPreviewView = (ThemeSmallPreviewView) this.recyclerView.getChildAt(i2);
+            if (themeSmallPreviewView != view) {
+                themeSmallPreviewView.cancelAnimation();
+            }
+        }
+        if (!this.adapter.items.get(i).chatTheme.showAsDefaultStub) {
+            ((ThemeSmallPreviewView) view).playEmojiAnimation();
+        }
+        updateState(true);
+    }
+
+
+        public /* synthetic */ void lambda$setupLightDarkTheme$12(boolean z) {
+        Theme.ThemeInfo appThemeFor;
+        Adapter adapter = this.adapter;
+        if (adapter == null || adapter.items == null || isDismissed()) {
+            return;
+        }
+        setForceDark(z, true);
+        int i = 0;
+        if (this.selectedItem != null) {
+            this.isLightDarkChangeAnimation = true;
+            TLRPC.WallPaper currentWallpaper = hasChanges() ? null : this.themeDelegate.getCurrentWallpaper();
+            EmojiThemes emojiThemes = this.selectedItem.chatTheme;
+            boolean z2 = emojiThemes.showAsDefaultStub;
+            ChatActivity.ThemeDelegate themeDelegate = this.themeDelegate;
+            if (z2) {
+                themeDelegate.setCurrentTheme(null, currentWallpaper, false, Boolean.valueOf(z));
+            } else {
+                themeDelegate.setCurrentTheme(emojiThemes, currentWallpaper, false, Boolean.valueOf(z));
+            }
+        }
+        if (AndroidUtilities.isTablet() && (appThemeFor = appThemeFor(z)) != null && appThemeFor != Theme.getActiveTheme()) {
+            this.appThemeSwitched = z != this.originalIsDark;
+            switchAppTheme(appThemeFor);
+        }
+        Adapter adapter2 = this.adapter;
+        if (adapter2 == null || adapter2.items == null) {
+            return;
+        }
+        while (true) {
+            int size = this.adapter.items.size();
+            Adapter adapter3 = this.adapter;
+            if (i >= size) {
+                adapter3.notifyDataSetChanged();
+                return;
+            } else {
+                adapter3.items.get(i).themeIndex = z ? 1 : 0;
+                i++;
+            }
+        }
+    }
 }

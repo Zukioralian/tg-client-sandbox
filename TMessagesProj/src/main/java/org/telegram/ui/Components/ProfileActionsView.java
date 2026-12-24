@@ -1312,4 +1312,33 @@ public class ProfileActionsView extends View {
         }
         return accessibilityNodeProvider;
     }
+
+
+        public /* synthetic */ void lambda$applyVisibleActions$1(List list) {
+        int i = this.activeCount;
+        int size = list.size();
+        this.activeCount = size;
+        if (i != size && this.radialGradient != null) {
+            createColorShader();
+        }
+        int size2 = this.actions.size();
+        int i2 = 0;
+        while (true) {
+            List<Action> list2 = this.actions;
+            if (i2 >= size2) {
+                list2.clear();
+                this.actions.addAll(list);
+                invalidate();
+                return;
+            }
+            Action action = list2.get(i2);
+            if (action.isDeleting && !action.isDeleted) {
+                list.add(action);
+            } else if (find(list, action.key) == null) {
+                action.delete();
+                list.add(action);
+            }
+            i2++;
+        }
+    }
 }

@@ -348,4 +348,8 @@ public class CustomPhoneKeyboardView extends ViewGroup {
             canvas.drawText(mSymbols, getWidth() * 0.7f - symbolsWidth / 2f, getHeight() / 2f + textOffsetSymbols, symbolsTextPaint);
         }
     }
+
+
+        public static /* synthetic */ void lambda$new$3(View view) {
+    }
 }

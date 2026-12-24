@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 
 public final class le7 extends x2 {
-    public static final Parcelable.Creator<le7> CREATOR = new vp7(4);
+    public static final Parcelable.Creator<le7> CREATOR = new vp7((byte) (4));
     public final PointF[] a;
     public final int b;
 

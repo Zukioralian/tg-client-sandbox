@@ -45,6 +45,14 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 import org.telegram.ui.Stars.StarsIntroActivity;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.eu4;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.bots.AffiliateProgramFragment;
 
 public class PostSuggestionsEditActivity extends BaseFragment {
     private final long currentChatId;
@@ -309,5 +317,35 @@ public class PostSuggestionsEditActivity extends BaseFragment {
     @Override
     public boolean isSwipeBackEnabled(MotionEvent event) {
         return !hasChanges();
+    }
+
+
+public static void k(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.tgnet.tl.TL_stars.updatePaidMessagesPrice p2, org.telegram.ui.PostSuggestionsEditActivity p3) {
+        p3.lambda$processDone$3(p2, p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$processDone$3(TL_stars.updatePaidMessagesPrice updatepaidmessagesprice, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) tL_error, (Object) tLObject, (Object) updatepaidmessagesprice, (byte) 9));
+    }
+
+
+        public /* synthetic */ void lambda$processDone$2(TLRPC.TL_error tL_error, TLObject tLObject, TL_stars.updatePaidMessagesPrice updatepaidmessagesprice) {
+        if (tL_error != null) {
+            this.doneButton.setLoading(false, true);
+            BulletinFactory.showError(tL_error);
+            return;
+        }
+        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        getMessagesController().putChats(updates.chats, false);
+        getMessagesController().lambda$processUpdates$396(updates, false);
+        if (this.isFinished || this.finishing) {
+            return;
+        }
+        MessagesStorage.LongCallback longCallback = this.starsCallback;
+        if (longCallback != null) {
+            longCallback.run(updatepaidmessagesprice.suggestions_allowed ? updatepaidmessagesprice.send_paid_messages_stars : -1L);
+        }
+        finishFragment();
     }
 }

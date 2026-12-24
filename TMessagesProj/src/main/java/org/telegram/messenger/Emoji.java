@@ -1044,4 +1044,19 @@ public class Emoji {
         }
         preferences.edit().putString("color", stringBuilder.toString()).commit();
     }
+
+
+        public static /* synthetic */ int lambda$sortEmoji$3(String str, String str2) {
+        HashMap<String, Integer> hashMap = emojiUseHistory;
+        Integer num = hashMap.get(str);
+        Integer num2 = hashMap.get(str2);
+        if (num == null) {
+            num = r1;
+        }
+        r1 = num2 != null ? num2 : 0;
+        if (num.intValue() > r1.intValue()) {
+            return -1;
+        }
+        return num.intValue() < r1.intValue() ? 1 : 0;
+    }
 }

@@ -37,7 +37,7 @@ public final class st0 {
             if (qt0Var2 == null) {
                 qt0Var2 = a(cls2, null);
             }
-            for (Map.Entry entry : qt0Var2.b.entrySet()) {
+            for (Map.Entry entry : ((Map<?, ?>) qt0Var2.b).entrySet()) {
                 b(hashMap, (rt0) entry.getKey(), (gu2) entry.getValue(), cls);
             }
         }

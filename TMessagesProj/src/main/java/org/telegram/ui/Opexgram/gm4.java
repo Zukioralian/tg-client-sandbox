@@ -15,7 +15,7 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.SeekBarView;
 
 public final class gm4 extends th4 {
-    public static final int[] T = {R.string.OpexgramRoundingPresetSquare, R.string.OpexgramRoundingPresetSoft, R.string.OpexgramRoundingPresetSquircle, R.string.OpexgramRoundingPresetRound};
+    public static final int[] T = {org.telegram.messenger.R.string.OpexgramRoundingPresetSquare, org.telegram.messenger.R.string.OpexgramRoundingPresetSoft, org.telegram.messenger.R.string.OpexgramRoundingPresetSquircle, org.telegram.messenger.R.string.OpexgramRoundingPresetRound};
     public int E;
     public int F;
     public float G;
@@ -72,7 +72,7 @@ public final class gm4 extends th4 {
     public static String j() {
         xl4.h();
         if (!xl4.g) {
-            return LocaleController.getString(R.string.OpexgramDisabled);
+            return LocaleController.getString(org.telegram.messenger.R.string.OpexgramDisabled);
         }
         int f = xl4.f();
         if (f >= 0 && f < 4) {
@@ -81,14 +81,14 @@ public final class gm4 extends th4 {
         xl4.h();
         for (int i = 0; i < 6; i++) {
             if (!xl4.j[i]) {
-                return LocaleController.getString(R.string.OpexgramRoundingPresetCustom);
+                return LocaleController.getString(org.telegram.messenger.R.string.OpexgramRoundingPresetCustom);
             }
         }
         xl4.h();
         int i2 = xl4.i;
         xl4.h();
         if (xl4.h) {
-            return LocaleController.formatString(R.string.OpexgramValueDp, Integer.valueOf(i2));
+            return LocaleController.formatString(org.telegram.messenger.R.string.OpexgramValueDp, Integer.valueOf(i2));
         }
         StringBuilder sb = new StringBuilder();
         sb.append(i2);

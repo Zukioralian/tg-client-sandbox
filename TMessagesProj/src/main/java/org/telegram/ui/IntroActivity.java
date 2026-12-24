@@ -91,6 +91,21 @@ import javax.microedition.khronos.egl.EGLContext;
 import javax.microedition.khronos.egl.EGLDisplay;
 import javax.microedition.khronos.egl.EGLSurface;
 import javax.microedition.khronos.opengles.GL10;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.bx6;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.h12;
+import org.telegram.ui.Opexgram.hx6;
+import org.telegram.ui.Opexgram.jq4;
+import org.telegram.ui.Opexgram.m72;
+import org.telegram.ui.Opexgram.nu1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.v92;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.IntroActivity;
 
 public class IntroActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
     private final static int ICON_WIDTH_DP = 200, ICON_HEIGHT_DP = 150;
@@ -1094,5 +1109,56 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     public boolean isLightStatusBar() {
         int color = Theme.getColor(Theme.key_windowBackgroundWhite, null, true);
         return ColorUtils.calculateLuminance(color) > 0.7f;
+    }
+
+
+public static void g(org.telegram.ui.IntroActivity p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$checkContinueText$4(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$checkContinueText$4(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof Vector) {
+            Vector vector = (Vector) tLObject;
+            if (vector.objects.isEmpty()) {
+                return;
+            }
+            TLRPC.LangPackString langPackString = (TLRPC.LangPackString) vector.objects.get(0);
+            if (langPackString instanceof TLRPC.TL_langPackString) {
+                AndroidUtilities.runOnUIThread(new nu1(this, (TLRPC.TL_langPackString) langPackString, str, (byte) 24));
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$0(RLottieImageView rLottieImageView, View view) {
+        if (DialogsActivity.switchingTheme) {
+            return;
+        }
+        DialogsActivity.switchingTheme = true;
+        boolean isCurrentThemeDark = Theme.isCurrentThemeDark();
+        boolean z = !isCurrentThemeDark;
+        Theme.ThemeInfo theme = !isCurrentThemeDark ? Theme.getTheme("Night") : Theme.getTheme("Blue");
+        Theme.selectedAutoNightType = 0;
+        Theme.saveAutoNightThemeConfig();
+        Theme.cancelAutoNightThemeCallbacks();
+        RLottieDrawable rLottieDrawable = this.darkThemeDrawable;
+        rLottieDrawable.setCustomEndFrame(!isCurrentThemeDark ? rLottieDrawable.getFramesCount() - 1 : 0);
+        rLottieImageView.playAnimation();
+        int[] iArr = {(rLottieImageView.getMeasuredWidth() / 2) + r5, (rLottieImageView.getMeasuredHeight() / 2) + r5};
+        rLottieImageView.getLocationInWindow(iArr);
+        int i = iArr[0];
+        int i2 = iArr[1];
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.needSetDayNightTheme, theme, Boolean.FALSE, iArr, -1, Boolean.valueOf(z), rLottieImageView);
+        rLottieImageView.setContentDescription(LocaleController.getString(!isCurrentThemeDark ? R.string.AccDescrSwitchToDayTheme : R.string.AccDescrSwitchToNightTheme));
+    }
+
+
+        public /* synthetic */ void lambda$checkContinueText$3(TLRPC.LangPackString langPackString, String str) {
+        if (this.destroyed) {
+            return;
+        }
+        this.switchLanguageTextView.setText(langPackString.value);
+        MessagesController.getGlobalMainSettings().edit().putString("language_showed2", str.toLowerCase()).apply();
     }
 }

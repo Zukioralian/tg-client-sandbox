@@ -14,7 +14,7 @@ public final /* synthetic */ class uf1 implements Runnable {
     public /* synthetic */ uf1(vf1 vf1Var, int i, Serializable serializable) {
         this.a = (byte) 0;
         this.c = vf1Var;
-        this.b = i;
+        this.b = (byte) (i);
         this.d = serializable;
     }
 
@@ -47,6 +47,6 @@ public final /* synthetic */ class uf1 implements Runnable {
         this.a = b;
         this.c = obj;
         this.d = obj2;
-        this.b = i;
+        this.b = (byte) (i);
     }
 }

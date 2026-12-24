@@ -40,10 +40,10 @@ public final class zj4 extends UniversalFragment {
     @Override
     public final View createView(Context context) {
         FrameLayout frameLayout = (FrameLayout) super.createView(context);
-        this.actionBar.createMenu()
+        this.getActionBar().createMenu()
                 .addItem(0, R.drawable.ic_ab_other)
                 .addSubItem(1, R.drawable.msg_reset, LocaleController.getString(R.string.OpexgramMessageMenuReset));
-        this.actionBar.setActionBarMenuOnItemClick(new xj4(this));
+        this.getActionBar().setActionBarMenuOnItemClick(new xj4(this));
         wj4 wj4Var = new wj4(context, getResourceProvider());
         this.a = wj4Var;
         frameLayout.addView(wj4Var, LayoutHelper.createFrame(-1, -2, 48));

@@ -452,4 +452,46 @@ public class StarReactionsOverlay extends View {
     }
 
 
+
+
+        public /* synthetic */ void lambda$new$1(ChatActivity chatActivity) {
+        MessageObject messageObject;
+        TLRPC.TL_messageReactions tL_messageReactions;
+        TLRPC.TL_messageReactions tL_messageReactions2;
+        BaseCell baseCell = this.cell;
+        if (baseCell != null) {
+            try {
+                baseCell.performHapticFeedback(0);
+            } catch (Exception unused) {
+            }
+            onTouchEvent(MotionEvent.obtain(0L, 0L, 3, 0.0f, 0.0f, 0));
+            BaseCell baseCell2 = this.cell;
+            ArrayList<TLRPC.MessageReactor> arrayList = null;
+            if (baseCell2 instanceof ChatMessageCell) {
+                messageObject = ((ChatMessageCell) baseCell2).getPrimaryMessageObject();
+                if (messageObject == null) {
+                    return;
+                }
+                TLRPC.Message message = messageObject.messageOwner;
+                if (message != null && (tL_messageReactions2 = message.reactions) != null) {
+                    arrayList = tL_messageReactions2.top_reactors;
+                }
+            } else {
+                if (!(baseCell2 instanceof ChatActionCell) || (messageObject = ((ChatActionCell) baseCell2).getMessageObject()) == null) {
+                    return;
+                }
+                TLRPC.Message message2 = messageObject.messageOwner;
+                if (message2 != null && (tL_messageReactions = message2.reactions) != null) {
+                    arrayList = tL_messageReactions.top_reactors;
+                }
+            }
+            MessageObject messageObject2 = messageObject;
+            ArrayList<TLRPC.MessageReactor> arrayList2 = arrayList;
+            StarsController.getInstance(messageObject2.currentAccount).commitPaidReaction();
+            TLRPC.ChatFull currentChatInfo = chatActivity.getCurrentChatInfo();
+            StarsReactionsSheet starsReactionsSheet = new StarsReactionsSheet(getContext(), chatActivity.getCurrentAccount(), chatActivity.getDialogId(), chatActivity, messageObject2, arrayList2, currentChatInfo == null || currentChatInfo.paid_reactions_available, false, 0L, chatActivity.getResourceProvider());
+            starsReactionsSheet.setMessageCell(chatActivity, messageObject2.getId(), this.cell);
+            starsReactionsSheet.show();
+        }
+    }
 }

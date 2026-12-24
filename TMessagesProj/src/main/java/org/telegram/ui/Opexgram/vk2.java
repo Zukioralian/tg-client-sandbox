@@ -395,17 +395,17 @@ public final class vk2 implements sk2 {
                                             if (g == '_') {
                                                 int i19 = (i17 == 0 || !(i18 == 0 || matches)) ? i4 : 1;
                                                 if (i18 == 0 || !(i17 == 0 || matches3)) {
-                                                    z3 = i4;
-                                                    z2 = i19;
+                                                    z3 = i4 != 0;
+                                                    z2 = i19 != 0;
                                                 } else {
-                                                    z3 = 1;
+                                                    z3 = true;
                                                     z2 = i19;
                                                 }
                                             } else {
                                                 int i20 = (i17 == 0 || g != mf1Var.e()) ? i4 : 1;
                                                 int i21 = (i18 == 0 || g != mf1Var.b()) ? i4 : 1;
-                                                z2 = i20;
-                                                z3 = i21;
+                                                z2 = i20 != 0;
+                                                z3 = i21 != 0;
                                             }
                                             this.f = i15;
                                             uk2Var = new uk2(i16, z2, z3);

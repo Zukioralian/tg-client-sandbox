@@ -71,6 +71,29 @@ import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.ct2;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.k72;
+import org.telegram.ui.Opexgram.ln1;
+import org.telegram.ui.Opexgram.n10;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p8;
+import org.telegram.ui.Opexgram.r9;
+import org.telegram.ui.Opexgram.ui1;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yz4;
+import java.io.Serializable;
+import org.telegram.ui.PaymentFormActivity;
+import org.webrtc.MediaStreamTrack;
+import org.telegram.ui.Opexgram.xv2;
+import org.telegram.ui.Opexgram.uv2;
+import org.telegram.ui.Opexgram.wv2;
 
 public class LinkManager {
 
@@ -1912,4 +1935,176 @@ public class LinkManager {
         return false;
     }
 
+
+
+public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$handleSettings$11(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$handleSettings$11(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new wr2(this, tLObject, str, false, (byte) 6));
+    }
+
+
+        public /* synthetic */ void lambda$handleSettings$0(FiltersSetupActivity filtersSetupActivity) {
+        filtersSetupActivity.createFolder(getParentLayout());
+    }
+
+
+        public /* synthetic */ void lambda$handleBotInvite$22(Long l) {
+        lambda$handleInvoiceSlug$13();
+        TLRPC.User user = (l == null || l.longValue() <= 0) ? null : MessagesController.getInstance(this.currentAccount).getUser(l);
+        if (user == null || !user.bot) {
+            w80.w(getBulletinFactory(), R.string.NoUsernameFound);
+        } else {
+            BotInvite.open(LaunchActivity.getSafeLastFragment(), this.currentAccount, user);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$handleNewBot$20(BaseFragment baseFragment, TLRPC.User[] userArr, TLRPC.TL_requestPeerTypeCreateBot tL_requestPeerTypeCreateBot) {
+        CreateBotAlert.show(baseFragment.getContext(), this.currentAccount, userArr[0], tL_requestPeerTypeCreateBot, true, new k72(this, userArr, (byte) 5), baseFragment.getResourceProvider(), getBulletinFactory(), false);
+    }
+
+
+        public /* synthetic */ void lambda$init$32(DialogInterface dialogInterface) {
+        cancel();
+    }
+
+
+        public /* synthetic */ void lambda$handleSettings$1(TLObject tLObject) {
+        lambda$handleInvoiceSlug$13();
+        if (tLObject != null) {
+            this.activity.lambda$handleIntent$19((TL_account.Password) tLObject);
+        }
+    }
+
+
+        public /* synthetic */ void lambda$handleInvoiceSlug$16(TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, String str) {
+        PaymentFormActivity paymentFormActivity;
+        if (tL_error != null) {
+            if ("SUBSCRIPTION_ALREADY_ACTIVE".equalsIgnoreCase(tL_error.text)) {
+                w80.w(getBulletinFactory(), R.string.PaymentInvoiceSubscriptionLinkAlreadyPaid);
+            } else {
+                w80.w(getBulletinFactory(), R.string.PaymentInvoiceLinkInvalid);
+            }
+        } else if (!this.activity.isFinishing()) {
+            if (tLObject instanceof TLRPC.TL_payments_paymentFormStars) {
+                LaunchActivity launchActivity = this.activity;
+                Runnable runnable = launchActivity.navigateToPremiumGiftCallback;
+                launchActivity.navigateToPremiumGiftCallback = null;
+                StarsController.getInstance(this.currentAccount).openPaymentForm(null, tL_inputInvoiceSlug, (TLRPC.TL_payments_paymentFormStars) tLObject, new xv2(this, (byte) 1), new ln1(runnable, (byte) 3));
+                return;
+            }
+            if (tLObject instanceof TLRPC.PaymentForm) {
+                TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject;
+                MessagesController.getInstance(this.currentAccount).putUsers(paymentForm.users, false);
+                paymentFormActivity = new PaymentFormActivity(paymentForm, str, getLastFragment());
+            } else {
+                paymentFormActivity = tLObject instanceof TLRPC.PaymentReceipt ? new PaymentFormActivity((TLRPC.PaymentReceipt) tLObject) : null;
+            }
+            if (paymentFormActivity != null) {
+                LaunchActivity launchActivity2 = this.activity;
+                Runnable runnable2 = launchActivity2.navigateToPremiumGiftCallback;
+                if (runnable2 != null) {
+                    launchActivity2.navigateToPremiumGiftCallback = null;
+                    paymentFormActivity.setPaymentFormCallback(new p8(runnable2, (byte) 28));
+                }
+                presentFragment(paymentFormActivity);
+            }
+        }
+        lambda$handleInvoiceSlug$13();
+    }
+
+
+        public /* synthetic */ void lambda$handleNewBot$21(TLRPC.User[] userArr, Runnable runnable, Long l) {
+        TLRPC.User user = l == null ? null : MessagesController.getInstance(this.currentAccount).getUser(l);
+        userArr[0] = user;
+        if (user != null) {
+            runnable.run();
+        } else {
+            lambda$handleInvoiceSlug$13();
+            w80.w(getBulletinFactory(), R.string.NoUsernameFound);
+        }
+    }
+
+
+        public void lambda$handleInvoiceSlug$13() {
+        if (this.done) {
+            return;
+        }
+        AlertDialog alertDialog = this.progressDialog;
+        if (alertDialog != null) {
+            alertDialog.dismiss();
+        }
+        Browser.Progress progress = this.progress;
+        if (progress != null) {
+            progress.end();
+        }
+        this.done = true;
+    }
+
+
+        public static /* synthetic */ void lambda$handleSettings$3(ProfileActivity profileActivity) {
+        SharedMediaLayout sharedMediaLayout = profileActivity.sharedMediaLayout;
+        if (sharedMediaLayout != null) {
+            sharedMediaLayout.scrollToPage(14);
+            profileActivity.scrollToSharedMedia();
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$handleSettings$6(ProfileActivity profileActivity) {
+        AndroidUtilities.runOnUIThread(new wv2(profileActivity, (byte) 1), 200L);
+    }
+
+
+        public static /* synthetic */ void lambda$handleSettings$5(ProfileActivity profileActivity) {
+        SharedMediaLayout sharedMediaLayout = profileActivity.sharedMediaLayout;
+        if (sharedMediaLayout != null) {
+            sharedMediaLayout.scrollToPage(14);
+            profileActivity.scrollToSharedMedia();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$handleSettings$10(TLObject tLObject, String str) {
+        lambda$handleInvoiceSlug$13();
+        if (tLObject == null) {
+            return;
+        }
+        TL_account.Password password = (TL_account.Password) tLObject;
+        if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, false)) {
+            AlertsCreator.showUpdateAppAlert(this.activity, LocaleController.getString(R.string.UpdateAppAlert), true);
+        }
+        uv2 uv2Var = new uv2(this, str, (byte) 2);
+        if (!password.has_password) {
+            TwoStepVerificationSetupActivity twoStepVerificationSetupActivity = new TwoStepVerificationSetupActivity(TextUtils.isEmpty(password.email_unconfirmed_pattern) ? 6 : 5, password);
+            twoStepVerificationSetupActivity.setOnOpenedSettings(uv2Var);
+            presentFragment(twoStepVerificationSetupActivity);
+        } else {
+            TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+            twoStepVerificationActivity.setPassword(password);
+            presentFragment(twoStepVerificationActivity);
+            uv2Var.run();
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$handleSettings$4(ProfileActivity profileActivity) {
+        AndroidUtilities.runOnUIThread(new wv2(profileActivity, (byte) 0), 200L);
+    }
+
+
+        public /* synthetic */ void lambda$handleOAuth$18(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, TLRPC.UrlAuthResult urlAuthResult, TLRPC.TL_error tL_error) {
+        lambda$handleInvoiceSlug$13();
+        if (tL_error == null) {
+            OAuthSheet.handle(this.isExternalIntent, this.currentAccount, tL_messages_requestUrlAuth, urlAuthResult);
+        } else if ("URL_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+            getBulletinFactory().createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.BotAuthLoggedInFailTitle), LocaleController.getString(R.string.BotAuthLoggedInFailNoDomain)).show();
+        } else {
+            getBulletinFactory().showForError(tL_error);
+        }
+    }
 }

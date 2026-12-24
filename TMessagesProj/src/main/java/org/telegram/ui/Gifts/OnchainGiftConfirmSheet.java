@@ -32,6 +32,7 @@ import org.telegram.ui.Components.TableView;
 import org.telegram.ui.Components.TextHelper;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import org.telegram.ui.Wallet.GramWallet;
+import org.telegram.tgnet.tl.TL_wallet;
 
 /**
  * Confirmation of an on-chain gift operation signed by the built-in wallet (designs "Confirm Offer",
@@ -468,5 +469,22 @@ public class OnchainGiftConfirmSheet extends BottomSheetLayouted {
         if (GramWallet.getInstance(currentAccount).getBalance() >= amount) return true;
         OnchainGiftSale.showNotEnough(context, currentAccount, resourcesProvider, bulletins, formatString(notEnoughResId, GramWallet.formatGramCapital(amount)));
         return false;
+    }
+
+
+        public static /* synthetic */ void lambda$estimateFee$10(boolean[] zArr, Runnable runnable, Utilities.Callback callback, TL_wallet.walletTransaction wallettransaction, String str) {
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        AndroidUtilities.cancelRunOnUIThread(runnable);
+        long j = 0;
+        if (wallettransaction != null) {
+            long j2 = wallettransaction.fee;
+            if (j2 > 0) {
+                j = j2;
+            }
+        }
+        callback.run(Long.valueOf(j));
     }
 }

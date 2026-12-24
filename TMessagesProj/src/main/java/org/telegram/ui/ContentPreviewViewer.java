@@ -115,6 +115,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 import me.vkryl.core.reference.ReferenceList;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.ro4;
+import org.telegram.ui.Opexgram.uh0;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.BulletinFactory;
+import org.telegram.ui.Components.Reactions.ReactionsLayoutInBubble;
 
 public class ContentPreviewViewer {
 
@@ -2418,5 +2435,134 @@ public class ContentPreviewViewer {
                 close();
             }
         }
+    }
+
+
+public static void o(org.telegram.ui.ContentPreviewViewer p0, org.telegram.ui.ActionBar.BaseFragment p1, java.lang.Long p2) {
+        p0.lambda$addVoteOptions$1(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$addVoteOptions$1(BaseFragment baseFragment, Long l) {
+        Bundle bundle = new Bundle();
+        if (l.longValue() >= 0) {
+            bundle.putLong("user_id", l.longValue());
+        } else {
+            bundle.putLong("chat_id", -l.longValue());
+        }
+        baseFragment.presentFragment(new ProfileActivity(bundle));
+        dismissPopupWindow();
+    }
+
+
+        public /* synthetic */ void lambda$getMyStickersRemote$16(TLRPC.TL_error tL_error, TLObject tLObject, List list, TLRPC.TL_messages_getMyStickers tL_messages_getMyStickers) {
+        if (tL_error == null && (tLObject instanceof TLRPC.TL_messages_myStickers)) {
+            TLRPC.TL_messages_myStickers tL_messages_myStickers = (TLRPC.TL_messages_myStickers) tLObject;
+            ArrayList<TLRPC.StickerSetCovered> arrayList = tL_messages_myStickers.sets;
+            int size = arrayList.size();
+            int i = 0;
+            while (i < size) {
+                TLRPC.StickerSetCovered stickerSetCovered = arrayList.get(i);
+                i++;
+                TLRPC.StickerSetCovered stickerSetCovered2 = stickerSetCovered;
+                TLRPC.StickerSet stickerSet = stickerSetCovered2.set;
+                if (!stickerSet.emojis && !stickerSet.masks) {
+                    TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
+                    tL_inputStickerSetID.id = stickerSetCovered2.set.id;
+                    TLRPC.TL_messages_stickerSet stickerSet2 = MediaDataController.getInstance(this.currentAccount).getStickerSet((TLRPC.InputStickerSet) tL_inputStickerSetID, true);
+                    if (stickerSet2 == null || stickerSet2.documents.size() < 120) {
+                        list.add(stickerSetCovered2);
+                    }
+                }
+            }
+            if (tL_messages_myStickers.sets.size() == tL_messages_getMyStickers.limit) {
+                tL_messages_getMyStickers.offset_id = ((TLRPC.StickerSetCovered) w80.i(1, tL_messages_myStickers.sets)).set.id;
+                getMyStickersRemote(tL_messages_getMyStickers, list);
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$onInterceptTouchEvent$10(RecyclerListView recyclerListView, int i, Theme.ResourcesProvider resourcesProvider) {
+        TLRPC.Document document;
+        if (this.openPreviewRunnable != null) {
+            recyclerListView.setOnItemClickListener((RecyclerListView.OnItemClickListener) null);
+            recyclerListView.requestDisallowInterceptTouchEvent(true);
+            this.openPreviewRunnable = null;
+            setParentActivity(AndroidUtilities.findActivity(recyclerListView.getContext()));
+            this.clearsInputField = false;
+            View view = this.currentPreviewCell;
+            if (view instanceof StickerEmojiCell) {
+                StickerEmojiCell stickerEmojiCell = (StickerEmojiCell) view;
+                TLRPC.Document sticker = stickerEmojiCell.getSticker();
+                SendMessagesHelper.ImportingSticker stickerPath = stickerEmojiCell.getStickerPath();
+                String findAnimatedEmojiEmoticon = MessageObject.findAnimatedEmojiEmoticon(stickerEmojiCell.getSticker(), null, Integer.valueOf(this.currentAccount));
+                ContentPreviewViewerDelegate contentPreviewViewerDelegate = this.delegate;
+                open(sticker, stickerPath, findAnimatedEmojiEmoticon, contentPreviewViewerDelegate != null ? contentPreviewViewerDelegate.getQuery(false) : null, null, i, stickerEmojiCell.isRecent(), stickerEmojiCell.getParentObject(), this.resourcesProvider);
+                stickerEmojiCell.setScaled(true);
+            } else if (view instanceof StickerCell) {
+                StickerCell stickerCell = (StickerCell) view;
+                TLRPC.Document sticker2 = stickerCell.getSticker();
+                ContentPreviewViewerDelegate contentPreviewViewerDelegate2 = this.delegate;
+                open(sticker2, null, null, contentPreviewViewerDelegate2 != null ? contentPreviewViewerDelegate2.getQuery(false) : null, null, i, false, stickerCell.getParentObject(), resourcesProvider);
+                stickerCell.setScaled(true);
+                this.clearsInputField = stickerCell.isClearsInputField();
+            } else if (view instanceof ContextLinkCell) {
+                ContextLinkCell contextLinkCell = (ContextLinkCell) view;
+                TLRPC.Document document2 = contextLinkCell.getDocument();
+                ContentPreviewViewerDelegate contentPreviewViewerDelegate3 = this.delegate;
+                open(document2, null, null, contentPreviewViewerDelegate3 != null ? contentPreviewViewerDelegate3.getQuery(true) : null, contextLinkCell.getBotInlineResult(), i, false, contextLinkCell.getBotInlineResult() != null ? contextLinkCell.getInlineBot() : contextLinkCell.getParentObject(), resourcesProvider);
+                if (i != 1 || this.isPhotoEditor) {
+                    contextLinkCell.setScaled(true);
+                }
+            } else if (view instanceof EmojiPacksAlert.EmojiImageView) {
+                TLRPC.Document document3 = ((EmojiPacksAlert.EmojiImageView) view).getDocument();
+                if (document3 == null) {
+                    return;
+                } else {
+                    open(document3, null, MessageObject.findAnimatedEmojiEmoticon(document3, null, Integer.valueOf(this.currentAccount)), null, null, i, false, null, resourcesProvider);
+                }
+            } else if (view instanceof EmojiView.ImageViewEmoji) {
+                AnimatedEmojiSpan span = ((EmojiView.ImageViewEmoji) view).getSpan();
+                if (span != null) {
+                    TLRPC.Document document4 = span.document;
+                    if (document4 == null) {
+                        document4 = AnimatedEmojiDrawable.findDocument(this.currentAccount, span.getDocumentId());
+                    }
+                    document = document4;
+                } else {
+                    document = null;
+                }
+                if (document == null) {
+                    return;
+                } else {
+                    open(document, null, MessageObject.findAnimatedEmojiEmoticon(document, null, Integer.valueOf(this.currentAccount)), null, null, i, false, null, resourcesProvider);
+                }
+            } else {
+                if (!(view instanceof SuggestEmojiView.EmojiImageView)) {
+                    return;
+                }
+                Drawable drawable = ((SuggestEmojiView.EmojiImageView) view).drawable;
+                TLRPC.Document document5 = drawable instanceof AnimatedEmojiDrawable ? ((AnimatedEmojiDrawable) drawable).getDocument() : null;
+                if (document5 == null) {
+                    return;
+                } else {
+                    open(document5, null, MessageObject.findAnimatedEmojiEmoticon(document5, null, Integer.valueOf(this.currentAccount)), null, null, i, false, null, resourcesProvider);
+                }
+            }
+            try {
+                this.currentPreviewCell.performHapticFeedback(0, 2);
+            } catch (Exception unused) {
+            }
+            ContentPreviewViewerDelegate contentPreviewViewerDelegate4 = this.delegate;
+            if (contentPreviewViewerDelegate4 != null) {
+                contentPreviewViewerDelegate4.resetTouch();
+            }
+        }
+    }
+
+
+        public static /* synthetic */ void lambda$addVoteOptions$0(ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout) {
+        actionBarPopupWindowLayout.getSwipeBack().closeForeground();
     }
 }

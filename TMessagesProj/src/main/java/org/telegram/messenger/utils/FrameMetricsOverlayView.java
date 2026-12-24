@@ -29,6 +29,8 @@ import org.telegram.messenger.AndroidUtilities;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.ui.Opexgram.m32;
+import org.telegram.messenger.utils.FrameMetricsOverlayView;
 
 @RequiresApi(Build.VERSION_CODES.N)
 public final class FrameMetricsOverlayView extends View {
@@ -419,5 +421,27 @@ public final class FrameMetricsOverlayView extends View {
         // +3 for blank separator + vsync/s + onDraw/s
         int height = dp(8) * 2 + dp(11) * (Metric.values().length + 6 + 3);
         setMeasuredDimension(width, height);
+    }
+
+
+    public /* synthetic */ void lambda$start$1(long j) {
+        if (this.running.get()) {
+            long j2 = this.vsyncWindowStartNs;
+            if (j2 == 0) {
+                this.vsyncWindowStartNs = j;
+            } else {
+                long j3 = j - j2;
+                int i = this.vsyncCountAccum;
+                if (j3 >= 1000000000) {
+                    this.vsyncPerSecond = i;
+                    this.onDrawPerSecond = this.onDrawCountAccum.getAndSet(0);
+                    this.vsyncCountAccum = 0;
+                    this.vsyncWindowStartNs = j;
+                } else {
+                    this.vsyncCountAccum = i + 1;
+                }
+            }
+            Choreographer.getInstance().postFrameCallback(this.choreographerCallback);
+        }
     }
 }

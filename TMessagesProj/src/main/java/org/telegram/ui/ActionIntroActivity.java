@@ -786,4 +786,20 @@ public class ActionIntroActivity extends BaseFragment implements LocationControl
         super.onThemeColorsChanged();
         updateColors();
     }
+
+
+        public /* synthetic */ void lambda$createView$1(AlertDialog alertDialog, int i) {
+        presentFragment(new LoginActivity().changePhoneNumber(), true);
+    }
+
+
+        public /* synthetic */ void lambda$onRequestPermissionsResultFragment$6(AlertDialog alertDialog, int i) {
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + ApplicationLoader.applicationContext.getPackageName()));
+            getParentActivity().startActivity(intent);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
 }

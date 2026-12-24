@@ -88,7 +88,7 @@ public final class az3 implements Closeable {
             if (a("date") == null) {
                 c(printWriter, "Date", simpleDateFormat.format(new Date()));
             }
-            for (Map.Entry entry : this.e.entrySet()) {
+            for (Map.Entry entry : ((Map<?, ?>) this.e).entrySet()) {
                 c(printWriter, (String) entry.getKey(), (String) entry.getValue());
             }
             if (a("connection") == null) {

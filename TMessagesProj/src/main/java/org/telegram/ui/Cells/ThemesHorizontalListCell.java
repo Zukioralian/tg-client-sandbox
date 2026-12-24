@@ -901,4 +901,19 @@ public class ThemesHorizontalListCell extends RecyclerListView implements Notifi
     protected void updateRows() {
 
     }
+
+
+        public void lambda$didReceivedNotification$2(Theme.ThemeInfo themeInfo) {
+        int childCount = getChildCount();
+        for (int i = 0; i < childCount; i++) {
+            View childAt = getChildAt(i);
+            if (childAt instanceof InnerThemeView) {
+                InnerThemeView innerThemeView = (InnerThemeView) childAt;
+                if (innerThemeView.themeInfo == themeInfo && innerThemeView.parseTheme()) {
+                    innerThemeView.themeInfo.themeLoaded = true;
+                    innerThemeView.applyTheme();
+                }
+            }
+        }
+    }
 }

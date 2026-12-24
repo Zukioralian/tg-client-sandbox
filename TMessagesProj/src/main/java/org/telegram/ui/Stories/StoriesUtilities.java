@@ -1697,4 +1697,22 @@ public class StoriesUtilities {
             return tools.paint;
         }
     }
+
+
+        public static /* synthetic */ void lambda$ensureStoryFileLoaded$0(EnsureStoryFileLoadedObject ensureStoryFileLoadedObject, Runnable runnable) {
+        if (ensureStoryFileLoadedObject.cancelled) {
+            return;
+        }
+        runnable.run();
+    }
+
+
+        public static /* synthetic */ void lambda$ensureStoryFileLoaded$1(Runnable[] runnableArr, EnsureStoryFileLoadedObject ensureStoryFileLoadedObject) {
+        runnableArr[0] = null;
+        ensureStoryFileLoadedObject.runnable.run();
+        ImageReceiver imageReceiver = ensureStoryFileLoadedObject.imageReceiver;
+        if (imageReceiver != null) {
+            imageReceiver.onDetachedFromWindow();
+        }
+    }
 }

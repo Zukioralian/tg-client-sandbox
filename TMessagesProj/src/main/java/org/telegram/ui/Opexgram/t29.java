@@ -67,7 +67,7 @@ public final class t29 extends LinkedHashMap {
         if (size() != map.size()) {
             return false;
         }
-        for (Map.Entry entry : entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) this).entrySet()) {
             if (!map.containsKey(entry.getKey())) {
                 return false;
             }
@@ -83,7 +83,7 @@ public final class t29 extends LinkedHashMap {
     @Override // java.util.AbstractMap, java.util.Map
     public final int hashCode() {
         int i = 0;
-        for (Map.Entry entry : entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) this).entrySet()) {
             i += a(entry.getKey()) ^ a(entry.getValue());
         }
         return i;

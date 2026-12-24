@@ -31,10 +31,10 @@ public final class ol4 extends UniversalFragment implements NotificationCenter.N
     @Override
     public final View createView(Context context) {
         FrameLayout frameLayout = (FrameLayout) super.createView(context);
-        this.actionBar.createMenu()
+        this.getActionBar().createMenu()
                 .addItem(0, R.drawable.ic_ab_other)
                 .addSubItem(1, R.drawable.msg_reset, LocaleController.getString(R.string.OpexgramQuickReactionsReset));
-        this.actionBar.setActionBarMenuOnItemClick(new nl4(this));
+        this.getActionBar().setActionBarMenuOnItemClick(new nl4(this));
         ml4 ml4Var = new ml4(context, this.currentAccount, getResourceProvider());
         this.a = ml4Var;
         frameLayout.addView(ml4Var, LayoutHelper.createFrame(-1, 108, 48));

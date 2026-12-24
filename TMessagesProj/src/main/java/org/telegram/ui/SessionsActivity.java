@@ -95,6 +95,8 @@ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Objects;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.u65;
 
 public class SessionsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
     public static void z(SessionsActivity activity) {
@@ -1434,5 +1436,65 @@ public class SessionsActivity extends BaseFragment implements NotificationCenter
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+        public /* synthetic */ void lambda$createView$18(AlertDialog alertDialog, TLRPC.TL_webAuthorization tL_webAuthorization, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) alertDialog, (Object) tL_error, (Object) tL_webAuthorization, (byte) 28));
+    }
+
+
+        public /* synthetic */ void lambda$createView$17(AlertDialog alertDialog, TLRPC.TL_error tL_error, TLRPC.TL_webAuthorization tL_webAuthorization) {
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (tL_error == null) {
+            this.sessions.remove(tL_webAuthorization);
+            updateRows();
+            ListAdapter listAdapter = this.listAdapter;
+            if (listAdapter != null) {
+                listAdapter.notifyDataSetChanged();
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$createView$16(AlertDialog alertDialog, TLRPC.TL_authorization tL_authorization, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) alertDialog, (Object) tL_error, (Object) tL_authorization, (byte) 29));
+    }
+
+
+        public /* synthetic */ void lambda$createView$2(AlertDialog.Builder builder, View view) {
+        builder.getDismissRunnable().run();
+        Integer num = (Integer) view.getTag();
+        int i = num.intValue() == 0 ? 7 : num.intValue() == 1 ? 90 : num.intValue() == 2 ? 183 : num.intValue() == 3 ? 365 : 0;
+        TL_account.setAuthorizationTTL setauthorizationttl = new TL_account.setAuthorizationTTL();
+        setauthorizationttl.authorization_ttl_days = i;
+        this.ttlDays = i;
+        ListAdapter listAdapter = this.listAdapter;
+        if (listAdapter != null) {
+            listAdapter.notifyDataSetChanged();
+        }
+        getConnectionsManager().sendRequest(setauthorizationttl, new u65((byte) 4));
+    }
+
+
+        public /* synthetic */ void lambda$createView$15(AlertDialog alertDialog, TLRPC.TL_error tL_error, TLRPC.TL_authorization tL_authorization) {
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (tL_error == null) {
+            this.sessions.remove(tL_authorization);
+            this.passwordSessions.remove(tL_authorization);
+            updateRows();
+            ListAdapter listAdapter = this.listAdapter;
+            if (listAdapter != null) {
+                listAdapter.notifyDataSetChanged();
+            }
+        }
     }
 }

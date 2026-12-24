@@ -659,4 +659,14 @@ public class Utilities {
     public static boolean libyuvARGBSaleBitmap(Bitmap src, Bitmap dst, libyuv_ScaleFilter mode) {
         return nLibyuvARGBSaleBitmap(src, dst, mode.ordinal());
     }
+
+
+        public static /* synthetic */ void lambda$raceCallbacks$1(int[] iArr, Callback[] callbackArr, Runnable runnable) {
+        int i = iArr[0] + 1;
+        iArr[0] = i;
+        if (i != callbackArr.length || runnable == null) {
+            return;
+        }
+        runnable.run();
+    }
 }

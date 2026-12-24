@@ -50,6 +50,32 @@ import java.util.Locale;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.telegram.ui.Opexgram.ab;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.i11;
+import org.telegram.ui.Opexgram.i80;
+import org.telegram.ui.Opexgram.jh4;
+import org.telegram.ui.Opexgram.js0;
+import org.telegram.ui.Opexgram.k11;
+import org.telegram.ui.Opexgram.m11;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.mm;
+import org.telegram.ui.Opexgram.n4;
+import org.telegram.ui.Opexgram.nb4;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oz0;
+import org.telegram.ui.Opexgram.wd;
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.messenger.ContactsController;
+import org.telegram.messenger.R;
+import org.telegram.ui.Opexgram.a11;
+import org.telegram.ui.Opexgram.b11;
+import org.telegram.ui.Opexgram.h11;
+import org.telegram.ui.Opexgram.j11;
+import org.telegram.ui.Opexgram.nz;
+import org.telegram.ui.Opexgram.o11;
 
 public class ContactsController extends BaseController {
 
@@ -246,7 +272,7 @@ public class ContactsController extends BaseController {
     public HashMap<String, TLRPC.TL_contact> contactsByShortPhone = new HashMap<>();
 
     private int completedRequestsCount;
-    
+
     private static volatile ContactsController[] Instance = new ContactsController[UserConfig.MAX_ACCOUNT_COUNT];
     public static ContactsController getInstance(int num) {
         ContactsController localInstance = Instance[num];
@@ -3180,5 +3206,595 @@ public class ContactsController extends BaseController {
             }
         }
         return null;
+    }
+
+
+public static void A(org.telegram.messenger.ContactsController p0, java.lang.Runnable p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$deleteAllContacts$9(p1, p2, p3);
+    }
+
+
+public static void O(org.telegram.messenger.ContactsController p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$addContact$53(p1, p2, p3);
+    }
+
+
+public static void q(org.telegram.messenger.ContactsController p0, android.content.SharedPreferences.Editor p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$reloadContactsStatuses$60(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$deleteAllContacts$9(Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error != null) {
+            AndroidUtilities.runOnUIThread(runnable);
+            return;
+        }
+        this.contactsBookSPhones.clear();
+        this.contactsBook.clear();
+        this.completedRequestsCount = 0;
+        this.migratingContacts = false;
+        this.contactsSyncInProgress = false;
+        this.contactsLoaded = false;
+        this.loadingContacts = false;
+        this.contactsBookLoaded = false;
+        this.lastContactsVersions = "";
+        AndroidUtilities.runOnUIThread(new js0(this, runnable, (byte) 13));
+    }
+
+
+    public /* synthetic */ void lambda$addContact$53(TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+        int indexOf;
+        if (tL_error != null) {
+            return;
+        }
+        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        TLRPC.UserProfilePhoto userProfilePhoto = user.photo;
+        if (userProfilePhoto != null && userProfilePhoto.personal) {
+            for (int i = 0; i < updates.users.size(); i++) {
+                if (updates.users.get(i).id == user.id) {
+                    updates.users.get(i).photo = user.photo;
+                }
+            }
+        }
+        getMessagesController().lambda$processUpdates$396(updates, false);
+        for (int i2 = 0; i2 < updates.users.size(); i2++) {
+            TLRPC.User user2 = updates.users.get(i2);
+            if (user2.id == user.id) {
+                Utilities.phoneBookQueue.postRunnable(new js0(this, user2, (byte) 14));
+                TLRPC.TL_contact tL_contact = new TLRPC.TL_contact();
+                tL_contact.user_id = user2.id;
+                ArrayList<TLRPC.TL_contact> arrayList = new ArrayList<>();
+                arrayList.add(tL_contact);
+                getMessagesStorage().putContacts(arrayList, false);
+                if (!TextUtils.isEmpty(user2.phone)) {
+                    formatName(user2.first_name, user2.last_name);
+                    getMessagesStorage().applyPhoneBookUpdates(user2.phone, "");
+                    Contact contact = this.contactsBookSPhones.get(user2.phone);
+                    if (contact != null && (indexOf = contact.shortPhones.indexOf(user2.phone)) != -1) {
+                        contact.phoneDeleted.set(indexOf, 0);
+                    }
+                }
+            }
+        }
+        AndroidUtilities.runOnUIThread(new oz0((Object) this, (Object) updates, (Object) user, (byte) 4));
+    }
+
+
+    public /* synthetic */ void lambda$reloadContactsStatuses$60(SharedPreferences.Editor editor, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof Vector) {
+            AndroidUtilities.runOnUIThread(new oz0((Object) this, (Object) editor, tLObject, (byte) 2));
+        }
+    }
+
+
+
+
+        public static /* synthetic */ void lambda$resetImportedContacts$10(TLObject tLObject, TLRPC.TL_error tL_error) {
+    }
+
+
+        public /* synthetic */ void lambda$loadPrivacySettings$64(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new b11(this, tL_error, tLObject, (byte) 0));
+    }
+
+
+        public /* synthetic */ void lambda$deleteAllContacts$8(Runnable runnable) {
+        AccountManager accountManager = AccountManager.get(ApplicationLoader.applicationContext);
+        try {
+            Account[] accountsByType = accountManager.getAccountsByType("com.opexgram.messenger");
+            this.systemAccount = null;
+            for (Account account : accountsByType) {
+                int i = 0;
+                while (true) {
+                    if (i >= 5) {
+                        break;
+                    }
+                    TLRPC.User currentUser = UserConfig.getInstance(i).getCurrentUser();
+                    if (currentUser != null) {
+                        if (account.name.equals("" + currentUser.id)) {
+                            accountManager.removeAccount(account, null, null);
+                            break;
+                        }
+                    }
+                    i++;
+                }
+            }
+        } catch (Throwable unused) {
+        }
+        try {
+            Account account2 = new Account("" + getUserConfig().getClientUserId(), "com.opexgram.messenger");
+            this.systemAccount = account2;
+            accountManager.addAccountExplicitly(account2, "", null);
+        } catch (Exception unused2) {
+        }
+        getMessagesStorage().putCachedPhoneBook(new HashMap<>(), false, true);
+        getMessagesStorage().putContacts(new ArrayList<>(), true);
+        this.phoneBookContacts.clear();
+        this.contacts.clear();
+        this.contactsDict.clear();
+        this.usersSectionsDict.clear();
+        this.usersMutualSectionsDict.clear();
+        this.sortedUsersSectionsArray.clear();
+        this.phoneBookSectionsDict.clear();
+        this.phoneBookSectionsArray.clear();
+        this.phoneBookByShortPhones.clear();
+        this.delayedContactsUpdate.clear();
+        this.sortedUsersMutualSectionsArray.clear();
+        this.contactsByPhone.clear();
+        this.contactsByShortPhone.clear();
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+        loadContacts(false, 0L);
+        runnable.run();
+    }
+
+
+        public /* synthetic */ void lambda$deleteContact$57(ArrayList arrayList, boolean z, String str) {
+        int size = arrayList.size();
+        boolean z2 = false;
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TLRPC.User user = (TLRPC.User) obj;
+            TLRPC.TL_contact tL_contact = this.contactsDict.get(Long.valueOf(user.id));
+            if (tL_contact != null) {
+                this.contacts.remove(tL_contact);
+                this.contactsDict.remove(Long.valueOf(user.id));
+                z2 = true;
+            }
+        }
+        if (z2) {
+            buildContactsSectionsArrays(false);
+        }
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_NAME));
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+        if (z) {
+            NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.showBulletin, 1, LocaleController.formatString("DeletedFromYourContacts", R.string.DeletedFromYourContacts, str));
+        }
+    }
+
+
+        public static /* synthetic */ int lambda$getContactsHash$26(TLRPC.TL_contact tL_contact, TLRPC.TL_contact tL_contact2) {
+        long j = tL_contact.user_id;
+        long j2 = tL_contact2.user_id;
+        if (j > j2) {
+            return 1;
+        }
+        return j < j2 ? -1 : 0;
+    }
+
+
+        public /* synthetic */ void lambda$mergePhonebookAndTelegramContacts$42(boolean z, ArrayList arrayList, HashMap hashMap, HashMap hashMap2, ArrayList arrayList2) {
+        if (z) {
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                TLRPC.User user = getMessagesController().getUser(Long.valueOf(((TLRPC.TL_contact) arrayList.get(i)).user_id));
+                if (user != null && !TextUtils.isEmpty(user.phone)) {
+                    Contact contact = (Contact) hashMap.get(user.phone.substring(Math.max(0, r3.length() - 7)));
+                    if (contact == null) {
+                        String letter = Contact.getLetter(user.first_name, user.last_name);
+                        ArrayList arrayList3 = (ArrayList) hashMap2.get(letter);
+                        if (arrayList3 == null) {
+                            arrayList3 = new ArrayList();
+                            hashMap2.put(letter, arrayList3);
+                            arrayList2.add(letter);
+                        }
+                        arrayList3.add(user);
+                    } else if (contact.user == null) {
+                        contact.user = user;
+                    }
+                }
+            }
+        }
+        Collator localeCollator = getLocaleCollator();
+        Iterator it = hashMap2.values().iterator();
+        while (it.hasNext()) {
+            Collections.sort((ArrayList) it.next(), new nz(localeCollator, (byte) 3));
+        }
+        Collections.sort(arrayList2, new nz(localeCollator, (byte) 4));
+        AndroidUtilities.runOnUIThread(new j11(arrayList2, hashMap, hashMap2, this));
+    }
+
+
+        public /* synthetic */ void lambda$reloadContactsStatuses$59(SharedPreferences.Editor editor, TLObject tLObject) {
+        editor.remove("needGetStatuses").commit();
+        Vector vector = (Vector) tLObject;
+        if (!vector.objects.isEmpty()) {
+            ArrayList<TLRPC.User> arrayList = new ArrayList<>();
+            ArrayList<T> arrayList2 = vector.objects;
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                Object obj = arrayList2.get(i);
+                i++;
+                TLRPC.TL_user tL_user = new TLRPC.TL_user();
+                TLRPC.TL_contactStatus tL_contactStatus = (TLRPC.TL_contactStatus) obj;
+                if (tL_contactStatus != null) {
+                    TLRPC.UserStatus userStatus = tL_contactStatus.status;
+                    if (userStatus instanceof TLRPC.TL_userStatusRecently) {
+                        userStatus.expires = userStatus.by_me ? -1000 : -100;
+                    } else if (userStatus instanceof TLRPC.TL_userStatusLastWeek) {
+                        userStatus.expires = userStatus.by_me ? -1001 : -101;
+                    } else if (userStatus instanceof TLRPC.TL_userStatusLastMonth) {
+                        userStatus.expires = userStatus.by_me ? -1002 : -102;
+                    }
+                    TLRPC.User user = getMessagesController().getUser(Long.valueOf(tL_contactStatus.user_id));
+                    if (user != null) {
+                        user.status = tL_contactStatus.status;
+                    }
+                    tL_user.status = tL_contactStatus.status;
+                    arrayList.add(tL_user);
+                }
+            }
+            getMessagesStorage().updateUsers(arrayList, true, true, true);
+        }
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_STATUS));
+    }
+
+
+        public /* synthetic */ void lambda$migratePhoneBookToV7$12(SparseArray sparseArray) {
+        if (this.migratingContacts) {
+            return;
+        }
+        this.migratingContacts = true;
+        HashMap<String, Contact> hashMap = new HashMap<>();
+        HashMap<String, Contact> readContactsFromPhoneBook = readContactsFromPhoneBook();
+        HashMap hashMap2 = new HashMap();
+        Iterator<Map.Entry<String, Contact>> it = readContactsFromPhoneBook.entrySet().iterator();
+        while (true) {
+            if (!it.hasNext()) {
+                break;
+            }
+            Contact value = it.next().getValue();
+            for (int i = 0; i < value.shortPhones.size(); i++) {
+                hashMap2.put(value.shortPhones.get(i), value.key);
+            }
+        }
+        for (int i2 = 0; i2 < sparseArray.size(); i2++) {
+            Contact contact = (Contact) sparseArray.valueAt(i2);
+            int i3 = 0;
+            while (true) {
+                if (i3 >= contact.shortPhones.size()) {
+                    break;
+                }
+                String str = (String) hashMap2.get(contact.shortPhones.get(i3));
+                if (str != null) {
+                    contact.key = str;
+                    hashMap.put(str, contact);
+                    break;
+                }
+                i3++;
+            }
+        }
+        if (BuildVars.LOGS_ENABLED) {
+            FileLog.d("migrated contacts " + hashMap.size() + " of " + sparseArray.size());
+        }
+        getMessagesStorage().putCachedPhoneBook(hashMap, true, false);
+    }
+
+
+        public /* synthetic */ void lambda$checkInviteText$3(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject != null) {
+            TLRPC.TL_help_inviteText tL_help_inviteText = (TLRPC.TL_help_inviteText) tLObject;
+            if (tL_help_inviteText.message.length() != 0) {
+                AndroidUtilities.runOnUIThread(new js0(this, tL_help_inviteText, (byte) 16));
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$applyContactsUpdates$49(ArrayList arrayList, ArrayList arrayList2) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList.get(i);
+            if (this.contactsDict.get(Long.valueOf(tL_contact.user_id)) == null) {
+                this.contacts.add(tL_contact);
+                this.contactsDict.put(Long.valueOf(tL_contact.user_id), tL_contact);
+            }
+        }
+        for (int i2 = 0; i2 < arrayList2.size(); i2++) {
+            Long l = (Long) arrayList2.get(i2);
+            TLRPC.TL_contact tL_contact2 = this.contactsDict.get(l);
+            if (tL_contact2 != null) {
+                this.contacts.remove(tL_contact2);
+                this.contactsDict.remove(l);
+            }
+        }
+        if (!arrayList.isEmpty()) {
+            updateUnregisteredContacts();
+            performWriteContactsToPhoneBook();
+        }
+        performSyncPhoneBook(getContactsCopy(this.contactsBook), false, false, false, false, true, false);
+        buildContactsSectionsArrays(!arrayList.isEmpty());
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+    }
+
+
+        public /* synthetic */ void lambda$addContact$52(TLRPC.Updates updates, TLRPC.User user) {
+        Contact contact;
+        boolean z = false;
+        for (int i = 0; i < updates.users.size(); i++) {
+            TLRPC.User user2 = updates.users.get(i);
+            if (user2.contact && (contact = this.contactsBookSPhones.get(user2.phone)) != null) {
+                String letter = contact.getLetter();
+                String letter2 = Contact.getLetter(user.first_name, user.last_name);
+                if (contact.user == null) {
+                    contact.user = user;
+                    if (!letter.equals(letter2)) {
+                        ArrayList<Object> arrayList = this.phoneBookSectionsDict.get(letter2);
+                        if (arrayList == null) {
+                            arrayList = new ArrayList<>();
+                            this.phoneBookSectionsDict.put(letter2, arrayList);
+                            this.phoneBookSectionsArray.add(letter2);
+                        }
+                        arrayList.add(contact);
+                        ArrayList<Object> arrayList2 = this.phoneBookSectionsDict.get(letter);
+                        if (arrayList2 != null) {
+                            int size = arrayList2.size();
+                            int i2 = 0;
+                            while (true) {
+                                if (i2 >= size) {
+                                    break;
+                                }
+                                Object obj = arrayList2.get(i2);
+                                i2++;
+                                if (obj instanceof Contact) {
+                                    Contact contact2 = (Contact) obj;
+                                    if (contact2.contact_id == contact.contact_id) {
+                                        if (arrayList2.remove(contact2) && arrayList2.isEmpty()) {
+                                            this.phoneBookSectionsDict.remove(letter);
+                                            this.phoneBookSectionsArray.remove(letter);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    z = true;
+                }
+            }
+            if (user2.contact && this.contactsDict.get(Long.valueOf(user2.id)) == null) {
+                TLRPC.TL_contact tL_contact = new TLRPC.TL_contact();
+                tL_contact.user_id = user2.id;
+                this.contacts.add(tL_contact);
+                this.contactsDict.put(Long.valueOf(tL_contact.user_id), tL_contact);
+            }
+        }
+        buildContactsSectionsArrays(true);
+        if (z) {
+            mergePhonebookAndTelegramContacts(this.phoneBookSectionsDict, this.phoneBookSectionsArray, this.phoneBookByShortPhones, false);
+        }
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+    }
+
+
+        public /* synthetic */ void lambda$deleteContactsUndoable$54(HashMap hashMap) {
+        for (Map.Entry entry : ((Map<?, ?>) hashMap).entrySet()) {
+            TLRPC.User user = (TLRPC.User) entry.getKey();
+            TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) entry.getValue();
+            user.contact = true;
+            this.contacts.add(tL_contact);
+            this.contactsDict.put(Long.valueOf(user.id), tL_contact);
+        }
+        buildContactsSectionsArrays(true);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_NAME));
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+    }
+
+
+        public /* synthetic */ void lambda$loadContacts$29(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            TLRPC.contacts_Contacts contacts_contacts = (TLRPC.contacts_Contacts) tLObject;
+            if (j == 0 || !(contacts_contacts instanceof TLRPC.TL_contacts_contactsNotModified)) {
+                getUserConfig().contactsSavedCount = contacts_contacts.saved_count;
+                getUserConfig().saveConfig(false);
+                processLoadedContacts(contacts_contacts.contacts, contacts_contacts.users, 0);
+                return;
+            }
+            this.contactsLoaded = true;
+            if (!this.delayedContactsUpdate.isEmpty() && this.contactsBookLoaded) {
+                applyContactsUpdates(this.delayedContactsUpdate, null, null, null);
+                this.delayedContactsUpdate.clear();
+            }
+            getUserConfig().lastContactsSyncTime = (int) (System.currentTimeMillis() / 1000);
+            getUserConfig().saveConfig(false);
+            AndroidUtilities.runOnUIThread(new a11(this, (byte) 8));
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.d("load contacts don't change");
+            }
+        }
+    }
+
+
+        public /* synthetic */ void lambda$addContact$51(TLRPC.User user) {
+        addContactToPhoneBook(user, true);
+    }
+
+
+        public /* synthetic */ void lambda$checkInviteText$2(TLRPC.TL_help_inviteText tL_help_inviteText) {
+        this.updatingInviteLink = false;
+        SharedPreferences.Editor edit = MessagesController.getMainSettings(this.currentAccount).edit();
+        String str = tL_help_inviteText.message;
+        this.inviteLink = str;
+        edit.putString("invitelink", str);
+        edit.putInt("invitelinktime", (int) (System.currentTimeMillis() / 1000));
+        edit.commit();
+    }
+
+
+        public /* synthetic */ void lambda$processLoadedContacts$37(final int i, final ArrayList arrayList, ArrayList arrayList2, m33 m33Var, final boolean z) {
+        HashMap hashMap;
+        HashMap hashMap2;
+        boolean z2;
+        m33 m33Var2 = m33Var;
+        if (BuildVars.LOGS_ENABLED) {
+            FileLog.d("done loading contacts");
+        }
+        byte b = 0;
+        byte b2 = 1;
+        if (i == 1 && (arrayList.isEmpty() || Math.abs((System.currentTimeMillis() / 1000) - getUserConfig().lastContactsSyncTime) >= 86400)) {
+            loadContacts(false, getContactsHash(arrayList));
+            if (arrayList.isEmpty()) {
+                AndroidUtilities.runOnUIThread(new a11(this, (byte) 10));
+                return;
+            }
+        }
+        if (i == 0) {
+            getUserConfig().lastContactsSyncTime = (int) (System.currentTimeMillis() / 1000);
+            getUserConfig().saveConfig(false);
+        }
+        int i2 = 0;
+        final boolean z3 = false;
+        while (i2 < arrayList.size()) {
+            TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList.get(i2);
+            if (MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(tL_contact.user_id)) == null && tL_contact.user_id != getUserConfig().getClientUserId()) {
+                arrayList.remove(i2);
+                i2--;
+                z3 = true;
+            }
+            i2++;
+        }
+        if (i != 1) {
+            getMessagesStorage().putUsersAndChats(arrayList2, null, true, true);
+            getMessagesStorage().putContacts(arrayList, i != 2);
+        }
+        Collator localeCollator = getLocaleCollator();
+        Collections.sort(arrayList, new h11(m33Var2, localeCollator, b2));
+        final ConcurrentHashMap concurrentHashMap = new ConcurrentHashMap(20, 1.0f, 2);
+        final HashMap hashMap3 = new HashMap();
+        final HashMap hashMap4 = new HashMap();
+        final ArrayList arrayList3 = new ArrayList();
+        ArrayList arrayList4 = new ArrayList();
+        if (this.contactsBookLoaded) {
+            hashMap = null;
+            hashMap2 = null;
+        } else {
+            hashMap = new HashMap();
+            hashMap2 = new HashMap();
+        }
+        int i3 = 0;
+        while (i3 < arrayList.size()) {
+            TLRPC.TL_contact tL_contact2 = (TLRPC.TL_contact) arrayList.get(i3);
+            ArrayList arrayList5 = arrayList4;
+            TLRPC.User user = (TLRPC.User) m33Var2.f(tL_contact2.user_id);
+            if (user == null) {
+                arrayList4 = arrayList5;
+                z2 = z3;
+            } else {
+                z2 = z3;
+                concurrentHashMap.put(Long.valueOf(tL_contact2.user_id), tL_contact2);
+                if (hashMap != null && !TextUtils.isEmpty(user.phone)) {
+                    hashMap.put(user.phone, tL_contact2);
+                    hashMap2.put(user.phone.substring(Math.max(0, r9.length() - 7)), tL_contact2);
+                }
+                String firstName = UserObject.getFirstName(user);
+                if (firstName.length() > 1) {
+                    firstName = firstName.substring(0, 1);
+                }
+                String upperCase = firstName.length() == 0 ? "#" : firstName.toUpperCase();
+                String str = this.sectionsToReplace.get(upperCase);
+                if (str != null) {
+                    upperCase = str;
+                }
+                ArrayList arrayList6 = (ArrayList) hashMap3.get(upperCase);
+                if (arrayList6 == null) {
+                    arrayList6 = new ArrayList();
+                    hashMap3.put(upperCase, arrayList6);
+                    arrayList3.add(upperCase);
+                }
+                arrayList6.add(tL_contact2);
+                if (user.mutual_contact) {
+                    ArrayList arrayList7 = (ArrayList) hashMap4.get(upperCase);
+                    if (arrayList7 == null) {
+                        arrayList7 = new ArrayList();
+                        hashMap4.put(upperCase, arrayList7);
+                        arrayList4 = arrayList5;
+                        arrayList4.add(upperCase);
+                    } else {
+                        arrayList4 = arrayList5;
+                    }
+                    arrayList7.add(tL_contact2);
+                } else {
+                    arrayList4 = arrayList5;
+                }
+            }
+            i3++;
+            m33Var2 = m33Var;
+            z3 = z2;
+        }
+        Collections.sort(arrayList3, new nz(localeCollator, (byte) 5));
+        Collections.sort(arrayList4, new nz(localeCollator, (byte) 6));
+        final ArrayList arrayList8 = arrayList4;
+        AndroidUtilities.runOnUIThread(new Runnable() { // from class: n11
+            @Override // java.lang.Runnable
+            public final void run() {
+                ContactsController.this.lambda$processLoadedContacts$34(arrayList, concurrentHashMap, hashMap3, hashMap4, arrayList3, arrayList8, i, z, z3);
+            }
+        });
+        if (!this.delayedContactsUpdate.isEmpty() && this.contactsLoaded && this.contactsBookLoaded) {
+            applyContactsUpdates(this.delayedContactsUpdate, null, null, null);
+            this.delayedContactsUpdate.clear();
+        }
+        if (hashMap != null) {
+            AndroidUtilities.runOnUIThread(new o11(this, hashMap, hashMap2, b));
+        } else {
+            this.contactsLoaded = true;
+        }
+    }
+
+
+        public /* synthetic */ void lambda$loadGlobalPrivacySetting$62(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new b11(this, tL_error, tLObject, (byte) 1));
+    }
+
+
+        public /* synthetic */ void lambda$applyContactsUpdates$47(Long l) {
+        deleteContactFromPhoneBook(l.longValue());
+    }
+
+
+        public /* synthetic */ void lambda$processLoadedContacts$34(ArrayList arrayList, ConcurrentHashMap concurrentHashMap, HashMap hashMap, HashMap hashMap2, ArrayList arrayList2, ArrayList arrayList3, int i, boolean z, boolean z2) {
+        this.contacts = arrayList;
+        this.contactsDict = concurrentHashMap;
+        this.usersSectionsDict = hashMap;
+        this.usersMutualSectionsDict = hashMap2;
+        this.sortedUsersSectionsArray = arrayList2;
+        this.sortedUsersMutualSectionsArray = arrayList3;
+        this.doneLoadingContacts = true;
+        if (i != 2) {
+            synchronized (this.loadContactsSync) {
+                this.loadingContacts = false;
+            }
+        }
+        performWriteContactsToPhoneBook();
+        updateUnregisteredContacts();
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+        if (i == 1 || z) {
+            reloadContactsStatusesMaybe(false);
+        } else {
+            saveContactsLoadTime();
+        }
+        if (z2) {
+            loadContacts(false, 0L);
+        }
     }
 }

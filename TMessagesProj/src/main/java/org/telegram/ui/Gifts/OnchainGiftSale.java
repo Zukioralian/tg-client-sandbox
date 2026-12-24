@@ -937,4 +937,53 @@ public class OnchainGiftSale {
             bulletin.ignoreDetach().show();
         });
     }
+
+
+        public static /* synthetic */ void lambda$quoteStarsLot$14(org.telegram.messenger.Utilities.Callback r5, org.telegram.messenger.Utilities.Callback2 r6, org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique r7, org.telegram.tgnet.tl.TL_stars.StarGiftOnchainSalePayload r8, org.telegram.tgnet.TLRPC.TL_error r9) {
+        /*
+            if (r5 == 0) goto L7
+            java.lang.Boolean r0 = java.lang.Boolean.FALSE
+            r5.run(r0)
+        L7:
+            boolean r5 = r8 instanceof org.telegram.tgnet.tl.TL_stars.TL_payments_starGiftOnchainSalePayload
+            r0 = 0
+            if (r5 == 0) goto L2e
+            org.telegram.tgnet.tl.TL_stars$TL_payments_starGiftOnchainSalePayload r8 = (org.telegram.tgnet.tl.TL_stars.TL_payments_starGiftOnchainSalePayload) r8
+            java.lang.String r5 = r8.nft_address
+            boolean r5 = android.text.TextUtils.isEmpty(r5)
+            if (r5 != 0) goto L2e
+            long r1 = r8.amount
+            r3 = 0
+            int r5 = (r1 > r3 ? 1 : (r1 == r3 ? 0 : -1))
+            if (r5 <= 0) goto L2e
+            byte[] r5 = r8.payload
+            if (r5 == 0) goto L2e
+            int r5 = r5.length
+            if (r5 <= 0) goto L2e
+            boolean r5 = r8.gasless_available
+            if (r5 != 0) goto L2e
+            org.telegram.ui.Wallet.GramWallet$PreparedMessage r5 = org.telegram.ui.Wallet.GramWallet.PreparedMessage.of(r8)
+            goto L2f
+        L2e:
+            r5 = r0
+        L2f:
+            if (r5 != 0) goto L40
+            if (r9 != 0) goto L3c
+            org.telegram.tgnet.TLRPC$TL_error r9 = new org.telegram.tgnet.TLRPC$TL_error
+            r9.<init>()
+            java.lang.String r5 = "WALLET_UNSUPPORTED_SEND_MODE"
+            r9.text = r5
+        L3c:
+            r6.run(r0, r9)
+            return
+        L40:
+            org.telegram.tgnet.tl.TL_wallet$walletOnchainGiftActionBuy r8 = new org.telegram.tgnet.tl.TL_wallet$walletOnchainGiftActionBuy
+            r8.<init>()
+            org.telegram.ui.Wallet.GramWallet$PreparedMessage r7 = r5.withPending(r8, r7)
+            r7.asTopUp()
+            r6.run(r5, r0)
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Gifts.OnchainGiftSale.lambda$quoteStarsLot$14(org.telegram.messenger.Utilities$Callback, org.telegram.messenger.Utilities$Callback2, org.telegram.tgnet.tl.TL_stars$TL_starGiftUnique, org.telegram.tgnet.tl.TL_stars$StarGiftOnchainSalePayload, org.telegram.tgnet.TLRPC$TL_error):void");
+    }
 }

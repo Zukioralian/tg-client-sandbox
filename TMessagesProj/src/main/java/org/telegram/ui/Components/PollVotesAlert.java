@@ -1516,4 +1516,86 @@ public class PollVotesAlert extends BottomSheet {
         keys.add(Theme.key_graySection);
         keys.add(Theme.key_graySectionText);
     }
+
+
+        public /* synthetic */ void lambda$new$4(Context context, View view, int i) {
+        if (AndroidUtilities.isContextSafe(context)) {
+            ArrayList<Integer> arrayList = this.queries;
+            if (arrayList == null || arrayList.isEmpty()) {
+                int i2 = 0;
+                byte b = 1;
+                if (view instanceof TextCell) {
+                    int sectionForPosition = this.listAdapter.getSectionForPosition(i) - 1;
+                    int positionInSectionForPosition = this.listAdapter.getPositionInSectionForPosition(i) - 1;
+                    if (positionInSectionForPosition <= 0 || sectionForPosition < 0) {
+                        return;
+                    }
+                    VotesList votesList = this.voters.get(sectionForPosition);
+                    if (positionInSectionForPosition != votesList.getCount() || this.loadingMore.contains(votesList)) {
+                        return;
+                    }
+                    if (votesList.collapsed && votesList.collapsedCount < votesList.votes.size()) {
+                        int min = Math.min(votesList.collapsedCount + 50, votesList.votes.size());
+                        votesList.collapsedCount = min;
+                        if (min == votesList.votes.size()) {
+                            votesList.collapsed = false;
+                        }
+                        animateSectionUpdates(null);
+                        this.listAdapter.update(true);
+                        return;
+                    }
+                    this.loadingMore.add(votesList);
+                    TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
+                    tL_messages_getPollVotes.peer = this.peer;
+                    tL_messages_getPollVotes.id = this.messageObject.getId();
+                    tL_messages_getPollVotes.limit = 50;
+                    int i3 = tL_messages_getPollVotes.flags;
+                    tL_messages_getPollVotes.option = votesList.option;
+                    tL_messages_getPollVotes.flags = i3 | 3;
+                    tL_messages_getPollVotes.offset = votesList.next_offset;
+                    getConnectionsManager().sendRequest(tL_messages_getPollVotes, new b1(this, votesList, b));
+                    return;
+                }
+                if (view instanceof UserCell) {
+                    UserCell userCell = (UserCell) view;
+                    if (userCell.currentUser == null && userCell.currentChat == null) {
+                        return;
+                    }
+                    Bundle bundle = new Bundle();
+                    if (userCell.currentUser != null) {
+                        bundle.putLong("user_id", userCell.currentUser.id);
+                    } else {
+                        bundle.putLong("chat_id", userCell.currentChat.id);
+                    }
+                    lambda$new$0();
+                    BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+                    if (safeLastFragment != null) {
+                        ProfileActivity profileActivity = new ProfileActivity(bundle);
+                        if (safeLastFragment instanceof ChatActivity) {
+                            if (userCell.currentUser != null) {
+                                TLRPC.User currentUser = ((ChatActivity) safeLastFragment).getCurrentUser();
+                                this.listView.getChildAt(0);
+                                if (currentUser != null && currentUser.id == userCell.currentUser.id) {
+                                    i2 = 1;
+                                }
+                                profileActivity.setPlayProfileAnimation(i2);
+                            } else {
+                                TLRPC.Chat currentChat = ((ChatActivity) safeLastFragment).getCurrentChat();
+                                if (currentChat != null && currentChat.id == userCell.currentChat.id) {
+                                    i2 = 1;
+                                }
+                                profileActivity.setPlayProfileAnimation(i2);
+                            }
+                        }
+                        safeLastFragment.presentFragment(profileActivity);
+                    }
+                }
+            }
+        }
+    }
+
+
+            public /* synthetic */ void lambda$new$0(View view) {
+            onCollapseClick();
+        }
 }

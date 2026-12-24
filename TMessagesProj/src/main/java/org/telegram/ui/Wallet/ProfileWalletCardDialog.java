@@ -512,4 +512,13 @@ public class ProfileWalletCardDialog extends Dialog {
             AndroidUtilities.runOnUIThread(action);
         }
     }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+        dismiss();
+    }
+
+
+        public static /* synthetic */ void lambda$new$5(View view) {
+    }
 }

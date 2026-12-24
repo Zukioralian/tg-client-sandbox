@@ -25,20 +25,20 @@ import org.chromium.support_lib_boundary.StaticsBoundaryInterface;
 import org.chromium.support_lib_boundary.WebViewProviderBoundaryInterface;
 
 public final class su0 implements s21, i57, pb5, wm6, s60, g44, xz1, ez3, z45, v41, Continuation, jr8, jy0 {
-    public static final /* synthetic */ su0 b = new su0(1);
+    public static final /* synthetic */ su0 b = new su0((byte) 1);
     public static final String[] c = new String[0];
-    public static final su0 d = new su0(3);
-    public static final /* synthetic */ su0 e = new su0(4);
-    public static final su0 f = new su0(5);
-    public static final su0 h = new su0(6);
-    public static final su0 l = new su0(7);
-    public static final su0 n = new su0(8);
-    public static final su0 p = new su0(9);
-    public static final su0 r = new su0(10);
-    public static final su0 s = new su0(11);
-    public static final su0 t = new su0(12);
-    public static final /* synthetic */ su0 v = new su0(13);
-    public static final /* synthetic */ su0 w = new su0(25);
+    public static final su0 d = new su0((byte) 3);
+    public static final /* synthetic */ su0 e = new su0((byte) 4);
+    public static final su0 f = new su0((byte) 5);
+    public static final su0 h = new su0((byte) 6);
+    public static final su0 l = new su0((byte) 7);
+    public static final su0 n = new su0((byte) 8);
+    public static final su0 p = new su0((byte) 9);
+    public static final su0 r = new su0((byte) 10);
+    public static final su0 s = new su0((byte) 11);
+    public static final su0 t = new su0((byte) 12);
+    public static final /* synthetic */ su0 v = new su0((byte) 13);
+    public static final /* synthetic */ su0 w = new su0((byte) 25);
     public final /* synthetic */ byte a;
 
     public su0() {
@@ -48,8 +48,8 @@ public final class su0 implements s21, i57, pb5, wm6, s60, g44, xz1, ez3, z45, v
     }
 
     public static byte[] d(sj2 sj2Var, long j) {
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(sj2Var.size());
-        Iterator<E> it = sj2Var.iterator();
+        ArrayList<Parcelable> arrayList = new ArrayList<>(sj2Var.size());
+        Iterator it = sj2Var.iterator();
         while (it.hasNext()) {
             m61 m61Var = (m61) it.next();
             Bundle a = m61Var.a();

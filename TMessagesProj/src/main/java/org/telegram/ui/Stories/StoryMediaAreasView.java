@@ -60,6 +60,11 @@ import org.telegram.ui.Stories.recorder.StoryEntry;
 import org.telegram.ui.Stories.recorder.Weather;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.c8;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.rq5;
+import j$.util.Objects;
+import org.telegram.tgnet.TLObject;
 
 public class StoryMediaAreasView extends FrameLayout implements View.OnClickListener {
 
@@ -834,5 +839,20 @@ public class StoryMediaAreasView extends FrameLayout implements View.OnClickList
             this.child.setScaleX(scale);
             this.child.setScaleY(scale);
         }
+    }
+
+
+public static void a(org.telegram.ui.Stories.StoryMediaAreasView p0) {
+        p0.lambda$onClick$0();
+    }
+
+
+    public /* synthetic */ void lambda$onClick$0() {
+        HintView2 hintView2 = this.hintView;
+        if (hintView2 != null) {
+            hintView2.hide();
+            this.hintView = null;
+        }
+        onHintVisible(false);
     }
 }

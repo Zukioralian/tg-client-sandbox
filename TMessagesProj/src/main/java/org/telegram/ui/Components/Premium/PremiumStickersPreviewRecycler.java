@@ -30,6 +30,13 @@ import org.telegram.ui.Components.RecyclerListView;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
 public class PremiumStickersPreviewRecycler extends RecyclerListView implements NotificationCenter.NotificationCenterDelegate, PagerHeaderView {
 
@@ -451,6 +458,29 @@ public class PremiumStickersPreviewRecycler extends RecyclerListView implements 
                 AndroidUtilities.cancelRunOnUIThread(autoScrollRunnable);
                 drawEffectForView(null, true);
             }
+        }
+    }
+
+
+public static void j0(org.telegram.ui.Components.Premium.PremiumStickersPreviewRecycler p0) {
+        p0.lambda$onLayout$2();
+    }
+
+
+    public /* synthetic */ void lambda$onLayout$2() {
+        int size = 1073741823 - (1073741823 % this.premiumStickers.size());
+        androidx.recyclerview.widget.LinearLayoutManager fVar = this.layoutManager;
+        this.selectStickerOnNextLayout = size;
+        fVar.scrollToPositionWithOffset(size, (getMeasuredHeight() - getChildAt(0).getMeasuredHeight()) >> 1);
+        drawEffectForView(null, false);
+    }
+
+
+        public /* synthetic */ void lambda$new$1(View view, int i) {
+        if (view != null) {
+            drawEffectForView(view, true);
+            this.haptic = false;
+            smoothScrollBy(0, view.getTop() - ((getMeasuredHeight() - view.getMeasuredHeight()) / 2), AndroidUtilities.overshootInterpolator);
         }
     }
 }

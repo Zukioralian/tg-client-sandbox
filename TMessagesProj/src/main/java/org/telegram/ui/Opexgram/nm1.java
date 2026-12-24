@@ -20,7 +20,7 @@ public enum nm1 implements qc {
 
     /* JADX WARN: Multi-variable type inference failed */
     nm1(int i) {
-        this.a = i;
+        this.a = (short) (i);
     }
 
     @Override // qc

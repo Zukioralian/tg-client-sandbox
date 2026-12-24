@@ -54,6 +54,7 @@ import org.telegram.ui.LaunchActivity;
 import java.util.ArrayList;
 
 import me.vkryl.android.animator.FactorAnimator;
+import org.telegram.ui.Opexgram.ht1;
 
 public class StarGiftUniqueActionLayout {
 
@@ -697,5 +698,10 @@ public class StarGiftUniqueActionLayout {
 
     public void setOnButtonClickListener(Runnable onButtonClick) {
         this.onButtonClick = onButtonClick;
+    }
+
+
+        public /* synthetic */ void lambda$new$0(int i, float f, float f2, ht1 ht1Var) {
+        invalidate();
     }
 }

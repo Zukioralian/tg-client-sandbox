@@ -9,7 +9,7 @@ public final class ng8 extends od8 {
     public ng8(int i, int i2, Object[] objArr) {
         super((byte) 5);
         this.n = objArr;
-        this.p = i;
+        this.p = i != 0;
         this.r = i2;
     }
 

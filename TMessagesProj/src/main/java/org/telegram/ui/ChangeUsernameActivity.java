@@ -98,6 +98,7 @@ import org.telegram.ui.Components.ForegroundColorSpanThemable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.j20;
 
 public class ChangeUsernameActivity extends BaseFragment {
 
@@ -1537,5 +1538,84 @@ public class ChangeUsernameActivity extends BaseFragment {
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_windowBackgroundWhite);
+    }
+
+
+        public /* synthetic */ void lambda$checkUserName$3(String str, TLRPC.TL_error tL_error, TLObject tLObject, TL_account.checkUsername checkusername) {
+        this.checkReqId = 0;
+        String str2 = this.lastCheckName;
+        if (str2 == null || !str2.equals(str)) {
+            return;
+        }
+        if (tL_error == null && (tLObject instanceof TLRPC.TL_boolTrue)) {
+            LinkSpanDrawable.LinksTextView linksTextView = this.statusTextView;
+            if (linksTextView != null) {
+                linksTextView.setText(LocaleController.formatString("UsernameAvailable", R.string.UsernameAvailable, str));
+                LinkSpanDrawable.LinksTextView linksTextView2 = this.statusTextView;
+                int i = Theme.key_windowBackgroundWhiteGreenText;
+                linksTextView2.setTag(Integer.valueOf(i));
+                ThemeBind.textColor(this.statusTextView, i);
+                UsernameHelpCell usernameHelpCell = this.helpCell;
+                if (usernameHelpCell != null) {
+                    usernameHelpCell.update();
+                }
+            }
+            this.lastNameAvailable = true;
+            return;
+        }
+        if (this.statusTextView != null) {
+            if (tL_error != null && "USERNAME_INVALID".equals(tL_error.text) && checkusername.username.length() == 4) {
+                this.statusTextView.setText(LocaleController.getString(R.string.UsernameInvalidShort));
+                LinkSpanDrawable.LinksTextView linksTextView3 = this.statusTextView;
+                int i2 = Theme.key_text_RedRegular;
+                linksTextView3.setTag(Integer.valueOf(i2));
+                ThemeBind.textColor(this.statusTextView, i2);
+            } else if (tL_error == null || !"USERNAME_PURCHASE_AVAILABLE".equals(tL_error.text)) {
+                this.statusTextView.setText(LocaleController.getString(R.string.UsernameInUse));
+                LinkSpanDrawable.LinksTextView linksTextView4 = this.statusTextView;
+                int i3 = Theme.key_text_RedRegular;
+                linksTextView4.setTag(Integer.valueOf(i3));
+                ThemeBind.textColor(this.statusTextView, i3);
+            } else {
+                int length = checkusername.username.length();
+                LinkSpanDrawable.LinksTextView linksTextView5 = this.statusTextView;
+                if (length == 4) {
+                    linksTextView5.setText(LocaleController.getString(R.string.UsernameInvalidShortPurchase));
+                } else {
+                    linksTextView5.setText(LocaleController.getString(R.string.UsernameInUsePurchase));
+                }
+                LinkSpanDrawable.LinksTextView linksTextView6 = this.statusTextView;
+                int i4 = Theme.key_windowBackgroundWhiteGrayText8;
+                linksTextView6.setTag(Integer.valueOf(i4));
+                ThemeBind.textColor(this.statusTextView, i4);
+            }
+            UsernameHelpCell usernameHelpCell2 = this.helpCell;
+            if (usernameHelpCell2 != null) {
+                usernameHelpCell2.update();
+            }
+        }
+        this.lastNameAvailable = false;
+    }
+
+
+        public /* synthetic */ void lambda$saveName$6(AlertDialog alertDialog, TLRPC.User user) {
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        ArrayList<TLRPC.User> arrayList = new ArrayList<>();
+        arrayList.add(user);
+        MessagesController.getInstance(this.currentAccount).putUsers(arrayList, false);
+        MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(arrayList, null, false, true);
+        UserConfig.getInstance(this.currentAccount).saveConfig(true);
+        finishFragment();
+    }
+
+
+        public /* synthetic */ void lambda$checkUserName$5(String str) {
+        TL_account.checkUsername checkusername = new TL_account.checkUsername();
+        checkusername.username = str;
+        this.checkReqId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(checkusername, new j20(this, str, checkusername, (byte) 4), 2);
     }
 }

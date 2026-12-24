@@ -109,6 +109,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.telegram.ui.Opexgram.s81;
 
 @SuppressLint("NewApi")
 @OptIn(markerClass = UnstableApi.class)
@@ -2106,4 +2107,9 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
         }
     }
 
+
+
+        public /* synthetic */ s81 lambda$mediaSourceFromUri$0(long j) {
+        return new OffsetDataSource(this.mediaDataSourceFactory.createDataSource(), j);
+    }
 }

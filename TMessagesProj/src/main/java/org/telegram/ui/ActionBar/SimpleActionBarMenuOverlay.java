@@ -955,4 +955,9 @@ public class SimpleActionBarMenuOverlay extends FrameLayout {
     public ActionBarMenuItem getItem() {
         return item;
     }
+
+
+        public /* synthetic */ void lambda$prepareContent$0(PopupSwipeBackLayout popupSwipeBackLayout, float f, float f2) {
+        invalidate();
+    }
 }

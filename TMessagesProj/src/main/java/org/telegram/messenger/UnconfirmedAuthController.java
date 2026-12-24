@@ -410,4 +410,33 @@ public class UnconfirmedAuthController {
             }
         }
     }
+
+
+        public /* synthetic */ void lambda$updateList$7(boolean[] zArr, ArrayList arrayList, boolean z, Utilities.Callback callback) {
+        HashSet hashSet = new HashSet();
+        ArrayList arrayList2 = new ArrayList();
+        for (int i = 0; i < zArr.length; i++) {
+            if (zArr[i]) {
+                UnconfirmedAuth unconfirmedAuth = (UnconfirmedAuth) arrayList.get(i);
+                arrayList2.add(unconfirmedAuth);
+                hashSet.add(Long.valueOf(unconfirmedAuth.hash));
+            }
+        }
+        if (!z) {
+            int i2 = 0;
+            while (i2 < this.auths.size()) {
+                if (hashSet.contains(Long.valueOf(this.auths.get(i2).hash))) {
+                    this.auths.remove(i2);
+                    i2--;
+                }
+                i2++;
+            }
+            if (!hashSet.isEmpty()) {
+                saveCache();
+                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.unconfirmedAuthUpdate, new Object[0]);
+                scheduleAuthExpireCheck();
+            }
+        }
+        callback.run(arrayList2);
+    }
 }

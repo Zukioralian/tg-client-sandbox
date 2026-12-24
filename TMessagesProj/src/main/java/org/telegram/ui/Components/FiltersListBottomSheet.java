@@ -40,6 +40,18 @@ import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.DialogsActivity;
 
 import java.util.ArrayList;
+import android.app.Activity;
+import android.graphics.ColorFilter;
+import android.util.Property;
+import android.widget.ImageView;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.zy;
+import org.telegram.messenger.FileLog;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class FiltersListBottomSheet extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -479,5 +491,25 @@ public class FiltersListBottomSheet extends BottomSheet implements NotificationC
                 cell.setTextAndIcon(LocaleController.getString(R.string.CreateNewFilter), combinedDrawable);
             }
         }
+    }
+
+
+public static void k0(android.view.View p0) {
+        org.telegram.ui.Components.FiltersListBottomSheet.lambda$didReceivedNotification$1(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$didReceivedNotification$1(View view) {
+        if (view instanceof BottomSheet.BottomSheetCell) {
+            ((BottomSheet.BottomSheetCell) view).getTextView().invalidate();
+        } else {
+            view.invalidate();
+        }
+    }
+
+
+        public /* synthetic */ void lambda$new$0(View view, int i) {
+        ((org.telegram.ui.d) this.delegate).b(this.adapter.getItem(i), view instanceof BottomSheet.BottomSheetCell ? ((BottomSheet.BottomSheetCell) view).isChecked() : false);
+        lambda$new$0();
     }
 }

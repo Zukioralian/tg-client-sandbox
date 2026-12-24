@@ -119,4 +119,12 @@ public class ChatMessageUnsupportedCell extends View implements Theme.Colorable 
         Paint paint = resourcesProvider != null ? resourcesProvider.getPaint(paintKey) : null;
         return paint != null ? paint : Theme.getThemePaint(paintKey);
     }
+
+
+        public /* synthetic */ void lambda$new$0() {
+        ChatMessageCell.ChatMessageCellDelegate chatMessageCellDelegate = this.delegate;
+        if (chatMessageCellDelegate != null) {
+            chatMessageCellDelegate.didPressAppUpdateButton();
+        }
+    }
 }

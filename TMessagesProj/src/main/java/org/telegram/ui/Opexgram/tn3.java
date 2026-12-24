@@ -146,7 +146,7 @@ public abstract class tn3 {
             }
             i3++;
         }
-        for (Map.Entry entry : treeMap.entrySet()) {
+        for (Map.Entry entry : ((Map<?, ?>) treeMap).entrySet()) {
             String substring = ((String) entry.getKey()).substring(i2);
             if (substring.endsWith("List") && !substring.endsWith("OrBuilderList") && !substring.equals("List") && (method2 = (Method) entry.getValue()) != null && method2.getReturnType().equals(List.class)) {
                 b(sb, i, xu0.p(4, 0, substring), w52.e(method2, w52Var, new Object[0]));

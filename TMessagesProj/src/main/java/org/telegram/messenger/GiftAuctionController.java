@@ -25,6 +25,7 @@ import java.util.List;
 
 import me.vkryl.core.reference.ReferenceList;
 import me.vkryl.core.reference.ReferenceMap;
+import org.telegram.ui.Opexgram.sc0;
 
 public class GiftAuctionController extends BaseController {
     private final ReferenceMap<Long, OnAuctionUpdateListener> listeners = new ReferenceMap<>(false);
@@ -775,5 +776,36 @@ public class GiftAuctionController extends BaseController {
             }
         }
         return localInstance;
+    }
+
+
+        public /* synthetic */ void lambda$sendBid$7(TLRPC.TL_payments_paymentResult tL_payments_paymentResult) {
+        MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396(tL_payments_paymentResult.updates, false);
+    }
+
+
+        public /* synthetic */ void lambda$requestGiftAuctionInternal$4(Utilities.Callback2 callback2, TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState, TLRPC.TL_error tL_error) {
+        Utilities.Callback2 callback22;
+        TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState2;
+        TLRPC.TL_error tL_error2;
+        if (tL_StarGiftAuctionState != null) {
+            getMessagesController().putUsers(tL_StarGiftAuctionState.users, false);
+            getMessagesController().putChats(tL_StarGiftAuctionState.chats, false);
+            if (!this.upgrades.get(tL_StarGiftAuctionState.gift.id, Boolean.FALSE).booleanValue()) {
+                this.upgrades.put(tL_StarGiftAuctionState.gift.id, Boolean.TRUE);
+                requestAuctionUpgrades(tL_StarGiftAuctionState.gift.id, new sc0(this, tL_StarGiftAuctionState, callback2, tL_error, (byte) 6));
+                return;
+            } else {
+                callback22 = callback2;
+                tL_StarGiftAuctionState2 = tL_StarGiftAuctionState;
+                tL_error2 = tL_error;
+                onGiftAuctionStateReceivedInternal(tL_StarGiftAuctionState2.gift.id, tL_StarGiftAuctionState2);
+            }
+        } else {
+            callback22 = callback2;
+            tL_StarGiftAuctionState2 = tL_StarGiftAuctionState;
+            tL_error2 = tL_error;
+        }
+        callback22.run(tL_StarGiftAuctionState2, tL_error2);
     }
 }
