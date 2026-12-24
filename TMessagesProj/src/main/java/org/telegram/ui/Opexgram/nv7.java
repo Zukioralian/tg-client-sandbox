@@ -188,7 +188,7 @@ public final class nv7 extends jt7 {
             bq2.h();
             return null;
         }
-        return this.s.get(r1.size() - 1);
+        return this.s.get(this.s.size() - 1);
     }
 
     @Override // java.util.NavigableSet

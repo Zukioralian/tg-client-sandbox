@@ -32,6 +32,7 @@ import org.telegram.ui.Opexgram.ua3;
 import org.telegram.messenger.voip.OpusDred;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Opexgram.f30;
+import org.telegram.ui.Opexgram.hp3;
 
 /**
  * Opus DRED (Deep REDundancy) in calls: every Opus packet carries up to 1 s of neural redundancy, from which a receiver
@@ -444,5 +445,10 @@ public static void n(java.lang.Runnable p0) {
         Runnable[] runnableArr2 = {new hp3(zArr, runnableArr, (byte) 1)};
         waiters.add(runnableArr[0]);
         AndroidUtilities.runOnUIThread(runnableArr2[0], GROUP_CALL_WAIT_MS);
+    }
+
+
+public static void e(int p0) {
+        org.telegram.messenger.voip.OpusDred.lambda$prefetch$4(p0);
     }
 }

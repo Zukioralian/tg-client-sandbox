@@ -434,7 +434,7 @@ public class ApplicationLoader extends Application {
                 .edit().putInt("strikes", 0).apply(), 3000);
 
         try {
-            ng4 styles = selected.containsKey(true);
+            ng4 styles = selected.d(true);
             Class<Typeface> typefaceClass = Typeface.class;
             if (Build.VERSION.SDK_INT >= 28) {
                 try {

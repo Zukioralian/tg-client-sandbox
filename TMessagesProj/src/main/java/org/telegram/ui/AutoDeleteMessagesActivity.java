@@ -37,6 +37,7 @@ import org.telegram.ui.Components.StickerImageView;
 
 import java.util.ArrayList;
 import org.telegram.ui.Opexgram.sl;
+import android.animation.TimeInterpolator;
 
 public class AutoDeleteMessagesActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -373,5 +374,10 @@ public class AutoDeleteMessagesActivity extends BaseFragment implements Notifica
         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), new sl((byte) 8));
         builder.setPositiveButton(LocaleController.getString(R.string.Enable), new org.telegram.ui.Opexgram.v(this, view, (byte) 13));
         builder.show();
+    }
+
+
+public static void g(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        org.telegram.ui.AutoDeleteMessagesActivity.lambda$updateItems$0(p0, p1);
     }
 }

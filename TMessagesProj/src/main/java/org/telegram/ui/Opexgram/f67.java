@@ -1,4 +1,12 @@
 package org.telegram.ui.Opexgram;
+import android.util.Log;
+import android.view.WindowInsetsAnimation;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.android.recaptcha.internal.zzdm;
+import com.google.android.recaptcha.internal.zzsw;
+import com.google.android.recaptcha.internal.zzsx;
 
 public final /* synthetic */ class f67 {
     public static /* synthetic */ void c() {
@@ -36,5 +44,10 @@ public final /* synthetic */ class f67 {
 
     public static /* synthetic */ void n(String str) {
         throw new nd8(str);
+    }
+
+
+    public static /* synthetic */ void f(int i, Object obj) {
+        throw new IllegalStateException("Source subfield " + i + ((Object) " is present but null: ") + ((Object) obj.toString()));
     }
 }

@@ -58,6 +58,57 @@ import org.telegram.ui.Stars.StarsController;
 
 import java.util.ArrayList;
 import java.util.Random;
+import android.content.res.ColorStateList;
+import android.graphics.BitmapShader;
+import android.graphics.BlurMaskFilter;
+import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.os.SystemClock;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import android.view.VelocityTracker;
+import android.view.ViewConfiguration;
+import android.widget.OverScroller;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.fy2;
+import org.telegram.ui.Opexgram.gh4;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xh0;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.y15;
+import org.telegram.ui.Opexgram.yz4;
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import org.telegram.messenger.FileLog;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.MediaDataController;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.UserConfig;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.AnimatedFileDrawable;
+import org.telegram.ui.Components.RLottieNative;
+import org.telegram.ui.QrShare.QrCodeLayer;
+import org.telegram.ui.QrShare.QrGiftSymbol;
+import org.telegram.ui.QrShare.QrShareView;
 
 /**
  * The QR code of a user or a chat, after the iOS "share QR" screen with "Remove message fee":
@@ -7203,5 +7254,39 @@ public class QrShareView extends View {
             return true;
         }
         return false;
+    }
+
+
+public static void q(org.telegram.ui.QrShare.QrShareView p0, android.graphics.Bitmap p1, int[] p2, int p3) {
+        p0.lambda$prepareCardShadow$10(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$prepareCardShadow$10(Bitmap bitmap, int[] iArr, int i) {
+        this.cardShadowQueued = false;
+        if (this.cardShadow == null) {
+            this.cardShadow = bitmap;
+            this.cardShadowPx = iArr;
+            this.cardShadowColor = i;
+        }
+    }
+
+
+public static void a(org.telegram.ui.QrShare.QrShareView p0, int p1, java.lang.String p2, java.lang.String p3) {
+        p0.lambda$showToast$9(p1, p2, p3);
+    }
+
+
+    public void lambda$showToast$9(int i, String str, String str2) {
+        long currentTimeMillis = this.toastDelayUntil - System.currentTimeMillis();
+        if (currentTimeMillis > 0) {
+            postDelayed(new fy2((Object) this, i, (Object) str, (Object) str2, (byte) 28), currentTimeMillis);
+            return;
+        }
+        this.toastIcon = i;
+        this.toastText = str;
+        this.toastAction = str2;
+        this.toastUntil = System.currentTimeMillis() + (str2 != null ? 4000 : 2800);
+        invalidate();
     }
 }

@@ -111,7 +111,7 @@ public class s1 implements Iterator {
                 } else {
                     if (i7 == c81Var.c.size() - 1) {
                         vy8.h(dataHolder);
-                        intValue = dataHolder.l;
+                        intValue = dataHolder.getCount();
                         intValue2 = ((Integer) c81Var.c.get(i7)).intValue();
                     } else {
                         intValue = ((Integer) c81Var.c.get(i6 + 2)).intValue();
@@ -121,7 +121,7 @@ public class s1 implements Iterator {
                     if (i9 == 1) {
                         int i10 = c81Var.i(i7);
                         vy8.h(dataHolder);
-                        dataHolder.b(i10);
+                        dataHolder.getWindowIndex(i10);
                     } else {
                         i = i9;
                     }

@@ -232,6 +232,8 @@ import org.telegram.ui.Opexgram.nb;
 import org.telegram.ui.Opexgram.oc;
 import org.telegram.ui.Opexgram.v9;
 import org.telegram.ui.Opexgram.y5;
+import org.telegram.ui.Opexgram.ga;
+import org.telegram.ui.Opexgram.z7;
 
 public class AlertsCreator {
 
@@ -10005,5 +10007,77 @@ public static void f2(android.content.Context p0, org.telegram.tgnet.TLRPC.Chat 
 
     public static /* synthetic */ void lambda$createClearOrDeleteDialogAlertImpl$77(Context context, TLRPC.Chat chat, TLRPC.User user, int i, MessagesStorage.BooleanCallback booleanCallback, Theme.ResourcesProvider resourcesProvider) {
         new SelectChatUserSheet(context, chat, user, new v8(i, (Object) booleanCallback, (byte) 1), resourcesProvider).show();
+    }
+
+
+public static void L0(int p0, org.telegram.ui.Components.LinkSpanDrawable.LinksTextView p1) {
+        org.telegram.ui.Components.AlertsCreator.lambda$createBirthdayPickerDialog$151(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$performAskAQuestion$49(AlertDialog alertDialog) {
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+public static void T1(int p0, org.telegram.messenger.MessagesStorage.BooleanCallback p1) {
+        org.telegram.ui.Components.AlertsCreator.lambda$createClearOrDeleteDialogAlertImpl$76(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$createBirthdayPickerDialog$151(int i, LinkSpanDrawable.LinksTextView linksTextView) {
+        ArrayList<TLRPC.PrivacyRule> privacyRules = ContactsController.getInstance(i).getPrivacyRules(11);
+        String string = LocaleController.getString(R.string.EditProfileBirthdayInfoContacts);
+        byte b = 0;
+        if (privacyRules != null && !privacyRules.isEmpty()) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= privacyRules.size()) {
+                    break;
+                }
+                if (privacyRules.get(i2) instanceof TLRPC.TL_privacyValueAllowContacts) {
+                    string = LocaleController.getString(R.string.EditProfileBirthdayInfoContacts);
+                    break;
+                }
+                if ((privacyRules.get(i2) instanceof TLRPC.TL_privacyValueAllowAll) || (privacyRules.get(i2) instanceof TLRPC.TL_privacyValueDisallowAll)) {
+                    string = LocaleController.getString(R.string.EditProfileBirthdayInfo);
+                }
+                i2++;
+            }
+        }
+        linksTextView.setText(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(string, new o9(privacyRules, b)), true, AndroidUtilities.dp(2.6666667f), AndroidUtilities.dp(0.66f)));
+    }
+
+
+    public static /* synthetic */ void lambda$createClearOrDeleteDialogAlertImpl$76(int i, MessagesStorage.BooleanCallback booleanCallback) {
+        NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.closeChats, new Object[0]);
+        AndroidUtilities.runOnUIThread(new ga(booleanCallback, (byte) 1), 250L);
+    }
+
+
+public static void K(org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate p0, boolean[] p1, org.telegram.ui.ActionBar.BottomSheet.Builder p2, int p3) {
+        org.telegram.ui.Components.AlertsCreator.lambda$createScheduleDatePickerDialog$125(p0, p1, p2, p3);
+    }
+
+
+public static void o3(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.View p1) {
+        org.telegram.ui.Components.AlertsCreator.lambda$createTimePickerDialog$114(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$createScheduleDatePickerDialog$125(ScheduleDatePickerDelegate scheduleDatePickerDelegate, boolean[] zArr, BottomSheet.Builder builder, int i) {
+        if (i == 1) {
+            scheduleDatePickerDelegate.didSelectDate(zArr[0], 2147483646, 0);
+            builder.getDismissRunnable().run();
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$createTimePickerDialog$114(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].lambda$new$0();
     }
 }

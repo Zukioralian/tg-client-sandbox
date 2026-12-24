@@ -485,4 +485,14 @@ public static void g(org.telegram.ui.Components.ReactedHeaderView p0, int p1, or
         }
         updateView();
     }
+
+
+    public /* synthetic */ void lambda$loadReactions$7(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TLRPC.TL_messages_messageReactionsList) {
+            TLRPC.TL_messages_messageReactionsList tL_messages_messageReactionsList = (TLRPC.TL_messages_messageReactionsList) tLObject;
+            int i = tL_messages_messageReactionsList.count;
+            tL_messages_messageReactionsList.users.size();
+            post(new b25((Object) this, i, (Object) tL_messages_messageReactionsList, (byte) 4));
+        }
+    }
 }

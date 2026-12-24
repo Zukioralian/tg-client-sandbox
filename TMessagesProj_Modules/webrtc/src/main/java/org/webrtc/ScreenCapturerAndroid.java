@@ -184,6 +184,10 @@ public class ScreenCapturerAndroid implements VideoCapturer, VideoSink {
         surfaceTextureHelper.getHandler(), this::updateVirtualDisplay);
   }
 
+  public static void a(ScreenCapturerAndroid screenCapturerAndroid) {
+    screenCapturerAndroid.updateVirtualDisplay();
+  }
+
   private void updateVirtualDisplay() {
     surfaceTextureHelper.setTextureSize(width, height);
     // Before Android S (12), resizing the virtual display can cause the captured screen to be

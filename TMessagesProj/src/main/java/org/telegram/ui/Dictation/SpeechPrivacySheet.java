@@ -39,6 +39,15 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import org.telegram.ui.Components.ColoredImageSpan;
 import org.telegram.ui.Components.LayoutHelper;
+import android.graphics.Path;
+import org.telegram.ui.Opexgram.b4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.messenger.LocaleController;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.BlobDrawable;
+import org.telegram.ui.Stars.StarGiftSheet;
 
 public class SpeechPrivacySheet {
 
@@ -388,6 +397,19 @@ public class SpeechPrivacySheet {
             mic.setBounds((int) (cx - ms / 2f), (int) (cy - ms / 2f), (int) (cx + ms / 2f), (int) (cy + ms / 2f));
             mic.draw(canvas);
             invalidate();
+        }
+    }
+
+
+public static void a(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.View p1) {
+        org.telegram.ui.Dictation.SpeechPrivacySheet.lambda$show$0(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$show$0(BottomSheet[] bottomSheetArr, View view) {
+        BottomSheet bottomSheet = bottomSheetArr[0];
+        if (bottomSheet != null) {
+            bottomSheet.lambda$new$0();
         }
     }
 }

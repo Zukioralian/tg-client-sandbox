@@ -28,6 +28,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.telegram.ui.Opexgram.q7;
 
 public class BitmapsCache {
 
@@ -700,5 +701,19 @@ public class BitmapsCache {
             }
         }
 
+    }
+
+
+public static void b() {
+        org.telegram.messenger.utils.BitmapsCache.lambda$decrementTaskCounter$0();
+    }
+
+
+    public static /* synthetic */ void lambda$decrementTaskCounter$0() {
+        CacheGeneratorSharedTools cacheGeneratorSharedTools = sharedTools;
+        if (cacheGeneratorSharedTools != null) {
+            cacheGeneratorSharedTools.release();
+            sharedTools = null;
+        }
     }
 }

@@ -63,6 +63,7 @@ import org.telegram.ui.Opexgram.xu0;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Stories.recorder.TimelineView;
+import org.telegram.ui.Opexgram.lg6;
 
 public class TimelineView extends View {
 
@@ -3344,6 +3345,15 @@ public class TimelineView extends View {
         TimelineDelegate timelineDelegate = this.delegate;
         if (timelineDelegate != null) {
             timelineDelegate.onRoundVolumeChange(f.floatValue());
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$0(Float f) {
+        this.audioVolume = f.floatValue();
+        TimelineDelegate timelineDelegate = this.delegate;
+        if (timelineDelegate != null) {
+            timelineDelegate.onAudioVolumeChange(f.floatValue());
         }
     }
 }

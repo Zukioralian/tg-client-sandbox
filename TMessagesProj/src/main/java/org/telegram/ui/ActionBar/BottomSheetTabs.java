@@ -1192,4 +1192,16 @@ public static void a(java.lang.Boolean p0) {
         }
         invalidate();
     }
+
+
+public static void f(boolean[] p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.ui.ActionBar.AlertDialog[] p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        org.telegram.ui.ActionBar.BottomSheetTabs.lambda$removeTab$3(p0, p1, p2, p3, p4);
+    }
+
+
+    public static /* synthetic */ void lambda$removeTab$3(boolean[] zArr, Utilities.Callback callback, AlertDialog[] alertDialogArr, AlertDialog alertDialog, int i) {
+        zArr[0] = true;
+        callback.run(Boolean.FALSE);
+        alertDialogArr[0].dismiss();
+    }
 }

@@ -13,7 +13,7 @@ public final class c81 implements oe5, Iterable, Closeable {
 
     public c81(DataHolder dataHolder) {
         this.a = dataHolder;
-        this.d = new Status(dataHolder.e, null, null, null);
+        this.d = new Status(dataHolder.getStatusCode(), null, null, null);
     }
 
     @Override // java.io.Closeable, java.lang.AutoCloseable
@@ -50,20 +50,18 @@ public final class c81 implements oe5, Iterable, Closeable {
             if (!this.b) {
                 DataHolder dataHolder = this.a;
                 vy8.h(dataHolder);
-                int i = dataHolder.l;
+                int i = dataHolder.getCount();
                 ArrayList arrayList = new ArrayList();
                 this.c = arrayList;
                 if (i > 0) {
                     arrayList.add(0);
-                    int b = this.a.b(0);
+                    int b = this.a.getWindowIndex(0);
                     DataHolder dataHolder2 = this.a;
-                    dataHolder2.c(0, "path");
-                    String string = dataHolder2.d[b].getString(0, dataHolder2.c.getInt("path"));
+                    String string = dataHolder2.getString("path", 0, b);
                     for (int i2 = 1; i2 < i; i2++) {
-                        int b2 = this.a.b(i2);
+                        int b2 = this.a.getWindowIndex(i2);
                         DataHolder dataHolder3 = this.a;
-                        dataHolder3.c(i2, "path");
-                        String string2 = dataHolder3.d[b2].getString(i2, dataHolder3.c.getInt("path"));
+                        String string2 = dataHolder3.getString("path", i2, b2);
                         if (string2 == null) {
                             StringBuilder sb = new StringBuilder(String.valueOf(i2).length() + 60 + String.valueOf(b2).length());
                             sb.append("Missing value for markerColumn: ");

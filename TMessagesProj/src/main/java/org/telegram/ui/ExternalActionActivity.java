@@ -702,4 +702,36 @@ public static void k(org.telegram.ui.ExternalActionActivity p0, org.telegram.tgn
         setResult(1, new Intent().putExtra("error", tL_error.text));
         finish();
     }
+
+
+public static void a(org.telegram.ui.ExternalActionActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.TLRPC.TL_error p2) {
+        p0.lambda$handleIntent$9(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$handleIntent$9(AlertDialog alertDialog, TLRPC.TL_error tL_error) {
+        try {
+            alertDialog.dismiss();
+            if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
+                AlertDialog showUpdateAppAlert = AlertsCreator.showUpdateAppAlert(this, LocaleController.getString(R.string.UpdateAppAlert), true);
+                if (showUpdateAppAlert != null) {
+                    showUpdateAppAlert.setOnDismissListener(new da(this, tL_error, (byte) 6));
+                    return;
+                } else {
+                    setResult(1, new Intent().putExtra("error", tL_error.text));
+                    finish();
+                    return;
+                }
+            }
+            if ("BOT_INVALID".equals(tL_error.text) || "PUBLIC_KEY_REQUIRED".equals(tL_error.text) || "PUBLIC_KEY_INVALID".equals(tL_error.text) || "SCOPE_EMPTY".equals(tL_error.text) || "PAYLOAD_EMPTY".equals(tL_error.text)) {
+                setResult(1, new Intent().putExtra("error", tL_error.text));
+                finish();
+            } else {
+                setResult(0);
+                finish();
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
 }

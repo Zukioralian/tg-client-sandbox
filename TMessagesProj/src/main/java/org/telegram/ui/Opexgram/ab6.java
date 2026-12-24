@@ -471,7 +471,7 @@ public final class ab6 extends u61 implements View.OnClickListener {
     public final void onClick(View view) {
         Object tag = view.getTag();
         if (tag instanceof CharSequence) {
-            this.r.o((CharSequence) tag);
+            this.r.setQuery((CharSequence) tag, false);
         }
     }
 }

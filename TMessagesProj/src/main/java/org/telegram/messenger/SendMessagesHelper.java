@@ -184,6 +184,9 @@ import org.telegram.ui.Opexgram.th1;
 import org.telegram.ui.Opexgram.v65;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
 
 public class SendMessagesHelper extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -13074,5 +13077,15 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         delayedMessage.performMediaUpload = true;
         performSendDelayedMessage(delayedMessage);
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateMessageMedia, delayedMessage.obj.messageOwner);
+    }
+
+
+    public /* synthetic */ void lambda$sendVote$35(MessageObject messageObject, String str, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            this.voteSendTime.k(messageObject.getPollId(), 0L);
+            getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            this.voteSendTime.k(messageObject.getPollId(), Long.valueOf(SystemClock.elapsedRealtime()));
+        }
+        AndroidUtilities.runOnUIThread(new fl5(this, str, runnable, (byte) 5));
     }
 }

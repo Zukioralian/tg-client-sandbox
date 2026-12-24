@@ -1063,4 +1063,9 @@ public static void n0(org.telegram.ui.Components.EditTextCaption p0, org.telegra
             AndroidUtilities.requestAdjustResize(activity, baseFragment.getClassGuid());
         }
     }
+
+
+public static void m0(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        org.telegram.ui.Gifts.AuctionBidSheet.lambda$showCustomPlaceABid$12(p0, p1);
+    }
 }

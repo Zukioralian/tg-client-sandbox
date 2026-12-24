@@ -57,7 +57,7 @@ public final /* synthetic */ class g75 implements Utilities.Callback {
                     try {
                         Intent intent = new Intent("android.intent.action.SEND");
                         intent.setType("image/png");
-                        intent.putExtra("android.intent.extra.STREAM", FileProvider.c(ApplicationLoader.applicationContext, ApplicationLoader.getApplicationId() + ".provider", file2));
+                        intent.putExtra("android.intent.extra.STREAM", FileProvider.getUriForFile(ApplicationLoader.applicationContext, ApplicationLoader.getApplicationId() + ".provider", file2));
                         intent.addFlags(1);
                         parentActivity.startActivity(Intent.createChooser(intent, LocaleController.getString(R.string.ShareFile)));
                         break;

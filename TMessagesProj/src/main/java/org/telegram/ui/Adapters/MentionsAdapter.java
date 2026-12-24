@@ -117,9 +117,9 @@ public class MentionsAdapter extends RecyclerListView.SelectionAdapter implement
     }
 
     public void onDelayedUsernameResults(ArrayList<TLObject> newResult, org.telegram.ui.Opexgram.m33 newMap) {
-        LongSparseArray<TLObject> resultMap = new LongSparseArray<>(newMap.size());
-        for (int i = 0, size = newMap.size(); i < size; i++) {
-            resultMap.put(newMap.keyAt(i), (TLObject) newMap.valueAt(i));
+        LongSparseArray<TLObject> resultMap = new LongSparseArray<>(newMap.m());
+        for (int i = 0, size = newMap.m(); i < size; i++) {
+            resultMap.put(newMap.j(i), (TLObject) newMap.n(i));
         }
         onDelayedUsernameResults(newResult, resultMap);
     }
@@ -2380,5 +2380,18 @@ public static void c(org.telegram.ui.Adapters.MentionsAdapter p0, java.lang.Stri
 
     public /* synthetic */ void lambda$searchServerStickers$1(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new mc3((byte) 8, (Object) this, (Object) tLObject, str));
+    }
+
+
+public static void h(org.telegram.ui.Adapters.MentionsAdapter p0, boolean[] p1, android.content.DialogInterface p2) {
+        p0.lambda$processFoundUser$4(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$processFoundUser$4(boolean[] zArr, DialogInterface dialogInterface) {
+        if (zArr[0]) {
+            return;
+        }
+        onLocationUnavailable();
     }
 }

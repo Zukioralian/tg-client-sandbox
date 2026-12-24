@@ -276,6 +276,7 @@ import org.telegram.ui.Opexgram.fk0;
 import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.bots.BotWebViewMenuContainer.ActionBarColorsAnimating;
 import org.telegram.ui.bots.BotWebViewMenuContainer.ActionBarColorsAnimating;
+import org.telegram.ui.bots.BotWebViewMenuContainer$ActionBarColorsAnimating;
 
 public class ChatAttachAlert extends AttachSheetDialog implements NotificationCenter.NotificationCenterDelegate, BottomSheet.BottomSheetDelegateInterface, FactorAnimator.Target {
 
@@ -9878,5 +9879,10 @@ public static void P0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
         if (baseFragment != null) {
             baseFragment.presentFragment(new PremiumPreviewFragment("caption_limit"));
         }
+    }
+
+
+    public /* synthetic */ void lambda$new$27(long j, Theme.ResourcesProvider resourcesProvider) {
+        trackScheduleDatePicker(AlertsCreator.createScheduleDatePickerDialog(getContext(), j, new fk0(this, (byte) 17), resourcesProvider));
     }
 }

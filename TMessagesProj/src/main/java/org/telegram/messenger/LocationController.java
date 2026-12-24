@@ -52,6 +52,8 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Opexgram.b03;
 import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.yz2;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.wr2;
 
 @SuppressLint("MissingPermission")
 public class LocationController extends BaseController implements NotificationCenter.NotificationCenterDelegate, ILocationServiceProvider.IAPIConnectionCallbacks, ILocationServiceProvider.IAPIOnConnectionFailedListener {
@@ -1518,6 +1520,79 @@ public class LocationController extends BaseController implements NotificationCe
         this.sharingLocationsUI.add(sharingLocationInfo2);
         this.sharingLocationsMapUI.put(sharingLocationInfo2.did, sharingLocationInfo2);
         startService();
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$update$8(SharingLocationInfo sharingLocationInfo) {
+        this.sharingLocationsUI.remove(sharingLocationInfo);
+        this.sharingLocationsMapUI.l(sharingLocationInfo.did);
+        if (this.sharingLocationsUI.isEmpty()) {
+            stopService();
+        }
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$loadLiveLocations$25(long j, TLObject tLObject) {
+        this.cacheRequests.e(j);
+        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+        int i = 0;
+        while (i < messages_messages.messages.size()) {
+            if (!(messages_messages.messages.get(i).media instanceof TLRPC.TL_messageMediaGeoLive)) {
+                messages_messages.messages.remove(i);
+                i--;
+            }
+            i++;
+        }
+        getMessagesStorage().putUsersAndChats(messages_messages.users, messages_messages.chats, true, true);
+        getMessagesController().putUsers(messages_messages.users, false);
+        getMessagesController().putChats(messages_messages.chats, false);
+        this.locationsCache.k(j, messages_messages.messages);
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsCacheChanged, Long.valueOf(j), Integer.valueOf(this.currentAccount));
+    }
+
+
+    public /* synthetic */ void lambda$broadcastLastKnownLocation$7(SharingLocationInfo sharingLocationInfo, int[] iArr, TLRPC.TL_messages_editMessage tL_messages_editMessage, TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = 1;
+        if (tL_error != null) {
+            if (tL_error.text.equals("MESSAGE_ID_INVALID")) {
+                this.sharingLocations.remove(sharingLocationInfo);
+                this.sharingLocationsMap.l(sharingLocationInfo.did);
+                saveSharingLocation(sharingLocationInfo, 1);
+                this.requests.delete(iArr[0]);
+                AndroidUtilities.runOnUIThread(new b03(this, sharingLocationInfo, b));
+                return;
+            }
+            return;
+        }
+        if ((tL_messages_editMessage.flags & 8) != 0) {
+            sharingLocationInfo.lastSentProximityMeters = tL_messages_editMessage.media.proximity_notification_radius;
+        }
+        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        boolean z = false;
+        for (int i = 0; i < updates.updates.size(); i++) {
+            TLRPC.Update update = updates.updates.get(i);
+            if (update instanceof TL_update.TL_updateEditMessage) {
+                sharingLocationInfo.messageObject.messageOwner = ((TL_update.TL_updateEditMessage) update).message;
+            } else if (update instanceof TL_update.TL_updateEditChannelMessage) {
+                sharingLocationInfo.messageObject.messageOwner = ((TL_update.TL_updateEditChannelMessage) update).message;
+            }
+            z = true;
+        }
+        if (z) {
+            saveSharingLocation(sharingLocationInfo, 0);
+        }
+        getMessagesController().lambda$processUpdates$396(updates, false);
+    }
+
+
+    public /* synthetic */ void lambda$removeSharingLocation$20(SharingLocationInfo sharingLocationInfo) {
+        this.sharingLocationsUI.remove(sharingLocationInfo);
+        this.sharingLocationsMapUI.l(sharingLocationInfo.did);
+        if (this.sharingLocationsUI.isEmpty()) {
+            stopService();
+        }
         NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
     }
 }

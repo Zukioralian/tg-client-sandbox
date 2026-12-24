@@ -3986,6 +3986,14 @@ public abstract class TextSelectionHelper<Cell extends TextSelectionHelper.Selec
             }
             return false;
         }
+
+        public static /* synthetic */ int lambda$getSelectedText$0(SpannableStringBuilder spannableStringBuilder, ReplaceCopyTextSpannable replaceCopyTextSpannable, ReplaceCopyTextSpannable replaceCopyTextSpannable2) {
+            return spannableStringBuilder.getSpanStart(replaceCopyTextSpannable2) - spannableStringBuilder.getSpanStart(replaceCopyTextSpannable);
+        }
+
+        public static /* synthetic */ int J(SpannableStringBuilder spannableStringBuilder, ReplaceCopyTextSpannable replaceCopyTextSpannable, ReplaceCopyTextSpannable replaceCopyTextSpannable2) {
+            return lambda$getSelectedText$0(spannableStringBuilder, replaceCopyTextSpannable, replaceCopyTextSpannable2);
+        }
     }
 
 

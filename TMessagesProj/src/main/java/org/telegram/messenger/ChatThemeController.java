@@ -31,6 +31,15 @@ import java.util.Iterator;
 import org.telegram.ui.Opexgram.o20;
 import org.telegram.ui.Opexgram.tk0;
 import org.telegram.ui.Opexgram.wr0;
+import org.telegram.ui.Opexgram.ab;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.ui.Opexgram.zr0;
+import org.telegram.messenger.Utilities;
 
 public class ChatThemeController extends BaseController {
 
@@ -962,5 +971,10 @@ public class ChatThemeController extends BaseController {
             arrayList3.add(emojiThemes);
         }
         AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) tl_chatThemes, (Object) arrayList3, (Object) arrayList, (Object) resultCallback, (byte) 12));
+    }
+
+
+    public /* synthetic */ void lambda$processUpdate$9(long j, TLRPC.UserFull userFull) {
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.userInfoDidLoad, Long.valueOf(j), userFull);
     }
 }

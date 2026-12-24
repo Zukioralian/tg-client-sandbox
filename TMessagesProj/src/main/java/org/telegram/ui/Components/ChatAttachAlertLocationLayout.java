@@ -2033,4 +2033,15 @@ public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLa
         public static /* synthetic */ boolean lambda$new$3(View view, MotionEvent motionEvent) {
         return true;
     }
+
+
+public static void n(org.telegram.ui.Components.ChatAttachAlertLocationLayout p0, org.telegram.tgnet.TLRPC.TL_messageMediaGeo p1, java.lang.Long p2, boolean p3, int p4, int p5) {
+        p0.lambda$new$4(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$new$4(TLRPC.TL_messageMediaGeo tL_messageMediaGeo, Long l, boolean z, int i, int i2) {
+        this.delegate.didSelectLocation(tL_messageMediaGeo, this.locationType, z, i, l.longValue());
+        this.parentAlert.dismiss(true);
+    }
 }

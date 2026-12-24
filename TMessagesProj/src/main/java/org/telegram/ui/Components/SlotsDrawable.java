@@ -543,4 +543,32 @@ public static void s(org.telegram.ui.Components.SlotsDrawable p0, int p1, org.te
         scheduleNextGetFrame();
         invalidateInternal();
     }
+
+
+    public /* synthetic */ void lambda$setDiceNumber$5() {
+        this.secondLoadingInBackground = false;
+        if (this.loadingInBackground || !this.destroyAfterLoading) {
+            return;
+        }
+        recycle(true);
+    }
+
+
+    public /* synthetic */ void lambda$setBaseDice$2() {
+        this.loadingInBackground = false;
+    }
+
+
+    public /* synthetic */ void lambda$setDiceNumber$7() {
+        this.secondLoadingInBackground = false;
+    }
+
+
+    public /* synthetic */ void lambda$setBaseDice$0() {
+        this.loadingInBackground = false;
+        if (this.secondLoadingInBackground || !this.destroyAfterLoading) {
+            return;
+        }
+        recycle(true);
+    }
 }

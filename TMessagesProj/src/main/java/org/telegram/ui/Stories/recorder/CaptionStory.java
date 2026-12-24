@@ -49,6 +49,14 @@ import org.telegram.ui.Components.RLottieDrawable;
 import org.telegram.ui.Components.SizeNotifierFrameLayout;
 import org.telegram.ui.Components.Text;
 import org.telegram.ui.Components.WaveDrawable;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Stories.recorder.CaptionContainerView;
+import org.telegram.ui.Stories.recorder.CaptionStory;
 
 public class CaptionStory extends CaptionContainerView {
 
@@ -860,5 +868,25 @@ public class CaptionStory extends CaptionContainerView {
             drawable.stop();
             drawable.setProgress(0);
         }
+    }
+
+
+public static void A(org.telegram.ui.Opexgram.m90 p0, int p1) {
+        org.telegram.ui.Stories.recorder.CaptionStory.lambda$new$3(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$new$3(Utilities.Callback callback, int i) {
+        callback.run(Integer.valueOf(i));
+    }
+
+
+public static void B(org.telegram.ui.Opexgram.m90 p0, int p1) {
+        org.telegram.ui.Stories.recorder.CaptionStory.lambda$new$4(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$new$4(Utilities.Callback callback, int i) {
+        callback.run(Integer.valueOf(i));
     }
 }

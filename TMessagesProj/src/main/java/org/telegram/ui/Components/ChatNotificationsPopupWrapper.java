@@ -549,4 +549,14 @@ public static void s(int p0, org.telegram.ui.Components.ChatNotificationsPopupWr
     public static /* synthetic */ void lambda$addAsItemOptions$15(int i, Utilities.Callback callback, boolean z, int i2, int i3) {
         AndroidUtilities.runOnUIThread(new bj(i2, i, (Object) callback, (byte) 2), 16L);
     }
+
+
+public static void k(org.telegram.ui.Components.ItemOptions p0, org.telegram.ui.ActionBar.Theme.ResourcesProvider p1, int p2, org.telegram.ui.Opexgram.sq0 p3) {
+        org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$addAsItemOptions$16(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$addAsItemOptions$16(ItemOptions itemOptions, Theme.ResourcesProvider resourcesProvider, int i, Utilities.Callback callback) {
+        AlertsCreator.createMuteForPickerDialog(itemOptions.getContext(), resourcesProvider, new yb(i, (Object) callback, (byte) 4));
+    }
 }

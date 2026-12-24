@@ -1,7 +1,6 @@
 package org.telegram.ui.Opexgram;
 import android.text.TextUtils;
 import androidx.car.app.navigation.model.Maneuver;
-import com.opexgram.core.OpexgramSecrets;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.util.Calendar;

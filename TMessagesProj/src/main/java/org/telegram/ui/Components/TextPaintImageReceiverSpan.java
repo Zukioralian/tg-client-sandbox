@@ -26,6 +26,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.web.WebInstantView;
 
 import java.util.Locale;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yz4;
 
 public class TextPaintImageReceiverSpan extends ReplacementSpan {
 
@@ -134,5 +137,17 @@ public class TextPaintImageReceiverSpan extends ReplacementSpan {
         }
         imageReceiver.draw(canvas);
         canvas.restore();
+    }
+
+
+public static void a(org.telegram.messenger.ImageReceiver p0, boolean p1, boolean p2, boolean p3) {
+        org.telegram.ui.Components.TextPaintImageReceiverSpan.lambda$new$0(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$new$0(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        if (imageReceiver.canInvertBitmap()) {
+            imageReceiver.setColorFilter(new ColorMatrixColorFilter(new float[]{-1.0f, 0.0f, 0.0f, 0.0f, 255.0f, 0.0f, -1.0f, 0.0f, 0.0f, 255.0f, 0.0f, 0.0f, -1.0f, 0.0f, 255.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f}));
+        }
     }
 }

@@ -71,6 +71,17 @@ import org.telegram.ui.Components.RLottieDrawable;
 import org.telegram.ui.Components.ScamDrawable;
 import org.telegram.ui.Components.Text;
 import org.telegram.ui.Stars.StarsIntroActivity;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.qg5;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.u40;
+import org.telegram.ui.Opexgram.wn;
+import org.telegram.messenger.ImageLocation;
+import org.telegram.tgnet.TLObject;
 
 public class ShareDialogCell extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -595,5 +606,20 @@ public class ShareDialogCell extends FrameLayout implements NotificationCenter.N
         public int getOpacity() {
             return PixelFormat.TRANSPARENT;
         }
+    }
+
+
+public static void b(org.telegram.ui.Cells.ShareDialogCell p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
+        p0.lambda$setTopic$1(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$setTopic$1(im1 im1Var, float f, float f2) {
+        float f3 = f / 1000.0f;
+        this.topicTextView.setAlpha(f3);
+        float f4 = 1.0f - f3;
+        this.nameTextView.setAlpha(f4);
+        this.topicTextView.setTranslationX(f4 * (-AndroidUtilities.dp(10.0f)));
+        this.nameTextView.setTranslationX(f3 * AndroidUtilities.dp(10.0f));
     }
 }

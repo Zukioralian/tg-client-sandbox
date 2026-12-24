@@ -3227,4 +3227,49 @@ public static void F0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet
         alertDialog.dismiss();
         boostChannel();
     }
+
+
+public static void y0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet p0, java.util.ArrayList p1, int p2, org.telegram.tgnet.TLRPC.TL_messages_inactiveChats p3) {
+        p0.lambda$loadInactiveChannels$26(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$loadInactiveChannels$26(ArrayList arrayList, int i, TLRPC.TL_messages_inactiveChats tL_messages_inactiveChats) {
+        int i2;
+        this.inactiveChatsSignatures.clear();
+        this.inactiveChats.clear();
+        this.inactiveChatsSignatures.addAll(arrayList);
+        for (int i3 = 0; i3 < i; i3++) {
+            this.inactiveChats.add(tL_messages_inactiveChats.chats.get(i3));
+        }
+        this.loading = false;
+        this.enterAnimator.showItemsAnimated(this.chatsTitleRow + 4);
+        int i4 = 0;
+        while (true) {
+            if (i4 >= this.recyclerListView.getChildCount()) {
+                i2 = 0;
+                break;
+            } else {
+                if (this.recyclerListView.getChildAt(i4) instanceof HeaderView) {
+                    i2 = this.recyclerListView.getChildAt(i4).getTop();
+                    break;
+                }
+                i4++;
+            }
+        }
+        updateRows();
+        if (this.headerRow >= 0 && i2 != 0) {
+            ((androidx.recyclerview.widget.f) this.recyclerListView.getLayoutManager()).scrollToPositionWithOffset(this.headerRow + 1, i2);
+        }
+        if (this.limitParams == null) {
+            this.limitParams = getLimitParams(this.type, this.currentAccount);
+        }
+        int max = Math.max(this.inactiveChats.size(), this.limitParams.defaultLimit);
+        LimitPreviewView limitPreviewView = this.limitPreviewView;
+        if (limitPreviewView != null) {
+            limitPreviewView.setIconValue(max, false);
+            this.limitPreviewView.setBagePosition(max / this.limitParams.premiumLimit);
+            this.limitPreviewView.startDelayedAnimation();
+        }
+    }
 }

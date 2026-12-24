@@ -65,6 +65,7 @@ import org.telegram.ui.Opexgram.my;
 import org.telegram.ui.Opexgram.o20;
 import org.telegram.ui.Opexgram.oz0;
 import org.telegram.messenger.Utilities;
+import org.telegram.ui.Opexgram.n20;
 
 public class FactCheckController {
 
@@ -726,5 +727,45 @@ public static void q(org.telegram.messenger.FactCheckController p0, org.telegram
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+    public /* synthetic */ void lambda$loadMissing$1(TLObject tLObject, TLRPC.TL_getFactCheck tL_getFactCheck, ArrayList arrayList, HashMap hashMap) {
+        ArrayList arrayList2 = new ArrayList();
+        if (tLObject instanceof Vector) {
+            ArrayList<T> arrayList3 = ((Vector) tLObject).objects;
+            for (int i = 0; i < arrayList3.size(); i++) {
+                if (arrayList3.get(i) instanceof TLRPC.TL_factCheck) {
+                    arrayList2.add((TLRPC.TL_factCheck) arrayList3.get(i));
+                }
+            }
+        }
+        HashMap hashMap2 = new HashMap();
+        for (int i2 = 0; i2 < Math.min(tL_getFactCheck.msg_id.size(), arrayList2.size()); i2++) {
+            Integer num = tL_getFactCheck.msg_id.get(i2);
+            num.intValue();
+            hashMap2.put(num, (TLRPC.TL_factCheck) arrayList2.get(i2));
+        }
+        int i3 = 0;
+        for (int i4 = 0; i4 < tL_getFactCheck.msg_id.size(); i4++) {
+            Key key = (Key) arrayList.get(i4);
+            Integer num2 = tL_getFactCheck.msg_id.get(i4);
+            num2.intValue();
+            TLRPC.TL_factCheck tL_factCheck = (TLRPC.TL_factCheck) hashMap2.get(num2);
+            Utilities.Callback callback = (Utilities.Callback) hashMap.get(key);
+            if (tL_factCheck != null && !tL_factCheck.need_check && callback != null) {
+                callback.run(tL_factCheck);
+                i3++;
+                this.loading.remove(key);
+            }
+        }
+        if (i3 > 0) {
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.factCheckLoaded, new Object[0]);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$loadMissing$2(TLRPC.TL_getFactCheck tL_getFactCheck, ArrayList arrayList, HashMap hashMap, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20(this, tLObject, tL_getFactCheck, arrayList, hashMap));
     }
 }

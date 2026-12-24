@@ -150,6 +150,7 @@ import org.telegram.ui.Components.Bulletin;
 import org.telegram.ui.Components.LinkSpanDrawable;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.StickersAlert;
+import org.telegram.ui.Opexgram.n20;
 
 public class StickersAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2986,5 +2987,14 @@ public static boolean N0(org.telegram.ui.ActionBar.AlertDialog.Builder p0, andro
 
     public /* synthetic */ void lambda$checkUrlAvailable$46(String str, TextView textView, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new v65(this, str, tL_error, tLObject, textView, (byte) 13));
+    }
+
+
+    public /* synthetic */ void lambda$new$4(Object obj, TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers, RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null || !FileRefController.isFileRefError(tL_error.text) || obj == null) {
+            requestDelegate.run(tLObject, tL_error);
+        } else {
+            FileRefController.getInstance(this.currentAccount).requestReference(obj, tL_messages_getAttachedStickers, requestDelegate);
+        }
     }
 }

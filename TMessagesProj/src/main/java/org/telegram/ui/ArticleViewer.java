@@ -280,6 +280,10 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PinchToZoomHelper;
 import org.telegram.ui.bots.BotSensors;
 import org.telegram.ui.Opexgram.yi;
+import org.telegram.ui.Opexgram.fj;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.vi;
+import org.telegram.ui.Opexgram.wi;
 
 public class ArticleViewer extends IArticleViewer implements NotificationCenter.NotificationCenterDelegate {
 
@@ -17331,5 +17335,15 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
         } else if (this.pages[0].getWebView() != null) {
             this.pages[0].getWebView().findNext(true);
         }
+    }
+
+
+public static void b(int p0, org.telegram.tgnet.TLRPC.Chat p1) {
+        org.telegram.ui.ArticleViewer.lambda$joinChannel$64(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$joinChannel$64(int i, TLRPC.Chat chat) {
+        MessagesController.getInstance(i).loadFullChat(chat.id, 0, true);
     }
 }

@@ -87,6 +87,9 @@ import java.util.Arrays;
 import java.util.Iterator;
 import org.telegram.messenger.LocaleController;
 import org.telegram.ui.OAuthSheet;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.oc;
+import org.telegram.ui.Opexgram.q92;
 
 public class OAuthSheet {
 
@@ -875,5 +878,28 @@ public static void s() {
         public static /* synthetic */ void lambda$handle$7(boolean[] zArr, BottomSheet bottomSheet, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
         zArr[0] = true;
         bottomSheet.lambda$new$0();
+    }
+
+
+public static void x(boolean[] p0, org.telegram.ui.web.BotWebViewContainer p1, org.telegram.tgnet.TLRPC.TL_messages_requestUrlAuth p2, int p3) {
+        org.telegram.ui.OAuthSheet.lambda$handle$24(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$handle$24(boolean[] zArr, BotWebViewContainer botWebViewContainer, TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, int i) {
+        showing = null;
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        if (botWebViewContainer != null) {
+            botWebViewContainer.notifyEvent("oauth_result_failed", BotWebViewContainer.obj());
+        }
+        if (tL_messages_requestUrlAuth == null || TextUtils.isEmpty(tL_messages_requestUrlAuth.url)) {
+            return;
+        }
+        TLRPC.TL_messages_declineUrlAuth tL_messages_declineUrlAuth = new TLRPC.TL_messages_declineUrlAuth();
+        tL_messages_declineUrlAuth.url = tL_messages_requestUrlAuth.url;
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_declineUrlAuth, null);
     }
 }

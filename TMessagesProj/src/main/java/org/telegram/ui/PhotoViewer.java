@@ -25026,4 +25026,13 @@ public static void I0(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 
     public static /* synthetic */ void lambda$sendPressed$90(AlertDialog alertDialog, int i) {
     }
+
+
+public static void o() {
+        org.telegram.ui.PhotoViewer.lambda$setParentActivity$55();
+    }
+
+
+    public static /* synthetic */ void lambda$setParentActivity$55() {
+    }
 }

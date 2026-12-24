@@ -2400,4 +2400,9 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
             BulletinFactory.createMuteBulletin(this.fragment, 4, 0, this.resourcesProvider).show();
         }
     }
+
+
+public static void o(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        org.telegram.ui.Components.TopicsTabsView.lambda$deleteTopics$21(p0, p1);
+    }
 }

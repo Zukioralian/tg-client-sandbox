@@ -198,7 +198,7 @@ public final class id1 implements tk3 {
                 List list2 = list;
                 sj2 sj2Var2 = sj2Var;
                 sd3 a3 = td3Var2.a();
-                wy8.p((qd3Var2.b == null || qd3Var2.a != null) ? z : i);
+                wy8.p(qd3Var2.b == null || qd3Var2.a != null);
                 ud3 ud3Var3 = uri2 != null ? new ud3(uri2, str, qd3Var2.a != null ? new rd3(qd3Var2) : uri, ld3Var, list2, str2, sj2Var2, j) : uri;
                 if (str4 == null) {
                     str4 = "";
@@ -248,8 +248,8 @@ public final class id1 implements tk3 {
                     sd3 sd3Var = new sd3();
                     vd3 vd3Var3 = vd3.d;
                     Uri parse = uri4 == null ? uri : Uri.parse(uri4);
-                    wy8.p((qd3Var4.b == null || qd3Var4.a != null) ? z : i);
-                    zd3 zd3Var3 = new zd3("", new pd3(nd3Var), parse != null ? new ud3(parse, null, qd3Var4.a != null ? new rd3(qd3Var4) : uri, null, list3, null, gb5Var, -9223372036854775807L) : uri, new td3(sd3Var), he3.M, vd3Var3);
+                    wy8.p(qd3Var4.b == null || qd3Var4.a != null);
+                    zd3 zd3Var3 = new zd3("", new pd3(nd3Var), parse != null ? new ud3(parse, null, qd3Var4.a != null ? new rd3(qd3Var4) : null, null, list3, null, gb5Var, -9223372036854775807L) : null, new td3(sd3Var), he3.M, vd3Var3);
                     zd3Var3.b.getClass();
                     wk3VarArr[i3] = new k45(zd3Var3, ni3Var, gs4Var, diVar.x(zd3Var3), kf9Var, 1048576, t02Var2);
                 }

@@ -282,6 +282,7 @@ import org.telegram.ui.GroupCallActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PinchToZoomHelper;
 import org.webrtc.MediaStreamTrack;
+import org.telegram.ui.Opexgram.jc2;
 
 public class GroupCallActivity extends BottomSheet implements NotificationCenter.NotificationCenterDelegate, VoIPService.StateListener, FactorAnimator.Target {
 
@@ -10862,5 +10863,62 @@ public static void s1(org.telegram.ui.GroupCallActivity p0, int p1, boolean p2, 
         conferenceCall.kick(user2.id);
         this.call.addKickedUser(user2.id);
         getUndoView().showWithAction(0L, 102, user2, (Object) null, (Runnable) null, (Runnable) null);
+    }
+
+
+    public /* synthetic */ void lambda$new$22(long j, HashSet hashSet, AtomicInteger atomicInteger, int i, ChatObject.Call call, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TLRPC.Updates) {
+            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+            MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396(updates, false);
+            AndroidUtilities.runOnUIThread(new nd((Object) this, (Object) updates, j, (byte) 11));
+        } else if (tL_error != null && "USER_PRIVACY_RESTRICTED".equalsIgnoreCase(tL_error.text)) {
+            hashSet.add(Long.valueOf(j));
+        }
+        if (atomicInteger.incrementAndGet() != i || hashSet.isEmpty()) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(new ui1(this, hashSet, call, str));
+    }
+
+
+    public /* synthetic */ void lambda$new$17(TLRPC.Updates updates, long j) {
+        TLRPC.Update update = updates.update;
+        int i = 0;
+        if (update instanceof TL_update.TL_updateNewMessage) {
+            TLRPC.Message message = ((TL_update.TL_updateNewMessage) update).message;
+            if (message != null && (message.action instanceof TLRPC.TL_messageActionConferenceCall)) {
+                i = message.id;
+            }
+        } else if (update instanceof TL_update.TL_updateMessageID) {
+            i = ((TL_update.TL_updateMessageID) update).id;
+        } else if (updates.updates != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= updates.updates.size()) {
+                    break;
+                }
+                TLRPC.Update update2 = updates.updates.get(i2);
+                if (update2 instanceof TL_update.TL_updateNewMessage) {
+                    TLRPC.Message message2 = ((TL_update.TL_updateNewMessage) update2).message;
+                    if (message2 != null && (message2.action instanceof TLRPC.TL_messageActionConferenceCall)) {
+                        i = message2.id;
+                        break;
+                    }
+                    i2++;
+                } else {
+                    if (update2 instanceof TL_update.TL_updateMessageID) {
+                        i = ((TL_update.TL_updateMessageID) update2).id;
+                        break;
+                    }
+                    i2++;
+                }
+            }
+        }
+        ChatObject.Call call = this.call;
+        if (call == null || i == 0) {
+            return;
+        }
+        call.invitedUsersMessageIds.put(Long.valueOf(j), ChatObject.Call.InvitedUser.make(i));
+        applyCallParticipantUpdates(true);
     }
 }

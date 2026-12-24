@@ -2247,4 +2247,44 @@ public static void Z(org.telegram.ui.ChannelMonetizationLayout p0, java.util.Arr
         }
         AndroidUtilities.runOnUIThread(new hd0(this, (byte) 4), 1000L);
     }
+
+
+    public /* synthetic */ void lambda$new$12() {
+        this.starsAdsButton.setLoading(false);
+    }
+
+
+    public /* synthetic */ void lambda$applyStarsStats$30() {
+        this.progress.setVisibility(8);
+    }
+
+
+    public /* synthetic */ void lambda$sendCpmUpdate$38() {
+        this.initialSwitchOffValue = this.switchOffValue;
+    }
+
+
+    public /* synthetic */ void lambda$initLevel$33() {
+        this.progress.setVisibility(8);
+    }
+
+
+    public /* synthetic */ void lambda$new$1() {
+        Browser.openUrl(getContext(), LocaleController.getString(R.string.MonetizationBalanceInfoLink));
+    }
+
+
+    public /* synthetic */ void lambda$new$3() {
+        Browser.openUrl(getContext(), LocaleController.getString(R.string.MonetizationStarsInfoLink));
+    }
+
+
+public static void t(org.telegram.ui.ChannelMonetizationLayout p0, android.content.Context p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$new$14(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$new$14(Context context, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new wb0(this, tLObject, context, (byte) 6));
+    }
 }

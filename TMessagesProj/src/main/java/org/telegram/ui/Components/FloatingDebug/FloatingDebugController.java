@@ -7,6 +7,7 @@ import android.widget.FrameLayout;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.Components.AnimationProperties;
 import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Opexgram.vy1;
 
 public class FloatingDebugController {
     private static FloatingDebugView debugView;
@@ -84,5 +85,11 @@ public class FloatingDebugController {
         SIMPLE,
         HEADER,
         SEEKBAR
+    }
+
+
+    public static /* synthetic */ void lambda$setActive$0(LaunchActivity launchActivity) {
+        launchActivity.getMainContainerFrameLayout().removeView(debugView);
+        debugView = null;
     }
 }

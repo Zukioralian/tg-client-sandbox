@@ -2330,4 +2330,9 @@ public static void w(org.telegram.ui.Wallet.WalletSendEnterAmount p0, org.telegr
         this.introProgress = f;
         updateIntroGeometry();
     }
+
+
+public static void r(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        org.telegram.ui.Wallet.WalletSendEnterAmount.lambda$openAddCommentAlert$17(p0, p1);
+    }
 }

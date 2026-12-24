@@ -11,12 +11,12 @@ public abstract class x71 {
         vy8.h(dataHolder);
         this.a = dataHolder;
         boolean z = false;
-        if (i >= 0 && i < dataHolder.l) {
+        if (i >= 0 && i < dataHolder.getCount()) {
             z = true;
         }
         vy8.k(z);
         this.b = i;
-        this.c = dataHolder.b(i);
+        this.c = dataHolder.getWindowIndex(i);
     }
 
     public final boolean equals(Object obj) {

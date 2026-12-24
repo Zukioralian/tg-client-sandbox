@@ -65,6 +65,14 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.WeakHashMap;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.d9;
+import org.telegram.ui.Opexgram.k0;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.z9;
+import java.util.Iterator;
+import org.telegram.ui.bots.BotLocation;
 
 public class BotLocation {
 
@@ -570,4 +578,98 @@ public class BotLocation {
         instances.clear();
     }
 
+
+
+public static void b(org.telegram.ui.bots.BotLocation p0, java.lang.Runnable p1, int[] p2) {
+        p0.lambda$setGranted$1(p1, p2);
+    }
+
+
+public static void d(android.app.Activity p0, boolean[] p1, org.telegram.messenger.Utilities.Callback2 p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        org.telegram.ui.bots.BotLocation.lambda$request$4(p0, p1, p2, p3, p4);
+    }
+
+
+public static void g(org.telegram.ui.bots.BotLocation p0, boolean[] p1, org.telegram.messenger.Utilities.Callback2 p2, android.content.DialogInterface p3) {
+        p0.lambda$request$8(p1, p2, p3);
+    }
+
+
+public static void c(org.telegram.ui.bots.BotLocation p0, org.telegram.messenger.Utilities.Callback2 p1, int[] p2) {
+        p0.lambda$request$5(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$setGranted$1(Runnable runnable, int[] iArr) {
+        boolean z = false;
+        for (int i : iArr) {
+            if (i == 0) {
+                z = true;
+            }
+        }
+        this.requested = z;
+        this.granted = z;
+        save();
+        Iterator<Runnable> it = this.listeners.iterator();
+        while (it.hasNext()) {
+            it.next().run();
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$request$4(Activity activity, boolean[] zArr, Utilities.Callback2 callback2, AlertDialog alertDialog, int i) {
+        try {
+            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.parse("package:" + ApplicationLoader.applicationContext.getPackageName()));
+            activity.startActivity(intent);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        zArr[0] = true;
+        if (callback2 != null) {
+            Boolean bool = Boolean.FALSE;
+            callback2.run(bool, bool);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$request$8(boolean[] zArr, Utilities.Callback2 callback2, DialogInterface dialogInterface) {
+        if (zArr[0]) {
+            return;
+        }
+        this.requested = true;
+        this.granted = false;
+        save();
+        Iterator<Runnable> it = this.listeners.iterator();
+        while (it.hasNext()) {
+            it.next().run();
+        }
+        zArr[0] = true;
+        if (callback2 != null) {
+            callback2.run(Boolean.TRUE, Boolean.FALSE);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$request$5(Utilities.Callback2 callback2, int[] iArr) {
+        boolean z = false;
+        for (int i : iArr) {
+            if (i == 0) {
+                z = true;
+            }
+        }
+        this.requested = true;
+        this.granted = true;
+        save();
+        Iterator<Runnable> it = this.listeners.iterator();
+        while (it.hasNext()) {
+            it.next().run();
+        }
+        if (callback2 != null) {
+            callback2.run(Boolean.TRUE, Boolean.valueOf(z));
+        }
+    }
 }

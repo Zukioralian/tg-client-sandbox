@@ -169,6 +169,52 @@ import java.util.Objects;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.core.BitwiseUtils;
+import android.util.Property;
+import org.telegram.ui.Opexgram.aa4;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.bx6;
+import org.telegram.ui.Opexgram.cn1;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.hx6;
+import org.telegram.ui.Opexgram.i80;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.iw7;
+import org.telegram.ui.Opexgram.jq4;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oi7;
+import org.telegram.ui.Opexgram.oj1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.rv5;
+import org.telegram.ui.Opexgram.s47;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.uo1;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xl4;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.Iterator;
+import java.util.WeakHashMap;
+import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.EmojiView;
+import org.telegram.ui.Components.PagerSlidingTabStrip;
+import org.telegram.ui.Components.RecyclerAnimationScrollHelper;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.ScrollSlidingTabStrip;
+import org.telegram.ui.Components.StickerCategoriesListView;
+import org.telegram.ui.Components.TrendingStickersLayout;
+import org.telegram.ui.Components.UItem;
 
 @SuppressLint("ViewConstructor")
 public class EmojiView extends FrameLayout implements
@@ -10477,5 +10523,25 @@ public class EmojiView extends FrameLayout implements
 
         public /* synthetic */ void lambda$showStickerBanHint$22(boolean z, boolean z2) {
         showStickerBanHint(false, z, z2);
+    }
+
+
+public static void s(org.telegram.ui.Components.EmojiView p0, int p1) {
+        p0.lambda$postBackspaceRunnable$19(p1);
+    }
+
+
+    public /* synthetic */ void lambda$postBackspaceRunnable$19(int i) {
+        if (this.backspacePressed) {
+            EmojiViewDelegate emojiViewDelegate = this.delegate;
+            if (emojiViewDelegate != null && emojiViewDelegate.onBackspace()) {
+                try {
+                    this.backspaceButton.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+            this.backspaceOnce = true;
+            postBackspaceRunnable(Math.max(50, i - 100));
+        }
     }
 }

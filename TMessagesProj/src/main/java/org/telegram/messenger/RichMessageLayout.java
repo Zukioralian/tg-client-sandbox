@@ -3169,32 +3169,34 @@ public class RichMessageLayout {
 
         private void scheduleLongPress() {
             cancelLongPress();
-            longPressRunnable = () -> {
-                longPressRunnable = null;
-                if (pressedButtonSpan != null) {
-                    longPressFired = true;
-                    if (view != null) {
-                        try {
-                            view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
-                        } catch (Exception ignore) {}
-                    }
-                    pressedButtonSpan.didPress(root.getCell(), root.getDelegate(), true);
-                    return;
-                }
-                if (pressedLink == null) return;
+            longPressRunnable = this::lambda$scheduleLongPress$2;
+            AndroidUtilities.runOnUIThread(longPressRunnable, ViewConfiguration.getLongPressTimeout());
+        }
+
+        public /* synthetic */ void lambda$scheduleLongPress$2() {
+            longPressRunnable = null;
+            if (pressedButtonSpan != null) {
                 longPressFired = true;
                 if (view != null) {
                     try {
                         view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
                     } catch (Exception ignore) {}
                 }
-                dispatchLinkClick(pressedLink, true);
-                if (linkCollector != null) {
-                    linkCollector.clear();
-                }
-                pressedLinkDrawable = null;
-            };
-            AndroidUtilities.runOnUIThread(longPressRunnable, ViewConfiguration.getLongPressTimeout());
+                pressedButtonSpan.didPress(root.getCell(), root.getDelegate(), true);
+                return;
+            }
+            if (pressedLink == null) return;
+            longPressFired = true;
+            if (view != null) {
+                try {
+                    view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                } catch (Exception ignore) {}
+            }
+            dispatchLinkClick(pressedLink, true);
+            if (linkCollector != null) {
+                linkCollector.clear();
+            }
+            pressedLinkDrawable = null;
         }
 
         private void cancelLongPress() {
@@ -4999,6 +5001,12 @@ public class RichMessageLayout {
             }
             return super.onTouchEvent(event);
         }
+
+        public static /* synthetic */ void lambda$new$0(RichMessageLayout richMessageLayout) {
+            if (richMessageLayout.delegate != null) {
+                richMessageLayout.delegate.didPressAppUpdateButton();
+            }
+        }
     }
 
     /* * */
@@ -5202,6 +5210,10 @@ public class RichMessageLayout {
             if (view != null) {
                 view.invalidate();
             }
+        }
+
+        public static void c(RichButtonRowBlock richButtonRowBlock) {
+            richButtonRowBlock.invalidate();
         }
 
         private void setPressedButton(RichButton button) {
@@ -5857,6 +5869,10 @@ public class RichMessageLayout {
             if (v != null) {
                 v.invalidate();
             }
+        }
+
+        public static void a(RichButtonSpan richButtonSpan) {
+            richButtonSpan.invalidate();
         }
 
         public RichButton getButton() {

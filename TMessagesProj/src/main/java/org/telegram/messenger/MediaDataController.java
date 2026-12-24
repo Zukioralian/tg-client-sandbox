@@ -178,6 +178,7 @@ import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.q92;
 import org.telegram.ui.Opexgram.r62;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
 
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {
@@ -11529,6 +11530,71 @@ public class MediaDataController extends BaseController {
     public static /* synthetic */ void lambda$loadStickers$92(Utilities.Callback callback, ArrayList arrayList) {
         if (callback != null) {
             callback.run(arrayList);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$updateBotInfo$204(TL_update.TL_updateBotCommands tL_updateBotCommands, long j) {
+        try {
+            TL_bots.BotInfo loadBotInfoInternal = loadBotInfoInternal(tL_updateBotCommands.bot_id, j);
+            if (loadBotInfoInternal != null) {
+                loadBotInfoInternal.commands = tL_updateBotCommands.commands;
+            }
+            SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("REPLACE INTO bot_info_v2 VALUES(?, ?, ?)");
+            executeFast.requery();
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(loadBotInfoInternal.getObjectSize());
+            loadBotInfoInternal.serializeToStream(nativeByteBuffer);
+            executeFast.bindLong(1, loadBotInfoInternal.user_id);
+            executeFast.bindLong(2, j);
+            executeFast.bindByteBuffer(3, nativeByteBuffer);
+            executeFast.step();
+            nativeByteBuffer.reuse();
+            executeFast.dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$savePinnedMessages$166(ArrayList arrayList, long j) {
+        try {
+            getMessagesStorage().getDatabase().beginTransaction();
+            SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("REPLACE INTO chat_pinned_v2 VALUES(?, ?, ?)");
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                TLRPC.Message message = (TLRPC.Message) arrayList.get(i);
+                MessageObject.normalizeFlags(message);
+                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(message.getObjectSize());
+                message.serializeToStream(nativeByteBuffer);
+                executeFast.requery();
+                executeFast.bindLong(1, j);
+                executeFast.bindInteger(2, message.id);
+                executeFast.bindByteBuffer(3, nativeByteBuffer);
+                executeFast.step();
+                nativeByteBuffer.reuse();
+            }
+            executeFast.dispose();
+            getMessagesStorage().getDatabase().commitTransaction();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$putBotInfo$203(TL_bots.BotInfo botInfo, long j) {
+        try {
+            SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("REPLACE INTO bot_info_v2 VALUES(?, ?, ?)");
+            executeFast.requery();
+            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(botInfo.getObjectSize());
+            botInfo.serializeToStream(nativeByteBuffer);
+            executeFast.bindLong(1, botInfo.user_id);
+            executeFast.bindLong(2, j);
+            executeFast.bindByteBuffer(3, nativeByteBuffer);
+            executeFast.step();
+            nativeByteBuffer.reuse();
+            executeFast.dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
         }
     }
 }

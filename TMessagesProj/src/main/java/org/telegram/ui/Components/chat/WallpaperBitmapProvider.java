@@ -16,6 +16,8 @@ import org.telegram.utils.glass.source.GlassSourceBitmap;
 import org.telegram.utils.glass.source.GlassSourceColor;
 import org.telegram.utils.glass.source.GlassSourceWrapped;
 import org.telegram.ui.Components.blur3.utils.BitmapMemoizedMetadata;
+import org.telegram.ui.Opexgram.c37;
+import org.telegram.ui.Opexgram.le6;
 
 public class WallpaperBitmapProvider {
 
@@ -141,4 +143,14 @@ public class WallpaperBitmapProvider {
         return Utilities.averageBitmapColor(bitmap, 0, top, width, height);
     }
 
+
+
+public static int c(android.graphics.Bitmap p0) {
+        return org.telegram.ui.Components.chat.WallpaperBitmapProvider.averageBottomColor(p0);
+    }
+
+
+public static android.graphics.Bitmap a(android.graphics.Bitmap p0) {
+        return org.telegram.ui.Components.chat.WallpaperBitmapProvider.blurBitmap(p0);
+    }
 }

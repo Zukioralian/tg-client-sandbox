@@ -1995,4 +1995,19 @@ public static void u(org.telegram.ui.GroupCreateActivity p0, org.telegram.tgnet.
             this.searchField.editText.setText((CharSequence) null);
         }
     }
+
+
+public static void r(org.telegram.ui.GroupCreateActivity p0, org.telegram.ui.Cells.CheckBoxCell[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$onDonePressed$16(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$onDonePressed$16(CheckBoxCell[] checkBoxCellArr, AlertDialog alertDialog, int i) {
+        int i2 = 0;
+        CheckBoxCell checkBoxCell = checkBoxCellArr[0];
+        if (checkBoxCell != null && checkBoxCell.isChecked()) {
+            i2 = 100;
+        }
+        onAddToGroupDone(i2);
+    }
 }

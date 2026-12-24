@@ -57,6 +57,7 @@ import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.ResultCallback;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_stars;
@@ -67,6 +68,7 @@ import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.EmojiThemes;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Opexgram.wb0;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.ActionBar.ThemeColors;
 import org.telegram.ui.ActionBar.ThemeDescription;
@@ -1250,6 +1252,28 @@ public class ChatThemeBottomSheet extends BottomSheet implements NotificationCen
             if (position == selectedItemPosition) {
                 selectedViewRef = new WeakReference<>(view);
             }
+        }
+
+        public void lambda$parseTheme$0(TLObject tLObject, Theme.ThemeInfo themeInfo) {
+            if (!(tLObject instanceof TLRPC.TL_wallPaper)) {
+                themeInfo.badWallpaper = true;
+                return;
+            }
+            TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) tLObject;
+            String attachFileName = FileLoader.getAttachFileName(wallPaper.document);
+            if (this.loadingThemes.containsKey(attachFileName)) {
+                return;
+            }
+            this.loadingThemes.put(attachFileName, themeInfo);
+            FileLoader.getInstance(themeInfo.account).loadFile(wallPaper.document, wallPaper, 1, 1);
+        }
+
+        public void lambda$parseTheme$1(Theme.ThemeInfo themeInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
+            AndroidUtilities.runOnUIThread(new wb0(this, tLObject, themeInfo, (byte) 25));
+        }
+
+        public static void a(Adapter adapter, TLObject tLObject, Theme.ThemeInfo themeInfo) {
+            adapter.lambda$parseTheme$0(tLObject, themeInfo);
         }
 
         private boolean parseTheme(Theme.ThemeInfo themeInfo) {

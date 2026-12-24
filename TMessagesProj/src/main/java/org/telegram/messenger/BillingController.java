@@ -637,9 +637,9 @@ public class BillingController implements PurchasesUpdatedListener, BillingClien
         StringBuilder sb = new StringBuilder("BillingController consumeGiftPurchase ");
         sb.append(inputStorePaymentPurpose);
         sb.append(" ");
-        sb.append(purchase.a());
+        sb.append(purchase.getOrderId());
         sb.append(" ");
-        sb.append(purchase.b());
+        sb.append(purchase.getPurchaseToken());
         sb.append(" done: ");
         int i = kwVar.a;
         sb.append(i == 0 ? "OK" : Integer.valueOf(i));

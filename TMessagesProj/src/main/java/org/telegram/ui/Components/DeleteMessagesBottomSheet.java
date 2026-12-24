@@ -1379,4 +1379,14 @@ public static void M0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, j
         onRestrictionsChanged();
         universalAdapter.update(true);
     }
+
+
+public static void I0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, int[] p1, org.telegram.tgnet.TLObject p2, int p3) {
+        p0.lambda$getTitle$4(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$getTitle$4(int[] iArr, TLObject tLObject, int i) {
+        iArr[0] = iArr[0] + this.participantMessageCounts[i];
+    }
 }

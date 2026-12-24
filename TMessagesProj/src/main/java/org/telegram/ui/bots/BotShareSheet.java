@@ -77,6 +77,8 @@ import org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController
 import org.telegram.ui.PinchToZoomHelper;
 import org.telegram.ui.TopicsFragment;
 import org.telegram.ui.bots.BotShareSheet;
+import org.telegram.ui.Opexgram.g10;
+import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
 
 public class BotShareSheet extends BottomSheetWithRecyclerListView {
 
@@ -789,5 +791,10 @@ public class BotShareSheet extends BottomSheetWithRecyclerListView {
             NotificationCenter.getInstance(i).removeObserver(notificationCenterDelegateArr[0], NotificationCenter.didReceivedWebpagesInUpdates);
             notificationCenterDelegateArr[0] = null;
         }
+    }
+
+
+    public static /* synthetic */ void lambda$share$6(int i, AlertDialog alertDialog, Context context, long j, Theme.ResourcesProvider resourcesProvider, Runnable runnable, Utilities.Callback2 callback2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new j10(tLObject, i, alertDialog, context, j, resourcesProvider, runnable, callback2));
     }
 }

@@ -163,7 +163,9 @@ public final class ws0 implements t71, qy3, ys1, zs1, OnFailureListener {
 
     @Override // t71
     public final c85 p(long j) {
-        return new c85(null, ((ct0) this.c).c[(int) j], r6.b[r7]);
+        ct0 ct0Var = (ct0) this.c;
+        int i = (int) j;
+        return new c85(null, ct0Var.c[i], ct0Var.b[i]);
     }
 
     public final int q(int i) {

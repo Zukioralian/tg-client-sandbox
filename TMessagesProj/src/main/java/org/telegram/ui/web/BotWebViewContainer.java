@@ -210,6 +210,7 @@ import org.telegram.ui.TopicsFragment;
 import org.telegram.ui.web.BotWebViewContainer;
 import org.telegram.ui.web.BrowserHistory;
 import org.telegram.ui.web.WebMetadataCache;
+import org.telegram.ui.Opexgram.n20;
 
 public abstract class BotWebViewContainer extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
     private final static String DURGER_KING_USERNAME = "DurgerKingBot";
@@ -5733,5 +5734,29 @@ public static void J(org.telegram.ui.web.BotWebViewContainer p0, java.lang.Runna
 
     public /* synthetic */ void lambda$onEventReceived$16(String[] strArr, AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20(tLObject, tL_error, alertDialog, this, strArr));
+    }
+
+
+    public /* synthetic */ void lambda$onWebEventReceived$6(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String str, String str2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dw(this, tLObject, tL_messages_requestUrlAuth, str, tL_error, str2, (byte) 1));
+    }
+
+
+public static void h0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ActionBar.AlertDialog p2, org.telegram.ui.web.BotWebViewContainer p3, java.lang.String[] p4) {
+        p3.lambda$onEventReceived$15(p0, p4, p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$onEventReceived$15(TLObject tLObject, String[] strArr, TLRPC.TL_error tL_error, AlertDialog alertDialog) {
+        if (tLObject != null) {
+            strArr[0] = "allowed";
+            if (tLObject instanceof TLRPC.Updates) {
+                MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            }
+        }
+        if (tL_error != null) {
+            unknownError(tL_error.text);
+        }
+        alertDialog.dismiss();
     }
 }

@@ -625,4 +625,18 @@ public class BusinessLinksActivity extends UniversalFragment implements Notifica
         AndroidUtilities.addToClipboard(tL_businessChatLink.link);
         BulletinFactory.of(LaunchActivity.getLastFragment()).createCopyLinkBulletin().show();
     }
+
+
+public static void k(android.view.View p0, org.telegram.ui.Components.EditTextBoldCursor p1, java.lang.Runnable p2) {
+        org.telegram.ui.Business.BusinessLinksActivity.lambda$openRenameAlert$5(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$openRenameAlert$5(View view, EditTextBoldCursor editTextBoldCursor, Runnable runnable) {
+        if (view != null) {
+            view.requestFocus();
+        }
+        AndroidUtilities.hideKeyboard(editTextBoldCursor);
+        AndroidUtilities.runOnUIThread(runnable, 80L);
+    }
 }

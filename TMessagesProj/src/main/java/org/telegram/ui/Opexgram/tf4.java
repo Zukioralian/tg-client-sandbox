@@ -2,7 +2,6 @@ package org.telegram.ui.Opexgram;
 import android.content.SharedPreferences;
 import android.os.SystemClock;
 import androidx.car.app.navigation.model.Maneuver;
-import com.opexgram.core.OpexgramSecrets;
 import java.io.File;
 import java.util.HashSet;
 import java.util.Iterator;

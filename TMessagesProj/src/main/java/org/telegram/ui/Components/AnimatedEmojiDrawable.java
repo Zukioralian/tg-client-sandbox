@@ -46,6 +46,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.Vector;
+import org.telegram.ui.Opexgram.xd;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.SelectAnimatedEmojiDialog;
 import org.telegram.ui.Stars.StarsReactionsSheet;
@@ -341,6 +342,32 @@ public class AnimatedEmojiDrawable extends Drawable {
                     }
                 }
             })));
+        }
+
+        public void lambda$loadFromServer$4(ArrayList arrayList, TLObject tLObject) {
+            HashSet hashSet = new HashSet(arrayList);
+            if (tLObject instanceof Vector) {
+                ArrayList<Object> arrayList2 = ((Vector) tLObject).objects;
+                putToStorage(arrayList2);
+                processDocuments(arrayList2);
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    if (arrayList2.get(i) instanceof TLRPC.Document) {
+                        hashSet.remove(Long.valueOf(((TLRPC.Document) arrayList2.get(i)).id));
+                    }
+                }
+                if (hashSet.isEmpty()) {
+                    return;
+                }
+                loadFromServer(new ArrayList(hashSet));
+            }
+        }
+
+        public void lambda$loadFromServer$5(ArrayList arrayList, TLObject tLObject) {
+            AndroidUtilities.runOnUIThread(new xd(this, arrayList, tLObject, (byte) 1));
+        }
+
+        public void lambda$loadFromServer$6(ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error) {
+            NotificationCenter.getInstance(this.currentAccount).doOnIdle(new xd(this, arrayList, tLObject, (byte) 0));
         }
 
         private void putToStorage(ArrayList<Object> objects) {

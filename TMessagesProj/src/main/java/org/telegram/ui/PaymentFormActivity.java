@@ -5571,4 +5571,24 @@ public static void O(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
             sendSavePassword(z);
         }
     }
+
+
+    public /* synthetic */ void lambda$sendData$58(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new mt4(this, tLObject, (byte) 0));
+    }
+
+
+    public /* synthetic */ void lambda$sendSavePassword$42(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new os4(this, tL_error, (byte) 5));
+    }
+
+
+    public /* synthetic */ void lambda$sendData$63(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new mt4(this, tLObject, (byte) 2));
+    }
+
+
+    public /* synthetic */ void lambda$loadPasswordInfo$35(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new lt4(this, tL_error, tLObject, (byte) 0));
+    }
 }

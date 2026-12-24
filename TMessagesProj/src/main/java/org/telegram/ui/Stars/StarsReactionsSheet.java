@@ -2310,4 +2310,18 @@ public static void l0(org.telegram.ui.Stars.StarsReactionsSheet p0, org.telegram
             MessagesStorage.getInstance(this.currentAccount).putMessages(new ArrayList<>(Arrays.asList(this.messageObject.messageOwner)), true, true, true, 0, 0, 0L);
         }
     }
+
+
+    public /* synthetic */ void lambda$new$4() {
+        this.sending = true;
+        animate3dIcon(null);
+        AndroidUtilities.runOnUIThread(new i46(this, (byte) 1), 240L);
+    }
+
+
+    public /* synthetic */ void lambda$animate3dIcon$13() {
+        StarsSlider starsSlider = this.slider;
+        starsSlider.drawCounterImage = false;
+        starsSlider.invalidate();
+    }
 }

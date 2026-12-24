@@ -3453,4 +3453,24 @@ public static void c(org.telegram.messenger.camera.CameraView p0, android.animat
         public /* synthetic */ void lambda$createCamera$10(CameraGLThread cameraGLThread, int i) {
         cameraGLThread.setCurrentSession(this.cameraSession[i], i);
     }
+
+
+public static void d(org.telegram.messenger.camera.CameraView p0, int p1, org.telegram.messenger.camera.CameraSession p2, org.telegram.messenger.camera.CameraView.CameraGLThread p3) {
+        p0.lambda$createCamera$9(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$createCamera$9(int i, CameraSession cameraSession, CameraGLThread cameraGLThread) {
+        if (this.cameraSession[i] != null) {
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.d("CameraView camera initied " + i);
+            }
+            cameraSession.setInitied();
+            requestLayout();
+        }
+        if (this.dual && i == 1 && this.initFirstCameraAfterSecond) {
+            this.initFirstCameraAfterSecond = false;
+            AndroidUtilities.runOnUIThread(new v20(this, cameraGLThread, (byte) 16));
+        }
+    }
 }

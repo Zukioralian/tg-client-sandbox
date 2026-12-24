@@ -164,6 +164,32 @@ import java.util.HashSet;
 import java.util.HashMap;
 import java.util.List;
 import java.io.InputStream;
+import android.os.Bundle;
+import android.text.style.CharacterStyle;
+import android.util.Property;
+import org.telegram.ui.Opexgram.am0;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.hx6;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.no4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.messenger.ChannelBoostsController;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.Cells.TextSelectionHelper;
+import org.telegram.ui.ChatActivity;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
+import org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.WallpapersListActivity;
 
 public class ThemePreviewActivity extends BaseFragment implements DownloadController.FileDownloadProgressListener, NotificationCenter.NotificationCenterDelegate {
 
@@ -6415,5 +6441,16 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
             return new FileInputStream(file);
         }
         return null;
+    }
+
+
+public static void e(org.telegram.ui.ThemePreviewActivity p0) {
+        p0.lambda$createView$16();
+    }
+
+
+    public /* synthetic */ void lambda$createView$16() {
+        this.watchForKeyboardEndTime = SystemClock.elapsedRealtime() + 1500;
+        this.frameLayout.invalidate();
     }
 }

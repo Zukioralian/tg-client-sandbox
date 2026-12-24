@@ -21723,4 +21723,83 @@ public static void R0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
     public static void n(pj0 pj0Var) {
         lambda$voiceLiveSendPreview$85(pj0Var);
     }
+
+
+    public /* synthetic */ void lambda$didPressedBotButton$131(Runnable runnable, long j) {
+        runnable.run();
+        SharedPrefsHelper.setWebViewConfirmShown(this.currentAccount, j, true);
+    }
+
+
+public static void O1(org.telegram.ui.Components.ChatActivityEnterView p0, int p1) {
+        p0.lambda$showPopup$141(p1);
+    }
+
+
+    public /* synthetic */ void lambda$showPopup$141(int i) {
+        if (i == 0) {
+            this.emojiPadding = 0;
+        }
+        this.panelAnimation = null;
+        EmojiView emojiView = this.emojiView;
+        if (emojiView != null) {
+            if (this.windowInsetsInAppController == null) {
+                emojiView.setTranslationY(0.0f);
+            }
+            this.emojiView.setVisibility(8);
+            this.viewParentForEmojiView.removeView(this.emojiView);
+            if (this.removeEmojiViewAfterAnimation) {
+                this.removeEmojiViewAfterAnimation = false;
+                this.emojiView = null;
+            }
+        }
+        ChatActivityEnterViewDelegate chatActivityEnterViewDelegate = this.delegate;
+        if (chatActivityEnterViewDelegate != null) {
+            chatActivityEnterViewDelegate.bottomPanelTranslationYChanged(0.0f);
+        }
+        requestLayout();
+    }
+
+
+public static boolean a(org.telegram.ui.Components.ChatActivityEnterView p0, org.telegram.messenger.MessageObject p1, org.telegram.tgnet.tl.TL_keyboard.TL_inlineButtonTypeSwitchInline p2, org.telegram.ui.DialogsActivity p3, java.util.ArrayList p4, java.lang.CharSequence p5, boolean p6, boolean p7, int p8, int p9, org.telegram.ui.TopicsFragment p10) {
+        return p0.lambda$didPressedBotButton$133(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
+    }
+
+
+    public /* synthetic */ boolean lambda$didPressedBotButton$133(MessageObject messageObject, TL_keyboard.TL_inlineButtonTypeSwitchInline tL_inlineButtonTypeSwitchInline, DialogsActivity dialogsActivity, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, TopicsFragment topicsFragment) {
+        TLRPC.Message message = messageObject.messageOwner;
+        long j = message.from_id.user_id;
+        long j2 = message.via_bot_id;
+        if (j2 != 0) {
+            j = j2;
+        }
+        TLRPC.User user = this.accountInstance.getMessagesController().getUser(Long.valueOf(j));
+        if (user == null) {
+            dialogsActivity.finishFragment();
+            return true;
+        }
+        long j3 = ((MessagesStorage.TopicKey) arrayList.get(0)).dialogId;
+        MediaDataController.getInstance(this.currentAccount).saveDraft(j3, 0, "@" + UserObject.getPublicUsername(user) + " " + tL_inlineButtonTypeSwitchInline.query, null, null, true, 0L);
+        if (j3 == this.dialog_id) {
+            dialogsActivity.finishFragment();
+        } else if (DialogObject.isEncryptedDialog(j3)) {
+            dialogsActivity.finishFragment();
+        } else {
+            Bundle bundle = new Bundle();
+            if (DialogObject.isUserDialog(j3)) {
+                bundle.putLong("user_id", j3);
+            } else {
+                bundle.putLong("chat_id", -j3);
+            }
+            if (!this.accountInstance.getMessagesController().checkCanOpenChat(bundle, dialogsActivity)) {
+                return true;
+            }
+            if (!this.parentFragment.presentFragment(new ChatActivity(bundle), true)) {
+                dialogsActivity.finishFragment();
+            } else if (!AndroidUtilities.isTablet()) {
+                this.parentFragment.removeSelfFromStack();
+            }
+        }
+        return true;
+    }
 }

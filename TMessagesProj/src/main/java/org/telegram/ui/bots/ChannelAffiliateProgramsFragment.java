@@ -1284,4 +1284,10 @@ public static void H(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, a
     public /* synthetic */ void lambda$createView$7(Context context, TLRPC.User user, TL_payments.connectedBotStarRef connectedbotstarref) {
         new AlertDialog.Builder(context, this.resourceProvider).setTitle(LocaleController.getString(R.string.LeaveAffiliateLink)).setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.LeaveAffiliateLinkAlert, UserObject.getUserName(user)))).setPositiveButton(LocaleController.getString(R.string.LeaveAffiliateLinkButton), new ub0(this, connectedbotstarref, (byte) 2)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).makeRed(-1).show();
     }
+
+
+    public static /* synthetic */ void lambda$showConnectAffiliateAlert$16(long[] jArr, long j, Runnable runnable) {
+        jArr[0] = j;
+        runnable.run();
+    }
 }

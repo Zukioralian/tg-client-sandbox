@@ -220,7 +220,7 @@ public final class gv3 extends View {
         float f19 = 1.0f - ((z ? f2 : 1.0f - f2) * 0.04f);
         float f20 = i;
         float f21 = ((fv3Var.c ? 0.64f : 0.36f) * f20) - f;
-        float height = r4.getHeight() / 2.0f;
+        float height = fv3Var.b.getHeight() / 2.0f;
         float f22 = 1.0f;
         char c = fv3Var == this.d ? (char) 1 : fv3Var == this.e ? (char) 2 : (char) 0;
         int i5 = this.l | (-16777216);

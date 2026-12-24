@@ -66,6 +66,7 @@ import org.telegram.ui.Opexgram.w8;
 import org.telegram.ui.Components.LinkSpanDrawable;
 import org.telegram.ui.Components.TranslateButton;
 import org.telegram.ui.Stars.StarGiftSheet;
+import org.telegram.ui.Opexgram.oc;
 
 public class TranslateButton extends FrameLayout implements Theme.Colorable {
 
@@ -555,5 +556,20 @@ public class TranslateButton extends FrameLayout implements Theme.Colorable {
         translateController.setHideTranslateDialog(this.dialogId, true);
         BulletinFactory.of(this.fragment).createSimpleBulletin(R.raw.msg_translate, TranslateAlert2.capitalFirst(AndroidUtilities.replaceTags(this.accusative[0] ? LocaleController.formatString(R.string.AddedToDoNotTranslate, str2) : LocaleController.formatString(R.string.AddedToDoNotTranslateOther, str2))), LocaleController.getString(R.string.Settings), new h66(this, (byte) 27)).show();
         actionBarPopupWindow.dismiss();
+    }
+
+
+public static void p(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.View p1) {
+        org.telegram.ui.Components.TranslateButton.lambda$showCocoonAlert$16(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$showCocoonAlert$16(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].lambda$new$0();
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view) {
+        onButtonClick();
     }
 }

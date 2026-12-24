@@ -130,6 +130,10 @@ public final class DictationAsr {
             }
             return false;
         }
+
+        public static /* synthetic */ int lambda$variants$0(String[] strArr, String str, String str2) {
+            return Integer.compare(DictationAsr.D(str, strArr), DictationAsr.D(str2, strArr));
+        }
     }
 
     private static volatile Model[] modelArray = new Model[0];
@@ -277,6 +281,10 @@ public final class DictationAsr {
             if (order[i].equalsIgnoreCase(code)) return i;
         }
         return order.length;
+    }
+
+    public static /* bridge */ /* synthetic */ int D(String str, String[] strArr) {
+        return indexOf(strArr, str);
     }
 
     /** A code's base language: "uz-Latin-Russian" → "uz". */

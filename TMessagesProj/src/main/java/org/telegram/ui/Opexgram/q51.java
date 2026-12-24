@@ -223,7 +223,7 @@ public final class q51 extends l51 {
                     while (i6 < length3) {
                         try {
                             int i7 = i6;
-                            arrayList.add(Transport.a(jSONArray4.getString(i6)));
+                            arrayList.add(a(jSONArray4.getString(i6)));
                             i6 = i7 + 1;
                         } catch (jn6 e) {
                             throw new n41(new o0((byte) 4), e.getMessage());
@@ -271,5 +271,27 @@ public final class q51 extends l51 {
             wpVar2 = wpVar;
         }
         return new o55(r55Var, u55Var, a, arrayList2, valueOf, arrayList3, dqVar, null, null, a2.a, wpVar2, null, null);
+    }
+
+    private static Transport a(String str) throws jn6 {
+        if ("hybrid".equals(str)) {
+            return Transport.HYBRID;
+        }
+        if ("internal".equals(str)) {
+            return Transport.INTERNAL;
+        }
+        if ("nfc".equals(str)) {
+            return Transport.NFC;
+        }
+        if ("usb".equals(str)) {
+            return Transport.USB;
+        }
+        if ("ble".equals(str)) {
+            return Transport.BLUETOOTH_LOW_ENERGY;
+        }
+        if ("bt".equals(str)) {
+            return Transport.BLUETOOTH_CLASSIC;
+        }
+        throw new jn6("Transport " + str + " not supported");
     }
 }

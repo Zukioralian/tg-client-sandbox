@@ -332,6 +332,7 @@ import org.telegram.ui.Opexgram.vy1;
 import org.telegram.ui.Opexgram.f30;
 import org.telegram.ui.Opexgram.g10;
 import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.lt2;
 
 public class LaunchActivity extends BasePermissionsActivity implements INavigationLayout.INavigationLayoutDelegate, NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate {
     public final static String EXTRA_FORCE_NOT_INTERNAL_APPS = "force_not_internal_apps";
@@ -10331,5 +10332,194 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
                 botWebViewSheet.showJustAddedBulletin();
             }
         }
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$165() {
+        if (this.loadingTheme == null) {
+            return;
+        }
+        File file = new File(ApplicationLoader.getFilesDirFixed(), x93.i(this.loadingTheme.id, ".attheme", new StringBuilder("remote")));
+        TLRPC.TL_theme tL_theme = this.loadingTheme;
+        Theme.ThemeInfo applyThemeFile = Theme.applyThemeFile(file, tL_theme.title, tL_theme, true);
+        if (applyThemeFile != null) {
+            lambda$runLinkRequest$105(new ThemePreviewActivity(applyThemeFile, true, 0, false, false));
+        }
+        onThemeLoadFinish();
+    }
+
+
+    public /* synthetic */ void lambda$onConfigurationChanged$153() {
+        AndroidUtilities.applyPendingOrientationUnlock(this);
+    }
+
+
+    public /* synthetic */ void lambda$openEmailSettings$28() {
+        Bulletin.LottieLayout lottieLayout = new Bulletin.LottieLayout(this, null);
+        lottieLayout.setAnimation(R.raw.email_check_inbox, new String[0]);
+        lottieLayout.textView.setText(LocaleController.getString(R.string.YourLoginEmailChangedSuccess));
+        BaseFragment lastFragment = getLastFragment();
+        if (lastFragment != null) {
+            Bulletin.make(lastFragment, lottieLayout, 1500).show();
+            try {
+                lastFragment.fragmentView.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$handleIntent$18() {
+        if (this.actionBarLayout.getFragmentStack().isEmpty()) {
+            return;
+        }
+        this.actionBarLayout.getFragmentStack().get(0).showDialog(new StickersAlert(this, this.importingStickersSoftware, this.importingStickers, this.importingStickersEmoji, null));
+    }
+
+
+    public /* synthetic */ void lambda$processAttachedMenuBotFromShortcut$128(long j, Utilities.Callback callback) {
+        AndroidUtilities.runOnUIThread(new wr2(this, MessagesStorage.getInstance(this.currentAccount).getUser(j), callback, (byte) 5));
+    }
+
+
+    public /* synthetic */ void lambda$onActivityResult$150() {
+        GroupCallPip.clearForce();
+        GroupCallPip.updateVisibility(this);
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$162() {
+        if (this.isNavigationBarColorFrozen) {
+            this.isNavigationBarColorFrozen = false;
+            checkSystemBarColors(false, true);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$processAttachMenuBot$137(int i, String str, String str2, TLRPC.User user, String str3, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new j10(this, tLObject, i, str, str2, user, str3, j));
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$168() {
+        this.tlErrorAlertDialog = null;
+    }
+
+
+    public /* synthetic */ void lambda$updateCurrentConnectionState$183() {
+        BaseFragment baseFragment;
+        if (AndroidUtilities.isTablet()) {
+            if (!this.layerFragmentsStack.isEmpty()) {
+                baseFragment = (BaseFragment) w80.i(1, this.layerFragmentsStack);
+            }
+            baseFragment = null;
+        } else {
+            if (!this.mainFragmentsStack.isEmpty()) {
+                baseFragment = (BaseFragment) w80.i(1, this.mainFragmentsStack);
+            }
+            baseFragment = null;
+        }
+        if ((baseFragment instanceof ProxyListActivity) || (baseFragment instanceof ProxySettingsActivity)) {
+            return;
+        }
+        lambda$runLinkRequest$105(new ProxyListActivity());
+    }
+
+
+    public /* synthetic */ void lambda$checkFreeDiscSpace$174() {
+        if (this.checkFreeDiscSpaceShown) {
+            return;
+        }
+        try {
+            Dialog createFreeSpaceDialog = AlertsCreator.createFreeSpaceDialog(this);
+            createFreeSpaceDialog.setOnDismissListener(new ns2(this, (byte) 0));
+            this.checkFreeDiscSpaceShown = true;
+            createFreeSpaceDialog.show();
+        } catch (Throwable unused) {
+        }
+    }
+
+
+    public /* synthetic */ void lambda$onCreate$1() {
+        checkSystemBarColors(true, false);
+        if (getLastFragment() == null || getLastFragment().getLastStoryViewer() == null) {
+            return;
+        }
+        getLastFragment().getLastStoryViewer().updatePlayingMode();
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$170() {
+        this.memoryLeakErrorAlertDialog = null;
+    }
+
+
+    public /* synthetic */ void lambda$onPowerSaver$149() {
+        lambda$runLinkRequest$105(new LiteModeSettingsActivity());
+    }
+
+
+    public /* synthetic */ void lambda$runLinkRequest$89(Long l, long j) {
+        BaseFragment safeLastFragment = getSafeLastFragment();
+        if (safeLastFragment != null) {
+            ChatActivity of = ChatActivity.of(l.longValue());
+            safeLastFragment.presentFragment(of);
+            TLRPC.Chat chat = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(-l.longValue()));
+            if (chat != null) {
+                AndroidUtilities.runOnUIThread(new ys2(of, j, chat, (byte) 0), 250L);
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$handleIntent$18() {
+        if (this.actionBarLayout.getFragmentStack().isEmpty()) {
+            return;
+        }
+        this.actionBarLayout.getFragmentStack().get(0).showDialog(new StickersAlert(this, this.importingStickersSoftware, this.importingStickers, this.importingStickersEmoji, null));
+    }
+
+
+    public /* synthetic */ void lambda$onCreate$1() {
+        checkSystemBarColors(true, false);
+        if (getLastFragment() == null || getLastFragment().getLastStoryViewer() == null) {
+            return;
+        }
+        getLastFragment().getLastStoryViewer().updatePlayingMode();
+    }
+
+
+public static void r(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, android.content.DialogInterface p2) {
+        p0.lambda$showAlertDialog$146(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$showAlertDialog$146(AlertDialog alertDialog, DialogInterface dialogInterface) {
+        if (alertDialog != null) {
+            if (alertDialog == this.localeDialog) {
+                ActionBarLayout actionBarLayout = this.actionBarLayout;
+                BaseFragment lastFragment = actionBarLayout == null ? null : actionBarLayout.getLastFragment();
+                try {
+                    String str = LocaleController.getInstance().getCurrentLocaleInfo().shortName;
+                    if (lastFragment != null) {
+                        BulletinFactory.of(lastFragment).createSimpleBulletin(R.raw.msg_translate, getStringForLanguageAlert(str.equals("en") ? this.englishLocaleStrings : this.systemLocaleStrings, "ChangeLanguageLater", R.string.ChangeLanguageLater)).setDuration(5000).show();
+                    } else {
+                        BulletinFactory.of(Bulletin.BulletinWindow.make(this), null).createSimpleBulletin(R.raw.msg_translate, getStringForLanguageAlert(str.equals("en") ? this.englishLocaleStrings : this.systemLocaleStrings, "ChangeLanguageLater", R.string.ChangeLanguageLater)).setDuration(5000).show();
+                    }
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+                this.localeDialog = null;
+            } else if (alertDialog == this.proxyErrorDialog) {
+                MessagesController.getGlobalMainSettings();
+                SharedPreferences.Editor edit = MessagesController.getGlobalMainSettings().edit();
+                edit.putBoolean("proxy_enabled", false);
+                edit.commit();
+                ConnectionsManager.setProxySettings(false, null);
+                NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.proxySettingsChanged, new Object[0]);
+                this.proxyErrorDialog = null;
+            }
+        }
+        this.visibleDialogs.remove(alertDialog);
     }
 }

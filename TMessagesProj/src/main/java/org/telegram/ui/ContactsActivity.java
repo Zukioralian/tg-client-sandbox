@@ -1715,4 +1715,44 @@ public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.V
             }
         }
     }
+
+
+public static void l(org.telegram.ui.ContactsActivity p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.Components.EditTextBoldCursor p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        p0.lambda$didSelectResult$9(p1, p2, p3, p4);
+    }
+
+
+public static void m(org.telegram.ui.ContactsActivity p0, org.telegram.tgnet.TLRPC.User p1, java.lang.String p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        p0.lambda$didSelectResult$8(p1, p2, p3, p4);
+    }
+
+
+public static void j(org.telegram.ui.ContactsActivity p0, java.lang.String p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$createView$0(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$didSelectResult$9(TLRPC.User user, EditText editText, AlertDialog alertDialog, int i) {
+        didSelectResult(user, false, editText != null ? editText.getText().toString() : "0");
+    }
+
+
+    public /* synthetic */ void lambda$didSelectResult$8(TLRPC.User user, String str, AlertDialog alertDialog, int i) {
+        ContactsActivityDelegate contactsActivityDelegate = this.delegate;
+        if (contactsActivityDelegate != null) {
+            contactsActivityDelegate.didSelectContact(user, str, this);
+            this.delegate = null;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createView$0(String str, AlertDialog alertDialog, int i) {
+        try {
+            Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
+            intent.putExtra("sms_body", ContactsController.getInstance(this.currentAccount).getInviteText(1));
+            getParentActivity().startActivityForResult(intent, 500);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
 }

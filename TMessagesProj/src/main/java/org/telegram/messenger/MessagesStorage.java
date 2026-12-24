@@ -126,6 +126,7 @@ import org.telegram.messenger.TopicsController;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Opexgram.iu3;
 
 public class MessagesStorage extends BaseController {
 
@@ -22055,8 +22056,9 @@ public class MessagesStorage extends BaseController {
                         String replace = key.replace("notify2_", "");
                         long j = 1;
                         if (num.intValue() != 2) {
-                            if (((Integer) all.get("notifyuntil_" + replace)) != null) {
-                                j = 1 | (r4.intValue() << 32);
+                            Integer num2 = (Integer) all.get("notifyuntil_" + replace);
+                            if (num2 != null) {
+                                j = 1 | (num2.intValue() << 32);
                             }
                         }
                         try {
@@ -22260,5 +22262,257 @@ public class MessagesStorage extends BaseController {
 
     public /* synthetic */ void lambda$clearLocalDatabase$60() {
         getMessagesController().getSavedMessagesController().cleanup();
+    }
+
+
+    public /* synthetic */ void lambda$putMessagesInternal$217(int i) {
+        getDownloadController().newDownloadObjectsAvailable(i);
+    }
+
+
+    public /* synthetic */ void lambda$createOrEditTopic$220(long j, TLRPC.TL_forumTopic tL_forumTopic) {
+        getMessagesController().getTopicsController().onTopicCreated(j, tL_forumTopic, false);
+    }
+
+
+    public /* synthetic */ void lambda$putChannelAdmins$144(long j, m33 m33Var) {
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            try {
+                this.database.executeFast("DELETE FROM channel_admins_v3 WHERE did = " + j).stepThis().dispose();
+                this.database.beginTransaction();
+                SQLitePreparedStatement executeFast = this.database.executeFast("REPLACE INTO channel_admins_v3 VALUES(?, ?, ?)");
+                for (int i = 0; i < m33Var.m(); i++) {
+                    try {
+                        executeFast.requery();
+                        executeFast.bindLong(1, j);
+                        executeFast.bindLong(2, m33Var.j(i));
+                        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) m33Var.n(i);
+                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(channelParticipant.getObjectSize());
+                        channelParticipant.serializeToStream(nativeByteBuffer);
+                        executeFast.bindByteBuffer(3, nativeByteBuffer);
+                        executeFast.step();
+                        nativeByteBuffer.reuse();
+                    } catch (Exception e) {
+                        e = e;
+                        sQLitePreparedStatement = executeFast;
+                        checkSQLException(e);
+                        this = this.database;
+                        if (this != 0) {
+                            this.commitTransaction();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                        }
+                    } catch (Throwable th) {
+                        th = th;
+                        sQLitePreparedStatement = executeFast;
+                        SQLiteDatabase sQLiteDatabase = this.database;
+                        if (sQLiteDatabase != null) {
+                            sQLiteDatabase.commitTransaction();
+                        }
+                        if (sQLitePreparedStatement != null) {
+                            sQLitePreparedStatement.dispose();
+                        }
+                        throw th;
+                    }
+                }
+                executeFast.dispose();
+                this.database.commitTransaction();
+                this = this.database;
+                if (this != 0) {
+                    this.commitTransaction();
+                }
+            } catch (Throwable th2) {
+                th = th2;
+            }
+        } catch (Exception e2) {
+            e = e2;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$clearWidgetDialogs$188(int i) {
+        try {
+            this.database.executeFast("DELETE FROM shortcut_widget WHERE id = " + i).stepThis().dispose();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$updateUserInfoContactBlocked$152(long j, TL_account.RequirementToContact requirementToContact) {
+        SQLiteCursor sQLiteCursor;
+        TLRPC.UserFull userFull;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            sQLiteCursor = this.database.queryFinalized("SELECT uid, info, pinned FROM user_settings WHERE uid = " + j, new Object[0]);
+            try {
+                try {
+                    boolean next = sQLiteCursor.next();
+                    if (next) {
+                        NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(1);
+                        userFull = TLRPC.UserFull.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
+                        if (userFull != null) {
+                            userFull.pinned_msg_id = sQLiteCursor.intValue(2);
+                        }
+                        byteBufferValue.reuse();
+                    } else {
+                        userFull = null;
+                    }
+                    sQLiteCursor.dispose();
+                    if (next && userFull != null && UserObject.applyRequirementToContact(userFull, requirementToContact)) {
+                        SQLitePreparedStatement executeFast = this.database.executeFast("REPLACE INTO user_settings VALUES(?, ?, ?)");
+                        try {
+                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(userFull.getObjectSize());
+                            userFull.serializeToStream(nativeByteBuffer);
+                            executeFast.bindLong(1, j);
+                            executeFast.bindByteBuffer(2, nativeByteBuffer);
+                            executeFast.bindInteger(3, userFull.pinned_msg_id);
+                            executeFast.step();
+                            executeFast.dispose();
+                            nativeByteBuffer.reuse();
+                        } catch (Exception e) {
+                            e = e;
+                            sQLiteCursor = null;
+                            sQLitePreparedStatement = executeFast;
+                            checkSQLException(e);
+                            if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            if (sQLiteCursor != null) {
+                                sQLiteCursor.dispose();
+                            }
+                        } catch (Throwable th) {
+                            th = th;
+                            sQLiteCursor = null;
+                            sQLitePreparedStatement = executeFast;
+                            if (sQLitePreparedStatement != null) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            if (sQLiteCursor != null) {
+                                sQLiteCursor.dispose();
+                            }
+                            throw th;
+                        }
+                    }
+                } catch (Exception e2) {
+                    e = e2;
+                }
+            } catch (Throwable th2) {
+                th = th2;
+            }
+        } catch (Exception e3) {
+            e = e3;
+            sQLiteCursor = null;
+        } catch (Throwable th3) {
+            th = th3;
+            sQLiteCursor = null;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$clearDownloadQueue$205(int i) {
+        try {
+            SQLiteDatabase sQLiteDatabase = this.database;
+            if (i == 0) {
+                sQLiteDatabase.executeFast("DELETE FROM download_queue WHERE 1").stepThis().dispose();
+                return;
+            }
+            Locale locale = Locale.US;
+            sQLiteDatabase.executeFast("DELETE FROM download_queue WHERE type = " + i).stepThis().dispose();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$getDownloadQueue$207(int i) {
+        int i2;
+        SQLiteCursor sQLiteCursor = null;
+        try {
+            try {
+                ArrayList arrayList = new ArrayList();
+                SQLiteDatabase sQLiteDatabase = this.database;
+                Locale locale = Locale.US;
+                SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT uid, type, data, parent FROM download_queue WHERE type = " + i + " ORDER BY date DESC LIMIT 3", new Object[0]);
+                while (true) {
+                    try {
+                        char c = 1;
+                        if (!queryFinalized.next()) {
+                            queryFinalized.dispose();
+                            AndroidUtilities.runOnUIThread(new tt3(this, i, arrayList, c == true ? 1 : 0));
+                            return;
+                        }
+                        DownloadObject downloadObject = new DownloadObject();
+                        downloadObject.type = queryFinalized.intValue(1);
+                        downloadObject.id = queryFinalized.longValue(0);
+                        downloadObject.parent = queryFinalized.stringValue(3);
+                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(2);
+                        if (byteBufferValue != null) {
+                            TLRPC.MessageMedia TLdeserialize = TLRPC.MessageMedia.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                            byteBufferValue.reuse();
+                            TLRPC.Document document = TLdeserialize.document;
+                            if (document != null) {
+                                downloadObject.object = document;
+                                downloadObject.secret = (MessageObject.isVideoDocument(document) || MessageObject.isVoiceDocument(TLdeserialize.document) || MessageObject.isRoundVideoDocument(TLdeserialize.document)) && (((i2 = TLdeserialize.ttl_seconds) > 0 && i2 <= 60) || i2 == Integer.MAX_VALUE);
+                            } else {
+                                TLRPC.Photo photo = TLdeserialize.photo;
+                                if (photo != null) {
+                                    downloadObject.object = photo;
+                                    int i3 = TLdeserialize.ttl_seconds;
+                                    downloadObject.secret = (i3 > 0 && i3 <= 60) || i3 == Integer.MAX_VALUE;
+                                }
+                            }
+                            downloadObject.forceCache = (TLdeserialize.flags & TLObject.FLAG_31) != 0;
+                        }
+                        arrayList.add(downloadObject);
+                    } catch (Exception e) {
+                        e = e;
+                        sQLiteCursor = queryFinalized;
+                        checkSQLException(e);
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                            return;
+                        }
+                        return;
+                    } catch (Throwable th) {
+                        th = th;
+                        sQLiteCursor = queryFinalized;
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th;
+                    }
+                }
+            } catch (Throwable th2) {
+                th = th2;
+            }
+        } catch (Exception e2) {
+            e = e2;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$checkIfFolderEmptyInternal$268(int i) {
+        getMessagesController().onFolderEmpty(i);
+    }
+
+
+    public /* synthetic */ void lambda$readAllDialogs$82(int r12) {
+        /*
+            Method dump skipped, instructions count: 285
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$readAllDialogs$82(int):void");
+    }
+
+
+    public /* synthetic */ void lambda$getUnsentMessages$173(int r23) {
+        /*
+            Method dump skipped, instructions count: 1128
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$getUnsentMessages$173(int):void");
     }
 }

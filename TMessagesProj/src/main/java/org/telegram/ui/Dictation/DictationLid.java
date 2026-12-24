@@ -22,6 +22,16 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import org.telegram.ui.Opexgram.ar0;
+import org.telegram.ui.Opexgram.i51;
+import org.telegram.ui.Opexgram.io;
+import org.telegram.ui.Opexgram.n4;
+import org.telegram.ui.Opexgram.rs0;
+import org.telegram.ui.Opexgram.v8;
+import java.util.Arrays;
+import java.util.concurrent.Callable;
+import org.telegram.messenger.ApplicationLoader;
+import org.telegram.ui.Dictation.DictationLid;
 
 public final class DictationLid {
 
@@ -402,5 +412,37 @@ public final class DictationLid {
 
         public static /* synthetic */ void lambda$measureSpeech$10(Utilities.Callback callback, int i) {
         callback.run(Integer.valueOf(i));
+    }
+
+
+public static void a(org.telegram.ui.Dictation.DictationLid.Result p0, int p1) {
+        org.telegram.ui.Dictation.DictationLid.lambda$predict$6(p0, p1);
+    }
+
+
+public static void k(byte[] p0, int p1, org.telegram.ui.Dictation.DictationLid.Result p2, java.lang.String p3) {
+        org.telegram.ui.Dictation.DictationLid.lambda$predict$8(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$predict$8(byte[] bArr, int i, Result result, String str) {
+        long j = model;
+        if (j == 0) {
+            return;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        byte[] speechOnly = speechOnly(bArr);
+        int min = Math.min(speechOnly.length, 960000);
+        int i2 = min / 32;
+        if (i2 < i) {
+            AndroidUtilities.runOnUIThread(new v8((Object) result, i2, (byte) 21));
+            return;
+        }
+        float[] fArr = new float[languages.length];
+        boolean nativePredict = nativePredict(j, speechOnly, 0, min, false, fArr);
+        if (nativePredict && str != null && !str.isEmpty()) {
+            nativeRestrict(j, fArr, str);
+        }
+        AndroidUtilities.runOnUIThread(new fj1(result, nativePredict, fArr, SystemClock.elapsedRealtime() - elapsedRealtime, i2));
     }
 }

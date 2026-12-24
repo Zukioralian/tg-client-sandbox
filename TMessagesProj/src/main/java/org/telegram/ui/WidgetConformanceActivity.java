@@ -17,6 +17,24 @@ import org.telegram.utils.twidget.WidgetAttackRunner;
 import org.telegram.utils.twidget.WidgetConformanceRunner;
 import org.telegram.utils.twidget.WidgetStressRunner;
 import org.telegram.ui.Opexgram.z57;
+import android.content.Intent;
+import android.os.Build;
+import android.util.Log;
+import android.view.Display;
+import android.view.WindowManager;
+import org.telegram.ui.Opexgram.li0;
+import org.telegram.ui.Opexgram.o76;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.pz6;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.y57;
+import org.telegram.messenger.MessagesController;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.WidgetConformanceActivity;
+import org.telegram.utils.twidget.WidgetBootRunner;
+import org.telegram.utils.twidget.WidgetProfileDebug;
+import org.telegram.utils.twidget.WidgetSandboxSession;
 
 /**
  * Development: runs widget-sandbox's automatic conformance set on the chat's widget renderer
@@ -212,5 +230,12 @@ public final class WidgetConformanceActivity extends Activity {
         public /* synthetic */ void lambda$start$5(Runnable runnable) {
         runnable.run();
         runOnUiThread(new z57(this, (byte) 0));
+    }
+
+
+    public static /* synthetic */ void lambda$openProfile$0(ChatActivity chatActivity) {
+        if (chatActivity.getAvatarContainer() != null) {
+            chatActivity.getAvatarContainer().openProfile(false);
+        }
     }
 }

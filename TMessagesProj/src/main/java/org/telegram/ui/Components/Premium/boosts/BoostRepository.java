@@ -5,6 +5,7 @@ import android.text.TextUtils;
 import android.util.Pair;
 
 import com.android.billingclient.api.BillingClient;
+import com.android.billingclient.api.BillingResult;
 import com.android.billingclient.api.BillingFlowParams;
 import com.android.billingclient.api.ProductDetails;
 import com.android.billingclient.api.QueryProductDetailsParams;
@@ -64,6 +65,7 @@ import java.util.Iterator;
 import org.telegram.ui.Opexgram.nz;
 import org.telegram.ui.Opexgram.qz;
 import org.telegram.ui.Opexgram.rz;
+import org.telegram.ui.Opexgram.tz;
 
 public class BoostRepository {
 
@@ -246,7 +248,7 @@ public class BoostRepository {
                     return;
                 }
                 if (response != null) {
-                    BillingController.getInstance().addResultListener(list.get(0).getProductId(), billingResult1 -> {
+                    BillingController.getInstance().addResultListener(list.get(0).getProductId(), (BillingResult billingResult1) -> {
                         if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
                             AndroidUtilities.runOnUIThread(() -> onSuccess.run(null));
                         }
@@ -486,7 +488,7 @@ public class BoostRepository {
                     return;
                 }
                 if (response != null) {
-                    BillingController.getInstance().addResultListener(list.get(0).getProductId(), billingResult1 -> {
+                    BillingController.getInstance().addResultListener(list.get(0).getProductId(), (BillingResult billingResult1) -> {
                         if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
                             AndroidUtilities.runOnUIThread(() -> onSuccess.run(null));
                         }
@@ -955,5 +957,18 @@ public static void J(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.List p2
 
     public static /* synthetic */ void lambda$payGiftCodeByGoogle$10(Utilities.Callback callback, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new tz(tL_error, callback, tLObject, list, kwVar, callback2, baseFragment, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentPremiumGiftCode, (byte) 1));
+    }
+
+
+public static void l(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.ArrayList p2, org.telegram.messenger.Utilities.Callback p3) {
+        org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$loadGiftOptions$31(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$loadGiftOptions$31(TLRPC.Chat chat, int i, List list, Utilities.Callback callback) {
+        if (chat == null) {
+            saveGiftOptionsToCache(i, list);
+        }
+        callback.run(list);
     }
 }

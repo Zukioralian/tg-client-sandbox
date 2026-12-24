@@ -373,6 +373,8 @@ import org.telegram.ui.Opexgram.j20;
 import org.telegram.ui.Opexgram.xg1;
 import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.zg1;
+import org.telegram.ui.Opexgram.rg1;
+import org.telegram.ui.Opexgram.vg1;
 
 public class DialogsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, FloatingDebugProvider, FactorAnimator.Target, MainTabsActivity.TabFragmentDelegate {
     private final int ADDITIONAL_LIST_HEIGHT_DP = Build.VERSION.SDK_INT >= 31 ? 48 : 0;
@@ -15525,4 +15527,193 @@ public static void G(org.telegram.ui.DialogsActivity p0, java.lang.String p1) {
         lambda$updateDialogsHint$45();
     }
 
+
+
+    public /* synthetic */ void lambda$showItemOptions$174() {
+        presentFragment(new ThemeActivity(1));
+    }
+
+
+    public /* synthetic */ void lambda$setStoriesOvercroll$33() {
+        this.fragmentView.dispatchTouchEvent(AndroidUtilities.emptyMotionEvent());
+    }
+
+
+    public /* synthetic */ void lambda$updateDialogsHint$55() {
+        presentFragment(new UserInfoActivity());
+    }
+
+
+    public /* synthetic */ void lambda$showFiltersHint$134() {
+        presentFragment(new FiltersSetupActivity());
+    }
+
+
+    public /* synthetic */ void lambda$pinDialog$125() {
+        setDialogsListFrozen(false);
+    }
+
+
+    public /* synthetic */ void lambda$showPremiumBlockedToast$37() {
+        if (LaunchActivity.getLastFragment() != null) {
+            presentFragment(new PremiumPreviewFragment("noncontacts"));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createView$29() {
+        getMessagesController().setFilterUnreadOnly(getUnreadOnlyBannerFilter(), false);
+    }
+
+
+    public /* synthetic */ void lambda$onRequestPermissionsResultFragment$129() {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.forceImportContactsStart, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$onGetDebugItems$157() {
+        getMessagesController().clearSendAsPeers();
+    }
+
+
+    public /* synthetic */ void lambda$didSelectResult$146(long j, Runnable runnable) {
+        if (this.requestPeerType.bot_admin_rights == null) {
+            runnable.run();
+        } else {
+            getMessagesController().setUserAdminRole(-j, getMessagesController().getUser(Long.valueOf(this.requestPeerBotId)), this.requestPeerType.bot_admin_rights, null, false, this, true, true, null, runnable, new p8(runnable, (byte) 15));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$113() {
+        if (this.viewPages == null) {
+            return;
+        }
+        if (this.dialogsListFrozen || this.isPaused) {
+            this.resortAfterTopicsPending = true;
+            return;
+        }
+        this.resortAfterTopicsPending = false;
+        getMessagesController().sortDialogs(null);
+        reloadPages(false);
+    }
+
+
+    public /* synthetic */ void lambda$createView$13() {
+        if (this.initialDialogsType != 10) {
+            hideFloatingButton(false);
+        }
+        if (this.hasOnlySlefStories && getStoriesController().hasOnlySelfStories()) {
+            this.dialogStoriesCell.openSelfStories();
+        } else {
+            scrollToTop(true, true);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$showArchiveHelp$93() {
+        presentFragment(new ArchiveSettingsActivity());
+    }
+
+
+    public /* synthetic */ void lambda$createView$9() {
+        SearchViewPager searchViewPager = this.searchViewPager;
+        if (searchViewPager != null && searchViewPager.actionModeShowing()) {
+            this.searchViewPager.hideActionMode();
+            return;
+        }
+        this.fragmentSearchField.editText.getText().clear();
+        AndroidUtilities.hideKeyboard(this.fragmentSearchField.editText);
+        this.fragmentSearchField.editText.clearFocus();
+        this.fragmentSearchFieldWatcher.toggleSearch(false);
+    }
+
+
+    public /* synthetic */ void lambda$createView$30() {
+        ViewPage[] viewPageArr = this.viewPages;
+        if (viewPageArr != null) {
+            for (ViewPage viewPage : viewPageArr) {
+                viewPage.listView.requestLayout();
+            }
+        }
+        updateContextViewPosition();
+        View view = this.fragmentView;
+        if (view != null) {
+            view.invalidate();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$onGetDebugItems$156() {
+        getMessagesStorage().clearLocalDatabase();
+        Toast.makeText(getContext(), LocaleController.getString(R.string.DebugClearLocalDatabaseSuccess), 0).show();
+    }
+
+
+public static void h1(org.telegram.ui.ActionBar.BottomSheet[] p0) {
+        org.telegram.ui.DialogsActivity.lambda$showArchiveHelp$95(p0);
+    }
+
+
+public static void e1(org.telegram.ui.DialogsActivity p0, org.telegram.ui.DialogsActivity.ViewPage p1, java.lang.Object[] p2) {
+        p0.lambda$didReceivedNotification$130(p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$showArchiveHelp$95(BottomSheet[] bottomSheetArr) {
+        BottomSheet bottomSheet = bottomSheetArr[0];
+        if (bottomSheet != null) {
+            bottomSheet.lambda$new$0();
+            bottomSheetArr[0] = null;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$130(ViewPage viewPage, Object[] objArr) {
+        reloadViewPageDialogs(viewPage, objArr.length > 0);
+        FilterTabsView filterTabsView = this.filterTabsView;
+        if (filterTabsView == null || filterTabsView.getVisibility() != 0) {
+            return;
+        }
+        this.filterTabsView.checkTabsCounter();
+    }
+
+
+        public /* synthetic */ void lambda$new$0() {
+            DialogsRecyclerView dialogsRecyclerView = this.listView;
+            if (dialogsRecyclerView == null || dialogsRecyclerView.getScrollState() != 0 || this.listView.getChildCount() <= 0 || this.listView.getLayoutManager() == null) {
+                return;
+            }
+            int i = 1;
+            boolean z = DialogsActivity.this.archiveInList(this.dialogsType) && DialogsActivity.this.hasHiddenArchive() && this.archivePullViewState == 2;
+            float f = DialogsActivity.this.scrollYOffset;
+            androidx.recyclerview.widget.f fVar = (androidx.recyclerview.widget.f) this.listView.getLayoutManager();
+            View view = null;
+            int i2 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            int i3 = -1;
+            for (int i4 = 0; i4 < this.listView.getChildCount(); i4++) {
+                DialogsRecyclerView dialogsRecyclerView2 = this.listView;
+                int childAdapterPosition = dialogsRecyclerView2.getChildAdapterPosition(dialogsRecyclerView2.getChildAt(i4));
+                View childAt = this.listView.getChildAt(i4);
+                if (childAdapterPosition != -1 && childAt != null && childAt.getTop() < i2) {
+                    i2 = childAt.getTop();
+                    i3 = childAdapterPosition;
+                    view = childAt;
+                }
+            }
+            if (view != null) {
+                float top = view.getTop() - this.listView.getPaddingTop();
+                if (DialogsActivity.this.hasStories) {
+                    f = 0.0f;
+                }
+                if (this.listView.getScrollState() != 1) {
+                    if (z && i3 == 0 && ((this.listView.getPaddingTop() - view.getTop()) - view.getMeasuredHeight()) + f < 0.0f) {
+                        top = f;
+                    } else {
+                        i = i3;
+                    }
+                    fVar.scrollToPositionWithOffset(i, (int) top);
+                }
+            }
+        }
 }

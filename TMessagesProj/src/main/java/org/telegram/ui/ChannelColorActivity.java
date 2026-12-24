@@ -2045,6 +2045,28 @@ public class ChannelColorActivity extends BaseFragment implements NotificationCe
 
         private final HashMap<String, Theme.ThemeInfo> loadingThemes = new HashMap<>();
         private final HashMap<Theme.ThemeInfo, String> loadingWallpapers = new HashMap<>();
+        public void lambda$parseTheme$3(TLObject tLObject, Theme.ThemeInfo themeInfo) {
+            if (!(tLObject instanceof TLRPC.TL_wallPaper)) {
+                themeInfo.badWallpaper = true;
+                return;
+            }
+            TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) tLObject;
+            String attachFileName = FileLoader.getAttachFileName(wallPaper.document);
+            if (this.loadingThemes.containsKey(attachFileName)) {
+                return;
+            }
+            this.loadingThemes.put(attachFileName, themeInfo);
+            FileLoader.getInstance(themeInfo.account).loadFile(wallPaper.document, wallPaper, 1, 1);
+        }
+
+        public void lambda$parseTheme$4(Theme.ThemeInfo themeInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
+            AndroidUtilities.runOnUIThread(new wb0(this, tLObject, themeInfo, (byte) 3));
+        }
+
+        public static void e(ThemeChooser themeChooser, Theme.ThemeInfo themeInfo, TLObject tLObject, TLRPC.TL_error tL_error) {
+            themeChooser.lambda$parseTheme$4(themeInfo, tLObject, tL_error);
+        }
+
         private boolean parseTheme(Theme.ThemeInfo themeInfo) {
             if (themeInfo == null || themeInfo.pathToFile == null) {
                 return false;

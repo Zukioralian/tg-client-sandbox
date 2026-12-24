@@ -24,6 +24,9 @@ import org.telegram.ui.Components.CombinedDrawable;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Stories.RoundRectOutlineProvider;
 import android.view.View;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Opexgram.wl;
+import org.telegram.tgnet.TLObject;
 
 @SuppressLint("ViewConstructor")
 public class BackSpaceButtonView extends FrameLayout {
@@ -134,5 +137,31 @@ public class BackSpaceButtonView extends FrameLayout {
 
 
         public static /* synthetic */ void lambda$new$0(View view) {
+    }
+
+
+public static void b(org.telegram.ui.Components.Reactions.BackSpaceButtonView p0, int p1) {
+        p0.lambda$postBackspaceRunnable$1(p1);
+    }
+
+
+    public /* synthetic */ void lambda$postBackspaceRunnable$1(int i) {
+        if (this.backspacePressed) {
+            Utilities.Callback<Boolean> callback = this.onBackspace;
+            if (callback != null) {
+                callback.run(Boolean.valueOf(i < 300));
+                try {
+                    this.backspaceButton.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+            this.backspaceOnce = true;
+            postBackspaceRunnable(Math.max(50, i - 100));
+        }
+    }
+
+
+public static void b(org.telegram.ui.Components.Reactions.BackSpaceButtonView p0, int p1) {
+        p0.lambda$postBackspaceRunnable$1(p1);
     }
 }

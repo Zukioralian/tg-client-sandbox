@@ -277,6 +277,10 @@ import org.telegram.ui.Stars.StarsReactionsSheet;
 import org.telegram.ui.TopicsFragment;
 import org.telegram.ui.Wallet.OnchainGiftTransaction;
 import org.telegram.ui.Wallet.WalletEngine2;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.z7;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
 
 public class StarGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -13001,5 +13005,38 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     public /* synthetic */ void lambda$refreshWalletCollectibleGift$168(TL_wallet.nftItem nftitem, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new js5((Object) this, tLObject, (TLObject) nftitem, (Object) str, (byte) 4));
+    }
+
+
+    public /* synthetic */ void lambda$showDeleteDescriptionAlert$84(CharSequence charSequence, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails tL_inputInvoiceStarGiftDropOriginalDetails, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dw(this, tLObject, charSequence, tL_starGiftUnique, tL_inputInvoiceStarGiftDropOriginalDetails, tL_error, (byte) 28));
+    }
+
+
+    public /* synthetic */ void lambda$openTransfer$164(GiftRecipientSheet[] giftRecipientSheetArr, Long l, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dw(this, tLObject, giftRecipientSheetArr, l, runnable, tL_error, (byte) 29));
+    }
+
+
+    public static /* synthetic */ void lambda$show$129(AlertDialog alertDialog) {
+        alertDialog.dismiss();
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            BulletinFactory.of(safeLastFragment).createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.MessageNotFound)).ignoreDetach().show();
+        }
+    }
+
+
+public static void N4(boolean[] p0, java.lang.Runnable[] p1, android.content.DialogInterface p2) {
+        org.telegram.ui.Stars.StarGiftSheet.lambda$openMoveToMyGiftsAlert$184(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$openMoveToMyGiftsAlert$184(boolean[] zArr, Runnable[] runnableArr, DialogInterface dialogInterface) {
+        zArr[0] = true;
+        Runnable runnable = runnableArr[0];
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 }

@@ -7598,4 +7598,13 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             }
         }
     }
+
+
+    public static /* synthetic */ void lambda$saveFile$45(AlertDialog alertDialog) {
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
 }

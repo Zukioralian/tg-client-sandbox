@@ -5421,4 +5421,16 @@ public static void v(org.telegram.ui.Stories.StoriesController p0, boolean p1, o
             }
         }
     }
+
+
+public static void n(java.lang.Runnable p0) {
+        org.telegram.ui.Stories.StoriesController.lambda$updateBlockedUsers$26(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$updateBlockedUsers$26(Runnable runnable) {
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

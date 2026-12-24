@@ -474,6 +474,7 @@ import org.telegram.ui.Opexgram.in4;
 import org.telegram.ui.Opexgram.nb;
 import org.telegram.ui.Opexgram.rh0;
 import org.telegram.ui.Opexgram.rp3;
+import org.telegram.ui.Opexgram.oi7;
 
 public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate {
 
@@ -19258,5 +19259,31 @@ public static void A1(org.telegram.ui.ProfileActivity p0, java.lang.String p1, i
         } else {
             of4.w(BulletinFactory.of(this), R.string.TextCopied);
         }
+    }
+
+
+public static boolean n(org.telegram.ui.ProfileActivity p0, boolean[] p1, boolean p2, org.telegram.ui.ActionBar.BaseFragment p3, org.telegram.tgnet.TLRPC.TL_error p4) {
+        return p0.lambda$onJoinClicked$62(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ boolean lambda$onJoinClicked$62(boolean[] zArr, boolean z, BaseFragment baseFragment, TLRPC.TL_error tL_error) {
+        zArr[0] = false;
+        if (tL_error == null || !"INVITE_REQUEST_SENT".equals(tL_error.text)) {
+            return true;
+        }
+        MessagesController.getNotificationsSettings(this.currentAccount).edit().putLong("dialog_join_requested_time_" + this.dialogId, System.currentTimeMillis()).commit();
+        JoinGroupAlert.showBulletin(getContext(), this, ChatObject.isChannel(this.currentChat) && !this.currentChat.megagroup);
+        if (!z || this.joinRow != -1) {
+            updateRowsIds();
+            ListAdapter listAdapter = this.listAdapter;
+            if (listAdapter != null) {
+                listAdapter.notifyDataSetChanged();
+            }
+        }
+        if (baseFragment instanceof ChatActivity) {
+            ((ChatActivity) baseFragment).showBottomOverlayProgress(false, true);
+        }
+        return false;
     }
 }

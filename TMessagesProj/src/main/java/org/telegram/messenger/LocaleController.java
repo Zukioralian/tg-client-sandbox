@@ -4883,4 +4883,16 @@ public class LocaleController {
         public /* synthetic */ void lambda$applyLanguage$7(LocaleInfo localeInfo, int i, Runnable runnable) {
         applyRemoteLanguage(localeInfo, null, true, i, runnable);
     }
+
+
+public static void j(org.telegram.messenger.LocaleController p0, boolean p1, int p2, org.telegram.tgnet.TLObject p3, org.telegram.tgnet.TLRPC.TL_error p4) {
+        p0.lambda$loadRemoteLanguages$13(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$loadRemoteLanguages$13(boolean z, int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof Vector) {
+            AndroidUtilities.runOnUIThread(new rk0((Object) this, tLObject, z, i, (byte) 5));
+        }
+    }
 }

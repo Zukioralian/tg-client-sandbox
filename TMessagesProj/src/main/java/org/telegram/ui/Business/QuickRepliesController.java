@@ -1137,4 +1137,15 @@ public static void r() {
         }
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_sendQuickReplyMessages, null);
     }
+
+
+    public static /* synthetic */ void lambda$processUpdate$20(MessagesStorage messagesStorage, int i) {
+        try {
+            SQLiteDatabase database = messagesStorage.getDatabase();
+            database.executeFast("DELETE FROM business_replies WHERE topic_id = " + i).stepThis().dispose();
+            database.executeFast("DELETE FROM quick_replies_messages WHERE topic_id = " + i).stepThis().dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
 }

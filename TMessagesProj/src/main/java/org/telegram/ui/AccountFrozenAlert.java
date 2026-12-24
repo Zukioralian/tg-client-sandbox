@@ -36,6 +36,10 @@ import org.telegram.ui.bots.AffiliateProgramFragment;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import android.view.View;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.LocaleController;
 
 public class AccountFrozenAlert {
 
@@ -136,4 +140,14 @@ public class AccountFrozenAlert {
         });
     }
 
+
+
+public static void d(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.View p1) {
+        org.telegram.ui.AccountFrozenAlert.lambda$show$2(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$show$2(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].lambda$new$0();
+    }
 }

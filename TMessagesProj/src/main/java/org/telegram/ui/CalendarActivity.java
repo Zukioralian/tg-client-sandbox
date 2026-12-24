@@ -1850,4 +1850,96 @@ public static void g(java.util.Calendar p0, org.telegram.tgnet.TLObject p1, org.
     public /* synthetic */ void lambda$loadNext$3(Calendar calendar, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.l((Object) this, (Object) tL_error, (Object) tLObject, (Object) calendar, (byte) 8));
     }
+
+
+public static void i(java.util.Calendar p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.CalendarActivity p3) {
+        p3.lambda$loadNext$2(p2, p1, p0);
+    }
+
+
+    public /* synthetic */ void lambda$loadNext$2(TLRPC.TL_error tL_error, TLObject tLObject, Calendar calendar) {
+        int i;
+        if (tL_error == null) {
+            TLRPC.TL_messages_searchResultsCalendar tL_messages_searchResultsCalendar = (TLRPC.TL_messages_searchResultsCalendar) tLObject;
+            ?? r3 = 0;
+            Object[] objArr = 0;
+            for (int i2 = 0; i2 < tL_messages_searchResultsCalendar.periods.size(); i2++) {
+                calendar.setTimeInMillis(tL_messages_searchResultsCalendar.periods.get(i2).date * 1000);
+                int i3 = calendar.get(2) + (calendar.get(1) * 100);
+                SparseArray<PeriodDay> sparseArray = this.messagesByYearMounth.get(i3);
+                if (sparseArray == null) {
+                    sparseArray = new SparseArray<>();
+                    this.messagesByYearMounth.put(i3, sparseArray);
+                }
+                PeriodDay periodDay = new PeriodDay(this, objArr == true ? 1 : 0);
+                periodDay.messageObject = new MessageObject(this.currentAccount, tL_messages_searchResultsCalendar.messages.get(i2), false, false);
+                periodDay.date = (int) (calendar.getTimeInMillis() / 1000);
+                int i4 = this.startOffset + tL_messages_searchResultsCalendar.periods.get(i2).count;
+                this.startOffset = i4;
+                periodDay.startOffset = i4;
+                int i5 = calendar.get(5) - 1;
+                if (sparseArray.get(i5, null) == null || !sparseArray.get(i5, null).hasImage) {
+                    sparseArray.put(i5, periodDay);
+                }
+                int i6 = this.minMontYear;
+                if (i3 < i6 || i6 == 0) {
+                    this.minMontYear = i3;
+                }
+            }
+            int currentTimeMillis = (int) (System.currentTimeMillis() / 1000);
+            int i7 = tL_messages_searchResultsCalendar.min_date;
+            this.minDate = i7;
+            while (true) {
+                calendar.setTimeInMillis(i7 * 1000);
+                calendar.set(11, r3);
+                calendar.set(12, r3);
+                calendar.set(13, r3);
+                calendar.set(14, r3);
+                if (calendar.getTimeInMillis() / 1000 > currentTimeMillis) {
+                    break;
+                }
+                int i8 = calendar.get(2) + (calendar.get(1) * 100);
+                SparseArray<PeriodDay> sparseArray2 = this.messagesByYearMounth.get(i8);
+                if (sparseArray2 == null) {
+                    sparseArray2 = new SparseArray<>();
+                    this.messagesByYearMounth.put(i8, sparseArray2);
+                }
+                int i9 = calendar.get(5) - 1;
+                if (sparseArray2.get(i9, null) == null) {
+                    PeriodDay periodDay2 = new PeriodDay(this, r3);
+                    periodDay2.hasImage = r3;
+                    i = currentTimeMillis;
+                    periodDay2.date = (int) (calendar.getTimeInMillis() / 1000);
+                    sparseArray2.put(i9, periodDay2);
+                } else {
+                    i = currentTimeMillis;
+                }
+                i7 += 86400;
+                currentTimeMillis = i;
+                r3 = 0;
+            }
+            this.loading = r3;
+            if (tL_messages_searchResultsCalendar.messages.isEmpty()) {
+                this.endReached = true;
+            } else {
+                this.lastId = ((TLRPC.Message) w80.i(1, tL_messages_searchResultsCalendar.messages)).id;
+                this.endReached = r3;
+                checkLoadNext();
+            }
+            if (this.isOpened) {
+                this.checkEnterItems = true;
+            }
+            this.listView.invalidate();
+            int timeInMillis = ((int) (((calendar.getTimeInMillis() / 1000) - tL_messages_searchResultsCalendar.min_date) / 2629800)) + 1;
+            this.adapter.notifyItemRangeChanged(r3, this.monthCount);
+            int i10 = this.monthCount;
+            if (timeInMillis > i10) {
+                this.adapter.notifyItemRangeInserted(i10 + 1, timeInMillis);
+                this.monthCount = timeInMillis;
+            }
+            if (this.endReached) {
+                resumeDelayedFragmentAnimation();
+            }
+        }
+    }
 }

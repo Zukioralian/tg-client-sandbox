@@ -218,6 +218,9 @@ import org.telegram.ui.TON.GramEarningsWithdraw;
 import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.TransactionCell;
 import org.telegram.ui.Wallet.WalletActivity;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
 
 public class StarsIntroActivity extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
 
@@ -6312,5 +6315,93 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         zArr[0] = false;
         AndroidUtilities.hideKeyboard(editTextBoldCursor);
         bottomSheetArr[0].lambda$new$0();
+    }
+
+
+public static void m1(boolean p0, int p1, java.lang.String p2, org.telegram.messenger.ImageReceiver p3, boolean[] p4) {
+        org.telegram.ui.Stars.StarsIntroActivity.lambda$setGiftImage$30(p0, p1, p2, p3, p4);
+    }
+
+
+    public static /* synthetic */ void lambda$setGiftImage$30(boolean z, int i, String str, ImageReceiver imageReceiver, final boolean[] zArr) {
+        String str2;
+        TLRPC.Document document;
+        if (z) {
+            str2 = UserConfig.getInstance(i).premiumTonStickerPack;
+            if (str2 == null) {
+                MediaDataController.getInstance(i).checkTonGiftStickers();
+                return;
+            }
+        } else {
+            str2 = UserConfig.getInstance(i).premiumGiftsStickerPack;
+            if (str2 == null) {
+                MediaDataController.getInstance(i).checkPremiumGiftStickers();
+                return;
+            }
+        }
+        TLRPC.TL_messages_stickerSet stickerSetByName = MediaDataController.getInstance(i).getStickerSetByName(str2);
+        if (stickerSetByName == null) {
+            stickerSetByName = MediaDataController.getInstance(i).getStickerSetByEmojiOrName(str2);
+        }
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = stickerSetByName;
+        if (tL_messages_stickerSet != null) {
+            int i2 = 0;
+            while (true) {
+                if (i2 >= tL_messages_stickerSet.packs.size()) {
+                    break;
+                }
+                TLRPC.TL_stickerPack tL_stickerPack = tL_messages_stickerSet.packs.get(i2);
+                if (TextUtils.equals(tL_stickerPack.emoticon, str) && !tL_stickerPack.documents.isEmpty()) {
+                    long longValue = tL_stickerPack.documents.get(0).longValue();
+                    for (int i3 = 0; i3 < tL_messages_stickerSet.documents.size(); i3++) {
+                        document = tL_messages_stickerSet.documents.get(i3);
+                        if (document != null && document.id == longValue) {
+                            break;
+                        }
+                    }
+                } else {
+                    i2++;
+                }
+            }
+            document = null;
+            if (document == null && !tL_messages_stickerSet.documents.isEmpty()) {
+                document = tL_messages_stickerSet.documents.get(0);
+            }
+        } else {
+            document = null;
+        }
+        if (document == null) {
+            MediaDataController.getInstance(i).loadStickersByEmojiOrName(str2, false, tL_messages_stickerSet == null);
+            return;
+        }
+        imageReceiver.setAllowStartLottieAnimation(true);
+        imageReceiver.setDelegate(new ImageReceiver.ImageReceiverDelegate() { // from class: org.telegram.ui.Stars.StarsIntroActivity.9
+            @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate
+            public void didSetImage(ImageReceiver imageReceiver2, boolean z2, boolean z3, boolean z4) {
+                RLottieDrawable lottieAnimation;
+                if (!z2 || (lottieAnimation = imageReceiver2.getLottieAnimation()) == null) {
+                    return;
+                }
+                byte b = 0;
+                if (zArr[0]) {
+                    return;
+                }
+                lottieAnimation.setCurrentFrame(0, false);
+                AndroidUtilities.runOnUIThread(new se0(lottieAnimation, b));
+                zArr[0] = true;
+            }
+
+            @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate
+            public final void didSetImageBitmap(int i4, String str3, Drawable drawable) {
+            }
+
+            @Override // org.telegram.messenger.ImageReceiver.ImageReceiverDelegate
+            public final void onAnimationReady(ImageReceiver imageReceiver2) {
+            }
+        });
+        Drawable svgThumb = DocumentObject.getSvgThumb(document, Theme.key_windowBackgroundGray, 0.3f);
+        TLRPC.PhotoSize closestPhotoSizeWithSize = FileLoader.getClosestPhotoSizeWithSize(document.thumbs, 160, true, null, true);
+        imageReceiver.setAutoRepeat(0);
+        imageReceiver.setImage(ImageLocation.getForDocument(document), "160_160_nr", ImageLocation.getForDocument(closestPhotoSizeWithSize, document), "160_160", svgThumb, document.size, "tgs", tL_messages_stickerSet, 1);
     }
 }

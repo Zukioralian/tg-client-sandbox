@@ -292,6 +292,7 @@ import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.Utilities;
 import org.webrtc.MediaStreamTrack;
 import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.fk0;
 
 public class AndroidUtilities {
     public final static int REPLACING_TAG_TYPE_LINK = 0;
@@ -7279,5 +7280,36 @@ public class AndroidUtilities {
         public static /* synthetic */ void lambda$showProxyAlert$20(SharedPreferences sharedPreferences, Runnable runnable, AlertDialog alertDialog, int i) {
         sharedPreferences.edit().putBoolean("proxycheckstatusip", true).apply();
         runnable.run();
+    }
+
+
+    public static /* synthetic */ void lambda$showProxyAlert$17(boolean[] zArr, long j, ButtonSpan.TextViewButtons[] textViewButtonsArr) {
+        zArr[0] = false;
+        if (j == -1) {
+            textViewButtonsArr[0].setText(LocaleController.getString(R.string.Unavailable));
+            ThemeBind.textColor(textViewButtonsArr[0], Theme.key_text_RedRegular);
+        } else {
+            textViewButtonsArr[0].setText(LocaleController.formatString(R.string.Ping2, Long.valueOf(j)));
+            ThemeBind.textColor(textViewButtonsArr[0], Theme.key_windowBackgroundWhiteGreenText);
+        }
+    }
+
+
+public static void g(boolean[] p0, org.telegram.ui.Components.ButtonSpan.TextViewButtons[] p1, org.telegram.utils.proxy.ProxySettings p2, android.app.Activity p3) {
+        org.telegram.messenger.AndroidUtilities.lambda$showProxyAlert$21(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$showProxyAlert$21(boolean[] zArr, ButtonSpan.TextViewButtons[] textViewButtonsArr, ProxySettings proxySettings, Activity activity) {
+        if (zArr[0]) {
+            return;
+        }
+        org.telegram.ui.Opexgram.o oVar = new org.telegram.ui.Opexgram.o(zArr, textViewButtonsArr, proxySettings, (byte) 2);
+        SharedPreferences globalMainSettings = MessagesController.getGlobalMainSettings();
+        if (globalMainSettings.getBoolean("proxycheckstatusip", false)) {
+            oVar.run();
+        } else {
+            of4.r(R.string.Cancel, new AlertDialog.Builder(activity).setTitle(LocaleController.getString(R.string.ProxyBottomSheetCheckWarning)).setMessage(LocaleController.getString(R.string.ProxyBottomSheetCheckWarningText)).setPositiveButton(LocaleController.getString(R.string.Proceed), new org.telegram.ui.Opexgram.v(globalMainSettings, oVar, (byte) 9)), null);
+        }
     }
 }

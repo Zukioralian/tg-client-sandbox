@@ -91,6 +91,18 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 import java.util.zip.GZIPInputStream;
 import org.telegram.ui.Opexgram.py1;
+import android.graphics.Point;
+import org.telegram.ui.Opexgram.a4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d7;
+import org.telegram.ui.Opexgram.n4;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ui1;
+import org.telegram.messenger.FileLoader;
+import org.telegram.messenger.FilePathDatabase;
+import org.telegram.messenger.ImageLoader;
+import org.telegram.messenger.ImageReceiver;
 
 /**
  * image filter types
@@ -4847,6 +4859,66 @@ public class ImageLoader {
         FileLoader.setMediaDirs(sparseArray);
         if (runnable != null) {
             runnable.run();
+        }
+    }
+
+
+public static void m(int p0, java.io.File p1, java.lang.String p2, org.telegram.messenger.ImageLoader p3) {
+        p3.lambda$fileDidLoaded$11(p2, p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$fileDidLoaded$11(String str, int i, File file) {
+        ThumbGenerateInfo thumbGenerateInfo = this.waitingForQualityThumb.get(str);
+        if (thumbGenerateInfo != null && thumbGenerateInfo.parentDocument != null) {
+            generateThumb(i, file, thumbGenerateInfo);
+            this.waitingForQualityThumb.remove(str);
+        }
+        CacheImage cacheImage = this.imageLoadingByUrl.get(str);
+        if (cacheImage != null) {
+            this.imageLoadingByUrl.remove(str);
+            this.imageLoadingByUrlPframe.remove(str);
+            ArrayList arrayList = new ArrayList();
+            int i2 = 0;
+            for (int i3 = 0; i3 < cacheImage.imageReceiverArray.size(); i3++) {
+                String str2 = cacheImage.keys.get(i3);
+                String str3 = cacheImage.filters.get(i3);
+                int intValue = cacheImage.types.get(i3).intValue();
+                ImageReceiver imageReceiver = cacheImage.imageReceiverArray.get(i3);
+                int intValue2 = cacheImage.imageReceiverGuidsArray.get(i3).intValue();
+                CacheImage cacheImage2 = this.imageLoadingByKeys.get(str2);
+                if (cacheImage2 == null) {
+                    cacheImage2 = new CacheImage(this, i2);
+                    cacheImage2.priority = cacheImage.priority;
+                    cacheImage2.secureDocument = cacheImage.secureDocument;
+                    cacheImage2.currentAccount = cacheImage.currentAccount;
+                    cacheImage2.finalFilePath = file;
+                    cacheImage2.parentObject = cacheImage.parentObject;
+                    cacheImage2.isPFrame = cacheImage.isPFrame;
+                    cacheImage2.key = str2;
+                    cacheImage2.cacheType = cacheImage.cacheType;
+                    cacheImage2.imageLocation = cacheImage.imageLocation;
+                    cacheImage2.type = intValue;
+                    cacheImage2.ext = cacheImage.ext;
+                    cacheImage2.encryptionKeyPath = cacheImage.encryptionKeyPath;
+                    cacheImage2.cacheTask = new CacheOutTask(cacheImage2);
+                    cacheImage2.filter = str3;
+                    cacheImage2.imageType = cacheImage.imageType;
+                    this.imageLoadingByKeys.put(str2, cacheImage2);
+                    this.imageLoadingKeys.add(cutFilter(str2));
+                    arrayList.add(cacheImage2.cacheTask);
+                }
+                cacheImage2.addImageReceiver(imageReceiver, str2, str3, intValue, intValue2);
+            }
+            while (i2 < arrayList.size()) {
+                CacheOutTask cacheOutTask = (CacheOutTask) arrayList.get(i2);
+                if (cacheOutTask.cacheImage.type == 1) {
+                    this.cacheThumbOutQueue.postRunnable(cacheOutTask);
+                } else {
+                    this.cacheOutQueue.postRunnable(cacheOutTask, cacheOutTask.cacheImage.priority);
+                }
+                i2++;
+            }
         }
     }
 }

@@ -115,6 +115,24 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import android.graphics.RectF;
+import android.util.Property;
+import org.telegram.ui.Opexgram.ck5;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.f86;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.s41;
+import org.telegram.ui.Opexgram.s47;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.messenger.browser.Browser;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.Stories.recorder.StoryPrivacyBottomSheet;
 
 public class StoryPrivacyBottomSheet extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -4869,5 +4887,12 @@ public class StoryPrivacyBottomSheet extends BottomSheet implements Notification
     public StoriesController getStoriesController() {
         return MessagesController.getInstance(currentAccount)
                 .getStoriesController();
+    }
+
+
+    public static /* synthetic */ void lambda$done$4(ButtonWithCounterView buttonWithCounterView) {
+        if (buttonWithCounterView != null) {
+            buttonWithCounterView.setLoading(false);
+        }
     }
 }

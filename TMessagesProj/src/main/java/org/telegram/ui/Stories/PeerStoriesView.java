@@ -258,6 +258,7 @@ import org.telegram.ui.Stories.StoriesController;
 import org.telegram.ui.Stories.StoryCaptionView;
 import org.telegram.ui.Stories.StoryViewer;
 import org.telegram.ui.Stories.recorder.DraftsController;
+import org.telegram.ui.Opexgram.n20;
 
 public class PeerStoriesView extends SizeNotifierFrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -8551,5 +8552,10 @@ public static void o0(java.lang.Runnable p0) {
     public static /* synthetic */ void lambda$openRepostStory$35(Runnable runnable) {
         AndroidUtilities.cancelRunOnUIThread(runnable);
         AndroidUtilities.runOnUIThread(runnable);
+    }
+
+
+    public /* synthetic */ void lambda$editPrivacy$56(Runnable runnable, TL_stories.StoryItem storyItem, StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o13(this, runnable, tL_error, storyItem, storyPrivacy));
     }
 }

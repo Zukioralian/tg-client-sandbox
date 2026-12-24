@@ -1077,7 +1077,7 @@ public final class xb1 {
                                             }
                                         }
                                     } catch (ArrayIndexOutOfBoundsException unused3) {
-                                        throw wr4.a("Error parsing vorbis codec private", r5);
+                                        throw wr4.a("Error parsing vorbis codec private", null);
                                     }
                                     break;
                                 case 5:
@@ -1263,7 +1263,7 @@ public final class xb1 {
                                         e73Var6.d0 = f73Var2.q0.track(e73Var6.d, e73Var6.f);
                                         sparseArray.put(e73Var6.d, e73Var6);
                                     } catch (ArrayIndexOutOfBoundsException unused5) {
-                                        throw wr4.a("Error parsing FourCC private data", r52);
+                                        throw wr4.a("Error parsing FourCC private data", null);
                                     }
                                     break;
                                 case '\b':

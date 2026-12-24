@@ -76,6 +76,7 @@ import org.telegram.ui.Opexgram.h11;
 import org.telegram.ui.Opexgram.j11;
 import org.telegram.ui.Opexgram.nz;
 import org.telegram.ui.Opexgram.o11;
+import org.telegram.ui.Opexgram.ms0;
 
 public class ContactsController extends BaseController {
 
@@ -3796,5 +3797,228 @@ public static void q(org.telegram.messenger.ContactsController p0, android.conte
         if (z2) {
             loadContacts(false, 0L);
         }
+    }
+
+
+    public /* synthetic */ void lambda$applyContactsUpdates$48() {
+        loadContacts(false, 0L);
+    }
+
+
+        public static /* synthetic */ void lambda$new$0() {
+            for (int i = 0; i < 5; i++) {
+                if (UserConfig.getInstance(i).isClientActivated()) {
+                    ConnectionsManager.getInstance(i).resumeNetworkMaybe();
+                    ContactsController.getInstance(i).checkContacts();
+                }
+            }
+        }
+
+
+    public /* synthetic */ void lambda$cleanup$1() {
+        this.migratingContacts = false;
+        this.completedRequestsCount = 0;
+    }
+
+
+public static void K(org.telegram.messenger.ContactsController p0, java.util.ArrayList p1, int p2, java.util.ArrayList p3) {
+        p0.lambda$processLoadedContacts$38(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$checkContacts$5() {
+        if (checkContactsInternal()) {
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.d("detected contacts change");
+            }
+            performSyncPhoneBook(getContactsCopy(this.contactsBook), true, false, true, false, true, false);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$checkAppAccount$4() {
+        AccountManager accountManager = AccountManager.get(ApplicationLoader.applicationContext);
+        try {
+            Account[] accountsByType = accountManager.getAccountsByType("com.opexgram.messenger");
+            for (int i = 0; i < accountsByType.length; i++) {
+                Account account = accountsByType[i];
+                int i2 = 0;
+                while (true) {
+                    if (i2 < 5) {
+                        TLRPC.User currentUser = UserConfig.getInstance(i2).getCurrentUser();
+                        if (currentUser != null) {
+                            if (account.name.equals("" + currentUser.id)) {
+                                if (i2 == this.currentAccount) {
+                                    this.systemAccount = account;
+                                }
+                            }
+                        }
+                        i2++;
+                    } else {
+                        try {
+                            accountManager.removeAccount(accountsByType[i], null, null);
+                            break;
+                        } catch (Exception unused) {
+                        }
+                    }
+                }
+            }
+        } catch (Throwable unused2) {
+        }
+        if (getUserConfig().isClientActivated()) {
+            readContacts();
+            if (this.systemAccount == null) {
+                try {
+                    Account account2 = new Account("" + getUserConfig().getClientUserId(), "com.opexgram.messenger");
+                    this.systemAccount = account2;
+                    accountManager.addAccountExplicitly(account2, "", null);
+                } catch (Exception unused3) {
+                }
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$forceImportContacts$6() {
+        if (BuildVars.LOGS_ENABLED) {
+            FileLog.d("force import contacts");
+        }
+        performSyncPhoneBook(new HashMap<>(), true, true, true, true, false, false);
+    }
+
+
+    public /* synthetic */ void lambda$readContacts$11() {
+        if (this.contacts.isEmpty() && !this.contactsLoaded) {
+            loadContacts(true, 0L);
+            return;
+        }
+        synchronized (this.loadContactsSync) {
+            this.loadingContacts = false;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$processLoadedContacts$30() {
+        this.doneLoadingContacts = true;
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$loadContacts$28() {
+        synchronized (this.loadContactsSync) {
+            this.loadingContacts = false;
+        }
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$performSyncPhoneBook$18() {
+        getMessagesStorage().getCachedPhoneBook(true);
+    }
+
+
+    public /* synthetic */ void lambda$loadContacts$27() {
+        synchronized (this.loadContactsSync) {
+            this.loadingContacts = false;
+        }
+        this.doneLoadingContacts = true;
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.contactsDidLoad, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$processLoadedContacts$38(ArrayList arrayList, int i, ArrayList arrayList2) {
+        getMessagesController().putUsers(arrayList, i == 1);
+        m33 m33Var = new m33();
+        boolean isEmpty = arrayList2.isEmpty();
+        if (i == 2 && !this.contacts.isEmpty()) {
+            int i2 = 0;
+            while (i2 < arrayList2.size()) {
+                if (this.contactsDict.get(Long.valueOf(((TLRPC.TL_contact) arrayList2.get(i2)).user_id)) != null) {
+                    arrayList2.remove(i2);
+                    i2--;
+                }
+                i2++;
+            }
+            arrayList2.addAll(this.contacts);
+        }
+        for (int i3 = 0; i3 < arrayList2.size(); i3++) {
+            TLRPC.User user = getMessagesController().getUser(Long.valueOf(((TLRPC.TL_contact) arrayList2.get(i3)).user_id));
+            if (user != null) {
+                m33Var.k(user.id, user);
+            }
+        }
+        Utilities.stageQueue.postRunnable(new m11(this, i, arrayList2, arrayList, m33Var, isEmpty, (byte) 0));
+    }
+
+
+    public /* synthetic */ void lambda$forceImportContacts$6() {
+        if (BuildVars.LOGS_ENABLED) {
+            FileLog.d("force import contacts");
+        }
+        performSyncPhoneBook(new HashMap<>(), true, true, true, true, false, false);
+    }
+
+
+public static void k(int p0, org.telegram.messenger.ContactsController p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p1.lambda$loadPrivacySettings$65(p3, p2, p0);
+    }
+
+
+    public /* synthetic */ void lambda$loadPrivacySettings$65(TLRPC.TL_error tL_error, TLObject tLObject, int i) {
+        if (tL_error == null) {
+            TL_account.privacyRules privacyrules = (TL_account.privacyRules) tLObject;
+            getMessagesController().putUsers(privacyrules.users, false);
+            getMessagesController().putChats(privacyrules.chats, false);
+            switch (i) {
+                case 0:
+                    this.lastseenPrivacyRules = privacyrules.rules;
+                    break;
+                case 1:
+                    this.groupPrivacyRules = privacyrules.rules;
+                    break;
+                case 2:
+                    this.callPrivacyRules = privacyrules.rules;
+                    break;
+                case 3:
+                    this.p2pPrivacyRules = privacyrules.rules;
+                    break;
+                case 4:
+                    this.profilePhotoPrivacyRules = privacyrules.rules;
+                    break;
+                case 5:
+                    this.forwardsPrivacyRules = privacyrules.rules;
+                    break;
+                case 6:
+                    this.phonePrivacyRules = privacyrules.rules;
+                    break;
+                case 7:
+                case 10:
+                default:
+                    this.addedByPhonePrivacyRules = privacyrules.rules;
+                    break;
+                case 8:
+                    this.voiceMessagesRules = privacyrules.rules;
+                    break;
+                case 9:
+                    this.bioPrivacyRules = privacyrules.rules;
+                    break;
+                case 11:
+                    this.birthdayPrivacyRules = privacyrules.rules;
+                    break;
+                case 12:
+                    this.giftsPrivacyRules = privacyrules.rules;
+                    break;
+                case 13:
+                    this.noPaidMessagesPrivacyRules = privacyrules.rules;
+                    break;
+                case 14:
+                    this.musicPrivacyRules = privacyrules.rules;
+                    break;
+            }
+            this.loadingPrivacyInfo[i] = 2;
+        } else {
+            this.loadingPrivacyInfo[i] = 0;
+        }
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.privacyRulesUpdated, new Object[0]);
     }
 }

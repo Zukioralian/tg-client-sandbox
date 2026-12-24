@@ -61,6 +61,25 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.animation.ValueAnimator;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.o76;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.Components.BottomSheetWithRecyclerListView;
+import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.TranslateAlert3;
+import org.telegram.ui.Components.UItem;
 
 public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
 
@@ -1017,5 +1036,10 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
 
         public /* synthetic */ void lambda$new$0(View view) {
         lambda$new$0();
+    }
+
+
+public static void r0(java.lang.Exception p0) {
+        org.telegram.ui.Components.TranslateAlert3.lambda$setText$3(p0);
     }
 }

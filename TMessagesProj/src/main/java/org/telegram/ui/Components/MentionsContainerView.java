@@ -1132,4 +1132,20 @@ public class MentionsContainerView extends FrameLayout implements NotificationCe
             PhotoViewer.getInstance().openPhotoForSelect(arrayList, getAdapter().getItemPosition(i2), 3, false, this.botContextProvider, null);
         }
     }
+
+
+public static void e(android.view.View p0) {
+        org.telegram.ui.Components.MentionsContainerView.lambda$didReceivedNotification$6(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$didReceivedNotification$6(View view) {
+        if (view instanceof MentionCell) {
+            ((MentionCell) view).invalidateEmojis();
+        } else if (view instanceof QuickRepliesActivity.QuickReplyView) {
+            ((QuickRepliesActivity.QuickReplyView) view).invalidateEmojis();
+        } else {
+            view.invalidate();
+        }
+    }
 }

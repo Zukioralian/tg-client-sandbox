@@ -61,6 +61,7 @@ import java.util.Set;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.utils.twidget.WidgetMedia;
 import org.telegram.utils.twidget.WidgetSandboxMessage;
+import org.telegram.ui.Opexgram.n7;
 
 /**
  * Widget messages (layer 233, `messageMediaWidget`) in chats (widget-sandbox docs/integration.md,
@@ -1505,5 +1506,18 @@ public static void k(int p0) {
                 widgetSandboxMessage.forget();
             }
         }
+    }
+
+
+public static void e(int p0) {
+        org.telegram.utils.twidget.WidgetMedia.lambda$onStateCleared$5(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$onStateCleared$5(int i) {
+        String q = xu0.q(i, "/");
+        removeAccount(heights.keySet(), q);
+        removeAccount(storages.keySet(), q);
+        removeAccount(pendingWrites.keySet(), q);
     }
 }

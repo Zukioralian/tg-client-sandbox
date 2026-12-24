@@ -37,7 +37,7 @@ public final /* synthetic */ class m32 implements Choreographer.FrameCallback {
                 ((Runnable) obj).run();
                 break;
             case 4:
-                RenderSynchronizer.b((RenderSynchronizer) obj, j);
+                ((RenderSynchronizer) obj).onDisplayRefreshCycleBegin(j);
                 break;
             default:
                 WidgetSandboxSession.q((WidgetSandboxSession) obj, j);

@@ -79,6 +79,21 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import android.util.Property;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.py1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.v9;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xb0;
+import java.util.HashSet;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.Components.InviteLinkBottomSheet;
+import org.telegram.ui.Components.LinkActionView;
+import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class InviteLinkBottomSheet extends BottomSheet {
 
@@ -1488,5 +1503,15 @@ public class InviteLinkBottomSheet extends BottomSheet {
         sheet[0].fixNavigationBar();
         sheet[0].show();
         return sheet[0];
+    }
+
+
+public static void p0(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.View p1) {
+        org.telegram.ui.Components.InviteLinkBottomSheet.lambda$showSubscriptionSheet$9(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$showSubscriptionSheet$9(BottomSheet[] bottomSheetArr, View view) {
+        bottomSheetArr[0].lambda$new$0();
     }
 }

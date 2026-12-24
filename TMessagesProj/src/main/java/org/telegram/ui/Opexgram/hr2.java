@@ -261,4 +261,9 @@ public final /* synthetic */ class hr2 implements OnSuccessListener, OnFailureLi
     public final void onItemClick(View view, int i, float f, float f2) {
         ((LiteModeSettingsActivity) this.b).opexItemClicked(view, i, f, f2);
     }
+
+
+    public final void i(List list) {
+        ((MediaBrowserService.Result) this.b).sendResult(list);
+    }
 }

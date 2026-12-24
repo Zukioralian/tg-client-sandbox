@@ -34,6 +34,7 @@ import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.billingclient.api.BillingClient;
+import com.android.billingclient.api.BillingResult;
 import com.android.billingclient.api.BillingFlowParams;
 import com.android.billingclient.api.ProductDetails;
 
@@ -891,7 +892,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
                     giftPremium.currency = offerDetails.getPriceCurrencyCode();
                     giftPremium.amount = (long) ((offerDetails.getPriceAmountMicros() / Math.pow(10, 6)) * Math.pow(10, BillingController.getInstance().getCurrencyExp(giftPremium.currency)));
 
-                    BillingController.getInstance().addResultListener(premiumTier.giftOption.store_product, billingResult -> {
+                    BillingController.getInstance().addResultListener(premiumTier.giftOption.store_product, (BillingResult billingResult) -> {
                         if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
                             AndroidUtilities.runOnUIThread(() -> onGiftSuccess(true));
                         }
@@ -1230,7 +1231,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
             ni3 ni3Var = new ni3((byte) 9, z);
             ni3Var.I(new n15(this.premiumTier.googlePlayProductDetails.getOriginalJson()));
             hw hwVar = ni3Var.d();
-            BillingFlowParams.ProductDetailsParams productDetailsParams = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(new com.android.billingclient.api.ProductDetails(hwVar.a.a)).setOfferToken(hwVar.b).build();
+            BillingFlowParams.ProductDetailsParams productDetailsParams = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(com.android.billingclient.api.OpexgramProductDetailsFactory.fromJsonUnchecked(hwVar.a.a)).setOfferToken(hwVar.b).build();
             billingController.launchBillingFlow(parentActivity, accountInstance, tL_inputStorePaymentGiftPremium, Collections.singletonList(productDetailsParams));
         }
     }

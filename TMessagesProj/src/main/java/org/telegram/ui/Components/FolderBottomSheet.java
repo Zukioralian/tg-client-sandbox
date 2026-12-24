@@ -1698,4 +1698,32 @@ public static void o0(org.telegram.ui.Components.FolderBottomSheet p0, android.u
     public /* synthetic */ void lambda$onJoinButtonClicked$7(BaseFragment baseFragment, ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new nu1(this, baseFragment, arrayList, (byte) 7));
     }
+
+
+public static void u0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tgnet.TLObject p1, int p2, org.telegram.messenger.Utilities.Callback p3) {
+        org.telegram.ui.Components.FolderBottomSheet.lambda$showForDeletion$0(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$showForDeletion$0(BaseFragment baseFragment, TLObject tLObject, int i, Utilities.Callback callback) {
+        FolderBottomSheet folderBottomSheet;
+        if (baseFragment.getParentActivity() == null) {
+            return;
+        }
+        if (tLObject instanceof Vector) {
+            Vector vector = (Vector) tLObject;
+            ArrayList arrayList = new ArrayList();
+            for (int i2 = 0; i2 < vector.objects.size(); i2++) {
+                try {
+                    arrayList.add(Long.valueOf(DialogObject.getPeerDialogId((TLRPC.Peer) vector.objects.get(i2))));
+                } catch (Exception unused) {
+                }
+            }
+            folderBottomSheet = new FolderBottomSheet(baseFragment, i, arrayList);
+        } else {
+            folderBottomSheet = new FolderBottomSheet(baseFragment, i, (List<Long>) null);
+        }
+        folderBottomSheet.setOnDone(callback);
+        baseFragment.showDialog(folderBottomSheet);
+    }
 }

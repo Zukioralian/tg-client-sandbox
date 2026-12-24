@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
+import org.telegram.ui.Opexgram.v8;
 
 public class ChatListViewPaddingsAnimator {
     private final RecyclerView recyclerView;
@@ -68,5 +69,19 @@ public class ChatListViewPaddingsAnimator {
 
     public int getCurrentAdditionalHeight() {
         return currentAdditionalHeight;
+    }
+
+
+public static void a(org.telegram.ui.Components.chat.ChatListViewPaddingsAnimator p0, int p1) {
+        p0.lambda$setPaddings$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$setPaddings$0(int i) {
+        try {
+            this.recyclerView.scrollBy(0, i);
+        } catch (Throwable th) {
+            FileLog.e(th);
+        }
     }
 }

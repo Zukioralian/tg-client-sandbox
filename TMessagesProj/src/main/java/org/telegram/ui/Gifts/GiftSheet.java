@@ -195,6 +195,8 @@ import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 import org.telegram.ui.Gifts.GiftSheet;
 import org.telegram.ui.Gifts.ResaleGiftsFragment;
 import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet$GiftTier;
 
 public class GiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3783,5 +3785,36 @@ public static void N0(org.telegram.ui.Gifts.GiftSheet p0) {
         if (universalAdapter != null) {
             universalAdapter.update(false);
         }
+    }
+
+
+    public /* synthetic */ void lambda$new$2(Utilities.Callback callback, long j) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        lambda$new$0();
+        if (callback != null) {
+            callback.run(Boolean.FALSE);
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", j);
+        bundle.putBoolean("open_gifts", true);
+        safeLastFragment.presentFragment(new ProfileActivity(bundle));
+    }
+
+
+    public /* synthetic */ void lambda$new$18(AlertDialog alertDialog, Runnable runnable, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dw(this, alertDialog, tLObject, runnable, callback, tL_error, (byte) 7));
+    }
+
+
+    public void lambda$new$0() {
+        super.lambda$new$0();
+        NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.billingProductDetailsUpdated);
+        NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.starGiftsLoaded);
+        NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.userInfoDidLoad);
+        NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.starGiftSoldOut);
+        NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.starUserGiftsLoaded);
     }
 }

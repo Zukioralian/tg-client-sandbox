@@ -63,6 +63,12 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.os2;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.tgnet.TLObject;
 
 public class LocationActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -566,4 +572,9 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
         return listView;
     }
 
+
+
+public static void e(org.telegram.ui.Business.LocationActivity p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
+    }
 }

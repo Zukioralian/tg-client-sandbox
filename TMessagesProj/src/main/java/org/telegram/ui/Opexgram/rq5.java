@@ -1,6 +1,27 @@
 package org.telegram.ui.Opexgram;
 import android.graphics.Paint;
 import android.view.View;
+import android.content.ContentProviderClient;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.drm.DrmManagerClient;
+import android.media.MediaDrm;
+import android.media.MediaMetadataRetriever;
+import android.text.TextPaint;
+import android.util.Log;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.concurrent.ExecutorService;
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.LocaleController;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.ActionBar.ThemeBind;
+import org.telegram.ui.ThemeActivity;
 
 public abstract /* synthetic */ class rq5 {
     public static String F(int state) {
@@ -111,5 +132,46 @@ public abstract /* synthetic */ class rq5 {
 
     public static float z(float f, float f2, float f3, float f4) {
         return ((f + f2) * f3) + f4;
+    }
+
+
+    public static float E(float f, float f2, float f3, float f4) {
+        return f * f2 * f3 * f4;
+    }
+
+
+    public static final void h(int i, View view) {
+        int E = yz4.E(i);
+        if (E == 0) {
+            ViewGroup viewGroup = (ViewGroup) view.getParent();
+            if (viewGroup != null) {
+                if (l22.G(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Removing view " + view + " from container " + viewGroup);
+                }
+                viewGroup.removeView(view);
+                return;
+            }
+            return;
+        }
+        if (E == 1) {
+            if (l22.G(2)) {
+                Log.v("FragmentManager", "SpecialEffectsController: Setting view " + view + " to VISIBLE");
+            }
+            view.setVisibility(0);
+            return;
+        }
+        if (E == 2) {
+            if (l22.G(2)) {
+                Log.v("FragmentManager", "SpecialEffectsController: Setting view " + view + " to GONE");
+            }
+            view.setVisibility(8);
+            return;
+        }
+        if (E == 3) {
+            if (l22.G(2)) {
+                Log.v("FragmentManager", "SpecialEffectsController: Setting view " + view + " to INVISIBLE");
+            }
+            view.setVisibility(4);
+        }
     }
 }

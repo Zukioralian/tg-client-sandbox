@@ -16,6 +16,9 @@ import org.telegram.ui.Stories.StoriesController;
 import java.util.ArrayList;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.xz;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.m72;
+import org.telegram.tgnet.TLObject;
 
 public class HashtagsSearchAdapter extends UniversalAdapter {
 
@@ -233,5 +236,43 @@ public class HashtagsSearchAdapter extends UniversalAdapter {
             tL_channels_searchPosts.offset_peer = MessagesController.getInstance(this.currentAccount).getInputPeer(messageObject.messageOwner.peer_id);
         }
         this.reqId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_searchPosts, new xz((Object) this, i, (Object) str2, (byte) 5));
+    }
+
+
+public static void g(org.telegram.ui.Components.HashtagsSearchAdapter p0, int p1, org.telegram.tgnet.TLObject p2, java.lang.String p3) {
+        p0.lambda$search$1(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$search$1(int i, TLObject tLObject, String str) {
+        if (i == this.searchId) {
+            boolean isEmpty = this.messages.isEmpty();
+            this.loading = false;
+            if (tLObject instanceof TLRPC.messages_Messages) {
+                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                if (messages_messages instanceof TLRPC.TL_messages_messages) {
+                    this.totalCount = ((TLRPC.TL_messages_messages) messages_messages).messages.size();
+                } else if (messages_messages instanceof TLRPC.TL_messages_messagesSlice) {
+                    this.totalCount = ((TLRPC.TL_messages_messagesSlice) messages_messages).count;
+                }
+                this.lastRate = messages_messages.next_rate;
+                MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
+                MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
+                for (int i2 = 0; i2 < messages_messages.messages.size(); i2++) {
+                    MessageObject messageObject = new MessageObject(this.currentAccount, messages_messages.messages.get(i2), false, true);
+                    messageObject.setQuery(str);
+                    this.messages.add(messageObject);
+                }
+                this.endReached = this.messages.size() >= this.totalCount;
+                checkBottom();
+            } else {
+                this.endReached = true;
+                this.totalCount = this.messages.size();
+            }
+            update(true);
+            if (isEmpty) {
+                scrollToTop(false);
+            }
+        }
     }
 }

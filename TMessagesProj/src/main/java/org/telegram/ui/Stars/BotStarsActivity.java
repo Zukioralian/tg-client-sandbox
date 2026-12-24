@@ -1249,4 +1249,84 @@ public static void E(org.telegram.ui.Stars.BotStarsActivity p0, android.content.
         }
         AndroidUtilities.runOnUIThread(new o10(this, (byte) 5), 1000L);
     }
+
+
+    public /* synthetic */ void lambda$new$0() {
+        Browser.openUrl(getContext(), LocaleController.getString(R.string.BotStarsWithdrawInfoLink));
+    }
+
+
+    public /* synthetic */ void lambda$fillItems$19() {
+        showDialog(ChannelMonetizationLayout.makeLearnSheet(getContext(), true, this.resourceProvider));
+    }
+
+
+    public /* synthetic */ void lambda$fillItems$21() {
+        Browser.openUrl(getContext(), LocaleController.getString(R.string.BotMonetizationBalanceInfoLink));
+    }
+
+
+    public /* synthetic */ void lambda$new$22() {
+        int currentTime = getConnectionsManager().getCurrentTime();
+        this.balanceButton.setEnabled(this.balanceEditTextValue > 0 || this.balanceBlockedUntil > currentTime);
+        int i = this.balanceBlockedUntil;
+        ButtonWithCounterView buttonWithCounterView = this.balanceButton;
+        if (currentTime >= i) {
+            buttonWithCounterView.setSubText(null, true);
+            this.balanceButton.setText(StarsIntroActivity.replaceStars(this.balanceEditTextAll ? LocaleController.getString(R.string.BotStarsButtonWithdrawShortAll) : LocaleController.formatPluralStringSpaced("BotStarsButtonWithdrawShort", (int) this.balanceEditTextValue), this.starRef), true);
+            return;
+        }
+        buttonWithCounterView.setText(LocaleController.getString(R.string.BotStarsButtonWithdrawShortUntil), true);
+        if (this.lock == null) {
+            this.lock = new SpannableStringBuilder("l");
+            ColoredImageSpan coloredImageSpan = new ColoredImageSpan(R.drawable.mini_switch_lock);
+            coloredImageSpan.setTopOffset(1);
+            this.lock.setSpan(coloredImageSpan, 0, 1, 33);
+        }
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+        spannableStringBuilder.append((CharSequence) this.lock).append((CharSequence) untilString(this.balanceBlockedUntil - currentTime));
+        this.balanceButton.setSubText(spannableStringBuilder, true);
+        Bulletin bulletin = this.withdrawalBulletin;
+        if (bulletin != null && (bulletin.getLayout() instanceof Bulletin.LottieLayout) && this.withdrawalBulletin.getLayout().isAttachedToWindow()) {
+            yz4.v(R.string.BotStarsWithdrawalToast, new Object[]{untilString(this.balanceBlockedUntil - currentTime)}, ((Bulletin.LottieLayout) this.withdrawalBulletin.getLayout()).textView);
+        }
+        AndroidUtilities.cancelRunOnUIThread(this.setBalanceButtonText);
+        AndroidUtilities.runOnUIThread(this.setBalanceButtonText, 1000L);
+    }
+
+
+    public /* synthetic */ void lambda$createView$4() {
+        this.adsButton.setLoading(false);
+    }
+
+
+    public /* synthetic */ void lambda$withdraw$16() {
+        Bulletin.hideVisible();
+        long availableBalance = BotStarsController.getInstance(this.currentAccount).getAvailableBalance(this.bot_id);
+        if (availableBalance < getMessagesController().config.starsRevenueWithdrawalMin.get()) {
+            this.balanceEditTextAll = true;
+            this.balanceEditTextValue = availableBalance;
+        } else {
+            this.balanceEditTextAll = false;
+            availableBalance = getMessagesController().config.starsRevenueWithdrawalMin.get();
+            this.balanceEditTextValue = availableBalance;
+        }
+        this.balanceEditTextIgnore = true;
+        this.balanceEditText.setText(Long.toString(availableBalance));
+        EditTextBoldCursor editTextBoldCursor = this.balanceEditText;
+        editTextBoldCursor.setSelection(editTextBoldCursor.getText().length());
+        this.balanceEditTextIgnore = false;
+        AndroidUtilities.cancelRunOnUIThread(this.setBalanceButtonText);
+        this.setBalanceButtonText.run();
+    }
+
+
+public static void s(org.telegram.ui.Stars.BotStarsActivity p0, int p1) {
+        p0.lambda$fillItems$20(p1);
+    }
+
+
+    public /* synthetic */ void lambda$fillItems$20(int i) {
+        Browser.openUrl(getContext(), LocaleController.getString(i));
+    }
 }

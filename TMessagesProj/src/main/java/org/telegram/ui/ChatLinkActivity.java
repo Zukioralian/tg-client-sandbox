@@ -79,6 +79,8 @@ import org.telegram.messenger.DispatchQueue2;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.GroupCreateFinalActivity;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.v9;
 
 public class ChatLinkActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1204,5 +1206,62 @@ public class ChatLinkActivity extends BaseFragment implements NotificationCenter
 
         public /* synthetic */ void lambda$showLinkAlert$7(DialogInterface dialogInterface) {
         this.waitingForFullChat = null;
+    }
+
+
+    public /* synthetic */ void lambda$linkChat$13(AlertDialog[] alertDialogArr, TLRPC.Chat chat, BaseFragment baseFragment, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.l((Object) this, (Object) alertDialogArr, (Object) chat, (Object) baseFragment, (byte) 25));
+    }
+
+
+public static void s(org.telegram.ui.ChatLinkActivity p0, org.telegram.ui.ActionBar.AlertDialog[] p1, org.telegram.tgnet.TLRPC.Chat p2, org.telegram.ui.ActionBar.BaseFragment p3) {
+        p0.lambda$linkChat$12(p1, p2, p3);
+    }
+
+
+public static void i(org.telegram.ui.ChatLinkActivity p0, org.telegram.ui.ActionBar.AlertDialog[] p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$createView$2(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$linkChat$12(AlertDialog[] alertDialogArr, TLRPC.Chat chat, BaseFragment baseFragment) {
+        AlertDialog alertDialog = alertDialogArr[0];
+        if (alertDialog != null) {
+            try {
+                alertDialog.dismiss();
+            } catch (Throwable unused) {
+            }
+            alertDialogArr[0] = null;
+        }
+        this.info.linked_chat_id = chat.id;
+        NotificationCenter notificationCenter = NotificationCenter.getInstance(this.currentAccount);
+        int i = NotificationCenter.chatInfoDidLoad;
+        Boolean bool = Boolean.FALSE;
+        notificationCenter.lambda$postNotificationNameOnUIThread$1(i, this.info, 0, bool, bool);
+        AndroidUtilities.runOnUIThread(new hq0(this, (byte) 1), 1000L);
+        if (baseFragment == null) {
+            finishFragment();
+        } else {
+            removeSelfFromStack();
+            baseFragment.finishFragment();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createView$2(AlertDialog[] alertDialogArr, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new tk0(this, alertDialogArr, (byte) 21));
+    }
+
+
+public static void l(org.telegram.ui.ChatLinkActivity p0, org.telegram.tgnet.TLRPC.ChatFull p1, org.telegram.tgnet.TLRPC.Chat p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
+        p0.lambda$showLinkAlert$9(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$showLinkAlert$9(TLRPC.ChatFull chatFull, TLRPC.Chat chat, AlertDialog alertDialog, int i) {
+        if (chatFull.hidden_prehistory) {
+            getMessagesController().toggleChannelInvitesHistory(chat.id, false);
+        }
+        linkChat(chat, null);
     }
 }

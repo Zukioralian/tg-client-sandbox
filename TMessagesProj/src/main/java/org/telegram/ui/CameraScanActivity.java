@@ -123,6 +123,7 @@ import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.CameraScanActivity;
 import org.telegram.ui.OrientationController;
 import org.telegram.ui.PhotoAlbumPickerActivity;
+import org.telegram.ui.Opexgram.yk7;
 
 public class CameraScanActivity extends BaseFragment {
 
@@ -1519,4 +1520,52 @@ public class CameraScanActivity extends BaseFragment {
             this.val$actionBarLayout[0] = null;
             this.val$cameraDelegate.onDismiss();
         }
+
+
+    public /* synthetic */ void lambda$processShot$17() {
+        CameraView cameraView = this.cameraView;
+        if (cameraView != null) {
+            processShot(cameraView.getTextureView().getBitmap());
+        }
+    }
+
+
+    public /* synthetic */ void lambda$onNoQrFound$10() {
+        if (this.recognizedMrzView.getTag() != null) {
+            this.recognizedMrzView.setTag(null);
+            this.recognizedMrzView.animate().setDuration(200L).alpha(0.0f).setInterpolator(CubicBezierInterpolator.DEFAULT).start();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$processShot$16() {
+        if (isFinishing()) {
+            return;
+        }
+        this.recognizedText = null;
+        this.recognized = false;
+        this.requestShot.run();
+        if (this.recognized) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(new m80(this, (byte) 1), 500L);
+    }
+
+
+    public /* synthetic */ void lambda$processShot$12() {
+        CameraScanActivityDelegate cameraScanActivityDelegate = this.delegate;
+        if (cameraScanActivityDelegate != null) {
+            cameraScanActivityDelegate.didFindQr(this.recognizedText);
+        }
+        finishFragment();
+    }
+
+
+    public /* synthetic */ void lambda$processShot$13() {
+        CameraView cameraView = this.cameraView;
+        if (cameraView != null && cameraView.getCameraSession() != null) {
+            CameraController.getInstance().stopPreview(this.cameraView.getCameraSession());
+        }
+        AndroidUtilities.runOnUIThread(new m80(this, (byte) 5));
+    }
 }

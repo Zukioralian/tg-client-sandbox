@@ -52,6 +52,17 @@ import org.telegram.ui.Components.Text;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.tgnet.TLObject;
+import android.content.DialogInterface;
+import android.graphics.PorterDuff;
+import android.text.SpannableStringBuilder;
+import org.telegram.ui.Opexgram.g70;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.r9;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.x65;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.z9;
+import org.telegram.ui.bots.SetupEmojiStatusSheet;
 
 public class SetupEmojiStatusSheet {
 
@@ -530,5 +541,19 @@ public class SetupEmojiStatusSheet {
         }
         zArr[0] = true;
         callback2.run(Boolean.TRUE, "allowed");
+    }
+
+
+public static void f(boolean[] p0, boolean[] p1, org.telegram.messenger.Utilities.Callback p2, android.content.DialogInterface p3) {
+        org.telegram.ui.bots.SetupEmojiStatusSheet.lambda$show$7(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$show$7(boolean[] zArr, boolean[] zArr2, Utilities.Callback callback, DialogInterface dialogInterface) {
+        if (zArr[0] || zArr2[0]) {
+            return;
+        }
+        zArr2[0] = true;
+        callback.run("USER_DECLINED");
     }
 }

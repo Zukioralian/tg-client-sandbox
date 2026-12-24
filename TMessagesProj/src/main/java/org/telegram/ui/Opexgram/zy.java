@@ -44,7 +44,7 @@ public final /* synthetic */ class zy implements Utilities.Callback {
                 ChatAttachAlertQuickRepliesLayout.f((View) obj);
                 break;
             case 5:
-                ((View) obj).setDrawLine(false);
+                ((NotificationsCheckCell) obj).setDrawLine(false);
                 break;
             case 6:
                 DialogStoriesCell.l((View) obj);

@@ -31,6 +31,29 @@ import org.telegram.ui.Wallet.TransactionCell;
 import org.telegram.ui.Wallet.WalletActivity;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
+import android.text.SpannableStringBuilder;
+import org.telegram.ui.Opexgram.ax0;
+import org.telegram.ui.Opexgram.d01;
+import org.telegram.ui.Opexgram.g10;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.mj0;
+import org.telegram.ui.Opexgram.n7;
+import org.telegram.ui.Opexgram.r10;
+import org.telegram.ui.Opexgram.tb;
+import org.telegram.ui.Opexgram.v9;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import org.telegram.messenger.BuildVars;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.Components.ColoredImageSpan;
+import org.telegram.ui.Components.UItem;
+import org.telegram.ui.TON.GramEarningsWithdraw;
 
 /**
  * Withdraws Gram Earnings of the own account straight to the built-in wallet (payments.withdrawStarsRevenueToWallet,
@@ -601,5 +624,10 @@ public class GramEarningsWithdraw {
             return
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.TON.GramEarningsWithdraw.lambda$showAvailable$0(org.telegram.ui.Stories.recorder.ButtonWithCounterView, org.telegram.ui.ActionBar.BaseFragment, org.telegram.tgnet.TLRPC$TL_starsRevenueStatus, org.telegram.tgnet.TLRPC$TL_error):void");
+    }
+
+
+    public static /* synthetic */ void lambda$doWithdraw$18(int i, Utilities.Callback2 callback2, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, Runnable runnable, BaseFragment baseFragment, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new j10(i, tL_error, callback2, inputCheckPasswordSRP, twoStepVerificationActivity, runnable, baseFragment, j));
     }
 }

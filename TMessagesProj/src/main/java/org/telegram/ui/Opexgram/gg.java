@@ -10,6 +10,14 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.PorterDuff;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import java.io.IOException;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
 
 public class gg implements qw {
     public final /* synthetic */ byte a;
@@ -307,5 +315,57 @@ public class gg implements qw {
     public final void s(my2 my2Var, int i, int i2, t02 t02Var, int i3, Object obj, long j, long j2, int i4) {
         de3 de3Var = new de3(i, i2, t02Var, i3, obj, et6.i0(j), et6.i0(j2));
         f(new ez((Object) this, (Object) my2Var, (Object) de3Var, i4, (byte) 3));
+    }
+
+
+    public final void r(AttributeSet attributeSet, int i) {
+        int resourceId;
+        ImageView imageView = (ImageView) this.c;
+        Context context = imageView.getContext();
+        int[] iArr = w75.f;
+        pw3 o = pw3.o(context, attributeSet, iArr, i);
+        TypedArray typedArray = (TypedArray) o.c;
+        mw6.k(imageView, imageView.getContext(), iArr, attributeSet, (TypedArray) o.c, i);
+        try {
+            Drawable drawable = imageView.getDrawable();
+            if (drawable == null && (resourceId = typedArray.getResourceId(1, -1)) != -1 && (drawable = ev7.a(imageView.getContext(), resourceId)) != null) {
+                imageView.setImageDrawable(drawable);
+            }
+            if (drawable != null) {
+                zk1.a(drawable);
+            }
+            if (typedArray.hasValue(2)) {
+                imageView.setImageTintList(o.g(2));
+            }
+            if (typedArray.hasValue(3)) {
+                imageView.setImageTintMode(zk1.b(typedArray.getInt(3, -1), null));
+            }
+        } finally {
+            o.t();
+        }
+    }
+
+
+    public final void b() {
+        ImageView imageView = (ImageView) this.c;
+        Drawable drawable = imageView.getDrawable();
+        if (drawable != null) {
+            zk1.a(drawable);
+            lj3 lj3Var = (lj3) this.d;
+            if (lj3Var != null) {
+                int[] drawableState = imageView.getDrawableState();
+                PorterDuff.Mode mode = bg.b;
+                ce5.n(drawable, lj3Var, drawableState);
+            }
+        }
+    }
+
+
+    public static org.telegram.ui.Opexgram.gg e(android.content.res.Resources r30, int r31, android.content.res.Resources.Theme r32) {
+        /*
+            Method dump skipped, instructions count: 658
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Opexgram.gg.e(android.content.res.Resources, int, android.content.res.Resources$Theme):gg");
     }
 }

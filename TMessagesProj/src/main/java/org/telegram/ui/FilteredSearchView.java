@@ -96,6 +96,23 @@ import java.util.Locale;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import android.content.DialogInterface;
+import android.util.Property;
+import android.view.ViewOutlineProvider;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.lg1;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.u73;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y73;
+import org.telegram.ui.Opexgram.zh4;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.FilteredSearchView;
+import org.telegram.ui.PhotoViewer;
 
 @SuppressLint("ViewConstructor")
 public class FilteredSearchView extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
@@ -1977,5 +1994,16 @@ public class FilteredSearchView extends FrameLayout implements Theme.Colorable, 
         colors.add(Theme.key_files_iconText);
         colors.add(Theme.key_sharedMedia_startStopLoadIcon);
         colors.add(Theme.key_windowBackgroundWhiteGrayText3);
+    }
+
+
+public static void e(org.telegram.ui.FilteredSearchView p0) {
+        p0.lambda$new$0();
+    }
+
+
+    public void lambda$new$0() {
+        AndroidUtilities.cancelRunOnUIThread(this.hideFloatingDateRunnable);
+        this.animatorFloatingDataVisible.a(false, true);
     }
 }

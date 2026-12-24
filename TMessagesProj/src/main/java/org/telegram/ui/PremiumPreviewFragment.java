@@ -55,6 +55,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.billingclient.api.BillingClient;
+import com.android.billingclient.api.BillingResult;
 import com.android.billingclient.api.BillingFlowParams;
 import com.android.billingclient.api.ProductDetails;
 import com.android.billingclient.api.Purchase;
@@ -1311,7 +1312,7 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
                     }
                 }
 
-                BillingController.getInstance().addResultListener(BillingController.PREMIUM_PRODUCT_ID, billingResult -> {
+                BillingController.getInstance().addResultListener(BillingController.PREMIUM_PRODUCT_ID, (BillingResult billingResult) -> {
                     if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
                         AndroidUtilities.runOnUIThread(onSuccess);
                     }

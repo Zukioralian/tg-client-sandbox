@@ -14,7 +14,7 @@ public final class xu4 {
     public static xu4 a(Bundle bundle) {
         Bundle bundle2 = bundle.getBundle("icon");
         CharSequence charSequence = bundle.getCharSequence("name");
-        IconCompat a = bundle2 != null ? IconCompat.a(bundle2) : null;
+        IconCompat a = bundle2 != null ? IconCompat.createFromBundle(bundle2) : null;
         String string = bundle.getString("uri");
         String string2 = bundle.getString("key");
         boolean z = bundle.getBoolean("isBot");
@@ -33,7 +33,7 @@ public final class xu4 {
         Bundle bundle = new Bundle();
         bundle.putCharSequence("name", this.a);
         IconCompat iconCompat = this.b;
-        bundle.putBundle("icon", iconCompat != null ? iconCompat.l() : null);
+        bundle.putBundle("icon", iconCompat != null ? iconCompat.toBundle() : null);
         bundle.putString("uri", this.c);
         bundle.putString("key", this.d);
         bundle.putBoolean("isBot", this.e);

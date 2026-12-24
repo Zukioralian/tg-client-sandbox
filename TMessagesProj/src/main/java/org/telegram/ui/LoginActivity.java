@@ -101,6 +101,7 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 
 import com.android.billingclient.api.BillingClient;
+import com.android.billingclient.api.BillingResult;
 import com.android.billingclient.api.BillingFlowParams;
 import com.android.billingclient.api.ProductDetails;
 import com.android.billingclient.api.Purchase;
@@ -235,7 +236,6 @@ import android.util.Property;
 import android.view.ViewPropertyAnimator;
 import com.google.android.gms.common.api.Scope;
 import com.google.android.gms.tasks.OnFailureListener;
-import com.opexgram.core.OpexgramSecrets;
 import org.telegram.ui.Opexgram.a01;
 import org.telegram.ui.Opexgram.a02;
 import org.telegram.ui.Opexgram.ab;
@@ -316,6 +316,7 @@ import org.telegram.ui.Opexgram.v70;
 import org.telegram.ui.Opexgram.v9;
 import org.telegram.ui.Opexgram.xh0;
 import org.telegram.ui.Opexgram.z03;
+import org.telegram.ui.Opexgram.n20;
 
 @SuppressLint("HardwareIds")
 public class LoginActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
@@ -10590,7 +10591,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
 
                                         Runnable buy = () -> {
                                             paid = true;
-                                            BillingController.getInstance().addResultListener(productDetails.getProductId(), billingResult2 -> {
+                                            BillingController.getInstance().addResultListener(productDetails.getProductId(), (BillingResult billingResult2) -> {
                                                 final boolean success = billingResult2.getResponseCode() == BillingClient.BillingResponseCode.OK;
                                                 final String error = success ? null : BillingController.getResponseCodeString(billingResult2.getResponseCode());
                                                 AndroidUtilities.runOnUIThread(() -> whenDone.run(error));
@@ -11038,4 +11039,23 @@ public static void w(org.telegram.ui.LoginActivity p0, org.telegram.ui.Opexgram.
         resendCodeFromSafetyNet(bundle, auth_sentcode, str);
     }
 
+
+
+    public /* synthetic */ void lambda$tryResetAccount$33(String str, String str2, String str3, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) tL_error, (Object) str, (Object) str2, (Object) str3, (byte) 29));
+    }
+
+
+    public /* synthetic */ void lambda$onDoneButtonPressed$13(AlertDialog alertDialog, int i) {
+        this.views[this.currentViewNum].onCancelPressed();
+        needHideProgress(true);
+    }
+
+
+    public /* synthetic */ void lambda$resendCodeFromSafetyNet$19(AlertDialog alertDialog, int i) {
+        this.forceDisableSafetyNet = true;
+        if (this.currentViewNum != 0) {
+            setPage(0, true, null, true);
+        }
+    }
 }

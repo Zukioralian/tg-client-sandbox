@@ -125,6 +125,7 @@ import org.telegram.ui.ActionBar.SimpleActionBar;
 import org.telegram.ui.ChatRightsEditActivity;
 import org.telegram.ui.ChatUsersActivity;
 import org.telegram.ui.GroupCreateActivity;
+import org.telegram.ui.Opexgram.oi7;
 
 public class ChatUsersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -4437,5 +4438,15 @@ public static int v(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLObject 
             return (int) (MessageObject.getPeerId(((TLRPC.ChannelParticipant) tLObject).peer) - MessageObject.getPeerId(((TLRPC.ChannelParticipant) tLObject2).peer));
         }
         return 0;
+    }
+
+
+    public /* synthetic */ void lambda$createMenuForParticipant$14(TLRPC.User user, long j) {
+        getMessagesController().deleteParticipantFromChat(this.chatId, user);
+        removeParticipants(j);
+        if (this.currentChat == null || user == null || !BulletinFactory.canShowBulletin(this)) {
+            return;
+        }
+        BulletinFactory.createRemoveFromChatBulletin(this, user, this.currentChat.title).show();
     }
 }

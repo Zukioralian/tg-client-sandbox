@@ -511,4 +511,9 @@ public class ReactedUsersListView extends FrameLayout {
 public static void b(org.telegram.ui.Components.ReactedUsersListView p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.lambda$load$7(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$load$7(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o85(this, tLObject, (byte) 0));
+    }
 }

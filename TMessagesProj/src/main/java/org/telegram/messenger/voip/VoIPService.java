@@ -204,6 +204,8 @@ import org.telegram.messenger.voip.OpusDred;
 import org.telegram.messenger.voip.VoIPGroupNotification;
 import org.telegram.messenger.voip.VoIPService;
 import org.webrtc.MediaStreamTrack;
+import org.telegram.ui.Opexgram.jc2;
+import org.telegram.ui.Opexgram.ky6;
 
 @SuppressLint("NewApi")
 public class VoIPService extends Service implements SensorEventListener, AudioManager.OnAudioFocusChangeListener, NotificationCenter.NotificationCenterDelegate, VoIPServiceState {
@@ -6404,5 +6406,224 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     public /* synthetic */ void lambda$startConferenceGroupCall$48(TL_phone.PhoneCall phoneCall, TL_phone.exportGroupCallInvite exportgroupcallinvite, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ky6(this, tLObject, phoneCall, exportgroupcallinvite));
+    }
+
+
+    public /* synthetic */ void lambda$updateConnectionState$78(int i) {
+        if (this.switchingStreamTimeoutRunnable == null) {
+            return;
+        }
+        this.switchingStream = false;
+        lambda$createGroupInstance$75(i, 0, true);
+        this.switchingStreamTimeoutRunnable = null;
+    }
+
+
+    public /* synthetic */ void lambda$startGroupCall$31(TLRPC.TL_error tL_error) {
+        TLRPC.ChatFull chatFull;
+        if (!"JOIN_AS_PEER_INVALID".equals(tL_error.text)) {
+            if ("GROUPCALL_SSRC_DUPLICATE_MUCH".equals(tL_error.text)) {
+                createGroupInstance(0, false, false);
+                return;
+            }
+            if ("GROUPCALL_INVALID".equals(tL_error.text) && this.chat != null) {
+                MessagesController.getInstance(this.currentAccount).loadFullChat(this.chat.id, 0, true);
+            }
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.needShowAlert, 6, tL_error.text);
+            hangUp(0);
+            return;
+        }
+        if (this.chat != null && (chatFull = MessagesController.getInstance(this.currentAccount).getChatFull(this.chat.id)) != null) {
+            boolean z = chatFull instanceof TLRPC.TL_chatFull;
+            int i = chatFull.flags;
+            if (z) {
+                chatFull.flags = i & (-32769);
+            } else {
+                chatFull.flags = i & (-67108865);
+            }
+            chatFull.groupcall_default_join_as = null;
+            JoinCallAlert.resetCache();
+        }
+        hangUp(2);
+    }
+
+
+    public /* synthetic */ void lambda$startGroupCall$29(TLRPC.GroupCallParticipant groupCallParticipant) {
+        this.mySource[0] = groupCallParticipant.source;
+    }
+
+
+    public /* synthetic */ void lambda$startScreenCapture$62(TLRPC.TL_error tL_error) {
+        TLRPC.ChatFull chatFull;
+        if ("GROUPCALL_VIDEO_TOO_MUCH".equals(tL_error.text)) {
+            this.groupCall.reloadGroupCall();
+            return;
+        }
+        if (!"JOIN_AS_PEER_INVALID".equals(tL_error.text)) {
+            if ("GROUPCALL_SSRC_DUPLICATE_MUCH".equals(tL_error.text)) {
+                createGroupInstance(1, false, false);
+                return;
+            } else {
+                if (!"GROUPCALL_INVALID".equals(tL_error.text) || this.chat == null) {
+                    return;
+                }
+                MessagesController.getInstance(this.currentAccount).loadFullChat(this.chat.id, 0, true);
+                return;
+            }
+        }
+        if (this.chat != null && (chatFull = MessagesController.getInstance(this.currentAccount).getChatFull(this.chat.id)) != null) {
+            boolean z = chatFull instanceof TLRPC.TL_chatFull;
+            int i = chatFull.flags;
+            if (z) {
+                chatFull.flags = i & (-32769);
+            } else {
+                chatFull.flags = i & (-67108865);
+            }
+            chatFull.groupcall_default_join_as = null;
+            JoinCallAlert.resetCache();
+        }
+        hangUp(2);
+    }
+
+
+    public /* synthetic */ void lambda$onConnectionStateChanged$116(int i) {
+        if (this.convertingVoip != null) {
+            return;
+        }
+        if (i == 3 && this.callStartTime == 0) {
+            this.callStartTime = SystemClock.elapsedRealtime();
+        }
+        byte b = 4;
+        if (i == 4) {
+            callFailed();
+            return;
+        }
+        if (i == 3) {
+            Runnable runnable = this.connectingSoundRunnable;
+            if (runnable != null) {
+                AndroidUtilities.cancelRunOnUIThread(runnable);
+                this.connectingSoundRunnable = null;
+            }
+            Utilities.globalQueue.postRunnable(new dz6(this, b));
+            if (this.groupCall == null && !this.wasEstablished) {
+                this.wasEstablished = true;
+                if (!this.isProximityNear && !this.privateCall.video) {
+                    try {
+                        LaunchActivity.getLastFragment().getFragmentView().performHapticFeedback(3, 2);
+                    } catch (Exception unused) {
+                    }
+                }
+                AndroidUtilities.runOnUIThread(new Runnable() { // from class: org.telegram.messenger.voip.VoIPService.12
+                    @Override // java.lang.Runnable
+                    public void run() {
+                        if (VoIPService.this.tgVoip[0] != null) {
+                            StatsController.getInstance(VoIPService.this.currentAccount).incrementTotalCallsTime(VoIPService.this.getStatsNetworkType(), 5);
+                            AndroidUtilities.runOnUIThread(this, 5000L);
+                        }
+                    }
+                }, 5000L);
+                boolean z = this.isOutgoing;
+                int i2 = this.currentAccount;
+                if (z) {
+                    StatsController.getInstance(i2).incrementSentItemsCount(getStatsNetworkType(), 0, 1);
+                } else {
+                    StatsController.getInstance(i2).incrementReceivedItemsCount(getStatsNetworkType(), 0, 1);
+                }
+            }
+        }
+        byte b2 = 5;
+        if (i == 5 && !this.isCallEnded) {
+            Utilities.globalQueue.postRunnable(new dz6(this, b2));
+        }
+        dispatchStateChanged(i);
+    }
+
+
+    public /* synthetic */ void lambda$startGroupCall$25(TLRPC.TL_error tL_error) {
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.needShowAlert, 6, tL_error.text);
+        hangUp(0);
+    }
+
+
+    public /* synthetic */ void lambda$startConferenceGroupCall$39(int i) {
+        this.mySource[0] = i;
+    }
+
+
+    public /* synthetic */ void lambda$startScreenCapture$60(int i) {
+        this.mySource[1] = i;
+    }
+
+
+    public /* synthetic */ void lambda$onSignalBarCountChanged$119(int i) {
+        this.signalBarCount = i;
+        for (int i2 = 0; i2 < this.stateListeners.size(); i2++) {
+            this.stateListeners.get(i2).onSignalBarsCountChanged(i);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$startGroupCall$28(int i) {
+        this.mySource[0] = i;
+    }
+
+
+    public /* synthetic */ void lambda$startConferenceGroupCall$40(TLRPC.GroupCallParticipant groupCallParticipant) {
+        this.mySource[0] = groupCallParticipant.source;
+    }
+
+
+    public void lambda$createGroupInstance$75(int i, int i2, boolean z) {
+        if (i == 0) {
+            byte b = 5;
+            byte b2 = 1;
+            dispatchStateChanged((i2 == 1 || this.switchingStream) ? 3 : 5);
+            if (this.switchingStream && (i2 == 0 || (i2 == 1 && z))) {
+                ny6 ny6Var = new ny6(this, i, b);
+                this.switchingStreamTimeoutRunnable = ny6Var;
+                AndroidUtilities.runOnUIThread(ny6Var, 3000L);
+            }
+            if (i2 == 0) {
+                startGroupCheckShortpoll();
+                if (!this.playedConnectedSound || this.spPlayId != 0 || this.switchingStream || this.switchingAccount) {
+                    return;
+                }
+                Utilities.globalQueue.postRunnable(new dz6(this, b2));
+                return;
+            }
+            cancelGroupCheckShortPoll();
+            if (!z) {
+                this.switchingStream = false;
+                this.switchingAccount = false;
+            }
+            Runnable runnable = this.switchingStreamTimeoutRunnable;
+            if (runnable != null) {
+                AndroidUtilities.cancelRunOnUIThread(runnable);
+                this.switchingStreamTimeoutRunnable = null;
+            }
+            if (this.playedConnectedSound) {
+                Utilities.globalQueue.postRunnable(new dz6(this, (byte) 2));
+                Runnable runnable2 = this.connectingSoundRunnable;
+                if (runnable2 != null) {
+                    AndroidUtilities.cancelRunOnUIThread(runnable2);
+                    this.connectingSoundRunnable = null;
+                }
+            } else {
+                playConnectedSound();
+            }
+            if (this.wasConnected) {
+                return;
+            }
+            this.wasConnected = true;
+            if (this.reconnectScreenCapture) {
+                createGroupInstance(1, false, true);
+                this.reconnectScreenCapture = false;
+            }
+            NativeInstance nativeInstance = this.tgVoip[0];
+            if (nativeInstance != null && !this.micMute) {
+                nativeInstance.setMuteMicrophone(false);
+            }
+            setParticipantsVolume();
+        }
     }
 }

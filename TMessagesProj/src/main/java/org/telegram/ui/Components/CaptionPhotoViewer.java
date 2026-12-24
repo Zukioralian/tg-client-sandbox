@@ -635,4 +635,56 @@ public static void w(org.telegram.ui.Components.CaptionPhotoViewer p0, java.lang
         this.editText.setText(charSequence);
         this.editText.setSelection(charSequence.length(), charSequence.length());
     }
+
+
+public static void D(org.telegram.ui.Components.CaptionPhotoViewer p0, int p1) {
+        p0.lambda$new$3(p1);
+    }
+
+
+    public void lambda$new$3(int i) {
+        CharSequence replaceTags;
+        if (this.timer != i) {
+            setTimer(i);
+            Utilities.Callback<Integer> callback = this.onTTLChange;
+            if (callback != null) {
+                callback.run(Integer.valueOf(i));
+            }
+            if (i == 0) {
+                replaceTags = LocaleController.getString(this.isVideo ? R.string.TimerPeriodVideoKeep : R.string.TimerPeriodPhotoKeep);
+                this.hint.setMaxWidthPx(getMeasuredWidth());
+                this.hint.setMultilineText(false);
+                this.hint.setInnerPadding(13.0f, 4.0f, 10.0f, 4.0f);
+                this.hint.setIconMargin(0);
+                this.hint.setIconTranslate(0.0f, -AndroidUtilities.dp(1.0f));
+            } else if (i == Integer.MAX_VALUE) {
+                replaceTags = LocaleController.getString(this.isVideo ? R.string.TimerPeriodVideoSetOnce : R.string.TimerPeriodPhotoSetOnce);
+                this.hint.setMaxWidthPx(getMeasuredWidth());
+                this.hint.setMultilineText(false);
+                this.hint.setInnerPadding(13.0f, 4.0f, 10.0f, 4.0f);
+                this.hint.setIconMargin(0);
+                this.hint.setIconTranslate(0.0f, -AndroidUtilities.dp(1.0f));
+            } else {
+                if (i <= 0) {
+                    return;
+                }
+                replaceTags = AndroidUtilities.replaceTags(LocaleController.formatPluralString(this.isVideo ? "TimerPeriodVideoSetSeconds" : "TimerPeriodPhotoSetSeconds", i, new Object[0]));
+                this.hint.setMultilineText(true);
+                HintView2 hintView2 = this.hint;
+                hintView2.setMaxWidthPx(HintView2.cutInFancyHalf(replaceTags, hintView2.getTextPaint()));
+                this.hint.setInnerPadding(12.0f, 7.0f, 11.0f, 7.0f);
+                this.hint.setIconMargin(2);
+                this.hint.setIconTranslate(0.0f, 0.0f);
+            }
+            this.hint.setTranslationY(((-Math.min(AndroidUtilities.dp(34.0f), getEditTextHeight())) - AndroidUtilities.dp(14.0f)) * (isAtTop() ? -1.0f : 1.0f));
+            this.hint.setText(replaceTags);
+            RLottieDrawable rLottieDrawable = new RLottieDrawable(i > 0 ? R.raw.fire_on : R.raw.fire_off, AndroidUtilities.dp(34.0f), AndroidUtilities.dp(34.0f));
+            rLottieDrawable.start();
+            this.hint.setIcon(rLottieDrawable);
+            this.hint.show();
+            this.moveButtonExpanded = false;
+            AndroidUtilities.cancelRunOnUIThread(this.collapseMoveButton);
+            invalidate();
+        }
+    }
 }

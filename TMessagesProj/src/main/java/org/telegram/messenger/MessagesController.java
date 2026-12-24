@@ -223,6 +223,12 @@ import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.qz;
 import org.telegram.ui.Opexgram.rp3;
 import org.telegram.ui.Opexgram.wa3;
+import org.telegram.ui.Opexgram.ga;
+import org.telegram.ui.Opexgram.hp3;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.n7;
+import org.telegram.ui.Opexgram.tp3;
+import org.telegram.ui.ActionBar.MonetAccentHelper;
 
 public class MessagesController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -25103,5 +25109,152 @@ public static void u1(org.telegram.tgnet.ConnectionsManager p0, org.telegram.tgn
             }
             isInChatCheckedCallback.run(z, tL_chatAdminRights, str);
         }
+    }
+
+
+    public /* synthetic */ void lambda$addUserToChat$319(TLRPC.TL_chatInviteJoinResultWebView tL_chatInviteJoinResultWebView, long j) {
+        putUsers(tL_chatInviteJoinResultWebView.users, false);
+        BotGuardHelper.getInstance(this.currentAccount).openGuardBotWebApp(-j, tL_chatInviteJoinResultWebView.bot_id, tL_chatInviteJoinResultWebView.query_id);
+    }
+
+
+    public /* synthetic */ void lambda$deleteUserChannelHistory$144(TLRPC.Chat chat, TLRPC.User user, TLRPC.Chat chat2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+            int i = tL_messages_affectedHistory.offset;
+            if (i > 0) {
+                deleteUserChannelHistory(chat, user, chat2, i);
+            }
+            processNewChannelDifferenceParams(tL_messages_affectedHistory.pts, tL_messages_affectedHistory.pts_count, chat.id);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$saveSavedReactionsTags$513(long j, TLRPC.TL_messages_savedReactionsTags tL_messages_savedReactionsTags) {
+        SQLiteDatabase database = getMessagesStorage().getDatabase();
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        try {
+            try {
+                database.executeFast("DELETE FROM saved_reaction_tags WHERE topic_id = " + j).stepThis().dispose();
+                sQLitePreparedStatement = database.executeFast("REPLACE INTO saved_reaction_tags VALUES(?, ?)");
+                sQLitePreparedStatement.requery();
+                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_messages_savedReactionsTags.getObjectSize());
+                tL_messages_savedReactionsTags.serializeToStream(nativeByteBuffer);
+                sQLitePreparedStatement.bindLong(1, j);
+                sQLitePreparedStatement.bindByteBuffer(2, nativeByteBuffer);
+                sQLitePreparedStatement.step();
+                sQLitePreparedStatement.dispose();
+            } catch (Exception e) {
+                FileLog.e(e);
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+            }
+        } catch (Throwable th) {
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$processUpdateArray$416(long j, TL_update.TL_updateMessageWidgetData tL_updateMessageWidgetData) {
+        WidgetMedia.onDataEdited(this.currentAccount, j, tL_updateMessageWidgetData.msg_id, tL_updateMessageWidgetData.public_data, tL_updateMessageWidgetData.public_data_hash, tL_updateMessageWidgetData.chat_data);
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$51(Theme.OverrideWallpaperInfo overrideWallpaperInfo, TLRPC.TL_wallPaperSettings tL_wallPaperSettings, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) tLObject;
+        File userPicture = WallpaperFiles.userPicture(overrideWallpaperInfo.originalFileName);
+        if (wallPaper != null) {
+            try {
+                AndroidUtilities.copyFile(userPicture, getFileLoader().getPathToAttach(wallPaper.document, true));
+            } catch (Exception unused) {
+            }
+        }
+        AndroidUtilities.runOnUIThread(new dw(this, wallPaper, tL_wallPaperSettings, overrideWallpaperInfo, userPicture, str, (byte) 14));
+    }
+
+
+    public /* synthetic */ void lambda$getSavedReactionTags$511(TLRPC.messages_SavedReactionTags messages_savedreactiontags, long j) {
+        m33 m33Var = this.reactionTags;
+        if (m33Var == null) {
+            m33Var = new m33();
+            this.reactionTags = m33Var;
+        }
+        boolean z = messages_savedreactiontags instanceof TLRPC.TL_messages_savedReactionsTags;
+        if (z) {
+            m33Var.k(j, (TLRPC.TL_messages_savedReactionsTags) messages_savedreactiontags);
+            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.savedReactionTagsUpdate, Long.valueOf(j));
+        }
+        TLRPC.TL_messages_getSavedReactionTags tL_messages_getSavedReactionTags = new TLRPC.TL_messages_getSavedReactionTags();
+        if (z) {
+            tL_messages_getSavedReactionTags.hash = messages_savedreactiontags.hash;
+        }
+        if (j != 0) {
+            tL_messages_getSavedReactionTags.flags |= 1;
+            tL_messages_getSavedReactionTags.peer = getInputPeer(j);
+        }
+        getConnectionsManager().sendRequest(tL_messages_getSavedReactionTags, new d20(this, j, (Object) messages_savedreactiontags, (TLObject) tL_messages_getSavedReactionTags, (byte) 4));
+    }
+
+
+    public /* synthetic */ void lambda$updateTimerProc$170(long j, TLRPC.TL_chatOnlines tL_chatOnlines) {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.chatOnlineCountDidLoad, Long.valueOf(j), Integer.valueOf(tL_chatOnlines.onlines));
+    }
+
+
+    public /* synthetic */ void lambda$didAddedNewTask$93(long j, SparseArray sparseArray) {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didCreatedNewDeleteTask, Long.valueOf(j), sparseArray);
+    }
+
+
+    public static /* synthetic */ void lambda$convertToMegaGroup$277(MessagesStorage.LongCallback longCallback, TLRPC.Updates updates, long j) {
+        TLRPC.Chat chat;
+        TLRPC.Chat chat2;
+        TLRPC.InputChannel inputChannel;
+        if (longCallback != null) {
+            int i = 0;
+            int i2 = 0;
+            while (true) {
+                chat = null;
+                if (i2 >= updates.chats.size()) {
+                    chat2 = null;
+                    break;
+                }
+                chat2 = updates.chats.get(i2);
+                if (j == chat2.id) {
+                    break;
+                } else {
+                    i2++;
+                }
+            }
+            if (chat2 == null || (inputChannel = chat2.migrated_to) == null) {
+                return;
+            }
+            long j2 = inputChannel.channel_id;
+            while (true) {
+                if (i >= updates.chats.size()) {
+                    break;
+                }
+                TLRPC.Chat chat3 = updates.chats.get(i);
+                if (j2 == chat3.id) {
+                    chat = chat3;
+                    break;
+                }
+                i++;
+            }
+            if (chat != null) {
+                longCallback.run(j2);
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$addUsersToChannel$287(TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, long j) {
+        putUsers(tL_messages_invitedUsers.updates.users, false);
+        putChats(tL_messages_invitedUsers.updates.chats, false);
+        AlertsCreator.checkRestrictedInviteUsers(this.currentAccount, getChat(Long.valueOf(j)), tL_messages_invitedUsers);
     }
 }

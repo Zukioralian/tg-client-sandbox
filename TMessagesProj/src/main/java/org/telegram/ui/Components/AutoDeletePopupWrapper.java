@@ -15,6 +15,10 @@ import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
+import org.telegram.ui.Opexgram.sl;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Components.AutoDeletePopupWrapper;
+import org.telegram.ui.Components.LinkSpanDrawable;
 
 public class AutoDeletePopupWrapper {
 
@@ -152,5 +156,34 @@ public class AutoDeletePopupWrapper {
 
     private static void setSubItemColors(ActionBarMenuSubItem item, int color) {
         item.setColors(color, color);
+    }
+
+
+public static void f(org.telegram.ui.ActionBar.ActionBarMenuSubItem p0, int p1) {
+        org.telegram.ui.Components.AutoDeletePopupWrapper.setSubItemColors(p0, p1);
+    }
+
+
+public static void j(org.telegram.ui.Components.AutoDeletePopupWrapper p0, int p1) {
+        p0.lambda$updateItems$7(p1);
+    }
+
+
+public static int a(org.telegram.ui.ActionBar.ActionBarMenuSubItem p0) {
+        return org.telegram.ui.Components.AutoDeletePopupWrapper.getSubItemTextColor(p0);
+    }
+
+
+    public void lambda$updateItems$7(int i) {
+        if (System.currentTimeMillis() - this.lastDismissTime < 200) {
+            AndroidUtilities.runOnUIThread(new v8((Object) this, i, (byte) 6));
+            return;
+        }
+        ActionBarMenuSubItem actionBarMenuSubItem = this.disableItem;
+        if (i == 0) {
+            actionBarMenuSubItem.setVisibility(8);
+        } else {
+            actionBarMenuSubItem.setVisibility(0);
+        }
     }
 }

@@ -3326,4 +3326,45 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
     public /* synthetic */ void lambda$createView$11(AlertDialog[] alertDialogArr, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wr2(this, alertDialogArr, tL_messageMediaVenue, (byte) 12));
     }
+
+
+    public /* synthetic */ void lambda$createView$8(LiveLocation liveLocation, View view) {
+        openDirections(liveLocation);
+        ActionBarPopupWindow actionBarPopupWindow = this.popupWindow;
+        if (actionBarPopupWindow != null) {
+            actionBarPopupWindow.dismiss();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$getRecentLocations$43(TLObject tLObject, long j) {
+        byte b;
+        if (this.map != null) {
+            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+            int i = 0;
+            while (true) {
+                b = 1;
+                if (i >= messages_messages.messages.size()) {
+                    break;
+                }
+                if (!(messages_messages.messages.get(i).media instanceof TLRPC.TL_messageMediaGeoLive)) {
+                    messages_messages.messages.remove(i);
+                    i--;
+                }
+                i++;
+            }
+            getMessagesStorage().putUsersAndChats(messages_messages.users, messages_messages.chats, true, true);
+            getMessagesController().putUsers(messages_messages.users, false);
+            getMessagesController().putChats(messages_messages.chats, false);
+            getLocationController().locationsCache.k(j, messages_messages.messages);
+            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsCacheChanged, Long.valueOf(j));
+            fetchRecentLocations(messages_messages.messages);
+            getLocationController().markLiveLoactionsAsRead(this.dialogId);
+            if (this.markAsReadRunnable == null) {
+                pz2 pz2Var = new pz2(this, b);
+                this.markAsReadRunnable = pz2Var;
+                AndroidUtilities.runOnUIThread(pz2Var, 5000L);
+            }
+        }
+    }
 }

@@ -115,6 +115,7 @@ import org.telegram.ui.Opexgram.s92;
 import org.telegram.ui.Opexgram.ca2;
 import org.telegram.ui.Opexgram.m00;
 import org.telegram.ui.Opexgram.q92;
+import org.telegram.ui.Opexgram.n7;
 
 public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubscriber {
 
@@ -4585,5 +4586,36 @@ public static void X(org.telegram.ui.Wallet.GramWallet p0, boolean p1, org.teleg
             secretPhrase.close();
             throw th;
         }
+    }
+
+
+    public /* synthetic */ void lambda$getSecretPhrase$57(Utilities.Callback2 callback2, TL_wallet.secretPhraseParts secretphraseparts, TLRPC.TL_error tL_error, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+        String str;
+        String str2;
+        if (secretphraseparts != null) {
+            fetchSecretPhrase(secretphraseparts, new n7(callback2, (byte) 3));
+            return;
+        }
+        String str3 = "NULL_ERROR";
+        if (tL_error == null || (str = tL_error.text) == null) {
+            str = "NULL_ERROR";
+        }
+        err("getSecretPhrase: no secret parts: ".concat(str));
+        if (tL_error != null && (str2 = tL_error.text) != null) {
+            str3 = str2;
+        }
+        callback2.run(null, str3);
+    }
+
+
+public static org.telegram.tgnet.TLMethod p(org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p0) {
+        return org.telegram.ui.Wallet.GramWallet.lambda$getSecretPhrase$55(p0);
+    }
+
+
+    public static /* synthetic */ TLMethod lambda$getSecretPhrase$55(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP) {
+        TL_wallet.exportSecretPhrase exportsecretphrase = new TL_wallet.exportSecretPhrase();
+        exportsecretphrase.password = inputCheckPasswordSRP;
+        return exportsecretphrase;
     }
 }

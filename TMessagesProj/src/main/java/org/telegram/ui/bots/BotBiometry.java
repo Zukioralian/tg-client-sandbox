@@ -57,6 +57,22 @@ import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.IvParameterSpec;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.cw7;
+import org.telegram.ui.Opexgram.fi;
+import org.telegram.ui.Opexgram.gx;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.ix;
+import org.telegram.ui.Opexgram.jx;
+import org.telegram.ui.Opexgram.kx;
+import org.telegram.ui.Opexgram.m00;
+import org.telegram.ui.Opexgram.n4;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rv7;
+import org.telegram.ui.Opexgram.x93;
+import java.util.Iterator;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.bots.BotBiometry;
 
 public class BotBiometry {
 
@@ -498,4 +514,36 @@ public class BotBiometry {
         instances.clear();
     }
 
+
+
+    public void lambda$requestToken$0(Utilities.Callback2 callback2, Boolean bool, ix ixVar, jx jxVar) {
+        String str = null;
+        if (ixVar != null) {
+            try {
+                if (Build.VERSION.SDK_INT >= 30) {
+                    jxVar = makeCryptoObject(true);
+                }
+                String str2 = this.encrypted_token;
+                if (jxVar != null) {
+                    str = !TextUtils.isEmpty(str2) ? new String(jxVar.b.doFinal(Utilities.hexToBytes(this.encrypted_token)), StandardCharsets.UTF_8) : this.encrypted_token;
+                } else if (!TextUtils.isEmpty(str2)) {
+                    throw new RuntimeException("No cryptoObject found");
+                }
+            } catch (Exception e) {
+                FileLog.e(e);
+                bool = Boolean.FALSE;
+            }
+        }
+        callback2.run(bool, str);
+    }
+
+
+public static void b(int p0, java.util.ArrayList p1, java.util.HashMap p2, org.telegram.messenger.Utilities.Callback p3) {
+        org.telegram.ui.bots.BotBiometry.lambda$getBots$4(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$getBots$4(int i, ArrayList arrayList, HashMap hashMap, Utilities.Callback callback) {
+        AndroidUtilities.runOnUIThread(new pz(MessagesStorage.getInstance(i).getUsers(arrayList), hashMap, callback));
+    }
 }

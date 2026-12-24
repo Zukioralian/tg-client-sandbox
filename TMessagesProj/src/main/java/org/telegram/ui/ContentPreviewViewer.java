@@ -2571,4 +2571,16 @@ public static void o(org.telegram.ui.ContentPreviewViewer p0, org.telegram.ui.Ac
     public /* synthetic */ void lambda$getMyStickersRemote$17(List list, TLRPC.TL_messages_getMyStickers tL_messages_getMyStickers, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20(list, tLObject, tL_error, tL_messages_getMyStickers, this));
     }
+
+
+public static void d(org.telegram.ui.Components.RecyclerListView p0, java.lang.Object p1) {
+        org.telegram.ui.ContentPreviewViewer.lambda$onTouch$9(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$onTouch$9(RecyclerListView recyclerListView, Object obj) {
+        if (recyclerListView != null) {
+            recyclerListView.setOnItemClickListener((RecyclerListView.OnItemClickListener) obj);
+        }
+    }
 }

@@ -6,16 +6,14 @@ public final class uy7 extends x71 implements e81 {
     public final String a() {
         DataHolder dataHolder = this.a;
         int i = this.b;
-        dataHolder.c(i, "asset_key");
-        return dataHolder.d[this.c].getString(i, dataHolder.c.getInt("asset_key"));
+        return dataHolder.getString("asset_key", i, this.c);
     }
 
     @Override // e81
     public final String getId() {
         DataHolder dataHolder = this.a;
         int i = this.b;
-        dataHolder.c(i, "asset_id");
-        return dataHolder.d[this.c].getString(i, dataHolder.c.getInt("asset_id"));
+        return dataHolder.getString("asset_id", i, this.c);
     }
 
     public uy7(DataHolder dataHolder, int i) {

@@ -95,6 +95,7 @@ import org.telegram.ui.Opexgram.oj1;
 import org.telegram.ui.Opexgram.pj1;
 import org.telegram.ui.Opexgram.wa1;
 import org.telegram.ui.Adapters.DialogsAdapter;
+import org.telegram.ui.Opexgram.oi7;
 
 public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements DialogCell.DialogCellDelegate {
     public final static int VIEW_TYPE_DIALOG = 0,
@@ -1912,5 +1913,26 @@ public static void g(org.telegram.ui.Adapters.DialogsAdapter p0, org.telegram.ui
 
     public void lambda$updateList$2(oj1 oj1Var, Runnable runnable, ArrayList arrayList) {
         AndroidUtilities.runOnUIThread(new l((Object) this, (Object) runnable, (Object) arrayList, (Object) oi7.a(oj1Var, true), (byte) 29));
+    }
+
+
+public static void b(org.telegram.ui.Adapters.DialogsAdapter p0, java.lang.Runnable p1, java.util.ArrayList p2, org.telegram.ui.Opexgram.pj1 p3) {
+        p0.lambda$updateList$1(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$updateList$1(Runnable runnable, ArrayList arrayList, pj1 pj1Var) {
+        if (this.isCalculatingDiff) {
+            this.isCalculatingDiff = false;
+            if (runnable != null) {
+                runnable.run();
+            }
+            this.itemInternals = arrayList;
+            pj1Var.b(this);
+            if (this.updateListPending) {
+                this.updateListPending = false;
+                updateList(runnable);
+            }
+        }
     }
 }

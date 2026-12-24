@@ -54,6 +54,7 @@ import org.telegram.ui.Opexgram.x65;
 import org.telegram.ui.Opexgram.x93;
 import java.nio.ByteBuffer;
 import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.ui.Opexgram.n20;
 
 public class SecretChatHelper extends BaseController {
 
@@ -2309,5 +2310,41 @@ public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.messageReceivedByServer2, Integer.valueOf(message.id), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), bool);
         getSendMessagesHelper().processSentMessage(message.id);
         getSendMessagesHelper().removeFromSendingMessages(message.id, false);
+    }
+
+
+    public /* synthetic */ void lambda$startSecretChat$30(Context context, AlertDialog alertDialog, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = 0;
+        if (tL_error != null) {
+            this.delayedEncryptedChatUpdates.clear();
+            AndroidUtilities.runOnUIThread(new am5(this, context, alertDialog, b));
+            return;
+        }
+        TLRPC.messages_DhConfig messages_dhconfig = (TLRPC.messages_DhConfig) tLObject;
+        if (tLObject instanceof TLRPC.TL_messages_dhConfig) {
+            if (!Utilities.isGoodPrime(messages_dhconfig.p, messages_dhconfig.g)) {
+                AndroidUtilities.runOnUIThread(new r8(context, alertDialog, (byte) 4));
+                return;
+            }
+            getMessagesStorage().setSecretPBytes(messages_dhconfig.p);
+            getMessagesStorage().setSecretG(messages_dhconfig.g);
+            getMessagesStorage().setLastSecretVersion(messages_dhconfig.version);
+            getMessagesStorage().saveSecretParams(getMessagesStorage().getLastSecretVersion(), getMessagesStorage().getSecretG(), getMessagesStorage().getSecretPBytes());
+        }
+        byte[] bArr = new byte[256];
+        for (int i = 0; i < 256; i++) {
+            bArr[i] = (byte) (((byte) (Utilities.random.nextDouble() * 256.0d)) ^ messages_dhconfig.random[i]);
+        }
+        byte[] byteArray = BigInteger.valueOf(getMessagesStorage().getSecretG()).modPow(new BigInteger(1, bArr), new BigInteger(1, getMessagesStorage().getSecretPBytes())).toByteArray();
+        if (byteArray.length > 256) {
+            byte[] bArr2 = new byte[256];
+            System.arraycopy(byteArray, 1, bArr2, 0, 256);
+            byteArray = bArr2;
+        }
+        TLRPC.TL_messages_requestEncryption tL_messages_requestEncryption = new TLRPC.TL_messages_requestEncryption();
+        tL_messages_requestEncryption.g_a = byteArray;
+        tL_messages_requestEncryption.user_id = getMessagesController().getInputUser(user);
+        tL_messages_requestEncryption.random_id = Utilities.random.nextInt();
+        getConnectionsManager().sendRequest(tL_messages_requestEncryption, new w70(this, context, alertDialog, bArr, user, (byte) 9), 2);
     }
 }

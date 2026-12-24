@@ -2765,4 +2765,134 @@ public static void n(org.telegram.ui.Adapters.DialogsSearchAdapter p0, android.v
             view.invalidate();
         }
     }
+
+
+public static void p(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1, int p2, org.telegram.tgnet.TLRPC.TL_error p3, java.lang.String p4, org.telegram.tgnet.TLObject p5, org.telegram.tgnet.TLRPC.TL_messages_search p6, java.util.ArrayList p7) {
+        p0.lambda$searchForumMessagesInternal$0(p1, p2, p3, p4, p5, p6, p7);
+    }
+
+
+public static void K(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1) {
+        p0.lambda$onBindViewHolder$32(p1);
+    }
+
+
+    public /* synthetic */ void lambda$searchForumMessagesInternal$0(int i, int i2, TLRPC.TL_error tL_error, String str, TLObject tLObject, TLRPC.TL_messages_search tL_messages_search, ArrayList arrayList) {
+        if (i == this.lastForumReqId && (i2 <= 0 || i2 == this.lastSearchId)) {
+            this.waitingResponseCount--;
+            if (tL_error == null) {
+                this.currentMessagesQuery = str;
+                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(messages_messages.users, messages_messages.chats, true, true);
+                MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
+                MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
+                if (tL_messages_search.add_offset == 0) {
+                    this.searchForumResultMessages.clear();
+                }
+                this.nextSearchRate = messages_messages.next_rate;
+                for (int i3 = 0; i3 < messages_messages.messages.size(); i3++) {
+                    TLRPC.Message message = messages_messages.messages.get(i3);
+                    int i4 = MessagesController.getInstance(this.currentAccount).deletedHistory.get(MessageObject.getDialogId(message));
+                    if (i4 == 0 || message.id > i4) {
+                        this.searchForumResultMessages.add((MessageObject) arrayList.get(i3));
+                    }
+                }
+                this.searchWas = true;
+                this.localMessagesSearchEndReached = messages_messages.messages.size() != 20;
+                if (i2 > 0) {
+                    this.lastMessagesSearchId = i2;
+                    if (this.lastLocalSearchId != i2) {
+                        this.searchResult.clear();
+                    }
+                    if (this.lastGlobalSearchId != i2) {
+                        this.searchAdapterHelper.clear();
+                    }
+                }
+                this.searchAdapterHelper.mergeResults(this.searchResult, this.filtered2RecentSearchObjects);
+                DialogsSearchAdapterDelegate dialogsSearchAdapterDelegate = this.delegate;
+                if (dialogsSearchAdapterDelegate != null) {
+                    dialogsSearchAdapterDelegate.searchStateChanged(this.waitingResponseCount > 0, true);
+                    this.delegate.runResultsEnterAnimation();
+                }
+                notifyDataSetChanged();
+            }
+        }
+        this.reqForumId = 0;
+    }
+
+
+    public /* synthetic */ void lambda$onBindViewHolder$32(int i) {
+        notifyItemChanged(i);
+    }
+
+
+public static void k(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1, int p2, org.telegram.tgnet.TLRPC.TL_error p3, java.lang.String p4, org.telegram.tgnet.TLObject p5, org.telegram.tgnet.TLRPC.TL_messages_searchGlobal p6, java.util.ArrayList p7) {
+        p0.lambda$searchMessagesInternal$2(p1, p2, p3, p4, p5, p6, p7);
+    }
+
+
+    public /* synthetic */ void lambda$searchMessagesInternal$2(int i, int i2, TLRPC.TL_error tL_error, String str, TLObject tLObject, TLRPC.TL_messages_searchGlobal tL_messages_searchGlobal, ArrayList arrayList) {
+        int i3;
+        if (i == this.lastReqId && (i2 <= 0 || i2 == this.lastSearchId)) {
+            this.waitingResponseCount--;
+            if (tL_error == null) {
+                this.currentMessagesQuery = str;
+                TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(messages_messages.users, messages_messages.chats, true, true);
+                MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
+                MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
+                if (tL_messages_searchGlobal.offset_id == 0) {
+                    this.searchResultMessages.clear();
+                }
+                this.nextSearchRate = messages_messages.next_rate;
+                for (int i4 = 0; i4 < messages_messages.messages.size(); i4++) {
+                    TLRPC.Message message = messages_messages.messages.get(i4);
+                    int i5 = MessagesController.getInstance(this.currentAccount).deletedHistory.get(MessageObject.getDialogId(message));
+                    if (i5 == 0 || message.id > i5) {
+                        MessageObject messageObject = (MessageObject) arrayList.get(i4);
+                        if (!this.searchForumResultMessages.isEmpty()) {
+                            for (0; i3 < this.searchForumResultMessages.size(); i3 + 1) {
+                                MessageObject messageObject2 = this.searchForumResultMessages.get(i3);
+                                i3 = (messageObject2 == null || messageObject == null || messageObject.getId() != messageObject2.getId() || messageObject.getDialogId() != messageObject2.getDialogId()) ? i3 + 1 : 0;
+                            }
+                        }
+                        this.searchResultMessages.add(messageObject);
+                        long dialogId = MessageObject.getDialogId(message);
+                        boolean z = message.out;
+                        int i6 = this.currentAccount;
+                        Integer num = (z ? MessagesController.getInstance(i6).dialogs_read_outbox_max : MessagesController.getInstance(i6).dialogs_read_inbox_max).get(Long.valueOf(dialogId));
+                        if (num != null) {
+                            message.unread = num.intValue() < message.id;
+                        }
+                    }
+                }
+                this.searchWas = true;
+                this.messagesSearchEndReached = messages_messages.messages.size() != 20;
+                if (i2 > 0) {
+                    this.lastMessagesSearchId = i2;
+                    if (this.lastLocalSearchId != i2) {
+                        this.searchResult.clear();
+                    }
+                    if (this.lastGlobalSearchId != i2) {
+                        this.searchAdapterHelper.clear();
+                    }
+                }
+                this.searchAdapterHelper.mergeResults(this.searchResult, this.filtered2RecentSearchObjects);
+                DialogsSearchAdapterDelegate dialogsSearchAdapterDelegate = this.delegate;
+                if (dialogsSearchAdapterDelegate != null) {
+                    dialogsSearchAdapterDelegate.searchStateChanged(this.waitingResponseCount > 0, true);
+                    this.delegate.runResultsEnterAnimation();
+                }
+                this.globalSearchCollapsed = true;
+                this.phoneCollapsed = true;
+                this.forceLoadingMessages = false;
+                EmptyLayout emptyLayout = this.messagesEmptyLayout;
+                if (emptyLayout != null) {
+                    emptyLayout.setQuery(this.lastMessagesSearchString);
+                }
+                notifyDataSetChanged();
+            }
+        }
+        this.reqId = 0;
+    }
 }

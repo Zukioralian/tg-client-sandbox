@@ -455,4 +455,14 @@ public static void b(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, 
             callback.run(Boolean.FALSE);
         }
     }
+
+
+public static void c(boolean[] p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        org.telegram.ui.bots.BotVerifySheet.lambda$openRemoveVerify$7(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$openRemoveVerify$7(boolean[] zArr, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o(zArr, tLObject, callback, (byte) 13));
+    }
 }

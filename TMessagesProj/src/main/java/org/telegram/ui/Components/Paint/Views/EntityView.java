@@ -30,6 +30,12 @@ import org.telegram.ui.Components.RectOld;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
+import org.telegram.ui.Opexgram.cv8;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Opexgram.w80;
+import java.util.Iterator;
+import org.telegram.ui.Components.Paint.Views.EntityView;
 
 public class EntityView extends FrameLayout {
     private final static List<Integer> STICKY_ANGLES = Arrays.asList(
@@ -1045,5 +1051,42 @@ public class EntityView extends FrameLayout {
 
     public boolean hadMultitouch() {
         return hadMultitouch;
+    }
+
+
+public static void j(org.telegram.ui.Components.Paint.Views.EntityView p0, int p1) {
+        p0.lambda$rotate$4(p1);
+    }
+
+
+    public /* synthetic */ void lambda$rotate$4(int i) {
+        this.currentStickyAngle = i;
+        this.hasStickyAngle = true;
+        try {
+            performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
+        ValueAnimator valueAnimator = this.angleAnimator;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        ValueAnimator valueAnimator2 = this.fromStickyAngleAnimator;
+        if (valueAnimator2 != null) {
+            valueAnimator2.cancel();
+        }
+        ValueAnimator duration = ValueAnimator.ofFloat(0.0f, 1.0f).setDuration(150L);
+        this.angleAnimator = duration;
+        duration.setInterpolator(CubicBezierInterpolator.DEFAULT);
+        this.angleAnimator.addUpdateListener(new sp1(this, (byte) 5));
+        this.angleAnimator.addListener(new AnimatorListenerAdapter() { // from class: org.telegram.ui.Components.Paint.Views.EntityView.3
+            @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+            public void onAnimationEnd(Animator animator) {
+                if (animator == EntityView.this.angleAnimator) {
+                    EntityView.this.angleAnimator = null;
+                    EntityView.this.stickyAnimatedAngle = 0.0f;
+                }
+            }
+        });
+        this.angleAnimator.start();
     }
 }

@@ -186,6 +186,8 @@ import org.telegram.ui.NewsSettingsActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Stories.recorder.HintView2;
+import org.telegram.ui.Opexgram.pn;
+import org.telegram.ui.Opexgram.rh0;
 
 public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFragmentDelegate, NotificationCenter.NotificationCenterDelegate, WindowAnimatedInsetsProvider.Listener {
 
@@ -4656,5 +4658,27 @@ public static void R(org.telegram.ui.NewsActivity p0, org.telegram.tgnet.tl.TL_f
         if (runnable != null) {
             runnable.run();
         }
+    }
+
+
+public static java.lang.Boolean g(org.telegram.ui.NewsActivity p0, int p1, org.telegram.ui.Components.UItem p2, android.view.View p3, java.lang.Integer p4, java.lang.Float p5, java.lang.Float p6) {
+        return p0.lambda$createFeedList$6(p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public /* synthetic */ Boolean lambda$createFeedList$6(int i, UItem uItem, View view, Integer num, Float f, Float f2) {
+        if (view instanceof FeedAdCell) {
+            showAdMenu((FeedAdCell) view);
+        } else {
+            Object obj = uItem.object;
+            if (!(obj instanceof MessageObject) || !(view instanceof FeedItemCell)) {
+                return Boolean.FALSE;
+            }
+            showPostMenu(i, (FeedItemCell) view, (MessageObject) obj, (ArrayList) uItem.object2);
+        }
+        if (view.getParent() instanceof FeedList) {
+            ((FeedList) view.getParent()).holdGesture();
+        }
+        return Boolean.TRUE;
     }
 }

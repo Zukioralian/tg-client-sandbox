@@ -1633,4 +1633,46 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
     public /* synthetic */ void lambda$checkUserName$23(String str, TLRPC.TL_channels_checkUsername tL_channels_checkUsername, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((BaseFragment) this, str, tL_error, tLObject, (TLObject) tL_channels_checkUsername, (byte) 7));
     }
+
+
+    public /* synthetic */ void lambda$createView$8(View view) {
+        this.imageUpdater.openMenu(this.avatar != null, new wc0(this, (byte) 2), new org.telegram.ui.Opexgram.b8(this, (byte) 2), 0);
+        this.cameraDrawable.setCurrentFrame(0);
+        this.cameraDrawable.setCustomEndFrame(43);
+        this.avatarEditor.playAnimation();
+    }
+
+
+    public /* synthetic */ void lambda$createView$11(View view) {
+        if (!this.canCreatePublic) {
+            showPremiumIncreaseLimitDialog();
+        } else if (this.isPrivate) {
+            this.isPrivate = false;
+            updatePrivatePublic();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createView$12(View view) {
+        if (this.isPrivate) {
+            return;
+        }
+        this.isPrivate = true;
+        updatePrivatePublic();
+    }
+
+
+    public /* synthetic */ void lambda$loadAdminedChannels$19(View view) {
+        TLRPC.Chat currentChannel = ((AdminedChannelCell) view.getParent()).getCurrentChannel();
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+        builder.setTitle(LocaleController.getString(R.string.AppName));
+        if (currentChannel.megagroup) {
+            rq5.x("RevokeLinkAlert", R.string.RevokeLinkAlert, new Object[]{MessagesController.getInstance(this.currentAccount).linkPrefix + "/" + ChatObject.getPublicUsername(currentChannel), currentChannel.title}, builder);
+        } else {
+            rq5.x("RevokeLinkAlertChannel", R.string.RevokeLinkAlertChannel, new Object[]{MessagesController.getInstance(this.currentAccount).linkPrefix + "/" + ChatObject.getPublicUsername(currentChannel), currentChannel.title}, builder);
+        }
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+        builder.setPositiveButton(LocaleController.getString(R.string.RevokeButton), new ub0(this, currentChannel, (byte) 3));
+        showDialog(builder.create());
+    }
 }

@@ -108,6 +108,24 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.ct2;
+import org.telegram.ui.Opexgram.e40;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.m00;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.me1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o72;
+import org.telegram.ui.Opexgram.oc;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oo;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.xm2;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.Components.CheckBox2;
+import org.telegram.ui.Stories.LiveCommentsView;
 
 public class LiveCommentsView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2199,5 +2217,32 @@ public class LiveCommentsView extends FrameLayout implements NotificationCenter.
         public static /* synthetic */ void lambda$openDeleteMessage$22(CheckBoxCell checkBoxCell, CheckBoxCell checkBoxCell2, CheckBoxCell checkBoxCell3, Utilities.Callback3 callback3, BottomSheet bottomSheet, View view) {
         callback3.run(Boolean.valueOf(checkBoxCell.isChecked()), Boolean.valueOf(checkBoxCell2.isChecked()), Boolean.valueOf(checkBoxCell3.isChecked()));
         bottomSheet.lambda$new$0();
+    }
+
+
+    public /* synthetic */ void lambda$new$3(Message message, Boolean bool, Boolean bool2, Boolean bool3) {
+        if (bool2.booleanValue()) {
+            TL_phone.deleteGroupCallParticipantMessages deletegroupcallparticipantmessages = new TL_phone.deleteGroupCallParticipantMessages();
+            deletegroupcallparticipantmessages.call = this.inputCall;
+            deletegroupcallparticipantmessages.participant = MessagesController.getInstance(this.currentAccount).getInputPeer(message.dialogId);
+            deletegroupcallparticipantmessages.report_spam = bool.booleanValue();
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(deletegroupcallparticipantmessages, null);
+            deleteAllFrom(message.dialogId);
+        } else {
+            TL_phone.deleteGroupCallMessages deletegroupcallmessages = new TL_phone.deleteGroupCallMessages();
+            deletegroupcallmessages.call = this.inputCall;
+            deletegroupcallmessages.messages.add(Integer.valueOf(message.id));
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(deletegroupcallmessages, null);
+            delete(message.id);
+        }
+        if (bool3.booleanValue()) {
+            long j = this.dialogId;
+            int i = this.currentAccount;
+            if (j >= 0) {
+                MessagesController.getInstance(i).blockPeer(this.dialogId);
+            } else {
+                MessagesController.getInstance(i).deleteParticipantFromChat(-this.dialogId, MessagesController.getInstance(this.currentAccount).getInputPeer(message.dialogId), false, true);
+            }
+        }
     }
 }

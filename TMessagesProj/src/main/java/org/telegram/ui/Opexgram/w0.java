@@ -116,7 +116,7 @@ public abstract class w0 implements q30 {
             ByteBuffer byteBuffer = this.content;
             j = byteBuffer != null ? byteBuffer.limit() : 0;
         }
-        return j + (j >= 4294967288L ? 8 : 0) + 8 + ("uuid".equals(getType()) ? 16 : 0) + (this.deadBytes != null ? r6.limit() : 0);
+        return j + (j >= 4294967288L ? 8 : 0) + 8 + ("uuid".equals(getType()) ? 16 : 0) + (this.deadBytes != null ? this.deadBytes.limit() : 0);
     }
 
     @Override // q30

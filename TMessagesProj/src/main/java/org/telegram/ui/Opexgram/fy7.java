@@ -26,35 +26,29 @@ public final class fy7 extends x71 {
         int i3 = this.b;
         switch (b) {
             case 0:
-                dataHolder.c(i3, "event_type");
                 byte b2 = 1;
-                if (dataHolder.d[i2].getInt(i3, dataHolder.c.getInt("event_type")) == 1) {
+                if (dataHolder.getInt("event_type", i3, i2) == 1) {
                     str = "changed";
                 } else {
-                    dataHolder.c(i3, "event_type");
-                    str = dataHolder.d[i2].getInt(i3, dataHolder.c.getInt("event_type")) == 2 ? "deleted" : "unknown";
+                    str = dataHolder.getInt("event_type", i3, i2) == 2 ? "deleted" : "unknown";
                 }
                 return w80.l("DataEventRef{ type=", str, ", dataitem=", new fy7(dataHolder, i3, i, b2).toString(), " }");
             default:
                 boolean isLoggable = Log.isLoggable("DataItem", 3);
-                dataHolder.c(i3, "data");
-                byte[] blob = dataHolder.d[i2].getBlob(i3, dataHolder.c.getInt("data"));
+                byte[] blob = dataHolder.getBlob("data", i3, i2);
                 HashMap hashMap = new HashMap(i);
                 for (int i4 = 0; i4 < i; i4++) {
                     uy7 uy7Var = new uy7(dataHolder, i3 + i4);
                     DataHolder dataHolder2 = uy7Var.a;
                     int i5 = uy7Var.b;
-                    dataHolder2.c(i5, "asset_key");
-                    CursorWindow[] cursorWindowArr = dataHolder2.d;
                     int i6 = uy7Var.c;
-                    if (cursorWindowArr[i6].getString(i5, dataHolder2.c.getInt("asset_key")) != null) {
-                        dataHolder2.c(i5, "asset_key");
-                        hashMap.put(dataHolder2.d[i6].getString(i5, dataHolder2.c.getInt("asset_key")), uy7Var);
+                    String assetKey = dataHolder2.getString("asset_key", i5, i6);
+                    if (assetKey != null) {
+                        hashMap.put(assetKey, uy7Var);
                     }
                 }
                 StringBuilder sb = new StringBuilder("DataItemRef{ ");
-                dataHolder.c(i3, "path");
-                sb.append("uri=".concat(String.valueOf(Uri.parse(dataHolder.d[i2].getString(i3, dataHolder.c.getInt("path"))))));
+                sb.append("uri=".concat(String.valueOf(Uri.parse(dataHolder.getString("path", i3, i2)))));
                 sb.append(", dataSz=".concat((blob == null ? "null" : Integer.valueOf(blob.length)).toString()));
                 sb.append(", numAssets=" + hashMap.size());
                 if (isLoggable && !hashMap.isEmpty()) {

@@ -31,6 +31,19 @@ import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.CubicBezierInterpolator;
+import org.telegram.ui.Opexgram.a85;
+import org.telegram.ui.Opexgram.cw6;
+import org.telegram.ui.Opexgram.gm1;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.qg5;
+import org.telegram.ui.Opexgram.sy1;
+import org.telegram.ui.Opexgram.wn;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.RightSlidingDialogContainer;
 
 public abstract class RightSlidingDialogContainer extends FrameLayout {
 
@@ -574,5 +587,16 @@ public abstract class RightSlidingDialogContainer extends FrameLayout {
         if (view == currentFragmentView) {
             finishPreview();
         }
+    }
+
+
+public static void b(org.telegram.ui.RightSlidingDialogContainer p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
+        p0.lambda$animateReplace$2(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$animateReplace$2(im1 im1Var, float f, float f2) {
+        this.replaceProgress = f / 1000.0f;
+        invalidate();
     }
 }

@@ -129,6 +129,7 @@ import org.telegram.ui.CameraScanActivity;
 import org.telegram.ui.CountrySelectActivity;
 import org.telegram.ui.NewContactBottomSheet;
 import org.telegram.ui.Opexgram.xz3;
+import org.telegram.ui.Opexgram.ph0;
 
 public class NewContactBottomSheet extends BottomSheet implements AdapterView.OnItemSelectedListener {
 
@@ -1602,5 +1603,15 @@ public static void p0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.ui.
         public void lambda$new$0() {
         super.lambda$new$0();
         AndroidUtilities.runOnUIThread(new xz3(this, (byte) 0), 50L);
+    }
+
+
+    public /* synthetic */ void lambda$show$24() {
+        AndroidUtilities.showKeyboard(this.firstNameField.getEditText());
+    }
+
+
+    public /* synthetic */ void lambda$dismiss$25() {
+        AndroidUtilities.hideKeyboard(this.contentLayout);
     }
 }

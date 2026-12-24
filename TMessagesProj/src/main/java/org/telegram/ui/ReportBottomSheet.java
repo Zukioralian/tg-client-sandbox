@@ -72,6 +72,7 @@ import org.telegram.ui.Opexgram.xb0;
 import org.telegram.ui.Opexgram.yz4;
 import java.util.HashSet;
 import org.telegram.ui.ReportBottomSheet;
+import org.telegram.ui.Opexgram.n20;
 
 public class ReportBottomSheet extends BottomSheet {
 
@@ -1410,5 +1411,70 @@ public static void M0(java.lang.Runnable p0, org.telegram.ui.Components.Bulletin
         }
         bulletinFactory.createAdReportedBulletin(LocaleController.getString(R.string.AdHidden)).show();
         MessagesController.getInstance(i).disableAds(false);
+    }
+
+
+    public /* synthetic */ void lambda$submitOption$4(CharSequence charSequence, byte[] bArr, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dw(this, tLObject, charSequence, tL_error, bArr, str, (byte) 18));
+    }
+
+
+    public static /* synthetic */ void lambda$openSponsored$15(final Context context, final Theme.ResourcesProvider resourcesProvider, long j, byte[] bArr, final ChatActivity chatActivity, final MessageObject messageObject, int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject == null) {
+            if (tL_error == null || !"AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
+                return;
+            }
+            final byte b = 1;
+            AndroidUtilities.runOnUIThread(new Runnable() { // from class: mc5
+                @Override // java.lang.Runnable
+                public final void run() {
+                    switch (b) {
+                        case 0:
+                            ReportBottomSheet.lambda$openSponsored$11(chatActivity, context, resourcesProvider, messageObject);
+                            break;
+                        default:
+                            ReportBottomSheet.lambda$openSponsored$14(chatActivity, context, resourcesProvider, messageObject);
+                            break;
+                    }
+                }
+            }, 200L);
+            return;
+        }
+        if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) {
+            AndroidUtilities.runOnUIThread(new fz0(tLObject, context, resourcesProvider, j, bArr, chatActivity, messageObject));
+            return;
+        }
+        if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported) {
+            final byte b2 = 0;
+            AndroidUtilities.runOnUIThread(new Runnable() { // from class: mc5
+                @Override // java.lang.Runnable
+                public final void run() {
+                    switch (b2) {
+                        case 0:
+                            ReportBottomSheet.lambda$openSponsored$11(chatActivity, context, resourcesProvider, messageObject);
+                            break;
+                        default:
+                            ReportBottomSheet.lambda$openSponsored$14(chatActivity, context, resourcesProvider, messageObject);
+                            break;
+                    }
+                }
+            }, 200L);
+        } else if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
+            AndroidUtilities.runOnUIThread(new pf0(chatActivity, i, messageObject), 200L);
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$openSponsored$14(ChatActivity chatActivity, Context context, Theme.ResourcesProvider resourcesProvider, MessageObject messageObject) {
+        BulletinFactory.of(chatActivity).createAdReportedBulletin(AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.AdReported), -1, 2, new xb0(context, (byte) 12), resourcesProvider)).show();
+        chatActivity.removeFromSponsored(messageObject);
+        chatActivity.removeMessageWithThanos(messageObject);
+    }
+
+
+    public static /* synthetic */ void lambda$openSponsored$11(ChatActivity chatActivity, Context context, Theme.ResourcesProvider resourcesProvider, MessageObject messageObject) {
+        BulletinFactory.of(chatActivity).createAdReportedBulletin(AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.AdReported), -1, 2, new xb0(context, (byte) 13), resourcesProvider)).show();
+        chatActivity.removeFromSponsored(messageObject);
+        chatActivity.removeMessageWithThanos(messageObject);
     }
 }

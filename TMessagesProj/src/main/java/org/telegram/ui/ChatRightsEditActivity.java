@@ -114,6 +114,8 @@ import org.telegram.ui.ChatRightsEditActivity;
 import org.telegram.ui.Opexgram.d00;
 import org.telegram.ui.Opexgram.gr0;
 import org.telegram.ui.Opexgram.kr0;
+import org.telegram.ui.Opexgram.aw;
+import org.telegram.ui.Opexgram.n20;
 
 public class ChatRightsEditActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2995,5 +2997,10 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
         tL_channels_editCreator.password = inputCheckPasswordSRP != null ? inputCheckPasswordSRP : new TLRPC.TL_inputCheckPasswordEmpty();
         tL_channels_editCreator.user_id = getMessagesController().getInputUser(this.currentUser);
         getConnectionsManager().sendRequest(tL_channels_editCreator, new n20((Object) this, (Object) inputCheckPasswordSRP, (Object) twoStepVerificationActivity, (Object) tL_channels_editCreator, (byte) 2));
+    }
+
+
+    public /* synthetic */ void lambda$initTransfer$20(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) tL_error, (Object) inputCheckPasswordSRP, (Object) twoStepVerificationActivity, (Object) tL_channels_editCreator, (byte) 11));
     }
 }

@@ -94,6 +94,27 @@ import org.telegram.ui.Stars.StarsIntroActivity;
 import java.util.ArrayList;
 import java.util.Map;
 import org.telegram.ui.Opexgram.a8;
+import android.graphics.RectF;
+import android.util.Property;
+import android.view.WindowInsets;
+import android.view.WindowInsetsAnimation;
+import android.view.WindowInsetsAnimation$Callback;
+import android.view.WindowInsetsController;
+import org.telegram.ui.Opexgram.b8;
+import org.telegram.ui.Opexgram.c8;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d7;
+import org.telegram.ui.Opexgram.g8;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.ui.Opexgram.z7;
+import java.util.HashSet;
+import java.util.List;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.ActionBar.TextViewWithLoading;
+import org.telegram.ui.ActionBar.Theme;
 
 public class AlertDialog extends Dialog implements Drawable.Callback, NotificationCenter.NotificationCenterDelegate {
 
@@ -2533,5 +2554,28 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
 
         public /* synthetic */ void lambda$showCancelAlert$13(DialogInterface dialogInterface) {
         this.cancelDialog = null;
+    }
+
+
+    public /* synthetic */ void lambda$new$0() {
+        if (isShowing()) {
+            return;
+        }
+        try {
+            show();
+        } catch (Exception unused) {
+        }
+    }
+
+
+    public /* synthetic */ void lambda$startExitAnimation$15() {
+        this.exitKeyboardHidden = true;
+        finishExitIfDone();
+    }
+
+
+    public /* synthetic */ void lambda$startExitAnimation$15() {
+        this.exitKeyboardHidden = true;
+        finishExitIfDone();
     }
 }

@@ -60,7 +60,7 @@ public final class r5 implements tm3 {
         ViewGroup.LayoutParams layoutParams = actionView.getLayoutParams();
         ((ActionMenuView) viewGroup).getClass();
         if (!(layoutParams instanceof t5)) {
-            actionView.setLayoutParams(ActionMenuView.j(layoutParams));
+            actionView.setLayoutParams(t5.j(layoutParams));
         }
         return actionView;
     }
@@ -384,7 +384,7 @@ public final class r5 implements tm3 {
                 ActionMenuView actionMenuView = (ActionMenuView) this.l;
                 q5 q5Var2 = this.n;
                 actionMenuView.getClass();
-                t5 i4 = ActionMenuView.i();
+                t5 i4 = t5.i();
                 i4.a = true;
                 actionMenuView.addView(q5Var2, i4);
             }

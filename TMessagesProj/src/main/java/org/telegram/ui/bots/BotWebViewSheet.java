@@ -2931,4 +2931,14 @@ public static void O(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.tgnet
 public static void R() {
         org.telegram.ui.bots.BotWebViewSheet.lambda$openOptions$34();
     }
+
+
+public static void f(int p0) {
+        org.telegram.ui.bots.BotWebViewSheet.lambda$deleteBot$45(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$deleteBot$45(int i) {
+        MediaDataController.getInstance(i).loadAttachMenuBots(false, true);
+    }
 }

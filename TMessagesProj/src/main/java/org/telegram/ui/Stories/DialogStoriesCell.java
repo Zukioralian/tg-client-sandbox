@@ -128,6 +128,7 @@ import org.telegram.ui.Opexgram.zy;
 import org.telegram.ui.Stories.DialogStoriesCell;
 import org.telegram.ui.Stories.StoriesController;
 import org.telegram.ui.Stories.StoriesUtilities;
+import org.telegram.ui.Opexgram.nd;
 
 @SuppressLint("ViewConstructor")
 public class DialogStoriesCell extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
@@ -2325,4 +2326,60 @@ public static void c(android.view.View p0) {
         view.setTranslationY(0.0f);
     }
 
+
+
+    public /* synthetic */ void lambda$openStoryForCell$5(StoryCell storyCell, long j) {
+        boolean z;
+        boolean z2;
+        boolean z3;
+        BaseFragment baseFragment = this.fragment;
+        if (baseFragment == null || baseFragment.getParentActivity() == null) {
+            return;
+        }
+        int i = storyCell.position;
+        ArrayList<Long> arrayList = new ArrayList<>();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= this.items.size()) {
+                z = true;
+                break;
+            }
+            long j2 = this.items.get(i2).dialogId;
+            if (j2 != UserConfig.getInstance(this.currentAccount).clientUserId && this.storiesController.hasUnreadStories(j2)) {
+                z = false;
+                break;
+            }
+            i2++;
+        }
+        if (storyCell.isSelf && (!z || this.items.size() == 1)) {
+            arrayList.add(Long.valueOf(storyCell.dialogId));
+            z3 = false;
+            z2 = true;
+        } else if (storyCell.isSelf || !this.storiesController.hasUnreadStories(storyCell.dialogId)) {
+            for (int i3 = 0; i3 < this.items.size(); i3++) {
+                if (this.storiesController.hasStories(this.items.get(i3).dialogId)) {
+                    arrayList.add(Long.valueOf(this.items.get(i3).dialogId));
+                } else if (i3 <= i) {
+                    i--;
+                }
+            }
+            z2 = false;
+            z3 = false;
+        } else {
+            for (int i4 = 0; i4 < this.items.size(); i4++) {
+                long j3 = this.items.get(i4).dialogId;
+                if (!storyCell.isSelf && this.storiesController.hasUnreadStories(j3)) {
+                    arrayList.add(Long.valueOf(j3));
+                }
+                if (j3 == storyCell.dialogId) {
+                    i = arrayList.size() - 1;
+                }
+            }
+            z2 = false;
+            z3 = true;
+        }
+        StoryViewer orCreateStoryViewer = this.fragment.getOrCreateStoryViewer();
+        orCreateStoryViewer.doOnAnimationReady(new kj((Object) this, j, (byte) 9));
+        orCreateStoryViewer.open(getContext(), null, arrayList, i, null, null, StoriesListPlaceProvider.of(this.recyclerListView).with(new f60((byte) 2, this, z2)).setPaginationParaments(this.type == 1, z3, z2), false);
+    }
 }

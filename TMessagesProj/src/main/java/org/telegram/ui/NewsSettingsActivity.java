@@ -505,4 +505,22 @@ public static void m(org.telegram.tgnet.TLObject p0, int p1, org.telegram.tgnet.
         }
         callback.run(Boolean.valueOf(z));
     }
+
+
+public static void h(boolean[] p0, int[] p1, boolean p2, org.telegram.ui.NewsSettingsActivity.Delegate p3, boolean p4, java.lang.Boolean p5) {
+        org.telegram.ui.NewsSettingsActivity.lambda$onFragmentDestroy$11(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$onFragmentDestroy$11(boolean[] zArr, int[] iArr, boolean z, Delegate delegate, boolean z2, Boolean bool) {
+        if (!bool.booleanValue()) {
+            zArr[0] = true;
+        }
+        int i = iArr[0] - 1;
+        iArr[0] = i;
+        if (i != 0 || zArr[0] || !z || delegate == null) {
+            return;
+        }
+        delegate.onNewsSettingsSaved(z2);
+    }
 }

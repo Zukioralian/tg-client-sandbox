@@ -146,6 +146,39 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.concurrent.CountDownLatch;
+import android.graphics.Point;
+import org.telegram.ui.Opexgram.at5;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.h12;
+import org.telegram.ui.Opexgram.h76;
+import org.telegram.ui.Opexgram.hn2;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.mn2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rj;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.zh4;
+import java.io.Serializable;
+import java.util.WeakHashMap;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.ChatActivity;
+import org.telegram.ui.Components.CheckBox2;
+import org.telegram.ui.FilteredSearchView;
+import org.telegram.ui.MainTabsActivity;
+import org.telegram.ui.RightSlidingDialogContainer;
+import org.telegram.ui.TopicsFragment;
 
 public class TopicsFragment extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ChatActivityInterface, RightSlidingDialogContainer.BaseFragmentWithFullscreen, MainTabsActivity.TabFragmentDelegate {
 
@@ -4296,5 +4329,10 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+public static void v(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        org.telegram.ui.TopicsFragment.lambda$deleteTopics$15(p0, p1);
     }
 }

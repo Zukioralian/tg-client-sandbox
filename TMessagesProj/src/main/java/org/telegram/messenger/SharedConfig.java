@@ -1995,4 +1995,27 @@ public class SharedConfig {
 
 
 
+
+
+public static void d(int p0) {
+        org.telegram.messenger.SharedConfig.lambda$checkLogsToDelete$3(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$checkLogsToDelete$3(int i) {
+        File logsDir;
+        long j = i - 864000;
+        try {
+            logsDir = AndroidUtilities.getLogsDir();
+        } catch (Throwable th) {
+            FileLog.e(th);
+        }
+        if (logsDir == null) {
+            return;
+        }
+        Utilities.clearDir(logsDir.getAbsolutePath(), 0, j, false);
+        SharedPreferences.Editor edit = MessagesController.getGlobalMainSettings().edit();
+        edit.putInt("lastLogsCheckTime", lastLogsCheckTime);
+        edit.apply();
+    }
 }

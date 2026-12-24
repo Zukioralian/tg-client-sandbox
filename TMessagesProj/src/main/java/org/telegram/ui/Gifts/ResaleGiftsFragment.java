@@ -1502,6 +1502,14 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             }
         }
 
+        public void lambda$load$0() {
+            this.onUpdate.run(Boolean.TRUE);
+        }
+
+        public static void a(ResaleGiftsList resaleGiftsList) {
+            resaleGiftsList.lambda$load$0();
+        }
+
         private final int account;
         /**
          * The collections searched, the one the catalog opened with first. Several of them, or a text query, go

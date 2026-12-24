@@ -73,6 +73,20 @@ import org.telegram.ui.Opexgram.or6;
 import org.telegram.ui.Opexgram.rj;
 import org.telegram.ui.Opexgram.u07;
 import org.telegram.ui.Opexgram.sc0;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.ui.Opexgram.ck5;
+import org.telegram.ui.Opexgram.f86;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.o76;
+import org.telegram.ui.Opexgram.pz6;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y5;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.Wallet.GramWallet;
+import org.telegram.ui.Wallet.WalletKeysBackupFragment;
 
 public class WalletKeysBackupFragment extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -913,5 +927,14 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
 
         public /* synthetic */ void lambda$onClick$32(GramWallet gramWallet, ArrayList arrayList, Utilities.Callback callback) {
         gramWallet.makeSureSecretPhraseBackedUpLocally(true, false, new sc0(this, callback, arrayList, gramWallet, (byte) 18));
+    }
+
+
+public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        org.telegram.ui.Wallet.WalletKeysBackupFragment.lambda$onClick$14(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$onClick$14(AlertDialog alertDialog, int i) {
     }
 }

@@ -469,4 +469,14 @@ public class PasskeysActivity extends BaseFragment {
     public /* synthetic */ void lambda$fillItems$0() {
         showLearnSheet(getContext(), this.currentAccount, this.resourceProvider, this.passkeys.size() + 1 <= getMessagesController().config.passkeysAccountPasskeysMax.get());
     }
+
+
+public static void e(org.telegram.ui.PasskeysActivity p0, org.telegram.tgnet.tl.TL_account.Passkey p1, java.lang.String p2, int p3) {
+        p0.lambda$openMenu$3(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$openMenu$3(TL_account.Passkey passkey, String str, int i) {
+        new AlertDialog.Builder(getContext()).setTitle(LocaleController.getString(R.string.PasskeyDeleteTitle)).setMessage(LocaleController.getString(R.string.PasskeyDeleteText)).setPositiveButton(LocaleController.getString(R.string.Delete), new ez((Object) this, (Object) passkey, (Object) str, i, (byte) 6)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).makeRed(-1).show();
+    }
 }

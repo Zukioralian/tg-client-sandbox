@@ -68,7 +68,7 @@ public abstract class yt2 {
             w72Var.Y(charSequence7, "android.media.metadata.ALBUM_ARTIST");
         }
         if (he3Var.u != null) {
-            w72Var.V(r7.intValue(), "android.media.metadata.YEAR");
+            w72Var.V(he3Var.u.intValue(), "android.media.metadata.YEAR");
         }
         CharSequence charSequence8 = he3Var.A;
         if (charSequence8 != null) {
@@ -109,7 +109,7 @@ public abstract class yt2 {
             w72Var.W("android.media.metadata.RATING", d2);
         }
         if (he3Var.J != null) {
-            w72Var.V(r6.intValue(), "androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
+            w72Var.V(he3Var.J.intValue(), "androidx.media3.session.EXTRAS_KEY_MEDIA_TYPE_COMPAT");
         }
         if (bundle != null) {
             for (String str2 : bundle.keySet()) {

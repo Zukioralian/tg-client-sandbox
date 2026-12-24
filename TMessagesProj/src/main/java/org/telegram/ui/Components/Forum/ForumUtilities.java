@@ -51,6 +51,7 @@ import org.telegram.ui.Components.LetterDrawable;
 import org.telegram.ui.TopicsFragment;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.li0;
 
 public class ForumUtilities {
 
@@ -579,5 +580,12 @@ public class ForumUtilities {
         result.nopaid_messages_exception = tlMonoForumDialog.nopaid_messages_exception;
 
         return result;
+    }
+
+
+    public static /* synthetic */ void lambda$switchAllFragmentsInStackToForum$0(ChatActivity chatActivity) {
+        if (chatActivity.getParentLayout() != null) {
+            TopicsFragment.prepareToSwitchAnimation(chatActivity);
+        }
     }
 }

@@ -1686,4 +1686,14 @@ public final class BroadcastController {
     }
 
 
+
+
+public static int d(org.telegram.messenger.broadcast.BroadcastController p0, java.lang.Integer p1, java.lang.Integer p2) {
+        return p0.lambda$chooseVideoQualities$19(p1, p2);
+    }
+
+
+    public /* synthetic */ int lambda$chooseVideoQualities$19(Integer num, Integer num2) {
+        return Integer.compare(this.videoRequests.get(num.intValue()).maxQuality, this.videoRequests.get(num2.intValue()).maxQuality);
+    }
 }

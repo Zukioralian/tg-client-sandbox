@@ -1298,4 +1298,13 @@ public class NotificationCenter {
     }
 
 
+
+
+public static void h() {
+        org.telegram.messenger.NotificationCenter.lambda$listen$3();
+    }
+
+
+    public static /* synthetic */ void lambda$listen$3() {
+    }
 }

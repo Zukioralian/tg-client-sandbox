@@ -110,6 +110,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.GramWalletTonConnect;
 import org.telegram.ui.Wallet.NavBottomSheet;
+import org.telegram.ui.Opexgram.tz;
 
 public class GramWalletTonConnect {
 
@@ -2132,5 +2133,18 @@ public static void h(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, 
             z = true;
         }
         buttonWithCounterView2.setEnabled(z);
+    }
+
+
+public static void g(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.ui.Wallet.NewBottomSheet p1, android.view.View p2) {
+        org.telegram.ui.Wallet.GramWalletTonConnect.lambda$showConnectSheet$74(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$showConnectSheet$74(ButtonWithCounterView buttonWithCounterView, NewBottomSheet newBottomSheet, View view) {
+        if (buttonWithCounterView.isLoading()) {
+            return;
+        }
+        newBottomSheet.lambda$new$0();
     }
 }

@@ -165,6 +165,8 @@ import java.util.Objects;
 import java.util.HashSet;
 import java.util.WeakHashMap;
 import org.telegram.ui.VoIPFragment;
+import org.telegram.ui.Opexgram.ay6;
+import org.telegram.ui.Opexgram.f86;
 
 public class VoIPFragment implements
     VoIPService.StateListener,
@@ -3243,5 +3245,18 @@ public class VoIPFragment implements
             VoIPService.getSharedInstance().toggleSpeakerphoneOrShowRouteSheet(this.activity, false, Integer.valueOf(i));
             setSpeakerPhoneAction(voIpSwitchLayout, voIPService, true);
         }
+    }
+
+
+public static void M(org.telegram.ui.VoIPFragment p0, boolean[] p1, android.content.DialogInterface p2) {
+        p0.lambda$updateViewState$30(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$updateViewState$30(boolean[] zArr, DialogInterface dialogInterface) {
+        if (zArr[0]) {
+            return;
+        }
+        this.windowView.finish();
     }
 }

@@ -67,6 +67,19 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
+import org.telegram.ui.Opexgram.f30;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.m11;
+import org.telegram.ui.Opexgram.n53;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.or6;
+import org.telegram.ui.Opexgram.rj;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.Iterator;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.voip.VoIPHelper;
 
 public class VoIPHelper {
 
@@ -823,5 +836,14 @@ public class VoIPHelper {
 			return;
 		}
 		JoinCallAlert.checkFewUsers(fragment.getParentActivity(), -currentChat.id, accountInstance, param -> startCall(currentChat, peer, null, true, fragment.getParentActivity(), fragment, accountInstance));
+    }
+
+
+public static void w(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        org.telegram.ui.Components.voip.VoIPHelper.lambda$showRateAlert$13(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$showRateAlert$13(AlertDialog alertDialog, int i) {
     }
 }

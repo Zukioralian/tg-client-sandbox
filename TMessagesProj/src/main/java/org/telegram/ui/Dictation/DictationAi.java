@@ -161,4 +161,19 @@ public static void c(org.telegram.ui.Dictation.DictationAi.Result p0, org.telegr
     public static /* synthetic */ void lambda$apply$0(Result result) {
         result.done(null, null);
     }
+
+
+public static void b(org.telegram.ui.Dictation.DictationAi p0, boolean[] p1, org.telegram.ui.Dictation.DictationAi.Result p2) {
+        p0.lambda$apply$1(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$apply$1(boolean[] zArr, Result result) {
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        cancel();
+        result.done(null, null);
+    }
 }

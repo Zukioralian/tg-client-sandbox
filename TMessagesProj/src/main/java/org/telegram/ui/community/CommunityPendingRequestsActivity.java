@@ -45,6 +45,18 @@ import java.util.ArrayList;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.js0;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.q95;
+import java.util.WeakHashMap;
+import org.telegram.messenger.LocaleController;
+import org.telegram.ui.community.CommunityPendingRequestsActivity;
+import org.telegram.ui.community.CommunityUtils;
 
 public class CommunityPendingRequestsActivity extends BaseFragment implements FactorAnimator.Target {
     private final BoolAnimator animatorIsRequestsEmpty = new BoolAnimator(0, this, CubicBezierInterpolator.EASE_OUT_QUINT, 320);
@@ -263,5 +275,15 @@ public class CommunityPendingRequestsActivity extends BaseFragment implements Fa
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void f(org.telegram.ui.community.CommunityPendingRequestsActivity p0, org.telegram.ui.community.cells.CommunityPendingRequestCell.Data p1) {
+        p0.lambda$onClick$2(p1);
+    }
+
+
+    public /* synthetic */ void lambda$onClick$2(CommunityPendingRequestCell.Data data) {
+        presentFragment(ChatActivity.of(data.requestFromUser.id));
     }
 }

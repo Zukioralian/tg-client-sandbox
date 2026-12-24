@@ -18,6 +18,12 @@ import org.telegram.ui.Opexgram.OpexgramStories;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import android.content.SharedPreferences;
+import org.telegram.ui.Opexgram.ff4;
+import org.telegram.ui.Opexgram.i31;
+import org.telegram.ui.Opexgram.to4;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
 public class DialogsActivityStatusLayout extends View implements Theme.Colorable {
     private final BoolAnimator animatorStatusBarVisible = new BoolAnimator(this, CubicBezierInterpolator.EASE_OUT_QUINT, 380L);
@@ -84,5 +90,10 @@ public class DialogsActivityStatusLayout extends View implements Theme.Colorable
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         AndroidUtilities.cancelRunOnUIThread(justForTestR);
+    }
+
+
+public static void a(org.telegram.ui.Components.DialogsActivityStatusLayout p0) {
+        p0.justForTest();
     }
 }

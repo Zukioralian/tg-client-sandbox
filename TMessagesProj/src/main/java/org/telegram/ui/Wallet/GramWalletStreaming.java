@@ -23,6 +23,27 @@ import org.telegram.tgnet.tl.TL_toncenter;
 
 import java.util.List;
 import java.util.Map;
+import androidx.car.app.navigation.model.Maneuver;
+import org.telegram.ui.Opexgram.ax1;
+import org.telegram.ui.Opexgram.d74;
+import org.telegram.ui.Opexgram.lz0;
+import org.telegram.ui.Opexgram.n4;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.nv3;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.q47;
+import org.telegram.ui.Opexgram.r47;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.t47;
+import org.telegram.ui.Opexgram.uf6;
+import org.telegram.ui.Opexgram.w47;
+import org.telegram.ui.Opexgram.xf4;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.ArrayList;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Wallet.GramWalletStreaming;
 
 /** Main wallet and optional additional transactions. Lifecycle and callbacks run on the UI thread. */
 public class GramWalletStreaming {
@@ -350,5 +371,19 @@ public class GramWalletStreaming {
 
     private void log(String message) {
         FileLog.d("[gram-wallet-streaming] account=" + currentAccount + " generation=" + generation + " " + message);
+    }
+
+
+public static void a(org.telegram.ui.Wallet.GramWalletStreaming p0, org.telegram.ui.Opexgram.q47 p1, int p2, java.lang.String p3) {
+        p0.lambda$failed$3(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$failed$3(q47 q47Var, int i, String str) {
+        if (isCurrent(q47Var, i)) {
+            retry(str);
+            return;
+        }
+        log("ignoring stale socket callback; attempt=" + i + ", " + str);
     }
 }

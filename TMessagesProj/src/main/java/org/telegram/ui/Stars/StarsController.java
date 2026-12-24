@@ -20,6 +20,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.android.billingclient.api.BillingClient;
+import com.android.billingclient.api.BillingResult;
 import com.android.billingclient.api.BillingFlowParams;
 import com.android.billingclient.api.ProductDetails;
 import com.android.billingclient.api.QueryProductDetailsParams;
@@ -137,6 +138,12 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.ui.Stars.StarsController;
 import org.telegram.ui.Stars.StarsIntroActivity;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.n7;
+import org.telegram.ui.Opexgram.rg1;
+import org.telegram.ui.Opexgram.tz;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
 
 public class StarsController {
 
@@ -953,7 +960,7 @@ public class StarsController {
             payload.currency = offerDetails.getPriceCurrencyCode();
             payload.amount = (long) ((offerDetails.getPriceAmountMicros() / Math.pow(10, 6)) * Math.pow(10, BillingController.getInstance().getCurrencyExp(option.currency)));
 
-            BillingController.getInstance().addResultListener(productDetails.getProductId(), billingResult1 -> {
+            BillingController.getInstance().addResultListener(productDetails.getProductId(), (BillingResult billingResult1) -> {
                 final boolean success = billingResult1.getResponseCode() == BillingClient.BillingResponseCode.OK;
                 final String error = success ? null : BillingController.getResponseCodeString(billingResult1.getResponseCode());
                 FileLog.d("StarsController.buy onResult " + success + " " + error);
@@ -1085,7 +1092,7 @@ public class StarsController {
             checkReq.purpose = payload;
             ConnectionsManager.getInstance(currentAccount).sendRequest(checkReq, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                 if (res instanceof TLRPC.TL_boolTrue) {
-                    BillingController.getInstance().addResultListener(productDetails.getProductId(), billingResult1 -> {
+                    BillingController.getInstance().addResultListener(productDetails.getProductId(), (BillingResult billingResult1) -> {
                         final boolean success = billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK;
                         final String error = success ? null : BillingController.getResponseCodeString(billingResult.getResponseCode());
                         AndroidUtilities.runOnUIThread(() -> whenDone.run(success, error));
@@ -1248,7 +1255,7 @@ public class StarsController {
             checkReq.purpose = payload;
             ConnectionsManager.getInstance(currentAccount).sendRequest(checkReq, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                 if (res instanceof TLRPC.TL_boolTrue) {
-                    BillingController.getInstance().addResultListener(productDetails.getProductId(), billingResult1 -> {
+                    BillingController.getInstance().addResultListener(productDetails.getProductId(), (BillingResult billingResult1) -> {
                         final boolean success = billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK;
                         final String error = success ? null : BillingController.getResponseCodeString(billingResult.getResponseCode());
                         AndroidUtilities.runOnUIThread(() -> whenDone.run(success, error));
@@ -4867,7 +4874,7 @@ public class StarsController {
         ni3 ni3Var = new ni3((byte) 9, z);
         ni3Var.I((n15) list.get(0));
         hw hwVar = ni3Var.d();
-        BillingFlowParams.ProductDetailsParams productDetailsParams = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(new com.android.billingclient.api.ProductDetails(hwVar.a.a)).setOfferToken(hwVar.b).build();
+        BillingFlowParams.ProductDetailsParams productDetailsParams = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(com.android.billingclient.api.OpexgramProductDetailsFactory.fromJsonUnchecked(hwVar.a.a)).setOfferToken(hwVar.b).build();
         billingController.launchBillingFlow(activity, accountInstance, tL_inputStorePaymentStarsTopup, Collections.singletonList(productDetailsParams));
     }
 
@@ -4929,5 +4936,15 @@ public static void X(org.telegram.ui.Stars.StarsController p0, boolean p1, int p
                 remove.run();
             }
         }
+    }
+
+
+    public /* synthetic */ void lambda$getUserStarGift$146(AlertDialog alertDialog, TL_stars.InputSavedStarGift inputSavedStarGift, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new v65(this, alertDialog, tLObject, inputSavedStarGift, callback, (byte) 12));
+    }
+
+
+    public /* synthetic */ void lambda$pay$64(MessageObject messageObject, TLRPC.TL_inputInvoiceMessage tL_inputInvoiceMessage, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new s16((Object) this, (Object) tLObject, (Object) messageObject, (Object) tL_inputInvoiceMessage, (Object) runnable, (Object) tL_error, (byte) 3));
     }
 }

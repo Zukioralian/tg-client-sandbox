@@ -146,6 +146,7 @@ import org.telegram.ui.PeerColorActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.Opexgram.m00;
 import org.telegram.ui.Opexgram.un0;
+import org.telegram.ui.Opexgram.wn0;
 
 public class ChatEditActivity extends BaseFragment implements ImageUpdater.ImageUpdaterDelegate, NotificationCenter.NotificationCenterDelegate {
 
@@ -2994,5 +2995,50 @@ public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl
         public /* synthetic */ void lambda$processDone$64() {
         this.progressDialog.dismiss();
         finishFragment();
+    }
+
+
+    public /* synthetic */ void lambda$createView$26(View view, Boolean bool, Boolean bool2, Boolean bool3) {
+        this.forum = bool.booleanValue();
+        this.forumTabs = bool2.booleanValue();
+        this.forumSidebar = bool3.booleanValue();
+        this.avatarImage.animateToRoundRadius(AndroidUtilities.dp(this.forum ? 16.0f : 32.0f));
+        ((TextCell) view).setChecked(this.forum);
+        updateFields(false, true);
+        if (this.donePressed) {
+            return;
+        }
+        TLRPC.Chat chat = this.currentChat;
+        if (chat.forum == this.forum && chat.forum_tabs == this.forumTabs && chat.forum_sidebar == this.forumSidebar) {
+            return;
+        }
+        if (!ChatObject.isChannel(chat) && this.forum) {
+            Context context = getContext();
+            if (context == null) {
+                context = LaunchActivity.instance;
+            }
+            if (context == null) {
+                context = ApplicationLoader.applicationContext;
+            }
+            if (context != null) {
+                AlertDialog alertDialog = new AlertDialog(context, 3);
+                this.donePressed = true;
+                alertDialog.showDelayed(250L);
+                getMessagesController().convertToMegaGroup(getParentActivity(), this.chatId, this, new ub0(this, alertDialog, (byte) 17));
+                return;
+            }
+            return;
+        }
+        TLRPC.Chat chat2 = this.currentChat;
+        boolean z = chat2.forum_tabs != this.forumTabs;
+        boolean z2 = chat2.forum_sidebar != this.forumSidebar;
+        getMessagesController().toggleChannelForum(this.chatId, this.forum, this.forumTabs, this.forumSidebar);
+        TLRPC.Chat chat3 = this.currentChat;
+        chat3.forum = this.forum;
+        chat3.forum_tabs = this.forumTabs;
+        chat3.forum_sidebar = this.forumSidebar;
+        if (z || z2) {
+            updatePastFragmentsOnTabs(z);
+        }
     }
 }

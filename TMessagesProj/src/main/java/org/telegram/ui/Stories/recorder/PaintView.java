@@ -5893,4 +5893,90 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
     public /* synthetic */ void lambda$openStickersView$26(TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
         appearAnimation(createLocationSticker(messageMedia, mediaArea, false));
     }
+
+
+    public /* synthetic */ void lambda$new$0() {
+        EmojiBottomSheet emojiBottomSheet = this.emojiPopup;
+        if (emojiBottomSheet != null) {
+            emojiBottomSheet.updateWidgets();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$openStickersView$23() {
+        if (this.facesBitmap != null) {
+            detectFaces();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createCaptions$16() {
+        PaintWeightChooserView paintWeightChooserView = this.weightChooserView;
+        if (paintWeightChooserView != null) {
+            paintWeightChooserView.invalidate();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createText$17() {
+        PaintWeightChooserView paintWeightChooserView = this.weightChooserView;
+        if (paintWeightChooserView != null) {
+            paintWeightChooserView.invalidate();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$onAddButtonPressed$46() {
+        boolean fillShapes = PersistColorPalette.getInstance(this.currentAccount).getFillShapes();
+        for (int i = 0; i < Brush.Shape.SHAPES_LIST.size(); i++) {
+            Brush.Shape shape = Brush.Shape.SHAPES_LIST.get(i);
+            int filledIconRes = fillShapes ? shape.getFilledIconRes() : shape.getIconRes();
+            PopupButton buttonForPopup = buttonForPopup(shape.getShapeName(), filledIconRes, false, new ua3((Object) this, (Object) shape, filledIconRes, (byte) 25));
+            buttonForPopup.setOnLongClickListener(new zi(this, (byte) 4));
+            this.popupLayout.addView((View) buttonForPopup, LayoutHelper.createLinear(-1, 48));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$showAudioAlert$33() {
+        onOpenCloseStickersAlert(false);
+    }
+
+
+    public /* synthetic */ void lambda$openStickersView$28() {
+        new PremiumFeatureBottomSheet(new BaseFragment() { // from class: org.telegram.ui.Stories.recorder.PaintView.24
+            @Override // org.telegram.ui.ActionBar.BaseFragment
+            public Context getContext() {
+                return PaintView.this.getContext();
+            }
+
+            @Override // org.telegram.ui.ActionBar.BaseFragment
+            public int getCurrentAccount() {
+                return this.currentAccount;
+            }
+
+            @Override // org.telegram.ui.ActionBar.BaseFragment
+            public Activity getParentActivity() {
+                return AndroidUtilities.findActivity(PaintView.this.getContext());
+            }
+
+            @Override // org.telegram.ui.ActionBar.BaseFragment
+            public Theme.ResourcesProvider getResourceProvider() {
+                return PaintView.this.resourcesProvider;
+            }
+
+            @Override // org.telegram.ui.ActionBar.BaseFragment
+            public boolean presentFragment(BaseFragment baseFragment) {
+                BaseFragment lastFragment = LaunchActivity.getLastFragment();
+                if (lastFragment == null) {
+                    return false;
+                }
+                BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
+                bottomSheetParams.transitionFromLeft = true;
+                bottomSheetParams.allowNestedScroll = false;
+                lastFragment.showAsSheet(baseFragment, bottomSheetParams);
+                return true;
+            }
+        }, 14, true).show();
+    }
 }

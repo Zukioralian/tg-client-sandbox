@@ -20,6 +20,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.billingclient.api.BillingClient;
+import com.android.billingclient.api.BillingResult;
 import com.android.billingclient.api.BillingFlowParams;
 import com.android.billingclient.api.ProductDetails;
 import com.android.billingclient.api.QueryProductDetailsParams;
@@ -320,7 +321,7 @@ public class GiftPremiumBottomSheet extends BottomSheetWithRecyclerListView impl
                 giftPremium.currency = offerDetails.getPriceCurrencyCode();
                 giftPremium.amount = (long) ((offerDetails.getPriceAmountMicros() / Math.pow(10, 6)) * Math.pow(10, BillingController.getInstance().getCurrencyExp(giftPremium.currency)));
 
-                BillingController.getInstance().addResultListener(tier.giftOption.store_product, billingResult -> {
+                BillingController.getInstance().addResultListener(tier.giftOption.store_product, (BillingResult billingResult) -> {
                     if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
                         AndroidUtilities.runOnUIThread(()-> onGiftSuccess(true));
                     }

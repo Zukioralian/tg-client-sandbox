@@ -60,6 +60,8 @@ import java.net.URLEncoder;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import android.content.DialogInterface;
+import org.telegram.tgnet.TLObject;
 
 public class Browser {
 
@@ -1003,4 +1005,22 @@ public class Browser {
         return sb.toString();
     }
 
+
+
+public static void a(org.telegram.ui.ActionBar.AlertDialog[] p0, int p1) {
+        org.telegram.messenger.browser.Browser.lambda$openUrl$3(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$openUrl$3(AlertDialog[] alertDialogArr, int i) {
+        byte b = 0;
+        AlertDialog alertDialog = alertDialogArr[0];
+        if (alertDialog != null) {
+            try {
+                alertDialog.setOnCancelListener(new h40(i, b));
+                alertDialogArr[0].show();
+            } catch (Exception unused) {
+            }
+        }
+    }
 }

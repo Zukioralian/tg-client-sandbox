@@ -105,6 +105,9 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Stars.GiftOfferSheet;
 import org.telegram.ui.Stars.StarGiftSheet;
 import org.telegram.ui.Stars.StarsIntroActivity;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$AmountLimits;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
 
 /**
  * "Offer to Buy" for an off-chain gift: Stars or Grams through Telegram. Laid out like the on-chain one
@@ -846,5 +849,15 @@ public static void s0(org.telegram.ui.Stars.GiftOfferSheet p0) {
 
 public static void l0(org.telegram.ui.Stars.GiftOfferSheet p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.ui.ActionBar.AlertDialog p2, org.telegram.tgnet.TLRPC.Updates p3, org.telegram.tgnet.TLRPC.TL_error p4) {
         p0.lambda$openConfirmAlert$6(p1, p2, p3, p4);
+    }
+
+
+public static void o0(org.telegram.ui.Stars.GiftOfferSheet p0, int p1) {
+        p0.lambda$showDurations$4(p1);
+    }
+
+
+    public /* synthetic */ void lambda$showDurations$4(int i) {
+        setSelectedDuration(i, true);
     }
 }

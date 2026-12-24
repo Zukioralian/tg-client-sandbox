@@ -138,6 +138,9 @@ import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.bots.AffiliateProgramFragment;
 import org.telegram.ui.Opexgram.os4;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.oi7;
+import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
 
 public class PrivacyControlActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate {
 
@@ -2632,5 +2635,20 @@ public static void F() {
 
 public static void A(org.telegram.ui.PrivacyControlActivity p0, int p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         p0.lambda$finished$11(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$applyCurrentPrivacySettings$17(boolean[] zArr, TLRPC.GlobalPrivacySettings globalPrivacySettings, TL_account.setGlobalPrivacySettings setglobalprivacysettings, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o13((NotificationCenter.NotificationCenterDelegate) this, tL_error, (Object) zArr, (Object) globalPrivacySettings, (Object) setglobalprivacysettings, (byte) 24));
+    }
+
+
+public static void w(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.PrivacyControlActivity p2, boolean[] p3) {
+        p2.lambda$applyCurrentPrivacySettings$15(p3, p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$applyCurrentPrivacySettings$15(boolean[] zArr, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new oh4((Object) this, (Object) tL_error, (Object) tLObject, (Object) zArr, (byte) 11));
     }
 }

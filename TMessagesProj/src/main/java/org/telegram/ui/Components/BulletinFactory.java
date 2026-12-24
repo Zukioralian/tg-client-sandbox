@@ -1723,4 +1723,14 @@ public static void b() {
         intent.setFlags(268468224);
         LaunchActivity.instance.startActivity(intent);
     }
+
+
+    public static /* synthetic */ void lambda$createForwardedBulletin$7(Runnable runnable, BaseFragment baseFragment, long j) {
+        if (runnable != null) {
+            runnable.run();
+        }
+        if (baseFragment != null) {
+            baseFragment.presentFragment(ChatActivity.of(j));
+        }
+    }
 }
