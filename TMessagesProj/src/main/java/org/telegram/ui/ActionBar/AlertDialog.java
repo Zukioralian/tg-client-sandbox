@@ -2574,12 +2574,6 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
     }
 
 
-    public /* synthetic */ void lambda$startExitAnimation$15() {
-        this.exitKeyboardHidden = true;
-        finishExitIfDone();
-    }
-
-
 public static void o(org.telegram.ui.ActionBar.AlertDialog p0, android.view.View p1, boolean p2) {
         p0.lambda$makeButtonLoading$11(p1, p2);
     }

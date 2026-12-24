@@ -2946,4 +2946,44 @@ public static void f(int p0) {
     public static /* synthetic */ void lambda$deleteBot$46(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new g30(i, (byte) 0));
     }
+
+
+public static void V(org.telegram.ui.bots.BotWebViewSheet p0, boolean p1) {
+        p0.lambda$openOptions$38(p1);
+    }
+
+
+public static void a(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.ui.bots.BotDownloads.FileDownload p1, android.view.View p2) {
+        p0.lambda$updateDownloadBulletin$44(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$openOptions$38(boolean z) {
+        if (this.webViewContainer.getWebView() != null) {
+            this.webViewContainer.getWebView().animate().cancel();
+            this.webViewContainer.getWebView().animate().alpha(0.0f).start();
+        }
+        this.progressView.setLoadProgress(0.0f);
+        this.progressView.setAlpha(1.0f);
+        this.progressView.setVisibility(0);
+        this.webViewContainer.setBotUser(z ? null : MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(this.botId)));
+        if (!z) {
+            this.webViewContainer.loadFlickerAndSettingsItem(this.currentAccount, this.botId, null);
+        }
+        this.webViewContainer.reload();
+    }
+
+
+    public /* synthetic */ void lambda$updateDownloadBulletin$44(BotDownloads.FileDownload fileDownload, View view) {
+        if (fileDownload.isDownloading()) {
+            fileDownload.cancel();
+        } else {
+            fileDownload.open();
+        }
+        ItemOptions itemOptions = this.options;
+        if (itemOptions != null) {
+            itemOptions.dismiss();
+            this.options = null;
+        }
+    }
 }

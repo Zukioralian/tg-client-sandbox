@@ -70,6 +70,8 @@ import org.telegram.ui.Opexgram.u04;
 import org.telegram.ui.Opexgram.yz4;
 import java.lang.reflect.Array;
 import org.telegram.ui.Stories.recorder.StoryPrivacyBottomSheet;
+import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.w66;
 
 public class StoryEntry {
 
@@ -2131,5 +2133,14 @@ public static void l(org.telegram.ui.Stories.recorder.StoryEntry p0, android.gra
         }
         bitmap.recycle();
         AndroidUtilities.runOnUIThread(runnable);
+    }
+
+
+    public /* synthetic */ void lambda$checkStickers$16(TL_stories.StoryItem storyItem, TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers, RequestDelegate requestDelegate, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null || !FileRefController.isFileRefError(tL_error.text) || storyItem == null) {
+            requestDelegate.run(tLObject, tL_error);
+        } else {
+            FileRefController.getInstance(this.currentAccount).requestReference(storyItem, tL_messages_getAttachedStickers, requestDelegate);
+        }
     }
 }

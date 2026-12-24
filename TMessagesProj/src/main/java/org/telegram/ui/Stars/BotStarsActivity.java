@@ -1329,4 +1329,20 @@ public static void s(org.telegram.ui.Stars.BotStarsActivity p0, int p1) {
     public /* synthetic */ void lambda$fillItems$20(int i) {
         Browser.openUrl(getContext(), LocaleController.getString(i));
     }
+
+
+public static void y(org.telegram.ui.Stars.BotStarsActivity p0, android.content.Context p1, android.view.View p2) {
+        p0.lambda$createView$7(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$createView$7(Context context, View view) {
+        if (!view.isEnabled() || this.adsButton.isLoading()) {
+            return;
+        }
+        this.adsButton.setLoading(true);
+        TLRPC.TL_payments_getStarsRevenueAdsAccountUrl tL_payments_getStarsRevenueAdsAccountUrl = new TLRPC.TL_payments_getStarsRevenueAdsAccountUrl();
+        tL_payments_getStarsRevenueAdsAccountUrl.peer = MessagesController.getInstance(this.currentAccount).getInputPeer(this.bot_id);
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_payments_getStarsRevenueAdsAccountUrl, new wd(this, context, (byte) 4));
+    }
 }

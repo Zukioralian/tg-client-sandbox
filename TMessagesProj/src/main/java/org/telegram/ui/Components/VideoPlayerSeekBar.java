@@ -36,6 +36,16 @@ import org.telegram.messenger.Utilities;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.gr6;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oj5;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wu8;
+import org.telegram.messenger.SharedConfig;
 
 public class VideoPlayerSeekBar {
 
@@ -701,5 +711,15 @@ public class VideoPlayerSeekBar {
             color = ColorUtils.setAlphaComponent(color, (int) (Color.alpha(color) * alpha));
         }
         paint.setColor(color);
+    }
+
+
+public static void a(org.telegram.ui.Components.VideoPlayerSeekBar p0) {
+        p0.lambda$onTouch$0();
+    }
+
+
+    public /* synthetic */ void lambda$onTouch$0() {
+        this.pressedDelayed = false;
     }
 }

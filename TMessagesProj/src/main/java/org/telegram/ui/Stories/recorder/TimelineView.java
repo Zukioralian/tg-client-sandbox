@@ -3349,4 +3349,17 @@ public class TimelineView extends View {
             timelineDelegate.onAudioVolumeChange(f.floatValue());
         }
     }
+
+
+public static void h(org.telegram.ui.Stories.recorder.TimelineView p0, long p1) {
+        p0.lambda$setProgressAt$9(p1);
+    }
+
+
+    public /* synthetic */ void lambda$setProgressAt$9(long j) {
+        TimelineDelegate timelineDelegate = this.delegate;
+        if (timelineDelegate != null) {
+            timelineDelegate.onProgressChange(j, false);
+        }
+    }
 }

@@ -1978,4 +1978,23 @@ public static void h(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, or
     public /* synthetic */ void lambda$new$3(Theme.ResourcesProvider resourcesProvider) {
         x93.t(R.string.WalletAddressCopiedBulletin, BulletinFactory.of(this, resourcesProvider), R.raw.copy);
     }
+
+
+public static void n(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, long p1) {
+        p0.lambda$openAddCommentAlert$18(p1);
+    }
+
+
+    public /* synthetic */ void lambda$openAddCommentAlert$18(long j) {
+        if (this.destroyed || !this.layoutShown || !isShown()) {
+            this.pendingCommentAlert = null;
+            return;
+        }
+        if ((this.parentAlert.sizeNotifierFrameLayout.measureKeyboardHeight() <= AndroidUtilities.dp(20.0f) || this.panTransitionInProgress || this.finishTransitionOnLayout) && SystemClock.uptimeMillis() < j) {
+            postDelayed(this.pendingCommentAlert, 32L);
+        } else {
+            this.pendingCommentAlert = null;
+            showAddCommentAlert();
+        }
+    }
 }

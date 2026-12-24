@@ -50,6 +50,13 @@ import org.webrtc.VideoSink;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.dy2;
+import org.telegram.ui.Opexgram.ii;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Stories.PeerStoriesView;
+import org.telegram.ui.Stories.recorder.LiveStreamTextureView;
 
 /**
  * The picture of a live story. Two ways to show it, made when first needed:
@@ -743,5 +750,15 @@ public class LivePlayerView extends FrameLayout implements RendererCommon.Render
                 }
             }
         }
+    }
+
+
+public static void b(org.telegram.ui.Stories.recorder.LivePlayerView p0, boolean p1) {
+        p0.lambda$setIsEmpty$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$setIsEmpty$0(boolean z) {
+        this.emptyView.setVisibility(z ? 0 : 8);
     }
 }

@@ -7314,4 +7314,36 @@ public static void g(boolean[] p0, org.telegram.ui.Components.ButtonSpan.TextVie
             of4.r(R.string.Cancel, new AlertDialog.Builder(activity).setTitle(LocaleController.getString(R.string.ProxyBottomSheetCheckWarning)).setMessage(LocaleController.getString(R.string.ProxyBottomSheetCheckWarningText)).setPositiveButton(LocaleController.getString(R.string.Proceed), new org.telegram.ui.Opexgram.v(globalMainSettings, oVar, (byte) 9)), null);
         }
     }
+
+
+public static java.lang.String d(java.lang.Integer p0) {
+        return org.telegram.messenger.AndroidUtilities.lambda$formatSpannableSimple$15(p0);
+    }
+
+
+public static void v(java.lang.Void p0) {
+        org.telegram.messenger.AndroidUtilities.lambda$setWaitingForSms$12(p0);
+    }
+
+
+public static java.lang.String k(java.lang.Integer p0) {
+        return org.telegram.messenger.AndroidUtilities.lambda$formatSpannable$16(p0);
+    }
+
+
+    public static /* synthetic */ String lambda$formatSpannableSimple$15(Integer num) {
+        return "%s";
+    }
+
+
+    public static /* synthetic */ void lambda$setWaitingForSms$12(Void r0) {
+        if (BuildVars.DEBUG_VERSION) {
+            FileLog.d("sms listener registered");
+        }
+    }
+
+
+    public static /* synthetic */ String lambda$formatSpannable$16(Integer num) {
+        return "%" + (num.intValue() + 1) + "$s";
+    }
 }

@@ -4522,4 +4522,9 @@ public static void m(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram
         });
         presentFragment(chatRightsEditActivity);
     }
+
+
+    public /* synthetic */ void lambda$createMenuForParticipant$10(long j, int i, TLObject tLObject, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, boolean z, Integer num) {
+        openRightsEdit2(j, i, tLObject, tL_chatAdminRights, tL_chatBannedRights, str, z, num.intValue(), false);
+    }
 }

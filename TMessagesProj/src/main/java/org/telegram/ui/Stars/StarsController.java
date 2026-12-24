@@ -148,6 +148,10 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.ui.Opexgram.d20;
+import org.telegram.ui.Opexgram.w70;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
 
 public class StarsController {
 
@@ -5006,5 +5010,32 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
             charSequence = AndroidUtilities.replaceTags(LocaleController.formatPluralString("StarsGiftCompletedChannelText", (int) j, str));
         }
         of.createEmojiBulletin(document, string, charSequence).show(false);
+    }
+
+
+    public /* synthetic */ void lambda$updateMediaPrice$95(MessageObject messageObject, long j, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new z10(this, tLObject, messageObject, j, runnable));
+    }
+
+
+    public static /* synthetic */ void lambda$subscribeTo$76(Utilities.Callback callback, boolean[] zArr, Utilities.Callback2 callback2, Long l, Boolean bool) {
+        if (callback != null) {
+            callback.run(Boolean.TRUE);
+        }
+        zArr[0] = true;
+        if (callback2 != null) {
+            callback2.run(bool.booleanValue() ? "paid" : "failed", l);
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$subscribeTo$73(boolean[] zArr, Utilities.Callback2 callback2, Utilities.Callback callback, Long l, Boolean bool) {
+        zArr[0] = true;
+        if (callback2 != null) {
+            callback2.run(bool.booleanValue() ? "paid" : "failed", l);
+        }
+        if (callback != null) {
+            callback.run(Boolean.TRUE);
+        }
     }
 }

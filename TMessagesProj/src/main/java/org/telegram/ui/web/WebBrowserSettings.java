@@ -65,6 +65,17 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
+import android.graphics.drawable.ShapeDrawable;
+import org.telegram.ui.Opexgram.a7;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.ui.Opexgram.gr6;
+import org.telegram.ui.Opexgram.pz6;
+import org.telegram.ui.Opexgram.w8;
+import org.telegram.ui.Opexgram.w80;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.web.BrowserHistory;
+import org.telegram.ui.web.WebBrowserSettings;
 
 public class WebBrowserSettings extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -761,5 +772,31 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
         public /* synthetic */ void lambda$onClick$10(boolean z, String str) {
         getMessagesController().addWebBrowserException(str, z);
         this.listView.adapter.update(true);
+    }
+
+
+public static void p(org.telegram.ui.web.WebBrowserSettings p0) {
+        p0.lambda$loadSizes$2();
+    }
+
+
+    public /* synthetic */ void lambda$loadSizes$2() {
+        File databasePath = ApplicationLoader.applicationContext.getDatabasePath("webview.db");
+        long length = (databasePath == null || !databasePath.exists()) ? 0L : databasePath.length();
+        File databasePath2 = ApplicationLoader.applicationContext.getDatabasePath("webviewCache.db");
+        if (databasePath2 != null && databasePath2.exists()) {
+            length += databasePath2.length();
+        }
+        File file = new File(ApplicationLoader.applicationContext.getApplicationInfo().dataDir, "app_webview");
+        if (file.exists()) {
+            length += getDirectorySize(file, Boolean.FALSE);
+        }
+        File file2 = new File(ApplicationLoader.applicationContext.getApplicationInfo().dataDir, "cache/WebView");
+        if (file2.exists()) {
+            length += getDirectorySize(file2, null);
+        }
+        long j = length;
+        File file3 = new File(ApplicationLoader.applicationContext.getApplicationInfo().dataDir, "app_webview");
+        AndroidUtilities.runOnUIThread(new ho(this, j, file3.exists() ? getDirectorySize(file3, Boolean.TRUE) : 0L, (byte) 5));
     }
 }

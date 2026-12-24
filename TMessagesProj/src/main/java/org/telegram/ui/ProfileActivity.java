@@ -475,6 +475,7 @@ import org.telegram.ui.Opexgram.nb;
 import org.telegram.ui.Opexgram.rh0;
 import org.telegram.ui.Opexgram.rp3;
 import org.telegram.ui.Opexgram.oi7;
+import org.telegram.ui.Opexgram.zi;
 
 public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate {
 
@@ -19300,5 +19301,13 @@ public static void q1(org.telegram.ui.ProfileActivity p0, boolean[] p1, java.uti
             ((TL_stories.StoryItem) arrayList.get(i)).pinned = zArr2[i];
         }
         getMessagesController().getStoriesController().updateStoriesInLists(j, arrayList);
+    }
+
+
+    public /* synthetic */ boolean lambda$createView$41(View view) {
+        if (this.avatarBig == null && !this.isTopic) {
+            openAvatar();
+        }
+        return false;
     }
 }

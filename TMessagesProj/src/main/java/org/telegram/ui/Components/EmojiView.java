@@ -10544,4 +10544,14 @@ public static void s(org.telegram.ui.Components.EmojiView p0, int p1) {
             postBackspaceRunnable(Math.max(50, i - 100));
         }
     }
+
+
+public static void y(org.telegram.ui.Components.EmojiView p0, org.telegram.ui.Components.emojiview.FoundStickerPackButton p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.StickerSet p3, org.telegram.tgnet.TLRPC.Document p4, boolean p5) {
+        p0.lambda$setFoundPackButtonText$24(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$setFoundPackButtonText$24(FoundStickerPackButton foundStickerPackButton, TLObject tLObject, TLRPC.StickerSet stickerSet, TLRPC.Document document, boolean z) {
+        setFoundPackButtonText(foundStickerPackButton, tLObject, stickerSet, document, z, true);
+    }
 }

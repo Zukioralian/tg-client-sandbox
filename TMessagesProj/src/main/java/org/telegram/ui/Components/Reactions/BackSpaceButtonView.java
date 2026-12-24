@@ -159,9 +159,4 @@ public static void b(org.telegram.ui.Components.Reactions.BackSpaceButtonView p0
             postBackspaceRunnable(Math.max(50, i - 100));
         }
     }
-
-
-public static void b(org.telegram.ui.Components.Reactions.BackSpaceButtonView p0, int p1) {
-        p0.lambda$postBackspaceRunnable$1(p1);
-    }
 }

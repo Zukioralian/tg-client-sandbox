@@ -133,6 +133,7 @@ import org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet;
 import org.telegram.ui.Gifts.AuctionBidSheet;
 import org.telegram.ui.Gifts.SendGiftSheet;
 import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet$GiftTier;
 
 public class SendGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate, GiftAuctionController.OnAuctionUpdateListener {
 
@@ -1239,5 +1240,23 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     public static /* synthetic */ void lambda$buyPremiumTier$10(TLRPC.User user) {
         PremiumPreviewGiftSentBottomSheet.show(new ArrayList(Arrays.asList(user)));
+    }
+
+
+public static void B0(org.telegram.ui.Gifts.SendGiftSheet p0, int p1, int p2) {
+        p0.lambda$onBulkGiftsSent$6(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$onBulkGiftsSent$6(int i, int i2) {
+        BulletinFactory parentBulletinFactory = getParentBulletinFactory();
+        if (parentBulletinFactory != null) {
+            parentBulletinFactory.createEmojiBulletin(this.starGift.getDocument(), LocaleController.formatPluralString("OpexgramGiftsSent", i, new Object[0]), i < i2 ? AndroidUtilities.replaceTags(LocaleController.formatString(R.string.OpexgramGiftsSentPartial, Integer.valueOf(i), Integer.valueOf(i2))) : AndroidUtilities.replaceTags(LocaleController.formatPluralString("OpexgramGiftsSentInfo", i, new Object[0]))).show();
+        }
+        LaunchActivity launchActivity = LaunchActivity.instance;
+        if (launchActivity == null || launchActivity.getFireworksOverlay() == null) {
+            return;
+        }
+        LaunchActivity.instance.getFireworksOverlay().start(true);
     }
 }

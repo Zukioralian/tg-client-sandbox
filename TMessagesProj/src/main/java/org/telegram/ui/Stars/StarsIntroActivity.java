@@ -227,6 +227,9 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.ui.Opexgram.ys2;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
 
 public class StarsIntroActivity extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
 
@@ -6462,5 +6465,18 @@ public static void u0(org.telegram.ui.ActionBar.BottomSheet[] p0, long p1, org.t
             return;
         }
         safeLastFragment.presentFragment(ChatActivity.of(j, boost.giveaway_msg_id));
+    }
+
+
+    public static /* synthetic */ void lambda$showSubscriptionSheet$81(Long l, int i, long j) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            ChatActivity of = ChatActivity.of(l.longValue());
+            safeLastFragment.presentFragment(of);
+            TLRPC.Chat chat = MessagesController.getInstance(i).getChat(Long.valueOf(-l.longValue()));
+            if (chat != null) {
+                AndroidUtilities.runOnUIThread(new ys2(of, j, chat, (byte) 1), 250L);
+            }
+        }
     }
 }

@@ -181,6 +181,8 @@ import org.telegram.ui.Opexgram.q92;
 import org.telegram.ui.Opexgram.r62;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.ui.Opexgram.pq0;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
 
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {
@@ -11598,5 +11600,26 @@ public class MediaDataController extends BaseController {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+    public /* synthetic */ void lambda$deletePeer$159(long j, int i) {
+        try {
+            SQLiteDatabase database = getMessagesStorage().getDatabase();
+            Locale locale = Locale.US;
+            database.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + i).stepThis().dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+public static void D(org.telegram.messenger.MediaDataController p0, int p1, boolean p2, org.telegram.messenger.Utilities.Callback p3) {
+        p0.lambda$loadStickers$91(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$loadStickers$91(int i, boolean z, Utilities.Callback callback) {
+        loadStickers(i, false, z, false, callback);
     }
 }

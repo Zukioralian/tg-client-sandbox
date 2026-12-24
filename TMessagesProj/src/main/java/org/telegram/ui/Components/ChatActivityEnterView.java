@@ -351,6 +351,7 @@ import org.telegram.ui.Opexgram.tj0;
 import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.zj0;
+import org.telegram.ui.Opexgram.sj0;
 
 public class ChatActivityEnterView extends FrameLayout implements
     NotificationCenter.NotificationCenterDelegate,
@@ -21801,5 +21802,61 @@ public static boolean a(org.telegram.ui.Components.ChatActivityEnterView p0, org
             }
         }
         return true;
+    }
+
+
+    public /* synthetic */ void lambda$setButtons$130(TL_keyboard.KeyboardButton keyboardButton) {
+        ChatActivity chatActivity;
+        boolean z = this.replyingMessageObject != null && (chatActivity = this.parentFragment) != null && chatActivity.isTopic && chatActivity.getTopicId() == ((long) this.replyingMessageObject.getId());
+        MessageObject messageObject = ((this.replyingMessageObject == null || z) && !BotForumHelper.isBotForum(this.currentAccount, this.dialog_id)) ? DialogObject.isChatDialog(this.dialog_id) ? this.botButtonsMessageObject : null : this.replyingMessageObject;
+        MessageObject messageObject2 = this.replyingMessageObject;
+        if (messageObject2 == null || z) {
+            messageObject2 = this.botButtonsMessageObject;
+        }
+        boolean didPressedBotButton = didPressedBotButton(keyboardButton, messageObject, messageObject2);
+        if (this.replyingMessageObject == null || z) {
+            MessageObject messageObject3 = this.botButtonsMessageObject;
+            if (messageObject3 != null && messageObject3.messageOwner.reply_markup.single_use) {
+                if (didPressedBotButton) {
+                    openKeyboardInternal();
+                } else {
+                    showPopup(0, 0);
+                }
+                MessagesController.getMainSettings(this.currentAccount).edit().putInt("answered_" + getTopicKeyString(), this.botButtonsMessageObject.getId()).commit();
+            }
+        } else {
+            openKeyboardInternal();
+            setButtons(this.botMessageObject, false);
+        }
+        ChatActivityEnterViewDelegate chatActivityEnterViewDelegate = this.delegate;
+        if (chatActivityEnterViewDelegate != null) {
+            chatActivityEnterViewDelegate.onMessageSend(null, true, 0, 0, 0L);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$onSendLongClick$44(KeyEvent keyEvent) {
+        ActionBarPopupWindow actionBarPopupWindow;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (actionBarPopupWindow = this.sendPopupWindow) != null && actionBarPopupWindow.isShowing()) {
+            this.sendPopupWindow.dismiss();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createMessageEditText$62() {
+        this.messageEditText.invalidateEffects();
+        ChatActivityEnterViewDelegate chatActivityEnterViewDelegate = this.delegate;
+        if (chatActivityEnterViewDelegate != null) {
+            chatActivityEnterViewDelegate.onTextSpansChanged(this.messageEditText.getTextToUse());
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$3(AlertDialog alertDialog, int i) {
+        clearRichDraft();
+        EditTextCaption editTextCaption = this.messageEditText;
+        if (editTextCaption != null) {
+            editTextCaption.setText("");
+        }
     }
 }

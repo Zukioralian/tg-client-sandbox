@@ -210,6 +210,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.webrtc.MediaStreamTrack;
 import org.telegram.ui.Opexgram.jc2;
 import org.telegram.ui.Opexgram.ky6;
+import org.telegram.ui.Opexgram.w66;
 
 @SuppressLint("NewApi")
 public class VoIPService extends Service implements SensorEventListener, AudioManager.OnAudioFocusChangeListener, NotificationCenter.NotificationCenterDelegate, VoIPServiceState {
@@ -6634,5 +6635,33 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
     public /* synthetic */ void lambda$onBroadcastStateChanged$18(ChatObject.Call call, NativeInstance nativeInstance) {
         AndroidUtilities.runOnUIThread(new tx6(this, call, nativeInstance, (byte) 3));
+    }
+
+
+public static void l(org.telegram.messenger.voip.VoIPService p0, int p1, int p2) {
+        p0.lambda$initiateActualEncryptedCall$83(p1, p2);
+    }
+
+
+public static void c0(org.telegram.messenger.voip.VoipAudioManager p0) {
+        org.telegram.messenger.voip.VoIPService.lambda$updateBluetoothHeadsetState$110(p0);
+    }
+
+
+    public /* synthetic */ void lambda$initiateActualEncryptedCall$83(int i, int i2) {
+        this.remoteAudioState = i;
+        this.remoteVideoState = i2;
+        checkIsNear();
+        for (int i3 = 0; i3 < this.stateListeners.size(); i3++) {
+            this.stateListeners.get(i3).onMediaStateUpdated(i, i2);
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$updateBluetoothHeadsetState$110(VoipAudioManager voipAudioManager) {
+        try {
+            voipAudioManager.startBluetooth();
+        } catch (Throwable unused) {
+        }
     }
 }

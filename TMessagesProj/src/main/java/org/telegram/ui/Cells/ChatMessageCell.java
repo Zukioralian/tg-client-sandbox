@@ -289,6 +289,7 @@ import org.telegram.ui.Cells.BaseCell;
 import org.telegram.ui.Cells.TextSelectionHelper;
 import org.telegram.ui.Components.VideoPlayer;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
+import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
 
 public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate, ImageReceiver.ImageReceiverDelegate,
         DownloadController.FileDownloadProgressListener, TextSelectionHelper.SelectableView,
@@ -24741,5 +24742,13 @@ public static void y(org.telegram.ui.Cells.ChatMessageCell p0, org.telegram.ui.C
 
     public /* synthetic */ void lambda$checkSpoilersMotionEvent$3(ChatMessageCell chatMessageCell) {
         post(new mq0(chatMessageCell, (byte) 8));
+    }
+
+
+    public /* synthetic */ void lambda$setMessageContent$6(long j, int i) {
+        BotForumHelper.BotDraftAnimationsPool botDraftAnimationsPool = this.draftAnimationsPool;
+        if (botDraftAnimationsPool != null) {
+            botDraftAnimationsPool.removeAnimator(j, i);
+        }
     }
 }

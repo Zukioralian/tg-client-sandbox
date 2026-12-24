@@ -1074,4 +1074,16 @@ public static void o(org.telegram.ui.Components.EditTextCaption.InputDialogCallb
     public static /* synthetic */ void lambda$showInputDialog$6(InputDialogCallback inputDialogCallback, EditTextBoldCursor editTextBoldCursor, AlertDialog alertDialog, int i) {
         inputDialogCallback.run(editTextBoldCursor.getText().toString().trim());
     }
+
+
+public static void x(org.telegram.ui.Components.EditTextCaption p0, boolean p1, org.telegram.ui.Components.EditTextBoldCursor p2, java.lang.String p3, android.widget.TextView p4) {
+        p0.lambda$showInputDialog$4(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$showInputDialog$4(boolean z, EditTextBoldCursor editTextBoldCursor, String str, TextView textView) {
+        ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
+        boolean z2 = z && (TextUtils.isEmpty(editTextBoldCursor.getText()) || TextUtils.equals(editTextBoldCursor.getText().toString(), str)) && clipboardManager != null && clipboardManager.hasPrimaryClip();
+        x93.y(textView.animate().alpha(z2 ? 1.0f : 0.0f).scaleX(z2 ? 1.0f : 0.7f).scaleY(z2 ? 1.0f : 0.7f), CubicBezierInterpolator.EASE_OUT_QUINT, 300L);
+    }
 }

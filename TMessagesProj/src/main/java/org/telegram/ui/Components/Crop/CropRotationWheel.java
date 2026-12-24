@@ -20,6 +20,12 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.LayoutHelper;
+import android.view.View;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.zi;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Crop.CropRotationWheel;
 
 public class CropRotationWheel extends FrameLayout {
 
@@ -276,5 +282,11 @@ public class CropRotationWheel extends FrameLayout {
         int h = center ? AndroidUtilities.dp(16) : AndroidUtilities.dp(12);
 
         canvas.drawRect(x - w / 2, (height - h) / 2, x + w / 2, (height + h) / 2, paint);
+    }
+
+
+    public /* synthetic */ boolean lambda$new$1(View view) {
+        this.aspectRatioButton.callOnClick();
+        return true;
     }
 }

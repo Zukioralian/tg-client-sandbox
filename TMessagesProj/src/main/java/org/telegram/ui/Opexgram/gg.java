@@ -368,4 +368,32 @@ public class gg implements qw {
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Opexgram.gg.e(android.content.res.Resources, int, android.content.res.Resources$Theme):gg");
     }
+
+
+    public final void x(String str, nt1 nt1Var) {
+        int i = this.b + 1;
+        Object[] objArr = (Object[]) this.c;
+        int length = objArr.length;
+        int i2 = i << 1;
+        if (i2 > length) {
+            if (i2 < 0) {
+                gk3.d("cannot store more than MAX_VALUE elements");
+                return;
+            }
+            int i3 = length + (length >> 1) + 1;
+            if (i3 < i2) {
+                i3 = Integer.highestOneBit(i2 - 1) << 1;
+            }
+            if (i3 < 0) {
+                i3 = ConnectionsManager.DEFAULT_DATACENTER_ID;
+            }
+            objArr = Arrays.copyOf(objArr, i3);
+            this.c = objArr;
+        }
+        int i4 = this.b;
+        int i5 = i4 << 1;
+        objArr[i5] = str;
+        objArr[i5 + 1] = nt1Var;
+        this.b = i4 + 1;
+    }
 }

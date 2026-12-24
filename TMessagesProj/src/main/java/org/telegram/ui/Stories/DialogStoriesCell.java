@@ -2392,4 +2392,14 @@ public static int q(org.telegram.ui.Stories.DialogStoriesCell.StoryCell p0, org.
     public static /* synthetic */ int lambda$new$6(StoryCell storyCell, StoryCell storyCell2) {
         return storyCell2.position - storyCell.position;
     }
+
+
+public static void j(org.telegram.ui.Stories.DialogStoriesCell p0, long p1) {
+        p0.lambda$openStoryForCell$3(p1);
+    }
+
+
+    public /* synthetic */ void lambda$openStoryForCell$3(long j) {
+        this.storiesController.setLoading(j, false);
+    }
 }

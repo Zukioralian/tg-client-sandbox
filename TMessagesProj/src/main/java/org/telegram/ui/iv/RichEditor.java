@@ -105,6 +105,35 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import android.content.DialogInterface;
+import android.graphics.Point;
+import android.util.Property;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.a85;
+import org.telegram.ui.Opexgram.b8;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.ui.Opexgram.e65;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.pi1;
+import org.telegram.ui.Opexgram.pn;
+import org.telegram.ui.Opexgram.q43;
+import org.telegram.ui.Opexgram.rh0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.v84;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xe4;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.ui.Opexgram.zi;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.TrendingStickersLayout;
+import org.telegram.ui.iv.BlockRow;
+import org.telegram.ui.iv.RichEditor;
+import org.telegram.ui.iv.RichEditorListView;
 
 public class RichEditor extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2677,5 +2706,24 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void Y(org.telegram.ui.iv.RichEditor p0, long p1) {
+        p0.lambda$onSendLongClick$52(p1);
+    }
+
+
+    public /* synthetic */ void lambda$onSendLongClick$52(long j) {
+        AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), j, new AlertsCreator.ScheduleDatePickerDelegate() { // from class: org.telegram.ui.iv.RichEditor.14
+            @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
+            public void didSelectDate(boolean z, int i, int i2) {
+                RichEditor.this.sendMessage(z, i, i2);
+                if (RichEditor.this.messageSendPreview != null) {
+                    RichEditor.this.messageSendPreview.dismissInstant();
+                    RichEditor.this.messageSendPreview = null;
+                }
+            }
+        }, getResourceProvider());
     }
 }

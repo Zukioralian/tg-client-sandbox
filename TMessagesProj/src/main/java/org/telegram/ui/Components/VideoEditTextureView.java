@@ -10,6 +10,9 @@ import android.view.TextureView;
 import androidx.annotation.Nullable;
 
 import org.telegram.ui.Stories.recorder.StoryEntry;
+import org.telegram.ui.Opexgram.gr6;
+import org.telegram.ui.Opexgram.o76;
+import org.telegram.ui.Components.BlurringShader;
 
 public class VideoEditTextureView extends TextureView implements TextureView.SurfaceTextureListener {
 
@@ -167,6 +170,19 @@ public class VideoEditTextureView extends TextureView implements TextureView.Sur
         this.uiBlurManager = uiBlurManager;
         if (eglThread != null) {
             eglThread.updateUiBlurManager(uiBlurManager);
+        }
+    }
+
+
+public static void a(org.telegram.ui.Components.VideoEditTextureView p0) {
+        p0.lambda$onSurfaceTextureSizeChanged$1();
+    }
+
+
+    public /* synthetic */ void lambda$onSurfaceTextureSizeChanged$1() {
+        FilterGLThread filterGLThread = this.eglThread;
+        if (filterGLThread != null) {
+            filterGLThread.requestRender(false, true, false);
         }
     }
 }

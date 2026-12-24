@@ -1889,4 +1889,14 @@ public static void a(int p0) {
             MessagesController.getInstance(i).performLogout(0);
         }
     }
+
+
+public static void d(int p0, int p1, java.lang.String p2) {
+        org.telegram.messenger.PushListenerController.lambda$sendRegistrationToServer$0(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$sendRegistrationToServer$0(int i, int i2, String str) {
+        MessagesController.getInstance(i).registerForPush(i2, str);
+    }
 }

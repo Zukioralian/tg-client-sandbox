@@ -86,6 +86,26 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import android.graphics.RectF;
+import android.view.Window;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.ld5;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.w15;
+import org.telegram.ui.Opexgram.w66;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import java.util.HashSet;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.TranslateAlert2;
 
 public class TranslateAlert2 extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1931,5 +1951,30 @@ public class TranslateAlert2 extends BottomSheet implements NotificationCenter.N
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void k0(boolean[] p0, java.util.ArrayList p1, int p2, org.telegram.messenger.Utilities.Callback2 p3, java.lang.String p4, java.lang.Boolean p5) {
+        org.telegram.ui.Components.TranslateAlert2.lambda$alternativeTranslate$9(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$alternativeTranslate$9(boolean[] zArr, ArrayList arrayList, int i, Utilities.Callback2 callback2, String str, Boolean bool) {
+        if (zArr[0]) {
+            return;
+        }
+        if (str == null) {
+            zArr[0] = true;
+            callback2.run(null, bool);
+            return;
+        }
+        arrayList.set(i, str);
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (arrayList.get(i2) == null) {
+                return;
+            }
+        }
+        zArr[0] = true;
+        callback2.run(TextUtils.join("", arrayList), Boolean.FALSE);
     }
 }

@@ -55,6 +55,19 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.graphics.Rect;
+import org.telegram.ui.Opexgram.ax0;
+import org.telegram.ui.Opexgram.gp4;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.v10;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.messenger.LocaleController;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.EditTextCaption;
+import org.telegram.ui.iv.RichEditText;
+import org.telegram.ui.iv.RichEditor;
+import org.telegram.ui.iv.RichTextCell;
 
 public class RichTextCell extends FrameLayout implements Theme.Colorable, TextSelectionHelper.ArticleSelectableView {
 
@@ -1802,5 +1815,20 @@ public class RichTextCell extends FrameLayout implements Theme.Colorable, TextSe
 
         public static /* synthetic */ boolean lambda$updateLanguageButton$5(View view) {
         return true;
+    }
+
+
+public static void b(org.telegram.ui.iv.RichTextCell p0, android.view.View p1, boolean p2) {
+        p0.lambda$new$2(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$new$2(View view, boolean z) {
+        Delegate delegate;
+        this.editText.setHint(getHint());
+        if (z || (delegate = this.delegate) == null) {
+            return;
+        }
+        delegate.onSlashSuggest(this, null);
     }
 }

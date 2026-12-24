@@ -233,6 +233,8 @@ import org.telegram.ui.Opexgram.n20;
 import org.telegram.ui.Opexgram.n7;
 import org.telegram.ui.Opexgram.tp3;
 import org.telegram.ui.ActionBar.MonetAccentHelper;
+import org.telegram.ui.Opexgram.gw3;
+import org.telegram.ui.Opexgram.w70;
 
 public class MessagesController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -25312,14 +25314,14 @@ public static void u1(org.telegram.tgnet.ConnectionsManager p0, org.telegram.tgn
     public /* synthetic */ void lambda$cleanup$59() {
         FileLog.d("cleanup: isUpdating = false");
         getConnectionsManager().setIsUpdating(false);
-        this.updatesQueueChannels.b();
+        this.updatesQueueChannels.clear();
         this.updatesStartWaitTimeChannels.clear();
-        this.gettingDifferenceChannels.b();
+        this.gettingDifferenceChannels.clear();
         this.channelsPts.clear();
         this.shortPollChannels.clear();
-        this.needShortPollChannels.b();
+        this.needShortPollChannels.clear();
         this.shortPollOnlines.clear();
-        this.needShortPollOnlines.b();
+        this.needShortPollOnlines.clear();
     }
 
 
@@ -25380,14 +25382,14 @@ public void lambda$addWebBrowserException$536() {
 
     public /* synthetic */ void lambda$cleanup$58() {
         this.readTasks.clear();
-        this.readTasksMap.b();
+        this.readTasksMap.clear();
         this.repliesReadTasks.clear();
         this.threadsReadTasksMap.clear();
         this.updatesQueueSeq.clear();
         this.updatesQueuePts.clear();
         this.updatesQueueQts.clear();
-        this.gettingUnknownChannels.b();
-        this.gettingUnknownDialogs.b();
+        this.gettingUnknownChannels.clear();
+        this.gettingUnknownDialogs.clear();
         this.updatesStartWaitTimeSeq = 0L;
         this.updatesStartWaitTimePts = 0L;
         this.updatesStartWaitTimeQts = 0L;
@@ -25407,5 +25409,155 @@ public void lambda$addWebBrowserException$536() {
 
     public /* synthetic */ void lambda$registerForPush$341() {
         this.registeringForPush = false;
+    }
+
+
+    public /* synthetic */ void lambda$processUpdateArray$444(long j, int i) {
+        getMessagesStorage().updateDialogsWithDeletedMessages(j, -j, new ArrayList<>(), getMessagesStorage().markMessagesAsDeleted(j, i, false, true));
+    }
+
+
+public static void d3(org.telegram.messenger.MessagesController p0, org.telegram.tgnet.TLRPC.updates_Difference p1, java.util.ArrayList p2, org.telegram.ui.Opexgram.m33 p3, org.telegram.ui.Opexgram.m33 p4) {
+        p0.lambda$getDifference$376(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$deleteSavedDialog$154(long j, int[] iArr, TLRPC.InputPeer inputPeer, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
+            if (tL_messages_affectedHistory.offset > 0) {
+                deleteSavedDialog(j, iArr[0], inputPeer);
+            }
+            processNewDifferenceParams(-1, tL_messages_affectedHistory.pts, -1, tL_messages_affectedHistory.pts_count);
+            getMessagesStorage().onDeleteQueryComplete(j);
+        }
+    }
+
+
+public static void l1(org.telegram.messenger.MessagesController p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ActionBar.BaseFragment p2, org.telegram.tgnet.TLRPC.TL_channels_updateUsername p3, java.lang.Runnable p4) {
+        p0.lambda$updateChannelUserName$306(p1, p2, p3, p4);
+    }
+
+
+public static void F7(org.telegram.messenger.MessagesController p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.tgnet.TLRPC.Chat p2, org.telegram.messenger.MessagesController.ErrorDelegate p3, org.telegram.tgnet.TLRPC.TL_error p4) {
+        p0.lambda$setUserAdminRole$111(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$getSavedReactionTags$510(long j, TLRPC.messages_SavedReactionTags messages_savedreactiontags, TLRPC.TL_messages_getSavedReactionTags tL_messages_getSavedReactionTags, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new z10(this, tLObject, j, messages_savedreactiontags, tL_messages_getSavedReactionTags));
+    }
+
+
+public static void e1(org.telegram.messenger.MessagesController p0, org.telegram.tgnet.TLRPC.TL_messages_messageViews p1, org.telegram.ui.Opexgram.m33 p2, org.telegram.ui.Opexgram.m33 p3, org.telegram.ui.Opexgram.m33 p4) {
+        p0.lambda$updateTimerProc$165(p1, p2, p3, p4);
+    }
+
+
+public static void g6(java.lang.Long p0, org.telegram.messenger.MessagesController p1, org.telegram.messenger.Utilities.Callback p2, org.telegram.tgnet.TLObject p3, org.telegram.tgnet.TLRPC.TL_error p4) {
+        p1.lambda$loadChannelParticipants$159(p4, p3, p0, p2);
+    }
+
+
+public static void m8(org.telegram.messenger.MessagesController p0, java.lang.String p1, java.lang.String p2, org.telegram.ui.ActionBar.Theme.ThemeAccent p3, org.telegram.ui.ActionBar.Theme.ThemeInfo p4) {
+        p0.lambda$saveThemeToServer$130(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$addUsersToChannel$288(BaseFragment baseFragment, TLRPC.TL_channels_inviteToChannel tL_channels_inviteToChannel, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error != null) {
+            AndroidUtilities.runOnUIThread(new g33((Object) this, (Object) tL_error, (Object) baseFragment, (Object) tL_channels_inviteToChannel, (byte) 20));
+        } else if (tLObject instanceof TLRPC.TL_messages_invitedUsers) {
+            TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = (TLRPC.TL_messages_invitedUsers) tLObject;
+            lambda$processUpdates$396(tL_messages_invitedUsers.updates, false);
+            AndroidUtilities.runOnUIThread(new nd((Object) this, (Object) tL_messages_invitedUsers, j, (byte) 24));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$getDifference$376(TLRPC.updates_Difference updates_difference, ArrayList arrayList, m33 m33Var, m33 m33Var2) {
+        MessagesController messagesController;
+        byte b = 0;
+        getMessagesStorage().putUsersAndChats(updates_difference.users, updates_difference.chats, true, false);
+        if (!arrayList.isEmpty()) {
+            SparseArray sparseArray = new SparseArray();
+            for (int i = 0; i < arrayList.size(); i++) {
+                TL_update.TL_updateMessageID tL_updateMessageID = (TL_update.TL_updateMessageID) arrayList.get(i);
+                long[] updateMessageStateAndId = getMessagesStorage().updateMessageStateAndId(tL_updateMessageID.random_id, 0L, null, tL_updateMessageID.id, 0, false, -1, 0);
+                if (updateMessageStateAndId != null) {
+                    sparseArray.put(tL_updateMessageID.id, updateMessageStateAndId);
+                }
+            }
+            if (sparseArray.size() != 0) {
+                messagesController = this;
+                AndroidUtilities.runOnUIThread(new oq3(messagesController, sparseArray, b));
+                Utilities.stageQueue.postRunnable(new g33((Object) messagesController, (Object) updates_difference, (Object) m33Var, (Object) m33Var2, (byte) 15));
+            }
+        }
+        messagesController = this;
+        Utilities.stageQueue.postRunnable(new g33((Object) messagesController, (Object) updates_difference, (Object) m33Var, (Object) m33Var2, (byte) 15));
+    }
+
+
+    public /* synthetic */ void lambda$updateChannelUserName$306(TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_channels_updateUsername tL_channels_updateUsername, Runnable runnable) {
+        AlertsCreator.processError(this.currentAccount, tL_error, baseFragment, tL_channels_updateUsername, new Object[0]);
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$setUserAdminRole$111(TLRPC.User user, TLRPC.Chat chat, ErrorDelegate errorDelegate, TLRPC.TL_error tL_error) {
+        BaseFragment lastFragment = LaunchActivity.getLastFragment();
+        if (lastFragment != null && lastFragment.getParentActivity() != null) {
+            LimitReachedBottomSheet limitReachedBottomSheet = new LimitReachedBottomSheet(lastFragment, lastFragment.getParentActivity(), 11, this.currentAccount, null);
+            ArrayList<TLRPC.User> arrayList = new ArrayList<>();
+            arrayList.add(user);
+            limitReachedBottomSheet.setRestrictedUsers(chat, arrayList, null, null, null);
+            limitReachedBottomSheet.show();
+        }
+        errorDelegate.run(tL_error);
+    }
+
+
+    public /* synthetic */ void lambda$updateTimerProc$165(TLRPC.TL_messages_messageViews tL_messages_messageViews, m33 m33Var, m33 m33Var2, m33 m33Var3) {
+        putUsers(tL_messages_messageViews.users, false);
+        putChats(tL_messages_messageViews.chats, false);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didUpdateMessagesViews, m33Var, m33Var2, m33Var3, Boolean.FALSE);
+    }
+
+
+    public /* synthetic */ void lambda$loadChannelParticipants$159(TLRPC.TL_error tL_error, TLObject tLObject, Long l, Utilities.Callback callback) {
+        if (tL_error == null) {
+            TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
+            putUsers(tL_channels_channelParticipants.users, false);
+            putChats(tL_channels_channelParticipants.chats, false);
+            getMessagesStorage().putUsersAndChats(tL_channels_channelParticipants.users, tL_channels_channelParticipants.chats, true, true);
+            getMessagesStorage().updateChannelUsers(l.longValue(), tL_channels_channelParticipants.participants);
+            this.loadedFullParticipants.add(l);
+        }
+        this.loadingFullParticipants.remove(l);
+        if (callback != null) {
+            callback.run(tLObject instanceof TLRPC.TL_channels_channelParticipants ? (TLRPC.TL_channels_channelParticipants) tLObject : null);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$saveThemeToServer$130(String str, String str2, Theme.ThemeAccent themeAccent, Theme.ThemeInfo themeInfo) {
+        HashMap<String, Object> hashMap = this.uploadingThemes;
+        if (str == null) {
+            hashMap.remove(str2);
+            return;
+        }
+        hashMap.put(str, themeAccent != null ? themeAccent : themeInfo);
+        if (themeAccent == null) {
+            themeInfo.uploadingFile = str2;
+            themeInfo.uploadingThumb = str;
+        } else {
+            themeAccent.uploadingFile = str2;
+            themeAccent.uploadingThumb = str;
+        }
+        getFileLoader().uploadFile(str2, false, true, 67108864);
+        getFileLoader().uploadFile(str, false, true, 16777216);
     }
 }

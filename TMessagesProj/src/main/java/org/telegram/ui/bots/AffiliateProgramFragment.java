@@ -850,4 +850,24 @@ public class AffiliateProgramFragment extends GradientHeaderActivity implements 
         public /* synthetic */ void lambda$update$6() {
         Browser.openUrl(getContext(), LocaleController.getString((this.new_program || this.program.end_date != 0) ? R.string.AffiliateProgramUpdateInfoLink : R.string.AffiliateProgramStartInfoLink));
     }
+
+
+public static void C(org.telegram.ui.bots.AffiliateProgramFragment p0, android.content.Context p1, android.view.View p2) {
+        p0.lambda$createView$4(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$createView$4(Context context, View view) {
+        if (this.button.isEnabled()) {
+            FrameLayout frameLayout = new FrameLayout(context);
+            TableView tableView = new TableView(context, this.resourceProvider);
+            j7 j7Var = new j7(this, (byte) 2);
+            tableView.addRow(LocaleController.getString(R.string.AffiliateProgramCommission), percents(this.program.commission_permille));
+            String string = LocaleController.getString(R.string.AffiliateProgramDuration);
+            int i = this.program.duration_months;
+            tableView.addRow(string, i <= 0 ? LocaleController.getString(R.string.Infinity) : (i < 12 || i % 12 != 0) ? LocaleController.formatPluralString("Months", i, new Object[0]) : LocaleController.formatPluralString("Years", i / 12, new Object[0]));
+            frameLayout.addView(tableView, LayoutHelper.createFrame(-1, -2.0f, 119, 24.0f, 0.0f, 24.0f, 0.0f));
+            of4.r(R.string.Cancel, new AlertDialog.Builder(context, this.resourceProvider).setTitle(LocaleController.getString(R.string.AffiliateProgramAlert)).setMessage(LocaleController.getString(this.new_program ? R.string.AffiliateProgramStartAlertText : R.string.AffiliateProgramUpdateAlertText)).setView(frameLayout).setPositiveButton(LocaleController.getString(this.new_program ? R.string.AffiliateProgramStartAlertButton : R.string.AffiliateProgramUpdateAlertButton), new g0(j7Var, (byte) 6)), null);
+        }
+    }
 }

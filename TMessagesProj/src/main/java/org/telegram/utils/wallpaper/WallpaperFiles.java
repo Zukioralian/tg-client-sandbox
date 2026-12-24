@@ -13,6 +13,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.util.regex.Pattern;
+import org.telegram.ui.Opexgram.gr6;
 
 /** File helpers shared by the wallpaper code. */
 public final class WallpaperFiles {
@@ -171,5 +172,36 @@ public final class WallpaperFiles {
                 FileLog.e(e);
             }
         });
+    }
+
+
+public static void a(android.content.SharedPreferences p0) {
+        org.telegram.utils.wallpaper.WallpaperFiles.lambda$deleteLegacyFiles$0(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$deleteLegacyFiles$0(SharedPreferences sharedPreferences) {
+        try {
+            File filesDirFixed = ApplicationLoader.getFilesDirFixed();
+            String[] list = filesDirFixed.list();
+            if (list != null) {
+                for (String str : list) {
+                    if (legacyFile.matcher(str).matches()) {
+                        new File(filesDirFixed, str).delete();
+                    }
+                }
+            }
+            File file = new File(filesDirFixed, "rasterized/wallpaper");
+            File[] listFiles = file.listFiles();
+            if (listFiles != null) {
+                for (File file2 : listFiles) {
+                    file2.delete();
+                }
+            }
+            file.delete();
+            sharedPreferences.edit().putInt("wallpaperFilesCleanup", 1).apply();
+        } catch (Throwable th) {
+            FileLog.e(th);
+        }
     }
 }

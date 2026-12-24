@@ -41,6 +41,15 @@ import org.telegram.ui.PremiumPreviewFragment;
 import java.io.File;
 import java.net.URLEncoder;
 import org.telegram.ui.Opexgram.os6;
+import android.graphics.RectF;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.gr6;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.Premium.HelloParticles;
+import org.telegram.ui.Components.Premium.StarParticlesView;
 
 public class VideoScreenPreview extends FrameLayout implements PagerHeaderView, NotificationCenter.NotificationCenterDelegate {
 
@@ -637,5 +646,10 @@ public class VideoScreenPreview extends FrameLayout implements PagerHeaderView, 
 
         public /* synthetic */ void lambda$setVideo$1(TLRPC.Document document) {
         AndroidUtilities.runOnUIThread(new os6(this, FileLoader.getInstance(this.currentAccount).getPathToAttach(document), (byte) 19));
+    }
+
+
+public static void b(org.telegram.ui.Components.Premium.VideoScreenPreview p0) {
+        p0.checkVideo();
     }
 }

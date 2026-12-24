@@ -26,6 +26,9 @@ import java.io.RandomAccessFile;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oo;
+import org.telegram.ui.Opexgram.w80;
 
 public class FileUploadOperation {
 
@@ -786,5 +789,50 @@ public class FileUploadOperation {
             return
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.FileUploadOperation.lambda$checkNewDataAvailable$4(java.lang.Float, long, long):void");
+    }
+
+
+public static void b(org.telegram.messenger.FileUploadOperation p0, boolean p1) {
+        p0.lambda$onNetworkChanged$1(p1);
+    }
+
+
+    public /* synthetic */ void lambda$onNetworkChanged$1(boolean z) {
+        if (this.slowNetwork != z) {
+            this.slowNetwork = z;
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.d("network changed to slow = " + this.slowNetwork);
+            }
+            int i = 0;
+            while (true) {
+                if (i >= this.requestTokens.size()) {
+                    break;
+                }
+                ConnectionsManager.getInstance(this.currentAccount).cancelRequest(this.requestTokens.valueAt(i), true);
+                i++;
+            }
+            this.requestTokens.clear();
+            cleanup();
+            this.isLastPart = false;
+            this.nextPartFirst = false;
+            this.requestNum = 0;
+            this.currentPartNum = 0;
+            this.readBytesCount = 0L;
+            this.uploadedBytesCount = 0L;
+            this.saveInfoTimes = 0;
+            this.key = null;
+            this.iv = null;
+            this.ivChange = null;
+            this.currentUploadRequetsCount = 0;
+            Arrays.fill(this.uploadRequestsPerConnection, 0);
+            this.lastSavedPartNum = 0;
+            this.uploadFirstPartLater = false;
+            this.cachedResults.clear();
+            this.operationGuid++;
+            int i2 = this.slowNetwork ? 1 : 8;
+            for (int i3 = 0; i3 < i2; i3++) {
+                startUploadRequest();
+            }
+        }
     }
 }

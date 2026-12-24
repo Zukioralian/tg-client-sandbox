@@ -10129,4 +10129,18 @@ public static void Q0(android.content.Context p0, org.telegram.ui.ActionBar.Aler
         }
         Browser.openUrl(context, LocaleController.getString(R.string.BotWebViewStartPermissionLink));
     }
+
+
+public static void D(boolean p0, org.telegram.ui.Components.NumberPicker p1, org.telegram.ui.Components.NumberPicker p2, org.telegram.ui.Components.NumberPicker p3, org.telegram.ui.Components.AlertsCreator.DatePickerDelegate p4, org.telegram.ui.ActionBar.AlertDialog p5, int p6) {
+        org.telegram.ui.Components.AlertsCreator.lambda$createDatePickerDialog$122(p0, p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public static void lambda$createDatePickerDialog$122(boolean z, NumberPicker numberPicker, NumberPicker numberPicker2, NumberPicker numberPicker3, DatePickerDelegate datePickerDelegate, AlertDialog alertDialog, int i) {
+        if (z) {
+            checkPickerDate(numberPicker, numberPicker2, numberPicker3);
+        }
+        y9 y9Var = (y9) datePickerDelegate;
+        ((PassportActivity) y9Var.c).lambda$createIdentityInterface$47(y9Var.b, (EditTextBoldCursor) y9Var.d, numberPicker3.getValue(), numberPicker2.getValue(), numberPicker.getValue());
+    }
 }

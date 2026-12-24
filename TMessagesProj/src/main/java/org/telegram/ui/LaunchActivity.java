@@ -10480,23 +10480,6 @@ public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionB
     }
 
 
-    public /* synthetic */ void lambda$handleIntent$18() {
-        if (this.actionBarLayout.getFragmentStack().isEmpty()) {
-            return;
-        }
-        this.actionBarLayout.getFragmentStack().get(0).showDialog(new StickersAlert(this, this.importingStickersSoftware, this.importingStickers, this.importingStickersEmoji, null));
-    }
-
-
-    public /* synthetic */ void lambda$onCreate$1() {
-        checkSystemBarColors(true, false);
-        if (getLastFragment() == null || getLastFragment().getLastStoryViewer() == null) {
-            return;
-        }
-        getLastFragment().getLastStoryViewer().updatePlayingMode();
-    }
-
-
 public static void r(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, android.content.DialogInterface p2) {
         p0.lambda$showAlertDialog$146(p1, p2);
     }

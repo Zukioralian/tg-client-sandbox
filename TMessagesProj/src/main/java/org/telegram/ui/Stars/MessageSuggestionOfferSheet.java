@@ -59,6 +59,8 @@ import org.telegram.ui.Opexgram.x93;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Stars.StarsIntroActivity;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
 
 /**
  * Price and publishing time of a suggested post in a channel's direct messages. Offers are made in Stars only;
@@ -505,5 +507,15 @@ public static void n0(org.telegram.ui.Stars.MessageSuggestionOfferSheet p0, andr
 
     public static /* synthetic */ void lambda$new$0(Context context, Theme.ResourcesProvider resourcesProvider, View view) {
         new StarsIntroActivity.StarsOptionsSheet(context, resourcesProvider).show();
+    }
+
+
+public static void q0(org.telegram.ui.Stars.MessageSuggestionOfferSheet p0, android.view.View p1, boolean p2) {
+        p0.lambda$new$2(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$new$2(View view, boolean z) {
+        this.starsCountEditOutline.animateSelection(z, !TextUtils.isEmpty(this.starsCountEditField.getText()));
     }
 }

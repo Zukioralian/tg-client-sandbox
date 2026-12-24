@@ -437,6 +437,7 @@ import org.telegram.ui.Opexgram.in4;
 import org.telegram.ui.Opexgram.os4;
 import org.telegram.ui.Opexgram.ct1;
 import org.telegram.ui.Opexgram.dt1;
+import org.telegram.ui.Opexgram.zi;
 
 @SuppressLint("WrongConstant")
 @SuppressWarnings("unchecked")
@@ -25048,5 +25049,27 @@ public static void C2(org.telegram.ui.PhotoViewer p0, android.graphics.Bitmap p1
         showStickerMode(true, true);
         AndroidUtilities.cancelRunOnUIThread(runnable);
         AndroidUtilities.runOnUIThread(runnable, 800L);
+    }
+
+
+    public boolean lambda$setParentActivity$67(android.view.View r24) {
+        /*
+            Method dump skipped, instructions count: 604
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.PhotoViewer.lambda$setParentActivity$67(android.view.View):boolean");
+    }
+
+
+public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
+        p0.lambda$updateResetButtonVisibility$110(p1);
+    }
+
+
+    public /* synthetic */ void lambda$updateResetButtonVisibility$110(boolean z) {
+        if (z) {
+            return;
+        }
+        this.resetButton.setVisibility(8);
     }
 }

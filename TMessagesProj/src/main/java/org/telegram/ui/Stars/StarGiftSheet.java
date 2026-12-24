@@ -283,6 +283,9 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.ui.Opexgram.d20;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
 
 public class StarGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -13064,5 +13067,90 @@ public static void r0(org.telegram.ui.Stars.StarGiftSheet p0, org.telegram.messe
     public /* synthetic */ void lambda$onResellPressed$33(Browser.Progress progress, long j) {
         progress.end();
         showTimeoutAlert(getContext(), true, (int) j);
+    }
+
+
+public static void E2(org.telegram.messenger.Utilities.Callback p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Stars.StarGiftSheet p3, org.telegram.ui.TwoStepVerificationActivity p4, boolean p5) {
+        p0.lambda$initTONTransfer$201(p1, p2, p3, p4, p5);
+    }
+
+
+public static void q4(org.telegram.ui.Stars.StarsIntroActivity p0, long p1) {
+        org.telegram.ui.Stars.StarGiftSheet.lambda$convert$113(p0, p1);
+    }
+
+
+public static void L4(org.telegram.ui.StatisticActivity p0, long p1) {
+        org.telegram.ui.Stars.StarGiftSheet.lambda$convert$114(p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$doUpgrade$152(String str, TL_stars.InputSavedStarGift inputSavedStarGift, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new gg0((Object) this, (Object) tLObject, (Object) str, (TLObject) inputSavedStarGift, (Object) tL_error, j, (byte) 4));
+    }
+
+
+    public /* synthetic */ void lambda$initTONTransfer$201(TLRPC.TL_error tL_error, Utilities.Callback callback, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLObject tLObject) {
+        String str;
+        String str2;
+        if (getContext() != null) {
+            if (tL_error != null && callback != null && tL_error.text.startsWith("TMP_PASSWORD")) {
+                callback.run(Boolean.TRUE);
+                return;
+            }
+            if (callback != null) {
+                callback.run(Boolean.FALSE);
+            }
+            if (tL_error != null) {
+                onTONTransferError(tL_error, twoStepVerificationActivity, z);
+                return;
+            }
+            if (twoStepVerificationActivity != null) {
+                twoStepVerificationActivity.needHideProgress();
+                twoStepVerificationActivity.finishFragment();
+            }
+            if (tLObject instanceof TL_stars.starGiftWithdrawalUrl) {
+                Browser.openUrlInSystemBrowser(getContext(), ((TL_stars.starGiftWithdrawalUrl) tLObject).url);
+                return;
+            }
+            if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+                if (tLObject instanceof TLRPC.TL_boolFalse) {
+                    BulletinFactory.showError("NULL_ERROR");
+                    return;
+                }
+                return;
+            }
+            TL_stars.TL_starGiftUnique uniqueGift = getUniqueGift();
+            GramWallet gramWallet = GramWallet.getInstance(this.currentAccount);
+            if (uniqueGift != null) {
+                str = uniqueGift.gift_address;
+                str2 = uniqueGift.slug;
+            } else {
+                str = null;
+                str2 = null;
+            }
+            gramWallet.onCollectibleReceived(str, str2);
+            long clientUserId = UserConfig.getInstance(this.currentAccount).getClientUserId();
+            StarsController.getInstance(this.currentAccount).invalidateProfileGifts(clientUserId);
+            long j = this.dialogId;
+            if (j != 0 && j != clientUserId) {
+                StarsController.getInstance(this.currentAccount).invalidateProfileGifts(this.dialogId);
+            }
+            if (uniqueGift != null && !TextUtils.isEmpty(uniqueGift.slug)) {
+                OnchainGiftSale.syncGiftOwner(this.currentAccount, uniqueGift.slug, true);
+                showGiftMovedBulletin(uniqueGift.getDocument(), LocaleController.getString(R.string.Gift2MovedToWallet), new nc5((byte) 12));
+            }
+            lambda$new$0();
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$convert$113(StarsIntroActivity starsIntroActivity, long j) {
+        BulletinFactory.of(starsIntroActivity).createSimpleBulletin(R.raw.stars_topup, LocaleController.getString(R.string.Gift2ConvertedTitle), LocaleController.formatPluralStringComma("Gift2Converted", (int) j)).show(true);
+    }
+
+
+    public static /* synthetic */ void lambda$convert$114(StatisticActivity statisticActivity, long j) {
+        BulletinFactory.of(statisticActivity).createSimpleBulletin(R.raw.stars_topup, LocaleController.getString(R.string.Gift2ConvertedTitle), LocaleController.formatPluralStringComma("Gift2ConvertedChannel", (int) j)).show(true);
     }
 }

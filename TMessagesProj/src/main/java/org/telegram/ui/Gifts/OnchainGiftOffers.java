@@ -793,4 +793,16 @@ public static void l(boolean[] p0, org.telegram.messenger.browser.Browser.Progre
         progress.end();
         alertDialog.dismiss();
     }
+
+
+public static void i(long p0, org.telegram.ui.Opexgram.b04 p1) {
+        org.telegram.ui.Gifts.OnchainGiftOffers.lambda$showWithdrawAlert$13(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$showWithdrawAlert$13(long j, Runnable runnable) {
+        holdSent(j, 60000L);
+        runnable.run();
+        globalBulletins().createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.GiftOnchainOfferWithdrawSent)).ignoreDetach().show();
+    }
 }

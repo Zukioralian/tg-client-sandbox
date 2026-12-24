@@ -96,6 +96,7 @@ import org.telegram.ui.NewsActivity;
 import org.telegram.ui.NewsLinks;
 import org.webrtc.MediaStreamTrack;
 import org.telegram.ui.Opexgram.tz;
+import org.telegram.ui.Opexgram.w70;
 
 /**
  * [NEWS-LINKS] Taps and long presses on the links of a News post, as in a chat (ChatActivity.didPressMessageUrl and its
@@ -1126,5 +1127,33 @@ public static void L(org.telegram.ui.NewsLinks p0, org.telegram.messenger.Messag
             return false;
         }
         return ((NewsActivity.FeedList) ((d) openListener).b).onLink(messageObject, (ClickableSpan) characterStyle);
+    }
+
+
+public static void F(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.LinkSpanDrawable.LinksTextView p1, boolean p2, java.lang.String p3, org.telegram.tgnet.TLRPC.User[] p4, android.text.style.CharacterStyle p5) {
+        p0.lambda$showTonAddressMenu$28(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$showTonAddressMenu$28(LinkSpanDrawable.LinksTextView linksTextView, boolean z, String str, TLRPC.User[] userArr, CharacterStyle characterStyle) {
+        if (this.fragment.getParentActivity() == null) {
+            return;
+        }
+        ItemOptions makeOptions = ItemOptions.makeOptions(this.fragment, (View) linksTextView, true);
+        ScrimOptions makeScrim = makeScrim(makeOptions);
+        if (z && controller().config.walletAvailable.get()) {
+            makeOptions.add(R.drawable.ic_gram, LocaleController.getString(R.string.WalletSendMoney), new w04(this, str, (byte) 4));
+        }
+        makeOptions.add(R.drawable.msg_copy, LocaleController.getString(R.string.WalletCopyAddress), new x04(this, makeScrim, str, (byte) 0));
+        if (z) {
+            makeOptions.add(R.drawable.msg_search, LocaleController.getString(R.string.WalletViewInExplorer), new w04(this, str, (byte) 5));
+            makeOptions.addGap();
+            if (userArr[0] != null) {
+                makeOptions.addDialog(currentAccount(), userArr[0].id, new xt3(this, userArr, (byte) 16));
+            } else {
+                makeOptions.addText(LocaleController.getString(R.string.WalletAddressNoLinkedAccount), 13);
+            }
+        }
+        show(makeScrim, makeOptions, linksTextView, characterStyle, null);
     }
 }

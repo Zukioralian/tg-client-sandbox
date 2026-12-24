@@ -384,4 +384,19 @@ public static void d(org.telegram.ui.Components.EditTextBoldCursor p0, boolean p
         }
         callback.run(hashSet);
     }
+
+
+public static void g(java.lang.String p0, java.lang.String p1, boolean p2, java.util.HashSet p3, org.telegram.ui.ActionBar.ActionBarMenuSubItem p4, org.telegram.ui.ActionBar.Theme.ResourcesProvider p5) {
+        org.telegram.ui.NewsLanguageMenu.lambda$addItem$4(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$addItem$4(String str, String str2, boolean z, HashSet hashSet, ActionBarMenuSubItem actionBarMenuSubItem, Theme.ResourcesProvider resourcesProvider) {
+        boolean z2 = TextUtils.equals(str, str2) || (z && hashSet.contains(str));
+        actionBarMenuSubItem.setRightIcon(z2 ? R.drawable.news_menu_check : 0);
+        if (z2 && actionBarMenuSubItem.getRightIcon() != null) {
+            actionBarMenuSubItem.getRightIcon().setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText, resourcesProvider), PorterDuff.Mode.SRC_IN));
+        }
+        actionBarMenuSubItem.setPadding(AndroidUtilities.dp(16.0f), 0, AndroidUtilities.dp(15.0f), 0);
+    }
 }

@@ -40,6 +40,12 @@ import org.telegram.ui.Components.LayoutHelper;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
+import android.graphics.PorterDuffColorFilter;
+import org.telegram.ui.Opexgram.b52;
+import org.telegram.ui.Opexgram.e65;
+import org.telegram.ui.Opexgram.v10;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Wallet.WalletWordCell;
 
 public class WalletWordCell extends FrameLayout {
 
@@ -550,5 +556,23 @@ public class WalletWordCell extends FrameLayout {
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         hideTooltip();
+    }
+
+
+public static void c(org.telegram.ui.Wallet.WalletWordCell p0, android.view.View p1, boolean p2) {
+        p0.lambda$new$0(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view, boolean z) {
+        if (z) {
+            clearError();
+            updateNumberColor();
+            showTooltipIfNeeded();
+        } else {
+            hideTooltip();
+            validate();
+        }
+        updateActionView();
     }
 }

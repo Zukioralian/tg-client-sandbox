@@ -29,6 +29,23 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.telegram.ui.Opexgram.a4;
+import org.telegram.ui.Opexgram.d7;
+import org.telegram.ui.Opexgram.nu1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.pu1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.uk1;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import java.util.Iterator;
+import java.util.Map;
+import org.telegram.messenger.FileLoadOperation;
+import org.telegram.messenger.FileLoader;
+import org.telegram.messenger.FilePathDatabase;
+import org.telegram.messenger.FileUploadOperation;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.Utilities;
 
 public class FileLoader extends BaseController {
 
@@ -1994,5 +2011,22 @@ public class FileLoader extends BaseController {
         public /* synthetic */ void lambda$checkCurrentDownloadsFiles$19(ArrayList arrayList) {
         getDownloadController().recentDownloadingFiles.removeAll(arrayList);
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDownloadingFilesChanged, new Object[0]);
+    }
+
+
+public static void e(org.telegram.messenger.FileLoader p0, boolean p1) {
+        p0.lambda$onNetworkChanged$4(p1);
+    }
+
+
+    public /* synthetic */ void lambda$onNetworkChanged$4(boolean z) {
+        Iterator<Map.Entry<String, FileUploadOperation>> it = this.uploadOperationPaths.entrySet().iterator();
+        while (it.hasNext()) {
+            it.next().getValue().onNetworkChanged(z);
+        }
+        Iterator<Map.Entry<String, FileUploadOperation>> it2 = this.uploadOperationPathsEnc.entrySet().iterator();
+        while (it2.hasNext()) {
+            it2.next().getValue().onNetworkChanged(z);
+        }
     }
 }

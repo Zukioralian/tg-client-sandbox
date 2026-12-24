@@ -296,4 +296,89 @@ public class VideoFramesRewinder {
             this.stop.set(false);
         }
     }
+
+
+public static void b(org.telegram.messenger.video.VideoFramesRewinder p0) {
+        p0.lambda$new$2();
+    }
+
+
+    public /* synthetic */ void lambda$new$2() {
+        char c;
+        int i;
+        int i2;
+        AnimatedFileNative animatedFileNative;
+        ArrayList arrayList = new ArrayList();
+        long currentTimeMillis = System.currentTimeMillis();
+        int[] iArr = this.meta;
+        char c2 = 4;
+        int i3 = iArr[4];
+        int i4 = 0;
+        int min = Math.min(this.w / 4, iArr[0]);
+        int min2 = Math.min(this.h / 4, this.meta[1]);
+        int i5 = this.maxFrameSide;
+        if (min > i5 || min2 > i5) {
+            float max = i5 / Math.max(min, min2);
+            min = (int) (min * max);
+            min2 = (int) (min2 * max);
+        }
+        this.mDecoder.seekToMs(this.prepareToMs - ((long) (this.prepareWithSpeed * 350.0f)), false);
+        char c3 = 3;
+        long j = this.meta[3];
+        int i6 = 0;
+        int i7 = 0;
+        while (true) {
+            char c4 = c2;
+            if (this.meta[c3] > this.until.get() || i6 >= this.maxFramesCount || this.stop.get()) {
+                break;
+            }
+            float f = 1000.0f / i3;
+            char c5 = c3;
+            long j2 = j;
+            long j3 = (long) ((this.prepareWithSpeed * f) + j);
+            Frame remove = !this.freeFrames.isEmpty() ? this.freeFrames.remove(i4) : new Frame(this, i4);
+            Bitmap bitmap = remove.bitmap;
+            if (bitmap == null || bitmap.getWidth() != min || remove.bitmap.getHeight() != min2) {
+                AndroidUtilities.recycleBitmap(remove.bitmap);
+                try {
+                    remove.bitmap = Bitmap.createBitmap(min, min2, Bitmap.Config.ARGB_8888);
+                } catch (OutOfMemoryError unused) {
+                    FileLog.d("[VideoFramesRewinder] failed to create bitmap: out of memory");
+                }
+            }
+            while (true) {
+                c = c5;
+                i = i3;
+                i2 = i6;
+                long ceil = this.meta[c5] + ((long) Math.ceil(f));
+                animatedFileNative = this.mDecoder;
+                if (ceil >= j3) {
+                    break;
+                }
+                animatedFileNative.getVideoFrame(null, true, 0.0f, this.meta[c4], false);
+                i3 = i;
+                c5 = c;
+                i6 = i2;
+            }
+            if (animatedFileNative.getVideoFrame(remove.bitmap, true, 0.0f, this.meta[c4], false) == 0) {
+                i7++;
+                if (i7 > 6) {
+                    break;
+                } else {
+                    j = j2;
+                }
+            } else {
+                long j4 = this.meta[c];
+                remove.position = j4;
+                arrayList.add(remove);
+                j = j4;
+            }
+            i6 = i2 + 1;
+            c2 = c4;
+            i3 = i;
+            c3 = c;
+            i4 = 0;
+        }
+        AndroidUtilities.runOnUIThread(new ou6((Object) this, (Object) arrayList, currentTimeMillis, (byte) 2));
+    }
 }

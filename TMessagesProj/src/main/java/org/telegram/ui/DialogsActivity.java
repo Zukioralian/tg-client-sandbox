@@ -377,6 +377,7 @@ import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.zg1;
 import org.telegram.ui.Opexgram.rg1;
 import org.telegram.ui.Opexgram.vg1;
+import org.telegram.ui.Opexgram.pq0;
 
 public class DialogsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, FloatingDebugProvider, FactorAnimator.Target, MainTabsActivity.TabFragmentDelegate {
     private final int ADDITIONAL_LIST_HEIGHT_DP = Build.VERSION.SDK_INT >= 31 ? 48 : 0;
@@ -15772,5 +15773,106 @@ public static void N0(org.telegram.ui.DialogsActivity p0, long p1, org.telegram.
 
     public /* synthetic */ void lambda$onItemLongClick$98(long j, AlertDialog alertDialog, int i) {
         this.searchViewPager.dialogsSearchAdapter.removeRecentSearch(j);
+    }
+
+
+    public void updateOpexgramUpdateHint() {
+        /*
+            r6 = this;
+            org.telegram.ui.Components.DialogsActivityTopPanelLayout r0 = r6.topPanelLayout
+            if (r0 == 0) goto L73
+            org.telegram.ui.Cells.DialogsHintCell r0 = r6.opexgramUpdateHintCell
+            if (r0 == 0) goto L73
+            android.view.View r0 = r6.fragmentView
+            if (r0 == 0) goto L73
+            android.content.Context r0 = r6.getContext()
+            if (r0 == 0) goto L73
+            boolean r0 = r6.isInPreviewMode()
+            r1 = 0
+            if (r0 != 0) goto L4e
+            int r0 = r6.folderId
+            if (r0 != 0) goto L4e
+            long r2 = r6.communityId
+            r4 = 0
+            int r0 = (r2 > r4 ? 1 : (r2 == r4 ? 0 : -1))
+            if (r0 != 0) goto L4e
+            int r0 = r6.initialDialogsType
+            if (r0 != 0) goto L4e
+            org.telegram.messenger.BetaUpdate r0 = org.telegram.ui.Opexgram.up4.h
+            if (r0 == 0) goto L4e
+            java.lang.String r0 = r0.version
+            org.telegram.ui.Opexgram.vp4.a()
+            java.lang.String r2 = org.telegram.ui.Opexgram.vp4.d
+            if (r2 == 0) goto L3c
+            boolean r0 = android.text.TextUtils.equals(r2, r0)
+            if (r0 != 0) goto L4e
+        L3c:
+            org.telegram.ui.RightSlidingDialogContainer r0 = r6.rightSlidingDialogContainer
+            if (r0 == 0) goto L46
+            boolean r0 = r0.hasFragment()
+            if (r0 != 0) goto L4e
+        L46:
+            ry r0 = r6.animatorSearchVisible
+            boolean r0 = r0.f
+            if (r0 != 0) goto L4e
+            r0 = 1
+            goto L4f
+        L4e:
+            r0 = r1
+        L4f:
+            if (r0 == 0) goto L6c
+            org.telegram.ui.Cells.DialogsHintCell r2 = r6.opexgramUpdateHintCell
+            int r3 = org.telegram.messenger.R.string.OpexgramUpdateAvailable
+            java.lang.String r3 = org.telegram.messenger.LocaleController.getString(r3)
+            java.lang.CharSequence r4 = r6.opexgramUpdateAction()
+            r2.setText(r3, r4, r1, r1)
+            org.telegram.ui.Cells.DialogsHintCell r1 = r6.opexgramUpdateHintCell
+            wl r2 = new wl
+            r3 = 23
+            r2.<init>(r3)
+            r1.setOnCloseListener(r2)
+        L6c:
+            org.telegram.ui.Components.DialogsActivityTopPanelLayout r1 = r6.topPanelLayout
+            org.telegram.ui.Cells.DialogsHintCell r6 = r6.opexgramUpdateHintCell
+            r1.setViewVisible(r6, r0)
+        L73:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.DialogsActivity.updateOpexgramUpdateHint():void");
+    }
+
+
+public static void y1(org.telegram.ui.DialogsActivity p0, boolean p1) {
+        p0.lambda$onSendLongClick$153(p1);
+    }
+
+
+    public /* synthetic */ void lambda$onSendLongClick$153(boolean z) {
+        AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), z ? getUserConfig().getClientUserId() : -1L, new AlertsCreator.ScheduleDatePickerDelegate() { // from class: org.telegram.ui.DialogsActivity.39
+            @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
+            public void didSelectDate(boolean z2, int i, int i2) {
+                DialogsActivity dialogsActivity = DialogsActivity.this;
+                dialogsActivity.scheduleDate = i;
+                dialogsActivity.scheduleRepeatPeriod = i2;
+                int i3 = 0;
+                dialogsActivity.forceDocument = false;
+                if (dialogsActivity.delegate == null || DialogsActivity.this.selectedDialogs.isEmpty()) {
+                    return;
+                }
+                ArrayList<MessagesStorage.TopicKey> arrayList = new ArrayList<>();
+                while (true) {
+                    int size = DialogsActivity.this.selectedDialogs.size();
+                    DialogsActivity dialogsActivity2 = DialogsActivity.this;
+                    if (i3 >= size) {
+                        DialogsActivityDelegate dialogsActivityDelegate = dialogsActivity2.delegate;
+                        DialogsActivity dialogsActivity3 = DialogsActivity.this;
+                        dialogsActivityDelegate.didSelectDialogs(dialogsActivity3, arrayList, dialogsActivity3.commentView.getFieldText(), false, z2, i, i2, null);
+                        return;
+                    }
+                    arrayList.add(MessagesStorage.TopicKey.of(((Long) dialogsActivity2.selectedDialogs.get(i3)).longValue(), 0L));
+                    i3++;
+                }
+            }
+        }, getResourceProvider());
     }
 }

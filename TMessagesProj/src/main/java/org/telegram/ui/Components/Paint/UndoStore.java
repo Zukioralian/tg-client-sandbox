@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.telegram.ui.Opexgram.gr6;
 
 public class UndoStore {
 
@@ -78,5 +79,18 @@ public class UndoStore {
                 delegate.historyChanged();
             }
         });
+    }
+
+
+public static void a(org.telegram.ui.Components.Paint.UndoStore p0) {
+        p0.lambda$notifyOfHistoryChanges$0();
+    }
+
+
+    public /* synthetic */ void lambda$notifyOfHistoryChanges$0() {
+        UndoStoreDelegate undoStoreDelegate = this.delegate;
+        if (undoStoreDelegate != null) {
+            undoStoreDelegate.historyChanged();
+        }
     }
 }

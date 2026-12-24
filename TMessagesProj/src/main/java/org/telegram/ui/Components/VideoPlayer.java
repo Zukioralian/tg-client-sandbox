@@ -112,6 +112,99 @@ import java.util.Objects;
 import org.telegram.ui.Opexgram.s81;
 import org.telegram.ui.Opexgram.um6;
 import org.telegram.ui.Opexgram.y81;
+import androidx.media3.exoplayer.hls.HlsMediaSource$Factory;
+import org.telegram.ui.Opexgram.b93;
+import org.telegram.ui.Opexgram.bb1;
+import org.telegram.ui.Opexgram.bm6;
+import org.telegram.ui.Opexgram.cc1;
+import org.telegram.ui.Opexgram.cm6;
+import org.telegram.ui.Opexgram.d63;
+import org.telegram.ui.Opexgram.dc9;
+import org.telegram.ui.Opexgram.dd1;
+import org.telegram.ui.Opexgram.de3;
+import org.telegram.ui.Opexgram.di;
+import org.telegram.ui.Opexgram.do9;
+import org.telegram.ui.Opexgram.dv6;
+import org.telegram.ui.Opexgram.ey4;
+import org.telegram.ui.Opexgram.fm;
+import org.telegram.ui.Opexgram.fo;
+import org.telegram.ui.Opexgram.fu;
+import org.telegram.ui.Opexgram.gb5;
+import org.telegram.ui.Opexgram.gf;
+import org.telegram.ui.Opexgram.gr6;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.hc1;
+import org.telegram.ui.Opexgram.hd1;
+import org.telegram.ui.Opexgram.he1;
+import org.telegram.ui.Opexgram.he3;
+import org.telegram.ui.Opexgram.hm6;
+import org.telegram.ui.Opexgram.hr1;
+import org.telegram.ui.Opexgram.hx4;
+import org.telegram.ui.Opexgram.ia1;
+import org.telegram.ui.Opexgram.ie1;
+import org.telegram.ui.Opexgram.j45;
+import org.telegram.ui.Opexgram.jl1;
+import org.telegram.ui.Opexgram.jr1;
+import org.telegram.ui.Opexgram.jx4;
+import org.telegram.ui.Opexgram.k45;
+import org.telegram.ui.Opexgram.k50;
+import org.telegram.ui.Opexgram.kf9;
+import org.telegram.ui.Opexgram.kg6;
+import org.telegram.ui.Opexgram.km6;
+import org.telegram.ui.Opexgram.lc1;
+import org.telegram.ui.Opexgram.mm5;
+import org.telegram.ui.Opexgram.n61;
+import org.telegram.ui.Opexgram.nd1;
+import org.telegram.ui.Opexgram.nd3;
+import org.telegram.ui.Opexgram.ni3;
+import org.telegram.ui.Opexgram.nm6;
+import org.telegram.ui.Opexgram.ob6;
+import org.telegram.ui.Opexgram.oe1;
+import org.telegram.ui.Opexgram.os6;
+import org.telegram.ui.Opexgram.pd3;
+import org.telegram.ui.Opexgram.pk0;
+import org.telegram.ui.Opexgram.pr1;
+import org.telegram.ui.Opexgram.q81;
+import org.telegram.ui.Opexgram.qd3;
+import org.telegram.ui.Opexgram.qj2;
+import org.telegram.ui.Opexgram.r83;
+import org.telegram.ui.Opexgram.rd3;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.s71;
+import org.telegram.ui.Opexgram.sd3;
+import org.telegram.ui.Opexgram.sj2;
+import org.telegram.ui.Opexgram.t02;
+import org.telegram.ui.Opexgram.t83;
+import org.telegram.ui.Opexgram.td3;
+import org.telegram.ui.Opexgram.tf2;
+import org.telegram.ui.Opexgram.tk3;
+import org.telegram.ui.Opexgram.tu3;
+import org.telegram.ui.Opexgram.ud3;
+import org.telegram.ui.Opexgram.uv6;
+import org.telegram.ui.Opexgram.v83;
+import org.telegram.ui.Opexgram.vd3;
+import org.telegram.ui.Opexgram.vg5;
+import org.telegram.ui.Opexgram.vx4;
+import org.telegram.ui.Opexgram.wa1;
+import org.telegram.ui.Opexgram.wc;
+import org.telegram.ui.Opexgram.wf8;
+import org.telegram.ui.Opexgram.wk3;
+import org.telegram.ui.Opexgram.wx4;
+import org.telegram.ui.Opexgram.wy8;
+import org.telegram.ui.Opexgram.x81;
+import org.telegram.ui.Opexgram.xa1;
+import org.telegram.ui.Opexgram.xc;
+import org.telegram.ui.Opexgram.xr1;
+import org.telegram.ui.Opexgram.xr4;
+import org.telegram.ui.Opexgram.xv0;
+import org.telegram.ui.Opexgram.xx4;
+import org.telegram.ui.Opexgram.yo;
+import org.telegram.ui.Opexgram.yx4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.zd3;
+import org.telegram.ui.Opexgram.zr0;
+import org.telegram.messenger.LocaleController;
+import org.telegram.tgnet.TLObject;
 
 @SuppressLint("NewApi")
 @OptIn(markerClass = UnstableApi.class)
@@ -2134,5 +2227,41 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
 
         public /* synthetic */ s81 lambda$mediaSourceFromUri$0(long j) {
         return new OffsetDataSource(this.mediaDataSourceFactory.createDataSource(), j);
+    }
+
+
+public static void B(org.telegram.ui.Components.VideoPlayer p0) {
+        p0.lambda$onPlayerError$1();
+    }
+
+
+    public void lambda$onPlayerError$1() {
+        jr1 jr1Var = this.player;
+        if (jr1Var != null) {
+            TextureView textureView = this.textureView;
+            xr1 xr1Var = (xr1) jr1Var;
+            xr1Var.q1();
+            if (textureView != null && textureView == xr1Var.X) {
+                xr1Var.q1();
+                xr1Var.a1();
+                xr1Var.i1(null);
+                xr1Var.X0(0, 0);
+            }
+            ((xr1) this.player).k1(this.textureView);
+            ArrayList<Quality> arrayList = this.videoQualities;
+            if (arrayList != null) {
+                preparePlayer(arrayList, this.videoQualityToSelect);
+            } else {
+                boolean z = this.loopingMediaSource;
+                Uri uri = this.videoUri;
+                String str = this.videoType;
+                if (z) {
+                    preparePlayerLoop(uri, str, this.audioUri, this.audioType);
+                } else {
+                    preparePlayer(uri, str);
+                }
+            }
+            play();
+        }
     }
 }

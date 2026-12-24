@@ -479,4 +479,50 @@ public static void e(org.telegram.ui.PasskeysActivity p0, org.telegram.tgnet.tl.
     public /* synthetic */ void lambda$openMenu$3(TL_account.Passkey passkey, String str, int i) {
         new AlertDialog.Builder(getContext()).setTitle(LocaleController.getString(R.string.PasskeyDeleteTitle)).setMessage(LocaleController.getString(R.string.PasskeyDeleteText)).setPositiveButton(LocaleController.getString(R.string.Delete), new ez((Object) this, (Object) passkey, (Object) str, i, (byte) 6)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).makeRed(-1).show();
     }
+
+
+public static void f(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, android.content.Context p1, org.telegram.ui.ActionBar.BottomSheet p2, int p3, org.telegram.tgnet.tl.TL_account.Passkey p4, java.lang.String p5) {
+        org.telegram.ui.PasskeysActivity.lambda$showLearnSheet$8(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$showLearnSheet$8(ButtonWithCounterView buttonWithCounterView, Context context, BottomSheet bottomSheet, int i, TL_account.Passkey passkey, String str) {
+        byte b = 0;
+        buttonWithCounterView.setLoading(false);
+        if ("CANCELLED".equalsIgnoreCase(str)) {
+            return;
+        }
+        if ("EMPTY".equalsIgnoreCase(str)) {
+            new AlertDialog.Builder(context).setTitle(LocaleController.getString(R.string.PasskeyNoOptionsTitle)).setMessage(LocaleController.getString(R.string.PasskeyNoOptionsText)).setPositiveButton(LocaleController.getString(R.string.OK), null).setOnDismissListener(new org.telegram.ui.Opexgram.b8(bottomSheet, (byte) 18)).show();
+            return;
+        }
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            if (str != null) {
+                BulletinFactory.of(bottomSheet.topBulletinContainer, bottomSheet.getResourcesProvider()).showForError(str);
+                return;
+            }
+            if (passkey != null) {
+                MessagesController.getInstance(i).removeSuggestion(0L, "SETUP_PASSKEY");
+                if (safeLastFragment instanceof PasskeysActivity) {
+                    bottomSheet.lambda$new$0();
+                    ((PasskeysActivity) safeLastFragment).added(passkey);
+                    return;
+                }
+                if (!(safeLastFragment instanceof PrivacySettingsActivity)) {
+                    ConnectionsManager.getInstance(i).sendRequestTyped(new TL_account.getPasskeys(), new org.telegram.ui.Opexgram.p7(b), new org.telegram.ui.Opexgram.w(bottomSheet, passkey, str, (byte) 17));
+                    return;
+                }
+                bottomSheet.lambda$new$0();
+                PrivacySettingsActivity privacySettingsActivity = (PrivacySettingsActivity) safeLastFragment;
+                ArrayList<TL_account.Passkey> arrayList = privacySettingsActivity.currentPasskeys;
+                if (arrayList == null) {
+                    arrayList = new ArrayList<>();
+                }
+                arrayList.add(passkey);
+                privacySettingsActivity.updateRows(true);
+                safeLastFragment.presentFragment(new PasskeysActivity(arrayList));
+            }
+        }
+    }
 }

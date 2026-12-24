@@ -2916,4 +2916,119 @@ public static int C(org.telegram.ui.Adapters.DialogsSearchAdapter.RecentSearchOb
         }
         return i > i2 ? -1 : 0;
     }
+
+
+public static void m(int p0, int p1, org.telegram.ui.Adapters.DialogsSearchAdapter.OnRecentSearchLoaded p2) {
+        org.telegram.ui.Adapters.DialogsSearchAdapter.lambda$loadRecentSearch$8(p0, p1, p2);
+    }
+
+
+public static void z(org.telegram.ui.Adapters.DialogsSearchAdapter p0, long p1) {
+        p0.lambda$removeRecentSearch$12(p1);
+    }
+
+
+    public static /* synthetic */ void lambda$loadRecentSearch$8(int i, int i2, OnRecentSearchLoaded onRecentSearchLoaded) {
+        byte b;
+        try {
+            SQLiteCursor queryFinalized = MessagesStorage.getInstance(i).getDatabase().queryFinalized("SELECT did, date FROM search_recent WHERE 1", new Object[0]);
+            ArrayList<Long> arrayList = new ArrayList<>();
+            ArrayList arrayList2 = new ArrayList();
+            ArrayList arrayList3 = new ArrayList();
+            ArrayList arrayList4 = new ArrayList();
+            m33 m33Var = new m33();
+            while (true) {
+                b = 3;
+                if (!queryFinalized.next()) {
+                    break;
+                }
+                long longValue = queryFinalized.longValue(0);
+                if (DialogObject.isEncryptedDialog(longValue)) {
+                    if (i2 == 0 || i2 == 3) {
+                        int encryptedChatId = DialogObject.getEncryptedChatId(longValue);
+                        if (!arrayList3.contains(Integer.valueOf(encryptedChatId))) {
+                            arrayList3.add(Integer.valueOf(encryptedChatId));
+                            RecentSearchObject recentSearchObject = new RecentSearchObject();
+                            recentSearchObject.did = longValue;
+                            recentSearchObject.date = queryFinalized.intValue(1);
+                            arrayList4.add(recentSearchObject);
+                            m33Var.k(recentSearchObject.did, recentSearchObject);
+                        }
+                    }
+                } else if (!DialogObject.isUserDialog(longValue)) {
+                    long j = -longValue;
+                    if (!arrayList2.contains(Long.valueOf(j))) {
+                        arrayList2.add(Long.valueOf(j));
+                        RecentSearchObject recentSearchObject2 = new RecentSearchObject();
+                        recentSearchObject2.did = longValue;
+                        recentSearchObject2.date = queryFinalized.intValue(1);
+                        arrayList4.add(recentSearchObject2);
+                        m33Var.k(recentSearchObject2.did, recentSearchObject2);
+                    }
+                } else if (i2 != 2 && !arrayList.contains(Long.valueOf(longValue))) {
+                    arrayList.add(Long.valueOf(longValue));
+                    RecentSearchObject recentSearchObject22 = new RecentSearchObject();
+                    recentSearchObject22.did = longValue;
+                    recentSearchObject22.date = queryFinalized.intValue(1);
+                    arrayList4.add(recentSearchObject22);
+                    m33Var.k(recentSearchObject22.did, recentSearchObject22);
+                }
+            }
+            queryFinalized.dispose();
+            ArrayList<TLRPC.User> arrayList5 = new ArrayList<>();
+            if (!arrayList3.isEmpty()) {
+                ArrayList<TLRPC.EncryptedChat> arrayList6 = new ArrayList<>();
+                MessagesStorage.getInstance(i).getEncryptedChatsInternal(TextUtils.join(",", arrayList3), arrayList6, arrayList);
+                for (int i3 = 0; i3 < arrayList6.size(); i3++) {
+                    RecentSearchObject recentSearchObject3 = (RecentSearchObject) m33Var.f(DialogObject.makeEncryptedDialogId(arrayList6.get(i3).id));
+                    if (recentSearchObject3 != null) {
+                        recentSearchObject3.object = arrayList6.get(i3);
+                    }
+                }
+            }
+            if (!arrayList2.isEmpty()) {
+                ArrayList<TLRPC.Chat> arrayList7 = new ArrayList<>();
+                MessagesStorage.getInstance(i).getChatsInternal(TextUtils.join(",", arrayList2), arrayList7);
+                for (int i4 = 0; i4 < arrayList7.size(); i4++) {
+                    TLRPC.Chat chat = arrayList7.get(i4);
+                    long j2 = -chat.id;
+                    if (chat.migrated_to != null) {
+                        RecentSearchObject recentSearchObject4 = (RecentSearchObject) m33Var.f(j2);
+                        m33Var.l(j2);
+                        if (recentSearchObject4 != null) {
+                            arrayList4.remove(recentSearchObject4);
+                        }
+                    } else {
+                        RecentSearchObject recentSearchObject5 = (RecentSearchObject) m33Var.f(j2);
+                        if (recentSearchObject5 != null) {
+                            recentSearchObject5.object = chat;
+                        }
+                    }
+                }
+            }
+            if (!arrayList.isEmpty()) {
+                MessagesStorage.getInstance(i).getUsersInternal(arrayList, arrayList5);
+                for (int i5 = 0; i5 < arrayList5.size(); i5++) {
+                    TLRPC.User user = arrayList5.get(i5);
+                    RecentSearchObject recentSearchObject6 = (RecentSearchObject) m33Var.f(user.id);
+                    if (recentSearchObject6 != null) {
+                        recentSearchObject6.object = user;
+                    }
+                }
+            }
+            Collections.sort(arrayList4, new me1(b));
+            AndroidUtilities.runOnUIThread(new oz0((Object) onRecentSearchLoaded, (Object) arrayList4, (Object) m33Var, (byte) 11));
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$removeRecentSearch$12(long j) {
+        try {
+            MessagesStorage.getInstance(this.currentAccount).getDatabase().executeFast("DELETE FROM search_recent WHERE did = " + j).stepThis().dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
 }

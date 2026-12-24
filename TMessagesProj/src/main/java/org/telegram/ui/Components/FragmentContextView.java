@@ -132,6 +132,7 @@ import org.telegram.ui.Components.AudioPlayerAlert;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.Components.HintsController;
 import org.telegram.ui.Stories.StoryViewer;
+import org.telegram.ui.Opexgram.zi;
 
 public class FragmentContextView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, VoIPService.StateListener, GroupCallMessagesController.CallMessageListener, Theme.Colorable  {
     public final static int STYLE_NOT_SET = -1,
@@ -2960,5 +2961,36 @@ public static void d(org.telegram.messenger.LocationController.SharingLocationIn
 
     public static /* synthetic */ void lambda$openSharingLocation$15(LocationController.SharingLocationInfo sharingLocationInfo, long j, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j2) {
         SendMessagesHelper.getInstance(sharingLocationInfo.messageObject.currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(messageMedia, j, (MessageObject) null, (MessageObject) null, (TLRPC.ReplyMarkup) null, (HashMap<String, String>) null, z, i2, 0));
+    }
+
+
+    public /* synthetic */ boolean lambda$createPlaybackSpeedButton$13(View view) {
+        final float playbackSpeed = MediaController.getInstance().getPlaybackSpeed(this.isMusic);
+        this.speedSlider.setSpeed(playbackSpeed, false);
+        ActionBarMenuSlider.SpeedSlider speedSlider = this.speedSlider;
+        int i = Theme.key_actionBarDefaultSubmenuBackground;
+        ThemeBind.backgroundColor(speedSlider, i, this.resourcesProvider);
+        this.speedSlider.invalidateBlur(this.fragment instanceof ChatActivity);
+        this.playbackSpeedButton.redrawPopup(Theme.getColor(i));
+        this.playbackSpeedButton.updateColor();
+        updatePlaybackButton(false);
+        this.playbackSpeedButton.setDimMenu(0.3f);
+        this.playbackSpeedButton.toggleSubMenu(this.speedSlider, null);
+        this.playbackSpeedButton.setOnMenuDismiss(new Utilities.Callback() { // from class: x12
+            @Override // org.telegram.messenger.Utilities.Callback
+            public final void run(Object obj) {
+                FragmentContextView.this.lambda$createPlaybackSpeedButton$12(playbackSpeed, (Boolean) obj);
+            }
+        });
+        MessagesController.getGlobalNotificationsSettings().edit().putInt("speedhint", -15).apply();
+        return true;
+    }
+
+
+    public /* synthetic */ void lambda$createPlaybackSpeedButton$12(float f, Boolean bool) {
+        if (bool.booleanValue()) {
+            return;
+        }
+        playbackSpeedChanged(false, f, MediaController.getInstance().getPlaybackSpeed(this.isMusic));
     }
 }

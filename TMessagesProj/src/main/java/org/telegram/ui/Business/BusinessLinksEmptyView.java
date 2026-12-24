@@ -23,6 +23,9 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.LayoutHelper;
+import android.view.View;
+import org.telegram.ui.Opexgram.a0;
+import org.telegram.ui.Opexgram.nv1;
 
 @SuppressLint("ViewConstructor")
 public class BusinessLinksEmptyView extends LinearLayout {
@@ -68,5 +71,16 @@ public class BusinessLinksEmptyView extends LinearLayout {
             BulletinFactory.of(fragment).createCopyLinkBulletin().show();
         });
         addView(linkView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 17, 0, 17, 17));
+    }
+
+
+public static void a(org.telegram.tgnet.tl.TL_account.TL_businessChatLink p0, org.telegram.ui.ActionBar.BaseFragment p1, android.view.View p2) {
+        org.telegram.ui.Business.BusinessLinksEmptyView.lambda$new$0(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$new$0(TL_account.TL_businessChatLink tL_businessChatLink, BaseFragment baseFragment, View view) {
+        AndroidUtilities.addToClipboard(tL_businessChatLink.link);
+        BulletinFactory.of(baseFragment).createCopyLinkBulletin().show();
     }
 }

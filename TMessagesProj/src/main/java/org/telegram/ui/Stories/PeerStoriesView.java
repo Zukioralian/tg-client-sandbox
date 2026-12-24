@@ -8558,4 +8558,76 @@ public static void o0(java.lang.Runnable p0) {
     public /* synthetic */ void lambda$editPrivacy$56(Runnable runnable, TL_stories.StoryItem storyItem, StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o13(this, runnable, tL_error, storyItem, storyPrivacy));
     }
+
+
+public static void L(java.lang.Runnable p0, long p1) {
+        org.telegram.ui.Stories.PeerStoriesView.lambda$openRepostStory$36(p0, p1);
+    }
+
+
+public static void m0(org.telegram.ui.Stories.PeerStoriesView p0, java.lang.Runnable p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.tgnet.tl.TL_stories.StoryItem p3, org.telegram.ui.Stories.recorder.StoryPrivacyBottomSheet.StoryPrivacy p4) {
+        p0.lambda$editPrivacy$55(p1, p2, p3, p4);
+    }
+
+
+public static void I0(org.telegram.ui.Stories.DialogStoriesCell.StoryCell p0, org.telegram.ui.Stories.DialogStoriesCell p1, java.lang.Long p2, org.telegram.ui.Stories.recorder.StoryRecorder p3, java.lang.Runnable p4) {
+        org.telegram.ui.Stories.PeerStoriesView.lambda$openRepostStory$34(p0, p1, p2, p3, p4);
+    }
+
+
+    public static /* synthetic */ void lambda$openRepostStory$36(Runnable runnable, long j) {
+        AndroidUtilities.cancelRunOnUIThread(runnable);
+        AndroidUtilities.runOnUIThread(runnable, Math.max(0L, 32 - (System.currentTimeMillis() - j)));
+    }
+
+
+    public /* synthetic */ void lambda$editPrivacy$55(Runnable runnable, TLRPC.TL_error tL_error, TL_stories.StoryItem storyItem, StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy) {
+        if (runnable != null) {
+            runnable.run();
+        }
+        if (tL_error == null || "STORY_NOT_MODIFIED".equals(tL_error.text)) {
+            storyItem.parsedPrivacy = storyPrivacy;
+            storyItem.privacy = storyPrivacy.toValue();
+            int i = storyPrivacy.type;
+            storyItem.close_friends = i == 1;
+            storyItem.contacts = i == 2;
+            storyItem.selected_contacts = i == 3;
+            MessagesController.getInstance(this.currentAccount).getStoriesController().updateStoryItem(storyItem.dialogId, storyItem, true, true);
+            this.editedPrivacy = true;
+            int i2 = storyPrivacy.type;
+            if (i2 == 4) {
+                BulletinFactory.of(this.storyContainer, this.resourcesProvider).createSimpleBulletin(R.raw.contact_check, LocaleController.getString("StorySharedToEveryone")).show();
+            } else if (i2 == 1) {
+                BulletinFactory.of(this.storyContainer, this.resourcesProvider).createSimpleBulletin(R.raw.contact_check, LocaleController.getString("StorySharedToCloseFriends")).show();
+            } else if (i2 == 2) {
+                boolean isEmpty = storyPrivacy.selectedUserIds.isEmpty();
+                FrameLayout frameLayout = this.storyContainer;
+                if (isEmpty) {
+                    BulletinFactory.of(frameLayout, this.resourcesProvider).createSimpleBulletin(R.raw.contact_check, LocaleController.getString("StorySharedToAllContacts")).show();
+                } else {
+                    BulletinFactory.of(frameLayout, this.resourcesProvider).createSimpleBulletin(R.raw.contact_check, LocaleController.formatPluralString("StorySharedToAllContactsExcluded", storyPrivacy.selectedUserIds.size(), new Object[0])).show();
+                }
+            } else if (i2 == 3) {
+                HashSet hashSet = new HashSet();
+                hashSet.addAll(storyPrivacy.selectedUserIds);
+                Iterator<ArrayList<Long>> it = storyPrivacy.selectedUserIdsByGroup.values().iterator();
+                while (it.hasNext()) {
+                    hashSet.addAll(it.next());
+                }
+                BulletinFactory.of(this.storyContainer, this.resourcesProvider).createSimpleBulletin(R.raw.contact_check, LocaleController.formatPluralString("StorySharedToContacts", hashSet.size(), new Object[0])).show();
+            }
+        } else {
+            x93.t(R.string.UnknownError, BulletinFactory.of(this.storyContainer, this.resourcesProvider), R.raw.error);
+        }
+        updatePosition();
+    }
+
+
+    public static /* synthetic */ void lambda$openRepostStory$34(DialogStoriesCell.StoryCell storyCell, DialogStoriesCell dialogStoriesCell, Long l, StoryRecorder storyRecorder, Runnable runnable) {
+        if (storyCell == null) {
+            storyCell = dialogStoriesCell.findStoryCell(l.longValue());
+        }
+        storyRecorder.replaceSourceView(StoryRecorder.SourceView.fromStoryCell(storyCell));
+        runnable.run();
+    }
 }

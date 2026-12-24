@@ -182,6 +182,47 @@ import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import android.content.DialogInterface;
+import android.graphics.Point;
+import android.util.Property;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.am0;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.dz;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.h76;
+import org.telegram.ui.Opexgram.im1;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ld5;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.p06;
+import org.telegram.ui.Opexgram.rf;
+import org.telegram.ui.Opexgram.sm0;
+import org.telegram.ui.Opexgram.zi;
+import java.util.HashSet;
+import java.util.WeakHashMap;
+import org.telegram.messenger.voip.CallAudioDevice;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.Components.AnimatedTextView;
+import org.telegram.ui.Components.FilterGLThread;
+import org.telegram.ui.Components.Paint.Views.EntitiesContainerView;
+import org.telegram.ui.Stories.recorder.CollageLayoutButton;
+import org.telegram.ui.Stories.recorder.DownloadButton;
+import org.telegram.ui.Stories.recorder.FlashViews;
+import org.telegram.ui.Stories.recorder.PreviewButtons;
+import org.telegram.ui.Stories.recorder.PreviewView;
+import org.telegram.ui.Stories.recorder.QRScanner;
+import org.telegram.ui.Stories.recorder.RecordControl;
+import org.telegram.ui.Stories.recorder.StoryPrivacyBottomSheet;
+import org.telegram.ui.Stories.recorder.StoryRecorder;
+import org.telegram.ui.Stories.recorder.TimelineView;
+import org.telegram.utils.gallery.GallerySnapshot;
 
 public class StoryRecorder implements NotificationCenter.NotificationCenterDelegate {
 
@@ -7961,5 +8002,35 @@ public class StoryRecorder implements NotificationCenter.NotificationCenterDeleg
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.containerView.setTranslationY(f * floatValue);
         this.containerView.setTranslationY2(f2 * floatValue);
+    }
+
+
+    public /* synthetic */ boolean lambda$initViews$25(View view) {
+        DualCameraView dualCameraView = this.cameraView;
+        byte b = 0;
+        if (dualCameraView == null || !dualCameraView.isFrontface()) {
+            return false;
+        }
+        checkFrontfaceFlashModes();
+        byte b2 = 1;
+        this.flashButton.setSelected(true);
+        this.flashViews.previewStart();
+        ItemOptions.makeOptions(this.containerView, this.resourcesProvider, this.flashButton).addView(new SliderView(getContext(), 1).setValue(this.flashViews.warmth).setOnValueChange(new j86(this, b))).addSpaceGap().addView(new SliderView(getContext(), 2).setMinMax(0.65f, 1.0f).setValue(this.flashViews.intensity).setOnValueChange(new j86(this, b2))).setOnDismiss(new i86(this, b2)).setDimAlpha(0).setGravity(5).translate(AndroidUtilities.dp(46.0f), -AndroidUtilities.dp(4.0f)).setBackgroundColor(-1155851493).show();
+        return true;
+    }
+
+
+public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android.graphics.Bitmap p1, boolean p2, java.io.File p3, org.telegram.ui.Stories.recorder.StoryEntry p4) {
+        p0.lambda$prepareThumb$65(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$prepareThumb$65(Bitmap bitmap, boolean z, File file, StoryEntry storyEntry) {
+        try {
+            bitmap.compress(Bitmap.CompressFormat.JPEG, z ? 95 : 99, new FileOutputStream(file));
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        AndroidUtilities.runOnUIThread(new h76(this, storyEntry, file, (byte) 5));
     }
 }

@@ -2254,4 +2254,78 @@ public static void L(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     public /* synthetic */ void lambda$setNewPassword$49(boolean z, byte[] bArr, String str, TL_account.passwordInputSettings passwordinputsettings, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ps0(str, tLObject, tL_error, passwordinputsettings, this, z, bArr));
     }
+
+
+public static void Y(org.telegram.ui.TwoStepVerificationSetupActivity p0, org.telegram.tgnet.TLObject p1, boolean p2, java.lang.String p3, org.telegram.tgnet.tl.TL_account.passwordInputSettings p4) {
+        p0.lambda$setNewPassword$50(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$setNewPassword$50(TLObject tLObject, boolean z, String str, TL_account.passwordInputSettings passwordinputsettings) {
+        byte[] bArr;
+        byte[] bArr2;
+        byte[] bArr3;
+        if (tLObject instanceof TL_account.updatePasswordSettings) {
+            TL_account.updatePasswordSettings updatepasswordsettings = (TL_account.updatePasswordSettings) tLObject;
+            if (updatepasswordsettings.password == null) {
+                updatepasswordsettings.password = getNewSrpPassword();
+            }
+        }
+        if (z || str == null) {
+            bArr = null;
+            bArr2 = null;
+        } else {
+            byte[] stringBytes = AndroidUtilities.getStringBytes(str);
+            TLRPC.PasswordKdfAlgo passwordKdfAlgo = this.currentPassword.new_algo;
+            if (passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) {
+                bArr = SRPHelper.getX(stringBytes, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo);
+                bArr2 = stringBytes;
+            } else {
+                bArr2 = stringBytes;
+                bArr = null;
+            }
+        }
+        ms0 ms0Var = new ms0(this, bArr, str, passwordinputsettings, z, (byte) 5);
+        if (z) {
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLObject, ms0Var, 10);
+            return;
+        }
+        if (str != null && (bArr3 = this.currentSecret) != null && bArr3.length == 32) {
+            TLRPC.SecurePasswordKdfAlgo securePasswordKdfAlgo = this.currentPassword.new_secure_algo;
+            if (securePasswordKdfAlgo instanceof TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) {
+                TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000 tL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000 = (TLRPC.TL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) securePasswordKdfAlgo;
+                byte[] computePBKDF2 = Utilities.computePBKDF2(bArr2, tL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000.salt);
+                byte[] bArr4 = new byte[32];
+                System.arraycopy(computePBKDF2, 0, bArr4, 0, 32);
+                byte[] bArr5 = new byte[16];
+                System.arraycopy(computePBKDF2, 32, bArr5, 0, 16);
+                byte[] bArr6 = new byte[32];
+                System.arraycopy(this.currentSecret, 0, bArr6, 0, 32);
+                Utilities.aesCbcEncryptionByteArraySafe(bArr6, bArr4, bArr5, 0, 32, 0, 1);
+                TLRPC.TL_secureSecretSettings tL_secureSecretSettings = new TLRPC.TL_secureSecretSettings();
+                passwordinputsettings.new_secure_settings = tL_secureSecretSettings;
+                tL_secureSecretSettings.secure_algo = tL_securePasswordKdfAlgoPBKDF2HMACSHA512iter100000;
+                tL_secureSecretSettings.secure_secret = bArr6;
+                tL_secureSecretSettings.secure_secret_id = this.currentSecretId;
+                passwordinputsettings.flags |= 4;
+            }
+        }
+        TLRPC.PasswordKdfAlgo passwordKdfAlgo2 = this.currentPassword.new_algo;
+        if (!(passwordKdfAlgo2 instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow)) {
+            TLRPC.TL_error tL_error = new TLRPC.TL_error();
+            tL_error.text = "PASSWORD_HASH_INVALID";
+            ms0Var.run(null, tL_error);
+            return;
+        }
+        if (str != null) {
+            byte[] vBytes = SRPHelper.getVBytes(bArr2, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo2);
+            passwordinputsettings.new_password_hash = vBytes;
+            if (vBytes == null) {
+                TLRPC.TL_error tL_error2 = new TLRPC.TL_error();
+                tL_error2.text = "ALGO_INVALID";
+                ms0Var.run(null, tL_error2);
+            }
+        }
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLObject, ms0Var, 10);
+    }
 }

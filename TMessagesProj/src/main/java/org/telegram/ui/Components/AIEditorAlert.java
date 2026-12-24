@@ -2991,45 +2991,6 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         }
     }
 
-
-        public void openIconDialog() {
-            if (this.selectAnimatedEmojiDialog != null) {
-                return;
-            }
-            final SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow[] selectAnimatedEmojiDialogWindowArr = new SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow[1];
-            SelectAnimatedEmojiDialog selectAnimatedEmojiDialog = new SelectAnimatedEmojiDialog(null, getContext(), true, Integer.valueOf(AndroidUtilities.dp(150.0f)), 15, this.resourcesProvider) { // from class: org.telegram.ui.Components.AIEditorAlert.CreateAiStyleAlert.4
-                @Override // org.telegram.ui.SelectAnimatedEmojiDialog
-                public void onEmojiSelected(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-                    CreateAiStyleAlert.this.emoji_id = l;
-                    CreateAiStyleAlert.this.updateIcon();
-                    CreateAiStyleAlert.this.updateButton();
-                    if (selectAnimatedEmojiDialogWindowArr[0] != null) {
-                        CreateAiStyleAlert.this.selectAnimatedEmojiDialog = null;
-                        selectAnimatedEmojiDialogWindowArr[0].dismiss();
-                    }
-                }
-
-                @Override // org.telegram.ui.SelectAnimatedEmojiDialog
-                public boolean willApplyEmoji(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-                    return tL_starGiftUnique == null || StarsController.getInstance(((BottomSheet) CreateAiStyleAlert.this).currentAccount).findUserStarGift(tL_starGiftUnique.id) == null || MessagesController.getGlobalMainSettings().getInt("statusgiftpage", 0) >= 2;
-                }
-            };
-            selectAnimatedEmojiDialog.setSelected(this.emoji_id);
-            selectAnimatedEmojiDialog.setSaveState(1);
-            int i = -2;
-            SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow selectAnimatedEmojiDialogWindow = new SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow(selectAnimatedEmojiDialog, i, i) { // from class: org.telegram.ui.Components.AIEditorAlert.CreateAiStyleAlert.5
-                @Override // org.telegram.ui.SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow, android.widget.PopupWindow
-                public void dismiss() {
-                    super.dismiss();
-                    CreateAiStyleAlert.this.selectAnimatedEmojiDialog = null;
-                }
-            };
-            this.selectAnimatedEmojiDialog = selectAnimatedEmojiDialogWindow;
-            selectAnimatedEmojiDialogWindowArr[0] = selectAnimatedEmojiDialogWindow;
-            selectAnimatedEmojiDialogWindow.showAsDropDown(this.iconButton, AndroidUtilities.dp(150.0f), -AndroidUtilities.dp(390.0f), 80);
-            selectAnimatedEmojiDialogWindowArr[0].dimBehind();
-        }
-
     public void lambda$new$3(TL_aicompose.TL_aiComposeTone tL_aiComposeTone, Context context, Theme.ResourcesProvider resourcesProvider) {
         String str = "https://t.me/addstyle/" + tL_aiComposeTone.slug;
         new ShareAlert(context, null, str, false, str, false, resourcesProvider) {
@@ -3525,4 +3486,108 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
     }
 
 
+
+
+public static void E0(org.telegram.ui.Components.AIEditorAlert p0, org.telegram.ui.ActionBar.SimpleTextView p1, int p2, org.telegram.tgnet.TLRPC.TL_messages_composeMessageWithAI p3, org.telegram.tgnet.TLRPC.TL_composedMessageWithAI p4, org.telegram.tgnet.TLRPC.TL_error p5) {
+        p0.lambda$request$38(p1, p2, p3, p4, p5);
+    }
+
+
+public static void n0(org.telegram.ui.Components.AIEditorAlert p0, org.telegram.ui.ActionBar.SimpleTextView p1, int p2, org.telegram.tgnet.TLRPC.TL_messages_composeRichMessageWithAI p3, org.telegram.tgnet.TLRPC.TL_composedRichMessageWithAI p4, org.telegram.tgnet.TLRPC.TL_error p5) {
+        p0.lambda$requestRich$39(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$request$38(SimpleTextView simpleTextView, int i, TLRPC.TL_messages_composeMessageWithAI tL_messages_composeMessageWithAI, TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI, TLRPC.TL_error tL_error) {
+        this.requestId = -1;
+        this.loading = false;
+        if (tL_error != null) {
+            if ("SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error.text) || "AICOMPOSE_FLOOD_PREMIUM".equalsIgnoreCase(tL_error.text)) {
+                BulletinFactory.of(this.bulletinContainer, this.resourcesProvider).createSimpleBulletin(R.raw.star_premium_2, LocaleController.getString(R.string.AIEditorLimitTitle), AndroidUtilities.replaceTags(LocaleController.getString(R.string.AIEditorLimitText))).show();
+                this.showLimit = true;
+                updateButton();
+                return;
+            } else {
+                BulletinFactory.of(this.bulletinContainer, this.resourcesProvider).showForError(tL_error);
+                simpleTextView.setRightDrawable((Drawable) null);
+                this.errored = true;
+                this.showLimit = false;
+                updateButton();
+                return;
+            }
+        }
+        if (tL_composedMessageWithAI == null) {
+            simpleTextView.setRightDrawable((Drawable) null);
+            this.errored = true;
+            this.showLimit = false;
+            updateButton();
+            return;
+        }
+        simpleTextView.setRightDrawable((Drawable) null);
+        this.showLimit = false;
+        updateButton();
+        this.lastRequest[i] = tL_messages_composeMessageWithAI;
+        if (i == 0) {
+            this.translatedTextLoading = false;
+            this.translatedText = MessageObject.formatTextWithEntities(tL_composedMessageWithAI.result_text);
+        } else if (i == 1) {
+            this.styledTextLoading = false;
+            this.styledText = MessageObject.formatTextWithEntities(tL_composedMessageWithAI.result_text);
+        } else if (i == 2) {
+            this.fixedTextLoading = false;
+            TLRPC.TL_textWithEntities tL_textWithEntities = tL_composedMessageWithAI.diff_text;
+            if (tL_textWithEntities != null) {
+                this.fixedText = MessageObject.formatTextWithEntities(tL_textWithEntities);
+                this.fixedTextToCopy = MessageObject.formatTextWithEntities(tL_composedMessageWithAI.result_text);
+            } else {
+                CharSequence formatTextWithEntities = MessageObject.formatTextWithEntities(tL_composedMessageWithAI.result_text);
+                this.fixedTextToCopy = formatTextWithEntities;
+                this.fixedText = formatTextWithEntities;
+            }
+        }
+        this.adapter.update(true);
+    }
+
+
+    public /* synthetic */ void lambda$requestRich$39(SimpleTextView simpleTextView, int i, TLRPC.TL_messages_composeRichMessageWithAI tL_messages_composeRichMessageWithAI, TLRPC.TL_composedRichMessageWithAI tL_composedRichMessageWithAI, TLRPC.TL_error tL_error) {
+        this.requestId = -1;
+        this.loading = false;
+        if (tL_error != null) {
+            if ("SUMMARY_FLOOD_PREMIUM".equalsIgnoreCase(tL_error.text) || "AICOMPOSE_FLOOD_PREMIUM".equalsIgnoreCase(tL_error.text)) {
+                BulletinFactory.of(this.bulletinContainer, this.resourcesProvider).createSimpleBulletin(R.raw.star_premium_2, LocaleController.getString(R.string.AIEditorLimitTitle), AndroidUtilities.replaceTags(LocaleController.getString(R.string.AIEditorLimitText))).show();
+                this.showLimit = true;
+                updateButton();
+                return;
+            } else {
+                BulletinFactory.of(this.bulletinContainer, this.resourcesProvider).showForError(tL_error);
+                simpleTextView.setRightDrawable((Drawable) null);
+                this.errored = true;
+                this.showLimit = false;
+                updateButton();
+                return;
+            }
+        }
+        if (tL_composedRichMessageWithAI == null) {
+            simpleTextView.setRightDrawable((Drawable) null);
+            this.errored = true;
+            this.showLimit = false;
+            updateButton();
+            return;
+        }
+        simpleTextView.setRightDrawable((Drawable) null);
+        this.showLimit = false;
+        updateButton();
+        this.lastRequestRich[i] = tL_messages_composeRichMessageWithAI;
+        if (i == 0) {
+            this.translatedTextLoading = false;
+            this.translatedTextRich = tL_composedRichMessageWithAI.result;
+        } else if (i == 1) {
+            this.styledTextLoading = false;
+            this.styledTextRich = tL_composedRichMessageWithAI.result;
+        } else if (i == 2) {
+            this.fixedTextLoading = false;
+            this.fixedTextRich = tL_composedRichMessageWithAI.result;
+        }
+        this.adapter.update(true);
+    }
 }

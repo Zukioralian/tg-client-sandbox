@@ -38,6 +38,15 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import android.view.View;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.ui.Opexgram.jm5;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.v10;
+import org.telegram.ui.Opexgram.v84;
+import org.telegram.ui.Opexgram.w35;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.ui.Components.CheckBox2;
 
 public class SellGiftEnterPriceSheet extends BottomSheet {
     private final OutlineTextContainerView starsCountEditOutline;
@@ -396,5 +405,15 @@ public class SellGiftEnterPriceSheet extends BottomSheet {
         }
         setAmount(AmountUtils.Amount.fromNano(0L, amountUtils$Currency2), true, false, true);
         this.starsCountEditField.setText("");
+    }
+
+
+public static void k0(org.telegram.ui.Stars.SellGiftEnterPriceSheet p0, android.view.View p1, boolean p2) {
+        p0.lambda$new$0(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view, boolean z) {
+        this.starsCountEditOutline.animateSelection(z, !TextUtils.isEmpty(this.starsCountEditField.getText()));
     }
 }

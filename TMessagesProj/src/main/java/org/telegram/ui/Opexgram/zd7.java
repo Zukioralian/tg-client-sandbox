@@ -658,4 +658,22 @@ public final class zd7 implements z45 {
             f73Var.B.c0 = str;
         }
     }
+
+
+    public final void c(StringBuilder sb, Iterator it) {
+        gp2 gp2Var = (gp2) this.a;
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            sb.append(gp2.e(entry.getKey()));
+            sb.append("=");
+            sb.append(gp2.e(entry.getValue()));
+            while (it.hasNext()) {
+                sb.append((CharSequence) gp2Var.b);
+                Map.Entry entry2 = (Map.Entry) it.next();
+                sb.append(gp2.e(entry2.getKey()));
+                sb.append("=");
+                sb.append(gp2.e(entry2.getValue()));
+            }
+        }
+    }
 }

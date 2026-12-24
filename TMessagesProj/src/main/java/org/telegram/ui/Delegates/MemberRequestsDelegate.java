@@ -1136,4 +1136,28 @@ public class MemberRequestsDelegate implements MemberRequestCell.OnClickListener
         }
         AndroidUtilities.runOnUIThread(new ps0(tLObject, tL_chatInviteImporter, tL_error, tL_messages_hideChatJoinRequest, user, this, z));
     }
+
+
+public static void f(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolean p1) {
+        p0.lambda$loadMembers$5(p1);
+    }
+
+
+    public /* synthetic */ void lambda$loadMembers$5(boolean z) {
+        boolean isEmpty = TextUtils.isEmpty(this.query);
+        String str = this.query;
+        this.isLoading = true;
+        this.isFirstLoading = false;
+        ql3 ql3Var = null;
+        TLRPC.TL_chatInviteImporter tL_chatInviteImporter = (!isEmpty || this.currentImporters.isEmpty()) ? null : (TLRPC.TL_chatInviteImporter) w80.j(1, this.currentImporters);
+        boolean z2 = tL_chatInviteImporter == null;
+        if (isEmpty && z2 && z) {
+            ql3Var = new ql3(this, (byte) 1);
+        }
+        ql3 ql3Var2 = ql3Var;
+        if (isEmpty) {
+            AndroidUtilities.runOnUIThread(ql3Var2, 300L);
+        }
+        this.searchRequestId = this.controller.getImporters(this.chatId, str, tL_chatInviteImporter, this.users, new rl3(this, isEmpty, ql3Var2, str, z2));
+    }
 }

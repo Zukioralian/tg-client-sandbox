@@ -32,6 +32,7 @@ import org.telegram.ui.Opexgram.v9;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.z10;
 import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.Opexgram.d20;
 
 public class BotStarsController {
 
@@ -673,5 +674,10 @@ public static void a(org.telegram.ui.Stars.BotStarsController p0, org.telegram.u
             }
         }
         callback.run(null);
+    }
+
+
+    public /* synthetic */ void lambda$getConnectedBot$11(AlertDialog alertDialog, long j, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new z10((Object) this, (Object) alertDialog, (Object) tLObject, j, (Object) callback, (byte) 0));
     }
 }

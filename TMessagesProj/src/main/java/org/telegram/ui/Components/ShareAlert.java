@@ -4062,4 +4062,9 @@ public static boolean N0(org.telegram.ui.Components.ShareAlert p0, android.widge
         AndroidUtilities.hideKeyboard(this.searchView.editText);
         return false;
     }
+
+
+    public /* synthetic */ boolean lambda$new$19(View view) {
+        return onSendLongClick(this.writeButton);
+    }
 }

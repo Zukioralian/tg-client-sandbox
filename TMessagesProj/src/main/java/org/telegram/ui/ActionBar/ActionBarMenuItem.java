@@ -95,6 +95,32 @@ import java.util.HashMap;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import android.animation.TimeInterpolator;
+import android.graphics.ColorFilter;
+import android.util.Property;
+import android.widget.PopupWindow;
+import org.telegram.ui.Opexgram.a0;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.g0;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.n;
+import org.telegram.ui.Opexgram.p;
+import org.telegram.ui.Opexgram.r4;
+import org.telegram.ui.Opexgram.ty4;
+import org.telegram.ui.Opexgram.vy4;
+import org.telegram.ui.Opexgram.x4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.HashSet;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarMenuItem;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow;
+import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Components.PopupSwipeBackLayout;
 
 public class ActionBarMenuItem extends FrameLayout {
 
@@ -2953,6 +2979,52 @@ public class ActionBarMenuItem extends FrameLayout {
         ActionBarMenuItemDelegate actionBarMenuItemDelegate = this.delegate;
         if (actionBarMenuItemDelegate != null) {
             actionBarMenuItemDelegate.onItemClick(((Integer) view.getTag()).intValue());
+        }
+    }
+
+
+public static void n(org.telegram.ui.ActionBar.ActionBarMenuItem p0, boolean p1) {
+        p0.lambda$onTouchEvent$0(p1);
+    }
+
+
+public static void d(org.telegram.ui.ActionBar.ActionBarMenuItem p0, org.telegram.ui.ActionBar.ActionBarMenuItem.SearchFilterView p1, android.view.View p2) {
+        p0.lambda$onFiltersChanged$12(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$onTouchEvent$0(boolean z) {
+        this.showMenuRunnable = null;
+        if (getParent() != null) {
+            getParent().requestDisallowInterceptTouchEvent(true);
+        }
+        if (z) {
+            performHapticFeedback(0);
+        }
+        toggleSubMenu();
+        this.subMenuOpenedByGesture = true;
+    }
+
+
+    public /* synthetic */ void lambda$onFiltersChanged$12(SearchFilterView searchFilterView, View view) {
+        int indexOf = this.currentSearchFilters.indexOf(searchFilterView.getFilter());
+        if (this.selectedFilterIndex != indexOf) {
+            this.selectedFilterIndex = indexOf;
+            onFiltersChanged();
+            return;
+        }
+        if (searchFilterView.getFilter().removable) {
+            if (!searchFilterView.isSelectedForDelete()) {
+                searchFilterView.setSelectedForDelete(true);
+                return;
+            }
+            FiltersView.MediaFilterData filter = searchFilterView.getFilter();
+            removeSearchFilter(filter);
+            ActionBarMenuItemSearchListener actionBarMenuItemSearchListener = this.listener;
+            if (actionBarMenuItemSearchListener != null) {
+                actionBarMenuItemSearchListener.onSearchFilterCleared(filter);
+                this.listener.onTextChanged(this.searchField);
+            }
         }
     }
 }

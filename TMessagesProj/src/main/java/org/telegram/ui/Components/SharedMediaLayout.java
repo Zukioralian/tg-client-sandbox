@@ -242,6 +242,8 @@ import org.telegram.ui.Stories.StoryViewer;
 import org.telegram.ui.Opexgram.aw;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
+import org.telegram.ui.Opexgram.pq0;
+import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
 
 @SuppressWarnings("unchecked")
 public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, DialogCell.DialogCellDelegate, RecyclerListView.SectionContentAboveTop {
@@ -13563,5 +13565,10 @@ public static void K(org.telegram.ui.Components.SharedMediaLayout p0, long p1, o
 
     public /* synthetic */ void lambda$new$13(long j, MessageObject messageObject) {
         this.profileActivity.presentFragment(ChatActivity.of(j, messageObject.getId()));
+    }
+
+
+    public /* synthetic */ void lambda$openDeleteStoriesAlbumAlert$73(long j, int i) {
+        getStoriesController().removeAlbum(j, i);
     }
 }

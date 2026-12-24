@@ -3051,4 +3051,15 @@ public static void G(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.TLR
     public /* synthetic */ void lambda$createView$14(TLRPC.Chat chat) {
         presentFragment(StatisticActivity.create(chat));
     }
+
+
+public static void K(org.telegram.ui.ChatEditActivity p0, boolean p1) {
+        p0.lambda$createView$16(p1);
+    }
+
+
+    public /* synthetic */ void lambda$createView$16(boolean z) {
+        this.currentChat.autotranslation = z;
+        getMessagesController().putChat(this.currentChat, false);
+    }
 }

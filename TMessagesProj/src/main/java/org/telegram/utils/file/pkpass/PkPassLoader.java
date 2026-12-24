@@ -21,6 +21,7 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
+import org.telegram.utils.file.pkpass.PkPassLoader;
 
 /**
  * Parses downloaded .pkpass documents off the UI thread and keeps a few recent results.
@@ -190,5 +191,49 @@ public class PkPassLoader {
                 }
             });
         });
+    }
+
+
+    public static /* synthetic */ void lambda$load$0(long j, int i, MessageObject messageObject) {
+        ArrayList<Runnable> remove = pending.remove(Long.valueOf(j));
+        if (recheck.remove(Long.valueOf(j))) {
+            if (remove == null || remove.isEmpty()) {
+                load(i, messageObject, null);
+                return;
+            }
+            int size = remove.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Runnable runnable = remove.get(i2);
+                i2++;
+                load(i, messageObject, runnable);
+            }
+        }
+    }
+
+
+public static void a(org.telegram.utils.file.pkpass.PkPass p0, long p1) {
+        org.telegram.utils.file.pkpass.PkPassLoader.lambda$load$1(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$load$1(PkPass pkPass, long j) {
+        if (pkPass != null) {
+            cache.put(Long.valueOf(j), pkPass);
+        }
+        if (cache.get(Long.valueOf(j)) == null) {
+            failed.put(Long.valueOf(j), Boolean.TRUE);
+        }
+        recheck.remove(Long.valueOf(j));
+        ArrayList<Runnable> remove = pending.remove(Long.valueOf(j));
+        if (remove != null) {
+            int size = remove.size();
+            int i = 0;
+            while (i < size) {
+                Runnable runnable = remove.get(i);
+                i++;
+                runnable.run();
+            }
+        }
     }
 }

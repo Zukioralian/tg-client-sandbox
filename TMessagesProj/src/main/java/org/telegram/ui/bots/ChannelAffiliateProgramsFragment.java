@@ -1295,4 +1295,18 @@ public static void H(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, a
 public static void x(org.telegram.ui.Opexgram.l p0, android.view.View p1) {
         org.telegram.ui.bots.ChannelAffiliateProgramsFragment.lambda$showShareAffiliateAlert$20(p0, p1);
     }
+
+
+public static void C(org.telegram.ui.ActionBar.BottomSheet p0, org.telegram.tgnet.tl.TL_payments.connectedBotStarRef p1, android.view.View p2) {
+        org.telegram.ui.bots.ChannelAffiliateProgramsFragment.lambda$showShareAffiliateAlert$30(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$showShareAffiliateAlert$30(BottomSheet bottomSheet, TL_payments.connectedBotStarRef connectedbotstarref, View view) {
+        bottomSheet.lambda$new$0();
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            safeLastFragment.presentFragment(ProfileActivity.of(connectedbotstarref.bot_id));
+        }
+    }
 }

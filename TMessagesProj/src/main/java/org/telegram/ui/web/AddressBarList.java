@@ -1196,4 +1196,18 @@ public static void f(java.lang.String p0, org.telegram.ui.web.AddressBarList p1,
             this.listView.layoutManager.scrollToPositionWithOffset(0, 0);
         }
     }
+
+
+public static void i(org.telegram.ui.web.AddressBarList p0, java.lang.Runnable p1, android.view.View p2) {
+        p0.lambda$setCurrent$4(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$setCurrent$4(Runnable runnable, View view) {
+        this.hideCurrent = true;
+        if (runnable != null) {
+            runnable.run();
+        }
+        this.listView.adapter.update(true);
+    }
 }

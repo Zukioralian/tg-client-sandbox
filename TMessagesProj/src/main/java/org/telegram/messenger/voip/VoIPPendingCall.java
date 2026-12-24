@@ -12,6 +12,7 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.voip.VoIPHelper;
+import org.telegram.ui.Opexgram.gr6;
 
 public final class VoIPPendingCall {
 
@@ -83,5 +84,15 @@ public final class VoIPPendingCall {
             }
             released = true;
         }
+    }
+
+
+public static void a(org.telegram.messenger.voip.VoIPPendingCall p0) {
+        p0.lambda$new$1();
+    }
+
+
+    public /* synthetic */ void lambda$new$1() {
+        onConnectionStateUpdated(true);
     }
 }

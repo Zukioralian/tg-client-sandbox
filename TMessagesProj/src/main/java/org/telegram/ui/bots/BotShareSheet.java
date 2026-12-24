@@ -79,6 +79,8 @@ import org.telegram.ui.TopicsFragment;
 import org.telegram.ui.bots.BotShareSheet;
 import org.telegram.ui.Opexgram.g10;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
+import org.telegram.ui.Opexgram.j10;
+import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
 
 public class BotShareSheet extends BottomSheetWithRecyclerListView {
 
@@ -796,5 +798,53 @@ public class BotShareSheet extends BottomSheetWithRecyclerListView {
 
     public static /* synthetic */ void lambda$share$6(int i, AlertDialog alertDialog, Context context, long j, Theme.ResourcesProvider resourcesProvider, Runnable runnable, Utilities.Callback2 callback2, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new j10(tLObject, i, alertDialog, context, j, resourcesProvider, runnable, callback2));
+    }
+
+
+public static void p0(int[] p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.messenger.NotificationCenter.NotificationCenterDelegate[] p2, int p3, org.telegram.tgnet.tl.TL_account.webPagePreview p4, org.telegram.tgnet.TLRPC.TL_error p5) {
+        org.telegram.ui.bots.BotShareSheet.lambda$loadWebPagePreview$7(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$loadWebPagePreview$7(int[] iArr, final Utilities.Callback callback, final NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr, final int i, TL_account.webPagePreview webpagepreview, TLRPC.TL_error tL_error) {
+        iArr[0] = -1;
+        TLRPC.MessageMedia messageMedia = webpagepreview.media;
+        if (!(messageMedia instanceof TLRPC.TL_messageMediaEmpty)) {
+            TLRPC.WebPage webPage = messageMedia.webpage;
+            if (!(webPage instanceof TLRPC.TL_webPageEmpty)) {
+                if (!(messageMedia instanceof TLRPC.TL_messageMediaWebPage)) {
+                    callback.run(null);
+                    return;
+                }
+                if (!(webPage instanceof TLRPC.TL_webPagePending)) {
+                    callback.run(webPage instanceof TLRPC.TL_webPage ? webPage : null);
+                    return;
+                }
+                final long j = webPage.id;
+                NotificationCenter.NotificationCenterDelegate notificationCenterDelegate = new NotificationCenter.NotificationCenterDelegate() { // from class: org.telegram.ui.bots.BotShareSheet.1
+                    @Override // org.telegram.messenger.NotificationCenter.NotificationCenterDelegate
+                    public void didReceivedNotification(int i2, int i3, Object... objArr) {
+                        m33 m33Var;
+                        int i4 = NotificationCenter.didReceivedWebpagesInUpdates;
+                        if (i2 == i4 && (m33Var = (m33) objArr[0]) != null && m33Var.d(j)) {
+                            TLRPC.WebPage webPage2 = (TLRPC.WebPage) m33Var.f(j);
+                            if (notificationCenterDelegateArr[0] != null) {
+                                NotificationCenter.getInstance(i).removeObserver(notificationCenterDelegateArr[0], i4);
+                                notificationCenterDelegateArr[0] = null;
+                            }
+                            Utilities.Callback callback2 = callback;
+                            if (!(webPage2 instanceof TLRPC.TL_webPage)) {
+                                webPage2 = null;
+                            }
+                            callback2.run(webPage2);
+                        }
+                    }
+                };
+                notificationCenterDelegateArr[0] = notificationCenterDelegate;
+                NotificationCenter.getInstance(i).addObserver(notificationCenterDelegate, NotificationCenter.didReceivedWebpagesInUpdates);
+                return;
+            }
+        }
+        callback.run(null);
     }
 }

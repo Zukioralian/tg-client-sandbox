@@ -45,6 +45,14 @@ import org.telegram.ui.Components.BackupImageView;
 import org.telegram.ui.Components.CheckBox2;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.PhotoViewer;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.util.Property;
+import org.telegram.ui.Opexgram.w35;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.zi;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
 public class SharedPhotoVideoCell extends FrameLayout implements Theme.Colorable {
 
@@ -442,5 +450,14 @@ public class SharedPhotoVideoCell extends FrameLayout implements Theme.Colorable
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+    public /* synthetic */ boolean lambda$new$1(View view) {
+        if (this.delegate == null) {
+            return false;
+        }
+        int intValue = ((Integer) view.getTag()).intValue();
+        return this.delegate.didLongClickItem(this, this.indeces[intValue], this.messageObjects[intValue], intValue);
     }
 }

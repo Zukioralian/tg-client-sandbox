@@ -40,6 +40,7 @@ import java.util.HashSet;
 import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.FloatingActionMode;
+import org.telegram.ui.Opexgram.zi;
 
 public class RichEditText extends EditTextCaption implements Theme.Colorable {
 
@@ -827,5 +828,10 @@ public static boolean F(org.telegram.ui.iv.RichEditText p0, android.widget.TextV
         }
         listener.onEnterPressed(this);
         return true;
+    }
+
+
+    public /* synthetic */ boolean lambda$new$1(View view) {
+        return length() != 0;
     }
 }

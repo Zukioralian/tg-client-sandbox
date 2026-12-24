@@ -489,4 +489,20 @@ public static void b(org.telegram.ui.Business.BusinessLinksController p0, org.te
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Business.BusinessLinksController.lambda$load$1(org.telegram.messenger.MessagesStorage, boolean):void");
     }
+
+
+public static void j(org.telegram.ui.Business.BusinessLinksController p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, boolean p4) {
+        p0.lambda$load$0(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$load$0(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, boolean z) {
+        this.links.clear();
+        this.links.addAll(arrayList);
+        MessagesController.getInstance(this.currentAccount).putUsers(arrayList2, true);
+        MessagesController.getInstance(this.currentAccount).putChats(arrayList3, true);
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+        this.loading = false;
+        load(false, z);
+    }
 }

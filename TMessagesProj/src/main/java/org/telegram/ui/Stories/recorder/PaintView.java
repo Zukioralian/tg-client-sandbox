@@ -5981,4 +5981,20 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
             }
         }, 14, true).show();
     }
+
+
+    public /* synthetic */ boolean lambda$onAddButtonPressed$45(View view) {
+        if (this.popupLayout != null) {
+            PersistColorPalette.getInstance(this.currentAccount).toggleFillShapes();
+            boolean fillShapes = PersistColorPalette.getInstance(this.currentAccount).getFillShapes();
+            for (int i = 0; i < this.popupLayout.getItemsCount(); i++) {
+                View itemAt = this.popupLayout.getItemAt(i);
+                if (itemAt instanceof PopupButton) {
+                    Brush.Shape shape = Brush.Shape.SHAPES_LIST.get(i);
+                    ((PopupButton) itemAt).setIcon(fillShapes ? shape.getFilledIconRes() : shape.getIconRes(), fillShapes, true);
+                }
+            }
+        }
+        return true;
+    }
 }

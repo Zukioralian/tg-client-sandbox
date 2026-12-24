@@ -118,6 +118,7 @@ import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.AnimatedEmojiSpan;
 import org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController;
 import org.telegram.ui.PollItemMenu;
+import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
 
 public class PollItemMenu extends Dialog {
 
@@ -1152,5 +1153,27 @@ public static void f(org.telegram.ui.PollItemMenu p0, long p1, org.telegram.ui.A
         }
         baseFragment.presentFragment(new ProfileActivity(bundle));
         dismiss(false);
+    }
+
+
+public static void o(org.telegram.ui.PollItemMenu p0, boolean p1) {
+        p0.lambda$dismiss$16(p1);
+    }
+
+
+    public /* synthetic */ void lambda$dismiss$16(boolean z) {
+        AndroidUtilities.runOnUIThread(new qy4(this, (byte) 2));
+        ChatMessageCell chatMessageCell = this.cell;
+        if (chatMessageCell != null) {
+            chatMessageCell.setVisibility(0);
+            ChatMessageCell chatMessageCell2 = this.cell;
+            chatMessageCell2.doNotDrawPollId = null;
+            chatMessageCell2.invalidate();
+        }
+        Runnable runnable = this.dismissListener;
+        if (runnable != null) {
+            AndroidUtilities.runOnUIThread(runnable);
+            this.dismissListener = null;
+        }
     }
 }

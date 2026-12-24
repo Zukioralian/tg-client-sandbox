@@ -203,4 +203,22 @@ public static void D(org.telegram.ui.Components.Reactions.CustomReactionEditText
         setCursorVisible(true);
         setLongClickable(true);
     }
+
+
+public static void C(org.telegram.ui.Components.Reactions.CustomReactionEditText p0, android.view.View p1, boolean p2) {
+        p0.lambda$new$0(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view, boolean z) {
+        if (!z) {
+            addReactionsSpan();
+            return;
+        }
+        removeReactionsSpan(true);
+        Runnable runnable = this.onFocused;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

@@ -4897,4 +4897,77 @@ public static void j(org.telegram.messenger.LocaleController p0, boolean p1, int
             AndroidUtilities.runOnUIThread(new rk0((Object) this, tLObject, z, i, (byte) 5));
         }
     }
+
+
+public static void d(org.telegram.messenger.LocaleController p0, org.telegram.tgnet.Vector p1, boolean p2, int p3) {
+        p0.lambda$loadRemoteLanguages$12(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$loadRemoteLanguages$12(TLObject tLObject, boolean z, int i) {
+        this.loadingRemoteLanguages = false;
+        Vector vector = (Vector) tLObject;
+        int size = this.remoteLanguages.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            this.remoteLanguages.get(i2).serverIndex = ConnectionsManager.DEFAULT_DATACENTER_ID;
+        }
+        int size2 = vector.objects.size();
+        for (int i3 = 0; i3 < size2; i3++) {
+            TLRPC.TL_langPackLanguage tL_langPackLanguage = (TLRPC.TL_langPackLanguage) vector.objects.get(i3);
+            if (BuildVars.LOGS_ENABLED) {
+                of4.u(tL_langPackLanguage.name, new StringBuilder("loaded lang "));
+            }
+            LocaleInfo localeInfo = new LocaleInfo();
+            localeInfo.nameEnglish = tL_langPackLanguage.name;
+            localeInfo.name = tL_langPackLanguage.native_name;
+            localeInfo.shortName = tL_langPackLanguage.lang_code.replace('-', '_').toLowerCase();
+            String str = tL_langPackLanguage.base_lang_code;
+            if (str != null) {
+                localeInfo.baseLangCode = str.replace('-', '_').toLowerCase();
+            } else {
+                localeInfo.baseLangCode = "";
+            }
+            localeInfo.pluralLangCode = tL_langPackLanguage.plural_code.replace('-', '_').toLowerCase();
+            localeInfo.isRtl = tL_langPackLanguage.rtl;
+            localeInfo.pathToFile = "remote";
+            localeInfo.serverIndex = i3;
+            LocaleInfo languageFromDict = getLanguageFromDict(localeInfo.getKey());
+            if (languageFromDict == null) {
+                this.languages.add(localeInfo);
+                this.languagesDict.put(localeInfo.getKey(), localeInfo);
+            } else {
+                languageFromDict.nameEnglish = localeInfo.nameEnglish;
+                languageFromDict.name = localeInfo.name;
+                languageFromDict.baseLangCode = localeInfo.baseLangCode;
+                languageFromDict.pluralLangCode = localeInfo.pluralLangCode;
+                languageFromDict.pathToFile = localeInfo.pathToFile;
+                languageFromDict.serverIndex = localeInfo.serverIndex;
+                localeInfo = languageFromDict;
+            }
+            if (!this.remoteLanguagesDict.containsKey(localeInfo.getKey())) {
+                this.remoteLanguages.add(localeInfo);
+                this.remoteLanguagesDict.put(localeInfo.getKey(), localeInfo);
+            }
+        }
+        int i4 = 0;
+        while (i4 < this.remoteLanguages.size()) {
+            LocaleInfo localeInfo2 = this.remoteLanguages.get(i4);
+            if (localeInfo2.serverIndex == Integer.MAX_VALUE && localeInfo2 != this.currentLocaleInfo) {
+                if (BuildVars.LOGS_ENABLED) {
+                    FileLog.d("remove lang " + localeInfo2.getKey());
+                }
+                this.remoteLanguages.remove(i4);
+                this.remoteLanguagesDict.remove(localeInfo2.getKey());
+                this.languages.remove(localeInfo2);
+                this.languagesDict.remove(localeInfo2.getKey());
+                i4--;
+            }
+            i4++;
+        }
+        saveOtherLanguages();
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.suggestedLangpack, new Object[0]);
+        if (z) {
+            applyLanguage(this.currentLocaleInfo, true, false, i);
+        }
+    }
 }

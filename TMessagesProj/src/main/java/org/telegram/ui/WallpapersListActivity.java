@@ -89,6 +89,23 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Collections;
 import java.util.HashMap;
+import android.content.res.Configuration;
+import org.telegram.ui.Opexgram.at5;
+import org.telegram.ui.Opexgram.gr6;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.w66;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.Comparator;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.DialogsActivity;
+import org.telegram.ui.WallpapersListActivity;
 
 public class WallpapersListActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1976,5 +1993,15 @@ public class WallpapersListActivity extends BaseFragment implements Notification
         keys.add(Theme.key_listSelector);
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_windowBackgroundWhite);
+    }
+
+
+public static void k(org.telegram.ui.WallpapersListActivity p0) {
+        p0.lambda$createView$0();
+    }
+
+
+    public /* synthetic */ void lambda$createView$0() {
+        loadWallpapers(false);
     }
 }

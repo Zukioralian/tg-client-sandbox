@@ -433,4 +433,9 @@ public class VoIPGroupNotification {
             MessagesController.getInstance(i).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
         }
     }
+
+
+public static void d(android.content.Context p0, int p1, int p2) {
+        org.telegram.messenger.voip.VoIPGroupNotification.lambda$showNotification$2(p0, p1, p2);
+    }
 }

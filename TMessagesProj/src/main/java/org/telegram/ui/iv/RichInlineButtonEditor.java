@@ -395,4 +395,9 @@ public static void h(org.telegram.ui.Components.EditTextBoldCursor p0, org.teleg
         }
         showUserPicker(baseFragment, z, new a(blockButtonEdit, trim));
     }
+
+
+public static void t(org.telegram.ui.ActionBar.BaseFragment p0, android.content.Context p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.ui.iv.RichEditorListView.BlockButtonEdit p3, boolean p4) {
+        org.telegram.ui.iv.RichInlineButtonEditor.lambda$showBlock$5(p0, p1, p2, p3, p4);
+    }
 }

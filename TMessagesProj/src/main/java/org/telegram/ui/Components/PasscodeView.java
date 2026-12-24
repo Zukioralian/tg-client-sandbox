@@ -113,6 +113,7 @@ import org.telegram.ui.Opexgram.x4;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Components.PasscodeView;
+import org.telegram.ui.Opexgram.zi;
 
 public class PasscodeView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
     private final static float BACKGROUND_SPRING_STIFFNESS = 300f;
@@ -2049,6 +2050,17 @@ public static boolean g(org.telegram.ui.Components.PasscodeView p0, android.widg
             return false;
         }
         processDone(false);
+        return true;
+    }
+
+
+    public /* synthetic */ boolean lambda$new$3(View view) {
+        this.passwordEditText.setText("");
+        this.passwordEditText2.eraseAllCharacters(true);
+        Drawable drawable = this.backgroundDrawable;
+        if (drawable instanceof MotionBackgroundDrawable) {
+            ((MotionBackgroundDrawable) drawable).switchToPrevPosition(true);
+        }
         return true;
     }
 }

@@ -12,6 +12,8 @@ import androidx.annotation.NonNull;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.broadcast.RtmpStreamPlayer;
 import org.telegram.ui.Stories.RtmpLivePlayer;
+import org.telegram.ui.Opexgram.bj;
+import org.telegram.tgnet.ConnectionsManager;
 
 /**
  * A plain TextureView an {@link RtmpLivePlayer} renders into. It measures itself to the
@@ -159,5 +161,21 @@ public class LiveStreamTextureView extends TextureView implements RtmpStreamPlay
 
     private void updateWatched() {
         watched = isAttachedToWindow() && getWindowVisibility() == View.VISIBLE && isShown();
+    }
+
+
+public static void b(org.telegram.ui.Stories.recorder.LiveStreamTextureView p0, int p1, int p2) {
+        p0.lambda$onVideoSizeChanged$0(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$onVideoSizeChanged$0(int i, int i2) {
+        if (this.videoWidth == i && this.videoHeight == i2) {
+            return;
+        }
+        this.videoWidth = i;
+        this.videoHeight = i2;
+        requestLayout();
+        this.listener.onVideoSizeChanged();
     }
 }

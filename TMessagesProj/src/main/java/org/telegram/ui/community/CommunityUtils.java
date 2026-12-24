@@ -50,6 +50,14 @@ import org.telegram.ui.community.sheet.CommunityAddOptionsSheet;
 import java.util.ArrayList;
 import java.util.List;
 import org.telegram.ui.Opexgram.ax0;
+import android.text.SpannableStringBuilder;
+import org.telegram.ui.Opexgram.g70;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.n;
+import org.telegram.ui.Opexgram.n10;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.zw0;
 
 public class CommunityUtils {
     public static final boolean COLLAPSED_SUPPORT = true;
@@ -802,5 +810,30 @@ public class CommunityUtils {
 
         public static /* synthetic */ void lambda$showChatsToAddSheet$3(BaseFragment baseFragment, TLRPC.Chat chat, int i, TLRPC.Chat chat2) {
         baseFragment.showDialog(new CommunityAddOptionsSheet(baseFragment.getContext(), chat, -chat2.id, new ax0((Object) baseFragment, i, (Object) chat2, (Object) chat, (byte) 0)));
+    }
+
+
+public static void f(org.telegram.ui.ActionBar.AlertDialog[] p0, org.telegram.ui.ActionBar.BaseFragment p1, int p2, org.telegram.tgnet.TLRPC.Chat p3, java.util.ArrayList p4, org.telegram.tgnet.TLRPC.TL_error p5) {
+        org.telegram.ui.community.CommunityUtils.lambda$showChatsToAddToCommunity$0(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$showChatsToAddToCommunity$0(AlertDialog[] alertDialogArr, BaseFragment baseFragment, int i, TLRPC.Chat chat, ArrayList arrayList, TLRPC.TL_error tL_error) {
+        AlertDialog alertDialog = alertDialogArr[0];
+        if (alertDialog != null) {
+            alertDialog.dismiss();
+            alertDialogArr[0] = null;
+        }
+        if (tL_error != null) {
+            BulletinFactory.of(baseFragment).showForError(tL_error);
+            return;
+        }
+        if (arrayList != null) {
+            if (!arrayList.isEmpty()) {
+                showChatsToAddSheet(baseFragment, i, chat, arrayList);
+                return;
+            }
+            x93.t(R.string.CommunityNoChatsToAdd, BulletinFactory.of(baseFragment), R.raw.info);
+        }
     }
 }

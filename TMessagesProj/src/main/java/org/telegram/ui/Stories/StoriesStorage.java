@@ -1064,4 +1064,25 @@ public static void n(org.telegram.ui.Stories.StoriesStorage p0, java.util.ArrayL
             this.storage.checkSQLException(th);
         }
     }
+
+
+public void lambda$updateStoryItem$7(long p0, org.telegram.tgnet.tl.TL_stories.StoryItem p1) {
+        this.updateStoryItemInternal(p0, p1);
+    }
+
+
+public static void i(org.telegram.ui.Stories.StoriesStorage p0, long p1) {
+        p0.lambda$deleteAllUserStories$18(p1);
+    }
+
+
+    public /* synthetic */ void lambda$deleteAllUserStories$18(long j) {
+        SQLiteDatabase database = this.storage.getDatabase();
+        try {
+            Locale locale = Locale.US;
+            database.executeFast("DELETE FROM stories WHERE dialog_id = " + j).stepThis().dispose();
+        } catch (Throwable th) {
+            this.storage.checkSQLException(th);
+        }
+    }
 }

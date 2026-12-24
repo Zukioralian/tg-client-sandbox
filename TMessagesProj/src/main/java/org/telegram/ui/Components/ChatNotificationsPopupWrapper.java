@@ -564,4 +564,32 @@ public static void k(org.telegram.ui.Components.ItemOptions p0, org.telegram.ui.
 public static void i(org.telegram.ui.Components.ChatNotificationsPopupWrapper.Callback p0) {
         org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$new$8(p0);
     }
+
+
+public static void q(int p0, int p1, org.telegram.ui.Components.ChatNotificationsPopupWrapper.Callback p2) {
+        org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$new$4(p0, p1, p2);
+    }
+
+
+public static void b(int p0, int p1, org.telegram.messenger.Utilities.Callback p2) {
+        org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$addAsItemOptions$14(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$new$4(int i, int i2, Callback callback) {
+        if (i != 0) {
+            SharedPreferences notificationsSettings = MessagesController.getNotificationsSettings(i2);
+            notificationsSettings.edit().putInt("last_selected_mute_until_time", i).putInt("last_selected_mute_until_time2", notificationsSettings.getInt("last_selected_mute_until_time", 0)).apply();
+        }
+        callback.muteFor(i);
+    }
+
+
+    public static /* synthetic */ void lambda$addAsItemOptions$14(int i, int i2, Utilities.Callback callback) {
+        if (i != 0) {
+            SharedPreferences notificationsSettings = MessagesController.getNotificationsSettings(i2);
+            notificationsSettings.edit().putInt("last_selected_mute_until_time", i).putInt("last_selected_mute_until_time2", notificationsSettings.getInt("last_selected_mute_until_time", 0)).apply();
+        }
+        callback.run(Integer.valueOf(i));
+    }
 }

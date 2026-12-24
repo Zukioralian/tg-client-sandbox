@@ -27,6 +27,10 @@ import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.voip.VoIPService;
 
 import java.util.concurrent.CountDownLatch;
+import org.telegram.ui.Opexgram.bj;
+import org.telegram.ui.Opexgram.h66;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.messenger.voip.render.VoIPGlGenericDrawer;
 
 public class TextureViewRenderer extends TextureView
         implements TextureView.SurfaceTextureListener, VideoSink, RendererCommon.RendererEvents {
@@ -722,5 +726,19 @@ public class TextureViewRenderer extends TextureView
 
     public void setMaxTextureSize(int maxTextureSize) {
         this.maxTextureSize = maxTextureSize;
+    }
+
+
+public static void a(org.telegram.messenger.voip.render.TextureViewRenderer p0, int p1, int p2) {
+        p0.lambda$updateVideoSizes$1(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$updateVideoSizes$1(int i, int i2) {
+        this.updateScreenRunnable = null;
+        this.rotatedFrameWidth = i;
+        this.rotatedFrameHeight = i2;
+        updateSurfaceSize();
+        requestLayout();
     }
 }

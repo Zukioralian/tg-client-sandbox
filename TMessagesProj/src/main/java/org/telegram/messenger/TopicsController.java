@@ -32,6 +32,23 @@ import java.util.List;
 import java.util.Locale;
 import org.telegram.ui.Opexgram.dt3;
 import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.d20;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.fj1;
+import org.telegram.ui.Opexgram.k11;
+import org.telegram.ui.Opexgram.mo;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.oj5;
+import org.telegram.ui.Opexgram.w66;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wa3;
+import org.telegram.ui.Opexgram.yz4;
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.function.Consumer;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.TopicsController;
+import org.telegram.messenger.Utilities;
 
 public class TopicsController extends BaseController {
 
@@ -1604,6 +1621,20 @@ public class TopicsController extends BaseController {
         }
         if (arrayList2 != null) {
             reloadTopics(j, arrayList2, null);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$pinTopic$24(BaseFragment baseFragment, long j, ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error != null) {
+            if (!"PINNED_TOO_MUCH".equals(tL_error.text)) {
+                if ("PINNED_TOPIC_NOT_MODIFIED".equals(tL_error.text)) {
+                    reloadTopics(j, false);
+                }
+            } else if (baseFragment != null) {
+                applyPinnedOrder(j, arrayList);
+                AndroidUtilities.runOnUIThread(new d86(this, baseFragment, (byte) 16));
+            }
         }
     }
 }

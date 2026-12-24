@@ -10927,4 +10927,49 @@ public static void s1(org.telegram.ui.GroupCallActivity p0, int p1, boolean p2, 
         editTextBoldCursor.requestFocus();
         AndroidUtilities.showKeyboard(editTextBoldCursor);
     }
+
+
+public static void j1(org.telegram.ui.GroupCallActivity p0, long p1) {
+        p0.lambda$processSelectedOption$70(p1);
+    }
+
+
+public static void T0(org.telegram.ui.GroupCallActivity p0, org.telegram.tgnet.TLObject p1, int p2, boolean p3) {
+        p0.lambda$getLink$58(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$processSelectedOption$70(long j) {
+        inviteUserToCall(j, false);
+    }
+
+
+    public /* synthetic */ void lambda$getLink$58(TLObject tLObject, int i, boolean z) {
+        boolean z2 = tLObject instanceof TL_phone.exportedGroupCallInvite;
+        String[] strArr = this.invites;
+        if (z2) {
+            strArr[i] = ((TL_phone.exportedGroupCallInvite) tLObject).link;
+        } else {
+            strArr[i] = "";
+        }
+        for (int i2 = 0; i2 < 2; i2++) {
+            String str = this.invites[i2];
+            if (str == null) {
+                return;
+            }
+            if (str.length() == 0) {
+                this.invites[i2] = null;
+            }
+        }
+        if (!z && canManageCall() && !this.call.call.join_muted) {
+            this.invites[0] = null;
+        }
+        String[] strArr2 = this.invites;
+        if (strArr2[0] != null || strArr2[1] != null || !ChatObject.isPublic(this.currentChat)) {
+            String[] strArr3 = this.invites;
+            openShareAlert(false, strArr3[0], strArr3[1], z);
+            return;
+        }
+        openShareAlert(true, null, this.accountInstance.getMessagesController().linkPrefix + "/" + ChatObject.getPublicUsername(this.currentChat), z);
+    }
 }

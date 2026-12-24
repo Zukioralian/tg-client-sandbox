@@ -266,4 +266,60 @@ public class CreateGroupCallSheet extends BottomSheetWithRecyclerListView {
 public static void m0(org.telegram.ui.CreateGroupCallSheet p0, org.telegram.tgnet.TLRPC.Updates p1) {
         p0.lambda$createCall$4(p1);
     }
+
+
+public static void q0(java.util.HashSet p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.CreateGroupCallSheet p3, org.telegram.ui.Stories.recorder.ButtonWithCounterView p4, boolean p5) {
+        p0.lambda$createCall$5(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$createCall$5(TLObject tLObject, ButtonWithCounterView buttonWithCounterView, boolean z, HashSet hashSet, TLRPC.TL_error tL_error) {
+        if (!(tLObject instanceof TLRPC.Updates)) {
+            if (!(tLObject instanceof TL_phone.groupCall)) {
+                if (tL_error != null) {
+                    BulletinFactory.of(this.topBulletinContainer, this.resourcesProvider).showForError(tL_error);
+                    return;
+                }
+                return;
+            }
+            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(groupcall.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(groupcall.chats, false);
+            if (LaunchActivity.instance == null) {
+                this.creatingCall = false;
+                buttonWithCounterView.setLoading(false);
+                return;
+            }
+            TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
+            TLRPC.GroupCall groupCall = groupcall.call;
+            tL_inputGroupCall.id = groupCall.id;
+            tL_inputGroupCall.access_hash = groupCall.access_hash;
+            lambda$new$0();
+            VoIPHelper.joinConference(LaunchActivity.instance, this.currentAccount, tL_inputGroupCall, z, groupcall.call, hashSet);
+            return;
+        }
+        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        MessagesController.getInstance(this.currentAccount).putUsers(updates.users, false);
+        MessagesController.getInstance(this.currentAccount).putChats(updates.chats, false);
+        ArrayList findUpdates = MessagesController.findUpdates(updates, TL_update.TL_updateGroupCall.class);
+        int size = findUpdates.size();
+        TLRPC.GroupCall groupCall2 = null;
+        int i = 0;
+        while (i < size) {
+            Object obj = findUpdates.get(i);
+            i++;
+            groupCall2 = ((TL_update.TL_updateGroupCall) obj).call;
+        }
+        Utilities.stageQueue.postRunnable(new js0(this, updates, (byte) 22));
+        if (groupCall2 == null || LaunchActivity.instance == null) {
+            this.creatingCall = false;
+            buttonWithCounterView.setLoading(false);
+            return;
+        }
+        TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
+        tL_inputGroupCall2.id = groupCall2.id;
+        tL_inputGroupCall2.access_hash = groupCall2.access_hash;
+        lambda$new$0();
+        VoIPHelper.joinConference(LaunchActivity.instance, this.currentAccount, tL_inputGroupCall2, z, groupCall2, hashSet);
+    }
 }

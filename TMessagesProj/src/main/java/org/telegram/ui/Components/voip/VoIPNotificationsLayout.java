@@ -39,6 +39,9 @@ import org.telegram.ui.Components.StaticLayoutEx;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import android.util.Property;
+import org.telegram.ui.Opexgram.gr6;
+import org.telegram.ui.Opexgram.of4;
 
 @SuppressLint("ViewConstructor")
 public class VoIPNotificationsLayout extends LinearLayout {
@@ -289,5 +292,16 @@ public class VoIPNotificationsLayout extends LinearLayout {
 
     public void setOnViewsUpdated(Runnable onViewsUpdated) {
         this.onViewsUpdated = onViewsUpdated;
+    }
+
+
+public static void a(org.telegram.ui.Components.voip.VoIPNotificationsLayout p0) {
+        p0.lambda$lock$0();
+    }
+
+
+    public /* synthetic */ void lambda$lock$0() {
+        this.lockAnimation = false;
+        runDelayed();
     }
 }

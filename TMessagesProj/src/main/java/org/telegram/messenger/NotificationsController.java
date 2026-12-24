@@ -6872,4 +6872,247 @@ public static void E(org.telegram.messenger.NotificationsController p0, org.tele
             setBadge(getTotalAllUnreadCount());
         }
     }
+
+
+public static void C(org.telegram.messenger.NotificationsController p0, java.util.ArrayList p1, org.telegram.ui.Opexgram.m33 p2, java.util.ArrayList p3, java.util.Collection p4) {
+        p0.lambda$processLoadedUnreadMessages$34(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$processLoadedUnreadMessages$34(ArrayList arrayList, m33 m33Var, ArrayList arrayList2, Collection collection) {
+        MessageObject messageObject;
+        boolean isGlobalNotificationsEnabled;
+        long j;
+        SharedPreferences sharedPreferences;
+        int i;
+        boolean isGlobalNotificationsEnabled2;
+        SharedPreferences sharedPreferences2;
+        int i2;
+        long j2;
+        TLRPC.MessageFwdHeader messageFwdHeader;
+        long j3;
+        int i3;
+        TLRPC.Message message;
+        long j4;
+        long j5;
+        TLRPC.Message message2;
+        boolean z;
+        NotificationsController notificationsController = this;
+        notificationsController.pushDialogs.b();
+        notificationsController.pushMessages.clear();
+        notificationsController.pushMessagesDict.b();
+        notificationsController.storyPushMessages.clear();
+        notificationsController.storyPushMessagesDict.b();
+        boolean z2 = false;
+        notificationsController.total_unread_count = 0;
+        notificationsController.personalCount = 0;
+        SharedPreferences notificationsSettings = notificationsController.getAccountInstance().getNotificationsSettings();
+        m33 m33Var2 = new m33();
+        long j6 = 0;
+        if (arrayList != null) {
+            int i4 = 0;
+            while (i4 < arrayList.size()) {
+                TLRPC.Message message3 = (TLRPC.Message) arrayList.get(i4);
+                if (message3 != null && ((messageFwdHeader = message3.fwd_from) == null || !messageFwdHeader.imported)) {
+                    TLRPC.MessageAction messageAction = message3.action;
+                    if (!(messageAction instanceof TLRPC.TL_messageActionSetMessagesTTL) && (!message3.silent || (!(messageAction instanceof TLRPC.TL_messageActionContactSignUp) && !(messageAction instanceof TLRPC.TL_messageActionUserJoined)))) {
+                        long j7 = message3.peer_id.channel_id;
+                        if (j7 != j6) {
+                            j3 = -j7;
+                            j2 = j6;
+                        } else {
+                            j3 = j6;
+                            j2 = j3;
+                        }
+                        SparseArray sparseArray = (SparseArray) notificationsController.pushMessagesDict.f(j3);
+                        if (sparseArray == null || sparseArray.indexOfKey(message3.id) < 0) {
+                            MessageObject messageObject2 = new MessageObject(notificationsController.currentAccount, message3, z2, z2);
+                            if (notificationsController.isPersonalMessage(messageObject2)) {
+                                notificationsController.personalCount++;
+                            }
+                            long dialogId = messageObject2.getDialogId();
+                            long topicId = MessageObject.getTopicId(notificationsController.currentAccount, messageObject2.messageOwner, getMessagesController().isForum(messageObject2));
+                            if (messageObject2.messageOwner.mentioned) {
+                                i3 = i4;
+                                message = message3;
+                                j4 = messageObject2.getFromChatId();
+                            } else {
+                                i3 = i4;
+                                message = message3;
+                                j4 = dialogId;
+                            }
+                            int h = m33Var2.h(j4);
+                            if (h < 0 || topicId != j2) {
+                                i2 = i3;
+                                j5 = j3;
+                                TLRPC.Message message4 = message;
+                                notificationsController = this;
+                                int notifyOverride = notificationsController.getNotifyOverride(notificationsSettings, j4, topicId);
+                                boolean isGlobalNotificationsEnabled3 = notifyOverride == -1 ? notificationsController.isGlobalNotificationsEnabled(j4, messageObject2.isReactionPush, messageObject2.isStoryReactionPush) : notifyOverride != 2;
+                                message2 = message4;
+                                m33Var2.k(j4, Boolean.valueOf(isGlobalNotificationsEnabled3));
+                                z = isGlobalNotificationsEnabled3;
+                            } else {
+                                z = ((Boolean) m33Var2.n(h)).booleanValue();
+                                i2 = i3;
+                                j5 = j3;
+                                message2 = message;
+                                notificationsController = this;
+                            }
+                            sharedPreferences2 = notificationsSettings;
+                            if (z) {
+                                long j8 = j4;
+                                if (j8 != notificationsController.openedDialogId || !ApplicationLoader.isScreenOn) {
+                                    if (sparseArray == null) {
+                                        sparseArray = new SparseArray();
+                                        notificationsController.pushMessagesDict.k(j5, sparseArray);
+                                    }
+                                    sparseArray.put(message2.id, messageObject2);
+                                    notificationsController.appendMessage(messageObject2);
+                                    if (dialogId != j8) {
+                                        Integer num = (Integer) notificationsController.pushDialogsOverrideMention.f(dialogId);
+                                        notificationsController.pushDialogsOverrideMention.k(dialogId, Integer.valueOf(num == null ? 1 : num.intValue() + 1));
+                                    }
+                                }
+                            }
+                        } else {
+                            sharedPreferences2 = notificationsSettings;
+                            i2 = i4;
+                        }
+                        i4 = i2 + 1;
+                        notificationsSettings = sharedPreferences2;
+                        j6 = j2;
+                        z2 = false;
+                    }
+                }
+                sharedPreferences2 = notificationsSettings;
+                i2 = i4;
+                j2 = j6;
+                i4 = i2 + 1;
+                notificationsSettings = sharedPreferences2;
+                j6 = j2;
+                z2 = false;
+            }
+        }
+        SharedPreferences sharedPreferences3 = notificationsSettings;
+        long j9 = j6;
+        int i5 = 0;
+        while (i5 < m33Var.m()) {
+            long j10 = m33Var.j(i5);
+            int h2 = m33Var2.h(j10);
+            if (h2 >= 0) {
+                isGlobalNotificationsEnabled2 = ((Boolean) m33Var2.n(h2)).booleanValue();
+                sharedPreferences = sharedPreferences3;
+                i = 0;
+            } else {
+                sharedPreferences = sharedPreferences3;
+                int notifyOverride2 = notificationsController.getNotifyOverride(sharedPreferences, j10, 0L);
+                i = 0;
+                isGlobalNotificationsEnabled2 = notifyOverride2 == -1 ? notificationsController.isGlobalNotificationsEnabled(j10, false, false) : notifyOverride2 != 2;
+                m33Var2.k(j10, Boolean.valueOf(isGlobalNotificationsEnabled2));
+            }
+            if (isGlobalNotificationsEnabled2) {
+                Integer num2 = (Integer) m33Var.n(i5);
+                int intValue = num2.intValue();
+                notificationsController.pushDialogs.k(j10, num2);
+                if (!notificationsController.getMessagesController().isCommunity(j10)) {
+                    boolean isForum = notificationsController.getMessagesController().isForum(j10);
+                    int i6 = notificationsController.total_unread_count;
+                    if (isForum) {
+                        notificationsController.total_unread_count = i6 + (intValue > 0 ? 1 : i);
+                    } else {
+                        notificationsController.total_unread_count = i6 + intValue;
+                    }
+                }
+            }
+            i5++;
+            sharedPreferences3 = sharedPreferences;
+        }
+        SharedPreferences sharedPreferences4 = sharedPreferences3;
+        if (arrayList2 != null) {
+            for (int i7 = 0; i7 < arrayList2.size(); i7++) {
+                MessageObject messageObject3 = (MessageObject) arrayList2.get(i7);
+                int id = messageObject3.getId();
+                if (notificationsController.pushMessagesDict.h(id) < 0) {
+                    if (notificationsController.isPersonalMessage(messageObject3)) {
+                        notificationsController.personalCount++;
+                    }
+                    long dialogId2 = messageObject3.getDialogId();
+                    long topicId2 = MessageObject.getTopicId(notificationsController.currentAccount, messageObject3.messageOwner, notificationsController.getMessagesController().isForum(messageObject3));
+                    TLRPC.Message message5 = messageObject3.messageOwner;
+                    long j11 = message5.random_id;
+                    long fromChatId = message5.mentioned ? messageObject3.getFromChatId() : dialogId2;
+                    int h3 = m33Var2.h(fromChatId);
+                    if (h3 < 0 || topicId2 != j9) {
+                        int notifyOverride3 = notificationsController.getNotifyOverride(sharedPreferences4, fromChatId, topicId2);
+                        messageObject = messageObject3;
+                        isGlobalNotificationsEnabled = notifyOverride3 == -1 ? notificationsController.isGlobalNotificationsEnabled(fromChatId, messageObject.isReactionPush, messageObject.isStoryReactionPush) : notifyOverride3 != 2;
+                        m33Var2.k(fromChatId, Boolean.valueOf(isGlobalNotificationsEnabled));
+                    } else {
+                        isGlobalNotificationsEnabled = ((Boolean) m33Var2.n(h3)).booleanValue();
+                        messageObject = messageObject3;
+                    }
+                    if (isGlobalNotificationsEnabled && (fromChatId != notificationsController.openedDialogId || !ApplicationLoader.isScreenOn)) {
+                        if (id != 0) {
+                            if (messageObject.isStoryReactionPush) {
+                                j = messageObject.getDialogId();
+                            } else {
+                                long j12 = messageObject.messageOwner.peer_id.channel_id;
+                                j = j12 != j9 ? -j12 : j9;
+                            }
+                            SparseArray sparseArray2 = (SparseArray) notificationsController.pushMessagesDict.f(j);
+                            if (sparseArray2 == null) {
+                                sparseArray2 = new SparseArray();
+                                notificationsController.pushMessagesDict.k(j, sparseArray2);
+                            }
+                            sparseArray2.put(id, messageObject);
+                        } else if (j11 != j9) {
+                            notificationsController.fcmRandomMessagesDict.k(j11, messageObject);
+                        }
+                        notificationsController.appendMessage(messageObject);
+                        if (dialogId2 != fromChatId) {
+                            Integer num3 = (Integer) notificationsController.pushDialogsOverrideMention.f(dialogId2);
+                            notificationsController.pushDialogsOverrideMention.k(dialogId2, Integer.valueOf(num3 == null ? 1 : num3.intValue() + 1));
+                        }
+                        Integer num4 = (Integer) notificationsController.pushDialogs.f(fromChatId);
+                        int intValue2 = num4 != null ? num4.intValue() + 1 : 1;
+                        if (!notificationsController.getMessagesController().isCommunity(fromChatId)) {
+                            if (notificationsController.getMessagesController().isForum(fromChatId)) {
+                                if (num4 != null) {
+                                    notificationsController.total_unread_count -= num4.intValue() > 0 ? 1 : 0;
+                                }
+                                notificationsController.total_unread_count += intValue2 > 0 ? 1 : 0;
+                            } else {
+                                if (num4 != null) {
+                                    notificationsController.total_unread_count -= num4.intValue();
+                                }
+                                notificationsController.total_unread_count += intValue2;
+                            }
+                        }
+                        notificationsController.pushDialogs.k(fromChatId, Integer.valueOf(intValue2));
+                    }
+                }
+            }
+        }
+        if (collection != null) {
+            Iterator it = collection.iterator();
+            while (it.hasNext()) {
+                StoryNotification storyNotification = (StoryNotification) it.next();
+                long j13 = storyNotification.dialogId;
+                StoryNotification storyNotification2 = (StoryNotification) notificationsController.storyPushMessagesDict.f(j13);
+                if (storyNotification2 != null) {
+                    storyNotification2.dateByIds.putAll(storyNotification.dateByIds);
+                } else {
+                    notificationsController.storyPushMessages.add(storyNotification);
+                    notificationsController.storyPushMessagesDict.k(j13, storyNotification);
+                }
+            }
+            Collections.sort(notificationsController.storyPushMessages, Comparator$CC.comparingLong(new gc((byte) 3)));
+        }
+        AndroidUtilities.runOnUIThread(new h34(notificationsController, notificationsController.pushDialogs.m(), (byte) 7));
+        notificationsController.showOrUpdateNotification(SystemClock.elapsedRealtime() / 1000 < 60);
+        if (notificationsController.showBadgeNumber) {
+            notificationsController.setBadge(notificationsController.getTotalAllUnreadCount());
+        }
+    }
 }

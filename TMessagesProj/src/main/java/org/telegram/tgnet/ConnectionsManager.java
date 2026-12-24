@@ -1728,4 +1728,32 @@ public static void g(java.util.concurrent.Executor p0, org.telegram.messenger.Ut
         public static /* synthetic */ void lambda$onUpdateConfig$22(int i, TLRPC.TL_config tL_config) {
         AccountInstance.getInstance(i).getMessagesController().updateConfig(tL_config);
     }
+
+
+public static void h(org.telegram.tgnet.ConnectionsManager p0, boolean p1) {
+        p0.lambda$setIsUpdating$23(p1);
+    }
+
+
+public static void s(org.telegram.tgnet.ConnectionsManager p0, java.lang.Runnable p1, int p2, boolean p3) {
+        p0.lambda$cancelRequest$11(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$setIsUpdating$23(boolean z) {
+        if (this.isUpdating != z) {
+            this.isUpdating = z;
+            if (this.connectionState == 3) {
+                AccountInstance.getInstance(this.currentAccount).getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didUpdateConnectionState, new Object[0]);
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$cancelRequest$11(Runnable runnable, int i, boolean z) {
+        if (runnable != null) {
+            listenCancel(i, new a01(runnable, (byte) 0));
+        }
+        native_cancelRequest(this.currentAccount, i, z);
+    }
 }

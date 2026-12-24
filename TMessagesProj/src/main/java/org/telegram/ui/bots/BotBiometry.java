@@ -548,4 +548,16 @@ public static void b(int p0, java.util.ArrayList p1, java.util.HashMap p2, org.t
     public static /* synthetic */ void lambda$getBots$4(int i, ArrayList arrayList, HashMap hashMap, Utilities.Callback callback) {
         AndroidUtilities.runOnUIThread(new pz(MessagesStorage.getInstance(i).getUsers(arrayList), hashMap, callback));
     }
+
+
+    public static /* synthetic */ void lambda$getBots$3(ArrayList arrayList, HashMap hashMap, Utilities.Callback callback) {
+        ArrayList arrayList2 = new ArrayList();
+        int i = 0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            TLRPC.User user = (TLRPC.User) arrayList.get(i2);
+            Boolean bool = (Boolean) hashMap.get(Long.valueOf(user.id));
+            arrayList2.add(new Bot(user, bool == null || !bool.booleanValue(), i));
+        }
+        callback.run(arrayList2);
+    }
 }

@@ -120,6 +120,7 @@ import org.telegram.ui.Opexgram.rq5;
 import org.telegram.ui.Opexgram.ub2;
 import org.telegram.ui.Components.EditTextCaption;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.Opexgram.zi;
 
 public class PhotoPickerActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2044,5 +2045,80 @@ public static void i(org.telegram.ui.PhotoPickerActivity p0, java.lang.String p1
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.PhotoPickerActivity.lambda$searchImages$12(java.lang.String, int, org.telegram.tgnet.TLObject, boolean, org.telegram.tgnet.TLRPC$User):void");
+    }
+
+
+    public /* synthetic */ boolean lambda$createView$9(View view) {
+        ChatActivity chatActivity = this.chatActivity;
+        if (chatActivity != null && this.maxSelectedPhotos != 1) {
+            chatActivity.getCurrentChat();
+            TLRPC.User currentUser = this.chatActivity.getCurrentUser();
+            if (this.sendPopupLayout == null) {
+                ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout = new ActionBarPopupWindow.ActionBarPopupWindowLayout(getParentActivity());
+                this.sendPopupLayout = actionBarPopupWindowLayout;
+                actionBarPopupWindowLayout.setAnimationEnabled(false);
+                this.sendPopupLayout.setOnTouchListener(new View.OnTouchListener() { // from class: org.telegram.ui.PhotoPickerActivity.14
+                    private Rect popupRect = new Rect();
+
+                    @Override // android.view.View.OnTouchListener
+                    public boolean onTouch(View view2, MotionEvent motionEvent) {
+                        if (motionEvent.getActionMasked() != 0 || PhotoPickerActivity.this.sendPopupWindow == null || !PhotoPickerActivity.this.sendPopupWindow.isShowing()) {
+                            return false;
+                        }
+                        view2.getHitRect(this.popupRect);
+                        if (this.popupRect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                            return false;
+                        }
+                        PhotoPickerActivity.this.sendPopupWindow.dismiss();
+                        return false;
+                    }
+                });
+                this.sendPopupLayout.setDispatchKeyEventListener(new hv4(this, (byte) 4));
+                this.sendPopupLayout.setShownFromBottom(false);
+                this.itemCells = new ActionBarMenuSubItem[2];
+                int i = 0;
+                while (i < 2) {
+                    if ((i != 0 || this.chatActivity.canScheduleMessage()) && (i != 1 || !UserObject.isUserSelf(currentUser))) {
+                        this.itemCells[i] = new ActionBarMenuSubItem(getParentActivity(), i == 0, i == 1);
+                        if (i == 0) {
+                            boolean isUserSelf = UserObject.isUserSelf(currentUser);
+                            ActionBarMenuSubItem[] actionBarMenuSubItemArr = this.itemCells;
+                            if (isUserSelf) {
+                                actionBarMenuSubItemArr[i].setTextAndIcon(LocaleController.getString(R.string.SetReminder), R.drawable.msg_calendar2);
+                            } else {
+                                actionBarMenuSubItemArr[i].setTextAndIcon(LocaleController.getString(R.string.ScheduleMessage), R.drawable.msg_calendar2);
+                            }
+                        } else {
+                            this.itemCells[i].setTextAndIcon(LocaleController.getString(R.string.SendWithoutSound), R.drawable.input_notify_off);
+                        }
+                        this.itemCells[i].setMinimumWidth(AndroidUtilities.dp(196.0f));
+                        this.sendPopupLayout.addView((View) this.itemCells[i], LayoutHelper.createLinear(-1, 48));
+                        this.itemCells[i].setOnClickListener(new org.telegram.ui.Opexgram.e7(this, i, (byte) 25));
+                    }
+                    i++;
+                }
+                this.sendPopupLayout.setupRadialSelectors(Theme.getColor(this.selectorKey));
+                ActionBarPopupWindow actionBarPopupWindow = new ActionBarPopupWindow(this.sendPopupLayout, -2, -2);
+                this.sendPopupWindow = actionBarPopupWindow;
+                actionBarPopupWindow.setAnimationEnabled(false);
+                this.sendPopupWindow.setAnimationStyle(R.style.PopupContextAnimation2);
+                this.sendPopupWindow.setOutsideTouchable(true);
+                this.sendPopupWindow.setClippingEnabled(true);
+                this.sendPopupWindow.setInputMethodMode(2);
+                this.sendPopupWindow.setSoftInputMode(0);
+                this.sendPopupWindow.getContentView().setFocusableInTouchMode(true);
+            }
+            this.sendPopupLayout.measure(View.MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(1000.0f), TLObject.FLAG_31));
+            this.sendPopupWindow.setFocusable(true);
+            int[] iArr = new int[2];
+            view.getLocationInWindow(iArr);
+            this.sendPopupWindow.showAtLocation(view, 51, AndroidUtilities.dp(8.0f) + ((view.getMeasuredWidth() + iArr[0]) - this.sendPopupLayout.getMeasuredWidth()), (iArr[1] - this.sendPopupLayout.getMeasuredHeight()) - AndroidUtilities.dp(2.0f));
+            this.sendPopupWindow.dimBehind();
+            try {
+                view.performHapticFeedback(3, 2);
+            } catch (Exception unused) {
+            }
+        }
+        return false;
     }
 }

@@ -853,4 +853,15 @@ public static void w(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
             MessagesController.getInstance(i).lambda$processUpdates$396((TLRPC.TL_updates) tLObject, false);
         }
     }
+
+
+public static void n(android.app.Activity p0, int p1, org.telegram.tgnet.TLRPC.InputGroupCall p2, boolean p3, org.telegram.tgnet.TLRPC.GroupCall p4, java.util.HashSet p5) {
+        org.telegram.ui.Components.voip.VoIPHelper.lambda$joinConference$4(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$joinConference$4(Activity activity, int i, TLRPC.InputGroupCall inputGroupCall, boolean z, TLRPC.GroupCall groupCall, HashSet hashSet) {
+        lastCallTime = 0L;
+        joinConference(activity, i, inputGroupCall, z, groupCall, hashSet);
+    }
 }

@@ -56,6 +56,7 @@ import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.yz2;
 import org.telegram.ui.Opexgram.n20;
 import org.telegram.ui.Opexgram.wr2;
+import org.telegram.ui.Opexgram.pq0;
 
 @SuppressLint("MissingPermission")
 public class LocationController extends BaseController implements NotificationCenter.NotificationCenterDelegate, ILocationServiceProvider.IAPIConnectionCallbacks, ILocationServiceProvider.IAPIOnConnectionFailedListener {
@@ -1528,7 +1529,7 @@ public class LocationController extends BaseController implements NotificationCe
 
     public /* synthetic */ void lambda$update$8(SharingLocationInfo sharingLocationInfo) {
         this.sharingLocationsUI.remove(sharingLocationInfo);
-        this.sharingLocationsMapUI.l(sharingLocationInfo.did);
+        this.sharingLocationsMapUI.remove(sharingLocationInfo.did);
         if (this.sharingLocationsUI.isEmpty()) {
             stopService();
         }
@@ -1537,7 +1538,7 @@ public class LocationController extends BaseController implements NotificationCe
 
 
     public /* synthetic */ void lambda$loadLiveLocations$25(long j, TLObject tLObject) {
-        this.cacheRequests.e(j);
+        this.cacheRequests.delete(j);
         TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
         int i = 0;
         while (i < messages_messages.messages.size()) {
@@ -1550,7 +1551,7 @@ public class LocationController extends BaseController implements NotificationCe
         getMessagesStorage().putUsersAndChats(messages_messages.users, messages_messages.chats, true, true);
         getMessagesController().putUsers(messages_messages.users, false);
         getMessagesController().putChats(messages_messages.chats, false);
-        this.locationsCache.k(j, messages_messages.messages);
+        this.locationsCache.put(j, messages_messages.messages);
         NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsCacheChanged, Long.valueOf(j), Integer.valueOf(this.currentAccount));
     }
 
@@ -1560,7 +1561,7 @@ public class LocationController extends BaseController implements NotificationCe
         if (tL_error != null) {
             if (tL_error.text.equals("MESSAGE_ID_INVALID")) {
                 this.sharingLocations.remove(sharingLocationInfo);
-                this.sharingLocationsMap.l(sharingLocationInfo.did);
+                this.sharingLocationsMap.remove(sharingLocationInfo.did);
                 saveSharingLocation(sharingLocationInfo, 1);
                 this.requests.delete(iArr[0]);
                 AndroidUtilities.runOnUIThread(new b03(this, sharingLocationInfo, b));
@@ -1591,10 +1592,49 @@ public class LocationController extends BaseController implements NotificationCe
 
     public /* synthetic */ void lambda$removeSharingLocation$20(SharingLocationInfo sharingLocationInfo) {
         this.sharingLocationsUI.remove(sharingLocationInfo);
-        this.sharingLocationsMapUI.l(sharingLocationInfo.did);
+        this.sharingLocationsMapUI.remove(sharingLocationInfo.did);
         if (this.sharingLocationsUI.isEmpty()) {
             stopService();
         }
         NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsChanged, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$setProximityLocation$12(int i, long j) {
+        try {
+            SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("UPDATE sharing_locations SET proximity = ? WHERE uid = ?");
+            executeFast.requery();
+            executeFast.bindInteger(1, i);
+            executeFast.bindLong(2, j);
+            executeFast.step();
+            executeFast.dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+public static void z(org.telegram.messenger.LocationController p0, boolean p1) {
+        p0.lambda$startFusedLocationRequest$5(p1);
+    }
+
+
+    public /* synthetic */ void lambda$startFusedLocationRequest$5(boolean z) {
+        if (!z) {
+            this.servicesAvailable = Boolean.FALSE;
+        }
+        if (this.sharingLocations.isEmpty()) {
+            return;
+        }
+        if (!z) {
+            start();
+            return;
+        }
+        try {
+            ApplicationLoader.getLocationServiceProvider().getLastLocation(new zz2(this, (byte) 0));
+            ApplicationLoader.getLocationServiceProvider().requestLocationUpdates(this.locationRequest, this.fusedLocationListener);
+        } catch (Throwable th) {
+            FileLog.e(th);
+        }
     }
 }

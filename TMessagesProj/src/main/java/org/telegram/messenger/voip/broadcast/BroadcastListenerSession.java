@@ -222,4 +222,14 @@ public final class BroadcastListenerSession implements BroadcastController.Host 
         this.controller.stop();
         this.thread.quitSafely();
     }
+
+
+public static void c(org.telegram.messenger.voip.broadcast.BroadcastListenerSession p0, boolean p1) {
+        p0.lambda$setNetworkClass$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$setNetworkClass$0(boolean z) {
+        this.controller.setNetworkClass(!z ? 1 : 0);
+    }
 }

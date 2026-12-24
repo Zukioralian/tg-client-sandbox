@@ -29,6 +29,34 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import android.icu.util.ULocale;
+import android.os.Build;
+import org.telegram.ui.Opexgram.dw;
+import org.telegram.ui.Opexgram.e40;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.pi1;
+import org.telegram.ui.Opexgram.ti1;
+import org.telegram.ui.Opexgram.ui1;
+import org.telegram.ui.Opexgram.v8;
+import org.telegram.ui.Opexgram.w1;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y9;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.concurrent.Callable;
+import java.util.concurrent.Future;
+import org.telegram.messenger.BuildVars;
+import org.telegram.messenger.UserConfig;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Stories.recorder.StoryCaptions;
 
 public final class DictationAsr {
 
@@ -1935,4 +1963,17 @@ public final class DictationAsr {
     private static native String nativeFileNext(long file);
     private static native String nativeFileLang(long file);
     private static native void nativeFileFree(long file);
+
+
+public static void w(boolean[] p0, org.telegram.ui.Dictation.DictationAsr.FileListener p1, java.lang.String p2, int[] p3, boolean p4) {
+        org.telegram.ui.Dictation.DictationAsr.lambda$post$22(p0, p1, p2, p3, p4);
+    }
+
+
+    public static /* synthetic */ void lambda$post$22(boolean[] zArr, FileListener fileListener, String str, int[] iArr, boolean z) {
+        if (zArr[0]) {
+            return;
+        }
+        fileListener.onText(str, iArr, z);
+    }
 }

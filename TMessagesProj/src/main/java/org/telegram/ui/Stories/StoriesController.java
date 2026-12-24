@@ -114,6 +114,9 @@ import org.telegram.messenger.ChannelBoostsController;
 import org.telegram.ui.Stories.StoriesController;
 import org.telegram.ui.Opexgram.ce;
 import org.telegram.ui.Opexgram.u65;
+import org.telegram.ui.Opexgram.pq0;
+import org.telegram.ui.Opexgram.s16;
+import org.telegram.ui.Opexgram.w66;
 
 public class StoriesController {
 
@@ -5449,7 +5452,7 @@ public static void q(org.telegram.ui.Stories.StoriesController p0, long p1, org.
         MessagesController.getInstance(this.currentAccount).putUsers(tL_stories_peerStories.users, false);
         TLRPC.User user = MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(j));
         TL_stories.PeerStories peerStories = tL_stories_peerStories.stories;
-        this.allStoriesMap.k(DialogObject.getPeerDialogId(peerStories.peer), peerStories);
+        this.allStoriesMap.put(DialogObject.getPeerDialogId(peerStories.peer), peerStories);
         if (user != null && (isContactOrService(user) || user.self)) {
             applyToList(peerStories);
             this.storiesStorage.putPeerStories(peerStories);
@@ -5458,5 +5461,39 @@ public static void q(org.telegram.ui.Stories.StoriesController p0, long p1, org.
         k.append(tL_stories_peerStories.stories.stories.size());
         FileLog.d(k.toString());
         NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$markStoriesAsReadFromServer$17(long j, int i) {
+        int max = Math.max(this.dialogIdToMaxReadId.get(j, 0), i);
+        this.dialogIdToMaxReadId.put(j, max);
+        this.storiesStorage.updateMaxReadId(j, max);
+        TL_stories.PeerStories stories = getStories(j);
+        if (stories == null || i <= stories.max_read_id) {
+            return;
+        }
+        stories.max_read_id = i;
+        Collections.sort(this.dialogListStories, this.peerStoriesComparator);
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
+    }
+
+
+public static void C(org.telegram.ui.Stories.StoriesController p0, long p1) {
+        p0.lambda$canSendStoryFor$30(p1);
+    }
+
+
+    public /* synthetic */ void lambda$canSendStoryFor$30(long j) {
+        BaseFragment create = StatisticActivity.create(MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(-j)));
+        BaseFragment lastFragment = LaunchActivity.getLastFragment();
+        if (lastFragment != null) {
+            if (!StoryRecorder.isVisible()) {
+                lastFragment.presentFragment(create);
+                return;
+            }
+            BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
+            bottomSheetParams.transitionFromLeft = true;
+            lastFragment.showAsSheet(create, bottomSheetParams);
+        }
     }
 }

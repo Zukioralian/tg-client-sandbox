@@ -76,6 +76,13 @@ import org.telegram.ui.Stories.DarkThemeResourceProvider;
 import java.util.ArrayList;
 import java.util.Objects;
 import org.telegram.tgnet.TLObject;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.h76;
+import org.telegram.ui.Opexgram.os6;
+import org.telegram.ui.Opexgram.rh0;
+import org.telegram.ui.Opexgram.w66;
+import java.util.HashSet;
+import org.telegram.messenger.video.VideoAds;
 
 public class VideoAds {
 
@@ -930,5 +937,11 @@ public static VideoAds make(
             this.loading = false;
             schedule();
         }
+    }
+
+
+    public static /* synthetic */ boolean lambda$show$8(TLRPC.TL_sponsoredMessage tL_sponsoredMessage, View view) {
+        AndroidUtilities.addToClipboard(tL_sponsoredMessage.url);
+        return true;
     }
 }

@@ -151,6 +151,10 @@ import org.telegram.ui.Components.LinkSpanDrawable;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.StickersAlert;
 import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.ps0;
+import org.telegram.ui.Opexgram.s16;
+import org.telegram.ui.Opexgram.w66;
+import org.telegram.ui.Opexgram.w70;
 
 public class StickersAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2996,5 +3000,82 @@ public static boolean N0(org.telegram.ui.ActionBar.AlertDialog.Builder p0, andro
         } else {
             FileRefController.getInstance(this.currentAccount).requestReference(obj, tL_messages_getAttachedStickers, requestDelegate);
         }
+    }
+
+
+public static void q0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tgnet.TLRPC.TL_messages_stickerSet p1, org.telegram.tgnet.TLRPC.Document p2, org.telegram.ui.ChatActivity p3, boolean p4) {
+        org.telegram.ui.Components.StickersAlert.lambda$editSticker$1(p0, p1, p2, p3, p4);
+    }
+
+
+    public static /* synthetic */ void lambda$editSticker$1(BaseFragment baseFragment, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, TLRPC.Document document, ChatActivity chatActivity, boolean z) {
+        File makeCacheFile = StoryEntry.makeCacheFile(baseFragment.getCurrentAccount(), "webp");
+        int devicePerformanceClass = SharedConfig.getDevicePerformanceClass();
+        int i = devicePerformanceClass != 0 ? devicePerformanceClass != 2 ? 2560 : 3840 : 1280;
+        Size size = new Size(512.0f, 512.0f);
+        float f = i;
+        size.width = f;
+        float floor = (float) Math.floor((f * 512.0f) / 512.0f);
+        size.height = floor;
+        if (floor > f) {
+            size.height = f;
+            size.width = (float) Math.floor((f * 512.0f) / 512.0f);
+        }
+        Bitmap createBitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888);
+        try {
+            createBitmap.compress(Bitmap.CompressFormat.WEBP, 100, new FileOutputStream(makeCacheFile));
+        } catch (Throwable th) {
+            FileLog.e(th);
+        }
+        createBitmap.recycle();
+        ArrayList arrayList = new ArrayList();
+        MediaController.PhotoEntry photoEntry = new MediaController.PhotoEntry(0, 0, 0L, makeCacheFile.getAbsolutePath(), 0, false, 0, 0, 0L);
+        arrayList.add(photoEntry);
+        VideoEditedInfo.MediaEntity mediaEntity = new VideoEditedInfo.MediaEntity();
+        mediaEntity.type = (byte) 0;
+        mediaEntity.parentObject = tL_messages_stickerSet;
+        mediaEntity.text = FileLoader.getInstance(UserConfig.selectedAccount).getPathToAttach(document, true).getAbsolutePath();
+        mediaEntity.x = 0.0f;
+        mediaEntity.y = 0.0f;
+        mediaEntity.width = 1.0f;
+        mediaEntity.height = 1.0f;
+        int floor2 = (int) Math.floor(size.width * 0.5d);
+        mediaEntity.viewWidth = floor2;
+        mediaEntity.viewHeight = floor2;
+        mediaEntity.scale = 2.0f;
+        mediaEntity.document = document;
+        if (MessageObject.isAnimatedStickerDocument(document, true) || MessageObject.isVideoStickerDocument(document)) {
+            mediaEntity.subType = (byte) (mediaEntity.subType | (MessageObject.isAnimatedStickerDocument(document, true) ? (byte) 1 : (byte) 4));
+        }
+        ArrayList<VideoEditedInfo.MediaEntity> arrayList2 = new ArrayList<>();
+        photoEntry.mediaEntities = arrayList2;
+        arrayList2.add(mediaEntity);
+        photoEntry.averageDuration = 3000L;
+        if (MessageObject.isAnimatedStickerDocument(document, true)) {
+            File pathToAttach = FileLoader.getInstance(UserConfig.selectedAccount).getPathToAttach(document, true);
+            if (pathToAttach != null) {
+                try {
+                    photoEntry.averageDuration = (long) (RLottieNative.getDuration(pathToAttach.getAbsolutePath(), null) * 1000.0d);
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            }
+        } else if (MessageObject.isVideoStickerDocument(document)) {
+            photoEntry.averageDuration = (long) (MessageObject.getDocumentDuration(document) * 1000.0d);
+        }
+        PhotoViewer.getInstance().setParentActivity(baseFragment.getParentActivity(), baseFragment.getResourceProvider());
+        PhotoViewer.getInstance().openPhotoForSelect(arrayList, 0, 11, false, new PhotoViewer.EmptyPhotoViewerProvider() { // from class: org.telegram.ui.Components.StickersAlert.3
+            @Override // org.telegram.ui.PhotoViewer.EmptyPhotoViewerProvider, org.telegram.ui.PhotoViewer.PhotoViewerProvider
+            public boolean allowCaption() {
+                return false;
+            }
+
+            @Override // org.telegram.ui.PhotoViewer.EmptyPhotoViewerProvider, org.telegram.ui.PhotoViewer.PhotoViewerProvider
+            public boolean isEditingSticker() {
+                return true;
+            }
+        }, chatActivity);
+        PhotoViewer.getInstance().enableStickerMode(document, z ? document : null, true, null);
+        ContentPreviewViewer.getInstance().setStickerSetForCustomSticker(z ? tL_messages_stickerSet : null);
     }
 }

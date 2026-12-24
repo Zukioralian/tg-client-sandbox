@@ -66,6 +66,7 @@ import org.telegram.ui.Opexgram.nz;
 import org.telegram.ui.Opexgram.qz;
 import org.telegram.ui.Opexgram.rz;
 import org.telegram.ui.Opexgram.tz;
+import org.telegram.ui.Opexgram.pz;
 
 public class BoostRepository {
 
@@ -970,5 +971,15 @@ public static void l(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.ArrayLi
             saveGiftOptionsToCache(i, list);
         }
         callback.run(list);
+    }
+
+
+    public static /* synthetic */ void lambda$loadCountries$29(Utilities.Callback callback, Map map, List list) {
+        callback.run(new Pair(map, list));
+    }
+
+
+    public static /* synthetic */ void lambda$loadCountriesForPolls$26(Utilities.Callback callback, Map map, List list) {
+        callback.run(new Pair(map, list));
     }
 }

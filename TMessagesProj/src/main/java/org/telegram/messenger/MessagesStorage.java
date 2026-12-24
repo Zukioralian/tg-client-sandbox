@@ -129,6 +129,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Opexgram.iu3;
+import org.telegram.ui.Opexgram.fj1;
 
 public class MessagesStorage extends BaseController {
 
@@ -22512,5 +22513,65 @@ public class MessagesStorage extends BaseController {
             To view this dump add '--comments-level debug' option
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$getUnsentMessages$173(int):void");
+    }
+
+
+public static void H3(org.telegram.messenger.MessagesStorage p0, org.telegram.messenger.support.LongSparseIntArray p1, org.telegram.messenger.support.LongSparseIntArray p2, org.telegram.ui.Opexgram.m33 p3, org.telegram.messenger.support.LongSparseIntArray p4) {
+        p0.lambda$updateDialogsWithReadMessages$140(p1, p2, p3, p4);
+    }
+
+
+public static void A3(org.telegram.messenger.MessagesStorage p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, org.telegram.ui.Opexgram.m33 p4) {
+        p0.lambda$readAllDialogs$81(p1, p2, p3, p4);
+    }
+
+
+public static void x1(org.telegram.messenger.MessagesStorage p0, org.telegram.tgnet.TLRPC.User p1, boolean p2, int p3) {
+        p0.lambda$loadUserInfo$150(p1, p2, p3);
+    }
+
+
+public static void s0(org.telegram.messenger.Utilities.Callback4 p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, java.util.ArrayList p4) {
+        org.telegram.messenger.MessagesStorage.lambda$searchSavedByTag$119(p0, p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$updateDialogsWithReadMessages$140(LongSparseIntArray longSparseIntArray, LongSparseIntArray longSparseIntArray2, m33 m33Var, LongSparseIntArray longSparseIntArray3) {
+        updateDialogsWithReadMessagesInternal(null, longSparseIntArray, longSparseIntArray2, m33Var, longSparseIntArray3);
+    }
+
+
+    public /* synthetic */ void lambda$readAllDialogs$81(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, m33 m33Var) {
+        MessagesStorage messagesStorage;
+        getMessagesController().putUsers(arrayList, true);
+        getMessagesController().putChats(arrayList2, true);
+        getMessagesController().putEncryptedChats(arrayList3, true);
+        for (int i = 0; i < m33Var.m(); i++) {
+            long j = m33Var.j(i);
+            ReadDialog readDialog = (ReadDialog) m33Var.n(i);
+            if (getMessagesController().isForum(j)) {
+                messagesStorage = this;
+            } else {
+                messagesStorage = this;
+                if (!messagesStorage.isForum(j, 8) && !messagesStorage.getMessagesController().isMonoForumWithManageRights(j)) {
+                    MessagesController messagesController = messagesStorage.getMessagesController();
+                    int i2 = readDialog.lastMid;
+                    messagesController.markDialogAsRead(j, i2, i2, readDialog.date, false, 0L, readDialog.unreadCount, true, 0);
+                }
+            }
+            messagesStorage.getMessagesController().markAllTopicsAsRead(j);
+            MessagesController messagesController2 = messagesStorage.getMessagesController();
+            int i22 = readDialog.lastMid;
+            messagesController2.markDialogAsRead(j, i22, i22, readDialog.date, false, 0L, readDialog.unreadCount, true, 0);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$loadUserInfo$150(org.telegram.tgnet.TLRPC.User r19, boolean r20, int r21) {
+        /*
+            Method dump skipped, instructions count: 654
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$loadUserInfo$150(org.telegram.tgnet.TLRPC$User, boolean, int):void");
     }
 }

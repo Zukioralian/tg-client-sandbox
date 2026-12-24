@@ -1795,4 +1795,23 @@ public static void I(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, org.telegr
         chatAttachAlert.dismiss(true);
         this.listView.post(new vm0(this, blockRow, (byte) 0));
     }
+
+
+public static void o(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, long p1) {
+        p0.lambda$showSendPreview$22(p1);
+    }
+
+
+    public /* synthetic */ void lambda$showSendPreview$22(long j) {
+        AlertsCreator.createScheduleDatePickerDialog(this.parentAlert.baseFragment.getParentActivity(), j, new AlertsCreator.ScheduleDatePickerDelegate() { // from class: org.telegram.ui.iv.ChatAttachAlertRichLayout.4
+            @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
+            public void didSelectDate(boolean z, int i, int i2) {
+                ChatAttachAlertRichLayout.this.sendSelectedItems(z, i, i2, 0L, false);
+                if (ChatAttachAlertRichLayout.this.messageSendPreview != null) {
+                    ChatAttachAlertRichLayout.this.messageSendPreview.dismissInstant();
+                    ChatAttachAlertRichLayout.this.messageSendPreview = null;
+                }
+            }
+        }, this.resourcesProvider);
+    }
 }

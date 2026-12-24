@@ -5653,4 +5653,85 @@ public static void y0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
         tL_error2.text = "ALGO_INVALID";
         a02Var.run(null, tL_error2);
     }
+
+
+public static void G(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.PaymentFormActivity p3, boolean p4) {
+        p3.lambda$sendSavePassword$46(p2, p4, p1, p0);
+    }
+
+
+public static void z0(org.telegram.ui.PaymentFormActivity p0, boolean p1, java.lang.String p2, java.lang.String p3, org.telegram.tgnet.tl.TL_account.updatePasswordSettings p4) {
+        p0.lambda$sendSavePassword$48(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$sendSavePassword$46(TLRPC.TL_error tL_error, boolean z, TLObject tLObject, String str) {
+        if (tL_error != null && "SRP_ID_INVALID".equals(tL_error.text)) {
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.getPassword(), new s70((byte) 5, this, z), 8);
+            return;
+        }
+        showEditDoneProgress(true, false);
+        if (z) {
+            TL_account.Password password = this.currentPassword;
+            password.has_password = false;
+            password.current_algo = null;
+            this.delegate.currentPasswordUpdated(password);
+            finishFragment();
+            return;
+        }
+        if (tL_error == null) {
+            if (!(tLObject instanceof TLRPC.TL_boolTrue) || getParentActivity() == null) {
+                return;
+            }
+            goToNextStep();
+            return;
+        }
+        if (!tL_error.text.equals("EMAIL_UNCONFIRMED") && !tL_error.text.startsWith("EMAIL_UNCONFIRMED_")) {
+            if (tL_error.text.equals("EMAIL_INVALID")) {
+                showAlertWithText(LocaleController.getString(R.string.AppName), LocaleController.getString(R.string.PasswordEmailInvalid));
+                return;
+            } else if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                showAlertWithText(LocaleController.getString(R.string.AppName), tL_error.text);
+                return;
+            } else {
+                int intValue = Utilities.parseInt(tL_error.text).intValue();
+                showAlertWithText(LocaleController.getString(R.string.AppName), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, intValue < 60 ? LocaleController.formatPluralString("Seconds", intValue, new Object[0]) : LocaleController.formatPluralString("Minutes", intValue / 60, new Object[0])));
+                return;
+            }
+        }
+        this.emailCodeLength = Utilities.parseInt(tL_error.text).intValue();
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+        builder.setPositiveButton(LocaleController.getString(R.string.OK), new e94(this, str, (byte) 11));
+        builder.setMessage(LocaleController.getString(R.string.YourEmailAlmostThereText));
+        builder.setTitle(LocaleController.getString(R.string.YourEmailAlmostThere));
+        Dialog showDialog = showDialog(builder.create());
+        if (showDialog != null) {
+            showDialog.setCanceledOnTouchOutside(false);
+            showDialog.setCancelable(false);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$sendSavePassword$48(boolean z, String str, String str2, TL_account.updatePasswordSettings updatepasswordsettings) {
+        vz vzVar = new vz((Object) this, z, (Object) str, (byte) 12);
+        if (z) {
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(updatepasswordsettings, vzVar, 10);
+            return;
+        }
+        byte[] stringBytes = AndroidUtilities.getStringBytes(str2);
+        TLRPC.PasswordKdfAlgo passwordKdfAlgo = this.currentPassword.new_algo;
+        if (!(passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow)) {
+            TLRPC.TL_error tL_error = new TLRPC.TL_error();
+            tL_error.text = "PASSWORD_HASH_INVALID";
+            vzVar.run(null, tL_error);
+            return;
+        }
+        updatepasswordsettings.new_settings.new_password_hash = SRPHelper.getVBytes(stringBytes, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo);
+        if (updatepasswordsettings.new_settings.new_password_hash == null) {
+            TLRPC.TL_error tL_error2 = new TLRPC.TL_error();
+            tL_error2.text = "ALGO_INVALID";
+            vzVar.run(null, tL_error2);
+        }
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(updatepasswordsettings, vzVar, 10);
+    }
 }

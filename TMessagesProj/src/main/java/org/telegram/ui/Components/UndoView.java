@@ -68,6 +68,11 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.HashMap;
+import android.util.Property;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.w66;
+import org.telegram.ui.Components.LinkSpanDrawable;
 
 @SuppressWarnings("FieldCanBeLocal")
 @Deprecated // use Bulletin instead
@@ -1826,5 +1831,18 @@ public class UndoView extends FrameLayout implements Theme.Colorable {
 
     private int getThemedColor(int key) {
         return Theme.getColor(key, resourcesProvider);
+    }
+
+
+public static void e(org.telegram.ui.Components.UndoView p0) {
+        p0.lambda$showWithAction$7();
+    }
+
+
+    public /* synthetic */ void lambda$showWithAction$7() {
+        try {
+            this.leftImageView.performHapticFeedback(3, 2);
+        } catch (Exception unused) {
+        }
     }
 }

@@ -160,6 +160,7 @@ import org.telegram.ui.Opexgram.h30;
 import org.telegram.ui.Opexgram.bt1;
 import org.telegram.ui.Opexgram.ct1;
 import org.telegram.ui.Opexgram.dt1;
+import org.telegram.ui.Opexgram.zi;
 
 public class LPhotoPaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPaintView, PaintToolsView.Delegate, EntityView.EntityViewDelegate, PaintTextOptionsView.Delegate, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, NotificationCenter.NotificationCenterDelegate {
     public PaintCancelView cancelButton;
@@ -4224,5 +4225,21 @@ public static void S(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, 
         this.weightChooserView.setShowPreview(true);
         this.colorSwatch.brushWeight = this.weightDefaultValueOverride.get();
         setCurrentSwatch(this.colorSwatch, true);
+    }
+
+
+    public /* synthetic */ boolean lambda$onAddButtonPressed$36(View view) {
+        if (this.popupLayout != null) {
+            PersistColorPalette.getInstance(this.currentAccount).toggleFillShapes();
+            boolean fillShapes = PersistColorPalette.getInstance(this.currentAccount).getFillShapes();
+            for (int i = 0; i < this.popupLayout.getItemsCount(); i++) {
+                View itemAt = this.popupLayout.getItemAt(i);
+                if (itemAt instanceof PopupButton) {
+                    Brush.Shape shape = Brush.Shape.SHAPES_LIST.get(i);
+                    ((PopupButton) itemAt).setIcon(fillShapes ? shape.getFilledIconRes() : shape.getIconRes(), fillShapes, true);
+                }
+            }
+        }
+        return true;
     }
 }

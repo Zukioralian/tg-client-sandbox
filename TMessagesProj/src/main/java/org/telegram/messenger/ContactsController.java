@@ -3953,14 +3953,6 @@ public static void K(org.telegram.messenger.ContactsController p0, java.util.Arr
     }
 
 
-    public /* synthetic */ void lambda$forceImportContacts$6() {
-        if (BuildVars.LOGS_ENABLED) {
-            FileLog.d("force import contacts");
-        }
-        performSyncPhoneBook(new HashMap<>(), true, true, true, true, false, false);
-    }
-
-
 public static void k(int p0, org.telegram.messenger.ContactsController p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
         p1.lambda$loadPrivacySettings$65(p3, p2, p0);
     }

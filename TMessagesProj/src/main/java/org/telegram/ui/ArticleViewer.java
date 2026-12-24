@@ -284,6 +284,7 @@ import org.telegram.ui.Opexgram.fj;
 import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.vi;
 import org.telegram.ui.Opexgram.wi;
+import org.telegram.ui.Opexgram.zi;
 
 public class ArticleViewer extends IArticleViewer implements NotificationCenter.NotificationCenterDelegate {
 
@@ -17377,5 +17378,331 @@ public static void h(org.telegram.ui.IArticleViewer p0, org.telegram.ui.ArticleV
         } else {
             blockChannelCell.setState(0, false);
         }
+    }
+
+
+    public /* synthetic */ boolean lambda$setParentActivity$32(View view) {
+        final byte b = 0;
+        if (this.pages[0] != null) {
+            float rotation = this.actionBar.backButtonDrawable.getRotation();
+            Sheet sheet = this.sheet;
+            ItemOptions makeOptions = ItemOptions.makeOptions(sheet != null ? sheet.windowView : this.windowView, view);
+            int color = SharedConfig.adaptableColorInBrowser ? Theme.getColor(Theme.key_iv_background) : this.pages[0].getBackgroundColor();
+            int color2 = SharedConfig.adaptableColorInBrowser ? Theme.getColor(Theme.key_windowBackgroundWhiteBlackText) : AndroidUtilities.computePerceivedBrightness(this.pages[0].getBackgroundColor()) >= 0.721f ? -16777216 : -1;
+            int multAlpha = Theme.multAlpha(color2, 0.65f);
+            BotWebViewContainer.MyWebView webView = this.pages[0].getWebView();
+            int i = 3;
+            if (webView != null) {
+                WebBackForwardList copyBackForwardList = webView.copyBackForwardList();
+                int currentIndex = copyBackForwardList.getCurrentIndex();
+                if (copyBackForwardList.getCurrentIndex() > 0) {
+                    int i2 = 0;
+                    while (i2 < currentIndex) {
+                        WebHistoryItem itemAtIndex = copyBackForwardList.getItemAtIndex(i2);
+                        makeOptions.add(itemAtIndex.getTitle(), new bj(currentIndex, i2, webView, b));
+                        ActionBarMenuSubItem last = makeOptions.getLast();
+                        if (last != null) {
+                            last.setSubtext(itemAtIndex.getUrl());
+                            final Bitmap favicon = webView.getFavicon(itemAtIndex.getUrl());
+                            if (favicon == null) {
+                                favicon = itemAtIndex.getFavicon();
+                            }
+                            final Paint paint = new Paint(i);
+                            last.setTextAndIcon(itemAtIndex.getTitle(), 0, new Drawable() { // from class: org.telegram.ui.ArticleViewer.18
+                                @Override // android.graphics.drawable.Drawable
+                                public void draw(Canvas canvas) {
+                                    if (favicon != null) {
+                                        canvas.save();
+                                        canvas.translate(getBounds().left, getBounds().top);
+                                        canvas.scale(getBounds().width() / favicon.getWidth(), getBounds().height() / favicon.getHeight());
+                                        canvas.drawBitmap(favicon, 0.0f, 0.0f, paint);
+                                        canvas.restore();
+                                    }
+                                }
+
+                                @Override // android.graphics.drawable.Drawable
+                                public int getIntrinsicHeight() {
+                                    return AndroidUtilities.dp(24.0f);
+                                }
+
+                                @Override // android.graphics.drawable.Drawable
+                                public int getIntrinsicWidth() {
+                                    return AndroidUtilities.dp(24.0f);
+                                }
+
+                                @Override // android.graphics.drawable.Drawable
+                                public int getOpacity() {
+                                    return -2;
+                                }
+
+                                @Override // android.graphics.drawable.Drawable
+                                public void setAlpha(int i3) {
+                                }
+
+                                @Override // android.graphics.drawable.Drawable
+                                public void setColorFilter(ColorFilter colorFilter) {
+                                }
+                            });
+                            last.setTextColor(color2);
+                            last.setSubtextColor(multAlpha);
+                        }
+                        i2++;
+                        i = 3;
+                    }
+                }
+            }
+            final int size = this.pagesStack.size() - 2;
+            while (true) {
+                final byte b2 = 1;
+                if (size < 0) {
+                    break;
+                }
+                Object obj = this.pagesStack.get(size);
+                if (obj instanceof CachedWeb) {
+                    CachedWeb cachedWeb = (CachedWeb) obj;
+                    makeOptions.add(cachedWeb.getTitle(), new Runnable(this) { // from class: cj
+                        public final /* synthetic */ ArticleViewer b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b3 = b;
+                            int i3 = size;
+                            ArticleViewer articleViewer = this.b;
+                            switch (b3) {
+                                case 0:
+                                    articleViewer.lambda$setParentActivity$28(i3);
+                                    break;
+                                default:
+                                    articleViewer.lambda$setParentActivity$29(i3);
+                                    break;
+                            }
+                        }
+                    });
+                    ActionBarMenuSubItem last2 = makeOptions.getLast();
+                    if (last2 != null) {
+                        last2.setSubtext(cachedWeb.lastUrl);
+                        final Bitmap favicon2 = webView != null ? webView.getFavicon(cachedWeb.lastUrl) : null;
+                        if (favicon2 == null) {
+                            favicon2 = cachedWeb.favicon;
+                        }
+                        final Paint paint2 = new Paint(3);
+                        last2.setTextAndIcon(cachedWeb.getTitle(), 0, new Drawable() { // from class: org.telegram.ui.ArticleViewer.19
+                            @Override // android.graphics.drawable.Drawable
+                            public void draw(Canvas canvas) {
+                                if (favicon2 != null) {
+                                    canvas.save();
+                                    canvas.translate(getBounds().left, getBounds().top);
+                                    canvas.scale(getBounds().width() / favicon2.getWidth(), getBounds().height() / favicon2.getHeight());
+                                    canvas.drawBitmap(favicon2, 0.0f, 0.0f, paint2);
+                                    canvas.restore();
+                                }
+                            }
+
+                            @Override // android.graphics.drawable.Drawable
+                            public int getIntrinsicHeight() {
+                                return AndroidUtilities.dp(24.0f);
+                            }
+
+                            @Override // android.graphics.drawable.Drawable
+                            public int getIntrinsicWidth() {
+                                return AndroidUtilities.dp(24.0f);
+                            }
+
+                            @Override // android.graphics.drawable.Drawable
+                            public int getOpacity() {
+                                return -2;
+                            }
+
+                            @Override // android.graphics.drawable.Drawable
+                            public void setAlpha(int i3) {
+                            }
+
+                            @Override // android.graphics.drawable.Drawable
+                            public void setColorFilter(ColorFilter colorFilter) {
+                            }
+                        });
+                        last2.setTextColor(color2);
+                        last2.setSubtextColor(multAlpha);
+                        last2.setColors(color2, color2);
+                    }
+                } else if (obj instanceof TLRPC.WebPage) {
+                    TLRPC.WebPage webPage = (TLRPC.WebPage) obj;
+                    makeOptions.add(webPage.title, new Runnable(this) { // from class: cj
+                        public final /* synthetic */ ArticleViewer b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override // java.lang.Runnable
+                        public final void run() {
+                            byte b3 = b2;
+                            int i3 = size;
+                            ArticleViewer articleViewer = this.b;
+                            switch (b3) {
+                                case 0:
+                                    articleViewer.lambda$setParentActivity$28(i3);
+                                    break;
+                                default:
+                                    articleViewer.lambda$setParentActivity$29(i3);
+                                    break;
+                            }
+                        }
+                    });
+                    ActionBarMenuSubItem last3 = makeOptions.getLast();
+                    if (last3 != null) {
+                        last3.setTextAndIcon(webPage.title, R.drawable.msg_instant);
+                        last3.setTextColor(color2);
+                        if (!TextUtils.isEmpty(webPage.site_name)) {
+                            last3.setSubtext(webPage.site_name);
+                        }
+                        last3.setSubtextColor(multAlpha);
+                        last3.imageView.getLayoutParams().width = AndroidUtilities.dp(24.0f);
+                        last3.imageView.setScaleX(1.45f);
+                        last3.imageView.setScaleY(1.45f);
+                        last3.setColors(color2, color2);
+                    }
+                }
+                size--;
+            }
+            makeOptions.setScrimViewBackground(Theme.createCircleDrawable(AndroidUtilities.dp(40.0f), this.actionBar.getBackgroundColor()));
+            makeOptions.setBackgroundColor(color);
+            makeOptions.updateColors();
+            if (makeOptions.getItemsCount() > 0) {
+                checkScrollAnimated(new dj(this, makeOptions, rotation, b));
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+public static void e(int p0, int p1, org.telegram.ui.web.BotWebViewContainer.MyWebView p2) {
+        org.telegram.ui.ArticleViewer.lambda$setParentActivity$27(p0, p1, p2);
+    }
+
+
+public static void X(org.telegram.ui.ArticleViewer.Sheet p0, long p1) {
+        org.telegram.ui.ArticleViewer.lambda$addBookmark$47(p0, p1);
+    }
+
+
+public static void y(org.telegram.ui.ArticleViewer p0, android.app.Activity p1, android.view.View p2) {
+        p0.lambda$setParentActivity$24(p1, p2);
+    }
+
+
+public static void V(org.telegram.ui.ArticleViewer.BlockChannelCell p0, int p1, org.telegram.tgnet.TLRPC.TL_channels_joinChannel p2, org.telegram.tgnet.TLRPC.Chat p3, org.telegram.tgnet.TLRPC.ChatInviteJoinResult p4, org.telegram.tgnet.TLRPC.TL_error p5) {
+        org.telegram.ui.ArticleViewer.lambda$joinChannel$65(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$setParentActivity$27(int i, int i2, BotWebViewContainer.MyWebView myWebView) {
+        for (int i3 = 0; i3 < i - i2; i3++) {
+            myWebView.goBack();
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$addBookmark$47(Sheet sheet, long j) {
+        if (sheet != null) {
+            sheet.dismiss(true);
+        }
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            safeLastFragment.presentFragment(new ChatActivity(of4.l(j, "user_id")));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$setParentActivity$24(Activity activity, View view) {
+        String str;
+        String str2;
+        if (this.actionBar.longClicked) {
+            return;
+        }
+        byte b = 0;
+        PageLayout pageLayout = this.pages[0];
+        byte b2 = 1;
+        if (!pageLayout.isWeb()) {
+            if (this.sheet == null) {
+                pageLayout.listView.smoothScrollToPosition(0);
+                return;
+            }
+            SmoothScroller smoothScroller = new SmoothScroller(activity);
+            if (this.sheet.halfSize()) {
+                smoothScroller.setTargetPosition(1);
+                smoothScroller.setOffset(-AndroidUtilities.dp(32.0f));
+            } else {
+                smoothScroller.setTargetPosition(0);
+            }
+            pageLayout.layoutManager.startSmoothScroll(smoothScroller);
+            return;
+        }
+        if (pageLayout.getWebView() == null || this.actionBar.isAddressing()) {
+            return;
+        }
+        byte b3 = 2;
+        if (this.addressBarList != null) {
+            BotWebViewContainer.MyWebView webView = pageLayout.getWebView();
+            if (webView != null) {
+                str = webView.getTitle();
+                str2 = webView.getUrl();
+            } else {
+                str = null;
+                str2 = null;
+            }
+            String magic2tonsite = BotWebViewContainer.magic2tonsite(str2);
+            AddressBarList addressBarList = this.addressBarList;
+            Bitmap favicon = webView != null ? webView.getFavicon() : null;
+            if (TextUtils.isEmpty(str)) {
+                str = LocaleController.getString(R.string.WebEmpty);
+            }
+            addressBarList.setCurrent(favicon, str, TextUtils.isEmpty(magic2tonsite) ? "about:blank" : magic2tonsite, new fj(this, magic2tonsite, b), new gj(this, pageLayout, activity, b), new vi(this, b2), new vi(this, b3), new org.telegram.ui.Opexgram.d0(this, magic2tonsite, pageLayout, (byte) 5));
+        }
+        this.actionBar.showAddress("", new org.telegram.ui.Opexgram.k0(pageLayout, activity, b3));
+    }
+
+
+    public static /* synthetic */ void lambda$joinChannel$65(BlockChannelCell blockChannelCell, int i, TLRPC.TL_channels_joinChannel tL_channels_joinChannel, TLRPC.Chat chat, TLRPC.ChatInviteJoinResult chatInviteJoinResult, TLRPC.TL_error tL_error) {
+        boolean z;
+        if (tL_error != null) {
+            AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.n4((Object) blockChannelCell, i, (Object) tL_error, (Object) tL_channels_joinChannel, (byte) 1));
+            return;
+        }
+        boolean z2 = false;
+        if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultOk) {
+            TLRPC.Updates updates = ((TLRPC.TL_chatInviteJoinResultOk) chatInviteJoinResult).updates;
+            int i2 = 0;
+            while (true) {
+                if (i2 >= updates.updates.size()) {
+                    z = false;
+                    break;
+                }
+                TLRPC.Update update = updates.updates.get(i2);
+                if ((update instanceof TL_update.TL_updateNewChannelMessage) && (((TL_update.TL_updateNewChannelMessage) update).message.action instanceof TLRPC.TL_messageActionChatAddUser)) {
+                    z = true;
+                    break;
+                }
+                i2++;
+            }
+            MessagesController.getInstance(i).lambda$processUpdates$396(updates, false);
+            z2 = z;
+        } else if (chatInviteJoinResult instanceof TLRPC.TL_chatInviteJoinResultWebView) {
+            AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.a4(i, chatInviteJoinResult, (Object) chat, (byte) 3));
+            z2 = true;
+        }
+        if (!z2) {
+            MessagesController.getInstance(i).generateJoinMessage(chat.id, true);
+        }
+        AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.p((Object) blockChannelCell, (byte) 14));
+        AndroidUtilities.runOnUIThread(new v8(i, (Object) chat, (byte) 2), 1000L);
+        MessagesStorage messagesStorage = MessagesStorage.getInstance(i);
+        long j = chat.id;
+        messagesStorage.updateDialogsWithDeletedMessages(-j, j, new ArrayList<>(), null);
     }
 }

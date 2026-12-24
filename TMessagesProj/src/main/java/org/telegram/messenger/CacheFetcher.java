@@ -6,6 +6,9 @@ import android.util.Pair;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.messenger.CacheFetcher;
+import org.telegram.messenger.Utilities;
 
 public abstract class CacheFetcher<Args, R> {
 
@@ -206,5 +209,53 @@ public abstract class CacheFetcher<Args, R> {
             arrayList.clear();
             this.loadingCallbacks.remove(pair);
         }
+    }
+
+
+public static void b(org.telegram.messenger.CacheFetcher p0, android.util.Pair p1, java.lang.Object p2, int p3, java.lang.Long p4, java.lang.Object p5) {
+        p0.lambda$fetch$1(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$fetch$1(final Pair pair, final Object obj, final int i, Long l, final Object obj2) {
+        if (!shouldRequest(pair)) {
+            cacheResult(pair, obj2);
+            callCallbacks(pair, obj2, true);
+            return;
+        }
+        if (obj2 != 0 && emitLocal(obj)) {
+            cacheResult(pair, obj2);
+            callCallbacks(pair, obj2, false);
+        }
+        getRemote(i, obj, l.longValue(), new Utilities.Callback4() { // from class: i70
+            @Override // org.telegram.messenger.Utilities.Callback4
+            public final void run(Object obj3, Object obj4, Object obj5, Object obj6) {
+                CacheFetcher.this.lambda$fetch$0(pair, obj2, i, obj, (Boolean) obj3, obj4, (Long) obj5, (Boolean) obj6);
+            }
+        });
+    }
+
+
+    public /* synthetic */ void lambda$fetch$0(Pair pair, Object obj, int i, Object obj2, Boolean bool, Object obj3, Long l, Boolean bool2) {
+        CacheFetcher<Args, R> cacheFetcher;
+        R r;
+        if (bool2.booleanValue()) {
+            saveLastRequested(pair);
+        }
+        if (bool.booleanValue()) {
+            cacheResult(pair, obj);
+            callCallbacks(pair, obj, true);
+            return;
+        }
+        if (obj3 != 0) {
+            cacheFetcher = this;
+            r = obj3;
+            cacheFetcher.setLocal(i, obj2, r, l.longValue());
+            cacheFetcher.cacheResult(pair, r);
+        } else {
+            cacheFetcher = this;
+            r = obj3;
+        }
+        cacheFetcher.callCallbacks(pair, r, true);
     }
 }

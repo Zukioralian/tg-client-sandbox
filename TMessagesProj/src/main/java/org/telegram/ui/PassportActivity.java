@@ -8494,4 +8494,49 @@ public static void P(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
             showDialog.setCancelable(false);
         }
     }
+
+
+public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p1, int p2, boolean p3) {
+        p0.lambda$processSelectedFiles$72(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$processSelectedFiles$72(ArrayList arrayList, int i, boolean z) {
+        TLRPC.PhotoSize scaleAndSaveImage;
+        int i2 = this.uploadingFileType;
+        byte b = 1;
+        int min = Math.min((i2 == 0 || i2 == 4) ? 20 : 1, arrayList.size());
+        boolean z2 = false;
+        for (int i3 = 0; i3 < min; i3++) {
+            SendMessagesHelper.SendingMediaInfo sendingMediaInfo = (SendMessagesHelper.SendingMediaInfo) arrayList.get(i3);
+            Bitmap loadBitmap = ImageLoader.loadBitmap(sendingMediaInfo.path, sendingMediaInfo.uri, 2048.0f, 2048.0f, false);
+            if (loadBitmap != null && (scaleAndSaveImage = ImageLoader.scaleAndSaveImage(loadBitmap, 2048.0f, 2048.0f, 89, false, 320, 320)) != null) {
+                TLRPC.TL_secureFile tL_secureFile = new TLRPC.TL_secureFile();
+                tL_secureFile.dc_id = (int) scaleAndSaveImage.location.volume_id;
+                tL_secureFile.id = r0.local_id;
+                tL_secureFile.date = (int) (System.currentTimeMillis() / 1000);
+                SecureDocument saveFile = this.delegate.saveFile(tL_secureFile);
+                saveFile.type = i;
+                AndroidUtilities.runOnUIThread(new ua3((Object) this, (Object) saveFile, i, (byte) 27));
+                if (z && !z2) {
+                    try {
+                        MrzRecognizer.Result recognize = MrzRecognizer.recognize(loadBitmap, this.currentDocumentsType.type instanceof TLRPC.TL_secureValueTypeDriverLicense);
+                        if (recognize != null) {
+                            try {
+                                AndroidUtilities.runOnUIThread(new os4(this, recognize, b));
+                                z2 = true;
+                            } catch (Throwable th) {
+                                th = th;
+                                z2 = true;
+                                FileLog.e(th);
+                            }
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                    }
+                }
+            }
+        }
+        SharedConfig.saveConfig();
+    }
 }

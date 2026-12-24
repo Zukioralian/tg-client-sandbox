@@ -3353,4 +3353,16 @@ public static int u(org.telegram.ui.CacheControlActivity.DialogFileEntities p0, 
         }
         return j < j2 ? -1 : 0;
     }
+
+
+public static void C(org.telegram.ui.CacheControlActivity p0, long p1) {
+        p0.lambda$cleanupFoldersInternal$15(p1);
+    }
+
+
+    public /* synthetic */ void lambda$cleanupFoldersInternal$15(long j) {
+        Bulletin createSimpleBulletin = BulletinFactory.of(this).createSimpleBulletin(R.raw.ic_delete, LocaleController.formatString(R.string.CacheWasCleared, AndroidUtilities.formatFileSize(j)));
+        createSimpleBulletin.hideAfterBottomSheet = false;
+        createSimpleBulletin.show();
+    }
 }

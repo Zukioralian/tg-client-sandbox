@@ -53,6 +53,18 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import android.graphics.RectF;
+import android.util.Pair;
+import org.telegram.ui.Opexgram.i95;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.qg5;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.yc1;
+import java.util.Collection;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.Premium.boosts.SelectorBottomSheet;
 
 public class SelectorBottomSheet extends BottomSheetWithRecyclerListView {
 
@@ -696,5 +708,17 @@ public class SelectorBottomSheet extends BottomSheetWithRecyclerListView {
     @Override
     protected RecyclerListView.SelectionAdapter createAdapter(RecyclerListView listView) {
         return selectorAdapter = new SelectorAdapter(getContext(), true, resourcesProvider);
+    }
+
+
+public static void m0(org.telegram.ui.Components.Premium.boosts.SelectorBottomSheet p0, long p1) {
+        p0.lambda$new$3(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$3(long j) {
+        this.selectedIds.remove(Long.valueOf(j));
+        this.searchField.updateSpans(true, this.selectedIds, new xn5(this, (byte) 4), null);
+        updateList(true, false);
     }
 }

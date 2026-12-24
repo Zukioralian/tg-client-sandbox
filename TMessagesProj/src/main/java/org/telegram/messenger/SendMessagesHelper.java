@@ -189,6 +189,11 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Opexgram.n20;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.ui.Opexgram.pq0;
+import org.telegram.ui.Opexgram.ps0;
+import org.telegram.ui.Opexgram.w70;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
 
 public class SendMessagesHelper extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -13084,9 +13089,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
     public /* synthetic */ void lambda$sendVote$35(MessageObject messageObject, String str, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null) {
-            this.voteSendTime.k(messageObject.getPollId(), 0L);
+            this.voteSendTime.put(messageObject.getPollId(), 0L);
             getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
-            this.voteSendTime.k(messageObject.getPollId(), Long.valueOf(SystemClock.elapsedRealtime()));
+            this.voteSendTime.put(messageObject.getPollId(), Long.valueOf(SystemClock.elapsedRealtime()));
         }
         AndroidUtilities.runOnUIThread(new fl5(this, str, runnable, (byte) 5));
     }
@@ -13161,5 +13166,40 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
     public /* synthetic */ void lambda$sendEditRichMessageRequest$25(MessageObject messageObject) {
         onRichEditFinished(messageObject, false);
+    }
+
+
+public static void N0(org.telegram.messenger.SendMessagesHelper p0, int p1, boolean p2, java.lang.Runnable p3) {
+        p0.lambda$toggleTodo$36(p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$finishGroup$122(AccountInstance accountInstance, long j, int i) {
+        SendMessagesHelper sendMessagesHelper = accountInstance.getSendMessagesHelper();
+        ArrayList<DelayedMessage> arrayList = sendMessagesHelper.delayedMessages.get("group_" + j);
+        if (arrayList == null || arrayList.isEmpty()) {
+            return;
+        }
+        DelayedMessage delayedMessage = arrayList.get(0);
+        MessageObject messageObject = (MessageObject) w80.i(1, delayedMessage.messageObjects);
+        delayedMessage.finalGroupMessage = messageObject.getId();
+        messageObject.messageOwner.params.put("final", "1");
+        TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
+        tL_messages_messages.messages.add(messageObject.messageOwner);
+        if (!delayedMessage.paidMedia && !delayedMessage.pollMedia) {
+            accountInstance.getMessagesStorage().putMessages((TLRPC.messages_Messages) tL_messages_messages, delayedMessage.peer, -2, 0, false, i != 0 ? 1 : 0, 0L);
+        }
+        sendMessagesHelper.sendReadyToSendGroup(delayedMessage, true, true);
+    }
+
+
+    public /* synthetic */ void lambda$toggleTodo$36(int i, boolean z, Runnable runnable) {
+        Boolean bool = this.waitingForTodoUpdate.get(Integer.valueOf(i));
+        if (bool != null && bool.booleanValue() == z) {
+            this.waitingForTodoUpdate.remove(Integer.valueOf(i));
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 }

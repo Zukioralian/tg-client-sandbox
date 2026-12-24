@@ -2287,4 +2287,168 @@ public static void t(org.telegram.ui.ChannelMonetizationLayout p0, android.conte
     public /* synthetic */ void lambda$new$14(Context context, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wb0(this, tLObject, context, (byte) 6));
     }
+
+
+public static void n0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ChannelMonetizationLayout p2, org.telegram.ui.TwoStepVerificationActivity p3, boolean p4) {
+        p2.lambda$initWithdraw$23(p1, p0, p3, p4);
+    }
+
+
+public static void B(android.app.Activity p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.ChannelMonetizationLayout p3, org.telegram.ui.TwoStepVerificationActivity p4, boolean p5) {
+        p0.lambda$initWithdraw$25(p1, p2, p3, p4, p5);
+    }
+
+
+public static void b0(android.content.Context p0, org.telegram.tgnet.tl.TL_stats.TL_broadcastRevenueTransactionWithdrawal p1, android.view.View p2) {
+        org.telegram.ui.ChannelMonetizationLayout.lambda$showTransactionSheet$40(p0, p1, p2);
+    }
+
+
+public static void R(android.content.Context p0, boolean p1) {
+        org.telegram.ui.ChannelMonetizationLayout.lambda$makeLearnSheet$42(p0, p1);
+    }
+
+
+public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.ui.ActionBar.BaseFragment p1, android.view.View p2) {
+        p0.lambda$new$6(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$initWithdraw$23(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        if (tL_error == null) {
+            TL_account.Password password = (TL_account.Password) tLObject;
+            twoStepVerificationActivity.setCurrentPasswordInfo(null, password);
+            TwoStepVerificationActivity.initPasswordNewAlgo(password);
+            initWithdraw(z, twoStepVerificationActivity.getNewSrpPassword(), twoStepVerificationActivity);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$initWithdraw$25(TLRPC.TL_error tL_error, TwoStepVerificationActivity twoStepVerificationActivity, Activity activity, boolean z, TLObject tLObject) {
+        int i;
+        byte b = 1;
+        if (tL_error == null) {
+            twoStepVerificationActivity.needHideProgress();
+            twoStepVerificationActivity.finishFragment();
+            if (tLObject instanceof TLRPC.TL_payments_starsRevenueWithdrawalUrl) {
+                Browser.openUrl(getContext(), ((TLRPC.TL_payments_starsRevenueWithdrawalUrl) tLObject).url);
+                if (z) {
+                    loadStarsStats(true);
+                }
+            }
+            reloadTransactions();
+            return;
+        }
+        if (!"PASSWORD_MISSING".equals(tL_error.text) && !tL_error.text.startsWith("PASSWORD_TOO_FRESH_") && !tL_error.text.startsWith("SESSION_TOO_FRESH_")) {
+            if ("SRP_ID_INVALID".equals(tL_error.text)) {
+                ConnectionsManager.getInstance(this.currentAccount).sendRequest(new TL_account.getPassword(), new vz(this, twoStepVerificationActivity, z, b), 8);
+                return;
+            }
+            if (twoStepVerificationActivity != null) {
+                twoStepVerificationActivity.needHideProgress();
+                twoStepVerificationActivity.finishFragment();
+            }
+            BulletinFactory.showError(tL_error);
+            return;
+        }
+        if (twoStepVerificationActivity != null) {
+            twoStepVerificationActivity.needHideProgress();
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+        builder.setTitle(LocaleController.getString(R.string.EditAdminTransferAlertTitle));
+        LinearLayout linearLayout = new LinearLayout(activity);
+        linearLayout.setPadding(AndroidUtilities.dp(24.0f), AndroidUtilities.dp(2.0f), AndroidUtilities.dp(24.0f), 0);
+        linearLayout.setOrientation(1);
+        builder.setView(linearLayout);
+        TextView textView = new TextView(activity);
+        int i2 = Theme.key_dialogTextBlack;
+        ThemeBind.textColor(textView, i2);
+        textView.setTextSize(1, 16.0f);
+        textView.setGravity((LocaleController.isRTL ? 5 : 3) | 48);
+        textView.setText(AndroidUtilities.replaceTags(LocaleController.getString(R.string.WithdrawChannelAlertText)));
+        linearLayout.addView(textView, LayoutHelper.createLinear(-1, -2));
+        LinearLayout linearLayout2 = new LinearLayout(activity);
+        linearLayout2.setOrientation(0);
+        linearLayout.addView(linearLayout2, LayoutHelper.createLinear(-1, -2, 0.0f, 11.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageResource(R.drawable.list_circle);
+        imageView.setPadding(LocaleController.isRTL ? AndroidUtilities.dp(11.0f) : 0, AndroidUtilities.dp(9.0f), LocaleController.isRTL ? 0 : AndroidUtilities.dp(11.0f), 0);
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        ThemeBind.colorFilter(imageView, i2, mode);
+        TextView textView2 = new TextView(activity);
+        ThemeBind.textColor(textView2, i2);
+        textView2.setTextSize(1, 16.0f);
+        textView2.setGravity((LocaleController.isRTL ? 5 : 3) | 48);
+        nv1.t(textView2, R.string.EditAdminTransferAlertText1);
+        if (LocaleController.isRTL) {
+            linearLayout2.addView(textView2, LayoutHelper.createLinear(-1, -2));
+            linearLayout2.addView(imageView, LayoutHelper.createLinear(-2, -2, 5));
+        } else {
+            linearLayout2.addView(imageView, LayoutHelper.createLinear(-2, -2));
+            linearLayout2.addView(textView2, LayoutHelper.createLinear(-1, -2));
+        }
+        LinearLayout linearLayout3 = new LinearLayout(activity);
+        linearLayout3.setOrientation(0);
+        linearLayout.addView(linearLayout3, LayoutHelper.createLinear(-1, -2, 0.0f, 11.0f, 0.0f, 0.0f));
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setImageResource(R.drawable.list_circle);
+        imageView2.setPadding(LocaleController.isRTL ? AndroidUtilities.dp(11.0f) : 0, AndroidUtilities.dp(9.0f), LocaleController.isRTL ? 0 : AndroidUtilities.dp(11.0f), 0);
+        ThemeBind.colorFilter(imageView2, i2, mode);
+        TextView textView3 = new TextView(activity);
+        ThemeBind.textColor(textView3, i2);
+        textView3.setTextSize(1, 16.0f);
+        textView3.setGravity((LocaleController.isRTL ? 5 : 3) | 48);
+        nv1.t(textView3, R.string.EditAdminTransferAlertText2);
+        if (LocaleController.isRTL) {
+            linearLayout3.addView(textView3, LayoutHelper.createLinear(-1, -2));
+            i = 5;
+            linearLayout3.addView(imageView2, LayoutHelper.createLinear(-2, -2, 5));
+        } else {
+            i = 5;
+            linearLayout3.addView(imageView2, LayoutHelper.createLinear(-2, -2));
+            linearLayout3.addView(textView3, LayoutHelper.createLinear(-1, -2));
+        }
+        if ("PASSWORD_MISSING".equals(tL_error.text)) {
+            builder.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferSetPassword), new gd0(this));
+            builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+        } else {
+            TextView textView4 = new TextView(activity);
+            ThemeBind.textColor(textView4, i2);
+            textView4.setTextSize(1, 16.0f);
+            textView4.setGravity((LocaleController.isRTL ? i : 3) | 48);
+            textView4.setText(LocaleController.getString(R.string.EditAdminTransferAlertText3));
+            linearLayout.addView(textView4, LayoutHelper.createLinear(-1, -2, 0.0f, 11.0f, 0.0f, 0.0f));
+            builder.setNegativeButton(LocaleController.getString(R.string.OK), null);
+        }
+        if (twoStepVerificationActivity != null) {
+            twoStepVerificationActivity.showDialog(builder.create());
+        } else {
+            this.fragment.showDialog(builder.create());
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$showTransactionSheet$40(Context context, TL_stats.TL_broadcastRevenueTransactionWithdrawal tL_broadcastRevenueTransactionWithdrawal, View view) {
+        Browser.openUrl(context, tL_broadcastRevenueTransactionWithdrawal.transaction_url);
+    }
+
+
+    public static /* synthetic */ void lambda$makeLearnSheet$42(Context context, boolean z) {
+        Browser.openUrl(context, LocaleController.getString(z ? R.string.BotMonetizationInfoTONLink : R.string.MonetizationInfoTONLink));
+    }
+
+
+    public /* synthetic */ void lambda$new$6(BaseFragment baseFragment, View view) {
+        if (!view.isEnabled() || this.balanceButton.isLoading()) {
+            return;
+        }
+        ButtonWithCounterView buttonWithCounterView = this.starsBalanceButton;
+        if (buttonWithCounterView == null || !buttonWithCounterView.isLoading()) {
+            TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+            byte b = 0;
+            twoStepVerificationActivity.setDelegate(1, new kd0(this, twoStepVerificationActivity, b));
+            this.balanceButton.setLoading(true);
+            twoStepVerificationActivity.preload(new ld0(this, baseFragment, twoStepVerificationActivity, b));
+        }
+    }
 }

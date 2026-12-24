@@ -87,6 +87,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.WalletKeysBackupFragment;
+import org.telegram.ui.Opexgram.tx6;
 
 public class WalletKeysBackupFragment extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -951,5 +952,26 @@ public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         Browser.Progress makeButtonLoading = alertDialog.makeButtonLoading(i);
         makeButtonLoading.init();
         gramWallet.disableBackup(preparedDisableBackup, new e27(this, makeButtonLoading, (byte) 0));
+    }
+
+
+    public /* synthetic */ void lambda$onClick$10(Browser.Progress progress, String str) {
+        progress.end();
+        returnToWalletKeys();
+        if (str != null) {
+            BulletinFactory.of(this).showForError(str);
+        } else {
+            BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.WalletBackupDisabled), LocaleController.getString(R.string.WalletBackupDisabledInfo)).setDuration(5000).show();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$onClick$16(Browser.Progress progress, String str) {
+        progress.end();
+        if (str != null) {
+            BulletinFactory.of(this).showForError(str);
+        } else {
+            returnToWallet();
+        }
     }
 }

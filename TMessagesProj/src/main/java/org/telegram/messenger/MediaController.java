@@ -202,6 +202,7 @@ import org.telegram.utils.gallery.GalleryItem;
 import org.telegram.utils.settings.BooleanSetting;
 import org.webrtc.MediaStreamTrack;
 import org.xmlpull.v1.XmlPullParserException;
+import org.telegram.ui.Opexgram.pq0;
 
 public class MediaController implements AudioManager.OnAudioFocusChangeListener, NotificationCenter.NotificationCenterDelegate, SensorEventListener {
 
@@ -7608,5 +7609,40 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void H(org.telegram.messenger.MediaController p0, java.io.File p1, org.telegram.tgnet.TLRPC.TL_document p2, byte[] p3, org.telegram.messenger.MediaDataController.DraftVoice p4) {
+        p0.lambda$prepareResumedRecording$22(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$prepareResumedRecording$21(int i, long j) {
+        MediaDataController.getInstance(i).pushDraftVoiceMessage(j, this.recordTopicId, null);
+        this.recordStartRunnable = null;
+    }
+
+
+    public /* synthetic */ void lambda$prepareResumedRecording$22(File file, TLRPC.TL_document tL_document, byte[] bArr, MediaDataController.DraftVoice draftVoice) {
+        if (!file.exists() && BuildVars.DEBUG_VERSION) {
+            FileLog.e(new RuntimeException("file not found :( recordTimeCount " + this.recordTimeCount + " writedFrames" + this.writtenFrame));
+        }
+        tL_document.date = ConnectionsManager.getInstance(this.recordingCurrentAccount).getCurrentTime();
+        tL_document.size = (int) file.length();
+        TLRPC.TL_documentAttributeAudio tL_documentAttributeAudio = new TLRPC.TL_documentAttributeAudio();
+        tL_documentAttributeAudio.voice = true;
+        if (bArr == null) {
+            short[] sArr = this.recordSamples;
+            bArr = getWaveform2(sArr, sArr.length);
+        }
+        tL_documentAttributeAudio.waveform = bArr;
+        if (bArr != null) {
+            tL_documentAttributeAudio.flags |= 4;
+        }
+        tL_documentAttributeAudio.duration = this.recordTimeCount / 1000.0d;
+        tL_document.attributes.clear();
+        tL_document.attributes.add(tL_documentAttributeAudio);
+        NotificationCenter.getInstance(this.recordingCurrentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.recordPaused, new Object[0]);
+        NotificationCenter.getInstance(this.recordingCurrentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.audioDidSent, Integer.valueOf(this.recordingGuid), tL_document, file.getAbsolutePath(), Boolean.TRUE, Float.valueOf(draftVoice.left), Float.valueOf(draftVoice.right));
     }
 }

@@ -49,6 +49,16 @@ import org.telegram.ui.Opexgram.ja6;
 import org.telegram.ui.Opexgram.kl2;
 import org.telegram.ui.Opexgram.m19;
 import org.telegram.ui.Opexgram.wm;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.View;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.pv3;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.tt1;
+import org.telegram.ui.Components.Paint.Views.EntityView;
 
 public class PhotoView extends EntityView {
 
@@ -700,5 +710,10 @@ public class PhotoView extends EntityView {
             this.segmentingLoading = true;
             a.c(kl2.a(bitmap, this.orientation)).addOnSuccessListener(new gs4((Object) this, (byte) 6)).addOnFailureListener(new e94(this, bitmap, b));
         }
+    }
+
+
+public static android.graphics.Bitmap P(java.lang.String p0, android.graphics.BitmapFactory.Options p1) {
+        return org.telegram.ui.Components.Paint.Views.PhotoView.lambda$new$0(p0, p1);
     }
 }

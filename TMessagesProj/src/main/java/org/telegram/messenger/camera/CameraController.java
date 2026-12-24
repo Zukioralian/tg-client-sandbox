@@ -1300,4 +1300,45 @@ public static void j(org.telegram.messenger.camera.CameraController p0, boolean 
             AndroidUtilities.runOnUIThread(new b9((Object) this, z, (Object) e, (Object) runnable, (byte) 3));
         }
     }
+
+
+public static void f(org.telegram.messenger.camera.CameraController p0, java.lang.Object p1, org.telegram.messenger.camera.CameraController.ICameraView p2, java.io.File p3, boolean p4, java.lang.Runnable p5) {
+        p0.lambda$recordVideo$13(p1, p2, p3, p4, p5);
+    }
+
+
+public static void q(org.telegram.messenger.camera.CameraController p0, org.telegram.messenger.camera.CameraController.ICameraView p1, java.io.File p2, boolean p3, java.lang.Runnable p4) {
+        p0.lambda$recordVideo$12(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$recordVideo$13(Object obj, ICameraView iCameraView, File file, boolean z, Runnable runnable) {
+        try {
+            if (obj instanceof CameraSession) {
+                CameraSession cameraSession = (CameraSession) obj;
+                Camera camera = cameraSession.cameraInfo.camera;
+                if (camera != null) {
+                    try {
+                        Camera.Parameters parameters = camera.getParameters();
+                        parameters.setFlashMode(cameraSession.getCurrentFlashMode().equals("on") ? "torch" : "off");
+                        camera.setParameters(parameters);
+                        cameraSession.onStartRecord();
+                    } catch (Exception e) {
+                        FileLog.e(e);
+                    }
+                }
+            }
+            AndroidUtilities.runOnUIThread(new my((Object) this, (Object) iCameraView, (Object) file, z, (Object) runnable, (byte) 2));
+        } catch (Exception e2) {
+            FileLog.e(e2);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$recordVideo$12(ICameraView iCameraView, File file, boolean z, Runnable runnable) {
+        iCameraView.startRecording(file, new n((byte) 7, this, z));
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

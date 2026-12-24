@@ -176,6 +176,30 @@ import org.telegram.ui.Opexgram.dw;
 import org.telegram.ui.Opexgram.pb0;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.x93;
+import android.content.DialogInterface;
+import android.content.res.Configuration;
+import org.telegram.ui.Opexgram.ia4;
+import org.telegram.ui.Opexgram.iw7;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.nm;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.oe0;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.ub0;
+import org.telegram.ui.Opexgram.v20;
+import org.telegram.ui.Opexgram.v95;
+import java.util.function.Function;
+import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.AvatarPreviewer;
+import org.telegram.ui.Cells.TextSelectionHelper;
+import org.telegram.ui.ChannelAdminLogActivity;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
+import org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController;
+import org.telegram.ui.PhotoViewer;
+import org.telegram.ui.ProfileActivity;
 
 public class ChannelAdminLogActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -4607,5 +4631,128 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
             }
         }
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_getAdminLog, new pb0(this, b));
+    }
+
+
+public static void q(org.telegram.ui.ChannelAdminLogActivity p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, android.view.View p4, float p5, float p6) {
+        p0.lambda$createMenu$14(p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public /* synthetic */ void lambda$createMenu$14(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, View view, float f, float f2) {
+        int i;
+        ArrayList arrayList4 = arrayList;
+        if (arrayList4.isEmpty() || getParentActivity() == null) {
+            return;
+        }
+        ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout = new ActionBarPopupWindow.ActionBarPopupWindowLayout(getParentActivity(), R.drawable.popup_fixed_alert, getResourceProvider(), 0);
+        actionBarPopupWindowLayout.setMinimumWidth(AndroidUtilities.dp(200.0f));
+        Rect rect = new Rect();
+        Theme.createPopupShadowDrawable(getParentActivity(), R.drawable.popup_fixed_alert).getPadding(rect);
+        ThemeBind.backgroundColor(actionBarPopupWindowLayout, Theme.key_actionBarDefaultSubmenuBackground, getResourceProvider());
+        int size = arrayList2.size();
+        int i2 = 0;
+        while (true) {
+            if (i2 >= size) {
+                break;
+            }
+            if (arrayList4.get(i2) == null) {
+                actionBarPopupWindowLayout.addView((View) new ActionBarPopupWindow.GapView(getContext(), getResourceProvider()), LayoutHelper.createLinear(-1, 8));
+            } else {
+                ActionBarMenuSubItem actionBarMenuSubItem = new ActionBarMenuSubItem(getParentActivity(), i2 == 0, i2 == size + (-1), getResourceProvider());
+                actionBarMenuSubItem.setMinimumWidth(AndroidUtilities.dp(200.0f));
+                actionBarMenuSubItem.setTextAndIcon((CharSequence) arrayList2.get(i2), ((Integer) arrayList3.get(i2)).intValue());
+                if (((Integer) arrayList4.get(i2)).intValue() == 35) {
+                    actionBarMenuSubItem.setColors(getThemedColor(Theme.key_text_RedBold), getThemedColor(Theme.key_text_RedRegular));
+                }
+                Integer num = (Integer) arrayList4.get(i2);
+                actionBarPopupWindowLayout.addView(actionBarMenuSubItem);
+                actionBarMenuSubItem.setOnClickListener(new ha((Object) this, i2, (Object) arrayList4, (Object) num, (byte) 1));
+            }
+            i2++;
+            arrayList4 = arrayList;
+        }
+        ChatScrimPopupContainerLayout chatScrimPopupContainerLayout = new ChatScrimPopupContainerLayout(this.contentView.getContext()) { // from class: org.telegram.ui.ChannelAdminLogActivity.14
+            @Override // android.view.ViewGroup, android.view.View
+            public boolean dispatchKeyEvent(KeyEvent keyEvent) {
+                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0) {
+                    ChannelAdminLogActivity.this.closeMenu();
+                }
+                return super.dispatchKeyEvent(keyEvent);
+            }
+
+            @Override // android.view.ViewGroup, android.view.View
+            public boolean dispatchTouchEvent(MotionEvent motionEvent) {
+                boolean dispatchTouchEvent = super.dispatchTouchEvent(motionEvent);
+                if (motionEvent.getAction() == 0 && !dispatchTouchEvent) {
+                    ChannelAdminLogActivity.this.closeMenu();
+                }
+                return dispatchTouchEvent;
+            }
+        };
+        chatScrimPopupContainerLayout.addView(actionBarPopupWindowLayout, LayoutHelper.createLinearRelatively(-2.0f, -2.0f, 3, 0.0f, 0.0f, 0.0f, 0.0f));
+        chatScrimPopupContainerLayout.setPopupWindowLayout(actionBarPopupWindowLayout);
+        int i3 = -2;
+        ActionBarPopupWindow actionBarPopupWindow = new ActionBarPopupWindow(chatScrimPopupContainerLayout, i3, i3) { // from class: org.telegram.ui.ChannelAdminLogActivity.15
+            @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow, android.widget.PopupWindow
+            public void dismiss() {
+                super.dismiss();
+                if (ChannelAdminLogActivity.this.scrimPopupWindow != this) {
+                    return;
+                }
+                Bulletin.hideVisible();
+                ChannelAdminLogActivity.this.scrimPopupWindow = null;
+            }
+        };
+        this.scrimPopupWindow = actionBarPopupWindow;
+        actionBarPopupWindow.setPauseNotifications(true);
+        this.scrimPopupWindow.setDismissAnimationDuration(220);
+        this.scrimPopupWindow.setOutsideTouchable(true);
+        this.scrimPopupWindow.setClippingEnabled(true);
+        this.scrimPopupWindow.setAnimationStyle(R.style.PopupContextAnimation);
+        this.scrimPopupWindow.setFocusable(true);
+        chatScrimPopupContainerLayout.measure(View.MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(1000.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(1000.0f), TLObject.FLAG_31));
+        this.scrimPopupWindow.setInputMethodMode(2);
+        this.scrimPopupWindow.setSoftInputMode(48);
+        this.scrimPopupWindow.getContentView().setFocusableInTouchMode(true);
+        actionBarPopupWindowLayout.setFitItems(true);
+        int left = (((view.getLeft() + ((int) f)) - chatScrimPopupContainerLayout.getMeasuredWidth()) + rect.left) - AndroidUtilities.dp(28.0f);
+        if (left < AndroidUtilities.dp(6.0f)) {
+            left = AndroidUtilities.dp(6.0f);
+        } else if (left > (this.chatListView.getMeasuredWidth() - AndroidUtilities.dp(6.0f)) - chatScrimPopupContainerLayout.getMeasuredWidth()) {
+            left = (this.chatListView.getMeasuredWidth() - AndroidUtilities.dp(6.0f)) - chatScrimPopupContainerLayout.getMeasuredWidth();
+        }
+        if (AndroidUtilities.isTablet()) {
+            int[] iArr = new int[2];
+            this.fragmentView.getLocationInWindow(iArr);
+            left += iArr[0];
+        }
+        int height = this.contentView.getHeight();
+        int dp = AndroidUtilities.dp(48.0f) + chatScrimPopupContainerLayout.getMeasuredHeight();
+        int measureKeyboardHeight = this.contentView.measureKeyboardHeight();
+        if (measureKeyboardHeight > AndroidUtilities.dp(20.0f)) {
+            height += measureKeyboardHeight;
+        }
+        if (dp < height) {
+            i = (int) (this.chatListView.getY() + view.getTop() + f2);
+            if ((dp - rect.top) - rect.bottom > AndroidUtilities.dp(240.0f)) {
+                i += AndroidUtilities.dp(240.0f) - dp;
+            }
+            if (i < this.chatListView.getY() + AndroidUtilities.dp(24.0f)) {
+                i = (int) (this.chatListView.getY() + AndroidUtilities.dp(24.0f));
+            } else {
+                int i4 = height - dp;
+                if (i > i4 - AndroidUtilities.dp(8.0f)) {
+                    i = i4 - AndroidUtilities.dp(8.0f);
+                }
+            }
+        } else {
+            i = this.inBubbleMode ? 0 : AndroidUtilities.statusBarHeight;
+        }
+        this.scrimPopupX = left;
+        this.scrimPopupY = i;
+        chatScrimPopupContainerLayout.setMaxHeight(height - i);
+        this.scrimPopupWindow.showAtLocation(this.chatListView, 51, left, i);
+        this.scrimPopupWindow.dimBehind();
     }
 }

@@ -317,6 +317,7 @@ import org.telegram.ui.Opexgram.v9;
 import org.telegram.ui.Opexgram.xh0;
 import org.telegram.ui.Opexgram.z03;
 import org.telegram.ui.Opexgram.n20;
+import org.telegram.ui.Opexgram.w70;
 
 @SuppressLint("HardwareIds")
 public class LoginActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
@@ -11057,5 +11058,18 @@ public static void w(org.telegram.ui.LoginActivity p0, org.telegram.ui.Opexgram.
         if (this.currentViewNum != 0) {
             setPage(0, true, null, true);
         }
+    }
+
+
+public static void r(org.telegram.ui.LoginActivity p0, boolean p1) {
+        p0.lambda$showProxyButton$36(p1);
+    }
+
+
+    public /* synthetic */ void lambda$showProxyButton$36(boolean z) {
+        if (z) {
+            return;
+        }
+        this.proxyButtonView.setVisibility(8);
     }
 }

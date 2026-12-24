@@ -61,6 +61,7 @@ import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.q95;
 import org.telegram.ui.Opexgram.z10;
 import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Opexgram.d20;
 
 public class JoinCallAlert extends BottomSheet {
 
@@ -872,5 +873,10 @@ public static void o0(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgn
             accountInstance.getMessagesController().putUsers(joinaspeers.users, false);
             booleanCallback.run(joinaspeers.peers.size() == 1);
         }
+    }
+
+
+    public static /* synthetic */ void lambda$checkFewUsers$1(AlertDialog alertDialog, long j, AccountInstance accountInstance, MessagesStorage.BooleanCallback booleanCallback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new z10(alertDialog, tLObject, j, accountInstance, booleanCallback));
     }
 }

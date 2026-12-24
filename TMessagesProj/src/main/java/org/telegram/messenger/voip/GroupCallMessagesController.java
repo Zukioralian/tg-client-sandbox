@@ -27,6 +27,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.oo;
+import org.telegram.ui.Opexgram.py1;
+import java.util.Iterator;
 
 public class GroupCallMessagesController extends BaseController {
 
@@ -337,5 +341,35 @@ public class GroupCallMessagesController extends BaseController {
 
     private GroupCallMessagesController(int accountId) {
         super(accountId);
+    }
+
+
+public static void a(org.telegram.messenger.voip.GroupCallMessagesController p0, long p1) {
+        p0.lambda$pushMessageToList$7(p1);
+    }
+
+
+    public void lambda$pushMessageToList$7(long j) {
+        MessagesList messagesList = this.callMessagesList.get(j);
+        if (messagesList != null) {
+            messagesList.pop();
+            if (messagesList.isEmpty()) {
+                this.callMessagesList.remove(j);
+            }
+            List<CallMessageListener> list = this.callMessagesListeners.get(j);
+            if (list != null) {
+                Iterator<CallMessageListener> it = list.iterator();
+                while (it.hasNext()) {
+                    it.next().onPopGroupCallMessage();
+                }
+            }
+            List<CallMessageListener> list2 = this.callMessagesListeners.get(0L);
+            if (list2 != null) {
+                Iterator<CallMessageListener> it2 = list2.iterator();
+                while (it2.hasNext()) {
+                    it2.next().onPopGroupCallMessage();
+                }
+            }
+        }
     }
 }

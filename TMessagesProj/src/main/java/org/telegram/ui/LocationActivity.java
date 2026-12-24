@@ -3358,7 +3358,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
             getMessagesStorage().putUsersAndChats(messages_messages.users, messages_messages.chats, true, true);
             getMessagesController().putUsers(messages_messages.users, false);
             getMessagesController().putChats(messages_messages.chats, false);
-            getLocationController().locationsCache.k(j, messages_messages.messages);
+            getLocationController().locationsCache.put(j, messages_messages.messages);
             getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveLocationsCacheChanged, Long.valueOf(j));
             fetchRecentLocations(messages_messages.messages);
             getLocationController().markLiveLoactionsAsRead(this.dialogId);
@@ -3391,5 +3391,18 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
         this.proximityButton.setImageResource(R.drawable.msg_location_alert2);
         createCircle(sharingLocationInfo.proximityMeters);
         this.canUndo = false;
+    }
+
+
+public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
+        p0.lambda$showShowAllButton$26(p1);
+    }
+
+
+    public /* synthetic */ void lambda$showShowAllButton$26(boolean z) {
+        if (z) {
+            return;
+        }
+        this.showAllButton.setVisibility(8);
     }
 }
