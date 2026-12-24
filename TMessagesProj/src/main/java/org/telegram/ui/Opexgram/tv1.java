@@ -291,3 +291,10 @@ public final class tv1 implements tu0 {
         ((fy3) dy3Var).e(null);
         return kr6.a;
     }
+
+    @Override // tu0
+    public final void close() {
+        this.d.set(true);
+        this.c.invoke();
+    }
+}

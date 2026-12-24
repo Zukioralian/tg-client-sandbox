@@ -2996,15 +2996,16 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             if (this.selectAnimatedEmojiDialog != null) {
                 return;
             }
+            final SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow[] selectAnimatedEmojiDialogWindowArr = new SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow[1];
             SelectAnimatedEmojiDialog selectAnimatedEmojiDialog = new SelectAnimatedEmojiDialog(null, getContext(), true, Integer.valueOf(AndroidUtilities.dp(150.0f)), 15, this.resourcesProvider) { // from class: org.telegram.ui.Components.AIEditorAlert.CreateAiStyleAlert.4
                 @Override // org.telegram.ui.SelectAnimatedEmojiDialog
                 public void onEmojiSelected(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
                     CreateAiStyleAlert.this.emoji_id = l;
                     CreateAiStyleAlert.this.updateIcon();
                     CreateAiStyleAlert.this.updateButton();
-                    if (r8[0] != null) {
+                    if (selectAnimatedEmojiDialogWindowArr[0] != null) {
                         CreateAiStyleAlert.this.selectAnimatedEmojiDialog = null;
-                        r8[0].dismiss();
+                        selectAnimatedEmojiDialogWindowArr[0].dismiss();
                     }
                 }
 
@@ -3024,7 +3025,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
                 }
             };
             this.selectAnimatedEmojiDialog = selectAnimatedEmojiDialogWindow;
-            final SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow[] selectAnimatedEmojiDialogWindowArr = {selectAnimatedEmojiDialogWindow};
+            selectAnimatedEmojiDialogWindowArr[0] = selectAnimatedEmojiDialogWindow;
             selectAnimatedEmojiDialogWindow.showAsDropDown(this.iconButton, AndroidUtilities.dp(150.0f), -AndroidUtilities.dp(390.0f), 80);
             selectAnimatedEmojiDialogWindowArr[0].dimBehind();
         }

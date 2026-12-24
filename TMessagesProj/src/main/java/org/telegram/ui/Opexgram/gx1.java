@@ -1,12 +1,16 @@
 package org.telegram.ui.Opexgram;
 
 public class gx1 extends wo {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public gx1(int i, String str) {
-        super(str, r0);
+        super(checkDetail(str), buildCause(i));
+    }
+
+    private static String checkDetail(String str) {
+        vy8.g(str, "Detail message must not be empty");
+        return str;
+    }
+
+    private static Throwable buildCause(int i) {
         String str2;
         switch (i) {
             case 55501:
@@ -40,7 +44,6 @@ public class gx1 extends wo {
                 str2 = "An unexpected error has occurred.";
                 break;
         }
-        Throwable th = new Throwable(str2);
-        vy8.g(str, "Detail message must not be empty");
+        return new Throwable(str2);
     }
 }

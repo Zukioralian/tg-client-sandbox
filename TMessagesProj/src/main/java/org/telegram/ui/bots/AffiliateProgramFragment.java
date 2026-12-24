@@ -817,7 +817,7 @@ public class AffiliateProgramFragment extends GradientHeaderActivity implements 
 
 
         public /* synthetic */ void lambda$new$7() {
-        this.button.setSubText(this.program.end_date == 0 ? null : SelectorUserCell.buildCountDownTime((r1 - getConnectionsManager().getCurrentTime()) * 1000), true);
+        this.button.setSubText(this.program.end_date == 0 ? null : SelectorUserCell.buildCountDownTime((this.program.end_date - getConnectionsManager().getCurrentTime()) * 1000), true);
         if (this.program.end_date == 0 || !this.attached) {
             return;
         }

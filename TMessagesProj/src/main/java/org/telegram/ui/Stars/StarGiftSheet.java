@@ -12797,9 +12797,9 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         if (this.unsavedFromSavedStarGift != null && messageObject != null && (message = messageObject.messageOwner) != null) {
             TLRPC.MessageAction messageAction = message.action;
             if (messageAction instanceof TLRPC.TL_messageActionStarGift) {
-                ((TLRPC.TL_messageActionStarGift) messageAction).saved = !r0.booleanValue();
+                ((TLRPC.TL_messageActionStarGift) messageAction).saved = !this.unsavedFromSavedStarGift.booleanValue();
             } else if (messageAction instanceof TLRPC.TL_messageActionStarGiftUnique) {
-                ((TLRPC.TL_messageActionStarGiftUnique) messageAction).saved = !r0.booleanValue();
+                ((TLRPC.TL_messageActionStarGiftUnique) messageAction).saved = !this.unsavedFromSavedStarGift.booleanValue();
             }
         }
         set(messageObject);
@@ -12841,7 +12841,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 ButtonSpan[] buttonSpanArr = (ButtonSpan[]) spanned.getSpans(0, text.length(), ButtonSpan.class);
                 if (buttonSpanArr.length > 0 && (buttonSpan = buttonSpanArr[0]) != null) {
                     x += layout.getPrimaryHorizontal(spanned.getSpanStart(buttonSpan)) + (buttonSpanArr[0].getSize() / 2);
-                    y += layout.getLineTop(layout.getLineForOffset(r4));
+                    y += layout.getLineTop(layout.getLineForOffset(spanned.getSpanStart(buttonSpan)));
                 }
             }
         }

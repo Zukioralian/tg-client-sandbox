@@ -216,7 +216,7 @@ public class ChartHeaderView extends FrameLayout {
 
 
         public /* synthetic */ void lambda$new$0(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
-        this.datesTmp.setPivotX(r1.getMeasuredWidth() * 0.7f);
-        this.dates.setPivotX(r0.getMeasuredWidth() * 0.7f);
+        this.datesTmp.setPivotX(this.datesTmp.getMeasuredWidth() * 0.7f);
+        this.dates.setPivotX(this.dates.getMeasuredWidth() * 0.7f);
     }
 }
