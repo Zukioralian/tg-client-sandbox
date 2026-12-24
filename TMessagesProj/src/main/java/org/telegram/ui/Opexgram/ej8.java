@@ -732,6 +732,7 @@ public final class ej8 implements uk8 {
 
     @Override // uk8
     public final void e(Object obj, k95 k95Var) {
+        Exception e = null;
         int i;
         int i2;
         ej8 ej8Var = this;
@@ -823,8 +824,8 @@ public final class ej8 implements uk8 {
                                 v58Var.b[i10] = x;
                                 v58Var.d = i11;
                                 break;
-                            } catch (IndexOutOfBoundsException e) {
-                                e = e;
+                            } catch (IndexOutOfBoundsException e$1) {{
+                                e = e$1;
                                 i10 = i11;
                                 throw new iv0(i10, v58Var.c, 1, e);
                             }

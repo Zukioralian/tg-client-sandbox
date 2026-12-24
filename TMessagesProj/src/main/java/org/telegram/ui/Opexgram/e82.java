@@ -59,6 +59,7 @@ public final class e82 {
     }
 
     public final boolean c(EditTextBoldCursor editTextBoldCursor, Canvas canvas, ep4 ep4Var, long j) {
+        Throwable th = null;
         int i;
         int i2;
         float f;
@@ -117,8 +118,8 @@ public final class e82 {
                                 canvas.translate(compoundPaddingLeft, totalPaddingTop);
                                 layout.draw(canvas);
                                 canvas.restoreToCount(save);
-                            } catch (Throwable th) {
-                                th = th;
+                            } catch (Throwable th$1) {{
+                                th = th$1;
                                 i = i2;
                                 paint2.setColor(i);
                                 paint.setMaskFilter(null);

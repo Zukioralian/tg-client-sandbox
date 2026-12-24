@@ -44,6 +44,7 @@ public abstract class cy8 {
     }
 
     public static gg b(String str, String str2, String str3, String str4, String str5, String str6, String str7, int i) {
+        Throwable th = null;
         HttpURLConnection httpURLConnection;
         try {
             httpURLConnection = (HttpURLConnection) new URL(str2).openConnection();
@@ -95,8 +96,8 @@ public abstract class cy8 {
                 } catch (Throwable unused3) {
                 }
                 return ggVar3;
-            } catch (Throwable th) {
-                th = th;
+            } catch (Throwable th$1) {{
+                th = th$1;
                 try {
                     FileLog.e(th, false);
                     if (httpURLConnection != null) {

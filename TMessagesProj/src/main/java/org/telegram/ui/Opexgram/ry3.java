@@ -21,6 +21,8 @@ public final class ry3 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
+        Exception e = null;
+        Throwable th = null;
         Logger logger;
         OutputStream outputStream;
         ez3 ez3Var;
@@ -31,11 +33,11 @@ public final class ry3 implements Runnable {
         try {
             try {
                 outputStream = socket.getOutputStream();
-            } catch (Throwable th) {
-                th = th;
+            } catch (Throwable th$1) {{
+                th = th$1;
             }
-        } catch (Exception e) {
-            e = e;
+        } catch (Exception e$1) {{
+            e = e$1;
         }
         try {
             ez3Var = fz3Var.tempFileManagerFactory;

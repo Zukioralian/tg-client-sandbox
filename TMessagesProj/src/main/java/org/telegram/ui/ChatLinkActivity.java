@@ -1264,4 +1264,53 @@ public static void l(org.telegram.ui.ChatLinkActivity p0, org.telegram.tgnet.TLR
         }
         linkChat(chat, null);
     }
+
+
+public static void f(org.telegram.ui.ChatLinkActivity p0, org.telegram.ui.ActionBar.AlertDialog[] p1) {
+        p0.lambda$createView$1(p1);
+    }
+
+
+public static void w(org.telegram.ui.ChatLinkActivity p0, org.telegram.tgnet.TLObject p1) {
+        p0.lambda$loadChats$16(p1);
+    }
+
+
+    public /* synthetic */ void lambda$createView$1(AlertDialog[] alertDialogArr) {
+        try {
+            alertDialogArr[0].dismiss();
+        } catch (Throwable unused) {
+        }
+        alertDialogArr[0] = null;
+        this.info.linked_chat_id = 0L;
+        NotificationCenter notificationCenter = NotificationCenter.getInstance(this.currentAccount);
+        int i = NotificationCenter.chatInfoDidLoad;
+        Boolean bool = Boolean.FALSE;
+        notificationCenter.lambda$postNotificationNameOnUIThread$1(i, this.info, 0, bool, bool);
+        AndroidUtilities.runOnUIThread(new hq0(this, (byte) 2), 1000L);
+        if (this.isChannel) {
+            return;
+        }
+        finishFragment();
+    }
+
+
+    public /* synthetic */ void lambda$loadChats$16(TLObject tLObject) {
+        if (tLObject instanceof TLRPC.messages_Chats) {
+            TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) tLObject;
+            getMessagesController().putChats(messages_chats.chats, false);
+            ArrayList<TLRPC.Chat> arrayList = messages_chats.chats;
+            this.chats = arrayList;
+            Iterator<TLRPC.Chat> it = arrayList.iterator();
+            while (it.hasNext()) {
+                TLRPC.Chat next = it.next();
+                if (ChatObject.isForum(next) || ChatObject.isMonoForum(next)) {
+                    it.remove();
+                }
+            }
+        }
+        this.loadingChats = false;
+        this.chatsLoaded = true;
+        updateRows();
+    }
 }

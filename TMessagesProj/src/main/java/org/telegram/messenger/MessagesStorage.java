@@ -22282,52 +22282,47 @@ public class MessagesStorage extends BaseController {
                 this.database.executeFast("DELETE FROM channel_admins_v3 WHERE did = " + j).stepThis().dispose();
                 this.database.beginTransaction();
                 SQLitePreparedStatement executeFast = this.database.executeFast("REPLACE INTO channel_admins_v3 VALUES(?, ?, ?)");
+                sQLitePreparedStatement = executeFast;
                 for (int i = 0; i < m33Var.m(); i++) {
-                    try {
-                        executeFast.requery();
-                        executeFast.bindLong(1, j);
-                        executeFast.bindLong(2, m33Var.j(i));
-                        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) m33Var.n(i);
-                        NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(channelParticipant.getObjectSize());
-                        channelParticipant.serializeToStream(nativeByteBuffer);
-                        executeFast.bindByteBuffer(3, nativeByteBuffer);
-                        executeFast.step();
-                        nativeByteBuffer.reuse();
-                    } catch (Exception e) {
-                        e = e;
-                        sQLitePreparedStatement = executeFast;
-                        checkSQLException(e);
-                        this = this.database;
-                        if (this != 0) {
-                            this.commitTransaction();
-                        }
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        sQLitePreparedStatement = executeFast;
-                        SQLiteDatabase sQLiteDatabase = this.database;
-                        if (sQLiteDatabase != null) {
-                            sQLiteDatabase.commitTransaction();
-                        }
-                        if (sQLitePreparedStatement != null) {
-                            sQLitePreparedStatement.dispose();
-                        }
-                        throw th;
-                    }
+                    executeFast.requery();
+                    executeFast.bindLong(1, j);
+                    executeFast.bindLong(2, m33Var.j(i));
+                    TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) m33Var.n(i);
+                    NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(channelParticipant.getObjectSize());
+                    channelParticipant.serializeToStream(nativeByteBuffer);
+                    executeFast.bindByteBuffer(3, nativeByteBuffer);
+                    executeFast.step();
+                    nativeByteBuffer.reuse();
                 }
                 executeFast.dispose();
                 this.database.commitTransaction();
-                this = this.database;
-                if (this != 0) {
-                    this.commitTransaction();
+            } catch (Exception e) {
+                checkSQLException(e);
+                SQLiteDatabase sQLiteDatabase = this.database;
+                if (sQLiteDatabase != null) {
+                    sQLiteDatabase.commitTransaction();
                 }
-            } catch (Throwable th2) {
-                th = th2;
+                if (sQLitePreparedStatement != null) {
+                    sQLitePreparedStatement.dispose();
+                }
+                return;
             }
-        } catch (Exception e2) {
-            e = e2;
+        } catch (Throwable th) {
+            SQLiteDatabase sQLiteDatabase2 = this.database;
+            if (sQLiteDatabase2 != null) {
+                sQLiteDatabase2.commitTransaction();
+            }
+            if (sQLitePreparedStatement != null) {
+                sQLitePreparedStatement.dispose();
+            }
+            throw th;
+        }
+        SQLiteDatabase sQLiteDatabase3 = this.database;
+        if (sQLiteDatabase3 != null) {
+            sQLiteDatabase3.commitTransaction();
+        }
+        if (sQLitePreparedStatement != null) {
+            sQLitePreparedStatement.dispose();
         }
     }
 

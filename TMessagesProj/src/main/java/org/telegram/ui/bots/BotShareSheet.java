@@ -78,7 +78,7 @@ import org.telegram.ui.PinchToZoomHelper;
 import org.telegram.ui.TopicsFragment;
 import org.telegram.ui.bots.BotShareSheet;
 import org.telegram.ui.Opexgram.g10;
-import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 
 public class BotShareSheet extends BottomSheetWithRecyclerListView {
 

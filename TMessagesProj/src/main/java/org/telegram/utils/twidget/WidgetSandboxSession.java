@@ -16,6 +16,19 @@ import org.telegram.messenger.Utilities;
 
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.atomic.AtomicBoolean;
+import android.app.ActivityManager;
+import android.os.SystemClock;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.h05;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.m32;
+import org.telegram.ui.Opexgram.xh0;
+import java.util.HashMap;
+import java.util.Map;
+import org.telegram.messenger.BuildVars;
+import org.telegram.messenger.FileLog;
+import org.telegram.ui.Components.ForegroundDetector;
 
 /**
  * One native widget session (WidgetHost + TwidgetCore) without a View: it lives while its message
@@ -1131,5 +1144,26 @@ public final class WidgetSandboxSession {
                 listener.onEngineDied();
             }
         }
+    }
+
+
+public static void q(org.telegram.utils.twidget.WidgetSandboxSession p0, long p1) {
+        p0.lambda$new$1(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$1(long j) {
+        this.frameScheduled = false;
+        long j2 = this.session;
+        if (this.closed || j2 == 0 || !this.tickInFlight.compareAndSet(false, true)) {
+            return;
+        }
+        boolean z = this.visible && (this.animationDue.getAndSet(false) || this.animating.get());
+        boolean z2 = this.visible && this.frameWanted.getAndSet(false);
+        if (z2) {
+            this.frameSentAt = j;
+        }
+        watchTick();
+        this.engine.tick(j2, (j - this.clockOrigin) / 1000000.0f, z2, z, this.dirty.getAndSet(false));
     }
 }

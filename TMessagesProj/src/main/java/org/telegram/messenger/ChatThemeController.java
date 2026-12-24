@@ -977,4 +977,29 @@ public class ChatThemeController extends BaseController {
     public /* synthetic */ void lambda$processUpdate$9(long j, TLRPC.UserFull userFull) {
         NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.userInfoDidLoad, Long.valueOf(j), userFull);
     }
+
+
+public static void g(org.telegram.messenger.ChatThemeController p0, org.telegram.tgnet.ResultCallback p1) {
+        p0.lambda$requestNextChatThemes$16(p1);
+    }
+
+
+public static void l(org.telegram.messenger.ChatThemeController p0, org.telegram.tgnet.TLRPC.ChatFull p1) {
+        p0.lambda$processUpdate$10(p1);
+    }
+
+
+    public /* synthetic */ void lambda$requestNextChatThemes$16(ResultCallback resultCallback) {
+        this.giftsThemeList.lastReloadTimeMs = System.currentTimeMillis();
+        this.giftsThemeList.completed = true;
+        resultCallback.onComplete(null);
+    }
+
+
+    public /* synthetic */ void lambda$processUpdate$10(TLRPC.ChatFull chatFull) {
+        NotificationCenter notificationCenter = NotificationCenter.getInstance(this.currentAccount);
+        int i = NotificationCenter.chatInfoDidLoad;
+        Boolean bool = Boolean.FALSE;
+        notificationCenter.lambda$postNotificationNameOnUIThread$1(i, chatFull, 0, bool, bool);
+    }
 }

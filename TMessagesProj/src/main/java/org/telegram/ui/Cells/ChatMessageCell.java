@@ -288,6 +288,7 @@ import java.util.Iterator;
 import org.telegram.ui.Cells.BaseCell;
 import org.telegram.ui.Cells.TextSelectionHelper;
 import org.telegram.ui.Components.VideoPlayer;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 
 public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate, ImageReceiver.ImageReceiverDelegate,
         DownloadController.FileDownloadProgressListener, TextSelectionHelper.SelectableView,
@@ -24702,5 +24703,43 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
     public /* synthetic */ void lambda$startRevealMedia$13(ValueAnimator valueAnimator) {
         this.mediaSpoilerRevealProgress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         invalidate();
+    }
+
+
+public static void x(org.telegram.ui.Cells.ChatMessageCell p0, org.telegram.messenger.MessageObject p1) {
+        p0.lambda$requestPkPass$14(p1);
+    }
+
+
+public static void n(android.graphics.Canvas p0, org.telegram.ui.Cells.ChatMessageCell p1) {
+        p1.lambda$drawContent$12(p0);
+    }
+
+
+public static void y(org.telegram.ui.Cells.ChatMessageCell p0, org.telegram.ui.Cells.ChatMessageCell p1) {
+        p0.lambda$checkSpoilersMotionEvent$3(p1);
+    }
+
+
+    public /* synthetic */ void lambda$requestPkPass$14(MessageObject messageObject) {
+        if (this.currentMessageObject == messageObject && this.drawPkPass && this.delegate != null) {
+            if (PkPassLoader.get(messageObject.getDocument().id) == null) {
+                this.delegate.forceUpdateNoAnimation(this, false);
+                return;
+            }
+            this.pkPassFromHeight = this.pkPassHeight;
+            this.pkPassAnimateIn = true;
+            this.delegate.forceUpdate(this, false);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$drawContent$12(Canvas canvas) {
+        this.radialProgress.draw(canvas);
+    }
+
+
+    public /* synthetic */ void lambda$checkSpoilersMotionEvent$3(ChatMessageCell chatMessageCell) {
+        post(new mq0(chatMessageCell, (byte) 8));
     }
 }

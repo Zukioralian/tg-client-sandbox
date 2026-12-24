@@ -45,6 +45,7 @@ public abstract class ql4 {
     }
 
     public static void c() {
+        Exception e = null;
         if (c) {
             return;
         }

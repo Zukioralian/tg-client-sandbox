@@ -40,6 +40,7 @@ public final class ky7 extends ot7 implements ow7 {
     }
 
     public static Object h(ow7 ow7Var) {
+        Exception e = null;
         Object obj;
         Throwable d;
         if (ow7Var instanceof ky7) {
@@ -78,8 +79,8 @@ public final class ky7 extends ot7 implements ow7 {
                     }
                     throw th;
                 }
-            } catch (Error e) {
-                e = e;
+            } catch (Error e$1) {{
+                e = e$1;
                 return new zs7(e);
             } catch (CancellationException e2) {
                 return !isCancelled ? new zs7(new IllegalArgumentException("get() threw CancellationException, despite reporting isCancelled() == false: ".concat(String.valueOf(ow7Var)), e2)) : new ws7(false, e2);
@@ -198,9 +199,10 @@ public final class ky7 extends ot7 implements ow7 {
             Objects.requireNonNull(ws7Var);
         }
         boolean z2 = false;
+        ky7 cur = this;
         while (true) {
-            if (ot7.h.f(this, obj, ws7Var)) {
-                j(this);
+            if (ot7.h.f(cur, obj, ws7Var)) {
+                j(cur);
                 if (!(obj instanceof xs7)) {
                     break;
                 }
@@ -209,14 +211,14 @@ public final class ky7 extends ot7 implements ow7 {
                     ow7Var.cancel(z);
                     break;
                 }
-                this = (ky7) ow7Var;
-                obj = this.a;
+                cur = (ky7) ow7Var;
+                obj = cur.a;
                 if (!(obj == null) && !(obj instanceof xs7)) {
                     break;
                 }
                 z2 = true;
             } else {
-                obj = this.a;
+                obj = cur.a;
                 if (g(obj)) {
                     return z2;
                 }

@@ -57,6 +57,7 @@ public final /* synthetic */ class xt3 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
+        Exception e = null;
         Throwable th;
         String str;
         byte b = this.a;
@@ -237,8 +238,8 @@ public final /* synthetic */ class xt3 implements Runnable {
                             if (TextUtils.isEmpty(str)) {
                                 str2 = LocaleController.getString(R.string.OpexgramAsrNoSpeech);
                             }
-                        } catch (fk e) {
-                            e = e;
+                        } catch (fk e$1) {{
+                            e = e$1;
                             str2 = str;
                             String message = e.getMessage();
                             rk.b(file2);

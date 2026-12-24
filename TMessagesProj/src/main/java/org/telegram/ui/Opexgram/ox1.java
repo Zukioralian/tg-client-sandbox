@@ -131,6 +131,7 @@ public final class ox1 implements px1 {
     }
 
     public final tr d(tr trVar) {
+        Throwable th = null;
         HttpURLConnection httpURLConnection;
         int responseCode;
         String str;
@@ -159,8 +160,8 @@ public final class ox1 implements px1 {
                     mx1.h(c);
                     responseCode = c.getResponseCode();
                     va0Var.d(responseCode);
-                } catch (Throwable th) {
-                    th = th;
+                } catch (Throwable th$1) {{
+                    th = th$1;
                     httpURLConnection = c;
                 }
             } catch (IOException | AssertionError unused) {
@@ -348,6 +349,7 @@ public final class ox1 implements px1 {
     }
 
     public final tr j(tr trVar) {
+        Exception e = null;
         int responseCode;
         kr e;
         String str = trVar.a;

@@ -1520,4 +1520,19 @@ public static void e(int p0) {
         removeAccount(storages.keySet(), q);
         removeAccount(pendingWrites.keySet(), q);
     }
+
+
+public static void f(boolean[] p0, org.telegram.tgnet.ConnectionsManager p1, int[] p2, org.telegram.utils.twidget.WidgetSandboxMessage p3, long p4) {
+        org.telegram.utils.twidget.WidgetMedia.lambda$query$8(p0, p1, p2, p3, p4);
+    }
+
+
+    public static /* synthetic */ void lambda$query$8(boolean[] zArr, ConnectionsManager connectionsManager, int[] iArr, WidgetSandboxMessage widgetSandboxMessage, long j) {
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        connectionsManager.cancelRequest(iArr[0], true);
+        widgetSandboxMessage.answerRequest(j, 3, null);
+    }
 }

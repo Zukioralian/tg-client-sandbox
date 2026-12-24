@@ -27,6 +27,11 @@ import org.telegram.ui.ChannelMonetizationLayout;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.v9;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.z10;
+import org.telegram.tgnet.RequestDelegate;
 
 public class BotStarsController {
 
@@ -648,4 +653,25 @@ public class BotStarsController {
         progressDialog.showDelayed(200);
     }
 
+
+
+public static void a(org.telegram.ui.Stars.BotStarsController p0, org.telegram.ui.ActionBar.AlertDialog p1, org.telegram.tgnet.TLObject p2, long p3, org.telegram.messenger.Utilities.Callback p4) {
+        p0.lambda$getConnectedBot$10(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$getConnectedBot$10(AlertDialog alertDialog, TLObject tLObject, long j, Utilities.Callback callback) {
+        alertDialog.dismiss();
+        if (tLObject instanceof TL_payments.connectedStarRefBots) {
+            TL_payments.connectedStarRefBots connectedstarrefbots = (TL_payments.connectedStarRefBots) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(connectedstarrefbots.users, false);
+            for (int i = 0; i < connectedstarrefbots.connected_bots.size(); i++) {
+                if (connectedstarrefbots.connected_bots.get(i).bot_id == j && !connectedstarrefbots.connected_bots.get(i).revoked) {
+                    callback.run(connectedstarrefbots.connected_bots.get(i));
+                    return;
+                }
+            }
+        }
+        callback.run(null);
+    }
 }

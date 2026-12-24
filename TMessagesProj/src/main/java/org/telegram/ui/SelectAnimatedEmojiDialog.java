@@ -6630,4 +6630,248 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
     public /* synthetic */ void lambda$onEmojiClick$32(View view, AnimatedEmojiSpan animatedEmojiSpan, TLRPC.Document document, ImageViewEmoji imageViewEmoji) {
         onEmojiSelected(view, Long.valueOf(animatedEmojiSpan.documentId), document, imageViewEmoji.starGift, null);
     }
+
+
+public static void F(org.telegram.ui.SelectAnimatedEmojiDialog p0, java.lang.String p1, boolean p2, boolean p3, java.lang.String[] p4) {
+        p0.lambda$search$31(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$search$31(final String str, final boolean z, final boolean z2, String[] strArr) {
+        Utilities.Callback callback;
+        final LinkedHashSet linkedHashSet = new LinkedHashSet();
+        final LinkedHashSet linkedHashSet2 = new LinkedHashSet();
+        final HashMap<String, TLRPC.TL_availableReaction> reactionsMap = MediaDataController.getInstance(this.currentAccount).getReactionsMap();
+        final ArrayList arrayList = new ArrayList();
+        final ArrayList arrayList2 = new ArrayList();
+        boolean fullyConsistsOfEmojis = Emoji.fullyConsistsOfEmojis(str);
+        final ArrayList arrayList3 = new ArrayList();
+        HashMap hashMap = new HashMap();
+        final ArrayList arrayList4 = new ArrayList();
+        Utilities.Callback callback2 = new Utilities.Callback() { // from class: fn5
+            @Override // org.telegram.messenger.Utilities.Callback
+            public final void run(Object obj) {
+                SelectAnimatedEmojiDialog.this.lambda$search$14(str, z, arrayList, reactionsMap, arrayList2, linkedHashSet, linkedHashSet2, arrayList4, arrayList3, z2, (Runnable) obj);
+            }
+        };
+        int i = this.type;
+        final byte b = 1;
+        final byte b2 = 0;
+        if (i == 13) {
+            final SelectAnimatedEmojiDialog self$4 = this;
+            Utilities.doCallbacks(new Utilities.Callback() { // from class: gn5
+
+
+                @Override // org.telegram.messenger.Utilities.Callback
+                public final void run(Object obj) {
+                    byte b3 = b2;
+                    LinkedHashSet linkedHashSet3 = linkedHashSet2;
+                    String str2 = str;
+                    SelectAnimatedEmojiDialog selectAnimatedEmojiDialog = self$4;
+                    Runnable runnable = (Runnable) obj;
+                    switch (b3) {
+                        case 0:
+                            selectAnimatedEmojiDialog.lambda$search$16(str2, linkedHashSet3, runnable);
+                            break;
+                        default:
+                            selectAnimatedEmojiDialog.lambda$search$23(str2, linkedHashSet3, runnable);
+                            break;
+                    }
+                }
+            }, callback2);
+            return;
+        }
+        if (i != 14) {
+            final SelectAnimatedEmojiDialog self$3 = this;
+            Utilities.doCallbacks(new u92(fullyConsistsOfEmojis, (Object) str, (Object) linkedHashSet, (byte) 4), new Utilities.Callback() { // from class: gn5
+
+
+                @Override // org.telegram.messenger.Utilities.Callback
+                public final void run(Object obj) {
+                    byte b3 = b;
+                    LinkedHashSet linkedHashSet3 = linkedHashSet;
+                    String str2 = str;
+                    SelectAnimatedEmojiDialog selectAnimatedEmojiDialog = self$3;
+                    Runnable runnable = (Runnable) obj;
+                    switch (b3) {
+                        case 0:
+                            selectAnimatedEmojiDialog.lambda$search$16(str2, linkedHashSet3, runnable);
+                            break;
+                        default:
+                            selectAnimatedEmojiDialog.lambda$search$23(str2, linkedHashSet3, runnable);
+                            break;
+                    }
+                }
+            }, new sc0(this, strArr, str, linkedHashSet, (byte) 14), new t15(this, fullyConsistsOfEmojis, linkedHashSet, str, reactionsMap, arrayList), new sc0(this, str, arrayList3, hashMap, (byte) 15), new ck5(this, str, arrayList4), callback2);
+            return;
+        }
+        if (fullyConsistsOfEmojis) {
+            final byte b3 = 0;
+            final SelectAnimatedEmojiDialog self$2 = this;
+            callback = new Utilities.Callback() { // from class: hn5
+
+
+                @Override // org.telegram.messenger.Utilities.Callback
+                public final void run(Object obj) {
+                    byte b4 = b3;
+                    ArrayList arrayList5 = arrayList;
+                    ArrayList arrayList6 = arrayList2;
+                    String str2 = str;
+                    SelectAnimatedEmojiDialog selectAnimatedEmojiDialog = self$2;
+                    Runnable runnable = (Runnable) obj;
+                    switch (b4) {
+                        case 0:
+                            selectAnimatedEmojiDialog.lambda$search$17(str2, arrayList6, arrayList5, runnable);
+                            break;
+                        default:
+                            selectAnimatedEmojiDialog.lambda$search$19(str2, arrayList6, arrayList5, runnable);
+                            break;
+                    }
+                }
+            };
+        } else {
+            final byte b4 = 1;
+            final SelectAnimatedEmojiDialog self$1 = this;
+            callback = new Utilities.Callback() { // from class: hn5
+
+
+                @Override // org.telegram.messenger.Utilities.Callback
+                public final void run(Object obj) {
+                    byte b42 = b4;
+                    ArrayList arrayList5 = arrayList;
+                    ArrayList arrayList6 = arrayList2;
+                    String str2 = str;
+                    SelectAnimatedEmojiDialog selectAnimatedEmojiDialog = self$1;
+                    Runnable runnable = (Runnable) obj;
+                    switch (b42) {
+                        case 0:
+                            selectAnimatedEmojiDialog.lambda$search$17(str2, arrayList6, arrayList5, runnable);
+                            break;
+                        default:
+                            selectAnimatedEmojiDialog.lambda$search$19(str2, arrayList6, arrayList5, runnable);
+                            break;
+                    }
+                }
+            };
+        }
+        Utilities.doCallbacks(callback, callback2);
+    }
+
+
+    public /* synthetic */ void lambda$search$14(final String str, final boolean z, final ArrayList arrayList, final HashMap hashMap, final ArrayList arrayList2, final LinkedHashSet linkedHashSet, final LinkedHashSet linkedHashSet2, final ArrayList arrayList3, final ArrayList arrayList4, final boolean z2, Runnable runnable) {
+        AndroidUtilities.runOnUIThread(new Runnable() { // from class: jn5
+            @Override // java.lang.Runnable
+            public final void run() {
+                SelectAnimatedEmojiDialog.this.lambda$search$13(str, z, arrayList, hashMap, arrayList2, linkedHashSet, linkedHashSet2, arrayList3, arrayList4, z2);
+            }
+        });
+    }
+
+
+    public /* synthetic */ void lambda$search$19(String str, ArrayList arrayList, ArrayList arrayList2, Runnable runnable) {
+        MediaDataController.getInstance(this.currentAccount).getEmojiSuggestions(lastSearchKeyboardLanguage, str, false, new rj((Object) this, (Object) arrayList, (Object) arrayList2, (Object) runnable, (byte) 17), null, false, false, false, 0);
+    }
+
+
+    public /* synthetic */ void lambda$search$16(String str, LinkedHashSet linkedHashSet, Runnable runnable) {
+        MediaDataController.getInstance(this.currentAccount).getEmojiSuggestions(lastSearchKeyboardLanguage, str, false, new a25(linkedHashSet, runnable, (byte) 16), null, false, false, false, 0);
+    }
+
+
+    public /* synthetic */ void lambda$search$17(String str, ArrayList arrayList, ArrayList arrayList2, Runnable runnable) {
+        TLRPC.messages_AvailableEffects availableEffects = MessagesController.getInstance(this.currentAccount).getAvailableEffects();
+        if (availableEffects != null) {
+            for (int i = 0; i < availableEffects.effects.size(); i++) {
+                try {
+                    TLRPC.TL_availableEffect tL_availableEffect = availableEffects.effects.get(i);
+                    if (str.contains(tL_availableEffect.emoticon)) {
+                        (tL_availableEffect.effect_animation_id == 0 ? arrayList : arrayList2).add(ReactionsLayoutInBubble.VisibleReaction.fromTL(tL_availableEffect));
+                    }
+                } catch (Exception unused) {
+                }
+            }
+        }
+        runnable.run();
+    }
+
+
+    public /* synthetic */ void lambda$search$23(String str, LinkedHashSet linkedHashSet, Runnable runnable) {
+        MediaDataController.getInstance(this.currentAccount).getAnimatedEmojiByKeywords(str, new in5(linkedHashSet, runnable, (byte) 0));
+    }
+
+
+    public /* synthetic */ void lambda$search$13(String str, boolean z, ArrayList arrayList, HashMap hashMap, ArrayList arrayList2, LinkedHashSet linkedHashSet, LinkedHashSet linkedHashSet2, ArrayList arrayList3, ArrayList arrayList4, boolean z2) {
+        Runnable runnable = this.clearSearchRunnable;
+        if (runnable != null) {
+            AndroidUtilities.cancelRunOnUIThread(runnable);
+            this.clearSearchRunnable = null;
+        }
+        if (str != this.lastQuery) {
+            return;
+        }
+        this.searched = true;
+        switchGrids(true, z);
+        SearchBox searchBox = this.searchBox;
+        int i = 0;
+        if (searchBox != null) {
+            searchBox.showProgress(false);
+        }
+        ArrayList<ReactionsLayoutInBubble.VisibleReaction> arrayList5 = this.searchResult;
+        if (arrayList5 == null) {
+            this.searchResult = new ArrayList<>();
+        } else {
+            arrayList5.clear();
+        }
+        ArrayList<TLRPC.Document> arrayList6 = this.searchSets;
+        if (arrayList6 == null) {
+            this.searchSets = new ArrayList<>();
+        } else {
+            arrayList6.clear();
+        }
+        ArrayList<TLRPC.Document> arrayList7 = this.stickersSearchResult;
+        if (arrayList7 == null) {
+            this.stickersSearchResult = new ArrayList<>();
+        } else {
+            arrayList7.clear();
+        }
+        ArrayList<ReactionsLayoutInBubble.VisibleReaction> arrayList8 = this.searchResultStickers;
+        if (arrayList8 == null) {
+            this.searchResultStickers = new ArrayList<>();
+        } else {
+            arrayList8.clear();
+        }
+        this.emojiSearchGridView.scrollToPosition(0);
+        int i2 = this.type;
+        if (i2 == 1 || i2 == 14 || i2 == 11 || i2 == 2) {
+            if (arrayList.isEmpty()) {
+                TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) hashMap.get(str);
+                if (tL_availableReaction != null) {
+                    this.searchResult.add(ReactionsLayoutInBubble.VisibleReaction.fromEmojicon(tL_availableReaction));
+                }
+            } else {
+                this.searchResult.addAll(arrayList);
+            }
+            if (!arrayList2.isEmpty()) {
+                this.searchResultStickers.addAll(arrayList2);
+            }
+        }
+        Iterator it = linkedHashSet.iterator();
+        while (it.hasNext()) {
+            Long l = (Long) it.next();
+            l.longValue();
+            this.searchResult.add(ReactionsLayoutInBubble.VisibleReaction.fromCustomEmoji(l));
+        }
+        Iterator it2 = linkedHashSet2.iterator();
+        while (it2.hasNext()) {
+            this.searchResult.add(ReactionsLayoutInBubble.VisibleReaction.fromEmojicon((String) it2.next()));
+        }
+        this.searchSets.addAll(arrayList3);
+        int size = arrayList4.size();
+        while (i < size) {
+            Object obj = arrayList4.get(i);
+            i++;
+            this.stickersSearchResult.addAll((ArrayList) obj);
+        }
+        this.searchAdapter.updateRows(!z2);
+    }
 }

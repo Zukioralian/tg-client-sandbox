@@ -383,4 +383,20 @@ public static void f(org.telegram.ui.community.CommunityCreateActivity p0, java.
             universalRecyclerView.adapter.update(z);
         }
     }
+
+
+public static void e(org.telegram.ui.community.CommunityCreateActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, java.lang.String p2, boolean p3, long p4) {
+        p0.lambda$createNewCommunity$4(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$createNewCommunity$4(AlertDialog alertDialog, String str, boolean z, long j) {
+        alertDialog.dismiss();
+        if (j == 0) {
+            return;
+        }
+        this.dialogId = -j;
+        this.currentChat = getMessagesController().getChat(Long.valueOf(j));
+        createNewCommunity(str, z);
+    }
 }

@@ -93,6 +93,7 @@ public abstract class lb4 {
     }
 
     public static void f(boolean force) {
+        Exception e = null;
         long now = SystemClock.elapsedRealtime();
         if (!force && e != 0L && now - e < 1800000L) {
             return;

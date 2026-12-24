@@ -388,4 +388,9 @@ public static void g(org.telegram.ui.NewsHiddenChannelsActivity p0, org.telegram
         }
         AndroidUtilities.runOnUIThread(new xt3(baseFragment, charSequence, (byte) 14), 60L);
     }
+
+
+public static void n(org.telegram.ui.NewsHiddenChannelsActivity p0, long p1, android.view.View p2) {
+        p0.showRowMenu(p1, p2);
+    }
 }

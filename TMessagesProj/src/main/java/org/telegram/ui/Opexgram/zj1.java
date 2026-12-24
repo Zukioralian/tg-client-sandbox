@@ -28,8 +28,6 @@ public final class zj1 extends mk5 {
             zj1 zj1Var = this;
             if (unsafe.compareAndSwapInt(zj1Var, j, 0, 2)) {
                 return;
-            } else {
-                this = zj1Var;
             }
         }
     }

@@ -62,6 +62,7 @@ public final class qf3 extends AsyncTask {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object doInBackground(Object[] objArr) {
+        Throwable th = null;
         InputStream inputStream;
         BufferedInputStream bufferedInputStream;
         InputStream inputStream2 = null;
@@ -135,8 +136,8 @@ public final class qf3 extends AsyncTask {
                         }
                     } catch (IOException e2) {
                         bufferedInputStream = null;
-                    } catch (Throwable th) {
-                        th = th;
+                    } catch (Throwable th$1) {{
+                        th = th$1;
                         if (inputStream2 != null) {
                             try {
                                 inputStream2.close();

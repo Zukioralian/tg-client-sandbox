@@ -56,7 +56,6 @@ public final class cg2 {
                 cg2Var.d(uri2, str, i, arrayList, dg2Var, hashMap2, hashMap3);
             }
             i++;
-            this = cg2Var;
         }
         cg2 cg2Var2 = this;
         if (z) {
@@ -138,7 +137,6 @@ public final class cg2 {
                     }
                 }
                 i++;
-                this = cg2Var;
             }
             cg2 cg2Var2 = this;
             sj2 q = sj2.q(arrayList);

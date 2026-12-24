@@ -95,14 +95,15 @@ public final class oe2 {
     }
 
     public final synchronized void i(long j, String str) {
+        Throwable th = null;
         try {
             try {
                 String c2 = c(j);
                 str.getClass();
                 pz4 pz4Var = new pz4(str);
                 this.a.a(new h41(this, c2, str, pz4Var, (byte) 2));
-            } catch (Throwable th) {
-                th = th;
+            } catch (Throwable th$1) {{
+                th = th$1;
                 throw th;
             }
         } catch (Throwable th2) {

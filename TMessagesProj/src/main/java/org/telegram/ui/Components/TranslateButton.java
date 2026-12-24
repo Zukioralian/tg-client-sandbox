@@ -604,12 +604,9 @@ public static void k(org.telegram.ui.Components.TranslateButton p0, boolean[] p1
                 actionBarMenuSubItem2.setText(language.displayName);
                 if (!z) {
                     final byte b = 0;
-                    actionBarMenuSubItem2.setOnClickListener(new View.OnClickListener(translateButton) { // from class: bn6
-                        public final /* synthetic */ TranslateButton b;
+                    final TranslateButton self$2 = translateButton;
+                    actionBarMenuSubItem2.setOnClickListener(new View.OnClickListener() { // from class: bn6
 
-                        {
-                            this.b = translateButton;
-                        }
 
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view) {
@@ -617,7 +614,7 @@ public static void k(org.telegram.ui.Components.TranslateButton p0, boolean[] p1
                             ActionBarPopupWindow actionBarPopupWindow2 = actionBarPopupWindow;
                             String str4 = str3;
                             TranslateController translateController2 = translateController;
-                            TranslateButton translateButton2 = this.b;
+                            TranslateButton translateButton2 = self$2;
                             switch (b2) {
                                 case 0:
                                     translateButton2.lambda$onMenuClick$3(translateController2, str4, actionBarPopupWindow2, view);
@@ -647,12 +644,9 @@ public static void k(org.telegram.ui.Components.TranslateButton p0, boolean[] p1
                 actionBarMenuSubItem3.setText(language2.displayName);
                 if (!z2) {
                     final byte b2 = 1;
-                    actionBarMenuSubItem3.setOnClickListener(new View.OnClickListener(translateButton) { // from class: bn6
-                        public final /* synthetic */ TranslateButton b;
+                    final TranslateButton self$1 = translateButton;
+                    actionBarMenuSubItem3.setOnClickListener(new View.OnClickListener() { // from class: bn6
 
-                        {
-                            this.b = translateButton;
-                        }
 
                         @Override // android.view.View.OnClickListener
                         public final void onClick(View view) {
@@ -660,7 +654,7 @@ public static void k(org.telegram.ui.Components.TranslateButton p0, boolean[] p1
                             ActionBarPopupWindow actionBarPopupWindow2 = actionBarPopupWindow;
                             String str42 = str4;
                             TranslateController translateController2 = translateController;
-                            TranslateButton translateButton2 = this.b;
+                            TranslateButton translateButton2 = self$1;
                             switch (b22) {
                                 case 0:
                                     translateButton2.lambda$onMenuClick$3(translateController2, str42, actionBarPopupWindow2, view);

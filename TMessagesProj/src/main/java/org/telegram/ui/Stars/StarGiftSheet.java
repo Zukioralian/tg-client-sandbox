@@ -279,8 +279,10 @@ import org.telegram.ui.Wallet.OnchainGiftTransaction;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Opexgram.n20;
 import org.telegram.ui.Opexgram.z7;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 public class StarGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -13038,5 +13040,29 @@ public static void N4(boolean[] p0, java.lang.Runnable[] p1, android.content.Dia
         if (runnable != null) {
             runnable.run();
         }
+    }
+
+
+public static void f4(org.telegram.ui.Stars.StarGiftSheet p0, long p1, java.lang.Runnable p2) {
+        p0.lambda$onResellPressed$39(p1, p2);
+    }
+
+
+public static void r0(org.telegram.ui.Stars.StarGiftSheet p0, org.telegram.messenger.browser.Browser.Progress p1, long p2) {
+        p0.lambda$onResellPressed$33(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$onResellPressed$39(long j, Runnable runnable) {
+        showTimeoutAlert(getContext(), true, (int) j);
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$onResellPressed$33(Browser.Progress progress, long j) {
+        progress.end();
+        showTimeoutAlert(getContext(), true, (int) j);
     }
 }

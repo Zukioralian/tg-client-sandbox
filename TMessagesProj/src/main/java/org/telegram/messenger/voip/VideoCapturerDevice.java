@@ -24,6 +24,13 @@ import org.webrtc.Logging;
 import org.webrtc.ScreenCapturerAndroid;
 import org.webrtc.SurfaceTextureHelper;
 import org.webrtc.VideoCapturer;
+import org.telegram.ui.Opexgram.h05;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.os6;
+import org.telegram.ui.Opexgram.ou6;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.voip.VideoCapturerDevice;
 
 public class VideoCapturerDevice {
 
@@ -390,5 +397,72 @@ public class VideoCapturerDevice {
         this.thread = handlerThread;
         handlerThread.start();
         this.handler = new Handler(this.thread.getLooper());
+    }
+
+
+public static void g(org.telegram.messenger.voip.VideoCapturerDevice p0, long p1, java.lang.String p2) {
+        p0.lambda$init$5(p1, p2);
+    }
+
+
+public static void f(org.telegram.messenger.voip.VideoCapturerDevice p0, long p1, android.graphics.Point p2) {
+        p0.lambda$init$2(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$init$5(long j, String str) {
+        if (eglBase != null) {
+            this.nativePtr = j;
+            if ("screen".equals(str)) {
+                if (this.videoCapturer == null) {
+                    this.videoCapturer = new ScreenCapturer(mediaProjectionPermissionResultData, new AnonymousClass1());
+                    Point screenCaptureSize = getScreenCaptureSize();
+                    this.currentWidth = screenCaptureSize.x;
+                    this.currentHeight = screenCaptureSize.y;
+                    this.videoCapturerSurfaceTextureHelper = SurfaceTextureHelper.create("ScreenCapturerThread", eglBase.getEglBaseContext());
+                    this.handler.post(new ou6(this, j, (Object) screenCaptureSize, (byte) 1));
+                    return;
+                }
+                return;
+            }
+            CameraEnumerator camera2Enumerator = Camera2Enumerator.isSupported(ApplicationLoader.applicationContext) ? new Camera2Enumerator(ApplicationLoader.applicationContext) : new Camera1Enumerator();
+            String[] deviceNames = camera2Enumerator.getDeviceNames();
+            int i = 0;
+            while (true) {
+                if (i >= deviceNames.length) {
+                    i = -1;
+                    break;
+                } else if (camera2Enumerator.isFrontFacing(deviceNames[i]) == "front".equals(str)) {
+                    break;
+                } else {
+                    i++;
+                }
+            }
+            if (i == -1) {
+                return;
+            }
+            String str2 = deviceNames[i];
+            if (this.videoCapturer == null) {
+                this.videoCapturer = camera2Enumerator.createCapturer(str2, new AnonymousClass2());
+                this.videoCapturerSurfaceTextureHelper = SurfaceTextureHelper.create("VideoCapturerThread", eglBase.getEglBaseContext());
+                this.handler.post(new xz5((Object) this, (Object) camera2Enumerator, (Object) str2, j, (byte) 13));
+            } else {
+                FileLog.d("VideoCapturerDevice init(" + j + "): videoCapturer.switchCamera CAMERA");
+                this.handler.post(new js4((Object) this, camera2Enumerator.isFrontFacing(str2), (Object) str2, (byte) 13));
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$init$2(long j, Point point) {
+        if (this.videoCapturerSurfaceTextureHelper != null) {
+            long j2 = this.nativePtr;
+            if (j2 != 0) {
+                this.nativeCapturerObserver = nativeGetJavaVideoCapturerObserver(j2);
+                this.videoCapturer.initialize(this.videoCapturerSurfaceTextureHelper, ApplicationLoader.applicationContext, this.nativeCapturerObserver);
+                FileLog.d("VideoCapturerDevice init(" + j + "): videoCapturer.startCapture SCREEN");
+                this.videoCapturer.startCapture(point.x, point.y, CAPTURE_FPS);
+            }
+        }
     }
 }

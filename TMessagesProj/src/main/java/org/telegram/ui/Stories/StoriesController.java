@@ -5433,4 +5433,30 @@ public static void n(java.lang.Runnable p0) {
             runnable.run();
         }
     }
+
+
+public static void q(org.telegram.ui.Stories.StoriesController p0, long p1, org.telegram.tgnet.TLObject p2) {
+        p0.lambda$loadAllStoriesForDialog$11(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$loadAllStoriesForDialog$11(long j, TLObject tLObject) {
+        this.allStoriesLoading.remove(Long.valueOf(j));
+        if (tLObject == null) {
+            return;
+        }
+        TL_stories.TL_stories_peerStories tL_stories_peerStories = (TL_stories.TL_stories_peerStories) tLObject;
+        MessagesController.getInstance(this.currentAccount).putUsers(tL_stories_peerStories.users, false);
+        TLRPC.User user = MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(j));
+        TL_stories.PeerStories peerStories = tL_stories_peerStories.stories;
+        this.allStoriesMap.k(DialogObject.getPeerDialogId(peerStories.peer), peerStories);
+        if (user != null && (isContactOrService(user) || user.self)) {
+            applyToList(peerStories);
+            this.storiesStorage.putPeerStories(peerStories);
+        }
+        StringBuilder k = yz4.k(j, "StoriesController processAllStoriesResponse dialogId=", " overwrite stories ");
+        k.append(tL_stories_peerStories.stories.stories.size());
+        FileLog.d(k.toString());
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
+    }
 }

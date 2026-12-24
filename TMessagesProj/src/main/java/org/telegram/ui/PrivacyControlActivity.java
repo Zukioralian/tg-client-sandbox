@@ -140,7 +140,7 @@ import org.telegram.ui.Opexgram.os4;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 import org.telegram.ui.Opexgram.n20;
 import org.telegram.ui.Opexgram.oi7;
-import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 
 public class PrivacyControlActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate {
 

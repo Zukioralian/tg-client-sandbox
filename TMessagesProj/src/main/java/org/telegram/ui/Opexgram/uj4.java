@@ -120,6 +120,7 @@ public abstract class uj4 {
     }
 
     public static synchronized void b() {
+        Exception e = null;
         synchronized (uj4.class) {
             if (e) {
                 return;

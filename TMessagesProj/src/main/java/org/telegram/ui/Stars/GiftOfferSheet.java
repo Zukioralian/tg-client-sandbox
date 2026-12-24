@@ -105,9 +105,9 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Stars.GiftOfferSheet;
 import org.telegram.ui.Stars.StarGiftSheet;
 import org.telegram.ui.Stars.StarsIntroActivity;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$AmountLimits;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.AmountLimits;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 /**
  * "Offer to Buy" for an off-chain gift: Stars or Grams through Telegram. Laid out like the on-chain one

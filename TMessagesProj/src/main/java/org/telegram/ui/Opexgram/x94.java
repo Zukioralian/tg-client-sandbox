@@ -179,6 +179,7 @@ public abstract class x94 {
     }
 
     public static mk f() {
+        Exception e = null;
         long ver = y94.d.get();
         mk cached = e;
         if (cached != null && f == ver) {

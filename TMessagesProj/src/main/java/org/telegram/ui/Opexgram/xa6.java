@@ -86,6 +86,7 @@ public final class xa6 implements fm6 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void sampleMetadata(long j, int i, int i2, int i3, em6 em6Var) {
+        Exception e = null;
         xa6 xa6Var;
         int i4;
         int i5;
@@ -108,8 +109,8 @@ public final class xa6 implements fm6 {
             xa6Var = this;
             i4 = i2;
             i5 = i7;
-        } catch (RuntimeException e) {
-            e = e;
+        } catch (RuntimeException e$1) {{
+            e = e$1;
             xa6Var = this;
             i4 = i2;
             i5 = i7;

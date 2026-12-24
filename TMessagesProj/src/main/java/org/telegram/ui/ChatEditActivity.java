@@ -3041,4 +3041,14 @@ public static void g0(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.tl
             updatePastFragmentsOnTabs(z);
         }
     }
+
+
+public static void G(org.telegram.ui.ChatEditActivity p0, org.telegram.tgnet.TLRPC.Chat p1) {
+        p0.lambda$createView$14(p1);
+    }
+
+
+    public /* synthetic */ void lambda$createView$14(TLRPC.Chat chat) {
+        presentFragment(StatisticActivity.create(chat));
+    }
 }

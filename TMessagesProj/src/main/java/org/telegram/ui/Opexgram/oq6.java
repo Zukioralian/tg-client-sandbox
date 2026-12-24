@@ -95,7 +95,6 @@ public class oq6 extends mq6 {
                     Context context2 = context;
                     if (oq6Var.h(context2, obj, str, i3, i4, z ? 1 : 0, fromFontVariationSettings)) {
                         i2++;
-                        this = oq6Var;
                         context = context2;
                     } else {
                         try {

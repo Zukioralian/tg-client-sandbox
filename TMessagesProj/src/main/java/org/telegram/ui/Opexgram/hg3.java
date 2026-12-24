@@ -57,6 +57,8 @@ public final class hg3 extends AsyncTask {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object doInBackground(Object[] objArr) {
+        Exception e = null;
+        Throwable th = null;
         InputStream inputStream;
         BufferedInputStream bufferedInputStream;
         InputStream inputStream2 = null;
@@ -109,8 +111,8 @@ public final class hg3 extends AsyncTask {
                             } catch (IOException unused3) {
                                 return null;
                             }
-                        } catch (IOException e) {
-                            e = e;
+                        } catch (IOException e$1) {{
+                            e = e$1;
                             Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri, e);
                             if (bufferedInputStream != null) {
                                 try {
@@ -132,8 +134,8 @@ public final class hg3 extends AsyncTask {
                     } catch (IOException e2) {
                         e = e2;
                         bufferedInputStream = null;
-                    } catch (Throwable th) {
-                        th = th;
+                    } catch (Throwable th$1) {{
+                        th = th$1;
                         if (inputStream2 != null) {
                             try {
                                 inputStream2.close();

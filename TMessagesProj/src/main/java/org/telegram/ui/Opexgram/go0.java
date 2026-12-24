@@ -25,6 +25,7 @@ public abstract class go0 {
     }
 
     public static void b(AssetManager assetManager, String str, File file) {
+        Throwable th = null;
         FileOutputStream fileOutputStream;
         String[] list = assetManager.list(str);
         if (list == null || list.length == 0) {
@@ -56,8 +57,8 @@ public abstract class go0 {
                         fileOutputStream.flush();
                         a(open);
                         a(fileOutputStream);
-                    } catch (Throwable th) {
-                        th = th;
+                    } catch (Throwable th$1) {{
+                        th = th$1;
                         inputStream = open;
                         a(inputStream);
                         a(fileOutputStream);

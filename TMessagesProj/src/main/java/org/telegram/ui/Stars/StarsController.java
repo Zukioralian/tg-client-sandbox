@@ -142,8 +142,10 @@ import org.telegram.ui.Opexgram.n20;
 import org.telegram.ui.Opexgram.n7;
 import org.telegram.ui.Opexgram.rg1;
 import org.telegram.ui.Opexgram.tz;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 public class StarsController {
 
@@ -4946,5 +4948,61 @@ public static void X(org.telegram.ui.Stars.StarsController p0, boolean p1, int p
 
     public /* synthetic */ void lambda$pay$64(MessageObject messageObject, TLRPC.TL_inputInvoiceMessage tL_inputInvoiceMessage, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new s16((Object) this, (Object) tLObject, (Object) messageObject, (Object) tL_inputInvoiceMessage, (Object) runnable, (Object) tL_error, (byte) 3));
+    }
+
+
+public static void D(org.telegram.ui.Stars.StarsController p0, org.telegram.tgnet.TLObject p1, org.telegram.messenger.MessageObject p2, long p3, java.lang.Runnable p4) {
+        p0.lambda$updateMediaPrice$94(p1, p2, p3, p4);
+    }
+
+
+public static void h(org.telegram.ui.Stars.StarsController p0, org.telegram.messenger.Utilities.Callback2 p1, long p2, java.lang.Object p3, org.telegram.tgnet.TLRPC.TL_textWithEntities p4) {
+        p0.lambda$buyPremiumGift$115(p1, p2, p3, p4);
+    }
+
+
+public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.TL_stars.StarGift p1, android.text.SpannableStringBuilder p2, long p3, java.lang.String p4) {
+        org.telegram.ui.Stars.StarsController.lambda$buyStarGift$128(p0, p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$updateMediaPrice$94(TLObject tLObject, MessageObject messageObject, long j, Runnable runnable) {
+        if (!(tLObject instanceof TLRPC.TL_messages_messages)) {
+            runnable.run();
+            return;
+        }
+        TLRPC.TL_messages_messages tL_messages_messages = (TLRPC.TL_messages_messages) tLObject;
+        MessagesController.getInstance(this.currentAccount).putUsers(tL_messages_messages.users, false);
+        MessagesController.getInstance(this.currentAccount).putChats(tL_messages_messages.chats, false);
+        if (tL_messages_messages.messages.size() != 1 || !(tL_messages_messages.messages.get(0) instanceof TLRPC.TL_message) || !(tL_messages_messages.messages.get(0).media instanceof TLRPC.TL_messageMediaPaidMedia)) {
+            runnable.run();
+        } else {
+            messageObject.messageOwner = tL_messages_messages.messages.get(0);
+            updateMediaPrice(messageObject, j, runnable, true);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$buyPremiumGift$115(Utilities.Callback2 callback2, long j, Object obj, TLRPC.TL_textWithEntities tL_textWithEntities) {
+        if (balanceAvailable()) {
+            buyPremiumGift(j, obj, tL_textWithEntities, callback2);
+            return;
+        }
+        bulletinError("NO_BALANCE");
+        if (callback2 != null) {
+            callback2.run(Boolean.FALSE, null);
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$buyStarGift$128(ProfileActivity profileActivity, TL_stars.StarGift starGift, CharSequence charSequence, long j, String str) {
+        AndroidUtilities.runOnUIThread(new l26(profileActivity, (byte) 0), 200L);
+        BulletinFactory of = BulletinFactory.of(profileActivity);
+        TLRPC.Document document = starGift.sticker;
+        String string = LocaleController.getString(R.string.StarsGiftCompleted);
+        if (charSequence == null) {
+            charSequence = AndroidUtilities.replaceTags(LocaleController.formatPluralString("StarsGiftCompletedChannelText", (int) j, str));
+        }
+        of.createEmojiBulletin(document, string, charSequence).show(false);
     }
 }

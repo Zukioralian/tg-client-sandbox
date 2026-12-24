@@ -103,6 +103,7 @@ public final class ge7 implements Callable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     private final Object b() throws JSONException {
+        Exception e = null;
         jq9 jq9Var;
         int i;
         uh7 uh7Var;
@@ -200,7 +201,7 @@ public final class ge7 implements Callable {
                                 arrayList5.add(n15Var);
                                 i8++;
                                 qo7Var = qo7Var;
-                            } catch (JSONException e) {
+                            } catch (JSONException e$1) {{
                                 jq9Var = yvVar.s(et7.a(6, "Error trying to decode SkuDetails."), 47, "Got a JSON exception trying to decode ProductDetails. \n Exception: ", e);
                             }
                         }
@@ -297,6 +298,8 @@ public final class ge7 implements Callable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     private final Object c() {
+        Exception e = null;
+        Throwable th = null;
         Exception exc;
         by5 w;
         ArrayList arrayList;
@@ -342,15 +345,15 @@ public final class ge7 implements Callable {
                 synchronized (yvVar.a) {
                     try {
                         uh7Var = yvVar.i;
-                    } catch (Throwable th) {
-                        th = th;
+                    } catch (Throwable th$1) {{
+                        th = th$1;
                         exc = exc2;
                         while (true) {
                             try {
                                 try {
                                     throw th;
-                                } catch (DeadObjectException e) {
-                                    e = e;
+                                } catch (DeadObjectException e$1) {{
+                                    e = e$1;
                                     w = yvVar.w(et7.h, 52, "Got exception trying to get purchases try to reconnect", e);
                                     arrayList = (ArrayList) w.b;
                                     x55 x55Var3 = (x55) this.b;

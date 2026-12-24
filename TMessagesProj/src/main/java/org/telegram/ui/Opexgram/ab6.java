@@ -115,6 +115,7 @@ public final class ab6 extends u61 implements View.OnClickListener {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(View view, Cursor cursor) {
+        Exception e = null;
         byte b;
         byte b2;
         Drawable e;

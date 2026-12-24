@@ -91,6 +91,33 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import android.graphics.RectF;
+import android.text.style.CharacterStyle;
+import org.telegram.ui.Opexgram.b54;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.dt3;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.k72;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.os4;
+import org.telegram.ui.Opexgram.rh0;
+import org.telegram.ui.Opexgram.v84;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wv4;
+import java.util.WeakHashMap;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Cells.TextSelectionHelper;
+import org.telegram.ui.ChatActivity;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
+import org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController;
+import org.telegram.ui.PollItemMenu;
 
 public class PollItemMenu extends Dialog {
 
@@ -1108,5 +1135,22 @@ public class PollItemMenu extends Dialog {
         public /* synthetic */ void lambda$setCell$6(String str) {
         AndroidUtilities.addToClipboard(str);
         dismiss(true);
+    }
+
+
+public static void f(org.telegram.ui.PollItemMenu p0, long p1, org.telegram.ui.ActionBar.BaseFragment p2) {
+        p0.lambda$setCell$9(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$setCell$9(long j, BaseFragment baseFragment) {
+        Bundle bundle = new Bundle();
+        if (j > 0) {
+            bundle.putLong("user_id", j);
+        } else {
+            bundle.putLong("chat_id", -j);
+        }
+        baseFragment.presentFragment(new ProfileActivity(bundle));
+        dismiss(false);
     }
 }

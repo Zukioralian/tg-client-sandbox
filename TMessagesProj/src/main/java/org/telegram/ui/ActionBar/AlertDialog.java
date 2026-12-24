@@ -98,7 +98,7 @@ import android.graphics.RectF;
 import android.util.Property;
 import android.view.WindowInsets;
 import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
+import android.view.WindowInsetsAnimation.Callback;
 import android.view.WindowInsetsController;
 import org.telegram.ui.Opexgram.b8;
 import org.telegram.ui.Opexgram.c8;

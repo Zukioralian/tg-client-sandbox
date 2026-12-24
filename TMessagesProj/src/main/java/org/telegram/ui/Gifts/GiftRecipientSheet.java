@@ -1260,18 +1260,15 @@ public static void t0(org.telegram.ui.Gifts.GiftRecipientSheet p0, org.telegram.
     public /* synthetic */ void lambda$openOptions$11(final TLRPC.User user, View view) {
         final byte b = 0;
         final byte b2 = 1;
-        ItemOptions.makeOptions(this.container, this.resourcesProvider, (View) view.getParent()).add(R.drawable.profile_discuss, LocaleController.getString(R.string.SendMessage), new Runnable(this) { // from class: d72
-            public final /* synthetic */ GiftRecipientSheet b;
+        final GiftRecipientSheet self = this;
+        ItemOptions.makeOptions(this.container, this.resourcesProvider, (View) view.getParent()).add(R.drawable.profile_discuss, LocaleController.getString(R.string.SendMessage), new Runnable() { // from class: d72
 
-            {
-                this.b = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 byte b3 = b;
                 TLRPC.User user2 = user;
-                GiftRecipientSheet giftRecipientSheet = this.b;
+                GiftRecipientSheet giftRecipientSheet = self;
                 switch (b3) {
                     case 0:
                         giftRecipientSheet.lambda$openOptions$9(user2);
@@ -1281,18 +1278,14 @@ public static void t0(org.telegram.ui.Gifts.GiftRecipientSheet p0, org.telegram.
                         break;
                 }
             }
-        }).add(R.drawable.msg_openprofile, LocaleController.getString(R.string.OpenProfile), new Runnable(this) { // from class: d72
-            public final /* synthetic */ GiftRecipientSheet b;
+        }).add(R.drawable.msg_openprofile, LocaleController.getString(R.string.OpenProfile), new Runnable() { // from class: d72
 
-            {
-                this.b = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 byte b3 = b2;
                 TLRPC.User user2 = user;
-                GiftRecipientSheet giftRecipientSheet = this.b;
+                GiftRecipientSheet giftRecipientSheet = self;
                 switch (b3) {
                     case 0:
                         giftRecipientSheet.lambda$openOptions$9(user2);

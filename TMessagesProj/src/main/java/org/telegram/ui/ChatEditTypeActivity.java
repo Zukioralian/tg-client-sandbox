@@ -1758,4 +1758,32 @@ public class ChatEditTypeActivity extends BaseFragment implements NotificationCe
     public /* synthetic */ void lambda$checkUserName$23(String str, TLRPC.TL_channels_checkUsername tL_channels_checkUsername, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((BaseFragment) this, str, tL_error, tLObject, (TLObject) tL_channels_checkUsername, (byte) 10));
     }
+
+
+public static void C(org.telegram.ui.ChatEditTypeActivity p0, java.lang.String p1) {
+        p0.lambda$checkUserName$24(p1);
+    }
+
+
+public static void o(org.telegram.ui.ChatEditTypeActivity p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        p0.lambda$onFragmentCreate$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$checkUserName$24(String str) {
+        TLRPC.TL_channels_checkUsername tL_channels_checkUsername = new TLRPC.TL_channels_checkUsername();
+        tL_channels_checkUsername.username = str;
+        tL_channels_checkUsername.channel = getMessagesController().getInputChannel(this.chatId);
+        this.checkReqId = getConnectionsManager().sendRequest(tL_channels_checkUsername, new j20(this, str, tL_channels_checkUsername, (byte) 10), 2);
+    }
+
+
+    public /* synthetic */ void lambda$onFragmentCreate$0(TLRPC.TL_error tL_error) {
+        boolean z = tL_error == null || !tL_error.text.equals("CHANNELS_ADMIN_PUBLIC_TOO_MUCH");
+        this.canCreatePublic = z;
+        if (z || !getUserConfig().isPremium()) {
+            return;
+        }
+        loadAdminedChannels();
+    }
 }

@@ -43,84 +43,88 @@ public final class gz1 implements bz1 {
     */
     public final Object g(cz1 cz1Var, j21 j21Var) {
         fz1 fz1Var;
-        int i;
-        c31 c31Var;
-        pi5 pi5Var;
-        pi5 pi5Var2;
-        i91 i91Var;
-        try {
-            if (j21Var instanceof fz1) {
-                fz1Var = (fz1) j21Var;
-                int i2 = fz1Var.b;
-                if ((i2 & Integer.MIN_VALUE) != 0) {
-                    fz1Var.b = i2 - Integer.MIN_VALUE;
-                    Object obj = fz1Var.a;
-                    i = fz1Var.b;
-                    c31Var = c31.a;
-                    if (i != 0) {
-                        a09.b(obj);
-                        j53 j53Var = this.a;
-                        fz1Var.d = this;
-                        fz1Var.e = cz1Var;
-                        fz1Var.b = 1;
-                    } else {
-                        if (i != 1) {
-                            if (i == 2) {
-                                Throwable th = (Throwable) fz1Var.d;
-                                a09.b(obj);
-                                throw th;
-                            }
-                            if (i != 3) {
-                                le6.f("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                            pi5Var2 = (pi5) fz1Var.d;
-                            try {
-                                a09.b(obj);
-                                pi5Var2.releaseIntercepted();
-                                return kr6.a;
-                            } catch (Throwable th2) {
-                                th = th2;
-                                pi5Var2.releaseIntercepted();
-                                throw th;
-                            }
-                        }
-                        cz1Var = fz1Var.e;
-                        this = (gz1) fz1Var.d;
-                        a09.b(obj);
-                    }
-                    pi5Var = new pi5(cz1Var, fz1Var.getContext());
-                    i91Var = this.b;
-                    fz1Var.d = pi5Var;
+        if (j21Var instanceof fz1) {
+            fz1Var = (fz1) j21Var;
+            int i = fz1Var.b;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                fz1Var.b = i - Integer.MIN_VALUE;
+            } else {
+                fz1Var = new fz1(this, j21Var);
+            }
+        } else {
+            fz1Var = new fz1(this, j21Var);
+        }
+        Object obj = fz1Var.a;
+        int i2 = fz1Var.b;
+        c31 c31Var = c31.a;
+        gz1 self = this;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                cz1Var = fz1Var.e;
+                self = (gz1) fz1Var.d;
+                try {
+                    a09.b(obj);
+                } catch (Throwable th) {
+                    wf6 wf6Var = new wf6(th);
+                    i91 i91Var = self.b;
+                    fz1Var.d = th;
                     fz1Var.e = null;
-                    fz1Var.b = 3;
-                    if (i91Var.a(pi5Var, null, fz1Var) != c31Var) {
-                        pi5Var2 = pi5Var;
-                        pi5Var2.releaseIntercepted();
-                        return kr6.a;
+                    fz1Var.b = 2;
+                    Object obj2 = yn8.a(wf6Var, i91Var, th, fz1Var);
+                    if (obj2 == c31Var) {
+                        return c31Var;
                     }
+                    throw th;
+                }
+            } else if (i2 == 2) {
+                Throwable th2 = (Throwable) fz1Var.d;
+                a09.b(obj);
+                throw th2;
+            } else if (i2 == 3) {
+                pi5 pi5Var = (pi5) fz1Var.d;
+                try {
+                    a09.b(obj);
+                    pi5Var.releaseIntercepted();
+                    return kr6.a;
+                } catch (Throwable th3) {
+                    pi5Var.releaseIntercepted();
+                    throw th3;
+                }
+            } else {
+                le6.f("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            }
+        } else {
+            a09.b(obj);
+            try {
+                Object obj3 = self.a.g(cz1Var, fz1Var);
+                if (obj3 == c31Var) {
                     return c31Var;
                 }
+            } catch (Throwable th4) {
+                wf6 wf6Var2 = new wf6(th4);
+                i91 i91Var2 = self.b;
+                fz1Var.d = th4;
+                fz1Var.e = null;
+                fz1Var.b = 2;
+                Object obj4 = yn8.a(wf6Var2, i91Var2, th4, fz1Var);
+                if (obj4 == c31Var) {
+                    return c31Var;
+                }
+                throw th4;
             }
-            i91Var = this.b;
-            fz1Var.d = pi5Var;
-            fz1Var.e = null;
-            fz1Var.b = 3;
-            if (i91Var.a(pi5Var, null, fz1Var) != c31Var) {
+        }
+        pi5 pi5Var2 = new pi5(cz1Var, fz1Var.getContext());
+        try {
+            Object obj5 = self.b.a(pi5Var2, null, fz1Var);
+            if (obj5 == c31Var) {
+                return c31Var;
             }
-            return c31Var;
-        } catch (Throwable th3) {
-            th = th3;
-            pi5Var2 = pi5Var;
             pi5Var2.releaseIntercepted();
-            throw th;
+            return kr6.a;
+        } catch (Throwable th5) {
+            pi5Var2.releaseIntercepted();
+            throw th5;
         }
-        fz1Var = new fz1(this, j21Var);
-        Object obj2 = fz1Var.a;
-        i = fz1Var.b;
-        c31Var = c31.a;
-        if (i != 0) {
-        }
-        pi5Var = new pi5(cz1Var, fz1Var.getContext());
     }
 }

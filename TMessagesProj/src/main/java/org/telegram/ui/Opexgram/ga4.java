@@ -32,6 +32,7 @@ public abstract class ga4 {
     }
 
     public static void a() {
+        Exception e = null;
         if (e) {
             return;
         }

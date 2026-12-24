@@ -19286,4 +19286,19 @@ public static boolean n(org.telegram.ui.ProfileActivity p0, boolean[] p1, boolea
         }
         return false;
     }
+
+
+public static void q1(org.telegram.ui.ProfileActivity p0, boolean[] p1, java.util.ArrayList p2, boolean[] p3, long p4) {
+        p0.lambda$createView$10(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$createView$10(boolean[] zArr, ArrayList arrayList, boolean[] zArr2, long j) {
+        zArr[0] = true;
+        AndroidUtilities.cancelRunOnUIThread(this.applyBulletin);
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((TL_stories.StoryItem) arrayList.get(i)).pinned = zArr2[i];
+        }
+        getMessagesController().getStoriesController().updateStoriesInLists(j, arrayList);
+    }
 }

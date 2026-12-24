@@ -299,6 +299,7 @@ public final class r32 implements fr1 {
 
     @Override // fr1
     public final boolean o(String str, byte[] bArr) {
+        Throwable th = null;
         MediaCrypto mediaCrypto;
         boolean equals;
         int i = Build.VERSION.SDK_INT;
@@ -325,8 +326,8 @@ public final class r32 implements fr1 {
         try {
             try {
                 mediaCrypto = new MediaCrypto((i >= 27 || !Objects.equals(uuid, u60.d)) ? uuid : u60.c, bArr);
-            } catch (Throwable th) {
-                th = th;
+            } catch (Throwable th$1) {{
+                th = th$1;
             }
         } catch (MediaCryptoException unused) {
         }

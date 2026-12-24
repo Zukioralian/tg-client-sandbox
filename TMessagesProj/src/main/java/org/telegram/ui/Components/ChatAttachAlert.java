@@ -276,7 +276,8 @@ import org.telegram.ui.Opexgram.fk0;
 import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.bots.BotWebViewMenuContainer.ActionBarColorsAnimating;
 import org.telegram.ui.bots.BotWebViewMenuContainer.ActionBarColorsAnimating;
-import org.telegram.ui.bots.BotWebViewMenuContainer$ActionBarColorsAnimating;
+import org.telegram.ui.bots.BotWebViewMenuContainer.ActionBarColorsAnimating;
+import org.telegram.ui.bots.BotWebViewMenuContainer.ActionBarColorsAnimating;
 
 public class ChatAttachAlert extends AttachSheetDialog implements NotificationCenter.NotificationCenterDelegate, BottomSheet.BottomSheetDelegateInterface, FactorAnimator.Target {
 
@@ -9907,5 +9908,33 @@ public static void f0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
 
     public /* synthetic */ void lambda$makeFocusable$61(EditTextBoldCursor editTextBoldCursor, boolean z) {
         focusWhenShown(editTextBoldCursor, z, 10);
+    }
+
+
+public static void e0(org.telegram.ui.Components.ChatAttachAlert p0, long p1, boolean p2, int p3, int p4) {
+        p0.lambda$new$23(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$new$23(long j, boolean z, int i, int i2) {
+        ChatAttachAlert chatAttachAlert;
+        boolean sendPressed;
+        AttachAlertLayout attachAlertLayout = this.currentAttachLayout;
+        if (attachAlertLayout == this.photoLayout || attachAlertLayout == this.photoPreviewLayout) {
+            chatAttachAlert = this;
+            sendPressed = chatAttachAlert.sendPressed(z, i, i2, j, isCaptionAbove());
+        } else {
+            if (!attachAlertLayout.sendSelectedItems(z, i, i2, j, isCaptionAbove())) {
+                this.allowPassConfirmationAlert = true;
+                dismiss();
+            }
+            sendPressed = false;
+            chatAttachAlert = this;
+        }
+        MessageSendPreview messageSendPreview = chatAttachAlert.messageSendPreview;
+        if (messageSendPreview != null) {
+            messageSendPreview.dismiss(!sendPressed);
+            chatAttachAlert.messageSendPreview = null;
+        }
     }
 }

@@ -9,6 +9,7 @@ import java.util.Map;
 
 public abstract class vk8 {
     public static id3 a(s81 s81Var, String str, byte[] bArr, Map map) {
+        Exception e = null;
         Throwable th;
         Throwable th2;
         Map map2;
@@ -28,8 +29,8 @@ public abstract class vk8 {
                 try {
                     b = p60.b(w81Var);
                     y81Var = y81Var2;
-                } catch (dh2 e) {
-                    e = e;
+                } catch (dh2 e$1) {{
+                    e = e$1;
                 }
                 try {
                     ly2 ly2Var = new ly2(-1L, y81Var, SystemClock.elapsedRealtime());

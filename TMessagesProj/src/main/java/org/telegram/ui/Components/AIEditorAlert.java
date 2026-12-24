@@ -2880,6 +2880,186 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
                 FileLog.e(e);
             }
         }
+            public /* synthetic */ void lambda$new$8(final Theme.ResourcesProvider resourcesProvider, View view) {
+            if (this.button.isLoading()) {
+                return;
+            }
+            if (!this.button.isEnabled()) {
+                if (this.emoji_id == null) {
+                    openIconDialog();
+                    return;
+                }
+                return;
+            }
+            this.button.setLoading(true);
+            if (this.editing == null) {
+                TL_aicompose.createTone createtone = new TL_aicompose.createTone();
+                createtone.display_author = this.checkbox.isChecked();
+                createtone.emoji_id = this.emoji_id.longValue();
+                createtone.title = this.titleCell.getText().toString();
+                createtone.prompt = this.promptCell.getText().toString();
+                final byte b = 1;
+                final AIEditorAlert.CreateAiStyleAlert self$2 = this;
+                ConnectionsManager.getInstance(this.currentAccount).sendRequestTyped(createtone, new p7((byte) 0), new Utilities.Callback2() { // from class: h0
+
+
+                    @Override // org.telegram.messenger.Utilities.Callback2
+                    public final void run(Object obj, Object obj2) {
+                        byte b2 = b;
+                        Theme.ResourcesProvider resourcesProvider2 = resourcesProvider;
+                        AIEditorAlert.CreateAiStyleAlert createAiStyleAlert = self$2;
+                        TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
+                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                        switch (b2) {
+                            case 0:
+                                createAiStyleAlert.lambda$new$6(resourcesProvider2, aiComposeTone, tL_error);
+                                break;
+                            default:
+                                createAiStyleAlert.lambda$new$7(resourcesProvider2, aiComposeTone, tL_error);
+                                break;
+                        }
+                    }
+                });
+                return;
+            }
+            TL_aicompose.updateTone updatetone = new TL_aicompose.updateTone();
+            updatetone.flags |= 1;
+            updatetone.display_author = this.checkbox.isChecked();
+            updatetone.tone = TL_aicompose.InputAiComposeTone.from(this.editing);
+            updatetone.flags |= 2;
+            updatetone.emoji_id = this.emoji_id.longValue();
+            updatetone.flags |= 4;
+            updatetone.title = this.titleCell.getText().toString();
+            updatetone.flags |= 8;
+            updatetone.prompt = this.promptCell.getText().toString();
+            final byte b2 = 0;
+            final AIEditorAlert.CreateAiStyleAlert self$1 = this;
+            ConnectionsManager.getInstance(this.currentAccount).sendRequestTyped(updatetone, new p7((byte) 0), new Utilities.Callback2() { // from class: h0
+
+
+                @Override // org.telegram.messenger.Utilities.Callback2
+                public final void run(Object obj, Object obj2) {
+                    byte b22 = b2;
+                    Theme.ResourcesProvider resourcesProvider2 = resourcesProvider;
+                    AIEditorAlert.CreateAiStyleAlert createAiStyleAlert = self$1;
+                    TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
+                    TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
+                    switch (b22) {
+                        case 0:
+                            createAiStyleAlert.lambda$new$6(resourcesProvider2, aiComposeTone, tL_error);
+                            break;
+                        default:
+                            createAiStyleAlert.lambda$new$7(resourcesProvider2, aiComposeTone, tL_error);
+                            break;
+                    }
+                }
+            });
+        }
+
+
+        public /* synthetic */ void lambda$updateButton$20() {
+        if (this.showLimit) {
+            return;
+        }
+        this.allButton.setVisibility(8);
+    }
+
+
+        public /* synthetic */ void lambda$new$13(Theme.ResourcesProvider resourcesProvider, View view) {
+        new PremiumFeatureBottomSheet(getContext(), 42, true, resourcesProvider).show();
+    }
+
+
+        public static /* synthetic */ void lambda$addChecked$37(ItemOptions itemOptions, boolean z, Runnable runnable, View view) {
+        itemOptions.dismiss();
+        if (z || runnable == null) {
+            return;
+        }
+        runnable.run();
+    }
+
+
+        public /* synthetic */ void lambda$new$10() {
+        runSend(0, 0, false);
+        lambda$new$0();
+    }
+
+
+        public /* synthetic */ void lambda$updateButton$21() {
+        if (this.showLimit) {
+            this.buttonContainer.setVisibility(8);
+        }
+    }
+
+
+        public void openIconDialog() {
+            if (this.selectAnimatedEmojiDialog != null) {
+                return;
+            }
+            SelectAnimatedEmojiDialog selectAnimatedEmojiDialog = new SelectAnimatedEmojiDialog(null, getContext(), true, Integer.valueOf(AndroidUtilities.dp(150.0f)), 15, this.resourcesProvider) { // from class: org.telegram.ui.Components.AIEditorAlert.CreateAiStyleAlert.4
+                @Override // org.telegram.ui.SelectAnimatedEmojiDialog
+                public void onEmojiSelected(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+                    CreateAiStyleAlert.this.emoji_id = l;
+                    CreateAiStyleAlert.this.updateIcon();
+                    CreateAiStyleAlert.this.updateButton();
+                    if (r8[0] != null) {
+                        CreateAiStyleAlert.this.selectAnimatedEmojiDialog = null;
+                        r8[0].dismiss();
+                    }
+                }
+
+                @Override // org.telegram.ui.SelectAnimatedEmojiDialog
+                public boolean willApplyEmoji(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
+                    return tL_starGiftUnique == null || StarsController.getInstance(((BottomSheet) CreateAiStyleAlert.this).currentAccount).findUserStarGift(tL_starGiftUnique.id) == null || MessagesController.getGlobalMainSettings().getInt("statusgiftpage", 0) >= 2;
+                }
+            };
+            selectAnimatedEmojiDialog.setSelected(this.emoji_id);
+            selectAnimatedEmojiDialog.setSaveState(1);
+            int i = -2;
+            SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow selectAnimatedEmojiDialogWindow = new SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow(selectAnimatedEmojiDialog, i, i) { // from class: org.telegram.ui.Components.AIEditorAlert.CreateAiStyleAlert.5
+                @Override // org.telegram.ui.SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow, android.widget.PopupWindow
+                public void dismiss() {
+                    super.dismiss();
+                    CreateAiStyleAlert.this.selectAnimatedEmojiDialog = null;
+                }
+            };
+            this.selectAnimatedEmojiDialog = selectAnimatedEmojiDialogWindow;
+            final SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow[] selectAnimatedEmojiDialogWindowArr = {selectAnimatedEmojiDialogWindow};
+            selectAnimatedEmojiDialogWindow.showAsDropDown(this.iconButton, AndroidUtilities.dp(150.0f), -AndroidUtilities.dp(390.0f), 80);
+            selectAnimatedEmojiDialogWindowArr[0].dimBehind();
+        }
+
+    public void lambda$new$3(TL_aicompose.TL_aiComposeTone tL_aiComposeTone, Context context, Theme.ResourcesProvider resourcesProvider) {
+        String str = "https://t.me/addstyle/" + tL_aiComposeTone.slug;
+        new ShareAlert(context, null, str, false, str, false, resourcesProvider) {
+            @Override
+            public void onSend(m33 m33Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+                BulletinFactory of;
+                if (!z || (of = BulletinFactory.of(AIEditorAlert.this.bulletinContainer, this.resourcesProvider)) == null) {
+                    return;
+                }
+                if (m33Var.m() == 1) {
+                    long j = m33Var.j(0);
+                    if (j == UserConfig.getInstance(this.currentAccount).clientUserId) {
+                        of.createSimpleBulletin(R.raw.saved_messages, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedToSavedMessages, new Object[0])), 5000).hideAfterBottomSheet(false).show();
+                    } else {
+                        int i2 = this.currentAccount;
+                        if (j < 0) {
+                            of.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedTo, tL_forumTopic != null ? tL_forumTopic.title : MessagesController.getInstance(i2).getChat(Long.valueOf(-j)).title)), 5000).hideAfterBottomSheet(false).show();
+                        } else {
+                            of.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedTo, MessagesController.getInstance(i2).getUser(Long.valueOf(j)).first_name)), 5000).hideAfterBottomSheet(false).show();
+                        }
+                    }
+                } else {
+                    of.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatPluralString("AIEditorStyleSharedToManyChats", m33Var.m(), Integer.valueOf(m33Var.m())))).hideAfterBottomSheet(false).show();
+                }
+                try {
+                    AIEditorAlert.this.bulletinContainer.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+        }.show();
+    }
 }
 
     public static class AiStyleAlert extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
@@ -3344,190 +3524,4 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
     }
 
 
-            public /* synthetic */ void lambda$new$8(final Theme.ResourcesProvider resourcesProvider, View view) {
-            if (this.button.isLoading()) {
-                return;
-            }
-            if (!this.button.isEnabled()) {
-                if (this.emoji_id == null) {
-                    openIconDialog();
-                    return;
-                }
-                return;
-            }
-            this.button.setLoading(true);
-            if (this.editing == null) {
-                TL_aicompose.createTone createtone = new TL_aicompose.createTone();
-                createtone.display_author = this.checkbox.isChecked();
-                createtone.emoji_id = this.emoji_id.longValue();
-                createtone.title = this.titleCell.getText().toString();
-                createtone.prompt = this.promptCell.getText().toString();
-                final byte b = 1;
-                ConnectionsManager.getInstance(this.currentAccount).sendRequestTyped(createtone, new p7((byte) 0), new Utilities.Callback2(this) { // from class: h0
-                    public final /* synthetic */ AIEditorAlert.CreateAiStyleAlert b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // org.telegram.messenger.Utilities.Callback2
-                    public final void run(Object obj, Object obj2) {
-                        byte b2 = b;
-                        Theme.ResourcesProvider resourcesProvider2 = resourcesProvider;
-                        AIEditorAlert.CreateAiStyleAlert createAiStyleAlert = this.b;
-                        TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                        switch (b2) {
-                            case 0:
-                                createAiStyleAlert.lambda$new$6(resourcesProvider2, aiComposeTone, tL_error);
-                                break;
-                            default:
-                                createAiStyleAlert.lambda$new$7(resourcesProvider2, aiComposeTone, tL_error);
-                                break;
-                        }
-                    }
-                });
-                return;
-            }
-            TL_aicompose.updateTone updatetone = new TL_aicompose.updateTone();
-            updatetone.flags |= 1;
-            updatetone.display_author = this.checkbox.isChecked();
-            updatetone.tone = TL_aicompose.InputAiComposeTone.from(this.editing);
-            updatetone.flags |= 2;
-            updatetone.emoji_id = this.emoji_id.longValue();
-            updatetone.flags |= 4;
-            updatetone.title = this.titleCell.getText().toString();
-            updatetone.flags |= 8;
-            updatetone.prompt = this.promptCell.getText().toString();
-            final byte b2 = 0;
-            ConnectionsManager.getInstance(this.currentAccount).sendRequestTyped(updatetone, new p7((byte) 0), new Utilities.Callback2(this) { // from class: h0
-                public final /* synthetic */ AIEditorAlert.CreateAiStyleAlert b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // org.telegram.messenger.Utilities.Callback2
-                public final void run(Object obj, Object obj2) {
-                    byte b22 = b2;
-                    Theme.ResourcesProvider resourcesProvider2 = resourcesProvider;
-                    AIEditorAlert.CreateAiStyleAlert createAiStyleAlert = this.b;
-                    TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-                    TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                    switch (b22) {
-                        case 0:
-                            createAiStyleAlert.lambda$new$6(resourcesProvider2, aiComposeTone, tL_error);
-                            break;
-                        default:
-                            createAiStyleAlert.lambda$new$7(resourcesProvider2, aiComposeTone, tL_error);
-                            break;
-                    }
-                }
-            });
-        }
-
-
-        public /* synthetic */ void lambda$updateButton$20() {
-        if (this.showLimit) {
-            return;
-        }
-        this.allButton.setVisibility(8);
-    }
-
-
-        public /* synthetic */ void lambda$new$13(Theme.ResourcesProvider resourcesProvider, View view) {
-        new PremiumFeatureBottomSheet(getContext(), 42, true, resourcesProvider).show();
-    }
-
-
-        public static /* synthetic */ void lambda$addChecked$37(ItemOptions itemOptions, boolean z, Runnable runnable, View view) {
-        itemOptions.dismiss();
-        if (z || runnable == null) {
-            return;
-        }
-        runnable.run();
-    }
-
-
-        public /* synthetic */ void lambda$new$10() {
-        runSend(0, 0, false);
-        lambda$new$0();
-    }
-
-
-        public /* synthetic */ void lambda$updateButton$21() {
-        if (this.showLimit) {
-            this.buttonContainer.setVisibility(8);
-        }
-    }
-
-
-        public void openIconDialog() {
-            if (this.selectAnimatedEmojiDialog != null) {
-                return;
-            }
-            SelectAnimatedEmojiDialog selectAnimatedEmojiDialog = new SelectAnimatedEmojiDialog(null, getContext(), true, Integer.valueOf(AndroidUtilities.dp(150.0f)), 15, this.resourcesProvider) { // from class: org.telegram.ui.Components.AIEditorAlert.CreateAiStyleAlert.4
-                @Override // org.telegram.ui.SelectAnimatedEmojiDialog
-                public void onEmojiSelected(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-                    CreateAiStyleAlert.this.emoji_id = l;
-                    CreateAiStyleAlert.this.updateIcon();
-                    CreateAiStyleAlert.this.updateButton();
-                    if (r8[0] != null) {
-                        CreateAiStyleAlert.this.selectAnimatedEmojiDialog = null;
-                        r8[0].dismiss();
-                    }
-                }
-
-                @Override // org.telegram.ui.SelectAnimatedEmojiDialog
-                public boolean willApplyEmoji(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-                    return tL_starGiftUnique == null || StarsController.getInstance(((BottomSheet) CreateAiStyleAlert.this).currentAccount).findUserStarGift(tL_starGiftUnique.id) == null || MessagesController.getGlobalMainSettings().getInt("statusgiftpage", 0) >= 2;
-                }
-            };
-            selectAnimatedEmojiDialog.setSelected(this.emoji_id);
-            selectAnimatedEmojiDialog.setSaveState(1);
-            int i = -2;
-            SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow selectAnimatedEmojiDialogWindow = new SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow(selectAnimatedEmojiDialog, i, i) { // from class: org.telegram.ui.Components.AIEditorAlert.CreateAiStyleAlert.5
-                @Override // org.telegram.ui.SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow, android.widget.PopupWindow
-                public void dismiss() {
-                    super.dismiss();
-                    CreateAiStyleAlert.this.selectAnimatedEmojiDialog = null;
-                }
-            };
-            this.selectAnimatedEmojiDialog = selectAnimatedEmojiDialogWindow;
-            final SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow[] selectAnimatedEmojiDialogWindowArr = {selectAnimatedEmojiDialogWindow};
-            selectAnimatedEmojiDialogWindow.showAsDropDown(this.iconButton, AndroidUtilities.dp(150.0f), -AndroidUtilities.dp(390.0f), 80);
-            selectAnimatedEmojiDialogWindowArr[0].dimBehind();
-        }
-
-    public void lambda$new$3(TL_aicompose.TL_aiComposeTone tL_aiComposeTone, Context context, Theme.ResourcesProvider resourcesProvider) {
-        String str = "https://t.me/addstyle/" + tL_aiComposeTone.slug;
-        new ShareAlert(context, null, str, false, str, false, resourcesProvider) {
-            @Override
-            public void onSend(m33 m33Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-                BulletinFactory of;
-                if (!z || (of = BulletinFactory.of(AIEditorAlert.this.bulletinContainer, this.resourcesProvider)) == null) {
-                    return;
-                }
-                if (m33Var.m() == 1) {
-                    long j = m33Var.j(0);
-                    if (j == UserConfig.getInstance(this.currentAccount).clientUserId) {
-                        of.createSimpleBulletin(R.raw.saved_messages, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedToSavedMessages, new Object[0])), 5000).hideAfterBottomSheet(false).show();
-                    } else {
-                        int i2 = this.currentAccount;
-                        if (j < 0) {
-                            of.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedTo, tL_forumTopic != null ? tL_forumTopic.title : MessagesController.getInstance(i2).getChat(Long.valueOf(-j)).title)), 5000).hideAfterBottomSheet(false).show();
-                        } else {
-                            of.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedTo, MessagesController.getInstance(i2).getUser(Long.valueOf(j)).first_name)), 5000).hideAfterBottomSheet(false).show();
-                        }
-                    }
-                } else {
-                    of.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatPluralString("AIEditorStyleSharedToManyChats", m33Var.m(), Integer.valueOf(m33Var.m())))).hideAfterBottomSheet(false).show();
-                }
-                try {
-                    AIEditorAlert.this.bulletinContainer.performHapticFeedback(3);
-                } catch (Exception unused) {
-                }
-            }
-        }.show();
-    }
 }

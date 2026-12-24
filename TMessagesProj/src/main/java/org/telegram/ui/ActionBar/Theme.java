@@ -10079,4 +10079,98 @@ public class Theme {
     public static /* synthetic */ void lambda$loadRemoteThemes$9(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dt2(i, tLObject));
     }
+
+
+public static void m(java.lang.String[] p0, org.telegram.ui.ActionBar.Theme.ThemeInfo p1, boolean p2, boolean p3, java.lang.Runnable p4) {
+        org.telegram.ui.ActionBar.Theme.lambda$applyThemeInBackground$2(p0, p1, p2, p3, p4);
+    }
+
+
+    public static /* synthetic */ void lambda$applyThemeInBackground$2(String[] strArr, ThemeInfo themeInfo, boolean z, boolean z2, Runnable runnable) {
+        String[] split;
+        try {
+            themedWallpaperFileOffset = currentColorsNoAccent.get(key_wallpaperFileOffset, -1);
+            if (TextUtils.isEmpty(strArr[0])) {
+                try {
+                    if (themeInfo.pathToWallpaper != null) {
+                        new File(themeInfo.pathToWallpaper).delete();
+                    }
+                } catch (Exception unused) {
+                }
+                themeInfo.pathToWallpaper = null;
+                themedWallpaperLink = null;
+            } else {
+                String str = strArr[0];
+                themedWallpaperLink = str;
+                String absolutePath = WallpaperFiles.themePicture(str).getAbsolutePath();
+                try {
+                    String str2 = themeInfo.pathToWallpaper;
+                    if (str2 != null && !str2.equals(absolutePath)) {
+                        new File(themeInfo.pathToWallpaper).delete();
+                    }
+                } catch (Exception unused2) {
+                }
+                themeInfo.pathToWallpaper = absolutePath;
+                try {
+                    Uri parse = Uri.parse(themedWallpaperLink);
+                    themeInfo.slug = parse.getQueryParameter("slug");
+                    String queryParameter = parse.getQueryParameter("mode");
+                    if (queryParameter != null && (split = queryParameter.toLowerCase().split(" ")) != null && split.length > 0) {
+                        for (int i = 0; i < split.length; i++) {
+                            if ("blur".equals(split[i])) {
+                                themeInfo.isBlured = true;
+                            } else if ("motion".equals(split[i])) {
+                                themeInfo.isMotion = true;
+                            }
+                        }
+                    }
+                    Utilities.parseInt(parse.getQueryParameter("intensity")).getClass();
+                    themeInfo.patternBgGradientRotation = 45;
+                    try {
+                        String queryParameter2 = parse.getQueryParameter("bg_color");
+                        if (!TextUtils.isEmpty(queryParameter2)) {
+                            themeInfo.patternBgColor = Integer.parseInt(queryParameter2.substring(0, 6), 16) | (-16777216);
+                            if (queryParameter2.length() >= 13 && AndroidUtilities.isValidWallChar(queryParameter2.charAt(6))) {
+                                themeInfo.patternBgGradientColor1 = Integer.parseInt(queryParameter2.substring(7, 13), 16) | (-16777216);
+                            }
+                            if (queryParameter2.length() >= 20 && AndroidUtilities.isValidWallChar(queryParameter2.charAt(13))) {
+                                themeInfo.patternBgGradientColor2 = Integer.parseInt(queryParameter2.substring(14, 20), 16) | (-16777216);
+                            }
+                            if (queryParameter2.length() == 27 && AndroidUtilities.isValidWallChar(queryParameter2.charAt(20))) {
+                                themeInfo.patternBgGradientColor3 = Integer.parseInt(queryParameter2.substring(21), 16) | (-16777216);
+                            }
+                        }
+                    } catch (Exception unused3) {
+                    }
+                    try {
+                        String queryParameter3 = parse.getQueryParameter("rotation");
+                        if (!TextUtils.isEmpty(queryParameter3)) {
+                            themeInfo.patternBgGradientRotation = Utilities.parseInt(queryParameter3).intValue();
+                        }
+                    } catch (Exception unused4) {
+                    }
+                } catch (Throwable th) {
+                    FileLog.e(th);
+                }
+            }
+            if (!z && previousTheme == null) {
+                currentDayTheme = themeInfo;
+                if (isCurrentThemeNight()) {
+                    switchNightThemeDelay = 2000;
+                    lastDelayUpdateTime = SystemClock.elapsedRealtime();
+                    AndroidUtilities.runOnUIThread(new wq2((byte) 12), 2100L);
+                }
+            }
+            currentTheme = themeInfo;
+            refreshThemeColors();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (previousTheme == null && z2 && !switchingNightTheme) {
+            MessagesController.getInstance(themeInfo.account).saveTheme(themeInfo, themeInfo.getAccent(false), z, false);
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

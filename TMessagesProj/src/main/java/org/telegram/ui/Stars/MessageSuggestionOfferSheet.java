@@ -56,8 +56,8 @@ import org.telegram.ui.Opexgram.o72;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.v10;
 import org.telegram.ui.Opexgram.x93;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Stars.StarsIntroActivity;
 
 /**

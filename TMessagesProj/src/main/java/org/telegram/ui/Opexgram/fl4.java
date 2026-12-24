@@ -94,6 +94,7 @@ public abstract class fl4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static void d() {
+        Exception e = null;
         boolean z;
         ConnectivityManager connectivityManager;
         NetworkCapabilities networkCapabilities;

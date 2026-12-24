@@ -71,8 +71,10 @@ import org.telegram.ui.Gifts.OnchainGiftSale;
 import org.telegram.ui.Stars.StarGiftSheet;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 /**
  * On-chain Fragment listings of unique gifts (layer 234): buying a lot, listing a gift from the wallet, changing a
@@ -1041,6 +1043,31 @@ public static void f(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
         if (safeLastFragment != null) {
             safeLastFragment.presentFragment(new WalletActivity());
+        }
+    }
+
+
+public static void E(org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique p0, java.lang.String p1, java.lang.Runnable p2, int p3, long p4, long p5, java.lang.Boolean p6) {
+        org.telegram.ui.Gifts.OnchainGiftSale.lambda$buy$3(p0, p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public static /* synthetic */ void lambda$buy$3(TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, Runnable runnable, int i, long j, long j2, Boolean bool) {
+        if (!bool.booleanValue()) {
+            showGlobalBulletin(tL_starGiftUnique, LocaleController.formatString(R.string.GiftOnchainFailed, str));
+            return;
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+        StarsController.getInstance(i).invalidateProfileGiftsWith(tL_starGiftUnique.slug);
+        if (j != 0) {
+            StarsController.getInstance(i).invalidateProfileGifts(j);
+            showGlobalBulletin(tL_starGiftUnique, LocaleController.formatString(R.string.GiftOnchainBoughtTo, str, DialogObject.getShortName(i, j)));
+        } else {
+            StarsController.getInstance(i).invalidateProfileGifts(j2);
+            GramWallet.getInstance(i).onCollectibleReceived(tL_starGiftUnique.gift_address);
+            showGlobalBulletin(tL_starGiftUnique, LocaleController.formatString(R.string.GiftOnchainBought, str));
         }
     }
 }

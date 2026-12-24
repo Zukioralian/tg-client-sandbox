@@ -169,6 +169,7 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.MessagePreviewView;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.ShutterButton;
+import org.telegram.ui.Opexgram.oi7;
 
 @SuppressLint("ViewConstructor")
 public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
@@ -5687,5 +5688,18 @@ public static int c(java.util.List p0, org.telegram.utils.gallery.GalleryAlbum p
             return indexOf < indexOf2 ? -1 : 0;
         }
         return 1;
+    }
+
+
+public static void v(org.telegram.ui.Components.ChatAttachAlertPhotoLayout p0, android.widget.FrameLayout.LayoutParams p1) {
+        p0.lambda$applyCameraViewPosition$20(p1);
+    }
+
+
+    public /* synthetic */ void lambda$applyCameraViewPosition$20(FrameLayout.LayoutParams layoutParams) {
+        CameraViewInternal cameraViewInternal = this.cameraView;
+        if (cameraViewInternal != null) {
+            cameraViewInternal.setLayoutParams(layoutParams);
+        }
     }
 }

@@ -86,6 +86,7 @@ public final class u11 extends ku {
 
     @Override // s81
     public final long open(y81 y81Var) {
+        Exception e = null;
         int i;
         AssetFileDescriptor openAssetFileDescriptor;
         long j;
@@ -111,8 +112,8 @@ public final class u11 extends ku {
                     i = 2000;
                     try {
                         throw new t11(new IOException("Could not open file descriptor for: " + normalizeScheme), 2000);
-                    } catch (IOException e) {
-                        e = e;
+                    } catch (IOException e$1) {{
+                        e = e$1;
                         throw new t11(e, e instanceof FileNotFoundException ? 2005 : i);
                     }
                 }

@@ -1648,18 +1648,15 @@ public class ChangeUsernameActivity extends BaseFragment {
         }
         if ("USERNAME_NOT_MODIFIED".equals(tL_error.text)) {
             final byte b = 0;
-            AndroidUtilities.runOnUIThread(new Runnable(this) { // from class: ib0
-                public final /* synthetic */ ChangeUsernameActivity b;
+            final ChangeUsernameActivity self$2 = this;
+            AndroidUtilities.runOnUIThread(new Runnable() { // from class: ib0
 
-                {
-                    this.b = this;
-                }
 
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b2 = b;
                     AlertDialog alertDialog2 = alertDialog;
-                    ChangeUsernameActivity changeUsernameActivity = this.b;
+                    ChangeUsernameActivity changeUsernameActivity = self$2;
                     switch (b2) {
                         case 0:
                             changeUsernameActivity.lambda$saveName$7(alertDialog2);
@@ -1674,18 +1671,15 @@ public class ChangeUsernameActivity extends BaseFragment {
             AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.l((Object) this, (Object) alertDialog, (Object) tL_error, (Object) updateusername, (byte) 11));
         } else {
             final byte b2 = 1;
-            AndroidUtilities.runOnUIThread(new Runnable(this) { // from class: ib0
-                public final /* synthetic */ ChangeUsernameActivity b;
+            final ChangeUsernameActivity self$1 = this;
+            AndroidUtilities.runOnUIThread(new Runnable() { // from class: ib0
 
-                {
-                    this.b = this;
-                }
 
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b22 = b2;
                     AlertDialog alertDialog2 = alertDialog;
-                    ChangeUsernameActivity changeUsernameActivity = this.b;
+                    ChangeUsernameActivity changeUsernameActivity = self$1;
                     switch (b22) {
                         case 0:
                             changeUsernameActivity.lambda$saveName$7(alertDialog2);

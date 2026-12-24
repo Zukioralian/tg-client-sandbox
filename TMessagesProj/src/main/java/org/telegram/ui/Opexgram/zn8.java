@@ -8,6 +8,7 @@ public abstract class zn8 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static final Object a(bz1 bz1Var, k21 k21Var) {
+        Exception e = null;
         nz1 nz1Var;
         int i;
         ca5 ca5Var;

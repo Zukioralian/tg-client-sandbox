@@ -219,8 +219,10 @@ import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.TransactionCell;
 import org.telegram.ui.Wallet.WalletActivity;
 import org.telegram.ui.Opexgram.bf5;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 public class StarsIntroActivity extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
 
@@ -6438,5 +6440,23 @@ public static void R0(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0,
             return;
         }
         AndroidUtilities.runOnUIThread(new pq0((Object) l, i, j, (byte) 9));
+    }
+
+
+public static void u0(org.telegram.ui.ActionBar.BottomSheet[] p0, long p1, org.telegram.tgnet.tl.TL_stories.Boost p2) {
+        org.telegram.ui.Stars.StarsIntroActivity.lambda$showBoostsSheet$88(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$showBoostsSheet$88(BottomSheet[] bottomSheetArr, long j, TL_stories.Boost boost) {
+        BottomSheet bottomSheet = bottomSheetArr[0];
+        if (bottomSheet != null) {
+            bottomSheet.lambda$new$0();
+        }
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        safeLastFragment.presentFragment(ChatActivity.of(j, boost.giveaway_msg_id));
     }
 }

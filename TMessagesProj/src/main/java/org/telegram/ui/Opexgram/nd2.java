@@ -59,7 +59,6 @@ public final class nd2 implements in1 {
             nd2Var.b(j, i6, i5 < 0 ? -i5 : 0, this.m);
             nd2Var.i(i4, j, nd2Var.m);
             i2 = b + i;
-            this = nd2Var;
         }
     }
 

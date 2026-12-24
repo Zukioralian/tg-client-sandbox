@@ -1236,6 +1236,7 @@ public final class fo6 implements wa6 {
 
     @Override // wa6
     public final ma6 t(int i, int i2, byte[] bArr) {
+        Exception e = null;
         ma6 ma6Var;
         ma6 ma6Var2 = null;
         try {

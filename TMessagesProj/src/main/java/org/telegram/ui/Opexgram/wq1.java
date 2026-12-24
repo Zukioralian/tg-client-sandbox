@@ -182,6 +182,8 @@ public final class wq1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Serializable g(ByteOrder byteOrder) {
+        Exception e = null;
+        Throwable th = null;
         vq1 vq1Var;
         InputStream inputStream;
         String str;
@@ -205,7 +207,7 @@ public final class wq1 {
                                 try {
                                     vq1Var.close();
                                     return str;
-                                } catch (IOException e) {
+                                } catch (IOException e$1) {{
                                     Log.e("ExifInterface", "IOException occurred while closing InputStream", e);
                                     return str;
                                 }
@@ -339,8 +341,8 @@ public final class wq1 {
                     }
                     return null;
                 }
-            } catch (Throwable th) {
-                th = th;
+            } catch (Throwable th$1) {{
+                th = th$1;
                 inputStream2 = inputStream;
                 if (inputStream2 != null) {
                     try {

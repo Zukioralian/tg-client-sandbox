@@ -240,7 +240,8 @@ import org.telegram.ui.Components.spoilers.SpoilersTextView;
 import org.telegram.ui.PinchToZoomHelper;
 import org.telegram.ui.Stories.StoryViewer;
 import org.telegram.ui.Opexgram.aw;
-import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 
 @SuppressWarnings("unchecked")
 public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, DialogCell.DialogCellDelegate, RecyclerListView.SectionContentAboveTop {
@@ -13552,5 +13553,15 @@ public static void q(org.telegram.ui.Components.SharedMediaLayout p0, int p1, or
         } catch (Throwable unused) {
         }
         alertDialogArr[0] = null;
+    }
+
+
+public static void K(org.telegram.ui.Components.SharedMediaLayout p0, long p1, org.telegram.messenger.MessageObject p2) {
+        p0.lambda$new$13(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$new$13(long j, MessageObject messageObject) {
+        this.profileActivity.presentFragment(ChatActivity.of(j, messageObject.getId()));
     }
 }

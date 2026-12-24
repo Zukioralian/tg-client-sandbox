@@ -31,6 +31,7 @@ public final class dl9 extends BroadcastReceiver {
     }
 
     public final synchronized void b(Context context, IntentFilter intentFilter) {
+        Throwable th = null;
         dl9 dl9Var;
         try {
             try {
@@ -45,8 +46,8 @@ public final class dl9 extends BroadcastReceiver {
                     context.registerReceiver(dl9Var, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null);
                 }
                 dl9Var.a = true;
-            } catch (Throwable th) {
-                th = th;
+            } catch (Throwable th$1) {{
+                th = th$1;
                 throw th;
             }
         } catch (Throwable th2) {

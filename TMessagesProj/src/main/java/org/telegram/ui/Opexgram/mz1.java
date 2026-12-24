@@ -33,63 +33,55 @@ public final class mz1 implements cz1 {
     */
     public final Object c(Object obj, j21 j21Var) {
         lz1 lz1Var;
-        Object obj2;
-        int i;
-        boolean z;
         if (j21Var instanceof lz1) {
             lz1Var = (lz1) j21Var;
-            int i2 = lz1Var.c;
-            if ((i2 & Integer.MIN_VALUE) != 0) {
-                lz1Var.c = i2 - Integer.MIN_VALUE;
-                obj2 = lz1Var.b;
-                i = lz1Var.c;
-                z = true;
-                c31 c31Var = c31.a;
-                if (i != 0) {
-                    a09.b(obj2);
-                    lz1Var.a = this;
-                    lz1Var.e = obj;
-                    lz1Var.c = 1;
-                    obj2 = this.a.invoke(obj, lz1Var);
-                } else {
-                    if (i != 1) {
-                        if (i != 2) {
-                            le6.f("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        this = lz1Var.a;
-                        a09.b(obj2);
-                        if (z) {
-                            return kr6.a;
-                        }
-                        throw new p0(this);
-                    }
-                    obj = lz1Var.e;
-                    this = lz1Var.a;
-                    a09.b(obj2);
-                }
-                if (((Boolean) obj2).booleanValue()) {
-                    z = false;
-                } else {
-                    cz1 cz1Var = this.b;
-                    lz1Var.a = this;
-                    lz1Var.e = null;
-                    lz1Var.c = 2;
-                }
-                if (z) {
-                }
+            int i = lz1Var.c;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                lz1Var.c = i - Integer.MIN_VALUE;
+            } else {
+                lz1Var = new lz1(this, j21Var);
             }
+        } else {
+            lz1Var = new lz1(this, j21Var);
         }
-        lz1Var = new lz1(this, j21Var);
-        obj2 = lz1Var.b;
-        i = lz1Var.c;
-        z = true;
-        c31 c31Var2 = c31.a;
-        if (i != 0) {
+        Object obj2 = lz1Var.b;
+        int i2 = lz1Var.c;
+        c31 c31Var = c31.a;
+        mz1 self;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                obj = lz1Var.e;
+                self = lz1Var.a;
+                a09.b(obj2);
+            } else if (i2 == 2) {
+                self = lz1Var.a;
+                a09.b(obj2);
+                return kr6.a;
+            } else {
+                le6.f("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            }
+        } else {
+            a09.b(obj2);
+            lz1Var.a = this;
+            lz1Var.e = obj;
+            lz1Var.c = 1;
+            obj2 = this.a.invoke(obj, lz1Var);
+            if (obj2 == c31Var) {
+                return c31Var;
+            }
+            self = this;
         }
         if (((Boolean) obj2).booleanValue()) {
+            lz1Var.a = self;
+            lz1Var.e = null;
+            lz1Var.c = 2;
+            Object obj3 = self.b.c(obj, lz1Var);
+            if (obj3 == c31Var) {
+                return c31Var;
+            }
+            return kr6.a;
         }
-        if (z) {
-        }
+        throw new p0(self);
     }
 }

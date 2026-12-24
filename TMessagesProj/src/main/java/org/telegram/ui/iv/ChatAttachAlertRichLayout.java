@@ -1765,4 +1765,34 @@ public static void k(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, android.vi
             this.messageSendPreview = null;
         }
     }
+
+
+public static void I(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, org.telegram.ui.iv.BlockRow p1, org.telegram.ui.Components.ChatAttachAlert p2, org.telegram.tgnet.TLRPC.MessageMedia p3, int p4, boolean p5, int p6, long p7) {
+        p0.lambda$openLocationPicker$26(p1, p2, p3, p4, p5, p6, p7);
+    }
+
+
+    public /* synthetic */ void lambda$openLocationPicker$26(BlockRow blockRow, ChatAttachAlert chatAttachAlert, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
+        if (messageMedia == null || messageMedia.geo == null) {
+            return;
+        }
+        RichEditorHistory richEditorHistory = this.listView.history;
+        if (richEditorHistory != null) {
+            richEditorHistory.flush();
+        }
+        TL_iv.pageBlockMap pageblockmap = (TL_iv.pageBlockMap) blockRow.block;
+        pageblockmap.geo = messageMedia.geo;
+        pageblockmap.zoom = 15;
+        if (pageblockmap.w <= 0 || pageblockmap.h <= 0) {
+            pageblockmap.w = 600;
+            pageblockmap.h = 400;
+        }
+        RichEditorHistory richEditorHistory2 = this.listView.history;
+        if (richEditorHistory2 != null) {
+            richEditorHistory2.record();
+        }
+        updateSendButton(true);
+        chatAttachAlert.dismiss(true);
+        this.listView.post(new vm0(this, blockRow, (byte) 0));
+    }
 }

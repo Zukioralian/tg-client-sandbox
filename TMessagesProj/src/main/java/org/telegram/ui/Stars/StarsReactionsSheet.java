@@ -2324,4 +2324,38 @@ public static void l0(org.telegram.ui.Stars.StarsReactionsSheet p0, org.telegram
         starsSlider.drawCounterImage = false;
         starsSlider.invalidate();
     }
+
+
+public static void m0(org.telegram.ui.Stars.StarsReactionsSheet p0, long p1, org.telegram.ui.Stars.StarsController p2, org.telegram.messenger.MessageObject p3, org.telegram.ui.ChatActivity p4) {
+        p0.lambda$new$6(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$new$6(long j, StarsController starsController, MessageObject messageObject, ChatActivity chatActivity) {
+        Utilities.Callback2Return<Long, Long, Integer> callback2Return = this.onSendListener;
+        long j2 = this.peer;
+        if (callback2Return == null) {
+            StarsController.PendingPaidReactions sendPaidReaction = starsController.sendPaidReaction(messageObject, chatActivity, j, false, true, Long.valueOf(j2));
+            if (sendPaidReaction == null) {
+                return;
+            }
+            AndroidUtilities.runOnUIThread(new c16(this, sendPaidReaction, (byte) 5));
+            return;
+        }
+        int intValue = callback2Return.run(Long.valueOf(j2), Long.valueOf(j)).intValue();
+        this.sentMessageId = intValue;
+        if (intValue == Integer.MIN_VALUE) {
+            lambda$new$0();
+        } else {
+            AndroidUtilities.runOnUIThread(new i46(this, (byte) 0));
+        }
+    }
+
+
+    public void lambda$new$0() {
+        if (!this.sending) {
+            checkVisibility();
+        }
+        super.lambda$new$0();
+    }
 }

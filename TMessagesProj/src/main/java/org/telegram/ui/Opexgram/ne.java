@@ -136,6 +136,8 @@ public final class ne extends rt6 implements Animatable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void inflate(Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) {
+        Exception e = null;
+        Throwable th = null;
         XmlResourceParser animation;
         Animator a;
         Drawable drawable = this.a;
@@ -187,11 +189,11 @@ public final class ne extends rt6 implements Animatable {
                             try {
                                 try {
                                     animation = resources2.getAnimation(resourceId2);
-                                } catch (Throwable th) {
-                                    th = th;
+                                } catch (Throwable th$1) {{
+                                    th = th$1;
                                 }
-                            } catch (IOException e) {
-                                e = e;
+                            } catch (IOException e$1) {{
+                                e = e$1;
                             } catch (XmlPullParserException e2) {
                                 e = e2;
                             }

@@ -180,7 +180,7 @@ import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.q92;
 import org.telegram.ui.Opexgram.r62;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {

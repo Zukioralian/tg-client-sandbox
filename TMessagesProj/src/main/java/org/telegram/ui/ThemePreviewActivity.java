@@ -178,7 +178,7 @@ import org.telegram.ui.Opexgram.rq5;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yz4;
-import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 import org.telegram.messenger.ChannelBoostsController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;

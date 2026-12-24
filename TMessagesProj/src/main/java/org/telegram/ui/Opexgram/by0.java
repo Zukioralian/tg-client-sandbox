@@ -19,6 +19,7 @@ public final class by0 implements nu2 {
 
     @Override // nu2
     public final void b(qu2 qu2Var, gu2 gu2Var) {
+        Exception e = null;
         switch (this.a) {
             case 0:
                 if (gu2Var == gu2.ON_DESTROY) {

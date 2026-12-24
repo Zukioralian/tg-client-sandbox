@@ -4449,4 +4449,77 @@ public static int v(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLObject 
         }
         BulletinFactory.createRemoveFromChatBulletin(this, user, this.currentChat.title).show();
     }
+
+
+public static void B(org.telegram.ui.ChatUsersActivity p0, org.telegram.tgnet.TLRPC.Updates p1) {
+        p0.lambda$deletePeer$23(p1);
+    }
+
+
+    public /* synthetic */ void lambda$deletePeer$23(TLRPC.Updates updates) {
+        getMessagesController().loadFullChat(updates.chats.get(0).id, 0, true);
+    }
+
+
+public static void K(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram.tgnet.TLRPC.TL_chatBannedRights p2, java.lang.String p3, org.telegram.tgnet.TLObject p4) {
+        p0.lambda$createMenuForParticipant$15(p1, p2, p3, p4);
+    }
+
+
+public static void n(org.telegram.ui.ChatUsersActivity p0, long p1, int p2, org.telegram.tgnet.TLObject p3, org.telegram.tgnet.TLRPC.TL_chatAdminRights p4, org.telegram.tgnet.TLRPC.TL_chatBannedRights p5, java.lang.String p6, boolean p7, java.lang.Integer p8) {
+        p0.lambda$createMenuForParticipant$10(p1, p2, p3, p4, p5, p6, p7, p8);
+    }
+
+
+public static void m(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram.tgnet.TLRPC.TL_chatAdminRights p2, java.lang.String p3, org.telegram.tgnet.TLObject p4) {
+        p0.lambda$createMenuForParticipant$19(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$createMenuForParticipant$15(long j, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str, final TLObject tLObject) {
+        ChatRightsEditActivity chatRightsEditActivity = new ChatRightsEditActivity(j, this.chatId, null, this.defaultBannedRights, tL_chatBannedRights, str, 1, true, false, null);
+        chatRightsEditActivity.setDelegate(new ChatRightsEditActivity.ChatRightsEditActivityDelegate() { // from class: org.telegram.ui.ChatUsersActivity.16
+            @Override // org.telegram.ui.ChatRightsEditActivity.ChatRightsEditActivityDelegate
+            public void didChangeOwner(TLRPC.User user) {
+                ChatUsersActivity.this.onOwnerChaged(user);
+            }
+
+            @Override // org.telegram.ui.ChatRightsEditActivity.ChatRightsEditActivityDelegate
+            public void didSetRights(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str2) {
+                TLObject tLObject2 = tLObject;
+                if (tLObject2 instanceof TLRPC.ChannelParticipant) {
+                    TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject2;
+                    channelParticipant.admin_rights = tL_chatAdminRights;
+                    channelParticipant.banned_rights = tL_chatBannedRights2;
+                    channelParticipant.rank = str2;
+                    ChatUsersActivity.this.updateParticipantWithRights(channelParticipant, tL_chatAdminRights, tL_chatBannedRights2, 0L, false);
+                }
+            }
+        });
+        presentFragment(chatRightsEditActivity);
+    }
+
+
+    public /* synthetic */ void lambda$createMenuForParticipant$19(long j, TLRPC.TL_chatAdminRights tL_chatAdminRights, String str, final TLObject tLObject) {
+        ChatRightsEditActivity chatRightsEditActivity = new ChatRightsEditActivity(j, this.chatId, tL_chatAdminRights, null, null, str, 0, true, false, null);
+        chatRightsEditActivity.setDelegate(new ChatRightsEditActivity.ChatRightsEditActivityDelegate() { // from class: org.telegram.ui.ChatUsersActivity.17
+            @Override // org.telegram.ui.ChatRightsEditActivity.ChatRightsEditActivityDelegate
+            public void didChangeOwner(TLRPC.User user) {
+                ChatUsersActivity.this.onOwnerChaged(user);
+            }
+
+            @Override // org.telegram.ui.ChatRightsEditActivity.ChatRightsEditActivityDelegate
+            public void didSetRights(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights2, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str2) {
+                TLObject tLObject2 = tLObject;
+                if (tLObject2 instanceof TLRPC.ChannelParticipant) {
+                    TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) tLObject2;
+                    channelParticipant.admin_rights = tL_chatAdminRights2;
+                    channelParticipant.banned_rights = tL_chatBannedRights;
+                    channelParticipant.rank = str2;
+                    ChatUsersActivity.this.updateParticipantWithRights(channelParticipant, tL_chatAdminRights2, tL_chatBannedRights, 0L, false);
+                }
+            }
+        });
+        presentFragment(chatRightsEditActivity);
+    }
 }

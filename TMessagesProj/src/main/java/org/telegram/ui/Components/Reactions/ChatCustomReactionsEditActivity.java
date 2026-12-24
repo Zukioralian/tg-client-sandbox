@@ -1116,4 +1116,47 @@ public class ChatCustomReactionsEditActivity extends BaseFragment implements Not
 public static void j() {
         org.telegram.ui.Components.Reactions.ChatCustomReactionsEditActivity.lambda$onTransitionAnimationEnd$12();
     }
+
+
+public static void i(org.telegram.ui.Components.Reactions.ChatCustomReactionsEditActivity p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        p0.lambda$createView$7(p1);
+    }
+
+
+public static void p(org.telegram.ui.Components.Reactions.ChatCustomReactionsEditActivity p0, org.telegram.ui.Components.AnimatedEmojiSpan p1) {
+        p0.lambda$toggleStarsEnabled$17(p1);
+    }
+
+
+    public /* synthetic */ void lambda$createView$7(TLRPC.TL_error tL_error) {
+        if (this.boostsStatus != null && tL_error.text.equals("BOOSTS_REQUIRED")) {
+            ReactionsUtils.showLimitReachedDialogForReactions(-this.chatId, this.selectedCustomReactions, this.boostsStatus);
+            return;
+        }
+        String str = tL_error.text;
+        if (str.equals("REACTIONS_TOO_MANY")) {
+            str = LocaleController.formatPluralString("ReactionMaxCountError", this.maxReactionsCount, new Object[0]);
+        }
+        BulletinFactory.of(this).createErrorBulletin(str).show();
+    }
+
+
+    public /* synthetic */ void lambda$toggleStarsEnabled$17(AnimatedEmojiSpan animatedEmojiSpan) {
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.editText.getText());
+        for (AnimatedEmojiSpan animatedEmojiSpan2 : (AnimatedEmojiSpan[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), AnimatedEmojiSpan.class)) {
+            if (animatedEmojiSpan2 == animatedEmojiSpan) {
+                int editTextSelectionEnd = this.editText.getEditTextSelectionEnd();
+                int spanEnd = spannableStringBuilder.getSpanEnd(animatedEmojiSpan2);
+                int spanStart = spannableStringBuilder.getSpanStart(animatedEmojiSpan2);
+                this.editText.getText().delete(spanStart, spanEnd);
+                int i = spanEnd - spanStart;
+                CustomReactionEditText customReactionEditText = this.editText;
+                if (spanEnd <= editTextSelectionEnd) {
+                    editTextSelectionEnd -= i;
+                }
+                customReactionEditText.setSelection(editTextSelectionEnd);
+                return;
+            }
+        }
+    }
 }

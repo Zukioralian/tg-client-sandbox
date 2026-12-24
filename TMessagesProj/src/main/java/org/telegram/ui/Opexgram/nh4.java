@@ -205,6 +205,7 @@ public abstract class nh4 {
     }
 
     public static void h() {
+        Exception e = null;
         d();
         synchronized (nh4.class) {
             h = true;

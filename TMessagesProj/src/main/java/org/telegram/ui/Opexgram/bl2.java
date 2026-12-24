@@ -51,6 +51,7 @@ public final class bl2 implements TextWatcher {
     }
 
     public final void a(Canvas canvas, boolean z) {
+        Throwable th = null;
         Canvas canvas2;
         long j;
         de6 de6Var = this.a;
@@ -98,8 +99,8 @@ public final class bl2 implements TextWatcher {
                         editTextBoldCursor.postInvalidateDelayed(j);
                     }
                 }
-            } catch (Throwable th) {
-                th = th;
+            } catch (Throwable th$1) {{
+                th = th$1;
                 Throwable th2 = th;
                 canvas2.restoreToCount(save);
                 throw th2;

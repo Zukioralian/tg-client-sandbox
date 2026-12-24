@@ -196,7 +196,8 @@ import org.telegram.ui.Gifts.GiftSheet;
 import org.telegram.ui.Gifts.ResaleGiftsFragment;
 import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 import org.telegram.ui.Opexgram.n20;
-import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet$GiftTier;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 
 public class GiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3816,5 +3817,54 @@ public static void N0(org.telegram.ui.Gifts.GiftSheet p0) {
         NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.userInfoDidLoad);
         NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.starGiftSoldOut);
         NotificationCenter.getInstance(this.currentAccount).removeObserver(this, NotificationCenter.starUserGiftsLoaded);
+    }
+
+
+public static void J0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.ui.Stars.StarsController.GiftsList p1, long p2, org.telegram.messenger.Utilities.Callback p3, android.content.Context p4) {
+        p0.lambda$new$4(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$new$4(StarsController.GiftsList giftsList, long j, Utilities.Callback callback, Context context) {
+        TL_stars.StarGift starGift;
+        TLRPC.Document document;
+        int i = 0;
+        while (true) {
+            byte b = 2;
+            if (i >= 2) {
+                return;
+            }
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            spannableStringBuilder.append((CharSequence) AndroidUtilities.replaceTags(i == 1 ? LocaleController.getString(R.string.Gift2StarsCollectibleInfo) : LocaleController.formatString(R.string.Gift2StarsInfo, this.name)));
+            spannableStringBuilder.append((CharSequence) " ");
+            HashSet hashSet = new HashSet();
+            HashSet hashSet2 = new HashSet();
+            for (int i2 = 0; i2 < giftsList.gifts.size() && hashSet.size() < 3; i2++) {
+                TL_stars.SavedStarGift savedStarGift = giftsList.gifts.get(i2);
+                if (savedStarGift != null && (starGift = savedStarGift.gift) != null && (document = starGift.getDocument()) != null && !hashSet.contains(Long.valueOf(document.id))) {
+                    hashSet2.add(document);
+                    hashSet.add(Long.valueOf(document.id));
+                }
+            }
+            if (hashSet2.size() > 0) {
+                SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
+                spannableStringBuilder2.append((CharSequence) LocaleController.formatString(R.string.Gift2StarsInfoProfileLink, DialogObject.getShortName(j)).replaceAll(" ", " "));
+                spannableStringBuilder2.append((CharSequence) " ");
+                Iterator it = hashSet2.iterator();
+                while (it.hasNext()) {
+                    TLRPC.Document document2 = (TLRPC.Document) it.next();
+                    spannableStringBuilder2.append((CharSequence) "\u2060e");
+                    spannableStringBuilder2.setSpan(new AnimatedEmojiSpan(document2, this.subtitleStarsView.getPaint().getFontMetricsInt()), spannableStringBuilder2.length() - 1, spannableStringBuilder2.length(), 33);
+                }
+                spannableStringBuilder2.append((CharSequence) " >");
+                spannableStringBuilder.append(AndroidUtilities.replaceArrows(AndroidUtilities.makeClickable(spannableStringBuilder2, new nd((Object) this, (Object) callback, j, (byte) 10)), true));
+            } else {
+                spannableStringBuilder.append(AndroidUtilities.replaceArrows(AndroidUtilities.makeClickable(LocaleController.getString(R.string.Gift2StarsInfoLink), new xb0(context, b)), true));
+            }
+            LinkSpanDrawable.LinksTextView linksTextView = i == 0 ? this.subtitleStarsView : this.subtitleCollectiblesStarsView;
+            linksTextView.setText(spannableStringBuilder);
+            linksTextView.setMaxWidth(HintView2.cutInFancyHalf(linksTextView.getText(), linksTextView.getPaint()));
+            i++;
+        }
     }
 }

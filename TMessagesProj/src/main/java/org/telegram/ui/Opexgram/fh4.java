@@ -30,6 +30,7 @@ public abstract class fh4 {
     }
 
     public static eh4 b(View view, Theme.ResourcesProvider resourcesProvider) {
+        Exception e = null;
         int i;
         int[] iArr;
         if (view == null || !a()) {

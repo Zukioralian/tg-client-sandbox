@@ -1042,4 +1042,26 @@ public static void q(org.telegram.ui.Stories.StoriesStorage p0, java.util.ArrayL
             AndroidUtilities.runOnUIThread(runnable);
         }
     }
+
+
+public static void h(org.telegram.ui.Stories.StoriesStorage p0, long p1, org.telegram.tgnet.tl.TL_stories.StoryItem p2) {
+        p0.lambda$updateStoryItem$7(p1, p2);
+    }
+
+
+public static void n(org.telegram.ui.Stories.StoriesStorage p0, java.util.ArrayList p1, long p2) {
+        p0.lambda$deleteStories$12(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$deleteStories$12(ArrayList arrayList, long j) {
+        SQLiteDatabase database = this.storage.getDatabase();
+        try {
+            String join = TextUtils.join(", ", arrayList);
+            Locale locale = Locale.US;
+            database.executeFast("DELETE FROM stories WHERE dialog_id = " + j + " AND story_id IN (" + join + ")").stepThis().dispose();
+        } catch (Throwable th) {
+            this.storage.checkSQLException(th);
+        }
+    }
 }

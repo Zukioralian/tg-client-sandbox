@@ -31,6 +31,7 @@ public final class hh9 implements ServiceConnection {
     }
 
     public final synchronized boolean a(al9 al9Var) {
+        Exception e = null;
         Throwable th;
         hh9 hh9Var;
         w72 P;
@@ -71,8 +72,8 @@ public final class hh9 implements ServiceConnection {
                             th = th2;
                             hh9Var = this;
                         }
-                    } catch (SecurityException e) {
-                        e = e;
+                    } catch (SecurityException e$1) {{
+                        e = e$1;
                         hh9Var = this;
                     }
                     try {
@@ -90,7 +91,7 @@ public final class hh9 implements ServiceConnection {
                         return true;
                     } catch (Throwable th3) {
                         th = th3;
-                        th = th;
+                        th = e$1;
                         throw th;
                     }
                 } catch (Throwable th4) {
@@ -100,7 +101,7 @@ public final class hh9 implements ServiceConnection {
             } catch (Throwable th5) {
                 th = th5;
                 hh9Var = this;
-                th = th;
+                th = th5;
                 throw th;
             }
         } catch (Throwable th6) {

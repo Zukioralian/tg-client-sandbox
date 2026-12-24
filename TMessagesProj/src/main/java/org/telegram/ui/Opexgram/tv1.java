@@ -41,111 +41,96 @@ public final class tv1 implements tu0 {
     */
     public final Object a(i91 i91Var, k21 k21Var) {
         rv1 rv1Var;
-        Object obj;
-        int i;
-        Throwable th;
-        fv1 fv1Var;
-        tv1 tv1Var;
-        boolean r6;
-        Object obj2;
-        try {
-            if (k21Var instanceof rv1) {
-                rv1Var = (rv1) k21Var;
-                int i2 = rv1Var.f;
-                if ((i2 & Integer.MIN_VALUE) != 0) {
-                    rv1Var.f = i2 - Integer.MIN_VALUE;
-                    obj = rv1Var.d;
-                    i = rv1Var.f;
-                    if (i != 0) {
-                        a09.b(obj);
-                        if (this.d.get()) {
-                            le6.f("StorageConnection has already been disposed.");
-                            return null;
-                        }
-                        boolean d = this.e.d();
-                        fv1 fv1Var2 = new fv1(this.a);
-                        try {
-                            Boolean valueOf = Boolean.valueOf((boolean) d);
-                            rv1Var.a = this;
-                            rv1Var.b = fv1Var2;
-                            rv1Var.c = d;
-                            rv1Var.f = 1;
-                            Object a = i91Var.a(fv1Var2, valueOf, rv1Var);
-                            c31 c31Var = c31.a;
-                            if (a == c31Var) {
-                                return c31Var;
-                            }
-                            tv1Var = this;
-                            r6 = d;
-                            obj2 = a;
-                            fv1Var = fv1Var2;
-                        } catch (Throwable th2) {
-                            th = th2;
-                            fv1Var = fv1Var2;
-                            obj = d;
-                            fv1Var.close();
-                            throw th;
-                        }
-                    } else {
-                        if (i != 1) {
-                            le6.f("call to 'resume' before 'invoke' with coroutine");
-                            return null;
-                        }
-                        r6 = rv1Var.c;
-                        fv1Var = rv1Var.b;
-                        tv1Var = rv1Var.a;
-                        try {
-                            a09.b(obj);
-                            obj2 = obj;
-                        } catch (Throwable th3) {
-                            obj = r6;
-                            this = tv1Var;
-                            th = th3;
-                            try {
-                                fv1Var.close();
-                                throw th;
-                            } catch (Throwable th4) {
-                                bn8.a(th, th4);
-                                throw th;
-                            }
-                        }
-                    }
-                    fv1Var.close();
-                    th = null;
-                    if (th != null) {
-                        if (r6 != false) {
-                            tv1Var.e.e(null);
-                        }
-                        return obj2;
-                    }
+        if (k21Var instanceof rv1) {
+            rv1Var = (rv1) k21Var;
+            int i = rv1Var.f;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                rv1Var.f = i - Integer.MIN_VALUE;
+            } else {
+                rv1Var = new rv1(this, k21Var);
+            }
+        } else {
+            rv1Var = new rv1(this, k21Var);
+        }
+        Object obj = rv1Var.d;
+        int i2 = rv1Var.f;
+        if (i2 != 0) {
+            if (i2 == 1) {
+                boolean z = rv1Var.c;
+                fv1 fv1Var = rv1Var.b;
+                tv1 self = rv1Var.a;
+                try {
+                    a09.b(obj);
+                } catch (Throwable th) {
                     try {
-                        throw th;
-                    } catch (Throwable th5) {
-                        th = th5;
-                        obj = r6;
-                        this = tv1Var;
-                        if (obj != null) {
-                        }
-                        throw th;
+                        fv1Var.close();
+                    } catch (Throwable th2) {
+                        bn8.a(th, th2);
                     }
+                    if (z) {
+                        self.e.e(null);
+                    }
+                    throw th;
                 }
+                return finishA(self, fv1Var, z, obj);
             }
-            if (i != 0) {
+            le6.f("call to 'resume' before 'invoke' with coroutine");
+            return null;
+        }
+        a09.b(obj);
+        if (this.d.get()) {
+            le6.f("StorageConnection has already been disposed.");
+            return null;
+        }
+        boolean z2 = this.e.d();
+        try {
+            fv1 fv1Var2 = new fv1(this.a);
+            try {
+                rv1Var.a = this;
+                rv1Var.b = fv1Var2;
+                rv1Var.c = z2;
+                rv1Var.f = 1;
+                Object obj2 = i91Var.a(fv1Var2, Boolean.valueOf(z2), rv1Var);
+                if (obj2 == c31.a) {
+                    return c31.a;
+                }
+                return finishA(this, fv1Var2, z2, obj2);
+            } catch (Throwable th3) {
+                try {
+                    fv1Var2.close();
+                } catch (Throwable th4) {
+                    bn8.a(th3, th4);
+                }
+                if (z2) {
+                    this.e.e(null);
+                }
+                throw th3;
             }
-            fv1Var.close();
-            th = null;
-            if (th != null) {
-            }
-        } catch (Throwable th6) {
-            th = th6;
-            if (obj != null) {
+        } catch (Throwable th5) {
+            if (z2) {
                 this.e.e(null);
+            }
+            throw th5;
+        }
+    }
+
+    private static Object finishA(tv1 self, fv1 fv1Var, boolean z, Object obj) {
+        Throwable th = null;
+        try {
+            fv1Var.close();
+        } catch (Throwable th2) {
+            th = th2;
+        }
+        if (th != null) {
+            if (z) {
+                self.e.e(null);
             }
             throw th;
         }
-        rv1Var = new rv1(this, k21Var);
-        obj = rv1Var.d;
-        i = rv1Var.f;
+        if (z) {
+            self.e.e(null);
+        }
+        return obj;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -160,159 +145,149 @@ public final class tv1 implements tu0 {
     */
     public final Object b(y91 y91Var, k21 k21Var) {
         sv1 sv1Var;
-        int r2;
-        c31 c31Var;
-        File file;
+        if (k21Var instanceof sv1) {
+            sv1Var = (sv1) k21Var;
+            int i = sv1Var.h;
+            if ((i & Integer.MIN_VALUE) != 0) {
+                sv1Var.h = i - Integer.MIN_VALUE;
+            } else {
+                sv1Var = new sv1(this, k21Var);
+            }
+        } else {
+            sv1Var = new sv1(this, k21Var);
+        }
+        Object obj = sv1Var.e;
+        int i2 = sv1Var.h;
+        c31 c31Var = c31.a;
+        tv1 self;
         dy3 dy3Var;
         j42 j42Var;
-        zv1 zv1Var;
-        Throwable th;
-        zv1 zv1Var2;
-        tv1 tv1Var;
-        File file2;
-        try {
-            try {
+        if (i2 != 0) {
+            if (i2 == 1) {
+                dy3Var = (dy3) sv1Var.c;
+                j42Var = (j42) sv1Var.b;
+                self = sv1Var.a;
+                a09.b(obj);
+            } else if (i2 == 2) {
+                zv1 zv1Var = sv1Var.d;
+                File file = (File) sv1Var.c;
+                dy3Var = (dy3) sv1Var.b;
+                self = sv1Var.a;
                 try {
+                    a09.b(obj);
+                } catch (Throwable th) {
                     try {
-                        if (k21Var instanceof sv1) {
-                            sv1Var = (sv1) k21Var;
-                            int i = sv1Var.h;
-                            if ((i & Integer.MIN_VALUE) != 0) {
-                                sv1Var.h = i - Integer.MIN_VALUE;
-                                Object obj = sv1Var.e;
-                                r2 = sv1Var.h;
-                                c31Var = c31.a;
-                                if (r2 != 0) {
-                                    a09.b(obj);
-                                    if (this.d.get()) {
-                                        le6.f("StorageConnection has already been disposed.");
-                                        return null;
-                                    }
-                                    File file3 = this.a;
-                                    File parentFile = file3.getCanonicalFile().getParentFile();
-                                    if (parentFile != null) {
-                                        parentFile.mkdirs();
-                                        if (!parentFile.isDirectory()) {
-                                            throw new IOException("Unable to create parent directories of " + file3);
-                                        }
-                                    }
-                                    sv1Var.a = this;
-                                    sv1Var.b = y91Var;
-                                    fy3 fy3Var = this.e;
-                                    sv1Var.c = fy3Var;
-                                    sv1Var.h = 1;
-                                    if (fy3Var.c(sv1Var) != c31Var) {
-                                        dy3Var = fy3Var;
-                                        j42Var = y91Var;
-                                    }
-                                    return c31Var;
-                                }
-                                if (r2 != 1) {
-                                    if (r2 != 2) {
-                                        le6.f("call to 'resume' before 'invoke' with coroutine");
-                                        return null;
-                                    }
-                                    zv1Var2 = sv1Var.d;
-                                    file2 = (File) sv1Var.c;
-                                    dy3Var = (dy3) sv1Var.b;
-                                    tv1Var = sv1Var.a;
-                                    try {
-                                        a09.b(obj);
-                                        try {
-                                            zv1Var2.close();
-                                            th = null;
-                                        } catch (Throwable th2) {
-                                            th = th2;
-                                        }
-                                        if (th == null) {
-                                            throw th;
-                                        }
-                                        if (file2.exists()) {
-                                            File file4 = tv1Var.a;
-                                            if (!(Build.VERSION.SDK_INT >= 26 ? vm.d(file2, file4) : file2.renameTo(file4))) {
-                                                throw new IOException("Unable to rename " + file2 + " to " + tv1Var.a + ". This likely means that there are multiple instances of DataStore for this file. Ensure that you are only creating a single instance of datastore for this file.");
-                                            }
-                                        }
-                                        ((fy3) dy3Var).e(null);
-                                        return kr6.a;
-                                    } catch (Throwable th3) {
-                                        th = th3;
-                                        try {
-                                            zv1Var2.close();
-                                        } catch (Throwable th4) {
-                                            bn8.a(th, th4);
-                                        }
-                                        throw th;
-                                    }
-                                }
-                                dy3 dy3Var2 = (dy3) sv1Var.c;
-                                j42 j42Var2 = (j42) sv1Var.b;
-                                tv1 tv1Var2 = sv1Var.a;
-                                a09.b(obj);
-                                dy3Var = dy3Var2;
-                                this = tv1Var2;
-                                j42Var = j42Var2;
-                                file = new File(this.a.getAbsolutePath() + ".tmp");
-                                zv1Var = new zv1(file);
-                                sv1Var.a = this;
-                                sv1Var.b = dy3Var;
-                                sv1Var.c = file;
-                                sv1Var.d = zv1Var;
-                                sv1Var.h = 2;
-                                if (j42Var.invoke(zv1Var, sv1Var) != c31Var) {
-                                    tv1Var = this;
-                                    file2 = file;
-                                    zv1Var2 = zv1Var;
-                                    zv1Var2.close();
-                                    th = null;
-                                    if (th == null) {
-                                    }
-                                }
-                                return c31Var;
-                            }
-                        }
-                        sv1Var.a = this;
-                        sv1Var.b = dy3Var;
-                        sv1Var.c = file;
-                        sv1Var.d = zv1Var;
-                        sv1Var.h = 2;
-                        if (j42Var.invoke(zv1Var, sv1Var) != c31Var) {
-                        }
-                        return c31Var;
-                    } catch (Throwable th5) {
-                        th = th5;
-                        zv1Var2 = zv1Var;
-                        zv1Var2.close();
-                        throw th;
+                        zv1Var.close();
+                    } catch (Throwable th2) {
+                        bn8.a(th, th2);
                     }
-                    zv1Var = new zv1(file);
-                } catch (IOException e) {
-                    e = e;
+                    throw th;
+                }
+                try {
+                    return finishRename(self, file, zv1Var, dy3Var);
+                } catch (IOException e2) {
                     if (file.exists()) {
                         file.delete();
                     }
-                    throw e;
+                    ((fy3) dy3Var).e(null);
+                    throw e2;
+                } catch (Throwable th5) {
+                    ((fy3) dy3Var).e(null);
+                    throw th5;
                 }
-                if (r2 != 0) {
-                }
-                file = new File(this.a.getAbsolutePath() + ".tmp");
-            } catch (IOException e2) {
-                e = e2;
-                file = y91Var;
+            } else {
+                le6.f("call to 'resume' before 'invoke' with coroutine");
+                return null;
             }
-        } catch (Throwable th6) {
-            ((fy3) sv1Var.c).e(null);
-            throw th6;
+        } else {
+            a09.b(obj);
+            if (this.d.get()) {
+                le6.f("StorageConnection has already been disposed.");
+                return null;
+            }
+            File file2 = this.a;
+            File parentFile = file2.getCanonicalFile().getParentFile();
+            if (parentFile != null) {
+                parentFile.mkdirs();
+                if (!parentFile.isDirectory()) {
+                    throw new IOException("Unable to create parent directories of " + file2);
+                }
+            }
+            sv1Var.a = this;
+            sv1Var.b = y91Var;
+            fy3 fy3Var = this.e;
+            sv1Var.c = fy3Var;
+            sv1Var.h = 1;
+            Object obj2 = fy3Var.c(sv1Var);
+            if (obj2 == c31Var) {
+                return c31Var;
+            }
+            self = this;
+            j42Var = y91Var;
+            dy3Var = fy3Var;
         }
-        sv1Var = new sv1(this, k21Var);
-        Object obj2 = sv1Var.e;
-        r2 = sv1Var.h;
-        c31Var = c31.a;
+        File file3 = new File(self.a.getAbsolutePath() + ".tmp");
+        try {
+            zv1 zv1Var2;
+            try {
+                zv1Var2 = new zv1(file3);
+            } catch (IOException e) {
+                if (file3.exists()) {
+                    file3.delete();
+                }
+                throw e;
+            }
+            try {
+                sv1Var.a = self;
+                sv1Var.b = dy3Var;
+                sv1Var.c = file3;
+                sv1Var.d = zv1Var2;
+                sv1Var.h = 2;
+                Object obj3 = j42Var.invoke(zv1Var2, sv1Var);
+                if (obj3 == c31Var) {
+                    return c31Var;
+                }
+            } catch (Throwable th3) {
+                try {
+                    zv1Var2.close();
+                } catch (Throwable th4) {
+                    bn8.a(th3, th4);
+                }
+                throw th3;
+            }
+            return finishRename(self, file3, zv1Var2, dy3Var);
+        } catch (IOException e2) {
+            if (file3.exists()) {
+                file3.delete();
+            }
+            ((fy3) dy3Var).e(null);
+            throw e2;
+        } catch (Throwable th5) {
+            ((fy3) dy3Var).e(null);
+            throw th5;
+        }
     }
 
-    @Override // tu0
-    public final void close() {
-        this.d.set(true);
-        this.c.invoke();
+    private static Object finishRename(tv1 self, File file, zv1 zv1Var, dy3 dy3Var) {
+        Throwable th = null;
+        try {
+            zv1Var.close();
+        } catch (Throwable th2) {
+            th = th2;
+        }
+        if (th != null) {
+            if (file.exists()) {
+                file.delete();
+            }
+            throw th;
+        }
+        if (file.exists()) {
+            File file2 = self.a;
+            boolean z = Build.VERSION.SDK_INT >= 26 ? vm.d(file, file2) : file.renameTo(file2);
+            if (!z) {
+                throw new IOException("Unable to rename " + file + " to " + self.a + ". This likely means that there are multiple instances of DataStore for this file. Ensure that you are only creating a single instance of datastore for this file.");
+            }
+        }
+        ((fy3) dy3Var).e(null);
+        return kr6.a;
     }
-}

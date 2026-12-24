@@ -370,4 +370,14 @@ public static void c(org.telegram.messenger.voip.NativeInstance p0, int[] p1, fl
     public /* synthetic */ void lambda$onAudioLevelsUpdated$1(int[] iArr, float[] fArr, boolean[] zArr) {
         this.audioLevelsCallback.run(iArr, fArr, zArr);
     }
+
+
+public static void e(org.telegram.messenger.voip.NativeInstance p0, long p1, int[] p2) {
+        p0.lambda$onParticipantDescriptionsRequired$2(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$onParticipantDescriptionsRequired$2(long j, int[] iArr) {
+        this.unknownParticipantsCallback.run(j, iArr);
+    }
 }

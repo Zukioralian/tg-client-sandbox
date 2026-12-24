@@ -97,7 +97,6 @@ public final class o03 {
             if (ak.a.compareAndSwapLong(o03Var, g, longVolatile, longVolatile | 2305843009213693952L)) {
                 return true;
             }
-            this = o03Var;
         }
     }
 

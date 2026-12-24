@@ -2410,4 +2410,17 @@ public static void o(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 public static void lambda$deleteTopics$21(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         p0.dismiss();
     }
+
+
+public static void a(org.telegram.ui.Components.TopicsTabsView p0, long p1, boolean p2) {
+        p0.lambda$showTopicOptions$4(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$showTopicOptions$4(long j, boolean z) {
+        BaseFragment baseFragment = this.fragment;
+        if (baseFragment instanceof ChatActivity) {
+            ((ChatActivity) baseFragment).performHistoryClear(j, false, true);
+        }
+    }
 }

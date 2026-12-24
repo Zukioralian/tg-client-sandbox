@@ -3023,4 +3023,18 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     public static /* synthetic */ void lambda$setGuardBotImpl$12(AlertDialog[] alertDialogArr) {
         AndroidUtilities.runOnUIThread(new aw(alertDialogArr, (byte) 7));
     }
+
+
+public static void t(org.telegram.ui.ChatRightsEditActivity p0, org.telegram.tgnet.TLRPC.InputCheckPasswordSRP p1, org.telegram.ui.TwoStepVerificationActivity p2, long p3) {
+        p0.lambda$initTransfer$13(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$initTransfer$13(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, long j) {
+        if (j != 0) {
+            this.chatId = j;
+            this.currentChat = MessagesController.getInstance(this.currentAccount).getChat(Long.valueOf(j));
+            lambda$initTransfer$14(inputCheckPasswordSRP, twoStepVerificationActivity);
+        }
+    }
 }

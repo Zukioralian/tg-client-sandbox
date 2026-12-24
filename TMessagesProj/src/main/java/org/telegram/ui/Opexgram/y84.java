@@ -87,17 +87,14 @@ public abstract class y84 extends BottomSheetWithRecyclerListView {
         }
         universalAdapter.update(z);
         final byte b = 1;
-        this.recyclerListView.post(new Runnable(this) { // from class: x84
-            public final /* synthetic */ y84 b;
+        final y84 self$1 = this;
+        this.recyclerListView.post(new Runnable() { // from class: x84
 
-            {
-                this.b = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 byte b2 = b;
-                y84 y84Var = this.b;
+                y84 y84Var = self$1;
                 switch (b2) {
                     case 0:
                         y84Var.p0(false);

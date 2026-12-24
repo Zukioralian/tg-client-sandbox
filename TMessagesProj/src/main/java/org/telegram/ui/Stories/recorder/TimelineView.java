@@ -3228,17 +3228,14 @@ public class TimelineView extends View {
         final byte b3 = 2;
         try {
             if (i2 == 2 && this.hasAudio) {
-                SliderView onValueChange = new SliderView(getContext(), 0).setMinMax(0.0f, 1.5f).setValue(this.audioVolume).setOnValueChange(new Utilities.Callback(this) { // from class: mg6
-                    public final /* synthetic */ TimelineView b;
+                final TimelineView self$3 = this;
+                SliderView onValueChange = new SliderView(getContext(), 0).setMinMax(0.0f, 1.5f).setValue(this.audioVolume).setOnValueChange(new Utilities.Callback() { // from class: mg6
 
-                    {
-                        this.b = this;
-                    }
 
                     @Override // org.telegram.messenger.Utilities.Callback
                     public final void run(Object obj) {
                         byte b4 = b;
-                        TimelineView timelineView = this.b;
+                        TimelineView timelineView = self$3;
                         Float f = (Float) obj;
                         switch (b4) {
                             case 0:
@@ -3260,17 +3257,14 @@ public class TimelineView extends View {
                 ItemOptions.makeOptions(viewGroup, resourcesProvider, this).addView(onValueChange).addSpaceGap().add(R.drawable.msg_delete, LocaleController.getString(R.string.StoryAudioRemove), new lg6(this, b2)).setGravity(5).forceTop(true).translate((-(this.w - Math.min((i3 - i4) - i5, ((((AndroidUtilities.lerp(this.audioRight, 1.0f, this.audioSelectedT.get()) * this.audioDuration) + (this.audioOffset - this.scroll)) / min) * this.sw) + (i4 + i5)))) + AndroidUtilities.dp(18.0f), this.audioBounds.top).show().setBlurBackground(blurManager, -view.getX(), -view.getY());
                 performHapticFeedback(0, 1);
             } else if (i2 == 1 && this.hasRound) {
-                SliderView onValueChange2 = new SliderView(getContext(), 0).setMinMax(0.0f, 1.5f).setValue(this.roundVolume).setOnValueChange(new Utilities.Callback(this) { // from class: mg6
-                    public final /* synthetic */ TimelineView b;
+                final TimelineView self$2 = this;
+                SliderView onValueChange2 = new SliderView(getContext(), 0).setMinMax(0.0f, 1.5f).setValue(this.roundVolume).setOnValueChange(new Utilities.Callback() { // from class: mg6
 
-                    {
-                        this.b = this;
-                    }
 
                     @Override // org.telegram.messenger.Utilities.Callback
                     public final void run(Object obj) {
                         byte b4 = b2;
-                        TimelineView timelineView = this.b;
+                        TimelineView timelineView = self$2;
                         Float f = (Float) obj;
                         switch (b4) {
                             case 0:
@@ -3292,17 +3286,14 @@ public class TimelineView extends View {
                 ItemOptions.makeOptions(viewGroup, resourcesProvider, this).addView(onValueChange2).addSpaceGap().add(R.drawable.msg_delete, LocaleController.getString(R.string.StoryRoundRemove), new lg6(this, b3)).setGravity(5).forceTop(true).translate((-(this.w - Math.min((i6 - i7) - i8, ((((AndroidUtilities.lerp(this.roundRight, 1.0f, this.roundSelectedT.get()) * this.roundDuration) + (this.roundOffset - this.scroll)) / min2) * this.sw) + (i7 + i8)))) + AndroidUtilities.dp(18.0f), this.roundBounds.top).show().setBlurBackground(blurManager, -view.getX(), -view.getY());
                 performHapticFeedback(0, 1);
             } else if (i2 == 0 && this.videoTrack != null) {
-                ItemOptions.makeOptions(viewGroup, resourcesProvider, this).addView(new SliderView(getContext(), 0).setMinMax(0.0f, 1.5f).setValue(this.videoTrack.volume).setOnValueChange(new Utilities.Callback(this) { // from class: mg6
-                    public final /* synthetic */ TimelineView b;
+                final TimelineView self$1 = this;
+                ItemOptions.makeOptions(viewGroup, resourcesProvider, this).addView(new SliderView(getContext(), 0).setMinMax(0.0f, 1.5f).setValue(this.videoTrack.volume).setOnValueChange(new Utilities.Callback() { // from class: mg6
 
-                    {
-                        this.b = this;
-                    }
 
                     @Override // org.telegram.messenger.Utilities.Callback
                     public final void run(Object obj) {
                         byte b4 = b3;
-                        TimelineView timelineView = this.b;
+                        TimelineView timelineView = self$1;
                         Float f = (Float) obj;
                         switch (b4) {
                             case 0:

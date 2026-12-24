@@ -55,7 +55,7 @@ public final /* synthetic */ class rh1 implements Runnable {
                     @Override // oj3
                     public final void a(rh3 rh3Var) {
                         oj3 oj3Var2 = oj3Var;
-                        pj3 pj3Var2 = pj3.this;
+                        pj3 pj3Var2 = pj3Var;
                         wi3 wi3Var = pj3Var2.i;
                         di diVar = pj3Var2.f;
                         int i2 = i;

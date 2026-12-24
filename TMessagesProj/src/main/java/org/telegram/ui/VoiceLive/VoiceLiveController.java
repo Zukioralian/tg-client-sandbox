@@ -29,6 +29,38 @@ import org.telegram.ui.Components.LayoutHelper;
 
 import java.nio.ByteBuffer;
 import org.telegram.ui.Components.EditTextBoldCursor;
+import android.graphics.Color;
+import android.graphics.LightingColorFilter;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.Editable;
+import android.text.Layout;
+import android.text.TextWatcher;
+import android.widget.FrameLayout;
+import org.telegram.ui.Opexgram.ax0;
+import org.telegram.ui.Opexgram.lo1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.pz6;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ThemeBind;
+import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationController;
+import org.telegram.ui.VoiceLive.VoiceFieldOverlay;
+import org.telegram.ui.VoiceLive.VoiceLiveController;
+import org.telegram.ui.VoiceLive.VoiceLiveOverlay;
 
 public class VoiceLiveController implements DictationRecognizer.Listener, VoiceLiveTap.Sink, VoiceLiveOverlay.Delegate {
 
@@ -1547,5 +1579,15 @@ public class VoiceLiveController implements DictationRecognizer.Listener, VoiceL
         if (this.editView == editTextBoldCursor) {
             AndroidUtilities.showKeyboard(editTextBoldCursor);
         }
+    }
+
+
+public static void b(org.telegram.ui.VoiceLive.VoiceLiveController p0, long p1, java.lang.String p2) {
+        p0.lambda$fieldRestyle$5(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$fieldRestyle$5(long j, String str) {
+        AndroidUtilities.runOnUIThread(new pz6(this, str, (byte) 2), Math.max(0L, (j + 1200) - SystemClock.uptimeMillis()));
     }
 }

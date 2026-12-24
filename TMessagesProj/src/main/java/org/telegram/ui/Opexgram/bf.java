@@ -45,6 +45,7 @@ public abstract class bf {
     }
 
     public static String e() {
+        Throwable th = null;
         BufferedReader bufferedReader;
         String str = a;
         if (str != null) {
@@ -79,8 +80,8 @@ public abstract class bf {
                         vy8.h(readLine);
                         str2 = readLine.trim();
                     } catch (IOException unused) {
-                    } catch (Throwable th) {
-                        th = th;
+                    } catch (Throwable th$1) {{
+                        th = th$1;
                         bufferedReader2 = bufferedReader;
                         dq8.a(bufferedReader2);
                         throw th;

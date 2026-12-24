@@ -849,4 +849,28 @@ public class JoinCallAlert extends BottomSheet {
 public static void r0(org.telegram.ui.Components.JoinCallAlert p0, org.telegram.ui.Components.JoinCallAlert.JoinCallAlertDelegate p1, android.view.View p2) {
         p0.lambda$new$7(p1, p2);
     }
+
+
+public static void o0(org.telegram.ui.ActionBar.AlertDialog p0, org.telegram.tgnet.TLObject p1, long p2, org.telegram.messenger.AccountInstance p3, org.telegram.messenger.MessagesStorage.BooleanCallback p4) {
+        org.telegram.ui.Components.JoinCallAlert.lambda$checkFewUsers$0(p0, p1, p2, p3, p4);
+    }
+
+
+    public static /* synthetic */ void lambda$checkFewUsers$0(AlertDialog alertDialog, TLObject tLObject, long j, AccountInstance accountInstance, MessagesStorage.BooleanCallback booleanCallback) {
+        try {
+            alertDialog.dismiss();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (tLObject != null) {
+            TL_phone.joinAsPeers joinaspeers = (TL_phone.joinAsPeers) tLObject;
+            cachedChats = joinaspeers.peers;
+            lastCacheDid = j;
+            lastCacheTime = SystemClock.elapsedRealtime();
+            lastCachedAccount = accountInstance.getCurrentAccount();
+            accountInstance.getMessagesController().putChats(joinaspeers.chats, false);
+            accountInstance.getMessagesController().putUsers(joinaspeers.users, false);
+            booleanCallback.run(joinaspeers.peers.size() == 1);
+        }
+    }
 }

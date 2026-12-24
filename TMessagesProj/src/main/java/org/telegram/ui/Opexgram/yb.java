@@ -91,6 +91,7 @@ public final /* synthetic */ class yb implements NumberPicker.Formatter, Broadca
 
     @Override // m01
     public final void accept(Object obj) {
+        Exception e = null;
         cu2 cu2Var;
         cu2 cu2Var2;
         rh3 rh3Var = (rh3) this.c;
@@ -99,8 +100,8 @@ public final /* synthetic */ class yb implements NumberPicker.Formatter, Broadca
             try {
                 cu2Var2 = (cu2) ((hx2) obj).get();
                 wy8.l(cu2Var2, "LibraryResult must not be null");
-            } catch (InterruptedException e) {
-                e = e;
+            } catch (InterruptedException e$1) {{
+                e = e$1;
                 ak7.g("MediaSessionStub", "Library operation failed", e);
                 String str = cu2.d;
                 nr5 nr5Var = new nr5("no error message provided", -1, Bundle.EMPTY);

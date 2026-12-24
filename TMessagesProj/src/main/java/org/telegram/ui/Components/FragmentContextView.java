@@ -104,6 +104,34 @@ import java.util.ArrayList;
 import me.vkryl.android.animator.ListAnimator;
 import me.vkryl.android.animator.ReplaceAnimator;
 import me.vkryl.core.lambda.Destroyable;
+import android.animation.ValueAnimator;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.b8;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.gv3;
+import org.telegram.ui.Opexgram.hw2;
+import org.telegram.ui.Opexgram.jv3;
+import org.telegram.ui.Opexgram.kc5;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.nb;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.pk0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sf1;
+import org.telegram.ui.Opexgram.ti0;
+import org.telegram.ui.Opexgram.wl;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.ActionBarMenu;
+import org.telegram.ui.Components.AnimatedTextView;
+import org.telegram.ui.Components.AudioPlayerAlert;
+import org.telegram.ui.Components.FragmentContextView;
+import org.telegram.ui.Components.HintsController;
+import org.telegram.ui.Stories.StoryViewer;
 
 public class FragmentContextView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, VoIPService.StateListener, GroupCallMessagesController.CallMessageListener, Theme.Colorable  {
     public final static int STYLE_NOT_SET = -1,
@@ -2922,5 +2950,15 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
 
         public static /* synthetic */ void lambda$checkCreateView$2(View view) {
         MediaController.getInstance().updateSilent(false);
+    }
+
+
+public static void d(org.telegram.messenger.LocationController.SharingLocationInfo p0, long p1, org.telegram.tgnet.TLRPC.MessageMedia p2, int p3, boolean p4, int p5, long p6) {
+        org.telegram.ui.Components.FragmentContextView.lambda$openSharingLocation$15(p0, p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public static /* synthetic */ void lambda$openSharingLocation$15(LocationController.SharingLocationInfo sharingLocationInfo, long j, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j2) {
+        SendMessagesHelper.getInstance(sharingLocationInfo.messageObject.currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(messageMedia, j, (MessageObject) null, (MessageObject) null, (TLRPC.ReplyMarkup) null, (HashMap<String, String>) null, z, i2, 0));
     }
 }

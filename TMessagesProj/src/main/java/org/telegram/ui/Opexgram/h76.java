@@ -55,6 +55,7 @@ public final /* synthetic */ class h76 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
+        Exception e = null;
         switch (this.a) {
             case 0:
                 StoriesController.BotPreviewsList.u((StoriesController.BotPreviewsList) this.b, (TLObject) this.c, (Runnable) this.d);
@@ -124,8 +125,8 @@ public final /* synthetic */ class h76 implements Runnable {
                         gs5Var.m(th);
                         return;
                     }
-                } catch (Error e) {
-                    e = e;
+                } catch (Error e$1) {{
+                    e = e$1;
                     gs5Var.m(e);
                     return;
                 } catch (CancellationException unused) {

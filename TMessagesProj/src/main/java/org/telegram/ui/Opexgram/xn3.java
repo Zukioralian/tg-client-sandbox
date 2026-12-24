@@ -3055,6 +3055,7 @@ public final class xn3 implements ik5 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void i(Object obj, fu fuVar, ss1 ss1Var) {
+        Throwable th = null;
         xn3 xn3Var;
         int[] iArr;
         int i;
@@ -3121,8 +3122,8 @@ public final class xn3 implements ik5 {
                                             iArr2 = iArr;
                                             i3 = i2;
                                             xn3Var2 = xn3Var;
-                                        } catch (Throwable th) {
-                                            th = th;
+                                        } catch (Throwable th$1) {{
+                                            th = th$1;
                                             i = i2;
                                             while (i4 < i) {
                                             }

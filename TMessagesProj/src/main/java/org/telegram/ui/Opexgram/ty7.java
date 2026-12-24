@@ -29,6 +29,7 @@ public abstract class ty7 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static RLottieNative b(File file) {
+        Throwable th = null;
         FileInputStream fileInputStream;
         boolean z;
         GZIPInputStream gZIPInputStream;
@@ -65,8 +66,8 @@ public abstract class ty7 {
                     }
                     byteArrayOutputStream.write(bArr, 0, read);
                 }
-            } catch (Throwable th) {
-                th = th;
+            } catch (Throwable th$1) {{
+                th = th$1;
                 try {
                     FileLog.e("ChatExport: inflating " + file.getName() + " failed", th);
                     a(gZIPInputStream);

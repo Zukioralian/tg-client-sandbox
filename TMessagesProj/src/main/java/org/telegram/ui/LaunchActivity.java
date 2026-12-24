@@ -10584,4 +10584,28 @@ public static void A(android.view.View p0) {
 
     public static /* synthetic */ void lambda$setupActionBarLayout$4(View view) {
     }
+
+
+public static void v2(java.util.HashMap p0, int p1, org.telegram.tgnet.TLRPC.MessageMedia p2, int p3, boolean p4, int p5, long p6) {
+        org.telegram.ui.LaunchActivity.lambda$didReceivedNotification$156(p0, p1, p2, p3, p4, p5, p6);
+    }
+
+
+public static void n(int[] p0, long p1, org.telegram.tgnet.TLRPC.MessageMedia p2, int p3, boolean p4, int p5, long p6) {
+        org.telegram.ui.LaunchActivity.lambda$handleIntent$16(p0, p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public static /* synthetic */ void lambda$didReceivedNotification$156(HashMap hashMap, int i, TLRPC.MessageMedia messageMedia, int i2, boolean z, int i3, long j) {
+        Iterator it = hashMap.entrySet().iterator();
+        while (it.hasNext()) {
+            MessageObject messageObject = (MessageObject) ((Map.Entry) it.next()).getValue();
+            SendMessagesHelper.getInstance(i).sendMessage(SendMessagesHelper.SendMessageParams.of(messageMedia, messageObject.getDialogId(), messageObject, (MessageObject) null, (TLRPC.ReplyMarkup) null, (HashMap<String, String>) null, z, i3, 0));
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$handleIntent$16(int[] iArr, long j, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j2) {
+        SendMessagesHelper.getInstance(iArr[0]).sendMessage(SendMessagesHelper.SendMessageParams.of(messageMedia, j, (MessageObject) null, (MessageObject) null, (TLRPC.ReplyMarkup) null, (HashMap<String, String>) null, z, i2, 0));
+    }
 }

@@ -57,6 +57,8 @@ public abstract class vl7 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static void b(Context context, Executor executor, j35 j35Var, boolean z) {
+        Exception e = null;
+        Throwable th = null;
         boolean z2;
         FileInputStream fileInputStream;
         byte[] bArr;
@@ -130,7 +132,7 @@ public abstract class vl7 {
                 try {
                     try {
                         fileInputStream = vf1Var2.a(assets, "dexopt/baseline.prof");
-                    } catch (FileNotFoundException e) {
+                    } catch (FileNotFoundException e$1) {{
                         j35Var.h(6, e);
                         fileInputStream = null;
                         bArr = wl7.a;
@@ -339,8 +341,8 @@ public abstract class vl7 {
                                                             vf1Var2.e = null;
                                                             vf1Var2.h = null;
                                                             z4 = true;
-                                                        } catch (Throwable th) {
-                                                            th = th;
+                                                        } catch (Throwable th$1) {{
+                                                            th = th$1;
                                                             Throwable th2 = th;
                                                             try {
                                                                 fileOutputStream.close();

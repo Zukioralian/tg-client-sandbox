@@ -15756,4 +15756,19 @@ public static int h(java.lang.Integer p0, java.lang.Integer p1) {
         }
         return j < j2 ? -1 : 0;
     }
+
+
+public static void lambda$updateDialogsHint$57(android.view.View p0) {
+        org.telegram.ui.Gifts.GiftRecipientSheet.open();
+    }
+
+
+public static void N0(org.telegram.ui.DialogsActivity p0, long p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$onItemLongClick$98(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$onItemLongClick$98(long j, AlertDialog alertDialog, int i) {
+        this.searchViewPager.dialogsSearchAdapter.removeRecentSearch(j);
+    }
 }

@@ -567,6 +567,8 @@ public final class ar1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final int g(BufferedInputStream bufferedInputStream) {
+        Exception e = null;
+        Throwable th = null;
         int i;
         vq1 vq1Var;
         int i2;
@@ -597,12 +599,12 @@ public final class ar1 {
                                     readInt = vq1Var.readInt();
                                     bArr = new byte[4];
                                     vq1Var.read(bArr);
-                                } catch (Exception e) {
-                                    e = e;
+                                } catch (Exception e$1) {{
+                                    e = e$1;
                                     i = 0;
                                 }
-                            } catch (Throwable th) {
-                                th = th;
+                            } catch (Throwable th$1) {{
+                                th = th$1;
                                 vq1Var3 = vq1Var;
                                 if (vq1Var3 != null) {
                                     vq1Var3.close();
@@ -1021,6 +1023,7 @@ public final class ar1 {
     }
 
     public final void o(String str) {
+        Throwable th = null;
         boolean z2;
         if (str == null) {
             f67.j("filename cannot be null");
@@ -1052,8 +1055,8 @@ public final class ar1 {
                         fileInputStream2.close();
                     } catch (Exception unused2) {
                     }
-                } catch (Throwable th) {
-                    th = th;
+                } catch (Throwable th$1) {{
+                    th = th$1;
                     fileInputStream = fileInputStream2;
                     if (fileInputStream != null) {
                         try {

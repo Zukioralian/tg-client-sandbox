@@ -23,6 +23,7 @@ public abstract class y94 {
     }
 
     public static void b() {
+        Exception e = null;
         if (!c) {
             synchronized (y94.class) {
                 if (c) {

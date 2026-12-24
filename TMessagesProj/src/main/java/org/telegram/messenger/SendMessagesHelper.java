@@ -185,8 +185,8 @@ import org.telegram.ui.Opexgram.v65;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Opexgram.n20;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 public class SendMessagesHelper extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -13103,18 +13103,15 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             }
             final byte b2 = 0;
             getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
-            AndroidUtilities.runOnUIThread(new Runnable(this) { // from class: qq5
-                public final /* synthetic */ SendMessagesHelper b;
+            final SendMessagesHelper self$2 = this;
+            AndroidUtilities.runOnUIThread(new Runnable() { // from class: qq5
 
-                {
-                    this.b = this;
-                }
 
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b3 = b2;
                     MessageObject messageObject2 = messageObject;
-                    SendMessagesHelper sendMessagesHelper = this.b;
+                    SendMessagesHelper sendMessagesHelper = self$2;
                     switch (b3) {
                         case 0:
                             sendMessagesHelper.lambda$sendEditRichMessageRequest$25(messageObject2);
@@ -13130,18 +13127,15 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         if (FileRefController.isFileRefError(tL_error.text) && requestRichMessageFileReference(messageObject, tL_messages_editMessage, tL_error.text, new my((Object) this, (Object) tL_messages_editMessage, (Object) messageObject, (Object) baseFragment, z, (byte) 16))) {
             return;
         }
-        AndroidUtilities.runOnUIThread(new Runnable(this) { // from class: qq5
-            public final /* synthetic */ SendMessagesHelper b;
+        final SendMessagesHelper self$1 = this;
+        AndroidUtilities.runOnUIThread(new Runnable() { // from class: qq5
 
-            {
-                this.b = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 byte b3 = b;
                 MessageObject messageObject2 = messageObject;
-                SendMessagesHelper sendMessagesHelper = this.b;
+                SendMessagesHelper sendMessagesHelper = self$1;
                 switch (b3) {
                     case 0:
                         sendMessagesHelper.lambda$sendEditRichMessageRequest$25(messageObject2);

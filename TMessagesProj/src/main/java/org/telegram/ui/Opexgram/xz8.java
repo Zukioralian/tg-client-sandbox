@@ -14,6 +14,7 @@ public abstract class xz8 {
     public static boolean h;
 
     public static void a(Object obj) {
+        Exception e = null;
         LongSparseArray longSparseArray;
         if (!d) {
             try {

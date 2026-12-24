@@ -8,6 +8,7 @@ public final class zv1 extends fv1 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object b(Object obj, k21 k21Var) {
+        Throwable th = null;
         yv1 yv1Var;
         int i;
         FileOutputStream fileOutputStream;
@@ -39,8 +40,8 @@ public final class zv1 extends fv1 {
                         }
                         fileOutputStream2 = fileOutputStream3;
                         fileOutputStream = fileOutputStream2;
-                    } catch (Throwable th) {
-                        th = th;
+                    } catch (Throwable th$1) {{
+                        th = th$1;
                         fileOutputStream = fileOutputStream3;
                         throw th;
                     }

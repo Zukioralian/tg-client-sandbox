@@ -87,17 +87,14 @@ public final class s71 extends bv {
         this.N = -9223372036854775807L;
         this.t = new zd7(this);
         this.z = new vg5(this, (byte) 14);
-        this.w = new Runnable(this) { // from class: o71
-            public final /* synthetic */ s71 b;
+        final s71 self$2 = this;
+        this.w = new Runnable() { // from class: o71
 
-            {
-                this.b = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 byte b2 = b;
-                s71 s71Var = this.b;
+                s71 s71Var = self$2;
                 switch (b2) {
                     case 0:
                         s71Var.D();
@@ -113,17 +110,14 @@ public final class s71 extends bv {
             }
         };
         final byte b2 = 1;
-        this.x = new Runnable(this) { // from class: o71
-            public final /* synthetic */ s71 b;
+        final s71 self$1 = this;
+        this.x = new Runnable() { // from class: o71
 
-            {
-                this.b = this;
-            }
 
             @Override // java.lang.Runnable
             public final void run() {
                 byte b22 = b2;
-                s71 s71Var = this.b;
+                s71 s71Var = self$1;
                 switch (b22) {
                     case 0:
                         s71Var.D();
@@ -386,6 +380,7 @@ public final class s71 extends bv {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void z(boolean z) {
+        Exception e = null;
         tu4 tu4Var;
         long j;
         long j2;
@@ -457,8 +452,8 @@ public final class s71 extends bv {
                                     ib1VarArr2[i7] = ib1VarArr2[i7].a(d, (xc5) a.get(kb1Var.i.j(i7)));
                                     i7++;
                                     ib1VarArr = ib1VarArr2;
-                                } catch (rv e) {
-                                    e = e;
+                                } catch (rv e$1) {{
+                                    e = e$1;
                                     kb1Var.l = e;
                                     i6++;
                                     sparseArray3 = sparseArray2;

@@ -58,14 +58,15 @@ public final /* synthetic */ class y9 implements AlertDialog.OnButtonClickListen
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void accept(Object obj) {
+        Exception e = null;
         rr5 rr5Var;
         wi3 wi3Var = (wi3) this.c;
         rh3 rh3Var = (rh3) this.d;
         try {
             rr5Var = (rr5) ((hx2) obj).get();
             wy8.l(rr5Var, "SessionResult must not be null");
-        } catch (InterruptedException e) {
-            e = e;
+        } catch (InterruptedException e$1) {{
+            e = e$1;
             ak7.g("MediaSessionStub", "Session operation failed", e);
             rr5Var = new rr5(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
         } catch (CancellationException e2) {

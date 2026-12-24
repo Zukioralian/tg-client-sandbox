@@ -39,20 +39,21 @@ public final class ew0 implements t21, Serializable {
                 i++;
             }
             if (i2 == i) {
+                ew0 cur = this;
                 while (true) {
-                    r21 r21Var = this.b;
+                    r21 r21Var = cur.b;
                     if (!em2.a(ew0Var.get(r21Var.getKey()), r21Var)) {
                         z = false;
                         break;
                     }
-                    t21 t21Var3 = this.a;
+                    t21 t21Var3 = cur.a;
                     if (!(t21Var3 instanceof ew0)) {
                         t21Var3.getClass();
                         r21 r21Var2 = (r21) t21Var3;
                         z = em2.a(ew0Var.get(r21Var2.getKey()), r21Var2);
                         break;
                     }
-                    this = (ew0) t21Var3;
+                    cur = (ew0) t21Var3;
                 }
                 if (z) {
                     return true;
@@ -70,16 +71,17 @@ public final class ew0 implements t21, Serializable {
     @Override // t21
     public final r21 get(s21 s21Var) {
         s21Var.getClass();
+        ew0 cur = this;
         while (true) {
-            r21 r21Var = this.b.get(s21Var);
+            r21 r21Var = cur.b.get(s21Var);
             if (r21Var != null) {
                 return r21Var;
             }
-            t21 t21Var = this.a;
+            t21 t21Var = cur.a;
             if (!(t21Var instanceof ew0)) {
                 return t21Var.get(s21Var);
             }
-            this = (ew0) t21Var;
+            cur = (ew0) t21Var;
         }
     }
 

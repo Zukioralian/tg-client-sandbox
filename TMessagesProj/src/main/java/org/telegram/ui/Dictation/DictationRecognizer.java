@@ -703,4 +703,18 @@ public static void k(org.telegram.ui.Dictation.DictationRecognizer p0, java.lang
         }
         runnable.run();
     }
+
+
+public static void s(org.telegram.ui.Dictation.DictationRecognizer p0, int p1, float[] p2, long p3, int p4) {
+        p0.lambda$stopAsr$7(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$stopAsr$7(int r6, float[] r7, long r8, int r10) {
+        /*
+            Method dump skipped, instructions count: 264
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Dictation.DictationRecognizer.lambda$stopAsr$7(int, float[], long, int):void");
+    }
 }
