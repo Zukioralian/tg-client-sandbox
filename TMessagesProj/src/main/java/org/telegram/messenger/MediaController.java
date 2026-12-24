@@ -6049,6 +6049,10 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 }
             }
         }
+
+        public /* synthetic */ void lambda$new$0(DialogInterface dialogInterface) {
+            this.cancelled = true;
+        }
     }
 
     public static void saveFilesFromMessages(Context context, AccountInstance accountInstance, ArrayList<MessageObject> messageObjects, final MessagesStorage.IntCallback onSaved) {
@@ -6950,6 +6954,43 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
 
+    class AnonymousClass8 implements VideoPlayer.VideoPlayerDelegate {
+        final int val$tag;
+
+        public AnonymousClass8(int i) {
+            this.val$tag = i;
+        }
+
+        private void lambda$onStateChanged$0(int i, int i2) {
+            if (i == MediaController.this.emojiSoundPlayerNum && i2 == 4 && MediaController.this.emojiSoundPlayer != null) {
+                try {
+                    MediaController.this.emojiSoundPlayer.releasePlayer(true);
+                    MediaController.this.emojiSoundPlayer = null;
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            }
+        }
+
+        @Override
+        public void onError(VideoPlayer videoPlayer, Exception exc) {
+        }
+
+        @Override
+        public void onRenderedFirstFrame() {
+        }
+
+        @Override
+        public void onStateChanged(boolean z, final int i) {
+            final int i2 = this.val$tag;
+            AndroidUtilities.runOnUIThread(() -> lambda$onStateChanged$0(i2, i));
+        }
+
+        @Override
+        public void onVideoSizeChanged(int i, int i2, int i3, float f) {
+        }
+    }
+
     private static class VideoConvertRunnable implements Runnable {
 
         private VideoConvertMessage convertMessage;
@@ -7439,11 +7480,6 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         }
         return -compare;
     }
-
-
-            public /* synthetic */ void lambda$new$0(DialogInterface dialogInterface) {
-            this.cancelled = true;
-        }
 
 
         public boolean lambda$startAudioAgain$6(MessageObject messageObject) {

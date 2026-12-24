@@ -6202,7 +6202,10 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
     }
 
         public void lambda$new$0() {
-            super.lambda$new$0();
+            if (this.scrollCoordinator != null && this.transactionsRow != -1) {
+                traceTransactions("POSTED_ALIGN");
+                this.scrollCoordinator.alignCommonBoundaryToPin();
+            }
         }
 
         public static /* synthetic */ void lambda$openStarsChannelInviteSheet$25(Context context) {

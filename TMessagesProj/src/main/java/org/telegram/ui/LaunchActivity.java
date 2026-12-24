@@ -429,6 +429,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     private AlertDialog loadingThemeProgressDialog;
 
     private boolean isNavigationBarColorFrozen = false;
+    private List<Runnable> onUserLeaveHintListeners = new ArrayList();
 
     private boolean navigateToPremiumBot;
     public Runnable navigateToPremiumGiftCallback;
@@ -7287,6 +7288,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     protected void onUserLeaveHint() {
         super.onUserLeaveHint();
         PipCoordinator.getInstance().onUserLeaveHint();
+        Iterator<Runnable> it = this.onUserLeaveHintListeners.iterator();
+        while (it.hasNext()) {
+            it.next().run();
+        }
         if (actionBarLayout != null) {
             actionBarLayout.onUserLeaveHint();
         }

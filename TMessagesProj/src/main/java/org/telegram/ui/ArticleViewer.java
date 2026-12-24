@@ -17037,7 +17037,7 @@ public static void L(org.telegram.ui.ArticleViewer.PageLayout p0, android.app.Ac
                             scrollToAnchor(str2, true);
                             return;
                         }
-                        RecyclerView.LayoutManager fVar = this.pages[0].layoutManager;
+                        LinearLayoutManager fVar = this.pages[0].layoutManager;
                         Sheet sheet = this.sheet;
                         fVar.scrollToPositionWithOffset((sheet == null || !sheet.halfSize()) ? 0 : 1, this.sheet != null ? AndroidUtilities.dp(32.0f) : 0);
                         checkScrollAnimated();

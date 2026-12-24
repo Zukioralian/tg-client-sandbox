@@ -2128,4 +2128,9 @@ public static void A(org.telegram.ui.Dictation.DictationController p0, java.lang
         }
         dictationRecognizer.setLanguage(str);
     }
+
+
+    public static /* synthetic */ void lambda$showStylesMenu$27(Utilities.Callback callback, DictationAi.Style style) {
+        callback.run(style);
+    }
 }

@@ -156,4 +156,9 @@ public static void c(org.telegram.ui.Dictation.DictationAi.Result p0, org.telegr
     public static /* synthetic */ void lambda$apply$2(Result result, TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI) {
         result.done(tL_composedMessageWithAI.result_text.text, null);
     }
+
+
+    public static /* synthetic */ void lambda$apply$0(Result result) {
+        result.done(null, null);
+    }
 }

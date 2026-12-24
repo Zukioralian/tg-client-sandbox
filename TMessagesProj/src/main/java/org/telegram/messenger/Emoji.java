@@ -1047,16 +1047,19 @@ public class Emoji {
 
 
         public static /* synthetic */ int lambda$sortEmoji$3(String str, String str2) {
+        Integer num = 0;
         HashMap<String, Integer> hashMap = emojiUseHistory;
-        Integer num = hashMap.get(str);
-        Integer num2 = hashMap.get(str2);
-        if (num == null) {
-            num = r1;
+        Integer num2 = hashMap.get(str);
+        Integer num3 = hashMap.get(str2);
+        if (num2 == null) {
+            num2 = num;
         }
-        r1 = num2 != null ? num2 : 0;
-        if (num.intValue() > r1.intValue()) {
+        if (num3 != null) {
+            num = num3;
+        }
+        if (num2.intValue() > num.intValue()) {
             return -1;
         }
-        return num.intValue() < r1.intValue() ? 1 : 0;
+        return num2.intValue() < num.intValue() ? 1 : 0;
     }
 }

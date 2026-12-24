@@ -1280,7 +1280,7 @@ public class RecordedAudioPlayerView extends View {
             float currentPosition = this.player.getCurrentPosition() / this.player.getDuration();
             float f = this.left;
             if (currentPosition < f) {
-                this.player.seekTo((long) (f * r1.getDuration()));
+                this.player.seekTo((long) (f * this.player.getDuration()));
             } else if (currentPosition > this.right || (this.newStyle && !isPlaying && this.wasPlaying && this.player.getCurrentPosition() >= this.player.getDuration() - 50)) {
                 isPlaying = false;
                 setPlaying(false);

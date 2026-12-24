@@ -281,6 +281,7 @@ import org.telegram.ui.Opexgram.mw6;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.o40;
 import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.l;
 import org.telegram.ui.Opexgram.pj0;
 import org.telegram.ui.Opexgram.q43;
 import org.telegram.ui.Opexgram.r43;
@@ -2965,6 +2966,18 @@ public class ChatActivityEnterView extends FrameLayout implements
                 pausePressed = oncePressed = false;
             }
             return pausePressed || oncePressed;
+        }
+
+        public /* synthetic */ void lambda$onTouchEvent$5(Runnable runnable) {
+            ChatActivityEnterView chatActivityEnterView = ChatActivityEnterView.this;
+            long right = chatActivityEnterView.audioTimelineView.getAudioRightMs();
+            long left = chatActivityEnterView.audioTimelineView.getAudioLeftMs();
+            chatActivityEnterView.millisecondsRecorded = right - left;
+            MediaController.getInstance().trimCurrentRecording(chatActivityEnterView.audioTimelineView.getAudioLeftMs(), chatActivityEnterView.audioTimelineView.getAudioRightMs(), runnable);
+        }
+
+        public static void f(ControlsView controlsView, uh0 uh0Var) {
+            controlsView.lambda$onTouchEvent$5(uh0Var);
         }
 
         @Override
@@ -21670,5 +21683,44 @@ public static void R0(org.telegram.ui.Components.ChatActivityEnterView p0, org.t
                 callback3.run(Boolean.valueOf(z), Integer.valueOf(i), Integer.valueOf(i2));
             }
         }, this.resourcesProvider);
+    }
+
+
+    public /* synthetic */ void lambda$voiceLiveSendPreview$82(boolean[] zArr, Runnable runnable, String str, Boolean bool, Integer num, Integer num2) {
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        this.sentFromPreview = System.currentTimeMillis();
+        runnable.run();
+        long at = voiceLiveApply(str, new l((Object) this, (Object) bool, (Object) num, (Object) num2, (byte) 21), 0L, true);
+        this.dismissSendPreviewSent = num.intValue() == 0;
+        AndroidUtilities.cancelRunOnUIThread(this.dismissSendPreview);
+        AndroidUtilities.runOnUIThread(this.dismissSendPreview, at + 500);
+    }
+
+
+    public static /* synthetic */ void lambda$voiceLiveSendPreview$83(Utilities.Callback3 callback3, View view) {
+        callback3.run(Boolean.TRUE, 0, 0);
+    }
+
+
+    public static /* synthetic */ void lambda$voiceLiveSendPreview$85(Utilities.Callback3 callback3) {
+        callback3.run(Boolean.FALSE, 0, 0);
+    }
+
+
+    public static void C0(ChatActivityEnterView chatActivityEnterView, boolean[] zArr, Runnable runnable, String str, Boolean bool, Integer num, Integer num2) {
+        chatActivityEnterView.lambda$voiceLiveSendPreview$82(zArr, runnable, str, bool, num, num2);
+    }
+
+
+    public static void r0(pj0 pj0Var, View view) {
+        lambda$voiceLiveSendPreview$83(pj0Var, view);
+    }
+
+
+    public static void n(pj0 pj0Var) {
+        lambda$voiceLiveSendPreview$85(pj0Var);
     }
 }
