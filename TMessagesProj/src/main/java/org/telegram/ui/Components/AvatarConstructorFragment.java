@@ -1650,4 +1650,14 @@ public static void m(org.telegram.ui.Components.AvatarConstructorFragment p0, an
         this.backgroundSelectView.selectGradient(this.colorPickerGradient);
         this.bottomSheet.lambda$new$0();
     }
+
+
+public static void k(org.telegram.ui.Components.AvatarConstructorFragment p0, android.view.View p1) {
+        p0.lambda$createView$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$createView$0(View view) {
+        onDonePressed();
+    }
 }

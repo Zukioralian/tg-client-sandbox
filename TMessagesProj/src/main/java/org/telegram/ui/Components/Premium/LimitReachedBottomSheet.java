@@ -3272,4 +3272,52 @@ public static void y0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet
             this.limitPreviewView.startDelayedAnimation();
         }
     }
+
+
+public static void r0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet p0, org.telegram.ui.Components.Loadable p1) {
+        p0.lambda$boostChannel$18(p1);
+    }
+
+
+public static void w0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet p0, org.telegram.tgnet.TLObject p1) {
+        p0.lambda$loadAdminedChannels$22(p1);
+    }
+
+
+    public /* synthetic */ void lambda$boostChannel$18(Loadable loadable) {
+        boostChannel(loadable, true);
+    }
+
+
+    public /* synthetic */ void lambda$loadAdminedChannels$22(TLObject tLObject) {
+        int i;
+        this.loadingAdminedChannels = false;
+        if (tLObject != null) {
+            this.chats.clear();
+            this.chats.addAll(((TLRPC.TL_messages_chats) tLObject).chats);
+            this.loading = false;
+            this.enterAnimator.showItemsAnimated(this.chatsTitleRow + 4);
+            int i2 = 0;
+            while (true) {
+                if (i2 >= this.recyclerListView.getChildCount()) {
+                    i = 0;
+                    break;
+                } else {
+                    if (this.recyclerListView.getChildAt(i2) instanceof HeaderView) {
+                        i = this.recyclerListView.getChildAt(i2).getTop();
+                        break;
+                    }
+                    i2++;
+                }
+            }
+            updateRows();
+            if (this.headerRow >= 0 && i != 0) {
+                ((androidx.recyclerview.widget.f) this.recyclerListView.getLayoutManager()).scrollToPositionWithOffset(this.headerRow + 1, i);
+            }
+        }
+        int max = Math.max(this.chats.size(), this.limitParams.defaultLimit);
+        this.limitPreviewView.setIconValue(max, false);
+        this.limitPreviewView.setBagePosition(max / this.limitParams.premiumLimit);
+        this.limitPreviewView.startDelayedAnimation();
+    }
 }

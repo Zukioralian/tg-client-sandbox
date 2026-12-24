@@ -96,6 +96,33 @@ import java.util.Collections;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
+import org.telegram.ui.Opexgram.ca4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.dp4;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.ga4;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.ia4;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.li7;
+import org.telegram.ui.Opexgram.me1;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.n53;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.w8;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import java.util.concurrent.atomic.AtomicLong;
+import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorProvider;
+import org.telegram.ui.MainTabsActivity;
+import org.telegram.ui.ViewPagerActivity;
+import org.telegram.utils.glass.source.GlassSource;
 
 public class MainTabsActivity extends ViewPagerActivity implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
 
@@ -1498,5 +1525,20 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         public /* synthetic */ void lambda$openFoldersSelector$8(ItemOptions itemOptions, MessagesController.DialogFilter dialogFilter, View view) {
         itemOptions.dismiss();
         openFolder(dialogFilter.id);
+    }
+
+
+public static int m(java.lang.Integer p0, java.lang.Integer p1) {
+        return org.telegram.ui.MainTabsActivity.lambda$openAccountSelector$9(p0, p1);
+    }
+
+
+    public static /* synthetic */ int lambda$openAccountSelector$9(Integer num, Integer num2) {
+        long j = UserConfig.getInstance(num.intValue()).loginTime;
+        long j2 = UserConfig.getInstance(num2.intValue()).loginTime;
+        if (j > j2) {
+            return 1;
+        }
+        return j < j2 ? -1 : 0;
     }
 }

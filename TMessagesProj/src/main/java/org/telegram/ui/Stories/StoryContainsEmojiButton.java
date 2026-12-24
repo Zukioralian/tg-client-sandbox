@@ -44,6 +44,9 @@ import org.telegram.ui.Components.LoadingDrawable;
 import org.telegram.ui.Components.TypefaceSpan;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.fa;
+import org.telegram.ui.Opexgram.h66;
+import java.util.HashSet;
 
 public class StoryContainsEmojiButton extends View implements Theme.Colorable {
 
@@ -408,6 +411,77 @@ public class StoryContainsEmojiButton extends View implements Theme.Colorable {
             loadT = 1f;
             invalidate();
             post(this::requestLayout);
+        }
+    }
+
+
+public static void b(org.telegram.ui.Stories.StoryContainsEmojiButton p0, org.telegram.tgnet.TLObject p1, java.lang.Object p2, java.util.ArrayList p3, boolean[] p4, int p5) {
+        p0.lambda$load$1(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$load$1(TLObject tLObject, Object obj, ArrayList arrayList, boolean[] zArr, int i) {
+        byte b;
+        if (tLObject instanceof Vector) {
+            Vector<TLRPC.StickerSetCovered> vector = (Vector) tLObject;
+            this.vector = vector;
+            lastRequestParentObject = obj;
+            lastResponse = vector;
+            int i2 = 0;
+            while (true) {
+                b = 1;
+                if (i2 >= vector.objects.size()) {
+                    break;
+                }
+                TLRPC.StickerSetCovered stickerSetCovered = vector.objects.get(i2);
+                this.sets.add(stickerSetCovered);
+                TLRPC.StickerSet stickerSet = stickerSetCovered.set;
+                if (stickerSet != null) {
+                    this.inputSets.add(MediaDataController.getInputStickerSet(stickerSet));
+                    TLRPC.StickerSet stickerSet2 = stickerSetCovered.set;
+                    if (stickerSet2.emojis) {
+                        this.emoji = true;
+                    } else if (!stickerSet2.masks) {
+                        this.stickers = true;
+                    }
+                }
+                i2++;
+            }
+            int size = arrayList != null ? arrayList.size() : 0;
+            ArrayList<TLRPC.StickerSetCovered> arrayList2 = this.sets;
+            int size2 = size + (arrayList2 == null ? 0 : arrayList2.size());
+            if (this.inputSets != null && arrayList != null && !arrayList.isEmpty()) {
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
+                    long j = inputStickerSet.id;
+                    int i4 = 0;
+                    while (true) {
+                        int size3 = this.inputSets.size();
+                        ArrayList<TLRPC.InputStickerSet> arrayList3 = this.inputSets;
+                        if (i4 >= size3) {
+                            arrayList3.add(inputStickerSet);
+                            break;
+                        } else if (arrayList3.get(i4).id != j) {
+                            i4++;
+                        }
+                    }
+                }
+                this.emoji = true;
+                this.vector = null;
+            }
+            if (size2 != 1) {
+                set(size2);
+            } else if (this.sets.size() >= 1) {
+                set(this.sets.get(0));
+            } else {
+                if (arrayList != null && arrayList.size() >= 1) {
+                    zArr[0] = false;
+                    MediaDataController.getInstance(i).getStickerSet((TLRPC.InputStickerSet) arrayList.get(0), 0, false, new v76(this, b));
+                    return;
+                }
+                set(0);
+            }
+            animateLoad(zArr[0]);
         }
     }
 }

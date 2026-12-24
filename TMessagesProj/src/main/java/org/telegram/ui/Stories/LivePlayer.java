@@ -655,4 +655,21 @@ public static void n(org.telegram.ui.Stories.LivePlayer p0, int p1, org.telegram
             AndroidUtilities.runOnUIThread(dy2Var, 4000L);
         }
     }
+
+
+public static void l(org.telegram.ui.Stories.LivePlayer p0, java.util.ArrayList p1) {
+        p0.lambda$joinCall$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$joinCall$0(ArrayList arrayList) {
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            TL_update.TL_updateGroupCallMessage tL_updateGroupCallMessage = (TL_update.TL_updateGroupCallMessage) obj;
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveStoryMessageUpdate, Long.valueOf(tL_updateGroupCallMessage.call.id), tL_updateGroupCallMessage, Boolean.TRUE);
+        }
+    }
 }

@@ -846,4 +846,11 @@ public static void w(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 
     public static /* synthetic */ void lambda$showRateAlert$13(AlertDialog alertDialog, int i) {
     }
+
+
+    public static /* synthetic */ void lambda$sendCallRating$10(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TLRPC.TL_updates) {
+            MessagesController.getInstance(i).lambda$processUpdates$396((TLRPC.TL_updates) tLObject, false);
+        }
+    }
 }

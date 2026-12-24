@@ -42,6 +42,13 @@ import org.telegram.ui.Components.LinkSpanDrawable;
 import org.telegram.ui.Components.ScaleStateListAnimator;
 import org.telegram.ui.Components.ForegroundColorSpanThemable;
 import org.telegram.ui.Stories.recorder.HintView2;
+import android.text.style.ClickableSpan;
+import org.telegram.ui.Opexgram.ii;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.wl;
+import org.telegram.ui.Opexgram.y5;
+import org.telegram.ui.bots.BotAdView;
 
 public class BotAdView extends FrameLayout {
 
@@ -216,5 +223,14 @@ public class BotAdView extends FrameLayout {
                 onCloseListener.run();
             }
         });
+    }
+
+
+public static void c(android.view.View p0) {
+        org.telegram.ui.bots.BotAdView.lambda$new$0(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$new$0(View view) {
     }
 }

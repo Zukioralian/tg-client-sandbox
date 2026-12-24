@@ -71,6 +71,8 @@ import org.telegram.ui.Gifts.OnchainGiftSale;
 import org.telegram.ui.Stars.StarGiftSheet;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
 
 /**
  * On-chain Fragment listings of unique gifts (layer 234): buying a lot, listing a gift from the wallet, changing a
@@ -1027,5 +1029,18 @@ public static void x(java.lang.Runnable p0, org.telegram.tgnet.tl.TL_stars.TL_st
         }
         showGlobalBulletin(tL_starGiftUnique, LocaleController.formatString(R.string.GiftOnchainUnlistSent, str));
         syncGiftState(i, tL_starGiftUnique.slug, false, 0L);
+    }
+
+
+public static void f(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        org.telegram.ui.Gifts.OnchainGiftSale.lambda$showError$35(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$showError$35(AlertDialog alertDialog, int i) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment != null) {
+            safeLastFragment.presentFragment(new WalletActivity());
+        }
     }
 }

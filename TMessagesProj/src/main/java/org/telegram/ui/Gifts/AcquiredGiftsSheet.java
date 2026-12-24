@@ -203,4 +203,18 @@ public class AcquiredGiftsSheet extends BottomSheetWithRecyclerListView {
 public static void o0(org.telegram.ui.Gifts.AcquiredGiftsSheet p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
         p0.fillItems(p1, p2);
     }
+
+
+public static void n0(org.telegram.ui.Gifts.AcquiredGiftsSheet p0, android.view.View p1) {
+        p0.lambda$new$1(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$1(View view) {
+        lambda$new$0();
+    }
+
+
+    public static /* synthetic */ void lambda$new$0(View view, int i) {
+    }
 }

@@ -8,6 +8,8 @@
 
 package org.telegram.messenger;
 
+import org.telegram.messenger.R;
+
 import android.annotation.TargetApi;
 import android.media.browse.MediaBrowser;
 import android.os.Build;

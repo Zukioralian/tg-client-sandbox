@@ -49,6 +49,16 @@ import org.telegram.ui.ActionBar.ThemeDescription;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import android.util.Property;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.rs0;
+import org.telegram.ui.Opexgram.wl;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ColorPicker;
 
 public class ColorPicker extends FrameLayout implements Theme.Colorable {
 
@@ -1142,5 +1152,9 @@ public class ColorPicker extends FrameLayout implements Theme.Colorable {
         menuItem.setPopupItemsColor(getThemedColor(Theme.key_actionBarDefaultSubmenuItem), false);
         menuItem.setPopupItemsColor(getThemedColor(Theme.key_actionBarDefaultSubmenuItemIcon), true);
         menuItem.redrawPopup(getThemedColor(Theme.key_actionBarDefaultSubmenuBackground));
+    }
+
+
+    public static /* synthetic */ void lambda$new$4(View view) {
     }
 }

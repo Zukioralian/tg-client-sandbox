@@ -52,6 +52,7 @@ import org.telegram.ui.Components.DialogsBotsAdapter;
 import org.telegram.ui.Opexgram.th1;
 import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.v9;
+import org.telegram.ui.Opexgram.aw;
 
 public class DialogsBotsAdapter extends UniversalAdapter {
 
@@ -736,5 +737,13 @@ public static void m(org.telegram.ui.Components.DialogsBotsAdapter p0, org.teleg
             }, matcher.start(), matcher.end(), 33);
         }
         alertDialogArr[0] = new AlertDialog.Builder(context, resourcesProvider).setTitle(LocaleController.getString(R.string.AppsTabInfoTitle)).setMessage(replaceTags).setPositiveButton(LocaleController.getString(R.string.AppsTabInfoButton), null).show();
+    }
+
+
+    public static /* synthetic */ void lambda$new$1(AlertDialog[] alertDialogArr) {
+        AlertDialog alertDialog = alertDialogArr[0];
+        if (alertDialog != null) {
+            alertDialog.dismiss();
+        }
     }
 }

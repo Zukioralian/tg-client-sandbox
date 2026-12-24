@@ -74,6 +74,16 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import android.widget.FrameLayout;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.uh0;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ChatAttachAlert;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class ChatAttachAlertPhotoLayoutPreview extends ChatAttachAlert.AttachAlertLayout {
 
@@ -2725,5 +2735,19 @@ public class ChatAttachAlertPhotoLayoutPreview extends ChatAttachAlert.AttachAle
     public Drawable getThemedDrawable(String drawableKey) {
         Drawable drawable = themeDelegate != null ? themeDelegate.getDrawable(drawableKey) : null;
         return drawable != null ? drawable : Theme.getThemeDrawable(drawableKey);
+    }
+
+
+public static void c(org.telegram.ui.Components.ChatAttachAlertPhotoLayoutPreview p0) {
+        p0.lambda$onShow$0();
+    }
+
+
+    public /* synthetic */ void lambda$onShow$0() {
+        if (this.shown && this.parentAlert.getCurrentAttachLayout() == this && this.parentAlert.getPhotoLayout() != null) {
+            this.parentAlert.getPhotoLayout().previewItem.setIcon(R.drawable.ic_ab_back);
+            this.parentAlert.getPhotoLayout().previewItem.setText(LocaleController.getString(R.string.Back));
+            this.parentAlert.getPhotoLayout().previewItem.setRightIcon(0);
+        }
     }
 }

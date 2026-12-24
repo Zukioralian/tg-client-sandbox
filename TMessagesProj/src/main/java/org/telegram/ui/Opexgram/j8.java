@@ -1,5 +1,7 @@
 package org.telegram.ui.Opexgram;
 
+import org.telegram.messenger.R;
+
 import androidx.mediarouter.app.j4;
 import android.R;
 import android.content.Context;

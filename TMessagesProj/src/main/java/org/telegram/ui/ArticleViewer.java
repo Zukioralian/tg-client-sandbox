@@ -17346,4 +17346,36 @@ public static void b(int p0, org.telegram.tgnet.TLRPC.Chat p1) {
     public static /* synthetic */ void lambda$joinChannel$64(int i, TLRPC.Chat chat) {
         MessagesController.getInstance(i).loadFullChat(chat.id, 0, true);
     }
+
+
+public static void h(org.telegram.ui.IArticleViewer p0, org.telegram.ui.ArticleViewer.WebpageAdapter p1, int p2, org.telegram.ui.ArticleViewer.BlockChannelCell p3, org.telegram.tgnet.TLObject p4, org.telegram.tgnet.TLRPC.TL_error p5) {
+        org.telegram.ui.ArticleViewer.lambda$loadChannel$59(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$loadChannel$59(IArticleViewer iArticleViewer, WebpageAdapter webpageAdapter, TLRPC.TL_error tL_error, TLObject tLObject, int i, BlockChannelCell blockChannelCell) {
+        iArticleViewer.loadingChannel = false;
+        if (webpageAdapter.blocks.isEmpty()) {
+            return;
+        }
+        if (tL_error != null) {
+            blockChannelCell.setState(4, false);
+            return;
+        }
+        TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
+        if (tL_contacts_resolvedPeer.chats.isEmpty()) {
+            blockChannelCell.setState(4, false);
+            return;
+        }
+        MessagesController.getInstance(i).putUsers(tL_contacts_resolvedPeer.users, false);
+        MessagesController.getInstance(i).putChats(tL_contacts_resolvedPeer.chats, false);
+        MessagesStorage.getInstance(i).putUsersAndChats(tL_contacts_resolvedPeer.users, tL_contacts_resolvedPeer.chats, false, true);
+        TLRPC.Chat chat = tL_contacts_resolvedPeer.chats.get(0);
+        iArticleViewer.loadedChannel = chat;
+        if (!chat.left || chat.kicked) {
+            blockChannelCell.setState(4, false);
+        } else {
+            blockChannelCell.setState(0, false);
+        }
+    }
 }

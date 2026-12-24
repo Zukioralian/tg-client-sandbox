@@ -45,6 +45,10 @@ import org.telegram.ui.VoIPFragment;
 import org.telegram.ui.VoIPPermissionActivity;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.f30;
+import org.telegram.ui.Opexgram.ky6;
+import org.telegram.tgnet.TLObject;
+import org.webrtc.MediaStreamTrack;
 
 public class VoIPPreNotificationService { // } extends Service implements AudioManager.OnAudioFocusChangeListener {
 
@@ -607,4 +611,21 @@ public class VoIPPreNotificationService { // } extends Service implements AudioM
         }
     }
 
+
+
+    public static /* synthetic */ void lambda$decline$4(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error != null) {
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.e("(VoIPPreNotification) error on phone.discardCall: " + tL_error);
+                return;
+            }
+            return;
+        }
+        if (tLObject instanceof TLRPC.TL_updates) {
+            MessagesController.getInstance(i).lambda$processUpdates$396((TLRPC.TL_updates) tLObject, false);
+        }
+        if (BuildVars.LOGS_ENABLED) {
+            FileLog.d("(VoIPPreNotification) phone.discardCall " + tLObject);
+        }
+    }
 }

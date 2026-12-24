@@ -937,4 +937,19 @@ public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 
     public static /* synthetic */ void lambda$onClick$14(AlertDialog alertDialog, int i) {
     }
+
+
+    public /* synthetic */ void lambda$onClick$25(Boolean bool, GramWallet gramWallet, AlertDialog alertDialog, int i) {
+        if (!bool.booleanValue()) {
+            gramWallet.storage.wipe();
+        }
+        gramWallet.createNewWallet(new bf5(this, (getParentLayout() == null || getParentLayout().getFragmentStack().size() <= 1) ? null : getParentLayout().getFragmentStack().get(getParentLayout().getFragmentStack().size() - 2), (byte) 24));
+    }
+
+
+    public /* synthetic */ void lambda$onClick$17(GramWallet gramWallet, GramWallet.PreparedDisableBackup preparedDisableBackup, AlertDialog alertDialog, int i) {
+        Browser.Progress makeButtonLoading = alertDialog.makeButtonLoading(i);
+        makeButtonLoading.init();
+        gramWallet.disableBackup(preparedDisableBackup, new e27(this, makeButtonLoading, (byte) 0));
+    }
 }

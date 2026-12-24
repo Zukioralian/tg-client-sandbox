@@ -2405,4 +2405,9 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
 public static void o(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         org.telegram.ui.Components.TopicsTabsView.lambda$deleteTopics$21(p0, p1);
     }
+
+
+public static void lambda$deleteTopics$21(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        p0.dismiss();
+    }
 }

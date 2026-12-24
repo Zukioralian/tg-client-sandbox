@@ -3,6 +3,8 @@
 // into the anchor (240 ms). Real backdrop blur (API 31+) of whatever the host draws, light / dark glass, thin rim, soft shadow.
 package org.telegram.ui.Gifts;
 
+import org.telegram.messenger.R;
+
 import static org.telegram.messenger.AndroidUtilities.dp;
 
 import android.content.Context;

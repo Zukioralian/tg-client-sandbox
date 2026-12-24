@@ -24,6 +24,10 @@ import org.telegram.utils.twidget.WidgetMedia;
 import org.telegram.utils.twidget.WidgetProfileDebug;
 import org.telegram.utils.twidget.WidgetSandboxMessage;
 import org.telegram.utils.twidget.WidgetSandboxTheme;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Components.WidgetSandboxPlayer;
+import org.telegram.ui.Components.blur3.capture.IBlur3Hash;
 
 /**
  * The content of a bot's profile page (BotProfileWidgetActivity; widget-sandbox docs/integration.md, "The bot's profile
@@ -331,5 +335,15 @@ public class BotProfileWidgetPage extends FrameLayout implements WidgetSandboxPl
             if (shown) player.onHoverEvent(event, true);
             return shown;
         }
+    }
+
+
+public static void a(org.telegram.ui.Components.BotProfileWidgetPage p0, android.view.View p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view) {
+        onButton();
     }
 }

@@ -1290,4 +1290,9 @@ public static void H(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, a
         jArr[0] = j;
         runnable.run();
     }
+
+
+public static void x(org.telegram.ui.Opexgram.l p0, android.view.View p1) {
+        org.telegram.ui.bots.ChannelAffiliateProgramsFragment.lambda$showShareAffiliateAlert$20(p0, p1);
+    }
 }

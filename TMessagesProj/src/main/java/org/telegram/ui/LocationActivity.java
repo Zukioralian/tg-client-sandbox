@@ -3367,4 +3367,27 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
             }
         }
     }
+
+
+    public /* synthetic */ void lambda$onCheckGlScreenshot$47(GLSurfaceView gLSurfaceView) {
+        if (gLSurfaceView.getWidth() == 0 || gLSurfaceView.getHeight() == 0) {
+            return;
+        }
+        ByteBuffer allocateDirect = ByteBuffer.allocateDirect((gLSurfaceView.getHeight() * gLSurfaceView.getWidth()) << 2);
+        GLES20.glReadPixels(0, 0, gLSurfaceView.getWidth(), gLSurfaceView.getHeight(), 6408, 5121, allocateDirect);
+        Bitmap createBitmap = Bitmap.createBitmap(gLSurfaceView.getWidth(), gLSurfaceView.getHeight(), Bitmap.Config.ARGB_8888);
+        createBitmap.copyPixelsFromBuffer(allocateDirect);
+        Matrix matrix = new Matrix();
+        matrix.preScale(1.0f, -1.0f);
+        Bitmap createBitmap2 = Bitmap.createBitmap(createBitmap, 0, 0, createBitmap.getWidth(), createBitmap.getHeight(), matrix, false);
+        createBitmap.recycle();
+        AndroidUtilities.runOnUIThread(new wr2(this, createBitmap2, gLSurfaceView, (byte) 10));
+    }
+
+
+    public /* synthetic */ void lambda$createView$4(LocationController.SharingLocationInfo sharingLocationInfo) {
+        this.proximityButton.setImageResource(R.drawable.msg_location_alert2);
+        createCircle(sharingLocationInfo.proximityMeters);
+        this.canUndo = false;
+    }
 }

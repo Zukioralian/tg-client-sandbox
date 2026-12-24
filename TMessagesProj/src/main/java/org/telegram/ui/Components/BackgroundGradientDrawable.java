@@ -18,6 +18,11 @@ import org.telegram.messenger.Utilities;
 
 import java.util.ArrayList;
 import java.util.List;
+import android.graphics.Point;
+import org.telegram.ui.Opexgram.fa;
+import org.telegram.ui.Opexgram.qi;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.ui.Components.BackgroundGradientDrawable;
 
 public class BackgroundGradientDrawable extends GradientDrawable {
 
@@ -435,5 +440,50 @@ public class BackgroundGradientDrawable extends GradientDrawable {
         final Bitmap ditheredGradientBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
         Utilities.drawDitheredGradient(ditheredGradientBitmap, colors, r.left, r.top, r.right, r.bottom);
         return ditheredGradientBitmap;
+    }
+
+
+public static void a(org.telegram.ui.Components.BackgroundGradientDrawable p0, java.lang.Runnable[] p1, android.graphics.Bitmap p2, org.telegram.ui.Components.IntSize p3, int p4, org.telegram.ui.Components.BackgroundGradientDrawable.Listener[] p5) {
+        p0.lambda$startDitheringInternal$1(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$startDitheringInternal$1(Runnable[] runnableArr, Bitmap bitmap, IntSize intSize, int i, Listener[] listenerArr) {
+        if (!this.ditheringRunnables.contains(runnableArr)) {
+            if (bitmap != null) {
+                bitmap.recycle();
+                return;
+            }
+            return;
+        }
+        qi qiVar = this.bitmaps;
+        if (bitmap != null) {
+            qiVar.put(intSize, bitmap);
+        } else {
+            qiVar.remove(intSize);
+            this.isForExactBounds.remove(intSize);
+        }
+        runnableArr[i] = null;
+        boolean z = true;
+        if (runnableArr.length > 1) {
+            for (Runnable runnable : runnableArr) {
+                if (runnable != null) {
+                    break;
+                }
+            }
+        }
+        z = false;
+        if (!z) {
+            this.ditheringRunnables.remove(runnableArr);
+        }
+        Listener listener = listenerArr[0];
+        if (listener != null) {
+            listener.onSizeReady(intSize.width, intSize.height);
+            if (z) {
+                return;
+            }
+            listenerArr[0].onAllSizesReady();
+            listenerArr[0] = null;
+        }
     }
 }

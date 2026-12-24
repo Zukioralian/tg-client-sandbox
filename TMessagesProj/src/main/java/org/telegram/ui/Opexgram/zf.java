@@ -1,4 +1,6 @@
 package org.telegram.ui.Opexgram;
+
+import org.telegram.messenger.R;
 import android.R;
 import android.os.Bundle;
 import android.util.Log;

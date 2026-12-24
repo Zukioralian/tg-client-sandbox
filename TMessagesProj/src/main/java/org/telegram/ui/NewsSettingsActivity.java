@@ -523,4 +523,14 @@ public static void h(boolean[] p0, int[] p1, boolean p2, org.telegram.ui.NewsSet
         }
         delegate.onNewsSettingsSaved(z2);
     }
+
+
+public static void q(org.telegram.ui.NewsSettingsActivity p0, android.view.View p1) {
+        p0.lambda$translateHeader$8(p1);
+    }
+
+
+    public /* synthetic */ void lambda$translateHeader$8(View view) {
+        showTargetLanguages(this.translateHeader.layout2);
+    }
 }

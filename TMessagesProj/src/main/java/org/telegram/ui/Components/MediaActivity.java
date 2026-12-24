@@ -50,6 +50,21 @@ import java.util.Arrays;
 import java.util.List;
 
 import me.vkryl.android.animator.BoolAnimator;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.d7;
+import org.telegram.ui.Opexgram.e7;
+import org.telegram.ui.Opexgram.g33;
+import org.telegram.ui.Opexgram.hr2;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.s23;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.zh4;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.SharedMediaLayout;
 
 /** The shared media of a chat, or the stories of a peer, as a simple glass screen: fullscreen pages under the glass header and tabs. */
 public class MediaActivity extends BaseFragment implements SharedMediaLayout.SharedMediaPreloaderDelegate, FloatingDebugProvider, NotificationCenter.NotificationCenterDelegate {
@@ -805,5 +820,30 @@ public class MediaActivity extends BaseFragment implements SharedMediaLayout.Sha
     @Override
     public void onInsets(int left, int top, int right, int bottom) {
         applyInsets();
+    }
+
+
+public static void i(org.telegram.ui.Components.MediaActivity p0, java.util.ArrayList p1, boolean p2) {
+        p0.lambda$onStoriesButtonClick$8(p1, p2);
+    }
+
+
+public static void p(org.telegram.ui.Components.MediaActivity p0, boolean[] p1, java.util.ArrayList p2, boolean[] p3) {
+        p0.lambda$onStoriesButtonClick$9(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$onStoriesButtonClick$8(ArrayList arrayList, boolean z) {
+        getMessagesController().getStoriesController().updateStoriesPinned(this.dialogId, arrayList, z, null);
+    }
+
+
+    public /* synthetic */ void lambda$onStoriesButtonClick$9(boolean[] zArr, ArrayList arrayList, boolean[] zArr2) {
+        zArr[0] = true;
+        AndroidUtilities.cancelRunOnUIThread(this.applyBulletin);
+        for (int i = 0; i < arrayList.size(); i++) {
+            ((TL_stories.StoryItem) arrayList.get(i)).pinned = zArr2[i];
+        }
+        getMessagesController().getStoriesController().updateStoriesInLists(this.dialogId, arrayList);
     }
 }

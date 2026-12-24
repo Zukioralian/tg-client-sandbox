@@ -75,6 +75,15 @@ import java.text.BreakIterator;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.a7;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d7;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.web.AddressBarList;
+import org.telegram.ui.web.BrowserHistory;
 
 public class AddressBarList extends FrameLayout {
 
@@ -1165,6 +1174,26 @@ public class AddressBarList extends FrameLayout {
         super.onDetachedFromWindow();
         if (bookmarksList != null) {
             bookmarksList.detach();
+        }
+    }
+
+
+public static void g(org.telegram.ui.web.AddressBarList p0, android.view.View p1) {
+        p0.clearRecentSearches(p1);
+    }
+
+
+public static void f(java.lang.String p0, org.telegram.ui.web.AddressBarList p1, boolean p2) {
+        p1.lambda$setInput$5(p0, p2);
+    }
+
+
+    public /* synthetic */ void lambda$setInput$5(String str, boolean z) {
+        this.suggestions.clear();
+        this.suggestions.addAll(SearchEngine.getCurrent().extractSuggestions(str));
+        this.listView.adapter.update(true);
+        if (z != (!this.suggestions.isEmpty())) {
+            this.listView.layoutManager.scrollToPositionWithOffset(0, 0);
         }
     }
 }

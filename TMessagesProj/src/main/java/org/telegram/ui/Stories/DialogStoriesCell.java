@@ -2382,4 +2382,14 @@ public static void c(android.view.View p0) {
         orCreateStoryViewer.doOnAnimationReady(new kj((Object) this, j, (byte) 9));
         orCreateStoryViewer.open(getContext(), null, arrayList, i, null, null, StoriesListPlaceProvider.of(this.recyclerListView).with(new f60((byte) 2, this, z2)).setPaginationParaments(this.type == 1, z3, z2), false);
     }
+
+
+public static int q(org.telegram.ui.Stories.DialogStoriesCell.StoryCell p0, org.telegram.ui.Stories.DialogStoriesCell.StoryCell p1) {
+        return org.telegram.ui.Stories.DialogStoriesCell.lambda$new$6(p0, p1);
+    }
+
+
+    public static /* synthetic */ int lambda$new$6(StoryCell storyCell, StoryCell storyCell2) {
+        return storyCell2.position - storyCell.position;
+    }
 }

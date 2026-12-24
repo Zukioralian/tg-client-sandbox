@@ -931,4 +931,9 @@ public static void l(org.telegram.ui.Business.ChatbotsActivity p0, org.telegram.
     public /* synthetic */ void lambda$processDone$18(TLObject tLObject) {
         MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
     }
+
+
+    public /* synthetic */ void lambda$processDone$20(int[] iArr, ArrayList arrayList, boolean z, TLRPC.User user, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new ps0(arrayList, tLObject, tL_error, user, this, z, iArr));
+    }
 }

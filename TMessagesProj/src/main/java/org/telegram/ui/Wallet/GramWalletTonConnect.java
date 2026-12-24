@@ -2147,4 +2147,18 @@ public static void g(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, 
         }
         newBottomSheet.lambda$new$0();
     }
+
+
+public static void V(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegram.ui.Wallet.GramWallet.SecretPhrase p1, org.telegram.tgnet.tl.TL_wallet.tonConnectSession p2, java.lang.String p3, byte[] p4, org.json.JSONArray p5, org.telegram.tgnet.TLRPC.TL_urlAuthResultRequest p6, org.telegram.tgnet.tl.TL_wallet.tonConnectChallenge p7, org.telegram.messenger.Utilities.Callback2 p8) {
+        p0.lambda$prepareOauthSession$33(p1, p2, p3, p4, p5, p6, p7, p8);
+    }
+
+
+    public /* synthetic */ void lambda$prepareOauthSession$33(GramWallet.SecretPhrase secretPhrase, TL_wallet.tonConnectSession tonconnectsession, String str, byte[] bArr, JSONArray jSONArray, TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, TL_wallet.tonConnectChallenge tonconnectchallenge, Utilities.Callback2 callback2) {
+        try {
+            AndroidUtilities.runOnUIThread(new g(this, str, bArr, prepareConnect(secretPhrase, tonconnectsession, str, bArr, jSONArray, tL_urlAuthResultRequest.domain, (String) null, tonconnectchallenge, this.connections.getCurrentTime()), callback2, tonconnectsession, (byte) 2));
+        } catch (Exception e) {
+            callback2.run(null, exception("prepare OAuth connect", e));
+        }
+    }
 }

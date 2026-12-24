@@ -902,4 +902,23 @@ public static void x(boolean[] p0, org.telegram.ui.web.BotWebViewContainer p1, o
         tL_messages_declineUrlAuth.url = tL_messages_requestUrlAuth.url;
         ConnectionsManager.getInstance(i).sendRequest(tL_messages_declineUrlAuth, null);
     }
+
+
+public static void r(org.telegram.tgnet.TLRPC.TL_urlAuthResultRequest p0, java.lang.String[] p1, android.content.Context p2, int p3, org.telegram.ui.Opexgram.f44 p4, org.telegram.ui.ActionBar.BaseFragment p5) {
+        org.telegram.ui.OAuthSheet.lambda$handle$14(p0, p1, p2, p3, p4, p5);
+    }
+
+
+public static void z(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.ui.Stories.recorder.ButtonWithCounterView p1, org.telegram.tgnet.TLRPC.TL_urlAuthResultRequest p2, org.telegram.tgnet.tl.TL_wallet.inputTonConnectOauthSession[] p3, org.telegram.tgnet.TLRPC.TL_messages_requestUrlAuth p4, java.lang.String[] p5, org.telegram.ui.Cells.TextCheckCell p6, boolean[] p7, boolean[] p8, int[] p9, boolean[] p10, org.telegram.ui.ActionBar.BottomSheet p11, java.lang.String p12, org.telegram.ui.ActionBar.Theme.ResourcesProvider p13, boolean p14, java.lang.String p15, org.telegram.ui.web.BotWebViewContainer p16) {
+        org.telegram.ui.OAuthSheet.lambda$handle$11(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16);
+    }
+
+
+    public static /* synthetic */ void lambda$handle$14(TLRPC.TL_urlAuthResultRequest tL_urlAuthResultRequest, String[] strArr, Context context, int i, Runnable runnable, BaseFragment baseFragment) {
+        if (tL_urlAuthResultRequest.match_codes.isEmpty() || !TextUtils.isEmpty(strArr[0])) {
+            runnable.run();
+        } else {
+            showMatchCodeSheet(context, i, tL_urlAuthResultRequest.match_codes, tL_urlAuthResultRequest.domain, new k72(strArr, runnable, (byte) 12), true, new wq2((byte) 17), baseFragment.getResourceProvider());
+        }
+    }
 }

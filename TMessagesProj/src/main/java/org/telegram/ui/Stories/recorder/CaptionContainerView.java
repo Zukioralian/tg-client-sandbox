@@ -96,6 +96,7 @@ import org.telegram.ui.Opexgram.z4;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Stories.recorder.CaptionContainerView;
+import org.telegram.ui.Opexgram.nt;
 
 public class CaptionContainerView extends FrameLayout {
 
@@ -1771,5 +1772,15 @@ public static void b(org.telegram.ui.Stories.recorder.CaptionContainerView p0, a
         }
         this.editText.getEditText().invalidate();
         invalidate();
+    }
+
+
+public static void a(org.telegram.ui.Stories.recorder.CaptionContainerView p0, android.view.View p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view) {
+        done();
     }
 }

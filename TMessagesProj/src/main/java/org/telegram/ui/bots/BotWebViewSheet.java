@@ -2941,4 +2941,9 @@ public static void f(int p0) {
     public static /* synthetic */ void lambda$deleteBot$45(int i) {
         MediaDataController.getInstance(i).loadAttachMenuBots(false, true);
     }
+
+
+    public static /* synthetic */ void lambda$deleteBot$46(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new g30(i, (byte) 0));
+    }
 }

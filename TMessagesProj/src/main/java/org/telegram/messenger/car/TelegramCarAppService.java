@@ -1,5 +1,7 @@
 package org.telegram.messenger.car;
 
+import org.telegram.messenger.R;
+
 import androidx.annotation.NonNull;
 import androidx.car.app.CarAppService;
 import androidx.car.app.Session;

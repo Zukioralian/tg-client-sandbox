@@ -23,6 +23,13 @@ import java.io.ByteArrayOutputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import org.telegram.ui.Opexgram.ct2;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.t90;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.Dictation.LiveCaptions;
 
 public final class LiveCaptions {
 
@@ -398,5 +405,19 @@ public final class LiveCaptions {
             sum += (double) v * v;
         }
         return (float) Math.sqrt(sum / n);
+    }
+
+
+public static void a(org.telegram.ui.Dictation.LiveCaptions p0, org.telegram.ui.Dictation.DictationAsr.Route p1) {
+        p0.lambda$start$0(p1);
+    }
+
+
+    public void lambda$start$0(org.telegram.ui.Dictation.DictationAsr.Route r20) {
+        /*
+            Method dump skipped, instructions count: 440
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Dictation.LiveCaptions.lambda$start$0(org.telegram.ui.Dictation.DictationAsr$Route):void");
     }
 }

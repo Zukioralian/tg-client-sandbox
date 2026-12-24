@@ -4895,4 +4895,9 @@ public class StoryPrivacyBottomSheet extends BottomSheet implements Notification
             buttonWithCounterView.setLoading(false);
         }
     }
+
+
+    public /* synthetic */ void lambda$done$2(StoryPrivacy storyPrivacy, Runnable runnable, AlertDialog alertDialog, int i) {
+        done(storyPrivacy, runnable, true);
+    }
 }

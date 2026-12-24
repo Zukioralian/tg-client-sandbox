@@ -2901,4 +2901,19 @@ public static void k(org.telegram.ui.Adapters.DialogsSearchAdapter p0, int p1, i
         }
         this.reqId = 0;
     }
+
+
+public static int C(org.telegram.ui.Adapters.DialogsSearchAdapter.RecentSearchObject p0, org.telegram.ui.Adapters.DialogsSearchAdapter.RecentSearchObject p1) {
+        return org.telegram.ui.Adapters.DialogsSearchAdapter.lambda$loadRecentSearch$6(p0, p1);
+    }
+
+
+    public static /* synthetic */ int lambda$loadRecentSearch$6(RecentSearchObject recentSearchObject, RecentSearchObject recentSearchObject2) {
+        int i = recentSearchObject.date;
+        int i2 = recentSearchObject2.date;
+        if (i < i2) {
+            return 1;
+        }
+        return i > i2 ? -1 : 0;
+    }
 }

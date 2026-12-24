@@ -1614,4 +1614,26 @@ public static void p0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.ui.
     public /* synthetic */ void lambda$dismiss$25() {
         AndroidUtilities.hideKeyboard(this.contentLayout);
     }
+
+
+public static void C0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.tgnet.TLObject p1, org.telegram.messenger.Utilities.Callback p2) {
+        p0.lambda$updatedPhone$19(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$updatedPhone$19(TLObject tLObject, Utilities.Callback callback) {
+        TLRPC.User user;
+        if (tLObject instanceof TLRPC.TL_contacts_resolvedPeer) {
+            TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(tL_contacts_resolvedPeer.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(tL_contacts_resolvedPeer.chats, false);
+            long peerDialogId = DialogObject.getPeerDialogId(tL_contacts_resolvedPeer.peer);
+            if (peerDialogId >= 0) {
+                user = MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(peerDialogId));
+                callback.run(user);
+            }
+        }
+        user = null;
+        callback.run(user);
+    }
 }

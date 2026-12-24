@@ -98,6 +98,15 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
+import android.util.Property;
+import android.view.SubMenu;
+import android.widget.AdapterView;
+import android.widget.ListAdapter;
+import org.telegram.ui.Opexgram.me1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.FloatingToolbar;
+import org.telegram.ui.ActionBar.Theme;
 
 @RequiresApi(23)
 public final class FloatingToolbar {
@@ -1632,4 +1641,14 @@ public final class FloatingToolbar {
         return animation;
     }
 
+
+
+public static int b(android.view.MenuItem p0, android.view.MenuItem p1) {
+        return org.telegram.ui.ActionBar.FloatingToolbar.lambda$new$1(p0, p1);
+    }
+
+
+    public static /* synthetic */ int lambda$new$1(MenuItem menuItem, MenuItem menuItem2) {
+        return menuItem.getOrder() - menuItem2.getOrder();
+    }
 }

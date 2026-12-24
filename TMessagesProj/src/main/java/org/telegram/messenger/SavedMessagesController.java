@@ -1,5 +1,7 @@
 package org.telegram.messenger;
 
+import org.telegram.messenger.R;
+
 import android.os.Bundle;
 import android.text.TextUtils;
 

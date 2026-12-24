@@ -1042,4 +1042,9 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
 public static void r0(java.lang.Exception p0) {
         org.telegram.ui.Components.TranslateAlert3.lambda$setText$3(p0);
     }
+
+
+public static void lambda$setText$3(java.lang.Exception p0) {
+        org.telegram.messenger.FileLog.e(p0);
+    }
 }

@@ -2394,4 +2394,14 @@ public static void h(org.telegram.ui.Adapters.MentionsAdapter p0, boolean[] p1, 
         }
         onLocationUnavailable();
     }
+
+
+public static int e(org.telegram.tgnet.TLRPC.TL_topPeer p0, org.telegram.tgnet.TLRPC.TL_topPeer p1) {
+        return org.telegram.ui.Adapters.MentionsAdapter.lambda$sortAndDeduplicateTopPeers$7(p0, p1);
+    }
+
+
+    public static /* synthetic */ int lambda$sortAndDeduplicateTopPeers$7(TLRPC.TL_topPeer tL_topPeer, TLRPC.TL_topPeer tL_topPeer2) {
+        return Double.compare(tL_topPeer2.rating, tL_topPeer.rating);
+    }
 }

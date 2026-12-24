@@ -37,6 +37,13 @@ import org.telegram.ui.Gifts.AuctionBidSheet;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.telegram.ui.Opexgram.g0;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q0;
+import java.util.HashSet;
+import org.telegram.messenger.LocaleController;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stars;
 
 @SuppressLint("ViewConstructor")
 public class ActiveGiftAuctionsHintCell extends FrameLayout implements GiftAuctionController.OnActiveAuctionsUpdateListeners, Theme.Colorable {
@@ -317,5 +324,10 @@ public class ActiveGiftAuctionsHintCell extends FrameLayout implements GiftAucti
         protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
             super.onMeasure(LayoutHelper.measureSpecExactlyDp(172), LayoutHelper.measureSpecExactlyDp(28));
         }
+    }
+
+
+public static void a(org.telegram.ui.Cells.ActiveGiftAuctionsHintCell p0, android.view.View p1) {
+        p0.onClick(p1);
     }
 }

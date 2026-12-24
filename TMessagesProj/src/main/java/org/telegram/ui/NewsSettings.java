@@ -22,6 +22,17 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import android.os.Build;
+import android.view.inputmethod.InputMethodInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.view.inputmethod.InputMethodSubtype;
+import org.telegram.ui.Opexgram.f30;
+import org.telegram.ui.Opexgram.v92;
+import java.util.Iterator;
+import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.TranslateAlert2;
 
 /**
  * [NEWS-SETTINGS] News's settings are the server's (FeedSettings, layer 237). The device keeps only a cache of them,
@@ -471,5 +482,19 @@ public class NewsSettings {
         }
         ordered.addAll(rest);
         return ordered;
+    }
+
+
+    public static /* synthetic */ void lambda$load$1(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TL_feed.FeedSettings) {
+            apply(i, (TL_feed.FeedSettings) tLObject);
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$setSelectedTab$6(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TL_feed.FeedSettings) {
+            apply(i, (TL_feed.FeedSettings) tLObject);
+        }
     }
 }

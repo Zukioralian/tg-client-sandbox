@@ -3259,4 +3259,18 @@ public static void M(org.telegram.ui.VoIPFragment p0, boolean[] p1, android.cont
         }
         this.windowView.finish();
     }
+
+
+    public /* synthetic */ void lambda$setFrontalCameraAction$39(VoIPService voIPService, VoIpSwitchLayout voIpSwitchLayout, View view) {
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance != null) {
+            AndroidUtilities.cancelRunOnUIThread(this.hideUIRunnable);
+            this.hideUiRunnableWaiting = false;
+            if (this.accessibilityManager.isTouchExplorationEnabled()) {
+                view.announceForAccessibility(voIPService.isFrontFaceCamera() ? LocaleController.getString(R.string.AccDescrVoipCamSwitchedToBack) : LocaleController.getString(R.string.AccDescrVoipCamSwitchedToFront));
+            }
+            voIpSwitchLayout.setType(VoIpSwitchLayout.Type.CAMERA, !voIPService.isFrontFaceCamera());
+            sharedInstance.switchCamera();
+        }
+    }
 }

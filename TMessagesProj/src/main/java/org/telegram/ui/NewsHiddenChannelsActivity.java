@@ -23,6 +23,29 @@ import org.telegram.ui.Components.UniversalFragment;
 import org.telegram.ui.Components.UniversalRecyclerView;
 
 import java.util.ArrayList;
+import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Opexgram.b04;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.j43;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.pk0;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xt3;
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.UserConfig;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarMenuItem;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.Components.ItemOptions;
+import org.telegram.ui.NewsHiddenChannelsActivity;
 
 /**
  * [NEWS-SETTINGS] The channels hidden from For you (feed.getHiddenChannels, newest first, paged by next_offset; the
@@ -347,5 +370,22 @@ public class NewsHiddenChannelsActivity extends UniversalFragment {
         public boolean contentsEquals(UItem a, UItem b) {
             return a.dialogId == b.dialogId;
         }
+    }
+
+
+public static void g(org.telegram.ui.NewsHiddenChannelsActivity p0, org.telegram.ui.ActionBar.BaseFragment p1, android.text.SpannableStringBuilder p2) {
+        p0.lambda$unhide$7(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$unhide$7(BaseFragment baseFragment, CharSequence charSequence) {
+        if (isFinishing()) {
+            return;
+        }
+        finishFragment();
+        if (baseFragment == null || charSequence == null) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(new xt3(baseFragment, charSequence, (byte) 14), 60L);
     }
 }

@@ -88,6 +88,7 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.SimpleActionBarMenuItem;
 import org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout;
+import org.telegram.ui.Opexgram.v9;
 
 public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
     private final static int POLL_PERIOD = 60000;
@@ -1374,5 +1375,32 @@ public static void n(org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout p0, an
 
     public /* synthetic */ void lambda$new$7(ValueAnimator valueAnimator) {
         this.progressView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
+    }
+
+
+public static void o(org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout p0, org.telegram.tgnet.TLRPC.TL_error p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+public static void f(org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout p0, java.lang.String p1) {
+        p0.lambda$showJustAddedBulletin$13(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(TLRPC.TL_error tL_error) {
+        if (this.destroyed) {
+            return;
+        }
+        if (tL_error != null) {
+            this.parentAlert.dismiss();
+        } else {
+            AndroidUtilities.runOnUIThread(this.pollRunnable, 60000L);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$showJustAddedBulletin$13(String str) {
+        BulletinFactory.of(this.parentAlert.getContainer(), this.resourcesProvider).createSimpleBulletin(R.raw.contact_check, AndroidUtilities.replaceTags(str)).setDuration(5000).show(true);
     }
 }

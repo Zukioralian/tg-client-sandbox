@@ -1,5 +1,7 @@
 package org.telegram.ui.iv;
 
+import org.telegram.messenger.R;
+
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;

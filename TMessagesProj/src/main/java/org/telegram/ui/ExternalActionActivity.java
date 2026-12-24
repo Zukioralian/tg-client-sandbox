@@ -734,4 +734,13 @@ public static void a(org.telegram.ui.ExternalActionActivity p0, org.telegram.ui.
             FileLog.e(e);
         }
     }
+
+
+public static void h(android.view.View p0) {
+        org.telegram.ui.ExternalActionActivity.lambda$onCreate$1(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$onCreate$1(View view) {
+    }
 }

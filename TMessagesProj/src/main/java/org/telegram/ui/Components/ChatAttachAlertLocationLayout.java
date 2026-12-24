@@ -2044,4 +2044,59 @@ public static void n(org.telegram.ui.Components.ChatAttachAlertLocationLayout p0
         this.delegate.didSelectLocation(tL_messageMediaGeo, this.locationType, z, i, l.longValue());
         this.parentAlert.dismiss(true);
     }
+
+
+public static void o(org.telegram.ui.Components.ChatAttachAlertLocationLayout p0, float[] p1) {
+        p0.lambda$positionMarker$31(p1);
+    }
+
+
+public static void w(org.telegram.ui.Components.ChatAttachAlertLocationLayout p0, android.view.View p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$positionMarker$31(float[] fArr) {
+        lambda$positionMarker$30(fArr[0], fArr[1]);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view) {
+        this.mapTypeButton.toggleSubMenu();
+    }
+
+
+    public void lambda$positionMarker$30(double d, double d2) {
+        if (this.map != null) {
+            if (d == 0.0d || d2 == 0.0d) {
+                Location location = new Location("");
+                this.myLocation = location;
+                location.reset();
+                this.myLocation.setLatitude(d);
+                this.myLocation.setLongitude(d2);
+            } else {
+                Location location2 = new Location("");
+                this.userLocation = location2;
+                location2.reset();
+                this.userLocation.setLatitude(d);
+                this.userLocation.setLongitude(d2);
+            }
+            IMapsProvider.LatLng latLng = new IMapsProvider.LatLng(d, d2);
+            IMapsProvider.ICameraUpdate newCameraUpdateLatLngZoom = (d == 0.0d || d2 == 0.0d) ? ApplicationLoader.getMapsProvider().newCameraUpdateLatLngZoom(latLng, this.map.getMinZoomLevel()) : ApplicationLoader.getMapsProvider().newCameraUpdateLatLngZoom(latLng, this.map.getMaxZoomLevel() - 4.0f);
+            this.forceUpdate = newCameraUpdateLatLngZoom;
+            this.map.moveCamera(newCameraUpdateLatLngZoom);
+            if (d == 0.0d || d2 == 0.0d) {
+                this.adapter.setGpsLocation(this.myLocation);
+            } else {
+                this.adapter.setCustomLocation(this.userLocation);
+            }
+            this.adapter.fetchLocationAddress();
+            this.listView.smoothScrollBy(0, 1);
+            this.ignoreIdleCamera = true;
+            if (d == 0.0d || d2 == 0.0d) {
+                return;
+            }
+            this.userLocationMoved = true;
+        }
+    }
 }

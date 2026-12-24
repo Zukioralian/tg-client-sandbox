@@ -4335,4 +4335,9 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
 public static void v(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         org.telegram.ui.TopicsFragment.lambda$deleteTopics$15(p0, p1);
     }
+
+
+public static void lambda$deleteTopics$15(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        p0.dismiss();
+    }
 }

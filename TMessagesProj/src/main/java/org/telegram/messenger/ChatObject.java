@@ -8,6 +8,8 @@
 
 package org.telegram.messenger;
 
+import org.telegram.messenger.R;
+
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.SystemClock;

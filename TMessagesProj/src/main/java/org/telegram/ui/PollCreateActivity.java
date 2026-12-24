@@ -87,6 +87,24 @@ import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import android.graphics.Point;
+import android.text.Spannable;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.hn2;
+import org.telegram.ui.Opexgram.mn2;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.sm0;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.Components.TrendingStickersLayout;
+import org.telegram.ui.PollCreateActivity;
 
 public class PollCreateActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate {
 
@@ -2196,5 +2214,11 @@ public class PollCreateActivity extends BaseFragment implements NotificationCent
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+    public static /* synthetic */ void lambda$onBecomeFullyVisible$0(EditTextBoldCursor editTextBoldCursor) {
+        editTextBoldCursor.requestFocus();
+        AndroidUtilities.showKeyboard(editTextBoldCursor);
     }
 }

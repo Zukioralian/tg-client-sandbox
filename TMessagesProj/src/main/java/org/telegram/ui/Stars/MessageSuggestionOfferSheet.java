@@ -48,6 +48,17 @@ import org.telegram.ui.Components.ScaleStateListAnimator;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.concurrent.TimeUnit;
+import android.view.View;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.ui.Opexgram.hr2;
+import org.telegram.ui.Opexgram.j43;
+import org.telegram.ui.Opexgram.o72;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.v10;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.ui.Stars.StarsIntroActivity;
 
 /**
  * Price and publishing time of a suggested post in a channel's direct messages. Offers are made in Stars only;
@@ -479,5 +490,20 @@ public class MessageSuggestionOfferSheet extends BottomSheet {
                 return Character.toUpperCase(s.charAt(0)) + s.substring(1);
             return s;
         }
+    }
+
+
+public static void n0(org.telegram.ui.Stars.MessageSuggestionOfferSheet p0, android.view.View p1) {
+        p0.lambda$new$1(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$1(View view) {
+        lambda$new$0();
+    }
+
+
+    public static /* synthetic */ void lambda$new$0(Context context, Theme.ResourcesProvider resourcesProvider, View view) {
+        new StarsIntroActivity.StarsOptionsSheet(context, resourcesProvider).show();
     }
 }

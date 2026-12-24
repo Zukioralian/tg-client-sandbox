@@ -5591,4 +5591,66 @@ public static void O(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     public /* synthetic */ void lambda$loadPasswordInfo$35(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new lt4(this, tL_error, tLObject, (byte) 0));
     }
+
+
+public static void Y(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.tgnet.TLRPC.TL_payments_sendPaymentForm p2) {
+        p0.lambda$sendData$68(p1, p2);
+    }
+
+
+public static void q0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet.TLRPC.TL_payments_validatedRequestedInfo p1, java.lang.Runnable p2) {
+        p0.lambda$sendSavedForm$49(p1, p2);
+    }
+
+
+public static void y0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet.tl.TL_account.Password p1, byte[] p2) {
+        p0.lambda$checkPassword$72(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$sendData$68(TLRPC.TL_error tL_error, TLRPC.TL_payments_sendPaymentForm tL_payments_sendPaymentForm) {
+        AlertsCreator.processError(this.currentAccount, tL_error, this, tL_payments_sendPaymentForm, new Object[0]);
+        setDonePressed(false);
+        showEditDoneProgress(false, false);
+        this.paymentStatusSent = true;
+        InvoiceStatus invoiceStatus = InvoiceStatus.FAILED;
+        this.invoiceStatus = invoiceStatus;
+        PaymentFormCallback paymentFormCallback = this.paymentFormCallback;
+        if (paymentFormCallback != null) {
+            paymentFormCallback.onInvoiceStatusChanged(invoiceStatus);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$sendSavedForm$49(TLObject tLObject, Runnable runnable) {
+        this.requestedInfo = (TLRPC.TL_payments_validatedRequestedInfo) tLObject;
+        runnable.run();
+        setDonePressed(false);
+        showEditDoneProgress(true, false);
+    }
+
+
+    public /* synthetic */ void lambda$checkPassword$72(TL_account.Password password, byte[] bArr) {
+        TLRPC.PasswordKdfAlgo passwordKdfAlgo = password.current_algo;
+        byte[] x = passwordKdfAlgo instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow ? SRPHelper.getX(bArr, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo) : null;
+        TL_account.getTmpPassword gettmppassword = new TL_account.getTmpPassword();
+        gettmppassword.period = 1800;
+        a02 a02Var = new a02(this, gettmppassword, (byte) 26);
+        TLRPC.PasswordKdfAlgo passwordKdfAlgo2 = password.current_algo;
+        if (!(passwordKdfAlgo2 instanceof TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow)) {
+            TLRPC.TL_error tL_error = new TLRPC.TL_error();
+            tL_error.text = "PASSWORD_HASH_INVALID";
+            a02Var.run(null, tL_error);
+            return;
+        }
+        TLRPC.TL_inputCheckPasswordSRP startCheck = SRPHelper.startCheck(x, password.srp_id, password.srp_B, (TLRPC.TL_passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) passwordKdfAlgo2);
+        gettmppassword.password = startCheck;
+        if (startCheck != null) {
+            ConnectionsManager.getInstance(this.currentAccount).sendRequest(gettmppassword, a02Var, 10);
+            return;
+        }
+        TLRPC.TL_error tL_error2 = new TLRPC.TL_error();
+        tL_error2.text = "ALGO_INVALID";
+        a02Var.run(null, tL_error2);
+    }
 }

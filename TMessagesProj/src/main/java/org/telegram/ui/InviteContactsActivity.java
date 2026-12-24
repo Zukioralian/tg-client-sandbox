@@ -74,6 +74,19 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 import me.vkryl.android.animator.FactorAnimator;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.util.Property;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.me1;
+import org.telegram.ui.Opexgram.nu1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o72;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.tgnet.TLObject;
 
 public class InviteContactsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, View.OnClickListener, FactorAnimator.Target, WindowAnimatedInsetsProvider.Listener {
     private static final int search_button = 1;
@@ -920,5 +933,49 @@ public class InviteContactsActivity extends BaseFragment implements Notification
         keys.add(Theme.key_groupcreate_sectionText);
         keys.add(Theme.key_divider);
         keys.add(Theme.key_listSelector);
+    }
+
+
+public static int g(org.telegram.messenger.ContactsController.Contact p0, org.telegram.messenger.ContactsController.Contact p1) {
+        return org.telegram.ui.InviteContactsActivity.lambda$fetchContacts$2(p0, p1);
+    }
+
+
+public static void e(org.telegram.ui.InviteContactsActivity p0, android.view.View p1) {
+        p0.lambda$createView$1(p1);
+    }
+
+
+    public static /* synthetic */ int lambda$fetchContacts$2(ContactsController.Contact contact, ContactsController.Contact contact2) {
+        int i = contact.imported;
+        int i2 = contact2.imported;
+        if (i > i2) {
+            return -1;
+        }
+        return i < i2 ? 1 : 0;
+    }
+
+
+    public /* synthetic */ void lambda$createView$1(View view) {
+        try {
+            StringBuilder sb = new StringBuilder();
+            int i = 0;
+            for (int i2 = 0; i2 < this.allSpans.size(); i2++) {
+                ContactsController.Contact contact = this.allSpans.get(i2).getContact();
+                if (sb.length() != 0) {
+                    sb.append(';');
+                }
+                sb.append(contact.phones.get(0));
+                if (i2 == 0 && this.allSpans.size() == 1) {
+                    i = contact.imported;
+                }
+            }
+            Intent intent = new Intent("android.intent.action.SENDTO", Uri.parse("smsto:" + sb.toString()));
+            intent.putExtra("sms_body", ContactsController.getInstance(this.currentAccount).getInviteText(i));
+            getParentActivity().startActivityForResult(intent, 500);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        finishFragment();
     }
 }

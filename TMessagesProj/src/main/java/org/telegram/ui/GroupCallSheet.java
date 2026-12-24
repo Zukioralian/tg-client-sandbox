@@ -54,6 +54,14 @@ import org.telegram.ui.Stories.recorder.HintView2;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
+import org.telegram.ui.Opexgram.nm;
+import org.telegram.ui.Opexgram.o72;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.x93;
+import java.util.function.Predicate;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.voip.ConferenceCall;
+import org.telegram.ui.GroupCallSheet;
 
 public class GroupCallSheet {
 
@@ -311,5 +319,16 @@ public class GroupCallSheet {
 
         public static /* synthetic */ Long lambda$show$3(TLRPC.GroupCallParticipant groupCallParticipant) {
         return Long.valueOf(DialogObject.getPeerDialogId(groupCallParticipant.peer));
+    }
+
+
+public static void g(org.telegram.ui.Components.CheckBox2 p0, android.view.View p1) {
+        org.telegram.ui.GroupCallSheet.lambda$show$5(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$show$5(CheckBox2 checkBox2, View view) {
+        checkBox2.setChecked(!checkBox2.isChecked(), true);
+        MessagesController.getGlobalMainSettings().edit().putBoolean("callmiconstart", checkBox2.isChecked()).apply();
     }
 }

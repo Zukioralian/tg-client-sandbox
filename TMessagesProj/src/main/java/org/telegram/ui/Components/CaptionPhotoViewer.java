@@ -687,4 +687,15 @@ public static void D(org.telegram.ui.Components.CaptionPhotoViewer p0, int p1) {
             invalidate();
         }
     }
+
+
+public static void y(org.telegram.ui.Components.CaptionPhotoViewer p0, android.view.View p1) {
+        p0.lambda$new$2(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$2(View view) {
+        MessagesController.getGlobalMainSettings().edit().putInt("aihintshown", 3).apply();
+        new AIEditorAlert(getContext(), new DarkThemeResourceProvider()).setText(this.editText.getText()).setOnUse(new z4(this, (byte) 11)).setOnSend(0L, true, new nk0(this, (byte) 2)).show();
+    }
 }

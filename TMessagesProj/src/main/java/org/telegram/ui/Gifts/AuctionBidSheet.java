@@ -1068,4 +1068,18 @@ public static void n0(org.telegram.ui.Components.EditTextCaption p0, org.telegra
 public static void m0(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         org.telegram.ui.Gifts.AuctionBidSheet.lambda$showCustomPlaceABid$12(p0, p1);
     }
+
+
+public static void y0(android.view.View p0) {
+        org.telegram.ui.Gifts.AuctionBidSheet.lambda$new$4(p0);
+    }
+
+
+public static void lambda$showCustomPlaceABid$12(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        p0.dismiss();
+    }
+
+
+    public static /* synthetic */ void lambda$new$4(View view) {
+    }
 }

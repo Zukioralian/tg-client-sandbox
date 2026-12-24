@@ -1,5 +1,7 @@
 package org.telegram.messenger;
 
+import org.telegram.messenger.R;
+
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;

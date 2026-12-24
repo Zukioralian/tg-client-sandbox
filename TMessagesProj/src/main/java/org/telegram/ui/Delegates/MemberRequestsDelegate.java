@@ -80,6 +80,24 @@ import org.telegram.ui.ProfileActivity;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import android.content.DialogInterface;
+import android.graphics.Point;
+import android.graphics.Rect;
+import org.telegram.ui.Opexgram.b8;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.ic3;
+import org.telegram.ui.Opexgram.ms0;
+import org.telegram.ui.Opexgram.n;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.s23;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Delegates.MemberRequestsDelegate;
 
 public class MemberRequestsDelegate implements MemberRequestCell.OnClickListener {
 
@@ -1107,5 +1125,13 @@ public class MemberRequestsDelegate implements MemberRequestCell.OnClickListener
                 return who == pagerShadowDrawable || super.verifyDrawable(who);
             }
         };
+    }
+
+
+    public /* synthetic */ void lambda$hideChatJoinRequest$7(TLRPC.TL_chatInviteImporter tL_chatInviteImporter, boolean z, TLRPC.User user, TLRPC.TL_messages_hideChatJoinRequest tL_messages_hideChatJoinRequest, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.TL_updates) tLObject, false);
+        }
+        AndroidUtilities.runOnUIThread(new ps0(tLObject, tL_chatInviteImporter, tL_error, tL_messages_hideChatJoinRequest, user, this, z));
     }
 }

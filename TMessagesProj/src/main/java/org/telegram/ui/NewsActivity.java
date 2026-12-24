@@ -4681,4 +4681,64 @@ public static java.lang.Boolean g(org.telegram.ui.NewsActivity p0, int p1, org.t
         }
         return Boolean.TRUE;
     }
+
+
+public static int I(org.telegram.ui.ActionBar.Theme.ResourcesProvider p0, boolean p1) {
+        return org.telegram.ui.NewsActivity.lambda$headerGlassColors$71(p0, p1);
+    }
+
+
+public static void F(org.telegram.ui.NewsActivity p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.tl.TL_feed.TL_feed_setInterestCategories p2) {
+        p0.lambda$saveCategories$37(p1, p2);
+    }
+
+
+    public static /* synthetic */ int lambda$headerGlassColors$71(Theme.ResourcesProvider resourcesProvider, boolean z) {
+        boolean isEnabled = LiteMode.isEnabled(262144);
+        float f = 0.85f;
+        if (z) {
+            if (!isEnabled) {
+                f = 0.76f;
+            }
+        } else if (isEnabled) {
+            f = 0.9f;
+        }
+        return BlurredBackgroundProviderImpl.solveSrcColor(Theme.getColor(Theme.key_windowBackgroundWhite, resourcesProvider), Theme.getColor(Theme.key_glass_targetMainTopPanel, resourcesProvider), f);
+    }
+
+
+    public /* synthetic */ void lambda$saveCategories$37(TLObject tLObject, TL_feed.TL_feed_setInterestCategories tL_feed_setInterestCategories) {
+        FeedState[] feedStateArr;
+        if (this.destroyed) {
+            return;
+        }
+        this.savingCategories = false;
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            this.savedCategories.clear();
+            this.savedCategories.addAll(tL_feed_setInterestCategories.category_ids);
+            NewsSettings.setSelectedInterests(this.currentAccount, tL_feed_setInterestCategories.category_ids);
+            this.categoriesSaved = true;
+            int size = this.feeds[0].items.size() - 1;
+            while (true) {
+                feedStateArr = this.feeds;
+                if (size < 0) {
+                    break;
+                }
+                if (feedStateArr[0].items.get(size) instanceof TL_feed.TL_feedItemInterestCategories) {
+                    this.feeds[0].items.remove(size);
+                }
+                size--;
+            }
+            update(feedStateArr[0]);
+            Bulletin pillStyle = BulletinFactory.of(this).createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.NewsInterestsSaved)).setPillStyle(true);
+            if (pillStyle.getLayout() instanceof Bulletin.LottieLayout) {
+                int themedColor = getThemedColor(Theme.key_undo_infoColor);
+                ((Bulletin.LottieLayout) pillStyle.getLayout()).imageView.setColorFilter(new ColorMatrixColorFilter(new float[]{0.0f, 0.0f, 0.0f, 0.0f, Color.red(themedColor), 0.0f, 0.0f, 0.0f, 0.0f, Color.green(themedColor), 0.0f, 0.0f, 0.0f, 0.0f, Color.blue(themedColor), 0.33333334f, 0.33333334f, 0.33333334f, 0.0f, 0.0f}));
+            }
+            pillStyle.show();
+        } else {
+            w80.w(BulletinFactory.of(this), R.string.NewsInterestsError);
+        }
+        updateInterestsButton(true);
+    }
 }

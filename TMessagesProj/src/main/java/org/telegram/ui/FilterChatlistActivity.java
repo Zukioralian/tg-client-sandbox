@@ -1386,4 +1386,14 @@ public static void m(org.telegram.ui.FilterChatlistActivity p0) {
     public /* synthetic */ void lambda$new$7() {
         updateDoneProgress(true);
     }
+
+
+public static void h(org.telegram.ui.FilterChatlistActivity p0, org.telegram.ui.Components.FolderBottomSheet.HeaderCell p1, boolean p2) {
+        p0.lambda$deselectAll$6(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$deselectAll$6(FolderBottomSheet.HeaderCell headerCell, boolean z) {
+        deselectAll(headerCell, !z);
+    }
 }

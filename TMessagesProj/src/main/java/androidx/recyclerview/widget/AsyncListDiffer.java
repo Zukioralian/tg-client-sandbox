@@ -16,6 +16,8 @@
 
 package androidx.recyclerview.widget;
 
+import org.telegram.messenger.R;
+
 import android.os.Handler;
 import android.os.Looper;
 

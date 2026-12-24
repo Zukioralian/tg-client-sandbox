@@ -9,6 +9,16 @@ import org.webrtc.ContextUtils;
 import org.webrtc.VideoSink;
 
 import java.util.concurrent.CountDownLatch;
+import android.graphics.Point;
+import org.telegram.ui.Opexgram.dt3;
+import org.telegram.ui.Opexgram.g33;
+import org.telegram.ui.Opexgram.gk3;
+import org.telegram.ui.Opexgram.ua3;
+import org.telegram.ui.Opexgram.uo1;
+import java.util.HashMap;
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.messenger.voip.VoIPService;
 
 public class NativeInstance {
 
@@ -344,5 +354,20 @@ public class NativeInstance {
 
         public /* synthetic */ void lambda$onNetworkStateUpdated$0(boolean z, boolean z2) {
         this.onStateUpdatedListener.onStateUpdated(z ? 1 : 0, z2);
+    }
+
+
+public static void b(int p0, int p1, byte[] p2) {
+        org.telegram.messenger.voip.NativeInstance.onRecordedSamples(p2, p0, p1);
+    }
+
+
+public static void c(org.telegram.messenger.voip.NativeInstance p0, int[] p1, float[] p2, boolean[] p3) {
+        p0.lambda$onAudioLevelsUpdated$1(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$onAudioLevelsUpdated$1(int[] iArr, float[] fArr, boolean[] zArr) {
+        this.audioLevelsCallback.run(iArr, fArr, zArr);
     }
 }

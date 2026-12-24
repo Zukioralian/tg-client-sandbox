@@ -1628,4 +1628,9 @@ public class PollVotesAlert extends BottomSheet {
                     PollVotesAlert.this.animateSectionUpdates(this);
                     PollVotesAlert.this.listAdapter.update(true);
                 }
+
+
+public static void q0(org.telegram.ui.Components.PollVotesAlert p0, java.lang.Integer[] p1, int p2, org.telegram.tgnet.TLObject p3, java.util.ArrayList p4, org.telegram.tgnet.TLRPC.PollAnswerVoters p5) {
+        p0.lambda$new$0(p1, p2, p3, p4, p5);
+    }
 }

@@ -8,6 +8,8 @@
 
 package org.telegram.messenger;
 
+import org.telegram.messenger.R;
+
 import org.telegram.messenger.simbinding.SimBindController;
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.LocaleController.getString;
@@ -25256,5 +25258,152 @@ public static void u1(org.telegram.tgnet.ConnectionsManager p0, org.telegram.tgn
         putUsers(tL_messages_invitedUsers.updates.users, false);
         putChats(tL_messages_invitedUsers.updates.chats, false);
         AlertsCreator.checkRestrictedInviteUsers(this.currentAccount, getChat(Long.valueOf(j)), tL_messages_invitedUsers);
+    }
+
+
+    public /* synthetic */ void lambda$processUpdates$402() {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(UPDATE_MASK_STATUS));
+    }
+
+
+    public /* synthetic */ void lambda$toggleChatJoinToSend$293() {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(UPDATE_MASK_CHAT));
+    }
+
+
+    public /* synthetic */ void lambda$toggleChannelInvitesHistory$301() {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(UPDATE_MASK_CHAT));
+    }
+
+
+    public /* synthetic */ void lambda$checkPromoInfoInternal$179() {
+        TLRPC.Dialog dialog = this.promoDialog;
+        if (dialog != null) {
+            long j = dialog.id;
+            if (j < 0) {
+                TLRPC.Chat chat = getChat(Long.valueOf(-j));
+                if (ChatObject.isNotInChat(chat) || chat.restricted) {
+                    removeDialog(this.promoDialog);
+                }
+            } else {
+                removeDialog(dialog);
+            }
+            this.promoDialog = null;
+            sortDialogs(null);
+            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogsNeedReload, new Object[0]);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$cleanup$60() {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.suggestedFiltersLoaded, new Object[0]);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogFiltersUpdated, new Object[0]);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogsNeedReload, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$toggleChannelSignatures$297() {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(UPDATE_MASK_CHAT));
+    }
+
+
+    public /* synthetic */ void lambda$cleanup$59() {
+        FileLog.d("cleanup: isUpdating = false");
+        getConnectionsManager().setIsUpdating(false);
+        this.updatesQueueChannels.b();
+        this.updatesStartWaitTimeChannels.clear();
+        this.gettingDifferenceChannels.b();
+        this.channelsPts.clear();
+        this.shortPollChannels.clear();
+        this.needShortPollChannels.b();
+        this.shortPollOnlines.clear();
+        this.needShortPollOnlines.b();
+    }
+
+
+    public /* synthetic */ void lambda$migrateDialogs$228() {
+        this.migratingDialogs = false;
+    }
+
+
+    public /* synthetic */ void lambda$markAllTopicsAsRead$6() {
+        getMessagesStorage().resetAllUnreadCounters(false);
+        AndroidUtilities.runOnUIThread(new fr3(this, (byte) 10));
+    }
+
+
+public void lambda$addWebBrowserException$536() {
+        this.loadWebBrowserConfig();
+    }
+
+
+    public void lambda$checkDeletingTask$95(long j, long j2, int i) {
+        getMessagesStorage().removePendingTask(j);
+        ArrayList<Integer> arrayList = new ArrayList<>();
+        arrayList.add(Integer.valueOf(i));
+        getMessagesStorage().emptyMessagesMedia(j2, arrayList);
+    }
+
+
+    public /* synthetic */ void lambda$migrateDialogs$226() {
+        this.migratingDialogs = false;
+    }
+
+
+    public /* synthetic */ void lambda$processLoadedDeleteTask$98() {
+        checkDeletingTask(true);
+    }
+
+
+    public /* synthetic */ void lambda$toggleChannelForum$299() {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(UPDATE_MASK_CHAT));
+    }
+
+
+    public /* synthetic */ void lambda$updateTimerProc$172() {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(UPDATE_MASK_USER_PRINT));
+    }
+
+
+    public /* synthetic */ void lambda$checkCanOpenChat$477(int i, BaseFragment baseFragment, DialogInterface dialogInterface) {
+        getConnectionsManager().cancelRequest(i, true);
+        baseFragment.setVisibleDialog(null);
+    }
+
+
+    public /* synthetic */ void lambda$putUsers$64() {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(UPDATE_MASK_STATUS));
+    }
+
+
+    public /* synthetic */ void lambda$cleanup$58() {
+        this.readTasks.clear();
+        this.readTasksMap.b();
+        this.repliesReadTasks.clear();
+        this.threadsReadTasksMap.clear();
+        this.updatesQueueSeq.clear();
+        this.updatesQueuePts.clear();
+        this.updatesQueueQts.clear();
+        this.gettingUnknownChannels.b();
+        this.gettingUnknownDialogs.b();
+        this.updatesStartWaitTimeSeq = 0L;
+        this.updatesStartWaitTimePts = 0L;
+        this.updatesStartWaitTimeQts = 0L;
+        this.createdDialogIds.clear();
+        this.createdScheduledDialogIds.clear();
+        this.gettingDifference = false;
+        this.resetDialogsPinned = null;
+        this.resetDialogsAll = null;
+    }
+
+
+    public /* synthetic */ void lambda$markAllTopicsAsRead$5() {
+        getMessagesController().sortDialogs(null);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.dialogsNeedReload, Boolean.TRUE);
+    }
+
+
+    public /* synthetic */ void lambda$registerForPush$341() {
+        this.registeringForPush = false;
     }
 }

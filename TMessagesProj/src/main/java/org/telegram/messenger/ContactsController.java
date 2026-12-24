@@ -4021,4 +4021,26 @@ public static void k(int p0, org.telegram.messenger.ContactsController p1, org.t
         }
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.privacyRulesUpdated, new Object[0]);
     }
+
+
+    public /* synthetic */ void lambda$deleteContact$58(ArrayList arrayList, ArrayList arrayList2, boolean z, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        int indexOf;
+        if (tL_error != null) {
+            return;
+        }
+        getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        getMessagesStorage().deleteContacts(arrayList);
+        Utilities.phoneBookQueue.postRunnable(new l11(this, arrayList2, (byte) 0));
+        for (int i = 0; i < arrayList2.size(); i++) {
+            TLRPC.User user = (TLRPC.User) arrayList2.get(i);
+            if (!TextUtils.isEmpty(user.phone)) {
+                getMessagesStorage().applyPhoneBookUpdates(user.phone, "");
+                Contact contact = this.contactsBookSPhones.get(user.phone);
+                if (contact != null && (indexOf = contact.shortPhones.indexOf(user.phone)) != -1) {
+                    contact.phoneDeleted.set(indexOf, 1);
+                }
+            }
+        }
+        AndroidUtilities.runOnUIThread(new b9((Object) this, (Object) arrayList2, z, (Object) str, (byte) 12));
+    }
 }

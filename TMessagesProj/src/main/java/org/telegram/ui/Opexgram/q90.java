@@ -1,4 +1,6 @@
 package org.telegram.ui.Opexgram;
+
+import org.telegram.messenger.R;
 import android.R;
 import java.util.Objects;
 import java.io.BufferedReader;

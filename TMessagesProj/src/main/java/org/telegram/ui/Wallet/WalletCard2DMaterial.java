@@ -1,5 +1,7 @@
 package org.telegram.ui.Wallet;
 
+import org.telegram.messenger.R;
+
 import android.content.Context;
 import android.graphics.*;
 import androidx.core.graphics.ColorUtils;

@@ -8,6 +8,8 @@
 
 package org.telegram.ui.Components.voip;
 
+import org.telegram.messenger.R;
+
 import android.content.Context;
 import android.util.AttributeSet;
 import android.view.accessibility.AccessibilityNodeInfo;

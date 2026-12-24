@@ -379,4 +379,114 @@ public static void m(org.telegram.ui.Business.BusinessLinksController p0, org.te
             }
         }
     }
+
+
+public static void b(org.telegram.ui.Business.BusinessLinksController p0, org.telegram.messenger.MessagesStorage p1, boolean p2) {
+        p0.lambda$load$1(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$load$1(org.telegram.messenger.MessagesStorage r13, boolean r14) {
+        /*
+            r12 = this;
+            java.util.ArrayList r2 = new java.util.ArrayList
+            r2.<init>()
+            java.util.ArrayList r3 = new java.util.ArrayList
+            r3.<init>()
+            java.util.ArrayList r4 = new java.util.ArrayList
+            r4.<init>()
+            r1 = 0
+            org.telegram.SQLite.SQLiteDatabase r0 = r13.getDatabase()     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            java.lang.String r5 = "SELECT data FROM business_links ORDER BY order_value ASC"
+            r6 = 0
+            java.lang.Object[] r7 = new java.lang.Object[r6]     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            org.telegram.SQLite.SQLiteCursor r1 = r0.queryFinalized(r5, r7)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+        L1d:
+            boolean r0 = r1.next()     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            if (r0 == 0) goto L33
+            org.telegram.tgnet.NativeByteBuffer r0 = r1.byteBufferValue(r6)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            int r5 = r0.readInt32(r6)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            org.telegram.tgnet.tl.TL_account$TL_businessChatLink r0 = org.telegram.tgnet.tl.TL_account.TL_businessChatLink.TLdeserialize(r0, r5, r6)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            r2.add(r0)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            goto L1d
+        L33:
+            r1.dispose()     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            java.util.ArrayList r0 = new java.util.ArrayList     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            r0.<init>()     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            java.util.ArrayList r5 = new java.util.ArrayList     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            r5.<init>()     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            r7 = r6
+        L41:
+            int r8 = r2.size()     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            if (r7 >= r8) goto L8d
+            java.lang.Object r8 = r2.get(r7)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            org.telegram.tgnet.tl.TL_account$TL_businessChatLink r8 = (org.telegram.tgnet.tl.TL_account.TL_businessChatLink) r8     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            java.util.ArrayList<org.telegram.tgnet.TLRPC$MessageEntity> r9 = r8.entities     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            boolean r9 = r9.isEmpty()     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            if (r9 != 0) goto L8a
+            r9 = r6
+        L56:
+            java.util.ArrayList<org.telegram.tgnet.TLRPC$MessageEntity> r10 = r8.entities     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            int r10 = r10.size()     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            if (r9 >= r10) goto L8a
+            java.util.ArrayList<org.telegram.tgnet.TLRPC$MessageEntity> r10 = r8.entities     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            java.lang.Object r10 = r10.get(r9)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            org.telegram.tgnet.TLRPC$MessageEntity r10 = (org.telegram.tgnet.TLRPC.MessageEntity) r10     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            boolean r11 = r10 instanceof org.telegram.tgnet.TLRPC.TL_messageEntityMentionName     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            if (r11 == 0) goto L76
+            org.telegram.tgnet.TLRPC$TL_messageEntityMentionName r10 = (org.telegram.tgnet.TLRPC.TL_messageEntityMentionName) r10     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            long r10 = r10.user_id     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            java.lang.Long r10 = java.lang.Long.valueOf(r10)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            r0.add(r10)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            goto L87
+        L76:
+            boolean r11 = r10 instanceof org.telegram.tgnet.TLRPC.TL_inputMessageEntityMentionName     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            if (r11 == 0) goto L87
+            org.telegram.tgnet.TLRPC$TL_inputMessageEntityMentionName r10 = (org.telegram.tgnet.TLRPC.TL_inputMessageEntityMentionName) r10     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            org.telegram.tgnet.TLRPC$InputUser r10 = r10.user_id     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            long r10 = r10.user_id     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            java.lang.Long r10 = java.lang.Long.valueOf(r10)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            r0.add(r10)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+        L87:
+            int r9 = r9 + 1
+            goto L56
+        L8a:
+            int r7 = r7 + 1
+            goto L41
+        L8d:
+            boolean r6 = r0.isEmpty()     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            if (r6 != 0) goto L96
+            r13.getUsersInternal(r0, r3)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+        L96:
+            boolean r0 = r5.isEmpty()     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            if (r0 != 0) goto Lad
+            java.lang.String r0 = ","
+            java.lang.String r0 = android.text.TextUtils.join(r0, r5)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            r13.getChatsInternal(r0, r4)     // Catch: java.lang.Exception -> La6 java.lang.Throwable -> Lbc
+            goto Lad
+        La6:
+            r0 = move-exception
+            r13 = r0
+            org.telegram.messenger.FileLog.e(r13)     // Catch: java.lang.Throwable -> Lbc
+            if (r1 == 0) goto Lb0
+        Lad:
+            r1.dispose()
+        Lb0:
+            my r0 = new my
+            r6 = 1
+            r1 = r12
+            r5 = r14
+            r0.<init>(r1, r2, r3, r4, r5, r6)
+            org.telegram.messenger.AndroidUtilities.runOnUIThread(r0)
+            return
+        Lbc:
+            r0 = move-exception
+            r12 = r0
+            if (r1 == 0) goto Lc3
+            r1.dispose()
+        Lc3:
+            throw r12
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Business.BusinessLinksController.lambda$load$1(org.telegram.messenger.MessagesStorage, boolean):void");
+    }
 }

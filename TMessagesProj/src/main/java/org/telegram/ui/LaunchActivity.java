@@ -10522,4 +10522,66 @@ public static void r(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionBa
         }
         this.visibleDialogs.remove(alertDialog);
     }
+
+
+public static void s(org.telegram.ui.LaunchActivity p0, android.view.View p1) {
+        p0.lambda$showLanguageAlertInternal$177(p1);
+    }
+
+
+public static void k2(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionBar.BaseFragment p1, boolean p2) {
+        p0.lambda$handleIntent$21(p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$runLinkRequest$70(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dt2((byte) 1, i, tLObject));
+    }
+
+
+    public static /* synthetic */ void lambda$runLinkRequest$119(int i, int[] iArr, Runnable runnable, DialogInterface dialogInterface) {
+        ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+public static void A(android.view.View p0) {
+        org.telegram.ui.LaunchActivity.lambda$setupActionBarLayout$4(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$runLinkRequest$73(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dt2((byte) 0, i, tLObject));
+    }
+
+
+    public /* synthetic */ void lambda$showLanguageAlertInternal$177(View view) {
+        this.localeDialog = null;
+        lambda$runLinkRequest$105(new LanguageSelectActivity());
+        int i = 0;
+        while (true) {
+            int size = this.visibleDialogs.size();
+            ArrayList<Dialog> arrayList = this.visibleDialogs;
+            if (i >= size) {
+                arrayList.clear();
+                return;
+            } else {
+                if (arrayList.get(i).isShowing()) {
+                    this.visibleDialogs.get(i).dismiss();
+                }
+                i++;
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$handleIntent$21(BaseFragment baseFragment, boolean z) {
+        presentFragment(baseFragment, z, false);
+    }
+
+
+    public static /* synthetic */ void lambda$setupActionBarLayout$4(View view) {
+    }
 }

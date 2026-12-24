@@ -1316,4 +1316,27 @@ public static void i(org.telegram.ui.Components.Paint.Painting p0, org.telegram.
             runnable.run();
         }
     }
+
+
+public static void f(org.telegram.ui.Components.Paint.Painting p0, org.telegram.ui.Components.Paint.Shape p1, java.lang.Runnable p2) {
+        p0.lambda$paintShape$5(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$paintShape$5(Shape shape, Runnable runnable) {
+        this.activeShape = shape;
+        RectF rectF = this.activeStrokeBounds;
+        if (rectF == null) {
+            rectF = new RectF();
+            this.activeStrokeBounds = rectF;
+        }
+        this.activeShape.getBounds(rectF);
+        PaintingDelegate paintingDelegate = this.delegate;
+        if (paintingDelegate != null) {
+            paintingDelegate.contentChanged();
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

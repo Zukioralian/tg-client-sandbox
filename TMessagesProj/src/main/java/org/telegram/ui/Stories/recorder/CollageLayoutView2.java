@@ -55,6 +55,15 @@ import org.telegram.ui.Components.LayoutHelper;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import android.graphics.Point;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Stories.recorder.CollageLayout;
+import org.telegram.ui.Stories.recorder.CollageLayoutView2;
+import org.telegram.ui.Stories.recorder.QRScanner;
 
 public class CollageLayoutView2 extends FrameLayout implements ItemOptions.ScrimView {
 
@@ -1419,4 +1428,9 @@ public class CollageLayoutView2 extends FrameLayout implements ItemOptions.Scrim
         }
     };
 
+
+
+        public static /* bridge */ /* synthetic */ void g(Part part, long j) {
+            part.pendingSeek = j;
+        }
 }

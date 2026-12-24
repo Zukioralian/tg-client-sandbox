@@ -1,5 +1,7 @@
 package org.telegram.messenger;
 
+import org.telegram.messenger.R;
+
 import android.text.TextUtils;
 import android.util.LruCache;
 

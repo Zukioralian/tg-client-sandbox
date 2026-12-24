@@ -41,6 +41,8 @@ import java.util.Locale;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.o72;
 
 public class LocationActivityAdapter extends BaseLocationAdapter implements LocationController.LocationFetchCallback {
 
@@ -648,5 +650,15 @@ public class LocationActivityAdapter extends BaseLocationAdapter implements Loca
 
     private int getThemedColor(int key) {
         return Theme.getColor(key, resourcesProvider);
+    }
+
+
+public static void e(org.telegram.ui.Adapters.LocationActivityAdapter p0, android.view.View p1) {
+        p0.lambda$onCreateViewHolder$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$onCreateViewHolder$0(View view) {
+        onDirectionClick();
     }
 }

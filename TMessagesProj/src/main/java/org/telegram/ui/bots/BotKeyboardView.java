@@ -54,6 +54,14 @@ import java.util.ArrayList;
 import me.vkryl.android.animator.ListAnimator;
 import me.vkryl.android.animator.ReplaceAnimator;
 import me.vkryl.core.lambda.Destroyable;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.hw2;
+import org.telegram.ui.Opexgram.jc5;
+import org.telegram.ui.Opexgram.kc5;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q0;
+import org.telegram.ui.Opexgram.sf1;
+import java.util.Iterator;
 
 @SuppressLint("ViewConstructor")
 public class BotKeyboardView extends LinearLayout implements InAppKeyboardInsetView, ReplaceAnimator.Callback {
@@ -343,4 +351,15 @@ public class BotKeyboardView extends LinearLayout implements InAppKeyboardInsetV
         }
     }
 
+
+
+public static void a(org.telegram.ui.bots.BotKeyboardView p0, android.view.View p1) {
+        p0.lambda$setButtons$0(p1);
+    }
+
+
+    public void lambda$setButtons$0(View view) {
+        BotKeyboardViewDelegate botKeyboardViewDelegate = this.delegate;
+        ((sj0) botKeyboardViewDelegate).a.lambda$setButtons$130((TL_keyboard.KeyboardButton) view.getTag());
+    }
 }

@@ -1,5 +1,7 @@
 package org.telegram.ui.Opexgram;
 
+import org.telegram.messenger.R;
+
 import org.telegram.messenger.AndroidUtilities;
 import android.content.Context;
 import android.graphics.Rect;

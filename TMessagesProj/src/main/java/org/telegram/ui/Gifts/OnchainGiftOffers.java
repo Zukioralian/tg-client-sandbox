@@ -778,4 +778,19 @@ public static void u(java.lang.Runnable p0) {
             runnable.run();
         }
     }
+
+
+public static void l(boolean[] p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.ui.ActionBar.AlertDialog p2) {
+        org.telegram.ui.Gifts.OnchainGiftOffers.lambda$showWithdrawAlert$10(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$showWithdrawAlert$10(boolean[] zArr, Browser.Progress progress, AlertDialog alertDialog) {
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        progress.end();
+        alertDialog.dismiss();
+    }
 }

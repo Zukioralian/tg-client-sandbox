@@ -1,5 +1,7 @@
 package org.telegram.messenger;
 
+import org.telegram.messenger.R;
+
 import static org.telegram.messenger.SharedConfig.SAVE_TO_GALLERY_FLAG_CHANNELS;
 import static org.telegram.messenger.SharedConfig.SAVE_TO_GALLERY_FLAG_GROUP;
 import static org.telegram.messenger.SharedConfig.SAVE_TO_GALLERY_FLAG_PEER;

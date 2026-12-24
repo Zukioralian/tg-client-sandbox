@@ -572,4 +572,125 @@ public static void p(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.Vi
     public /* synthetic */ void lambda$new$0(View view) {
         onButtonClick();
     }
+
+
+public static void k(org.telegram.ui.Components.TranslateButton p0, boolean[] p1, java.lang.String p2, android.widget.LinearLayout p3, java.util.ArrayList p4, java.lang.String p5, org.telegram.messenger.TranslateController p6, org.telegram.ui.ActionBar.ActionBarPopupWindow p7, java.util.ArrayList p8) {
+        p0.lambda$onMenuClick$5(p1, p2, p3, p4, p5, p6, p7, p8);
+    }
+
+
+    public /* synthetic */ void lambda$onMenuClick$5(boolean[] zArr, String str, LinearLayout linearLayout, ArrayList arrayList, String str2, final TranslateController translateController, final ActionBarPopupWindow actionBarPopupWindow, ArrayList arrayList2) {
+        String capitalFirst;
+        final TranslateButton translateButton = this;
+        if (zArr[0]) {
+            return;
+        }
+        if (str != null && (capitalFirst = TranslateAlert2.capitalFirst(TranslateAlert2.languageName(str))) != null) {
+            ActionBarMenuSubItem actionBarMenuSubItem = new ActionBarMenuSubItem(translateButton.getContext(), 2, false, false, translateButton.resourcesProvider);
+            actionBarMenuSubItem.setChecked(true);
+            actionBarMenuSubItem.setText(capitalFirst);
+            linearLayout.addView(actionBarMenuSubItem);
+        }
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            int i2 = i + 1;
+            TranslateController.Language language = (TranslateController.Language) arrayList.get(i);
+            final String str3 = language.code;
+            if (!TextUtils.equals(str3, str2)) {
+                ActionBarMenuSubItem actionBarMenuSubItem2 = new ActionBarMenuSubItem(translateButton.getContext(), 2, false, false, translateButton.resourcesProvider);
+                boolean z = str != null && str.equals(str3);
+                actionBarMenuSubItem2.setChecked(z);
+                actionBarMenuSubItem2.setText(language.displayName);
+                if (!z) {
+                    final byte b = 0;
+                    actionBarMenuSubItem2.setOnClickListener(new View.OnClickListener(translateButton) { // from class: bn6
+                        public final /* synthetic */ TranslateButton b;
+
+                        {
+                            this.b = translateButton;
+                        }
+
+                        @Override // android.view.View.OnClickListener
+                        public final void onClick(View view) {
+                            byte b2 = b;
+                            ActionBarPopupWindow actionBarPopupWindow2 = actionBarPopupWindow;
+                            String str4 = str3;
+                            TranslateController translateController2 = translateController;
+                            TranslateButton translateButton2 = this.b;
+                            switch (b2) {
+                                case 0:
+                                    translateButton2.lambda$onMenuClick$3(translateController2, str4, actionBarPopupWindow2, view);
+                                    break;
+                                default:
+                                    translateButton2.lambda$onMenuClick$4(translateController2, str4, actionBarPopupWindow2, view);
+                                    break;
+                            }
+                        }
+                    });
+                }
+                linearLayout.addView(actionBarMenuSubItem2);
+            }
+            i = i2;
+        }
+        linearLayout.addView(new ActionBarPopupWindow.GapView(translateButton.getContext(), translateButton.resourcesProvider), LayoutHelper.createLinear(-1, 8));
+        int size2 = arrayList2.size();
+        int i3 = 0;
+        while (i3 < size2) {
+            int i4 = i3 + 1;
+            TranslateController.Language language2 = (TranslateController.Language) arrayList2.get(i3);
+            final String str4 = language2.code;
+            if (!TextUtils.equals(str4, str2)) {
+                boolean z2 = str != null && str.equals(str4);
+                ActionBarMenuSubItem actionBarMenuSubItem3 = new ActionBarMenuSubItem(translateButton.getContext(), 2, false, false, translateButton.resourcesProvider);
+                actionBarMenuSubItem3.setChecked(z2);
+                actionBarMenuSubItem3.setText(language2.displayName);
+                if (!z2) {
+                    final byte b2 = 1;
+                    actionBarMenuSubItem3.setOnClickListener(new View.OnClickListener(translateButton) { // from class: bn6
+                        public final /* synthetic */ TranslateButton b;
+
+                        {
+                            this.b = translateButton;
+                        }
+
+                        @Override // android.view.View.OnClickListener
+                        public final void onClick(View view) {
+                            byte b22 = b2;
+                            ActionBarPopupWindow actionBarPopupWindow2 = actionBarPopupWindow;
+                            String str42 = str4;
+                            TranslateController translateController2 = translateController;
+                            TranslateButton translateButton2 = this.b;
+                            switch (b22) {
+                                case 0:
+                                    translateButton2.lambda$onMenuClick$3(translateController2, str42, actionBarPopupWindow2, view);
+                                    break;
+                                default:
+                                    translateButton2.lambda$onMenuClick$4(translateController2, str42, actionBarPopupWindow2, view);
+                                    break;
+                            }
+                        }
+                    });
+                }
+                linearLayout.addView(actionBarMenuSubItem3);
+                translateButton = this;
+            }
+            i3 = i4;
+        }
+        zArr[0] = true;
+    }
+
+
+    public /* synthetic */ void lambda$onMenuClick$3(TranslateController translateController, String str, ActionBarPopupWindow actionBarPopupWindow, View view) {
+        translateController.setDialogTranslateTo(this.dialogId, str);
+        actionBarPopupWindow.dismiss();
+        updateText();
+    }
+
+
+    public /* synthetic */ void lambda$onMenuClick$4(TranslateController translateController, String str, ActionBarPopupWindow actionBarPopupWindow, View view) {
+        translateController.setDialogTranslateTo(this.dialogId, str);
+        actionBarPopupWindow.dismiss();
+        updateText();
+    }
 }

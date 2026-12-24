@@ -5759,4 +5759,21 @@ public static void h0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
         }
         alertDialog.dismiss();
     }
+
+
+public static void j(org.telegram.ui.web.BotWebViewContainer p0, boolean p1, java.lang.String p2) {
+        p0.lambda$evaluateJs$3(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$evaluateJs$3(boolean z, String str) {
+        if (z) {
+            checkCreateWebView();
+        }
+        MyWebView myWebView = this.webView;
+        if (myWebView == null) {
+            return;
+        }
+        myWebView.evaluateJS(str);
+    }
 }

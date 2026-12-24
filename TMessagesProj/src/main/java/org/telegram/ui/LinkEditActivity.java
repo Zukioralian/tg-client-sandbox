@@ -1052,4 +1052,19 @@ public static void j(java.lang.Integer p0) {
         runnableArr[0] = tv2Var2;
         AndroidUtilities.runOnUIThread(tv2Var2, 60L);
     }
+
+
+public static void g(org.telegram.ui.LinkEditActivity p0, android.view.View p1) {
+        p0.lambda$createView$10(p1);
+    }
+
+
+    public /* synthetic */ void lambda$createView$10(View view) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+        builder.setMessage(LocaleController.getString(R.string.RevokeAlert));
+        builder.setTitle(LocaleController.getString(R.string.RevokeLink));
+        builder.setPositiveButton(LocaleController.getString(R.string.RevokeButton), new qv2(this, (byte) 1));
+        builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+        showDialog(builder.create());
+    }
 }

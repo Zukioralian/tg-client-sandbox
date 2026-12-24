@@ -39,6 +39,13 @@ import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Components.voip.CellFlickerDrawable;
 
 import java.util.Locale;
+import android.graphics.RectF;
+import android.util.Property;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.v9;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
 public class BlockingUpdateView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -391,6 +398,22 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
                 FileLoader.getInstance(this.accountNum).loadFile(this.appUpdate.document, "update", 3, 1);
                 showProgress(true);
             }
+        }
+    }
+
+
+public static void c(org.telegram.ui.Components.BlockingUpdateView p0, android.view.View p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view) {
+        int i = this.pressCount + 1;
+        this.pressCount = i;
+        if (i >= 10) {
+            setVisibility(8);
+            SharedConfig.pendingAppUpdate = null;
+            SharedConfig.saveConfig();
         }
     }
 }

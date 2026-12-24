@@ -451,4 +451,14 @@ public static void n(java.lang.Runnable p0) {
 public static void e(int p0) {
         org.telegram.messenger.voip.OpusDred.lambda$prefetch$4(p0);
     }
+
+
+    public static /* synthetic */ void lambda$download$8(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new ua3((Object) tLObject, (Object) tL_error, i, (byte) 24));
+    }
+
+
+public static void lambda$prefetch$4(int p0) {
+        org.telegram.messenger.voip.OpusDred.download(p0);
+    }
 }

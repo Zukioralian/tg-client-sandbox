@@ -15716,4 +15716,44 @@ public static void e1(org.telegram.ui.DialogsActivity p0, org.telegram.ui.Dialog
                 }
             }
         }
+
+
+public static void A2(android.view.View p0) {
+        org.telegram.ui.DialogsActivity.lambda$updateOpexgramUpdateHint$70(p0);
+    }
+
+
+public static void C(android.view.View p0) {
+        org.telegram.ui.DialogsActivity.lambda$updateDialogsHint$57(p0);
+    }
+
+
+public static int h(java.lang.Integer p0, java.lang.Integer p1) {
+        return org.telegram.ui.DialogsActivity.lambda$openAccountSelector$188(p0, p1);
+    }
+
+
+    public static void lambda$updateOpexgramUpdateHint$70(View view) {
+        if (up4.h == null) {
+            return;
+        }
+        up4.c();
+        String str = up4.h.version;
+        vp4.a();
+        if (!TextUtils.equals(vp4.d, str)) {
+            vp4.d = str;
+            vp4.b().edit().putString(li7.a(-192012828677672L), str).apply();
+        }
+        up4.i();
+    }
+
+
+    public static /* synthetic */ int lambda$openAccountSelector$188(Integer num, Integer num2) {
+        long j = UserConfig.getInstance(num.intValue()).loginTime;
+        long j2 = UserConfig.getInstance(num2.intValue()).loginTime;
+        if (j > j2) {
+            return 1;
+        }
+        return j < j2 ? -1 : 0;
+    }
 }

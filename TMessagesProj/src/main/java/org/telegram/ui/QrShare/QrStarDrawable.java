@@ -1,5 +1,7 @@
 package org.telegram.ui.QrShare;
 
+import org.telegram.messenger.R;
+
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;

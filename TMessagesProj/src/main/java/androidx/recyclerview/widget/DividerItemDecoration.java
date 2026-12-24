@@ -17,6 +17,8 @@
 
 package androidx.recyclerview.widget;
 
+import org.telegram.messenger.R;
+
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;

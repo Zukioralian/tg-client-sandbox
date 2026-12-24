@@ -95,6 +95,7 @@ import org.telegram.ui.CountrySelectActivity;
 import org.telegram.ui.NewsActivity;
 import org.telegram.ui.NewsLinks;
 import org.webrtc.MediaStreamTrack;
+import org.telegram.ui.Opexgram.tz;
 
 /**
  * [NEWS-LINKS] Taps and long presses on the links of a News post, as in a chat (ChatActivity.didPressMessageUrl and its
@@ -1036,5 +1037,94 @@ public static void A(org.telegram.ui.NewsLinks p0, org.telegram.tgnet.TLObject p
             tLObject2 = null;
         }
         callback2.run(tLObject2, Boolean.valueOf(z));
+    }
+
+
+public static void n(org.telegram.ui.NewsLinks p0, java.lang.String p1, org.telegram.messenger.ContactsController p2) {
+        p0.lambda$showPhoneMenu$40(p1, p2);
+    }
+
+
+public static void C(org.telegram.ui.NewsLinks p0, org.telegram.tgnet.TLRPC.TL_contact p1, org.telegram.ui.Opexgram.jb2 p2) {
+        p0.lambda$showPhoneMenu$51(p1, p2);
+    }
+
+
+public static void U(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.ItemOptions p1, java.lang.String p2) {
+        p0.lambda$showPhoneMenu$37(p1, p2);
+    }
+
+
+public static void W(org.telegram.ui.NewsLinks p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.tgnet.TLObject p2, org.telegram.messenger.Utilities.Callback p3) {
+        p0.lambda$showPhoneMenu$52(p1, p2, p3);
+    }
+
+
+public static void P(org.telegram.ui.NewsLinks p0, org.telegram.ui.Components.ScrimOptions p1, org.telegram.tgnet.TLRPC.User p2) {
+        p0.lambda$showPhoneMenu$48(p1, p2);
+    }
+
+
+public static void L(org.telegram.ui.NewsLinks p0, org.telegram.messenger.MessageObject p1, android.text.style.CharacterStyle p2) {
+        p0.lambda$showLinkMenu$0(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$showPhoneMenu$40(String str, ContactsController contactsController) {
+        if (this.fragment.getParentActivity() == null) {
+            return;
+        }
+        try {
+            Intent intent = new Intent("android.intent.action.VIEW", Uri.fromParts("sms", str, null));
+            intent.putExtra("sms_body", contactsController.getInviteText(1));
+            this.fragment.getParentActivity().startActivityForResult(intent, 500);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$showPhoneMenu$51(TLRPC.TL_contact tL_contact, Utilities.Callback callback) {
+        AndroidUtilities.runOnUIThread(new ph0(callback, this.fragment.getMessagesStorage().getUser(tL_contact.user_id), (byte) 3));
+    }
+
+
+    public /* synthetic */ void lambda$showPhoneMenu$37(ItemOptions itemOptions, String str) {
+        itemOptions.dismiss();
+        BaseFragment baseFragment = this.fragment;
+        new NewContactBottomSheet(baseFragment, baseFragment.getContext()).setInitialPhoneNumber(str, false).show();
+    }
+
+
+    public /* synthetic */ void lambda$showPhoneMenu$52(Browser.Progress progress, TLObject tLObject, Utilities.Callback callback) {
+        TLRPC.User user;
+        progress.end();
+        if (tLObject instanceof TLRPC.TL_contacts_resolvedPeer) {
+            TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
+            controller().putUsers(tL_contacts_resolvedPeer.users, false);
+            controller().putChats(tL_contacts_resolvedPeer.chats, false);
+            long peerDialogId = DialogObject.getPeerDialogId(tL_contacts_resolvedPeer.peer);
+            if (peerDialogId >= 0) {
+                user = controller().getUser(Long.valueOf(peerDialogId));
+                callback.run(user);
+            }
+        }
+        user = null;
+        callback.run(user);
+    }
+
+
+    public /* synthetic */ void lambda$showPhoneMenu$48(ScrimOptions scrimOptions, TLRPC.User user) {
+        scrimOptions.dismiss();
+        this.fragment.presentFragment(ProfileActivity.of(user.id));
+    }
+
+
+    public boolean lambda$showLinkMenu$0(MessageObject messageObject, CharacterStyle characterStyle) {
+        OpenListener openListener = this.listener;
+        if (openListener == null || !(characterStyle instanceof ClickableSpan)) {
+            return false;
+        }
+        return ((NewsActivity.FeedList) ((d) openListener).b).onLink(messageObject, (ClickableSpan) characterStyle);
     }
 }

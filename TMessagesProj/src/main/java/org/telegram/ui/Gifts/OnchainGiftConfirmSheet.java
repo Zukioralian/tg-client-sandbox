@@ -557,4 +557,22 @@ public static void q0(org.telegram.ui.Gifts.OnchainGiftConfirmSheet p0, org.tele
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Gifts.OnchainGiftConfirmSheet.lambda$setMessage$4(org.telegram.tgnet.tl.TL_wallet$walletTransaction, java.lang.String):void");
     }
+
+
+public static void v0(boolean[] p0, java.lang.Runnable[] p1, org.telegram.messenger.Utilities.Callback p2) {
+        org.telegram.ui.Gifts.OnchainGiftConfirmSheet.lambda$estimateFee$9(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$estimateFee$9(boolean[] zArr, Runnable[] runnableArr, Utilities.Callback callback) {
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        Runnable runnable = runnableArr[0];
+        if (runnable != null) {
+            runnable.run();
+        }
+        callback.run(0L);
+    }
 }

@@ -16,6 +16,8 @@
 
 package androidx.recyclerview.widget;
 
+import org.telegram.messenger.R;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 

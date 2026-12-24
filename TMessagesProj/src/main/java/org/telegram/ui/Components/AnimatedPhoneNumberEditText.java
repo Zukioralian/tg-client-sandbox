@@ -23,6 +23,11 @@ import org.telegram.messenger.AndroidUtilities;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import org.telegram.ui.Opexgram.d7;
+import org.telegram.ui.Opexgram.gy5;
+import org.telegram.ui.Opexgram.hy5;
+import org.telegram.ui.Opexgram.ry1;
+import java.util.Iterator;
 
 public class AnimatedPhoneNumberEditText extends HintEditText {
     private final static float SPRING_MULTIPLIER = 100f;
@@ -269,5 +274,23 @@ public class AnimatedPhoneNumberEditText extends HintEditText {
                 invalidate();
             }
         }
+    }
+
+
+public static void o(org.telegram.ui.Components.AnimatedPhoneNumberEditText p0, boolean p1, java.lang.String p2) {
+        p0.lambda$setHintText$0(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$setHintText$0(boolean z, String str) {
+        this.hintAnimationValues.clear();
+        Iterator<gy5> it = this.hintAnimations.iterator();
+        while (it.hasNext()) {
+            it.next().c();
+        }
+        if (z) {
+            return;
+        }
+        super.setHintText(str);
     }
 }

@@ -11,6 +11,8 @@
 // never leave the tap or the overlay behind.
 package org.telegram.ui.VoiceLive;
 
+import org.telegram.messenger.R;
+
 import android.content.Context;
 import android.os.SystemClock;
 import android.text.TextUtils;

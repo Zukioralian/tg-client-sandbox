@@ -148,6 +148,29 @@ import javax.crypto.Cipher;
 import org.telegram.ui.Opexgram.e94;
 import org.telegram.ui.Opexgram.ec;
 import org.telegram.ui.Opexgram.y9;
+import android.util.Property;
+import org.telegram.ui.Opexgram.a02;
+import org.telegram.ui.Opexgram.b04;
+import org.telegram.ui.Opexgram.cb;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.mm;
+import org.telegram.ui.Opexgram.o13;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oj;
+import org.telegram.ui.Opexgram.os4;
+import org.telegram.ui.Opexgram.rk0;
+import org.telegram.ui.Opexgram.rp3;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.tp3;
+import org.telegram.ui.Opexgram.ua3;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.Map;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.ui.CameraScanActivity;
+import org.telegram.ui.CountrySelectActivity;
+import org.telegram.ui.PassportActivity;
+import org.telegram.ui.PhotoViewer;
 
 public class PassportActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -8439,6 +8462,36 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
             } else {
                 showAlertWithText(LocaleController.getString(R.string.AppName), tL_error.text);
             }
+        }
+    }
+
+
+public static void P(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.PassportActivity p2) {
+        p2.lambda$createPasswordInterface$9(p1, p0);
+    }
+
+
+    public /* synthetic */ void lambda$createPasswordInterface$9(TLRPC.TL_error tL_error, TLObject tLObject) {
+        needHideProgress();
+        if (tL_error != null) {
+            if (!tL_error.text.startsWith("FLOOD_WAIT")) {
+                showAlertWithText(LocaleController.getString(R.string.AppName), tL_error.text);
+                return;
+            } else {
+                int intValue = Utilities.parseInt(tL_error.text).intValue();
+                showAlertWithText(LocaleController.getString(R.string.AppName), LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, intValue < 60 ? LocaleController.formatPluralString("Seconds", intValue, new Object[0]) : LocaleController.formatPluralString("Minutes", intValue / 60, new Object[0])));
+                return;
+            }
+        }
+        TLRPC.TL_auth_passwordRecovery tL_auth_passwordRecovery = (TLRPC.TL_auth_passwordRecovery) tLObject;
+        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+        builder.setMessage(LocaleController.formatString("RestoreEmailSent", R.string.RestoreEmailSent, tL_auth_passwordRecovery.email_pattern));
+        builder.setTitle(LocaleController.getString(R.string.RestoreEmailSentTitle));
+        builder.setPositiveButton(LocaleController.getString(R.string.OK), new e94(this, tL_auth_passwordRecovery, (byte) 10));
+        Dialog showDialog = showDialog(builder.create());
+        if (showDialog != null) {
+            showDialog.setCanceledOnTouchOutside(false);
+            showDialog.setCancelable(false);
         }
     }
 }

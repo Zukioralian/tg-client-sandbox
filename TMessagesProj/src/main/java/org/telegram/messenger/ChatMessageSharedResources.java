@@ -1,5 +1,7 @@
 package org.telegram.messenger;
 
+import org.telegram.messenger.R;
+
 import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.drawable.Drawable;

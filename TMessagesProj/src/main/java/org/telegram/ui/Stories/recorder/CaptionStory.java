@@ -889,4 +889,41 @@ public static void B(org.telegram.ui.Opexgram.m90 p0, int p1) {
     public static /* synthetic */ void lambda$new$4(Utilities.Callback callback, int i) {
         callback.run(Integer.valueOf(i));
     }
+
+
+public static void z(org.telegram.ui.Stories.recorder.CaptionStory p0, java.lang.Integer p1) {
+        p0.lambda$new$1(p1);
+    }
+
+
+public static void u(org.telegram.ui.Stories.recorder.CaptionStory p0, android.view.View p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+public static void y(org.telegram.ui.Stories.recorder.CaptionStory p0, java.lang.Integer p1) {
+        p0.lambda$new$2(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$1(Integer num) {
+        setPeriod(num.intValue());
+        Utilities.Callback<Integer> callback = this.onPeriodUpdate;
+        if (callback != null) {
+            callback.run(num);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view) {
+        showRemoveRoundAlert();
+    }
+
+
+    public /* synthetic */ void lambda$new$2(Integer num) {
+        Utilities.Callback<Integer> callback = this.onPremiumHintShow;
+        if (callback != null) {
+            callback.run(num);
+        }
+    }
 }

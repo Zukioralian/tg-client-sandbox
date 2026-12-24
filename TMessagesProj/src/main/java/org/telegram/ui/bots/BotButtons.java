@@ -1,5 +1,7 @@
 package org.telegram.ui.bots;
 
+import org.telegram.messenger.R;
+
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.AndroidUtilities.lerp;
 

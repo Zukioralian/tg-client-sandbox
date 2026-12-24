@@ -1740,4 +1740,29 @@ public static void l(java.lang.String p0, java.lang.String[] p1, org.telegram.me
     public static /* synthetic */ void lambda$showEditLatexSheet$32(String[] strArr, String str, Utilities.Callback2 callback2) {
         Utilities.themeQueue.postRunnable(new wb0(str, strArr, callback2, (byte) 20));
     }
+
+
+public static void j(org.telegram.messenger.Utilities.Callback2 p0, android.graphics.Bitmap p1, boolean p2) {
+        org.telegram.ui.iv.ChatAttachAlertRichLayout.lambda$showEditLatexSheet$30(p0, p1, p2);
+    }
+
+
+public static void k(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, android.view.View p1) {
+        p0.lambda$showSendPreview$21(p1);
+    }
+
+
+    public static /* synthetic */ void lambda$showEditLatexSheet$30(Utilities.Callback2 callback2, Bitmap bitmap, boolean z) {
+        callback2.run(bitmap, Boolean.valueOf(z));
+    }
+
+
+    public /* synthetic */ void lambda$showSendPreview$21(View view) {
+        sendSelectedItems(true, 0, 0, 0L, false);
+        MessageSendPreview messageSendPreview = this.messageSendPreview;
+        if (messageSendPreview != null) {
+            messageSendPreview.dismiss(true);
+            this.messageSendPreview = null;
+        }
+    }
 }

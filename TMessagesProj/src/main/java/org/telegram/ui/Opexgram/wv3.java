@@ -5,6 +5,18 @@ import java.util.Iterator;
 import java.util.List;
 import androidx.core.graphics.Insets;
 import org.telegram.ui.Components.inset.WindowInsetsProvider;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.util.Log;
+import androidx.car.app.navigation.model.Maneuver;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.Task;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.TreeMap;
 
 public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6, zs1, com.google.android.gms.tasks.Continuation {
     public static final wv3 b = new wv3((byte) 1);
@@ -236,5 +248,36 @@ public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6, zs1,
     @Override
     public int getInAppKeyboardRecommendedViewHeight() {
         return 0;
+    }
+
+
+    public final boolean p(t02 t02Var) {
+        String str = t02Var.t;
+        return "application/id3".equals(str) || "application/x-emsg".equals(str) || "application/x-scte35".equals(str) || "application/x-icy".equals(str) || "application/vnd.dvb.ait".equals(str);
+    }
+
+
+    public final v09 m(t02 t02Var) {
+        byte b2;
+        byte b3;
+        String str = t02Var.t;
+        if (str != null) {
+            b2 = 1;
+            b3 = 0;
+            switch (str) {
+                case "application/vnd.dvb.ait":
+                    return new ci(b3);
+                case "application/x-icy":
+                    return new gi2();
+                case "application/id3":
+                    return new li2(null);
+                case "application/x-emsg":
+                    return new ci(b2);
+                case "application/x-scte35":
+                    return new wx5();
+            }
+        }
+        bq2.j(yz4.j("Attempted to create decoder for unsupported MIME type: ", str));
+        return null;
     }
 }

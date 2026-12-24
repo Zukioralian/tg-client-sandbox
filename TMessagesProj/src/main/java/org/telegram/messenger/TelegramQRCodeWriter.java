@@ -16,6 +16,8 @@
 
 package org.telegram.messenger;
 
+import org.telegram.messenger.R;
+
 import static org.telegram.messenger.AndroidUtilities.readRes;
 
 import android.graphics.Bitmap;

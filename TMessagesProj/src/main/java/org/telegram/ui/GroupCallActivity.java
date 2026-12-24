@@ -10921,4 +10921,10 @@ public static void s1(org.telegram.ui.GroupCallActivity p0, int p1, boolean p2, 
         call.invitedUsersMessageIds.put(Long.valueOf(j), ChatObject.Call.InvitedUser.make(i));
         applyCallParticipantUpdates(true);
     }
+
+
+    public static /* synthetic */ void lambda$makeFocusable$7(EditTextBoldCursor editTextBoldCursor) {
+        editTextBoldCursor.requestFocus();
+        AndroidUtilities.showKeyboard(editTextBoldCursor);
+    }
 }

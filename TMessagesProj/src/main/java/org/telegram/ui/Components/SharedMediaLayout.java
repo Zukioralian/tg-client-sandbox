@@ -239,6 +239,8 @@ import org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController
 import org.telegram.ui.Components.spoilers.SpoilersTextView;
 import org.telegram.ui.PinchToZoomHelper;
 import org.telegram.ui.Stories.StoryViewer;
+import org.telegram.ui.Opexgram.aw;
+import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
 
 @SuppressWarnings("unchecked")
 public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, DialogCell.DialogCellDelegate, RecyclerListView.SectionContentAboveTop {
@@ -13532,5 +13534,23 @@ public static void q(org.telegram.ui.Components.SharedMediaLayout p0, int p1, or
 
     public /* synthetic */ void lambda$onItemLongClick$59(int i, TL_stories.StoryItem storyItem) {
         getStoriesController().addStoryToAlbum(this.dialog_id, i, storyItem);
+    }
+
+
+    public static /* synthetic */ void lambda$new$14(AlertDialog[] alertDialogArr) {
+        try {
+            alertDialogArr[0].dismiss();
+        } catch (Throwable unused) {
+        }
+        alertDialogArr[0] = null;
+    }
+
+
+    public static /* synthetic */ void lambda$new$18(AlertDialog[] alertDialogArr) {
+        try {
+            alertDialogArr[0].dismiss();
+        } catch (Throwable unused) {
+        }
+        alertDialogArr[0] = null;
     }
 }

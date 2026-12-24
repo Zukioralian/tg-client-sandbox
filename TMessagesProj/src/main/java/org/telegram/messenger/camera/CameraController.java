@@ -1157,4 +1157,147 @@ public static int h(org.telegram.messenger.camera.Size p0, org.telegram.messenge
         }
         return i3 > i4 ? -1 : 0;
     }
+
+
+public static void j(org.telegram.messenger.camera.CameraController p0, boolean p1, java.lang.Runnable p2) {
+        p0.lambda$initCamera$4(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$initCamera$4(boolean z, Runnable runnable) {
+        SharedPreferences sharedPreferences;
+        Camera camera;
+        Camera.Parameters parameters;
+        try {
+            if (this.cameraInfos == null) {
+                SharedPreferences globalMainSettings = MessagesController.getGlobalMainSettings();
+                String string = globalMainSettings.getString("cameraCache", null);
+                mm mmVar = new mm((byte) 10);
+                ArrayList<CameraInfo> arrayList = new ArrayList<>();
+                int i = 0;
+                if (string != null) {
+                    SerializedData serializedData = new SerializedData(Base64.decode(string, 0));
+                    int readInt32 = serializedData.readInt32(false);
+                    for (int i2 = 0; i2 < readInt32; i2++) {
+                        CameraInfo cameraInfo = new CameraInfo(serializedData.readInt32(false), serializedData.readInt32(false));
+                        int readInt322 = serializedData.readInt32(false);
+                        for (int i3 = 0; i3 < readInt322; i3++) {
+                            cameraInfo.previewSizes.add(new Size(serializedData.readInt32(false), serializedData.readInt32(false)));
+                        }
+                        int readInt323 = serializedData.readInt32(false);
+                        for (int i4 = 0; i4 < readInt323; i4++) {
+                            cameraInfo.pictureSizes.add(new Size(serializedData.readInt32(false), serializedData.readInt32(false)));
+                        }
+                        arrayList.add(cameraInfo);
+                        Collections.sort(cameraInfo.previewSizes, mmVar);
+                        Collections.sort(cameraInfo.pictureSizes, mmVar);
+                    }
+                    serializedData.cleanup();
+                } else {
+                    int numberOfCameras = Camera.getNumberOfCameras();
+                    Camera.CameraInfo cameraInfo2 = new Camera.CameraInfo();
+                    int i5 = 4;
+                    int i6 = 0;
+                    while (i6 < numberOfCameras) {
+                        Camera.getCameraInfo(i6, cameraInfo2);
+                        CameraInfo cameraInfo3 = new CameraInfo(i6, cameraInfo2.facing);
+                        if (ApplicationLoader.mainInterfacePaused && ApplicationLoader.externalInterfacePaused) {
+                            throw new RuntimeException("APP_PAUSED");
+                        }
+                        Camera open = Camera.open(cameraInfo3.getCameraId());
+                        Camera.Parameters parameters2 = open.getParameters();
+                        List<Camera.Size> supportedPreviewSizes = parameters2.getSupportedPreviewSizes();
+                        int i7 = i;
+                        while (true) {
+                            sharedPreferences = globalMainSettings;
+                            if (i7 >= supportedPreviewSizes.size()) {
+                                break;
+                            }
+                            Camera.Size size = supportedPreviewSizes.get(i7);
+                            Camera.CameraInfo cameraInfo4 = cameraInfo2;
+                            int i8 = size.height;
+                            int i9 = i6;
+                            if (i8 < 2160) {
+                                camera = open;
+                                int i10 = size.width;
+                                if (i10 < 2160) {
+                                    parameters = parameters2;
+                                    cameraInfo3.previewSizes.add(new Size(i10, i8));
+                                    if (BuildVars.LOGS_ENABLED) {
+                                        FileLog.d("preview size = " + size.width + " " + size.height);
+                                    }
+                                    i7++;
+                                    globalMainSettings = sharedPreferences;
+                                    cameraInfo2 = cameraInfo4;
+                                    i6 = i9;
+                                    open = camera;
+                                    parameters2 = parameters;
+                                }
+                            } else {
+                                camera = open;
+                            }
+                            parameters = parameters2;
+                            i7++;
+                            globalMainSettings = sharedPreferences;
+                            cameraInfo2 = cameraInfo4;
+                            i6 = i9;
+                            open = camera;
+                            parameters2 = parameters;
+                        }
+                        Camera.CameraInfo cameraInfo5 = cameraInfo2;
+                        int i11 = i6;
+                        Camera camera2 = open;
+                        List<Camera.Size> supportedPictureSizes = parameters2.getSupportedPictureSizes();
+                        for (int i12 = 0; i12 < supportedPictureSizes.size(); i12++) {
+                            Camera.Size size2 = supportedPictureSizes.get(i12);
+                            if (!"samsung".equals(Build.MANUFACTURER) || !"jflteuc".equals(Build.PRODUCT) || size2.width < 2048) {
+                                cameraInfo3.pictureSizes.add(new Size(size2.width, size2.height));
+                                if (BuildVars.LOGS_ENABLED) {
+                                    FileLog.d("picture size = " + size2.width + " " + size2.height);
+                                }
+                            }
+                        }
+                        camera2.release();
+                        arrayList.add(cameraInfo3);
+                        Collections.sort(cameraInfo3.previewSizes, mmVar);
+                        Collections.sort(cameraInfo3.pictureSizes, mmVar);
+                        i5 += ((cameraInfo3.previewSizes.size() + cameraInfo3.pictureSizes.size()) << 3) + 8;
+                        i6 = i11 + 1;
+                        globalMainSettings = sharedPreferences;
+                        cameraInfo2 = cameraInfo5;
+                        i = 0;
+                    }
+                    SharedPreferences sharedPreferences2 = globalMainSettings;
+                    SerializedData serializedData2 = new SerializedData(i5);
+                    serializedData2.writeInt32(arrayList.size());
+                    for (int i13 = 0; i13 < numberOfCameras; i13++) {
+                        CameraInfo cameraInfo6 = arrayList.get(i13);
+                        serializedData2.writeInt32(cameraInfo6.cameraId);
+                        serializedData2.writeInt32(cameraInfo6.frontCamera);
+                        int size3 = cameraInfo6.previewSizes.size();
+                        serializedData2.writeInt32(size3);
+                        for (int i14 = 0; i14 < size3; i14++) {
+                            Size size4 = cameraInfo6.previewSizes.get(i14);
+                            serializedData2.writeInt32(size4.mWidth);
+                            serializedData2.writeInt32(size4.mHeight);
+                        }
+                        int size5 = cameraInfo6.pictureSizes.size();
+                        serializedData2.writeInt32(size5);
+                        for (int i15 = 0; i15 < size5; i15++) {
+                            Size size6 = cameraInfo6.pictureSizes.get(i15);
+                            serializedData2.writeInt32(size6.mWidth);
+                            serializedData2.writeInt32(size6.mHeight);
+                        }
+                    }
+                    sharedPreferences2.edit().putString("cameraCache", Base64.encodeToString(serializedData2.toByteArray(), 0)).commit();
+                    serializedData2.cleanup();
+                }
+                this.cameraInfos = arrayList;
+            }
+            AndroidUtilities.runOnUIThread(new nt(this, (byte) 18));
+        } catch (Exception e) {
+            FileLog.e(e, !"APP_PAUSED".equals(e.getMessage()));
+            AndroidUtilities.runOnUIThread(new b9((Object) this, z, (Object) e, (Object) runnable, (byte) 3));
+        }
+    }
 }

@@ -8,6 +8,8 @@
 
 package org.telegram.messenger;
 
+import org.telegram.messenger.R;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;

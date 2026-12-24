@@ -559,4 +559,9 @@ public static void k(org.telegram.ui.Components.ItemOptions p0, org.telegram.ui.
     public static /* synthetic */ void lambda$addAsItemOptions$16(ItemOptions itemOptions, Theme.ResourcesProvider resourcesProvider, int i, Utilities.Callback callback) {
         AlertsCreator.createMuteForPickerDialog(itemOptions.getContext(), resourcesProvider, new yb(i, (Object) callback, (byte) 4));
     }
+
+
+public static void i(org.telegram.ui.Components.ChatNotificationsPopupWrapper.Callback p0) {
+        org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$new$8(p0);
+    }
 }

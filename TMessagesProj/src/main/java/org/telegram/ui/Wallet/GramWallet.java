@@ -4618,4 +4618,14 @@ public static org.telegram.tgnet.TLMethod p(org.telegram.tgnet.TLRPC.InputCheckP
         exportsecretphrase.password = inputCheckPasswordSRP;
         return exportsecretphrase;
     }
+
+
+public static int G0(org.telegram.ui.Wallet.GramWallet.PreviousWallet p0, org.telegram.ui.Wallet.GramWallet.PreviousWallet p1) {
+        return org.telegram.ui.Wallet.GramWallet.lambda$refreshPreviousWallets$53(p0, p1);
+    }
+
+
+    public static /* synthetic */ int lambda$refreshPreviousWallets$53(PreviousWallet previousWallet, PreviousWallet previousWallet2) {
+        return Integer.compare(previousWallet2.lastUsage, previousWallet.lastUsage);
+    }
 }

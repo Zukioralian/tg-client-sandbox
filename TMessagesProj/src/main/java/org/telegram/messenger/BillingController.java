@@ -83,6 +83,7 @@ import org.json.JSONObject;
 import org.telegram.messenger.BillingController;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.aw;
 
 public class BillingController implements PurchasesUpdatedListener, BillingClientStateListener {
     public final static String PREMIUM_PRODUCT_ID = "telegram_premium";
@@ -647,6 +648,21 @@ public class BillingController implements PurchasesUpdatedListener, BillingClien
         of4.u(kwVar.c, sb);
         if (runnable != null) {
             runnable.run();
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$onPurchasesUpdatedInternal$5(AlertDialog[] alertDialogArr) {
+        AlertDialog alertDialog = new AlertDialog(ApplicationLoader.applicationContext, 3);
+        alertDialogArr[0] = alertDialog;
+        alertDialog.showDelayed(500L);
+    }
+
+
+    public static /* synthetic */ void lambda$onPurchasesUpdatedInternal$6(AlertDialog[] alertDialogArr) {
+        AlertDialog alertDialog = alertDialogArr[0];
+        if (alertDialog != null) {
+            alertDialog.dismiss();
         }
     }
 }

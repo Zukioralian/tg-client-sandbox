@@ -423,4 +423,23 @@ public class MessagePrivateSeenView extends FrameLayout {
 public static void d(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.Components.MessagePrivateSeenView p2) {
         p2.lambda$request$2(p0, p1);
     }
+
+
+public static void g(org.telegram.tgnet.TLRPC.TL_error p0, org.telegram.ui.Stories.recorder.ButtonWithCounterView p1, org.telegram.ui.ActionBar.BottomSheet p2, java.lang.Runnable p3) {
+        org.telegram.ui.Components.MessagePrivateSeenView.lambda$showSheet$3(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$showSheet$3(TLRPC.TL_error tL_error, ButtonWithCounterView buttonWithCounterView, BottomSheet bottomSheet, Runnable runnable) {
+        if (tL_error != null) {
+            BulletinFactory.global().showForError(tL_error);
+            return;
+        }
+        buttonWithCounterView.setLoading(false);
+        bottomSheet.lambda$new$0();
+        x93.t(R.string.PremiumLastSeenSet, BulletinFactory.global(), R.raw.chats_infotip);
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

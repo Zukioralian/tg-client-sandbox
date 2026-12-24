@@ -9885,4 +9885,27 @@ public static void P0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
     public /* synthetic */ void lambda$new$27(long j, Theme.ResourcesProvider resourcesProvider) {
         trackScheduleDatePicker(AlertsCreator.createScheduleDatePickerDialog(getContext(), j, new fk0(this, (byte) 17), resourcesProvider));
     }
+
+
+public static void J(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.tgnet.TLRPC.TL_attachMenuBot p1) {
+        p0.lambda$onLongClickBotButton$42(p1);
+    }
+
+
+public static void f0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.ui.Components.EditTextBoldCursor p1, boolean p2) {
+        p0.lambda$makeFocusable$61(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$onLongClickBotButton$42(TLRPC.TL_attachMenuBot tL_attachMenuBot) {
+        MediaDataController.getInstance(this.currentAccount).loadAttachMenuBots(false, true);
+        if (this.currentAttachLayout == this.botAttachLayouts.get(tL_attachMenuBot.bot_id)) {
+            showLayout(this.photoLayout);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$makeFocusable$61(EditTextBoldCursor editTextBoldCursor, boolean z) {
+        focusWhenShown(editTextBoldCursor, z, 10);
+    }
 }

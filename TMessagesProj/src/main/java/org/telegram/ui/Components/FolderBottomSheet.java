@@ -1726,4 +1726,14 @@ public static void u0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tg
         folderBottomSheet.setOnDone(callback);
         baseFragment.showDialog(folderBottomSheet);
     }
+
+
+public static void v0(org.telegram.ui.Components.FolderBottomSheet p0, org.telegram.ui.Components.FolderBottomSheet.HeaderCell p1, boolean p2) {
+        p0.lambda$deselectAll$21(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$deselectAll$21(HeaderCell headerCell, boolean z) {
+        deselectAll(headerCell, !z);
+    }
 }

@@ -1957,4 +1957,25 @@ public static void v(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, or
         this.introProgress = f;
         updateIntroGeometry();
     }
+
+
+public static void A(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.tgnet.TLRPC.User p1) {
+        p0.lambda$new$2(p1);
+    }
+
+
+public static void h(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.ui.ActionBar.Theme.ResourcesProvider p1) {
+        p0.lambda$new$3(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$2(TLRPC.User user) {
+        this.parentAlert.dismiss();
+        this.parentAlert.getBaseFragment().presentFragment(ChatActivity.of(user.id));
+    }
+
+
+    public /* synthetic */ void lambda$new$3(Theme.ResourcesProvider resourcesProvider) {
+        x93.t(R.string.WalletAddressCopiedBulletin, BulletinFactory.of(this, resourcesProvider), R.raw.copy);
+    }
 }

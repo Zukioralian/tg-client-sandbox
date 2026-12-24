@@ -32,6 +32,9 @@ import org.telegram.ui.Components.BackupImageView;
 import org.telegram.ui.Components.CheckBox2;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.ProgressButton;
+import android.view.View;
+import org.telegram.ui.Opexgram.o72;
+import java.util.HashSet;
 
 @SuppressLint("ViewConstructor")
 public class InviteUserCell extends FrameLayout implements Theme.Colorable {
@@ -171,5 +174,15 @@ public class InviteUserCell extends FrameLayout implements Theme.Colorable {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void a(org.telegram.ui.Cells.InviteUserCell p0, android.view.View p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view) {
+        performClick();
     }
 }

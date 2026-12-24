@@ -2247,4 +2247,9 @@ public static void L(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
             NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, this.currentPassword);
         }
     }
+
+
+    public /* synthetic */ void lambda$setNewPassword$49(boolean z, byte[] bArr, String str, TL_account.passwordInputSettings passwordinputsettings, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new ps0(str, tLObject, tL_error, passwordinputsettings, this, z, bArr));
+    }
 }

@@ -17,6 +17,8 @@
 
 package androidx.recyclerview.widget;
 
+import org.telegram.messenger.R;
+
 import static androidx.annotation.RestrictTo.Scope.LIBRARY_GROUP_PREFIX;
 import static androidx.core.view.ViewCompat.TYPE_NON_TOUCH;
 import static androidx.core.view.ViewCompat.TYPE_TOUCH;

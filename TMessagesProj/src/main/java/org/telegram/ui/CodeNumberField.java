@@ -1,5 +1,7 @@
 package org.telegram.ui;
 
+import org.telegram.messenger.R;
+
 import android.animation.ValueAnimator;
 import android.content.ClipData;
 import android.content.ClipDescription;

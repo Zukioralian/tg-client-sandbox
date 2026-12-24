@@ -802,4 +802,58 @@ public static void D0(org.telegram.ui.Gifts.AuctionJoinSheet p0, java.util.Array
         frameLayout.addView(hintView22, LayoutHelper.createFrame(-1, 100, 55));
         hintView22.show();
     }
+
+
+public static void w0(android.view.View p0) {
+        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$new$10(p0);
+    }
+
+
+public static void A0(android.view.View p0) {
+        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$new$8(p0);
+    }
+
+
+public static void l0(android.view.View p0) {
+        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$new$7(p0);
+    }
+
+
+public static void C0(android.view.View p0) {
+        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$new$9(p0);
+    }
+
+
+public static void n0(android.view.View p0) {
+        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$new$11(p0);
+    }
+
+
+public static void v0(android.view.View p0) {
+        org.telegram.ui.Gifts.AuctionJoinSheet.lambda$new$12(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$new$10(View view) {
+    }
+
+
+    public static /* synthetic */ void lambda$new$8(View view) {
+    }
+
+
+    public static /* synthetic */ void lambda$new$7(View view) {
+    }
+
+
+    public static /* synthetic */ void lambda$new$9(View view) {
+    }
+
+
+    public static /* synthetic */ void lambda$new$11(View view) {
+    }
+
+
+    public static /* synthetic */ void lambda$new$12(View view) {
+    }
 }

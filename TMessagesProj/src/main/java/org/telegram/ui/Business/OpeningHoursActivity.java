@@ -654,4 +654,35 @@ public static void f(org.telegram.ui.Business.OpeningHoursActivity p0) {
 public static void h(org.telegram.ui.Business.OpeningHoursActivity p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
         p0.fillItems(p1, p2);
     }
+
+
+public static void j(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.Business.OpeningHoursActivity p2) {
+        p2.lambda$processDone$1(p1, p0);
+    }
+
+
+public static void e(org.telegram.ui.Business.OpeningHoursActivity p0, org.telegram.ui.Components.UItem p1, android.view.View p2, int p3, float p4, float p5) {
+        p0.onClick(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$processDone$1(TLRPC.TL_error tL_error, TLObject tLObject) {
+        if (tL_error != null) {
+            this.doneButton.setLoading(false, true);
+            BulletinFactory.showError(tL_error);
+        } else {
+            if (tLObject instanceof TLRPC.TL_boolFalse) {
+                if (getContext() != null) {
+                    this.doneButton.setLoading(false, true);
+                    w80.w(BulletinFactory.of(this), R.string.UnknownError);
+                    return;
+                }
+                return;
+            }
+            if (this.isFinished || this.finishing) {
+                return;
+            }
+            finishFragment();
+        }
+    }
 }

@@ -3003,4 +3003,24 @@ public static void D(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
     public /* synthetic */ void lambda$initTransfer$20(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, TLRPC.TL_channels_editCreator tL_channels_editCreator, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) tL_error, (Object) inputCheckPasswordSRP, (Object) twoStepVerificationActivity, (Object) tL_channels_editCreator, (byte) 11));
     }
+
+
+    public static /* synthetic */ void lambda$setGuardBotImpl$11(AlertDialog[] alertDialogArr) {
+        alertDialogArr[0].dismiss();
+    }
+
+
+    public static /* synthetic */ void lambda$setGuardBotImpl$10(AlertDialog[] alertDialogArr) {
+        AndroidUtilities.runOnUIThread(new aw(alertDialogArr, (byte) 6));
+    }
+
+
+    public static /* synthetic */ void lambda$setGuardBotImpl$9(AlertDialog[] alertDialogArr) {
+        alertDialogArr[0].dismiss();
+    }
+
+
+    public static /* synthetic */ void lambda$setGuardBotImpl$12(AlertDialog[] alertDialogArr) {
+        AndroidUtilities.runOnUIThread(new aw(alertDialogArr, (byte) 7));
+    }
 }

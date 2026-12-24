@@ -26,6 +26,11 @@ import org.telegram.ui.ActionBar.SimpleTextView;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.spoilers.SpoilerEffect;
 import java.util.HashSet;
+import android.graphics.RectF;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.uh0;
+import org.telegram.ui.Opexgram.x93;
 
 public class ChatReplyContainer extends FrameLayout {
 
@@ -192,4 +197,9 @@ public class ChatReplyContainer extends FrameLayout {
         }
     }
 
+
+
+public static void a(org.telegram.ui.Components.ChatReplyContainer.Layout p0) {
+        org.telegram.ui.Components.ChatReplyContainer.lambda$switchLayouts$0(p0);
+    }
 }

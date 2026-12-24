@@ -10080,4 +10080,53 @@ public static void o3(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.V
     public static /* synthetic */ void lambda$createTimePickerDialog$114(BottomSheet[] bottomSheetArr, View view) {
         bottomSheetArr[0].lambda$new$0();
     }
+
+
+public static void R3(java.util.concurrent.atomic.AtomicBoolean p0, android.view.View p1) {
+        org.telegram.ui.Components.AlertsCreator.lambda$createBotLaunchAlert$57(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$createDeleteMessagesAlert$229(int[] iArr, int i, Runnable runnable, DialogInterface dialogInterface) {
+        for (int i2 : iArr) {
+            if (i2 != 0) {
+                ConnectionsManager.getInstance(i).cancelRequest(i2, true);
+            }
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+
+public static void Z0(android.content.Context p0, org.telegram.ui.ActionBar.AlertDialog p1) {
+        org.telegram.ui.Components.AlertsCreator.lambda$createBotLaunchAlert$55(p1, p0);
+    }
+
+
+public static void Q0(android.content.Context p0, org.telegram.ui.ActionBar.AlertDialog p1) {
+        org.telegram.ui.Components.AlertsCreator.lambda$createBotLaunchAlert$59(p1, p0);
+    }
+
+
+    public static /* synthetic */ void lambda$createBotLaunchAlert$57(AtomicBoolean atomicBoolean, View view) {
+        atomicBoolean.set(!atomicBoolean.get());
+        ((CheckBoxCell) view).setChecked(atomicBoolean.get(), true);
+    }
+
+
+    public static /* synthetic */ void lambda$createBotLaunchAlert$55(AlertDialog alertDialog, Context context) {
+        if (alertDialog != null) {
+            alertDialog.dismiss();
+        }
+        Browser.openUrl(context, LocaleController.getString(R.string.BotWebViewStartPermissionLink));
+    }
+
+
+    public static /* synthetic */ void lambda$createBotLaunchAlert$59(AlertDialog alertDialog, Context context) {
+        if (alertDialog != null) {
+            alertDialog.dismiss();
+        }
+        Browser.openUrl(context, LocaleController.getString(R.string.BotWebViewStartPermissionLink));
+    }
 }

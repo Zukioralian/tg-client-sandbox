@@ -51901,4 +51901,103 @@ public static void Q3(org.telegram.ui.ChatActivity p0, org.telegram.ui.ActionBar
             }
         }
     }
+
+
+public static void W0(android.view.View p0) {
+        org.telegram.ui.ChatActivity.lambda$updateGreetingLock$345(p0);
+    }
+
+
+    public void opexgramSendRound(String str, VideoEditedInfo videoEditedInfo, int i, long j, long j2) {
+        SendMessagesHelper.prepareSendingVideo(getAccountInstance(), str, videoEditedInfo, null, null, this.dialog_id, this.replyingMessageObject, getThreadMessage(), null, this.replyingQuote, null, i, null, true, 0, 0, false, false, null, getMessageChatSendParams(), j, j2, getSendMonoForumPeerId(), getSendMessageSuggestionParams());
+        afterMessageSend();
+    }
+
+
+public static void W7(org.telegram.ui.ChatActivity p0, java.util.ArrayList p1, int p2) {
+        p0.lambda$didReceivedNotification5$219(p1, p2);
+    }
+
+
+public static void Q6(org.telegram.ui.ChatActivity p0, org.telegram.messenger.MessageObject p1, boolean p2) {
+        p0.lambda$updateMessageAnimated$349(p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$processSelectedOption$387(AlertDialog[] alertDialogArr) {
+        try {
+            alertDialogArr[0].dismiss();
+        } catch (Throwable unused) {
+        }
+        alertDialogArr[0] = null;
+    }
+
+
+    public static /* synthetic */ void lambda$processSelectedOption$382(AlertDialog[] alertDialogArr) {
+        try {
+            alertDialogArr[0].dismiss();
+        } catch (Throwable unused) {
+        }
+        alertDialogArr[0] = null;
+    }
+
+
+    public static /* synthetic */ void lambda$updateGreetingLock$345(View view) {
+        BaseFragment lastFragment = LaunchActivity.getLastFragment();
+        if (lastFragment != null) {
+            lastFragment.presentFragment(new PremiumPreviewFragment("contact"));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification5$219(ArrayList arrayList, int i) {
+        replaceMessageObjects(arrayList, i, false);
+    }
+
+
+    public void lambda$updateMessageAnimated$349(MessageObject messageObject, boolean z) {
+        if (this.chatAdapter == null || this.fragmentView == null) {
+            return;
+        }
+        MessageObject.GroupedMessages groupedMessages = (MessageObject.GroupedMessages) this.groupedMessagesMap.f(messageObject.getGroupId());
+        if (groupedMessages != null) {
+            ChatListItemAnimator chatListItemAnimator = this.chatListItemAnimator;
+            if (chatListItemAnimator != null) {
+                chatListItemAnimator.groupWillChanged(groupedMessages);
+            }
+            for (int i = 0; i < groupedMessages.messages.size(); i++) {
+                groupedMessages.messages.get(i).forceUpdate = true;
+                if (z) {
+                    groupedMessages.messages.get(i).reactionsChanged = true;
+                }
+            }
+            this.chatAdapter.notifyDataSetChanged(true);
+            return;
+        }
+        MessageObject messageObject2 = this.messagesDict[0].get(messageObject.getId());
+        if (z) {
+            messageObject.forceUpdate = true;
+            messageObject.reactionsChanged = true;
+        }
+        if (!this.chatAdapter.isFiltered) {
+            int indexOf = this.messages.indexOf(messageObject2);
+            if (indexOf >= 0) {
+                ChatActivityAdapter chatActivityAdapter = this.chatAdapter;
+                chatActivityAdapter.notifyItemChanged(chatActivityAdapter.messagesStartRow + indexOf);
+                return;
+            }
+            return;
+        }
+        m33 m33Var = this.filteredMessagesDict;
+        MessageObject messageObject3 = m33Var != null ? (MessageObject) m33Var.f(messageObject.getId()) : null;
+        int indexOf2 = this.chatAdapter.filteredMessages.indexOf(messageObject3);
+        if (messageObject3 != null && z) {
+            messageObject3.forceUpdate = true;
+            messageObject3.reactionsChanged = true;
+        }
+        if (indexOf2 >= 0) {
+            ChatActivityAdapter chatActivityAdapter2 = this.chatAdapter;
+            chatActivityAdapter2.notifyItemChanged(chatActivityAdapter2.messagesStartRow + indexOf2);
+        }
+    }
 }

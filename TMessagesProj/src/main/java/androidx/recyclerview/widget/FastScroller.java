@@ -16,6 +16,8 @@
 
 package androidx.recyclerview.widget;
 
+import org.telegram.messenger.R;
+
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;

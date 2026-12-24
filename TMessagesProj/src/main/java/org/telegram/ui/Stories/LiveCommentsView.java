@@ -2245,4 +2245,65 @@ public class LiveCommentsView extends FrameLayout implements NotificationCenter.
             }
         }
     }
+
+
+public static void z(org.telegram.ui.Stories.StoryViewer p0, org.telegram.ui.Stories.LiveCommentsView.Message p1) {
+        org.telegram.ui.Stories.LiveCommentsView.lambda$new$1(p0, p1);
+    }
+
+
+public static void x(org.telegram.ui.Stories.LiveCommentsView p0, org.telegram.ui.Stories.LiveCommentsView.Message p1) {
+        p0.lambda$new$4(p1);
+    }
+
+
+public static void u(org.telegram.ui.Stories.LiveCommentsView p0, android.view.View p1) {
+        p0.lambda$new$6(p1);
+    }
+
+
+public static int y(org.telegram.tgnet.tl.TL_phone.groupCallDonor p0, org.telegram.tgnet.tl.TL_phone.groupCallDonor p1) {
+        return org.telegram.ui.Stories.LiveCommentsView.lambda$updateMessagesPlaces$18(p0, p1);
+    }
+
+
+public static void f(org.telegram.ui.Stories.LiveCommentsView p0, org.telegram.ui.Stories.LiveCommentsView.LiveCommentView p1) {
+        p0.lambda$new$2(p1);
+    }
+
+
+    public static /* synthetic */ void lambda$new$1(StoryViewer storyViewer, Message message) {
+        storyViewer.presentFragment(ProfileActivity.of(message.dialogId));
+    }
+
+
+    public /* synthetic */ void lambda$new$4(Message message) {
+        if (!isMe(message.dialogId)) {
+            openDeleteMessage(getContext(), message.dialogId, new m00(this, message, (byte) 3));
+            return;
+        }
+        TL_phone.deleteGroupCallMessages deletegroupcallmessages = new TL_phone.deleteGroupCallMessages();
+        deletegroupcallmessages.call = this.inputCall;
+        deletegroupcallmessages.messages.add(Integer.valueOf(message.id));
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(deletegroupcallmessages, null);
+        delete(message.id);
+    }
+
+
+    public /* synthetic */ void lambda$new$6(View view) {
+        setCollapsed(!this.collapsed, true);
+    }
+
+
+    public static /* synthetic */ int lambda$updateMessagesPlaces$18(TL_phone.groupCallDonor groupcalldonor, TL_phone.groupCallDonor groupcalldonor2) {
+        return (int) (groupcalldonor2.stars - groupcalldonor.stars);
+    }
+
+
+    public /* synthetic */ void lambda$new$2(LiveCommentView liveCommentView) {
+        AndroidUtilities.addToClipboard(liveCommentView.text);
+        if (AndroidUtilities.shouldShowClipboardToast()) {
+            Toast.makeText(getContext(), LocaleController.getString(R.string.TextCopied), 0).show();
+        }
+    }
 }

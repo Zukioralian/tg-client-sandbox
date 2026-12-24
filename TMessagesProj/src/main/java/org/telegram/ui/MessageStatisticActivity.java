@@ -91,6 +91,21 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.ui.Opexgram.o13;
 import org.telegram.ui.Opexgram.s23;
+import android.content.DialogInterface;
+import android.graphics.Paint;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.hr2;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.o72;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.ri;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.rv5;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.MessageStatisticActivity;
+import org.telegram.ui.StatisticActivity;
 
 public class MessageStatisticActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1305,5 +1320,29 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
             AndroidUtilities.runOnUIThread(new s23((Object) this, tLObject, (byte) 27));
         }
         AndroidUtilities.runOnUIThread(new o13((NotificationCenter.NotificationCenterDelegate) this, tL_error, (Object) chartData, (Object) str, (Object) tL_loadAsyncGraph, (byte) 5));
+    }
+
+
+public static void l(org.telegram.ui.MessageStatisticActivity p0, android.view.View p1) {
+        p0.lambda$createView$3(p1);
+    }
+
+
+    public /* synthetic */ void lambda$createView$3(View view) {
+        if (this.messageObject.isStory()) {
+            return;
+        }
+        if (getParentLayout().getFragmentStack().size() > 1) {
+            BaseFragment baseFragment = getParentLayout().getFragmentStack().get(getParentLayout().getFragmentStack().size() - 2);
+            if ((baseFragment instanceof ChatActivity) && ((ChatActivity) baseFragment).getCurrentChat().id == this.chatId) {
+                finishFragment();
+                return;
+            }
+        }
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", this.chatId);
+        bundle.putInt("message_id", this.messageId);
+        bundle.putBoolean("need_remove_previous_same_chat_activity", false);
+        presentFragment(new ChatActivity(bundle));
     }
 }

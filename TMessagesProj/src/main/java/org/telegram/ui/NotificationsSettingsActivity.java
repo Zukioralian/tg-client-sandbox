@@ -77,6 +77,13 @@ import java.util.HashSet;
 import java.util.Map;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Opexgram.j43;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Opexgram.b04;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.p8;
+import org.telegram.ui.Opexgram.pi1;
+import org.telegram.ui.ActionBar.INavigationLayout;
 
 public class NotificationsSettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1287,5 +1294,19 @@ public class NotificationsSettingsActivity extends BaseFragment implements Notif
 
         public /* synthetic */ void lambda$createView$5(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new j43(this, (byte) 25));
+    }
+
+
+public static void e(org.telegram.ui.NotificationsSettingsActivity p0, java.util.ArrayList p1, java.lang.Runnable p2) {
+        p0.lambda$loadExceptions$2(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$loadExceptions$2(java.util.ArrayList r29, java.lang.Runnable r30) {
+        /*
+            Method dump skipped, instructions count: 1003
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.NotificationsSettingsActivity.lambda$loadExceptions$2(java.util.ArrayList, java.lang.Runnable):void");
     }
 }

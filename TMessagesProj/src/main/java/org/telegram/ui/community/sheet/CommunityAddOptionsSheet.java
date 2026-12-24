@@ -32,6 +32,11 @@ import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.b0;
+import org.telegram.ui.Opexgram.d0;
+import org.telegram.ui.Opexgram.d7;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.x93;
 
 public class CommunityAddOptionsSheet extends BottomSheetWithRecyclerListView {
     private static final int ROW_ID_HIDDEN = 150;
@@ -184,5 +189,15 @@ public class CommunityAddOptionsSheet extends BottomSheetWithRecyclerListView {
             getString(isBot ? R.string.CommunityChatVisibilityHiddenBotInfo : R.string.CommunityChatVisibilityHiddenInfo)
         ).setChecked(isHidden));
         items.add(UItem.asShadow(6, getString(R.string.CommunityChatVisibilityCannotChange)));
+    }
+
+
+public static void l0(org.telegram.ui.community.sheet.CommunityAddOptionsSheet p0, org.telegram.messenger.Utilities.Callback p1, boolean p2) {
+        p0.lambda$apply$2(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$apply$2(Utilities.Callback callback, boolean z) {
+        apply(callback, z, false);
     }
 }

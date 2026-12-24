@@ -264,4 +264,9 @@ public class OpeningHoursDayActivity extends BaseFragment {
 public static void g(org.telegram.ui.Business.OpeningHoursDayActivity p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
         p0.fillItems(p1, p2);
     }
+
+
+public static void f(org.telegram.ui.Business.OpeningHoursDayActivity p0, org.telegram.ui.Components.UItem p1, android.view.View p2, int p3, float p4, float p5) {
+        p0.onClick(p1, p2, p3, p4, p5);
+    }
 }

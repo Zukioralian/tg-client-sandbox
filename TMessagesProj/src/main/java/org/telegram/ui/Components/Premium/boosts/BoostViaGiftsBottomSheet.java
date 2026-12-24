@@ -58,6 +58,15 @@ import java.util.List;
 import org.telegram.ui.Opexgram.zz;
 import org.telegram.ui.Opexgram.m;
 import org.telegram.ui.Opexgram.x93;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.d00;
+import org.telegram.ui.Opexgram.f0;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Components.ListView.AdapterWithDiffUtils;
+import org.telegram.ui.Components.Premium.boosts.SelectorBottomSheet;
 
 public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView implements SelectorBottomSheet.SelectedObjectsListener, NotificationCenter.NotificationCenterDelegate {
 
@@ -941,5 +950,27 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
 
         public /* synthetic */ void lambda$new$0() {
         AndroidUtilities.hideKeyboard(this.recyclerListView);
+    }
+
+
+    public /* synthetic */ void lambda$new$1(boolean z, int i, int i2) {
+        this.selectedEndDate = i * 1000;
+        updateRows(false, true);
+    }
+
+
+    public /* synthetic */ void lambda$new$3(int i) {
+        if (this.selectedBoostType == BoostTypeCell.TYPE_PREMIUM) {
+            this.selectedSliderIndex = i;
+        } else {
+            this.selectedStarsSliderIndex = i;
+        }
+        this.actionBtn.updateCounter(getSelectedSliderValueWithBoosts());
+        if (this.selectedBoostType == BoostTypeCell.TYPE_STARS) {
+            updateRows(true, true);
+        } else {
+            updateRows(false, false);
+        }
+        this.adapter.updateBoostCounter(getSelectedSliderValueWithBoosts());
     }
 }

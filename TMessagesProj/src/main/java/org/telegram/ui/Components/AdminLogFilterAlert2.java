@@ -26,6 +26,13 @@ import org.telegram.ui.Components.Premium.boosts.cells.selector.SelectorBtnCell;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.e7;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Components.BottomSheetWithRecyclerListView;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class AdminLogFilterAlert2 extends BottomSheetWithRecyclerListView {
 
@@ -429,5 +436,30 @@ public class AdminLogFilterAlert2 extends BottomSheetWithRecyclerListView {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void n0(org.telegram.ui.Components.AdminLogFilterAlert2 p0, android.view.View p1) {
+        p0.lambda$new$1(p1);
+    }
+
+
+    public void lambda$new$1(View view) {
+        TLRPC.TL_channelAdminLogEventsFilter tL_channelAdminLogEventsFilter = this.currentFilter;
+        if (tL_channelAdminLogEventsFilter.join && tL_channelAdminLogEventsFilter.leave && tL_channelAdminLogEventsFilter.edit_rank && tL_channelAdminLogEventsFilter.invite && tL_channelAdminLogEventsFilter.ban && tL_channelAdminLogEventsFilter.unban && tL_channelAdminLogEventsFilter.kick && tL_channelAdminLogEventsFilter.unkick && tL_channelAdminLogEventsFilter.promote && tL_channelAdminLogEventsFilter.demote && tL_channelAdminLogEventsFilter.info && tL_channelAdminLogEventsFilter.settings && tL_channelAdminLogEventsFilter.pinned && tL_channelAdminLogEventsFilter.edit && tL_channelAdminLogEventsFilter.delete && tL_channelAdminLogEventsFilter.group_call && tL_channelAdminLogEventsFilter.invites) {
+            this.currentFilter = null;
+        }
+        m33 m33Var = this.selectedAdmins;
+        if (m33Var != null && this.currentAdmins != null && m33Var.m() >= this.currentAdmins.size()) {
+            this.selectedAdmins = null;
+        }
+        AdminLogFilterAlertDelegate adminLogFilterAlertDelegate = this.delegate;
+        ((qb0) adminLogFilterAlertDelegate).a.lambda$createView$8(this.currentFilter, this.selectedAdmins);
+        lambda$new$0();
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view, int i, float f, float f2) {
+        onClick(this.adapter.getItem(i - 1), view, f);
     }
 }

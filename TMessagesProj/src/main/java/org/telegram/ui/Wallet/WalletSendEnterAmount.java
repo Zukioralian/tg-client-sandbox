@@ -2335,4 +2335,36 @@ public static void w(org.telegram.ui.Wallet.WalletSendEnterAmount p0, org.telegr
 public static void r(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         org.telegram.ui.Wallet.WalletSendEnterAmount.lambda$openAddCommentAlert$17(p0, p1);
     }
+
+
+public static void lambda$openAddCommentAlert$17(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        p0.dismiss();
+    }
+
+
+    public /* synthetic */ void lambda$openAddCommentAlert$18(EditTextBoldCursor editTextBoldCursor, CheckBoxCell checkBoxCell, AlertDialog alertDialog, int i) {
+        if (editTextBoldCursor.getText().toString().getBytes(StandardCharsets.UTF_8).length > 960) {
+            int i2 = -this.shakeDp;
+            this.shakeDp = i2;
+            AndroidUtilities.shakeViewSpring(editTextBoldCursor, i2);
+            return;
+        }
+        String trim = editTextBoldCursor.getText().toString().trim();
+        if (TextUtils.isEmpty(trim)) {
+            trim = null;
+        }
+        this.comment = trim;
+        this.comment_encrypted = !checkBoxCell.isChecked();
+        boolean isEmpty = TextUtils.isEmpty(this.comment);
+        TextView textView = this.commentView;
+        if (isEmpty) {
+            textView.setVisibility(8);
+        } else {
+            textView.setText(this.comment);
+            this.commentView.setVisibility(0);
+        }
+        updateCenterBottom();
+        alertDialog.dismiss();
+        loadFee();
+    }
 }

@@ -1,5 +1,7 @@
 package org.telegram.messenger;
 
+import org.telegram.messenger.R;
+
 import android.app.Activity;
 import android.appwidget.AppWidgetManager;
 import android.content.Context;

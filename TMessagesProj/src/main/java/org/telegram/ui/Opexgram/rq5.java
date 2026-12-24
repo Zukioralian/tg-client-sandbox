@@ -174,4 +174,9 @@ public abstract /* synthetic */ class rq5 {
             view.setVisibility(4);
         }
     }
+
+
+    public static void x(String str, int i, Object[] objArr, AlertDialog.Builder builder) {
+        builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(str, i, objArr)));
+    }
 }

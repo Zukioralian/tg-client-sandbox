@@ -53,6 +53,10 @@ import org.telegram.ui.FilteredSearchView;
 import org.telegram.ui.GradientClip;
 
 import java.io.File;
+import org.telegram.ui.Opexgram.wl;
+import org.telegram.ui.Opexgram.x93;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
 public class AudioPlayerCell extends FrameLayout implements DownloadController.FileDownloadProgressListener, Theme.Colorable {
 
@@ -524,5 +528,14 @@ public class AudioPlayerCell extends FrameLayout implements DownloadController.F
 
     private int getThemedColor(int key) {
         return Theme.getColor(key, resourcesProvider);
+    }
+
+
+public static void a(android.view.View p0) {
+        org.telegram.ui.Cells.AudioPlayerCell.lambda$new$0(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$new$0(View view) {
     }
 }

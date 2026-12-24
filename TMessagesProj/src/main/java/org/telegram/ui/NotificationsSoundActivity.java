@@ -73,6 +73,15 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import android.os.Parcelable;
+import org.telegram.ui.Opexgram.h12;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xx3;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.SimpleActionBar;
 
 public class NotificationsSoundActivity extends BaseFragment implements ChatAttachAlertDocumentLayout.DocumentSelectActivityDelegate, NotificationCenter.NotificationCenterDelegate {
 
@@ -1085,5 +1094,20 @@ public class NotificationsSoundActivity extends BaseFragment implements ChatAtta
     @Override
     protected RecyclerListView getListViewForSimpleGlass() {
         return listView;
+    }
+
+
+public static boolean f(org.telegram.ui.NotificationsSoundActivity p0, android.view.View p1, int p2) {
+        return p0.lambda$createView$1(p1, p2);
+    }
+
+
+    public /* synthetic */ boolean lambda$createView$1(View view, int i) {
+        if (view instanceof ToneCell) {
+            ToneCell toneCell = (ToneCell) view;
+            checkSelection(toneCell.tone);
+            toneCell.performHapticFeedback(0);
+        }
+        return false;
     }
 }

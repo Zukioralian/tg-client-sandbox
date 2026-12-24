@@ -6404,4 +6404,39 @@ public static void m1(boolean p0, int p1, java.lang.String p2, org.telegram.mess
         imageReceiver.setAutoRepeat(0);
         imageReceiver.setImage(ImageLocation.getForDocument(document), "160_160_nr", ImageLocation.getForDocument(closestPhotoSizeWithSize, document), "160_160", svgThumb, document.size, "tgs", tL_messages_stickerSet, 1);
     }
+
+
+public static void R0(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.ActionBar.BottomSheet[] p2, org.telegram.ui.ActionBar.Theme.ResourcesProvider p3, int p4, org.telegram.tgnet.TLRPC.TL_messages_checkChatInvite p5) {
+        org.telegram.ui.Stars.StarsIntroActivity.lambda$showSubscriptionSheet$83(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$showSubscriptionSheet$83(ButtonWithCounterView buttonWithCounterView, TLObject tLObject, BottomSheet[] bottomSheetArr, Theme.ResourcesProvider resourcesProvider, final int i, TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite) {
+        buttonWithCounterView.setLoading(false);
+        if (!(tLObject instanceof TLRPC.ChatInvite)) {
+            BulletinFactory.of(bottomSheetArr[0].topBulletinContainer, resourcesProvider).createErrorBulletin(LocaleController.getString(R.string.LinkHashExpired)).show(false);
+            return;
+        }
+        TLRPC.ChatInvite chatInvite = (TLRPC.ChatInvite) tLObject;
+        TL_stars.TL_starsSubscriptionPricing tL_starsSubscriptionPricing = chatInvite.subscription_pricing;
+        if (tL_starsSubscriptionPricing == null) {
+            BulletinFactory.of(bottomSheetArr[0].topBulletinContainer, resourcesProvider).createErrorBulletin(LocaleController.getString(R.string.UnknownError)).show(false);
+        } else {
+            final long j = tL_starsSubscriptionPricing.amount;
+            StarsController.getInstance(i).subscribeTo(tL_messages_checkChatInvite.hash, chatInvite, new Utilities.Callback2() { // from class: c36
+                @Override // org.telegram.messenger.Utilities.Callback2
+                public final void run(Object obj, Object obj2) {
+                    StarsIntroActivity.lambda$showSubscriptionSheet$82(i, j, (String) obj, (Long) obj2);
+                }
+            });
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$showSubscriptionSheet$82(int i, long j, String str, Long l) {
+        if (!"paid".equals(str) || l.longValue() == 0) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(new pq0((Object) l, i, j, (byte) 9));
+    }
 }

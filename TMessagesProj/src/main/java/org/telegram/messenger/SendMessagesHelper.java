@@ -13088,4 +13088,82 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         }
         AndroidUtilities.runOnUIThread(new fl5(this, str, runnable, (byte) 5));
     }
+
+
+    public /* synthetic */ void lambda$requestUrlAuth$40(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, ChatActivity chatActivity, String str, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new i80((Object) this, (Object) tLObject, (Object) tL_messages_requestUrlAuth, (Object) chatActivity, (Object) str, z, (byte) 12));
+    }
+
+
+    public /* synthetic */ void lambda$sendEditRichMessageRequest$29(boolean z, final MessageObject messageObject, TLRPC.TL_messages_editMessage tL_messages_editMessage, BaseFragment baseFragment, TLObject tLObject, TLRPC.TL_error tL_error) {
+        final byte b = 1;
+        if (tL_error == null) {
+            if (z && messageObject != null) {
+                messageObject.richCheckboxEcho = true;
+            }
+            final byte b2 = 0;
+            getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            AndroidUtilities.runOnUIThread(new Runnable(this) { // from class: qq5
+                public final /* synthetic */ SendMessagesHelper b;
+
+                {
+                    this.b = this;
+                }
+
+                @Override // java.lang.Runnable
+                public final void run() {
+                    byte b3 = b2;
+                    MessageObject messageObject2 = messageObject;
+                    SendMessagesHelper sendMessagesHelper = this.b;
+                    switch (b3) {
+                        case 0:
+                            sendMessagesHelper.lambda$sendEditRichMessageRequest$25(messageObject2);
+                            break;
+                        default:
+                            sendMessagesHelper.lambda$sendEditRichMessageRequest$27(messageObject2);
+                            break;
+                    }
+                }
+            });
+            return;
+        }
+        if (FileRefController.isFileRefError(tL_error.text) && requestRichMessageFileReference(messageObject, tL_messages_editMessage, tL_error.text, new my((Object) this, (Object) tL_messages_editMessage, (Object) messageObject, (Object) baseFragment, z, (byte) 16))) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(new Runnable(this) { // from class: qq5
+            public final /* synthetic */ SendMessagesHelper b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b;
+                MessageObject messageObject2 = messageObject;
+                SendMessagesHelper sendMessagesHelper = this.b;
+                switch (b3) {
+                    case 0:
+                        sendMessagesHelper.lambda$sendEditRichMessageRequest$25(messageObject2);
+                        break;
+                    default:
+                        sendMessagesHelper.lambda$sendEditRichMessageRequest$27(messageObject2);
+                        break;
+                }
+            }
+        });
+        if (baseFragment != null) {
+            AndroidUtilities.runOnUIThread(new qo5(this, tL_error, baseFragment, tL_messages_editMessage, (byte) 1));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$sendEditRichMessageRequest$27(MessageObject messageObject) {
+        onRichEditFinished(messageObject, true);
+    }
+
+
+    public /* synthetic */ void lambda$sendEditRichMessageRequest$25(MessageObject messageObject) {
+        onRichEditFinished(messageObject, false);
+    }
 }

@@ -8,6 +8,8 @@
 
 package org.telegram.messenger;
 
+import org.telegram.messenger.R;
+
 import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;

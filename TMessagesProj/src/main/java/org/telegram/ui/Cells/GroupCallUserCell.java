@@ -55,6 +55,12 @@ import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.Components.WaveDrawable;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o72;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Cells.GroupCallUserCell;
 
 public class GroupCallUserCell extends FrameLayout implements Theme.Colorable {
 
@@ -1141,5 +1147,14 @@ public class GroupCallUserCell extends FrameLayout implements Theme.Colorable {
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void c(org.telegram.ui.Cells.GroupCallUserCell p0, android.view.View p1) {
+        p0.lambda$new$5(p1);
+    }
+
+
+    public void lambda$new$5(GroupCallUserCell groupCallUserCell) {
     }
 }

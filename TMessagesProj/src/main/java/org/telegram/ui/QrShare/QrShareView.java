@@ -7289,4 +7289,9 @@ public static void a(org.telegram.ui.QrShare.QrShareView p0, int p1, java.lang.S
         this.toastUntil = System.currentTimeMillis() + (str2 != null ? 4000 : 2800);
         invalidate();
     }
+
+
+    public static /* synthetic */ void lambda$buildCode$3(String str, Utilities.Callback callback) {
+        AndroidUtilities.runOnUIThread(new y15(callback, QrCodeLayer.build(str, AndroidUtilities.dp(240.0f)), (byte) 24));
+    }
 }

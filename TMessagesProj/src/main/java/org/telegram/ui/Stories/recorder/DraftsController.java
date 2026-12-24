@@ -30,6 +30,9 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import org.telegram.ui.Opexgram.d7;
+import org.telegram.ui.Opexgram.h12;
+import org.telegram.tgnet.Vector;
 
 public class DraftsController {
 
@@ -1072,5 +1075,99 @@ public class DraftsController {
                 }
             }
         }
+    }
+
+
+public static void a(org.telegram.messenger.MessagesStorage p0, boolean p1, org.telegram.messenger.Utilities.Callback p2) {
+        org.telegram.ui.Stories.recorder.DraftsController.lambda$loadInternal$1(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$loadInternal$1(org.telegram.messenger.MessagesStorage r8, boolean r9, org.telegram.messenger.Utilities.Callback r10) {
+        /*
+            java.lang.String r0 = "SELECT id, data, type FROM story_drafts WHERE type = "
+            java.util.ArrayList r1 = new java.util.ArrayList
+            r1.<init>()
+            r2 = 0
+            org.telegram.SQLite.SQLiteDatabase r8 = r8.getDatabase()     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            if (r8 != 0) goto Lf
+            return
+        Lf:
+            java.util.ArrayList r3 = new java.util.ArrayList     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            r3.<init>()     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            java.lang.StringBuilder r4 = new java.lang.StringBuilder     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            r4.<init>(r0)     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            if (r9 == 0) goto L1e
+            java.lang.String r9 = "2"
+            goto L20
+        L1e:
+            java.lang.String r9 = "0 OR type = 1"
+        L20:
+            r4.append(r9)     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            java.lang.String r9 = " ORDER BY date DESC"
+            r4.append(r9)     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            java.lang.String r9 = r4.toString()     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            r0 = 0
+            java.lang.Object[] r4 = new java.lang.Object[r0]     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            org.telegram.SQLite.SQLiteCursor r2 = r8.queryFinalized(r9, r4)     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+        L33:
+            boolean r9 = r2.next()     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            if (r9 == 0) goto L5e
+            long r4 = r2.longValue(r0)     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            r9 = 1
+            org.telegram.tgnet.NativeByteBuffer r6 = r2.byteBufferValue(r9)     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            if (r6 == 0) goto L33
+            org.telegram.ui.Stories.recorder.DraftsController$StoryDraft r7 = new org.telegram.ui.Stories.recorder.DraftsController$StoryDraft     // Catch: java.lang.Exception -> L4f java.lang.Throwable -> La3
+            r7.<init>(r6, r9)     // Catch: java.lang.Exception -> L4f java.lang.Throwable -> La3
+            r7.id = r4     // Catch: java.lang.Exception -> L4f java.lang.Throwable -> La3
+            r1.add(r7)     // Catch: java.lang.Exception -> L4f java.lang.Throwable -> La3
+            goto L5a
+        L4f:
+            r9 = move-exception
+            org.telegram.messenger.FileLog.e(r9)     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            java.lang.Long r9 = java.lang.Long.valueOf(r4)     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            r3.add(r9)     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+        L5a:
+            r6.reuse()     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            goto L33
+        L5e:
+            r2.dispose()     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            int r9 = r3.size()     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            if (r9 <= 0) goto L96
+        L67:
+            int r9 = r3.size()     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            if (r0 >= r9) goto L96
+            java.lang.StringBuilder r9 = new java.lang.StringBuilder     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            r9.<init>()     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            java.lang.String r4 = "DELETE FROM story_drafts WHERE id = "
+            r9.append(r4)     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            java.lang.Object r4 = r3.get(r0)     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            r9.append(r4)     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            java.lang.String r9 = r9.toString()     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            org.telegram.SQLite.SQLitePreparedStatement r9 = r8.executeFast(r9)     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            org.telegram.SQLite.SQLitePreparedStatement r9 = r9.stepThis()     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            r9.dispose()     // Catch: java.lang.Exception -> L90 java.lang.Throwable -> La3
+            int r0 = r0 + 1
+            goto L67
+        L90:
+            r8 = move-exception
+            org.telegram.messenger.FileLog.e(r8)     // Catch: java.lang.Throwable -> La3
+            if (r2 == 0) goto L99
+        L96:
+            r2.dispose()
+        L99:
+            rz r8 = new rz
+            r9 = 2
+            r8.<init>(r10, r1, r9)
+            org.telegram.messenger.AndroidUtilities.runOnUIThread(r8)
+            return
+        La3:
+            r8 = move-exception
+            if (r2 == 0) goto La9
+            r2.dispose()
+        La9:
+            throw r8
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Stories.recorder.DraftsController.lambda$loadInternal$1(org.telegram.messenger.MessagesStorage, boolean, org.telegram.messenger.Utilities$Callback):void");
     }
 }

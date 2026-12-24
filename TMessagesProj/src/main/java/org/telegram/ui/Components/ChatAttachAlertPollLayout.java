@@ -3698,4 +3698,15 @@ public static void f() {
 
     public static /* synthetic */ void lambda$new$2() {
     }
+
+
+public static void D(org.telegram.ui.Components.ChatAttachAlertPollLayout p0) {
+        p0.lambda$openAttachMenuForOptions$27();
+    }
+
+
+    public /* synthetic */ void lambda$openAttachMenuForOptions$27() {
+        this.currentAttachAlertIndex = -1;
+        this.currentAttachAlert = null;
+    }
 }

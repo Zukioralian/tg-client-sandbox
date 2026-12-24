@@ -40,6 +40,7 @@ import org.telegram.ui.VoIPFragment;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.f30;
 
 public class VoIPGroupNotification {
 
@@ -425,4 +426,11 @@ public class VoIPGroupNotification {
         }
     }
 
+
+
+    public static /* synthetic */ void lambda$decline$3(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TLRPC.Updates) {
+            MessagesController.getInstance(i).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        }
+    }
 }

@@ -1,5 +1,7 @@
 package org.telegram.ui.Wallet;
 
+import org.telegram.messenger.R;
+
 import static org.telegram.messenger.AndroidUtilities.dp;
 
 import android.animation.Animator;

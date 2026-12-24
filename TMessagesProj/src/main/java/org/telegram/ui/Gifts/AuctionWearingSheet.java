@@ -576,4 +576,70 @@ public class AuctionWearingSheet extends BottomSheetWithRecyclerListView impleme
 public static void p0(org.telegram.ui.Gifts.AuctionWearingSheet p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
         p0.fillItems(p1, p2);
     }
+
+
+public static void s0(android.view.View p0) {
+        org.telegram.ui.Gifts.AuctionWearingSheet.lambda$new$5(p0);
+    }
+
+
+public static void t0(android.view.View p0) {
+        org.telegram.ui.Gifts.AuctionWearingSheet.lambda$new$1(p0);
+    }
+
+
+public static void n0(android.view.View p0) {
+        org.telegram.ui.Gifts.AuctionWearingSheet.lambda$new$4(p0);
+    }
+
+
+public static void q0(android.view.View p0) {
+        org.telegram.ui.Gifts.AuctionWearingSheet.lambda$new$3(p0);
+    }
+
+
+public static void o0(android.view.View p0) {
+        org.telegram.ui.Gifts.AuctionWearingSheet.lambda$new$2(p0);
+    }
+
+
+public static void u0(org.telegram.ui.Gifts.AuctionWearingSheet p0, android.view.View p1) {
+        p0.lambda$new$8(p1);
+    }
+
+
+public static void v0(android.view.View p0) {
+        org.telegram.ui.Gifts.AuctionWearingSheet.lambda$new$0(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$new$5(View view) {
+    }
+
+
+    public static /* synthetic */ void lambda$new$1(View view) {
+    }
+
+
+    public static /* synthetic */ void lambda$new$4(View view) {
+    }
+
+
+    public static /* synthetic */ void lambda$new$3(View view) {
+    }
+
+
+    public static /* synthetic */ void lambda$new$2(View view) {
+    }
+
+
+    public /* synthetic */ void lambda$new$8(View view) {
+        lambda$new$0();
+    }
+
+
+    public void lambda$new$0() {
+        GiftAuctionController.getInstance(this.currentAccount).unsubscribeFromGiftAuction(this.giftId, this);
+        super.lambda$new$0();
+    }
 }

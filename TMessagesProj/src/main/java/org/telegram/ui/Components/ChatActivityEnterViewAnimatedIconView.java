@@ -12,6 +12,8 @@ import org.telegram.messenger.R;
 
 import java.util.HashMap;
 import java.util.Map;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.uh0;
 
 public class ChatActivityEnterViewAnimatedIconView extends RLottieImageView {
     private State currentState;
@@ -193,5 +195,15 @@ public class ChatActivityEnterViewAnimatedIconView extends RLottieImageView {
         KEYBOARD,
         SMILE,
         GIF
+    }
+
+
+public static void b(org.telegram.ui.Components.ChatActivityEnterViewAnimatedIconView p0) {
+        p0.lambda$setState$0();
+    }
+
+
+    public /* synthetic */ void lambda$setState$0() {
+        this.animatingState = null;
     }
 }

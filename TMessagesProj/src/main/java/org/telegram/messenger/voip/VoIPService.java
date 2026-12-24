@@ -6626,4 +6626,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             setParticipantsVolume();
         }
     }
+
+
+    public /* synthetic */ void lambda$onBroadcastStateChanged$18(ChatObject.Call call, NativeInstance nativeInstance) {
+        AndroidUtilities.runOnUIThread(new tx6(this, call, nativeInstance, (byte) 3));
+    }
 }

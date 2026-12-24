@@ -25035,4 +25035,18 @@ public static void o() {
 
     public static /* synthetic */ void lambda$setParentActivity$55() {
     }
+
+
+public static void C2(org.telegram.ui.PhotoViewer p0, android.graphics.Bitmap p1, org.telegram.ui.Opexgram.lv4 p2) {
+        p0.lambda$setParentActivity$54(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$setParentActivity$54(Bitmap bitmap, Runnable runnable) {
+        this.centerImage.setImageBitmap(bitmap);
+        this.cutOutBtn.setUndoCutState(true);
+        showStickerMode(true, true);
+        AndroidUtilities.cancelRunOnUIThread(runnable);
+        AndroidUtilities.runOnUIThread(runnable, 800L);
+    }
 }

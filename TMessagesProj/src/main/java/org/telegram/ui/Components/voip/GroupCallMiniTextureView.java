@@ -73,6 +73,18 @@ import org.telegram.messenger.voip.render.VoIPGlGenericDrawer;
 import org.webrtc.RendererCommon;
 
 import java.util.ArrayList;
+import android.graphics.RectF;
+import android.view.TextureView;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.o72;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.py1;
+import org.telegram.ui.Opexgram.rr1;
+import org.telegram.ui.Opexgram.xu0;
+import java.util.HashMap;
+import java.util.HashSet;
+import org.telegram.messenger.voip.render.TextureViewRenderer;
+import org.telegram.ui.Components.voip.GroupCallStatusIcon;
 
 @SuppressLint("ViewConstructor")
 public class GroupCallMiniTextureView extends FrameLayout implements GroupCallStatusIcon.Callback {
@@ -1858,5 +1870,32 @@ public class GroupCallMiniTextureView extends FrameLayout implements GroupCallSt
         flipAnimator.setDuration(400);
         flipAnimator.setInterpolator(CubicBezierInterpolator.DEFAULT);
         flipAnimator.start();
+    }
+
+
+public static void f(org.telegram.ui.Components.voip.GroupCallMiniTextureView p0, org.telegram.ui.Components.voip.GroupCallMiniTextureView p1, boolean p2) {
+        p0.lambda$updateAttachState$1(p2, p1);
+    }
+
+
+public static void b(org.telegram.ui.Components.voip.GroupCallMiniTextureView p0, android.view.View p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$updateAttachState$1(boolean z, View view) {
+        if (z) {
+            this.parentContainer.removeView(view);
+        }
+        view.setVisibility(8);
+        this.hideRunnable = null;
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view) {
+        if (VoIPService.getSharedInstance() != null) {
+            VoIPService.getSharedInstance().stopScreenCapture();
+        }
+        this.stopSharingTextView.animate().alpha(0.0f).scaleX(0.0f).scaleY(0.0f).setDuration(180L).start();
     }
 }

@@ -10068,4 +10068,15 @@ public class Theme {
     public static /* synthetic */ void lambda$checkCurrentRemoteTheme$7(ThemeAccent themeAccent, ThemeInfo themeInfo, TLRPC.TL_theme tL_theme, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new js5(tLObject, (Object) themeAccent, (Object) themeInfo, (TLObject) tL_theme, (byte) 21));
     }
+
+
+    public static boolean isCurrentThemeMonet() {
+        ThemeInfo themeInfo = currentTheme;
+        return themeInfo != null && themeInfo.isMonet();
+    }
+
+
+    public static /* synthetic */ void lambda$loadRemoteThemes$9(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new dt2(i, tLObject));
+    }
 }

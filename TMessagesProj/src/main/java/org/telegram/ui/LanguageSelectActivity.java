@@ -925,4 +925,18 @@ public class LanguageSelectActivity extends BaseFragment implements Notification
 public static void p(org.telegram.ui.LanguageSelectActivity p0, org.telegram.messenger.LocaleController.LocaleInfo p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         p0.lambda$createView$5(p1, p2, p3);
     }
+
+
+public static void n(org.telegram.ui.LanguageSelectActivity p0, org.telegram.ui.ActionBar.AlertDialog p1, boolean p2) {
+        p0.lambda$createView$1(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$createView$1(AlertDialog alertDialog, boolean z) {
+        alertDialog.dismiss();
+        if (z) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(new mr2(this, (byte) 2), 10L);
+    }
 }

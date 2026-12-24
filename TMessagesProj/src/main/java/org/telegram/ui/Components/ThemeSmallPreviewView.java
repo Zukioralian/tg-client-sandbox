@@ -851,4 +851,21 @@ public static void f(org.telegram.ui.Components.ThemeSmallPreviewView p0, org.te
     public /* synthetic */ void lambda$setItem$3(ChatThemeBottomSheet.ChatThemeItem chatThemeItem, int i) {
         AndroidUtilities.runOnUIThread(new x65((Object) this, (Object) chatThemeItem, i, (Object) SvgHelper.getBitmap(R.raw.default_pattern, AndroidUtilities.dp(120.0f), AndroidUtilities.dp(140.0f), -16777216, AndroidUtilities.density), (byte) 17));
     }
+
+
+    public /* synthetic */ void lambda$setItem$1(ChatThemeBottomSheet.ChatThemeItem chatThemeItem, TLRPC.WallPaper wallPaper, ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        Bitmap bitmap;
+        ImageReceiver.BitmapHolder bitmapSafe = imageReceiver.getBitmapSafe();
+        if (!z || bitmapSafe == null || (bitmap = bitmapSafe.bitmap) == null) {
+            return;
+        }
+        Drawable drawable = chatThemeItem.previewDrawable;
+        if (drawable instanceof MotionBackgroundDrawable) {
+            MotionBackgroundDrawable motionBackgroundDrawable = (MotionBackgroundDrawable) drawable;
+            TLRPC.WallPaperSettings wallPaperSettings = wallPaper.settings;
+            motionBackgroundDrawable.setPatternBitmap((wallPaperSettings == null || wallPaperSettings.intensity >= 0) ? 100 : -100, prescaleBitmap(bitmap), true);
+            motionBackgroundDrawable.setPatternColorFilter(this.patternColor);
+            invalidate();
+        }
+    }
 }

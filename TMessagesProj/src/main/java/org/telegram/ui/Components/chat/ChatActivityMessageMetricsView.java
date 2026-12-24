@@ -395,4 +395,9 @@ public static int c(org.telegram.ui.Components.chat.ChatActivityMessageMetricsVi
     public /* synthetic */ int lambda$albumLayout$3(MessageObject.GroupedMessages groupedMessages, MessageObject.GroupedMessages groupedMessages2) {
         return Integer.compare(lowestId(groupedMessages), lowestId(groupedMessages2));
     }
+
+
+public static void a(org.telegram.ui.Components.chat.ChatActivityMessageMetricsView p0) {
+        p0.tick();
+    }
 }
