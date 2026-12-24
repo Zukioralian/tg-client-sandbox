@@ -220,12 +220,7 @@ public class OnchainGiftSale {
                     org.telegram.messenger.MessageObject.addEntitiesToText(text, caption.entities, false, false, false, false);
                     sheet.tableView.addRow(getString(R.string.Message), org.telegram.messenger.Emoji.replaceEmoji(text, null, false));
                 }
-
-
-public static void z(org.telegram.tgnet.tl.TL_stars.StarGift p0, java.lang.CharSequence p1) {
-        org.telegram.ui.Gifts.OnchainGiftSale.lambda$showGlobalBulletin$36(p0, p1);
-    }
-} else {
+            } else {
                 sheet.tableView.addRow(getString(R.string.GiftOnchainRowYouReceive), name);
             }
             addAttributeRows(sheet, gift);
@@ -1074,5 +1069,9 @@ public static void E(org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique p0, java.l
             GramWallet.getInstance(i).onCollectibleReceived(tL_starGiftUnique.gift_address);
             showGlobalBulletin(tL_starGiftUnique, LocaleController.formatString(R.string.GiftOnchainBought, str));
         }
+    }
+
+    public static void z(org.telegram.tgnet.tl.TL_stars.StarGift p0, java.lang.CharSequence p1) {
+        org.telegram.ui.Gifts.OnchainGiftSale.lambda$showGlobalBulletin$36(p0, p1);
     }
 }

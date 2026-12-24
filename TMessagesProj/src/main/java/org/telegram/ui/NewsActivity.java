@@ -813,6 +813,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
         // search results that arrived after the last capture were missing from it.
         glassEngine.addScrolledView(list);
         return list;
+    }
 
 
 public static void u(org.telegram.ui.NewsActivity p0, org.telegram.ui.Components.UniversalRecyclerView p1) {
@@ -828,7 +829,6 @@ public static void q(org.telegram.ui.NewsActivity p0, org.telegram.tgnet.TLObjec
 public static void a0(org.telegram.ui.NewsActivity p0, org.telegram.ui.Stories.recorder.HintView2 p1) {
         p0.lambda$showSettingsSavedHint$36(p1);
     }
-}
 
     private View createEmptySearchView(Context context) {
         RLottieImageView sticker = new RLottieImageView(context);
