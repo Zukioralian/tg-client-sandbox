@@ -524,11 +524,12 @@ public class RtmpStreamActivity extends Dialog implements NotificationCenter.Not
         liveColorProgress = connected ? 1f : 0f;
         updateState();
 
+    }
+
 
 public static int s(java.util.function.IntSupplier p0, org.telegram.ui.ActionBar.Theme.ResourcesProvider p1, boolean p2) {
         return org.telegram.ui.RtmpStreamActivity.lambda$buttonColors$27(p0, p1, p2);
     }
-}
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
