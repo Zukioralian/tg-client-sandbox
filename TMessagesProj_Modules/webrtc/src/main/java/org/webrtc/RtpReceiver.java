@@ -82,7 +82,7 @@ public class RtpReceiver {
           });
       return;
     }
-    lifecycleLock.run(receiver -> lambda$SetObserver$4(observer, receiver));
+    lifecycleLock.run(receiver -> c(this, observer, receiver));
   }
 
   public static void c(RtpReceiver receiver, Observer observer, long j) {
