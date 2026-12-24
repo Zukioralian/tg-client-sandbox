@@ -140,4 +140,10 @@ public static void d(org.telegram.ui.Components.HashtagHistoryView p0, java.lang
 public static void b(org.telegram.ui.Components.HashtagHistoryView p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
         p0.fillItems(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$onLongClick$0(String str, AlertDialog alertDialog, int i) {
+        HashtagSearchController.getInstance(this.currentAccount).removeHashtagFromHistory(str);
+        update();
+    }
 }

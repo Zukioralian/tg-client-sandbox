@@ -2303,4 +2303,11 @@ public class StarsReactionsSheet extends BottomSheet implements NotificationCent
 public static void l0(org.telegram.ui.Stars.StarsReactionsSheet p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.lambda$checkVisibility$12(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$checkVisibility$12(TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            MessagesStorage.getInstance(this.currentAccount).putMessages(new ArrayList<>(Arrays.asList(this.messageObject.messageOwner)), true, true, true, 0, 0, 0L);
+        }
+    }
 }

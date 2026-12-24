@@ -1067,4 +1067,94 @@ public class CameraController implements MediaRecorder.OnInfoListener {
 public static void r(org.telegram.messenger.camera.CameraController p0, org.telegram.messenger.camera.CameraSession p1, java.lang.Runnable p2, android.graphics.SurfaceTexture p3, java.lang.Runnable p4) {
         p0.lambda$open$10(p1, p2, p3, p4);
     }
+
+
+public static int h(org.telegram.messenger.camera.Size p0, org.telegram.messenger.camera.Size p1) {
+        return org.telegram.messenger.camera.CameraController.lambda$initCamera$0(p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$open$10(CameraSession cameraSession, Runnable runnable, SurfaceTexture surfaceTexture, Runnable runnable2) {
+        CameraInfo cameraInfo = cameraSession.cameraInfo;
+        Camera camera = cameraInfo.camera;
+        if (camera == null) {
+            try {
+                Camera open = Camera.open(cameraInfo.cameraId);
+                cameraInfo.camera = open;
+                camera = open;
+            } catch (Exception e) {
+                cameraSession.cameraInfo.camera = null;
+                if (camera != null) {
+                    camera.release();
+                }
+                FileLog.e(e);
+                return;
+            }
+        }
+        camera.setErrorCallback(getErrorListener(cameraSession));
+        Camera.Parameters parameters = camera.getParameters();
+        List<String> supportedFlashModes = parameters.getSupportedFlashModes();
+        cameraSession.availableFlashModes.clear();
+        if (supportedFlashModes != null) {
+            for (int i = 0; i < supportedFlashModes.size(); i++) {
+                String str = supportedFlashModes.get(i);
+                if (str.equals("off") || str.equals("on") || str.equals(CallAudioDevice.NAME_AUTO)) {
+                    cameraSession.availableFlashModes.add(str);
+                }
+            }
+            if (TextUtils.equals(cameraSession.getCurrentFlashMode(), parameters.getFlashMode()) && cameraSession.availableFlashModes.contains(cameraSession.getCurrentFlashMode())) {
+                cameraSession.checkFlashMode(cameraSession.getCurrentFlashMode());
+            } else {
+                cameraSession.checkFlashMode(cameraSession.availableFlashModes.get(0));
+            }
+        }
+        if (runnable != null) {
+            runnable.run();
+        }
+        cameraSession.configurePhotoCamera();
+        camera.setPreviewTexture(surfaceTexture);
+        camera.startPreview();
+        if (runnable2 != null) {
+            AndroidUtilities.runOnUIThread(runnable2);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$initCamera$1() {
+        ArrayList<Runnable> arrayList;
+        this.loadingCameras = false;
+        this.cameraInitied = true;
+        if (!this.onFinishCameraInitRunnables.isEmpty()) {
+            int i = 0;
+            while (true) {
+                int size = this.onFinishCameraInitRunnables.size();
+                arrayList = this.onFinishCameraInitRunnables;
+                if (i >= size) {
+                    break;
+                }
+                arrayList.get(i).run();
+                i++;
+            }
+            arrayList.clear();
+        }
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.cameraInitied, new Object[0]);
+    }
+
+
+    public static /* synthetic */ int lambda$initCamera$0(Size size, Size size2) {
+        int i = size.mWidth;
+        int i2 = size2.mWidth;
+        if (i < i2) {
+            return 1;
+        }
+        if (i > i2) {
+            return -1;
+        }
+        int i3 = size.mHeight;
+        int i4 = size2.mHeight;
+        if (i3 < i4) {
+            return 1;
+        }
+        return i3 > i4 ? -1 : 0;
+    }
 }

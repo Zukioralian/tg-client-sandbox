@@ -173,6 +173,11 @@ import org.telegram.ui.Opexgram.na3;
 import org.telegram.ui.Opexgram.va3;
 import org.telegram.ui.Opexgram.wa3;
 import org.telegram.ui.Opexgram.jb3;
+import org.telegram.ui.Opexgram.j20;
+import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.q92;
+import org.telegram.ui.Opexgram.r62;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {
@@ -11509,5 +11514,21 @@ public class MediaDataController extends BaseController {
         TLRPC.TL_messages_getStickerSet tL_messages_getStickerSet = new TLRPC.TL_messages_getStickerSet();
         tL_messages_getStickerSet.stickerset = MessageObject.getInputStickerSet(message);
         getConnectionsManager().sendRequest(tL_messages_getStickerSet, new jb3(this, str, (byte) 0));
+    }
+
+
+    public /* synthetic */ void lambda$addRecentSticker$21(Object obj, TLRPC.TL_messages_faveSticker tL_messages_faveSticker, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null || !FileRefController.isFileRefError(tL_error.text) || obj == null) {
+            AndroidUtilities.runOnUIThread(new na3(this, (byte) 7));
+        } else {
+            getFileRefController().requestReference(obj, tL_messages_faveSticker);
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$loadStickers$92(Utilities.Callback callback, ArrayList arrayList) {
+        if (callback != null) {
+            callback.run(arrayList);
+        }
     }
 }

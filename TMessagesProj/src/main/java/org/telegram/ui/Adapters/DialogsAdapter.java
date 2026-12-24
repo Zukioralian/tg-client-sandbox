@@ -86,6 +86,16 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Objects;
+import androidx.car.app.hardware.info.EnergyProfile;
+import androidx.recyclerview.widget.q;
+import org.telegram.ui.Opexgram.hx6;
+import org.telegram.ui.Opexgram.i31;
+import org.telegram.ui.Opexgram.l;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.oj1;
+import org.telegram.ui.Opexgram.pj1;
+import org.telegram.ui.Opexgram.wa1;
+import org.telegram.ui.Adapters.DialogsAdapter;
 
 public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements DialogCell.DialogCellDelegate {
     public final static int VIEW_TYPE_DIALOG = 0,
@@ -1893,5 +1903,15 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
 
     protected void onOpenBot(TLRPC.User user) {
 
+    }
+
+
+public static void g(org.telegram.ui.Adapters.DialogsAdapter p0, org.telegram.ui.Opexgram.oj1 p1, java.lang.Runnable p2, java.util.ArrayList p3) {
+        p0.lambda$updateList$2(p1, p2, p3);
+    }
+
+
+    public void lambda$updateList$2(oj1 oj1Var, Runnable runnable, ArrayList arrayList) {
+        AndroidUtilities.runOnUIThread(new l((Object) this, (Object) runnable, (Object) arrayList, (Object) oi7.a(oj1Var, true), (byte) 29));
     }
 }

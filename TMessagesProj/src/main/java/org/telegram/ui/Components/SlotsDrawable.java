@@ -19,6 +19,9 @@ import java.io.File;
 import org.telegram.ui.Opexgram.b25;
 import org.telegram.ui.Opexgram.iw5;
 import org.telegram.ui.Opexgram.jw5;
+import org.telegram.ui.Opexgram.m11;
+import org.telegram.ui.Opexgram.r9;
+import java.lang.ref.WeakReference;
 
 public final class SlotsDrawable extends RLottieDiceDrawable {
 
@@ -491,6 +494,51 @@ public final class SlotsDrawable extends RLottieDiceDrawable {
             return;
         }
         this.secondNativePtr = this.secondLottieNatives[0];
+        DownloadController.getInstance(i).removeLoadingFileObserver(chatMessageCell);
+        scheduleNextGetFrame();
+        invalidateInternal();
+    }
+
+
+public static void x(org.telegram.ui.Components.SlotsDrawable p0, org.telegram.tgnet.TLRPC.TL_messages_stickerSet p1, int p2, org.telegram.messenger.MessageObject p3, org.telegram.ui.Cells.ChatMessageCell p4, boolean p5) {
+        p0.lambda$setDiceNumber$9(p1, p2, p3, p4, p5);
+    }
+
+
+public static void s(org.telegram.ui.Components.SlotsDrawable p0, int p1, org.telegram.ui.Cells.ChatMessageCell p2) {
+        p0.lambda$setBaseDice$3(p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$setBaseDice$1(TLRPC.Document document, int i, MessageObject messageObject, ChatMessageCell chatMessageCell, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        DownloadController.getInstance(i).addLoadingFileObserver(FileLoader.getAttachFileName(document), messageObject, chatMessageCell);
+        FileLoader.getInstance(i).loadFile(document, tL_messages_stickerSet, 1, 1);
+    }
+
+
+    public static /* synthetic */ void lambda$setDiceNumber$6(TLRPC.Document document, int i, MessageObject messageObject, ChatMessageCell chatMessageCell, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        DownloadController.getInstance(i).addLoadingFileObserver(FileLoader.getAttachFileName(document), messageObject, chatMessageCell);
+        FileLoader.getInstance(i).loadFile(document, tL_messages_stickerSet, 1, 1);
+    }
+
+
+    public /* synthetic */ void lambda$setDiceNumber$9(org.telegram.tgnet.TLRPC.TL_messages_stickerSet r17, int r18, org.telegram.messenger.MessageObject r19, org.telegram.ui.Cells.ChatMessageCell r20, boolean r21) {
+        /*
+            Method dump skipped, instructions count: 268
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Components.SlotsDrawable.lambda$setDiceNumber$9(org.telegram.tgnet.TLRPC$TL_messages_stickerSet, int, org.telegram.messenger.MessageObject, org.telegram.ui.Cells.ChatMessageCell, boolean):void");
+    }
+
+
+    public /* synthetic */ void lambda$setBaseDice$3(int i, ChatMessageCell chatMessageCell) {
+        this.loadingInBackground = false;
+        if (!this.secondLoadingInBackground && this.destroyAfterLoading) {
+            recycle(true);
+            return;
+        }
+        this.nativePtr = this.lottieNatives[0];
+        checkChoreographer();
         DownloadController.getInstance(i).removeLoadingFileObserver(chatMessageCell);
         scheduleNextGetFrame();
         invalidateInternal();

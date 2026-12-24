@@ -40,4 +40,9 @@ public class FfmpegAudioWaveformLoader {
 public static void a(org.telegram.ui.Stories.recorder.FfmpegAudioWaveformLoader p0) {
         p0.lambda$destroy$2();
     }
+
+
+    public /* synthetic */ void lambda$destroy$2() {
+        this.running = false;
+    }
 }

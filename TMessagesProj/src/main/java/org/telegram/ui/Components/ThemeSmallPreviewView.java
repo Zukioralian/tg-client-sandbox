@@ -57,6 +57,7 @@ import org.telegram.ui.Opexgram.h66;
 import org.telegram.ui.Opexgram.x65;
 import java.util.HashSet;
 import org.telegram.ui.Components.ChatThemeBottomSheet;
+import org.telegram.ui.Opexgram.f86;
 
 public class ThemeSmallPreviewView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -839,5 +840,15 @@ public class ThemeSmallPreviewView extends FrameLayout implements NotificationCe
             motionBackgroundDrawable.setPatternColorFilter(this.patternColor);
             invalidate();
         }
+    }
+
+
+public static void f(org.telegram.ui.Components.ThemeSmallPreviewView p0, org.telegram.ui.Components.ChatThemeBottomSheet.ChatThemeItem p1, int p2) {
+        p0.lambda$setItem$3(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$setItem$3(ChatThemeBottomSheet.ChatThemeItem chatThemeItem, int i) {
+        AndroidUtilities.runOnUIThread(new x65((Object) this, (Object) chatThemeItem, i, (Object) SvgHelper.getBitmap(R.raw.default_pattern, AndroidUtilities.dp(120.0f), AndroidUtilities.dp(140.0f), -16777216, AndroidUtilities.density), (byte) 17));
     }
 }

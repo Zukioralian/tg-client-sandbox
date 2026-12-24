@@ -496,4 +496,13 @@ public class NewsSettingsActivity extends UniversalFragment implements Notificat
 public static void m(org.telegram.tgnet.TLObject p0, int p1, org.telegram.tgnet.tl.TL_feed.TL_feed_setInterestCategories p2, org.telegram.messenger.Utilities.Callback p3) {
         org.telegram.ui.NewsSettingsActivity.lambda$onFragmentDestroy$12(p0, p1, p2, p3);
     }
+
+
+    public static /* synthetic */ void lambda$onFragmentDestroy$12(TLObject tLObject, int i, TL_feed.TL_feed_setInterestCategories tL_feed_setInterestCategories, Utilities.Callback callback) {
+        boolean z = tLObject instanceof TLRPC.TL_boolTrue;
+        if (z) {
+            NewsSettings.setSelectedInterests(i, tL_feed_setInterestCategories.category_ids);
+        }
+        callback.run(Boolean.valueOf(z));
+    }
 }

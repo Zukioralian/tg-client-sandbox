@@ -652,6 +652,10 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 import org.telegram.ui.Opexgram.r84;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 
 @SuppressWarnings("unchecked")
 public class ChatActivity extends BaseFragment implements
@@ -51290,6 +51294,185 @@ public static void H4() {
             r84Var2.notifyDataSetChanged();
             this.searchAiFound = 0;
             updateSearchCountText();
+        }
+    }
+
+
+public static int D3(org.telegram.messenger.MessageObject p0, org.telegram.messenger.MessageObject p1) {
+        return org.telegram.ui.ChatActivity.lambda$checkGroupMessagesOrder$452(p0, p1);
+    }
+
+
+public static int K2(org.telegram.messenger.MessageObject p0, org.telegram.messenger.MessageObject p1) {
+        return org.telegram.ui.ChatActivity.lambda$updateFilteredMessages$93(p0, p1);
+    }
+
+
+public static void P7(org.telegram.ui.ChatActivity p0, org.telegram.messenger.browser.Browser.Progress p1, org.telegram.tgnet.TLObject p2, org.telegram.messenger.Utilities.Callback p3) {
+        p0.lambda$didPressPhoneNumber$511(p1, p2, p3);
+    }
+
+
+public static void J3(org.telegram.messenger.MessagesStorage p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.ChatActivity p3) {
+        p3.lambda$loadLastUnreadMention$526(p1, p2, p0);
+    }
+
+
+public static void V1(org.telegram.ui.ChatActivity p0, org.telegram.ui.ActionBar.BaseFragment p1, org.telegram.messenger.MessageObject p2, org.telegram.ui.ActionBar.INavigationLayout p3) {
+        p0.lambda$migrateToNewChat$238(p1, p2, p3);
+    }
+
+
+public static int w5(org.telegram.messenger.MessageObject p0, org.telegram.messenger.MessageObject p1) {
+        return org.telegram.ui.ChatActivity.lambda$updateFilteredMessages$94(p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$didPressPhoneNumber$512(Browser.Progress progress, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.l((Object) this, (Object) progress, (Object) tLObject, (Object) callback, (byte) 15));
+    }
+
+
+    public /* synthetic */ void lambda$processSelectedOption$389(AlertDialog[] alertDialogArr, TLRPC.TL_messages_editMessage tL_messages_editMessage, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new aw(alertDialogArr, (byte) 3));
+        if (tL_error == null) {
+            getMessagesController().lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        } else {
+            AndroidUtilities.runOnUIThread(new wb0(this, tL_error, tL_messages_editMessage, (byte) 17));
+        }
+    }
+
+
+    public /* synthetic */ Boolean lambda$opexgramTranslate$354(MessageObject messageObject, ChatMessageCell chatMessageCell, URLSpan uRLSpan) {
+        didPressMessageUrl(uRLSpan, false, messageObject, chatMessageCell);
+        return Boolean.TRUE;
+    }
+
+
+    public /* synthetic */ void lambda$createMenu$312(Runnable runnable, long[] jArr, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.cancelRunOnUIThread(runnable);
+        this.selectedObject.messageOwner.voiceTranscriptionRated = true;
+        getMessagesStorage().updateMessageVoiceTranscriptionOpen(this.selectedObject.getDialogId(), this.selectedObject.getId(), this.selectedObject.messageOwner);
+        AndroidUtilities.runOnUIThread(new li0(this, (byte) 1), jArr[0] > 0 ? Math.max(0L, 300 - (SystemClock.elapsedRealtime() - jArr[0])) : 0L);
+    }
+
+
+public static int P5(java.lang.Integer p0, java.lang.Integer p1) {
+        return org.telegram.ui.ChatActivity.lambda$didReceivedNotification5$220(p0, p1);
+    }
+
+
+public static void Y6(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.TL_messageMediaWebPage p1, org.telegram.tgnet.TLRPC.TL_webPageAttributeStory p2, org.telegram.messenger.Utilities.Callback2 p3) {
+        p0.lambda$requestLinkPreview$167(p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$didPressReaction$519() {
+    }
+
+
+    public static /* synthetic */ void lambda$createMenu$298() {
+    }
+
+
+    public static /* synthetic */ void lambda$didPressPhoneNumber$497(Utilities.Callback callback) {
+        callback.run(Boolean.FALSE);
+    }
+
+
+    public static /* synthetic */ int lambda$checkGroupMessagesOrder$452(MessageObject messageObject, MessageObject messageObject2) {
+        return messageObject2.getId() - messageObject.getId();
+    }
+
+
+    public static /* synthetic */ int lambda$updateFilteredMessages$93(MessageObject messageObject, MessageObject messageObject2) {
+        return messageObject.getId() - messageObject2.getId();
+    }
+
+
+    public /* synthetic */ void lambda$didPressPhoneNumber$511(Browser.Progress progress, TLObject tLObject, Utilities.Callback callback) {
+        TLRPC.User user;
+        progress.end();
+        if (tLObject instanceof TLRPC.TL_contacts_resolvedPeer) {
+            TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
+            getMessagesController().putUsers(tL_contacts_resolvedPeer.users, false);
+            getMessagesController().putChats(tL_contacts_resolvedPeer.chats, false);
+            long peerDialogId = DialogObject.getPeerDialogId(tL_contacts_resolvedPeer.peer);
+            if (peerDialogId >= 0) {
+                user = getMessagesController().getUser(Long.valueOf(peerDialogId));
+                callback.run(user);
+            }
+        }
+        user = null;
+        callback.run(user);
+    }
+
+
+    public /* synthetic */ void lambda$loadLastUnreadMention$526(TLObject tLObject, TLRPC.TL_error tL_error, MessagesStorage messagesStorage) {
+        TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+        if (tL_error == null && !messages_messages.messages.isEmpty()) {
+            int i = messages_messages.messages.get(0).id;
+            MessageObject messageObject = this.messagesDict[0].get(i);
+            messagesStorage.markMessageAsMention(this.dialog_id, i);
+            if (messageObject != null) {
+                TLRPC.Message message = messageObject.messageOwner;
+                message.media_unread = true;
+                message.mentioned = true;
+            }
+            scrollToMessageId(i, 0, false, 0, true, 0);
+            return;
+        }
+        if (messages_messages != null) {
+            this.newMentionsCount = messages_messages.count;
+        } else {
+            this.newMentionsCount = 0;
+        }
+        messagesStorage.resetMentionsCount(this.dialog_id, getTopicId(), this.newMentionsCount);
+        int i2 = this.newMentionsCount;
+        if (i2 == 0) {
+            this.hasAllMentionsLocal = true;
+            showMentionDownButton(false, true);
+        } else {
+            this.sideControlsButtonsLayout.setButtonCount(2, i2, true);
+            loadLastUnreadMention();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$migrateToNewChat$238(BaseFragment baseFragment, MessageObject messageObject, INavigationLayout iNavigationLayout) {
+        if (baseFragment instanceof NotificationCenter.NotificationCenterDelegate) {
+            getNotificationCenter().removeObserver((NotificationCenter.NotificationCenterDelegate) baseFragment, NotificationCenter.closeChats);
+        }
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.closeChats, new Object[0]);
+        Bundle bundle = new Bundle();
+        bundle.putLong("chat_id", messageObject.messageOwner.action.channel_id);
+        iNavigationLayout.addFragmentToStack(new ChatActivity(bundle), iNavigationLayout.getFragmentStack().size() - 1);
+        baseFragment.finishFragment();
+    }
+
+
+    public static /* synthetic */ int lambda$updateFilteredMessages$94(MessageObject messageObject, MessageObject messageObject2) {
+        return messageObject2.getId() - messageObject.getId();
+    }
+
+
+    public static /* synthetic */ int lambda$didReceivedNotification5$220(Integer num, Integer num2) {
+        return num2.compareTo(num);
+    }
+
+
+    public /* synthetic */ void lambda$requestLinkPreview$167(TLRPC.TL_messageMediaWebPage tL_messageMediaWebPage, TLRPC.TL_webPageAttributeStory tL_webPageAttributeStory, Utilities.Callback2 callback2) {
+        try {
+            m33 m33Var = new m33();
+            TLRPC.TL_message tL_message = new TLRPC.TL_message();
+            tL_message.message = "";
+            tL_message.id = 0;
+            tL_message.media = tL_messageMediaWebPage;
+            ArrayList arrayList = new ArrayList();
+            arrayList.add(new MessageObject(this.currentAccount, tL_message, false, false));
+            m33Var.k(DialogObject.getPeerDialogId(tL_webPageAttributeStory.peer), arrayList);
+            getMessagesController().getStoriesController().getStoriesStorage().fillMessagesWithStories(m33Var, new zc0(m33Var, callback2, (byte) 18), this.classGuid, false, null);
+        } catch (Exception unused) {
         }
     }
 }

@@ -42,6 +42,10 @@ import org.telegram.ui.Stars.StarsIntroActivity;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import androidx.car.app.navigation.model.Maneuver;
+import androidx.recyclerview.widget.q;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.z4;
 
 public class BoostAdapter extends AdapterWithDiffUtils {
 
@@ -608,5 +612,16 @@ public class BoostAdapter extends AdapterWithDiffUtils {
             }
             return false;
         }
+    }
+
+
+public static void a(org.telegram.ui.Components.Premium.boosts.adapters.BoostAdapter p0, java.util.HashMap p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(HashMap hashMap) {
+        this.chatsParticipantsCount.clear();
+        this.chatsParticipantsCount.putAll(hashMap);
     }
 }

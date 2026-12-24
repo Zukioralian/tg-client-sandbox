@@ -157,6 +157,9 @@ import org.telegram.ui.Components.Paint.Views.PaintToolsView;
 import org.telegram.ui.Components.Paint.Views.PaintWeightChooserView;
 import org.telegram.ui.Components.TrendingStickersLayout;
 import org.telegram.ui.Opexgram.h30;
+import org.telegram.ui.Opexgram.bt1;
+import org.telegram.ui.Opexgram.ct1;
+import org.telegram.ui.Opexgram.dt1;
 
 public class LPhotoPaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPaintView, PaintToolsView.Delegate, EntityView.EntityViewDelegate, PaintTextOptionsView.Delegate, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, NotificationCenter.NotificationCenterDelegate {
     public PaintCancelView cancelButton;
@@ -4165,5 +4168,38 @@ public static void x0(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0,
 
 public static void S(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, org.telegram.ui.Components.Paint.Views.EntityView p1, android.view.View p2) {
         p0.lambda$showMenuForEntity$38(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$showMenuForEntity$38(EntityView entityView, View view) {
+        lambda$registerRemovalUndo$47(entityView);
+        ActionBarPopupWindow actionBarPopupWindow = this.popupWindow;
+        if (actionBarPopupWindow == null || !actionBarPopupWindow.isShowing()) {
+            return;
+        }
+        this.popupWindow.dismiss(true);
+    }
+
+
+    public /* synthetic */ void lambda$showMenuForEntity$40(EntityView entityView, View view) {
+        ((StickerView) entityView).mirror(true);
+        ActionBarPopupWindow actionBarPopupWindow = this.popupWindow;
+        if (actionBarPopupWindow == null || !actionBarPopupWindow.isShowing()) {
+            return;
+        }
+        this.popupWindow.dismiss(true);
+    }
+
+
+    public /* synthetic */ void lambda$showMenuForEntity$42(PhotoView photoView, View view) {
+        photoView.toggleSegmented(true);
+        if (photoView.isSegmented()) {
+            onSwitchSegmentedAnimation(photoView);
+        }
+        ActionBarPopupWindow actionBarPopupWindow = this.popupWindow;
+        if (actionBarPopupWindow == null || !actionBarPopupWindow.isShowing()) {
+            return;
+        }
+        this.popupWindow.dismiss(true);
     }
 }

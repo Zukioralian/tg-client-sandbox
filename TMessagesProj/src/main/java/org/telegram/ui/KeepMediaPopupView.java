@@ -357,4 +357,34 @@ public class KeepMediaPopupView extends ActionBarPopupWindow.ActionBarPopupWindo
 public static boolean j(org.telegram.ui.KeepMediaPopupView p0, org.telegram.ui.DialogsActivity p1, org.telegram.ui.DialogsActivity p2, java.util.ArrayList p3, java.lang.CharSequence p4, boolean p5, boolean p6, int p7, int p8, org.telegram.ui.TopicsFragment p9) {
         return p0.lambda$new$1(p1, p2, p3, p4, p5, p6, p7, p8, p9);
     }
+
+
+    public /* synthetic */ boolean lambda$new$1(final DialogsActivity dialogsActivity, DialogsActivity dialogsActivity2, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, TopicsFragment topicsFragment) {
+        CacheByChatsController.KeepMediaException keepMediaException = null;
+        int i3 = 0;
+        while (i3 < arrayList.size()) {
+            ArrayList<CacheByChatsController.KeepMediaException> arrayList2 = this.exceptions;
+            CacheByChatsController.KeepMediaException keepMediaException2 = new CacheByChatsController.KeepMediaException(((MessagesStorage.TopicKey) arrayList.get(i3)).dialogId, CacheByChatsController.KEEP_MEDIA_ONE_DAY);
+            arrayList2.add(keepMediaException2);
+            i3++;
+            keepMediaException = keepMediaException2;
+        }
+        this.cacheByChatsController.saveKeepMediaExceptions(this.currentType, this.exceptions);
+        Bundle bundle = new Bundle();
+        bundle.putInt(TeXSymbolParser.TYPE_ATTR, this.currentType);
+        CacheChatsExceptionsFragment cacheChatsExceptionsFragment = new CacheChatsExceptionsFragment(bundle) { // from class: org.telegram.ui.KeepMediaPopupView.1
+            @Override // org.telegram.ui.ActionBar.BaseFragment
+            public void onTransitionAnimationEnd(boolean z3, boolean z4) {
+                super.onTransitionAnimationEnd(z3, z4);
+                if (!z3 || z4) {
+                    return;
+                }
+                dialogsActivity.removeSelfFromStack();
+            }
+        };
+        cacheChatsExceptionsFragment.setExceptions(this.exceptions);
+        this.parentFragment.presentFragment(cacheChatsExceptionsFragment);
+        AndroidUtilities.runOnUIThread(new a70(cacheChatsExceptionsFragment, keepMediaException, (byte) 1), 150L);
+        return true;
+    }
 }

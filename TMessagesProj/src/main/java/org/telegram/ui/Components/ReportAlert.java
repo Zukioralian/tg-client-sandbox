@@ -155,6 +155,14 @@ public class ReportAlert extends BottomSheet {
         smoothKeyboardAnimationEnabled = true;
     }
 
+    public boolean lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
+        }
+        this.clearButton.background.callOnClick();
+        return true;
+    }
+
     protected void onSend(int type, String message) {
 
     }

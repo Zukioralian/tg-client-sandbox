@@ -97,6 +97,45 @@ import org.telegram.ui.Opexgram.m16;
 import org.telegram.ui.Opexgram.n15;
 import org.telegram.ui.Opexgram.qz;
 import org.telegram.ui.Opexgram.x93;
+import android.content.DialogInterface;
+import android.text.SpannableStringBuilder;
+import androidx.car.app.hardware.info.EnergyProfile;
+import org.telegram.ui.Opexgram.a7;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.bl0;
+import org.telegram.ui.Opexgram.c16;
+import org.telegram.ui.Opexgram.cx0;
+import org.telegram.ui.Opexgram.d4;
+import org.telegram.ui.Opexgram.fl5;
+import org.telegram.ui.Opexgram.gn3;
+import org.telegram.ui.Opexgram.h12;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.nb4;
+import org.telegram.ui.Opexgram.ni3;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oj5;
+import org.telegram.ui.Opexgram.p20;
+import org.telegram.ui.Opexgram.q65;
+import org.telegram.ui.Opexgram.qg5;
+import org.telegram.ui.Opexgram.rh1;
+import org.telegram.ui.Opexgram.rj;
+import org.telegram.ui.Opexgram.th1;
+import org.telegram.ui.Opexgram.u65;
+import org.telegram.ui.Opexgram.v65;
+import org.telegram.ui.Opexgram.v92;
+import org.telegram.ui.Opexgram.w15;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.y26;
+import org.telegram.ui.Opexgram.yj;
+import org.telegram.ui.Opexgram.z10;
+import java.lang.reflect.Array;
+import org.telegram.messenger.MediaDataController;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.Stars.StarsController;
+import org.telegram.ui.Stars.StarsIntroActivity;
 
 public class StarsController {
 
@@ -4800,5 +4839,92 @@ public class StarsController {
             this.postponedPaidMessages.remove(num);
         }
         runnable.run();
+    }
+
+
+    public static void lambda$buy$35(List list, Utilities.Callback2 callback2, TLRPC.TL_inputStorePaymentStarsTopup tL_inputStorePaymentStarsTopup, TL_stars.TL_starsTopupOption tL_starsTopupOption, Activity activity) {
+        if (list.isEmpty()) {
+            FileLog.d("StarsController.buy queryProductDetails done: no products");
+            AndroidUtilities.runOnUIThread(new b70(callback2, (byte) 13));
+            return;
+        }
+        boolean z = false;
+        n15 n15Var = (n15) list.get(0);
+        k15 a = n15Var.a();
+        if (a == null) {
+            FileLog.d("StarsController.buy queryProductDetails done: no details");
+            AndroidUtilities.runOnUIThread(new b70(callback2, (byte) 14));
+            return;
+        }
+        tL_inputStorePaymentStarsTopup.currency = a.c;
+        tL_inputStorePaymentStarsTopup.amount = (long) (Math.pow(10.0d, BillingController.getInstance().getCurrencyExp(tL_starsTopupOption.currency)) * (a.b / 1000000.0d));
+        BillingController.getInstance().addResultListener(n15Var.c, new yj(callback2, (byte) 20));
+        BillingController.getInstance().setOnCanceled(new b70(callback2, (byte) 15));
+        FileLog.d("StarsController.buy launchBillingFlow");
+        BillingController billingController = BillingController.getInstance();
+        AccountInstance accountInstance = AccountInstance.getInstance(UserConfig.selectedAccount);
+        ni3 ni3Var = new ni3((byte) 9, z);
+        ni3Var.I((n15) list.get(0));
+        billingController.launchBillingFlow(activity, accountInstance, tL_inputStorePaymentStarsTopup, Collections.singletonList(ni3Var.d()));
+    }
+
+
+public static void X(org.telegram.ui.Stars.StarsController p0, boolean p1, int p2) {
+        p0.lambda$beforeSendingMessage$152(p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$getStarGiftsCached$109(org.telegram.messenger.MessagesStorage r14, java.util.ArrayList r15, java.util.ArrayList r16, java.util.ArrayList r17, org.telegram.messenger.Utilities.Callback5 r18) {
+        /*
+            Method dump skipped, instructions count: 218
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Stars.StarsController.lambda$getStarGiftsCached$109(org.telegram.messenger.MessagesStorage, java.util.ArrayList, java.util.ArrayList, java.util.ArrayList, org.telegram.messenger.Utilities$Callback5):void");
+    }
+
+
+    public /* synthetic */ void lambda$payAfterConfirmed$89(boolean[] zArr, String str, TLRPC.ChatInvite chatInvite, Utilities.Callback2 callback2) {
+        zArr[0] = true;
+        payAfterConfirmed(str, chatInvite, new n7(callback2, (byte) 5));
+    }
+
+
+    public /* synthetic */ void lambda$getUserStarGift$145(AlertDialog alertDialog, TLObject tLObject, TL_stars.InputSavedStarGift inputSavedStarGift, Utilities.Callback callback) {
+        TL_stars.SavedStarGift savedStarGift;
+        alertDialog.dismiss();
+        if (tLObject instanceof TL_stars.TL_payments_savedStarGifts) {
+            TL_stars.TL_payments_savedStarGifts tL_payments_savedStarGifts = (TL_stars.TL_payments_savedStarGifts) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(tL_payments_savedStarGifts.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(tL_payments_savedStarGifts.chats, false);
+            for (int i = 0; i < tL_payments_savedStarGifts.gifts.size(); i++) {
+                savedStarGift = tL_payments_savedStarGifts.gifts.get(i);
+                if (((inputSavedStarGift instanceof TL_stars.TL_inputSavedStarGiftUser) && ((TL_stars.TL_inputSavedStarGiftUser) inputSavedStarGift).msg_id == savedStarGift.msg_id) || ((inputSavedStarGift instanceof TL_stars.TL_inputSavedStarGiftChat) && ((TL_stars.TL_inputSavedStarGiftChat) inputSavedStarGift).saved_id == savedStarGift.saved_id)) {
+                    break;
+                }
+            }
+        }
+        savedStarGift = null;
+        callback.run(savedStarGift);
+    }
+
+
+    public static /* synthetic */ void lambda$buyGift$47(n15 n15Var, kw kwVar, Utilities.Callback2 callback2, Activity activity, TLRPC.TL_inputStorePaymentStarsGift tL_inputStorePaymentStarsGift, List list, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new tz(tLObject, n15Var, kwVar, callback2, activity, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentStarsGift, list, tL_error, (byte) 8));
+    }
+
+
+    public static /* synthetic */ void lambda$buyGiveaway$60(n15 n15Var, kw kwVar, Utilities.Callback2 callback2, Activity activity, TLRPC.TL_inputStorePaymentStarsGiveaway tL_inputStorePaymentStarsGiveaway, List list, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new tz(tLObject, n15Var, kwVar, callback2, activity, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentStarsGiveaway, list, tL_error, (byte) 9));
+    }
+
+
+    public /* synthetic */ void lambda$beforeSendingMessage$152(boolean z, int i) {
+        if (z) {
+            this.sendingPaidMessagesIds.remove(Integer.valueOf(i));
+            Runnable remove = this.postponedPaidMessages.remove(Integer.valueOf(i));
+            if (remove != null) {
+                remove.run();
+            }
+        }
     }
 }

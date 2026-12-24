@@ -146,4 +146,14 @@ public class DictationAi {
 public static void a(org.telegram.ui.Dictation.DictationAi.Result p0) {
         org.telegram.ui.Dictation.DictationAi.lambda$apply$0(p0);
     }
+
+
+public static void c(org.telegram.ui.Dictation.DictationAi.Result p0, org.telegram.tgnet.TLRPC.TL_composedMessageWithAI p1) {
+        org.telegram.ui.Dictation.DictationAi.lambda$apply$2(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$apply$2(Result result, TLRPC.TL_composedMessageWithAI tL_composedMessageWithAI) {
+        result.done(tL_composedMessageWithAI.result_text.text, null);
+    }
 }

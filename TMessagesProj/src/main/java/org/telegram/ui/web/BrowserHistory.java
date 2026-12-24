@@ -198,4 +198,66 @@ public static void c() {
 public static void b() {
         org.telegram.ui.web.BrowserHistory.lambda$preloadHistory$1();
     }
+
+
+    public static /* synthetic */ void lambda$preloadHistory$1() {
+        ArrayList arrayList = new ArrayList();
+        LongSparseArray longSparseArray = new LongSparseArray();
+        try {
+            File historyFile = getHistoryFile();
+            if (historyFile.exists()) {
+                SerializedData serializedData = new SerializedData(historyFile);
+                long readInt64 = serializedData.readInt64(true);
+                for (long j = 0; j < readInt64; j++) {
+                    Entry entry = new Entry();
+                    entry.readParams(serializedData, true);
+                    arrayList.add(entry);
+                    longSparseArray.put(entry.id, entry);
+                }
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        AndroidUtilities.runOnUIThread(new v20(arrayList, longSparseArray, (byte) 7));
+    }
+
+
+    public static /* synthetic */ void lambda$saveHistory$2() {
+        try {
+            File historyFile = getHistoryFile();
+            if (!historyFile.exists()) {
+                historyFile.createNewFile();
+            }
+            long size = history.size();
+            SerializedData serializedData = new SerializedData(true);
+            serializedData.writeInt64(size);
+            ArrayList<Entry> arrayList = history;
+            int size2 = arrayList.size();
+            int i = 0;
+            int i2 = 0;
+            while (i2 < size2) {
+                Entry entry = arrayList.get(i2);
+                i2++;
+                entry.serializeToStream(serializedData);
+            }
+            SerializedData serializedData2 = new SerializedData(serializedData.length());
+            serializedData2.writeInt64(size);
+            ArrayList<Entry> arrayList2 = history;
+            int size3 = arrayList2.size();
+            while (i < size3) {
+                Entry entry2 = arrayList2.get(i);
+                i++;
+                entry2.serializeToStream(serializedData2);
+            }
+            try {
+                FileOutputStream fileOutputStream = new FileOutputStream(historyFile);
+                fileOutputStream.write(serializedData2.toByteArray());
+                fileOutputStream.close();
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        } catch (Exception e2) {
+            FileLog.e(e2);
+        }
+    }
 }

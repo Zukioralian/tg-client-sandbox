@@ -11059,4 +11059,19 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
 public static void w(org.telegram.ui.LoginActivity p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
         p0.lambda$createView$2(p1, p2, p3);
     }
+
+
+    public /* synthetic */ void lambda$createView$2(im1 im1Var, float f, float f2) {
+        PhoneNumberConfirmView phoneNumberConfirmView = this.phoneNumberConfirmView;
+        if (phoneNumberConfirmView != null) {
+            phoneNumberConfirmView.updateFabPosition();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$fillNextCodeParams$26(Bundle bundle, TLRPC.auth_SentCode auth_sentcode, Exception exc) {
+        String str = "PLAYINTEGRITY_EXCEPTION_" + errorString(exc);
+        FileLog.e("{" + str + "} Resend firebase sms because integrity threw error", exc);
+        resendCodeFromSafetyNet(bundle, auth_sentcode, str);
+    }
 }

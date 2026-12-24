@@ -2350,4 +2350,17 @@ public class NotificationsCustomSettingsActivity extends BaseFragment implements
 public static void t(org.telegram.ui.NotificationsCustomSettingsActivity p0, android.view.View p1, java.lang.String p2, int p3) {
         p0.lambda$createView$13(p1, p2, p3);
     }
+
+
+    public /* synthetic */ void lambda$createView$13(View view, String str, int i) {
+        if (!(view instanceof TextSettingsCell)) {
+            updateRows(true);
+            return;
+        }
+        String string = LocaleController.getString(this.vibrateLabels[Utilities.clamp(getNotificationsSettings().getInt(str, 0), this.vibrateLabels.length - 1, 0)]);
+        if (i >= 0 && i < this.items.size()) {
+            this.items.get(i).text2 = string;
+        }
+        ((TextSettingsCell) view).setTextAndValue(LocaleController.getString("Vibrate", R.string.Vibrate), string, true, true);
+    }
 }

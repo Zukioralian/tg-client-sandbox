@@ -1628,4 +1628,9 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
             this.avatarEditor.playAnimation();
         }
     }
+
+
+    public /* synthetic */ void lambda$checkUserName$23(String str, TLRPC.TL_channels_checkUsername tL_channels_checkUsername, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20((BaseFragment) this, str, tL_error, tLObject, (TLObject) tL_channels_checkUsername, (byte) 7));
+    }
 }

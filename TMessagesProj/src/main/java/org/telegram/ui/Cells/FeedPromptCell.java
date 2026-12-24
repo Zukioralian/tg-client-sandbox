@@ -862,4 +862,9 @@ public class FeedPromptCell extends ViewGroup implements NotificationCenter.Noti
 public static void g(org.telegram.ui.Cells.FeedPromptCell p0) {
         p0.lambda$bind$4();
     }
+
+
+    public /* synthetic */ void lambda$bind$4() {
+        apply(this.bound, false);
+    }
 }

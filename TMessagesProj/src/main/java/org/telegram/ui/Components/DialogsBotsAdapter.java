@@ -50,6 +50,8 @@ import org.telegram.ui.Opexgram.z4;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.DialogsBotsAdapter;
 import org.telegram.ui.Opexgram.th1;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.v9;
 
 public class DialogsBotsAdapter extends UniversalAdapter {
 
@@ -702,5 +704,37 @@ public static void j(org.telegram.ui.Components.DialogsBotsAdapter p0, int p1, o
             recyclerListView.scrollToPosition(0);
         }
         update(true);
+    }
+
+
+public static void m(org.telegram.ui.Components.DialogsBotsAdapter p0, org.telegram.ui.ActionBar.Theme.ResourcesProvider p1, android.content.Context p2) {
+        p0.lambda$new$2(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$new$2(Theme.ResourcesProvider resourcesProvider, final Context context) {
+        final AlertDialog[] alertDialogArr = new AlertDialog[1];
+        SpannableStringBuilder replaceTags = AndroidUtilities.replaceTags(AndroidUtilities.replaceLinks(LocaleController.getString(R.string.AppsTabInfoText), resourcesProvider, new aw(alertDialogArr, (byte) 8)));
+        Matcher matcher = Pattern.compile("@([a-zA-Z0-9_-]+)").matcher(replaceTags);
+        while (matcher.find()) {
+            final String group = matcher.group(1);
+            replaceTags.setSpan(new ClickableSpan() { // from class: org.telegram.ui.Components.DialogsBotsAdapter.1
+                @Override // android.text.style.ClickableSpan
+                public void onClick(View view) {
+                    AlertDialog alertDialog = alertDialogArr[0];
+                    if (alertDialog != null) {
+                        alertDialog.dismiss();
+                    }
+                    Browser.openUrl(context, "https://t.me/" + group);
+                }
+
+                @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+                public void updateDrawState(TextPaint textPaint) {
+                    super.updateDrawState(textPaint);
+                    textPaint.setUnderlineText(false);
+                }
+            }, matcher.start(), matcher.end(), 33);
+        }
+        alertDialogArr[0] = new AlertDialog.Builder(context, resourcesProvider).setTitle(LocaleController.getString(R.string.AppsTabInfoTitle)).setMessage(replaceTags).setPositiveButton(LocaleController.getString(R.string.AppsTabInfoButton), null).show();
     }
 }

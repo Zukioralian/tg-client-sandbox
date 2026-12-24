@@ -23,6 +23,14 @@ import org.telegram.ui.ProfileActivity;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import org.telegram.ui.Opexgram.ez;
+import org.telegram.ui.Opexgram.fa;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.tb;
+import org.telegram.ui.Opexgram.v92;
+import org.telegram.messenger.utils.PhotoUtilities;
+import org.telegram.tgnet.TLObject;
 
 public class PhotoUtilities {
 
@@ -232,5 +240,46 @@ public class PhotoUtilities {
                 avatarBig[0] = bigSize.location;
             }
         });
+    }
+
+
+public static void i(org.telegram.tgnet.TLObject p0, int p1, org.telegram.tgnet.TLRPC.PhotoSize p2, org.telegram.tgnet.TLRPC.PhotoSize p3, java.lang.Runnable p4, org.telegram.ui.ActionBar.INavigationLayout p5) {
+        org.telegram.messenger.utils.PhotoUtilities.lambda$setImageAsAvatar$1(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$setImageAsAvatar$1(TLObject tLObject, int i, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, Runnable runnable, INavigationLayout iNavigationLayout) {
+        if (tLObject instanceof TLRPC.TL_photos_photo) {
+            TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
+            MessagesController.getInstance(i).putUsers(tL_photos_photo.users, false);
+            TLRPC.User user = MessagesController.getInstance(i).getUser(Long.valueOf(UserConfig.getInstance(i).clientUserId));
+            TLRPC.Photo photo = tL_photos_photo.photo;
+            if (!(photo instanceof TLRPC.TL_photo) || user == null) {
+                return;
+            }
+            TLRPC.PhotoSize closestPhotoSizeWithSize = FileLoader.getClosestPhotoSizeWithSize(photo.sizes, 100);
+            TLRPC.PhotoSize closestPhotoSizeWithSize2 = FileLoader.getClosestPhotoSizeWithSize(tL_photos_photo.photo.sizes, 1000);
+            if (closestPhotoSizeWithSize != null && photoSize != null && photoSize.location != null) {
+                FileLoader.getInstance(i).getPathToAttach(photoSize.location, true).renameTo(FileLoader.getInstance(i).getPathToAttach(closestPhotoSizeWithSize, true));
+                StringBuilder sb = new StringBuilder();
+                sb.append(photoSize.location.volume_id);
+                sb.append("_");
+                String p = rq5.p(photoSize.location.local_id, "@50_50", sb);
+                StringBuilder sb2 = new StringBuilder();
+                sb2.append(closestPhotoSizeWithSize.location.volume_id);
+                sb2.append("_");
+                ImageLoader.getInstance().replaceImageInCache(p, rq5.p(closestPhotoSizeWithSize.location.local_id, "@50_50", sb2), ImageLocation.getForUser(i, user, 1), false);
+            }
+            if (closestPhotoSizeWithSize2 != null && photoSize2 != null && photoSize2.location != null) {
+                FileLoader.getInstance(i).getPathToAttach(photoSize2.location, true).renameTo(FileLoader.getInstance(i).getPathToAttach(closestPhotoSizeWithSize2, true));
+            }
+            applyPhotoToUser(tL_photos_photo.photo, user, false);
+            UserConfig.getInstance(i).setCurrentUser(user);
+            UserConfig.getInstance(i).saveConfig(true);
+            if (runnable != null) {
+                runnable.run();
+            }
+            BulletinFactory.of(iNavigationLayout.getLastFragment()).createUsersBulletin(Collections.singletonList(user), AndroidUtilities.replaceTags(LocaleController.getString(R.string.ApplyAvatarHintTitle)), AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.ApplyAvatarHint), new v92(i, (Object) iNavigationLayout, (byte) 20)), null).show();
+        }
     }
 }

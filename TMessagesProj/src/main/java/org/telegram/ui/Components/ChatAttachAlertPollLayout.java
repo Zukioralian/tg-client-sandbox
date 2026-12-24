@@ -3694,4 +3694,8 @@ public static void o(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, an
 public static void f() {
         org.telegram.ui.Components.ChatAttachAlertPollLayout.lambda$new$2();
     }
+
+
+    public static /* synthetic */ void lambda$new$2() {
+    }
 }

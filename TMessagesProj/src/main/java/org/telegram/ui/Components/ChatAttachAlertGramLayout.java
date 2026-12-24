@@ -1942,4 +1942,19 @@ public static boolean j(org.telegram.ui.Components.ChatAttachAlertGramLayout p0,
 public static void v(org.telegram.ui.Components.ChatAttachAlertGramLayout p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
         p0.lambda$startIntroAnimation$32(p1, p2, p3);
     }
+
+
+    public /* synthetic */ boolean lambda$new$9(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6 || !this.sendButton.isEnabled()) {
+            return false;
+        }
+        this.sendButton.performClick();
+        return true;
+    }
+
+
+    public /* synthetic */ void lambda$startIntroAnimation$32(im1 im1Var, float f, float f2) {
+        this.introProgress = f;
+        updateIntroGeometry();
+    }
 }

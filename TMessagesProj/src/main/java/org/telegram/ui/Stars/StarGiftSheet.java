@@ -215,6 +215,68 @@ import org.telegram.ui.Opexgram.q20;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.j72;
+import android.graphics.Bitmap;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.ui.Opexgram.bl0;
+import org.telegram.ui.Opexgram.cb;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.da;
+import org.telegram.ui.Opexgram.dr3;
+import org.telegram.ui.Opexgram.dt3;
+import org.telegram.ui.Opexgram.dw;
+import org.telegram.ui.Opexgram.ec;
+import org.telegram.ui.Opexgram.fl5;
+import org.telegram.ui.Opexgram.h05;
+import org.telegram.ui.Opexgram.i80;
+import org.telegram.ui.Opexgram.ic3;
+import org.telegram.ui.Opexgram.ii;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.iz5;
+import org.telegram.ui.Opexgram.jm5;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.n53;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oo;
+import org.telegram.ui.Opexgram.p06;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.pi1;
+import org.telegram.ui.Opexgram.q92;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.qg5;
+import org.telegram.ui.Opexgram.r10;
+import org.telegram.ui.Opexgram.rm0;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sk3;
+import org.telegram.ui.Opexgram.w;
+import org.telegram.ui.Opexgram.w15;
+import org.telegram.ui.Opexgram.w35;
+import org.telegram.ui.Opexgram.wa3;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z10;
+import java.io.Serializable;
+import java.lang.reflect.Array;
+import java.util.Calendar;
+import org.telegram.messenger.ChannelBoostsController;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Components.ForegroundColorSpanThemable;
+import org.telegram.ui.Gifts.OnchainSellPriceSheet;
+import org.telegram.ui.Stars.StarGiftPreviewSheet;
+import org.telegram.ui.Stars.StarGiftSheet;
+import org.telegram.ui.Stars.StarsController;
+import org.telegram.ui.Stars.StarsIntroActivity;
+import org.telegram.ui.Stars.StarsReactionsSheet;
+import org.telegram.ui.TopicsFragment;
+import org.telegram.ui.Wallet.OnchainGiftTransaction;
+import org.telegram.ui.Wallet.WalletEngine2;
 
 public class StarGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -12896,5 +12958,48 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
         public /* synthetic */ void lambda$new$0(View view) {
         toggleWalletDisplay();
+    }
+
+
+    public /* synthetic */ void lambda$show$130(TLRPC.TL_messageActionStarGift tL_messageActionStarGift, AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+        MessageObject messageObject;
+        if (tLObject instanceof TLRPC.messages_Messages) {
+            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(messages_messages.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(messages_messages.chats, false);
+            for (int i = 0; i < messages_messages.messages.size(); i++) {
+                TLRPC.Message message = messages_messages.messages.get(i);
+                if (message != null && !(message instanceof TLRPC.TL_messageEmpty) && message.id == tL_messageActionStarGift.upgrade_msg_id) {
+                    messageObject = new MessageObject(this.currentAccount, message, false, false);
+                    messageObject.setType();
+                    break;
+                }
+            }
+        }
+        messageObject = null;
+        if (messageObject != null) {
+            AndroidUtilities.runOnUIThread(new fl5(this, alertDialog, messageObject, (byte) 16));
+        } else {
+            AndroidUtilities.runOnUIThread(new z7(alertDialog, (byte) 7));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$onResellPressed$35(Browser.Progress progress, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tLObject instanceof TLRPC.Updates) {
+            MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+            AndroidUtilities.runOnUIThread(new fl5(this, progress, tL_starGiftUnique, (byte) 13));
+        } else if (tL_error != null) {
+            if (tL_error.text.startsWith("STARGIFT_RESELL_TOO_EARLY_")) {
+                AndroidUtilities.runOnUIThread(new dt3((Object) this, (Object) progress, Long.parseLong(tL_error.text.substring(26)), (byte) 18));
+            } else {
+                AndroidUtilities.runOnUIThread(new fl5(this, progress, tL_error, (byte) 14));
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$refreshWalletCollectibleGift$168(TL_wallet.nftItem nftitem, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new js5((Object) this, tLObject, (TLObject) nftitem, (Object) str, (byte) 4));
     }
 }

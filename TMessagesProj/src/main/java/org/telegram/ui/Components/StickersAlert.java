@@ -2955,4 +2955,36 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
 public static boolean N0(org.telegram.ui.ActionBar.AlertDialog.Builder p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
         return org.telegram.ui.Components.StickersAlert.lambda$showNameEnterAlert$37(p0, p1, p2, p3);
     }
+
+
+    public static /* synthetic */ boolean lambda$showNameEnterAlert$37(AlertDialog.Builder builder, TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 5) {
+            return false;
+        }
+        builder.create().getButton(-1).callOnClick();
+        return true;
+    }
+
+
+    public /* synthetic */ void lambda$checkUrlAvailable$45(String str, TLRPC.TL_error tL_error, TLObject tLObject, TextView textView) {
+        this.checkReqId = 0;
+        String str2 = this.lastCheckName;
+        if (str2 == null || !str2.equals(str)) {
+            return;
+        }
+        if (tL_error == null && (tLObject instanceof TLRPC.TL_boolTrue)) {
+            textView.setText(LocaleController.getString(R.string.ImportStickersLinkAvailable));
+            ThemeBind.textColor(textView, Theme.key_windowBackgroundWhiteGreenText, this.resourcesProvider);
+            this.lastNameAvailable = true;
+        } else {
+            textView.setText(LocaleController.getString(R.string.ImportStickersLinkTaken));
+            ThemeBind.textColor(textView, Theme.key_text_RedRegular, this.resourcesProvider);
+            this.lastNameAvailable = false;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$checkUrlAvailable$46(String str, TextView textView, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new v65(this, str, tL_error, tLObject, textView, (byte) 13));
+    }
 }

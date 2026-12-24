@@ -13,6 +13,9 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Emoji;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.spoilers.SpoilersTextView;
+import android.widget.TextView;
+import org.telegram.ui.Opexgram.oz0;
+import org.telegram.ui.Components.LinkSpanDrawable;
 
 // TextView with both Spoilers, Links and Emojis (not animated though)
 public class EffectsTextView extends SpoilersTextView {
@@ -149,5 +152,21 @@ public class EffectsTextView extends SpoilersTextView {
             canvas.restore();
         }
         super.onDraw(canvas);
+    }
+
+
+public static void e(org.telegram.ui.Components.EffectsTextView p0, org.telegram.ui.Components.LinkSpanDrawable p1, android.text.style.ClickableSpan p2) {
+        p0.lambda$onTouchEvent$0(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$onTouchEvent$0(LinkSpanDrawable linkSpanDrawable, ClickableSpan clickableSpan) {
+        LinkSpanDrawable.LinksTextView.OnLinkPress onLinkPress = this.onLongPressListener;
+        if (onLinkPress == null || this.pressedLink != linkSpanDrawable) {
+            return;
+        }
+        onLinkPress.run(clickableSpan);
+        this.pressedLink = null;
+        this.links.clear();
     }
 }

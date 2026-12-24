@@ -95,6 +95,20 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.hn2;
+import org.telegram.ui.Opexgram.j20;
+import org.telegram.ui.Opexgram.mn2;
+import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.tk0;
+import org.telegram.ui.Opexgram.ub0;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.ChangeUsernameActivity;
+import org.telegram.ui.ChatEditTypeActivity;
 
 public class ChatEditTypeActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1738,5 +1752,10 @@ public class ChatEditTypeActivity extends BaseFragment implements NotificationCe
         this.checkTextView.setText(LocaleController.getString(R.string.LinkInUse));
         this.checkTextView.setTextColorByKey(Theme.key_text_RedRegular);
         this.lastNameAvailable = false;
+    }
+
+
+    public /* synthetic */ void lambda$checkUserName$23(String str, TLRPC.TL_channels_checkUsername tL_channels_checkUsername, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20((BaseFragment) this, str, tL_error, tLObject, (TLObject) tL_channels_checkUsername, (byte) 10));
     }
 }

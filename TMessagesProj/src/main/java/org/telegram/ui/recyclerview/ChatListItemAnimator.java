@@ -51,6 +51,7 @@ import org.telegram.ui.Opexgram.wc1;
 import org.telegram.ui.Opexgram.xc1;
 import org.telegram.ui.Opexgram.y4;
 import org.telegram.ui.Opexgram.yc1;
+import androidx.recyclerview.widget.q;
 
 public class ChatListItemAnimator extends DefaultItemAnimator {
 
@@ -1775,6 +1776,16 @@ public static void i(org.telegram.ui.recyclerview.ChatListItemAnimator p0, andro
         } else {
             this.recyclerListView.invalidate();
         }
+    }
+
+
+public static int h(androidx.recyclerview.widget.q p0, androidx.recyclerview.widget.q p1) {
+        return org.telegram.ui.recyclerview.ChatListItemAnimator.lambda$runAlphaEnterTransition$1(p0, p1);
+    }
+
+
+    public static /* synthetic */ int lambda$runAlphaEnterTransition$1(q qVar, q qVar2) {
+        return qVar2.itemView.getTop() - qVar.itemView.getTop();
     }
 }
 

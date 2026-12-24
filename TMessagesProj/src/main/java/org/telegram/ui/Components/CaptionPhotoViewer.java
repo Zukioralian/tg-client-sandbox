@@ -35,6 +35,16 @@ import org.telegram.ui.Stories.DarkThemeResourceProvider;
 import org.telegram.ui.Stories.recorder.CaptionContainerView;
 import org.telegram.ui.Stories.recorder.HintView2;
 import org.telegram.ui.Opexgram.v8;
+import android.graphics.Rect;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.v20;
+import org.telegram.ui.Opexgram.z4;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.AnimatedTextView;
+import org.telegram.ui.Components.BlurringShader;
+import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
 
 public class CaptionPhotoViewer extends CaptionContainerView {
 
@@ -605,5 +615,24 @@ public class CaptionPhotoViewer extends CaptionContainerView {
             }
         }
         this.timerPopup.show();
+    }
+
+
+public static void w(org.telegram.ui.Components.CaptionPhotoViewer p0, java.lang.CharSequence p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$5() {
+        if (this.moveButtonExpanded) {
+            this.moveButtonExpanded = false;
+            invalidate();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$0(CharSequence charSequence) {
+        this.editText.setText(charSequence);
+        this.editText.setSelection(charSequence.length(), charSequence.length());
     }
 }

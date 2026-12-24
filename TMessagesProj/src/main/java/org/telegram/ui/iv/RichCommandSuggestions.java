@@ -127,4 +127,13 @@ public class RichCommandSuggestions {
 public static void b(org.telegram.ui.iv.RichCommandSuggestions p0) {
         p0.lambda$show$0();
     }
+
+
+    public /* synthetic */ void lambda$show$0() {
+        this.options = null;
+        this.content = null;
+        this.shown = null;
+        this.cell = null;
+        setBackgroundCell(null);
+    }
 }

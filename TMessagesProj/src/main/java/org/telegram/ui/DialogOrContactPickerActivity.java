@@ -750,4 +750,15 @@ public class DialogOrContactPickerActivity extends BaseFragment {
 public static void g(org.telegram.ui.DialogOrContactPickerActivity p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         p0.lambda$showBlockAlert$3(p1, p2, p3);
     }
+
+
+    public /* synthetic */ void lambda$showBlockAlert$3(TLRPC.User user, AlertDialog alertDialog, int i) {
+        if (MessagesController.isSupportUser(user)) {
+            AlertsCreator.showSimpleToast(this, LocaleController.getString(R.string.ErrorOccurred));
+        } else {
+            MessagesController.getInstance(this.currentAccount).blockPeer(user.id);
+            AlertsCreator.showSimpleToast(this, LocaleController.getString(R.string.UserBlocked));
+        }
+        finishFragment();
+    }
 }

@@ -372,4 +372,9 @@ public class RingtoneDataStore {
 public static void c(org.telegram.messenger.ringtone.RingtoneDataStore p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.lambda$loadUserRingtones$2(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$loadUserRingtones$2(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new w65(this, tLObject, (byte) 20));
+    }
 }

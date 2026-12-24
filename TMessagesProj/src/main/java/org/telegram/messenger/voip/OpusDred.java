@@ -431,4 +431,18 @@ public static void m(int p0) {
 public static void n(java.lang.Runnable p0) {
         org.telegram.messenger.voip.OpusDred.lambda$whenReadyForGroupCall$2(p0);
     }
+
+
+    public static /* synthetic */ void lambda$whenReadyForGroupCall$2(Runnable runnable) {
+        if (verifiedPath != null || !downloading) {
+            runnable.run();
+            return;
+        }
+        boolean[] zArr = new boolean[1];
+        Runnable[] runnableArr = new Runnable[1];
+        runnableArr[0] = new oh4((Object) zArr, (Object) runnableArr, (Object) r4, (Object) runnable, (byte) 3);
+        Runnable[] runnableArr2 = {new hp3(zArr, runnableArr, (byte) 1)};
+        waiters.add(runnableArr[0]);
+        AndroidUtilities.runOnUIThread(runnableArr2[0], GROUP_CALL_WAIT_MS);
+    }
 }

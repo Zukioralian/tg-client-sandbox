@@ -539,4 +539,14 @@ public static void r(int p0, org.telegram.messenger.Utilities.Callback p1, boole
 public static void s(int p0, org.telegram.ui.Components.ChatNotificationsPopupWrapper.Callback p1, boolean p2, int p3, int p4) {
         org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$new$5(p0, p1, p2, p3, p4);
     }
+
+
+    public static /* synthetic */ void lambda$new$5(int i, Callback callback, boolean z, int i2, int i3) {
+        AndroidUtilities.runOnUIThread(new bj(i2, i, (Object) callback, (byte) 1), 16L);
+    }
+
+
+    public static /* synthetic */ void lambda$addAsItemOptions$15(int i, Utilities.Callback callback, boolean z, int i2, int i3) {
+        AndroidUtilities.runOnUIThread(new bj(i2, i, (Object) callback, (byte) 2), 16L);
+    }
 }

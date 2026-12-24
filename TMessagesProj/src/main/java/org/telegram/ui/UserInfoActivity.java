@@ -63,6 +63,23 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Objects;
+import org.telegram.ui.Opexgram.gd4;
+import org.telegram.ui.Opexgram.ld4;
+import org.telegram.ui.Opexgram.li7;
+import org.telegram.ui.Opexgram.nb4;
+import org.telegram.ui.Opexgram.oj5;
+import org.telegram.ui.Opexgram.os6;
+import org.telegram.ui.Opexgram.ps6;
+import org.telegram.ui.Opexgram.qz;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.Cells.TextCell;
+import org.telegram.ui.SettingsActivity;
+import org.telegram.ui.UserInfoActivity;
 
 public class UserInfoActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -970,5 +987,10 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
 
         public /* synthetic */ void lambda$fillItems$2() {
         presentFragment(new PrivacyControlActivity(11));
+    }
+
+
+    public /* synthetic */ void lambda$processDone$7(TLObject tLObject, TL_account.TL_birthday tL_birthday, TLRPC.UserFull userFull, int[] iArr, ArrayList arrayList, TLObject tLObject2, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new tz((Object) this, tL_error, tLObject, (TLObject) tL_birthday, (Object) userFull, (Object) tLObject2, (Object) iArr, (Object) arrayList, (byte) 10));
     }
 }

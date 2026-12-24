@@ -2749,4 +2749,9 @@ public class PremiumPreviewFragment extends BaseFragment implements Notification
 public static void z(int p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ActionBar.BaseFragment p2, org.telegram.tgnet.TLRPC.TL_payments_assignPlayMarketTransaction p3) {
         org.telegram.ui.PremiumPreviewFragment.lambda$buyPremium$10(p0, p1, p2, p3);
     }
+
+
+    public static /* synthetic */ void lambda$buyPremium$10(int i, TLRPC.TL_error tL_error, BaseFragment baseFragment, TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction) {
+        AlertsCreator.processError(i, tL_error, baseFragment, tL_payments_assignPlayMarketTransaction, new Object[0]);
+    }
 }

@@ -22,6 +22,10 @@ import org.telegram.messenger.AndroidUtilities;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+import org.telegram.ui.Opexgram.a85;
+import org.telegram.ui.Opexgram.cv8;
+import org.telegram.ui.Opexgram.cx0;
+import org.telegram.ui.Opexgram.of4;
 
 public class SearchStateDrawable extends Drawable {
 
@@ -337,5 +341,16 @@ public class SearchStateDrawable extends Drawable {
     @Override
     public int getIntrinsicHeight() {
         return AndroidUtilities.dp(24);
+    }
+
+
+public static void a(org.telegram.ui.Components.SearchStateDrawable p0, int p1, boolean p2) {
+        p0.lambda$setIconState$0(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$setIconState$0(int i, boolean z) {
+        this.delaySetProgress = null;
+        setIconState(i, z, true);
     }
 }

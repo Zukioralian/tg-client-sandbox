@@ -52,6 +52,17 @@ import org.telegram.ui.Components.Text;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Collections;
+import android.media.MediaCrypto;
+import android.view.Surface;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.v65;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Stories.recorder.TimelineView;
 
 public class TimelineView extends View {
 
@@ -3205,5 +3216,134 @@ public class TimelineView extends View {
 
     public int getContentHeight() {
         return (int) (py + (videoTrack != null ? getVideoHeight() + dp(4) : 0) + (collageTracks.isEmpty() ? 0 : getCollageHeight() + dp(4)) + (hasRound ? getRoundHeight() + dp(4) : 0) + (hasAudio ? getAudioHeight() + dp(4) : 0) + py);
+    }
+
+
+    public /* synthetic */ void lambda$new$6(ViewGroup viewGroup, Theme.ResourcesProvider resourcesProvider, BlurringShader.BlurManager blurManager, View view) {
+        int i;
+        int i2 = this.pressType;
+        final byte b = 0;
+        final byte b2 = 1;
+        final byte b3 = 2;
+        try {
+            if (i2 == 2 && this.hasAudio) {
+                SliderView onValueChange = new SliderView(getContext(), 0).setMinMax(0.0f, 1.5f).setValue(this.audioVolume).setOnValueChange(new Utilities.Callback(this) { // from class: mg6
+                    public final /* synthetic */ TimelineView b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // org.telegram.messenger.Utilities.Callback
+                    public final void run(Object obj) {
+                        byte b4 = b;
+                        TimelineView timelineView = this.b;
+                        Float f = (Float) obj;
+                        switch (b4) {
+                            case 0:
+                                timelineView.lambda$new$0(f);
+                                break;
+                            case 1:
+                                timelineView.lambda$new$2(f);
+                                break;
+                            default:
+                                timelineView.lambda$new$4(f);
+                                break;
+                        }
+                    }
+                });
+                long min = Math.min(getBaseDuration(), getMaxScrollDuration());
+                int i3 = this.w;
+                int i4 = this.px;
+                int i5 = this.ph;
+                ItemOptions.makeOptions(viewGroup, resourcesProvider, this).addView(onValueChange).addSpaceGap().add(R.drawable.msg_delete, LocaleController.getString(R.string.StoryAudioRemove), new lg6(this, b2)).setGravity(5).forceTop(true).translate((-(this.w - Math.min((i3 - i4) - i5, ((((AndroidUtilities.lerp(this.audioRight, 1.0f, this.audioSelectedT.get()) * this.audioDuration) + (this.audioOffset - this.scroll)) / min) * this.sw) + (i4 + i5)))) + AndroidUtilities.dp(18.0f), this.audioBounds.top).show().setBlurBackground(blurManager, -view.getX(), -view.getY());
+                performHapticFeedback(0, 1);
+            } else if (i2 == 1 && this.hasRound) {
+                SliderView onValueChange2 = new SliderView(getContext(), 0).setMinMax(0.0f, 1.5f).setValue(this.roundVolume).setOnValueChange(new Utilities.Callback(this) { // from class: mg6
+                    public final /* synthetic */ TimelineView b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // org.telegram.messenger.Utilities.Callback
+                    public final void run(Object obj) {
+                        byte b4 = b2;
+                        TimelineView timelineView = this.b;
+                        Float f = (Float) obj;
+                        switch (b4) {
+                            case 0:
+                                timelineView.lambda$new$0(f);
+                                break;
+                            case 1:
+                                timelineView.lambda$new$2(f);
+                                break;
+                            default:
+                                timelineView.lambda$new$4(f);
+                                break;
+                        }
+                    }
+                });
+                long min2 = Math.min(getBaseDuration(), getMaxScrollDuration());
+                int i6 = this.w;
+                int i7 = this.px;
+                int i8 = this.ph;
+                ItemOptions.makeOptions(viewGroup, resourcesProvider, this).addView(onValueChange2).addSpaceGap().add(R.drawable.msg_delete, LocaleController.getString(R.string.StoryRoundRemove), new lg6(this, b3)).setGravity(5).forceTop(true).translate((-(this.w - Math.min((i6 - i7) - i8, ((((AndroidUtilities.lerp(this.roundRight, 1.0f, this.roundSelectedT.get()) * this.roundDuration) + (this.roundOffset - this.scroll)) / min2) * this.sw) + (i7 + i8)))) + AndroidUtilities.dp(18.0f), this.roundBounds.top).show().setBlurBackground(blurManager, -view.getX(), -view.getY());
+                performHapticFeedback(0, 1);
+            } else if (i2 == 0 && this.videoTrack != null) {
+                ItemOptions.makeOptions(viewGroup, resourcesProvider, this).addView(new SliderView(getContext(), 0).setMinMax(0.0f, 1.5f).setValue(this.videoTrack.volume).setOnValueChange(new Utilities.Callback(this) { // from class: mg6
+                    public final /* synthetic */ TimelineView b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // org.telegram.messenger.Utilities.Callback
+                    public final void run(Object obj) {
+                        byte b4 = b3;
+                        TimelineView timelineView = this.b;
+                        Float f = (Float) obj;
+                        switch (b4) {
+                            case 0:
+                                timelineView.lambda$new$0(f);
+                                break;
+                            case 1:
+                                timelineView.lambda$new$2(f);
+                                break;
+                            default:
+                                timelineView.lambda$new$4(f);
+                                break;
+                        }
+                    }
+                })).setGravity(5).forceTop(true).translate(AndroidUtilities.dp(18.0f), this.videoBounds.top).show().setBlurBackground(blurManager, -view.getX(), -view.getY());
+                performHapticFeedback(0, 1);
+            } else {
+                if (i2 != 3 || (i = this.pressCollageIndex) < 0 || i >= this.collageTracks.size()) {
+                    return;
+                }
+                Track track = this.collageTracks.get(this.pressCollageIndex);
+                ItemOptions.makeOptions(viewGroup, resourcesProvider, this).addView(new SliderView(getContext(), 0).setMinMax(0.0f, 1.5f).setValue(track.volume).setOnValueChange(new s(this, track, (byte) 4))).setGravity(5).forceTop(true).translate(AndroidUtilities.dp(18.0f), track.bounds.top).show().setBlurBackground(blurManager, -view.getX(), -view.getY());
+                performHapticFeedback(0, 1);
+            }
+        } catch (Exception unused) {
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$4(Float f) {
+        this.videoTrack.volume = f.floatValue();
+        TimelineDelegate timelineDelegate = this.delegate;
+        if (timelineDelegate != null) {
+            timelineDelegate.onVideoVolumeChange(f.floatValue());
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$2(Float f) {
+        this.roundVolume = f.floatValue();
+        TimelineDelegate timelineDelegate = this.delegate;
+        if (timelineDelegate != null) {
+            timelineDelegate.onRoundVolumeChange(f.floatValue());
+        }
     }
 }

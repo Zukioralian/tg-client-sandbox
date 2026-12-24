@@ -351,4 +351,12 @@ public class FireworksOverlay extends View {
 public static void a(org.telegram.ui.Components.FireworksOverlay p0) {
         p0.lambda$onDraw$0();
     }
+
+
+    public /* synthetic */ void lambda$onDraw$0() {
+        if (this.started) {
+            return;
+        }
+        setLayerType(0, null);
+    }
 }

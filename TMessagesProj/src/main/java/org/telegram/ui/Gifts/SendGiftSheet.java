@@ -129,6 +129,7 @@ import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 import org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet;
 import org.telegram.ui.Gifts.AuctionBidSheet;
 import org.telegram.ui.Gifts.SendGiftSheet;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 
 public class SendGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate, GiftAuctionController.OnAuctionUpdateListener {
 
@@ -1201,5 +1202,37 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
             }
             requestLayout();
         }
+    }
+
+
+    public static /* synthetic */ void lambda$buyPremiumTier$12(TLRPC.User user) {
+        PremiumPreviewGiftSentBottomSheet.show(new ArrayList(Arrays.asList(user)));
+    }
+
+
+    public static /* synthetic */ void lambda$buyPremiumTier$15(TLRPC.User user) {
+        PremiumPreviewGiftSentBottomSheet.show(new ArrayList(Arrays.asList(user)));
+    }
+
+
+    public void lambda$buyPremiumTier$20(TLObject tLObject, TLRPC.TL_inputStorePaymentGiftPremium tL_inputStorePaymentGiftPremium, TLRPC.TL_error tL_error, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
+        boolean z = false;
+        if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+            if (tL_error != null) {
+                AlertsCreator.processError(this.currentAccount, tL_error, getBaseFragment(), tL_payments_canPurchaseStore, new Object[0]);
+            }
+        } else {
+            BillingController billingController = BillingController.getInstance();
+            Activity parentActivity = getBaseFragment().getParentActivity();
+            AccountInstance accountInstance = AccountInstance.getInstance(this.currentAccount);
+            ni3 ni3Var = new ni3((byte) 9, z);
+            ni3Var.I(this.premiumTier.googlePlayProductDetails);
+            billingController.launchBillingFlow(parentActivity, accountInstance, tL_inputStorePaymentGiftPremium, Collections.singletonList(ni3Var.d()));
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$buyPremiumTier$10(TLRPC.User user) {
+        PremiumPreviewGiftSentBottomSheet.show(new ArrayList(Arrays.asList(user)));
     }
 }

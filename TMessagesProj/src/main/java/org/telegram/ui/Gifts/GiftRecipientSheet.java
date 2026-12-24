@@ -1225,4 +1225,88 @@ public static void v0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
 public static void t0(org.telegram.ui.Gifts.GiftRecipientSheet p0, org.telegram.tgnet.TLRPC.User p1, android.view.View p2) {
         p0.lambda$openOptions$11(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$openBirthdaySetup$13(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20((NotificationCenter.NotificationCenterDelegate) this, tLObject, (Object) userFull, (Object) tL_birthday, tL_error, (byte) 17));
+    }
+
+
+    public /* synthetic */ void lambda$openBirthdaySetup$12(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
+        String str;
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            BulletinFactory.of(this.container, this.resourcesProvider).createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.PrivacyBirthdaySetDone)).setDuration(5000).show();
+            return;
+        }
+        if (userFull != null) {
+            int i = userFull.flags2;
+            if (tL_birthday == null) {
+                userFull.flags2 = i & (-33);
+            } else {
+                userFull.flags2 = i | 32;
+            }
+            userFull.birthday = tL_birthday;
+            MessagesStorage.getInstance(this.currentAccount).updateUserInfo(userFull, false);
+        }
+        if (tL_error == null || (str = tL_error.text) == null || !str.startsWith("FLOOD_WAIT_")) {
+            x93.t(R.string.UnknownError, BulletinFactory.of(this.container, this.resourcesProvider), R.raw.error);
+        } else {
+            w80.s(R.string.OK, new AlertDialog.Builder(getContext(), this.resourcesProvider).setTitle(LocaleController.getString(R.string.PrivacyBirthdayTooOftenTitle)).setMessage(LocaleController.getString(R.string.PrivacyBirthdayTooOftenMessage)), null);
+        }
+        this.adapter.update(true);
+    }
+
+
+    public /* synthetic */ void lambda$openOptions$11(final TLRPC.User user, View view) {
+        final byte b = 0;
+        final byte b2 = 1;
+        ItemOptions.makeOptions(this.container, this.resourcesProvider, (View) view.getParent()).add(R.drawable.profile_discuss, LocaleController.getString(R.string.SendMessage), new Runnable(this) { // from class: d72
+            public final /* synthetic */ GiftRecipientSheet b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b;
+                TLRPC.User user2 = user;
+                GiftRecipientSheet giftRecipientSheet = this.b;
+                switch (b3) {
+                    case 0:
+                        giftRecipientSheet.lambda$openOptions$9(user2);
+                        break;
+                    default:
+                        giftRecipientSheet.lambda$openOptions$10(user2);
+                        break;
+                }
+            }
+        }).add(R.drawable.msg_openprofile, LocaleController.getString(R.string.OpenProfile), new Runnable(this) { // from class: d72
+            public final /* synthetic */ GiftRecipientSheet b;
+
+            {
+                this.b = this;
+            }
+
+            @Override // java.lang.Runnable
+            public final void run() {
+                byte b3 = b2;
+                TLRPC.User user2 = user;
+                GiftRecipientSheet giftRecipientSheet = this.b;
+                switch (b3) {
+                    case 0:
+                        giftRecipientSheet.lambda$openOptions$9(user2);
+                        break;
+                    default:
+                        giftRecipientSheet.lambda$openOptions$10(user2);
+                        break;
+                }
+            }
+        }).setScrimViewBackground(this.recyclerListView.getClipBackground((View) view.getParent())).show();
+    }
+
+
+    public /* synthetic */ void lambda$openOptions$10(TLRPC.User user) {
+        openFragment(new ProfileActivity(userArgs(user)));
+    }
 }

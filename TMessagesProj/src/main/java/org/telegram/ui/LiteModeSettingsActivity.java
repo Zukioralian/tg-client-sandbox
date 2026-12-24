@@ -1141,4 +1141,10 @@ public class LiteModeSettingsActivity extends BaseFragment {
 public static int g(org.telegram.ui.LiteModeSettingsActivity p0, int p1) {
         return p0.lambda$highlightRow$2(p1);
     }
+
+
+    public /* synthetic */ int lambda$highlightRow$2(int i) {
+        this.layoutManager.scrollToPositionWithOffset(i, AndroidUtilities.dp(60.0f));
+        return i;
+    }
 }

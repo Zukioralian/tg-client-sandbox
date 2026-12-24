@@ -194,6 +194,7 @@ import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 import org.telegram.ui.Gifts.GiftSheet;
 import org.telegram.ui.Gifts.ResaleGiftsFragment;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 
 public class GiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3774,5 +3775,13 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
 
 public static void N0(org.telegram.ui.Gifts.GiftSheet p0) {
         p0.lambda$updatePremiumTiers$28();
+    }
+
+
+    public /* synthetic */ void lambda$updatePremiumTiers$28() {
+        UniversalAdapter universalAdapter = this.adapter;
+        if (universalAdapter != null) {
+            universalAdapter.update(false);
+        }
     }
 }

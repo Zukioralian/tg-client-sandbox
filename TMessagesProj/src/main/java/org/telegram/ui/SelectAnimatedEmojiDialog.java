@@ -145,6 +145,35 @@ import java.util.Objects;
 import android.content.DialogInterface;
 import org.telegram.ui.Opexgram.ck5;
 import org.telegram.ui.Opexgram.yz4;
+import android.content.SharedPreferences;
+import android.graphics.RectF;
+import android.graphics.drawable.ShapeDrawable;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.dl5;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.in4;
+import org.telegram.ui.Opexgram.jm5;
+import org.telegram.ui.Opexgram.kj3;
+import org.telegram.ui.Opexgram.n01;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.rj;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.sc0;
+import org.telegram.ui.Opexgram.t15;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.v65;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x01;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.zy;
+import java.util.Iterator;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.Reactions.CustomEmojiReactionsWindow;
+import org.telegram.ui.Components.ReactionsContainerLayout;
+import org.telegram.ui.SelectAnimatedEmojiDialog;
 
 public class SelectAnimatedEmojiDialog extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -6595,5 +6624,10 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
             linkedHashSet.add(Long.valueOf(((TLRPC.Document) obj).id));
         }
         runnable.run();
+    }
+
+
+    public /* synthetic */ void lambda$onEmojiClick$32(View view, AnimatedEmojiSpan animatedEmojiSpan, TLRPC.Document document, ImageViewEmoji imageViewEmoji) {
+        onEmojiSelected(view, Long.valueOf(animatedEmojiSpan.documentId), document, imageViewEmoji.starGift, null);
     }
 }

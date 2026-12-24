@@ -12,6 +12,11 @@ import org.telegram.ui.LaunchActivity;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.Utilities;
 
 public class UserNameResolver {
 
@@ -141,5 +146,16 @@ public class UserNameResolver {
             this.peerId = peerId;
             time = System.currentTimeMillis();
         }
+    }
+
+
+public static void a(org.telegram.messenger.UserNameResolver p0, java.lang.String p1, int p2) {
+        p0.lambda$resolve$2(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$resolve$2(String str, int i) {
+        this.resolvingConsumers.remove(str);
+        ConnectionsManager.getInstance(this.currentAccount).cancelRequest(i, true);
     }
 }

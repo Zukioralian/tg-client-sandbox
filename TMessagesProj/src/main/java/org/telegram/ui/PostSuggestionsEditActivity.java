@@ -353,4 +353,14 @@ public static void k(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
 public static void e(org.telegram.ui.PostSuggestionsEditActivity p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
         p0.fillItems(p1, p2);
     }
+
+
+public static java.lang.CharSequence i(java.lang.Integer p0, java.lang.Integer p1) {
+        return org.telegram.ui.PostSuggestionsEditActivity.lambda$fillItems$0(p0, p1);
+    }
+
+
+    public static /* synthetic */ CharSequence lambda$fillItems$0(Integer num, Integer num2) {
+        return num.intValue() == 0 ? StarsIntroActivity.replaceStarsWithPlain(LocaleController.formatPluralStringComma("Stars", num2.intValue()), 0.66f) : LocaleController.formatNumber(num2.intValue(), ',');
+    }
 }

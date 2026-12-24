@@ -405,4 +405,84 @@ public class ReactedHeaderView extends FrameLayout {
 public static void a(org.telegram.ui.Components.ReactedHeaderView p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.lambda$loadReactions$7(p1, p2);
     }
+
+
+public static void g(org.telegram.ui.Components.ReactedHeaderView p0, int p1, org.telegram.tgnet.TLRPC.TL_messages_messageReactionsList p2) {
+        p0.lambda$loadReactions$6(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$loadReactions$6(int i, TLRPC.TL_messages_messageReactionsList tL_messages_messageReactionsList) {
+        String formatPluralString;
+        if (this.seenUsers.isEmpty() || this.seenUsers.size() < i) {
+            formatPluralString = LocaleController.formatPluralString("ReactionsCount", i, new Object[0]);
+        } else {
+            formatPluralString = String.format(LocaleController.getPluralString("Reacted", i), i == this.seenUsers.size() ? String.valueOf(i) : i + "/" + this.seenUsers.size());
+        }
+        if (getMeasuredWidth() > 0) {
+            this.fixedWidth = getMeasuredWidth();
+        }
+        this.titleView.setText(formatPluralString);
+        TLRPC.TL_messageReactions tL_messageReactions = this.message.messageOwner.reactions;
+        if (tL_messageReactions != null && tL_messageReactions.results.size() == 1 && !tL_messages_messageReactionsList.reactions.isEmpty()) {
+            for (TLRPC.TL_availableReaction tL_availableReaction : MediaDataController.getInstance(this.currentAccount).getReactionsList()) {
+                if (tL_availableReaction.reaction.equals(tL_messages_messageReactionsList.reactions.get(0).reaction)) {
+                    this.reactView.setImage(ImageLocation.getForDocument(tL_availableReaction.center_icon), "40_40_lastreactframe", "webp", (Drawable) null, tL_availableReaction);
+                    this.reactView.setVisibility(0);
+                    this.reactView.setAlpha(0.0f);
+                    this.reactView.animate().alpha(1.0f).start();
+                    this.iconView.setVisibility(8);
+                    break;
+                }
+            }
+        }
+        this.iconView.setVisibility(0);
+        this.iconView.setAlpha(0.0f);
+        this.iconView.animate().alpha(1.0f).start();
+        ArrayList<TLRPC.User> arrayList = tL_messages_messageReactionsList.users;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            TLRPC.User user = arrayList.get(i2);
+            i2++;
+            TLRPC.User user2 = user;
+            TLRPC.Peer peer = this.message.messageOwner.from_id;
+            if (peer != null && user2.id != peer.user_id) {
+                int i3 = 0;
+                while (true) {
+                    int size2 = this.users.size();
+                    List<UserSeen> list = this.users;
+                    if (i3 >= size2) {
+                        list.add(new UserSeen(user2, 0));
+                        break;
+                    } else if (list.get(i3).dialogId != user2.id) {
+                        i3++;
+                    }
+                }
+            }
+        }
+        ArrayList<TLRPC.Chat> arrayList2 = tL_messages_messageReactionsList.chats;
+        int size3 = arrayList2.size();
+        int i4 = 0;
+        while (i4 < size3) {
+            TLRPC.Chat chat = arrayList2.get(i4);
+            i4++;
+            TLRPC.Chat chat2 = chat;
+            TLRPC.Peer peer2 = this.message.messageOwner.from_id;
+            if (peer2 != null && chat2.id != peer2.user_id) {
+                int i5 = 0;
+                while (true) {
+                    int size4 = this.users.size();
+                    List<UserSeen> list2 = this.users;
+                    if (i5 >= size4) {
+                        list2.add(new UserSeen(chat2, 0));
+                        break;
+                    } else if (list2.get(i5).dialogId != (-chat2.id)) {
+                        i5++;
+                    }
+                }
+            }
+        }
+        updateView();
+    }
 }

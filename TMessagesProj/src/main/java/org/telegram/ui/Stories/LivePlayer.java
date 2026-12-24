@@ -617,4 +617,42 @@ public abstract class LivePlayer implements NotificationCenter.NotificationCente
 public static void n(org.telegram.ui.Stories.LivePlayer p0, int p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
         p0.lambda$poll$13(p1, p2, p3);
     }
+
+
+    public /* synthetic */ void lambda$poll$13(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (this.destroyed) {
+            return;
+        }
+        if (!this.joinInFlight && i == this.mySource) {
+            if (tLObject instanceof Vector) {
+                if (((Vector) tLObject).toIntArray().contains(Integer.valueOf(this.mySource))) {
+                    onJoinConfirmed();
+                } else {
+                    onJoinMissing();
+                }
+            } else if (tLObject instanceof TL_phone.groupCall) {
+                TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+                MessagesController.getInstance(this.currentAccount).putUsers(groupcall.users, false);
+                MessagesController.getInstance(this.currentAccount).putChats(groupcall.chats, false);
+                this.call = groupcall.call;
+                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.liveStoryUpdated, Long.valueOf(this.call.id));
+            } else if (tL_error != null) {
+                if ("GROUPCALL_JOIN_MISSING".equals(tL_error.text)) {
+                    FileLog.d("[LivePlayer] received GROUPCALL_JOIN_MISSING on checkGroupCall => rejoining");
+                    AndroidUtilities.runOnUIThread(new dy2(this, (byte) 6));
+                } else if ("GROUPCALL_INVALID".equalsIgnoreCase(tL_error.text)) {
+                    AndroidUtilities.runOnUIThread(new dy2(this, (byte) 4));
+                }
+            }
+        }
+        if (this.polling) {
+            Runnable runnable = this.pollRunnable;
+            if (runnable != null) {
+                AndroidUtilities.cancelRunOnUIThread(runnable);
+            }
+            dy2 dy2Var = new dy2(this, (byte) 7);
+            this.pollRunnable = dy2Var;
+            AndroidUtilities.runOnUIThread(dy2Var, 4000L);
+        }
+    }
 }

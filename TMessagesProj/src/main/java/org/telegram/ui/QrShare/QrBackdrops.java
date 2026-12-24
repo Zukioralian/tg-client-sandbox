@@ -129,4 +129,23 @@ public final class QrBackdrops {
 public static void a(org.telegram.ui.QrShare.QrBackdrops p0, org.telegram.tgnet.TLRPC.ShareThemeBackdrops p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.lambda$load$0(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$load$0(TLRPC.ShareThemeBackdrops shareThemeBackdrops, TLRPC.TL_error tL_error) {
+        int i = 0;
+        this.loading = false;
+        if (shareThemeBackdrops instanceof TLRPC.TL_shareThemeBackdrops) {
+            this.backdrops = (TLRPC.TL_shareThemeBackdrops) shareThemeBackdrops;
+            save();
+        }
+        this.refreshed = shareThemeBackdrops != null;
+        ArrayList arrayList = new ArrayList(this.callbacks);
+        this.callbacks.clear();
+        int size = arrayList.size();
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((Runnable) obj).run();
+        }
+    }
 }

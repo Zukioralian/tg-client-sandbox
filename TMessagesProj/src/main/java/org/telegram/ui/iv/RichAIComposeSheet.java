@@ -259,4 +259,9 @@ public class RichAIComposeSheet extends BottomSheetWithRecyclerListView {
 public static void l0(org.telegram.ui.iv.RichAIComposeSheet p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.lambda$onButtonClick$4(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$onButtonClick$4(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new w65(this, tLObject, (byte) 13));
+    }
 }

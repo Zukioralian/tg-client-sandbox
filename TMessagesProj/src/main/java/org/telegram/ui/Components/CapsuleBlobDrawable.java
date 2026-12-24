@@ -25,6 +25,13 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.Theme;
 
 import java.util.Random;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xu0;
 
 /**
  * A self-animating {@link Drawable} that draws a "breathing" blob wobbling around a
@@ -757,6 +764,13 @@ public class CapsuleBlobDrawable extends Drawable {
 
         static float clamp(float v, float min, float max) {
             return v < min ? min : (v > max ? max : v);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$1() {
+        if (LiteMode.isEnabled(512)) {
+            invalidateSelf();
         }
     }
 }

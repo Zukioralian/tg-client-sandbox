@@ -1142,4 +1142,9 @@ public static int i(org.telegram.ui.StickersActivity p0, org.telegram.tgnet.TLRP
             }
         }
     }
+
+
+    public /* synthetic */ void lambda$sendReorder$5() {
+        this.activeReorderingRequests--;
+    }
 }

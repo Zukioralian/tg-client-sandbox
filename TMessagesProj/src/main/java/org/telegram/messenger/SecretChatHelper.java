@@ -2233,4 +2233,81 @@ public class SecretChatHelper extends BaseController {
 public static void m(org.telegram.messenger.SecretChatHelper p0) {
         p0.lambda$startSecretChat$25();
     }
+
+
+    public /* synthetic */ void lambda$startSecretChat$25() {
+        if (this.delayedEncryptedChatUpdates.isEmpty()) {
+            return;
+        }
+        getMessagesController().processUpdateArray(this.delayedEncryptedChatUpdates, null, null, false, 0);
+        this.delayedEncryptedChatUpdates.clear();
+    }
+
+
+    public /* synthetic */ void lambda$performSendEncryptedRequest$7(TLRPC.DecryptedMessage decryptedMessage, TLRPC.EncryptedChat encryptedChat, TLRPC.Message message, MessageObject messageObject, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        int i = 0;
+        if (tL_error == null && (decryptedMessage.action instanceof TLRPC.TL_decryptedMessageActionNotifyLayer)) {
+            TLRPC.EncryptedChat encryptedChat2 = getMessagesController().getEncryptedChat(Integer.valueOf(encryptedChat.id));
+            TLRPC.EncryptedChat encryptedChat3 = encryptedChat2 == null ? encryptedChat : encryptedChat2;
+            byte[] bArr = encryptedChat3.key_hash;
+            if (bArr == null) {
+                bArr = AndroidUtilities.calcAuthKeyHash(encryptedChat3.auth_key);
+                encryptedChat3.key_hash = bArr;
+            }
+            if (bArr.length == 16) {
+                try {
+                    byte[] computeSHA256 = Utilities.computeSHA256(encryptedChat.auth_key, 0, r0.length);
+                    byte[] bArr2 = new byte[36];
+                    System.arraycopy(encryptedChat.key_hash, 0, bArr2, 0, 16);
+                    System.arraycopy(computeSHA256, 0, bArr2, 16, 20);
+                    encryptedChat3.key_hash = bArr2;
+                    getMessagesStorage().updateEncryptedChat(encryptedChat3);
+                } catch (Throwable th) {
+                    FileLog.e(th);
+                }
+            }
+            this.sendingNotifyLayer.remove(Integer.valueOf(encryptedChat3.id));
+            encryptedChat3.layer = AndroidUtilities.setMyLayerVersion(encryptedChat3.layer, CURRENT_SECRET_CHAT_LAYER);
+            getMessagesStorage().updateEncryptedChatLayer(encryptedChat3);
+        }
+        if (tL_error != null) {
+            getMessagesStorage().markMessageAsSendError(message, 0);
+            AndroidUtilities.runOnUIThread(new dl5(this, message, (byte) 1));
+            return;
+        }
+        String str2 = message.attachPath;
+        TLRPC.messages_SentEncryptedMessage messages_sentencryptedmessage = (TLRPC.messages_SentEncryptedMessage) tLObject;
+        if (isSecretVisibleMessage(message)) {
+            message.date = messages_sentencryptedmessage.date;
+        }
+        if (messageObject != null) {
+            TLRPC.EncryptedFile encryptedFile = messages_sentencryptedmessage.file;
+            if (encryptedFile instanceof TLRPC.TL_encryptedFile) {
+                updateMediaPaths(messageObject, encryptedFile, decryptedMessage, str);
+                i = messageObject.getMediaExistanceFlags();
+            }
+        }
+        getMessagesStorage().getStorageQueue().postRunnable(new x65((Object) this, (Object) message, (Object) messages_sentencryptedmessage, i, (byte) 2));
+    }
+
+
+public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tgnet.TLRPC.Message p1, int p2) {
+        p0.lambda$performSendEncryptedRequest$4(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$performSendEncryptedRequest$4(TLRPC.Message message, int i) {
+        message.send_state = 0;
+        NotificationCenter notificationCenter = getNotificationCenter();
+        int i2 = NotificationCenter.messageReceivedByServer;
+        Integer valueOf = Integer.valueOf(message.id);
+        Integer valueOf2 = Integer.valueOf(message.id);
+        Long valueOf3 = Long.valueOf(message.dialog_id);
+        Integer valueOf4 = Integer.valueOf(i);
+        Boolean bool = Boolean.FALSE;
+        notificationCenter.lambda$postNotificationNameOnUIThread$1(i2, valueOf, valueOf2, message, valueOf3, 0L, valueOf4, bool);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.messageReceivedByServer2, Integer.valueOf(message.id), Integer.valueOf(message.id), message, Long.valueOf(message.dialog_id), 0L, Integer.valueOf(i), bool);
+        getSendMessagesHelper().processSentMessage(message.id);
+        getSendMessagesHelper().removeFromSendingMessages(message.id, false);
+    }
 }

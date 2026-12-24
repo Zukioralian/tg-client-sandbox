@@ -1794,4 +1794,15 @@ public abstract class BaseFragment {
 public static void a(org.telegram.ui.ActionBar.BaseFragment p0, android.content.DialogInterface.OnDismissListener p1, android.content.DialogInterface p2) {
         p0.lambda$showDialog$0(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$showDialog$0(DialogInterface.OnDismissListener onDismissListener, DialogInterface dialogInterface) {
+        if (onDismissListener != null) {
+            onDismissListener.onDismiss(dialogInterface);
+        }
+        onDialogDismiss((Dialog) dialogInterface);
+        if (dialogInterface == this.visibleDialog) {
+            this.visibleDialog = null;
+        }
+    }
 }

@@ -1069,4 +1069,9 @@ public class EditTextCaption extends EditTextBoldCursor implements FloatingToolb
 public static void o(org.telegram.ui.Components.EditTextCaption.InputDialogCallback p0, org.telegram.ui.Components.EditTextBoldCursor p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         org.telegram.ui.Components.EditTextCaption.lambda$showInputDialog$6(p0, p1, p2, p3);
     }
+
+
+    public static /* synthetic */ void lambda$showInputDialog$6(InputDialogCallback inputDialogCallback, EditTextBoldCursor editTextBoldCursor, AlertDialog alertDialog, int i) {
+        inputDialogCallback.run(editTextBoldCursor.getText().toString().trim());
+    }
 }

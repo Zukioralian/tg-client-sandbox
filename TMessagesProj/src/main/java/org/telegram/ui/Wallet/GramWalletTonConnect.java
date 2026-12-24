@@ -2046,4 +2046,91 @@ public static void H0(org.telegram.ui.Wallet.GramWallet.SecretPhrase p0, org.tel
 public static void K0(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegram.tgnet.tl.TL_wallet.sendTransfer p1, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p2, org.telegram.messenger.Utilities.Callback p3, org.telegram.ui.Wallet.GramWallet.SecretPhrase p4) {
         p0.lambda$sendTransaction$62(p1, p2, p3, p4);
     }
+
+
+    public static /* synthetic */ void lambda$showSignDataSheet$79(Pending pending, NavBottomSheet navBottomSheet, View view) {
+        if (pending.isBusy()) {
+            return;
+        }
+        navBottomSheet.lambda$new$0();
+    }
+
+
+    public /* synthetic */ void lambda$sendTransaction$62(TL_wallet.sendTransfer sendtransfer, Pending pending, Utilities.Callback callback, GramWallet.SecretPhrase secretPhrase) {
+        String exception;
+        String jSONObject;
+        try {
+            jSONObject = new JSONObject().put("boc", Base64.encodeToString(sendtransfer.data_normal, 2)).put("randomId", sendtransfer.random_id).toString();
+        } catch (Exception e) {
+            exception = exception("save transfer", e);
+        }
+        if (!MessagesController.getMainSettings(this.currentAccount).edit().putString(key(pending.session.id, pending.messageId) + ".transfer", jSONObject).commit()) {
+            throw new IllegalStateException("Could not save signed transfer");
+        }
+        exception = null;
+        AndroidUtilities.runOnUIThread(new dw(this, exception, callback, pending, secretPhrase, sendtransfer, (byte) 8));
+    }
+
+
+    public static /* synthetic */ void lambda$decide$55(GramWallet.SecretPhrase secretPhrase, Pending pending, TL_wallet.tonConnectChallenge tonconnectchallenge, Utilities.Callback callback, Utilities.Callback callback2) {
+        String exception;
+        byte[] bArr;
+        try {
+            bArr = Base64.decode(WalletEngine2.tonConnectCrypto(secretPhrase, pending.session, pending.address, pending.publicKey, new JSONObject().put("challenge", Base64.encodeToString(tonconnectchallenge.challenge, 2))).getString("challengeAnswer"), 2);
+            exception = null;
+        } catch (Exception e) {
+            exception = exception("decrypt challenge", e);
+            bArr = null;
+        }
+        AndroidUtilities.runOnUIThread(new ui1((Object) bArr, (Object) callback, exception, (Object) callback2, (byte) 10));
+    }
+
+
+    public /* synthetic */ void lambda$respond$66(JSONObject jSONObject, Utilities.Callback callback, String str, Pending pending) {
+        if (jSONObject == null) {
+            callback.run(str);
+        } else {
+            submitResponse(pending.session.id, pending.messageId, jSONObject, callback);
+        }
+    }
+
+
+public static void g0(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.ui.Stories.recorder.ButtonWithCounterView p1, android.widget.ImageView p2, org.telegram.ui.Wallet.NewBottomSheet p3, org.telegram.ui.ActionBar.Theme.ResourcesProvider p4, java.lang.Runnable p5, java.lang.String p6) {
+        org.telegram.ui.Wallet.GramWalletTonConnect.lambda$showConnectSheet$75(p0, p1, p2, p3, p4, p5, p6);
+    }
+
+
+public static void h(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.ui.Stories.recorder.ButtonWithCounterView p1, org.telegram.ui.Wallet.NavBottomSheet p2, org.telegram.ui.ActionBar.Theme.ResourcesProvider p3, java.lang.Runnable p4, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p5, java.lang.String p6) {
+        org.telegram.ui.Wallet.GramWalletTonConnect.lambda$showSignDataSheet$82(p0, p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public static /* synthetic */ void lambda$showConnectSheet$75(ButtonWithCounterView buttonWithCounterView, ButtonWithCounterView buttonWithCounterView2, ImageView imageView, NewBottomSheet newBottomSheet, Theme.ResourcesProvider resourcesProvider, Runnable runnable, String str) {
+        buttonWithCounterView.setLoading(false);
+        buttonWithCounterView2.setEnabled(true);
+        imageView.setEnabled(true);
+        if (str == null) {
+            newBottomSheet.lambda$new$0();
+        } else {
+            BulletinFactory.showError(str, newBottomSheet.topBulletinContainer, resourcesProvider);
+            runnable.run();
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$showSignDataSheet$82(ButtonWithCounterView buttonWithCounterView, ButtonWithCounterView buttonWithCounterView2, NavBottomSheet navBottomSheet, Theme.ResourcesProvider resourcesProvider, Runnable runnable, Pending pending, String str) {
+        boolean z = false;
+        buttonWithCounterView.setLoading(false);
+        buttonWithCounterView2.setLoading(false);
+        if (str == null) {
+            navBottomSheet.lambda$new$0();
+            return;
+        }
+        BulletinFactory.showError(str, navBottomSheet.topBulletinContainer, resourcesProvider);
+        runnable.run();
+        if (!pending.isProcessed() && !pending.claimed) {
+            z = true;
+        }
+        buttonWithCounterView2.setEnabled(z);
+    }
 }

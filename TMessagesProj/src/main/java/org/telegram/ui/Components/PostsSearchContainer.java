@@ -678,4 +678,9 @@ public static void m(org.telegram.ui.Components.PostsSearchContainer p0, org.tel
 public static void k(org.telegram.ui.Components.PostsSearchContainer p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
         p0.fillItems(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$loadFlood$6(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new os4(this, tLObject, (byte) 22));
+    }
 }

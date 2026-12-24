@@ -178,6 +178,12 @@ import org.telegram.messenger.R;
 import org.telegram.ui.Opexgram.jp5;
 import org.telegram.ui.Opexgram.ms0;
 import org.telegram.ui.Opexgram.zj0;
+import org.telegram.ui.Opexgram.dl5;
+import org.telegram.ui.Opexgram.in4;
+import org.telegram.ui.Opexgram.th1;
+import org.telegram.ui.Opexgram.v65;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 public class SendMessagesHelper extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -13026,5 +13032,47 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         public static /* synthetic */ void lambda$prepareImportHistory$113(MessagesStorage.LongCallback longCallback) {
         Toast.makeText(ApplicationLoader.applicationContext, LocaleController.getString(R.string.ImportFileTooLarge), 0).show();
         longCallback.run(0L);
+    }
+
+
+    public /* synthetic */ void lambda$prepareImportStickers$117(ImportingStickers importingStickers, HashMap hashMap, String str, MessagesStorage.StringCallback stringCallback) {
+        if (importingStickers.uploadMedia.get(0).item != null) {
+            importingStickers.startImport();
+        } else {
+            this.importingStickersFiles.putAll(hashMap);
+            this.importingStickersMap.put(str, importingStickers);
+            importingStickers.initImport();
+            getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.historyImportProgressChanged, str);
+            stringCallback.run(str);
+        }
+        try {
+            ApplicationLoader.applicationContext.startService(new Intent(ApplicationLoader.applicationContext, (Class<?>) ImportingService.class));
+        } catch (Throwable th) {
+            FileLog.e(th);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$2(File file, MessageObject messageObject, DelayedMessage delayedMessage, String str) {
+        AndroidUtilities.runOnUIThread(new dw(this, generatePhotoSizes(file.toString(), null), messageObject, file, delayedMessage, str, (byte) 25));
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$3(DelayedMessage delayedMessage, File file, TLRPC.Document document, MessageObject messageObject) {
+        delayedMessage.httpLocation = null;
+        delayedMessage.obj.messageOwner.attachPath = file.toString();
+        if (!document.thumbs.isEmpty()) {
+            TLRPC.PhotoSize photoSize = document.thumbs.get(0);
+            if (!(photoSize instanceof TLRPC.TL_photoStrippedSize)) {
+                delayedMessage.photoSize = photoSize;
+                delayedMessage.locationParent = document;
+            }
+        }
+        ArrayList<TLRPC.Message> arrayList = new ArrayList<>();
+        arrayList.add(messageObject.messageOwner);
+        getMessagesStorage().putMessages(arrayList, false, true, false, 0, messageObject.scheduled ? 1 : 0, 0L);
+        delayedMessage.performMediaUpload = true;
+        performSendDelayedMessage(delayedMessage);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateMessageMedia, delayedMessage.obj.messageOwner);
     }
 }

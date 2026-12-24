@@ -4050,4 +4050,16 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
 public static boolean N0(org.telegram.ui.Components.ShareAlert p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
         return p0.lambda$new$3(p1, p2, p3);
     }
+
+
+    public /* synthetic */ boolean lambda$new$3(TextView textView, int i, KeyEvent keyEvent) {
+        if (keyEvent == null) {
+            return false;
+        }
+        if ((keyEvent.getAction() != 1 || keyEvent.getKeyCode() != 84) && (keyEvent.getAction() != 0 || keyEvent.getKeyCode() != 66)) {
+            return false;
+        }
+        AndroidUtilities.hideKeyboard(this.searchView.editText);
+        return false;
+    }
 }

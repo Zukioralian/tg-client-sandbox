@@ -85,6 +85,31 @@ import org.telegram.ui.Components.chat.ViewPositionWatcher;
 
 import java.util.ArrayList;
 import java.util.List;
+import android.graphics.RectF;
+import android.text.style.CharacterStyle;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.b54;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.h05;
+import org.telegram.ui.Opexgram.h76;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x65;
+import java.util.WeakHashMap;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
+import org.telegram.messenger.ChatMessageSharedResources;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Cells.TextSelectionHelper;
+import org.telegram.ui.ChatActivity;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
+import org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController;
+import org.telegram.ui.TodoItemMenu;
 
 public class TodoItemMenu extends Dialog {
 
@@ -1023,5 +1048,20 @@ public class TodoItemMenu extends Dialog {
         public /* synthetic */ void lambda$setCell$5(TLRPC.TodoItem todoItem) {
         AndroidUtilities.addToClipboard(MessageObject.formatTextWithEntities(todoItem.title, false));
         dismiss(true);
+    }
+
+
+public static void n(org.telegram.ui.TodoItemMenu p0, org.telegram.messenger.Utilities.Callback p1, int p2) {
+        p0.lambda$setupMessageOptions$11(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$setupMessageOptions$11(Utilities.Callback callback, int i) {
+        callback.run(Integer.valueOf(i));
+        boolean z = true;
+        if (i != 1 && i != 13) {
+            z = false;
+        }
+        dismiss(z);
     }
 }

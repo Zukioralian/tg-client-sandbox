@@ -847,4 +847,9 @@ public class ConferenceCall {
 public static void k(org.telegram.messenger.voip.ConferenceCall p0, org.telegram.tgnet.TLRPC.Updates p1) {
         p0.lambda$processUpdates$4(p1);
     }
+
+
+    public /* synthetic */ void lambda$processUpdates$4(TLObject tLObject) {
+        MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+    }
 }

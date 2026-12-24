@@ -38,6 +38,13 @@ import org.telegram.ui.Components.LayoutHelper;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
+import android.widget.TextView;
+import org.telegram.ui.Opexgram.ab;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ChangeNameActivity;
 
 public class ChangeNameActivity extends BaseFragment {
 
@@ -236,5 +243,14 @@ public class ChangeNameActivity extends BaseFragment {
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_windowBackgroundWhite);
+    }
+
+
+    public /* synthetic */ void lambda$onTransitionAnimationEnd$4() {
+        EditTextBoldCursor editTextBoldCursor = this.firstNameField;
+        if (editTextBoldCursor != null) {
+            editTextBoldCursor.requestFocus();
+            AndroidUtilities.showKeyboard(this.firstNameField);
+        }
     }
 }

@@ -69,6 +69,8 @@ import org.telegram.ui.Components.ButtonSpan;
 import org.telegram.ui.Components.TableView;
 import org.telegram.ui.Gifts.OnchainGiftSale;
 import org.telegram.ui.Stars.StarGiftSheet;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 /**
  * On-chain Fragment listings of unique gifts (layer 234): buying a lot, listing a gift from the wallet, changing a
@@ -1016,5 +1018,14 @@ public class OnchainGiftSale {
 
 public static void x(java.lang.Runnable p0, org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique p1, java.lang.String p2, int p3) {
         org.telegram.ui.Gifts.OnchainGiftSale.lambda$cancel$23(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$cancel$23(Runnable runnable, TL_stars.TL_starGiftUnique tL_starGiftUnique, String str, int i) {
+        if (runnable != null) {
+            runnable.run();
+        }
+        showGlobalBulletin(tL_starGiftUnique, LocaleController.formatString(R.string.GiftOnchainUnlistSent, str));
+        syncGiftState(i, tL_starGiftUnique.slug, false, 0L);
     }
 }

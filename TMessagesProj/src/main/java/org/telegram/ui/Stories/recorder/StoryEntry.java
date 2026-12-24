@@ -61,6 +61,15 @@ import java.util.HashSet;
 import java.util.List;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.ui.Opexgram.c16;
+import org.telegram.ui.Opexgram.ck5;
+import org.telegram.ui.Opexgram.h76;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.u04;
+import org.telegram.ui.Opexgram.yz4;
+import java.lang.reflect.Array;
+import org.telegram.ui.Stories.recorder.StoryPrivacyBottomSheet;
 
 public class StoryEntry {
 
@@ -2099,5 +2108,28 @@ public class StoryEntry {
         if (runnable != null) {
             runnable.run();
         }
+    }
+
+
+public static void l(org.telegram.ui.Stories.recorder.StoryEntry p0, android.graphics.Bitmap p1, boolean p2, java.lang.Runnable p3) {
+        p0.lambda$updateFilter$6(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$updateFilter$6(Bitmap bitmap, boolean z, Runnable runnable) {
+        try {
+            bitmap.compress(z ? Bitmap.CompressFormat.WEBP : Bitmap.CompressFormat.JPEG, 90, new FileOutputStream(this.filterFile));
+        } catch (Exception e) {
+            FileLog.e((Throwable) e, false);
+            if (z) {
+                try {
+                    bitmap.compress(Bitmap.CompressFormat.PNG, 90, new FileOutputStream(this.filterFile));
+                } catch (Exception e2) {
+                    FileLog.e((Throwable) e2, false);
+                }
+            }
+        }
+        bitmap.recycle();
+        AndroidUtilities.runOnUIThread(runnable);
     }
 }

@@ -508,4 +508,53 @@ public static void w0(org.telegram.ui.Gifts.OnchainGiftConfirmSheet p0, java.lan
 public static void q0(org.telegram.ui.Gifts.OnchainGiftConfirmSheet p0, org.telegram.tgnet.tl.TL_wallet.walletTransaction p1, java.lang.String p2) {
         p0.lambda$setMessage$4(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$setNegativeAction$3(Runnable runnable, View view) {
+        if (this.sending) {
+            return;
+        }
+        runnable.run();
+    }
+
+
+    public /* synthetic */ void lambda$setMessage$4(org.telegram.tgnet.tl.TL_wallet.walletTransaction r5, java.lang.String r6) {
+        /*
+            r4 = this;
+            r6 = 0
+            r4.cancelEmulation = r6
+            r6 = 0
+            if (r5 == 0) goto L25
+            long r0 = r5.fee
+            r2 = 0
+            int r5 = (r0 > r2 ? 1 : (r0 == r2 ? 0 : -1))
+            if (r5 <= 0) goto L25
+            r4.fee = r0
+            android.widget.TextView r5 = r4.feeView
+            int r2 = org.telegram.messenger.R.string.GiftOnchainNetworkFee
+            java.lang.String r0 = org.telegram.ui.Gifts.OnchainGiftSale.gramText(r0)
+            r1 = 1
+            java.lang.Object[] r1 = new java.lang.Object[r1]
+            r1[r6] = r0
+            java.lang.String r0 = org.telegram.messenger.LocaleController.formatString(r2, r1)
+            r5.setText(r0)
+            goto L2c
+        L25:
+            android.widget.TextView r5 = r4.feeView
+            r0 = 8
+            r5.setVisibility(r0)
+        L2c:
+            boolean r5 = r4.confirmWhenEstimated
+            if (r5 == 0) goto L3f
+            r4.confirmWhenEstimated = r6
+            java.lang.Runnable r5 = r4.estimateTimeout
+            org.telegram.messenger.AndroidUtilities.cancelRunOnUIThread(r5)
+            org.telegram.ui.Stories.recorder.ButtonWithCounterView r5 = r4.confirmButton
+            r5.setLoading(r6)
+            r4.doConfirm()
+        L3f:
+            return
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Gifts.OnchainGiftConfirmSheet.lambda$setMessage$4(org.telegram.tgnet.tl.TL_wallet$walletTransaction, java.lang.String):void");
+    }
 }

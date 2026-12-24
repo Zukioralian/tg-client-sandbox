@@ -50,6 +50,17 @@ import org.telegram.ui.Components.OutlineTextContainerView;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
+import org.telegram.ui.Opexgram.ca;
+import org.telegram.ui.Opexgram.j20;
+import org.telegram.ui.Opexgram.l;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.o;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.wd;
+import java.util.ArrayList;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.ui.TopicsFragment;
+import org.telegram.ui.bots.BotVerifySheet;
 
 public class BotVerifySheet {
 
@@ -423,6 +434,25 @@ public class BotVerifySheet {
         zArr[0] = false;
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             callback.run(Boolean.TRUE);
+        }
+    }
+
+
+public static void b(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.ActionBar.BottomSheet p2, org.telegram.messenger.Utilities.Callback p3) {
+        org.telegram.ui.bots.BotVerifySheet.lambda$openSheet$3(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$openSheet$4(ButtonWithCounterView buttonWithCounterView, BottomSheet bottomSheet, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new l((Object) buttonWithCounterView, (Object) tLObject, (Object) bottomSheet, (Object) callback, (byte) 6));
+    }
+
+
+    public static /* synthetic */ void lambda$openSheet$3(ButtonWithCounterView buttonWithCounterView, TLObject tLObject, BottomSheet bottomSheet, Utilities.Callback callback) {
+        buttonWithCounterView.setLoading(false);
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            bottomSheet.lambda$new$0();
+            callback.run(Boolean.FALSE);
         }
     }
 }

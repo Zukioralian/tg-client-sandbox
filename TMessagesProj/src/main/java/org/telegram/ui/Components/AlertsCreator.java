@@ -9962,4 +9962,48 @@ public static void G0() {
 public static java.lang.String H(java.util.Calendar p0, int p1, int p2) {
         return org.telegram.ui.Components.AlertsCreator.lambda$createFormattedDatePickerDialog$157(p0, p1, p2);
     }
+
+
+public static void f2(android.content.Context p0, org.telegram.tgnet.TLRPC.Chat p1, org.telegram.tgnet.TLRPC.User p2, int p3, org.telegram.messenger.MessagesStorage.BooleanCallback p4, org.telegram.ui.ActionBar.Theme.ResourcesProvider p5) {
+        org.telegram.ui.Components.AlertsCreator.lambda$createClearOrDeleteDialogAlertImpl$77(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$createScheduleDatePickerDialog$133() {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
+        bottomSheetParams.transitionFromLeft = true;
+        bottomSheetParams.allowNestedScroll = false;
+        safeLastFragment.showAsSheet(new PremiumPreviewFragment("schedule_repeat"), bottomSheetParams);
+    }
+
+
+    public static /* synthetic */ String lambda$createFormattedDatePickerDialog$157(Calendar calendar, int i, int i2) {
+        calendar.clear();
+        calendar.set(1, i);
+        calendar.set(2, 0);
+        calendar.add(2, i2 - 120);
+        return calendar.get(1) == i ? LocaleController.getInstance().getFormatterMonthOnly().format(calendar.getTimeInMillis()) : LocaleController.getInstance().getFormatterMonthYear().format(calendar.getTimeInMillis());
+    }
+
+
+    public static /* synthetic */ boolean lambda$showAddBrowserException$25(Runnable runnable, TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
+        }
+        runnable.run();
+        return true;
+    }
+
+
+    public static /* synthetic */ void lambda$processError$7() {
+    }
+
+
+    public static /* synthetic */ void lambda$createClearOrDeleteDialogAlertImpl$77(Context context, TLRPC.Chat chat, TLRPC.User user, int i, MessagesStorage.BooleanCallback booleanCallback, Theme.ResourcesProvider resourcesProvider) {
+        new SelectChatUserSheet(context, chat, user, new v8(i, (Object) booleanCallback, (byte) 1), resourcesProvider).show();
+    }
 }

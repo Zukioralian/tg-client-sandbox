@@ -97,6 +97,53 @@ public class PhotoFace {
         }
     }
 
+    public PhotoFace(org.telegram.ui.Opexgram.bt1 bt1Var, Bitmap bitmap, Size size, boolean z) {
+        PointF pointF = null;
+        PointF pointF2 = null;
+        PointF pointF3 = null;
+        PointF pointF4 = null;
+        for (org.telegram.ui.Opexgram.gr2 gr2Var : bt1Var.b) {
+            PointF pointF5 = gr2Var.a;
+            int i = gr2Var.b;
+            if (i == 4) {
+                pointF = transposePoint(pointF5, bitmap, size, z);
+            } else if (i == 5) {
+                pointF3 = transposePoint(pointF5, bitmap, size, z);
+            } else if (i == 10) {
+                pointF2 = transposePoint(pointF5, bitmap, size, z);
+            } else if (i == 11) {
+                pointF4 = transposePoint(pointF5, bitmap, size, z);
+            }
+        }
+        if (pointF != null && pointF2 != null) {
+            if (pointF.x < pointF2.x) {
+                PointF pointF6 = pointF2;
+                pointF2 = pointF;
+                pointF = pointF6;
+            }
+            this.eyesCenterPoint = new PointF((pointF2.x * 0.5f) + (pointF.x * 0.5f), (pointF2.y * 0.5f) + (pointF.y * 0.5f));
+            this.eyesDistance = (float) Math.hypot(pointF2.x - pointF.x, pointF2.y - pointF.y);
+            this.angle = (float) Math.toDegrees(Math.atan2(pointF2.y - pointF.y, pointF2.x - pointF.x) + 3.141592653589793d);
+            float f = this.eyesDistance;
+            this.width = 2.35f * f;
+            float f2 = f * 0.8f;
+            double radians = (float) Math.toRadians(this.angle - 90.0f);
+            this.foreheadPoint = new PointF((((float) Math.cos(radians)) * f2) + this.eyesCenterPoint.x, (f2 * ((float) Math.sin(radians))) + this.eyesCenterPoint.y);
+        }
+        if (pointF3 == null || pointF4 == null) {
+            return;
+        }
+        if (pointF3.x < pointF4.x) {
+            PointF pointF7 = pointF4;
+            pointF4 = pointF3;
+            pointF3 = pointF7;
+        }
+        this.mouthPoint = new PointF((pointF4.x * 0.5f) + (pointF3.x * 0.5f), (pointF4.y * 0.5f) + (pointF3.y * 0.5f));
+        float f3 = this.eyesDistance * 0.7f;
+        double radians2 = (float) Math.toRadians(this.angle + 90.0f);
+        this.chinPoint = new PointF((((float) Math.cos(radians2)) * f3) + this.mouthPoint.x, (f3 * ((float) Math.sin(radians2))) + this.mouthPoint.y);
+    }
+
     public boolean isSufficient() {
         return eyesCenterPoint != null;
     }

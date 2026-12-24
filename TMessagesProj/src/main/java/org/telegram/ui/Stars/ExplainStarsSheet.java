@@ -216,4 +216,9 @@ public class ExplainStarsSheet extends BottomSheetWithRecyclerListView {
 public static void l0(org.telegram.ui.Stars.ExplainStarsSheet p0) {
         p0.lambda$fillItems$1();
     }
+
+
+    public /* synthetic */ void lambda$fillItems$1() {
+        new StarAppsSheet(getContext()).show();
+    }
 }

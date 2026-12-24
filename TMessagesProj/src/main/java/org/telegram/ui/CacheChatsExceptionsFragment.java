@@ -33,6 +33,12 @@ import org.telegram.ui.Components.ListView.AdapterWithDiffUtils;
 import org.telegram.ui.Components.RecyclerListView;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.MessagesStorage;
 
 public class CacheChatsExceptionsFragment extends BaseFragment {
 
@@ -348,5 +354,13 @@ public class CacheChatsExceptionsFragment extends BaseFragment {
     @Override
     public boolean isSupportEdgeToEdge() {
         return true;
+    }
+
+
+    public /* synthetic */ void lambda$createView$2() {
+        this.exceptionsDialogs.clear();
+        getMessagesController().getCacheByChatsController().saveKeepMediaExceptions(this.currentType, this.exceptionsDialogs);
+        updateRows();
+        finishFragment();
     }
 }

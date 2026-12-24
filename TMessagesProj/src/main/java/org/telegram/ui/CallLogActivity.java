@@ -144,6 +144,8 @@ import org.telegram.ui.MainTabsActivity;
 import org.telegram.utils.glass.GlassEngine;
 import org.telegram.ui.Opexgram.q70;
 import org.telegram.ui.Opexgram.v70;
+import org.telegram.ui.Opexgram.oc;
+import org.telegram.ui.Opexgram.v9;
 
 public class CallLogActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, MainTabsActivity.TabFragmentDelegate {
 
@@ -2058,5 +2060,52 @@ public static void z(org.telegram.ui.CallLogActivity p0, java.util.ArrayList p1,
                 }
             }
         }.show();
+    }
+
+
+public static void A(org.telegram.tgnet.TLObject p0, int p1, org.telegram.ui.ActionBar.AlertDialog p2, android.content.Context p3, org.telegram.ui.ActionBar.Theme.ResourcesProvider p4, java.lang.Runnable p5) {
+        org.telegram.ui.CallLogActivity.lambda$createCallLink$32(p0, p1, p2, p3, p4, p5);
+    }
+
+
+    public static /* synthetic */ void lambda$createCallLink$32(TLObject tLObject, int i, AlertDialog alertDialog, Context context, Theme.ResourcesProvider resourcesProvider, Runnable runnable) {
+        int i2 = 0;
+        if (!(tLObject instanceof TLRPC.Updates)) {
+            if (!(tLObject instanceof TL_phone.groupCall)) {
+                alertDialog.dismiss();
+                AndroidUtilities.runOnUIThread(runnable);
+                return;
+            }
+            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+            MessagesController.getInstance(i).putUsers(groupcall.users, false);
+            MessagesController.getInstance(i).putChats(groupcall.chats, false);
+            TL_phone.exportGroupCallInvite exportgroupcallinvite = new TL_phone.exportGroupCallInvite();
+            TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
+            exportgroupcallinvite.call = tL_inputGroupCall;
+            TLRPC.GroupCall groupCall = groupcall.call;
+            tL_inputGroupCall.id = groupCall.id;
+            tL_inputGroupCall.access_hash = groupCall.access_hash;
+            ConnectionsManager.getInstance(i).sendRequest(exportgroupcallinvite, new tj(alertDialog, context, i, exportgroupcallinvite, resourcesProvider, runnable));
+            return;
+        }
+        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        MessagesController.getInstance(i).putUsers(updates.users, false);
+        MessagesController.getInstance(i).putChats(updates.chats, false);
+        ArrayList findUpdatesAndRemove = MessagesController.findUpdatesAndRemove(updates, TL_update.TL_updateGroupCall.class);
+        int size = findUpdatesAndRemove.size();
+        TLRPC.GroupCall groupCall2 = null;
+        while (i2 < size) {
+            Object obj = findUpdatesAndRemove.get(i2);
+            i2++;
+            groupCall2 = ((TL_update.TL_updateGroupCall) obj).call;
+        }
+        alertDialog.dismiss();
+        if (groupCall2 != null) {
+            TLRPC.TL_inputGroupCall tL_inputGroupCall2 = new TLRPC.TL_inputGroupCall();
+            tL_inputGroupCall2.id = groupCall2.id;
+            tL_inputGroupCall2.access_hash = groupCall2.access_hash;
+            showCallLinkSheet(context, i, tL_inputGroupCall2, groupCall2.invite_link, resourcesProvider, true, true);
+            AndroidUtilities.runOnUIThread(runnable);
+        }
     }
 }

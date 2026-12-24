@@ -60,6 +60,18 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import android.graphics.RectF;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.dw;
+import org.telegram.ui.Opexgram.g10;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.w65;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xb0;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.HashSet;
+import org.telegram.ui.ReportBottomSheet;
 
 public class ReportBottomSheet extends BottomSheet {
 
@@ -1385,4 +1397,18 @@ public class ReportBottomSheet extends BottomSheet {
                     runnable.run();
                 }
             }
+
+
+public static void M0(java.lang.Runnable p0, org.telegram.ui.Components.BulletinFactory p1, int p2) {
+        org.telegram.ui.ReportBottomSheet.lambda$openSponsored$19(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$openSponsored$19(Runnable runnable, BulletinFactory bulletinFactory, int i) {
+        if (runnable != null) {
+            runnable.run();
+        }
+        bulletinFactory.createAdReportedBulletin(LocaleController.getString(R.string.AdHidden)).show();
+        MessagesController.getInstance(i).disableAds(false);
+    }
 }

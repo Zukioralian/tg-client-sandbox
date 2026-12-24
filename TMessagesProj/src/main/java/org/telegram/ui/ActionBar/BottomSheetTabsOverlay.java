@@ -63,6 +63,23 @@ import org.telegram.ui.bots.BotWebViewSheet;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import org.telegram.ui.Opexgram.cv8;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.gd;
+import org.telegram.ui.Opexgram.k3;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ls1;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.n3;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.xu0;
+import java.util.Iterator;
+import org.telegram.messenger.LocaleController;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.BottomSheetTabs;
+import org.telegram.ui.ActionBar.BottomSheetTabsOverlay;
 
 public class BottomSheetTabsOverlay extends View {
 
@@ -1365,4 +1382,12 @@ public class BottomSheetTabsOverlay extends View {
         }, new Handler());
     }
 
+
+
+    public static /* synthetic */ void lambda$dismissSheet$3(Sheet sheet) {
+        if (sheet == null || sheet.mo23getWindowView() == null) {
+            return;
+        }
+        sheet.mo23getWindowView().setDrawingFromOverlay(true);
+    }
 }

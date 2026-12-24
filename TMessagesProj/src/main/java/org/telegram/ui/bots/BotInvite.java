@@ -99,4 +99,31 @@ public static void c(java.util.ArrayList p0, java.lang.String p1, org.telegram.t
     public static /* synthetic */ void lambda$invite$2(ArrayList arrayList, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new l((Object) tLObject, (Object) arrayList, (Object) str, (Object) tL_error, (byte) 5));
     }
+
+
+public static void b(java.util.ArrayList p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        org.telegram.ui.bots.BotInvite.lambda$invite$1(p2, p0, p1, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$invite$1(TLObject tLObject, ArrayList arrayList, String str, TLRPC.TL_error tL_error) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        BulletinFactory of = safeLastFragment != null ? BulletinFactory.of(safeLastFragment) : BulletinFactory.global();
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            of.createUsersBulletin(arrayList, arrayList.size() == 1 ? AndroidUtilities.replaceTags(LocaleController.formatString(R.string.BotInviteDone, UserObject.getUserName((TLRPC.User) arrayList.get(0)), str)) : AndroidUtilities.replaceTags(LocaleController.formatPluralString("BotInviteDoneMany", arrayList.size(), str))).show();
+            return;
+        }
+        if (tL_error != null) {
+            if ("BOT_INVITE_ALREADY_STARTED".equals(tL_error.text)) {
+                of.createErrorBulletin(arrayList.size() == 1 ? AndroidUtilities.replaceTags(LocaleController.formatString(R.string.BotInviteErrorAlreadyStarted, UserObject.getUserName((TLRPC.User) arrayList.get(0)), str)) : AndroidUtilities.replaceTags(LocaleController.formatString(R.string.BotInviteErrorAlreadyStartedMany, str))).show();
+                return;
+            }
+            String str2 = tL_error.text;
+            if (str2 != null && !str2.startsWith("BOT_INVITE_")) {
+                of.makeForError(tL_error).show();
+                return;
+            }
+        }
+        of.createErrorBulletin(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.BotInviteErrorFailed, str))).show();
+    }
 }

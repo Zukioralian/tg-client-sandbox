@@ -47,6 +47,27 @@ import org.telegram.ui.Cells.ChatMessageCell;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Objects;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.m94;
+import org.telegram.ui.Opexgram.p94;
+import org.telegram.ui.Opexgram.q94;
+import java.io.File;
+import java.util.HashSet;
+import java.util.Set;
+import org.telegram.messenger.FileLoader;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.Components.TranscribeButton;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationLanguages;
+import org.telegram.ui.Dictation.SpeechSettingsActivity;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Stories.recorder.CaptionsDownloadToast;
 
 public class TranscribeButton {
 
@@ -1226,5 +1247,23 @@ public class TranscribeButton {
             return false;
         }
         return mc.transcribeAudioTrialCooldownUntil != 0 && cc.getCurrentTime() <= mc.transcribeAudioTrialCooldownUntil && mc.transcribeAudioTrialCurrentNumber <= 0;
+    }
+
+
+public static void k(org.telegram.messenger.MessageObject p0, org.telegram.ui.Cells.ChatMessageCell.ChatMessageCellDelegate p1, int p2) {
+        org.telegram.ui.Components.TranscribeButton.lambda$transcribePressed$4(p0, p1, p2);
+    }
+
+
+    public static /* synthetic */ void lambda$transcribePressed$4(MessageObject messageObject, ChatMessageCell.ChatMessageCellDelegate chatMessageCellDelegate, int i) {
+        HashMap<Integer, MessageObject> hashMap = transcribeOperationsByDialogPosition;
+        if (hashMap != null) {
+            hashMap.remove(Integer.valueOf(reqInfoHash(messageObject)));
+        }
+        if (chatMessageCellDelegate != null) {
+            chatMessageCellDelegate.needShowPremiumBulletin(3);
+        }
+        NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.voiceTranscriptionUpdate, messageObject);
+        NotificationCenter.getInstance(i).lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateTranscriptionLock, new Object[0]);
     }
 }

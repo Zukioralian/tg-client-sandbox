@@ -544,4 +544,31 @@ public class CountrySelectBottomSheet extends BottomSheetWithRecyclerListView im
 public static void u0(org.telegram.ui.Components.poll.sheets.CountrySelectBottomSheet p0) {
         p0.lambda$new$2();
     }
+
+
+public static void o0(org.telegram.ui.Components.poll.sheets.CountrySelectBottomSheet p0, android.util.Pair p1) {
+        p0.lambda$loadCountries$6(p1);
+    }
+
+
+    public /* synthetic */ void lambda$loadCountries$6(Pair pair) {
+        this.countriesMap.putAll((Map) pair.first);
+        this.countriesLetters.addAll((Collection) pair.second);
+        Map.EL.forEach(this.countriesMap, new l31(this, (byte) 0));
+        Set<String> set = this.countriesToSelect;
+        if (set != null) {
+            Iterator<String> it = set.iterator();
+            while (it.hasNext()) {
+                TLRPC.TL_help_country findCountry = findCountry(it.next());
+                if (findCountry != null) {
+                    GroupCreateSpan groupCreateSpan = new GroupCreateSpan(getContext(), findCountry);
+                    groupCreateSpan.setOnClickListener(new j31(this, (byte) 3));
+                    this.spansContainer.addSpan(groupCreateSpan);
+                    this.selectedCountries.put(findCountry.iso2, groupCreateSpan);
+                }
+            }
+        }
+        this.adapter.update(true);
+        checkUi_buttonCounter();
+    }
 }

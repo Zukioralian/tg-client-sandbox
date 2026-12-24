@@ -126,6 +126,28 @@ import java.util.HashSet;
 import java.util.Objects;
 import org.telegram.ui.Opexgram.fv8;
 import org.telegram.ui.Opexgram.v20;
+import android.animation.ValueAnimator;
+import androidx.car.app.hardware.info.EnergyProfile;
+import org.telegram.ui.Opexgram.b70;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.dz;
+import org.telegram.ui.Opexgram.f60;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.mm;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.yc1;
+import java.util.Iterator;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.CacheControlActivity;
+import org.telegram.ui.CachedMediaLayout;
+import org.telegram.ui.Components.ViewPagerFixed;
+import org.telegram.ui.DialogCacheBottomSheet;
 
 public class CacheControlActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3305,5 +3327,30 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
             ((CacheModel.FileInfo) arrayList.get(i)).file.delete();
         }
         AndroidUtilities.runOnUIThread(new v20(this, alertDialog, (byte) 10));
+    }
+
+
+public static int D(org.telegram.ui.CacheControlActivity.ItemInner p0, org.telegram.ui.CacheControlActivity.ItemInner p1) {
+        return org.telegram.ui.CacheControlActivity.lambda$updateRows$10(p0, p1);
+    }
+
+
+public static int u(org.telegram.ui.CacheControlActivity.DialogFileEntities p0, org.telegram.ui.CacheControlActivity.DialogFileEntities p1) {
+        return org.telegram.ui.CacheControlActivity.lambda$sort$9(p0, p1);
+    }
+
+
+    public static /* synthetic */ int lambda$updateRows$10(ItemInner itemInner, ItemInner itemInner2) {
+        return Long.compare(itemInner2.size, itemInner.size);
+    }
+
+
+    public static /* synthetic */ int lambda$sort$9(DialogFileEntities dialogFileEntities, DialogFileEntities dialogFileEntities2) {
+        long j = dialogFileEntities2.totalSize;
+        long j2 = dialogFileEntities.totalSize;
+        if (j > j2) {
+            return 1;
+        }
+        return j < j2 ? -1 : 0;
     }
 }

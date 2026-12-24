@@ -43,6 +43,11 @@ import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.LaunchActivity;
 
 import java.util.ArrayList;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.oe0;
+import org.telegram.ui.Opexgram.py1;
+import org.telegram.ui.Opexgram.z4;
 
 public class FlashViews {
 
@@ -295,5 +300,16 @@ public class FlashViews {
         public void setInvert(float invert) {
             setColorFilter(new PorterDuffColorFilter(ColorUtils.blendARGB(Color.WHITE, Color.BLACK, invert), PorterDuff.Mode.MULTIPLY));
         }
+    }
+
+
+public static void d(org.telegram.ui.Stories.recorder.FlashViews p0, java.lang.Runnable p1) {
+        p0.lambda$flash$1(p1);
+    }
+
+
+    public /* synthetic */ void lambda$flash$1(Runnable runnable) {
+        setScreenBrightness(-1.0f);
+        AndroidUtilities.runOnUIThread(new py1(this, runnable, (byte) 0), 80L);
     }
 }

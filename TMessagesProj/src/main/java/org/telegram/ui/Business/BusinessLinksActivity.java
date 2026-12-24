@@ -86,6 +86,7 @@ import org.telegram.ui.Opexgram.yz4;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Business.BusinessLinksActivity;
 import org.telegram.ui.Components.UniversalRecyclerView;
+import org.telegram.ui.Opexgram.nt;
 
 public class BusinessLinksActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -618,4 +619,10 @@ public class BusinessLinksActivity extends UniversalFragment implements Notifica
 
 
 
+
+
+    public static /* synthetic */ void lambda$onLongClick$8(TL_account.TL_businessChatLink tL_businessChatLink) {
+        AndroidUtilities.addToClipboard(tL_businessChatLink.link);
+        BulletinFactory.of(LaunchActivity.getLastFragment()).createCopyLinkBulletin().show();
+    }
 }

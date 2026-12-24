@@ -10797,4 +10797,70 @@ public static void M0(org.telegram.ui.GroupCallActivity p0, org.telegram.tgnet.T
 public static void s1(org.telegram.ui.GroupCallActivity p0, int p1, boolean p2, org.telegram.tgnet.TLObject p3, org.telegram.tgnet.TLRPC.TL_error p4) {
         p0.lambda$getLink$59(p1, p2, p3, p4);
     }
+
+
+    public static /* synthetic */ void lambda$new$20(ArrayList arrayList, ArrayList arrayList2, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new jc2(tLObject, arrayList, arrayList2, runnable, (byte) 0));
+    }
+
+
+    public /* synthetic */ void lambda$openShareConferenceLink$81(AlertDialog alertDialog, TL_phone.exportGroupCallInvite exportgroupcallinvite, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) alertDialog, tLObject, (TLObject) exportgroupcallinvite, tL_error, (byte) 22));
+    }
+
+
+    public /* synthetic */ void lambda$getLink$59(int i, boolean z, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new rk0((Object) this, (Object) tLObject, i, z, (byte) 4));
+    }
+
+
+    public /* synthetic */ void lambda$new$45(TLRPC.Chat chat, TLRPC.InputPeer inputPeer, TLObject tLObject, TLRPC.TL_error tL_error) {
+        GroupCallActivity groupCallActivity;
+        if (tLObject == null) {
+            AndroidUtilities.runOnUIThread(new py1(this, tL_error, (byte) 10));
+            return;
+        }
+        TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+        int i = 0;
+        while (true) {
+            if (i >= updates.updates.size()) {
+                groupCallActivity = this;
+                break;
+            }
+            TLRPC.Update update = updates.updates.get(i);
+            if (update instanceof TL_update.TL_updateGroupCall) {
+                groupCallActivity = this;
+                AndroidUtilities.runOnUIThread(new ui1((Object) groupCallActivity, (Object) chat, (Object) inputPeer, update, (byte) 14));
+                break;
+            }
+            i++;
+        }
+        groupCallActivity.accountInstance.getMessagesController().lambda$processUpdates$396(updates, false);
+    }
+
+
+    public /* synthetic */ void lambda$processSelectedOption$69(TLObject tLObject, AlertDialog alertDialog, int i) {
+        ConferenceCall conferenceCall;
+        if (!isConference()) {
+            if (tLObject instanceof TLRPC.User) {
+                TLRPC.User user = (TLRPC.User) tLObject;
+                this.accountInstance.getMessagesController().deleteParticipantFromChat(getChatId(), user);
+                getUndoView().showWithAction(0L, 32, user, (Object) null, (Runnable) null, (Runnable) null);
+                return;
+            } else {
+                TLRPC.Chat chat = (TLRPC.Chat) tLObject;
+                this.accountInstance.getMessagesController().deleteParticipantFromChat(getChatId(), (TLRPC.User) null, chat, false, false);
+                getUndoView().showWithAction(0L, 32, chat, (Object) null, (Runnable) null, (Runnable) null);
+                return;
+            }
+        }
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (sharedInstance == null || (conferenceCall = sharedInstance.conference) == null || !(tLObject instanceof TLRPC.User)) {
+            return;
+        }
+        TLRPC.User user2 = (TLRPC.User) tLObject;
+        conferenceCall.kick(user2.id);
+        this.call.addKickedUser(user2.id);
+        getUndoView().showWithAction(0L, 102, user2, (Object) null, (Runnable) null, (Runnable) null);
+    }
 }

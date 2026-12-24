@@ -381,4 +381,18 @@ public static void i(boolean p0, org.telegram.ui.Opexgram.u04 p1, org.telegram.u
         tL_inlineButtonTypeUserProfile.user_id = blockButtonEdit.getUserId();
         blockButtonEdit.apply(trim, tL_inlineButtonTypeUserProfile);
     }
+
+
+public static void h(org.telegram.ui.Components.EditTextBoldCursor p0, org.telegram.ui.ActionBar.BaseFragment p1, boolean p2, org.telegram.ui.iv.RichEditorListView.BlockButtonEdit p3) {
+        org.telegram.ui.iv.RichInlineButtonEditor.lambda$showBlockProfileDialog$13(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$showBlockProfileDialog$13(EditTextBoldCursor editTextBoldCursor, BaseFragment baseFragment, boolean z, RichEditorListView.BlockButtonEdit blockButtonEdit) {
+        String trim = editTextBoldCursor.getText().toString().trim();
+        if (TextUtils.isEmpty(trim)) {
+            return;
+        }
+        showUserPicker(baseFragment, z, new a(blockButtonEdit, trim));
+    }
 }

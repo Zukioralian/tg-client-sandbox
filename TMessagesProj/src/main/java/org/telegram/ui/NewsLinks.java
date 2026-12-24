@@ -76,6 +76,25 @@ import org.telegram.ui.Opexgram.w04;
 import org.telegram.ui.Opexgram.x04;
 import org.telegram.ui.Opexgram.xf0;
 import org.telegram.ui.Opexgram.xt3;
+import android.widget.FrameLayout;
+import org.telegram.ui.Opexgram.dw;
+import org.telegram.ui.Opexgram.i80;
+import org.telegram.ui.Opexgram.ig0;
+import org.telegram.ui.Opexgram.jb2;
+import org.telegram.ui.Opexgram.k80;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.ph0;
+import org.telegram.ui.Opexgram.qz;
+import org.telegram.ui.Opexgram.sa3;
+import org.telegram.ui.Opexgram.tb;
+import org.telegram.ui.Opexgram.u04;
+import org.telegram.ui.Opexgram.x93;
+import java.io.Serializable;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.CountrySelectActivity;
+import org.telegram.ui.NewsActivity;
+import org.telegram.ui.NewsLinks;
+import org.webrtc.MediaStreamTrack;
 
 /**
  * [NEWS-LINKS] Taps and long presses on the links of a News post, as in a chat (ChatActivity.didPressMessageUrl and its
@@ -960,5 +979,106 @@ public class NewsLinks {
 
         public /* synthetic */ void lambda$showPhoneMenu$45(TLRPC.User user, TLRPC.UserFull userFull) {
         VoIPHelper.startCall(user, true, userFull != null && userFull.video_calls_available, this.fragment.getParentActivity(), userFull, this.fragment.getAccountInstance());
+    }
+
+
+public static void A(org.telegram.ui.NewsLinks p0, org.telegram.tgnet.TLObject p1, org.telegram.messenger.Utilities.Callback2 p2, boolean p3) {
+        p0.lambda$showUsernameMenu$13(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$showTonAddressMenu$26(String str) {
+        String str2 = controller().config.tonBlockchainExplorerUrl.get();
+        if (TextUtils.isEmpty(str2)) {
+            str2 = "https://tonviewer.com/";
+        } else if (!str2.endsWith("/")) {
+            str2 = str2.concat("/");
+        }
+        Browser.openUrlInSystemBrowser(this.fragment.getContext(), str2 + Uri.encode(str));
+    }
+
+
+    public /* synthetic */ void lambda$showUsernameMenu$17(TLObject tLObject, Utilities.Callback2 callback2, String str, ConnectionsManager connectionsManager, Browser.Progress progress, TLObject tLObject2, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new tz((Object) this, tL_error, tLObject, tLObject2, (Object) callback2, (Object) str, (Object) connectionsManager, (Object) progress, (byte) 7));
+    }
+
+
+    public /* synthetic */ void lambda$showDateMenu$19(ScrimOptions scrimOptions, String str) {
+        scrimOptions.dismiss();
+        AndroidUtilities.addToClipboard(str);
+        of4.w(BulletinFactory.of(this.fragment), R.string.RelativeDateCopied);
+    }
+
+
+    public /* synthetic */ void lambda$showPhoneMenu$42(String str) {
+        AndroidUtilities.addToClipboard(str);
+        of4.w(BulletinFactory.of(this.fragment), R.string.PhoneCopied);
+    }
+
+
+    public /* synthetic */ void lambda$showCardMenu$31(ScrimOptions scrimOptions, String str) {
+        scrimOptions.dismiss();
+        AndroidUtilities.addToClipboard(str);
+        of4.w(BulletinFactory.of(this.fragment), R.string.CardNumberCopied);
+    }
+
+
+    public /* synthetic */ void lambda$showLinkMenu$7(String str) {
+        ArticleViewer.addBookmark(str, currentAccount(), (FrameLayout) this.fragment.getFragmentView(), null, this.resourcesProvider);
+    }
+
+
+    public /* synthetic */ void lambda$showTonAddressMenu$25(ScrimOptions scrimOptions, String str) {
+        scrimOptions.dismiss();
+        AndroidUtilities.addToClipboard(str);
+        of4.w(BulletinFactory.of(this.fragment), R.string.WalletAddressCopiedBulletin);
+    }
+
+
+    public /* synthetic */ void lambda$showUsernameMenu$10(String str) {
+        Browser.openUrl(this.fragment.getContext(), "https://fragment.com/username/" + str);
+    }
+
+
+    public /* synthetic */ void lambda$showUsernameMenu$9(ScrimOptions scrimOptions, String str) {
+        scrimOptions.dismiss();
+        AndroidUtilities.addToClipboard("@" + str);
+        of4.w(BulletinFactory.of(this.fragment), R.string.UsernameCopied);
+    }
+
+
+    public /* synthetic */ void lambda$showPhoneMenu$47(String str) {
+        AndroidUtilities.addToClipboard(str);
+        of4.w(BulletinFactory.of(this.fragment), R.string.PhoneCopied);
+    }
+
+
+    public /* synthetic */ void lambda$showTonAddressMenu$24(String str) {
+        this.fragment.presentFragment(new WalletSendEnterAmount(str));
+    }
+
+
+    public /* synthetic */ void lambda$showPhoneMenu$46(String str) {
+        Browser.openUrl(this.fragment.getContext(), "tel:" + str);
+    }
+
+
+    public /* synthetic */ void lambda$showPhoneMenu$41(String str) {
+        Browser.openUrl(this.fragment.getContext(), "tel:" + str);
+    }
+
+
+    public /* synthetic */ void lambda$showUsernameMenu$13(TLObject tLObject, Utilities.Callback2 callback2, boolean z) {
+        TLObject tLObject2;
+        if (tLObject instanceof TLRPC.TL_contacts_resolvedPeer) {
+            TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
+            controller().putUsers(tL_contacts_resolvedPeer.users, false);
+            controller().putChats(tL_contacts_resolvedPeer.chats, false);
+            long peerDialogId = DialogObject.getPeerDialogId(tL_contacts_resolvedPeer.peer);
+            tLObject2 = peerDialogId >= 0 ? controller().getUser(Long.valueOf(peerDialogId)) : controller().getChat(Long.valueOf(-peerDialogId));
+        } else {
+            tLObject2 = null;
+        }
+        callback2.run(tLObject2, Boolean.valueOf(z));
     }
 }

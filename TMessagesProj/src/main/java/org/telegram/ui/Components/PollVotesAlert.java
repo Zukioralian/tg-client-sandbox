@@ -84,6 +84,21 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Objects;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.fa;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.messenger.TranslateController;
+import org.telegram.ui.Components.AnimatedEmojiDrawable;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
+import org.telegram.ui.Components.AnimationProperties;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class PollVotesAlert extends BottomSheet {
 
@@ -1598,4 +1613,19 @@ public class PollVotesAlert extends BottomSheet {
             public /* synthetic */ void lambda$new$0(View view) {
             onCollapseClick();
         }
+
+
+                public void onCollapseClick() {
+                    VotesList votesList = (VotesList) getTag(R.id.object_tag);
+                    if (votesList.votes.size() <= 15) {
+                        return;
+                    }
+                    boolean z = votesList.collapsed;
+                    votesList.collapsed = !z;
+                    if (!z) {
+                        votesList.collapsedCount = 10;
+                    }
+                    PollVotesAlert.this.animateSectionUpdates(this);
+                    PollVotesAlert.this.listAdapter.update(true);
+                }
 }

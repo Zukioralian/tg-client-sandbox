@@ -1434,4 +1434,44 @@ public static void m(org.telegram.ui.FiltersSetupActivity p0, org.telegram.tgnet
 public static void i(org.telegram.ui.FiltersSetupActivity p0, android.content.Context p1, android.view.View p2, int p3, float p4, float p5) {
         p0.lambda$createView$5(p1, p2, p3, p4, p5);
     }
+
+
+    public /* synthetic */ void lambda$createView$5(Context context, View view, int i, float f, float f2) {
+        ItemInner itemInner;
+        if (i < 0 || i >= this.items.size() || (itemInner = this.items.get(i)) == null) {
+            return;
+        }
+        int i2 = itemInner.viewType;
+        if (i2 == 6) {
+            if (!getUserConfig().isPremium()) {
+                showDialog(new PremiumFeatureBottomSheet(this, 35, true));
+                return;
+            }
+            TLRPC.TL_messages_toggleDialogFilterTags tL_messages_toggleDialogFilterTags = new TLRPC.TL_messages_toggleDialogFilterTags();
+            tL_messages_toggleDialogFilterTags.enabled = !getMessagesController().folderTags;
+            getMessagesController().setFolderTags(tL_messages_toggleDialogFilterTags.enabled);
+            getConnectionsManager().sendRequest(tL_messages_toggleDialogFilterTags, new wd(this, tL_messages_toggleDialogFilterTags, (byte) 28));
+            ((TextCheckCell) view).setChecked(getMessagesController().folderTags);
+            ListAdapter listAdapter = this.adapter;
+            int i3 = this.filtersSectionStart;
+            listAdapter.notifyItemRangeChanged(i3, this.filtersSectionEnd - i3);
+            return;
+        }
+        if (i2 != 2) {
+            if (i2 == 4) {
+                createFolder(getParentLayout());
+                return;
+            }
+            return;
+        }
+        MessagesController.DialogFilter dialogFilter = itemInner.filter;
+        if (dialogFilter == null || dialogFilter.isDefault()) {
+            return;
+        }
+        if (dialogFilter.locked) {
+            showDialog(new LimitReachedBottomSheet(this, context, 3, this.currentAccount, null));
+        } else {
+            presentFragment(new FilterCreateActivity(dialogFilter));
+        }
+    }
 }

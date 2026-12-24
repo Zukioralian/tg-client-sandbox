@@ -32,6 +32,19 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RLottieImageView;
 
 import java.util.HashSet;
+import android.content.res.ColorStateList;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.RippleDrawable;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.q73;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
+import org.telegram.ui.ActionBar.Theme;
 
 public class ActionBarMenuSubItem extends FrameLayout implements Theme.Colorable {
 
@@ -541,5 +554,15 @@ public class ActionBarMenuSubItem extends FrameLayout implements Theme.Colorable
         if (textColorKey >= 0) colors.add(textColorKey);
         if (iconColorKey >= 0) colors.add(iconColorKey);
         if (selectorColorKey >= 0) colors.add(selectorColorKey);
+    }
+
+
+    public int getSelectorColor() {
+        return this.selectorColor;
+    }
+
+
+    public int getItemHeight() {
+        return this.itemHeight;
     }
 }

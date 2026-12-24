@@ -2765,4 +2765,14 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
 public static boolean c(org.telegram.ui.Components.ReactionsContainerLayout p0, int p1, android.view.View p2, int p3) {
         return p0.lambda$new$1(p1, p2, p3);
     }
+
+
+    public /* synthetic */ boolean lambda$new$1(int i, View view, int i2) {
+        ReactionsContainerDelegate reactionsContainerDelegate;
+        if (i == 5 || (reactionsContainerDelegate = this.delegate) == null || !(view instanceof ReactionHolderView)) {
+            return false;
+        }
+        reactionsContainerDelegate.onReactionClicked(this, ((ReactionHolderView) view).currentReaction, true, false);
+        return true;
+    }
 }

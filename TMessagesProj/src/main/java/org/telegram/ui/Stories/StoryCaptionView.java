@@ -1651,4 +1651,10 @@ public class StoryCaptionView extends NestedScrollView implements ItemOptions.Sc
 public static void j(org.telegram.ui.Stories.StoryCaptionView p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
         p0.lambda$new$0(p1, p2, p3);
     }
+
+
+    public /* synthetic */ void lambda$new$0(im1 im1Var, float f, float f2) {
+        this.overScrollY = f;
+        this.velocityY = f2;
+    }
 }

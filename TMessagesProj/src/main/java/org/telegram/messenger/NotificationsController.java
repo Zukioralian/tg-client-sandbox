@@ -121,6 +121,7 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.tgnet.TLObject;
 import org.webrtc.MediaStreamTrack;
 import org.telegram.messenger.R;
+import org.telegram.ui.Opexgram.rp3;
 
 public class NotificationsController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -6759,6 +6760,112 @@ public class NotificationsController extends BaseController implements Notificat
                     FileLog.e(e);
                 }
             }
+        }
+    }
+
+
+public static void E(org.telegram.messenger.NotificationsController p0, org.telegram.ui.Opexgram.m33 p1, boolean p2, java.util.ArrayList p3) {
+        p0.lambda$removeDeletedMessagesFromNotifications$11(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$removeDeletedMessagesFromNotifications$11(m33 m33Var, boolean z, ArrayList arrayList) {
+        boolean z2;
+        long j;
+        int i;
+        Integer num;
+        m33 m33Var2 = m33Var;
+        int i2 = this.total_unread_count;
+        getAccountInstance().getNotificationsSettings();
+        int i3 = 0;
+        int i4 = 0;
+        while (i4 < m33Var2.m()) {
+            long j2 = m33Var2.j(i4);
+            SparseArray sparseArray = (SparseArray) this.pushMessagesDict.f(j2);
+            if (sparseArray != null) {
+                ArrayList arrayList2 = (ArrayList) m33Var2.f(j2);
+                int size = arrayList2.size();
+                int i5 = i3;
+                while (i5 < size) {
+                    int intValue = ((Integer) arrayList2.get(i5)).intValue();
+                    MessageObject messageObject = (MessageObject) sparseArray.get(intValue);
+                    if (messageObject == null || messageObject.isStoryReactionPush || (z && !messageObject.isReactionPush)) {
+                        j = j2;
+                    } else {
+                        j = j2;
+                        long dialogId = messageObject.getDialogId();
+                        Integer num2 = (Integer) this.pushDialogs.f(dialogId);
+                        if (num2 == null) {
+                            num2 = 0;
+                        }
+                        int intValue2 = num2.intValue() - 1;
+                        Integer valueOf = Integer.valueOf(intValue2);
+                        if (intValue2 <= 0) {
+                            i = 1;
+                            this.smartNotificationsDialogs.l(dialogId);
+                            num = 0;
+                        } else {
+                            i = 1;
+                            num = valueOf;
+                        }
+                        if (!num.equals(num2)) {
+                            if (!getMessagesController().isCommunity(dialogId)) {
+                                boolean isForum = getMessagesController().isForum(dialogId);
+                                int i6 = this.total_unread_count;
+                                if (isForum) {
+                                    int i7 = i6 - (num2.intValue() > 0 ? i : 0);
+                                    this.total_unread_count = i7;
+                                    this.total_unread_count = i7 + (num.intValue() > 0 ? i : 0);
+                                } else {
+                                    int intValue3 = i6 - num2.intValue();
+                                    this.total_unread_count = intValue3;
+                                    this.total_unread_count = num.intValue() + intValue3;
+                                }
+                            }
+                            this.pushDialogs.k(dialogId, num);
+                        }
+                        if (num.intValue() == 0) {
+                            this.pushDialogs.l(dialogId);
+                            this.pushDialogsOverrideMention.l(dialogId);
+                        }
+                        sparseArray.remove(intValue);
+                        this.delayedPushMessages.remove(messageObject);
+                        this.pushMessages.remove(messageObject);
+                        if (isPersonalMessage(messageObject)) {
+                            this.personalCount--;
+                        }
+                        arrayList.add(messageObject);
+                    }
+                    i5++;
+                    j2 = j;
+                }
+                long j3 = j2;
+                if (sparseArray.size() == 0) {
+                    this.pushMessagesDict.l(j3);
+                }
+            }
+            i4++;
+            m33Var2 = m33Var;
+            i3 = 0;
+        }
+        if (arrayList.isEmpty()) {
+            z2 = true;
+        } else {
+            z2 = true;
+            AndroidUtilities.runOnUIThread(new f34(this, arrayList, true ? (byte) 1 : (byte) 0));
+        }
+        if (i2 != this.total_unread_count) {
+            if (this.notifyCheck) {
+                scheduleNotificationDelay(this.lastOnlineFromOtherDevice > getConnectionsManager().getCurrentTime() ? z2 : false);
+            } else {
+                this.delayedPushMessages.clear();
+                showOrUpdateNotification(this.notifyCheck);
+            }
+            AndroidUtilities.runOnUIThread(new h34(this, this.pushDialogs.m(), (byte) 3));
+        }
+        this.notifyCheck = false;
+        if (this.showBadgeNumber) {
+            setBadge(getTotalAllUnreadCount());
         }
     }
 }

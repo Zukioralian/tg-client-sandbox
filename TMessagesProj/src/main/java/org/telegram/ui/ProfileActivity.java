@@ -19196,4 +19196,62 @@ public static void s1(org.telegram.ui.ProfileActivity p0, android.graphics.Bitma
 public static void z0(org.telegram.ui.ProfileActivity p0, int p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         p0.lambda$editNotes$135(p1, p2, p3);
     }
+
+
+public static void e0(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.TLRPC.User p1, java.lang.String p2, boolean p3, boolean p4) {
+        p0.lambda$onMemberClick$67(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$updateScrimSourceBitmap$175(Bitmap bitmap, Bitmap bitmap2) {
+        this.scrimBlur3SourceBitmap.setBitmap(bitmap2);
+        Blur3Utils.checkBitmapSourceMatrixScale(this.scrimBlur3SourceBitmap, this.fragmentView);
+        this.scrimBlur3Factory.invalidateAllLinkedViews();
+    }
+
+
+    public static /* synthetic */ void lambda$createView$17(TLRPC.User user) {
+        AndroidUtilities.addToClipboard("@" + UserObject.getPublicUsername(user));
+    }
+
+
+public static void A2(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        org.telegram.ui.ProfileActivity.lambda$createView$27(p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$editNotes$135(int i, AlertDialog alertDialog, int i2) {
+        TLRPC.UserFull userFull = getMessagesController().getUserFull(this.userId);
+        if (userFull != null) {
+            userFull.flags2 &= -4194305;
+            userFull.note = null;
+            getMessagesStorage().updateUserInfo(userFull, true);
+        }
+        TLRPC.TL_updateContactNote tL_updateContactNote = new TLRPC.TL_updateContactNote();
+        tL_updateContactNote.id = getMessagesController().getInputUser(this.userId);
+        tL_updateContactNote.note = new TLRPC.TL_textWithEntities();
+        getConnectionsManager().sendRequest(tL_updateContactNote, null);
+        updateRowsIds();
+        this.listAdapter.notifyItemRemoved(i);
+    }
+
+
+public static void A1(org.telegram.ui.ProfileActivity p0, java.lang.String p1, int p2) {
+        p0.lambda$processOnClickOrPress$85(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$onMemberClick$67(TLRPC.User user, String str, boolean z, boolean z2) {
+        TagEditCell.showSheet(getContext(), this.currentAccount, getDialogId(), user, str, z, z2, this.resourcesProvider);
+    }
+
+
+    public /* synthetic */ void lambda$processOnClickOrPress$85(String str, int i) {
+        AndroidUtilities.addToClipboard(str);
+        if (i == this.bioRow) {
+            of4.w(BulletinFactory.of(this), R.string.BioCopied);
+        } else {
+            of4.w(BulletinFactory.of(this), R.string.TextCopied);
+        }
+    }
 }

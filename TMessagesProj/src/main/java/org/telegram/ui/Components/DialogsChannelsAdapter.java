@@ -547,4 +547,9 @@ public static void i(org.telegram.ui.Components.DialogsChannelsAdapter p0, int p
 public static void g(org.telegram.ui.Components.DialogsChannelsAdapter p0) {
         p0.lambda$new$4();
     }
+
+
+    public /* synthetic */ void lambda$new$4() {
+        searchMessages(false);
+    }
 }

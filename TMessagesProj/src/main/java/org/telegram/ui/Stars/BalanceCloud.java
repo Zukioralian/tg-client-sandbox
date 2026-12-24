@@ -23,6 +23,12 @@ import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Components.ColoredImageSpan;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.ui.Stars.StarsIntroActivity;
+import org.telegram.ui.Wallet.GramWallet;
 
 public class BalanceCloud extends LinearLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -163,5 +169,10 @@ public class BalanceCloud extends LinearLayout implements NotificationCenter.Not
         if (id == NotificationCenter.starBalanceUpdated || id == NotificationCenter.walletUpdate && (walletBalance || walletTon)) {
             updateBalance(true);
         }
+    }
+
+
+    public /* synthetic */ void lambda$updateBalance$1() {
+        new StarsIntroActivity.StarsOptionsSheet(getContext(), this.resourcesProvider).show();
     }
 }

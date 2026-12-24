@@ -98,6 +98,7 @@ import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Components.AnimatedEmojiSpan;
 import org.telegram.ui.Components.AnimatedTextView;
 import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Opexgram.j20;
 
 public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
 
@@ -1691,5 +1692,10 @@ public static void o0(org.telegram.ui.Components.FolderBottomSheet p0, android.u
         if (callback != null) {
             callback.run(Boolean.FALSE);
         }
+    }
+
+
+    public /* synthetic */ void lambda$onJoinButtonClicked$7(BaseFragment baseFragment, ArrayList arrayList, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new nu1(this, baseFragment, arrayList, (byte) 7));
     }
 }

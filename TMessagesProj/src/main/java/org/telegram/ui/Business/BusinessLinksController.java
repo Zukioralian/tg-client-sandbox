@@ -27,6 +27,7 @@ import org.telegram.ui.Opexgram.l;
 import org.telegram.ui.Opexgram.o;
 import org.telegram.ui.Opexgram.wd;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.j20;
 
 public class BusinessLinksController {
 
@@ -351,5 +352,31 @@ public static void f(org.telegram.ui.Business.BusinessLinksController p0, org.te
             NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.businessLinksUpdated, new Object[0]);
         }
         saveToCache();
+    }
+
+
+    public /* synthetic */ void lambda$editLink$12(TL_account.TL_businessChatLink tL_businessChatLink, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new l((Object) this, (Object) tLObject, (Object) tL_businessChatLink, (Object) runnable, (byte) 7));
+    }
+
+
+public static void m(org.telegram.ui.Business.BusinessLinksController p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.tl.TL_account.TL_businessChatLink p2, java.lang.Runnable p3) {
+        p0.lambda$editLink$11(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$editLink$11(TLObject tLObject, TL_account.TL_businessChatLink tL_businessChatLink, Runnable runnable) {
+        if (tLObject instanceof TL_account.TL_businessChatLink) {
+            TL_account.TL_businessChatLink tL_businessChatLink2 = (TL_account.TL_businessChatLink) tLObject;
+            int indexOf = this.links.indexOf(tL_businessChatLink);
+            if (indexOf != -1) {
+                this.links.set(indexOf, tL_businessChatLink2);
+                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.businessLinksUpdated, new Object[0]);
+                if (runnable != null) {
+                    runnable.run();
+                }
+                saveToCache();
+            }
+        }
     }
 }

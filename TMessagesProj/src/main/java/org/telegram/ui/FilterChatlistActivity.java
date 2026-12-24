@@ -1381,4 +1381,9 @@ frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT
 public static void m(org.telegram.ui.FilterChatlistActivity p0) {
         p0.lambda$new$7();
     }
+
+
+    public /* synthetic */ void lambda$new$7() {
+        updateDoneProgress(true);
+    }
 }

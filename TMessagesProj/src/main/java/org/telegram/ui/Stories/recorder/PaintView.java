@@ -5888,4 +5888,9 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
             throw th2;
         }
     }
+
+
+    public /* synthetic */ void lambda$openStickersView$26(TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+        appearAnimation(createLocationSticker(messageMedia, mediaArea, false));
+    }
 }

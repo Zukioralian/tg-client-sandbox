@@ -275,6 +275,7 @@ import org.telegram.ui.bots.BotSensors;
 import org.telegram.ui.Opexgram.fk0;
 import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.bots.BotWebViewMenuContainer.ActionBarColorsAnimating;
+import org.telegram.ui.bots.BotWebViewMenuContainer.ActionBarColorsAnimating;
 
 public class ChatAttachAlert extends AttachSheetDialog implements NotificationCenter.NotificationCenterDelegate, BottomSheet.BottomSheetDelegateInterface, FactorAnimator.Target {
 
@@ -9857,5 +9858,25 @@ public static void l1(org.telegram.ui.Components.ChatAttachAlert p0, org.telegra
 
 public static void P0(org.telegram.ui.Components.ChatAttachAlert p0, org.telegram.ui.Stories.recorder.HintView2 p1) {
         p0.lambda$showMotionHint$67(p1);
+    }
+
+
+    public /* synthetic */ void lambda$focusWhenShown$63(EditTextBoldCursor editTextBoldCursor) {
+        if (!isDismissed() && editTextBoldCursor.isFocusable() && editTextBoldCursor.hasFocus() && editTextBoldCursor.isShown()) {
+            showSoftInput(editTextBoldCursor);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$showMotionHint$67(HintView2 hintView2) {
+        this.containerView.removeView(hintView2);
+    }
+
+
+    public /* synthetic */ void lambda$showCaptionLimitBulletin$41(BaseFragment baseFragment) {
+        dismiss(true);
+        if (baseFragment != null) {
+            baseFragment.presentFragment(new PremiumPreviewFragment("caption_limit"));
+        }
     }
 }

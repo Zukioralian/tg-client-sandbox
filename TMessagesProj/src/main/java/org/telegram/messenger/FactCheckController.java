@@ -718,4 +718,13 @@ public class FactCheckController {
 public static void q(org.telegram.messenger.FactCheckController p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_getFactCheck p2, java.util.ArrayList p3, java.util.HashMap p4) {
         p0.lambda$loadMissing$1(p1, p2, p3, p4);
     }
+
+
+    public static /* synthetic */ void lambda$clearExpiredInDatabase$7(MessagesStorage messagesStorage) {
+        try {
+            messagesStorage.getDatabase().executeFast("DELETE FROM fact_checks WHERE expires > " + System.currentTimeMillis()).stepThis().dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
 }

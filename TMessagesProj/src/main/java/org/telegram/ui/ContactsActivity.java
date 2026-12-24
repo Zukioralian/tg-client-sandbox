@@ -1520,4 +1520,199 @@ public class ContactsActivity extends BaseFragment implements FactorAnimator.Tar
 public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.View p2, int p3, float p4, float p5) {
         p0.lambda$createView$1(p1, p2, p3, p4, p5);
     }
+
+
+    public /* synthetic */ void lambda$createView$1(int i, View view, int i2, float f, float f2) {
+        androidx.recyclerview.widget.i adapter = this.listView.getAdapter();
+        SearchAdapter searchAdapter = this.searchListViewAdapter;
+        byte b = 0;
+        if (adapter == searchAdapter) {
+            if (searchAdapter.includeSearch) {
+                if (i2 == 0) {
+                    return;
+                } else {
+                    i2--;
+                }
+            }
+            Object item = searchAdapter.getItem(i2);
+            if (!this.selectedContacts.i() && (view instanceof ProfileSearchCell)) {
+                ProfileSearchCell profileSearchCell = (ProfileSearchCell) view;
+                if (profileSearchCell.getUser() == null || !profileSearchCell.getUser().contact) {
+                    return;
+                }
+                showOrUpdateActionMode(profileSearchCell);
+                return;
+            }
+            if (!(item instanceof TLRPC.User)) {
+                if (!(item instanceof String)) {
+                    if (item instanceof ContactsController.Contact) {
+                        ContactsController.Contact contact = (ContactsController.Contact) item;
+                        AlertsCreator.createContactInviteDialog(this, contact.first_name, contact.last_name, contact.phones.get(0));
+                        return;
+                    }
+                    return;
+                }
+                String str = (String) item;
+                if (str.equals("section")) {
+                    return;
+                }
+                if (MessagesController.getInstance(this.currentAccount).isFrozen()) {
+                    AccountFrozenAlert.show(this.currentAccount);
+                    return;
+                }
+                NewContactBottomSheet newContactBottomSheet = new NewContactBottomSheet(this, getContext());
+                newContactBottomSheet.setInitialPhoneNumber(str, true);
+                newContactBottomSheet.show();
+                return;
+            }
+            TLRPC.User user = (TLRPC.User) item;
+            if (this.searchListViewAdapter.isGlobalSearch(i2)) {
+                ArrayList<TLRPC.User> arrayList = new ArrayList<>();
+                arrayList.add(user);
+                getMessagesController().putUsers(arrayList, false);
+                MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(arrayList, null, false, true);
+            }
+            if (this.returnAsResult) {
+                m33 m33Var = this.ignoreUsers;
+                if (m33Var == null || m33Var.h(user.id) < 0) {
+                    didSelectResult(user, true, null);
+                    return;
+                }
+                return;
+            }
+            if (this.createSecretChat) {
+                if (user.id != UserConfig.getInstance(this.currentAccount).getClientUserId()) {
+                    this.creatingChat = true;
+                    SecretChatHelper.getInstance(this.currentAccount).startSecretChat(getParentActivity(), user);
+                    return;
+                }
+                return;
+            }
+            Bundle bundle = new Bundle();
+            bundle.putLong("user_id", user.id);
+            if (getMessagesController().checkCanOpenChat(bundle, this)) {
+                presentFragment(new ChatActivity(bundle), this.needFinishFragment);
+                return;
+            }
+            return;
+        }
+        ContactsAdapter contactsAdapter = this.listViewAdapter;
+        if (contactsAdapter.includeSearch) {
+            if (i2 == 0) {
+                return;
+            } else {
+                i2--;
+            }
+        }
+        int sectionForPosition = contactsAdapter.getSectionForPosition(i2);
+        int positionInSectionForPosition = this.listViewAdapter.getPositionInSectionForPosition(i2);
+        if (positionInSectionForPosition < 0 || sectionForPosition < 0) {
+            return;
+        }
+        if ((view instanceof ViewGroup) && (((ViewGroup) view).getChildAt(0) instanceof ContactsEmptyView)) {
+            FragmentFloatingButton fragmentFloatingButton = this.floatingButton;
+            if (fragmentFloatingButton != null) {
+                fragmentFloatingButton.performClick();
+                return;
+            }
+            return;
+        }
+        if (!this.selectedContacts.i() && (view instanceof UserCell)) {
+            showOrUpdateActionMode((UserCell) view);
+            return;
+        }
+        if ((this.onlyUsers && i == 0) || sectionForPosition != 0) {
+            Object item2 = this.listViewAdapter.getItem(this.listViewAdapter.getSectionForPosition(i2), this.listViewAdapter.getPositionInSectionForPosition(i2));
+            if (!(item2 instanceof TLRPC.User)) {
+                if (item2 instanceof ContactsController.Contact) {
+                    ContactsController.Contact contact2 = (ContactsController.Contact) item2;
+                    String str2 = !contact2.phones.isEmpty() ? contact2.phones.get(0) : null;
+                    if (str2 == null || getParentActivity() == null) {
+                        return;
+                    }
+                    AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+                    builder.setMessage(LocaleController.getString(R.string.InviteUser));
+                    builder.setTitle(LocaleController.getString(R.string.AppName));
+                    builder.setPositiveButton(LocaleController.getString(R.string.OK), new x01(this, str2, b));
+                    builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+                    showDialog(builder.create());
+                    return;
+                }
+                return;
+            }
+            TLRPC.User user2 = (TLRPC.User) item2;
+            if (this.returnAsResult) {
+                m33 m33Var2 = this.ignoreUsers;
+                if (m33Var2 == null || m33Var2.h(user2.id) < 0) {
+                    didSelectResult(user2, true, null);
+                    return;
+                }
+                return;
+            }
+            if (this.createSecretChat) {
+                this.creatingChat = true;
+                SecretChatHelper.getInstance(this.currentAccount).startSecretChat(getParentActivity(), user2);
+                return;
+            }
+            Bundle bundle2 = new Bundle();
+            bundle2.putLong("user_id", user2.id);
+            if (getMessagesController().checkCanOpenChat(bundle2, this)) {
+                presentFragment(new ChatActivity(bundle2), this.needFinishFragment);
+                return;
+            }
+            return;
+        }
+        if (this.needPhonebook) {
+            if (positionInSectionForPosition != 0) {
+                if (positionInSectionForPosition == 1) {
+                    presentFragment(new CallLogActivity());
+                    return;
+                }
+                return;
+            } else if (MessagesController.getInstance(this.currentAccount).isFrozen()) {
+                AccountFrozenAlert.show(this.currentAccount);
+                return;
+            } else {
+                presentFragment(new InviteContactsActivity());
+                return;
+            }
+        }
+        if (i != 0) {
+            if (positionInSectionForPosition == 0) {
+                if (MessagesController.getInstance(this.currentAccount).isFrozen()) {
+                    AccountFrozenAlert.show(this.currentAccount);
+                    return;
+                }
+                long j = this.chatId;
+                if (j == 0) {
+                    j = this.channelId;
+                }
+                presentFragment(new GroupInviteActivity(j));
+                return;
+            }
+            return;
+        }
+        if (positionInSectionForPosition == 0) {
+            if (MessagesController.getInstance(this.currentAccount).isFrozen()) {
+                AccountFrozenAlert.show(this.currentAccount);
+                return;
+            } else {
+                presentFragment(new GroupCreateActivity(new Bundle()), false);
+                return;
+            }
+        }
+        if (positionInSectionForPosition == 1) {
+            if (MessagesController.getInstance(this.currentAccount).isFrozen()) {
+                AccountFrozenAlert.show(this.currentAccount);
+                return;
+            }
+            SharedPreferences globalMainSettings = MessagesController.getGlobalMainSettings();
+            if (!BuildVars.DEBUG_VERSION && globalMainSettings.getBoolean("channel_intro", false)) {
+                presentFragment(new ChannelCreateActivity(of4.k(0, "step")));
+            } else {
+                presentFragment(new ActionIntroActivity(0));
+                globalMainSettings.edit().putBoolean("channel_intro", true).commit();
+            }
+        }
+    }
 }

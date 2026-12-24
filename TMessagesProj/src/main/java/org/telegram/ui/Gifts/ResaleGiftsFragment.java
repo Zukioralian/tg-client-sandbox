@@ -155,6 +155,9 @@ import org.telegram.ui.TON.GramEarningsWithdraw;
 import org.telegram.ui.TON.TONIntroActivity;
 import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.WalletActivity;
+import androidx.recyclerview.widget.q;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.Target {
 
@@ -3408,5 +3411,10 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
 
 public static void h(android.view.ViewGroup p0) {
         org.telegram.ui.Gifts.ResaleGiftsFragment.lambda$showPillMenu$40(p0);
+    }
+
+
+public static void lambda$showPillMenu$40(android.view.View p0) {
+        org.telegram.messenger.AndroidUtilities.hideKeyboard(p0);
     }
 }

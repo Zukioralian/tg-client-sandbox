@@ -186,6 +186,59 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Objects;
 import org.telegram.ui.Opexgram.b25;
+import android.graphics.Point;
+import android.text.style.CharacterStyle;
+import android.util.Property;
+import android.view.ViewParent;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.ui.Opexgram.dl5;
+import org.telegram.ui.Opexgram.dt3;
+import org.telegram.ui.Opexgram.e65;
+import org.telegram.ui.Opexgram.ez;
+import org.telegram.ui.Opexgram.fi5;
+import org.telegram.ui.Opexgram.fl5;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.hn2;
+import org.telegram.ui.Opexgram.ja;
+import org.telegram.ui.Opexgram.li7;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.mn2;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oj5;
+import org.telegram.ui.Opexgram.pi1;
+import org.telegram.ui.Opexgram.pn;
+import org.telegram.ui.Opexgram.qg5;
+import org.telegram.ui.Opexgram.rh0;
+import org.telegram.ui.Opexgram.sc0;
+import org.telegram.ui.Opexgram.to4;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x65;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yc1;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.tgnet.tl.TL_keyboard;
+import org.telegram.ui.Cells.TextSelectionHelper;
+import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
+import org.telegram.ui.Components.SharedMediaLayout;
+import org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController;
+import org.telegram.ui.Components.spoilers.SpoilersTextView;
+import org.telegram.ui.PinchToZoomHelper;
+import org.telegram.ui.Stories.StoryViewer;
 
 @SuppressWarnings("unchecked")
 public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, DialogCell.DialogCellDelegate, RecyclerListView.SectionContentAboveTop {
@@ -13458,5 +13511,26 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
 
         public static /* synthetic */ boolean lambda$new$28(View view, MotionEvent motionEvent) {
         return true;
+    }
+
+
+public static void A0(org.telegram.ui.Components.SharedMediaLayout p0, int p1, org.telegram.ui.Components.RecyclerListView p2) {
+        p0.lambda$checkLoadMoreScroll$33(p1, p2);
+    }
+
+
+public static void q(org.telegram.ui.Components.SharedMediaLayout p0, int p1, org.telegram.tgnet.tl.TL_stories.StoryItem p2) {
+        p0.lambda$onItemLongClick$59(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$checkLoadMoreScroll$33(int i, RecyclerListView recyclerListView) {
+        findPeriodAndJumpToDate(i, recyclerListView, false);
+        this.jumpToRunnable = null;
+    }
+
+
+    public /* synthetic */ void lambda$onItemLongClick$59(int i, TL_stories.StoryItem storyItem) {
+        getStoriesController().addStoryToAlbum(this.dialog_id, i, storyItem);
     }
 }

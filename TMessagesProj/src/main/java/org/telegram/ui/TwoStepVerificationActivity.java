@@ -81,6 +81,16 @@ import java.util.Locale;
 import android.view.KeyEvent;
 import org.telegram.ui.Opexgram.iz5;
 import org.telegram.ui.Opexgram.jo6;
+import android.graphics.Point;
+import android.util.Property;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.u65;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.tgnet.TLObject;
 
 public class TwoStepVerificationActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1405,5 +1415,14 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         public /* synthetic */ void lambda$resetPassword$11(DialogInterface dialogInterface) {
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, new Object[0]);
         finishFragment();
+    }
+
+
+    public /* synthetic */ void lambda$processDone$34(byte[] bArr, byte[] bArr2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            Utilities.globalQueue.postRunnable(new js5((Object) this, (Object) bArr, (Object) tLObject, (Object) bArr2, (byte) 25));
+        } else {
+            AndroidUtilities.runOnUIThread(new d86(this, tL_error, (byte) 24));
+        }
     }
 }

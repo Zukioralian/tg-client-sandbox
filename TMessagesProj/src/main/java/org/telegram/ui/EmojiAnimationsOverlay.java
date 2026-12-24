@@ -1161,4 +1161,32 @@ public static void c(org.telegram.ui.EmojiAnimationsOverlay p0, org.telegram.mes
 public static void d(org.telegram.ui.EmojiAnimationsOverlay p0) {
         p0.lambda$createDrawingObject$2();
     }
+
+
+    public /* synthetic */ void lambda$createDrawingObject$2() {
+        sendCurrentTaps();
+        this.sentInteractionsRunnable = null;
+    }
+
+
+public static void a(org.telegram.ui.EmojiAnimationsOverlay p0, org.telegram.tgnet.TLObject p1, org.telegram.messenger.MessageObject p2) {
+        p0.lambda$createDrawingObject$0(p1, p2);
+    }
+
+
+    public void lambda$createDrawingObject$0(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, MessageObject messageObject) {
+        if (this.chatActivity == null || MessagesController.getInstance(this.currentAccount).premiumFeaturesBlocked() || this.chatActivity.getParentActivity() == null) {
+            return;
+        }
+        StickerSetBulletinLayout stickerSetBulletinLayout = new StickerSetBulletinLayout(this.contentLayout.getContext(), null, -1, messageObject.getDocument(), this.chatActivity.getResourceProvider());
+        stickerSetBulletinLayout.titleTextView.setText(tL_messages_stickerSet.set.title);
+        stickerSetBulletinLayout.subtitleTextView.setText(LocaleController.getString(R.string.PremiumStickerTooltip));
+        Bulletin.UndoButton undoButton = new Bulletin.UndoButton(this.chatActivity.getParentActivity(), true, this.chatActivity.getResourceProvider());
+        stickerSetBulletinLayout.setButton(undoButton);
+        undoButton.setUndoAction(new uk1(this, messageObject, (byte) 6));
+        undoButton.setText(LocaleController.getString(R.string.ViewAction));
+        Bulletin make = Bulletin.make(this.chatActivity, stickerSetBulletinLayout, 2750);
+        make.hash = messageObject.getId();
+        make.show();
+    }
 }

@@ -651,4 +651,20 @@ public class GiftMarketMorphMenu extends FrameLayout {
 public static void d(org.telegram.ui.Gifts.GiftMarketMorphMenu p0) {
         p0.lambda$close$8();
     }
+
+
+    public /* synthetic */ void lambda$close$8() {
+        Drawable drawable = this.anchorBg;
+        if (drawable != null && !this.keepAnchorBg) {
+            drawable.setAlpha(255);
+        }
+        this.anchor.setAlpha(1.0f);
+        if (getParent() instanceof ViewGroup) {
+            ((ViewGroup) getParent()).removeView(this);
+        }
+        Runnable runnable = this.onClosed;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

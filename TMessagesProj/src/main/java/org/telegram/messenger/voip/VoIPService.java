@@ -178,6 +178,32 @@ import org.telegram.ui.Opexgram.oy6;
 import org.telegram.ui.Opexgram.py6;
 import org.telegram.ui.Opexgram.th1;
 import org.telegram.ui.Opexgram.w80;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.bj;
+import org.telegram.ui.Opexgram.bl0;
+import org.telegram.ui.Opexgram.ec2;
+import org.telegram.ui.Opexgram.gr6;
+import org.telegram.ui.Opexgram.iz5;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.os6;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.r10;
+import org.telegram.ui.Opexgram.rk0;
+import org.telegram.ui.Opexgram.u04;
+import org.telegram.ui.Opexgram.u65;
+import org.telegram.ui.Opexgram.uo1;
+import org.telegram.ui.Opexgram.xz;
+import org.telegram.ui.Opexgram.y9;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.messenger.voip.Instance;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.messenger.voip.OpusDred;
+import org.telegram.messenger.voip.VoIPGroupNotification;
+import org.telegram.messenger.voip.VoIPService;
+import org.webrtc.MediaStreamTrack;
 
 @SuppressLint("NewApi")
 public class VoIPService extends Service implements SensorEventListener, AudioManager.OnAudioFocusChangeListener, NotificationCenter.NotificationCenterDelegate, VoIPServiceState {
@@ -6373,5 +6399,10 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
             tL_inputPeerUser.user_id = AccountInstance.getInstance(this.currentAccount).getUserConfig().getClientUserId();
         }
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(joingroupcall, new th1(i, str, this, z));
+    }
+
+
+    public /* synthetic */ void lambda$startConferenceGroupCall$48(TL_phone.PhoneCall phoneCall, TL_phone.exportGroupCallInvite exportgroupcallinvite, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new ky6(this, tLObject, phoneCall, exportgroupcallinvite));
     }
 }

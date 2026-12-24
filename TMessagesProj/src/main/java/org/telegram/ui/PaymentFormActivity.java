@@ -218,6 +218,8 @@ import org.telegram.ui.Opexgram.ft4;
 import org.telegram.ui.Opexgram.lt4;
 import org.telegram.ui.Opexgram.gt4;
 import org.telegram.ui.Opexgram.rp3;
+import org.telegram.ui.Opexgram.mt4;
+import org.telegram.ui.Opexgram.os4;
 
 public class PaymentFormActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
     private final static List<String> WEBVIEW_PROTOCOLS = Arrays.asList(
@@ -5552,6 +5554,21 @@ public static void j0(org.telegram.ui.PaymentFormActivity p0, org.telegram.tgnet
         showEditDoneProgress(true, false);
         if (tL_error != null) {
             AlertsCreator.processError(this.currentAccount, tL_error, this, tLObject, new Object[0]);
+        }
+    }
+
+
+public static void O(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.PaymentFormActivity p2, boolean p3) {
+        p2.lambda$sendSavePassword$43(p1, p0, p3);
+    }
+
+
+    public /* synthetic */ void lambda$sendSavePassword$43(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+        if (tL_error == null) {
+            TL_account.Password password = (TL_account.Password) tLObject;
+            this.currentPassword = password;
+            TwoStepVerificationActivity.initPasswordNewAlgo(password);
+            sendSavePassword(z);
         }
     }
 }

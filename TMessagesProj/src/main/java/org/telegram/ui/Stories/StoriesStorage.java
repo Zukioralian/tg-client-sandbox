@@ -29,6 +29,18 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import org.telegram.ui.Opexgram.c16;
+import org.telegram.ui.Opexgram.ce;
+import org.telegram.ui.Opexgram.dt3;
+import org.telegram.ui.Opexgram.dz;
+import org.telegram.ui.Opexgram.ek7;
+import org.telegram.ui.Opexgram.kj;
+import org.telegram.ui.Opexgram.kj3;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.tgnet.TLObject;
 
 public class StoriesStorage {
 
@@ -963,5 +975,62 @@ public class StoriesStorage {
             return
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Stories.StoriesStorage.lambda$processUpdate$9(org.telegram.tgnet.tl.TL_stories$TL_updateStory):void");
+    }
+
+
+public static void q(org.telegram.ui.Stories.StoriesStorage p0, java.util.ArrayList p1, boolean p2, boolean p3, java.lang.Runnable p4) {
+        p0.lambda$saveAllStories$4(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$saveAllStories$4(ArrayList arrayList, boolean z, boolean z2, Runnable runnable) {
+        SQLiteDatabase database = this.storage.getDatabase();
+        for (int i = 0; i < arrayList.size(); i++) {
+            TL_stories.PeerStories peerStories = (TL_stories.PeerStories) arrayList.get(i);
+            fillSkippedStories(DialogObject.getPeerDialogId(peerStories.peer), peerStories);
+        }
+        if (!z) {
+            try {
+                SQLiteCursor queryFinalized = database.queryFinalized("SELECT DISTINCT dialog_id FROM stories", new Object[0]);
+                ArrayList arrayList2 = new ArrayList();
+                while (queryFinalized.next()) {
+                    long longValue = queryFinalized.longValue(0);
+                    int i2 = this.currentAccount;
+                    if (longValue > 0) {
+                        TLRPC.User user = MessagesController.getInstance(i2).getUser(Long.valueOf(longValue));
+                        if (user == null) {
+                            user = MessagesStorage.getInstance(this.currentAccount).getUser(longValue);
+                        }
+                        if (user == null || (user.stories_hidden == z2 && !arrayList2.contains(Long.valueOf(longValue)))) {
+                            arrayList2.add(Long.valueOf(longValue));
+                        }
+                    } else {
+                        MessagesController messagesController = MessagesController.getInstance(i2);
+                        long j = -longValue;
+                        TLRPC.Chat chat = messagesController.getChat(Long.valueOf(j));
+                        if (chat == null) {
+                            chat = MessagesStorage.getInstance(this.currentAccount).getChat(j);
+                        }
+                        if (chat == null || (chat.stories_hidden == z2 && !arrayList2.contains(Long.valueOf(longValue)))) {
+                            arrayList2.add(Long.valueOf(longValue));
+                        }
+                    }
+                }
+                if (BuildVars.LOGS_ENABLED) {
+                    FileLog.d("StoriesStorage delete dialogs " + TextUtils.join(",", arrayList2));
+                }
+                Locale locale = Locale.US;
+                database.executeFast("DELETE FROM stories WHERE dialog_id IN(" + TextUtils.join(",", arrayList2) + ")").stepThis().dispose();
+            } catch (Throwable th) {
+                this.storage.checkSQLException(th);
+            }
+        }
+        for (int i3 = 0; i3 < arrayList.size(); i3++) {
+            TL_stories.PeerStories peerStories2 = (TL_stories.PeerStories) arrayList.get(i3);
+            putStoriesInternal(DialogObject.getPeerDialogId(peerStories2.peer), peerStories2);
+        }
+        if (runnable != null) {
+            AndroidUtilities.runOnUIThread(runnable);
+        }
     }
 }

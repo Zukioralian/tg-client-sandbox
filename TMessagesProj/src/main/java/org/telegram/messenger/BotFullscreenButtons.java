@@ -33,6 +33,9 @@ import org.telegram.ui.Components.ButtonBounce;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.Text;
 import org.telegram.ui.GradientClip;
+import android.graphics.RecordingCanvas;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.ui.Opexgram.of4;
 
 public class BotFullscreenButtons extends View {
 
@@ -469,5 +472,10 @@ public class BotFullscreenButtons extends View {
         public int getIntrinsicHeight() {
             return drawable.getIntrinsicHeight();
         }
+    }
+
+
+    public /* synthetic */ void lambda$new$0() {
+        setPreview(false, true);
     }
 }

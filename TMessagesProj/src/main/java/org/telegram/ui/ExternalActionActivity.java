@@ -696,4 +696,10 @@ public class ExternalActionActivity extends Activity implements INavigationLayou
 public static void k(org.telegram.ui.ExternalActionActivity p0, org.telegram.tgnet.TLRPC.TL_error p1, android.content.DialogInterface p2) {
         p0.lambda$handleIntent$8(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$handleIntent$8(TLRPC.TL_error tL_error, DialogInterface dialogInterface) {
+        setResult(1, new Intent().putExtra("error", tL_error.text));
+        finish();
+    }
 }

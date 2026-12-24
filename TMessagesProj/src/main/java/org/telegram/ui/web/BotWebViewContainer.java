@@ -5707,4 +5707,31 @@ public static void S(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.te
 public static void J(org.telegram.ui.web.BotWebViewContainer p0, java.lang.Runnable p1, android.content.DialogInterface p2) {
         p0.lambda$showDialog$62(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$onEventReceived$13(TLRPC.TL_error tL_error, String str, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, TLObject tLObject) {
+        if (tL_error != null) {
+            onInvoiceStatusUpdate(str, "failed");
+        } else {
+            this.delegate.onWebAppOpenInvoice(tL_inputInvoiceSlug, str, tLObject);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$onEventReceived$14(String str, TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) tL_error, (Object) str, (Object) tL_inputInvoiceSlug, (Object) tLObject, (byte) 0));
+    }
+
+
+    public /* synthetic */ void lambda$showDialog$62(Runnable runnable, DialogInterface dialogInterface) {
+        if (runnable != null) {
+            runnable.run();
+        }
+        this.currentDialog = null;
+    }
+
+
+    public /* synthetic */ void lambda$onEventReceived$16(String[] strArr, AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20(tLObject, tL_error, alertDialog, this, strArr));
+    }
 }

@@ -24978,7 +24978,6 @@ public static void Y1(org.telegram.ui.PhotoViewer p0, org.telegram.messenger.Ima
         try {
             try {
                 ct1 ct1Var = new ct1(ApplicationLoader.applicationContext);
-                Object[] objArr = 0;
                 ct1Var.c(0);
                 ct1Var.b(0);
                 ct1Var.c = false;
@@ -24998,7 +24997,7 @@ public static void Y1(org.telegram.ui.PhotoViewer p0, org.telegram.messenger.Ima
                     if (BuildVars.LOGS_ENABLED) {
                         FileLog.e("face detection is not operational");
                     }
-                    AndroidUtilities.runOnUIThread(new wv4((Object) this, (Object) bitmapHolder, (Object) str, (byte) (objArr == true ? 1 : 0)));
+                    AndroidUtilities.runOnUIThread(new wv4((Object) this, (Object) bitmapHolder, (Object) str, (byte) 0));
                 }
                 a.c();
             } catch (Exception e) {
@@ -25013,5 +25012,14 @@ public static void Y1(org.telegram.ui.PhotoViewer p0, org.telegram.messenger.Ima
             }
             throw th;
         }
+    }
+
+
+public static void I0(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        org.telegram.ui.PhotoViewer.lambda$sendPressed$90(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$sendPressed$90(AlertDialog alertDialog, int i) {
     }
 }

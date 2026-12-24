@@ -2042,4 +2042,13 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
 public static boolean g(org.telegram.ui.Components.PasscodeView p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
         return p0.lambda$new$0(p1, p2, p3);
     }
+
+
+    public /* synthetic */ boolean lambda$new$0(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
+        }
+        processDone(false);
+        return true;
+    }
 }

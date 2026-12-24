@@ -4516,4 +4516,74 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
 public static void D(java.lang.String p0, org.telegram.messenger.Utilities.Callback2 p1, org.telegram.ui.ActionBar.AlertDialog p2, org.telegram.ui.Wallet.GramWallet.SecretPhrase p3, org.telegram.ui.Wallet.GramWallet p4) {
         p4.lambda$completeFetchingSecretPhrase$62(p3, p2, p1, p0);
     }
+
+
+    public /* synthetic */ void lambda$completeFetchingSecretPhrase$62(SecretPhrase secretPhrase, AlertDialog alertDialog, Utilities.Callback2 callback2, String str) {
+        SecretPhrase.deliver(secretPhrase, new q20(str, callback2, alertDialog, secretPhrase, this));
+    }
+
+
+    public /* synthetic */ void lambda$enableBackup$27(Utilities.Callback callback, SecretPhrase secretPhrase, String str) {
+        if (secretPhrase == null) {
+            err("enable backup: didnt get secret phrase: ".concat(str == null ? "NULL_ERROR" : str));
+            if (str == null) {
+                str = "NULL_ERROR";
+            }
+            callback.run(str);
+            return;
+        }
+        SecretPhrase copy = secretPhrase.copy();
+        w92 w92Var = new w92(copy, callback, (byte) 1);
+        log("enable backup: got secret phrase");
+        try {
+            getConnectionsManager().sendRequestTyped(new TL_wallet.getBackupHolderDcs(), new p7((byte) 0), new q92((Object) this, (Object) w92Var, (Object) copy, (Object) WalletEngine2.secretPhraseToPublicKey(copy), (byte) 3));
+        } catch (Exception e) {
+            err("failed to get public key from secret phrase", e);
+            w92Var.run(e.getMessage() != null ? e.getMessage() : "NULL_ERROR");
+        }
+    }
+
+
+    public /* synthetic */ void lambda$enableBackup$24(Utilities.Callback callback, TL_wallet.WalletState walletState, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            log("enable backup: server accepted request");
+            updateState(walletState);
+            callback.run(null);
+            return;
+        }
+        err("enable backup: server rejected request code=" + tL_error.code + " error=" + tL_error.text);
+        String str = tL_error.text;
+        if (str == null) {
+            str = "NULL_ERROR";
+        }
+        callback.run(str);
+    }
+
+
+public static void X(org.telegram.ui.Wallet.GramWallet p0, boolean p1, org.telegram.ui.Wallet.GramWallet.SecretPhrase p2, org.telegram.tgnet.tl.TL_wallet.proofChallenge p3, int p4, org.telegram.messenger.Utilities.Callback2 p5) {
+        p0.lambda$proveChallenge$75(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$proveChallenge$75(boolean z, SecretPhrase secretPhrase, TL_wallet.proofChallenge proofchallenge, int i, Utilities.Callback2 callback2) {
+        Exception exc;
+        WalletEngine2.ImportedWalletProof importedWalletProof;
+        try {
+            try {
+                WalletEngine2.ImportedWalletProof createImportProof = z ? WalletEngine2.createImportProof(secretPhrase, proofchallenge.domain, proofchallenge.payload, i) : WalletEngine2.createOwnershipProof(secretPhrase, proofchallenge.domain, proofchallenge.payload, i);
+                secretPhrase.close();
+                importedWalletProof = createImportProof;
+                exc = null;
+            } catch (Exception e) {
+                err("createImportProof", e);
+                secretPhrase.close();
+                exc = e;
+                importedWalletProof = null;
+            }
+            AndroidUtilities.runOnUIThread(new ui1((Object) this, (Object) importedWalletProof, (Object) exc, (Object) callback2, (byte) 8));
+        } catch (Throwable th) {
+            secretPhrase.close();
+            throw th;
+        }
+    }
 }

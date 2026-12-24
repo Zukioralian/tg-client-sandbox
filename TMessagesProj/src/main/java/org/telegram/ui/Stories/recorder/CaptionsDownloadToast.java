@@ -12,6 +12,7 @@ import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Opexgram.nt;
 
 /**
  * The toast of a speech model being downloaded (a video's captions, a voice message transcribed on the device):
@@ -82,5 +83,12 @@ public class CaptionsDownloadToast {
             bulletin.hide();
             bulletin = null;
         }
+    }
+
+
+    public /* synthetic */ void lambda$update$0() {
+        this.bulletin = null;
+        this.layout = null;
+        this.onUndo.run();
     }
 }

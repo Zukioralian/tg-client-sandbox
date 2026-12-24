@@ -588,4 +588,35 @@ public class RtcLivePlayer extends LivePlayer implements AudioManager.OnAudioFoc
 public static void t(org.telegram.ui.Stories.RtcLivePlayer p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.lambda$onJoined$2(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$onJoined$2(TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.TL_groupCallParticipantVideo tL_groupCallParticipantVideo;
+        if (tLObject instanceof TL_phone.groupCall) {
+            TL_phone.groupCall groupcall = (TL_phone.groupCall) tLObject;
+            int i = 0;
+            MessagesController.getInstance(this.currentAccount).putUsers(groupcall.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(groupcall.chats, false);
+            if (this.instance == null || this.destroyed) {
+                return;
+            }
+            while (true) {
+                if (i >= groupcall.participants.size()) {
+                    break;
+                }
+                if (DialogObject.getPeerDialogId(groupcall.participants.get(i).peer) == this.dialogId) {
+                    this.participant = groupcall.participants.get(i);
+                    break;
+                }
+                i++;
+            }
+            TLRPC.GroupCallParticipant groupCallParticipant = this.participant;
+            if (groupCallParticipant == null || (tL_groupCallParticipantVideo = groupCallParticipant.video) == null) {
+                AndroidUtilities.runOnUIThread(new oh5(this, (byte) 2));
+            } else {
+                this.instance.addIncomingVideoOutput(2, tL_groupCallParticipantVideo.endpoint, pushSources(createSsrcGroups(tL_groupCallParticipantVideo)), this.instanceSink, DialogObject.getPeerDialogId(this.participant.peer));
+                setWatchedEndpoint(this.participant.video.endpoint);
+            }
+        }
+    }
 }

@@ -118,4 +118,9 @@ public class RingtoneUploader implements NotificationCenter.NotificationCenterDe
 public static void a(org.telegram.messenger.ringtone.RingtoneUploader p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.lambda$didReceivedNotification$1(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$1(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new wv4((Object) this, (Object) tLObject, (Object) tL_error, (byte) 24));
+    }
 }

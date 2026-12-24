@@ -1055,4 +1055,12 @@ public static void t0(org.telegram.ui.Gifts.AuctionBidSheet p0, java.util.ArrayL
 public static void n0(org.telegram.ui.Components.EditTextCaption p0, org.telegram.ui.ActionBar.BaseFragment p1, android.app.Activity p2, android.content.DialogInterface p3) {
         org.telegram.ui.Gifts.AuctionBidSheet.lambda$showCustomPlaceABid$13(p0, p1, p2, p3);
     }
+
+
+    public static /* synthetic */ void lambda$showCustomPlaceABid$13(EditTextCaption editTextCaption, BaseFragment baseFragment, Activity activity, DialogInterface dialogInterface) {
+        AndroidUtilities.hideKeyboard(editTextCaption);
+        if (baseFragment != null) {
+            AndroidUtilities.requestAdjustResize(activity, baseFragment.getClassGuid());
+        }
+    }
 }

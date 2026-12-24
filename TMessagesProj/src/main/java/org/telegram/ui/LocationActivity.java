@@ -140,6 +140,27 @@ import java.util.HashSet;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import android.animation.ValueAnimator;
+import android.content.DialogInterface;
+import android.util.Property;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.ct2;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.e32;
+import org.telegram.ui.Opexgram.j20;
+import org.telegram.ui.Opexgram.k11;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.os2;
+import org.telegram.ui.Opexgram.wr2;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xm2;
+import org.telegram.ui.Opexgram.y9;
+import org.telegram.ui.Opexgram.yj;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 
 public class LocationActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3299,5 +3320,10 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
         keys.add(Theme.key_undo_infoColor);
         keys.add(Theme.key_undo_background);
         keys.add(Theme.key_undo_cancelColor);
+    }
+
+
+    public /* synthetic */ void lambda$createView$11(AlertDialog[] alertDialogArr, TLRPC.TL_messageMediaVenue tL_messageMediaVenue, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new wr2(this, alertDialogArr, tL_messageMediaVenue, (byte) 12));
     }
 }

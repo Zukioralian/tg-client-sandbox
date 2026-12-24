@@ -99,6 +99,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.SimpleActionBar;
 import org.telegram.ui.Business.QuickRepliesActivity;
 import org.telegram.ui.Business.QuickRepliesController;
+import org.telegram.ui.Opexgram.in4;
 
 public class QuickRepliesActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -920,5 +921,10 @@ public class QuickRepliesActivity extends BaseFragment implements NotificationCe
         public static /* synthetic */ void lambda$openRenameReplyAlert$2(TextView textView, TextView textView2, ValueAnimator valueAnimator) {
         textView.setAlpha(((Float) valueAnimator.getAnimatedValue()).floatValue());
         textView2.setAlpha(1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue());
+    }
+
+
+public static void p(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
+        org.telegram.ui.Business.QuickRepliesActivity.lambda$openRenameReplyAlert$6(p0, p1);
     }
 }

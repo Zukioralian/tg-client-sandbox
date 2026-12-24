@@ -99,6 +99,32 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.ui.Opexgram.m33;
+import android.graphics.Paint;
+import android.util.Property;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.mm;
+import org.telegram.ui.Opexgram.n01;
+import org.telegram.ui.Opexgram.nd;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oj1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rm0;
+import org.telegram.ui.Opexgram.tk0;
+import org.telegram.ui.Opexgram.uh0;
+import org.telegram.ui.Opexgram.uj;
+import org.telegram.ui.Opexgram.v9;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.wb0;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Opexgram.z10;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.ChatRightsEditActivity;
+import org.telegram.ui.ChatUsersActivity;
+import org.telegram.ui.GroupCreateActivity;
 
 public class ChatUsersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -4360,5 +4386,56 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
         if (atomicInteger.get() == arrayList2.size()) {
             runnable.run();
         }
+    }
+
+
+public static void x(org.telegram.ui.ChatUsersActivity p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.User p2, org.telegram.ui.Opexgram.hs0 p3) {
+        p0.lambda$createMenuForParticipant$13(p1, p2, p3);
+    }
+
+
+public static int r(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLObject p1) {
+        return org.telegram.ui.ChatUsersActivity.lambda$onOwnerChaged$9(p0, p1);
+    }
+
+
+public static int v(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLObject p1) {
+        return org.telegram.ui.ChatUsersActivity.lambda$sortAdmins$8(p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$createMenuForParticipant$13(TLObject tLObject, TLRPC.User user, Utilities.Callback callback) {
+        byte b = 1;
+        if ((tLObject instanceof TLRPC.TL_channelParticipantAdmin) || (tLObject instanceof TLRPC.TL_chatParticipantAdmin)) {
+            showDialog(new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString("AppName", R.string.AppName)).setMessage(LocaleController.formatString(R.string.AdminWillBeRemoved, UserObject.getUserName(user))).setPositiveButton(LocaleController.getString("OK", R.string.OK), new rm0(callback, b)).setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null).create());
+        } else {
+            callback.run(1);
+        }
+    }
+
+
+    public static /* synthetic */ int lambda$onOwnerChaged$9(TLObject tLObject, TLObject tLObject2) {
+        int channelAdminParticipantType = getChannelAdminParticipantType(tLObject);
+        int channelAdminParticipantType2 = getChannelAdminParticipantType(tLObject2);
+        if (channelAdminParticipantType > channelAdminParticipantType2) {
+            return 1;
+        }
+        return channelAdminParticipantType < channelAdminParticipantType2 ? -1 : 0;
+    }
+
+
+    public static /* synthetic */ int lambda$sortAdmins$8(TLObject tLObject, TLObject tLObject2) {
+        int channelAdminParticipantType = getChannelAdminParticipantType(tLObject);
+        int channelAdminParticipantType2 = getChannelAdminParticipantType(tLObject2);
+        if (channelAdminParticipantType > channelAdminParticipantType2) {
+            return 1;
+        }
+        if (channelAdminParticipantType < channelAdminParticipantType2) {
+            return -1;
+        }
+        if ((tLObject instanceof TLRPC.ChannelParticipant) && (tLObject2 instanceof TLRPC.ChannelParticipant)) {
+            return (int) (MessageObject.getPeerId(((TLRPC.ChannelParticipant) tLObject).peer) - MessageObject.getPeerId(((TLRPC.ChannelParticipant) tLObject2).peer));
+        }
+        return 0;
     }
 }

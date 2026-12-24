@@ -39,6 +39,7 @@ import org.telegram.ui.Opexgram.y15;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Opexgram.js3;
 import org.telegram.ui.Opexgram.v65;
+import org.telegram.ui.Opexgram.u65;
 
 public class QuickRepliesController {
 
@@ -1086,5 +1087,54 @@ public static void r() {
         this.loaded = true;
         saveToCache();
         NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$updateTopMessage$15(ArrayList arrayList, ArrayList arrayList2, QuickReply quickReply, MessageObject messageObject) {
+        MessagesController.getInstance(this.currentAccount).putUsers(arrayList, true);
+        MessagesController.getInstance(this.currentAccount).putChats(arrayList2, true);
+        quickReply.topMessage = messageObject;
+        if (messageObject != null) {
+            messageObject.applyQuickReply(quickReply.name, quickReply.id);
+        }
+        saveToCache();
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$load$0(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, Runnable runnable) {
+        this.loading = false;
+        MessagesController.getInstance(this.currentAccount).putUsers(arrayList, true);
+        MessagesController.getInstance(this.currentAccount).putChats(arrayList2, true);
+        this.replies.clear();
+        this.replies.addAll(arrayList3);
+        if (runnable != null) {
+            runnable.run();
+        } else {
+            load(false);
+        }
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$sendQuickReplyTo$24(TLObject tLObject, ArrayList arrayList, TLRPC.TL_messages_sendQuickReplyMessages tL_messages_sendQuickReplyMessages, TLRPC.TL_error tL_error) {
+        if (!(tLObject instanceof TLRPC.TL_messages_messages)) {
+            FileLog.e("received " + tLObject + " " + tL_error + " on getQuickReplyMessages when trying to send quick reply");
+            return;
+        }
+        ArrayList<TLRPC.Message> arrayList2 = ((TLRPC.TL_messages_messages) tLObject).messages;
+        arrayList.clear();
+        int size = arrayList2.size();
+        int i = 0;
+        while (i < size) {
+            TLRPC.Message message = arrayList2.get(i);
+            i++;
+            arrayList.add(Integer.valueOf(message.id));
+        }
+        tL_messages_sendQuickReplyMessages.id = arrayList;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            tL_messages_sendQuickReplyMessages.random_id.add(Long.valueOf(Utilities.random.nextLong()));
+        }
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_sendQuickReplyMessages, null);
     }
 }

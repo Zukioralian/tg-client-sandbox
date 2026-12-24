@@ -39,6 +39,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
+import org.telegram.ui.Opexgram.mm;
+import java.lang.reflect.GenericDeclaration;
 
 public class BackButtonMenu {
     public static class PulledDialog<T> {
@@ -562,5 +564,25 @@ public class BackButtonMenu {
             return
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Components.BackButtonMenu.lambda$show$0(java.util.concurrent.atomic.AtomicReference, org.telegram.ui.Components.BackButtonMenu$PulledDialog, org.telegram.ui.ActionBar.INavigationLayout, org.telegram.tgnet.TLRPC$TL_forumTopic, org.telegram.ui.ActionBar.BaseFragment, android.view.View):void");
+    }
+
+
+public static int c(org.telegram.ui.Components.BackButtonMenu.PulledDialog p0, org.telegram.ui.Components.BackButtonMenu.PulledDialog p1) {
+        return org.telegram.ui.Components.BackButtonMenu.lambda$getStackedHistoryForTopic$1(p0, p1);
+    }
+
+
+public static int b(org.telegram.ui.Components.BackButtonMenu.PulledDialog p0, org.telegram.ui.Components.BackButtonMenu.PulledDialog p1) {
+        return org.telegram.ui.Components.BackButtonMenu.lambda$getStackedHistoryDialogs$2(p0, p1);
+    }
+
+
+    public static /* synthetic */ int lambda$getStackedHistoryForTopic$1(PulledDialog pulledDialog, PulledDialog pulledDialog2) {
+        return pulledDialog2.stackIndex - pulledDialog.stackIndex;
+    }
+
+
+    public static /* synthetic */ int lambda$getStackedHistoryDialogs$2(PulledDialog pulledDialog, PulledDialog pulledDialog2) {
+        return pulledDialog2.stackIndex - pulledDialog.stackIndex;
     }
 }

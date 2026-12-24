@@ -771,4 +771,11 @@ public static void v() {
 public static void u(java.lang.Runnable p0) {
         org.telegram.ui.Gifts.OnchainGiftOffers.lambda$showOfferConfirm$6(p0);
     }
+
+
+    public static /* synthetic */ void lambda$showOfferConfirm$6(Runnable runnable) {
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

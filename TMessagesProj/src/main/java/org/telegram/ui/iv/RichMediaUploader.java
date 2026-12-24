@@ -437,4 +437,9 @@ public class RichMediaUploader implements NotificationCenter.NotificationCenterD
 public static void b(org.telegram.ui.iv.RichMediaUploader p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.lambda$sendUploadMediaRequest$5(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$sendUploadMediaRequest$5(TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new w65(this, tLObject, (byte) 17));
+    }
 }

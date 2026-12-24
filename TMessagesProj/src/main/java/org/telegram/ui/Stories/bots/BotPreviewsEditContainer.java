@@ -104,6 +104,9 @@ import java.util.Objects;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Stories.bots.BotPreviewsEditContainer;
+import androidx.recyclerview.widget.d;
+import androidx.recyclerview.widget.l;
+import androidx.recyclerview.widget.q;
 
 public class BotPreviewsEditContainer extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate {
 
@@ -2037,5 +2040,19 @@ public static void a(org.telegram.ui.Stories.bots.BotPreviewsEditContainer p0, a
         this.tabsAlpha = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         this.tabsView.setTranslationY(AndroidUtilities.lerp(-AndroidUtilities.dp(42.0f), 0, this.tabsAlpha));
         this.viewPager.setTranslationY(AndroidUtilities.lerp(0, AndroidUtilities.dp(42.0f), this.tabsAlpha));
+    }
+
+
+public static void b(org.telegram.ui.Stories.bots.BotPreviewsEditContainer p0, java.lang.String p1) {
+        p0.lambda$addTranslation$2(p1);
+    }
+
+
+    public /* synthetic */ void lambda$addTranslation$2(String str) {
+        if (!this.localLangs.contains(str)) {
+            this.localLangs.add(str);
+            updateLangs(true);
+        }
+        AndroidUtilities.runOnUIThread(new m(this, str, (byte) 25), 120L);
     }
 }

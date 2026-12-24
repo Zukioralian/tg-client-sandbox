@@ -77,6 +77,32 @@ import java.util.HashSet;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.core.BitwiseUtils;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.aa4;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.h76;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.iw7;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.pk0;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.v65;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xl4;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.Components.AnimatedTextView;
+import org.telegram.ui.Components.ItemOptions;
+import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Components.TopicsTabsView;
+import org.telegram.ui.Components.UItem;
+import org.telegram.ui.Components.UniversalAdapter;
 
 @SuppressLint("ViewConstructor")
 public class TopicsTabsView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target, Theme.Colorable {
@@ -2359,6 +2385,19 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
     public void onFactorChangeFinished(int id, float finalFactor, FactorAnimator callee) {
         if (id == ANIMATOR_ID_TABS_HIDDEN && finalFactor == 1f && movingToTop) {
             onMovedOutOfSight();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$showTopicOptions$14(MessagesController messagesController, TLRPC.TL_forumTopic tL_forumTopic, ItemOptions itemOptions, ItemOptions itemOptions2) {
+        if (!messagesController.isDialogMuted(this.dialogId, tL_forumTopic.id)) {
+            itemOptions.openSwipeback(itemOptions2);
+            return;
+        }
+        itemOptions.dismiss();
+        NotificationsController.getInstance(this.currentAccount).muteDialog(this.dialogId, tL_forumTopic.id, false);
+        if (BulletinFactory.canShowBulletin(this.fragment)) {
+            BulletinFactory.createMuteBulletin(this.fragment, 4, 0, this.resourcesProvider).show();
         }
     }
 }

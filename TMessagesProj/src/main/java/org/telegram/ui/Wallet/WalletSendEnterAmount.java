@@ -2324,4 +2324,10 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
 public static void w(org.telegram.ui.Wallet.WalletSendEnterAmount p0, org.telegram.ui.Opexgram.im1 p1, float p2, float p3) {
         p0.lambda$startIntroAnimation$11(p1, p2, p3);
     }
+
+
+    public /* synthetic */ void lambda$startIntroAnimation$11(im1 im1Var, float f, float f2) {
+        this.introProgress = f;
+        updateIntroGeometry();
+    }
 }

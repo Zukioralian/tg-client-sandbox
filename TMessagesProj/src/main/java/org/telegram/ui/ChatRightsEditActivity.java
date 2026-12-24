@@ -2957,4 +2957,43 @@ public static void A(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
         this.bannedRights.until_date = (i3 * 60) + (i2 * 3600) + i;
         this.listViewAdapter.notifyItemChanged(this.untilDateRow);
     }
+
+
+public static void D(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ChatRightsEditActivity p2, org.telegram.ui.TwoStepVerificationActivity p3) {
+        p2.lambda$initTransfer$17(p1, p0, p3);
+    }
+
+
+    public /* synthetic */ void lambda$initTransfer$17(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity) {
+        if (tL_error == null) {
+            TL_account.Password password = (TL_account.Password) tLObject;
+            twoStepVerificationActivity.setCurrentPasswordInfo(null, password);
+            TwoStepVerificationActivity.initPasswordNewAlgo(password);
+            lambda$initTransfer$14(twoStepVerificationActivity.getNewSrpPassword(), twoStepVerificationActivity);
+        }
+    }
+
+
+    public void lambda$initTransfer$14(TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        if (inputCheckPasswordSRP != null && !ChatObject.isChannel(this.currentChat)) {
+            MessagesController.getInstance(this.currentAccount).convertToMegaGroup(getParentActivity(), this.chatId, this, new d9((Object) this, (Object) inputCheckPasswordSRP, (Object) twoStepVerificationActivity, (byte) 22));
+            return;
+        }
+        TLRPC.TL_channels_editCreator tL_channels_editCreator = new TLRPC.TL_channels_editCreator();
+        if (ChatObject.isChannel(this.currentChat)) {
+            TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
+            tL_channels_editCreator.channel = tL_inputChannel;
+            TLRPC.Chat chat = this.currentChat;
+            tL_inputChannel.channel_id = chat.id;
+            tL_inputChannel.access_hash = chat.access_hash;
+        } else {
+            tL_channels_editCreator.channel = new TLRPC.TL_inputChannelEmpty();
+        }
+        tL_channels_editCreator.password = inputCheckPasswordSRP != null ? inputCheckPasswordSRP : new TLRPC.TL_inputCheckPasswordEmpty();
+        tL_channels_editCreator.user_id = getMessagesController().getInputUser(this.currentUser);
+        getConnectionsManager().sendRequest(tL_channels_editCreator, new n20((Object) this, (Object) inputCheckPasswordSRP, (Object) twoStepVerificationActivity, (Object) tL_channels_editCreator, (byte) 2));
+    }
 }

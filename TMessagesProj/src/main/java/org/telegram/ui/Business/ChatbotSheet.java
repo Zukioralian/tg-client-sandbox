@@ -422,4 +422,18 @@ public static void r0(org.telegram.ui.Business.ChatbotSheet p0, java.lang.Runnab
 public static void q0(org.telegram.ui.Business.ChatbotSheet p0, java.lang.Runnable p1) {
         p0.lambda$new$2(p1);
     }
+
+
+    public /* synthetic */ void lambda$new$2(Runnable runnable) {
+        BusinessChatbotController.getInstance(this.currentAccount).invalidate(true);
+        if (runnable != null) {
+            runnable.run();
+        }
+        lambda$new$0();
+    }
+
+
+    public /* synthetic */ void lambda$new$6(TL_account.TL_connectedBot tL_connectedBot, TL_account.TL_businessBotRecipients tL_businessBotRecipients, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new wb0(this, tL_connectedBot, tL_businessBotRecipients, (byte) 27));
+    }
 }

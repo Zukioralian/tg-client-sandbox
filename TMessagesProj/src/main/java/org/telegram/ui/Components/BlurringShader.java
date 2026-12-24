@@ -43,6 +43,14 @@ import java.util.ArrayList;
 
 import javax.microedition.khronos.egl.EGL10;
 import javax.microedition.khronos.egl.EGLContext;
+import android.graphics.RecordingCanvas;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.y4;
+import java.nio.Buffer;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.tgnet.TLObject;
 
 public class BlurringShader {
 
@@ -1230,6 +1238,14 @@ public class BlurringShader {
                     }
                 }
             };
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$0() {
+        BlurManager blurManager = this.currentManager;
+        if (blurManager != null) {
+            blurManager.invalidate();
         }
     }
 }

@@ -132,6 +132,7 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.Reactions.ReactionsLayoutInBubble;
+import org.telegram.ui.Opexgram.j20;
 
 public class ContentPreviewViewer {
 
@@ -2564,5 +2565,10 @@ public static void o(org.telegram.ui.ContentPreviewViewer p0, org.telegram.ui.Ac
 
         public static /* synthetic */ void lambda$addVoteOptions$0(ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout) {
         actionBarPopupWindowLayout.getSwipeBack().closeForeground();
+    }
+
+
+    public /* synthetic */ void lambda$getMyStickersRemote$17(List list, TLRPC.TL_messages_getMyStickers tL_messages_getMyStickers, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20(list, tLObject, tL_error, tL_messages_getMyStickers, this));
     }
 }

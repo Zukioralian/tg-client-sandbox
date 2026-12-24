@@ -5230,4 +5230,13 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
 public static void H(org.telegram.tgnet.TLRPC.User p0, org.telegram.tgnet.tl.TL_wallet.walletTransactionPeerUser p1, android.content.DialogInterface p2) {
         org.telegram.ui.Wallet.WalletActivity.lambda$createTransactionSheetContent$72(p0, p1, p2);
     }
+
+
+    public static /* synthetic */ void lambda$createTransactionSheetContent$72(TLRPC.User user, TL_wallet.walletTransactionPeerUser wallettransactionpeeruser, DialogInterface dialogInterface) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        safeLastFragment.presentFragment(user != null ? new WalletSendEnterAmount(user) : new WalletSendEnterAmount(wallettransactionpeeruser.address).setRecipientDomain(wallettransactionpeeruser.domain));
+    }
 }

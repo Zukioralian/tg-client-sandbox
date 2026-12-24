@@ -1712,4 +1712,15 @@ public final class BulletinFactory {
 public static void b() {
         org.telegram.ui.Components.BulletinFactory.lambda$createDownloadBulletin$4();
     }
+
+
+    public static /* synthetic */ void lambda$createDownloadBulletin$4() {
+        LaunchActivity launchActivity = LaunchActivity.instance;
+        if (launchActivity == null || launchActivity.isFinishing()) {
+            return;
+        }
+        Intent intent = new Intent("android.intent.action.VIEW_DOWNLOADS");
+        intent.setFlags(268468224);
+        LaunchActivity.instance.startActivity(intent);
+    }
 }

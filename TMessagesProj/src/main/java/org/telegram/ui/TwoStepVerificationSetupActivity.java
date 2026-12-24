@@ -86,6 +86,24 @@ import org.telegram.ui.Components.spoilers.SpoilersTextView;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.graphics.Point;
+import android.text.method.TransformationMethod;
+import android.util.Property;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.js5;
+import org.telegram.ui.Opexgram.ms0;
+import org.telegram.ui.Opexgram.my;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.u04;
+import org.telegram.ui.Opexgram.u65;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.ui.ActionBar.SimpleTextView;
+import org.telegram.ui.TwoStepVerificationSetupActivity;
 
 public class TwoStepVerificationSetupActivity extends BaseFragment {
 
@@ -2212,5 +2230,21 @@ public class TwoStepVerificationSetupActivity extends BaseFragment {
         twoStepVerificationSetupActivity.setCurrentEmailCode(str);
         twoStepVerificationSetupActivity.setBlockingAlert(this.otherwiseReloginDays);
         presentFragment(twoStepVerificationSetupActivity, true);
+    }
+
+
+public static void L(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.TwoStepVerificationSetupActivity p2, boolean p3) {
+        p2.lambda$setNewPassword$45(p1, p0, p3);
+    }
+
+
+    public /* synthetic */ void lambda$setNewPassword$45(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+        if (tL_error == null) {
+            TL_account.Password password = (TL_account.Password) tLObject;
+            this.currentPassword = password;
+            TwoStepVerificationActivity.initPasswordNewAlgo(password);
+            setNewPassword(z);
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, this.currentPassword);
+        }
     }
 }

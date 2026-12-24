@@ -81,6 +81,20 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Opexgram.v9;
+import android.util.Property;
+import android.view.KeyEvent;
+import org.telegram.ui.Opexgram.fa;
+import org.telegram.ui.Opexgram.jh4;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ti0;
+import org.telegram.ui.Opexgram.ub0;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.Components.EditTextCaption;
+import org.telegram.ui.ContactAddActivity;
+import org.telegram.ui.PhotoViewer;
 
 public class ContactAddActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate {
 
@@ -1079,5 +1093,62 @@ public class ContactAddActivity extends BaseFragment implements NotificationCent
 
         public /* synthetic */ void lambda$createView$14(TLRPC.User user, View view) {
         showDialog(AlertsCreator.createBirthdayPickerDialog(getContext(), LocaleController.formatString(R.string.UserSuggestBirthdayTitle, UserObject.getForcedFirstName(user)), LocaleController.getString(R.string.UserSuggestBirthdayButton), null, new org.telegram.ui.Opexgram.z4(this, (byte) 21), null, false, false, this.resourcesProvider).create());
+    }
+
+
+public static void r(org.telegram.ui.ContactAddActivity p0, org.telegram.tgnet.TLRPC.FileLocation p1, org.telegram.tgnet.TLRPC.InputFile p2, org.telegram.tgnet.TLObject p3, org.telegram.tgnet.TLRPC.FileLocation p4, int p5) {
+        p0.lambda$sendPhotoChangedRequest$21(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$sendPhotoChangedRequest$21(TLRPC.FileLocation fileLocation, TLRPC.InputFile inputFile, TLObject tLObject, TLRPC.FileLocation fileLocation2, int i) {
+        if (this.suggestPhotoMessageFinal == null) {
+            if ((fileLocation == null && inputFile == null) || tLObject == null) {
+                return;
+            }
+            TLRPC.TL_photos_photo tL_photos_photo = (TLRPC.TL_photos_photo) tLObject;
+            ArrayList<TLRPC.PhotoSize> arrayList = tL_photos_photo.photo.sizes;
+            TLRPC.User user = getMessagesController().getUser(Long.valueOf(this.user_id));
+            TLRPC.UserFull userFull = MessagesController.getInstance(this.currentAccount).getUserFull(this.user_id);
+            if (userFull != null) {
+                userFull.personal_photo = tL_photos_photo.photo;
+                userFull.flags |= TLObject.FLAG_21;
+                getMessagesStorage().updateUserInfo(userFull, true);
+            }
+            if (user != null) {
+                TLRPC.PhotoSize closestPhotoSizeWithSize = FileLoader.getClosestPhotoSizeWithSize(arrayList, 100);
+                TLRPC.PhotoSize closestPhotoSizeWithSize2 = FileLoader.getClosestPhotoSizeWithSize(arrayList, 1000);
+                if (closestPhotoSizeWithSize != null && fileLocation != null) {
+                    FileLoader.getInstance(this.currentAccount).getPathToAttach(fileLocation, true).renameTo(FileLoader.getInstance(this.currentAccount).getPathToAttach(closestPhotoSizeWithSize, true));
+                    StringBuilder sb = new StringBuilder();
+                    sb.append(fileLocation.volume_id);
+                    sb.append("_");
+                    String p = rq5.p(fileLocation.local_id, "@50_50", sb);
+                    StringBuilder sb2 = new StringBuilder();
+                    sb2.append(closestPhotoSizeWithSize.location.volume_id);
+                    sb2.append("_");
+                    ImageLoader.getInstance().replaceImageInCache(p, rq5.p(closestPhotoSizeWithSize.location.local_id, "@50_50", sb2), ImageLocation.getForUser(this.currentAccount, user, 1), false);
+                }
+                if (closestPhotoSizeWithSize2 != null && fileLocation2 != null) {
+                    FileLoader.getInstance(this.currentAccount).getPathToAttach(fileLocation2, true).renameTo(FileLoader.getInstance(this.currentAccount).getPathToAttach(closestPhotoSizeWithSize2, true));
+                }
+                PhotoUtilities.applyPhotoToUser(tL_photos_photo.photo, user, true);
+                ArrayList arrayList2 = new ArrayList();
+                arrayList2.add(user);
+                getMessagesStorage().putUsersAndChats(arrayList2, null, false, true);
+                getMessagesController().getDialogPhotos(this.user_id).addPhotoAtStart(tL_photos_photo.photo);
+                getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadDialogPhotos, new Object[0]);
+                getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_AVATAR));
+                if (getParentActivity() != null) {
+                    if (i == 2) {
+                        BulletinFactory.of(this).createUsersBulletin(arrayList2, AndroidUtilities.replaceTags(LocaleController.formatString("UserCustomPhotoSeted", R.string.UserCustomPhotoSeted, user.first_name))).show();
+                    } else {
+                        BulletinFactory.of(this).createUsersBulletin(arrayList2, AndroidUtilities.replaceTags(LocaleController.formatString("UserCustomPhotoSeted", R.string.UserCustomPhotoSeted, user.first_name))).show();
+                    }
+                }
+            }
+            this.avatar = null;
+            updateCustomPhotoInfo();
+        }
     }
 }

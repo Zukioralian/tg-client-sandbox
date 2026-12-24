@@ -24,6 +24,11 @@ import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Components.EditTextCaption;
+import android.view.View;
+import org.telegram.ui.Opexgram.a62;
+import org.telegram.ui.Opexgram.i51;
+import org.telegram.ui.Opexgram.v10;
+import java.util.HashSet;
 
 @SuppressLint("ViewConstructor")
 public class CustomReactionEditText extends EditTextCaption implements Theme.Colorable {
@@ -185,5 +190,17 @@ public class CustomReactionEditText extends EditTextCaption implements Theme.Col
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void D(org.telegram.ui.Components.Reactions.CustomReactionEditText p0, org.telegram.ui.Components.Reactions.AddReactionsSpan p1) {
+        p0.lambda$removeReactionsSpan$1(p1);
+    }
+
+
+    public /* synthetic */ void lambda$removeReactionsSpan$1(AddReactionsSpan addReactionsSpan) {
+        getText().delete(getText().getSpanStart(addReactionsSpan), getText().getSpanEnd(addReactionsSpan));
+        setCursorVisible(true);
+        setLongClickable(true);
     }
 }

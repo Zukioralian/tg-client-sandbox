@@ -25067,4 +25067,41 @@ public static void z4(org.telegram.messenger.MessagesController.IsInChatCheckedC
 public static void u1(org.telegram.tgnet.ConnectionsManager p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         org.telegram.messenger.MessagesController.lambda$performLogout$339(p0, p1, p2);
     }
+
+
+    public static /* synthetic */ void lambda$performLogout$339(ConnectionsManager connectionsManager, TLObject tLObject, TLRPC.TL_error tL_error) {
+        connectionsManager.cleanup(false);
+        AndroidUtilities.runOnUIThread(new tp3(tLObject, (byte) 0));
+    }
+
+
+    public /* synthetic */ void lambda$convertToGigaGroup$284(Context context, AlertDialog alertDialog, MessagesStorage.BooleanCallback booleanCallback, BaseFragment baseFragment, TLRPC.TL_channels_convertToGigagroup tL_channels_convertToGigagroup, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error != null) {
+            AndroidUtilities.runOnUIThread(new p20((Object) this, (Object) booleanCallback, (Object) context, (Object) alertDialog, (Object) tL_error, (Object) baseFragment, (Object) tL_channels_convertToGigagroup, (byte) 9));
+            return;
+        }
+        if (context != null) {
+            AndroidUtilities.runOnUIThread(new r8(context, alertDialog, (byte) 3));
+        }
+        lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
+        AndroidUtilities.runOnUIThread(new ga(booleanCallback, (byte) 2));
+    }
+
+
+    public static /* synthetic */ void lambda$checkIsInChat$497(IsInChatCheckedCallback isInChatCheckedCallback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        if (isInChatCheckedCallback != null) {
+            String str = null;
+            TLRPC.ChannelParticipant channelParticipant = tLObject instanceof TLRPC.TL_channels_channelParticipant ? ((TLRPC.TL_channels_channelParticipant) tLObject).participant : null;
+            boolean z = (tL_error != null || channelParticipant == null || channelParticipant.left) ? false : true;
+            if (channelParticipant != null) {
+                TLRPC.TL_chatAdminRights tL_chatAdminRights2 = channelParticipant.admin_rights;
+                str = channelParticipant.rank;
+                tL_chatAdminRights = tL_chatAdminRights2;
+            } else {
+                tL_chatAdminRights = null;
+            }
+            isInChatCheckedCallback.run(z, tL_chatAdminRights, str);
+        }
+    }
 }

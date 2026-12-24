@@ -2115,4 +2115,31 @@ public static void C(org.telegram.ui.LinkManager p0, java.lang.String p1, org.te
 public static void y(org.telegram.ui.LinkManager p0, org.telegram.tgnet.tl.TL_aicompose.Tones p1, org.telegram.tgnet.TLRPC.TL_error p2) {
         p0.lambda$handleAiStyle$23(p1, p2);
     }
+
+
+    public /* synthetic */ void lambda$handleAiStyle$23(TL_aicompose.Tones tones, TLRPC.TL_error tL_error) {
+        lambda$handleInvoiceSlug$13();
+        if (tones instanceof TL_aicompose.TL_tones) {
+            TL_aicompose.TL_tones tL_tones = (TL_aicompose.TL_tones) tones;
+            MessagesController.getInstance(this.currentAccount).putUsers(tL_tones.users, false);
+            BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+            if (safeLastFragment == null || tL_tones.tones.isEmpty()) {
+                return;
+            }
+            new AIEditorAlert.AiStyleAlert(safeLastFragment.getContext(), tL_tones.tones.get(0), safeLastFragment.getResourceProvider()).show();
+            return;
+        }
+        if (tL_error != null) {
+            if (!"AICOMPOSE_TONE_SLUG_INVALID".equalsIgnoreCase(tL_error.text)) {
+                getBulletinFactory().showForError(tL_error);
+                return;
+            }
+            x93.t(R.string.AIEditorStyleNotFound, getBulletinFactory(), R.raw.error);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$handleInvoiceSlug$17(TLRPC.TL_inputInvoiceSlug tL_inputInvoiceSlug, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20(str, tLObject, tL_error, tL_inputInvoiceSlug, this));
+    }
 }

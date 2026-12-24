@@ -21632,4 +21632,43 @@ public static void v(org.telegram.ui.Components.ChatActivityEnterView p0, org.te
 public static void R0(org.telegram.ui.Components.ChatActivityEnterView p0, org.telegram.ui.Opexgram.aj0 p1) {
         p0.lambda$openWebViewMenu$41(p1);
     }
+
+
+    public /* synthetic */ void lambda$openWebViewMenu$41(Runnable runnable) {
+        runnable.run();
+        SharedPrefsHelper.setWebViewConfirmShown(this.currentAccount, this.dialog_id, true);
+    }
+
+
+    public /* synthetic */ void lambda$setEditingMessageObject$116(CharSequence charSequence) {
+        setFieldText(charSequence);
+        this.setTextFieldRunnable = null;
+    }
+
+
+    public /* synthetic */ void lambda$startNewVoiceDeleteVacuum$25(TLRPC.TL_document tL_document) {
+        FrameLayout frameLayout;
+        if (this.audioToSend == tL_document && (frameLayout = this.recordedAudioPanel) != null && frameLayout.getVisibility() == 0) {
+            this.newVoiceDeleteVacuumed = true;
+            resetRecordedState();
+            this.newVoiceDeleteVacuumed = false;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$toggleFormatOptions$142(ItemOptions itemOptions) {
+        if (this.formatOptions == itemOptions) {
+            this.formatOptions = null;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$voiceLiveSendPreview$84(final Utilities.Callback3 callback3) {
+        AlertsCreator.createScheduleDatePickerDialog(this.parentActivity, this.parentFragment.getDialogId(), new AlertsCreator.ScheduleDatePickerDelegate() { // from class: org.telegram.ui.Components.ChatActivityEnterView.64
+            @Override // org.telegram.ui.Components.AlertsCreator.ScheduleDatePickerDelegate
+            public void didSelectDate(boolean z, int i, int i2) {
+                callback3.run(Boolean.valueOf(z), Integer.valueOf(i), Integer.valueOf(i2));
+            }
+        }, this.resourcesProvider);
+    }
 }

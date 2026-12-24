@@ -16,6 +16,7 @@ import org.telegram.messenger.FileLog;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ChatActivity;
+import org.telegram.ui.Opexgram.nt;
 
 public class BlurBehindDrawable {
 
@@ -424,5 +425,11 @@ public class BlurBehindDrawable {
 
     private int getThemedColor(int key) {
         return Theme.getColor(key, resourcesProvider);
+    }
+
+
+    public /* synthetic */ void lambda$draw$0() {
+        this.error = true;
+        this.parentView.invalidate();
     }
 }

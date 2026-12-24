@@ -29,6 +29,11 @@ import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.ChatActionCell;
 import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.Opexgram.iz5;
+import org.telegram.ui.Opexgram.v65;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.tgnet.TLObject;
 
 public class SuggestBirthdayActionLayout {
 
@@ -246,4 +251,37 @@ public class SuggestBirthdayActionLayout {
         ).show();
     }
 
+
+
+    public /* synthetic */ void lambda$open$0(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
+        String str;
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            BulletinFactory.of(safeLastFragment).createSimpleBulletin(R.raw.gift, LocaleController.getString(R.string.PrivacyBirthdaySetDone), LocaleController.getString(R.string.PrivacyBirthdaySetDoneInfo)).setDuration(5000).show();
+            return;
+        }
+        if (userFull != null) {
+            int i = userFull.flags2;
+            if (tL_birthday == null) {
+                userFull.flags2 = i & (-33);
+            } else {
+                userFull.flags2 = i | 32;
+            }
+            userFull.birthday = tL_birthday;
+            MessagesStorage.getInstance(this.currentAccount).updateUserInfo(userFull, false);
+        }
+        if (tL_error == null || (str = tL_error.text) == null || !str.startsWith("FLOOD_WAIT_")) {
+            x93.t(R.string.UnknownError, BulletinFactory.of(safeLastFragment), R.raw.error);
+        } else {
+            w80.s(R.string.OK, new AlertDialog.Builder(this.view.getContext()).setTitle(LocaleController.getString(R.string.PrivacyBirthdayTooOftenTitle)).setMessage(LocaleController.getString(R.string.PrivacyBirthdayTooOftenMessage)), null);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$open$1(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new v65(this, tLObject, userFull, tL_birthday, tL_error, (byte) 14));
+    }
 }

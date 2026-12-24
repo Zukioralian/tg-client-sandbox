@@ -131,6 +131,8 @@ import org.telegram.ui.ActionBar.SimpleActionBar;
 import org.telegram.ui.FilterCreateActivity;
 import org.telegram.ui.PeerColorActivity;
 import org.telegram.ui.Opexgram.iw1;
+import org.telegram.ui.Opexgram.nb;
+import org.telegram.ui.Opexgram.v9;
 
 public class FilterCreateActivity extends BaseFragment {
 
@@ -3061,5 +3063,25 @@ public static void x(org.telegram.ui.FilterCreateActivity p0, org.telegram.ui.Ac
             presentFragment(filterChatlistActivity);
             AndroidUtilities.runOnUIThread(new uk1(this, tL_chatlists_exportedChatlistInvite, (byte) 25), 200L);
         }
+    }
+
+
+public static void y(org.telegram.ui.FilterCreateActivity p0, boolean p1, int p2) {
+        p0.lambda$onUpdate$29(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$onUpdate$29(boolean z, int i) {
+        int i2;
+        String formatPluralString;
+        BulletinFactory of = BulletinFactory.of(this);
+        if (z) {
+            i2 = R.raw.folder_in;
+            formatPluralString = LocaleController.formatPluralString("FolderLinkAddedChats", i, new Object[0]);
+        } else {
+            i2 = R.raw.folder_out;
+            formatPluralString = LocaleController.formatPluralString("FolderLinkRemovedChats", i, new Object[0]);
+        }
+        of.createSimpleBulletin(i2, formatPluralString, LocaleController.getString(R.string.FolderLinkChatlistUpdate)).setDuration(5000).show();
     }
 }

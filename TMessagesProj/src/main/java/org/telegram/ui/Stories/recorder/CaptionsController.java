@@ -32,6 +32,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Stories.recorder.CaptionsController;
 import org.telegram.ui.Stories.recorder.StoryCaptions;
+import org.telegram.ui.Opexgram.nt;
 
 /**
  * The captions of a video in an editor — the story editor (PaintView) or a chat's video editor (LPhotoPaintView): hears
@@ -331,5 +332,13 @@ public static void a(org.telegram.ui.Stories.recorder.CaptionsController p0, org
             captionsView = null;
         }
         showNavigation(captionsView);
+    }
+
+
+    public /* synthetic */ void lambda$new$0() {
+        Runnable runnable = this.onAvailable;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 }

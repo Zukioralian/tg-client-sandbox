@@ -946,4 +946,14 @@ public class BoostRepository {
 public static void J(org.telegram.tgnet.TLRPC.Chat p0, int p1, java.util.List p2, org.telegram.messenger.Utilities.Callback p3) {
         org.telegram.ui.Components.Premium.boosts.BoostRepository.lambda$loadGiftOptions$32(p0, p1, p2, p3);
     }
+
+
+    public static /* synthetic */ void lambda$payGiveAwayByGoogle$23(Utilities.Callback callback, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiveaway tL_inputStorePaymentPremiumGiveaway, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new tz(tL_error, callback, tLObject, list, kwVar, callback2, baseFragment, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentPremiumGiveaway, (byte) 0));
+    }
+
+
+    public static /* synthetic */ void lambda$payGiftCodeByGoogle$10(Utilities.Callback callback, List list, kw kwVar, Utilities.Callback callback2, BaseFragment baseFragment, TLRPC.TL_inputStorePaymentPremiumGiftCode tL_inputStorePaymentPremiumGiftCode, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new tz(tL_error, callback, tLObject, list, kwVar, callback2, baseFragment, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentPremiumGiftCode, (byte) 1));
+    }
 }

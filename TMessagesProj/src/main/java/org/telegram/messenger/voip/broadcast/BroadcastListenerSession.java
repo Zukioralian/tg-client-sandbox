@@ -9,6 +9,14 @@ import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Opexgram.ip;
+import org.telegram.ui.Opexgram.n;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.ui.Opexgram.v;
+import org.telegram.ui.Opexgram.v20;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 
 /**
  * One listener-format broadcast playback (a large group call or an RTC live
@@ -207,5 +215,11 @@ public final class BroadcastListenerSession implements BroadcastController.Host 
 
         public /* synthetic */ void lambda$schedule$3(Runnable runnable) {
         this.handler.removeCallbacks(runnable);
+    }
+
+
+    public /* synthetic */ void lambda$stop$1() {
+        this.controller.stop();
+        this.thread.quitSafely();
     }
 }

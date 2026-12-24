@@ -29,6 +29,18 @@ import org.telegram.messenger.FileLog;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Locale;
+import org.telegram.ui.Opexgram.i51;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.wa1;
+import org.telegram.ui.Opexgram.y9;
+import org.telegram.ui.Opexgram.yb;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Dictation.DictationAsr;
+import org.telegram.ui.Dictation.DictationAudio;
+import org.telegram.ui.Dictation.DictationLid;
+import org.telegram.ui.Dictation.DictationRecognizer;
 
 public class DictationRecognizer {
 
@@ -677,5 +689,18 @@ public class DictationRecognizer {
     public int[] wordTimings() {
         final DictationAsr.Session a = asr; // tinyasr: the committed words carry the engine's own times
         return a != null ? a.committedTimings() : null;
+    }
+
+
+public static void k(org.telegram.ui.Dictation.DictationRecognizer p0, java.lang.Runnable p1) {
+        p0.lambda$at$10(p1);
+    }
+
+
+    public /* synthetic */ void lambda$at$10(Runnable runnable) {
+        if (this.finished) {
+            return;
+        }
+        runnable.run();
     }
 }

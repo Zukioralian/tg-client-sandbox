@@ -37,6 +37,24 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.telegram.ui.Opexgram.b70;
+import org.telegram.ui.Opexgram.bq2;
+import org.telegram.ui.Opexgram.gr6;
+import org.telegram.ui.Opexgram.io;
+import org.telegram.ui.Opexgram.le6;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.pz6;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.v65;
+import org.telegram.ui.Opexgram.yz4;
+import java.io.Serializable;
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+import java.util.Iterator;
+import java.util.concurrent.Callable;
+import org.telegram.ui.Wallet.GramWallet;
+import org.telegram.ui.Wallet.GramWalletTonConnect;
+import org.telegram.ui.Wallet.WalletEngine2;
 
 @Keep
 public class WalletEngine2 implements AutoCloseable {
@@ -1648,5 +1666,33 @@ public class WalletEngine2 implements AutoCloseable {
 
         public static /* synthetic */ Thread lambda$new$0(Runnable runnable) {
         return new Thread(runnable, "WalletEngine2");
+    }
+
+
+    public /* synthetic */ void lambda$prepareSend$52(Utilities.Callback3 callback3, TL_wallet.sendTransfer sendtransfer, String str, String str2) {
+        if (this.closed) {
+            sendtransfer = null;
+        }
+        if (this.closed) {
+            str = null;
+        }
+        if (this.closed) {
+            str2 = "NO_WALLET_ENGINE";
+        }
+        callback3.run(sendtransfer, str, str2);
+    }
+
+
+    public /* synthetic */ void lambda$emulateSendNFT$22(AtomicBoolean atomicBoolean, Utilities.Callback2 callback2, TL_wallet.walletTransaction wallettransaction, String str) {
+        if (atomicBoolean.get()) {
+            return;
+        }
+        if (this.closed) {
+            wallettransaction = null;
+        }
+        if (this.closed) {
+            str = "NO_WALLET_ENGINE";
+        }
+        callback2.run(wallettransaction, str);
     }
 }

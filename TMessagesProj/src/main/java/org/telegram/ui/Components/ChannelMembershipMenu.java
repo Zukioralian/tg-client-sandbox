@@ -19,6 +19,11 @@ import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
 import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorProvider;
 import org.telegram.ui.Components.chat.layouts.ChatActivityChannelButtonsLayout;
 import org.telegram.utils.glass.source.GlassSourceCrossfade;
+import org.telegram.ui.Opexgram.aa4;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.nt;
+import org.telegram.ui.Opexgram.xl4;
+import org.telegram.messenger.AndroidUtilities;
 
 /**
  * The menu of the channel's membership pill: it opens in the screen's {@link SimpleActionBarMenuOverlay}, the pill's glass
@@ -217,6 +222,15 @@ public class ChannelMembershipMenu implements MenuOverlayHost {
         if (this.overlay.isOpened()) {
             this.pendingAction = runnable;
             this.overlay.close(true);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$show$1() {
+        Runnable runnable = this.pendingAction;
+        this.pendingAction = null;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 }

@@ -15461,4 +15461,76 @@ public static void Z(org.telegram.messenger.AccountInstance p0) {
 public static void u0(org.telegram.ui.DialogsActivity p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         p0.lambda$createSearchViewPager$161(p1, p2, p3);
     }
+
+
+    public /* synthetic */ void lambda$showItemOptions$182(TLRPC.TL_attachMenuBot tL_attachMenuBot, LaunchActivity launchActivity, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new vg1(this, tL_attachMenuBot, launchActivity, (byte) 1));
+    }
+
+
+public static void Q1(org.telegram.ui.DialogsActivity p0, java.util.ArrayList p1) {
+        p0.lambda$performSelectedDialogsAction$115(p1);
+    }
+
+
+    public /* synthetic */ void lambda$updateDialogsHint$51(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20((NotificationCenter.NotificationCenterDelegate) this, tLObject, (Object) userFull, (Object) tL_birthday, tL_error, (byte) 14));
+    }
+
+
+public static void n0(org.telegram.ui.DialogsActivity p0, org.telegram.tgnet.TLRPC.TL_attachMenuBot p1) {
+        p0.lambda$showItemOptions$185(p1);
+    }
+
+
+public static void M1(org.telegram.ui.DialogsActivity p0, org.telegram.ui.ChannelCreateActivity p1, org.telegram.ui.ActionBar.BaseFragment p2) {
+        p0.lambda$createGroupForThis$71(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$createSearchViewPager$161(TLRPC.User user, AlertDialog alertDialog, int i) {
+        getMediaDataController().removeWebapp(user.id);
+    }
+
+
+public static void G(org.telegram.ui.DialogsActivity p0, java.lang.String p1) {
+        p0.lambda$updateDialogsHint$68(p1);
+    }
+
+
+    public static /* synthetic */ void lambda$loadDialogs$1(AccountInstance accountInstance) {
+        accountInstance.getDownloadController().loadDownloadingFiles();
+    }
+
+
+    public /* synthetic */ void lambda$performSelectedDialogsAction$115(ArrayList arrayList) {
+        getMessagesController().addDialogToFolder(arrayList, (this.folderId == 0 && this.communityId == 0) ? 0 : 1, -1, null, 0L);
+    }
+
+
+    public /* synthetic */ void lambda$showItemOptions$185(TLRPC.TL_attachMenuBot tL_attachMenuBot) {
+        BotWebViewSheet.deleteBot(this.currentAccount, tL_attachMenuBot.bot_id, null);
+    }
+
+
+    public /* synthetic */ void lambda$createGroupForThis$71(ChannelCreateActivity channelCreateActivity, BaseFragment baseFragment) {
+        removeSelfFromStack();
+        channelCreateActivity.removeSelfFromStack();
+        baseFragment.finishFragment();
+    }
+
+
+    public /* synthetic */ void lambda$updateDialogsHint$68(String str) {
+        MessagesController.getInstance(this.currentAccount).removeSuggestion(0L, str);
+        lambda$updateDialogsHint$45();
+    }
+
+
+    public void lambda$updateDialogsHint$45() {
+        /*
+            Method dump skipped, instructions count: 1532
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.DialogsActivity.lambda$updateDialogsHint$45():void");
+    }
 }

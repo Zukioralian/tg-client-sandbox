@@ -1987,4 +1987,12 @@ public class GroupCreateActivity extends BaseFragment implements NotificationCen
 public static void u(org.telegram.ui.GroupCreateActivity p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
         p0.lambda$createView$3(p1, p2, p3);
     }
+
+
+    public /* synthetic */ void lambda$createView$3(TLRPC.User user, AlertDialog alertDialog, int i) {
+        this.delegate2.needAddBot(user);
+        if (this.searchField.editText.length() > 0) {
+            this.searchField.editText.setText((CharSequence) null);
+        }
+    }
 }

@@ -1213,4 +1213,68 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
 public static boolean z0(org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet p0, int p1, android.view.View p2, int p3, float p4, float p5) {
         return p0.lambda$new$11(p1, p2, p3, p4, p5);
     }
+
+
+    public /* synthetic */ void lambda$openBirthdaySetup$28(TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new v65(this, tLObject, userFull, tL_birthday, tL_error, (byte) 17));
+    }
+
+
+    public /* synthetic */ boolean lambda$new$11(int i, View view, int i2, float f, float f2) {
+        if (!(view instanceof SelectorUserCell)) {
+            return false;
+        }
+        SelectorUserCell selectorUserCell = (SelectorUserCell) view;
+        TLRPC.User user = selectorUserCell.getUser();
+        long j = user != null ? user.id : -selectorUserCell.getChat().id;
+        boolean z = (i == 4 && this.selectedIds.isEmpty()) ? false : true;
+        boolean contains = this.selectedIds.contains(Long.valueOf(j));
+        HashSet<Long> hashSet = this.selectedIds;
+        if (contains) {
+            hashSet.remove(Long.valueOf(j));
+        } else {
+            hashSet.add(Long.valueOf(j));
+            this.allSelectedObjects.put(Long.valueOf(j), user);
+        }
+        if (this.selectedIds.size() == getLimit() + 1) {
+            this.selectedIds.remove(Long.valueOf(j));
+            showMaximumUsersToast();
+            return true;
+        }
+        boolean z2 = (i == 4 && this.selectedIds.isEmpty()) ? false : true;
+        if (z != z2) {
+            this.buttonContainer.setVisibility(0);
+            this.buttonContainer.animate().alpha(z2 ? 1.0f : 0.0f).translationY(z2 ? 0.0f : AndroidUtilities.dp(12.0f)).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320L).withEndAction(!z2 ? new ss6(this, (byte) 7) : null).start();
+            this.selectorAdapter.setCallButtonsVisible(!z2);
+        }
+        checkEditTextHint();
+        this.searchField.updateSpans(true, this.selectedIds, new ss6(this, (byte) 8), null);
+        updateList(true, true);
+        clearSearchAfterSelect();
+        return true;
+    }
+
+
+    public /* synthetic */ void lambda$openBirthdaySetup$27(TLObject tLObject, TLRPC.UserFull userFull, TL_account.TL_birthday tL_birthday, TLRPC.TL_error tL_error) {
+        String str;
+        if (tLObject instanceof TLRPC.TL_boolTrue) {
+            BulletinFactory.of(this.bulletinContainer, this.resourcesProvider).createSimpleBulletin(R.raw.contact_check, LocaleController.getString(R.string.PrivacyBirthdaySetDone)).setDuration(5000).show();
+            return;
+        }
+        if (userFull != null) {
+            int i = userFull.flags2;
+            if (tL_birthday == null) {
+                userFull.flags2 = i & (-33);
+            } else {
+                userFull.flags2 = i | 32;
+            }
+            userFull.birthday = tL_birthday;
+            MessagesStorage.getInstance(this.currentAccount).updateUserInfo(userFull, false);
+        }
+        if (tL_error == null || (str = tL_error.text) == null || !str.startsWith("FLOOD_WAIT_")) {
+            x93.t(R.string.UnknownError, BulletinFactory.of(this.bulletinContainer, this.resourcesProvider), R.raw.error);
+        } else if (getContext() != null) {
+            w80.s(R.string.OK, new AlertDialog.Builder(getContext(), this.resourcesProvider).setTitle(LocaleController.getString(R.string.PrivacyBirthdayTooOftenTitle)).setMessage(LocaleController.getString(R.string.PrivacyBirthdayTooOftenMessage)), null);
+        }
+    }
 }

@@ -55,6 +55,13 @@ import org.telegram.ui.Components.SlideChooseView;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Collections;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import org.telegram.ui.Opexgram.mm;
+import org.telegram.ui.Opexgram.rs0;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.ActionBar.INavigationLayout;
 
 public class DataAutoDownloadActivity extends BaseFragment {
 
@@ -977,5 +984,70 @@ public class DataAutoDownloadActivity extends BaseFragment {
         keys.add(Theme.key_actionBarDefaultTitle);
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
+    }
+
+
+public static int e(org.telegram.messenger.DownloadController.Preset p0, org.telegram.messenger.DownloadController.Preset p1) {
+        return org.telegram.ui.DataAutoDownloadActivity.lambda$fillPresets$5(p0, p1);
+    }
+
+
+    public static /* synthetic */ int lambda$fillPresets$5(DownloadController.Preset preset, DownloadController.Preset preset2) {
+        int typeToIndex = DownloadController.typeToIndex(4);
+        int typeToIndex2 = DownloadController.typeToIndex(8);
+        int i = 0;
+        boolean z = false;
+        boolean z2 = false;
+        while (true) {
+            int[] iArr = preset.mask;
+            if (i >= iArr.length) {
+                break;
+            }
+            int i2 = iArr[i];
+            z = z;
+            if ((i2 & 4) != 0) {
+                z = true;
+            }
+            z2 = z2;
+            if ((i2 & 8) != 0) {
+                z2 = true;
+            }
+            if (z && z2) {
+                break;
+            }
+            i++;
+            z = z;
+            z2 = z2;
+        }
+        int i3 = 0;
+        boolean z3 = false;
+        boolean z4 = false;
+        while (true) {
+            int[] iArr2 = preset2.mask;
+            if (i3 >= iArr2.length) {
+                break;
+            }
+            int i4 = iArr2[i3];
+            z3 = z3;
+            if ((i4 & 4) != 0) {
+                z3 = true;
+            }
+            z4 = z4;
+            if ((i4 & 8) != 0) {
+                z4 = true;
+            }
+            if (z3 && z4) {
+                break;
+            }
+            i3++;
+            z3 = z3;
+            z4 = z4;
+        }
+        long j = (z ? preset.sizes[typeToIndex] : 0L) + (z2 ? preset.sizes[typeToIndex2] : 0L) + (preset.preloadStories ? 1L : 0L);
+        long j2 = (z3 ? preset2.sizes[typeToIndex] : 0L) + (z4 ? preset2.sizes[typeToIndex2] : 0L) + (preset2.preloadStories ? 1L : 0L);
+        if (j > j2) {
+            return 1;
+        }
+        return j < j2 ? -1 : 0;
     }
 }

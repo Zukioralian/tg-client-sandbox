@@ -2181,4 +2181,40 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
 public static boolean v0(org.telegram.ui.Components.EmojiPacksAlert p0, android.content.Context p1, android.view.View p2, int p3) {
         return p0.lambda$new$2(p1, p2, p3);
     }
+
+
+    public /* synthetic */ boolean lambda$new$2(Context context, View view, int i) {
+        AnimatedEmojiSpan animatedEmojiSpan;
+        if (!(view instanceof EmojiImageView) || (animatedEmojiSpan = ((EmojiImageView) view).span) == null) {
+            return false;
+        }
+        ActionBarMenuSubItem actionBarMenuSubItem = new ActionBarMenuSubItem(getContext(), true, true);
+        actionBarMenuSubItem.setItemHeight(48);
+        actionBarMenuSubItem.setPadding(AndroidUtilities.dp(26.0f), 0, AndroidUtilities.dp(26.0f), 0);
+        actionBarMenuSubItem.setText(LocaleController.getString(R.string.Copy));
+        actionBarMenuSubItem.getTextView().setTextSize(1, 14.4f);
+        actionBarMenuSubItem.getTextView().setTypeface(AndroidUtilities.bold());
+        actionBarMenuSubItem.setOnClickListener(new ti0(this, animatedEmojiSpan, (byte) 26));
+        LinearLayout linearLayout = new LinearLayout(context);
+        Drawable createPopupShadowDrawable = Theme.createPopupShadowDrawable(getContext(), R.drawable.popup_fixed_alert);
+        ThemeBind.drawableColorFilter(linearLayout, createPopupShadowDrawable, Theme.key_actionBarDefaultSubmenuBackground, this.resourcesProvider, PorterDuff.Mode.MULTIPLY);
+        linearLayout.setBackground(createPopupShadowDrawable);
+        linearLayout.addView(actionBarMenuSubItem);
+        ActionBarPopupWindow actionBarPopupWindow = new ActionBarPopupWindow(linearLayout, -2, -2);
+        this.popupWindow = actionBarPopupWindow;
+        actionBarPopupWindow.setClippingEnabled(true);
+        this.popupWindow.setLayoutInScreen(true);
+        this.popupWindow.setInputMethodMode(2);
+        this.popupWindow.setSoftInputMode(0);
+        this.popupWindow.setOutsideTouchable(true);
+        this.popupWindow.setAnimationStyle(R.style.PopupAnimation);
+        int[] iArr = new int[2];
+        view.getLocationInWindow(iArr);
+        this.popupWindow.showAtLocation(view, 51, (view.getMeasuredWidth() / 2) + (iArr[0] - AndroidUtilities.dp(49.0f)), iArr[1] - AndroidUtilities.dp(52.0f));
+        try {
+            view.performHapticFeedback(0, 1);
+        } catch (Exception unused) {
+        }
+        return true;
+    }
 }

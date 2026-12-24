@@ -30,6 +30,24 @@ import java.util.Set;
 import android.view.KeyEvent;
 import android.widget.TextView;
 import org.telegram.messenger.AndroidUtilities;
+import android.animation.ValueAnimator;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.view.ViewTreeObserver;
+import org.telegram.ui.Opexgram.fw6;
+import org.telegram.ui.Opexgram.i80;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.p81;
+import org.telegram.ui.Opexgram.x93;
+import java.io.Serializable;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.Components.CubicBezierInterpolator;
+import org.telegram.ui.NewsLanguageMenu;
 
 /** [NEWS-TRANSLATE] Language menu with a pinned search: single choice (the target) or multiple (Don't translate). */
 public class NewsLanguageMenu {
@@ -351,5 +369,19 @@ public class NewsLanguageMenu {
             return;
         }
         callback.run(str);
+    }
+
+
+public static void d(org.telegram.ui.Components.EditTextBoldCursor p0, boolean p1, org.telegram.messenger.Utilities.Callback p2, java.util.HashSet p3) {
+        org.telegram.ui.NewsLanguageMenu.lambda$show$3(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$show$3(EditTextBoldCursor editTextBoldCursor, boolean z, Utilities.Callback callback, HashSet hashSet) {
+        AndroidUtilities.hideKeyboard(editTextBoldCursor);
+        if (!z || callback == null) {
+            return;
+        }
+        callback.run(hashSet);
     }
 }

@@ -105,6 +105,8 @@ import org.telegram.ui.Opexgram.yz4;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.ui.bots.AffiliateProgramFragment;
 import org.telegram.ui.bots.ChannelAffiliateProgramsFragment;
+import androidx.recyclerview.widget.q;
+import org.telegram.ui.Opexgram.nd;
 
 public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1261,5 +1263,26 @@ public static void Q(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, o
 
         public static /* synthetic */ void lambda$showConnectAffiliateAlert$9(Context context) {
         Browser.openUrl(context, LocaleController.getString(R.string.ChannelAffiliateProgramJoinButtonInfoLink));
+    }
+
+
+public static void M(org.telegram.tgnet.tl.TL_payments.connectedBotStarRef p0, org.telegram.ui.ActionBar.BottomSheet p1, org.telegram.ui.ActionBar.Theme.ResourcesProvider p2, org.telegram.tgnet.TLRPC.User p3) {
+        org.telegram.ui.bots.ChannelAffiliateProgramsFragment.lambda$showShareAffiliateAlert$19(p0, p1, p2, p3);
+    }
+
+
+public static void H(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, android.content.Context p1, org.telegram.tgnet.TLRPC.User p2, org.telegram.tgnet.tl.TL_payments.connectedBotStarRef p3) {
+        p0.lambda$createView$7(p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$showShareAffiliateAlert$19(TL_payments.connectedBotStarRef connectedbotstarref, BottomSheet bottomSheet, Theme.ResourcesProvider resourcesProvider, TLRPC.User user) {
+        AndroidUtilities.addToClipboard(connectedbotstarref.url);
+        BulletinFactory.of(bottomSheet.topBulletinContainer, resourcesProvider).createSimpleBulletin(R.raw.copy, LocaleController.getString(R.string.AffiliateProgramLinkCopiedTitle), AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AffiliateProgramLinkCopiedText, AffiliateProgramFragment.percents(connectedbotstarref.commission_permille), UserObject.getUserName(user)))).show();
+    }
+
+
+    public /* synthetic */ void lambda$createView$7(Context context, TLRPC.User user, TL_payments.connectedBotStarRef connectedbotstarref) {
+        new AlertDialog.Builder(context, this.resourceProvider).setTitle(LocaleController.getString(R.string.LeaveAffiliateLink)).setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.LeaveAffiliateLinkAlert, UserObject.getUserName(user)))).setPositiveButton(LocaleController.getString(R.string.LeaveAffiliateLinkButton), new ub0(this, connectedbotstarref, (byte) 2)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).makeRed(-1).show();
     }
 }

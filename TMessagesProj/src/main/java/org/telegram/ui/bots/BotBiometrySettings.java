@@ -110,4 +110,21 @@ public class BotBiometrySettings extends BaseFragment {
 public static void f(org.telegram.ui.bots.BotBiometrySettings p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
         p0.fillItems(p1, p2);
     }
+
+
+public static void e(org.telegram.ui.bots.BotBiometrySettings p0, java.util.ArrayList p1) {
+        p0.lambda$createView$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$createView$0(ArrayList arrayList) {
+        UniversalAdapter universalAdapter;
+        this.biometryBots.clear();
+        this.biometryBots.addAll(arrayList);
+        UniversalRecyclerView universalRecyclerView = this.listView;
+        if (universalRecyclerView == null || (universalAdapter = universalRecyclerView.adapter) == null) {
+            return;
+        }
+        universalAdapter.update(true);
+    }
 }

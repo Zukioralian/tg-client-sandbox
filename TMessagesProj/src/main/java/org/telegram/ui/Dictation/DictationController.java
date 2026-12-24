@@ -96,6 +96,7 @@ import org.telegram.ui.Dictation.DictationControlsView;
 import org.telegram.ui.Dictation.DictationGlowConfig;
 import org.telegram.ui.Dictation.DictationOverlay;
 import org.telegram.ui.Dictation.DictationRecognizer;
+import org.telegram.ui.Opexgram.xh0;
 
 public class DictationController implements DictationRecognizer.Listener, DictationControlsView.Delegate, DictationOverlay.Delegate {
 
@@ -2017,5 +2018,114 @@ public static void t(org.telegram.ui.Dictation.DictationController p0, org.teleg
         this.overlay.setRevert(this.original != null);
         setGlow(false);
         showAiError(tL_error);
+    }
+
+
+public static void F(org.telegram.ui.Dictation.DictationController p0, org.telegram.ui.Dictation.DictationAi.Style p1) {
+        p0.lambda$onIslandMenu$22(p1);
+    }
+
+
+public static void r(org.telegram.ui.Dictation.DictationController p0, java.lang.CharSequence p1) {
+        p0.applyExternal(p1);
+    }
+
+
+public static void c(org.telegram.ui.Dictation.DictationController p0, org.telegram.ui.Dictation.DictationRecognizer p1) {
+        p0.lambda$start$3(p1);
+    }
+
+
+public static void j(org.telegram.ui.Dictation.DictationController p0, java.lang.String p1, org.telegram.ui.Dictation.DictationAi.Style p2) {
+        p0.lambda$apply$31(p1, p2);
+    }
+
+
+public static void I(org.telegram.messenger.Utilities.Callback p0, org.telegram.ui.Dictation.DictationAi.Style p1) {
+        org.telegram.ui.Dictation.DictationController.lambda$showStylesMenu$27(p0, p1);
+    }
+
+
+public static void A(org.telegram.ui.Dictation.DictationController p0, java.lang.String p1, java.lang.String p2) {
+        p0.lambda$onIslandLanguage$15(p1, p2);
+    }
+
+
+    public void lambda$onIslandMenu$22(DictationAi.Style style) {
+        boolean z;
+        if (this.state == 3) {
+            if (this.regionStart > this.host.getEditText().length()) {
+                this.regionStart = 0;
+            }
+            String str = this.original;
+            if (str != null) {
+                z = true;
+            } else {
+                str = regionText();
+                this.original = str;
+                z = false;
+            }
+            if (TextUtils.isEmpty(str.trim())) {
+                if (z) {
+                    return;
+                }
+                this.original = null;
+                return;
+            }
+            setState(4);
+            this.applyFadeStart = 0L;
+            this.busyStart = SystemClock.uptimeMillis();
+            this.overlay.setLabel(style.enhance ? LocaleController.getString(R.string.SpeechToTextEnhancing) : LocaleController.formatString(R.string.SpeechToTextApplyingStyle, style.title()), true);
+            this.textAnimator.clear();
+            this.textAnimator.setShimmer(true);
+            this.glow.resetParticles();
+            DictationControlsView dictationControlsView = this.controls;
+            if (dictationControlsView != null) {
+                dictationControlsView.showBusy();
+            }
+            ChatInputViewsContainer chatInputViewsContainer = this.container;
+            if (chatInputViewsContainer != null) {
+                chatInputViewsContainer.invalidate();
+            }
+            DictationAi.Style style2 = this.lastStyle;
+            this.lastStyle = style;
+            this.ai.apply((this.typedSource && style.enhance) ? DictationAi.ENHANCE_TEXT : style, str, new ya((Object) this, (Object) style2, z, (Object) style, (byte) 4));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$start$3(DictationRecognizer dictationRecognizer) {
+        if (this.recognizer == dictationRecognizer && this.state == 1) {
+            dictationRecognizer.start();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$apply$31(String str, DictationAi.Style style) {
+        if (this.state != 4) {
+            return;
+        }
+        setState(3);
+        rebuildTo(str);
+        this.overlay.setLabel(style.title(), false);
+        this.overlay.setRevert(true);
+    }
+
+
+    public /* synthetic */ void lambda$onIslandLanguage$15(String str, String str2) {
+        DictationAsr.setVariant(str, str2);
+        lambda$onIslandLanguage$14(str);
+    }
+
+
+    public void lambda$onIslandLanguage$14(String str) {
+        DictationRecognizer dictationRecognizer;
+        DictationAsr.selectLanguage(str);
+        DictationAsr.download(DictationAsr.modelOf(str), str);
+        this.overlay.setLanguage(shownName(str));
+        if (this.state != 1 || (dictationRecognizer = this.recognizer) == null) {
+            return;
+        }
+        dictationRecognizer.setLanguage(str);
     }
 }

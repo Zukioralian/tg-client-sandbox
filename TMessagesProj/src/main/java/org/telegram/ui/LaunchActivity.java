@@ -10233,4 +10233,98 @@ public static void D(java.lang.Runnable p0) {
     public void addOnUserLeaveHintListener(Runnable runnable) {
         this.onUserLeaveHintListeners.add(runnable);
     }
+
+
+    public /* synthetic */ void lambda$runLinkRequest$107(Runnable runnable, TLRPC.TL_wallPaper tL_wallPaper, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) runnable, tLObject, (TLObject) tL_wallPaper, tL_error, (byte) 24));
+    }
+
+
+public static void P0(org.telegram.ui.LaunchActivity p0, org.telegram.ui.ActionBar.BaseFragment p1, int p2, org.telegram.tgnet.TLRPC.User p3, org.telegram.tgnet.TLRPC.TL_messages_botApp p4, java.util.concurrent.atomic.AtomicBoolean p5, java.lang.String p6, boolean p7, boolean p8, boolean p9, boolean p10) {
+        p0.lambda$processWebAppBot$122(p1, p2, p3, p4, p5, p6, p7, p8, p9, p10);
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification$154(int i, AlertDialog alertDialog, int i2) {
+        if (this.mainFragmentsStack.isEmpty()) {
+            return;
+        }
+        MessagesController.getInstance(i).openByUserName("spambot", (BaseFragment) w80.i(1, this.mainFragmentsStack), 1);
+    }
+
+
+    public /* synthetic */ void lambda$handleIntent$14(TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20(str, tLObject, tL_error, tL_messages_requestUrlAuth, this));
+    }
+
+
+    public /* synthetic */ void lambda$openEmailSettings$29(LoginActivity loginActivity, AlertDialog alertDialog, int i) {
+        lambda$runLinkRequest$105(loginActivity);
+    }
+
+
+    public static /* synthetic */ void lambda$runLinkRequest$60(Runnable runnable) {
+        try {
+            runnable.run();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$runLinkRequest$110(AlertDialog alertDialog, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new o20((NotificationCenter.NotificationCenterDelegate) this, tLObject, (Object) alertDialog, (Object) runnable, tL_error, (byte) 27));
+    }
+
+
+    public static /* synthetic */ void lambda$onCreate$2(View view) {
+        int measuredHeight = view.getMeasuredHeight();
+        w80.p(AndroidUtilities.displaySize.y, rq5.r(measuredHeight, "height = ", " displayHeight = "));
+        int i = (measuredHeight - AndroidUtilities.navigationBarHeight) - AndroidUtilities.statusBarHeight;
+        if (i <= AndroidUtilities.dp(100.0f) || i >= AndroidUtilities.displaySize.y) {
+            return;
+        }
+        int dp = AndroidUtilities.dp(100.0f) + i;
+        Point point = AndroidUtilities.displaySize;
+        if (dp > point.y) {
+            point.y = i;
+            if (BuildVars.LOGS_ENABLED) {
+                w80.p(AndroidUtilities.displaySize.y, new StringBuilder("fix display size y to "));
+            }
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$runLinkRequest$85(Runnable runnable) {
+        try {
+            runnable.run();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$processWebAppBot$122(BaseFragment baseFragment, int i, TLRPC.User user, TLRPC.TL_messages_botApp tL_messages_botApp, AtomicBoolean atomicBoolean, String str, boolean z, boolean z2, boolean z3, boolean z4) {
+        if (baseFragment == null || !isActive || isFinishing() || isDestroyed()) {
+            return;
+        }
+        long j = user.id;
+        WebViewRequestProps of = WebViewRequestProps.of(i, j, j, null, null, 3, 0, 0L, false, tL_messages_botApp.app, atomicBoolean.get(), str, user, 0, z, z2);
+        if (getBottomSheetTabs() == null || getBottomSheetTabs().tryReopenTab(of) == null) {
+            SharedPrefsHelper.setWebViewConfirmShown(this.currentAccount, user.id, true);
+            BotWebViewSheet botWebViewSheet = new BotWebViewSheet(this, baseFragment.getResourceProvider());
+            botWebViewSheet.setWasOpenedByLinkIntent(z3);
+            botWebViewSheet.setDefaultFullsize(!z);
+            if (z2) {
+                botWebViewSheet.setFullscreen(true, false);
+            }
+            botWebViewSheet.setNeedsContext(false);
+            botWebViewSheet.setParentActivity(this);
+            botWebViewSheet.requestWebView(baseFragment, of);
+            botWebViewSheet.show();
+            if (tL_messages_botApp.inactive || z4) {
+                botWebViewSheet.showJustAddedBulletin();
+            }
+        }
+    }
 }

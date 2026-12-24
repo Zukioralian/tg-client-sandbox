@@ -106,6 +106,20 @@ import java.util.HashSet;
 import java.util.HashMap;
 import java.util.List;
 import org.telegram.ui.Opexgram.hv4;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.util.Property;
+import org.telegram.ui.Opexgram.am0;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.m11;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq2;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Components.EditTextCaption;
+import org.telegram.ui.PhotoViewer;
 
 public class PhotoPickerActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2016,5 +2030,19 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
         } else {
             AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), this.chatActivity.getDialogId(), new hv4(this, b));
         }
+    }
+
+
+public static void i(org.telegram.ui.PhotoPickerActivity p0, java.lang.String p1, int p2, org.telegram.tgnet.TLObject p3, boolean p4, org.telegram.tgnet.TLRPC.User p5) {
+        p0.lambda$searchImages$12(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$searchImages$12(java.lang.String r10, int r11, org.telegram.tgnet.TLObject r12, boolean r13, org.telegram.tgnet.TLRPC.User r14) {
+        /*
+            Method dump skipped, instructions count: 398
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.PhotoPickerActivity.lambda$searchImages$12(java.lang.String, int, org.telegram.tgnet.TLObject, boolean, org.telegram.tgnet.TLRPC$User):void");
     }
 }

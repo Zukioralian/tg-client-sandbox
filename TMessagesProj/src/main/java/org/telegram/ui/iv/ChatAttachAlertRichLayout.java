@@ -101,6 +101,9 @@ import org.telegram.ui.iv.ChatAttachAlertRichLayout;
 import org.telegram.ui.iv.RichEditor;
 import org.telegram.ui.iv.RichEditorListView;
 import org.telegram.ui.iv.RichEditorToolbar;
+import org.telegram.ui.Opexgram.oc;
+import org.telegram.ui.Opexgram.pn;
+import org.telegram.ui.Opexgram.rh0;
 
 public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1714,5 +1717,16 @@ public static void L(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, org.telegr
             }
             bottomSheet.lambda$new$0();
         }
+    }
+
+
+public static void y(org.telegram.ui.iv.ChatAttachAlertRichLayout p0, org.telegram.ui.iv.BlockRow p1, org.telegram.tgnet.tl.TL_iv.PageBlock p2, org.telegram.ui.Components.ItemOptions p3) {
+        p0.lambda$addHeadingItem$13(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$addHeadingItem$13(BlockRow blockRow, TL_iv.PageBlock pageBlock, ItemOptions itemOptions) {
+        this.listView.turnIntoKeepList(blockRow, pageBlock);
+        itemOptions.dismiss();
     }
 }

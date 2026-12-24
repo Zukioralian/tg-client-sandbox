@@ -112,6 +112,8 @@ import org.telegram.ui.Opexgram.yz4;
 
 import org.telegram.messenger.ChannelBoostsController;
 import org.telegram.ui.Stories.StoriesController;
+import org.telegram.ui.Opexgram.ce;
+import org.telegram.ui.Opexgram.u65;
 
 public class StoriesController {
 
@@ -5366,6 +5368,57 @@ public class StoriesController {
         } else {
             this.storyLimitCached = new StoryLimit(1, ((TL_stories.canSendStoryCount) tLObject).count_remains, -1L);
             NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesLimitUpdate, new Object[0]);
+        }
+    }
+
+
+public static void v(org.telegram.ui.Stories.StoriesController p0, boolean p1, org.telegram.tgnet.tl.TL_stories.TL_stories_getAllStories p2, org.telegram.tgnet.TLObject p3, boolean p4) {
+        p0.lambda$loadFromServer$7(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$loadFromServer$7(boolean z, TL_stories.TL_stories_getAllStories tL_stories_getAllStories, TLObject tLObject, boolean z2) {
+        boolean z3;
+        if (z) {
+            this.loadingFromServerHidden = false;
+        } else {
+            this.loadingFromServer = false;
+        }
+        FileLog.d("StoriesController loaded stories from server state=" + tL_stories_getAllStories.state + " more=" + tL_stories_getAllStories.next + "  " + tLObject);
+        if (tLObject instanceof TL_stories.TL_stories_allStories) {
+            TL_stories.TL_stories_allStories tL_stories_allStories = (TL_stories.TL_stories_allStories) tLObject;
+            MessagesStorage.getInstance(this.currentAccount).putUsersAndChats(tL_stories_allStories.users, null, true, true);
+            int i = tL_stories_allStories.count;
+            if (z) {
+                this.totalStoriesCountHidden = i;
+                this.hasMoreHidden = tL_stories_allStories.has_more;
+                this.stateHidden = tL_stories_allStories.state;
+                this.mainSettings.edit().putString("last_stories_state_hidden", this.stateHidden).putBoolean("last_stories_has_more_hidden", this.hasMoreHidden).putInt("total_stores_hidden", this.totalStoriesCountHidden).apply();
+            } else {
+                this.totalStoriesCount = i;
+                this.hasMore = tL_stories_allStories.has_more;
+                this.state = tL_stories_allStories.state;
+                this.mainSettings.edit().putString("last_stories_state", this.state).putBoolean("last_stories_has_more", this.hasMore).putInt("total_stores", this.totalStoriesCount).apply();
+            }
+            processAllStoriesResponse(tL_stories_allStories, z, false, z2);
+            return;
+        }
+        if (tLObject instanceof TL_stories.TL_stories_allStoriesNotModified) {
+            SharedPreferences sharedPreferences = this.mainSettings;
+            if (z) {
+                this.hasMoreHidden = sharedPreferences.getBoolean("last_stories_has_more_hidden", false);
+                this.stateHidden = ((TL_stories.TL_stories_allStoriesNotModified) tLObject).state;
+                this.mainSettings.edit().putString("last_stories_state_hidden", this.stateHidden).apply();
+                z3 = this.hasMoreHidden;
+            } else {
+                this.hasMore = sharedPreferences.getBoolean("last_stories_has_more", false);
+                this.state = ((TL_stories.TL_stories_allStoriesNotModified) tLObject).state;
+                this.mainSettings.edit().putString("last_stories_state", this.state).apply();
+                z3 = this.hasMore;
+            }
+            if (z3) {
+                NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.storiesUpdated, new Object[0]);
+            }
         }
     }
 }

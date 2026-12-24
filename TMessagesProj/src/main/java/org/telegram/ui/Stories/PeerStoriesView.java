@@ -8546,4 +8546,10 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
 public static void o0(java.lang.Runnable p0) {
         org.telegram.ui.Stories.PeerStoriesView.lambda$openRepostStory$35(p0);
     }
+
+
+    public static /* synthetic */ void lambda$openRepostStory$35(Runnable runnable) {
+        AndroidUtilities.cancelRunOnUIThread(runnable);
+        AndroidUtilities.runOnUIThread(runnable);
+    }
 }

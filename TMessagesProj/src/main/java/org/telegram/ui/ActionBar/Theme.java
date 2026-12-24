@@ -175,6 +175,8 @@ import org.telegram.ui.Opexgram.yz4;
 import java.lang.reflect.Array;
 import org.telegram.messenger.LocaleController;
 import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Opexgram.f30;
+import org.telegram.ui.Opexgram.iz5;
 
 public class Theme {
 
@@ -10060,5 +10062,10 @@ public class Theme {
 
         public static /* synthetic */ InputStream lambda$getAccentPatternMask$14(File file) {
         return new FileInputStream(file);
+    }
+
+
+    public static /* synthetic */ void lambda$checkCurrentRemoteTheme$7(ThemeAccent themeAccent, ThemeInfo themeInfo, TLRPC.TL_theme tL_theme, TLObject tLObject, TLRPC.TL_error tL_error) {
+        AndroidUtilities.runOnUIThread(new js5(tLObject, (Object) themeAccent, (Object) themeInfo, (TLObject) tL_theme, (byte) 21));
     }
 }

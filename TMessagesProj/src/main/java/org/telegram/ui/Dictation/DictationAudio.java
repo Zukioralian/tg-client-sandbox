@@ -9,6 +9,8 @@ import android.media.MediaRecorder;
 import org.telegram.messenger.FileLog;
 
 import java.util.Arrays;
+import org.telegram.ui.Opexgram.i51;
+import org.telegram.ui.Opexgram.t90;
 
 public class DictationAudio {
 
@@ -166,6 +168,28 @@ public class DictationAudio {
             } catch (InterruptedException ignore) {}
             record.release();
             record = null;
+        }
+    }
+
+
+public static void a(org.telegram.ui.Dictation.DictationAudio p0, org.telegram.ui.Dictation.DictationAudio.LevelListener p1) {
+        p0.lambda$start$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$start$0(LevelListener levelListener) {
+        byte[] bArr = new byte[3200];
+        while (!this.stopped) {
+            int read = this.record.read(bArr, 0, 3200);
+            if (read <= 0) {
+                if (read < 0) {
+                    FileLog.d("Dictation: audio read " + read);
+                    return;
+                }
+                return;
+            }
+            append(bArr, read);
+            levelListener.onLevel(level(bArr, read));
         }
     }
 }

@@ -9,6 +9,8 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
+import org.telegram.ui.Opexgram.mm;
+import java.util.Iterator;
 
 public class CacheModel {
 
@@ -389,5 +391,20 @@ public class CacheModel {
             public String title;
             public String author;
         }
+    }
+
+
+public static int a(org.telegram.ui.Storage.CacheModel.FileInfo p0, org.telegram.ui.Storage.CacheModel.FileInfo p1) {
+        return org.telegram.ui.Storage.CacheModel.lambda$sort$0(p0, p1);
+    }
+
+
+    public static /* synthetic */ int lambda$sort$0(FileInfo fileInfo, FileInfo fileInfo2) {
+        long j = fileInfo2.size;
+        long j2 = fileInfo.size;
+        if (j > j2) {
+            return 1;
+        }
+        return j < j2 ? -1 : 0;
     }
 }

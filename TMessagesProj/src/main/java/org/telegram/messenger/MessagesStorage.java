@@ -21875,4 +21875,390 @@ public class MessagesStorage extends BaseController {
             throw th;
         }
     }
+
+
+    public /* synthetic */ void lambda$fullReset$80() {
+        cleanupInternal(true);
+        clearLoadingDialogsOffsets();
+        openDatabase(1);
+        AndroidUtilities.runOnUIThread(new et1(this, (byte) 18));
+    }
+
+
+    public /* synthetic */ void lambda$openDatabase$2() {
+        this.showClearDatabaseAlert = false;
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseOpened, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$resetAllUnreadCounters$273() {
+        ArrayList<MessagesController.DialogFilter> arrayList = getMessagesController().dialogFilters;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            arrayList.get(i).unreadCount = arrayList.get(i).pendingUnreadCount;
+        }
+        this.mainUnreadCount = this.pendingMainUnreadCount;
+        this.archiveUnreadCount = this.pendingArchiveUnreadCount;
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_READ_DIALOG_MESSAGE));
+    }
+
+
+    public /* synthetic */ void lambda$saveDialogFilter$90() {
+        ArrayList<MessagesController.DialogFilter> arrayList = getMessagesController().dialogFilters;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            arrayList.get(i).unreadCount = arrayList.get(i).pendingUnreadCount;
+        }
+        this.mainUnreadCount = this.pendingMainUnreadCount;
+        this.archiveUnreadCount = this.pendingArchiveUnreadCount;
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.updateInterfaces, Integer.valueOf(MessagesController.UPDATE_MASK_READ_DIALOG_MESSAGE));
+    }
+
+
+    public /* synthetic */ void lambda$onDatabaseMigrationEnabled$3() {
+        if (this.deferredIndexRunnable != null || this.deferredIndexPrewarming) {
+            return;
+        }
+        this.deferredIndexAttempts = 0;
+        scheduleDeferredIndexBuild(15000L);
+    }
+
+
+    public /* synthetic */ void lambda$fullReset$79() {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseReset, new Object[0]);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didClearDatabase, new Object[0]);
+        getMessagesController().getSavedMessagesController().cleanup();
+    }
+
+
+    public /* synthetic */ void lambda$loadDialogFilters$84() {
+        /*
+            Method dump skipped, instructions count: 709
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$loadDialogFilters$84():void");
+    }
+
+
+    public /* synthetic */ void lambda$openDatabase$1() {
+        if (this.databaseMigrationInProgress) {
+            this.databaseMigrationInProgress = false;
+            NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseMigration, Boolean.FALSE);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$new$0() {
+        openDatabase(1);
+    }
+
+
+    public /* synthetic */ void lambda$checkSQLException$14() {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseReset, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$clearSentMedia$184() {
+        try {
+            this.database.executeFast("DELETE FROM sent_files_v2 WHERE 1").stepThis().dispose();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$debugShowMigrationHint$7() {
+        this.databaseMigrationInProgress = false;
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseMigration, Boolean.FALSE);
+    }
+
+
+    public /* synthetic */ void lambda$updateDbToLastVersion$9() {
+        this.databaseMigrationInProgress = true;
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseMigration, Boolean.TRUE);
+    }
+
+
+    public /* synthetic */ void lambda$deleteAllStoryReactionPushMessages$47() {
+        try {
+            this.database.executeFast("DELETE FROM unread_push_messages WHERE is_reaction = 2").stepThis().dispose();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$clearWidgetHeights$59() {
+        try {
+            this.database.executeFast("DELETE FROM widget_heights").stepThis().dispose();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+        WidgetMedia.onHeightsCleared(this.currentAccount);
+    }
+
+
+    public /* synthetic */ void lambda$updateFiltersReadCounter$139() {
+        ArrayList<MessagesController.DialogFilter> arrayList = getMessagesController().dialogFilters;
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            arrayList.get(i).unreadCount = arrayList.get(i).pendingUnreadCount;
+        }
+        this.mainUnreadCount = this.pendingMainUnreadCount;
+        this.archiveUnreadCount = this.pendingArchiveUnreadCount;
+    }
+
+
+    public /* synthetic */ void lambda$loadUnreadMessages$94() {
+        /*
+            Method dump skipped, instructions count: 1440
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$loadUnreadMessages$94():void");
+    }
+
+
+    public /* synthetic */ void lambda$prewarmForDeferredIndex$4(boolean z) {
+        this.deferredIndexPrewarming = false;
+        if (!z) {
+            scheduleDeferredIndexBuild(60000L);
+        } else {
+            this.deferredIndexPrewarmTime = SystemClock.elapsedRealtime();
+            scheduleDeferredIndexBuild(0L);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$loadPendingTasks$39() {
+        /*
+            Method dump skipped, instructions count: 976
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$loadPendingTasks$39():void");
+    }
+
+
+    public /* synthetic */ void lambda$updateMutedDialogsFiltersCounters$42() {
+        resetAllUnreadCounters(true);
+    }
+
+
+    public /* synthetic */ void lambda$fixNotificationSettings$15() {
+        try {
+            m33 m33Var = new m33();
+            Map<String, ?> all = MessagesController.getNotificationsSettings(this.currentAccount).getAll();
+            for (Map.Entry<String, ?> entry : all.entrySet()) {
+                String key = entry.getKey();
+                if (key.startsWith("notify2_")) {
+                    Integer num = (Integer) entry.getValue();
+                    if (num.intValue() == 2 || num.intValue() == 3) {
+                        String replace = key.replace("notify2_", "");
+                        long j = 1;
+                        if (num.intValue() != 2) {
+                            if (((Integer) all.get("notifyuntil_" + replace)) != null) {
+                                j = 1 | (r4.intValue() << 32);
+                            }
+                        }
+                        try {
+                            m33Var.k(Long.parseLong(replace), Long.valueOf(j));
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+                }
+            }
+            try {
+                this.database.beginTransaction();
+                SQLitePreparedStatement executeFast = this.database.executeFast("REPLACE INTO dialog_settings VALUES(?, ?)");
+                for (int i = 0; i < m33Var.m(); i++) {
+                    executeFast.requery();
+                    executeFast.bindLong(1, m33Var.j(i));
+                    executeFast.bindLong(2, ((Long) m33Var.n(i)).longValue());
+                    executeFast.step();
+                }
+                executeFast.dispose();
+                this.database.commitTransaction();
+            } catch (Exception e2) {
+                checkSQLException(e2);
+            }
+        } catch (Throwable th) {
+            checkSQLException(th);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$getContacts$172() {
+        /*
+            r11 = this;
+            java.util.ArrayList r0 = new java.util.ArrayList
+            r0.<init>()
+            java.util.ArrayList r1 = new java.util.ArrayList
+            r1.<init>()
+            r2 = 1
+            r3 = 0
+            org.telegram.SQLite.SQLiteDatabase r4 = r11.database     // Catch: java.lang.Throwable -> L55 java.lang.Exception -> L57
+            java.lang.String r5 = "SELECT * FROM contacts WHERE 1"
+            r6 = 0
+            java.lang.Object[] r7 = new java.lang.Object[r6]     // Catch: java.lang.Throwable -> L55 java.lang.Exception -> L57
+            org.telegram.SQLite.SQLiteCursor r4 = r4.queryFinalized(r5, r7)     // Catch: java.lang.Throwable -> L55 java.lang.Exception -> L57
+            java.util.ArrayList r5 = new java.util.ArrayList     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            r5.<init>()     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+        L1c:
+            boolean r7 = r4.next()     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            if (r7 == 0) goto L46
+            int r7 = r4.intValue(r6)     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            long r7 = (long) r7     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            org.telegram.tgnet.TLRPC$TL_contact r9 = new org.telegram.tgnet.TLRPC$TL_contact     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            r9.<init>()     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            r9.user_id = r7     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            int r7 = r4.intValue(r2)     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            if (r7 != r2) goto L36
+            r7 = r2
+            goto L37
+        L36:
+            r7 = r6
+        L37:
+            r9.mutual = r7     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            r0.add(r9)     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            long r7 = r9.user_id     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            java.lang.Long r7 = java.lang.Long.valueOf(r7)     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            r5.add(r7)     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            goto L1c
+        L46:
+            r4.dispose()     // Catch: java.lang.Exception -> L53 java.lang.Throwable -> L71
+            boolean r4 = r5.isEmpty()     // Catch: java.lang.Throwable -> L55 java.lang.Exception -> L57
+            if (r4 != 0) goto L69
+            r11.getUsersInternal(r5, r1)     // Catch: java.lang.Throwable -> L55 java.lang.Exception -> L57
+            goto L69
+        L53:
+            r3 = move-exception
+            goto L5b
+        L55:
+            r11 = move-exception
+            goto L73
+        L57:
+            r4 = move-exception
+            r10 = r4
+            r4 = r3
+            r3 = r10
+        L5b:
+            r0.clear()     // Catch: java.lang.Throwable -> L71
+            r1.clear()     // Catch: java.lang.Throwable -> L71
+            r11.checkSQLException(r3)     // Catch: java.lang.Throwable -> L71
+            if (r4 == 0) goto L69
+            r4.dispose()
+        L69:
+            org.telegram.messenger.ContactsController r11 = r11.getContactsController()
+            r11.processLoadedContacts(r0, r1, r2)
+            return
+        L71:
+            r11 = move-exception
+            r3 = r4
+        L73:
+            if (r3 == 0) goto L78
+            r3.dispose()
+        L78:
+            throw r11
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$getContacts$172():void");
+    }
+
+
+    public /* synthetic */ void lambda$getCachedPhoneBook$171(boolean r25) {
+        /*
+            Method dump skipped, instructions count: 542
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$getCachedPhoneBook$171(boolean):void");
+    }
+
+
+    public /* synthetic */ void lambda$broadcastQuickRepliesMessagesChange$244() {
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.quickRepliesUpdated, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$deleteAllStoryPushMessages$46() {
+        try {
+            this.database.executeFast("DELETE FROM story_pushes").stepThis().dispose();
+        } catch (Exception e) {
+            checkSQLException(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$updateDbToLastVersion$10() {
+        this.databaseMigrationInProgress = false;
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseMigration, Boolean.FALSE);
+    }
+
+
+    public /* synthetic */ void lambda$getWallpapers$98() {
+        SQLiteCursor sQLiteCursor = null;
+        try {
+            try {
+                sQLiteCursor = this.database.queryFinalized("SELECT data FROM wallpapers2 WHERE 1 ORDER BY num ASC", new Object[0]);
+                ArrayList arrayList = new ArrayList();
+                while (sQLiteCursor.next()) {
+                    NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(0);
+                    if (byteBufferValue != null) {
+                        TLRPC.WallPaper TLdeserialize = TLRPC.WallPaper.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
+                        byteBufferValue.reuse();
+                        if (TLdeserialize != null) {
+                            arrayList.add(TLdeserialize);
+                        }
+                    }
+                }
+                AndroidUtilities.runOnUIThread(new o9(arrayList, (byte) 6));
+                sQLiteCursor.dispose();
+            } catch (Exception e) {
+                checkSQLException(e);
+                if (sQLiteCursor != null) {
+                    sQLiteCursor.dispose();
+                }
+            }
+        } catch (Throwable th) {
+            if (sQLiteCursor != null) {
+                sQLiteCursor.dispose();
+            }
+            throw th;
+        }
+    }
+
+
+    public /* synthetic */ void lambda$cleanup$12(boolean z) {
+        cleanupInternal(true);
+        openDatabase(1);
+        if (z) {
+            Utilities.stageQueue.postRunnable(new iu3(this, (byte) 1));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$clearLocalDatabase$61() {
+        /*
+            Method dump skipped, instructions count: 1330
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MessagesStorage.lambda$clearLocalDatabase$61():void");
+    }
+
+
+    public /* synthetic */ void lambda$reset$78() {
+        for (int i = 0; i < 2; i++) {
+            getUserConfig().setDialogsLoadOffset(i, 0, 0, 0L, 0L, 0L, 0L);
+            getUserConfig().setTotalDialogsCount(i, 0);
+        }
+        getUserConfig().clearFilters();
+        getUserConfig().clearPinnedDialogsLoaded();
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didClearDatabase, new Object[0]);
+        getMediaDataController().loadAttachMenuBots(false, true);
+        getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.onDatabaseReset, new Object[0]);
+        getMessagesController().getStoriesController().cleanup();
+    }
+
+
+    public /* synthetic */ void lambda$clearLocalDatabase$60() {
+        getMessagesController().getSavedMessagesController().cleanup();
+    }
 }

@@ -1576,4 +1576,28 @@ public class AnimatedEmojiDrawable extends Drawable {
 public static void c() {
         org.telegram.ui.Components.AnimatedEmojiDrawable.lambda$static$2();
     }
+
+
+    public static /* synthetic */ void lambda$static$2() {
+        AndroidUtilities.cancelRunOnUIThread(cleanup);
+        try {
+            if (globalEmojiCache != null) {
+                for (int i = 0; i < globalEmojiCache.size(); i++) {
+                    LongSparseArray<AnimatedEmojiDrawable> valueAt = globalEmojiCache.valueAt(i);
+                    int i2 = 0;
+                    while (i2 < valueAt.size()) {
+                        if (!valueAt.valueAt(i2).attached) {
+                            valueAt.removeAt(i2);
+                            i2--;
+                        }
+                        i2++;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            if (BuildVars.DEBUG_PRIVATE_VERSION) {
+                FileLog.e(e);
+            }
+        }
+    }
 }

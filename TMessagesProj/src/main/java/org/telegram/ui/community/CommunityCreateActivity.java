@@ -367,4 +367,20 @@ public static void l(org.telegram.ui.community.CommunityCreateActivity p0, org.t
     public /* synthetic */ void lambda$onClick$3(TLRPC.Chat chat, Boolean bool) {
         linkToCommunity(chat.id, bool.booleanValue());
     }
+
+
+public static void f(org.telegram.ui.community.CommunityCreateActivity p0, java.util.ArrayList p1) {
+        p0.lambda$onFragmentCreate$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$onFragmentCreate$0(ArrayList arrayList) {
+        ArrayList<TLRPC.Chat> arrayList2 = this.joinedCommunities;
+        boolean z = arrayList2 == null || arrayList2.isEmpty();
+        this.joinedCommunities = arrayList;
+        UniversalRecyclerView universalRecyclerView = this.listView;
+        if (universalRecyclerView != null) {
+            universalRecyclerView.adapter.update(z);
+        }
+    }
 }

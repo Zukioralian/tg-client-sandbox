@@ -1303,4 +1303,17 @@ public static void m(org.telegram.ui.Components.Paint.Painting p0, org.telegram.
         public void lambda$registerUndo$11(Slice slice) {
         this.renderView.performInContext(new er4(this, slice, (byte) 0));
     }
+
+
+public static void i(org.telegram.ui.Components.Paint.Painting p0, org.telegram.ui.Components.Paint.Path p1, boolean p2, boolean p3, java.lang.Runnable p4) {
+        p0.lambda$paintStroke$6(p1, p2, p3, p4);
+    }
+
+
+    public /* synthetic */ void lambda$paintStroke$6(Path path, boolean z, boolean z2, Runnable runnable) {
+        paintStrokeInternal(path, z, z2);
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
 }

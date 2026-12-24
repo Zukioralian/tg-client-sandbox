@@ -74,6 +74,48 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.text.Spannable;
+import android.webkit.MimeTypeMap;
+import androidx.recyclerview.widget.q;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.kc4;
+import org.telegram.ui.Opexgram.ld5;
+import org.telegram.ui.Opexgram.m11;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.w65;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wv4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xu0;
+import java.util.Iterator;
+import org.telegram.messenger.LocaleController;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.ui.Components.EditTextCaption;
+import org.telegram.ui.iv.RichAudioCell;
+import org.telegram.ui.iv.RichButtonRowCell;
+import org.telegram.ui.iv.RichDetailsCell;
+import org.telegram.ui.iv.RichDetailsEndCell;
+import org.telegram.ui.iv.RichDividerCell;
+import org.telegram.ui.iv.RichDocumentCell;
+import org.telegram.ui.iv.RichEditor;
+import org.telegram.ui.iv.RichEditorHistory;
+import org.telegram.ui.iv.RichEditorListView;
+import org.telegram.ui.iv.RichMapCell;
+import org.telegram.ui.iv.RichMathCell;
+import org.telegram.ui.iv.RichMediaCell;
+import org.telegram.ui.iv.RichMediaConverter;
+import org.telegram.ui.iv.RichMediaUploader;
+import org.telegram.ui.iv.RichQuoteAuthorCell;
+import org.telegram.ui.iv.RichTableCell;
+import org.telegram.ui.iv.RichTextCell;
+import org.webrtc.MediaStreamTrack;
 
 public class RichEditorListView extends UniversalRecyclerView {
 
@@ -7915,5 +7957,19 @@ public class RichEditorListView extends UniversalRecyclerView {
         if (richEditorListView != null) {
             richEditorListView.fillItems(arrayList, universalAdapter);
         }
+    }
+
+
+public static void Z0(org.telegram.ui.iv.RichEditorListView p0, android.net.Uri p1, boolean p2, java.lang.String p3, int p4, org.telegram.ui.iv.BlockRow p5) {
+        p0.lambda$attachExternalMedia$46(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$attachExternalMedia$46(android.net.Uri r15, final boolean r16, java.lang.String r17, final int r18, final org.telegram.ui.iv.BlockRow r19) {
+        /*
+            Method dump skipped, instructions count: 234
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.iv.RichEditorListView.lambda$attachExternalMedia$46(android.net.Uri, boolean, java.lang.String, int, org.telegram.ui.iv.BlockRow):void");
     }
 }

@@ -99,6 +99,7 @@ import java.util.Iterator;
 import org.telegram.ui.Adapters.DialogsSearchAdapter;
 import org.telegram.ui.Adapters.FiltersView;
 import org.telegram.ui.Adapters.SearchAdapterHelper;
+import androidx.recyclerview.widget.q;
 
 public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 
@@ -2686,6 +2687,83 @@ public static void a(int p0) {
                 dialogsSearchAdapterDelegate.searchStateChanged(this.waitingResponseCount > 0, true);
             }
             notifyDataSetChanged();
+        }
+    }
+
+
+public static void G(org.telegram.ui.Adapters.DialogsSearchAdapter p0, java.util.HashSet p1, org.telegram.ui.Opexgram.fi1 p2) {
+        p0.lambda$searchMessagesInternal$3(p1, p2);
+    }
+
+
+public static void u(org.telegram.ui.Adapters.DialogsSearchAdapter.OnRecentSearchLoaded p0, java.util.ArrayList p1, org.telegram.ui.Opexgram.m33 p2) {
+        org.telegram.ui.Adapters.DialogsSearchAdapter.lambda$loadRecentSearch$7(p0, p1, p2);
+    }
+
+
+public static void j(org.telegram.ui.Adapters.DialogsSearchAdapter p0, java.lang.StringBuilder p1) {
+        p0.lambda$clearRecentSearch$11(p1);
+    }
+
+
+public static void v(org.telegram.ui.Adapters.DialogsSearchAdapter p0, org.telegram.tgnet.TLObject p1) {
+        p0.lambda$searchDialogs$17(p1);
+    }
+
+
+public static void n(org.telegram.ui.Adapters.DialogsSearchAdapter p0, android.view.View p1) {
+        p0.lambda$onBindViewHolder$33(p1);
+    }
+
+
+    public /* synthetic */ void lambda$searchMessagesInternal$3(HashSet hashSet, Runnable runnable) {
+        MessagesController messagesController = MessagesController.getInstance(this.currentAccount);
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            Pair pair = (Pair) it.next();
+            boolean booleanValue = ((Boolean) pair.first).booleanValue();
+            Long l = (Long) pair.second;
+            (booleanValue ? messagesController.dialogs_read_outbox_max : messagesController.dialogs_read_inbox_max).put(l, Integer.valueOf(MessagesStorage.getInstance(this.currentAccount).getDialogReadMaxSync(booleanValue, l.longValue())));
+        }
+        AndroidUtilities.runOnUIThread(runnable);
+    }
+
+
+    public /* synthetic */ void lambda$clearRecentSearch$11(StringBuilder sb) {
+        try {
+            sb.insert(0, "DELETE FROM search_recent WHERE ");
+            MessagesStorage.getInstance(this.currentAccount).getDatabase().executeFast(sb.toString()).stepThis().dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$searchDialogs$17(TLObject tLObject) {
+        this.sponsoredReqId = 0;
+        if (tLObject instanceof TLRPC.TL_contacts_sponsoredPeersEmpty) {
+            if (this.sponsoredPeers.isEmpty()) {
+                return;
+            }
+            this.sponsoredPeers.clear();
+            notifyDataSetChanged();
+            return;
+        }
+        if (tLObject instanceof TLRPC.TL_contacts_sponsoredPeers) {
+            TLRPC.TL_contacts_sponsoredPeers tL_contacts_sponsoredPeers = (TLRPC.TL_contacts_sponsoredPeers) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(tL_contacts_sponsoredPeers.users, true);
+            MessagesController.getInstance(this.currentAccount).putChats(tL_contacts_sponsoredPeers.chats, true);
+            this.sponsoredPeers.addAll(tL_contacts_sponsoredPeers.peers);
+            notifyDataSetChanged();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$onBindViewHolder$33(View view) {
+        this.showMoreAnimation = false;
+        this.showMoreHeader = null;
+        if (view != null) {
+            view.invalidate();
         }
     }
 }
