@@ -99,6 +99,8 @@ import org.telegram.ui.Components.AnimatedEmojiSpan;
 import org.telegram.ui.Components.AnimatedTextView;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Opexgram.j20;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
 
@@ -1735,5 +1737,76 @@ public static void v0(org.telegram.ui.Components.FolderBottomSheet p0, org.teleg
 
     public /* synthetic */ void lambda$deselectAll$21(HeaderCell headerCell, boolean z) {
         deselectAll(headerCell, !z);
+    }
+
+
+public static void l0(org.telegram.ui.DialogsActivity p0, java.lang.Integer p1, org.telegram.messenger.Utilities.Callback p2, org.telegram.ui.ActionBar.BaseFragment p3) {
+        org.telegram.ui.Components.FolderBottomSheet.lambda$onJoinButtonClicked$14(p0, p1, p2, p3);
+    }
+
+
+public static void q0(org.telegram.messenger.Utilities.Callback p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.FolderBottomSheet p3) {
+        p3.lambda$onJoinButtonClicked$17(p2, p1, p0);
+    }
+
+
+    public static /* synthetic */ void lambda$onJoinButtonClicked$14(DialogsActivity dialogsActivity, Integer num, Utilities.Callback callback, BaseFragment baseFragment) {
+        dialogsActivity.scrollToFolder(num.intValue());
+        AndroidUtilities.runOnUIThread(new b02(callback, baseFragment), 200L);
+    }
+
+
+    public /* synthetic */ void lambda$onJoinButtonClicked$17(TLRPC.TL_error tL_error, TLObject tLObject, Utilities.Callback callback) {
+        int i = -1;
+        this.reqId = -1;
+        int i2 = 0;
+        if (!FilterCreateActivity.processErrors(tL_error, getBaseFragment(), BulletinFactory.of(getBaseFragment())) || tLObject == null) {
+            this.button.setLoading(false);
+            return;
+        }
+        if (tLObject instanceof TLRPC.Updates) {
+            TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+            ArrayList<TLRPC.Update> arrayList = updates.updates;
+            if (arrayList.isEmpty()) {
+                TLRPC.Update update = updates.update;
+                if (update instanceof TL_update.TL_updateDialogFilter) {
+                    i = ((TL_update.TL_updateDialogFilter) update).id;
+                }
+            } else {
+                while (true) {
+                    if (i2 >= arrayList.size()) {
+                        break;
+                    }
+                    if (arrayList.get(i2) instanceof TL_update.TL_updateDialogFilter) {
+                        i = ((TL_update.TL_updateDialogFilter) arrayList.get(i2)).id;
+                        break;
+                    }
+                    i2++;
+                }
+            }
+        }
+        if (this.invite instanceof TL_chatlists.TL_chatlists_chatlistInvite) {
+            getBaseFragment().getMessagesController().loadRemoteFilters(true, new g70((Object) this, (Object) callback, i, (byte) 2));
+            return;
+        }
+        if (this.updates != null) {
+            getBaseFragment().getMessagesController().checkChatlistFolderUpdate(this.filterId, true);
+        }
+        this.success = true;
+        lambda$new$0();
+        callback.run(Integer.valueOf(i));
+    }
+
+
+    public void lambda$new$0() {
+        super.lambda$new$0();
+        if (this.reqId >= 0) {
+            getBaseFragment().getConnectionsManager().cancelRequest(this.reqId, true);
+        }
+        Utilities.Callback<Boolean> callback = this.onDone;
+        if (callback != null) {
+            callback.run(Boolean.valueOf(this.success));
+            this.onDone = null;
+        }
     }
 }

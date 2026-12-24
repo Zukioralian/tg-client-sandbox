@@ -17,6 +17,14 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.nu1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ui1;
+import org.telegram.ui.Opexgram.uk1;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.CacheByChatsController;
 
 public class FilePathDatabase {
 
@@ -721,6 +729,98 @@ public class FilePathDatabase {
             this.database.executeFast("DELETE FROM paths_by_dialog_id WHERE 1").stepThis().dispose();
         } catch (Exception e) {
             FileLog.e(e);
+        }
+    }
+
+
+public static void i(org.telegram.messenger.FilePathDatabase p0, java.util.ArrayList p1, long[] p2, java.util.concurrent.CountDownLatch p3) {
+        p0.lambda$checkMediaExistance$2(p1, p2, p3);
+    }
+
+
+public static void b(org.telegram.messenger.FilePathDatabase p0, java.util.ArrayList p1, android.util.LongSparseArray p2, java.util.concurrent.CountDownLatch p3) {
+        p0.lambda$lookupFiles$7(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$checkMediaExistance$2(java.util.ArrayList r6, long[] r7, java.util.concurrent.CountDownLatch r8) {
+        /*
+            r5 = this;
+            long r0 = java.lang.System.currentTimeMillis()
+            r5.ensureDatabaseCreated()
+            int r5 = r6.size()
+            r2 = 0
+            r3 = 1
+            if (r5 > r3) goto L10
+            r3 = r2
+        L10:
+            if (r3 == 0) goto L1c
+            java.lang.ThreadLocal<java.util.HashSet<java.lang.String>> r5 = org.telegram.messenger.FilePathDatabase.batchValidatedDirs
+            java.util.HashSet r4 = new java.util.HashSet
+            r4.<init>()
+            r5.set(r4)
+        L1c:
+            r5 = r2
+        L1d:
+            int r4 = r6.size()     // Catch: java.lang.Throwable -> L39
+            if (r5 >= r4) goto L2f
+            java.lang.Object r4 = r6.get(r5)     // Catch: java.lang.Throwable -> L39
+            org.telegram.messenger.MessageObject r4 = (org.telegram.messenger.MessageObject) r4     // Catch: java.lang.Throwable -> L39
+            r4.checkMediaExistance(r2)     // Catch: java.lang.Throwable -> L39
+            int r5 = r5 + 1
+            goto L1d
+        L2f:
+            long r5 = java.lang.System.currentTimeMillis()     // Catch: java.lang.Throwable -> L39
+            long r5 = r5 - r0
+            r7[r2] = r5     // Catch: java.lang.Throwable -> L39
+            if (r3 == 0) goto L44
+            goto L3f
+        L39:
+            r5 = move-exception
+            org.telegram.messenger.FileLog.e(r5)     // Catch: java.lang.Throwable -> L48
+            if (r3 == 0) goto L44
+        L3f:
+            java.lang.ThreadLocal<java.util.HashSet<java.lang.String>> r5 = org.telegram.messenger.FilePathDatabase.batchValidatedDirs
+            r5.remove()
+        L44:
+            r8.countDown()
+            return
+        L48:
+            r5 = move-exception
+            if (r3 == 0) goto L50
+            java.lang.ThreadLocal<java.util.HashSet<java.lang.String>> r6 = org.telegram.messenger.FilePathDatabase.batchValidatedDirs
+            r6.remove()
+        L50:
+            r8.countDown()
+            throw r5
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.FilePathDatabase.lambda$checkMediaExistance$2(java.util.ArrayList, long[], java.util.concurrent.CountDownLatch):void");
+    }
+
+
+    public /* synthetic */ void lambda$lookupFiles$7(ArrayList arrayList, LongSparseArray longSparseArray, CountDownLatch countDownLatch) {
+        try {
+            ensureDatabaseCreated();
+            FileMeta fileMeta = new FileMeta();
+            for (int i = 0; i < arrayList.size(); i++) {
+                FileMeta fileDialogId = getFileDialogId(((CacheByChatsController.KeepMediaFile) arrayList.get(i)).file, fileMeta);
+                if (fileDialogId != null) {
+                    long j = fileDialogId.dialogId;
+                    if (j != 0) {
+                        ArrayList arrayList2 = (ArrayList) longSparseArray.get(j);
+                        if (arrayList2 == null) {
+                            arrayList2 = new ArrayList();
+                            longSparseArray.put(fileDialogId.dialogId, arrayList2);
+                        }
+                        ((CacheByChatsController.KeepMediaFile) arrayList.get(i)).isStory = fileDialogId.messageType == 23;
+                        arrayList2.add((CacheByChatsController.KeepMediaFile) arrayList.get(i));
+                    }
+                }
+            }
+        } finally {
+            try {
+            } finally {
+            }
         }
     }
 }

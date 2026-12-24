@@ -1341,4 +1341,20 @@ public static void q(org.telegram.messenger.camera.CameraController p0, org.tele
             runnable.run();
         }
     }
+
+
+public static void p(org.telegram.messenger.camera.CameraController p0, boolean p1, java.lang.Exception p2, java.lang.Runnable p3) {
+        p0.lambda$initCamera$3(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$initCamera$3(boolean z, Exception exc, Runnable runnable) {
+        this.onFinishCameraInitRunnables.clear();
+        this.loadingCameras = false;
+        this.cameraInitied = false;
+        if (z || !"APP_PAUSED".equals(exc.getMessage()) || runnable == null) {
+            return;
+        }
+        AndroidUtilities.runOnUIThread(new v20(this, runnable, (byte) 12), 1000L);
+    }
 }

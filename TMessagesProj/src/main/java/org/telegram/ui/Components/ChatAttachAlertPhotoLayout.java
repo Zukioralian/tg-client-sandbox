@@ -5517,7 +5517,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
     }
 
 
-    protected class CameraViewInternal extends CameraView {
+    public class CameraViewInternal extends CameraView {
         Bulletin.Delegate bulletinDelegate = new Bulletin.Delegate() {
             @Override
             public int getBottomOffset(int tag) {

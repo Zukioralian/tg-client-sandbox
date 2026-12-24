@@ -90,6 +90,10 @@ import org.telegram.ui.Opexgram.yz4;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.FilterCreateActivity;
 import org.telegram.ui.FiltersSetupActivity;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.id;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class FiltersSetupActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -629,7 +633,19 @@ public class FiltersSetupActivity extends BaseFragment implements NotificationCe
         public void setOnReorderButtonTouchListener(OnTouchListener listener) {
             moveImageView.setOnTouchListener(listener);
         }
+    
+
+public static void c(org.telegram.ui.FiltersSetupActivity.FilterCell p0) {
+        p0.lambda$new$0();
     }
+
+
+        public /* synthetic */ void lambda$new$0() {
+            this.shareLoadingDrawable.disappear();
+            this.shareImageView.invalidate();
+            FiltersSetupActivity.this.updateRows(true);
+        }
+}
 
     @Override
     public boolean onFragmentCreate() {
@@ -1361,7 +1377,12 @@ public class FiltersSetupActivity extends BaseFragment implements NotificationCe
                 ((FilterCell) viewHolder.itemView).setDragging(false);
             }
         }
+    
+
+public static void a(org.telegram.ui.FiltersSetupActivity.TouchHelperCallback p0) {
+        p0.lambda$new$0();
     }
+}
 
     protected void onDefaultTabMoved() {
         try {

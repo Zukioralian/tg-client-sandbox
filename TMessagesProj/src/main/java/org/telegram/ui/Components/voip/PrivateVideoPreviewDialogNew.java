@@ -53,6 +53,17 @@ import org.webrtc.RendererCommon;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import android.graphics.Point;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.e7;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.sm0;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.voip.PrivateVideoPreviewDialogNew;
 
 @TargetApi(21)
 public abstract class PrivateVideoPreviewDialogNew extends FrameLayout implements VoIPService.StateListener {
@@ -807,5 +818,22 @@ public abstract class PrivateVideoPreviewDialogNew extends FrameLayout implement
         this.openTranslationX = dp - (dp * f3);
         this.openTranslationY = dp2 - (f3 * dp2);
         invalidate();
+    }
+
+
+public static void b(org.telegram.ui.Components.voip.PrivateVideoPreviewDialogNew p0, android.view.View p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view) {
+        if (this.isDismissed) {
+            return;
+        }
+        if (this.realCurrentPage != 0) {
+            dismiss(false, true);
+        } else {
+            ((Activity) getContext()).startActivityForResult(((MediaProjectionManager) getContext().getSystemService("media_projection")).createScreenCaptureIntent(), 520);
+        }
     }
 }

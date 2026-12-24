@@ -116,6 +116,9 @@ import org.telegram.ui.Opexgram.ca2;
 import org.telegram.ui.Opexgram.m00;
 import org.telegram.ui.Opexgram.q92;
 import org.telegram.ui.Opexgram.n7;
+import j..util.DesugarCollections;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubscriber {
 
@@ -3976,7 +3979,17 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
         private void notifyUpdate() {
             NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.walletTransactionsUpdate, this, GramWallet.this);
         }
+    
+
+public static int c(org.telegram.tgnet.tl.TL_wallet.walletTransaction p0, org.telegram.tgnet.tl.TL_wallet.walletTransaction p1) {
+        return org.telegram.ui.Wallet.GramWallet.TransactionsList.lambda$updatedTransactions$2(p0, p1);
     }
+
+
+        public static /* synthetic */ int lambda$updatedTransactions$2(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
+            return Integer.compare(wallettransaction2.date, wallettransaction.date);
+        }
+}
 
     private ConnectionsManager getConnectionsManager() {
         return ConnectionsManager.getInstance(currentAccount);
@@ -4627,5 +4640,70 @@ public static int G0(org.telegram.ui.Wallet.GramWallet.PreviousWallet p0, org.te
 
     public static /* synthetic */ int lambda$refreshPreviousWallets$53(PreviousWallet previousWallet, PreviousWallet previousWallet2) {
         return Integer.compare(previousWallet2.lastUsage, previousWallet.lastUsage);
+    }
+
+
+public static void o0(org.telegram.ui.Wallet.GramWallet p0, org.telegram.ui.Wallet.WalletEngine2.ImportedWalletProof p1, java.lang.Exception p2, org.telegram.messenger.Utilities.Callback2 p3) {
+        p0.lambda$proveChallenge$74(p1, p2, p3);
+    }
+
+
+public static void O(org.telegram.ui.Wallet.GramWallet p0, org.telegram.tgnet.tl.TL_wallet.walletTransaction p1, org.telegram.tgnet.tl.TL_wallet.nftItem p2, org.telegram.ui.Wallet.GramWallet.TransactionsList p3) {
+        p0.lambda$send$41(p1, p2, p3);
+    }
+
+
+public static void n(org.telegram.ui.Wallet.GramWallet p0, org.telegram.ui.Wallet.GramWallet.SecretPhrase p1, org.telegram.tgnet.tl.TL_wallet.walletTransaction p2, org.telegram.ui.Wallet.GramWallet.TransactionsList p3) {
+        p0.lambda$disableBackup$17(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$proveChallenge$74(WalletEngine2.ImportedWalletProof importedWalletProof, Exception exc, Utilities.Callback2 callback2) {
+        if (importedWalletProof != null) {
+            log("proof done");
+            callback2.run(importedWalletProof, null);
+            return;
+        }
+        StringBuilder sb = new StringBuilder("failed to prove: ");
+        String str = "PROOF_ERROR";
+        sb.append((exc == null || exc.getMessage() == null) ? "PROOF_ERROR" : exc.getMessage());
+        err(sb.toString(), exc);
+        if (exc != null && exc.getMessage() != null) {
+            str = exc.getMessage();
+        }
+        callback2.run(null, str);
+    }
+
+
+    public /* synthetic */ void lambda$send$41(TL_wallet.walletTransaction wallettransaction, TL_wallet.nftItem nftitem, TransactionsList transactionsList) {
+        CollectiblesList collectiblesList;
+        if (wallettransaction.pending || wallettransaction.failed || TextUtils.isEmpty(wallettransaction.id)) {
+            wallettransaction.pending = false;
+            wallettransaction.failed = true;
+            this.broadcastCallbacks.remove(wallettransaction);
+            Utilities.Callback<Boolean> remove = this.completionCallbacks.remove(wallettransaction);
+            if (remove != null) {
+                remove.run(Boolean.FALSE);
+            }
+            if (nftitem != null && (collectiblesList = this.nfts) != null) {
+                collectiblesList.onTransferUpdated(wallettransaction);
+            }
+            transactionsList.updatedTransactions();
+            transactionsList.notifyUpdate();
+            transactionsList.invalidate();
+            onWalletPageUpdate();
+        }
+    }
+
+
+    public /* synthetic */ void lambda$disableBackup$17(SecretPhrase secretPhrase, TL_wallet.walletTransaction wallettransaction, TransactionsList transactionsList) {
+        secretPhrase.close();
+        log("disable backup: fail!");
+        wallettransaction.pending = false;
+        wallettransaction.failed = true;
+        transactionsList.updatedTransactions();
+        transactionsList.notifyUpdate();
+        transactionsList.invalidate();
+        onWalletPageUpdate();
     }
 }

@@ -76,6 +76,27 @@ import org.telegram.ui.Stories.recorder.HintView2;
 
 import java.util.ArrayList;
 import java.util.Map;
+import android.util.SparseArray;
+import org.telegram.ui.Opexgram.ab;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.h95;
+import org.telegram.ui.Opexgram.hn2;
+import org.telegram.ui.Opexgram.kh4;
+import org.telegram.ui.Opexgram.mn1;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.xc1;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.id;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
+import org.telegram.ui.Components.RecyclerListView;
 
 @SuppressLint("ViewConstructor")
 public class FilterTabsView extends FrameLayout {
@@ -2132,7 +2153,27 @@ public class FilterTabsView extends FrameLayout {
             viewHolder.itemView.setBackground(null);
             viewHolder.itemView.setTag(R.id.dragging, null);
         }
+    
+
+public static void a(org.telegram.ui.Components.FilterTabsView.TouchHelperCallback p0) {
+        p0.lambda$new$0();
     }
+
+
+        public /* synthetic */ void lambda$new$0() {
+            if (UserConfig.getInstance(UserConfig.selectedAccount).isPremium()) {
+                return;
+            }
+            for (int i = 0; i < FilterTabsView.this.tabs.size(); i++) {
+                if (((Tab) FilterTabsView.this.tabs.get(i)).isDefault && i != 0) {
+                    FilterTabsView.this.adapter.moveElementToStart(i);
+                    FilterTabsView.this.listView.scrollToPosition(0);
+                    FilterTabsView.this.onDefaultTabMoved();
+                    return;
+                }
+            }
+        }
+}
 
     public RecyclerListView getListView() {
         return listView;

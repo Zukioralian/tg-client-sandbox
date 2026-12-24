@@ -228,8 +228,8 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Opexgram.ys2;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 public class StarsIntroActivity extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
 

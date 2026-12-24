@@ -33,7 +33,7 @@ public class mq6 extends c39 {
     }
 
     public static void g() {
-        Exception e = null;
+        boolean e = false;
         Method method;
         Class<?> cls;
         Method method2;

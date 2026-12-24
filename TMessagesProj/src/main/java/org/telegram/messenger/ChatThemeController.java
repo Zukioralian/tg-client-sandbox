@@ -40,6 +40,7 @@ import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.z4;
 import org.telegram.ui.Opexgram.zr0;
 import org.telegram.messenger.Utilities;
+import j..util.Objects;
 
 public class ChatThemeController extends BaseController {
 
@@ -1001,5 +1002,16 @@ public static void l(org.telegram.messenger.ChatThemeController p0, org.telegram
         int i = NotificationCenter.chatInfoDidLoad;
         Boolean bool = Boolean.FALSE;
         notificationCenter.lambda$postNotificationNameOnUIThread$1(i, chatFull, 0, bool, bool);
+    }
+
+
+public static void j(org.telegram.messenger.ChatThemeController p0, java.util.List p1, org.telegram.tgnet.ResultCallback p2, boolean p3) {
+        p0.lambda$requestAllChatThemes$2(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$requestAllChatThemes$2(List list, ResultCallback resultCallback, boolean z) {
+        this.allChatThemes = new ArrayList(list);
+        resultCallback.onComplete(getEmojiThemes((z ? 1 : 0) | 2));
     }
 }

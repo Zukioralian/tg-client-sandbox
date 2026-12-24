@@ -93,7 +93,7 @@ public abstract class h74 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static va0 d() {
-        Exception e = null;
+        boolean e = false;
         if (!e) {
             e = true;
             File filesDirFixed = ApplicationLoader.getFilesDirFixed("opexgram");

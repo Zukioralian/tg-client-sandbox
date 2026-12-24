@@ -43,6 +43,24 @@ import org.telegram.ui.Wallet.GramWallet.SecretPhrase;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
+import android.content.DialogInterface;
+import android.graphics.Typeface;
+import org.telegram.ui.Opexgram.nu1;
+import org.telegram.ui.Opexgram.o52;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.uj;
+import org.telegram.ui.Opexgram.v92;
+import org.telegram.ui.Opexgram.zy;
+import java.util.Locale;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Wallet.GramWallet;
+import org.telegram.ui.Wallet.GramWalletTonConnect;
+import org.telegram.ui.Wallet.GramWalletWidget;
+import org.telegram.ui.Wallet.NavBottomSheet;
 
 /**
  * A widget's wallet call (widget-sandbox docs/sdk-v1.md §2.18, §5.13): TON Connect's `sendTransaction` or `signData`
@@ -625,5 +643,19 @@ public final class GramWalletWidget {
                 delegate.failed();
             }
         };
+    }
+
+
+public static void f(boolean[] p0, android.content.Context p1, int p2, org.telegram.tgnet.TLRPC.User p3, org.json.JSONObject p4, org.telegram.ui.ActionBar.Theme.ResourcesProvider p5, org.telegram.ui.Wallet.GramWalletWidget.Delegate p6) {
+        org.telegram.ui.Wallet.GramWalletWidget.lambda$open$0(p0, p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public static /* synthetic */ void lambda$open$0(boolean[] zArr, Context context, int i, TLRPC.User user, JSONObject jSONObject, Theme.ResourcesProvider resourcesProvider, Delegate delegate) {
+        if (zArr[0]) {
+            return;
+        }
+        zArr[0] = true;
+        show(context, i, user, jSONObject, resourcesProvider, delegate);
     }
 }

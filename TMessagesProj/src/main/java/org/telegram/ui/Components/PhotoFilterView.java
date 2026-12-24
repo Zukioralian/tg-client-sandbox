@@ -61,6 +61,19 @@ import org.telegram.ui.Stories.recorder.StoryRecorder;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.ArrayList;
+import android.graphics.ColorFilter;
+import org.telegram.ui.Opexgram.as4;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.yz4;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.ui.Components.BlurringShader;
+import org.telegram.ui.Components.FilterShaders;
+import org.telegram.ui.Components.PhotoFilterView;
+import org.telegram.ui.Components.RecyclerListView;
 
 @SuppressLint("NewApi")
 public class PhotoFilterView extends FrameLayout implements FilterShaders.FilterShadersDelegate, StoryRecorder.Touchable {
@@ -1353,7 +1366,29 @@ public class PhotoFilterView extends FrameLayout implements FilterShaders.Filter
             }
             return 0;
         }
+    
+
+public static void a(org.telegram.ui.Components.PhotoFilterView.ToolsAdapter p0, android.view.View p1) {
+        p0.lambda$onCreateViewHolder$1(p1);
     }
+
+
+        public /* synthetic */ void lambda$onCreateViewHolder$1(View view) {
+            PhotoEditRadioCell photoEditRadioCell = (PhotoEditRadioCell) view;
+            int intValue = ((Integer) photoEditRadioCell.getTag()).intValue();
+            int i = PhotoFilterView.this.tintShadowsTool;
+            PhotoFilterView photoFilterView = PhotoFilterView.this;
+            if (intValue == i) {
+                photoFilterView.tintShadowsColor = photoEditRadioCell.getCurrentColor();
+            } else {
+                photoFilterView.tintHighlightsColor = photoEditRadioCell.getCurrentColor();
+            }
+            if (PhotoFilterView.this.eglThread != null) {
+                PhotoFilterView.this.eglThread.requestRender(false);
+            }
+            PhotoFilterView.this.updateFiltersEmpty();
+        }
+}
 
     public static class EnhanceView extends View {
 

@@ -115,12 +115,11 @@ public final class ab6 extends u61 implements View.OnClickListener {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void a(View view, Cursor cursor) {
-        Exception e = null;
         byte b;
         byte b2;
         Drawable e;
-        ActivityInfo activityInfo;
-        int iconResource;
+        ActivityInfo activityInfo = null;
+        int iconResource = 0;
         CharSequence str;
         za6 za6Var = (za6) view.getTag();
         int i = this.I;

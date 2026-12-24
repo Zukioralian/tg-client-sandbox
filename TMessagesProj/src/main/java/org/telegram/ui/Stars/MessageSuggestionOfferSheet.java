@@ -59,8 +59,8 @@ import org.telegram.ui.Opexgram.x93;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Stars.StarsIntroActivity;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 /**
  * Price and publishing time of a suggested post in a channel's direct messages. Offers are made in Stars only;

@@ -39,6 +39,13 @@ import org.telegram.ui.Components.voip.VoIPToggleButton;
 import org.telegram.ui.GroupCallActivity;
 import org.telegram.ui.LaunchActivity;
 import android.view.View;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.o72;
+import org.telegram.ui.Opexgram.xb0;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.GroupCallPipAlertView;
 
 public class GroupCallPipAlertView extends LinearLayout implements VoIPService.StateListener, NotificationCenter.NotificationCenterDelegate {
 
@@ -436,5 +443,10 @@ public class GroupCallPipAlertView extends LinearLayout implements VoIPService.S
             action.putExtra("currentAccount", VoIPService.getSharedInstance().getAccount());
             getContext().startActivity(action);
         }
+    }
+
+
+public static void e(android.content.Context p0) {
+        org.telegram.ui.Components.GroupCallPipAlertView.lambda$new$3(p0);
     }
 }

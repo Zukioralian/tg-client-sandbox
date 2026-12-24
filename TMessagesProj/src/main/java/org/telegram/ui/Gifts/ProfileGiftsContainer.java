@@ -119,6 +119,43 @@ import java.util.HashSet;
 import java.util.Objects;
 
 import me.vkryl.android.animator.BoolAnimator;
+import android.graphics.Point;
+import android.graphics.drawable.ShapeDrawable;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.b25;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.g70;
+import org.telegram.ui.Opexgram.gb2;
+import org.telegram.ui.Opexgram.hn2;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.k72;
+import org.telegram.ui.Opexgram.m33;
+import org.telegram.ui.Opexgram.mn2;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.pn;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.rh0;
+import org.telegram.ui.Opexgram.rm0;
+import org.telegram.ui.Opexgram.uj;
+import org.telegram.ui.Opexgram.w15;
+import org.telegram.ui.Opexgram.w8;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.wv4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.y15;
+import org.telegram.ui.Opexgram.y5;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow;
+import org.telegram.ui.Gifts.GiftSheet;
+import org.telegram.ui.Gifts.ProfileGiftsContainer;
 
 public class ProfileGiftsContainer extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2176,4 +2213,53 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             updateTabsShown(true);
         }
     }
+
+
+public static void m(org.telegram.ui.Gifts.ProfileGiftsContainer p0, int p1, java.lang.String p2, org.telegram.tgnet.tl.TL_stars.TL_starGiftCollection p3, android.content.Context p4, org.telegram.ui.ActionBar.Theme.ResourcesProvider p5, org.telegram.ui.ActionBar.BaseFragment p6) {
+        p0.lambda$new$2(p1, p2, p3, p4, p5, p6);
+    }
+
+
+        public /* synthetic */ void lambda$new$2(StarsController.GiftsList giftsList, TL_stars.SavedStarGift savedStarGift, Utilities.Callback0Return callback0Return, View view) {
+            TL_stars.SavedStarGift savedStarGift2;
+            ArrayList<TL_stars.SavedStarGift> pinned = giftsList.getPinned();
+            int i = 0;
+            while (true) {
+                if (i >= pinned.size()) {
+                    i = -1;
+                    savedStarGift2 = null;
+                    break;
+                } else {
+                    if (pinned.get(i).gift.id == this.selectedGift) {
+                        savedStarGift2 = pinned.get(i);
+                        break;
+                    }
+                    i++;
+                }
+            }
+            if (savedStarGift2 == null) {
+                return;
+            }
+            savedStarGift2.pinned_to_top = false;
+            pinned.set(i, savedStarGift);
+            savedStarGift.pinned_to_top = true;
+            giftsList.setPinned(pinned);
+            lambda$new$0();
+            ((BulletinFactory) callback0Return.run()).createSimpleBulletin(R.raw.ic_pin, LocaleController.formatString(R.string.Gift2ReplacedPinTitle, StarGiftSheet.getGiftName(savedStarGift.gift)), LocaleController.formatString(R.string.Gift2ReplacedPinSubtitle, StarGiftSheet.getGiftName(savedStarGift2.gift))).show();
+        }
+
+
+        public /* synthetic */ void lambda$new$0(StarsController.GiftsList giftsList, ArrayList arrayList, UniversalAdapter universalAdapter) {
+            ArrayList<TL_stars.SavedStarGift> arrayList2 = giftsList.gifts;
+            int size = arrayList2.size();
+            int i = 0;
+            while (i < size) {
+                TL_stars.SavedStarGift savedStarGift = arrayList2.get(i);
+                i++;
+                TL_stars.SavedStarGift savedStarGift2 = savedStarGift;
+                if (savedStarGift2.pinned_to_top) {
+                    arrayList.add(PeerColorActivity.GiftCell.Factory.asGiftCell(savedStarGift2).setChecked(this.selectedGift == savedStarGift2.gift.id).setSpanCount(1));
+                }
+            }
+        }
 }

@@ -108,6 +108,9 @@ import org.telegram.ui.Stars.StarsIntroActivity;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.AmountLimits;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 /**
  * "Offer to Buy" for an off-chain gift: Stars or Grams through Telegram. Laid out like the on-chain one
@@ -859,5 +862,22 @@ public static void o0(org.telegram.ui.Stars.GiftOfferSheet p0, int p1) {
 
     public /* synthetic */ void lambda$showDurations$4(int i) {
         setSelectedDuration(i, true);
+    }
+
+
+public static void n0(org.telegram.ui.ActionBar.BaseFragment p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.messenger.browser.Browser.Progress p2, org.telegram.ui.ActionBar.AlertDialog p3) {
+        org.telegram.ui.Stars.GiftOfferSheet.lambda$openOfferAcceptAlert$9(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$openOfferAcceptAlert$9(BaseFragment baseFragment, TLRPC.TL_error tL_error, Browser.Progress progress, AlertDialog alertDialog) {
+        if (baseFragment != null && tL_error != null) {
+            BulletinFactory.of(baseFragment).showForError(tL_error);
+        }
+        if ((baseFragment instanceof ChatActivity) && tL_error == null) {
+            ((ChatActivity) baseFragment).startFireworks();
+        }
+        progress.end();
+        alertDialog.dismiss();
     }
 }

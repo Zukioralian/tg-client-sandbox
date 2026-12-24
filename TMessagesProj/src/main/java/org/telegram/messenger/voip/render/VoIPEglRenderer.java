@@ -627,7 +627,7 @@ public class VoIPEglRenderer implements VideoSink {
   /**
    * Renders and releases |pendingFrame|.
    */
-  private void renderFrameOnRenderThread() {
+  public void renderFrameOnRenderThread() {
     // Fetch and render |pendingFrame|.
     final VideoFrame frame;
     synchronized (frameLock) {

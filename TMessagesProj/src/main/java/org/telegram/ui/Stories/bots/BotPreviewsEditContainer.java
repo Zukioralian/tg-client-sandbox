@@ -104,6 +104,8 @@ import java.util.Objects;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Stories.bots.BotPreviewsEditContainer;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 public class BotPreviewsEditContainer extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate {
 
@@ -1892,7 +1894,22 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
             }
         }
 
+    
+
+public static void d(org.telegram.ui.Stories.bots.BotPreviewsEditContainer.BotPreviewsEditLangContainer p0, boolean p1) {
+        p0.lambda$updateFooter$1(p1);
     }
+
+
+        public /* synthetic */ void lambda$updateFooter$1(boolean z) {
+            BotPreviewsEditContainer botPreviewsEditContainer = BotPreviewsEditContainer.this;
+            if (z) {
+                botPreviewsEditContainer.addTranslation();
+            } else {
+                botPreviewsEditContainer.deleteLang(this.list.lang_code);
+            }
+        }
+}
 
     private static class ChooseLanguageSheet extends BottomSheetWithRecyclerListView {
 

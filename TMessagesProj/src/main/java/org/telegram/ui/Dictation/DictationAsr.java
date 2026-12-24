@@ -57,6 +57,7 @@ import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.UserConfig;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Stories.recorder.StoryCaptions;
+import j..util.concurrent.ConcurrentHashMap;
 
 public final class DictationAsr {
 
@@ -1975,5 +1976,25 @@ public static void w(boolean[] p0, org.telegram.ui.Dictation.DictationAsr.FileLi
             return;
         }
         fileListener.onText(str, iArr, z);
+    }
+
+
+public static void h(java.lang.String p0, boolean[] p1, org.telegram.ui.Dictation.DictationAsr.FileListener p2, org.telegram.ui.Dictation.DictationAsr.Route p3) {
+        org.telegram.ui.Dictation.DictationAsr.lambda$transcribeFile$15(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$transcribeFile$15(String str, boolean[] zArr, FileListener fileListener, Route route) {
+        float[] decodeSafely = decodeSafely(str);
+        byte b = 0;
+        if (decodeSafely != null) {
+            if (!zArr[0]) {
+                route = detectRoute(decodeSafely, route);
+            }
+            AndroidUtilities.runOnUIThread(new mi1(decodeSafely, route, fileListener, zArr));
+        } else {
+            FileLog.d("Dictation: tinyasr: can't decode " + str);
+            AndroidUtilities.runOnUIThread(new li1(zArr, fileListener, b));
+        }
     }
 }

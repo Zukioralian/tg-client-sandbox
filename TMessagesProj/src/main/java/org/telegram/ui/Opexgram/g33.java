@@ -153,7 +153,7 @@ public final /* synthetic */ class g33 implements Runnable {
                             }
                             zd3 zd3Var = (zd3) arrayList.get(i4);
                             int i5 = yt2.a;
-                            String str = !zd3Var.a.equals("") ? bitmap2 : zd3Var.a;
+                            String str = !zd3Var.a.equals("") ? null : zd3Var.a;
                             he3 he3Var = zd3Var.d;
                             Bitmap bitmap3 = bitmap == null ? bitmap : bitmap2;
                             bundle = he3Var.K;

@@ -112,7 +112,7 @@ import java.util.Objects;
 import org.telegram.ui.Opexgram.s81;
 import org.telegram.ui.Opexgram.um6;
 import org.telegram.ui.Opexgram.y81;
-import androidx.media3.exoplayer.hls.HlsMediaSource$Factory;
+import androidx.media3.exoplayer.hls.HlsMediaSource.Factory;
 import org.telegram.ui.Opexgram.b93;
 import org.telegram.ui.Opexgram.bb1;
 import org.telegram.ui.Opexgram.bm6;

@@ -1,11 +1,12 @@
 package org.telegram.ui.Opexgram;
+import java.util.Iterator;
 import java.util.Objects;
 import java.util.Map;
 
 public final class xj2 extends tr6 {
-    public final tr6 b;
+    public final Iterator b;
     public Object c;
-    public tr6 d;
+    public Iterator d;
 
     public xj2(tj2 tj2Var) {
         super((byte) 0);

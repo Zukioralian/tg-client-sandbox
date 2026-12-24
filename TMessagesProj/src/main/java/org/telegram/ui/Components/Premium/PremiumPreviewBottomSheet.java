@@ -71,6 +71,23 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.Stories.recorder.HintView2;
 
 import java.util.ArrayList;
+import android.content.DialogInterface;
+import android.graphics.RectF;
+import android.view.ViewPropertyAnimator;
+import org.telegram.ui.Opexgram.b8;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.BottomSheet;
+import org.telegram.ui.Components.Premium.PremiumGradient;
+import org.telegram.ui.Components.Premium.PremiumPreviewBottomSheet;
+import org.telegram.ui.Components.Premium.StarParticlesView;
 
 public class PremiumPreviewBottomSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -902,5 +919,16 @@ public class PremiumPreviewBottomSheet extends BottomSheetWithRecyclerListView i
                 setTitle(true);
             }
         }
+    }
+
+
+public static void s0(org.telegram.ui.Components.Premium.PremiumPreviewBottomSheet p0, android.view.View p1) {
+        p0.lambda$onViewCreated$2(p1);
+    }
+
+
+    public /* synthetic */ void lambda$onViewCreated$2(View view) {
+        PremiumPreviewFragment.sentPremiumButtonClick();
+        PremiumPreviewFragment.buyPremium(this.fragment, "profile");
     }
 }

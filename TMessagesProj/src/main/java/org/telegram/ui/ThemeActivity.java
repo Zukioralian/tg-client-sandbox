@@ -127,6 +127,29 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicReference;
+import android.widget.TimePicker;
+import androidx.car.app.navigation.model.Maneuver;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.bf5;
+import org.telegram.ui.Opexgram.d86;
+import org.telegram.ui.Opexgram.g73;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.uh4;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.INavigationLayout;
+import org.telegram.ui.ActionBar.MonetAccentHelper;
+import org.telegram.ui.ActionBar.SimpleActionBar;
+import org.telegram.ui.ActionBar.SimpleActionBarMenuItem;
+import org.telegram.ui.PeerColorActivity;
+import org.telegram.ui.ThemeActivity;
 
 public class ThemeActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3074,6 +3097,447 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
         getMessagesController().setContentSettings(true);
         if (view instanceof TextCheckCell) {
             ((TextCheckCell) view).setChecked(getMessagesController().showSensitiveContent());
+        }
+    }
+
+
+public static void j(org.telegram.ui.ThemeActivity p0, org.telegram.ui.Opexgram.d86 p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$createView$10(p1, p2, p3);
+    }
+
+
+public static void i(org.telegram.ui.ThemeActivity p0, android.content.Context p1, android.view.View p2, int p3, float p4, float p5) {
+        p0.lambda$createView$13(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$createView$10(Runnable runnable, AlertDialog alertDialog, int i) {
+        verifyAge(getContext(), this.currentAccount, new bf5(this, runnable, (byte) 20), getResourceProvider());
+    }
+
+
+    public /* synthetic */ void lambda$createView$13(Context context, View view, final int i, float f, float f2) {
+        int i2;
+        int i3;
+        final byte b = 1;
+        if (i == this.enableAnimationsRow) {
+            SharedPreferences globalMainSettings = MessagesController.getGlobalMainSettings();
+            boolean z = globalMainSettings.getBoolean("view_animations", true);
+            SharedPreferences.Editor edit = globalMainSettings.edit();
+            boolean z2 = !z;
+            edit.putBoolean("view_animations", z2);
+            SharedConfig.setAnimationsEnabled(z2);
+            edit.commit();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(z2);
+                return;
+            }
+            return;
+        }
+        final byte b2 = 0;
+        if (i == this.backgroundRow) {
+            presentFragment(new WallpapersListActivity(0));
+            return;
+        }
+        if (i == this.changeUserColor) {
+            presentFragment(new PeerColorActivity(0L).setOnApplied(this));
+            return;
+        }
+        if (i == this.sendByEnterRow) {
+            SharedPreferences globalMainSettings2 = MessagesController.getGlobalMainSettings();
+            boolean z3 = globalMainSettings2.getBoolean("send_by_enter", false);
+            SharedPreferences.Editor edit2 = globalMainSettings2.edit();
+            boolean z4 = !z3;
+            edit2.putBoolean("send_by_enter", z4);
+            edit2.commit();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(z4);
+                return;
+            }
+            return;
+        }
+        if (i == this.raiseToSpeakRow) {
+            SharedConfig.toggleRaiseToSpeak();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(SharedConfig.raiseToSpeak);
+                return;
+            }
+            return;
+        }
+        if (i == this.nextMediaTapRow) {
+            SharedConfig.toggleNextMediaTap();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(SharedConfig.nextMediaTap);
+                return;
+            }
+            return;
+        }
+        if (i == this.raiseToListenRow) {
+            SharedConfig.toggleRaiseToListen();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(SharedConfig.raiseToListen);
+            }
+            if (!SharedConfig.raiseToListen && this.raiseToSpeakRow != -1) {
+                for (int i4 = 0; i4 < this.listView.getChildCount(); i4++) {
+                    View childAt = this.listView.getChildAt(i4);
+                    if ((childAt instanceof TextCheckCell) && this.listView.getChildAdapterPosition(childAt) == this.raiseToSpeakRow) {
+                        ((TextCheckCell) childAt).setChecked(false);
+                    }
+                }
+            }
+            updateRows(false);
+            return;
+        }
+        if (i == this.pauseOnRecordRow) {
+            SharedConfig.togglePauseMusicOnRecord();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(SharedConfig.pauseMusicOnRecord);
+                return;
+            }
+            return;
+        }
+        if (i == this.pauseOnMediaRow) {
+            SharedConfig.togglePauseMusicOnMedia();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(SharedConfig.pauseMusicOnMedia);
+                return;
+            }
+            return;
+        }
+        if (i == this.distanceRow) {
+            if (getParentActivity() != null) {
+                final AtomicReference atomicReference = new AtomicReference();
+                LinearLayout m = of4.m(context, 1);
+                CharSequence[] charSequenceArr = {LocaleController.getString("DistanceUnitsAutomatic", R.string.DistanceUnitsAutomatic), LocaleController.getString("DistanceUnitsKilometers", R.string.DistanceUnitsKilometers), LocaleController.getString("DistanceUnitsMiles", R.string.DistanceUnitsMiles)};
+                final int i5 = 0;
+                while (i5 < 3) {
+                    RadioColorCell radioColorCell = new RadioColorCell(getParentActivity());
+                    radioColorCell.setPadding(AndroidUtilities.dp(4.0f), 0, AndroidUtilities.dp(4.0f), 0);
+                    radioColorCell.setCheckColor(Theme.getColor(Theme.key_radioBackground), Theme.getColor(Theme.key_dialogRadioBackgroundChecked));
+                    radioColorCell.setTextAndValue(charSequenceArr[i5], i5 == SharedConfig.distanceSystemType);
+                    int i6 = Theme.key_listSelector;
+                    ThemeBind.selectorBackground(radioColorCell, Theme.createSelectorDrawable(Theme.getColor(i6), 2), null, ThemeBind.of(i6));
+                    m.addView(radioColorCell);
+                    radioColorCell.setOnClickListener(new View.OnClickListener(this) { // from class: ue6
+                        public final /* synthetic */ ThemeActivity b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override // android.view.View.OnClickListener
+                        public final void onClick(View view2) {
+                            byte b3 = b2;
+                            AtomicReference atomicReference2 = atomicReference;
+                            int i7 = i5;
+                            ThemeActivity themeActivity = this.b;
+                            switch (b3) {
+                                case 0:
+                                    themeActivity.lambda$createView$3(i7, atomicReference2, view2);
+                                    break;
+                                default:
+                                    themeActivity.lambda$createView$4(i7, atomicReference2, view2);
+                                    break;
+                            }
+                        }
+                    });
+                    i5++;
+                }
+                AlertDialog create = new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString("DistanceUnitsTitle", R.string.DistanceUnitsTitle)).setView(m).setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null).create();
+                atomicReference.set(create);
+                showDialog(create);
+                return;
+            }
+            return;
+        }
+        if (i == this.searchEngineRow) {
+            if (getParentActivity() != null) {
+                final AtomicReference atomicReference2 = new AtomicReference();
+                LinearLayout m2 = of4.m(context, 1);
+                ArrayList<SearchEngine> searchEngines = SearchEngine.getSearchEngines();
+                int size = searchEngines.size();
+                CharSequence[] charSequenceArr2 = new CharSequence[size];
+                final int i7 = 0;
+                while (i7 < size) {
+                    charSequenceArr2[i7] = searchEngines.get(i7).name;
+                    RadioColorCell radioColorCell2 = new RadioColorCell(getParentActivity());
+                    radioColorCell2.setPadding(AndroidUtilities.dp(4.0f), 0, AndroidUtilities.dp(4.0f), 0);
+                    radioColorCell2.setCheckColor(Theme.getColor(Theme.key_radioBackground), Theme.getColor(Theme.key_dialogRadioBackgroundChecked));
+                    radioColorCell2.setTextAndValue(charSequenceArr2[i7], i7 == SharedConfig.searchEngineType);
+                    int i8 = Theme.key_listSelector;
+                    ThemeBind.selectorBackground(radioColorCell2, Theme.createSelectorDrawable(Theme.getColor(i8), 2), null, ThemeBind.of(i8));
+                    m2.addView(radioColorCell2);
+                    radioColorCell2.setOnClickListener(new View.OnClickListener(this) { // from class: ue6
+                        public final /* synthetic */ ThemeActivity b;
+
+                        {
+                            this.b = this;
+                        }
+
+                        @Override // android.view.View.OnClickListener
+                        public final void onClick(View view2) {
+                            byte b3 = b;
+                            AtomicReference atomicReference22 = atomicReference2;
+                            int i72 = i7;
+                            ThemeActivity themeActivity = this.b;
+                            switch (b3) {
+                                case 0:
+                                    themeActivity.lambda$createView$3(i72, atomicReference22, view2);
+                                    break;
+                                default:
+                                    themeActivity.lambda$createView$4(i72, atomicReference22, view2);
+                                    break;
+                            }
+                        }
+                    });
+                    i7++;
+                }
+                AlertDialog create2 = new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString(R.string.SearchEngine)).setView(m2).setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null).create();
+                atomicReference2.set(create2);
+                showDialog(create2);
+                return;
+            }
+            return;
+        }
+        if (i == this.bluetoothScoRow) {
+            if (getParentActivity() != null) {
+                final AtomicReference atomicReference3 = new AtomicReference();
+                LinearLayout m3 = of4.m(context, 1);
+                RadioColorCell radioColorCell3 = new RadioColorCell(getParentActivity());
+                radioColorCell3.setPadding(AndroidUtilities.dp(4.0f), 0, AndroidUtilities.dp(4.0f), 0);
+                int i9 = Theme.key_radioBackground;
+                int color = Theme.getColor(i9);
+                int i10 = Theme.key_dialogRadioBackgroundChecked;
+                radioColorCell3.setCheckColor(color, Theme.getColor(i10));
+                radioColorCell3.setTextAndValue(LocaleController.getString(R.string.MicrophoneForVoiceMessagesBuiltIn), !SharedConfig.recordViaSco);
+                int i11 = Theme.key_listSelector;
+                ThemeBind.selectorBackground(radioColorCell3, Theme.createSelectorDrawable(Theme.getColor(i11), 2), null, ThemeBind.of(i11));
+                m3.addView(radioColorCell3);
+                radioColorCell3.setOnClickListener(new View.OnClickListener(this) { // from class: ve6
+                    public final /* synthetic */ ThemeActivity b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view2) {
+                        byte b3 = b2;
+                        AtomicReference atomicReference4 = atomicReference3;
+                        ThemeActivity themeActivity = this.b;
+                        switch (b3) {
+                            case 0:
+                                themeActivity.lambda$createView$5(atomicReference4, view2);
+                                break;
+                            default:
+                                themeActivity.lambda$createView$7(atomicReference4, view2);
+                                break;
+                        }
+                    }
+                });
+                RadioColorCell radioColorCell4 = new RadioColorCell(getParentActivity());
+                radioColorCell4.setPadding(AndroidUtilities.dp(4.0f), 0, AndroidUtilities.dp(4.0f), 0);
+                radioColorCell4.setCheckColor(Theme.getColor(i9), Theme.getColor(i10));
+                radioColorCell4.setTextAndText2AndValue(LocaleController.getString(R.string.MicrophoneForVoiceMessagesScoIfConnected), LocaleController.getString(R.string.MicrophoneForVoiceMessagesScoHint), SharedConfig.recordViaSco);
+                ThemeBind.selectorBackground(radioColorCell4, Theme.createSelectorDrawable(Theme.getColor(i11), 2), null, ThemeBind.of(i11));
+                m3.addView(radioColorCell4);
+                radioColorCell4.setOnClickListener(new View.OnClickListener(this) { // from class: ve6
+                    public final /* synthetic */ ThemeActivity b;
+
+                    {
+                        this.b = this;
+                    }
+
+                    @Override // android.view.View.OnClickListener
+                    public final void onClick(View view2) {
+                        byte b3 = b;
+                        AtomicReference atomicReference4 = atomicReference3;
+                        ThemeActivity themeActivity = this.b;
+                        switch (b3) {
+                            case 0:
+                                themeActivity.lambda$createView$5(atomicReference4, view2);
+                                break;
+                            default:
+                                themeActivity.lambda$createView$7(atomicReference4, view2);
+                                break;
+                        }
+                    }
+                });
+                AlertDialog create3 = new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString(R.string.MicrophoneForVoiceMessages)).setView(m3).setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null).create();
+                atomicReference3.set(create3);
+                showDialog(create3);
+                return;
+            }
+            return;
+        }
+        if (i == this.directShareRow) {
+            SharedConfig.toggleDirectShare();
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(SharedConfig.directShare);
+                return;
+            }
+            return;
+        }
+        if (i == this.sensitiveContentRow) {
+            if (!getMessagesController().showSensitiveContent()) {
+                showDialog(new AlertDialog.Builder(context, this.resourceProvider).setTitle(LocaleController.getString(R.string.ConfirmSensitiveContentTitle)).setMessage(LocaleController.getString(R.string.ConfirmSensitiveContentText)).setPositiveButton(LocaleController.getString(R.string.Confirm), new a25(this, new d86(this, view, (byte) 6), (byte) 24)).setNegativeButton(LocaleController.getString(R.string.Cancel), null).create());
+                return;
+            }
+            getMessagesController().setContentSettings(false);
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(getMessagesController().showSensitiveContent());
+                return;
+            }
+            return;
+        }
+        if (i != this.contactsReimportRow) {
+            if (i == this.contactsSortRow) {
+                if (getParentActivity() != null) {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+                    builder.setTitle(LocaleController.getString("SortBy", R.string.SortBy));
+                    builder.setItems(new CharSequence[]{LocaleController.getString("Default", R.string.Default), LocaleController.getString("SortFirstName", R.string.SortFirstName), LocaleController.getString("SortLastName", R.string.SortLastName)}, new t34(b, i, this));
+                    builder.setNegativeButton(LocaleController.getString("Cancel", R.string.Cancel), null);
+                    showDialog(builder.create());
+                    return;
+                }
+                return;
+            }
+            if (i == this.nightThemeRow) {
+                if ((!LocaleController.isRTL || f > AndroidUtilities.dp(76.0f)) && (LocaleController.isRTL || f < view.getMeasuredWidth() - AndroidUtilities.dp(76.0f))) {
+                    presentFragment(new ThemeActivity(1));
+                    return;
+                }
+                NotificationsCheckCell notificationsCheckCell = (NotificationsCheckCell) view;
+                if (Theme.selectedAutoNightType == 0) {
+                    Theme.selectedAutoNightType = 2;
+                    notificationsCheckCell.setChecked(true);
+                } else {
+                    Theme.selectedAutoNightType = 0;
+                    notificationsCheckCell.setChecked(false);
+                }
+                Theme.saveAutoNightThemeConfig();
+                Theme.checkAutoNightThemeConditions(true);
+                boolean z5 = Theme.selectedAutoNightType != 0;
+                String currentNightThemeName = z5 ? Theme.getCurrentNightThemeName() : LocaleController.getString("AutoNightThemeOff", R.string.AutoNightThemeOff);
+                if (z5) {
+                    int i12 = Theme.selectedAutoNightType;
+                    currentNightThemeName = nv1.l(i12 == 1 ? LocaleController.getString("AutoNightScheduled", R.string.AutoNightScheduled) : i12 == 3 ? LocaleController.getString("AutoNightSystemDefault", R.string.AutoNightSystemDefault) : LocaleController.getString("AutoNightAdaptive", R.string.AutoNightAdaptive), " ", currentNightThemeName);
+                }
+                notificationsCheckCell.setTextAndValueAndIconAndCheck(LocaleController.getString("AutoNightTheme", R.string.AutoNightTheme), currentNightThemeName, R.drawable.menu_night_mode_24, z5, 0, false, true);
+                return;
+            }
+            if (i == this.browserRow) {
+                if ((!LocaleController.isRTL || f > AndroidUtilities.dp(76.0f)) && (LocaleController.isRTL || f < view.getMeasuredWidth() - AndroidUtilities.dp(76.0f))) {
+                    presentFragment(new WebBrowserSettings(null));
+                    return;
+                } else {
+                    getMessagesController().toggleWebBrowserInAppEnabled();
+                    ((NotificationsCheckCell) view).setChecked(getMessagesController().isWebBrowserInAppEnabled());
+                    return;
+                }
+            }
+            if (i == this.nightDisabledRow) {
+                if (Theme.selectedAutoNightType != 0) {
+                    Theme.selectedAutoNightType = 0;
+                    updateRows(true);
+                    Theme.checkAutoNightThemeConditions();
+                    return;
+                }
+                return;
+            }
+            if (i == this.nightScheduledRow) {
+                if (Theme.selectedAutoNightType != 1) {
+                    Theme.selectedAutoNightType = 1;
+                    if (Theme.autoNightScheduleByLocation) {
+                        updateSunTime(null, true);
+                    }
+                    updateRows(true);
+                    Theme.checkAutoNightThemeConditions();
+                    return;
+                }
+                return;
+            }
+            if (i == this.nightAutomaticRow) {
+                if (Theme.selectedAutoNightType != 2) {
+                    Theme.selectedAutoNightType = 2;
+                    updateRows(true);
+                    Theme.checkAutoNightThemeConditions();
+                    return;
+                }
+                return;
+            }
+            if (i == this.nightSystemDefaultRow) {
+                if (Theme.selectedAutoNightType != 3) {
+                    Theme.selectedAutoNightType = 3;
+                    updateRows(true);
+                    Theme.checkAutoNightThemeConditions();
+                    return;
+                }
+                return;
+            }
+            if (i == this.scheduleLocationRow) {
+                boolean z6 = !Theme.autoNightScheduleByLocation;
+                Theme.autoNightScheduleByLocation = z6;
+                ((TextCheckCell) view).setChecked(z6);
+                updateRows(true);
+                if (Theme.autoNightScheduleByLocation) {
+                    updateSunTime(null, true);
+                }
+                Theme.checkAutoNightThemeConditions();
+                return;
+            }
+            if (i == this.scheduleFromRow || i == this.scheduleToRow) {
+                if (getParentActivity() == null) {
+                    return;
+                }
+                if (i == this.scheduleFromRow) {
+                    i2 = Theme.autoNightDayStartTime;
+                    i3 = i2 / 60;
+                } else {
+                    i2 = Theme.autoNightDayEndTime;
+                    i3 = i2 / 60;
+                }
+                int i13 = i2 - (i3 * 60);
+                final TextSettingsCell textSettingsCell = (TextSettingsCell) view;
+                showDialog(new TimePickerDialog(getParentActivity(), new TimePickerDialog.OnTimeSetListener() { // from class: we6
+                    @Override // android.app.TimePickerDialog.OnTimeSetListener
+                    public final void onTimeSet(TimePicker timePicker, int i14, int i15) {
+                        ThemeActivity.this.lambda$createView$12(i, textSettingsCell, timePicker, i14, i15);
+                    }
+                }, i3, i13, true));
+                return;
+            }
+            if (i == this.scheduleUpdateLocationRow) {
+                updateSunTime(null, true);
+                return;
+            }
+            if (i == this.createNewThemeRow) {
+                createNewTheme();
+                return;
+            }
+            if (i == this.editThemeRow) {
+                editTheme();
+                return;
+            }
+            if (i == this.stickersRow) {
+                presentFragment(new StickersActivity(0, null));
+            } else if (i == this.speechRow) {
+                presentFragment(new SpeechSettingsActivity());
+            } else if (i == this.liteModeRow) {
+                presentFragment(new LiteModeSettingsActivity());
+            }
+        }
+    }
+
+
+    public /* synthetic */ void lambda$createView$12(int i, TextSettingsCell textSettingsCell, TimePicker timePicker, int i2, int i3) {
+        int i4 = (i2 * 60) + i3;
+        if (i == this.scheduleFromRow) {
+            Theme.autoNightDayStartTime = i4;
+            textSettingsCell.setTextAndValue(LocaleController.getString("AutoNightFrom", R.string.AutoNightFrom), String.format("%02d:%02d", Integer.valueOf(i2), Integer.valueOf(i3)), true);
+        } else {
+            Theme.autoNightDayEndTime = i4;
+            textSettingsCell.setTextAndValue(LocaleController.getString("AutoNightTo", R.string.AutoNightTo), String.format("%02d:%02d", Integer.valueOf(i2), Integer.valueOf(i3)), true);
         }
     }
 }

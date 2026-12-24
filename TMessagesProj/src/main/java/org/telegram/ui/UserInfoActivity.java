@@ -126,7 +126,7 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
         }
     }
 
-    private void openBioSettings() {
+    public void openBioSettings() {
         presentFragment(new PrivacyControlActivity(ContactsController.PRIVACY_RULES_TYPE_BIO, true));
     }
 

@@ -341,6 +341,11 @@ import org.telegram.ui.Opexgram.f30;
 import org.telegram.ui.Opexgram.g10;
 import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.lt2;
+import org.telegram.ui.Opexgram.fj1;
+import j..util.function.Consumer.CC;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.R.style;
 
 public class LaunchActivity extends BasePermissionsActivity implements INavigationLayout.INavigationLayoutDelegate, NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate {
     public final static String EXTRA_FORCE_NOT_INTERNAL_APPS = "force_not_internal_apps";
@@ -10598,5 +10603,28 @@ public static void n(int[] p0, long p1, org.telegram.tgnet.TLRPC.MessageMedia p2
 
     public static /* synthetic */ void lambda$handleIntent$16(int[] iArr, long j, TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j2) {
         SendMessagesHelper.getInstance(iArr[0]).sendMessage(SendMessagesHelper.SendMessageParams.of(messageMedia, j, (MessageObject) null, (MessageObject) null, (TLRPC.ReplyMarkup) null, (HashMap<String, String>) null, z, i2, 0));
+    }
+
+
+public static void g0(org.telegram.ui.LaunchActivity p0, org.telegram.messenger.browser.Browser.Progress p1, boolean p2, org.telegram.messenger.BetaUpdate p3) {
+        p0.lambda$checkAppUpdate$140(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$checkAppUpdate$140(Browser.Progress progress, boolean z, BetaUpdate betaUpdate) {
+        BaseFragment lastFragment;
+        BetaUpdate update = ApplicationLoader.applicationLoaderInstance.getUpdate();
+        if (progress != null) {
+            progress.end();
+            if (update == null && (lastFragment = getLastFragment()) != null) {
+                x93.t(R.string.YourVersionIsLatest, BulletinFactory.of(lastFragment), R.raw.chats_infotip);
+            }
+        }
+        if (update == null || ApplicationLoader.applicationLoaderInstance.isDownloadingUpdate()) {
+            return;
+        }
+        if (z || betaUpdate == null || update.higherThan(betaUpdate)) {
+            ApplicationLoader.applicationLoaderInstance.showCustomUpdateAppPopup(this, update, this.currentAccount);
+        }
     }
 }

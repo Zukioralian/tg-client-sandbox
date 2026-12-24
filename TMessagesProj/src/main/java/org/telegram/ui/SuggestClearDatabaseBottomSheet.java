@@ -22,6 +22,11 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.StickerImageView;
+import android.app.Activity;
+import android.view.View;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.messenger.R.string;
 
 public class SuggestClearDatabaseBottomSheet extends BottomSheet {
 
@@ -113,5 +118,16 @@ public class SuggestClearDatabaseBottomSheet extends BottomSheet {
             dialog.dismiss();
             dialog = null;
         }
+    }
+
+
+public static void l0(org.telegram.ui.SuggestClearDatabaseBottomSheet p0, org.telegram.ui.ActionBar.BaseFragment p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$new$0(p1, p2, p3);
+    }
+
+
+    public void lambda$new$0() {
+        super.lambda$new$0();
+        dialog = null;
     }
 }

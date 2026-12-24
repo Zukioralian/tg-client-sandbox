@@ -217,13 +217,13 @@ public static void b(org.telegram.messenger.CacheFetcher p0, android.util.Pair p
     }
 
 
-    public /* synthetic */ void lambda$fetch$1(final Pair pair, final Object obj, final int i, Long l, final Object obj2) {
+    public /* synthetic */ void lambda$fetch$1(final Pair pair, final Args obj, final int i, Long l, final R obj2) {
         if (!shouldRequest(pair)) {
             cacheResult(pair, obj2);
             callCallbacks(pair, obj2, true);
             return;
         }
-        if (obj2 != 0 && emitLocal(obj)) {
+        if (obj2 != null && emitLocal(obj)) {
             cacheResult(pair, obj2);
             callCallbacks(pair, obj2, false);
         }
@@ -236,7 +236,7 @@ public static void b(org.telegram.messenger.CacheFetcher p0, android.util.Pair p
     }
 
 
-    public /* synthetic */ void lambda$fetch$0(Pair pair, Object obj, int i, Object obj2, Boolean bool, Object obj3, Long l, Boolean bool2) {
+    public /* synthetic */ void lambda$fetch$0(Pair pair, R obj, int i, Args obj2, Boolean bool, R obj3, Long l, Boolean bool2) {
         CacheFetcher<Args, R> cacheFetcher;
         R r;
         if (bool2.booleanValue()) {
@@ -247,7 +247,7 @@ public static void b(org.telegram.messenger.CacheFetcher p0, android.util.Pair p
             callCallbacks(pair, obj, true);
             return;
         }
-        if (obj3 != 0) {
+        if (obj3 != null) {
             cacheFetcher = this;
             r = obj3;
             cacheFetcher.setLocal(i, obj2, r, l.longValue());

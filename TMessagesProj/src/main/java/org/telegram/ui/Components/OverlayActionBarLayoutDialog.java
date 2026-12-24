@@ -24,6 +24,12 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.LaunchActivity;
 
 import java.util.ArrayList;
+import android.view.WindowInsets;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.messenger.R.style;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarLayout;
 
 public class OverlayActionBarLayoutDialog extends Dialog implements INavigationLayout.INavigationLayoutDelegate {
     private Theme.ResourcesProvider resourcesProvider;
@@ -192,5 +198,15 @@ public class OverlayActionBarLayoutDialog extends Dialog implements INavigationL
                 dismiss();
             }
         }
+    }
+
+
+public static void b(org.telegram.ui.Components.OverlayActionBarLayoutDialog p0, android.view.View p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view) {
+        onBackPressed();
     }
 }

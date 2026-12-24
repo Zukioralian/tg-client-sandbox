@@ -81,6 +81,10 @@ import org.telegram.ui.Opexgram.rq2;
 import org.telegram.ui.Opexgram.w35;
 import org.telegram.ui.Opexgram.yc1;
 import org.telegram.ui.SelectChatUserSheet;
+import org.telegram.ui.Opexgram.w70;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
 
@@ -990,4 +994,21 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
         }
     }
 
+
+
+public static void o0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$initTransfer$5(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$initTransfer$5(TLRPC.User user, AlertDialog alertDialog, int i) {
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        lambda$new$0();
+        TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+        twoStepVerificationActivity.setDelegate(0, new pi1((Object) this, (Object) user, (Object) twoStepVerificationActivity, (byte) 26));
+        safeLastFragment.presentFragment(twoStepVerificationActivity);
+    }
 }

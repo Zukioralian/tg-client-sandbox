@@ -89,7 +89,7 @@ public class fv1 implements tu0 {
                     ev1Var.b = fileInputStream;
                     ev1Var.e = 1;
                     by3 by3Var = dc9.g(fileInputStream);
-                    if (by3Var != c31Var) {
+                    if ((Object) by3Var != c31Var) {
                         oz7.a(fileInputStream, null);
                         return by3Var;
                     }
@@ -107,7 +107,7 @@ public class fv1 implements tu0 {
                             ev1Var.b = null;
                             ev1Var.e = 2;
                             by3 by3Var2 = dc9.g(fileInputStream2);
-                            if (by3Var2 == c31Var) {
+                            if ((Object) by3Var2 == c31Var) {
                                 return c31Var;
                             }
                             oz7.a(fileInputStream2, null);

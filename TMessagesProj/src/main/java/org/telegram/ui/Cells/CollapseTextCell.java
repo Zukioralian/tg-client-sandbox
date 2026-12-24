@@ -64,7 +64,7 @@ public class CollapseTextCell extends FrameLayout {
         updateCollapseArrowTranslation();
     }
 
-    private void updateCollapseArrowTranslation() {
+    public void updateCollapseArrowTranslation() {
         float textWidth = textView.getDrawable().getCurrentWidth();
 
         float translateX = textWidth + dp(1);

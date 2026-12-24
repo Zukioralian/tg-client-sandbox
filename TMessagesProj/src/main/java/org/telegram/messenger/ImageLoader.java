@@ -4921,4 +4921,30 @@ public static void m(int p0, java.io.File p1, java.lang.String p2, org.telegram.
             }
         }
     }
+
+
+public static void k(org.telegram.messenger.ImageLoader p0, java.lang.String p1, java.lang.String p2, org.telegram.messenger.ImageLocation p3) {
+        p0.lambda$replaceImageInCache$5(p1, p2, p3);
+    }
+
+
+    public void lambda$replaceImageInCache$5(String str, String str2, ImageLocation imageLocation) {
+        int i = 0;
+        while (i < 2) {
+            ArrayList<String> filterKeys = i == 0 ? this.memCache.getFilterKeys(str) : this.smallImagesMemCache.getFilterKeys(str);
+            if (filterKeys != null) {
+                for (int i2 = 0; i2 < filterKeys.size(); i2++) {
+                    String str3 = filterKeys.get(i2);
+                    String l = nv1.l(str, "@", str3);
+                    String l2 = nv1.l(str2, "@", str3);
+                    performReplace(l, l2);
+                    NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didReplacedPhotoInMemCache, l, l2, imageLocation);
+                }
+            } else {
+                performReplace(str, str2);
+                NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.didReplacedPhotoInMemCache, str, str2, imageLocation);
+            }
+            i++;
+        }
+    }
 }

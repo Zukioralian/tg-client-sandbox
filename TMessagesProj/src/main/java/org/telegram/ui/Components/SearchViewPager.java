@@ -78,6 +78,31 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Set;
 import android.view.MotionEvent;
+import androidx.car.app.hardware.info.EnergyProfile;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.am0;
+import org.telegram.ui.Opexgram.fi5;
+import org.telegram.ui.Opexgram.li7;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.qg5;
+import org.telegram.ui.Opexgram.s47;
+import org.telegram.ui.Opexgram.u73;
+import org.telegram.ui.Opexgram.uf4;
+import org.telegram.ui.Opexgram.w35;
+import org.telegram.ui.Opexgram.xu0;
+import org.telegram.ui.Opexgram.y73;
+import org.telegram.ui.Opexgram.yc1;
+import java.util.concurrent.atomic.AtomicLong;
+import org.telegram.messenger.MessagesStorage;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ViewPagerFixed;
+import org.telegram.ui.Components.blur3.capture.IBlur3Hash;
+import org.telegram.ui.TopicsFragment;
 
 public class SearchViewPager extends ViewPagerFixed implements FilteredSearchView.UiCallback, NotificationCenter.NotificationCenterDelegate, IBlur3Capture {
 
@@ -1696,5 +1721,17 @@ public class SearchViewPager extends ViewPagerFixed implements FilteredSearchVie
 
         public static /* synthetic */ boolean lambda$showActionMode$1(View view, MotionEvent motionEvent) {
         return true;
+    }
+
+
+public static void s(org.telegram.ui.Components.SearchViewPager p0, java.util.ArrayList p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$onActionBarItemClick$3(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$onActionBarItemClick$3(ArrayList arrayList, AlertDialog alertDialog, int i) {
+        alertDialog.dismiss();
+        this.parent.getDownloadController().deleteRecentFiles(arrayList);
+        hideActionMode();
     }
 }

@@ -101,6 +101,9 @@ import org.telegram.ui.Components.AnimatedEmojiDrawable;
 import org.telegram.ui.Components.AnimatedEmojiSpan;
 import org.telegram.ui.Components.AnimationProperties;
 import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.id;
+import org.telegram.messenger.R.string;
 
 public class PollVotesAlert extends BottomSheet {
 
@@ -281,7 +284,12 @@ public class PollVotesAlert extends BottomSheet {
                 righTextView.setText(LocaleController.getString(R.string.PollCollapse), animated);
             }
         }
+    
+
+public static void a(org.telegram.ui.Components.PollVotesAlert.SectionCell p0, android.view.View p1) {
+        p0.lambda$new$0(p1);
     }
+}
 
     public static final Property<UserCell, Float> USER_CELL_PROPERTY = new AnimationProperties.FloatProperty<UserCell>("placeholderAlpha") {
         @Override

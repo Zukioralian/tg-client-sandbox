@@ -53,6 +53,8 @@ import org.telegram.ui.Opexgram.ui1;
 import java.util.HashMap;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 public class GroupVoipInviteAlert extends UsersAlertBase {
 
@@ -988,6 +990,99 @@ public static void o0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
                 return;
             }
             this.delegate.inviteUser(manageChatUserCell.getUserId());
+        }
+    }
+
+
+public static void s0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_channels_getParticipants p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.GroupVoipInviteAlert p3) {
+        p3.lambda$loadChatParticipants$3(p2, p0, p1);
+    }
+
+
+    public /* synthetic */ void lambda$loadChatParticipants$3(TLRPC.TL_error tL_error, TLObject tLObject, TLRPC.TL_channels_getParticipants tL_channels_getParticipants) {
+        int itemCount;
+        ArrayList<TLObject> arrayList;
+        m33 m33Var;
+        m33 m33Var2;
+        byte b = 1;
+        if (tL_error == null) {
+            TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) tLObject;
+            MessagesController.getInstance(this.currentAccount).putUsers(tL_channels_channelParticipants.users, false);
+            MessagesController.getInstance(this.currentAccount).putChats(tL_channels_channelParticipants.chats, false);
+            long clientUserId = UserConfig.getInstance(this.currentAccount).getClientUserId();
+            int i = 0;
+            while (true) {
+                if (i >= tL_channels_channelParticipants.participants.size()) {
+                    break;
+                }
+                if (MessageObject.getPeerId(tL_channels_channelParticipants.participants.get(i).peer) == clientUserId) {
+                    tL_channels_channelParticipants.participants.remove(i);
+                    break;
+                }
+                i++;
+            }
+            this.delayResults--;
+            if (tL_channels_getParticipants.filter instanceof TLRPC.TL_channelParticipantsContacts) {
+                arrayList = this.contacts;
+                m33Var = this.contactsMap;
+            } else {
+                arrayList = this.participants;
+                m33Var = this.participantsMap;
+            }
+            arrayList.clear();
+            arrayList.addAll(tL_channels_channelParticipants.participants);
+            int size = tL_channels_channelParticipants.participants.size();
+            for (int i2 = 0; i2 < size; i2++) {
+                TLRPC.ChannelParticipant channelParticipant = tL_channels_channelParticipants.participants.get(i2);
+                m33Var.k(MessageObject.getPeerId(channelParticipant.peer), channelParticipant);
+            }
+            int size2 = this.participants.size();
+            int i3 = 0;
+            while (i3 < size2) {
+                long peerId = MessageObject.getPeerId(((TLRPC.ChannelParticipant) this.participants.get(i3)).peer);
+                boolean z = this.contactsMap.f(peerId) != null || ((m33Var2 = this.ignoredUsers) != null && m33Var2.h(peerId) >= 0);
+                TLRPC.User user = MessagesController.getInstance(this.currentAccount).getUser(Long.valueOf(peerId));
+                if ((user != null && user.bot) || UserObject.isDeleted(user)) {
+                    z = true;
+                }
+                if (z) {
+                    this.participants.remove(i3);
+                    this.participantsMap.l(peerId);
+                    i3--;
+                    size2--;
+                }
+                i3++;
+            }
+            try {
+                if (this.info.participants_count <= 200) {
+                    Collections.sort(arrayList, new gs0(this, ConnectionsManager.getInstance(this.currentAccount).getCurrentTime(), b));
+                }
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+        if (this.delayResults <= 0) {
+            this.loadingUsers = false;
+            this.firstLoaded = true;
+            if (this.flickerProgressRow == 1) {
+                itemCount = 1;
+            } else {
+                androidx.recyclerview.widget.i iVar = this.listViewAdapter;
+                itemCount = iVar != null ? iVar.getItemCount() - 1 : 0;
+            }
+            showItemsAnimated(itemCount);
+            if (this.participants.isEmpty()) {
+                this.showContacts = true;
+                fillContacts();
+            }
+        }
+        updateRows();
+        androidx.recyclerview.widget.i iVar2 = this.listViewAdapter;
+        if (iVar2 != null) {
+            iVar2.notifyDataSetChanged();
+            if (this.emptyView != null && this.listViewAdapter.getItemCount() == 0 && this.firstLoaded) {
+                this.emptyView.showProgress(false, true);
+            }
         }
     }
 }

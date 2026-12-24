@@ -115,7 +115,7 @@ public class ComposeDrawable extends Drawable {
         return PixelFormat.TRANSPARENT;
     }
 
-    private void invalidate() {
+    public void invalidate() {
         for (View view : views)
             view.invalidate();
         invalidateSelf();

@@ -33,6 +33,22 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 import java.util.ArrayList;
 import java.util.Set;
 import java.util.HashSet;
+import android.graphics.Rect;
+import android.text.SpannableStringBuilder;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.gs4;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.w65;
+import j..util.Objects;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.iv.RichEditText;
+import org.telegram.ui.iv.RichEditor;
 
 public class RichTableCell extends RichBlockCell implements Theme.Colorable, TextSelectionHelper.ArticleSelectableView {
 
@@ -1101,5 +1117,24 @@ public class RichTableCell extends RichBlockCell implements Theme.Colorable, Tex
         public boolean isClickable() {
             return false;
         }
+    }
+
+
+public static void e(org.telegram.ui.iv.RichTableCell p0, org.telegram.ui.iv.RichTableCellHost p1) {
+        p0.lambda$wireCellListeners$3(p1);
+    }
+
+
+    public /* synthetic */ void lambda$wireCellListeners$3(RichTableCellHost richTableCellHost) {
+        BlockRow blockRow;
+        TL_iv.pageTableCell pagetablecell = richTableCellHost.cell;
+        if (pagetablecell != null) {
+            TableModel.applyStyledText(pagetablecell, richTableCellHost.editText.getText());
+        }
+        Delegate delegate = this.delegate;
+        if (delegate == null || (blockRow = this.currentRow) == null) {
+            return;
+        }
+        delegate.onSpansChanged(blockRow);
     }
 }

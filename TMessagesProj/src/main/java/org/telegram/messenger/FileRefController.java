@@ -18,6 +18,15 @@ import org.telegram.ui.Stories.StoriesController;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import androidx.car.app.navigation.model.Maneuver;
+import org.telegram.ui.Opexgram.gj;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.ui1;
+import org.telegram.ui.Opexgram.x93;
+import java.util.Map;
+import org.telegram.messenger.FileRefController;
+import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.ui.Dictation.DictationAsr;
 
 public class FileRefController extends BaseController {
 
@@ -2392,5 +2401,15 @@ public class FileRefController extends BaseController {
 
         public /* synthetic */ void lambda$onRequestComplete$48(TLRPC.User user) {
         getMessagesController().putUser(user, false);
+    }
+
+
+public static void s(org.telegram.messenger.FileRefController p0, java.lang.String p1, java.lang.String p2, org.telegram.ui.Stories.StoriesController.BotPreview p3) {
+        p0.lambda$requestReferenceFromServer$0(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$requestReferenceFromServer$0(String str, String str2, StoriesController.BotPreview botPreview) {
+        onRequestComplete(str, str2, botPreview, null, true, false);
     }
 }

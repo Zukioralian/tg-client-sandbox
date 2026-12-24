@@ -113,6 +113,10 @@ import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.GramWalletTonConnect;
 import org.telegram.ui.Wallet.NavBottomSheet;
 import org.telegram.ui.Opexgram.tz;
+import j..util.Collection;
+import j..util.DesugarCollections;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 public class GramWalletTonConnect {
 
@@ -2162,5 +2166,119 @@ public static void V(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
         } catch (Exception e) {
             callback2.run(null, exception("prepare OAuth connect", e));
         }
+    }
+
+
+public static void l0(byte[] p0, org.telegram.messenger.Utilities.Callback p1, java.lang.String p2, org.telegram.messenger.Utilities.Callback p3) {
+        org.telegram.ui.Wallet.GramWalletTonConnect.lambda$decide$54(p0, p1, p2, p3);
+    }
+
+
+public static void c0(java.lang.String p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.tgnet.tl.TL_wallet.tonConnectSession p2, org.telegram.ui.Wallet.GramWalletTonConnect p3) {
+        p3.lambda$disconnectSessionOnUIThread$8(p2, p0, p1);
+    }
+
+
+public static void d(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegram.ui.Wallet.GramWalletTonConnect.ConnectRequest p1, org.telegram.messenger.Utilities.Callback p2, org.telegram.tgnet.tl.TL_wallet.tonConnectSession p3) {
+        p0.lambda$approveSessionOnUIThread$29(p1, p2, p3);
+    }
+
+
+public static void O(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p1, int p2, java.lang.Object p3, java.lang.String p4, org.telegram.ui.Wallet.GramWallet.SecretPhrase p5, org.telegram.messenger.Utilities.Callback p6) {
+        p0.lambda$respond$67(p1, p2, p3, p4, p5, p6);
+    }
+
+
+public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegram.ui.Wallet.GramWallet.SecretPhrase p1, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p2, org.telegram.messenger.Utilities.Callback p3) {
+        p0.lambda$signData$59(p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$disconnectSessionOnUIThread$11(Utilities.Callback callback, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
+        callback.run((tL_error == null && (bool instanceof TLRPC.TL_boolTrue)) ? null : rpc("closeSession", tL_error));
+    }
+
+
+    public static /* synthetic */ void lambda$decide$54(byte[] bArr, Utilities.Callback callback, String str, Utilities.Callback callback2) {
+        if (bArr == null) {
+            callback.run(str);
+        } else {
+            callback2.run(bArr);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$disconnectSessionOnUIThread$8(TL_wallet.tonConnectSession tonconnectsession, String str, Utilities.Callback callback) {
+        if (this.disconnecting.remove(Long.valueOf(tonconnectsession.id))) {
+            if (str == null) {
+                Collection.EL.removeIf(this.sessions, new wa2(tonconnectsession, (byte) 1));
+                this.wallet.notifyUpdate();
+            }
+            callback.run(str);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$approveSessionOnUIThread$29(ConnectRequest connectRequest, Utilities.Callback callback, TL_wallet.tonConnectSession tonconnectsession) {
+        String address = this.wallet.getAddress();
+        byte[] publicKey = this.wallet.getPublicKey();
+        byte[] bArr = publicKey == null ? null : (byte[]) publicKey.clone();
+        k72 k72Var = new k72(connectRequest, callback, (byte) 3);
+        if (address == null || bArr == null) {
+            k72Var.run("Wallet is not ready");
+        } else {
+            this.wallet.getSecretPhrase(true, false, new va2(this, (Object) k72Var, (TLObject) tonconnectsession, address, bArr, (Object) connectRequest, (byte) 1));
+        }
+    }
+
+
+    public /* synthetic */ void lambda$respond$67(Pending pending, int i, Object obj, String str, GramWallet.SecretPhrase secretPhrase, Utilities.Callback callback) {
+        String exception;
+        JSONObject jSONObject;
+        JSONObject put;
+        try {
+            JSONObject put2 = new JSONObject().put("id", pending.appRequestId);
+            if (i < 0) {
+                put2.put("result", obj);
+            } else {
+                if (str == null) {
+                    str = "Could not complete request";
+                }
+                put2.put("error", protocolError(i, str));
+            }
+            put = new JSONObject().put("body", WalletEngine2.tonConnectCrypto(secretPhrase, pending.session, pending.address, pending.publicKey, new JSONObject().put("encrypt", put2)).getString("body")).put("traceId", pending.traceId).put("disconnect", i < 0 && "disconnect".equals(pending.method));
+        } catch (Exception e) {
+            exception = exception("encrypt response", e);
+            jSONObject = null;
+        }
+        if (!MessagesController.getMainSettings(this.currentAccount).edit().putString(key(pending.session.id, pending.messageId), put.toString()).commit()) {
+            throw new IllegalStateException("Could not save TON Connect response");
+        }
+        jSONObject = put;
+        exception = null;
+        AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) jSONObject, (Object) callback, exception, (Object) pending, (byte) 21));
+    }
+
+
+    public /* synthetic */ void lambda$signData$59(GramWallet.SecretPhrase secretPhrase, Pending pending, Utilities.Callback callback) {
+        GramWallet.SecretPhrase secretPhrase2;
+        String exception;
+        JSONObject jSONObject;
+        try {
+            secretPhrase2 = secretPhrase;
+        } catch (Exception e) {
+            e = e;
+            secretPhrase2 = secretPhrase;
+        }
+        try {
+            jSONObject = WalletEngine2.signData(secretPhrase2, pending.session, pending.address, pending.publicKey, new JSONObject(pending.data), manifestHost(pending.session.manifest.url), this.connections.getCurrentTime());
+            exception = null;
+        } catch (Exception e2) {
+            e = e2;
+            exception = exception("sign data", e);
+            jSONObject = null;
+            AndroidUtilities.runOnUIThread(new dw(this, pending, secretPhrase2, callback, jSONObject, exception, (byte) 9));
+        }
+        AndroidUtilities.runOnUIThread(new dw(this, pending, secretPhrase2, callback, jSONObject, exception, (byte) 9));
     }
 }

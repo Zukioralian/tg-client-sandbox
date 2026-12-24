@@ -46,6 +46,13 @@ import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Cells.GraySectionCell;
 import org.telegram.ui.Cells.GroupCallTextCell;
 import org.telegram.ui.Cells.GroupCallUserCell;
+import android.view.ViewGroup;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.x4;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.AnimationProperties;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class UsersAlertBase extends BottomSheet {
 
@@ -249,7 +256,18 @@ public class UsersAlertBase extends BottomSheet {
         public void closeSearch() {
             AndroidUtilities.hideKeyboard(searchEditText);
         }
+    
+
+public static boolean m(org.telegram.ui.Components.UsersAlertBase.SearchField p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
+        return p0.lambda$new$0(p1, p2, p3);
     }
+
+
+    public void lambda$new$0() {
+        AndroidUtilities.hideKeyboard(this.searchView.searchEditText);
+        super.lambda$new$0();
+    }
+}
 
     protected void onSearchViewTouched(MotionEvent ev, EditTextBoldCursor searchEditText) {
 

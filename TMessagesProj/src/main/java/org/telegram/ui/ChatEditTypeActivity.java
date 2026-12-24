@@ -109,6 +109,8 @@ import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.ActionBar.SimpleActionBar;
 import org.telegram.ui.ChangeUsernameActivity;
 import org.telegram.ui.ChatEditTypeActivity;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 public class ChatEditTypeActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1785,5 +1787,39 @@ public static void o(org.telegram.ui.ChatEditTypeActivity p0, org.telegram.tgnet
             return;
         }
         loadAdminedChannels();
+    }
+
+
+public static void k(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.ChatEditTypeActivity p2, boolean p3) {
+        p2.lambda$generateLink$25(p1, p0, p3);
+    }
+
+
+    public /* synthetic */ void lambda$generateLink$25(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+        if (tL_error == null) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported = (TLRPC.TL_chatInviteExported) tLObject;
+            this.invite = tL_chatInviteExported;
+            TLRPC.ChatFull chatFull = this.info;
+            if (chatFull != null) {
+                chatFull.exported_invite = tL_chatInviteExported;
+            }
+            if (z) {
+                if (getParentActivity() == null) {
+                    return;
+                }
+                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+                builder.setMessage(LocaleController.getString(R.string.RevokeAlertNewLink));
+                builder.setTitle(LocaleController.getString(R.string.RevokeLink));
+                builder.setNegativeButton(LocaleController.getString(R.string.OK), null);
+                showDialog(builder.create());
+            }
+        }
+        this.loadingInvite = false;
+        LinkActionView linkActionView = this.permanentLinkView;
+        if (linkActionView != null) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = this.invite;
+            linkActionView.setLink(tL_chatInviteExported2 != null ? tL_chatInviteExported2.link : null);
+            this.permanentLinkView.loadUsers(this.invite, this.chatId);
+        }
     }
 }

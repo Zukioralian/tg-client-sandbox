@@ -128,6 +128,9 @@ import org.telegram.ui.ChannelMonetizationLayout;
 import org.telegram.ui.Charts.data.ChartData;
 import org.telegram.ui.StatisticActivity;
 import org.telegram.ui.Opexgram.hd0;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implements Theme.Colorable {
 
@@ -2111,7 +2114,12 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
                 page.onClick(item, view, position, x, y);
             }
 
-        }
+        
+
+public static void a(org.telegram.ui.ChannelMonetizationLayout.ChannelTransactionsView.Page p0, java.util.ArrayList p1, org.telegram.ui.Components.UniversalAdapter p2) {
+        p0.fillItems(p1, p2);
+    }
+}
 
     }
 

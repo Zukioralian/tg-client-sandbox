@@ -76,6 +76,33 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.PhotoAlbumPickerActivity;
 
 import java.util.ArrayList;
+import android.app.Activity;
+import android.graphics.BitmapShader;
+import android.graphics.Matrix;
+import android.graphics.Rect;
+import android.graphics.Shader;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.cu;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.di;
+import org.telegram.ui.Opexgram.ls;
+import org.telegram.ui.Opexgram.m7;
+import org.telegram.ui.Opexgram.ni3;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oh4;
+import org.telegram.ui.Opexgram.pw3;
+import org.telegram.ui.Opexgram.qe5;
+import org.telegram.ui.Opexgram.rq5;
+import org.telegram.ui.Opexgram.s19;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.ui.Opexgram.xm2;
+import org.telegram.ui.Opexgram.yk7;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.QrShare.QrScanOverlay;
 
 /**
  * The QR scanner of the QR screen, opened like the story camera: the scan button swells a little, then stretches over
@@ -1063,5 +1090,16 @@ public final class QrScanOverlay extends FrameLayout {
         public /* synthetic */ void lambda$animate$5(ValueAnimator valueAnimator) {
         this.progress = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         applyProgress();
+    }
+
+
+public static void e(org.telegram.ui.QrShare.QrScanOverlay p0, org.telegram.messenger.camera.CameraView p1) {
+        p0.lambda$startCamera$6(p1);
+    }
+
+
+    public /* synthetic */ void lambda$startCamera$6(CameraView cameraView) {
+        cameraView.animate().alpha(1.0f).setDuration(180L).start();
+        startScanning();
     }
 }

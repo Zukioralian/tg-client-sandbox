@@ -2110,7 +2110,7 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
 
     private MessageSendPreview messageSendPreview;
 
-    private boolean onSendLongClick(View view) {
+    public boolean onSendLongClick(View view) {
         if (chatActivity == null || editingMessageObject != null) return false;
         if (chatActivity.isInScheduleMode()) return false;
         if (!listView.hasAnyText()) return false;

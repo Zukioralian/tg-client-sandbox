@@ -285,6 +285,10 @@ import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.vi;
 import org.telegram.ui.Opexgram.wi;
 import org.telegram.ui.Opexgram.zi;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.R.style;
 
 public class ArticleViewer extends IArticleViewer implements NotificationCenter.NotificationCenterDelegate {
 
@@ -7727,7 +7731,15 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
             updateRows();
             super.notifyItemRangeRemoved(positionStart, itemCount);
         }
-    }
+    
+
+        public /* synthetic */ void lambda$new$0(int i, int[] iArr, int[] iArr2) {
+            this.fullHeight = i;
+            this.itemHeights = iArr;
+            this.sumItemHeights = iArr2;
+            ArticleViewer.this.updatePages();
+        }
+}
 
     public static class BlockVideoCellState {
         long playFrom;
@@ -15791,7 +15803,15 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                 ThemeBind.backgroundColor(errorContainer, Theme.key_iv_background, ArticleViewer.this.getResourcesProvider());
             }
         }
-    }
+    
+
+        public /* synthetic */ void lambda$createErrorContainer$5(View view) {
+            BotWebViewContainer.MyWebView webView = this.webViewContainer.getWebView();
+            if (webView != null) {
+                webView.reload();
+            }
+        }
+}
 
     public class CachedWeb extends BottomSheetTabs.WebTabData {
 
@@ -17704,5 +17724,15 @@ public static void V(org.telegram.ui.ArticleViewer.BlockChannelCell p0, int p1, 
         MessagesStorage messagesStorage = MessagesStorage.getInstance(i);
         long j = chat.id;
         messagesStorage.updateDialogsWithDeletedMessages(-j, j, new ArrayList<>(), null);
+    }
+
+
+public void lambda$setParentActivity$28(int p0) {
+        this.goBack(p0);
+    }
+
+
+public void lambda$setParentActivity$29(int p0) {
+        this.goBack(p0);
     }
 }

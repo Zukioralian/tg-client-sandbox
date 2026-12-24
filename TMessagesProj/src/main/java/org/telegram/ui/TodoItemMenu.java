@@ -110,6 +110,10 @@ import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.AnimatedEmojiSpan;
 import org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController;
 import org.telegram.ui.TodoItemMenu;
+import j..util.Objects;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.R.style;
 
 public class TodoItemMenu extends Dialog {
 
@@ -1063,5 +1067,22 @@ public static void n(org.telegram.ui.TodoItemMenu p0, org.telegram.messenger.Uti
             z = false;
         }
         dismiss(z);
+    }
+
+
+public static void k(org.telegram.ui.TodoItemMenu p0, org.telegram.ui.ChatActivity p1, org.telegram.tgnet.TLRPC.MessageMedia p2, java.util.ArrayList p3, boolean p4, int p5) {
+        p0.lambda$setCell$6(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$setCell$6(ChatActivity chatActivity, TLRPC.MessageMedia messageMedia, ArrayList arrayList, boolean z, int i) {
+        if (messageMedia instanceof TLRPC.TL_messageMediaToDo) {
+            TLRPC.MessageMedia messageMedia2 = this.messageObject.messageOwner.media;
+            if (messageMedia2 instanceof TLRPC.TL_messageMediaToDo) {
+                ((TLRPC.TL_messageMediaToDo) messageMedia).completions = ((TLRPC.TL_messageMediaToDo) messageMedia2).completions;
+            }
+        }
+        this.messageObject.messageOwner.media = messageMedia;
+        chatActivity.getSendMessagesHelper().editMessage(this.messageObject, null, null, null, null, null, null, false, false, null);
     }
 }

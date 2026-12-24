@@ -99,6 +99,9 @@ import java.util.Iterator;
 import org.telegram.ui.Adapters.DialogsSearchAdapter;
 import org.telegram.ui.Adapters.FiltersView;
 import org.telegram.ui.Adapters.SearchAdapterHelper;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 
@@ -3030,5 +3033,24 @@ public static void z(org.telegram.ui.Adapters.DialogsSearchAdapter p0, long p1) 
         } catch (Exception e) {
             FileLog.e(e);
         }
+    }
+
+
+public static void e(org.telegram.ui.Adapters.DialogsSearchAdapter p0, boolean p1, org.telegram.ui.Cells.GraySectionCell p2, org.telegram.ui.Adapters.DialogsSearchAdapter.Filter p3) {
+        p0.lambda$onBindViewHolder$35(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$onBindViewHolder$35(boolean z, GraySectionCell graySectionCell, Filter filter) {
+        if (z) {
+            return;
+        }
+        this.currentMessagesFilter = filter;
+        graySectionCell.setRightText(getFilterFromString(filter));
+        graySectionCell.setRightTextMargin(6);
+        this.searchResultMessages.clear();
+        this.forceLoadingMessages = true;
+        notifyDataSetChanged();
+        loadMoreSearchMessages();
     }
 }

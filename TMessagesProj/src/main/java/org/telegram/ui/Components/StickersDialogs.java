@@ -50,6 +50,12 @@ import org.telegram.ui.Opexgram.y9;
 import org.telegram.ui.Opexgram.ya;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarMenuSubItem;
+import org.telegram.ui.Opexgram.ck5;
+import org.telegram.ui.Opexgram.oc;
+import org.telegram.ui.Opexgram.u65;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.R.style;
 
 public class StickersDialogs {
     private static int getThemedColor(int key, Theme.ResourcesProvider resourcesProvider) {
@@ -341,5 +347,44 @@ public static void b(org.telegram.ui.Components.EditTextBoldCursor p0, org.teleg
             ((ChatActivity) baseFragment).openAttachMenuForCreatingSticker();
             ContentPreviewViewer.getInstance().setStickerSetForCustomSticker(tL_messages_stickerSet);
         }
+    }
+
+
+public static void d(org.telegram.ui.ActionBar.AlertDialog p0, int p1, org.telegram.tgnet.TLRPC.Document p2, java.lang.Object p3, org.telegram.tgnet.TLRPC.TL_stickers_addStickerToSet p4, org.telegram.tgnet.TLObject p5, org.telegram.tgnet.TLRPC.TL_error p6) {
+        org.telegram.ui.Components.StickersDialogs.lambda$openStickerPickerDialog$9(p0, p1, p2, p3, p4, p5, p6);
+    }
+
+
+public static void f(java.lang.Runnable p0, org.telegram.tgnet.TLRPC.StickerSet p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        org.telegram.ui.Components.StickersDialogs.lambda$showDeleteForEveryOneDialog$7(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$openStickerPickerDialog$9(AlertDialog alertDialog, TLObject tLObject, int i, TLRPC.Document document, TLRPC.TL_error tL_error, Object obj, TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet) {
+        alertDialog.dismiss();
+        if (tLObject instanceof TLRPC.TL_messages_stickerSet) {
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject;
+            MediaDataController.getInstance(i).putStickerSet(tL_messages_stickerSet);
+            if (!MediaDataController.getInstance(i).isStickerPackInstalled(tL_messages_stickerSet.set.id)) {
+                MediaDataController.getInstance(i).toggleStickerSet(null, tLObject, 2, null, false, false);
+            }
+            AndroidUtilities.runOnUIThread(new c16(tL_messages_stickerSet, document, (byte) 10), 250L);
+            return;
+        }
+        if (tL_error != null) {
+            if (FileRefController.isFileRefError(tL_error.text)) {
+                FileRefController.getInstance(i).requestReference(obj, tL_stickers_addStickerToSet);
+            } else {
+                BulletinFactory.showError(tL_error);
+            }
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$showDeleteForEveryOneDialog$7(Runnable runnable, TLRPC.StickerSet stickerSet, AlertDialog alertDialog, int i) {
+        runnable.run();
+        TLRPC.TL_stickers_deleteStickerSet tL_stickers_deleteStickerSet = new TLRPC.TL_stickers_deleteStickerSet();
+        tL_stickers_deleteStickerSet.stickerset = MediaDataController.getInputStickerSet(stickerSet);
+        ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(tL_stickers_deleteStickerSet, new u65((byte) 7));
     }
 }

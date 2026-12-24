@@ -116,7 +116,7 @@ public final class ar1 {
                 Pattern.compile("^(\\d{2}):(\\d{2}):(\\d{2})$");
                 Pattern.compile("^(\\d{4}):(\\d{2}):(\\d{2})\\s(\\d{2}):(\\d{2}):(\\d{2})$");
                 Pattern.compile("^(\\d{4})-(\\d{2})-(\\d{2})\\s(\\d{2}):(\\d{2}):(\\d{2})$");
-                return;
+                break;
             }
             K[i] = new HashMap();
             L[i] = new HashMap();

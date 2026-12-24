@@ -59,6 +59,25 @@ import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import java.io.File;
 import org.telegram.ui.Opexgram.el0;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.TextWatcher;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.gt1;
+import org.telegram.ui.Opexgram.ht1;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.tk0;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.messenger.DispatchQueue2;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.ChatAttachAlert;
+import org.telegram.ui.Components.ChatAttachAlertContactsLayout;
+import org.telegram.ui.Components.RecyclerListView;
 
 @SuppressLint("ViewConstructor")
 public class ChatAttachAlertContactsLayout extends ChatAttachAlert.AttachAlertLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
@@ -1211,7 +1230,25 @@ public class ChatAttachAlertContactsLayout extends ChatAttachAlert.AttachAlertLa
             super.notifyDataSetChanged();
             updateEmptyView();
         }
+    
+
+public static void a(org.telegram.ui.Components.ChatAttachAlertContactsLayout.ShareSearchAdapter p0, int p1, java.util.ArrayList p2, java.util.ArrayList p3) {
+        p0.lambda$updateSearchResults$3(p1, p2, p3);
     }
+
+
+        public /* synthetic */ void lambda$updateSearchResults$3(int i, ArrayList arrayList, ArrayList arrayList2) {
+            if (i != this.lastSearchId) {
+                return;
+            }
+            if (i != -1 && ChatAttachAlertContactsLayout.this.listView.getAdapter() != ChatAttachAlertContactsLayout.this.searchAdapter) {
+                ChatAttachAlertContactsLayout.this.listView.setAdapter(ChatAttachAlertContactsLayout.this.searchAdapter);
+            }
+            this.searchResult = arrayList;
+            this.searchResultNames = arrayList2;
+            notifyDataSetChanged();
+        }
+}
 
     @Override
     public void onFactorChanged(int id, float factor, float fraction, FactorAnimator callee) {

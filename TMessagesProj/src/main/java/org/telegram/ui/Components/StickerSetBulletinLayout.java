@@ -28,6 +28,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
 import java.util.ArrayList;
+import org.telegram.ui.Components.Bulletin;
 
 @SuppressLint("ViewConstructor")
 public class StickerSetBulletinLayout extends Bulletin.TwoLineLayout {
@@ -230,6 +231,32 @@ public class StickerSetBulletinLayout extends Bulletin.TwoLineLayout {
                 titleTextView.setText(LocaleController.getString(R.string.RemovedFromRecent));
                 subtitleTextView.setVisibility(ViewPagerFixed.GONE);
                 break;
+        }
+    }
+
+
+public static void f(android.content.Context p0) {
+        org.telegram.ui.Components.StickerSetBulletinLayout.lambda$new$1(p0);
+    }
+
+
+public static void g(android.content.Context p0) {
+        org.telegram.ui.Components.StickerSetBulletinLayout.lambda$new$0(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$new$1(Context context) {
+        Activity findActivity = AndroidUtilities.findActivity(context);
+        if (findActivity instanceof LaunchActivity) {
+            ((LaunchActivity) findActivity).lambda$runLinkRequest$105(new PremiumPreviewFragment(LimitReachedBottomSheet.limitTypeToServerString(9)));
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$new$0(Context context) {
+        Activity findActivity = AndroidUtilities.findActivity(context);
+        if (findActivity instanceof LaunchActivity) {
+            ((LaunchActivity) findActivity).lambda$runLinkRequest$105(new PremiumPreviewFragment(LimitReachedBottomSheet.limitTypeToServerString(10)));
         }
     }
 }

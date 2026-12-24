@@ -63,6 +63,11 @@ import org.telegram.ui.Opexgram.ui1;
 import org.telegram.ui.Opexgram.xu0;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.LinkActionView;
+import org.telegram.ui.Opexgram.y5;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.R.style;
 
 public class LinkActionView extends LinearLayout {
 
@@ -662,5 +667,29 @@ public static void l(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
 
     public /* synthetic */ void lambda$loadUsers$12(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ui1((Object) this, (Object) tL_chatInviteExported, (Object) tL_error, (Object) tLObject, (byte) 21));
+    }
+
+
+public static void c(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_chatInviteExported p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Components.LinkActionView p3) {
+        p3.lambda$loadUsers$11(p1, p2, p0);
+    }
+
+
+    public /* synthetic */ void lambda$loadUsers$11(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_error tL_error, TLObject tLObject) {
+        this.loadingImporters = false;
+        this.loadedInviteLink = tL_chatInviteExported.link;
+        if (tL_error == null) {
+            TLRPC.TL_messages_chatInviteImporters tL_messages_chatInviteImporters = (TLRPC.TL_messages_chatInviteImporters) tLObject;
+            ArrayList<TLRPC.User> arrayList = tL_chatInviteExported.importers;
+            if (arrayList == null) {
+                arrayList = new ArrayList<>(3);
+                tL_chatInviteExported.importers = arrayList;
+            }
+            arrayList.clear();
+            for (int i = 0; i < tL_messages_chatInviteImporters.users.size(); i++) {
+                tL_chatInviteExported.importers.addAll(tL_messages_chatInviteImporters.users);
+            }
+            setUsers(tL_chatInviteExported.usage, tL_chatInviteExported.importers, true);
+        }
     }
 }

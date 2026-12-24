@@ -133,7 +133,7 @@ import org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet;
 import org.telegram.ui.Gifts.AuctionBidSheet;
 import org.telegram.ui.Gifts.SendGiftSheet;
 import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
-import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet$GiftTier;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 
 public class SendGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate, GiftAuctionController.OnAuctionUpdateListener {
 

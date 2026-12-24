@@ -174,6 +174,11 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.Reactions.CustomEmojiReactionsWindow;
 import org.telegram.ui.Components.ReactionsContainerLayout;
 import org.telegram.ui.SelectAnimatedEmojiDialog;
+import org.telegram.ui.Opexgram.zi;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.R.style;
 
 public class SelectAnimatedEmojiDialog extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -6873,5 +6878,26 @@ public static void F(org.telegram.ui.SelectAnimatedEmojiDialog p0, java.lang.Str
             this.stickersSearchResult.addAll((ArrayList) obj);
         }
         this.searchAdapter.updateRows(!z2);
+    }
+
+
+public static void h(java.util.LinkedHashSet p0, java.lang.Runnable p1, java.util.ArrayList p2, java.lang.String p3) {
+        org.telegram.ui.SelectAnimatedEmojiDialog.lambda$search$15(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$search$15(LinkedHashSet linkedHashSet, Runnable runnable, ArrayList arrayList, String str) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            try {
+                if (!((MediaDataController.KeywordResult) arrayList.get(i)).emoji.startsWith("animated_")) {
+                    String fixEmoji = Emoji.fixEmoji(((MediaDataController.KeywordResult) arrayList.get(i)).emoji);
+                    if (Emoji.getEmojiDrawable(fixEmoji) != null) {
+                        linkedHashSet.add(fixEmoji);
+                    }
+                }
+            } catch (Exception unused) {
+            }
+        }
+        runnable.run();
     }
 }

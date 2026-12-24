@@ -352,6 +352,10 @@ import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.zj0;
 import org.telegram.ui.Opexgram.sj0;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.R.style;
 
 public class ChatActivityEnterView extends FrameLayout implements
     NotificationCenter.NotificationCenterDelegate,
@@ -3031,7 +3035,18 @@ public class ChatActivityEnterView extends FrameLayout implements
                 return true;
             }
         }
+    
+
+public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsView p0) {
+        p0.lambda$onTouchEvent$4();
     }
+
+
+        public /* synthetic */ void lambda$onTouchEvent$4() {
+            ChatActivityEnterView.this.moveToSendStateRunnable = null;
+            ChatActivityEnterView.this.updateRecordInterface(1, true);
+        }
+}
 
     private float scale;
     private float controlsScale;
@@ -21858,5 +21873,33 @@ public static boolean a(org.telegram.ui.Components.ChatActivityEnterView p0, org
         if (editTextCaption != null) {
             editTextCaption.setText("");
         }
+    }
+
+
+public static void D0(org.telegram.ui.Components.ChatActivityEnterView p0, java.lang.String p1, java.lang.Runnable p2, boolean p3) {
+        p0.lambda$voiceLiveApply$87(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$voiceLiveApply$87(String str, Runnable runnable, boolean z) {
+        EditTextCaption editTextCaption;
+        Editable text;
+        if (this.destroyed || (editTextCaption = this.messageEditText) == null || (text = editTextCaption.getText()) == null) {
+            return;
+        }
+        int length = text.length();
+        String str2 = ((length <= 0 || Character.isWhitespace(text.charAt(length + (-1)))) ? "" : " ") + str;
+        this.voiceLiveClipHidden = true;
+        this.voiceLiveClipPending = false;
+        text.insert(length, str2);
+        this.messageEditText.setSelection(text.length());
+        if (runnable != null) {
+            runnable.run();
+            return;
+        }
+        if (z) {
+            openKeyboard();
+        }
+        AndroidUtilities.runOnUIThread(new aj0(this, (byte) 25), 420L);
     }
 }

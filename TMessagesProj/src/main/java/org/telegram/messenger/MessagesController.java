@@ -235,6 +235,9 @@ import org.telegram.ui.Opexgram.tp3;
 import org.telegram.ui.ActionBar.MonetAccentHelper;
 import org.telegram.ui.Opexgram.gw3;
 import org.telegram.ui.Opexgram.w70;
+import j..util.DesugarArrays;
+import j..util.DesugarCollections;
+import j..util.function.Consumer.CC;
 
 public class MessagesController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -9525,7 +9528,7 @@ public class MessagesController extends BaseController implements NotificationCe
         editor.apply();
     }
 
-    private void removePromoDialog() {
+    public void removePromoDialog() {
         if (promoDialog == null) {
             return;
         }
@@ -25559,5 +25562,25 @@ public static void m8(org.telegram.messenger.MessagesController p0, java.lang.St
         }
         getFileLoader().uploadFile(str2, false, true, 67108864);
         getFileLoader().uploadFile(str, false, true, 16777216);
+    }
+
+
+    public /* synthetic */ void lambda$requestContactToken$500(Utilities.Callback callback, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (!(tLObject instanceof TLRPC.TL_exportedContactToken)) {
+            this.requestingContactToken = false;
+        } else {
+            this.cachedContactToken = (TLRPC.TL_exportedContactToken) tLObject;
+            AndroidUtilities.runOnUIThread(new to3(this, callback, (byte) 20), Math.max(0L, j - (System.currentTimeMillis() - j2)));
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$performLogout$338(TLObject tLObject) {
+        if (tLObject instanceof TLRPC.TL_auth_loggedOut) {
+            TLRPC.TL_auth_loggedOut tL_auth_loggedOut = (TLRPC.TL_auth_loggedOut) tLObject;
+            if (tL_auth_loggedOut.future_auth_token != null) {
+                AuthTokensHelper.addLogOutToken(tL_auth_loggedOut);
+            }
+        }
     }
 }

@@ -378,6 +378,9 @@ import org.telegram.ui.Opexgram.zg1;
 import org.telegram.ui.Opexgram.rg1;
 import org.telegram.ui.Opexgram.vg1;
 import org.telegram.ui.Opexgram.pq0;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class DialogsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, FloatingDebugProvider, FactorAnimator.Target, MainTabsActivity.TabFragmentDelegate {
     private final int ADDITIONAL_LIST_HEIGHT_DP = Build.VERSION.SDK_INT >= 31 ? 48 : 0;
@@ -7524,7 +7527,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         AndroidUtilities.runOnUIThread(this::createSearchViewPager, 200);
     }
 
-    private void showArchiveHelp() {
+    public void showArchiveHelp() {
         getContactsController().loadGlobalPrivacySetting();
         BottomSheet[] bottomSheet = new BottomSheet[1];
         ArchiveHelp archiveHelp = new ArchiveHelp(getContext(), currentAccount, getResourceProvider(), () -> {
@@ -15874,5 +15877,10 @@ public static void y1(org.telegram.ui.DialogsActivity p0, boolean p1) {
                 }
             }
         }, getResourceProvider());
+    }
+
+
+public static void g1(android.content.Context p0) {
+        org.telegram.ui.DialogsActivity.lambda$createView$4(p0);
     }
 }

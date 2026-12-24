@@ -35,7 +35,6 @@ public final class ho4 extends pp4 {
                         go4 cell = e[j];
                         boolean selected = j == idx;
                         cell.n = selected;
-                        cell.c.set(selected, false);
                         cell.invalidate();
                     }
                     if (h != null) {

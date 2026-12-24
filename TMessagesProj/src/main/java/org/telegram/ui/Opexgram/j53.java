@@ -1,5 +1,7 @@
 package org.telegram.ui.Opexgram;
 
+import org.telegram.messenger.R;
+
 import org.telegram.messenger.AndroidUtilities;
 import android.content.Context;
 import android.graphics.Rect;
@@ -11,7 +13,7 @@ import androidx.appcompat.R;
 import androidx.appcompat.widget.ActionBarContextView;
 import java.lang.reflect.Method;
 
-public class j53 implements vj4, b54 {
+public class j53 implements vj4, b54, lh, i63 {
     public static final Object c = new Object();
     public static j53 d;
 
@@ -229,5 +231,18 @@ public class j53 implements vj4, b54 {
         return mw6.i(view, originalTopInset != contentTopInset
                 ? insets.f(insets.b(), contentTopInset, insets.c(), insets.a())
                 : insets);
+    }
+
+    @Override
+    public void c(int i) {
+    }
+
+    @Override
+    public void j(int i) {
+    }
+
+    @Override
+    public Object b(Object obj, Object obj2) {
+        return ((f42) this.b).apply(obj2);
     }
 }

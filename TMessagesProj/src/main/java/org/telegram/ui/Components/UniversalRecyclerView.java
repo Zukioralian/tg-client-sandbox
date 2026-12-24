@@ -31,6 +31,16 @@ import org.telegram.ui.Cells.TextInfoPrivacyCell;
 import org.telegram.ui.iv.RichEditor;
 
 import java.util.ArrayList;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.hn2;
+import org.telegram.ui.Opexgram.mn2;
+import org.telegram.ui.Opexgram.op4;
+import org.telegram.ui.Opexgram.or6;
+import org.telegram.ui.Opexgram.ub2;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.yc1;
+import java.util.HashSet;
+import org.telegram.ui.Components.UniversalRecyclerView;
 
 public class UniversalRecyclerView extends RecyclerListView {
 
@@ -464,5 +474,19 @@ public class UniversalRecyclerView extends RecyclerListView {
             padding, roundRadius,
             topPadding
         );
+    }
+
+
+public static void j0(org.telegram.ui.Components.UniversalRecyclerView p0, org.telegram.messenger.Utilities.Callback5 p1, android.view.View p2, int p3, float p4, float p5) {
+        p0.lambda$new$0(p1, p2, p3, p4, p5);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(Utilities.Callback5 callback5, View view, int i, float f, float f2) {
+        UItem item = this.adapter.getItem(i);
+        if (item == null) {
+            return;
+        }
+        callback5.mo4run(item, view, Integer.valueOf(i), Float.valueOf(f), Float.valueOf(f2));
     }
 }

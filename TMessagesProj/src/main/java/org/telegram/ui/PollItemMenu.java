@@ -118,7 +118,7 @@ import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.AnimatedEmojiSpan;
 import org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController;
 import org.telegram.ui.PollItemMenu;
-import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 
 public class PollItemMenu extends Dialog {
 

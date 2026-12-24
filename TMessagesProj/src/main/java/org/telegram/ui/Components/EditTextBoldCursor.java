@@ -1389,7 +1389,7 @@ public class EditTextBoldCursor extends EditTextEffects {
         }
     }
 
-    protected Theme.ResourcesProvider getResourcesProvider() {
+    public Theme.ResourcesProvider getResourcesProvider() {
         return null;
     }
 

@@ -126,6 +126,7 @@ import org.telegram.tgnet.TLObject;
 import org.webrtc.MediaStreamTrack;
 import org.telegram.messenger.R;
 import org.telegram.ui.Opexgram.rp3;
+import j..util.Comparator.CC;
 
 public class NotificationsController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -6898,11 +6899,11 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
         TLRPC.Message message2;
         boolean z;
         NotificationsController notificationsController = this;
-        notificationsController.pushDialogs.b();
+        notificationsController.pushDialogs.clear();
         notificationsController.pushMessages.clear();
-        notificationsController.pushMessagesDict.b();
+        notificationsController.pushMessagesDict.clear();
         notificationsController.storyPushMessages.clear();
-        notificationsController.storyPushMessagesDict.b();
+        notificationsController.storyPushMessagesDict.clear();
         boolean z2 = false;
         notificationsController.total_unread_count = 0;
         notificationsController.personalCount = 0;
@@ -6924,7 +6925,7 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
                             j3 = j6;
                             j2 = j3;
                         }
-                        SparseArray sparseArray = (SparseArray) notificationsController.pushMessagesDict.f(j3);
+                        SparseArray sparseArray = (SparseArray) notificationsController.pushMessagesDict.get(j3);
                         if (sparseArray == null || sparseArray.indexOfKey(message3.id) < 0) {
                             MessageObject messageObject2 = new MessageObject(notificationsController.currentAccount, message3, z2, z2);
                             if (notificationsController.isPersonalMessage(messageObject2)) {
@@ -6965,13 +6966,13 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
                                 if (j8 != notificationsController.openedDialogId || !ApplicationLoader.isScreenOn) {
                                     if (sparseArray == null) {
                                         sparseArray = new SparseArray();
-                                        notificationsController.pushMessagesDict.k(j5, sparseArray);
+                                        notificationsController.pushMessagesDict.put(j5, sparseArray);
                                     }
                                     sparseArray.put(message2.id, messageObject2);
                                     notificationsController.appendMessage(messageObject2);
                                     if (dialogId != j8) {
-                                        Integer num = (Integer) notificationsController.pushDialogsOverrideMention.f(dialogId);
-                                        notificationsController.pushDialogsOverrideMention.k(dialogId, Integer.valueOf(num == null ? 1 : num.intValue() + 1));
+                                        Integer num = (Integer) notificationsController.pushDialogsOverrideMention.get(dialogId);
+                                        notificationsController.pushDialogsOverrideMention.put(dialogId, Integer.valueOf(num == null ? 1 : num.intValue() + 1));
                                     }
                                 }
                             }
@@ -7014,7 +7015,7 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
             if (isGlobalNotificationsEnabled2) {
                 Integer num2 = (Integer) m33Var.n(i5);
                 int intValue = num2.intValue();
-                notificationsController.pushDialogs.k(j10, num2);
+                notificationsController.pushDialogs.put(j10, num2);
                 if (!notificationsController.getMessagesController().isCommunity(j10)) {
                     boolean isForum = notificationsController.getMessagesController().isForum(j10);
                     int i6 = notificationsController.total_unread_count;
@@ -7033,7 +7034,7 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
             for (int i7 = 0; i7 < arrayList2.size(); i7++) {
                 MessageObject messageObject3 = (MessageObject) arrayList2.get(i7);
                 int id = messageObject3.getId();
-                if (notificationsController.pushMessagesDict.h(id) < 0) {
+                if (notificationsController.pushMessagesDict.indexOfKey(id) < 0) {
                     if (notificationsController.isPersonalMessage(messageObject3)) {
                         notificationsController.personalCount++;
                     }
@@ -7060,21 +7061,21 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
                                 long j12 = messageObject.messageOwner.peer_id.channel_id;
                                 j = j12 != j9 ? -j12 : j9;
                             }
-                            SparseArray sparseArray2 = (SparseArray) notificationsController.pushMessagesDict.f(j);
+                            SparseArray sparseArray2 = (SparseArray) notificationsController.pushMessagesDict.get(j);
                             if (sparseArray2 == null) {
                                 sparseArray2 = new SparseArray();
-                                notificationsController.pushMessagesDict.k(j, sparseArray2);
+                                notificationsController.pushMessagesDict.put(j, sparseArray2);
                             }
                             sparseArray2.put(id, messageObject);
                         } else if (j11 != j9) {
-                            notificationsController.fcmRandomMessagesDict.k(j11, messageObject);
+                            notificationsController.fcmRandomMessagesDict.put(j11, messageObject);
                         }
                         notificationsController.appendMessage(messageObject);
                         if (dialogId2 != fromChatId) {
-                            Integer num3 = (Integer) notificationsController.pushDialogsOverrideMention.f(dialogId2);
-                            notificationsController.pushDialogsOverrideMention.k(dialogId2, Integer.valueOf(num3 == null ? 1 : num3.intValue() + 1));
+                            Integer num3 = (Integer) notificationsController.pushDialogsOverrideMention.get(dialogId2);
+                            notificationsController.pushDialogsOverrideMention.put(dialogId2, Integer.valueOf(num3 == null ? 1 : num3.intValue() + 1));
                         }
-                        Integer num4 = (Integer) notificationsController.pushDialogs.f(fromChatId);
+                        Integer num4 = (Integer) notificationsController.pushDialogs.get(fromChatId);
                         int intValue2 = num4 != null ? num4.intValue() + 1 : 1;
                         if (!notificationsController.getMessagesController().isCommunity(fromChatId)) {
                             if (notificationsController.getMessagesController().isForum(fromChatId)) {
@@ -7089,7 +7090,7 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
                                 notificationsController.total_unread_count += intValue2;
                             }
                         }
-                        notificationsController.pushDialogs.k(fromChatId, Integer.valueOf(intValue2));
+                        notificationsController.pushDialogs.put(fromChatId, Integer.valueOf(intValue2));
                     }
                 }
             }
@@ -7099,20 +7100,56 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
             while (it.hasNext()) {
                 StoryNotification storyNotification = (StoryNotification) it.next();
                 long j13 = storyNotification.dialogId;
-                StoryNotification storyNotification2 = (StoryNotification) notificationsController.storyPushMessagesDict.f(j13);
+                StoryNotification storyNotification2 = (StoryNotification) notificationsController.storyPushMessagesDict.get(j13);
                 if (storyNotification2 != null) {
                     storyNotification2.dateByIds.putAll(storyNotification.dateByIds);
                 } else {
                     notificationsController.storyPushMessages.add(storyNotification);
-                    notificationsController.storyPushMessagesDict.k(j13, storyNotification);
+                    notificationsController.storyPushMessagesDict.put(j13, storyNotification);
                 }
             }
             Collections.sort(notificationsController.storyPushMessages, Comparator$CC.comparingLong(new gc((byte) 3)));
         }
-        AndroidUtilities.runOnUIThread(new h34(notificationsController, notificationsController.pushDialogs.m(), (byte) 7));
+        AndroidUtilities.runOnUIThread(new h34(notificationsController, notificationsController.pushDialogs.size(), (byte) 7));
         notificationsController.showOrUpdateNotification(SystemClock.elapsedRealtime() / 1000 < 60);
         if (notificationsController.showBadgeNumber) {
             notificationsController.setBadge(notificationsController.getTotalAllUnreadCount());
         }
+    }
+
+
+    public /* synthetic */ void lambda$removeDeletedHisoryFromNotifications$12(ArrayList arrayList) {
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            this.popupMessages.remove(arrayList.get(i));
+        }
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.pushMessagesUpdated, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$processDialogsUpdateRead$29(ArrayList arrayList) {
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            this.popupMessages.remove(arrayList.get(i));
+        }
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.pushMessagesUpdated, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$removeDeletedMessagesFromNotifications$9(ArrayList arrayList) {
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            this.popupMessages.remove(arrayList.get(i));
+        }
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.pushMessagesUpdated, new Object[0]);
+    }
+
+
+    public /* synthetic */ void lambda$processReadMessages$21(ArrayList arrayList) {
+        int size = arrayList.size();
+        for (int i = 0; i < size; i++) {
+            this.popupMessages.remove(arrayList.get(i));
+        }
+        NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.pushMessagesUpdated, new Object[0]);
     }
 }

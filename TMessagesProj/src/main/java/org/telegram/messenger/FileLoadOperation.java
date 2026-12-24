@@ -110,7 +110,7 @@ public class FileLoadOperation {
         return false;
     }
 
-    protected static class RequestInfo {
+    public static class RequestInfo {
         public int requestToken;
         public long requestStartTime;
         public int chunkSize;

@@ -206,7 +206,7 @@ public final class wj4 extends FrameLayout implements Theme.Colorable {
     }
 
     @Override
-    public final void addColorKeys(HashSet<String> hashSet) {
+    public final void addColorKeys(HashSet<Integer> hashSet) {
     }
 
     public int getPreviewHeight() {

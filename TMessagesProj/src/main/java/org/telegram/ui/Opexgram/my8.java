@@ -266,7 +266,7 @@ public abstract class my8 {
                     c = c3;
                     int i8 = i2 + 5;
                     int i9 = i2 + 6;
-                    at4.a(path, f21, f22, fArr[i8], fArr[i9], fArr[i2], fArr[i2 + 1], fArr[i2 + 2], fArr[i2 + 3] != 0.0f ? 1 : i6, fArr[i2 + 4] != 0.0f ? 1 : i6);
+                    at4.a(path, f21, f22, fArr[i8], fArr[i9], fArr[i2], fArr[i2 + 1], fArr[i2 + 2], fArr[i2 + 3] != 0.0f, fArr[i2 + 4] != 0.0f);
                     f13 = fArr[i8];
                     f = fArr[i9];
                     f14 = f;
@@ -522,7 +522,7 @@ public abstract class my8 {
                     c = c3;
                     float f44 = f20;
                     i3 = i5;
-                    at4.a(path, f43, f44, f38, f39, f40, f41, f42, z, fArr[i2 + 4] != 0.0f ? 1 : i6);
+                    at4.a(path, f43, f44, f38, f39, f40, f41, f42, z, fArr[i2 + 4] != 0.0f);
                     f2 = f43 + fArr[i35];
                     f = f44 + fArr[i36];
                     f13 = f2;

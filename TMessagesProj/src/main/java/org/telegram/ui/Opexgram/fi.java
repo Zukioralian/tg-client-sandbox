@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import java.util.Iterator;
 import android.app.Notification;
 import android.app.NotificationManager;
 import android.app.RemoteInput;
@@ -191,7 +192,7 @@ public abstract class fi {
             ek2Var = wj2Var.c();
             wj2Var.b = ek2Var;
         }
-        tr6 it = ek2Var.iterator();
+        Iterator it = ek2Var.iterator();
         while (it.hasNext()) {
             Integer num = (Integer) it.next();
             int intValue = num.intValue();

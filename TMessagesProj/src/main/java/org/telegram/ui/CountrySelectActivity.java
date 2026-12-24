@@ -64,6 +64,16 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.js0;
+import org.telegram.ui.Opexgram.mm;
+import org.telegram.ui.Opexgram.nz;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.yz4;
+import java.util.Iterator;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 public class CountrySelectActivity extends BaseFragment {
 
@@ -544,7 +554,63 @@ public class CountrySelectActivity extends BaseFragment {
         public int getItemViewType(int i) {
             return 0;
         }
+    
+
+public static void b(org.telegram.ui.CountrySelectActivity.CountrySearchAdapter p0, java.lang.String p1) {
+        p0.lambda$processSearch$0(p1);
     }
+
+
+public static void a(org.telegram.ui.CountrySelectActivity.CountrySearchAdapter p0, java.util.ArrayList p1) {
+        p0.lambda$updateSearchResults$1(p1);
+    }
+
+
+        public /* synthetic */ void lambda$processSearch$0(String str) {
+            String lowerCase = str.trim().toLowerCase();
+            if (lowerCase.length() == 0) {
+                updateSearchResults(new ArrayList<>());
+                return;
+            }
+            String translitSafe = AndroidUtilities.translitSafe(lowerCase);
+            ArrayList<Country> arrayList = new ArrayList<>();
+            for (Country country : this.countryList) {
+                String str2 = country.name;
+                if (str2 == null) {
+                    str2 = "";
+                }
+                String lowerCase2 = str2.toLowerCase();
+                String lowerCase3 = AndroidUtilities.translitSafe(country.name).toLowerCase();
+                String str3 = country.defaultName;
+                if (str3 == null) {
+                    str3 = "";
+                }
+                String lowerCase4 = str3.toLowerCase();
+                String lowerCase5 = AndroidUtilities.translitSafe(country.defaultName).toLowerCase();
+                String str4 = country.code;
+                if (str4 == null) {
+                    str4 = "";
+                }
+                String j = TextUtils.isEmpty(str4) ? "" : yz4.j("+", str4);
+                if (lowerCase2.startsWith(lowerCase) || lowerCase2.contains(" ".concat(lowerCase)) || lowerCase3.startsWith(translitSafe) || of4.x(" ", translitSafe, lowerCase3) || lowerCase4.startsWith(lowerCase) || lowerCase4.contains(" ".concat(lowerCase)) || lowerCase5.startsWith(translitSafe) || of4.x(" ", translitSafe, lowerCase5) || str4.startsWith(lowerCase) || j.startsWith(lowerCase)) {
+                    arrayList.add(country);
+                }
+            }
+            updateSearchResults(arrayList);
+        }
+
+
+        public /* synthetic */ void lambda$updateSearchResults$1(ArrayList arrayList) {
+            if (CountrySelectActivity.this.searching) {
+                this.searchResult = arrayList;
+                if (CountrySelectActivity.this.searchWas && CountrySelectActivity.this.listView != null && CountrySelectActivity.this.listView.getAdapter() != CountrySelectActivity.this.searchListViewAdapter) {
+                    CountrySelectActivity.this.listView.setAdapter(CountrySelectActivity.this.searchListViewAdapter);
+                    CountrySelectActivity.this.listView.setFastScrollVisible(false);
+                }
+                notifyDataSetChanged();
+            }
+        }
+}
 
     private static TextSettingsCell createSettingsCell(Context context) {
         TextSettingsCell view = new TextSettingsCell(context);

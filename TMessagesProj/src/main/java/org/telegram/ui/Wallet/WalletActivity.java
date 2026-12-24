@@ -217,6 +217,11 @@ import org.telegram.ui.Opexgram.q70;
 import org.telegram.ui.Opexgram.q92;
 import org.telegram.ui.Opexgram.rh0;
 import org.telegram.ui.Opexgram.u07;
+import org.telegram.ui.Opexgram.ky6;
+import org.telegram.ui.Opexgram.tx6;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class WalletActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -5238,5 +5243,23 @@ public static void H(org.telegram.tgnet.TLRPC.User p0, org.telegram.tgnet.tl.TL_
             return;
         }
         safeLastFragment.presentFragment(user != null ? new WalletSendEnterAmount(user) : new WalletSendEnterAmount(wallettransactionpeeruser.address).setRecipientDomain(wallettransactionpeeruser.domain));
+    }
+
+
+    public static /* synthetic */ void lambda$openOnramp$47(Utilities.Callback callback, TL_toncenter.onrampSession onrampsession, TLRPC.TL_error tL_error) {
+        String str;
+        if (onrampsession == null || TextUtils.isEmpty(onrampsession.url)) {
+            if (tL_error == null || (str = tL_error.text) == null) {
+                str = "NO_SESSION";
+            }
+            callback.run(str);
+            return;
+        }
+        callback.run(null);
+        BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
+        if (safeLastFragment == null) {
+            return;
+        }
+        Browser.openUrl(safeLastFragment.getContext(), onrampsession.url);
     }
 }

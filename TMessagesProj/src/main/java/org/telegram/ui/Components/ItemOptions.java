@@ -96,6 +96,26 @@ import org.telegram.ui.Stories.recorder.HintView2;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.graphics.Rect;
+import android.graphics.Region;
+import org.telegram.ui.Opexgram.be2;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.ii;
+import org.telegram.ui.Opexgram.ne0;
+import org.telegram.ui.Opexgram.nu1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.rh0;
+import org.telegram.ui.Opexgram.vy4;
+import org.telegram.ui.Opexgram.xm2;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.id;
+import org.telegram.messenger.R.string;
+import org.telegram.ui.ActionBar.MenuOverlayHost;
+import org.telegram.ui.ActionBar.SimpleActionBarMenuOverlay;
+import org.telegram.ui.Components.AnimatedEmojiSpan;
+import org.telegram.ui.Components.BlurringShader;
+import org.telegram.ui.Components.MessagePreviewView;
 
 public class ItemOptions {
 
@@ -2861,7 +2881,27 @@ public class ItemOptions {
                 if (occlusionLayer >= 0) eraseOccluders(canvas, occlusionLayer, occlusion);
             }
         }
+    
+
+public static void a(org.telegram.ui.Components.ItemOptions.DimView p0, android.graphics.Bitmap p1, android.graphics.Bitmap p2) {
+        p0.lambda$new$0(p1, p2);
     }
+
+
+        public /* synthetic */ void lambda$new$0(Bitmap bitmap, Bitmap bitmap2) {
+            ItemOptions.this.scrimView.setAlpha(1.0f);
+            if (ItemOptions.this.blur) {
+                this.blurBitmap = bitmap;
+            }
+            if (ItemOptions.this.scrimBlur3SourceBitmap != null) {
+                ItemOptions.this.scrimBlur3SourceBitmap.setBitmap(bitmap2);
+                Blur3Utils.checkBitmapSourceMatrixScale(ItemOptions.this.scrimBlur3SourceBitmap, this);
+                if (ItemOptions.this.layout != null) {
+                    ItemOptions.this.layout.invalidate();
+                }
+            }
+        }
+}
 
     private BlurredBackgroundDrawable scrimGlass;
     private final RectF scrimGlassRect = new RectF();

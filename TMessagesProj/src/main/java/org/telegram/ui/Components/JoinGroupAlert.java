@@ -47,6 +47,15 @@ import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.ChatActivity;
 
 import androidx.core.widget.NestedScrollView;
+import android.content.DialogInterface;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.f60;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.r9;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.JoinGroupAlert;
 
 public class JoinGroupAlert extends BottomSheet {
 
@@ -519,6 +528,27 @@ public class JoinGroupAlert extends BottomSheet {
 
 
         public /* synthetic */ void lambda$new$0(View view) {
+        lambda$new$0();
+    }
+
+
+public static void l0(org.telegram.ui.Components.JoinGroupAlert p0, org.telegram.tgnet.TLRPC.TL_error p1, boolean p2, org.telegram.tgnet.TLRPC.TL_messages_importChatInvite p3) {
+        p0.lambda$new$6(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$new$6(TLRPC.TL_error tL_error, boolean z, TLRPC.TL_messages_importChatInvite tL_messages_importChatInvite) {
+        BaseFragment baseFragment = this.fragment;
+        if (baseFragment == null || baseFragment.getParentActivity() == null) {
+            return;
+        }
+        if (tL_error != null) {
+            if ("INVITE_REQUEST_SENT".equals(tL_error.text)) {
+                setOnDismissListener(new zo2(this, z, (byte) 1));
+            } else {
+                AlertsCreator.processError(this.currentAccount, tL_error, this.fragment, tL_messages_importChatInvite, new Object[0]);
+            }
+        }
         lambda$new$0();
     }
 }

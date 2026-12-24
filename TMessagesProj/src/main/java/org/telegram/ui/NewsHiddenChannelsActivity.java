@@ -46,6 +46,9 @@ import org.telegram.ui.ActionBar.ActionBarMenuItem;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.NewsHiddenChannelsActivity;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 /**
  * [NEWS-SETTINGS] The channels hidden from For you (feed.getHiddenChannels, newest first, paged by next_offset; the
@@ -392,5 +395,56 @@ public static void g(org.telegram.ui.NewsHiddenChannelsActivity p0, org.telegram
 
 public static void n(org.telegram.ui.NewsHiddenChannelsActivity p0, long p1, android.view.View p2) {
         p0.showRowMenu(p1, p2);
+    }
+
+
+public static void m(org.telegram.ui.NewsHiddenChannelsActivity p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, boolean p3) {
+        p0.lambda$load$0(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$load$0(String str, TLObject tLObject, boolean z) {
+        int i = 0;
+        this.requestId = 0;
+        this.loading = false;
+        if (TextUtils.equals(str, TextUtils.isEmpty(this.query) ? null : this.query)) {
+            if (!(tLObject instanceof TL_feed.HiddenChannels)) {
+                this.endReached = true;
+                return;
+            }
+            TL_feed.HiddenChannels hiddenChannels = (TL_feed.HiddenChannels) tLObject;
+            getMessagesController().putUsers(hiddenChannels.users, false);
+            getMessagesController().putChats(hiddenChannels.chats, false);
+            if (z) {
+                this.hidden.clear();
+            }
+            ArrayList<TL_feed.HiddenChannel> arrayList = hiddenChannels.items;
+            int size = arrayList.size();
+            while (i < size) {
+                TL_feed.HiddenChannel hiddenChannel = arrayList.get(i);
+                i++;
+                TLRPC.Peer peer = hiddenChannel.peer;
+                long j = peer == null ? 0L : -DialogObject.getPeerDialogId(peer);
+                if (j > 0 && !this.hidden.contains(Long.valueOf(j))) {
+                    this.hidden.add(Long.valueOf(j));
+                }
+            }
+            String str2 = hiddenChannels.next_offset;
+            this.nextOffset = str2;
+            boolean isEmpty = TextUtils.isEmpty(str2);
+            this.endReached = isEmpty;
+            this.loaded = true;
+            if (str == null) {
+                this.count = hiddenChannels.count;
+                if (z && isEmpty) {
+                    NewsSettings.setHiddenChannels(this.currentAccount, this.hidden);
+                }
+            }
+            UniversalRecyclerView universalRecyclerView = this.listView;
+            if (universalRecyclerView != null) {
+                universalRecyclerView.adapter.update(true);
+            }
+            updateSearchVisibility();
+        }
     }
 }

@@ -9,7 +9,7 @@ public final class xq1 {
     /* JADX WARN: Multi-variable type inference failed */
     public xq1(String str, int i, int i2) {
         this.b = str;
-        this.a = i;
+        this.a = (char) i;
         this.c = (byte) (i2);
         this.d = -1;
     }
@@ -17,7 +17,7 @@ public final class xq1 {
     /* JADX WARN: Multi-variable type inference failed */
     public xq1(String str, int i, int i2, int i3) {
         this.b = str;
-        this.a = i;
+        this.a = (char) i;
         this.c = (byte) (i2);
         this.d = i3;
     }

@@ -51,6 +51,19 @@ import java.io.FileOutputStream;
 import androidx.core.graphics.ColorUtils;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
+import android.graphics.RectF;
+import org.telegram.ui.Opexgram.bx6;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.e7;
+import org.telegram.ui.Opexgram.hx6;
+import org.telegram.ui.Opexgram.jq4;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.v84;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
 
 @TargetApi(21)
 public abstract class PrivateVideoPreviewDialog extends FrameLayout implements VoIPService.StateListener {
@@ -587,6 +600,23 @@ public abstract class PrivateVideoPreviewDialog extends FrameLayout implements V
             if (observer != null) {
                 super.unregisterDataSetObserver(observer);
             }
+        }
+    }
+
+
+public static void b(org.telegram.ui.Components.voip.PrivateVideoPreviewDialog p0, android.view.View p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view) {
+        if (this.isDismissed) {
+            return;
+        }
+        if (this.currentPage != 0 || !this.needScreencast) {
+            dismiss(false, true);
+        } else {
+            ((Activity) getContext()).startActivityForResult(((MediaProjectionManager) getContext().getSystemService("media_projection")).createScreenCaptureIntent(), 520);
         }
     }
 }

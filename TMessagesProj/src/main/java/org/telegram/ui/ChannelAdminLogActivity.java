@@ -191,7 +191,7 @@ import org.telegram.ui.Opexgram.ub0;
 import org.telegram.ui.Opexgram.v20;
 import org.telegram.ui.Opexgram.v95;
 import java.util.function.Function;
-import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.AvatarPreviewer;
 import org.telegram.ui.Cells.TextSelectionHelper;

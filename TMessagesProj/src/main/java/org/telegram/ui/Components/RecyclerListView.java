@@ -131,6 +131,10 @@ import org.telegram.ui.Components.GestureDetectorFixDoubleTap;
 import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.DialogsActivity;
+import org.telegram.ui.Opexgram.h30;
+import org.telegram.ui.Opexgram.oi7;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.id;
 
 @SuppressWarnings("JavaReflectionMemberAccess")
 public class RecyclerListView extends RecyclerView implements IBlur3Capture {
@@ -4576,5 +4580,20 @@ public static java.lang.Boolean m(android.view.View p0) {
         } catch (Exception unused) {
             return Boolean.FALSE;
         }
+    }
+
+
+public static void k(org.telegram.ui.Components.RecyclerListView p0, android.graphics.Canvas p1, java.lang.Float p2, java.lang.Float p3, java.lang.Float p4, java.lang.Float p5, java.lang.Float p6) {
+        p0.lambda$drawSectionsBackgroundsInternal$7(p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public /* synthetic */ void lambda$drawSectionsBackgroundsInternal$7(Canvas canvas, Float f, Float f2, Float f3, Float f4, Float f5) {
+        if (f2.floatValue() <= f.floatValue()) {
+            return;
+        }
+        RectF rectF = AndroidUtilities.rectTmp;
+        rectF.set(this.sectionsItemDecoration.padding + getPaddingLeft(), f.floatValue(), (getWidth() - this.sectionsItemDecoration.padding) - getPaddingRight(), f2.floatValue());
+        drawSectionBackgroundRect(canvas, rectF, f3.floatValue(), f4.floatValue(), f5.floatValue());
     }
 }

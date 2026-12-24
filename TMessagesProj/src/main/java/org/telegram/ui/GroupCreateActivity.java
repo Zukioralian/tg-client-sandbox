@@ -121,6 +121,10 @@ import org.telegram.ui.Opexgram.yz4;
 import java.util.WeakHashMap;
 import org.telegram.messenger.DispatchQueue2;
 import org.telegram.ui.Components.EditTextBoldCursor;
+import j..util.Objects;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class GroupCreateActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target, View.OnClickListener, WindowAnimatedInsetsProvider.Listener {
     private final int ADDITIONAL_LIST_HEIGHT_DP = Build.VERSION.SDK_INT >= 31 ? 48 : 0;
@@ -1712,7 +1716,21 @@ public class GroupCreateActivity extends BaseFragment implements NotificationCen
                 }
             });
         }
+    
+
+public static void e(org.telegram.ui.GroupCreateActivity.GroupCreateAdapter p0, android.view.View p1) {
+        p0.lambda$onBindViewHolder$1(p1);
     }
+
+
+        public /* synthetic */ void lambda$onBindViewHolder$1(View view) {
+            GroupCreateActivity.this.selectedPremium = null;
+            GroupCreateActivity.this.selectedContacts.b();
+            GroupCreateActivity.this.spansContainer.removeAllSpans(true);
+            GroupCreateActivity.this.checkVisibleRows();
+            GroupCreateActivity.this.updateEditTextHint();
+        }
+}
 
     @Override
     public ArrayList<ThemeDescription> getThemeDescriptions() {

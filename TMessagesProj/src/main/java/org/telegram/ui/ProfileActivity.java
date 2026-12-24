@@ -476,6 +476,11 @@ import org.telegram.ui.Opexgram.rh0;
 import org.telegram.ui.Opexgram.rp3;
 import org.telegram.ui.Opexgram.oi7;
 import org.telegram.ui.Opexgram.zi;
+import j..util.Comparator.CC;
+import j..util.Comparator.EL;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate {
 
@@ -11762,7 +11767,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         BulletinFactory.of(this).createSimpleBulletin(R.raw.info, accountAgeCreditsText(null)).show();
     }
 
-    private void lambda$loadAccountAge$59(org.telegram.ui.Opexgram.g74 age) {
+    public void lambda$loadAccountAge$59(org.telegram.ui.Opexgram.g74 age) {
         if (listAdapter == null || idRow < 0) {
             return;
         }
@@ -19309,5 +19314,26 @@ public static void q1(org.telegram.ui.ProfileActivity p0, boolean[] p1, java.uti
             openAvatar();
         }
         return false;
+    }
+
+
+public static void W1(org.telegram.ui.ProfileActivity p0, org.telegram.ui.Cells.CheckBoxCell[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$createView$26(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$createView$26(CheckBoxCell[] checkBoxCellArr, AlertDialog alertDialog, int i) {
+        TLRPC.TL_messages_reportReaction tL_messages_reportReaction = new TLRPC.TL_messages_reportReaction();
+        tL_messages_reportReaction.user_id = getMessagesController().getInputUser(this.userId);
+        tL_messages_reportReaction.peer = getMessagesController().getInputPeer(this.reportReactionFromDialogId);
+        tL_messages_reportReaction.id = this.reportReactionMessageId;
+        ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_reportReaction, new rp3((byte) 29));
+        CheckBoxCell checkBoxCell = checkBoxCellArr[0];
+        if (checkBoxCell != null && checkBoxCell.isChecked()) {
+            getMessagesController().deleteParticipantFromChat(-this.reportReactionFromDialogId, getMessagesController().getUser(Long.valueOf(this.userId)));
+        }
+        this.reportReactionMessageId = 0;
+        updateListAnimated(false);
+        BulletinFactory.of(this).createReportSent(this.resourcesProvider).show();
     }
 }

@@ -163,7 +163,7 @@ public class WalletTestPhraseFragment extends BaseFragment {
         return fragmentView;
     }
 
-    private void updateContinueButton() {
+    public void updateContinueButton() {
         if (continueButton == null) {
             return;
         }

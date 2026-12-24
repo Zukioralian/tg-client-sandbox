@@ -243,7 +243,10 @@ import org.telegram.ui.Opexgram.aw;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 import org.telegram.ui.Opexgram.pq0;
-import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 @SuppressWarnings("unchecked")
 public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, DialogCell.DialogCellDelegate, RecyclerListView.SectionContentAboveTop {
@@ -13570,5 +13573,32 @@ public static void K(org.telegram.ui.Components.SharedMediaLayout p0, long p1, o
 
     public /* synthetic */ void lambda$openDeleteStoriesAlbumAlert$73(long j, int i) {
         getStoriesController().removeAlbum(j, i);
+    }
+
+
+public static void q0(org.telegram.ui.Components.SharedMediaLayout p0, org.telegram.ui.Components.SharedMediaLayout.InternalListView p1, android.graphics.Canvas p2, android.graphics.RectF p3, java.lang.Float p4, java.lang.Float p5, java.lang.Float p6) {
+        p0.lambda$updatePageBackground$71(p1, p2, p3, p4, p5, p6);
+    }
+
+
+public static void b(org.telegram.ui.Components.SharedMediaLayout p0, org.telegram.tgnet.TLRPC.User p1, boolean p2) {
+        p0.lambda$fillOptions$86(p1, p2);
+    }
+
+
+    public /* synthetic */ void lambda$updatePageBackground$71(RecyclerListView recyclerListView, Canvas canvas, RectF rectF, Float f, Float f2, Float f3) {
+        this.pagesBackground.drawCard(canvas, recyclerListView, rectF, f.floatValue(), f2.floatValue(), f3.floatValue());
+    }
+
+
+    public /* synthetic */ void lambda$fillOptions$86(TLRPC.User user, boolean z) {
+        this.profileActivity.finishFragment();
+        BaseFragment baseFragment = this.profileActivity;
+        if (baseFragment instanceof NotificationCenter.NotificationCenterDelegate) {
+            baseFragment.getNotificationCenter().removeObserver((NotificationCenter.NotificationCenterDelegate) this.profileActivity, NotificationCenter.closeChats);
+        }
+        this.profileActivity.getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.closeChats, new Object[0]);
+        this.profileActivity.getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.needDeleteDialog, Long.valueOf(this.dialog_id), user, null, Boolean.valueOf(z));
+        this.profileActivity.getMessagesController().setSavedViewAs(false);
     }
 }

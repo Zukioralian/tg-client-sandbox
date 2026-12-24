@@ -68,6 +68,30 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.ui.Opexgram.in4;
+import android.graphics.Outline;
+import android.view.VelocityTracker;
+import android.view.ViewOutlineProvider;
+import org.telegram.ui.Opexgram.a25;
+import org.telegram.ui.Opexgram.at5;
+import org.telegram.ui.Opexgram.cw0;
+import org.telegram.ui.Opexgram.fw6;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.m95;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.of4;
+import org.telegram.ui.Opexgram.oi7;
+import org.telegram.ui.Opexgram.oj1;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.yc1;
+import org.telegram.ui.Opexgram.zy;
+import j..util.Objects;
+import java.util.WeakHashMap;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.ui.Components.ItemOptions;
+import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.ui.Components.TopicsSidePanel;
 
 /**
  * The topics as a panel that slides in from the right, over the chat it pushes aside: the sidebar, apart from the
@@ -1578,5 +1602,16 @@ public class TopicsSidePanel extends FrameLayout implements NotificationCenter.N
         }
         this.searchField.clearFocus();
         close();
+    }
+
+
+public static boolean e(org.telegram.ui.Components.TopicsSidePanel p0, org.telegram.ui.Components.TopicsSidePanel.Delegate p1, android.view.View p2, int p3) {
+        return p0.lambda$new$4(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ boolean lambda$new$4(Delegate delegate, View view, int i) {
+        TLRPC.TL_forumTopic tL_forumTopic = this.adapter.items.get(i).topic;
+        return (tL_forumTopic == null || delegate == null || !delegate.onTopicLongClick(tL_forumTopic, view)) ? false : true;
     }
 }

@@ -280,4 +280,73 @@ public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6, zs1,
         bq2.j(yz4.j("Attempted to create decoder for unsupported MIME type: ", str));
         return null;
     }
+
+
+    public static boolean q(int i, byte[] bArr) {
+        int i2;
+        int i3 = 0;
+        while (true) {
+            if (i3 >= i) {
+                break;
+            }
+            if (bArr[i3] >= 0) {
+                i3++;
+            } else {
+                while (i3 < i) {
+                    int i4 = i3 + 1;
+                    i2 = bArr[i3];
+                    if (i2 < 0) {
+                        if (i2 >= -32) {
+                            if (i2 >= -16) {
+                                if (i4 < i - 2) {
+                                    int i5 = i3 + 2;
+                                    int i6 = bArr[i4];
+                                    if (i6 <= -65) {
+                                        if ((((i6 + 112) + (i2 << 28)) >> 30) == 0) {
+                                            int i7 = i3 + 3;
+                                            if (bArr[i5] <= 65471) {
+                                                i3 += 4;
+                                                if (bArr[i7] > 65471) {
+                                                }
+                                            }
+                                        }
+                                    }
+                                    i2 = -1;
+                                    break;
+                                }
+                                i2 = ir9.a(bArr, i4, i);
+                                break;
+                            }
+                            if (i4 < i - 1) {
+                                int i8 = i3 + 2;
+                                char c2 = bArr[i4];
+                                if (c2 <= 65471 && ((i2 != -32 || c2 >= 65440) && (i2 != -19 || c2 < 65440))) {
+                                    i3 += 3;
+                                    if (bArr[i8] > 65471) {
+                                    }
+                                }
+                                i2 = -1;
+                                break;
+                            }
+                            i2 = ir9.a(bArr, i4, i);
+                            break;
+                        }
+                        if (i4 < i) {
+                            if (i2 >= -62) {
+                                i3 += 2;
+                                if (bArr[i4] > 65471) {
+                                }
+                            }
+                            i2 = -1;
+                            break;
+                        }
+                        break;
+                    }
+                    i3 = i4;
+                }
+            }
+        }
+        i2 = 0;
+        return i2 == 0;
+    }
 }

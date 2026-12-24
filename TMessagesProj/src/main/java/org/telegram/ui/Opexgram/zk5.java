@@ -23,7 +23,7 @@ public abstract class zk5 extends IntentService {
     private final Intent assistantGoServiceIntent;
     private yk5 assistantGoVerificationServiceConnection;
     private final long connectionTimeout;
-    private final boolean dbg;
+    public final boolean dbg;
     private final Intent gsaServiceIntent;
     private yk5 searchActionVerificationServiceConnection;
 

@@ -54,7 +54,7 @@ public final class y91 extends qb6 implements j42 {
             this.c = zv1Var2;
             this.a = aa5Var2;
             this.b = (byte) 1;
-            Integer num = new Integer(((AtomicInteger) b2.b.b).incrementAndGet());
+            Object num = Integer.valueOf(((AtomicInteger) b2.b.b).incrementAndGet());
             if (num != c31Var) {
                 zv1Var = zv1Var2;
                 obj = num;

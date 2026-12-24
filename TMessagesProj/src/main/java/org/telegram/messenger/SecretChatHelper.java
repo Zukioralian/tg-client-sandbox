@@ -2353,4 +2353,23 @@ public static void o(org.telegram.messenger.SecretChatHelper p0, org.telegram.tg
         tL_messages_requestEncryption.random_id = Utilities.random.nextInt();
         getConnectionsManager().sendRequest(tL_messages_requestEncryption, new w70(this, context, alertDialog, bArr, user, (byte) 9), 2);
     }
+
+
+    public /* synthetic */ void lambda$resendMessages$14(ArrayList arrayList) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            MessageObject messageObject = new MessageObject(this.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
+            messageObject.resendAsIs = true;
+            getSendMessagesHelper().retrySendMessage(messageObject, true, 0L);
+        }
+    }
+
+
+    public /* synthetic */ void lambda$processPendingEncMessages$0(ArrayList arrayList) {
+        for (int i = 0; i < arrayList.size(); i++) {
+            MessageObject messageObject = (MessageObject) getMessagesController().dialogMessagesByRandomIds.f(((Long) arrayList.get(i)).longValue());
+            if (messageObject != null) {
+                messageObject.deleted = true;
+            }
+        }
+    }
 }

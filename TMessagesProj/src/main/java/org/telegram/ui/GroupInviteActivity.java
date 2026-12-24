@@ -43,6 +43,13 @@ import org.telegram.ui.Components.RecyclerListView;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.rr1;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.TLObject;
 
 public class GroupInviteActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -364,5 +371,29 @@ public class GroupInviteActivity extends BaseFragment implements NotificationCen
         keys.add(Theme.key_actionBarDefaultIcon);
         keys.add(Theme.key_actionBarDefault);
         keys.add(Theme.key_windowBackgroundWhite);
+    }
+
+
+public static void e(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.ui.GroupInviteActivity p2, boolean p3) {
+        p2.lambda$generateLink$2(p1, p0, p3);
+    }
+
+
+    public /* synthetic */ void lambda$generateLink$2(TLRPC.TL_error tL_error, TLObject tLObject, boolean z) {
+        if (tL_error == null) {
+            this.invite = (TLRPC.TL_chatInviteExported) tLObject;
+            if (z) {
+                if (getParentActivity() == null) {
+                    return;
+                }
+                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+                builder.setMessage(LocaleController.getString(R.string.RevokeAlertNewLink));
+                builder.setTitle(LocaleController.getString(R.string.RevokeLink));
+                builder.setNegativeButton(LocaleController.getString(R.string.OK), null);
+                showDialog(builder.create());
+            }
+        }
+        this.loading = false;
+        this.listAdapter.notifyDataSetChanged();
     }
 }

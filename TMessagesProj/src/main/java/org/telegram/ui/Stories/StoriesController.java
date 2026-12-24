@@ -117,6 +117,8 @@ import org.telegram.ui.Opexgram.u65;
 import org.telegram.ui.Opexgram.pq0;
 import org.telegram.ui.Opexgram.s16;
 import org.telegram.ui.Opexgram.w66;
+import j..util.Comparator.CC;
+import org.telegram.messenger.R.string;
 
 public class StoriesController {
 
@@ -2622,7 +2624,30 @@ public class StoriesController {
         public boolean isCloseFriends() {
             return isCloseFriends;
         }
+    
+
+public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0, long p1, org.telegram.tgnet.tl.TL_stories.StoryItem p2) {
+        p0.lambda$sendUploadedRequest$5(p1, p2);
     }
+
+
+        public /* synthetic */ void lambda$sendUploadedRequest$5(long j, TL_stories.StoryItem storyItem) {
+            this.entryDestroyed = true;
+            if (this.entry.isError) {
+                StoriesController.this.getDraftsController().delete(this.entry);
+            }
+            StoryEntry storyEntry = this.entry;
+            storyEntry.isError = false;
+            storyEntry.error = null;
+            if (!storyEntry.isEditingCover) {
+                StoriesController.this.getDraftsController().saveForEdit(this.entry, j, storyItem);
+            }
+            if (this.edit) {
+                return;
+            }
+            StoriesController.this.invalidateStoryLimit();
+        }
+}
 
     private final LongSparseArray<StoriesCollections> storiesCollections = new LongSparseArray<>();
 

@@ -244,7 +244,7 @@ public final class fx3 implements xs1 {
                 r52 r52Var = new r52();
                 bx3 e = ax3Var.e(1969517665);
                 if (e != null) {
-                    tu3Var2 = z30.k(e, (i12 & t90.AUDIO_CONTENT_BUFFER_SIZE) != 0 ? 1 : i);
+                    tu3Var2 = z30.k(e, (i12 & t90.AUDIO_CONTENT_BUFFER_SIZE) != 0);
                     r52Var.b(tu3Var2);
                 } else {
                     tu3Var2 = null;
@@ -366,7 +366,7 @@ public final class fx3 implements xs1 {
                                 ex3Var = ex3Var3;
                             } else {
                                 int min = Math.min(z7 ? gm6Var3.b : iArr.length, 20);
-                                wy8.p(j6 != -9223372036854775807L ? 1 : i);
+                                wy8.p(j6 != -9223372036854775807L);
                                 i3 = i22;
                                 ex3Var = ex3Var3;
                                 long min2 = Math.min(j6, 10000000L);

@@ -233,7 +233,7 @@ public abstract class o74 {
         request.b(user);
         return d(request, (result, error) -> {
             if (callback != null) {
-                callback.d(result == null ? null : result.c, error);
+                callback.d(result == null ? null : (String) result.c, error);
             }
         });
     }

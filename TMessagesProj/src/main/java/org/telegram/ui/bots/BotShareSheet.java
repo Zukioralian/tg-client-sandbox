@@ -80,7 +80,7 @@ import org.telegram.ui.bots.BotShareSheet;
 import org.telegram.ui.Opexgram.g10;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 import org.telegram.ui.Opexgram.j10;
-import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 
 public class BotShareSheet extends BottomSheetWithRecyclerListView {
 

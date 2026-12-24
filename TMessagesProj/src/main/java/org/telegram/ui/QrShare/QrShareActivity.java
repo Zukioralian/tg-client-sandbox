@@ -87,6 +87,9 @@ import org.telegram.ui.QrShare.QrScanOverlay;
 import org.telegram.ui.QrShare.QrShareActivity;
 import org.telegram.ui.QrShare.QrShareServer;
 import org.telegram.ui.QrShare.QrShareView;
+import j..util.function.Consumer.CC;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 /**
  * The QR code of a user or a chat (args "user_id" / "chat_id"): the iOS "share QR" screen with "Remove message fee".
@@ -1227,5 +1230,48 @@ public static void q() {
 
         public /* synthetic */ void lambda$onCustomTransitionAnimation$9(ValueAnimator valueAnimator) {
         this.view.setReveal(((Float) valueAnimator.getAnimatedValue()).floatValue());
+    }
+
+
+public static void n(org.telegram.ui.QrShare.QrShareActivity p0, org.telegram.ui.QrShare.QrEmojiPanel.Tabs p1, android.graphics.Canvas p2, float p3, float p4, float p5, float p6) {
+        p0.lambda$styleEmojiTabs$11(p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public void lambda$styleEmojiTabs$11(Canvas canvas, View view, float f, float f2, float f3, float f4) {
+        if (this.emojiGrid == null || this.view == null) {
+            return;
+        }
+        RectF rectF = this.stripCut;
+        int i = this.stripRimOut;
+        rectF.set(i + f, this.stripInsetTop + f2, f3 - i, f4 - this.stripInsetBottom);
+        canvas.save();
+        this.stripClip.rewind();
+        Path path = this.stripClip;
+        RectF rectF2 = this.stripCut;
+        path.addRoundRect(rectF2, rectF2.height() / 2.0f, this.stripCut.height() / 2.0f, Path.Direction.CW);
+        canvas.clipPath(this.stripClip);
+        view.getLocationOnScreen(this.stripLoc);
+        this.view.getLocationOnScreen(this.qrLoc2);
+        float max = Math.max(0.01f, view.getScaleX());
+        canvas.translate(f, f2);
+        float f5 = 1.0f / max;
+        canvas.scale(f5, f5);
+        RectF rectF3 = this.stripGlassRect;
+        RectF rectF4 = this.stripCut;
+        rectF3.set((rectF4.left - f) * max, (rectF4.top - f2) * max, (rectF4.right - f) * max, (rectF4.bottom - f2) * max);
+        QrShareView qrShareView = this.view;
+        int i2 = this.stripLoc[0];
+        int[] iArr = this.qrLoc2;
+        qrShareView.drawSheetGlass(canvas, i2 - iArr[0], r7[1] - iArr[1], this.stripGlassRect);
+        canvas.restore();
+        Paint paint = this.stripTintPaint;
+        if (paint == null) {
+            paint = new Paint(1);
+            this.stripTintPaint = paint;
+        }
+        paint.setColor(this.view.islandTint());
+        RectF rectF5 = this.stripCut;
+        canvas.drawRoundRect(rectF5, rectF5.height() / 2.0f, this.stripCut.height() / 2.0f, this.stripTintPaint);
     }
 }

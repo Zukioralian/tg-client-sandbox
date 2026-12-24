@@ -92,6 +92,25 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Locale;
 import java.util.StringTokenizer;
+import android.graphics.drawable.Drawable;
+import android.util.Property;
+import org.telegram.ui.Opexgram.b9;
+import org.telegram.ui.Opexgram.d10;
+import org.telegram.ui.Opexgram.q95;
+import org.telegram.ui.Opexgram.s80;
+import org.telegram.ui.Opexgram.tk0;
+import org.telegram.ui.Opexgram.v95;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x93;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.ui.ActionBar.BaseFragment;
+import org.telegram.ui.ActionBar.SimpleActionBarMenuItem;
+import org.telegram.ui.Components.ChatAttachAlert;
+import org.telegram.ui.Components.ChatAttachAlertDocumentLayout;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLayout {
 
@@ -2342,7 +2361,67 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
             position[0] = 0;
             position[1] = 0;
         }
+    
+
+public static void d(org.telegram.ui.Components.ChatAttachAlertDocumentLayout.SearchAdapter p0, java.lang.String p1, boolean p2, java.util.ArrayList p3) {
+        p0.lambda$search$0(p1, p2, p3);
     }
+
+
+public static void g(org.telegram.ui.Components.ChatAttachAlertDocumentLayout.SearchAdapter p0, java.lang.String p1) {
+        p0.lambda$search$1(p1);
+    }
+
+
+        public /* synthetic */ void lambda$search$0(String str, boolean z, ArrayList arrayList) {
+            String lowerCase = str.trim().toLowerCase();
+            if (lowerCase.length() == 0) {
+                updateSearchResults(new ArrayList<>(), str);
+                return;
+            }
+            String translitString = LocaleController.getInstance().getTranslitString(lowerCase);
+            if (lowerCase.equals(translitString) || translitString.length() == 0) {
+                translitString = null;
+            }
+            int i = (translitString != null ? 1 : 0) + 1;
+            String[] strArr = new String[i];
+            strArr[0] = lowerCase;
+            if (translitString != null) {
+                strArr[1] = translitString;
+            }
+            ArrayList<ListItem> arrayList2 = new ArrayList<>();
+            if (!z) {
+                for (int i2 = 0; i2 < arrayList.size(); i2++) {
+                    ListItem listItem = (ListItem) arrayList.get(i2);
+                    File file = listItem.file;
+                    if (file != null && !file.isDirectory()) {
+                        int i3 = 0;
+                        while (true) {
+                            if (i3 < i) {
+                                String str2 = strArr[i3];
+                                String str3 = listItem.title;
+                                if (str3 != null ? str3.toLowerCase().contains(str2) : false) {
+                                    arrayList2.add(listItem);
+                                    break;
+                                }
+                                i3++;
+                            }
+                        }
+                    }
+                }
+            }
+            updateSearchResults(arrayList2, str);
+        }
+
+
+        public /* synthetic */ void lambda$search$1(String str) {
+            ArrayList arrayList = new ArrayList(ChatAttachAlertDocumentLayout.this.listAdapter.items);
+            if (ChatAttachAlertDocumentLayout.this.listAdapter.history.isEmpty()) {
+                arrayList.addAll(0, ChatAttachAlertDocumentLayout.this.listAdapter.recentItems);
+            }
+            Utilities.searchQueue.postRunnable(new b9((Object) this, (Object) str, !this.currentSearchFilters.isEmpty(), (Object) arrayList, (byte) 8));
+        }
+}
 
     @Override
     public ArrayList<ThemeDescription> getThemeDescriptions() {

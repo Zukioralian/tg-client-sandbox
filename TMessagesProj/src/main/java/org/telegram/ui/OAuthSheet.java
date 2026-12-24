@@ -90,6 +90,9 @@ import org.telegram.ui.OAuthSheet;
 import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.oc;
 import org.telegram.ui.Opexgram.q92;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class OAuthSheet {
 
@@ -920,5 +923,22 @@ public static void z(org.telegram.ui.Stories.recorder.ButtonWithCounterView p0, 
         } else {
             showMatchCodeSheet(context, i, tL_urlAuthResultRequest.match_codes, tL_urlAuthResultRequest.domain, new k72(strArr, runnable, (byte) 12), true, new wq2((byte) 17), baseFragment.getResourceProvider());
         }
+    }
+
+
+public static void c(android.content.Context p0) {
+        org.telegram.ui.OAuthSheet.lambda$handle$0(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$handle$0(Context context) {
+        Activity findActivity = AndroidUtilities.findActivity(context);
+        if (findActivity == null) {
+            findActivity = LaunchActivity.instance;
+        }
+        if (findActivity == null || findActivity.isFinishing()) {
+            return;
+        }
+        findActivity.moveTaskToBack(true);
     }
 }

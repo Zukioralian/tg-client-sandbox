@@ -182,7 +182,7 @@ import org.telegram.ui.Opexgram.r62;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.ui.Opexgram.pq0;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {
@@ -11621,5 +11621,76 @@ public static void D(org.telegram.messenger.MediaDataController p0, int p1, bool
 
     public /* synthetic */ void lambda$loadStickers$91(int i, boolean z, Utilities.Callback callback) {
         loadStickers(i, false, z, false, callback);
+    }
+
+
+    public /* synthetic */ void lambda$getMediaCounts$129(int[] iArr, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        int i;
+        int i2;
+        for (int i3 = 0; i3 < iArr.length; i3++) {
+            if (iArr[i3] < 0) {
+                iArr[i3] = 0;
+            }
+        }
+        if (tLObject instanceof Vector) {
+            Vector vector = (Vector) tLObject;
+            int size = vector.objects.size();
+            for (int i4 = 0; i4 < size; i4++) {
+                TLRPC.TL_messages_searchCounter tL_messages_searchCounter = (TLRPC.TL_messages_searchCounter) vector.objects.get(i4);
+                TLRPC.MessagesFilter messagesFilter = tL_messages_searchCounter.filter;
+                if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotoVideo) {
+                    i2 = 0;
+                } else {
+                    if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterDocument) {
+                        i = 1;
+                    } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterRoundVoice) {
+                        i = 2;
+                    } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterUrl) {
+                        i = 3;
+                    } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterMusic) {
+                        i = 4;
+                    } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterGif) {
+                        i = 5;
+                    } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotos) {
+                        i = 6;
+                    } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterVideo) {
+                        i = 7;
+                    } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPoll) {
+                        i = 8;
+                    }
+                    i2 = i;
+                }
+                int i5 = tL_messages_searchCounter.count;
+                iArr[i2] = i5;
+                putMediaCountDatabase(j, j2, i2, i5);
+            }
+        }
+        AndroidUtilities.runOnUIThread(new va3(this, j, j2, iArr, (byte) 2));
+    }
+
+
+    public /* synthetic */ void lambda$loadPinnedMessageInternal$164(long j, long j2, TLRPC.TL_channels_getMessages tL_channels_getMessages, TLObject tLObject, TLRPC.TL_error tL_error) {
+        if (tL_error == null) {
+            TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+            removeEmptyMessages(messages_messages.messages);
+            if (!messages_messages.messages.isEmpty()) {
+                getMessagesController().getChat(Long.valueOf(j));
+                ImageLoader.saveMessagesThumbs(messages_messages.messages);
+                broadcastPinnedMessage(messages_messages.messages, messages_messages.users, messages_messages.chats, false, false);
+                getMessagesStorage().putUsersAndChats(messages_messages.users, messages_messages.chats, true, true);
+                savePinnedMessages(j2, messages_messages.messages);
+                return;
+            }
+        }
+        getMessagesStorage().updatePinnedMessages(j2, tL_channels_getMessages.id, false, -1, 0, false, null);
+    }
+
+
+    public static /* synthetic */ void lambda$searchStickerSets$251(Utilities.Callback callback, TLRPC.messages_FoundStickerSets messages_foundstickersets, TLRPC.TL_error tL_error) {
+        if (messages_foundstickersets instanceof TLRPC.TL_messages_foundStickerSets) {
+            callback.run(((TLRPC.TL_messages_foundStickerSets) messages_foundstickersets).sets);
+        } else {
+            callback.run(new ArrayList());
+        }
     }
 }

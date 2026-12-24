@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Build;
 import android.os.Bundle;
+import com.android.billingclient.api.BillingResult;
 import com.android.billingclient.api.Purchase;
 import java.util.ArrayList;
 import org.telegram.messenger.BillingController;
@@ -128,7 +129,7 @@ public final class dl9 extends BroadcastReceiver {
             by5Var.k(ms7.b(11, i, kwVar2, null, xt8Var));
             BillingController billingController = (BillingController) jwVar.c;
             if (billingController != null) {
-                billingController.onPurchasesUpdated(kwVar2, null);
+                billingController.onPurchasesUpdated(toBillingResult(kwVar2), null);
                 return;
             }
             return;
@@ -168,7 +169,7 @@ public final class dl9 extends BroadcastReceiver {
                     c(extras, e, i, xt8Var, j2, z);
                     BillingController billingController2 = (BillingController) jwVar.c;
                     eo7 eo7Var = qo7.b;
-                    billingController2.onPurchasesUpdated(e, br7.e);
+                    billingController2.onPurchasesUpdated(toBillingResult(e), br7.e);
                     return;
                 }
                 jwVar.getClass();
@@ -178,7 +179,7 @@ public final class dl9 extends BroadcastReceiver {
                 by5Var2.m(ms7.b(77, i, kwVar3, null, xt8Var), j2, z);
                 BillingController billingController3 = (BillingController) jwVar.c;
                 eo7 eo7Var2 = qo7.b;
-                billingController3.onPurchasesUpdated(kwVar3, br7.e);
+                billingController3.onPurchasesUpdated(toBillingResult(kwVar3), br7.e);
                 return;
             }
             return;
@@ -220,7 +221,7 @@ public final class dl9 extends BroadcastReceiver {
                     kwVar = e;
                     c(extras, kwVar, i, xt8Var, j2, z);
                 }
-                ((BillingController) jwVar.c).onPurchasesUpdated(kwVar, arrayList);
+                ((BillingController) jwVar.c).onPurchasesUpdated(toBillingResult(kwVar), arrayList);
             }
             arrayList2.add(j3);
         } else {
@@ -236,6 +237,10 @@ public final class dl9 extends BroadcastReceiver {
         arrayList = arrayList2;
         if (e.a != 0) {
         }
-        ((BillingController) jwVar.c).onPurchasesUpdated(kwVar, arrayList);
+        ((BillingController) jwVar.c).onPurchasesUpdated(toBillingResult(kwVar), arrayList);
+    }
+
+    private static BillingResult toBillingResult(kw kwVar) {
+        return BillingResult.newBuilder().setResponseCode(kwVar.a).setDebugMessage(kwVar.c).build();
     }
 }

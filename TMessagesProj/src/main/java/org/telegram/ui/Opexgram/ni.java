@@ -12,15 +12,7 @@ public final class ni implements Iterator {
     public ni(qi qiVar, byte b) {
         this(qiVar.c);
         this.d = b;
-        switch (b) {
-            case 1:
-                this.e = qiVar;
-                this(qiVar.c);
-                break;
-            default:
-                this.e = qiVar;
-                break;
-        }
+        this.e = qiVar;
     }
 
     @Override // java.util.Iterator

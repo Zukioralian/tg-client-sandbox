@@ -10,10 +10,10 @@ import com.google.android.gms.tasks.Task;
 import java.util.List;
 
 public abstract class r37 extends Service implements hc0 {
-    private ComponentName zza;
+    public ComponentName zza;
     private pc9 zzb;
     private IBinder zzc;
-    private Intent zzd;
+    public Intent zzd;
     private Looper zze;
     private boolean zzg;
     private final Object zzf = new Object();

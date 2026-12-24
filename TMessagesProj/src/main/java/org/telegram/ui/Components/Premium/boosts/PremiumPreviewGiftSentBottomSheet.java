@@ -41,6 +41,12 @@ import org.telegram.ui.LaunchActivity;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.telegram.ui.Opexgram.d44;
+import java.util.HashSet;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R.string;
+import org.telegram.ui.Components.LinkSpanDrawable;
+import org.telegram.ui.Components.RecyclerListView;
 
 public class PremiumPreviewGiftSentBottomSheet extends PremiumPreviewBottomSheet {
     private static final int BOTTOM_HEIGHT_DP = 64;
@@ -297,5 +303,15 @@ public class PremiumPreviewGiftSentBottomSheet extends PremiumPreviewBottomSheet
                 0,
                 selectedUsers.size() == 1 ? 9 : 14)
         );
+    }
+
+
+public static void w0(org.telegram.ui.Components.Premium.boosts.PremiumPreviewGiftSentBottomSheet p0, android.view.View p1) {
+        p0.lambda$init$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$init$0(View view) {
+        lambda$new$0();
     }
 }

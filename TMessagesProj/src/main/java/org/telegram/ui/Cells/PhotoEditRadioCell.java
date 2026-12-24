@@ -20,6 +20,8 @@ import android.widget.TextView;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RadioButton;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.tgnet.TLObject;
 
 public class PhotoEditRadioCell extends FrameLayout {
 
@@ -117,5 +119,22 @@ public class PhotoEditRadioCell extends FrameLayout {
         currentColor = value;
         nameTextView.setText(text.substring(0, 1).toUpperCase() + text.substring(1).toLowerCase());
         updateSelectedTintButton(false);
+    }
+
+
+public static void a(org.telegram.ui.Cells.PhotoEditRadioCell p0, android.view.View p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$new$0(View view) {
+        RadioButton radioButton = (RadioButton) view;
+        if (this.currentType == 0) {
+            this.currentColor = this.tintShadowColors[((Integer) radioButton.getTag()).intValue()];
+        } else {
+            this.currentColor = this.tintHighlighsColors[((Integer) radioButton.getTag()).intValue()];
+        }
+        updateSelectedTintButton(true);
+        this.onClickListener.onClick(this);
     }
 }

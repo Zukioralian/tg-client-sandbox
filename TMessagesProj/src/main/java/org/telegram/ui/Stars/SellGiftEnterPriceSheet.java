@@ -44,8 +44,8 @@ import org.telegram.ui.Opexgram.v10;
 import org.telegram.ui.Opexgram.v84;
 import org.telegram.ui.Opexgram.w35;
 import org.telegram.ui.Opexgram.x93;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Components.CheckBox2;
 
 public class SellGiftEnterPriceSheet extends BottomSheet {

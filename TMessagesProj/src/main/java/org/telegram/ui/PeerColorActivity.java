@@ -179,6 +179,13 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.INavigationLayout;
 import org.telegram.ui.PeerColorActivity;
 import org.telegram.ui.SelectAnimatedEmojiDialog;
+import org.telegram.ui.Opexgram.fr3;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 public class PeerColorActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -914,7 +921,33 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
                 subtitle.setTextColor(getThemedColor(Theme.key_chat_messageLinkIn));
                 subtitle.setLinkTextColor(getThemedColor(Theme.key_chat_messageLinkIn));
             }
-        }
+        
+
+            public /* synthetic */ void lambda$new$1() {
+                if (Page.this.giftTabsView == null || Page.this.tabs.size() <= 1) {
+                    return;
+                }
+                Page.this.giftTabsView.setSelected(1, true);
+                Page page = Page.this;
+                page.selectedTabGift = (TL_stars.StarGift) page.index2gift.get(1);
+                TL_stars.StarGift starGift = Page.this.selectedTabGift;
+                Page page2 = Page.this;
+                if (starGift == null) {
+                    if (page2.resaleGifts != null) {
+                        Page.this.resaleGifts.cancel();
+                        Page.this.resaleGifts = null;
+                    }
+                } else if (page2.resaleGifts == null || !Page.this.resaleGifts.containsCollection(Page.this.selectedTabGift.id)) {
+                    Page page3 = Page.this;
+                    page3.resaleGifts = new ResaleGiftsFragment.ResaleGiftsList(((BaseFragment) page3.this$0).currentAccount, Page.this.selectedTabGift.id, new kc4((Object) this, (byte) 9)).offchainOnly();
+                    Page.this.resaleGifts.load();
+                }
+                Page.this.updateAfterGiftTabSelected();
+                int currentPosition = Page.this.this$0.viewPager.getCurrentPosition();
+                PeerColorActivity peerColorActivity = Page.this.this$0;
+                (currentPosition == 1 ? peerColorActivity.profilePage : peerColorActivity.namePage).update();
+            }
+}
 
         private int actionBarHeight;
 

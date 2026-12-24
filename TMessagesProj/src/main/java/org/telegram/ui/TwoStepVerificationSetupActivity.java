@@ -106,6 +106,9 @@ import org.telegram.ui.Opexgram.xu0;
 import org.telegram.ui.Opexgram.yz4;
 import org.telegram.ui.ActionBar.SimpleTextView;
 import org.telegram.ui.TwoStepVerificationSetupActivity;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class TwoStepVerificationSetupActivity extends BaseFragment {
 
@@ -2327,5 +2330,37 @@ public static void Y(org.telegram.ui.TwoStepVerificationSetupActivity p0, org.te
             }
         }
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tLObject, ms0Var, 10);
+    }
+
+
+public static void a0(org.telegram.ui.TwoStepVerificationSetupActivity p0, byte[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
+        p0.lambda$setNewPassword$47(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$setNewPassword$47(byte[] bArr, AlertDialog alertDialog, int i) {
+        int size = this.fragmentsToClose.size();
+        for (int i2 = 0; i2 < size; i2++) {
+            this.fragmentsToClose.get(i2).removeSelfFromStack();
+        }
+        TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
+        TL_account.Password password = this.currentPassword;
+        password.has_password = true;
+        if (!password.has_recovery) {
+            password.has_recovery = !TextUtils.isEmpty(password.email_unconfirmed_pattern);
+        }
+        TL_account.Password password2 = this.currentPassword;
+        if (bArr == null) {
+            bArr = this.currentPasswordHash;
+        }
+        twoStepVerificationActivity.setCurrentPasswordParams(password2, bArr, this.currentSecretId, this.currentSecret);
+        twoStepVerificationActivity.setBlockingAlert(this.otherwiseReloginDays);
+        presentFragment(twoStepVerificationActivity, true);
+        NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.didSetOrRemoveTwoStepPassword, this.currentPassword);
+        Runnable runnable = this.openedSettings;
+        if (runnable != null) {
+            AndroidUtilities.runOnUIThread(runnable);
+            this.openedSettings = null;
+        }
     }
 }

@@ -77,6 +77,8 @@ import org.telegram.ui.Opexgram.z4;
 import org.telegram.ui.Opexgram.zy;
 import org.telegram.ui.Components.Premium.boosts.BoostDialogs;
 import org.telegram.ui.Opexgram.nt;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class BoostDialogs {
 
@@ -990,5 +992,23 @@ public static void y(org.telegram.messenger.MessageObject p0, org.telegram.tgnet
         lottieLayout.textView.setMaxLines(2);
         lottieLayout.setButton(new Bulletin.UndoButton(lastFragment.getParentActivity(), true, lastFragment.getResourceProvider()).setText(LocaleController.getString(R.string.LearnMore)).setUndoAction(new az(payments_giveawayinfo, isChannel, giveawayCreatorName, j, tL_messageMediaGiveaway2, lastFragment)));
         Bulletin.make(lastFragment, lottieLayout, 2750).show();
+    }
+
+
+public static void f(org.telegram.ui.Components.BulletinFactory p0, boolean p1, org.telegram.tgnet.TLRPC.Chat p2, org.telegram.ui.ActionBar.Theme.ResourcesProvider p3) {
+        org.telegram.ui.Components.Premium.boosts.BoostDialogs.lambda$showBulletin$1(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$showBulletin$1(BulletinFactory bulletinFactory, boolean z, TLRPC.Chat chat, Theme.ResourcesProvider resourcesProvider) {
+        String string;
+        int i = R.raw.star_premium_2;
+        String string2 = z ? LocaleController.getString("BoostingGiveawayCreated", R.string.BoostingGiveawayCreated) : LocaleController.getString("BoostingAwardsCreated", R.string.BoostingAwardsCreated);
+        if (z) {
+            string = LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(chat) ? R.string.BoostingCheckStatistic : R.string.BoostingCheckStatisticGroup);
+        } else {
+            string = LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(chat) ? R.string.BoostingCheckGiftsStatistic : R.string.BoostingCheckGiftsStatisticGroup);
+        }
+        bulletinFactory.createSimpleBulletin(i, string2, AndroidUtilities.replaceSingleTag(string, Theme.key_undo_cancelColor, 0, new nt(chat, (byte) 5), resourcesProvider)).setDuration(5000).show();
     }
 }

@@ -94,6 +94,8 @@ import org.telegram.ui.Components.InviteLinkBottomSheet;
 import org.telegram.ui.Components.LinkActionView;
 import org.telegram.ui.Components.LinkSpanDrawable;
 import org.telegram.ui.Components.RecyclerListView;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 public class InviteLinkBottomSheet extends BottomSheet {
 
@@ -1513,5 +1515,15 @@ public static void p0(org.telegram.ui.ActionBar.BottomSheet[] p0, android.view.V
 
     public static /* synthetic */ void lambda$showSubscriptionSheet$9(BottomSheet[] bottomSheetArr, View view) {
         bottomSheetArr[0].lambda$new$0();
+    }
+
+
+public static void s0(android.content.Context p0) {
+        org.telegram.ui.Components.InviteLinkBottomSheet.lambda$showSubscriptionSheet$8(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$showSubscriptionSheet$8(Context context) {
+        Browser.openUrl(context, LocaleController.getString(R.string.StarsTOSLink));
     }
 }

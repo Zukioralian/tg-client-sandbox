@@ -192,8 +192,8 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Opexgram.pq0;
 import org.telegram.ui.Opexgram.ps0;
 import org.telegram.ui.Opexgram.w70;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 public class SendMessagesHelper extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -13201,5 +13201,47 @@ public static void N0(org.telegram.messenger.SendMessagesHelper p0, int p1, bool
         if (runnable != null) {
             runnable.run();
         }
+    }
+
+
+public static void o0(org.telegram.messenger.SendMessagesHelper p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.InputFile p2, org.telegram.tgnet.TLRPC.InputMedia p3, org.telegram.messenger.SendMessagesHelper.DelayedMessage p4, int p5, java.lang.String p6) {
+        p0.lambda$performSendDelayedMessage$56(p1, p2, p3, p4, p5, p6);
+    }
+
+
+    public /* synthetic */ void lambda$performSendDelayedMessage$56(TLObject tLObject, TLRPC.InputFile inputFile, TLRPC.InputMedia inputMedia, DelayedMessage delayedMessage, int i, String str) {
+        if (!(tLObject instanceof TLRPC.TL_messageMediaDocument)) {
+            delayedMessage.markAsError();
+            return;
+        }
+        TLRPC.TL_inputMediaUploadedPhoto tL_inputMediaUploadedPhoto = new TLRPC.TL_inputMediaUploadedPhoto();
+        tL_inputMediaUploadedPhoto.live_photo = true;
+        tL_inputMediaUploadedPhoto.file = inputFile;
+        tL_inputMediaUploadedPhoto.spoiler = inputMedia.spoiler;
+        TLRPC.TL_inputDocument tL_inputDocument = new TLRPC.TL_inputDocument();
+        tL_inputMediaUploadedPhoto.video = tL_inputDocument;
+        TLRPC.Document document = ((TLRPC.TL_messageMediaDocument) tLObject).document;
+        tL_inputDocument.id = document.id;
+        tL_inputDocument.access_hash = document.access_hash;
+        byte[] bArr = document.file_reference;
+        tL_inputDocument.file_reference = bArr;
+        if (bArr == null) {
+            tL_inputDocument.file_reference = new byte[0];
+        }
+        TLRPC.TL_messages_sendMultiMedia tL_messages_sendMultiMedia = (TLRPC.TL_messages_sendMultiMedia) delayedMessage.sendRequest;
+        if (i >= 0 && i < tL_messages_sendMultiMedia.multi_media.size()) {
+            tL_messages_sendMultiMedia.multi_media.get(i).media = tL_inputMediaUploadedPhoto;
+        }
+        ArrayList<TLRPC.InputMedia> arrayList = delayedMessage.inputMedias;
+        if (arrayList != null && i >= 0 && i < arrayList.size()) {
+            delayedMessage.inputMedias.set(i, tL_inputMediaUploadedPhoto);
+        }
+        delayedMessage.coverFile = null;
+        delayedMessage.coverPhotoSize = null;
+        HashMap<Object, Object> hashMap = delayedMessage.extraHashMap;
+        if (hashMap != null) {
+            hashMap.remove(str + "_ct");
+        }
+        uploadMultiMedia(delayedMessage, tL_inputMediaUploadedPhoto, null, str);
     }
 }

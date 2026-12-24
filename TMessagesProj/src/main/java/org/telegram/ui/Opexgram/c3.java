@@ -405,7 +405,7 @@ public final class c3 implements in1 {
                         int i33 = this.j + min2;
                         this.j = i33;
                         if (i33 == this.n) {
-                            wy8.p(this.o != -9223372036854775807L ? b3 : b2);
+                            wy8.p(this.o != -9223372036854775807L);
                             this.h.sampleMetadata(this.o, 1, this.n, 0, null);
                             this.o += this.l;
                             this.i = b2;

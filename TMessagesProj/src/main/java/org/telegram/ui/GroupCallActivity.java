@@ -283,6 +283,12 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PinchToZoomHelper;
 import org.webrtc.MediaStreamTrack;
 import org.telegram.ui.Opexgram.jc2;
+import j..util.Objects;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.id;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.R.style;
 
 public class GroupCallActivity extends BottomSheet implements NotificationCenter.NotificationCenterDelegate, VoIPService.StateListener, FactorAnimator.Target {
 
@@ -10971,5 +10977,48 @@ public static void T0(org.telegram.ui.GroupCallActivity p0, org.telegram.tgnet.T
             return;
         }
         openShareAlert(true, null, this.accountInstance.getMessagesController().linkPrefix + "/" + ChatObject.getPublicUsername(this.currentChat), z);
+    }
+
+
+public static void Q0(org.telegram.ui.GroupCallActivity p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.ChatFull p2, boolean p3) {
+        p0.lambda$getLink$56(p1, p2, p3);
+    }
+
+
+public static void L0(org.telegram.ui.ActionBar.BottomSheet p0, org.telegram.ui.Components.EditTextBoldCursor p1, boolean p2, org.telegram.ui.ActionBar.AlertDialog p3) {
+        org.telegram.ui.GroupCallActivity.lambda$makeFocusable$6(p0, p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$getLink$56(TLObject tLObject, TLRPC.ChatFull chatFull, boolean z) {
+        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported = (TLRPC.TL_chatInviteExported) tLObject;
+            if (chatFull != null) {
+                chatFull.exported_invite = tL_chatInviteExported;
+            } else {
+                openShareAlert(true, null, tL_chatInviteExported.link, z);
+            }
+        }
+    }
+
+
+    public static /* synthetic */ void lambda$makeFocusable$6(BottomSheet bottomSheet, EditTextBoldCursor editTextBoldCursor, boolean z, AlertDialog alertDialog) {
+        if (bottomSheet != null && !bottomSheet.isDismissed()) {
+            bottomSheet.setFocusable(true);
+            editTextBoldCursor.requestFocus();
+            if (z) {
+                AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.s(editTextBoldCursor, (byte) 3));
+                return;
+            }
+            return;
+        }
+        if (alertDialog == null || !alertDialog.isShowing()) {
+            return;
+        }
+        alertDialog.setFocusable(true);
+        editTextBoldCursor.requestFocus();
+        if (z) {
+            AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.s(editTextBoldCursor, (byte) 4));
+        }
     }
 }

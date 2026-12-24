@@ -70,6 +70,37 @@ import org.telegram.ui.Components.inset.WindowInsetsStateHolder;
 import org.telegram.utils.glass.GlassEngine;
 
 import java.util.ArrayList;
+import android.content.DialogInterface;
+import android.util.Property;
+import android.view.RoundedCorner;
+import android.view.ViewConfiguration;
+import android.view.WindowInsets;
+import android.view.animation.DecelerateInterpolator;
+import android.widget.EditText;
+import org.telegram.ui.Opexgram.a77;
+import org.telegram.ui.Opexgram.b77;
+import org.telegram.ui.Opexgram.ew6;
+import org.telegram.ui.Opexgram.fv8;
+import org.telegram.ui.Opexgram.i77;
+import org.telegram.ui.Opexgram.jt1;
+import org.telegram.ui.Opexgram.l77;
+import org.telegram.ui.Opexgram.ml2;
+import org.telegram.ui.Opexgram.mw6;
+import org.telegram.ui.Opexgram.o67;
+import org.telegram.ui.Opexgram.w67;
+import org.telegram.ui.Opexgram.w80;
+import org.telegram.ui.Opexgram.x67;
+import org.telegram.ui.Opexgram.y4;
+import org.telegram.ui.Opexgram.y67;
+import org.telegram.ui.Opexgram.z67;
+import java.lang.ref.WeakReference;
+import java.util.HashSet;
+import java.util.WeakHashMap;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.style;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.Components.AttachSheetDialog;
+import org.telegram.ui.Components.Bulletin;
 
 /**
  * The window of the chat attach menu: an edge to edge dialog whose root ({@link #container}) gets the system bars, the
@@ -1331,7 +1362,17 @@ public abstract class AttachSheetDialog extends Dialog {
             }
             return true;
         }
+    
+
+public static void a(org.telegram.ui.Components.AttachSheetDialog.RootView p0, android.animation.ValueAnimator p1) {
+        p0.lambda$animateSheetBack$0(p1);
     }
+
+
+        public /* synthetic */ void lambda$animateSheetBack$0(ValueAnimator valueAnimator) {
+            invalidate();
+        }
+}
 
     /** The dim's alpha, animated with the sheet; it draws nothing itself (see {@link #drawDim}). */
     private static final class DimDrawable extends Drawable {

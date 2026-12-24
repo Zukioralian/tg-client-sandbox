@@ -40,7 +40,7 @@ public final class ky7 extends ot7 implements ow7 {
     }
 
     public static Object h(ow7 ow7Var) {
-        Exception e = null;
+        Throwable e = null;
         Object obj;
         Throwable d;
         if (ow7Var instanceof ky7) {

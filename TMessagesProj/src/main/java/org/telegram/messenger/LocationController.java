@@ -1637,4 +1637,16 @@ public static void z(org.telegram.messenger.LocationController p0, boolean p1) {
             FileLog.e(th);
         }
     }
+
+
+public static void q(org.telegram.messenger.LocationController p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3) {
+        p0.lambda$loadSharingLocations$16(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$loadSharingLocations$16(ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        getMessagesController().putUsers(arrayList, true);
+        getMessagesController().putChats(arrayList2, true);
+        Utilities.stageQueue.postRunnable(new c03(this, arrayList3, (byte) 0));
+    }
 }

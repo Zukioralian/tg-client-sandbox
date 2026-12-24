@@ -18,14 +18,14 @@ public abstract class fz3 {
     protected qy3 asyncRunner;
     volatile ServerSocket myServerSocket;
     private Thread myThread;
-    private ez3 tempFileManagerFactory;
+    public ez3 tempFileManagerFactory;
     private static final Pattern CONTENT_DISPOSITION_PATTERN = Pattern.compile("([ |\t]*Content-Disposition[ |\t]*:)(.*)", 2);
     private static final Pattern CONTENT_TYPE_PATTERN = Pattern.compile("([ |\t]*content-type[ |\t]*:)(.*)", 2);
     private static final Pattern CONTENT_DISPOSITION_ATTRIBUTE_PATTERN = Pattern.compile("[ |\t]*([a-zA-Z]*)[ |\t]*=[ |\t]*['|\"]([^\"^']*)['|\"]");
     static final Logger LOG = Logger.getLogger(fz3.class.getName());
     private dz3 serverSocketFactory = new cp9((byte) (19));
-    private final String hostname = null;
-    private final int myPort = 61578;
+    public final String hostname = null;
+    public final int myPort = 61578;
 
     public fz3() {
         setTempFileManagerFactory(new su0((byte) 20));

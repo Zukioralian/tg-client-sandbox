@@ -666,10 +666,16 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
 import org.telegram.ui.Opexgram.w70;
-import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Amount;
-import org.telegram.messenger.utils.tlutils.AmountUtils$Currency;
-import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet$GiftTier;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
+import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
+import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
+import j..util.Comparator.CC;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.id;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.R.style;
 
 @SuppressWarnings("unchecked")
 public class ChatActivity extends BaseFragment implements
@@ -20343,7 +20349,17 @@ public class ChatActivity extends BaseFragment implements
         public static /* synthetic */ void lambda$onDetachedFromWindow$0() {
             org.telegram.ui.Components.Reactions.ReactionsEffectOverlay.removeCurrent(true);
         }
-    };
+    
+
+public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, int p1) {
+        p0.lambda$onMeasure$2(p1);
+    }
+
+
+        public /* synthetic */ void lambda$onMeasure$2(int i) {
+            ChatActivity.this.chatLayoutManager.scrollToPositionWithOffset(i, ChatActivity.this.scrollToOffsetOnRecreate);
+        }
+};
 
     private void updateSecretStatus() {
         if (bottomOverlay == null) {
@@ -40698,7 +40714,14 @@ public class ChatActivity extends BaseFragment implements
         public boolean isEnabled(RecyclerView.ViewHolder holder) {
             return false;
         }
-    }
+    
+
+        public static /* synthetic */ int a(Theme.ResourcesProvider resourcesProvider, boolean z) {
+            int i;
+            i = TLObject.FLAG_31;
+            return i;
+        }
+}
 
     boolean searchWas;
     private class SearchItemListener extends ActionBarMenuItem.ActionBarMenuItemSearchListener {
@@ -44701,7 +44724,12 @@ public class ChatActivity extends BaseFragment implements
                 //chatMessagesCache.add(cell);
             }
         }
-    }
+    
+
+        public /* synthetic */ void lambda$onEndAnimation$0() {
+            ChatActivity.this.getNotificationCenter().onAnimationFinish(ChatActivity.this.scrollCallbackAnimationIndex);
+        }
+}
 
     public static boolean isClickableLink(String str) {
         return str.startsWith("https://") || str.startsWith("@") || str.startsWith("#") || str.startsWith("$") || str.startsWith("video?");
@@ -46047,7 +46075,27 @@ public class ChatActivity extends BaseFragment implements
         public TLRPC.WallPaper getCurrentWallpaper() {
             return wallpaper;
         }
+    
+
+public static void g() {
+        org.telegram.ui.ChatActivity.ThemeDelegate.lambda$new$0();
     }
+
+
+public static void c(org.telegram.ui.ChatActivity.ThemeDelegate p0, org.telegram.ui.ActionBar.EmojiThemes p1, org.telegram.tgnet.TLRPC.WallPaper p2, boolean p3) {
+        p0.lambda$setCurrentTheme$1(p1, p2, p3);
+    }
+
+
+        public /* synthetic */ void lambda$setCurrentTheme$1(EmojiThemes emojiThemes, TLRPC.WallPaper wallPaper, boolean z) {
+            setupChatTheme(emojiThemes, wallPaper, z, true);
+            initServiceMessageColors(this.backgroundDrawable);
+            ChatActivityFragmentView chatActivityFragmentView = ChatActivity.this.contentView;
+            if (chatActivityFragmentView != null) {
+                chatActivityFragmentView.invalidateBackground();
+            }
+        }
+}
 
     private void updateBackground() {
         if (contentView == null || parentThemeDelegate != null) {
@@ -49053,7 +49101,7 @@ public class ChatActivity extends BaseFragment implements
         }
     }
 
-    private void onSideControlButtonOnClick(int buttonId, View v) {
+    public void onSideControlButtonOnClick(int buttonId, View v) {
         if (buttonId == ChatActivitySideControlsButtonsLayout.BUTTON_PAGE_DOWN) {
             onPageDownClicked();
         } else if (buttonId == ChatActivitySideControlsButtonsLayout.BUTTON_MENTION) {
@@ -49417,7 +49465,7 @@ public class ChatActivity extends BaseFragment implements
         return topicsTabs != null ? topicsTabs.getTabsVisibleSpaceWithPadding(position, dp(7)) : 0;
     }
 
-    private void invalidateBlurCaptures(int flags) {
+    public void invalidateBlurCaptures(int flags) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || scrollableViewNoiseSuppressor == null) {
             return;
         }
@@ -52289,5 +52337,40 @@ public static void u(org.telegram.ui.ChatActivity p0, java.lang.String p1, andro
 
     public /* synthetic */ void lambda$updatePinnedMessageView$260(String str, View view) {
         GroupCallSheet.show(getContext(), this.currentAccount, 0L, Uri.parse(str).getPathSegments().get(r7.getPathSegments().size() - 1), (Browser.Progress) null);
+    }
+
+
+public static void l1(org.telegram.ui.ChatActivity p0, java.lang.String p1, org.telegram.messenger.MessageObject p2, boolean p3) {
+        p0.lambda$didLongPressLink$461(p1, p2, p3);
+    }
+
+
+public static void V(org.telegram.ui.ChatActivity p0, org.telegram.ui.ActionBar.Theme.ThemeAccent p1, org.telegram.ui.ActionBar.Theme.ThemeInfo p2, boolean p3) {
+        p0.lambda$didReceivedNotification6$222(p1, p2, p3);
+    }
+
+
+    public /* synthetic */ void lambda$didLongPressLink$461(java.lang.String r9, org.telegram.messenger.MessageObject r10, boolean r11) {
+        /*
+            Method dump skipped, instructions count: 296
+            To view this dump add '--comments-level debug' option
+        */
+        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.ChatActivity.lambda$didLongPressLink$461(java.lang.String, org.telegram.messenger.MessageObject, boolean):void");
+    }
+
+
+    public /* synthetic */ void lambda$didReceivedNotification6$222(Theme.ThemeAccent themeAccent, Theme.ThemeInfo themeInfo, boolean z) {
+        if (themeAccent == null) {
+            UndoView undoView = this.undoView;
+            Theme.switchThemeWithReveal(themeInfo, false, -1, undoView != null ? undoView.getUndoButton() : null);
+            return;
+        }
+        Theme.ThemeAccent accent = themeInfo.getAccent(false);
+        int i = themeAccent.id;
+        UndoView undoView2 = this.undoView;
+        Theme.switchThemeWithReveal(themeInfo, false, i, undoView2 != null ? undoView2.getUndoButton() : null);
+        if (z) {
+            Theme.deleteThemeAccent(themeInfo, accent, true);
+        }
     }
 }

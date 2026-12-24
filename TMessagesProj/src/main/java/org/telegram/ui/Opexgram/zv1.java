@@ -35,7 +35,7 @@ public final class zv1 extends fv1 {
                         yv1Var.e = 1;
                         dc9.i(obj, yq6Var);
                         c31 c31Var = c31.a;
-                        if (kr6Var == c31Var) {
+                        if ((Object) kr6Var == c31Var) {
                             return c31Var;
                         }
                         fileOutputStream2 = fileOutputStream3;

@@ -7446,7 +7446,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
 
     /** The layer of the simple header's menus, in the sheet. */
     @Nullable
-    private SimpleActionBarMenuOverlay getHeaderMenuOverlay() {
+    public SimpleActionBarMenuOverlay getHeaderMenuOverlay() {
         if (containerView == null) {
             return null;
         }

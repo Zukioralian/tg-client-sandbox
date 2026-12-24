@@ -26,6 +26,14 @@ import java.util.List;
 import me.vkryl.core.reference.ReferenceList;
 import me.vkryl.core.reference.ReferenceMap;
 import org.telegram.ui.Opexgram.sc0;
+import org.telegram.ui.Opexgram.ce;
+import org.telegram.ui.Opexgram.ij;
+import org.telegram.ui.Opexgram.p7;
+import org.telegram.ui.Opexgram.py1;
+import org.telegram.ui.Opexgram.r62;
+import j..util.Comparator.CC;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
 public class GiftAuctionController extends BaseController {
     private final ReferenceMap<Long, OnAuctionUpdateListener> listeners = new ReferenceMap<>(false);
@@ -807,5 +815,14 @@ public class GiftAuctionController extends BaseController {
             tL_error2 = tL_error;
         }
         callback22.run(tL_StarGiftAuctionState2, tL_error2);
+    }
+
+
+    public static /* synthetic */ void lambda$requestAuctionUpgrades$5(Utilities.Callback callback, TL_stars.starGiftUpgradeAttributes stargiftupgradeattributes, TLRPC.TL_error tL_error) {
+        if (stargiftupgradeattributes != null) {
+            callback.run(stargiftupgradeattributes.attributes);
+        } else {
+            callback.run(null);
+        }
     }
 }

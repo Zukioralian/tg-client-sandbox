@@ -40,7 +40,7 @@ public final class s91 extends qb6 implements v32 {
             yv5 b2 = z91Var.b();
             this.a = th2;
             this.b = (byte) 2;
-            Integer a = b2.a();
+            Object a = b2.a();
             if (a != c31Var) {
                 obj = a;
                 th = th2;

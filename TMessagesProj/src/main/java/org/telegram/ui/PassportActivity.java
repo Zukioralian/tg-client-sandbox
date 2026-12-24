@@ -171,6 +171,8 @@ import org.telegram.ui.CameraScanActivity;
 import org.telegram.ui.CountrySelectActivity;
 import org.telegram.ui.PassportActivity;
 import org.telegram.ui.PhotoViewer;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
 
 public class PassportActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -7981,7 +7983,130 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
                 onNextPressed(null);
             }
         }
+    
+
+public static void h(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, org.telegram.tgnet.tl.TL_account.verifyPhone p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3) {
+        p0.lambda$onNextPressed$7(p1, p2, p3);
     }
+
+
+        public /* synthetic */ boolean lambda$setParams$5(TextView textView, int i, KeyEvent keyEvent) {
+            if (i != 5) {
+                return false;
+            }
+            lambda$onNextPressed$17(null);
+            return true;
+        }
+
+
+public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, org.telegram.tgnet.TLRPC.TL_error p1, org.telegram.tgnet.tl.TL_account.verifyPhone p2) {
+        p0.lambda$onNextPressed$6(p1, p2);
+    }
+
+
+        public /* synthetic */ void lambda$resendCode$2(TLRPC.TL_error tL_error, Bundle bundle, TLObject tLObject, TLRPC.TL_auth_resendCode tL_auth_resendCode) {
+            byte b = 0;
+            this.nextPressed = false;
+            PassportActivity passportActivity = PassportActivity.this;
+            if (tL_error == null) {
+                passportActivity.fillNextCodeParams(bundle, (TLRPC.TL_auth_sentCode) tLObject, true);
+            } else {
+                AlertDialog alertDialog = (AlertDialog) AlertsCreator.processError(((BaseFragment) passportActivity).currentAccount, tL_error, PassportActivity.this, tL_auth_resendCode, new Object[0]);
+                if (alertDialog != null && tL_error.text.contains("PHONE_CODE_EXPIRED")) {
+                    alertDialog.setPositiveButtonListener(new xs4(this, b));
+                }
+            }
+            PassportActivity.this.needHideProgress();
+        }
+
+
+        public /* synthetic */ void lambda$onNextPressed$7(TL_account.verifyPhone verifyphone, TLObject tLObject, TLRPC.TL_error tL_error) {
+            AndroidUtilities.runOnUIThread(new b04((Object) this, (Object) tL_error, (Object) verifyphone, (byte) 25));
+        }
+
+
+        public void lambda$onNextPressed$17(String str) {
+            if (this.nextPressed) {
+                return;
+            }
+            if (str == null) {
+                str = getCode();
+            }
+            if (TextUtils.isEmpty(str)) {
+                AndroidUtilities.shakeView(this.codeFieldContainer);
+                return;
+            }
+            this.nextPressed = true;
+            int i = this.verificationType;
+            if (i == 2) {
+                AndroidUtilities.setWaitingForSms(false);
+                NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.didReceiveSmsCode);
+            } else if (i == 3) {
+                AndroidUtilities.setWaitingForCall(false);
+                NotificationCenter.getGlobalInstance().removeObserver(this, NotificationCenter.didReceiveCall);
+            }
+            this.waitingForEvent = false;
+            PassportActivity.this.showEditDoneProgress(true, true);
+            TL_account.verifyPhone verifyphone = new TL_account.verifyPhone();
+            verifyphone.phone_number = this.phone;
+            verifyphone.phone_code = str;
+            verifyphone.phone_code_hash = this.phoneHash;
+            destroyTimer();
+            PassportActivity.this.needShowProgress();
+            ConnectionsManager.getInstance(((BaseFragment) PassportActivity.this).currentAccount).sendRequest(verifyphone, new a02(this, verifyphone, (byte) 23), 2);
+        }
+
+
+        public /* synthetic */ void lambda$onNextPressed$6(TLRPC.TL_error tL_error, TL_account.verifyPhone verifyphone) {
+            int i;
+            int i2;
+            PassportActivity.this.needHideProgress();
+            this.nextPressed = false;
+            if (tL_error == null) {
+                destroyTimer();
+                destroyCodeTimer();
+                PassportActivity.this.delegate.saveValue(PassportActivity.this.currentType, (String) PassportActivity.this.currentValues.get("phone"), null, null, null, null, null, null, null, null, new qs4(PassportActivity.this, (byte) 6), null);
+                return;
+            }
+            this.lastError = tL_error.text;
+            int i3 = this.verificationType;
+            if ((i3 == 3 && ((i2 = this.nextType) == 4 || i2 == 2)) || ((i3 == 2 && ((i = this.nextType) == 4 || i == 3)) || (i3 == 4 && this.nextType == 2))) {
+                createTimer();
+            }
+            int i4 = this.verificationType;
+            if (i4 == 2) {
+                AndroidUtilities.setWaitingForSms(true);
+                NotificationCenter.getGlobalInstance().addObserver(this, NotificationCenter.didReceiveSmsCode);
+            } else if (i4 == 3) {
+                AndroidUtilities.setWaitingForCall(true);
+                NotificationCenter.getGlobalInstance().addObserver(this, NotificationCenter.didReceiveCall);
+            }
+            this.waitingForEvent = true;
+            if (this.verificationType != 3) {
+                AlertsCreator.processError(((BaseFragment) PassportActivity.this).currentAccount, tL_error, PassportActivity.this, verifyphone, new Object[0]);
+            }
+            PassportActivity.this.showEditDoneProgress(true, false);
+            if (!tL_error.text.contains("PHONE_CODE_EMPTY") && !tL_error.text.contains("PHONE_CODE_INVALID")) {
+                if (tL_error.text.contains("PHONE_CODE_EXPIRED")) {
+                    onBackPressed(true);
+                    PassportActivity.this.setPage(0, true, null);
+                    return;
+                }
+                return;
+            }
+            int i5 = 0;
+            while (true) {
+                EditTextBoldCursor[] editTextBoldCursorArr = this.codeField;
+                if (i5 >= editTextBoldCursorArr.length) {
+                    editTextBoldCursorArr[0].requestFocus();
+                    return;
+                } else {
+                    editTextBoldCursorArr[i5].setText("");
+                    i5++;
+                }
+            }
+        }
+}
 
     private int appliedLineColor, appliedActiveLineColor, appliedErrorLineColor;
 
@@ -8539,4 +8664,40 @@ public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p
         }
         SharedConfig.saveConfig();
     }
+
+
+    public /* synthetic */ void lambda$createIdentityInterface$47(int i, EditTextBoldCursor editTextBoldCursor, int i2, int i3, int i4) {
+        if (i == 8) {
+            int[] iArr = this.currentExpireDate;
+            iArr[0] = i2;
+            iArr[1] = i3 + 1;
+            iArr[2] = i4;
+        }
+        editTextBoldCursor.setText(String.format(Locale.US, "%02d.%02d.%d", Integer.valueOf(i4), Integer.valueOf(i3 + 1), Integer.valueOf(i2)));
+    }
+
+
+        public /* synthetic */ void lambda$new$0(View view) {
+            if (this.nextPressed) {
+                return;
+            }
+            int i = this.nextType;
+            if ((i != 4 || this.verificationType != 2) && i != 0) {
+                resendCode();
+                return;
+            }
+            try {
+                PackageInfo packageInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
+                Locale locale = Locale.US;
+                String str = packageInfo.versionName + " (" + packageInfo.versionCode + ")";
+                Intent intent = new Intent("android.intent.action.SENDTO");
+                intent.setData(Uri.parse("mailto:"));
+                intent.putExtra("android.intent.extra.EMAIL", new String[]{"sms@telegram.org"});
+                intent.putExtra("android.intent.extra.SUBJECT", "Android registration/login issue " + str + " " + this.phone);
+                intent.putExtra("android.intent.extra.TEXT", "Phone: " + this.phone + "\nApp version: " + str + "\nOS version: SDK " + Build.VERSION.SDK_INT + "\nDevice Name: " + Build.MANUFACTURER + Build.MODEL + "\nLocale: " + Locale.getDefault() + "\nError: " + this.lastError);
+                getContext().startActivity(Intent.createChooser(intent, "Send email..."));
+            } catch (Exception unused) {
+                AlertsCreator.showSimpleAlert(PassportActivity.this, LocaleController.getString(R.string.NoMailInstalled));
+            }
+        }
 }

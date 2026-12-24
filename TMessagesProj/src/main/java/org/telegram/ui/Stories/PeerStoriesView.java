@@ -259,6 +259,10 @@ import org.telegram.ui.Stories.StoryCaptionView;
 import org.telegram.ui.Stories.StoryViewer;
 import org.telegram.ui.Stories.recorder.DraftsController;
 import org.telegram.ui.Opexgram.n20;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.id;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class PeerStoriesView extends SizeNotifierFrameLayout implements NotificationCenter.NotificationCenterDelegate {
 
@@ -8629,5 +8633,17 @@ public static void I0(org.telegram.ui.Stories.DialogStoriesCell.StoryCell p0, or
         }
         storyRecorder.replaceSourceView(StoryRecorder.SourceView.fromStoryCell(storyCell));
         runnable.run();
+    }
+
+
+public static void M0(org.telegram.ui.Stories.StoryViewer p0, android.view.View p1) {
+        org.telegram.ui.Stories.PeerStoriesView.lambda$new$7(p0, p1);
+    }
+
+
+    public static /* synthetic */ void lambda$new$7(StoryViewer storyViewer, View view) {
+        if (storyViewer != null) {
+            storyViewer.switchToPip();
+        }
     }
 }

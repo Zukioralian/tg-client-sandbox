@@ -20,6 +20,18 @@ import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
 import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
 import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorProvider;
 import org.telegram.utils.glass.source.GlassSourceCrossfade;
+import android.graphics.Rect;
+import org.telegram.ui.Opexgram.aa4;
+import org.telegram.ui.Opexgram.d44;
+import org.telegram.ui.Opexgram.eh5;
+import org.telegram.ui.Opexgram.xl4;
+import java.util.List;
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.Components.ChannelMembershipMenu;
 
 /**
  * [VOICE-LIVE-AI] A menu that grows out of a pill, in the screen's {@link SimpleActionBarMenuOverlay} — the chat's ⋮ menu
@@ -267,5 +279,15 @@ public class PillMenu implements MenuOverlayHost {
     @Override
     public boolean isMenuCentered() {
         return true; // growing down: centred on the pill as far as the screen lets it
+    }
+
+
+public static void a(org.telegram.ui.Components.PillMenu p0, android.view.View p1) {
+        p0.lambda$openPage$0(p1);
+    }
+
+
+    public /* synthetic */ void lambda$openPage$0(View view) {
+        this.layout.getSwipeBack().closeForeground();
     }
 }

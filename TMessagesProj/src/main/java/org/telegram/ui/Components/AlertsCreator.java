@@ -234,6 +234,10 @@ import org.telegram.ui.Opexgram.v9;
 import org.telegram.ui.Opexgram.y5;
 import org.telegram.ui.Opexgram.ga;
 import org.telegram.ui.Opexgram.z7;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
+import org.telegram.messenger.R.style;
 
 public class AlertsCreator {
 
@@ -10142,5 +10146,31 @@ public static void D(boolean p0, org.telegram.ui.Components.NumberPicker p1, org
         }
         y9 y9Var = (y9) datePickerDelegate;
         ((PassportActivity) y9Var.c).lambda$createIdentityInterface$47(y9Var.b, (EditTextBoldCursor) y9Var.d, numberPicker3.getValue(), numberPicker2.getValue(), numberPicker.getValue());
+    }
+
+
+public static void W0(boolean p0, org.telegram.tgnet.TLRPC.Chat p1, org.telegram.ui.ActionBar.AlertDialog.Builder p2, boolean[] p3) {
+        org.telegram.ui.Components.AlertsCreator.lambda$createClearOrDeleteDialogAlertImpl$72(p0, p1, p2, p3);
+    }
+
+
+    public static /* synthetic */ void lambda$createClearOrDeleteDialogAlertImpl$72(boolean z, TLRPC.Chat chat, AlertDialog.Builder builder, boolean[] zArr) {
+        if (z && ChatObject.isChannel(chat)) {
+            View button = builder.create().getButton(-1);
+            if (button instanceof TextView) {
+                TextView textView = (TextView) button;
+                if (zArr[0]) {
+                    textView.setText(LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(chat) ? R.string.ChannelDelete : R.string.DeleteMega));
+                    return;
+                }
+                if (chat.monoforum) {
+                    textView.setText(LocaleController.getString(R.string.LeaveConversationMenu));
+                } else if (chat.megagroup) {
+                    textView.setText(LocaleController.getString(R.string.LeaveMega));
+                } else {
+                    textView.setText(LocaleController.getString(R.string.LeaveChannel));
+                }
+            }
+        }
     }
 }

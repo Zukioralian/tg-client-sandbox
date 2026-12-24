@@ -289,7 +289,7 @@ import org.telegram.ui.Cells.BaseCell;
 import org.telegram.ui.Cells.TextSelectionHelper;
 import org.telegram.ui.Components.VideoPlayer;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
-import org.telegram.messenger.BotInlineKeyboard$ButtonCustom;
+import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 
 public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate, ImageReceiver.ImageReceiverDelegate,
         DownloadController.FileDownloadProgressListener, TextSelectionHelper.SelectableView,

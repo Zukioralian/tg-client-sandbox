@@ -90,14 +90,7 @@ public abstract class w82 {
                 throw new GooglePlayServicesMissingManifestValueException();
             }
             if (i2 != 12451000) {
-                int i3 = k82.a;
-                StringBuilder sb = new StringBuilder(String.valueOf(i3).length() + 104 + String.valueOf(i2).length() + 194);
-                sb.append("The meta-data tag in your app's AndroidManifest.xml does not have the right value.  Expected ");
-                sb.append(i3);
-                sb.append(" but found ");
-                sb.append(i2);
-                sb.append(".  You must have the following declaration within the <application> element:     <meta-data android:name=\"com.google.android.gms.version\" android:value=\"@integer/google_play_services_version\" />");
-                throw new GooglePlayServicesIncorrectManifestValueException(sb.toString());
+                throw new GooglePlayServicesIncorrectManifestValueException(i2);
             }
         }
         try {
@@ -185,7 +178,7 @@ public abstract class w82 {
                 }
             }
             return context.getPackageManager().getApplicationInfo("com.google.android.gms", 8192).enabled;
-        } catch (PackageManager.NameNotFoundException | Exception unused) {
+        } catch (Exception unused) {
             return false;
         }
     }

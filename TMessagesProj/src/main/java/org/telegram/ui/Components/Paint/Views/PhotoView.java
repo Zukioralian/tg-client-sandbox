@@ -716,4 +716,9 @@ public class PhotoView extends EntityView {
 public static android.graphics.Bitmap P(java.lang.String p0, android.graphics.BitmapFactory.Options p1) {
         return org.telegram.ui.Components.Paint.Views.PhotoView.lambda$new$0(p0, p1);
     }
+
+
+public static android.graphics.Bitmap lambda$new$0(java.lang.String p0, android.graphics.BitmapFactory.Options p1) {
+        return android.graphics.BitmapFactory.decodeFile(p0, p1);
+    }
 }

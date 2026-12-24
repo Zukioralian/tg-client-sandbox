@@ -19,6 +19,11 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Cells.CheckBoxCell;
 import org.telegram.ui.Components.LayoutHelper;
+import android.view.View;
+import org.telegram.ui.Opexgram.c37;
+import org.telegram.ui.Opexgram.nv1;
+import org.telegram.ui.Opexgram.xb0;
+import org.telegram.messenger.R.string;
 
 public class WebAppDisclaimerAlert {
 
@@ -90,5 +95,15 @@ public class WebAppDisclaimerAlert {
                 }
             }
         });
+    }
+
+
+public static void e(android.content.Context p0) {
+        org.telegram.ui.WebAppDisclaimerAlert.lambda$show$0(p0);
+    }
+
+
+    public static /* synthetic */ void lambda$show$0(Context context) {
+        Browser.openUrl(context, LocaleController.getString(R.string.WebAppDisclaimerUrl));
     }
 }

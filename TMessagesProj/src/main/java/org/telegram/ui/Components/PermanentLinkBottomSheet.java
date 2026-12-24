@@ -42,6 +42,9 @@ import org.telegram.ui.Opexgram.gb2;
 import org.telegram.ui.Opexgram.gs4;
 import org.telegram.ui.Opexgram.u04;
 import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class PermanentLinkBottomSheet extends BottomSheet {
 
@@ -289,5 +292,15 @@ public static void m0(org.telegram.ui.Components.PermanentLinkBottomSheet p0) {
             }
         }
         this.linkGenerating = false;
+    }
+
+
+public static void o0(org.telegram.ui.Components.PermanentLinkBottomSheet p0, android.view.View p1) {
+        p0.lambda$new$0(p1);
+    }
+
+
+    public void lambda$new$0() {
+        super.lambda$new$0();
     }
 }

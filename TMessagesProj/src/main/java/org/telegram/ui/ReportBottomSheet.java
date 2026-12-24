@@ -73,6 +73,9 @@ import org.telegram.ui.Opexgram.yz4;
 import java.util.HashSet;
 import org.telegram.ui.ReportBottomSheet;
 import org.telegram.ui.Opexgram.n20;
+import org.telegram.messenger.R.drawable;
+import org.telegram.messenger.R.raw;
+import org.telegram.messenger.R.string;
 
 public class ReportBottomSheet extends BottomSheet {
 
@@ -1476,5 +1479,35 @@ public static void M0(java.lang.Runnable p0, org.telegram.ui.Components.Bulletin
         BulletinFactory.of(chatActivity).createAdReportedBulletin(AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.AdReported), -1, 2, new xb0(context, (byte) 13), resourcesProvider)).show();
         chatActivity.removeFromSponsored(messageObject);
         chatActivity.removeMessageWithThanos(messageObject);
+    }
+
+
+public static void I0(android.content.Context p0) {
+        org.telegram.ui.ReportBottomSheet.lambda$openSponsored$13(p0);
+    }
+
+
+public static void A0(android.content.Context p0) {
+        org.telegram.ui.ReportBottomSheet.lambda$openSponsored$20(p0);
+    }
+
+
+public static void m0(android.content.Context p0) {
+        org.telegram.ui.ReportBottomSheet.lambda$openSponsoredPeer$27(p0);
+    }
+
+
+public static void q0(android.content.Context p0) {
+        org.telegram.ui.ReportBottomSheet.lambda$openSponsored$10(p0);
+    }
+
+
+public static void w0(android.content.Context p0) {
+        org.telegram.ui.ReportBottomSheet.lambda$openSponsored$17(p0);
+    }
+
+
+public static void J0(android.content.Context p0) {
+        org.telegram.ui.ReportBottomSheet.lambda$openSponsoredPeer$24(p0);
     }
 }
