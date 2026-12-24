@@ -502,37 +502,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
             } else {
                 if (locationType == 3) {
                     // the header's centre is the Open in Maps pill instead of the title
-
-
-public static boolean t(android.view.View p0, android.view.MotionEvent p1) {
-        return org.telegram.ui.LocationActivity.lambda$createView$6(p0, p1);
-    }
-
-
-public static boolean l(int p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.LocationActivity p2, boolean p3) {
-        return p2.lambda$openProximityAlert$29(p1, p3, p0);
-    }
-
-
-public static boolean S(org.telegram.ui.LocationActivity p0, android.content.Context p1, android.view.View p2, int p3) {
-        return p0.lambda$createView$9(p1, p2, p3);
-    }
-
-
-public static void e(org.telegram.ui.LocationActivity p0, org.telegram.ui.LocationActivity.LiveLocation p1, org.telegram.messenger.ImageReceiver p2, boolean p3, boolean p4, boolean p5) {
-        p0.lambda$setupAvatarReceiver$32(p1, p2, p3, p4, p5);
-    }
-
-
-public static void p(org.telegram.ui.LocationActivity p0, org.telegram.tgnet.TLRPC.TL_messageMediaVenue p1, boolean p2, int p3, int p4) {
-        p0.lambda$createView$14(p1, p2, p3, p4);
-    }
-
-
-public static void o(org.telegram.ui.LocationActivity p0, org.telegram.tgnet.TLRPC.TL_messageMediaGeo p1, boolean p2, int p3, int p4) {
-        p0.lambda$createView$13(p1, p2, p3, p4);
-    }
-} else if (messageObject.messageOwner.media.title != null && messageObject.messageOwner.media.title.length() > 0) {
+                } else if (messageObject.messageOwner.media.title != null && messageObject.messageOwner.media.title.length() > 0) {
                     simpleActionBar.setTitle(getString(R.string.SharedPlace));
                 } else {
                     simpleActionBar.setTitle(getString(R.string.ChatLocation));
@@ -3434,5 +3404,29 @@ public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
             return;
         }
         this.showAllButton.setVisibility(8);
+    }
+
+    public static boolean t(android.view.View p0, android.view.MotionEvent p1) {
+        return org.telegram.ui.LocationActivity.lambda$createView$6(p0, p1);
+    }
+
+    public static boolean l(int p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.LocationActivity p2, boolean p3) {
+        return p2.lambda$openProximityAlert$29(p1, p3, p0);
+    }
+
+    public static boolean S(org.telegram.ui.LocationActivity p0, android.content.Context p1, android.view.View p2, int p3) {
+        return p0.lambda$createView$9(p1, p2, p3);
+    }
+
+    public static void e(org.telegram.ui.LocationActivity p0, org.telegram.ui.LocationActivity.LiveLocation p1, org.telegram.messenger.ImageReceiver p2, boolean p3, boolean p4, boolean p5) {
+        p0.lambda$setupAvatarReceiver$32(p1, p2, p3, p4, p5);
+    }
+
+    public static void p(org.telegram.ui.LocationActivity p0, org.telegram.tgnet.TLRPC.TL_messageMediaVenue p1, boolean p2, int p3, int p4) {
+        p0.lambda$createView$14(p1, p2, p3, p4);
+    }
+
+    public static void o(org.telegram.ui.LocationActivity p0, org.telegram.tgnet.TLRPC.TL_messageMediaGeo p1, boolean p2, int p3, int p4) {
+        p0.lambda$createView$13(p1, p2, p3, p4);
     }
 }

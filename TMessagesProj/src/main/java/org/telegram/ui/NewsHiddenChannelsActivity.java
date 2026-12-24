@@ -149,9 +149,6 @@ public class NewsHiddenChannelsActivity extends UniversalFragment {
             updateSearchVisibility();
 
 
-public static void l(org.telegram.ui.ActionBar.BaseFragment p0, java.lang.CharSequence p1) {
-        org.telegram.ui.NewsHiddenChannelsActivity.lambda$unhide$6(p0, p1);
-    }
 }));
     }
 
@@ -451,5 +448,9 @@ public static void m(org.telegram.ui.NewsHiddenChannelsActivity p0, java.lang.St
             }
             updateSearchVisibility();
         }
+    }
+
+    public static void l(org.telegram.ui.ActionBar.BaseFragment p0, java.lang.CharSequence p1) {
+        org.telegram.ui.NewsHiddenChannelsActivity.lambda$unhide$6(p0, p1);
     }
 }

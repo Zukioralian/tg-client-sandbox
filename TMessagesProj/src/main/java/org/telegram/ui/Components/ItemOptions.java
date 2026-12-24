@@ -1519,9 +1519,6 @@ public class ItemOptions {
         }
 
 
-public static void e(org.telegram.ui.Components.ItemOptions p0, android.view.View p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9) {
-        p0.lambda$installFollowListeners$18(p1, p2, p3, p4, p5, p6, p7, p8, p9);
-    }
 }
     private boolean offsetByContainer;
     public ItemOptions offsetByContainer() {
@@ -3050,5 +3047,9 @@ public static void a(org.telegram.ui.Components.ItemOptions.DimView p0, android.
         public static /* synthetic */ boolean lambda$show$14(DimView dimView) {
         dimView.invalidate();
         return true;
+    }
+
+    public static void e(org.telegram.ui.Components.ItemOptions p0, android.view.View p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9) {
+        p0.lambda$installFollowListeners$18(p1, p2, p3, p4, p5, p6, p7, p8, p9);
     }
 }
