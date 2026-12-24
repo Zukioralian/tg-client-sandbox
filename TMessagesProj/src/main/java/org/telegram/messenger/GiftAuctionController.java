@@ -31,7 +31,7 @@ import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.p7;
 import org.telegram.ui.Opexgram.py1;
 import org.telegram.ui.Opexgram.r62;
-import j..util.Comparator.CC;
+import java.util.Comparator;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 

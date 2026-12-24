@@ -284,9 +284,9 @@ public static void o(org.telegram.ui.Components.AnimatedPhoneNumberEditText p0, 
 
     public /* synthetic */ void lambda$setHintText$0(boolean z, String str) {
         this.hintAnimationValues.clear();
-        Iterator<gy5> it = this.hintAnimations.iterator();
+        Iterator<SpringAnimation> it = this.hintAnimations.iterator();
         while (it.hasNext()) {
-            it.next().c();
+            it.next().cancel();
         }
         if (z) {
             return;

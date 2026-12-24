@@ -1340,7 +1340,7 @@ public static void M0(org.telegram.ui.Components.DeleteMessagesBottomSheet p0, j
         public /* synthetic */ void lambda$updateParticipantMessageCounts$6(TLObject tLObject, TLRPC.InputPeer inputPeer, int i, int[] iArr) {
         byte b = 1;
         if (tLObject instanceof TLRPC.TL_messages_channelMessages) {
-            this.participantMessageCounts[i] = ((TLRPC.TL_messages_channelMessages) tLObject).count - ((int) Collection.EL.stream(this.messages).filter(new tf0(inputPeer, b)).count());
+            this.participantMessageCounts[i] = ((TLRPC.TL_messages_channelMessages) tLObject).count - ((int) this.messages.stream().filter(new tf0(inputPeer, b)).count());
         }
         int i2 = iArr[0] - 1;
         iArr[0] = i2;

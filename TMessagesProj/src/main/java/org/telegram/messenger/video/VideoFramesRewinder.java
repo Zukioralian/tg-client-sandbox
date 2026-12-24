@@ -336,7 +336,7 @@ public static void b(org.telegram.messenger.video.VideoFramesRewinder p0) {
             char c5 = c3;
             long j2 = j;
             long j3 = (long) ((this.prepareWithSpeed * f) + j);
-            Frame remove = !this.freeFrames.isEmpty() ? this.freeFrames.remove(i4) : new Frame(this, i4);
+            Frame remove = !this.freeFrames.isEmpty() ? this.freeFrames.remove(i4) : new Frame();
             Bitmap bitmap = remove.bitmap;
             if (bitmap == null || bitmap.getWidth() != min || remove.bitmap.getHeight() != min2) {
                 AndroidUtilities.recycleBitmap(remove.bitmap);

@@ -110,7 +110,6 @@ import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.AnimatedEmojiSpan;
 import org.telegram.ui.Components.chat.ChatActivityDraftMessageMeasureController;
 import org.telegram.ui.TodoItemMenu;
-import j..util.Objects;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.string;
 import org.telegram.messenger.R.style;

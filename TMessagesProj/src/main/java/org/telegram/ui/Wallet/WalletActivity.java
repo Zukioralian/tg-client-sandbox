@@ -5057,6 +5057,10 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             if (index < 0 || index >= tabs.length) return false;
             return tabs[index].getVisibility() == View.VISIBLE;
         }
+
+        public /* synthetic */ void lambda$new$0() {
+            AndroidUtilities.runOnUIThread(new e17(this, (byte) 1));
+        }
     }
 
     @Override
@@ -5087,11 +5091,6 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     public static /* synthetic */ void lambda$openWalletHowItWorksAlert$55(BottomSheet[] bottomSheetArr, View view) {
         bottomSheetArr[0].lambda$new$0();
     }
-
-
-        public /* synthetic */ void lambda$new$0() {
-            AndroidUtilities.runOnUIThread(new e17(this, (byte) 1));
-        }
 
 
         public static /* synthetic */ void lambda$openTransactionSheet$60(Utilities.Callback2 callback2, TL_wallet.walletTransaction wallettransaction) {

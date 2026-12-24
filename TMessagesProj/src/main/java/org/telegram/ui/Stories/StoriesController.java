@@ -117,7 +117,7 @@ import org.telegram.ui.Opexgram.u65;
 import org.telegram.ui.Opexgram.pq0;
 import org.telegram.ui.Opexgram.s16;
 import org.telegram.ui.Opexgram.w66;
-import j..util.Comparator.CC;
+import java.util.Comparator;
 import org.telegram.messenger.R.string;
 
 public class StoriesController {

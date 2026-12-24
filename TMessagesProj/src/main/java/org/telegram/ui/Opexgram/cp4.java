@@ -64,14 +64,9 @@ public final class cp4 extends UniversalFragment {
                 1,
                 Math.round(yo4.l() / 10.0f),
                 yo4.l() != 100,
-                val -> (val * 10) + "%",
-                val -> {
-                    yo4.k(val * 10);
-                    f();
-                },
+                new m7((byte) 26),
+                new kc4((Object) this, (byte) 6),
                 () -> {
-                    yo4.k(100);
-                    f();
                     if (this.listView != null && this.listView.adapter != null) {
                         this.listView.adapter.update(true);
                     }

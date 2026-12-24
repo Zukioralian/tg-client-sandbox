@@ -138,7 +138,7 @@ public final /* synthetic */ class n4 implements Runnable {
                 FragmentUsernameBottomSheet.lambda$open$0((String) obj3, i, (BottomSheet) obj2, (Theme.ResourcesProvider) obj);
                 break;
             case 24:
-                GramWalletStreaming.a((GramWalletStreaming) obj3, (q47) obj2, i, (String) obj);
+                GramWalletStreaming.a((GramWalletStreaming) obj3, (com.neovisionaries.ws.client.WebSocket) obj2, i, (String) obj);
                 break;
             case 25:
                 HashtagsSearchAdapter.g((HashtagsSearchAdapter) obj3, i, (TLObject) obj2, (String) obj);

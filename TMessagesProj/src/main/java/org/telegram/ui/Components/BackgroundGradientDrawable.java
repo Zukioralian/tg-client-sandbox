@@ -456,7 +456,7 @@ public static void a(org.telegram.ui.Components.BackgroundGradientDrawable p0, j
             }
             return;
         }
-        qi qiVar = this.bitmaps;
+        ArrayMap<IntSize, Bitmap> qiVar = this.bitmaps;
         if (bitmap != null) {
             qiVar.put(intSize, bitmap);
         } else {

@@ -57,7 +57,6 @@ import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.UserConfig;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Stories.recorder.StoryCaptions;
-import j..util.concurrent.ConcurrentHashMap;
 
 public final class DictationAsr {
 

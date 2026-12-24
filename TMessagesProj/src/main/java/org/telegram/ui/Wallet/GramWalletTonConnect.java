@@ -113,8 +113,6 @@ import org.telegram.ui.Wallet.GramWallet;
 import org.telegram.ui.Wallet.GramWalletTonConnect;
 import org.telegram.ui.Wallet.NavBottomSheet;
 import org.telegram.ui.Opexgram.tz;
-import j..util.Collection;
-import j..util.DesugarCollections;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.string;
 
@@ -2211,7 +2209,7 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
     public /* synthetic */ void lambda$disconnectSessionOnUIThread$8(TL_wallet.tonConnectSession tonconnectsession, String str, Utilities.Callback callback) {
         if (this.disconnecting.remove(Long.valueOf(tonconnectsession.id))) {
             if (str == null) {
-                Collection.EL.removeIf(this.sessions, new wa2(tonconnectsession, (byte) 1));
+                this.sessions.removeIf(s -> s.id == tonconnectsession.id);
                 this.wallet.notifyUpdate();
             }
             callback.run(str);

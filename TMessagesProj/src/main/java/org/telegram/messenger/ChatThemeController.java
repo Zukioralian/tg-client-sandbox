@@ -40,7 +40,6 @@ import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.z4;
 import org.telegram.ui.Opexgram.zr0;
 import org.telegram.messenger.Utilities;
-import j..util.Objects;
 
 public class ChatThemeController extends BaseController {
 

@@ -318,7 +318,7 @@ import org.telegram.ui.Opexgram.xh0;
 import org.telegram.ui.Opexgram.z03;
 import org.telegram.ui.Opexgram.n20;
 import org.telegram.ui.Opexgram.w70;
-import j..util.Comparator.CC;
+import java.util.Comparator;
 import org.telegram.messenger.R.anim;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.id;

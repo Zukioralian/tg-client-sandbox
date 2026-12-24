@@ -374,12 +374,12 @@ public class GramWalletStreaming {
     }
 
 
-public static void a(org.telegram.ui.Wallet.GramWalletStreaming p0, org.telegram.ui.Opexgram.q47 p1, int p2, java.lang.String p3) {
+public static void a(org.telegram.ui.Wallet.GramWalletStreaming p0, com.neovisionaries.ws.client.WebSocket p1, int p2, java.lang.String p3) {
         p0.lambda$failed$3(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$failed$3(q47 q47Var, int i, String str) {
+    public /* synthetic */ void lambda$failed$3(WebSocket q47Var, int i, String str) {
         if (isCurrent(q47Var, i)) {
             retry(str);
             return;

@@ -4734,7 +4734,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     return initialDialogsType == DIALOGS_TYPE_DEFAULT;
                 }
                 @Override
-                protected void onOpenBot(TLRPC.User bot) {
+                public void onOpenBot(TLRPC.User bot) {
                     MessagesController.getInstance(currentAccount).openApp(bot, 0);
                 }
             };
@@ -15307,7 +15307,7 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
             return false;
         }
         ActionBar actionBar = this.actionBar;
-        return (actionBar == null || !actionBar.isActionModeShowed()) && this.animatorSearchVisible.getFloatValue() && this.searchAnimator == null;
+        return (actionBar == null || !actionBar.isActionModeShowed()) && this.animatorSearchVisible.getValue() && this.searchAnimator == null;
     }
 
 

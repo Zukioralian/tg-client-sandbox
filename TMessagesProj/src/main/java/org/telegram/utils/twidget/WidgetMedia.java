@@ -1488,14 +1488,6 @@ public static void k(int p0) {
 
 
 
-        @Override // org.telegram.utils.twidget.WidgetSandboxMessage.Events
-        public void onLoadedFrame(WidgetSandboxMessage widgetSandboxMessage) {
-            WidgetMedia.checkShownHeights();
-            Entry entryOf = WidgetMedia.entryOf(widgetSandboxMessage);
-            if (entryOf != null) {
-                WidgetMedia.onMeasured(entryOf);
-            }
-        }
 
 
     public static /* synthetic */ void lambda$onHeightsCleared$6(int i) {

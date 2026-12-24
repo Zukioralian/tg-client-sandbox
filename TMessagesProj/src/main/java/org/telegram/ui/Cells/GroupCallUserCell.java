@@ -1155,6 +1155,7 @@ public static void c(org.telegram.ui.Cells.GroupCallUserCell p0, android.view.Vi
     }
 
 
-    public void lambda$new$5(GroupCallUserCell groupCallUserCell) {
+    public void lambda$new$5(View view) {
+        onMuteClick(this);
     }
 }

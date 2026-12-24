@@ -126,7 +126,7 @@ import org.telegram.tgnet.TLObject;
 import org.webrtc.MediaStreamTrack;
 import org.telegram.messenger.R;
 import org.telegram.ui.Opexgram.rp3;
-import j..util.Comparator.CC;
+import java.util.Comparator;
 
 public class NotificationsController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -7108,7 +7108,7 @@ public static void C(org.telegram.messenger.NotificationsController p0, java.uti
                     notificationsController.storyPushMessagesDict.put(j13, storyNotification);
                 }
             }
-            Collections.sort(notificationsController.storyPushMessages, Comparator$CC.comparingLong(new gc((byte) 3)));
+            Collections.sort(notificationsController.storyPushMessages, Comparator.comparingLong(n -> n.date));
         }
         AndroidUtilities.runOnUIThread(new h34(notificationsController, notificationsController.pushDialogs.size(), (byte) 7));
         notificationsController.showOrUpdateNotification(SystemClock.elapsedRealtime() / 1000 < 60);

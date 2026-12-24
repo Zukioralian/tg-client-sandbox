@@ -87,7 +87,6 @@ import org.telegram.ui.QrShare.QrScanOverlay;
 import org.telegram.ui.QrShare.QrShareActivity;
 import org.telegram.ui.QrShare.QrShareServer;
 import org.telegram.ui.QrShare.QrShareView;
-import j..util.function.Consumer.CC;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 

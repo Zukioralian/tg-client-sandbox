@@ -670,7 +670,7 @@ import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 import org.telegram.ui.Components.Premium.GiftPremiumBottomSheet.GiftTier;
-import j..util.Comparator.CC;
+import java.util.Comparator;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.id;
 import org.telegram.messenger.R.raw;

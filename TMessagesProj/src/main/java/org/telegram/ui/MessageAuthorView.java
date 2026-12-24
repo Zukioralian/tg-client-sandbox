@@ -184,13 +184,7 @@ public static void b(org.telegram.ui.MessageAuthorView p0, long p1) {
     }
 
 
-    public abstract void lambda$updateView$2(long j);
-
-    @Override // android.view.View, android.view.ViewParent
-    public void requestLayout() {
-        if (this.ignoreLayout) {
-            return;
-        }
-        super.requestLayout();
+    public void lambda$updateView$2(long j) {
+        openUser(j);
     }
 }

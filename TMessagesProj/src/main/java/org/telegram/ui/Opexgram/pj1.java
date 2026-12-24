@@ -218,7 +218,7 @@ public final class pj1 {
         kvVar.a();
     }
 
-    public final void b(i iVar) {
+    public final void b(androidx.recyclerview.widget.RecyclerView.Adapter iVar) {
         a(new vg5((Object) iVar, (byte) 3));
     }
 

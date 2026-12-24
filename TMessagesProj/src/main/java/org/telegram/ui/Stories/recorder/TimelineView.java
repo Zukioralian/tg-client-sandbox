@@ -3316,7 +3316,13 @@ public class TimelineView extends View {
                     return;
                 }
                 Track track = this.collageTracks.get(this.pressCollageIndex);
-                ItemOptions.makeOptions(viewGroup, resourcesProvider, this).addView(new SliderView(getContext(), 0).setMinMax(0.0f, 1.5f).setValue(track.volume).setOnValueChange(new s(this, track, (byte) 4))).setGravity(5).forceTop(true).translate(AndroidUtilities.dp(18.0f), track.bounds.top).show().setBlurBackground(blurManager, -view.getX(), -view.getY());
+                final TimelineView self$0 = this;
+                ItemOptions.makeOptions(viewGroup, resourcesProvider, this).addView(new SliderView(getContext(), 0).setMinMax(0.0f, 1.5f).setValue(track.volume).setOnValueChange(new Utilities.Callback() {
+                    @Override
+                    public final void run(Object obj) {
+                        self$0.lambda$new$4((Float) obj);
+                    }
+                })).setGravity(5).forceTop(true).translate(AndroidUtilities.dp(18.0f), track.bounds.top).show().setBlurBackground(blurManager, -view.getX(), -view.getY());
                 performHapticFeedback(0, 1);
             }
         } catch (Exception unused) {

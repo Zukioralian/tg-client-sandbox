@@ -107,7 +107,7 @@ public final class eo4 extends UniversalFragment {
     }
 
     public final UItem j(int id, int titleRes, int min, int max, int value, int defValue,
-                           Utilities.CallbackReturn<Integer, CharSequence> formatter,
+                           Utilities.CallbackReturn<Integer, String> formatter,
                            Utilities.Callback<Integer> setter, boolean requestLayout) {
         String title = LocaleController.getString(titleRes);
         boolean modified = value != defValue;

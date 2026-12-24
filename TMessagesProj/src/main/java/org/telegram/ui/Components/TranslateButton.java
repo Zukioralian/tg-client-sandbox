@@ -667,7 +667,6 @@ public static void k(org.telegram.ui.Components.TranslateButton p0, boolean[] p1
                     });
                 }
                 linearLayout.addView(actionBarMenuSubItem3);
-                translateButton = this;
             }
             i3 = i4;
         }

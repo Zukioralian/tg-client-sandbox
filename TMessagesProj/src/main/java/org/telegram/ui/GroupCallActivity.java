@@ -283,7 +283,6 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PinchToZoomHelper;
 import org.webrtc.MediaStreamTrack;
 import org.telegram.ui.Opexgram.jc2;
-import j..util.Objects;
 import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.id;
 import org.telegram.messenger.R.raw;

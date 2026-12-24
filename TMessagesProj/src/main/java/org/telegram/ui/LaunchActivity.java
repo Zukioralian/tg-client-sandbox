@@ -342,7 +342,6 @@ import org.telegram.ui.Opexgram.g10;
 import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.lt2;
 import org.telegram.ui.Opexgram.fj1;
-import j..util.function.Consumer.CC;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 import org.telegram.messenger.R.style;

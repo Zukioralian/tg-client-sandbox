@@ -228,7 +228,7 @@ public class SearchViewPager extends ViewPagerFixed implements FilteredSearchVie
             }
 
             @Override
-            protected void openBotApp(TLRPC.User bot) {
+            public void openBotApp(TLRPC.User bot) {
                 if (bot == null) return;
                 if (parent instanceof DialogsActivity) {
                     ((DialogsActivity) parent).closeSearching();

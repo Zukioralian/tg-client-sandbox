@@ -518,7 +518,7 @@ public class BotBiometry {
 
 
 
-    public void lambda$requestToken$0(Utilities.Callback2 callback2, Boolean bool, ix ixVar, jx jxVar) {
+    public void lambda$requestToken$0(Utilities.Callback2 callback2, Boolean bool, ix ixVar, BiometricPrompt.CryptoObject jxVar) {
         String str = null;
         if (ixVar != null) {
             try {
@@ -527,7 +527,7 @@ public class BotBiometry {
                 }
                 String str2 = this.encrypted_token;
                 if (jxVar != null) {
-                    str = !TextUtils.isEmpty(str2) ? new String(jxVar.b.doFinal(Utilities.hexToBytes(this.encrypted_token)), StandardCharsets.UTF_8) : this.encrypted_token;
+                    str = !TextUtils.isEmpty(str2) ? new String(jxVar.getCipher().doFinal(Utilities.hexToBytes(this.encrypted_token)), StandardCharsets.UTF_8) : this.encrypted_token;
                 } else if (!TextUtils.isEmpty(str2)) {
                     throw new RuntimeException("No cryptoObject found");
                 }
