@@ -102,7 +102,8 @@ public class PhotoFace {
         PointF pointF2 = null;
         PointF pointF3 = null;
         PointF pointF4 = null;
-        for (org.telegram.ui.Opexgram.gr2 gr2Var : bt1Var.b) {
+        for (Object o : bt1Var.b) {
+            org.telegram.ui.Opexgram.gr2 gr2Var = (org.telegram.ui.Opexgram.gr2) o;
             PointF pointF5 = gr2Var.a;
             int i = gr2Var.b;
             if (i == 4) {

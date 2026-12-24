@@ -568,6 +568,15 @@ public class StoriesStorage {
     }
 
     //storage queue
+    public void fillMessagesWithStories(m33 messagesWithUnknownStories, Runnable runnable, int classGuid, boolean updateDatabase, Timer timer) {
+        LongSparseArray<ArrayList<MessageObject>> converted = new LongSparseArray<>();
+        for (int i = 0; i < messagesWithUnknownStories.m(); i++) {
+            long key = messagesWithUnknownStories.j(i);
+            converted.put(key, (ArrayList<MessageObject>) messagesWithUnknownStories.f(key));
+        }
+        fillMessagesWithStories(converted, runnable, classGuid, updateDatabase, timer);
+    }
+
     public void fillMessagesWithStories(LongSparseArray<ArrayList<MessageObject>> messagesWithUnknownStories, Runnable runnable, int classGuid, Timer timer) {
         fillMessagesWithStories(messagesWithUnknownStories, runnable, classGuid, true, timer);
     }

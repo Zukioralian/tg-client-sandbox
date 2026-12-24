@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.Log;
+import com.google.android.gms.wearable.DataItemAsset;
 import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
 import java.util.HashMap;
 import java.util.Map;
@@ -43,7 +44,8 @@ public final class ez7 extends x2 {
             return sb.toString();
         }
         sb.append("]\n  assets: ");
-        for (String str : hashMap.keySet()) {
+        for (Object o : hashMap.keySet()) {
+            String str = (String) o;
             sb.append("\n    " + str + ": " + String.valueOf(hashMap.get(str)));
         }
         sb.append("\n  ]");
@@ -59,7 +61,7 @@ public final class ez7 extends x2 {
         vy8.h(classLoader);
         bundle.setClassLoader(classLoader);
         for (Map.Entry entry : ((Map<?, ?>) this.b).entrySet()) {
-            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((e81) entry.getValue()));
+            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAsset) entry.getValue()));
         }
         d09.b(parcel, 4, bundle);
         d09.c(parcel, 5, this.c);

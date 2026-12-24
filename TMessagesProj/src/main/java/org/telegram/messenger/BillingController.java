@@ -260,6 +260,10 @@ public class BillingController implements PurchasesUpdatedListener, BillingClien
         }
     }
 
+    public void addResultListener(String productId, n01 listener) {
+        addResultListener(productId, result -> listener.accept(result));
+    }
+
     public void addResultListener(String productId, Consumer<BillingResult> listener) {
         resultListeners.put(productId, listener);
     }

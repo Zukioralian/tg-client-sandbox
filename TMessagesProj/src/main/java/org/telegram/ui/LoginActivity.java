@@ -10908,29 +10908,7 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
                 IntegrityManager create = IntegrityManagerFactory.create(getContext());
                 String str = new String(Base64.encode(tL_auth_sentCodeTypeFirebaseSms.play_integrity_nonce, 8));
                 FileLog.d("getting classic integrity with nonce = ".concat(str));
-                create.requestIntegrityToken(IntegrityTokenRequest.builder().setNonce(str).setCloudProjectNumber(tL_auth_sentCodeTypeFirebaseSms.play_integrity_project_id).build()).addOnSuccessListener(new d13(this, bundle, auth_sentcode, string, z)).addOnFailureListener(new OnFailureListener(this) { // from class: e13
-                    public final /* synthetic */ LoginActivity b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // com.google.android.gms.tasks.OnFailureListener
-                    public final void onFailure(Exception exc) {
-                        byte b3 = b2;
-                        TLRPC.auth_SentCode auth_sentcode2 = auth_sentcode;
-                        Bundle bundle2 = bundle;
-                        LoginActivity loginActivity = this.b;
-                        switch (b3) {
-                            case 0:
-                                loginActivity.lambda$fillNextCodeParams$26(bundle2, auth_sentcode2, exc);
-                                break;
-                            default:
-                                loginActivity.lambda$fillNextCodeParams$30(bundle2, auth_sentcode2, exc);
-                                break;
-                        }
-                    }
-                });
+                create.requestIntegrityToken(IntegrityTokenRequest.builder().setNonce(str).setCloudProjectNumber(tL_auth_sentCodeTypeFirebaseSms.play_integrity_project_id).build()).addOnSuccessListener(new d13(this, bundle, auth_sentcode, string, z)).addOnFailureListener(exc -> lambda$fillNextCodeParams$26(bundle, auth_sentcode, exc));
                 return;
             }
             wt1 wt1Var = new wt1(ApplicationLoader.applicationContext, aj5.a, null, new b99((byte) 13));
@@ -10939,29 +10917,7 @@ public static void z(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             kb7 kb7Var = wt1Var.i;
             ka8 ka8Var = new ka8(kb7Var, bArr, str2);
             kb7Var.b.d(0, ka8Var);
-            ql7.a(ka8Var, new j95((Object) new bj5(), (byte) 10)).addOnSuccessListener(new d13(this, string, auth_sentcode, bundle, z)).addOnFailureListener(new OnFailureListener(this) { // from class: e13
-                public final /* synthetic */ LoginActivity b;
-
-                {
-                    this.b = this;
-                }
-
-                @Override // com.google.android.gms.tasks.OnFailureListener
-                public final void onFailure(Exception exc) {
-                    byte b3 = b;
-                    TLRPC.auth_SentCode auth_sentcode2 = auth_sentcode;
-                    Bundle bundle2 = bundle;
-                    LoginActivity loginActivity = this.b;
-                    switch (b3) {
-                        case 0:
-                            loginActivity.lambda$fillNextCodeParams$26(bundle2, auth_sentcode2, exc);
-                            break;
-                        default:
-                            loginActivity.lambda$fillNextCodeParams$30(bundle2, auth_sentcode2, exc);
-                            break;
-                    }
-                }
-            });
+            ql7.a(ka8Var, new j95((Object) new bj5(), (byte) 10)).addOnSuccessListener(new d13(this, string, auth_sentcode, bundle, z)).addOnFailureListener(exc -> lambda$fillNextCodeParams$30(bundle, auth_sentcode, exc));
             return;
         }
         bundle.putString("phoneHash", auth_sentcode.phone_code_hash);
@@ -11074,4 +11030,12 @@ public static void w(org.telegram.ui.LoginActivity p0, org.telegram.ui.Opexgram.
         FileLog.e("{" + str + "} Resend firebase sms because integrity threw error", exc);
         resendCodeFromSafetyNet(bundle, auth_sentcode, str);
     }
+
+    public /* synthetic */ void lambda$fillNextCodeParams$30(Bundle bundle, TLRPC.auth_SentCode auth_sentcode, Exception exc) {
+        FileLog.e(exc);
+        String str = "SAFETYNET_EXCEPTION_" + errorString(exc);
+        FileLog.d("{" + str + "} Resend firebase sms because of safetynet exception");
+        resendCodeFromSafetyNet(bundle, auth_sentcode, str);
+    }
+
 }

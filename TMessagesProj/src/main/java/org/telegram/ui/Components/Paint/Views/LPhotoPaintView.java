@@ -4202,4 +4202,27 @@ public static void S(org.telegram.ui.Components.Paint.Views.LPhotoPaintView p0, 
         }
         this.popupWindow.dismiss(true);
     }
+
+    public void lambda$registerRemovalUndo$47(EntityView entityView) {
+        EntityView entityView2 = this.currentEntityView;
+        if (entityView == entityView2 && entityView2 != null) {
+            entityView2.deselect();
+            this.currentEntityView = null;
+            if (entityView instanceof TextPaintView) {
+                ValueAnimator valueAnimator = this.tabsSelectionAnimator;
+                if (valueAnimator != null && this.tabsNewSelectedIndex != 0) {
+                    valueAnimator.cancel();
+                }
+                switchTab(0);
+            }
+        }
+        this.entitiesView.removeView(entityView);
+        if (entityView != null) {
+            this.undoStore.unregisterUndo(entityView.getUUID());
+        }
+        this.weightChooserView.setValueOverride(this.weightDefaultValueOverride);
+        this.weightChooserView.setShowPreview(true);
+        this.colorSwatch.brushWeight = this.weightDefaultValueOverride.get();
+        setCurrentSwatch(this.colorSwatch, true);
+    }
 }

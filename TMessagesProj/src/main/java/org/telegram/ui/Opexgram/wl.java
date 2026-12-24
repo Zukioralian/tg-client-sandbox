@@ -23,6 +23,10 @@ import org.telegram.ui.bots.BotAdView;
 public final /* synthetic */ class wl implements View.OnClickListener {
     public final /* synthetic */ byte a;
 
+    public wl(wz1 wz1Var) {
+        this.a = (byte) 26;
+    }
+
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         ActionBarMenuSubItem actionBarMenuSubItem;

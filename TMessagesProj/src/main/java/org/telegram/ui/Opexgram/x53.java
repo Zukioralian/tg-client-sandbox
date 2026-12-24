@@ -138,4 +138,8 @@ public final class x53 extends LinkedHashMap {
     public x53(Map map) {
         super(map);
     }
+
+    public x53() {
+        super();
+    }
 }

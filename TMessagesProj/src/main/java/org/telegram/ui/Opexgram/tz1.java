@@ -95,7 +95,7 @@ public final class tz1 extends FrameLayout implements zk4 {
         ChatScrimPopupContainerLayout chatScrimPopupContainerLayout = this.b;
         int childCount = chatScrimPopupContainerLayout.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            ReactionsContainerLayout childAt = chatScrimPopupContainerLayout.getChildAt(i);
+            View childAt = chatScrimPopupContainerLayout.getChildAt(i);
             if (childAt != this.c) {
                 childAt.setScaleX(f2);
                 childAt.setScaleY(f2);
@@ -128,7 +128,7 @@ public final class tz1 extends FrameLayout implements zk4 {
         int childCount = chatScrimPopupContainerLayout.getChildCount();
         int i = 0;
         for (int i2 = 0; i2 < childCount; i2++) {
-            ActionBarPopupWindow.ActionBarPopupWindowLayout childAt = chatScrimPopupContainerLayout.getChildAt(i2);
+            View childAt = chatScrimPopupContainerLayout.getChildAt(i2);
             if (childAt != this.c && childAt != this.d && childAt.getVisibility() != 8) {
                 int measuredHeight = childAt.getMeasuredHeight() + i;
                 if (childAt.getLayoutParams() instanceof LinearLayout.LayoutParams) {
@@ -216,7 +216,7 @@ public final class tz1 extends FrameLayout implements zk4 {
         ChatScrimPopupContainerLayout chatScrimPopupContainerLayout = this.b;
         int childCount = chatScrimPopupContainerLayout.getChildCount();
         for (int i = 0; i < childCount; i++) {
-            ReactionsContainerLayout childAt = chatScrimPopupContainerLayout.getChildAt(i);
+            View childAt = chatScrimPopupContainerLayout.getChildAt(i);
             if (childAt != this.c && childAt.getTranslationX() != 0.0f) {
                 childAt.setTranslationX(0.0f);
             }
@@ -233,7 +233,7 @@ public final class tz1 extends FrameLayout implements zk4 {
         ChatScrimPopupContainerLayout chatScrimPopupContainerLayout = this.b;
         int childCount = chatScrimPopupContainerLayout.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
-            ReactionsContainerLayout childAt = chatScrimPopupContainerLayout.getChildAt(i2);
+            View childAt = chatScrimPopupContainerLayout.getChildAt(i2);
             if (childAt != this.c) {
                 childAt.offsetTopAndBottom(i);
             }

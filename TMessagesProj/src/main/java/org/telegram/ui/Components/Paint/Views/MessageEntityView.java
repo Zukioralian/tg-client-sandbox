@@ -63,8 +63,6 @@ import org.telegram.ui.Opexgram.v95;
 import org.telegram.ui.Opexgram.xu0;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.Paint.Views.EntityView;
-import androidx.recyclerview.widget.e;
-import androidx.recyclerview.widget.q;
 
 public class MessageEntityView extends EntityView {
 

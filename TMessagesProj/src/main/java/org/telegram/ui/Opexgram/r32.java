@@ -53,13 +53,10 @@ public final class r32 implements fr1 {
 
     @Override // fr1
     public final void d(final j53 j53Var) {
-        this.b.setOnEventListener(new MediaDrm.OnEventListener(this) { // from class: q32
-            @Override // android.media.MediaDrm.OnEventListener
-            public final void onEvent(MediaDrm mediaDrm, byte[] bArr, int i, int i2, byte[] bArr2) {
-                bl blVar = ((vb1) j53Var.b).I;
-                blVar.getClass();
-                blVar.obtainMessage(i, bArr).sendToTarget();
-            }
+        this.b.setOnEventListener((mediaDrm, bArr, i, i2, bArr2) -> {
+            bl blVar = ((vb1) j53Var.b).I;
+            blVar.getClass();
+            blVar.obtainMessage(i, bArr).sendToTarget();
         });
     }
 

@@ -78,7 +78,6 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.text.Spannable;
 import android.webkit.MimeTypeMap;
-import androidx.recyclerview.widget.q;
 import org.telegram.ui.Opexgram.b25;
 import org.telegram.ui.Opexgram.bf5;
 import org.telegram.ui.Opexgram.gs4;

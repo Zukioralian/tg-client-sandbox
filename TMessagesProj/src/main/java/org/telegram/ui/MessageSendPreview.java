@@ -2031,7 +2031,7 @@ public class MessageSendPreview extends Dialog implements NotificationCenter.Not
 
 
         public /* synthetic */ void lambda$allowEffectSelector$6(Integer num) {
-        boolean z = num.intValue() - this.insets.d > AndroidUtilities.dp(20.0f);
+        boolean z = num.intValue() - this.insets.bottom > AndroidUtilities.dp(20.0f);
         this.keyboardVisible = z;
         float f = this.effectSelectorContainerY;
         if (z) {

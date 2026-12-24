@@ -178,10 +178,10 @@ public final class qn3 {
                             if (i7 >= childCount) {
                                 break;
                             }
-                            ChatMessageCell childAt = viewGroup2.getChildAt(i7);
+                            View childAt = viewGroup2.getChildAt(i7);
                             int i8 = i7;
                             if (childAt instanceof ChatMessageCell) {
-                                ChatMessageCell chatMessageCell2 = childAt;
+                                ChatMessageCell chatMessageCell2 = (ChatMessageCell) childAt;
                                 if (chatMessageCell2.getCurrentMessagesGroup() == currentMessagesGroup) {
                                     p(rectF, chatMessageCell2, x, y2, z4);
                                     z4 = true;
@@ -403,7 +403,7 @@ public final class qn3 {
         if (this.v > 0.0f && on3Var != null) {
             View[] viewArr = this.g;
             float y = this.e.getY();
-            ChatMessageCell chatMessageCell = this.f;
+            ChatMessageCell chatMessageCell = (ChatMessageCell) this.f;
             float y2 = chatMessageCell.getY() + y;
             float f3 = pn3Var.b;
             float y3 = chatMessageCell.getY() + y + chatMessageCell.getHeight();
@@ -416,8 +416,8 @@ public final class qn3 {
                     ViewGroup viewGroup = (ViewGroup) view;
                     int childCount = viewGroup.getChildCount();
                     for (int i2 = 0; i2 < childCount; i2++) {
-                        ChatMessageCell childAt = viewGroup.getChildAt(i2);
-                        if ((childAt instanceof ChatMessageCell) && childAt.getCurrentMessagesGroup() == currentMessagesGroup) {
+                        View childAt = viewGroup.getChildAt(i2);
+                        if ((childAt instanceof ChatMessageCell) && ((ChatMessageCell) childAt).getCurrentMessagesGroup() == currentMessagesGroup) {
                             float y4 = childAt.getY() + y;
                             rectF.top = Math.min(rectF.top, y4);
                             rectF.bottom = Math.max(rectF.bottom, y4 + childAt.getHeight());
@@ -504,8 +504,8 @@ public final class qn3 {
         pn3Var.h = max + AndroidUtilities.dp(12.0f);
         pn3Var.d = f - rectF.top;
         pn3Var.o = dp4;
-        ChatMessageCell chatMessageCell = this.f;
-        MessageObject messageObject = chatMessageCell instanceof ChatMessageCell ? chatMessageCell.getMessageObject() : null;
+        ChatMessageCell chatMessageCell = (ChatMessageCell) this.f;
+        MessageObject messageObject = chatMessageCell != null ? chatMessageCell.getMessageObject() : null;
         boolean z2 = this.f instanceof ChatActionCell;
         pn3Var.f = z2;
         if (!z2 && (messageObject == null ? rectF.centerX() >= pn3Var.b / 2.0f : messageObject.isOutOwner())) {

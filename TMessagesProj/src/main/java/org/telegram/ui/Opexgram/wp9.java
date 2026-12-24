@@ -11,7 +11,7 @@ public final class wp9 extends zp9 {
     /* JADX WARN: Multi-variable type inference failed */
     @Override // defpackage.zp9
     public final void b(long j, Object obj, Object obj2) {
-        ArrayList arrayList;
+        List arrayList;
         List list = (List) gr9.g(obj2, j);
         int size = list.size();
         List list2 = (List) gr9.g(obj, j);

@@ -326,7 +326,6 @@ public final class z42 implements Runnable {
                     if (iBinder == null) {
                         ko9Var = null;
                     } else {
-                        int i2 = z3.b;
                         IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
                         ko9Var = queryLocalInterface instanceof gh2 ? (gh2) queryLocalInterface : new ko9(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
                     }

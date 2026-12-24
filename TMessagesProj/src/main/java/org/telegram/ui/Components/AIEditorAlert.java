@@ -3498,4 +3498,36 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             selectAnimatedEmojiDialogWindow.showAsDropDown(this.iconButton, AndroidUtilities.dp(150.0f), -AndroidUtilities.dp(390.0f), 80);
             selectAnimatedEmojiDialogWindowArr[0].dimBehind();
         }
+
+    public void lambda$new$3(TL_aicompose.TL_aiComposeTone tL_aiComposeTone, Context context, Theme.ResourcesProvider resourcesProvider) {
+        String str = "https://t.me/addstyle/" + tL_aiComposeTone.slug;
+        new ShareAlert(context, null, str, false, str, false, resourcesProvider) {
+            @Override
+            public void onSend(m33 m33Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+                BulletinFactory of;
+                if (!z || (of = BulletinFactory.of(AIEditorAlert.this.bulletinContainer, this.resourcesProvider)) == null) {
+                    return;
+                }
+                if (m33Var.m() == 1) {
+                    long j = m33Var.j(0);
+                    if (j == UserConfig.getInstance(this.currentAccount).clientUserId) {
+                        of.createSimpleBulletin(R.raw.saved_messages, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedToSavedMessages, new Object[0])), 5000).hideAfterBottomSheet(false).show();
+                    } else {
+                        int i2 = this.currentAccount;
+                        if (j < 0) {
+                            of.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedTo, tL_forumTopic != null ? tL_forumTopic.title : MessagesController.getInstance(i2).getChat(Long.valueOf(-j)).title)), 5000).hideAfterBottomSheet(false).show();
+                        } else {
+                            of.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.AIEditorStyleSharedTo, MessagesController.getInstance(i2).getUser(Long.valueOf(j)).first_name)), 5000).hideAfterBottomSheet(false).show();
+                        }
+                    }
+                } else {
+                    of.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatPluralString("AIEditorStyleSharedToManyChats", m33Var.m(), Integer.valueOf(m33Var.m())))).hideAfterBottomSheet(false).show();
+                }
+                try {
+                    AIEditorAlert.this.bulletinContainer.performHapticFeedback(3);
+                } catch (Exception unused) {
+                }
+            }
+        }.show();
+    }
 }

@@ -111,6 +111,8 @@ import org.telegram.ui.Opexgram.kw;
 import org.telegram.ui.Opexgram.m25;
 import org.telegram.ui.Opexgram.mm4;
 import org.telegram.ui.Opexgram.nb4;
+import org.telegram.ui.Opexgram.hw;
+import org.telegram.ui.Opexgram.n15;
 import org.telegram.ui.Opexgram.ni3;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.om4;
@@ -1226,8 +1228,10 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
             Activity parentActivity = getBaseFragment().getParentActivity();
             AccountInstance accountInstance = AccountInstance.getInstance(this.currentAccount);
             ni3 ni3Var = new ni3((byte) 9, z);
-            ni3Var.I(this.premiumTier.googlePlayProductDetails);
-            billingController.launchBillingFlow(parentActivity, accountInstance, tL_inputStorePaymentGiftPremium, Collections.singletonList(ni3Var.d()));
+            ni3Var.I(new n15(this.premiumTier.googlePlayProductDetails.getOriginalJson()));
+            hw hwVar = ni3Var.d();
+            BillingFlowParams.ProductDetailsParams productDetailsParams = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(new com.android.billingclient.api.ProductDetails(hwVar.a.a)).setOfferToken(hwVar.b).build();
+            billingController.launchBillingFlow(parentActivity, accountInstance, tL_inputStorePaymentGiftPremium, Collections.singletonList(productDetailsParams));
         }
     }
 

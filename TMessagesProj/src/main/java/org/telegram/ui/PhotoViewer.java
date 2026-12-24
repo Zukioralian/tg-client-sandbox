@@ -8310,7 +8310,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         }
     }
 
-    private void showScheduleDatePickerDialog() {
+    public void showScheduleDatePickerDialog() {
         if (parentActivity == null) {
             return;
         }
@@ -8330,7 +8330,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         sendPressed(notify, scheduleDate, scheduleRepeatPeriod, false, false, false);
     }
 
-    private void replacePressed() {
+    public void replacePressed() {
         sendPressed(false, 0, 0, true, false, false);
     }
 
@@ -8809,7 +8809,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         }
     }
 
-    private void updateActionBarTitlePadding() {
+    public void updateActionBarTitlePadding() {
         if (menu == null || actionBarContainer == null) {
             return;
         }
@@ -9793,7 +9793,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         }
     }
 
-    private void onUserLeaveHint() {
+    public void onUserLeaveHint() {
         if (!pipItem.isEnabled() || !AndroidUtilities.checkInlinePermissions(parentActivity) || PipCoordinator.getInstance().findFloating() != null || !isPlaying) {
             return;
         }
@@ -10217,7 +10217,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         return v != null ? v.getText() : null;
     }
 
-    private CharSequence applyCaption() {
+    public CharSequence applyCaption() {
         if (!isVisible() || placeProvider == null || currentIndex < 0 || currentIndex >= imagesArrLocals.size()) {
             return null;
         }
@@ -11647,7 +11647,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         return entry.isLivePhoto() ? AndroidUtilities.getPhotoSize() : thumbSize;
     }
 
-    private void applyCurrentEditMode() {
+    public void applyCurrentEditMode() {
         if (currentIndex < 0 || currentIndex >= imagesArrLocals.size()) {
             return;
         }
@@ -23030,7 +23030,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         }
     }
 
-    private void invalidateBlur() {
+    public void invalidateBlur() {
         if (stickerMakerView != null && stickerMakerView.isThanosInProgress) {
             return;
         }
@@ -24267,7 +24267,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
 
     /* Pip V2 */
 
-    private void pipInvalidateAvailability() {
+    public void pipInvalidateAvailability() {
         invalidatePipSession();
     }
 
@@ -24691,7 +24691,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
 
-        public /* synthetic */ void lambda$new$5() {
+        public /* synthetic */ void lambda$new$0() {
+        toggleMiniProgressInternal(true);
+    }
+
+    public /* synthetic */ void lambda$new$5() {
         if (this.isVisible && this.animationInProgress == 0) {
             updateContainerFlags(this.isActionBarVisible);
         }

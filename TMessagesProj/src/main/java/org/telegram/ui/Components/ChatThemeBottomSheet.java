@@ -1828,7 +1828,7 @@ public class ChatThemeBottomSheet extends BottomSheet implements NotificationCen
         this.containerView.postDelayed(new Runnable() { // from class: org.telegram.ui.Components.ChatThemeBottomSheet.3
             @Override // java.lang.Runnable
             public void run() {
-                androidx.recyclerview.widget.k layoutManager = ChatThemeBottomSheet.this.recyclerView.getLayoutManager();
+                RecyclerView.LayoutManager layoutManager = ChatThemeBottomSheet.this.recyclerView.getLayoutManager();
                 if (layoutManager != null) {
                     int i2 = i;
                     int i3 = ChatThemeBottomSheet.this.prevSelectedPosition;

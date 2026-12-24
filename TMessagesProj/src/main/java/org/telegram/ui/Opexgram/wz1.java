@@ -74,7 +74,7 @@ public final class wz1 {
         Context context = linearLayout.getContext();
         vz1 vz1Var = new vz1(this, context);
         this.p = vz1Var;
-        View gapView = new ActionBarPopupWindow.GapView(context, resourcesProvider);
+        ActionBarPopupWindow.GapView gapView = new ActionBarPopupWindow.GapView(context, resourcesProvider);
         this.q = gapView;
         int indexOfChild = linearLayout.indexOfChild(actionBarMenuSubItemArr[0]);
         linearLayout.addView(vz1Var, indexOfChild, new LinearLayout.LayoutParams(-1, -2));
@@ -136,7 +136,7 @@ public final class wz1 {
     }
 
     public final void a() {
-        View[] viewArr;
+        ActionBarMenuSubItem[] viewArr;
         int[] iArr;
         uz1 uz1Var = this.s;
         if (uz1Var != null) {
@@ -148,7 +148,7 @@ public final class wz1 {
         }
         ActionBarPopupWindow.ActionBarPopupWindowLayout actionBarPopupWindowLayout = this.m;
         if (actionBarPopupWindowLayout != null && this.a == 2) {
-            BlurredBackgroundDrawable backgroundDrawable = actionBarPopupWindowLayout.getBackgroundDrawable();
+            BlurredBackgroundDrawable backgroundDrawable = (BlurredBackgroundDrawable) actionBarPopupWindowLayout.getBackgroundDrawable();
             if (backgroundDrawable instanceof BlurredBackgroundDrawable) {
                 boolean z = this.t && i();
                 if (z || this.C >= 0.0f) {
@@ -446,7 +446,7 @@ public final class wz1 {
         LinearLayout linearLayout = this.c;
         int childCount = linearLayout.getChildCount();
         while (i < childCount) {
-            ActionBarPopupWindow.GapView childAt = linearLayout.getChildAt(i);
+            View childAt = linearLayout.getChildAt(i);
             if (childAt != this.q && childAt.getVisibility() == 0) {
                 if (z && (childAt instanceof ActionBarPopupWindow.GapView)) {
                     return null;
@@ -463,7 +463,7 @@ public final class wz1 {
         LinearLayout linearLayout = this.c;
         int childCount = linearLayout.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
-            ActionBarMenuSubItem childAt = linearLayout.getChildAt(i2);
+            View childAt = linearLayout.getChildAt(i2);
             if (childAt != this.p && childAt != this.q && childAt.getVisibility() == 0 && !this.k.contains(childAt)) {
                 if (childAt instanceof ActionBarMenuSubItem) {
                     int i3 = 0;
@@ -512,7 +512,7 @@ public final class wz1 {
         int i2;
         uz1 uz1Var;
         int r3 = 0;
-        View[] viewArr = this.d;
+        ActionBarMenuSubItem[] viewArr = this.d;
         int length = viewArr.length;
         int i3 = 0;
         int i4 = 0;
@@ -717,7 +717,7 @@ public final class wz1 {
     }
 
     public final boolean n() {
-        View[] viewArr;
+        ActionBarMenuSubItem[] viewArr;
         boolean z;
         boolean z2;
         int i = 0;

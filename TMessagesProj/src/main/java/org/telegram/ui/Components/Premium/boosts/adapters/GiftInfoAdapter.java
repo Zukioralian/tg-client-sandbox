@@ -33,7 +33,6 @@ import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.DialogsActivity;
 
 import java.util.Date;
-import androidx.recyclerview.widget.q;
 import org.telegram.ui.Opexgram.e32;
 import org.telegram.ui.Opexgram.gq0;
 import org.telegram.ui.Opexgram.nv1;

@@ -1877,6 +1877,10 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
         protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
             super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(single ? 42 : 56), MeasureSpec.EXACTLY));
         }
+
+        public /* synthetic */ void lambda$new$4(View view) {
+            this.optionsButton.toggleSubMenu();
+        }
     }
 
     private static Pattern urlPattern;
@@ -2166,10 +2170,6 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
         }
     }
 
-
-            public /* synthetic */ void lambda$new$4(View view) {
-            this.optionsButton.toggleSubMenu();
-        }
 
 
             public /* synthetic */ void lambda$new$0(View view) {

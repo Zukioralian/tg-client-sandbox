@@ -51242,7 +51242,7 @@ public static void g5(org.telegram.ui.ChatActivity p0, int p1, org.telegram.ui.O
 
     public void lambda$createView$27() {
         if (this.avatarContainer != null) {
-            float actionModeFactor = (1.0f - this.animatorSearchFieldVisibility.e) * (1.0f - this.actionBar.getActionModeFactor());
+            float actionModeFactor = (1.0f - this.animatorSearchFieldVisibility.getFloatValue()) * (1.0f - this.actionBar.getActionModeFactor());
             float lerp = AndroidUtilities.lerp(0.95f, 1.0f, actionModeFactor);
             this.avatarContainer.setScaleX(lerp);
             this.avatarContainer.setScaleY(lerp);

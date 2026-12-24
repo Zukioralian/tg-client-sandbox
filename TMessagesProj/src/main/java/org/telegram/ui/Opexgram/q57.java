@@ -132,7 +132,8 @@ public abstract class q57 {
                 spannableStringBuilder.setSpan(new StyleSpan(1), i4, length, 33);
                 break;
             case 2:
-                for (String str3 : n57Var.d) {
+                for (Object o : n57Var.d) {
+                    String str3 = (String) o;
                     Map map = c;
                     if (map.containsKey(str3)) {
                         spannableStringBuilder.setSpan(new ForegroundColorSpan(((Integer) map.get(str3)).intValue()), i4, length, 33);

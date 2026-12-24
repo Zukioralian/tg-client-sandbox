@@ -537,4 +537,18 @@ public abstract class jk {
         rk.b(file);
         throw c();
     }
+
+    public static void q(mk mkVar) {
+        b(mkVar);
+    }
+
+    public static void r(mk mkVar) {
+        b(mkVar);
+        kk kkVar = mkVar.f;
+        c.remove(kkVar.a);
+        rk.a.put(rk.c(kkVar).getAbsolutePath(), Boolean.FALSE);
+        x94.b().postRunnable(new e74(mkVar, (byte) 3));
+        j();
+        l().postRunnable(new p(kkVar, mkVar));
+    }
 }

@@ -1,14 +1,13 @@
 package org.telegram.ui.Opexgram;
+
 import org.telegram.messenger.AndroidUtilities;
-import org.telegram.messenger.voip.Instance;
-import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.StickersAlert;
 import org.telegram.ui.Components.TagEditCell;
 import org.telegram.ui.GroupCallActivity;
 import org.telegram.ui.PollCreateActivity;
-import org.telegram.ui.Stars.StarsIntroActivity;
 
+/* loaded from: classes2.dex */
 public final /* synthetic */ class s implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ EditTextBoldCursor b;
@@ -27,16 +26,16 @@ public final /* synthetic */ class s implements Runnable {
                 AndroidUtilities.hideKeyboard(editTextBoldCursor);
                 break;
             case 1:
-                ChatActivity.W1(editTextBoldCursor);
+                AndroidUtilities.showKeyboard(editTextBoldCursor);
                 break;
             case 2:
-                GroupCallActivity.z0(editTextBoldCursor);
+                GroupCallActivity.lambda$makeFocusable$7(editTextBoldCursor);
                 break;
             case 3:
-                GroupCallActivity.A1(editTextBoldCursor);
+                AndroidUtilities.showKeyboard(editTextBoldCursor);
                 break;
             case 4:
-                GroupCallActivity.m0(editTextBoldCursor);
+                AndroidUtilities.showKeyboard(editTextBoldCursor);
                 break;
             case 5:
                 AndroidUtilities.showKeyboard(editTextBoldCursor);
@@ -44,17 +43,17 @@ public final /* synthetic */ class s implements Runnable {
             case 6:
                 AndroidUtilities.showKeyboard(editTextBoldCursor);
                 break;
-            case Instance.NET_TYPE_ETHERNET /* 7 */:
+            case 7:
                 AndroidUtilities.showKeyboard(editTextBoldCursor);
                 break;
             case 8:
                 AndroidUtilities.showKeyboard(editTextBoldCursor);
                 break;
-            case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                PollCreateActivity.e(editTextBoldCursor);
+            case 9:
+                PollCreateActivity.lambda$onBecomeFullyVisible$0(editTextBoldCursor);
                 break;
             case 10:
-                StarsIntroActivity.a1(editTextBoldCursor);
+                AndroidUtilities.showKeyboard(editTextBoldCursor);
                 break;
             case 11:
                 StickersAlert.lambda$showNameEnterAlert$39(editTextBoldCursor);

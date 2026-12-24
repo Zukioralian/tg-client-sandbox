@@ -1523,7 +1523,7 @@ public static void h(org.telegram.ui.ContactsActivity p0, int p1, android.view.V
 
 
     public /* synthetic */ void lambda$createView$1(int i, View view, int i2, float f, float f2) {
-        androidx.recyclerview.widget.i adapter = this.listView.getAdapter();
+        RecyclerView.Adapter adapter = this.listView.getAdapter();
         SearchAdapter searchAdapter = this.searchListViewAdapter;
         byte b = 0;
         if (adapter == searchAdapter) {

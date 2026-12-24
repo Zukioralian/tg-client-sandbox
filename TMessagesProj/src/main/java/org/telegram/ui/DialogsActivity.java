@@ -15299,7 +15299,7 @@ public static void S2(org.telegram.ui.DialogsActivity p0, android.app.Activity p
             return false;
         }
         ActionBar actionBar = this.actionBar;
-        return (actionBar == null || !actionBar.isActionModeShowed()) && this.animatorSearchVisible.f && this.searchAnimator == null;
+        return (actionBar == null || !actionBar.isActionModeShowed()) && this.animatorSearchVisible.getFloatValue() && this.searchAnimator == null;
     }
 
 
@@ -15525,12 +15525,4 @@ public static void G(org.telegram.ui.DialogsActivity p0, java.lang.String p1) {
         lambda$updateDialogsHint$45();
     }
 
-
-    public void lambda$updateDialogsHint$45() {
-        /*
-            Method dump skipped, instructions count: 1532
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.DialogsActivity.lambda$updateDialogsHint$45():void");
-    }
 }

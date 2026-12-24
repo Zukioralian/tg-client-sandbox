@@ -19215,6 +19215,11 @@ public static void e0(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.TLR
     }
 
 
+    public static /* synthetic */ void lambda$createView$27(AlertDialog alertDialog, int i) {
+        alertDialog.dismiss();
+    }
+
+
 public static void A2(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
         org.telegram.ui.ProfileActivity.lambda$createView$27(p0, p1);
     }

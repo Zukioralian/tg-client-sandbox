@@ -6781,7 +6781,7 @@ public static void E(org.telegram.messenger.NotificationsController p0, org.tele
         int i4 = 0;
         while (i4 < m33Var2.m()) {
             long j2 = m33Var2.j(i4);
-            SparseArray sparseArray = (SparseArray) this.pushMessagesDict.f(j2);
+            SparseArray sparseArray = (SparseArray) this.pushMessagesDict.get(j2);
             if (sparseArray != null) {
                 ArrayList arrayList2 = (ArrayList) m33Var2.f(j2);
                 int size = arrayList2.size();
@@ -6794,7 +6794,7 @@ public static void E(org.telegram.messenger.NotificationsController p0, org.tele
                     } else {
                         j = j2;
                         long dialogId = messageObject.getDialogId();
-                        Integer num2 = (Integer) this.pushDialogs.f(dialogId);
+                        Integer num2 = (Integer) this.pushDialogs.get(dialogId);
                         if (num2 == null) {
                             num2 = 0;
                         }
@@ -6802,7 +6802,7 @@ public static void E(org.telegram.messenger.NotificationsController p0, org.tele
                         Integer valueOf = Integer.valueOf(intValue2);
                         if (intValue2 <= 0) {
                             i = 1;
-                            this.smartNotificationsDialogs.l(dialogId);
+                            this.smartNotificationsDialogs.delete(dialogId);
                             num = 0;
                         } else {
                             i = 1;
@@ -6822,11 +6822,11 @@ public static void E(org.telegram.messenger.NotificationsController p0, org.tele
                                     this.total_unread_count = num.intValue() + intValue3;
                                 }
                             }
-                            this.pushDialogs.k(dialogId, num);
+                            this.pushDialogs.put(dialogId, num);
                         }
                         if (num.intValue() == 0) {
-                            this.pushDialogs.l(dialogId);
-                            this.pushDialogsOverrideMention.l(dialogId);
+                            this.pushDialogs.delete(dialogId);
+                            this.pushDialogsOverrideMention.delete(dialogId);
                         }
                         sparseArray.remove(intValue);
                         this.delayedPushMessages.remove(messageObject);
@@ -6841,7 +6841,7 @@ public static void E(org.telegram.messenger.NotificationsController p0, org.tele
                 }
                 long j3 = j2;
                 if (sparseArray.size() == 0) {
-                    this.pushMessagesDict.l(j3);
+                    this.pushMessagesDict.delete(j3);
                 }
             }
             i4++;
@@ -6861,7 +6861,7 @@ public static void E(org.telegram.messenger.NotificationsController p0, org.tele
                 this.delayedPushMessages.clear();
                 showOrUpdateNotification(this.notifyCheck);
             }
-            AndroidUtilities.runOnUIThread(new h34(this, this.pushDialogs.m(), (byte) 3));
+            AndroidUtilities.runOnUIThread(new h34(this, this.pushDialogs.size(), (byte) 3));
         }
         this.notifyCheck = false;
         if (this.showBadgeNumber) {

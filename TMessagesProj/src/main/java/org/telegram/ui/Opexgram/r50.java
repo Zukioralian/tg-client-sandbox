@@ -6,7 +6,7 @@ public class r50 extends Exception {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public r50(String str, q50 q50Var) {
-        super(r2.toString());
+        super(yz4.l(str, ", frames: ").append(q50Var.a()).toString());
         StringBuilder l = yz4.l(str, ", frames: ");
         l.append(q50Var.a());
     }
@@ -16,7 +16,7 @@ public class r50 extends Exception {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public r50(String str, q50 q50Var, Exception exc) {
-        super(r2.toString(), exc);
+        super(yz4.l(str, ", frames: ").append(q50Var.a()).toString(), exc);
         StringBuilder l = yz4.l(str, ", frames: ");
         l.append(q50Var.a());
     }

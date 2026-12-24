@@ -113,7 +113,6 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.community.CommunitySheet;
 import org.telegram.ui.community.CommunityUtils;
-import androidx.recyclerview.widget.q;
 
 public class CommunitySheet extends BottomSheet implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target, DialogCell.DialogCellDelegate {
 

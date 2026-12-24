@@ -10,4 +10,8 @@ public class wo extends Exception {
         super(str);
         vy8.g(str, "Detail message must not be empty");
     }
+
+    public wo(String str, Throwable th) {
+        super(str, th);
+    }
 }

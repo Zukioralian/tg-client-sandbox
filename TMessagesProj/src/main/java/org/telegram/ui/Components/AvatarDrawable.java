@@ -83,6 +83,7 @@ public class AvatarDrawable extends Drawable {
     private LinearGradient gradient2;
     private boolean drawAvatarBackground = true;
     private boolean rotate45Background = false;
+    private boolean shapeCutByParent;
 
     public static final int AVATAR_TYPE_NORMAL = 0;
     public static final int AVATAR_TYPE_SAVED = 1;
@@ -864,6 +865,10 @@ public class AvatarDrawable extends Drawable {
         this.roundRadius = roundRadius;
     }
 
+
+    private boolean fillsBox() {
+        return this.shapeCutByParent && !this.rotate45Background;
+    }
 
     public void setShapeCutByParent(boolean z) {
         this.shapeCutByParent = z;

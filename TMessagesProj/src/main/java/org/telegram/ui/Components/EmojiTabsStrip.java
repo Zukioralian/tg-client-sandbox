@@ -466,6 +466,20 @@ public class EmojiTabsStrip extends ScrollableHorizontalScrollView {
         return null;
     }
 
+    public /* synthetic */ void lambda$updateClickListeners$3(View view) {
+        Runnable runnable = this.onSettingsOpenRunnable;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    public /* synthetic */ void lambda$showGifts$0(boolean z) {
+        if (z) {
+            return;
+        }
+        this.giftsTab.setVisibility(8);
+    }
+
     private static class StabDrawable extends Drawable {
         private final Paint paint = new Paint();
         private final RectF rectF = new RectF();
@@ -1675,18 +1689,4 @@ class ScrollableHorizontalScrollView extends HorizontalScrollView {
     }
 
 
-        public /* synthetic */ void lambda$updateClickListeners$3(View view) {
-        Runnable runnable = this.onSettingsOpenRunnable;
-        if (runnable != null) {
-            runnable.run();
-        }
-    }
-
-
-        public /* synthetic */ void lambda$showGifts$0(boolean z) {
-        if (z) {
-            return;
-        }
-        this.giftsTab.setVisibility(8);
-    }
 }

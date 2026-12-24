@@ -105,7 +105,6 @@ import org.telegram.ui.Opexgram.yz4;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.ui.bots.AffiliateProgramFragment;
 import org.telegram.ui.bots.ChannelAffiliateProgramsFragment;
-import androidx.recyclerview.widget.q;
 import org.telegram.ui.Opexgram.nd;
 
 public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {

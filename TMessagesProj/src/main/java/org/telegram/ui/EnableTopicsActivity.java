@@ -159,7 +159,7 @@ public class EnableTopicsActivity extends BaseFragment {
     }
 
     // the sidebar is the third layout: with it the forum opens as the list, and the chats have the sidebar instead of tabs
-    private void onLayoutSelected(int layout) {
+    public void onLayoutSelected(int layout) {
         if (layout == getLayout()) return;
         isTabs = layout == LAYOUT_TABS;
         isSidebar = layout == LAYOUT_SIDEBAR;

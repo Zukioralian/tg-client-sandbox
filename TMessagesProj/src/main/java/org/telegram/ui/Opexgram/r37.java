@@ -17,7 +17,7 @@ public abstract class r37 extends Service implements hc0 {
     private Looper zze;
     private boolean zzg;
     private final Object zzf = new Object();
-    private ol7 zzh = new ol7(new vn5((Object) this, (byte) 16));
+    public ol7 zzh = new ol7(new vn5((Object) this, (byte) 16));
 
     public Looper getLooper() {
         Looper looper = this.zze;

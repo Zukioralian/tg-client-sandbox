@@ -1170,7 +1170,7 @@ public static void d(org.telegram.ui.EmojiAnimationsOverlay p0) {
 
 
 public static void a(org.telegram.ui.EmojiAnimationsOverlay p0, org.telegram.tgnet.TLObject p1, org.telegram.messenger.MessageObject p2) {
-        p0.lambda$createDrawingObject$0(p1, p2);
+        p0.lambda$createDrawingObject$0((TLRPC.TL_messages_stickerSet) p1, p2);
     }
 
 

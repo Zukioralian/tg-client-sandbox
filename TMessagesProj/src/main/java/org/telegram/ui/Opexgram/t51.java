@@ -67,11 +67,22 @@ public final class t51 implements e51 {
         o.putBoolean("androidx.credentials.BUNDLE_KEY_PREFER_IMMEDIATELY_AVAILABLE_CREDENTIALS", h62Var.b);
         o.putParcelable("androidx.credentials.BUNDLE_KEY_PREFER_UI_BRANDING_COMPONENT_NAME", null);
         GetCredentialRequest.Builder builder = new GetCredentialRequest.Builder(o);
-        for (d51 d51Var : h62Var.a) {
+        for (Object o : h62Var.a) {
+            d51 d51Var = (d51) o;
             builder.addCredentialOption(new CredentialOption.Builder(d51Var.a, d51Var.b, d51Var.c).setIsSystemProviderRequired(false).setAllowedProviders(d51Var.d).build());
         }
         GetCredentialRequest build = builder.build();
         build.getClass();
         credentialManager.getCredential(context, build, cancellationSignal, executor, s51Var);
+    }
+
+    @Override
+    public final void onGetCredential(Context context, k05 k05Var, CancellationSignal cancellationSignal, Executor executor, a51 a51Var) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public final void onPrepareCredential(h62 h62Var, CancellationSignal cancellationSignal, Executor executor, a51 a51Var) {
+        throw new UnsupportedOperationException();
     }
 }

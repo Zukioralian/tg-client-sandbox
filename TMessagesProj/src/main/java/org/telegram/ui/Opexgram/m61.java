@@ -114,7 +114,7 @@ public final class m61 {
             if (charSequence instanceof Spanned) {
                 Spanned spanned = (Spanned) charSequence;
                 String str = d71.a;
-                ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+                ArrayList<Parcelable> arrayList = new ArrayList<>();
                 for (hi5 hi5Var : (hi5[]) spanned.getSpans(0, spanned.length(), hi5.class)) {
                     hi5Var.getClass();
                     Bundle bundle2 = new Bundle();

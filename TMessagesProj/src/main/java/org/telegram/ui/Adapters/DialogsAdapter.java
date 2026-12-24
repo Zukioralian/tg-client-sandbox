@@ -87,7 +87,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Objects;
 import androidx.car.app.hardware.info.EnergyProfile;
-import androidx.recyclerview.widget.q;
 import org.telegram.ui.Opexgram.hx6;
 import org.telegram.ui.Opexgram.i31;
 import org.telegram.ui.Opexgram.l;
@@ -1901,7 +1900,7 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
         return false;
     }
 
-    protected void onOpenBot(TLRPC.User user) {
+    public void onOpenBot(TLRPC.User user) {
 
     }
 

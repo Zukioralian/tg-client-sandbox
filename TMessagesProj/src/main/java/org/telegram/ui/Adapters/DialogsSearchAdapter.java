@@ -99,7 +99,6 @@ import java.util.Iterator;
 import org.telegram.ui.Adapters.DialogsSearchAdapter;
 import org.telegram.ui.Adapters.FiltersView;
 import org.telegram.ui.Adapters.SearchAdapterHelper;
-import androidx.recyclerview.widget.q;
 
 public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 
@@ -2441,7 +2440,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 
     }
 
-    protected void openBotApp(TLRPC.User bot) {
+    public void openBotApp(TLRPC.User bot) {
 
     }
 

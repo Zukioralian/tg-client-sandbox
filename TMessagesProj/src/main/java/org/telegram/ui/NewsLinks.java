@@ -817,53 +817,9 @@ public class NewsLinks {
         } else {
             makeOptions.add(R.drawable.msg_discussion, LocaleController.getString(R.string.SendMessage), new xt3(this, user, (byte) 15));
             if (!UserObject.isUserSelf(user)) {
-                makeOptions.add(R.drawable.msg_calls, LocaleController.getString(R.string.VoiceCallViaTelegram), new Runnable(this) { // from class: v04
-                    public final /* synthetic */ NewsLinks b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b;
-                        TLRPC.UserFull userFull2 = userFull;
-                        TLRPC.User user2 = user;
-                        NewsLinks newsLinks = this.b;
-                        switch (b3) {
-                            case 0:
-                                newsLinks.lambda$showPhoneMenu$44(user2, userFull2);
-                                break;
-                            default:
-                                newsLinks.lambda$showPhoneMenu$45(user2, userFull2);
-                                break;
-                        }
-                    }
-                });
+                makeOptions.add(R.drawable.msg_calls, LocaleController.getString(R.string.VoiceCallViaTelegram), () -> lambda$showPhoneMenu$44(user, userFull));
                 final byte b3 = 1;
-                makeOptions.add(R.drawable.msg_videocall, LocaleController.getString(R.string.VideoCallViaTelegram), new Runnable(this) { // from class: v04
-                    public final /* synthetic */ NewsLinks b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLRPC.UserFull userFull2 = userFull;
-                        TLRPC.User user2 = user;
-                        NewsLinks newsLinks = this.b;
-                        switch (b32) {
-                            case 0:
-                                newsLinks.lambda$showPhoneMenu$44(user2, userFull2);
-                                break;
-                            default:
-                                newsLinks.lambda$showPhoneMenu$45(user2, userFull2);
-                                break;
-                        }
-                    }
-                });
+                makeOptions.add(R.drawable.msg_videocall, LocaleController.getString(R.string.VideoCallViaTelegram), () -> lambda$showPhoneMenu$45(user, userFull));
             }
             makeOptions.add(R.drawable.msg_calls_regular, LocaleController.getString(R.string.VoiceCallViaCarrier), new w04(this, str, b));
             makeOptions.add(R.drawable.msg_copy, LocaleController.getString(R.string.CopyNumber), new w04(this, str, (byte) 1));

@@ -174,4 +174,14 @@ public final class yk7 extends vg3 {
         this.p = s19Var;
         m();
     }
+
+    @Override
+    public ug3 d(String str) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public void f(zf3 zf3Var) {
+        throw new UnsupportedOperationException();
+    }
 }

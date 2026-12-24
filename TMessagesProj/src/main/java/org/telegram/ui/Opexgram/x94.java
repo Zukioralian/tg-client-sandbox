@@ -19,6 +19,7 @@ import org.telegram.messenger.R;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public abstract class x94 {
@@ -223,5 +224,23 @@ public abstract class x94 {
         e = found;
         f = ver;
         return found;
+    }
+
+    public static void b(mk mkVar) {
+        e(mkVar);
+        kk kkVar = mkVar.f;
+        HashMap hashMap = jk.b;
+        String str = kkVar.a;
+        if (!hashMap.containsKey(str) && jk.o(mkVar) != 3) {
+            jk.c.remove(str);
+            ik ikVar = new ik(kkVar);
+            hashMap.put(str, ikVar);
+            jk.l().postRunnable(new p(ikVar, (byte) 20));
+            jk.j();
+        }
+    }
+
+    public static void d(mk mkVar) {
+        b(mkVar);
     }
 }

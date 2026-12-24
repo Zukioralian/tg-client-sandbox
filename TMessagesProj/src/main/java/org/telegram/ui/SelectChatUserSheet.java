@@ -802,33 +802,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
                     builder.setTitle(LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(this.chat) ? R.string.EditAdminChannelTransfer : R.string.EditAdminGroupTransfer));
                     builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.EditAdminTransferReadyAlertText2, this.chat.title, UserObject.getFirstName(user))));
                     builder.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferChangeOwner), new a25(this, user, (byte) 17));
-                    builder.setNegativeButton(LocaleController.getString(R.string.Cancel), new AlertDialog.OnButtonClickListener(this) { // from class: sn5
-                        public final /* synthetic */ SelectChatUserSheet b;
-
-                        {
-                            this.b = this;
-                        }
-
-                        @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
-                        public final void onClick(AlertDialog alertDialog, int i2) {
-                            byte b3 = b2;
-                            SelectChatUserSheet selectChatUserSheet = this.b;
-                            switch (b3) {
-                                case 0:
-                                    selectChatUserSheet.lambda$initTransfer$6(alertDialog, i2);
-                                    break;
-                                case 1:
-                                    selectChatUserSheet.lambda$initTransfer$7(alertDialog, i2);
-                                    break;
-                                case 2:
-                                    selectChatUserSheet.lambda$initTransfer$8(alertDialog, i2);
-                                    break;
-                                default:
-                                    selectChatUserSheet.lambda$initTransfer$9(alertDialog, i2);
-                                    break;
-                            }
-                        }
-                    });
+                    builder.setNegativeButton(LocaleController.getString(R.string.Cancel), (alertDialog, i2) -> lambda$initTransfer$6(alertDialog, i2));
                     builder.show();
                     return;
                 }
@@ -929,61 +903,9 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
                 linearLayout3.addView(textView3, LayoutHelper.createLinear(-1, -2));
             }
             if ("PASSWORD_MISSING".equals(tL_error.text)) {
-                builder2.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferSetPassword), new AlertDialog.OnButtonClickListener(this) { // from class: sn5
-                    public final /* synthetic */ SelectChatUserSheet b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
-                    public final void onClick(AlertDialog alertDialog, int i22) {
-                        byte b3 = b;
-                        SelectChatUserSheet selectChatUserSheet = this.b;
-                        switch (b3) {
-                            case 0:
-                                selectChatUserSheet.lambda$initTransfer$6(alertDialog, i22);
-                                break;
-                            case 1:
-                                selectChatUserSheet.lambda$initTransfer$7(alertDialog, i22);
-                                break;
-                            case 2:
-                                selectChatUserSheet.lambda$initTransfer$8(alertDialog, i22);
-                                break;
-                            default:
-                                selectChatUserSheet.lambda$initTransfer$9(alertDialog, i22);
-                                break;
-                        }
-                    }
-                });
+                builder2.setPositiveButton(LocaleController.getString(R.string.EditAdminTransferSetPassword), (alertDialog, i22) -> lambda$initTransfer$7(alertDialog, i22));
                 final byte b3 = 2;
-                builder2.setNegativeButton(LocaleController.getString(R.string.Cancel), new AlertDialog.OnButtonClickListener(this) { // from class: sn5
-                    public final /* synthetic */ SelectChatUserSheet b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
-                    public final void onClick(AlertDialog alertDialog, int i22) {
-                        byte b32 = b3;
-                        SelectChatUserSheet selectChatUserSheet = this.b;
-                        switch (b32) {
-                            case 0:
-                                selectChatUserSheet.lambda$initTransfer$6(alertDialog, i22);
-                                break;
-                            case 1:
-                                selectChatUserSheet.lambda$initTransfer$7(alertDialog, i22);
-                                break;
-                            case 2:
-                                selectChatUserSheet.lambda$initTransfer$8(alertDialog, i22);
-                                break;
-                            default:
-                                selectChatUserSheet.lambda$initTransfer$9(alertDialog, i22);
-                                break;
-                        }
-                    }
-                });
+                builder2.setNegativeButton(LocaleController.getString(R.string.Cancel), (alertDialog, i22) -> lambda$initTransfer$8(alertDialog, i22));
             } else {
                 TextView textView4 = new TextView(this.context);
                 ThemeBind.textColor(textView4, i2);
@@ -992,33 +914,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
                 textView4.setText(LocaleController.getString(R.string.EditAdminTransferAlertText3));
                 linearLayout.addView(textView4, LayoutHelper.createLinear(-1, -2, 0.0f, 11.0f, 0.0f, 0.0f));
                 final byte b4 = 3;
-                builder2.setNegativeButton(LocaleController.getString(R.string.OK), new AlertDialog.OnButtonClickListener(this) { // from class: sn5
-                    public final /* synthetic */ SelectChatUserSheet b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // org.telegram.ui.ActionBar.AlertDialog.OnButtonClickListener
-                    public final void onClick(AlertDialog alertDialog, int i22) {
-                        byte b32 = b4;
-                        SelectChatUserSheet selectChatUserSheet = this.b;
-                        switch (b32) {
-                            case 0:
-                                selectChatUserSheet.lambda$initTransfer$6(alertDialog, i22);
-                                break;
-                            case 1:
-                                selectChatUserSheet.lambda$initTransfer$7(alertDialog, i22);
-                                break;
-                            case 2:
-                                selectChatUserSheet.lambda$initTransfer$8(alertDialog, i22);
-                                break;
-                            default:
-                                selectChatUserSheet.lambda$initTransfer$9(alertDialog, i22);
-                                break;
-                        }
-                    }
-                });
+                builder2.setNegativeButton(LocaleController.getString(R.string.OK), (alertDialog, i22) -> lambda$initTransfer$9(alertDialog, i22));
             }
             builder2.show();
         }
@@ -1093,4 +989,5 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
             ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_channels_editCreator, new w70(this, inputCheckPasswordSRP, user, twoStepVerificationActivity, tL_channels_editCreator, (byte) 10));
         }
     }
+
 }

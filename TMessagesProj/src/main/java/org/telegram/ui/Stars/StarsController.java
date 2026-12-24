@@ -111,6 +111,7 @@ import org.telegram.ui.Opexgram.gn3;
 import org.telegram.ui.Opexgram.h12;
 import org.telegram.ui.Opexgram.js5;
 import org.telegram.ui.Opexgram.nb4;
+import org.telegram.ui.Opexgram.hw;
 import org.telegram.ui.Opexgram.ni3;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.of4;
@@ -4865,7 +4866,9 @@ public class StarsController {
         AccountInstance accountInstance = AccountInstance.getInstance(UserConfig.selectedAccount);
         ni3 ni3Var = new ni3((byte) 9, z);
         ni3Var.I((n15) list.get(0));
-        billingController.launchBillingFlow(activity, accountInstance, tL_inputStorePaymentStarsTopup, Collections.singletonList(ni3Var.d()));
+        hw hwVar = ni3Var.d();
+        BillingFlowParams.ProductDetailsParams productDetailsParams = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(new com.android.billingclient.api.ProductDetails(hwVar.a.a)).setOfferToken(hwVar.b).build();
+        billingController.launchBillingFlow(activity, accountInstance, tL_inputStorePaymentStarsTopup, Collections.singletonList(productDetailsParams));
     }
 
 
