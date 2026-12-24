@@ -396,6 +396,8 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
             captureCard(canvas);
         });
 
+    }
+
 
 
 
@@ -439,7 +441,6 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         ScaleStateListAnimator.reset(spoilersTextView);
         spoilersTextView.reveal();
     }
-}
 
     private void captureCard(Canvas canvas) {
         if (card == null || cardLayer == null || card.getVisibility() != View.VISIBLE || card.getAlpha() <= 0) {
