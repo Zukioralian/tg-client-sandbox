@@ -65,7 +65,7 @@ public final /* synthetic */ class y9 implements AlertDialog.OnButtonClickListen
         try {
             rr5Var = (rr5) ((hx2) obj).get();
             wy8.l(rr5Var, "SessionResult must not be null");
-        } catch (InterruptedException e$1) {{
+        } catch (InterruptedException e$1) {
             e = e$1;
             ak7.g("MediaSessionStub", "Session operation failed", e);
             rr5Var = new rr5(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);

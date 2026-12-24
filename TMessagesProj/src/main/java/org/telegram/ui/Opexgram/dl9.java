@@ -46,7 +46,7 @@ public final class dl9 extends BroadcastReceiver {
                     context.registerReceiver(dl9Var, intentFilter, "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST", null);
                 }
                 dl9Var.a = true;
-            } catch (Throwable th$1) {{
+            } catch (Throwable th$1) {
                 th = th$1;
                 throw th;
             }

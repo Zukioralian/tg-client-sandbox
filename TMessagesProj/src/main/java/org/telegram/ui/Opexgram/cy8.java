@@ -96,7 +96,7 @@ public abstract class cy8 {
                 } catch (Throwable unused3) {
                 }
                 return ggVar3;
-            } catch (Throwable th$1) {{
+            } catch (Throwable th$1) {
                 th = th$1;
                 try {
                     FileLog.e(th, false);

@@ -8,6 +8,8 @@
 
 package org.telegram.messenger;
 
+import org.telegram.ui.Opexgram.qo5;
+
 import android.annotation.SuppressLint;
 import android.content.ClipDescription;
 import android.content.Context;

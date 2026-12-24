@@ -5,6 +5,8 @@
 // for an update at most once a day. The model loads on its own thread; predictions run there too.
 package org.telegram.ui.Dictation;
 
+import org.telegram.ui.Opexgram.fj1;
+
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.SystemClock;

@@ -125,7 +125,7 @@ public final /* synthetic */ class h76 implements Runnable {
                         gs5Var.m(th);
                         return;
                     }
-                } catch (Error e$1) {{
+                } catch (Error e$1) {
                     e = e$1;
                     gs5Var.m(e);
                     return;

@@ -8,6 +8,14 @@
 
 package org.telegram.ui;
 
+import org.telegram.ui.Opexgram.dt2;
+
+import org.telegram.ui.Opexgram.ys2;
+
+import org.telegram.ui.Opexgram.ns2;
+
+import org.telegram.ui.Opexgram.j10;
+
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.LocaleController.formatPluralString;
 import static org.telegram.messenger.LocaleController.formatString;

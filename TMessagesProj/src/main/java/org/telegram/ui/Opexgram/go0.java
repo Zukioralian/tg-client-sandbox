@@ -57,7 +57,7 @@ public abstract class go0 {
                         fileOutputStream.flush();
                         a(open);
                         a(fileOutputStream);
-                    } catch (Throwable th$1) {{
+                    } catch (Throwable th$1) {
                         th = th$1;
                         inputStream = open;
                         a(inputStream);

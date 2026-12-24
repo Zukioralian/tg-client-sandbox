@@ -226,7 +226,7 @@ public final /* synthetic */ class pi1 implements DictationModels.Progress, Succ
                                     i12++;
                                     query = cursor;
                                     ni5Var3 = ni5Var4;
-                                } catch (Throwable th$1) {{
+                                } catch (Throwable th$1) {
                                     th = th$1;
                                     cursor.close();
                                     throw th;

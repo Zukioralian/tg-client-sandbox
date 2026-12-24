@@ -102,7 +102,7 @@ public final class oe2 {
                 str.getClass();
                 pz4 pz4Var = new pz4(str);
                 this.a.a(new h41(this, c2, str, pz4Var, (byte) 2));
-            } catch (Throwable th$1) {{
+            } catch (Throwable th$1) {
                 th = th$1;
                 throw th;
             }

@@ -1,5 +1,7 @@
 package org.telegram.ui.Components.Paint.Views;
 
+import org.telegram.ui.Opexgram.sp1;
+
 import static org.telegram.messenger.AndroidUtilities.dp;
 
 import android.animation.Animator;

@@ -99,7 +99,7 @@ public final class bl2 implements TextWatcher {
                         editTextBoldCursor.postInvalidateDelayed(j);
                     }
                 }
-            } catch (Throwable th$1) {{
+            } catch (Throwable th$1) {
                 th = th$1;
                 Throwable th2 = th;
                 canvas2.restoreToCount(save);

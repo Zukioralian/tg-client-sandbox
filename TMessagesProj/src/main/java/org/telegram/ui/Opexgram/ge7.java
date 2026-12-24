@@ -201,7 +201,7 @@ public final class ge7 implements Callable {
                                 arrayList5.add(n15Var);
                                 i8++;
                                 qo7Var = qo7Var;
-                            } catch (JSONException e$1) {{
+                            } catch (JSONException e$1) {
                                 jq9Var = yvVar.s(et7.a(6, "Error trying to decode SkuDetails."), 47, "Got a JSON exception trying to decode ProductDetails. \n Exception: ", e);
                             }
                         }
@@ -345,14 +345,14 @@ public final class ge7 implements Callable {
                 synchronized (yvVar.a) {
                     try {
                         uh7Var = yvVar.i;
-                    } catch (Throwable th$1) {{
+                    } catch (Throwable th$1) {
                         th = th$1;
                         exc = exc2;
                         while (true) {
                             try {
                                 try {
                                     throw th;
-                                } catch (DeadObjectException e$1) {{
+                                } catch (DeadObjectException e$1) {
                                     e = e$1;
                                     w = yvVar.w(et7.h, 52, "Got exception trying to get purchases try to reconnect", e);
                                     arrayList = (ArrayList) w.b;

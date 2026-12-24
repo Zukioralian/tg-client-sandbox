@@ -238,7 +238,7 @@ public final /* synthetic */ class xt3 implements Runnable {
                             if (TextUtils.isEmpty(str)) {
                                 str2 = LocaleController.getString(R.string.OpexgramAsrNoSpeech);
                             }
-                        } catch (fk e$1) {{
+                        } catch (fk e$1) {
                             e = e$1;
                             str2 = str;
                             String message = e.getMessage();

@@ -111,7 +111,7 @@ public final class hg3 extends AsyncTask {
                             } catch (IOException unused3) {
                                 return null;
                             }
-                        } catch (IOException e$1) {{
+                        } catch (IOException e$1) {
                             e = e$1;
                             Log.w("MediaRouteCtrlDialog", "Unable to open: " + uri, e);
                             if (bufferedInputStream != null) {
@@ -134,7 +134,7 @@ public final class hg3 extends AsyncTask {
                     } catch (IOException e2) {
                         e = e2;
                         bufferedInputStream = null;
-                    } catch (Throwable th$1) {{
+                    } catch (Throwable th$1) {
                         th = th$1;
                         if (inputStream2 != null) {
                             try {

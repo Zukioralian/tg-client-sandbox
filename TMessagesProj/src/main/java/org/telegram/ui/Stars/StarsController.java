@@ -1,5 +1,7 @@
 package org.telegram.ui.Stars;
 
+import org.telegram.ui.Opexgram.s16;
+
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.LocaleController.formatPluralString;
 import static org.telegram.messenger.LocaleController.formatPluralStringComma;

@@ -79,7 +79,7 @@ public final class ky7 extends ot7 implements ow7 {
                     }
                     throw th;
                 }
-            } catch (Error e$1) {{
+            } catch (Error e$1) {
                 e = e$1;
                 return new zs7(e);
             } catch (CancellationException e2) {

@@ -207,7 +207,7 @@ public final class wq1 {
                                 try {
                                     vq1Var.close();
                                     return str;
-                                } catch (IOException e$1) {{
+                                } catch (IOException e$1) {
                                     Log.e("ExifInterface", "IOException occurred while closing InputStream", e);
                                     return str;
                                 }
@@ -341,7 +341,7 @@ public final class wq1 {
                     }
                     return null;
                 }
-            } catch (Throwable th$1) {{
+            } catch (Throwable th$1) {
                 th = th$1;
                 inputStream2 = inputStream;
                 if (inputStream2 != null) {

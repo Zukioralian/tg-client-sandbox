@@ -1,5 +1,9 @@
 package org.telegram.ui.Stars;
 
+import org.telegram.ui.Opexgram.pq0;
+
+import org.telegram.ui.Opexgram.se0;
+
 import static org.telegram.messenger.AndroidUtilities.dp;
 import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 import static org.telegram.messenger.LocaleController.formatPluralString;

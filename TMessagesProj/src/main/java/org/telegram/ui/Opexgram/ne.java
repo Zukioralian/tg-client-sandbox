@@ -189,10 +189,10 @@ public final class ne extends rt6 implements Animatable {
                             try {
                                 try {
                                     animation = resources2.getAnimation(resourceId2);
-                                } catch (Throwable th$1) {{
+                                } catch (Throwable th$1) {
                                     th = th$1;
                                 }
-                            } catch (IOException e$1) {{
+                            } catch (IOException e$1) {
                                 e = e$1;
                             } catch (XmlPullParserException e2) {
                                 e = e2;

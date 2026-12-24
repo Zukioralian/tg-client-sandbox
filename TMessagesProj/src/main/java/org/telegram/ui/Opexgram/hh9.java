@@ -72,7 +72,7 @@ public final class hh9 implements ServiceConnection {
                             th = th2;
                             hh9Var = this;
                         }
-                    } catch (SecurityException e$1) {{
+                    } catch (SecurityException e$1) {
                         e = e$1;
                         hh9Var = this;
                     }

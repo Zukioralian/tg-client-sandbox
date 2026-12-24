@@ -452,7 +452,7 @@ public final class s71 extends bv {
                                     ib1VarArr2[i7] = ib1VarArr2[i7].a(d, (xc5) a.get(kb1Var.i.j(i7)));
                                     i7++;
                                     ib1VarArr = ib1VarArr2;
-                                } catch (rv e$1) {{
+                                } catch (rv e$1) {
                                     e = e$1;
                                     kb1Var.l = e;
                                     i6++;

@@ -136,7 +136,7 @@ public final class qf3 extends AsyncTask {
                         }
                     } catch (IOException e2) {
                         bufferedInputStream = null;
-                    } catch (Throwable th$1) {{
+                    } catch (Throwable th$1) {
                         th = th$1;
                         if (inputStream2 != null) {
                             try {

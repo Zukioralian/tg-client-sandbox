@@ -132,7 +132,7 @@ public abstract class vl7 {
                 try {
                     try {
                         fileInputStream = vf1Var2.a(assets, "dexopt/baseline.prof");
-                    } catch (FileNotFoundException e$1) {{
+                    } catch (FileNotFoundException e$1) {
                         j35Var.h(6, e);
                         fileInputStream = null;
                         bArr = wl7.a;
@@ -341,7 +341,7 @@ public abstract class vl7 {
                                                             vf1Var2.e = null;
                                                             vf1Var2.h = null;
                                                             z4 = true;
-                                                        } catch (Throwable th$1) {{
+                                                        } catch (Throwable th$1) {
                                                             th = th$1;
                                                             Throwable th2 = th;
                                                             try {

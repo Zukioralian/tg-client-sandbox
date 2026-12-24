@@ -109,7 +109,7 @@ public final class xa6 implements fm6 {
             xa6Var = this;
             i4 = i2;
             i5 = i7;
-        } catch (RuntimeException e$1) {{
+        } catch (RuntimeException e$1) {
             e = e$1;
             xa6Var = this;
             i4 = i2;

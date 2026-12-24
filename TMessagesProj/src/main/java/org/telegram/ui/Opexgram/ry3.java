@@ -33,10 +33,10 @@ public final class ry3 implements Runnable {
         try {
             try {
                 outputStream = socket.getOutputStream();
-            } catch (Throwable th$1) {{
+            } catch (Throwable th$1) {
                 th = th$1;
             }
-        } catch (Exception e$1) {{
+        } catch (Exception e$1) {
             e = e$1;
         }
         try {

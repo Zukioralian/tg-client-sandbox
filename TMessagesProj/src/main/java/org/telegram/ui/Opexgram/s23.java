@@ -128,7 +128,7 @@ public final /* synthetic */ class s23 implements Runnable {
                 wi3Var.u = ui3Var;
                 try {
                     pj3Var.k.m(0, ky4Var);
-                } catch (RemoteException e$1) {{
+                } catch (RemoteException e$1) {
                     ak7.d("MediaSessionImpl", "Exception in using media1 API", e);
                 }
                 ((di3) pj3Var.o.b).a.setActive(true);

@@ -51,7 +51,7 @@ public final class ay0 extends m6 {
             i2 = i;
             try {
                 fy0Var.startIntentSenderForResult(xl2Var.a, i2, xl2Var.b, xl2Var.c, xl2Var.d, 0, bundle2);
-            } catch (IntentSender.SendIntentException e$1) {{
+            } catch (IntentSender.SendIntentException e$1) {
                 e = e$1;
                 new Handler(Looper.getMainLooper()).post(new fn2((Object) this, i2, (Object) e, (byte) 3));
             }

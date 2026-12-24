@@ -8,6 +8,8 @@
 
 package org.telegram.messenger;
 
+import org.telegram.ui.Opexgram.d20;
+
 import org.telegram.messenger.R;
 
 import org.telegram.messenger.simbinding.SimBindController;

@@ -542,7 +542,7 @@ public final class ej4 {
                 rectF.set((-f2) / 2.0f, (-f) / 2.0f, f2 / 2.0f, f / 2.0f);
                 canvas.drawBitmap(bitmap, rect, rectF, this.c);
                 return S;
-            } catch (Throwable th$1) {{
+            } catch (Throwable th$1) {
                 th = th$1;
                 FileLog.e(th);
                 w72Var.Z(S);

@@ -1,5 +1,7 @@
 package org.telegram.ui.Wallet;
 
+import org.telegram.ui.Opexgram.g;
+
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.ui.Wallet.WalletImportFragment.formatAddressTwoLines;
 

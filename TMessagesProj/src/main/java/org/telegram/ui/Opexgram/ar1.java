@@ -599,11 +599,11 @@ public final class ar1 {
                                     readInt = vq1Var.readInt();
                                     bArr = new byte[4];
                                     vq1Var.read(bArr);
-                                } catch (Exception e$1) {{
+                                } catch (Exception e$1) {
                                     e = e$1;
                                     i = 0;
                                 }
-                            } catch (Throwable th$1) {{
+                            } catch (Throwable th$1) {
                                 th = th$1;
                                 vq1Var3 = vq1Var;
                                 if (vq1Var3 != null) {
@@ -1055,7 +1055,7 @@ public final class ar1 {
                         fileInputStream2.close();
                     } catch (Exception unused2) {
                     }
-                } catch (Throwable th$1) {{
+                } catch (Throwable th$1) {
                     th = th$1;
                     fileInputStream = fileInputStream2;
                     if (fileInputStream != null) {

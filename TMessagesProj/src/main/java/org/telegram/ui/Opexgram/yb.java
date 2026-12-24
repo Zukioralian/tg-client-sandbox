@@ -100,7 +100,7 @@ public final /* synthetic */ class yb implements NumberPicker.Formatter, Broadca
             try {
                 cu2Var2 = (cu2) ((hx2) obj).get();
                 wy8.l(cu2Var2, "LibraryResult must not be null");
-            } catch (InterruptedException e$1) {{
+            } catch (InterruptedException e$1) {
                 e = e$1;
                 ak7.g("MediaSessionStub", "Library operation failed", e);
                 String str = cu2.d;

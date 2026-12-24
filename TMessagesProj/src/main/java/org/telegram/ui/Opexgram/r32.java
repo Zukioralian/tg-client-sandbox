@@ -326,7 +326,7 @@ public final class r32 implements fr1 {
         try {
             try {
                 mediaCrypto = new MediaCrypto((i >= 27 || !Objects.equals(uuid, u60.d)) ? uuid : u60.c, bArr);
-            } catch (Throwable th$1) {{
+            } catch (Throwable th$1) {
                 th = th$1;
             }
         } catch (MediaCryptoException unused) {

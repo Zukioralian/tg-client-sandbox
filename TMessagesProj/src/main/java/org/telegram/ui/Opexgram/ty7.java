@@ -66,7 +66,7 @@ public abstract class ty7 {
                     }
                     byteArrayOutputStream.write(bArr, 0, read);
                 }
-            } catch (Throwable th$1) {{
+            } catch (Throwable th$1) {
                 th = th$1;
                 try {
                     FileLog.e("ChatExport: inflating " + file.getName() + " failed", th);

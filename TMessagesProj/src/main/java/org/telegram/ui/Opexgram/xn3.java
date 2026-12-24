@@ -3122,7 +3122,7 @@ public final class xn3 implements ik5 {
                                             iArr2 = iArr;
                                             i3 = i2;
                                             xn3Var2 = xn3Var;
-                                        } catch (Throwable th$1) {{
+                                        } catch (Throwable th$1) {
                                             th = th$1;
                                             i = i2;
                                             while (i4 < i) {

@@ -8,6 +8,10 @@
 
 package org.telegram.ui;
 
+import org.telegram.ui.Opexgram.if0;
+
+import org.telegram.ui.Opexgram.pi0;
+
 import org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable;
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.AndroidUtilities.lerp;

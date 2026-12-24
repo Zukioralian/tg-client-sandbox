@@ -8,6 +8,10 @@
 
 package org.telegram.messenger;
 
+import org.telegram.ui.Opexgram.h34;
+
+import org.telegram.ui.Opexgram.f34;
+
 import android.annotation.SuppressLint;
 import android.annotation.TargetApi;
 import android.app.Activity;

@@ -8,6 +8,10 @@
 
 package org.telegram.messenger;
 
+import org.telegram.ui.Opexgram.w70;
+
+import org.telegram.ui.Opexgram.am5;
+
 import org.telegram.messenger.R;
 
 import android.app.Activity;

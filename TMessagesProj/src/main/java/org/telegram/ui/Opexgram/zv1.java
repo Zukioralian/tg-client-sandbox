@@ -40,7 +40,7 @@ public final class zv1 extends fv1 {
                         }
                         fileOutputStream2 = fileOutputStream3;
                         fileOutputStream = fileOutputStream2;
-                    } catch (Throwable th$1) {{
+                    } catch (Throwable th$1) {
                         th = th$1;
                         fileOutputStream = fileOutputStream3;
                         throw th;

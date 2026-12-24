@@ -118,7 +118,7 @@ public final class e82 {
                                 canvas.translate(compoundPaddingLeft, totalPaddingTop);
                                 layout.draw(canvas);
                                 canvas.restoreToCount(save);
-                            } catch (Throwable th$1) {{
+                            } catch (Throwable th$1) {
                                 th = th$1;
                                 i = i2;
                                 paint2.setColor(i);

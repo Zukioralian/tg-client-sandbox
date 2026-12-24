@@ -8,6 +8,8 @@
 
 package org.telegram.messenger.browser;
 
+import org.telegram.ui.Opexgram.h40;
+
 import android.app.Activity;
 import android.app.PendingIntent;
 import android.content.ActivityNotFoundException;

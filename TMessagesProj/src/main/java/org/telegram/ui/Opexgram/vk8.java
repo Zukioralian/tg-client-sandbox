@@ -29,7 +29,7 @@ public abstract class vk8 {
                 try {
                     b = p60.b(w81Var);
                     y81Var = y81Var2;
-                } catch (dh2 e$1) {{
+                } catch (dh2 e$1) {
                     e = e$1;
                 }
                 try {
