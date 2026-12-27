@@ -4,6 +4,10 @@ public final class MonetTheme {
     private MonetTheme() {
     }
 
+    public static boolean isMonetTheme(Theme.ThemeInfo theme) {
+        return theme != null && isMonetAsset(theme.assetName);
+    }
+
     public static int currentVariant() {
         Theme.ThemeInfo theme = Theme.getActiveTheme();
         if (theme == null || !isMonetAsset(theme.assetName)) {

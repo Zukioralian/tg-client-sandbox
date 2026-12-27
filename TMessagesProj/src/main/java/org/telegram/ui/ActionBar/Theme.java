@@ -1416,6 +1416,10 @@ public class Theme {
             return isDark == DARK;
         }
 
+        public boolean isMonet() {
+            return MonetTheme.isMonetTheme(this);
+        }
+
         public boolean isLight() {
             return pathToFile == null && !isDark();
         }
