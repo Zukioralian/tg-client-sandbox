@@ -165,18 +165,7 @@ public class SharedPhotoVideoCell2 extends FrameLayout {
         blurImageReceiver.setParentView(this);
 
         imageReceiver.setDelegate((imageReceiver1, set, thumb, memCache) -> {
-            if (set && !thumb && currentMessageObject != null && currentMessageObject.hasMediaSpoilers() && imageReceiver.getBitmap() != null) {
-                if (blurImageReceiver.getBitmap() != null) {
-                    blurImageReceiver.getBitmap().recycle();
-                }
-                blurImageReceiver.setImageBitmap(Utilities.stackBlurBitmapMax(imageReceiver.getBitmap()));
-            }
-            if (set && !thumb && check2 && imageReceiver.getBitmap() != null) {
-                imageReceiverColor = AndroidUtilities.getDominantColor(imageReceiver.getBitmap());
-                if (checkBoxBase != null) {
-                    checkBoxBase.setBackgroundColor(Theme.blendOver(imageReceiverColor, Theme.multAlpha(Color.WHITE, .25f)));
-                }
-            }
+            c(this, imageReceiver1, set, thumb, memCache);
         });
 
         viewsText.setCallback(this);
@@ -1320,7 +1309,18 @@ public class SharedPhotoVideoCell2 extends FrameLayout {
     }
 
 
-public static void c(org.telegram.ui.Cells.SharedPhotoVideoCell2 p0, org.telegram.messenger.ImageReceiver p1, boolean p2, boolean p3, boolean p4) {
-        p0.lambda$new$0(p1, p2, p3, p4);
+public static void c(SharedPhotoVideoCell2 cell, ImageReceiver imageReceiver, boolean set, boolean thumb, boolean memCache) {
+        if (set && !thumb && cell.currentMessageObject != null && cell.currentMessageObject.hasMediaSpoilers() && cell.imageReceiver.getBitmap() != null) {
+            if (cell.blurImageReceiver.getBitmap() != null) {
+                cell.blurImageReceiver.getBitmap().recycle();
+            }
+            cell.blurImageReceiver.setImageBitmap(Utilities.stackBlurBitmapMax(cell.imageReceiver.getBitmap()));
+        }
+        if (set && !thumb && cell.check2 && cell.imageReceiver.getBitmap() != null) {
+            cell.imageReceiverColor = AndroidUtilities.getDominantColor(cell.imageReceiver.getBitmap());
+            if (cell.checkBoxBase != null) {
+                cell.checkBoxBase.setBackgroundColor(Theme.blendOver(cell.imageReceiverColor, Theme.multAlpha(Color.WHITE, .25f)));
+            }
+        }
     }
 }
