@@ -130,10 +130,7 @@ public class DispatchQueue extends Thread {
     @Override
     public void run() {
         Looper.prepare();
-        handler = new Handler(Looper.myLooper(), msg -> {
-            DispatchQueue.this.handleMessage(msg);
-            return true;
-        });
+        handler = new Handler(Looper.myLooper(), new org.telegram.ui.Opexgram.xj1(this, (byte) 0));
         syncLatch.countDown();
         if (threadPriority != THREAD_PRIORITY_DEFAULT) {
             Process.setThreadPriority(threadPriority);
