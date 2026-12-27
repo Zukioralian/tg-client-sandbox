@@ -2134,6 +2134,39 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                 }
             }
         }
+        public /* synthetic */ void lambda$new$0(StarsController.GiftsList giftsList, ArrayList arrayList, UniversalAdapter universalAdapter) {
+            ArrayList<TL_stars.SavedStarGift> gifts = giftsList.gifts;
+            for (int i = 0; i < gifts.size(); i++) {
+                TL_stars.SavedStarGift gift = gifts.get(i);
+                if (gift.pinned_to_top) {
+                    arrayList.add(PeerColorActivity.GiftCell.Factory.asGiftCell(gift).setChecked(this.selectedGift == gift.gift.id).setSpanCount(1));
+                }
+            }
+        }
+
+        public /* synthetic */ void lambda$new$2(StarsController.GiftsList giftsList, TL_stars.SavedStarGift savedStarGift, Utilities.Callback0Return<BulletinFactory> callback0Return, View view) {
+            ArrayList<TL_stars.SavedStarGift> pinned = giftsList.getPinned();
+            int index = -1;
+            TL_stars.SavedStarGift replacing = null;
+            for (int i = 0; i < pinned.size(); i++) {
+                if (pinned.get(i).gift.id == this.selectedGift) {
+                    index = i;
+                    replacing = pinned.get(i);
+                    break;
+                }
+            }
+            if (replacing == null) return;
+
+            replacing.pinned_to_top = false;
+            pinned.set(index, savedStarGift);
+            savedStarGift.pinned_to_top = true;
+            giftsList.setPinned(pinned);
+            dismiss();
+            callback0Return.run().createSimpleBulletin(R.raw.ic_pin,
+                LocaleController.formatString(R.string.Gift2ReplacedPinTitle, StarGiftSheet.getGiftName(savedStarGift.gift)),
+                LocaleController.formatString(R.string.Gift2ReplacedPinSubtitle, StarGiftSheet.getGiftName(replacing.gift))).show();
+        }
+
         public UnpinSheet(Context context, long dialogId, TL_stars.SavedStarGift newPinned, Theme.ResourcesProvider resourcesProvider, Utilities.Callback0Return<BulletinFactory> whenDone) {
             super(context, false, resourcesProvider);
             fixNavigationBar();
@@ -2302,51 +2335,43 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
     }
 
 
-public static void m(org.telegram.ui.Gifts.ProfileGiftsContainer p0, int p1, java.lang.String p2, org.telegram.tgnet.tl.TL_stars.TL_starGiftCollection p3, android.content.Context p4, org.telegram.ui.ActionBar.Theme.ResourcesProvider p5, org.telegram.ui.ActionBar.BaseFragment p6) {
-        p0.lambda$new$2(p1, p2, p3, p4, p5, p6);
+    private void lambda$new$2(int account, String username, TL_stars.TL_starGiftCollection collection, Context context, Theme.ResourcesProvider resourcesProvider, BaseFragment fragment) {
+        final String link = MessagesController.getInstance(account).linkPrefix + "/" + username + "/c/" + collection.collection_id;
+        new ShareAlert(context, null, link, false, link, false, resourcesProvider) {
+            @Override
+            protected void onSend(LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
+                if (!showToast) return;
+                final BulletinFactory bulletinFactory = BulletinFactory.of(fragment);
+                if (bulletinFactory != null) {
+                    if (dids.size() == 1) {
+                        long did = dids.keyAt(0);
+                        if (did == UserConfig.getInstance(currentAccount).clientUserId) {
+                            bulletinFactory.createSimpleBulletin(R.raw.saved_messages, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.GiftCollectionSharedToSavedMessages)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
+                        } else if (did < 0) {
+                            final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
+                            bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.GiftCollectionSharedTo, topic != null ? topic.title : chat.title)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
+                        } else {
+                            final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(did);
+                            bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.GiftCollectionSharedTo, user.first_name)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
+                        }
+                    } else {
+                        bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatPluralString("GiftCollectionSharedToManyChats", dids.size(), dids.size()))).hideAfterBottomSheet(false).show();
+                    }
+                    try {
+                        ProfileGiftsContainer.this.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    } catch (Exception ignored) {
+                    }
+                }
+            }
+        }.show();
+    }
+
+    public static void m(ProfileGiftsContainer preview, int account, String username, TL_stars.TL_starGiftCollection collection, Context context, Theme.ResourcesProvider resourcesProvider, BaseFragment fragment) {
+        preview.lambda$new$2(account, username, collection, context, resourcesProvider, fragment);
     }
 
 
-        public /* synthetic */ void lambda$new$2(StarsController.GiftsList giftsList, TL_stars.SavedStarGift savedStarGift, Utilities.Callback0Return callback0Return, View view) {
-            TL_stars.SavedStarGift savedStarGift2;
-            ArrayList<TL_stars.SavedStarGift> pinned = giftsList.getPinned();
-            int i = 0;
-            while (true) {
-                if (i >= pinned.size()) {
-                    i = -1;
-                    savedStarGift2 = null;
-                    break;
-                } else {
-                    if (pinned.get(i).gift.id == this.selectedGift) {
-                        savedStarGift2 = pinned.get(i);
-                        break;
-                    }
-                    i++;
-                }
-            }
-            if (savedStarGift2 == null) {
-                return;
-            }
-            savedStarGift2.pinned_to_top = false;
-            pinned.set(i, savedStarGift);
-            savedStarGift.pinned_to_top = true;
-            giftsList.setPinned(pinned);
-            lambda$new$0();
-            ((BulletinFactory) callback0Return.run()).createSimpleBulletin(R.raw.ic_pin, LocaleController.formatString(R.string.Gift2ReplacedPinTitle, StarGiftSheet.getGiftName(savedStarGift.gift)), LocaleController.formatString(R.string.Gift2ReplacedPinSubtitle, StarGiftSheet.getGiftName(savedStarGift2.gift))).show();
-        }
 
 
-        public /* synthetic */ void lambda$new$0(StarsController.GiftsList giftsList, ArrayList arrayList, UniversalAdapter universalAdapter) {
-            ArrayList<TL_stars.SavedStarGift> arrayList2 = giftsList.gifts;
-            int size = arrayList2.size();
-            int i = 0;
-            while (i < size) {
-                TL_stars.SavedStarGift savedStarGift = arrayList2.get(i);
-                i++;
-                TL_stars.SavedStarGift savedStarGift2 = savedStarGift;
-                if (savedStarGift2.pinned_to_top) {
-                    arrayList.add(PeerColorActivity.GiftCell.Factory.asGiftCell(savedStarGift2).setChecked(this.selectedGift == savedStarGift2.gift.id).setSpanCount(1));
-                }
-            }
-        }
+
 }
