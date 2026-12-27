@@ -106,7 +106,6 @@ import org.telegram.ui.Opexgram.kc4;
 import org.telegram.ui.Opexgram.kx;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.of4;
-import org.telegram.ui.Opexgram.oo3;
 import org.telegram.ui.Opexgram.sy1;
 import org.telegram.ui.Opexgram.wn;
 import org.telegram.ui.Opexgram.x4;
@@ -558,6 +557,10 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
             R.id.passcode_btn_fingerprint
     };
 
+    public static int compareRemovalIndices(Integer a, Integer b) {
+        return b - a;
+    }
+
     public PasscodeView(final Context context) {
         this(context, LocaleController.getString(R.string.UnlockToUse), null);
     }
@@ -965,7 +968,7 @@ public class PasscodeView extends FrameLayout implements NotificationCenter.Noti
                                 for (Runnable callback : remove) {
                                     backgroundSpringQueue.remove(callback);
                                 }
-                                Collections.sort(removeIndex, (o1, o2) -> o2 - o1);
+                                Collections.sort(removeIndex, PasscodeView::compareRemovalIndices);
                                 for (int i : removeIndex) {
                                     backgroundSpringNextQueue.remove(i);
                                 }

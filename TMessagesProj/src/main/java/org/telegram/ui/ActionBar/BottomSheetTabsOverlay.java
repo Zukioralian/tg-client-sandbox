@@ -1385,9 +1385,9 @@ public class BottomSheetTabsOverlay extends View {
 
 
     public static /* synthetic */ void lambda$dismissSheet$3(Sheet sheet) {
-        if (sheet == null || sheet.mo23getWindowView() == null) {
+        if (sheet == null || sheet.getWindowView() == null) {
             return;
         }
-        sheet.mo23getWindowView().setDrawingFromOverlay(true);
+        sheet.getWindowView().setDrawingFromOverlay(true);
     }
 }

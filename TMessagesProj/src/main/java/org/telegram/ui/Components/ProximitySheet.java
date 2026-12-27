@@ -35,6 +35,7 @@ import org.telegram.messenger.UserObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
+import org.telegram.ui.Opexgram.v84;
 
 import java.util.Locale;
 
@@ -82,6 +83,16 @@ public class ProximitySheet extends FrameLayout {
 
     public interface onRadiusPickerChange {
         boolean run(boolean move, int param);
+    }
+
+    public static void b(ProximitySheet sheet, onRadiusPickerChange onFinish, View view) {
+        if (sheet.buttonTextView.getTag() != null) {
+            return;
+        }
+        float value = sheet.getValue();
+        if (onFinish.run(true, (int) Math.max(1, value))) {
+            sheet.dismiss();
+        }
     }
 
     public ProximitySheet(Context context, TLRPC.User user, onRadiusPickerChange onRadius, onRadiusPickerChange onFinish, Runnable onDismiss) {
@@ -250,15 +261,7 @@ public class ProximitySheet extends FrameLayout {
         buttonTextView.setTypeface(AndroidUtilities.bold());
         buttonTextView.setBackgroundDrawable(Theme.AdaptiveRipple.filledRectByKey(Theme.key_featuredStickers_addButton, 4));
         buttonContainer.addView(buttonTextView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48));
-        buttonTextView.setOnClickListener(v -> {
-            if (buttonTextView.getTag() != null) {
-                return;
-            }
-            float value = getValue();
-            if (onFinish.run(true, (int) Math.max(1, value))) {
-                dismiss();
-            }
-        });
+        buttonTextView.setOnClickListener(new v84(this, onFinish, (byte) 18));
 
         infoTextView.setPadding(AndroidUtilities.dp(34), 0, AndroidUtilities.dp(34), 0);
         infoTextView.setGravity(Gravity.CENTER);

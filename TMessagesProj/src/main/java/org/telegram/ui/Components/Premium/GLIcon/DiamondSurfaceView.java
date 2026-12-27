@@ -406,6 +406,6 @@ public class DiamondSurfaceView extends GLSurfaceView implements Choreographer.F
 
 
 public static void f(java.lang.Runnable p0) {
-        org.telegram.ui.Components.Premium.GLIcon.DiamondSurfaceView.lambda$surfaceRedrawNeededAsync$0(p0);
+        p0.run();
     }
 }

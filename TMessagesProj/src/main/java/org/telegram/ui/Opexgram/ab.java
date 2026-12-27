@@ -17,7 +17,6 @@ import org.telegram.ui.ChangeUsernameActivity;
 import org.telegram.ui.ChatUsersActivity;
 import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.FilterTabsView;
-import org.telegram.ui.LoginActivity;
 import org.telegram.ui.Stories.recorder.DualCameraView;
 
 public final /* synthetic */ class ab implements RequestDelegate {
@@ -84,7 +83,7 @@ public final /* synthetic */ class ab implements RequestDelegate {
                 FilterTabsView.d(tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
-                LoginActivity.LoginActivitySmsView.G(tLObject, tL_error);
+                // auth.cancelCode is fire-and-forget; the view already stopped its timers.
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 MediaDataController.lambda$markFeaturedStickersByIdAsRead$66(tLObject, tL_error);

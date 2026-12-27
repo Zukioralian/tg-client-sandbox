@@ -73,6 +73,12 @@ public class PollAddOptionFieldLayout extends FrameLayout implements ViewTreeObs
     private final FrameLayout.LayoutParams lp = new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT);
     private final SimpleTextView limitTextView;
 
+    public static void c(PollAddOptionFieldLayout layout, BaseFragment fragment, View view) {
+        ChatAttachAlertPollLayout.openPollAttachMenu(fragment,
+            ChatAttachAlertPollLayout.getStartLayoutForMedia(layout.attachedMedia),
+            ChatAttachAlertPollLayout.getAllowedLayoutsForIndex(0), layout::opexSetAttachedMedia, null);
+    }
+
     public void opexSetAttachedMedia(PollAttachedMedia media) {
         attachedMedia = media;
         attachButton.setAttachedMedia(media, true);
@@ -206,9 +212,7 @@ public class PollAddOptionFieldLayout extends FrameLayout implements ViewTreeObs
 
         attachButton = new PollAttachButton(getContext(), resourcesProvider, 36);
         ThemeBind.selectorBackground(attachButton, Theme.createSelectorDrawable(Theme.getColor(Theme.key_stickers_menuSelector, resourcesProvider)), null, ThemeBind.of(Theme.key_stickers_menuSelector), resourcesProvider);
-        attachButton.setOnClickListener(v -> ChatAttachAlertPollLayout.openPollAttachMenu(fragment,
-            ChatAttachAlertPollLayout.getStartLayoutForMedia(attachedMedia),
-            ChatAttachAlertPollLayout.getAllowedLayoutsForIndex(0), this::opexSetAttachedMedia, null));
+        attachButton.setOnClickListener(new v84(this, fragment, (byte) 12));
         ScaleStateListAnimator.apply(attachButton);
 
         limitTextView = new SimpleTextView(getContext());

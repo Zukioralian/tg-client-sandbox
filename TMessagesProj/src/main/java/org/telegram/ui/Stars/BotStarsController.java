@@ -352,24 +352,31 @@ public class BotStarsController {
                 req.offset_date = bot.date;
                 req.offset_link = bot.url;
             }
-            reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                reqId = 0;
-                if (res instanceof TL_payments.connectedStarRefBots) {
-                    TL_payments.connectedStarRefBots r = (TL_payments.connectedStarRefBots) res;
-                    MessagesController.getInstance(currentAccount).putUsers(r.users, false);
-                    if (count <= 0) {
-                        bots.clear();
-                    }
-                    count = r.count;
-                    bots.addAll(r.connected_bots);
-                    endReached = r.connected_bots.isEmpty() || bots.size() >= count;
-                } else {
-                    error = true;
-                    endReached = true;
+            reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req,
+                    (res, err) -> AndroidUtilities.runOnUIThread(() -> onBotsLoaded(res)));
+        }
+
+        public static void a(ChannelConnectedBots channel, TLObject response) {
+            channel.onBotsLoaded(response);
+        }
+
+        private void onBotsLoaded(TLObject res) {
+            reqId = 0;
+            if (res instanceof TL_payments.connectedStarRefBots) {
+                TL_payments.connectedStarRefBots r = (TL_payments.connectedStarRefBots) res;
+                MessagesController.getInstance(currentAccount).putUsers(r.users, false);
+                if (count <= 0) {
+                    bots.clear();
                 }
-                loading = false;
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.channelConnectedBotsUpdate, dialogId);
-            }));
+                count = r.count;
+                bots.addAll(r.connected_bots);
+                endReached = r.connected_bots.isEmpty() || bots.size() >= count;
+            } else {
+                error = true;
+                endReached = true;
+            }
+            loading = false;
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.channelConnectedBotsUpdate, dialogId);
         }
 
         public void apply(TL_payments.connectedStarRefBots res) {
@@ -505,24 +512,31 @@ public class BotStarsController {
             } else {
                 req.offset = "";
             }
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                if (res instanceof TL_payments.suggestedStarRefBots) {
-                    TL_payments.suggestedStarRefBots r = (TL_payments.suggestedStarRefBots) res;
-                    MessagesController.getInstance(currentAccount).putUsers(r.users, false);
-                    if (count <= 0) {
-                        bots.clear();
-                    }
-                    count = r.count;
-                    bots.addAll(r.suggested_bots);
-                    lastOffset = r.next_offset;
-                    endReached = r.suggested_bots.isEmpty() || bots.size() >= count;
-                } else {
-                    error = true;
-                    endReached = true;
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req,
+                    (res, err) -> AndroidUtilities.runOnUIThread(() -> onBotsLoaded(res)));
+        }
+
+        public static void b(ChannelSuggestedBots channel, TLObject response) {
+            channel.onBotsLoaded(response);
+        }
+
+        private void onBotsLoaded(TLObject res) {
+            if (res instanceof TL_payments.suggestedStarRefBots) {
+                TL_payments.suggestedStarRefBots r = (TL_payments.suggestedStarRefBots) res;
+                MessagesController.getInstance(currentAccount).putUsers(r.users, false);
+                if (count <= 0) {
+                    bots.clear();
                 }
-                loading = false;
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.channelSuggestedBotsUpdate, dialogId);
-            }));
+                count = r.count;
+                bots.addAll(r.suggested_bots);
+                lastOffset = r.next_offset;
+                endReached = r.suggested_bots.isEmpty() || bots.size() >= count;
+            } else {
+                error = true;
+                endReached = true;
+            }
+            loading = false;
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.channelSuggestedBotsUpdate, dialogId);
         }
 
         public void remove(long did) {

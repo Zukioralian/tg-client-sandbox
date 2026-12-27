@@ -928,9 +928,13 @@ public final class AudioRecordingSession {
                     finishFinalGeneration();
                 });
             } catch (Throwable error) {
-                mainHandler.post(() -> fail(asException(error)));
+                mainHandler.post(() -> m(this, error));
             }
         });
+    }
+
+    public static void m(AudioRecordingSession session, Throwable error) {
+        session.fail(asException(error));
     }
 
     private void finishFinalGeneration() {
@@ -1113,6 +1117,10 @@ public final class AudioRecordingSession {
         } catch (RejectedExecutionException ignore) {
             deletion.run();
         }
+    }
+
+    public static void i(AudioRecordingSession session, @Nullable File retainedResult) {
+        session.deleteTemporaryFiles(retainedResult);
     }
 
     private void deleteTemporaryFiles(@Nullable File retainedResult) {

@@ -732,9 +732,7 @@ public final class ej8 implements uk8 {
 
     @Override // uk8
     public final void e(Object obj, k95 k95Var) {
-        Exception e = null;
         int i;
-        int i2;
         ej8 ej8Var = this;
         int i3 = 1048575;
         int i4 = 0;
@@ -814,27 +812,9 @@ public final class ej8 implements uk8 {
                     }
                 case 7:
                     if (ej8Var.l(obj, i4, i6, i5, i)) {
-                        byte x = hp8.c.x(obj, j2);
-                        v58 v58Var = (v58) k95Var.b;
-                        v58Var.o(i7 << 3);
-                        int i10 = v58Var.d;
-                        try {
-                            int i11 = i10 + 1;
-                            try {
-                                v58Var.b[i10] = x;
-                                v58Var.d = i11;
-                                break;
-                            } catch (IndexOutOfBoundsException e$1) {
-                                e = e$1;
-                                i10 = i11;
-                                throw new iv0(i10, v58Var.c, 1, e);
-                            }
-                        } catch (IndexOutOfBoundsException e2) {
-                            e = e2;
-                        }
-                    } else {
-                        continue;
+                        ((v58) k95Var.b).n(i7, hp8.c.x(obj, j2) ? 1 : 0);
                     }
+                    break;
                 case 8:
                     if (ej8Var.l(obj, i4, i6, i5, i)) {
                         Object object = unsafe.getObject(obj, j2);
@@ -1116,27 +1096,9 @@ public final class ej8 implements uk8 {
                     }
                 case 58:
                     if (ej8Var.n(i7, i4, obj)) {
-                        byte booleanValue = ((Boolean) hp8.g(obj, j2)).booleanValue();
-                        v58 v58Var3 = (v58) k95Var.b;
-                        v58Var3.o(i7 << 3);
-                        int i22 = v58Var3.d;
-                        try {
-                            i2 = i22 + 1;
-                        } catch (IndexOutOfBoundsException e3) {
-                            e = e3;
-                        }
-                        try {
-                            v58Var3.b[i22] = booleanValue;
-                            v58Var3.d = i2;
-                            break;
-                        } catch (IndexOutOfBoundsException e4) {
-                            e = e4;
-                            i22 = i2;
-                            throw new iv0(i22, v58Var3.c, 1, e);
-                        }
-                    } else {
-                        continue;
+                        ((v58) k95Var.b).n(i7, ((Boolean) hp8.g(obj, j2)).booleanValue() ? 1 : 0);
                     }
+                    break;
                 case 59:
                     if (ej8Var.n(i7, i4, obj)) {
                         Object object2 = unsafe.getObject(obj, j2);
@@ -1304,11 +1266,9 @@ public final class ej8 implements uk8 {
             } else {
                 i = 0;
             }
-            int i13 = s & i5;
-            if (r >= w88.b.a) {
-                byte b12 = w88.c.a;
-            }
-            long j4 = i13;
+            // The discarded packed-type bounds only trigger initialization via w88 -> td8 -> s48.
+            s48 emptyBytes = s48.c;
+            long j4 = s & i5;
             switch (r) {
                 case 0:
                     if (!ej8Var.l(wb8Var2, i7, i6, i8, i)) {
@@ -2528,7 +2488,6 @@ public final class ej8 implements uk8 {
         int a;
         int f;
         int i20;
-        int i21;
         int i22;
         int i23;
         kh8 kh8Var;
@@ -2918,7 +2877,7 @@ public final class ej8 implements uk8 {
                                     break;
                                 } else {
                                     if ((i49 & 536870912) != 0) {
-                                        int i57 = i16 | i51;
+                                        i20 = i16 | i51;
                                         int f6 = g79.f(bArr3, i13, j87Var4);
                                         int i58 = j87Var4.a;
                                         if (i58 < 0) {
@@ -2927,7 +2886,6 @@ public final class ej8 implements uk8 {
                                         }
                                         if (i58 == 0) {
                                             j87Var4.d = "";
-                                            i21 = i57;
                                         } else {
                                             int i59 = wp8.a;
                                             int length = bArr3.length;
@@ -2937,121 +2895,60 @@ public final class ej8 implements uk8 {
                                             int i60 = f6 + i58;
                                             char[] cArr = new char[i58];
                                             int i61 = 0;
+                                            while (f6 < i60 && bArr3[f6] >= 0) {
+                                                cArr[i61++] = (char) bArr3[f6++];
+                                            }
                                             while (f6 < i60) {
-                                                byte b = bArr3[f6];
-                                                if (b >= 0) {
-                                                    f6++;
-                                                    cArr[i61] = (char) b;
-                                                    i61++;
-                                                } else {
-                                                    while (f6 < i60) {
-                                                        int i62 = f6 + 1;
-                                                        byte b2 = bArr3[f6];
-                                                        if (b2 >= 0) {
-                                                            cArr[i61] = (char) b2;
-                                                            i61++;
-                                                            f6 = i62;
-                                                            while (f6 < i60) {
-                                                                byte b3 = bArr3[f6];
-                                                                if (b3 >= 0) {
-                                                                    f6++;
-                                                                    cArr[i61] = (char) b3;
-                                                                    i61++;
-                                                                }
-                                                            }
-                                                        } else {
-                                                            int i63 = i57;
-                                                            if (b2 >= -32) {
-                                                                int i64 = i60;
-                                                                if (b2 < -16) {
-                                                                    if (i62 >= i64 - 1) {
-                                                                        f67.n("Protocol message had invalid UTF-8.");
-                                                                        return 0;
-                                                                    }
-                                                                    int i65 = i61 + 1;
-                                                                    int i66 = f6 + 2;
-                                                                    byte b4 = bArr3[i62];
-                                                                    f6 += 3;
-                                                                    byte b5 = bArr3[i66];
-                                                                    if (!r89.a(b4)) {
-                                                                        if (b2 == -32) {
-                                                                            if (b4 < -96) {
-                                                                                break;
-                                                                            } else {
-                                                                                b2 = -32;
-                                                                            }
-                                                                        }
-                                                                        if (b2 == -19) {
-                                                                            if (b4 >= -96) {
-                                                                                break;
-                                                                            } else {
-                                                                                b2 = -19;
-                                                                            }
-                                                                        }
-                                                                        if (r89.a(b5)) {
-                                                                            break;
-                                                                        } else {
-                                                                            cArr[i61] = (char) (((b2 & 15) << 12) | ((b4 & 63) << 6) | (b5 & 63));
-                                                                            i60 = i64;
-                                                                            i57 = i63;
-                                                                            i61 = i65;
-                                                                        }
-                                                                    } else {
-                                                                        break;
-                                                                    }
-                                                                } else {
-                                                                    if (i62 >= i64 - 2) {
-                                                                        f67.n("Protocol message had invalid UTF-8.");
-                                                                        return 0;
-                                                                    }
-                                                                    byte b6 = bArr3[i62];
-                                                                    int i67 = f6 + 3;
-                                                                    byte b7 = bArr3[f6 + 2];
-                                                                    f6 += 4;
-                                                                    byte b8 = bArr3[i67];
-                                                                    if (!r89.a(b6) && (((b6 + 112) + (b2 << 28)) >> 30) == 0 && !r89.a(b7) && !r89.a(b8)) {
-                                                                        int i68 = ((b2 & 7) << 18) | ((b6 & 63) << 12) | ((b7 & 63) << 6) | (b8 & 63);
-                                                                        cArr[i61] = (char) ((i68 >>> 10) + 55232);
-                                                                        cArr[i61 + 1] = (char) ((i68 & 1023) + 56320);
-                                                                        i61 += 2;
-                                                                        i60 = i64;
-                                                                    }
-                                                                }
-                                                            } else {
-                                                                if (i62 >= i60) {
-                                                                    f67.n("Protocol message had invalid UTF-8.");
-                                                                    return 0;
-                                                                }
-                                                                int i69 = i61 + 1;
-                                                                f6 += 2;
-                                                                byte b9 = bArr3[i62];
-                                                                int i70 = i60;
-                                                                if (b2 >= -62 && !r89.a(b9)) {
-                                                                    cArr[i61] = (char) (((b2 & 31) << 6) | (b9 & 63));
-                                                                    i60 = i70;
-                                                                    i61 = i69;
-                                                                }
-                                                            }
-                                                            i57 = i63;
-                                                        }
+                                                byte b2 = bArr3[f6++];
+                                                if (b2 >= 0) {
+                                                    cArr[i61++] = (char) b2;
+                                                    while (f6 < i60 && bArr3[f6] >= 0) {
+                                                        cArr[i61++] = (char) bArr3[f6++];
                                                     }
-                                                    int i71 = i60;
-                                                    i21 = i57;
-                                                    str = new String(cArr, 0, i61);
-                                                    j87Var4.d = str;
-                                                    f6 = i71;
+                                                } else if (b2 < -32) {
+                                                    if (f6 >= i60) {
+                                                        f67.n("Protocol message had invalid UTF-8.");
+                                                        return 0;
+                                                    }
+                                                    byte b9 = bArr3[f6++];
+                                                    if (b2 < -62 || b9 > -65) {
+                                                        f67.n("Protocol message had invalid UTF-8.");
+                                                        return 0;
+                                                    }
+                                                    cArr[i61++] = (char) (((b2 & 31) << 6) | (b9 & 63));
+                                                } else if (b2 < -16) {
+                                                    if (f6 >= i60 - 1) {
+                                                        f67.n("Protocol message had invalid UTF-8.");
+                                                        return 0;
+                                                    }
+                                                    byte b4 = bArr3[f6++];
+                                                    byte b5 = bArr3[f6++];
+                                                    if (b4 > -65 || (b2 == -32 && b4 < -96) || (b2 == -19 && b4 >= -96) || b5 > -65) {
+                                                        f67.n("Protocol message had invalid UTF-8.");
+                                                        return 0;
+                                                    }
+                                                    cArr[i61++] = (char) (((b2 & 15) << 12) | ((b4 & 63) << 6) | (b5 & 63));
+                                                } else {
+                                                    if (f6 >= i60 - 2) {
+                                                        f67.n("Protocol message had invalid UTF-8.");
+                                                        return 0;
+                                                    }
+                                                    byte b6 = bArr3[f6++];
+                                                    byte b7 = bArr3[f6++];
+                                                    byte b8 = bArr3[f6++];
+                                                    if (b6 > -65 || (((b6 + 112) + (b2 << 28)) >> 30) != 0 || b7 > -65 || b8 > -65) {
+                                                        f67.n("Protocol message had invalid UTF-8.");
+                                                        return 0;
+                                                    }
+                                                    int i68 = ((b2 & 7) << 18) | ((b6 & 63) << 12) | ((b7 & 63) << 6) | (b8 & 63);
+                                                    cArr[i61++] = (char) ((i68 >>> 10) + 55232);
+                                                    cArr[i61++] = (char) ((i68 & 1023) + 56320);
                                                 }
                                             }
-                                            while (f6 < i60) {
-                                            }
-                                            int i712 = i60;
-                                            i21 = i57;
                                             str = new String(cArr, 0, i61);
                                             j87Var4.d = str;
-                                            f6 = i712;
                                         }
                                         f = f6;
-                                        i20 = i21;
                                     } else {
                                         f = g79.f(bArr3, i13, j87Var4);
                                         int i72 = j87Var4.a;
@@ -3565,7 +3462,7 @@ public final class ej8 implements uk8 {
                                                 i24 = i22;
                                                 int k3 = g79.k(y, ej8Var.v(q), bArr, i24, i2, j87Var);
                                                 unsafe6.putObject(obj2, ej8Var.s(q) & 1048575, y);
-                                                hp8.h(obj2, iArr[r9] & 1048575, i8);
+                                                hp8.h(obj2, j5, i8);
                                                 bArr2 = bArr;
                                                 j87Var2 = j87Var;
                                                 i36 = k3;
@@ -3723,7 +3620,7 @@ public final class ej8 implements uk8 {
                                                 Object y2 = ej8Var.y(i8, q, obj2);
                                                 int j7 = g79.j(y2, ej8Var.v(q), bArr, i22, i2, (i41 & (-8)) | 4, j87Var);
                                                 unsafe6.putObject(obj2, ej8Var.s(q) & 1048575, y2);
-                                                hp8.h(obj2, iArr[r9] & 1048575, i8);
+                                                hp8.h(obj2, j5, i8);
                                                 i36 = j7;
                                                 bArr2 = bArr;
                                                 j87Var2 = j87Var;
@@ -3765,12 +3662,9 @@ public final class ej8 implements uk8 {
                                         Object object = unsafe.getObject(obj, j2);
                                         if (!((kh8) object).a) {
                                             kh8 kh8Var2 = kh8.b;
-                                            if (kh8Var2.isEmpty()) {
-                                                kh8Var = new kh8();
-                                            } else {
-                                                kh8 kh8Var3 = new kh8(kh8Var2);
-                                                kh8Var3.a = true;
-                                                kh8Var = kh8Var3;
+                                            kh8Var = new kh8();
+                                            if (!kh8Var2.isEmpty()) {
+                                                kh8Var.putAll(kh8Var2);
                                             }
                                             b99.m(kh8Var, object);
                                             unsafe.putObject(obj, j2, kh8Var);

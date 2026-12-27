@@ -534,16 +534,8 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
             TLRPC.TL_channels_exportMessageLink req = new TLRPC.TL_channels_exportMessageLink();
             req.id = messages.get(0).getId();
             req.channel = MessagesController.getInstance(currentAccount).getInputChannel(messages.get(0).messageOwner.peer_id.channel_id);
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                if (response != null) {
-                    exportedMessageLink = (TLRPC.TL_exportedMessageLink) response;
-                    updateLinkTextView();
-                    if (copyLinkOnEnd) {
-                        copyLink(context);
-                    }
-                }
-                loadingLink = false;
-            }));
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
+                    AndroidUtilities.runOnUIThread(() -> onLinkExported(response, context)));
         }
 
 
@@ -2767,6 +2759,21 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
             });
             shadowAnimation[num].start();
         }
+    }
+
+    public static void L0(ShareAlert alert, TLObject response, Context context) {
+        alert.onLinkExported(response, context);
+    }
+
+    private void onLinkExported(TLObject response, Context context) {
+        if (response != null) {
+            exportedMessageLink = (TLRPC.TL_exportedMessageLink) response;
+            updateLinkTextView();
+            if (copyLinkOnEnd) {
+                copyLink(context);
+            }
+        }
+        loadingLink = false;
     }
 
     private void copyLink(Context context) {

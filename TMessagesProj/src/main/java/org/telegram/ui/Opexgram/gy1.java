@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 
@@ -37,21 +38,13 @@ public final class gy1 implements xs1 {
         zs1Var.endTracks();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:44:0x0091  */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x0095  */
     @Override // xs1
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int read(ys1 ys1Var, zy4 zy4Var) {
-        jy1 jy1Var;
+    public final int read(ys1 ys1Var, zy4 zy4Var) throws IOException {
         int i;
         lm5 ksVar;
         long j;
         long j2;
         boolean z;
-        long I;
-        long j3;
         byte b = this.h;
         boolean z2 = this.d;
         if (b == 0) {
@@ -93,7 +86,7 @@ public final class gy1 implements xs1 {
                 cb0 cb0Var = new cb0(bArr2, i2);
                 ys1Var.a(i5, i2, bArr2);
                 boolean e = cb0Var.e();
-                int f = cb0Var.f(r11);
+                int f = cb0Var.f(7);
                 int f2 = cb0Var.f(24) + i2;
                 if (f == 0) {
                     byte[] bArr3 = new byte[38];
@@ -108,7 +101,7 @@ public final class gy1 implements xs1 {
                     if (f == i3) {
                         sr4 sr4Var2 = new sr4(f2);
                         ys1Var.readFully(sr4Var2.a, i5, f2);
-                        jy1Var = new jy1(jy1Var2.a, jy1Var2.b, jy1Var2.c, jy1Var2.d, jy1Var2.e, jy1Var2.g, jy1Var2.h, jy1Var2.j, rn8.b(sr4Var2), jy1Var2.l);
+                        jy1Var2 = new jy1(jy1Var2.a, jy1Var2.b, jy1Var2.c, jy1Var2.d, jy1Var2.e, jy1Var2.g, jy1Var2.h, jy1Var2.j, rn8.b(sr4Var2), jy1Var2.l);
                     } else if (f == i2) {
                         sr4 sr4Var3 = new sr4(f2);
                         ys1Var.readFully(sr4Var3.a, 0, f2);
@@ -117,10 +110,8 @@ public final class gy1 implements xs1 {
                         if (tu3Var != null) {
                             a2 = tu3Var.b(a2);
                         }
-                        jy1Var = new jy1(jy1Var2.a, jy1Var2.b, jy1Var2.c, jy1Var2.d, jy1Var2.e, jy1Var2.g, jy1Var2.h, jy1Var2.j, jy1Var2.k, a2);
-                    } else if (f != i4) {
-                        ys1Var.k(f2);
-                    } else if (z2) {
+                        jy1Var2 = new jy1(jy1Var2.a, jy1Var2.b, jy1Var2.c, jy1Var2.d, jy1Var2.e, jy1Var2.g, jy1Var2.h, jy1Var2.j, jy1Var2.k, a2);
+                    } else if (f != i4 || z2) {
                         ys1Var.k(f2);
                     } else {
                         sr4 sr4Var4 = new sr4(f2);
@@ -130,16 +121,14 @@ public final class gy1 implements xs1 {
                         if (tu3Var != null) {
                             tu3Var2 = tu3Var.b(tu3Var2);
                         }
-                        jy1Var = new jy1(jy1Var2.a, jy1Var2.b, jy1Var2.c, jy1Var2.d, jy1Var2.e, jy1Var2.g, jy1Var2.h, jy1Var2.j, jy1Var2.k, tu3Var2);
+                        jy1Var2 = new jy1(jy1Var2.a, jy1Var2.b, jy1Var2.c, jy1Var2.d, jy1Var2.e, jy1Var2.g, jy1Var2.h, jy1Var2.j, jy1Var2.k, tu3Var2);
                     }
-                    jy1Var2 = jy1Var;
                 }
                 String str = et6.a;
                 this.j = jy1Var2;
                 z4 = e;
                 i2 = 4;
                 i3 = 3;
-                r11 = 7;
                 i4 = 6;
                 i5 = 0;
             }
@@ -155,7 +144,6 @@ public final class gy1 implements xs1 {
             this.h = (byte) 4;
             return 0;
         }
-        long j4 = 0;
         if (b == 4) {
             ys1Var.j();
             sr4 sr4Var5 = new sr4(2);
@@ -221,12 +209,12 @@ public final class gy1 implements xs1 {
             ys1Var.a(0, 1, bArr4);
             boolean z5 = (bArr4[0] & 1) == 1;
             ys1Var.h(2);
-            r11 = z5 ? 7 : 6;
-            sr4 sr4Var6 = new sr4(r11);
+            int maxNumberBytes = z5 ? 7 : 6;
+            sr4 sr4Var6 = new sr4(maxNumberBytes);
             byte[] bArr5 = sr4Var6.a;
             int i10 = 0;
-            while (i10 < r11) {
-                int d = ys1Var.d(i10, r11 - i10, bArr5);
+            while (i10 < maxNumberBytes) {
+                int d = ys1Var.d(i10, maxNumberBytes - i10, bArr5);
                 if (d == -1) {
                     break;
                 }
@@ -234,31 +222,27 @@ public final class gy1 implements xs1 {
             }
             sr4Var6.M(i10);
             ys1Var.j();
+            long sampleNumber;
             try {
-                I = sr4Var6.I();
-                if (!z5) {
-                    I *= jy1Var4.b;
-                }
-                j3 = jy1Var4.j;
+                sampleNumber = sr4Var6.I();
             } catch (NumberFormatException unused) {
+                throw wr4.a(null, null);
             }
-            if (j3 == 0 || I <= j3) {
-                j4 = I;
-                if (r4) {
-                    throw wr4.a(null, null);
-                }
-                this.o = j4;
+            if (!z5) {
+                sampleNumber *= jy1Var4.b;
             }
-            r4 = false;
-            if (r4) {
+            if (jy1Var4.j != 0 && sampleNumber > jy1Var4.j) {
+                throw wr4.a(null, null);
             }
+            this.o = sampleNumber;
         } else {
             sr4 sr4Var7 = this.b;
             int i11 = sr4Var7.c;
+            boolean endOfInput = false;
             if (i11 < 32768) {
                 int read = ys1Var.read(sr4Var7.a, i11, 32768 - i11);
-                r4 = read == -1;
-                if (!r4) {
+                endOfInput = read == -1;
+                if (!endOfInput) {
                     sr4Var7.M(i11 + read);
                 } else if (sr4Var7.a() == 0) {
                     long j6 = this.o * 1000000;
@@ -267,8 +251,6 @@ public final class gy1 implements xs1 {
                     this.g.sampleMetadata(j6 / jy1Var5.e, 1, this.n, 0, null);
                     return -1;
                 }
-            } else {
-                r4 = false;
             }
             int i12 = sr4Var7.b;
             int i13 = this.n;
@@ -278,6 +260,7 @@ public final class gy1 implements xs1 {
             }
             this.j.getClass();
             int i15 = sr4Var7.b;
+            frameSearch:
             while (true) {
                 int i16 = sr4Var7.c - 16;
                 hy1 hy1Var = this.e;
@@ -290,7 +273,7 @@ public final class gy1 implements xs1 {
                     }
                     i15++;
                 } else {
-                    if (r4) {
+                    if (endOfInput) {
                         while (true) {
                             int i17 = sr4Var7.c;
                             if (i15 > i17 - this.k) {
@@ -309,7 +292,7 @@ public final class gy1 implements xs1 {
                             if (z) {
                                 sr4Var7.N(i15);
                                 j2 = hy1Var.a;
-                                break;
+                                break frameSearch;
                             }
                             i15++;
                         }
@@ -317,6 +300,7 @@ public final class gy1 implements xs1 {
                         sr4Var7.N(i15);
                     }
                     j2 = -1;
+                    break;
                 }
             }
             int i18 = sr4Var7.b - i12;
@@ -360,7 +344,7 @@ public final class gy1 implements xs1 {
     }
 
     @Override // xs1
-    public final boolean sniff(ys1 ys1Var) {
+    public final boolean sniff(ys1 ys1Var) throws IOException {
         rn8.a(ys1Var, false, false);
         sr4 sr4Var = new sr4(4);
         ys1Var.a(0, 4, sr4Var.a);

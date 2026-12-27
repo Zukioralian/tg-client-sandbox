@@ -590,6 +590,6 @@ public class CodeHighlighting {
 
 
 public static void h(org.telegram.messenger.Utilities.Callback p0, android.text.SpannableString p1) {
-        org.telegram.utils.code.highlight.CodeHighlighting.lambda$highlightEditable$1(p0, p1);
+        p0.run(p1);
     }
 }

@@ -550,7 +550,7 @@ public final class uf3 extends j8 {
         if (Color.alpha(b) != 255) {
             b = cw0.k(b, ((Integer) linearLayout4.getTag()).intValue());
         }
-        mediaRouteVolumeSlider.setColor(b, b);
+        mediaRouteVolumeSlider.a(b, b);
         HashMap hashMap = new HashMap();
         this.c0 = hashMap;
         hashMap.put(ch3Var, this.V);
@@ -633,7 +633,7 @@ public final class uf3 extends j8 {
             }
             qf3 qf3Var3 = new qf3(this);
             this.h0 = qf3Var3;
-            qf3Var3.execute(new Void[0]);
+            qf3Var3.execute((Object[]) new Void[0]);
         }
     }
 

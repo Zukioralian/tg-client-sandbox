@@ -1099,18 +1099,24 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                 setupBotWebMessageBridge();
             }
         }
-        NotificationCenter.getInstance(currentAccount).doOnIdle(() -> {
-            isPageLoaded = false;
-            lastClickMs = 0;
-            hasUserPermissions = false;
-            mUrl = url;
-            checkCreateWebView();
-            if (webView != null) {
-                webView.onResume();
-                webView.loadUrl(url);
-            }
-            updateKeyboardFocusable();
-        });
+        NotificationCenter.getInstance(currentAccount).doOnIdle(() -> loadUrlOnIdle(url));
+    }
+
+    public static void c0(BotWebViewContainer container, String url) {
+        container.loadUrlOnIdle(url);
+    }
+
+    private void loadUrlOnIdle(String url) {
+        isPageLoaded = false;
+        lastClickMs = 0;
+        hasUserPermissions = false;
+        mUrl = url;
+        checkCreateWebView();
+        if (webView != null) {
+            webView.onResume();
+            webView.loadUrl(url);
+        }
+        updateKeyboardFocusable();
     }
 
     @Override
@@ -1610,6 +1616,14 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
             origin.append(port);
         }
         return origin.toString();
+    }
+
+    public static void F(BotWebViewProxy proxy, ArrayList<Long> dialogIds) {
+        BotWebViewContainer container = proxy == null ? null : proxy.container;
+        Delegate delegate = container == null ? null : container.delegate;
+        if (delegate != null) {
+            delegate.onSharedTo(dialogIds);
+        }
     }
 
     private void onEventReceived(BotWebViewProxy proxy, WebRequestContext requestContext, String eventType, String eventData) {
@@ -2971,11 +2985,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                         if (delegate != null) {
                             delegate.onOpenBackFromTabs();
                         }
-                        AndroidUtilities.runOnUIThread(() -> {
-                            if (proxy != null && proxy.container != null && proxy.container.delegate != null) {
-                                proxy.container.delegate.onSharedTo(dialogIds);
-                            }
-                        }, 500);
+                        AndroidUtilities.runOnUIThread(() -> F(proxy, dialogIds), 500);
                     } else {
                         notifyEvent(requestContext, "prepared_message_failed", obj("error", error));
                     }

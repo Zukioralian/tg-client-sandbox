@@ -30,7 +30,6 @@ import org.telegram.ui.Opexgram.g40;
 import org.telegram.ui.Opexgram.gn3;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.oh4;
-import org.telegram.ui.Opexgram.oo3;
 import org.telegram.ui.Opexgram.sa3;
 import org.telegram.ui.Opexgram.tf4;
 import org.telegram.ui.Opexgram.w65;
@@ -418,12 +417,16 @@ public class QuickRepliesController {
         NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.quickRepliesUpdated);
     }
 
+    public static int compareReplyOrder(QuickReply a, QuickReply b) {
+        return a.order - b.order;
+    }
+
     public void reorder() {
         ArrayList<Integer> oldOrder = new ArrayList<>();
         for (int i = 0; i < replies.size(); ++i) {
             oldOrder.add(replies.get(i).id);
         }
-        Collections.sort(replies, (a, b) -> a.order - b.order);
+        Collections.sort(replies, QuickRepliesController::compareReplyOrder);
         boolean orderUpdated = false;
         for (int i = 0; i < replies.size(); ++i) {
             if (replies.get(i).id != oldOrder.get(i)) {

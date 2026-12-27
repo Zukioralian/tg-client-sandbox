@@ -656,7 +656,7 @@ public class CacheChart extends View implements Theme.Colorable {
         }
         AndroidUtilities.roundPercents(tempFloat, tempPercents);
         if (type == TYPE_CACHE) { // putting "other" section to being the first one
-            Arrays.sort(segments, (a, b) -> Long.compare(a.size, b.size));
+            Arrays.sort(segments, CacheChart::a);
             for (int i = 0; i <= segments.length; ++i) {
                 if (segments[i].index == segments.length - 1) {
                     int from = i, to = 0;
@@ -999,6 +999,6 @@ public class CacheChart extends View implements Theme.Colorable {
 
 
 public static int a(org.telegram.ui.Components.CacheChart.SegmentSize p0, org.telegram.ui.Components.CacheChart.SegmentSize p1) {
-        return org.telegram.ui.Components.CacheChart.lambda$setSegments$0(p0, p1);
+        return Long.compare(p0.size, p1.size);
     }
 }

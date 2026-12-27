@@ -603,6 +603,10 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
     private float avatarCX, avatarCY, avatarR;
     private boolean bubblesVisible;
 
+    public static int compareBubbleDepth(Gift a, Gift b) {
+        return Float.compare(a.bubbleDepth, b.bubbleDepth);
+    }
+
     /**
      * The bubbles' places this frame: each goes round the avatar on a circle seen from a bit above (an ellipse, its front
      * lower and nearer), tilted in the screen by its place, with the perspective of its depth. The same frame time for both
@@ -686,7 +690,7 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
             gift.bubbleAlpha = enter * (1.0f - expandProgress) * (1.0f - actionBarProgress) * closedAlpha * lerp(0.75f, 1f, (depth + 1f) / 2f);
             sortedGifts.add(gift);
         }
-        Collections.sort(sortedGifts, (a, b) -> Float.compare(a.bubbleDepth, b.bubbleDepth));
+        Collections.sort(sortedGifts, ProfileGiftsView::compareBubbleDepth);
     }
 
     private void drawBubbles(Canvas canvas, boolean front) {

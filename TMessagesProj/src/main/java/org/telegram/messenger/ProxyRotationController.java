@@ -12,7 +12,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import org.telegram.ui.Opexgram.as4;
-import org.telegram.ui.Opexgram.oo3;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.ui.Opexgram.f55;
@@ -62,7 +61,10 @@ public class ProxyRotationController implements NotificationCenter.NotificationC
         INSTANCE.initInternal();
     }
 
-    @SuppressWarnings("ComparatorCombinators")
+    public static int compareProxyPing(SharedConfig.ProxyInfo a, SharedConfig.ProxyInfo b) {
+        return Long.compare(a.ping, b.ping);
+    }
+
     private void switchToAvailable() {
         isCurrentlyChecking = false;
 
@@ -71,7 +73,7 @@ public class ProxyRotationController implements NotificationCenter.NotificationC
         }
 
         List<SharedConfig.ProxyInfo> sortedList = new ArrayList<>(SharedConfig.proxyList);
-        Collections.sort(sortedList, (o1, o2) -> Long.compare(o1.ping, o2.ping));
+        Collections.sort(sortedList, ProxyRotationController::compareProxyPing);
         for (SharedConfig.ProxyInfo info : sortedList) {
             if (info == SharedConfig.currentProxy || info.checking || !info.available) {
                 continue;

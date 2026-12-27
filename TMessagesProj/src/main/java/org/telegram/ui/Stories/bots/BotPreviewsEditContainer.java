@@ -302,21 +302,19 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
                 localLangs.add(lng);
                 updateLangs(true);
             }
-            AndroidUtilities.runOnUIThread(() -> {
-                int index = -1;
-                for (int i = 0; i < langLists.size(); ++i) {
-                    if (TextUtils.equals(langLists.get(i).lang_code, lng)) {
-                        index = i;
-                        break;
-                    }
-                }
-                if (index >= 0) {
-                    tabsView.scrollToTab(lng.hashCode(), 1 + index);
-                }
-            }, 120);
+            AndroidUtilities.runOnUIThread(() -> c(this, lng), 120);
         });
 //        sheet.makeAttached(fragment);
         sheet.show();
+    }
+
+    public static void c(BotPreviewsEditContainer container, String langCode) {
+        for (int i = 0; i < container.langLists.size(); ++i) {
+            if (TextUtils.equals(container.langLists.get(i).lang_code, langCode)) {
+                container.tabsView.scrollToTab(langCode.hashCode(), i + 1);
+                return;
+            }
+        }
     }
 
     public void onSelectedTabChanged() {}

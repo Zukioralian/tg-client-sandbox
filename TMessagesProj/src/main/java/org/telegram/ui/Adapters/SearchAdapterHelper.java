@@ -623,6 +623,10 @@ public class SearchAdapterHelper {
         });
     }
 
+    public static void a(SearchAdapterHelper helper, ArrayList<HashtagObject> hashtags, HashMap<String, HashtagObject> hashtagsByText) {
+        helper.setHashtags(hashtags, hashtagsByText);
+    }
+
     public void setHashtags(ArrayList<HashtagObject> arrayList, HashMap<String, HashtagObject> hashMap) {
         hashtags = arrayList;
         hashtagsByText = hashMap;

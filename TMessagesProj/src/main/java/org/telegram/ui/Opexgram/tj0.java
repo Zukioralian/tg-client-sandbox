@@ -1,6 +1,5 @@
 package org.telegram.ui.Opexgram;
 
-import androidx.car.app.navigation.model.Maneuver;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
 /* loaded from: classes2.dex */
@@ -15,97 +14,37 @@ public final /* synthetic */ class tj0 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        ChatActivityEnterView chatActivityEnterView = this.b;
-        switch (b) {
-            case 0:
-                chatActivityEnterView.lambda$showPopup$140();
-                break;
-            case 1:
-                chatActivityEnterView.updateAiAlways();
-                break;
-            case 2:
-                chatActivityEnterView.lambda$showSendSuggestionHint$127();
-                break;
-            case 3:
-                chatActivityEnterView.lambda$onResume$95();
-                break;
-            case 4:
-                chatActivityEnterView.lambda$new$1();
-                break;
-            case 5:
-                chatActivityEnterView.lambda$saveBusinessLink$106();
-                break;
-            case 6:
-                chatActivityEnterView.lambda$didReceivedNotification$144();
-                break;
-            case 7:
-                chatActivityEnterView.lambda$openRichEditor$119();
-                break;
-            case 8:
-                chatActivityEnterView.lambda$openRichEditor$120();
-                break;
-            case 9:
-                chatActivityEnterView.lambda$onPause$94();
-                break;
-            case 10:
-                chatActivityEnterView.lambda$onSendLongClick$55();
-                break;
-            case 11:
-                chatActivityEnterView.askAi();
-                break;
-            case 12:
-                chatActivityEnterView.lambda$onSendLongClick$56();
-                break;
-            case 13:
-                chatActivityEnterView.lambda$onSendLongClick$57();
-                break;
-            case 14:
-                chatActivityEnterView.lambda$onSendLongClick$59();
-                break;
-            case 15:
-                chatActivityEnterView.lambda$onSendLongClick$53();
-                break;
-            case 16:
-                chatActivityEnterView.openRichEditorWithoutFormatting();
-                break;
-            case 17:
-                chatActivityEnterView.lambda$sendMessage$97();
-                break;
-            case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                chatActivityEnterView.lambda$dictRecordingEndUi$88();
-                break;
-            case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                chatActivityEnterView.lambda$showTopView$92();
-                break;
-            case 20:
-                chatActivityEnterView.openWebViewMenu();
-                break;
-            case 21:
-                chatActivityEnterView.earlyClipReturn();
-                break;
-            case 22:
-                chatActivityEnterView.lambda$openRichEditorWithoutFormatting$123();
-                break;
-            case 23:
-                chatActivityEnterView.lambda$openRichEditorWithoutFormatting$124();
-                break;
-            case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                chatActivityEnterView.startVoiceTranscription();
-                break;
-            case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                chatActivityEnterView.lambda$checkBirthdayHint$126();
-                break;
-            case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                chatActivityEnterView.lambda$new$28();
-                break;
-            case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                chatActivityEnterView.aiEndFlow();
-                break;
-            default:
-                int i = ChatActivityEnterView.ControlsView.a;
-                chatActivityEnterView.dictUpdateControlsShift();
-                break;
+        ChatActivityEnterView view = b;
+        switch (a) {
+            case 0: ChatActivityEnterView.h(view); break;
+            case 1: view.updateAiAlways(); break;
+            case 2: ChatActivityEnterView.H1(view); break;
+            case 3: ChatActivityEnterView.L(view); break;
+            case 4: ChatActivityEnterView.Y1(view); break;
+            case 5: ChatActivityEnterView.K0(view); break;
+            case 6: ChatActivityEnterView.w1(view); break;
+            case 7: ChatActivityEnterView.B(view); break;
+            case 8: ChatActivityEnterView.P(view); break;
+            case 9: ChatActivityEnterView.c0(view); break;
+            case 10: ChatActivityEnterView.L1(view); break;
+            case 11: ChatActivityEnterView.I(view); break;
+            case 12: ChatActivityEnterView.A1(view); break;
+            case 13: ChatActivityEnterView.c1(view); break;
+            case 14: ChatActivityEnterView.O0(view); break;
+            case 15: ChatActivityEnterView.G1(view); break;
+            case 16: ChatActivityEnterView.e1(view); break;
+            case 17: ChatActivityEnterView.X(view); break;
+            case 18: ChatActivityEnterView.Z0(view); break;
+            case 19: ChatActivityEnterView.f(view); break;
+            case 20: ChatActivityEnterView.B1(view); break;
+            case 21: ChatActivityEnterView.u1(view); break;
+            case 22: ChatActivityEnterView.S1(view); break;
+            case 23: ChatActivityEnterView.Q(view); break;
+            case 24: ChatActivityEnterView.m(view); break;
+            case 25: ChatActivityEnterView.S(view); break;
+            case 26: ChatActivityEnterView.m0(view); break;
+            case 27: ChatActivityEnterView.B7(view); break;
+            default: ChatActivityEnterView.X7(view); break;
         }
     }
 }

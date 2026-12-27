@@ -266,17 +266,23 @@ public class SecretChatHelper extends BaseController {
                 newChat.admin_id = exist.admin_id;
                 newChat.mtproto_seq = exist.mtproto_seq;
             }
-            AndroidUtilities.runOnUIThread(() -> {
-                if (exist != null) {
-                    getMessagesController().putEncryptedChat(newChat, false);
-                }
-                getMessagesStorage().updateEncryptedChat(newChat);
-                getNotificationCenter().postNotificationName(NotificationCenter.encryptedChatUpdated, newChat);
-            });
+            AndroidUtilities.runOnUIThread(() -> applyEncryptedChatUpdate(exist, newChat));
         }
         if (newChat instanceof TLRPC.TL_encryptedChatDiscarded && newChat.history_deleted) {
             AndroidUtilities.runOnUIThread(() -> getMessagesController().deleteDialog(dialog_id, 0));
         }
+    }
+
+    public static void t(SecretChatHelper helper, TLRPC.EncryptedChat existingChat, TLRPC.EncryptedChat newChat) {
+        helper.applyEncryptedChatUpdate(existingChat, newChat);
+    }
+
+    private void applyEncryptedChatUpdate(TLRPC.EncryptedChat existingChat, TLRPC.EncryptedChat newChat) {
+        if (existingChat != null) {
+            getMessagesController().putEncryptedChat(newChat, false);
+        }
+        getMessagesStorage().updateEncryptedChat(newChat);
+        getNotificationCenter().postNotificationName(NotificationCenter.encryptedChatUpdated, newChat);
     }
 
     public void sendMessagesDeleteMessage(TLRPC.EncryptedChat encryptedChat, ArrayList<Long> random_ids, TLRPC.Message resendMessage) {

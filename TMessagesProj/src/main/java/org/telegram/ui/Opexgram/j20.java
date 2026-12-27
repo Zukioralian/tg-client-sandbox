@@ -1,6 +1,6 @@
 package org.telegram.ui.Opexgram;
 
-import android.os.Bundle;
+import org.telegram.messenger.AndroidUtilities;
 import androidx.car.app.navigation.model.Maneuver;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,7 +29,6 @@ import org.telegram.ui.GroupCallActivity;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.LinkManager;
 import org.telegram.ui.LocationActivity;
-import org.telegram.ui.LoginActivity;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import org.telegram.ui.bots.BotVerifySheet;
 import org.telegram.ui.web.BotWebViewContainer;
@@ -131,16 +130,16 @@ public final /* synthetic */ class j20 implements RequestDelegate {
                 ((LocationActivity) obj3).lambda$createView$11((AlertDialog[]) obj2, (TLRPC.TL_messageMediaVenue) obj, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((LoginActivity.LoginActivityEmailCodeView) obj3).lambda$new$10((Bundle) obj2, (TLRPC.TL_auth_resendCode) obj, tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new o13(obj3, tLObject, obj2, tL_error, obj, (byte) 0));
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((LoginActivity.LoginActivitySetupEmail) obj3).lambda$onNextPressed$6((Bundle) obj2, (TL_account.verifyEmail) obj, tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new o13(obj3, tLObject, obj2, tL_error, obj, (byte) 2));
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                ((LoginActivity.LoginActivitySetupEmail) obj3).lambda$onNextPressed$8((Bundle) obj2, (TL_account.sendVerifyEmailCode) obj, tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new o13(obj3, tLObject, obj2, tL_error, obj, (byte) 1));
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((LoginActivity.LoginPayView) obj3).lambda$setParams$11((TLRPC.TL_inputInvoicePremiumAuthCode) obj2, (TLRPC.TL_inputStorePaymentAuthCode) obj, tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new o13(obj3, tLObject, obj2, obj, tL_error, (byte) 3));
                 break;
             default:
                 ((MediaDataController) obj3).lambda$addRecentSticker$21(obj2, (TLRPC.TL_messages_faveSticker) obj, tLObject, tL_error);

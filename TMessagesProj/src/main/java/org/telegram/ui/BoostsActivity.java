@@ -427,24 +427,31 @@ public class BoostsActivity extends GradientHeaderActivity implements Notificati
         progressLayout.setAlpha(0);
         if (boostsStatus == null) {
             progressLayout.animate().alpha(1f).setDuration(200).setStartDelay(500).start();
-            getMessagesController().getBoostsController().getBoostsStats(dialogId, tl_stories_boostsStatus -> AndroidUtilities.runOnUIThread(() -> {
-                boostsStatus = tl_stories_boostsStatus;
-                loadCanApplyBoosts();
-                progressLayout.animate().cancel();
-                progressLayout.animate().alpha(0).setDuration(100).setStartDelay(0).setListener(new AnimatorListenerAdapter() {
-                    @Override
-                    public void onAnimationEnd(Animator animation) {
-                        progressLayout.setVisibility(View.GONE);
-                    }
-                });
-                resetHeader(true);
-                updateRows(true);
-                loadUsers(null);
-            }));
+            getMessagesController().getBoostsController().getBoostsStats(dialogId,
+                    status -> AndroidUtilities.runOnUIThread(() -> onBoostsStatsLoaded(status)));
         } else {
             progressLayout.setVisibility(View.GONE);
             loadUsers(null);
         }
+    }
+
+    public static void G(BoostsActivity activity, TL_stories.TL_premium_boostsStatus status) {
+        activity.onBoostsStatsLoaded(status);
+    }
+
+    private void onBoostsStatsLoaded(TL_stories.TL_premium_boostsStatus status) {
+        boostsStatus = status;
+        loadCanApplyBoosts();
+        progressLayout.animate().cancel();
+        progressLayout.animate().alpha(0).setDuration(100).setStartDelay(0).setListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                progressLayout.setVisibility(View.GONE);
+            }
+        });
+        resetHeader(true);
+        updateRows(true);
+        loadUsers(null);
     }
 
     private void loadCanApplyBoosts() {

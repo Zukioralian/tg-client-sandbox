@@ -174,12 +174,7 @@ public class ShareDialogCell extends FrameLayout implements NotificationCenter.N
         checkBox.setColor(Theme.key_dialogRoundCheckBox, Theme.key_dialogBackground, Theme.key_dialogRoundCheckBoxCheck);
         checkBox.setDrawUnchecked(false);
         checkBox.setDrawBackgroundAsArc(4);
-        checkBox.setProgressDelegate(progress -> {
-            float scale = 1.0f - (1.0f - 0.857f) * checkBox.getProgress();
-            imageView.setScaleX(scale);
-            imageView.setScaleY(scale);
-            invalidate();
-        });
+        checkBox.setProgressDelegate(progress -> c(this, progress));
         addView(checkBox, LayoutHelper.createFrame(24, 24, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 19, currentType == TYPE_CREATE ? -40 : 42, 0, 0));
 
         ThemeBind.selectorBackground(this, Theme.createRadSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourcesProvider), dp(2), dp(2)), null, ThemeBind.of(Theme.key_listSelector), resourcesProvider);
@@ -625,6 +620,9 @@ public static void b(org.telegram.ui.Cells.ShareDialogCell p0, org.telegram.ui.O
 
 
 public static void c(org.telegram.ui.Cells.ShareDialogCell p0, float p1) {
-        p0.lambda$new$0(p1);
+        float scale = 1.0f - 0.143f * p0.checkBox.getProgress();
+        p0.imageView.setScaleX(scale);
+        p0.imageView.setScaleY(scale);
+        p0.invalidate();
     }
 }

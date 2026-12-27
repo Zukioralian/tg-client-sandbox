@@ -297,19 +297,21 @@ public abstract class PrivateVideoPreviewDialog extends FrameLayout implements V
             micIconView.setScaleType(ImageView.ScaleType.FIT_CENTER);
             micEnabled = true;
             micIcon.setCurrentFrame(micEnabled ? 69 : 36);
-            micIconView.setOnClickListener(v -> {
-                micEnabled = !micEnabled;
-                if (micEnabled) {
-                    micIcon.setCurrentFrame(36);
-                    micIcon.setCustomEndFrame(69);
-                } else {
-                    micIcon.setCurrentFrame(69);
-                    micIcon.setCustomEndFrame(99);
-                }
-                micIcon.start();
-            });
+            micIconView.setOnClickListener(new v84(this, micIcon, (byte) 15));
             addView(micIconView, LayoutHelper.createFrame(48, 48, Gravity.LEFT | Gravity.BOTTOM, 24, 0, 0, 136));
         }
+    }
+
+    public static void a(PrivateVideoPreviewDialog dialog, RLottieDrawable micIcon, View view) {
+        dialog.micEnabled = !dialog.micEnabled;
+        if (dialog.micEnabled) {
+            micIcon.setCurrentFrame(36);
+            micIcon.setCustomEndFrame(69);
+        } else {
+            micIcon.setCurrentFrame(69);
+            micIcon.setCustomEndFrame(99);
+        }
+        micIcon.start();
     }
 
     public void setBottomPadding(int padding) {

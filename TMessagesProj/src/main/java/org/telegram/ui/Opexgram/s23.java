@@ -58,16 +58,16 @@ public final /* synthetic */ class s23 implements Runnable {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                LoginActivity.LoginActivitySmsView.B((LoginActivity.LoginActivitySmsView) obj2, (TLObject) obj);
+                ((LoginActivity.LoginActivitySmsView) obj2).opexSmsAuthorized((TLObject) obj);
                 break;
             case 1:
-                LoginActivity.LoginActivitySmsView.c((LoginActivity.LoginActivitySmsView) obj2, (Runnable) obj);
+                ((LoginActivity.LoginActivitySmsView) obj2).opexFinishSmsSuccess((Runnable) obj);
                 break;
             case 2:
-                LoginActivity.PhoneView.m((LoginActivity.PhoneView) obj2, (ArrayList) obj);
+                ((LoginActivity.PhoneView) obj2).opexRequestPhonePermissions((ArrayList) obj);
                 break;
             case 3:
-                LoginActivity.PhoneView.K((LoginActivity.PhoneView) obj2, (CancellationTokenSource) obj);
+                ((LoginActivity.PhoneView) obj2).opexShowFpnvProgress((CancellationTokenSource) obj);
                 break;
             case 4:
                 LogoutActivity.e((LogoutActivity) obj2, (AlertDialog) obj);

@@ -201,27 +201,7 @@ public class SelectGiftsBottomSheet extends BottomSheetWithRecyclerListView impl
         buttonContainerInternal = new FrameLayout(context);
         buttonContainerInternal.setPadding(dp(8), dp(8), dp(8), dp(8));
         buttonContainerInternal.addView(button, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
-        buttonContainerInternal.setOnClickListener(v -> {
-            if (selectedGiftIds.isEmpty()) return;
-
-            final ArrayList<TL_stars.SavedStarGift> selectedGifts = new ArrayList<>();
-            for (long msg_id : selectedGiftIds) {
-                TL_stars.SavedStarGift gift = null;
-                for (TL_stars.SavedStarGift g : list.gifts) {
-                    if (g.msg_id != 0 && g.msg_id == msg_id || g.saved_id == msg_id) {
-                        gift = g;
-                        break;
-                    }
-                }
-
-                if (gift != null) {
-                    selectedGifts.add(gift);
-                }
-            }
-
-            whenSelected.run(selectedGifts);
-            dismiss();
-        });
+        buttonContainerInternal.setOnClickListener(v -> submitSelectedGifts(whenSelected));
         buttonContainerInternal.setBackground(iBlur3ButtonFactory.create(buttonContainerInternal)
                 .setColorProvider(BlurredBackgroundProviderImpl.premiumButton(resourcesProvider))
                 .setRadius(dp(28))
@@ -294,6 +274,32 @@ public class SelectGiftsBottomSheet extends BottomSheetWithRecyclerListView impl
 
 
         checkUi_insets();
+    }
+
+    public static void m0(SelectGiftsBottomSheet sheet, Utilities.Callback<ArrayList<TL_stars.SavedStarGift>> whenSelected, View v) {
+        sheet.submitSelectedGifts(whenSelected);
+    }
+
+    private void submitSelectedGifts(Utilities.Callback<ArrayList<TL_stars.SavedStarGift>> whenSelected) {
+        if (selectedGiftIds.isEmpty()) return;
+
+        final ArrayList<TL_stars.SavedStarGift> selectedGifts = new ArrayList<>();
+        for (long msg_id : selectedGiftIds) {
+            TL_stars.SavedStarGift gift = null;
+            for (TL_stars.SavedStarGift g : list.gifts) {
+                if (g.msg_id != 0 && g.msg_id == msg_id || g.saved_id == msg_id) {
+                    gift = g;
+                    break;
+                }
+            }
+
+            if (gift != null) {
+                selectedGifts.add(gift);
+            }
+        }
+
+        whenSelected.run(selectedGifts);
+        dismiss();
     }
 
     @Override

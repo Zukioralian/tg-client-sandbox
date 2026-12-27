@@ -81,11 +81,11 @@ public final /* synthetic */ class oo3 implements Comparator {
                 lambda$getMessagesInternal$180 = MessagesStorage.lambda$getMessagesInternal$180((TLRPC.Message) obj, (TLRPC.Message) obj2);
                 return lambda$getMessagesInternal$180;
             case 11:
-                return NewsActivity.C((MessageObject) obj, (MessageObject) obj2);
+                return NewsActivity.compareAlbumMessages((MessageObject) obj, (MessageObject) obj2);
             case 12:
-                return OAuthSheet.o((Integer) obj, (Integer) obj2);
+                return OAuthSheet.compareAccountLoginTime((Integer) obj, (Integer) obj2);
             case 13:
-                return OpeningHoursActivity.i((TL_account.TL_businessWeeklyOpen) obj, (TL_account.TL_businessWeeklyOpen) obj2);
+                return OpeningHoursActivity.compareOpeningTimes((TL_account.TL_businessWeeklyOpen) obj, (TL_account.TL_businessWeeklyOpen) obj2);
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
                 MessageObject messageObject = (MessageObject) obj;
                 MessageObject messageObject2 = (MessageObject) obj2;
@@ -116,19 +116,19 @@ public final /* synthetic */ class oo3 implements Comparator {
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 return Integer.compare(((mm4) obj).i, ((mm4) obj2).i);
             case 20:
-                return PasscodeView.h((Integer) obj, (Integer) obj2);
+                return PasscodeView.compareRemovalIndices((Integer) obj, (Integer) obj2);
             case 21:
-                return PhotoViewer.h2((MessageObject) obj, (MessageObject) obj2);
+                return PhotoViewer.comparePhotoIds((MessageObject) obj, (MessageObject) obj2);
             case 22:
-                return ProfileGiftsView.a((ProfileGiftsView.Gift) obj, (ProfileGiftsView.Gift) obj2);
+                return ProfileGiftsView.compareBubbleDepth((ProfileGiftsView.Gift) obj, (ProfileGiftsView.Gift) obj2);
             case 23:
-                return ProxyRotationController.a((SharedConfig.ProxyInfo) obj, (SharedConfig.ProxyInfo) obj2);
+                return ProxyRotationController.compareProxyPing((SharedConfig.ProxyInfo) obj, (SharedConfig.ProxyInfo) obj2);
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                return QuickRepliesController.l((QuickRepliesController.QuickReply) obj, (QuickRepliesController.QuickReply) obj2);
+                return QuickRepliesController.compareReplyOrder((QuickRepliesController.QuickReply) obj, (QuickRepliesController.QuickReply) obj2);
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                return ReactionsLayoutInBubble.a((TLObject) obj, (TLObject) obj2);
+                return ReactionsLayoutInBubble.compareUsers((TLObject) obj, (TLObject) obj2);
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                return RecyclerListView.SectionsDrawer.a((RecyclerListView.SectionsDrawer.Section) obj, (RecyclerListView.SectionsDrawer.Section) obj2);
+                return RecyclerListView.SectionsDrawer.compareSectionStart((RecyclerListView.SectionsDrawer.Section) obj, (RecyclerListView.SectionsDrawer.Section) obj2);
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
                 lambda$quotesFor$0 = RichMessageLayout.lambda$quotesFor$0((RichMessageLayout.QuoteBackground) obj, (RichMessageLayout.QuoteBackground) obj2);
                 return lambda$quotesFor$0;

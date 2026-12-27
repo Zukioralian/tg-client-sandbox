@@ -49,7 +49,6 @@ import org.telegram.ui.Opexgram.be2;
 import org.telegram.ui.Opexgram.e74;
 import org.telegram.ui.Opexgram.gn3;
 import org.telegram.ui.Opexgram.k72;
-import org.telegram.ui.Opexgram.oo3;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.xt3;
@@ -204,6 +203,10 @@ public class OpeningHoursActivity extends BaseFragment implements NotificationCe
         valueSet = true;
     }
 
+    public static int compareOpeningTimes(TL_account.TL_businessWeeklyOpen a, TL_account.TL_businessWeeklyOpen b) {
+        return a.start_minute - b.start_minute;
+    }
+
     public static ArrayList<TL_account.TL_businessWeeklyOpen> adaptWeeklyOpen(ArrayList<TL_account.TL_businessWeeklyOpen> hours, int utc_offset) {
         ArrayList<TL_account.TL_businessWeeklyOpen> array = new ArrayList<>(hours);
 
@@ -270,7 +273,7 @@ public class OpeningHoursActivity extends BaseFragment implements NotificationCe
             }
         }
 
-        Collections.sort(array2, (a, b) -> a.start_minute - b.start_minute);
+        Collections.sort(array2, OpeningHoursActivity::compareOpeningTimes);
         return array2;
     }
 

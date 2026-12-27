@@ -31,6 +31,7 @@ import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Opexgram.v84;
 
 import java.util.HashMap;
 
@@ -42,6 +43,30 @@ public class QRCodeBottomSheet extends BottomSheet {
     private TextView button2TextView;
     int imageSize;
     RLottieImageView iconImage;
+
+    public static void k0(QRCodeBottomSheet sheet, Context context, View view) {
+        Uri uri = AndroidUtilities.getBitmapShareUri(sheet.qrCode, "qr_tmp.png", Bitmap.CompressFormat.PNG);
+        if (uri != null) {
+            Intent i = new Intent(Intent.ACTION_SEND);
+
+            i.setType("image/*");
+            i.putExtra(Intent.EXTRA_STREAM, uri);
+            try {
+                AndroidUtilities.findActivity(context).startActivityForResult(Intent.createChooser(i, sheet.getTitleView().getText()), 500);
+            } catch (ActivityNotFoundException ex) {
+                ex.printStackTrace();
+            }
+        }
+    }
+
+    public static void l0(String link, Context context, View view) {
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("text/plain");
+        shareIntent.putExtra(Intent.EXTRA_TEXT, link);
+        Intent chooserIntent = Intent.createChooser(shareIntent, LocaleController.getString(R.string.ShareLink));
+        chooserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        context.startActivity(chooserIntent);
+    }
 
     public QRCodeBottomSheet(Context context, String title, String link, String helpMessage, boolean includeShareLink) {
         this(context, title, link, helpMessage, includeShareLink, null);
@@ -109,20 +134,7 @@ public class QRCodeBottomSheet extends BottomSheet {
         buttonTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
         buttonTextView.setTypeface(AndroidUtilities.bold());
         buttonTextView.setText(LocaleController.getString(R.string.ShareQrCode));
-        buttonTextView.setOnClickListener(view -> {
-            Uri uri = AndroidUtilities.getBitmapShareUri(qrCode, "qr_tmp.png", Bitmap.CompressFormat.PNG);
-            if (uri != null) {
-                Intent i = new Intent(Intent.ACTION_SEND);
-
-                i.setType("image/*");
-                i.putExtra(Intent.EXTRA_STREAM, uri);
-                try {
-                    AndroidUtilities.findActivity(context).startActivityForResult(Intent.createChooser(i, getTitleView().getText()), 500);
-                } catch (ActivityNotFoundException ex) {
-                    ex.printStackTrace();
-                }
-            }
-        });
+        buttonTextView.setOnClickListener(new v84(this, context, (byte) 20));
         linearLayout.addView(buttonTextView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.BOTTOM, 16, 15, 16, 3));
 
         if (includeShareLink) {
@@ -132,14 +144,7 @@ public class QRCodeBottomSheet extends BottomSheet {
             button2TextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
             //        button2TextView.setTypeface(AndroidUtilities.medium());
             button2TextView.setText(LocaleController.getString(R.string.ShareLink));
-            button2TextView.setOnClickListener(view -> {
-                Intent shareIntent = new Intent(Intent.ACTION_SEND);
-                shareIntent.setType("text/plain");
-                shareIntent.putExtra(Intent.EXTRA_TEXT, link);
-                Intent chooserIntent = Intent.createChooser(shareIntent, LocaleController.getString(R.string.ShareLink));
-                chooserIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                context.startActivity(chooserIntent);
-            });
+            button2TextView.setOnClickListener(new v84(link, context, (byte) 21));
             linearLayout.addView(button2TextView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.BOTTOM, 16, 3, 16, 16));
         }
 

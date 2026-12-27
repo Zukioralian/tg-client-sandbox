@@ -159,6 +159,18 @@ public class SpoilersTextView extends TextView implements TextSelectionHelper.Si
 
     private LinkSpanDrawable<ClickableSpan> pressedLink;
 
+    public static void c(SpoilersTextView view, LinkSpanDrawable<ClickableSpan> link, ClickableSpan span) {
+        view.onLinkLongPress(link, span);
+    }
+
+    private void onLinkLongPress(LinkSpanDrawable<ClickableSpan> link, ClickableSpan span) {
+        if (onLongPressListener != null && pressedLink == link) {
+            onLongPressListener.run(span);
+            pressedLink = null;
+            links.clear();
+        }
+    }
+
     @Override
     public boolean dispatchTouchEvent(MotionEvent event) {
         if (links != null) {
@@ -166,7 +178,7 @@ public class SpoilersTextView extends TextView implements TextSelectionHelper.Si
             ClickableSpan span;
             if ((span = hit((int) event.getX(), (int) event.getY())) != null) {
                 if (event.getAction() == MotionEvent.ACTION_DOWN) {
-                    final LinkSpanDrawable link = new LinkSpanDrawable<ClickableSpan>(span, resourcesProvider, event.getX(), event.getY());
+                    final LinkSpanDrawable<ClickableSpan> link = new LinkSpanDrawable<>(span, resourcesProvider, event.getX(), event.getY());
                     link.setColor(overrideLinkColor());
                     pressedLink = link;
                     links.addLink(pressedLink);
@@ -176,13 +188,7 @@ public class SpoilersTextView extends TextView implements TextSelectionHelper.Si
                     LinkPath path = pressedLink.obtainNewPath();
                     path.setCurrentLayout(textLayout, start, disablePaddingInLinks ? 0 : getPaddingTop());
                     textLayout.getSelectionPath(start, end, path);
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (onLongPressListener != null && pressedLink == link) {
-                            onLongPressListener.run(span);
-                            pressedLink = null;
-                            links.clear();
-                        }
-                    }, ViewConfiguration.getLongPressTimeout());
+                    AndroidUtilities.runOnUIThread(() -> onLinkLongPress(link, span), ViewConfiguration.getLongPressTimeout());
                     return true;
                 }
             }

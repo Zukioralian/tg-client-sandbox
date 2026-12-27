@@ -348,11 +348,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             .setRadius(dp(23))
             .setPadding(dp(BalancePill.GLASS_PADDING_DP)));
         ScaleStateListAnimator.apply(balanceView);
-        balanceView.setOnClickListener(v -> {
-            if (simpleActionBar.isSearchFieldVisible()) return;
-            final ItemOptions options = ItemOptions.makeOptions(this, balanceView);
-            balanceView.open(options, this::presentFragment, () -> showBalancePillMenu(balanceView, options));
-        });
+        balanceView.setOnClickListener(v -> openBalancePill(balanceView));
         balanceView.setOnWidthChanged(width -> simpleActionBar.setTitleMinSideInset(width + dp(6)));
         simpleActionBar.addView(balanceView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 46 + BalancePill.GLASS_PADDING_DP * 2, Gravity.RIGHT));
         // the search's close button grows out of the balance
@@ -884,6 +880,16 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
         setFiltersShown(false, false);
 
         return fragmentView;
+    }
+
+    public static void i(ResaleGiftsFragment fragment, BalancePill balanceView, View v) {
+        fragment.openBalancePill(balanceView);
+    }
+
+    private void openBalancePill(BalancePill balanceView) {
+        if (simpleActionBar.isSearchFieldVisible()) return;
+        final ItemOptions options = ItemOptions.makeOptions(this, balanceView);
+        balanceView.open(options, this::presentFragment, () -> showBalancePillMenu(balanceView, options));
     }
 
     /** A filter on a pill of glass under the header, like the header's buttons; its menu grows out of the pill. */
@@ -2789,22 +2795,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             sortButton = new Filter(context, resourcesProvider);
             sortButton.setSorting(state.resaleList.getSorting());
             filtersContainer.addView(sortButton, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_VERTICAL, 0, 0, 6, 0));
-            sortButton.setOnClickListener(v -> {
-                ItemOptions.makeOptions(container, resourcesProvider, sortButton)
-                    .add(R.drawable.menu_sort_value, getString(ResaleGiftsList.Sorting.BY_PRICE.buttonStringResId), () -> {
-                        state.resaleList.setSorting(ResaleGiftsList.Sorting.BY_PRICE);
-                    })
-                    .add(R.drawable.menu_sort_date, getString(ResaleGiftsList.Sorting.BY_DATE.buttonStringResId), () -> {
-                        state.resaleList.setSorting(ResaleGiftsList.Sorting.BY_DATE);
-                    })
-                    .add(R.drawable.menu_sort_number, getString(ResaleGiftsList.Sorting.BY_NUMBER.buttonStringResId), () -> {
-                        state.resaleList.setSorting(ResaleGiftsList.Sorting.BY_NUMBER);
-                    })
-                    .setDrawScrim(false)
-                    .setOnTopOfScrim()
-                    .translate(0, dp(-8))
-                    .show();
-            });
+            sortButton.setOnClickListener(v -> showGiftSortMenu(state));
 
             modelButton = new Filter(context, resourcesProvider);
             modelButton.setValue(getString(R.string.Gift2AttributeModel));
@@ -3225,6 +3216,27 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                 adapter.update(true);
                 AndroidUtilities.runOnUIThread(this::onScroll, 150);
             });
+        }
+
+        public static void p0(SelectGiftSheet sheet, State state, View v) {
+            sheet.showGiftSortMenu(state);
+        }
+
+        private void showGiftSortMenu(State state) {
+            ItemOptions.makeOptions(container, resourcesProvider, sortButton)
+                .add(R.drawable.menu_sort_value, getString(ResaleGiftsList.Sorting.BY_PRICE.buttonStringResId), () -> {
+                    state.resaleList.setSorting(ResaleGiftsList.Sorting.BY_PRICE);
+                })
+                .add(R.drawable.menu_sort_date, getString(ResaleGiftsList.Sorting.BY_DATE.buttonStringResId), () -> {
+                    state.resaleList.setSorting(ResaleGiftsList.Sorting.BY_DATE);
+                })
+                .add(R.drawable.menu_sort_number, getString(ResaleGiftsList.Sorting.BY_NUMBER.buttonStringResId), () -> {
+                    state.resaleList.setSorting(ResaleGiftsList.Sorting.BY_NUMBER);
+                })
+                .setDrawScrim(false)
+                .setOnTopOfScrim()
+                .translate(0, dp(-8))
+                .show();
         }
 
         private void onScroll() {

@@ -77,14 +77,7 @@ public class StickerView extends EntityView {
         centerImage.setParentView(containerView);
         TLRPC.PhotoSize thumb = FileLoader.getClosestPhotoSizeWithSize(sticker.thumbs, 90);
         centerImage.setImage(ImageLocation.getForDocument(sticker), null, ImageLocation.getForDocument(thumb, sticker), null, "webp", parentObject, 1);
-        centerImage.setDelegate((imageReceiver, set, isThumb, memCache) -> {
-            if (set && !isThumb) {
-                RLottieDrawable drawable = imageReceiver.getLottieAnimation();
-                if (drawable != null) {
-                    didSetAnimatedSticker(drawable);
-                }
-            }
-        });
+        centerImage.setDelegate((receiver, set, isThumb, memCache) -> O(this, receiver, set, isThumb, memCache));
 
         updatePosition();
     }
@@ -267,6 +260,11 @@ public class StickerView extends EntityView {
 
 
 public static void O(org.telegram.ui.Components.Paint.Views.StickerView p0, org.telegram.messenger.ImageReceiver p1, boolean p2, boolean p3, boolean p4) {
-        p0.lambda$new$0(p1, p2, p3, p4);
+        if (p2 && !p3) {
+            RLottieDrawable drawable = p1.getLottieAnimation();
+            if (drawable != null) {
+                p0.didSetAnimatedSticker(drawable);
+            }
+        }
     }
 }

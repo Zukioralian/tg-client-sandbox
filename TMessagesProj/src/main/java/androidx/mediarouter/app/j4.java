@@ -7,7 +7,6 @@ import org.telegram.ui.Opexgram.em3;
 import org.telegram.ui.Opexgram.fg3;
 import org.telegram.ui.Opexgram.j53;
 import org.telegram.ui.Opexgram.jg3;
-import org.telegram.ui.Opexgram.jk6;
 import org.telegram.ui.Opexgram.qg3;
 import org.telegram.ui.Opexgram.sg3;
 import org.telegram.ui.Opexgram.tg3;

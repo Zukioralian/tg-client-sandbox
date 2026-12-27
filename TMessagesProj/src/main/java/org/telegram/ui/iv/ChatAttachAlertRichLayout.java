@@ -464,12 +464,32 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         addHeadingItem(headers, row, new TL_iv.pageBlockHeading6(), R.drawable.iv_h6, getString(R.string.ArticleHeading6), SharedConfig.fontSize - 3, o);
 
         o.addChecked(row != null && RichEditorListView.isHeading(row.block), new RichEditor.RequiresPremiumDrawable(getContext(), R.drawable.iv_h1).setPremium(premiumLock), getString(R.string.ArticleHeading), () -> o.openSwipeback(headers));
-        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockParagraph, R.drawable.iv_text, getString(R.string.ArticleText), () -> listView.turnIntoKeepList(row, new TL_iv.pageBlockParagraph()));
-        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockBlockquote, R.drawable.iv_quote, getString(R.string.ArticleQuote), () -> listView.turnInto(row, RichEditorListView.newBlockquote(), 0, 0, false, false));
-        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockPullquote, new RichEditor.RequiresPremiumDrawable(getContext(), R.drawable.iv_pullquote).setPremium(premiumLock), getString(R.string.ArticlePullquote), () -> listView.turnInto(row, RichEditorListView.newPullquote(), 0, 0, false, false));
-        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockPreformatted, R.drawable.iv_code, getString(R.string.ArticleCode), () -> listView.turnIntoKeepList(row, new TL_iv.pageBlockPreformatted()));
-        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockFooter, new RichEditor.RequiresPremiumDrawable(getContext(), R.drawable.iv_footer).setPremium(premiumLock), getString(R.string.ArticleFooter), () -> listView.turnIntoKeepList(row, new TL_iv.pageBlockFooter()));
+        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockParagraph, R.drawable.iv_text, getString(R.string.ArticleText), () -> applyParagraph(row));
+        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockBlockquote, R.drawable.iv_quote, getString(R.string.ArticleQuote), () -> applyBlockquote(row));
+        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockPullquote, new RichEditor.RequiresPremiumDrawable(getContext(), R.drawable.iv_pullquote).setPremium(premiumLock), getString(R.string.ArticlePullquote), () -> applyPullquote(row));
+        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockPreformatted, R.drawable.iv_code, getString(R.string.ArticleCode), () -> applyPreformatted(row));
+        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockFooter, new RichEditor.RequiresPremiumDrawable(getContext(), R.drawable.iv_footer).setPremium(premiumLock), getString(R.string.ArticleFooter), () -> applyFooter(row));
         menu = o.show();
+    }
+
+    public void applyParagraph(BlockRow row) {
+        listView.turnIntoKeepList(row, new TL_iv.pageBlockParagraph());
+    }
+
+    public void applyBlockquote(BlockRow row) {
+        listView.turnInto(row, RichEditorListView.newBlockquote(), 0, 0, false, false);
+    }
+
+    public void applyPullquote(BlockRow row) {
+        listView.turnInto(row, RichEditorListView.newPullquote(), 0, 0, false, false);
+    }
+
+    public void applyPreformatted(BlockRow row) {
+        listView.turnIntoKeepList(row, new TL_iv.pageBlockPreformatted());
+    }
+
+    public void applyFooter(BlockRow row) {
+        listView.turnIntoKeepList(row, new TL_iv.pageBlockFooter());
     }
 
     private void addHeadingItem(ItemOptions headers, BlockRow row, TL_iv.PageBlock block, int icon, String label, int textSize, ItemOptions root) {
@@ -478,16 +498,20 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         headers.getLast().textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, textSize);
     }
 
+    public void changeListType(BlockRow row, int kind) {
+        listView.turnIntoList(row, kind);
+    }
+
     private void showListMenu(BlockRow row, View v) {
         if (menu != null) {
             menu.dismiss();
         }
         final ItemOptions o = ItemOptions.makeOptions(this, resourcesProvider, v).dontFocus();
         o
-            .addChecked(row == null || !row.isInList(), R.drawable.field_carret_empty, getString(R.string.ArticleNone), () -> listView.turnIntoList(row, 0))
-            .addChecked(row != null && row.isInList() && !row.isChecklist() && !row.isOrdered(), R.drawable.iv_list, getString(R.string.ArticleListBulleted), () -> listView.turnIntoList(row, 1))
-            .addChecked(row != null && row.isInList() && !row.isChecklist() && row.isOrdered(), R.drawable.iv_ordered_list, getString(R.string.ArticleListNumbered), () -> listView.turnIntoList(row, 2))
-            .addChecked(row != null && row.isInList() && row.isChecklist() && !row.isOrdered(), R.drawable.iv_todo, getString(R.string.ArticleListTodo), () -> listView.turnIntoList(row, 3))
+            .addChecked(row == null || !row.isInList(), R.drawable.field_carret_empty, getString(R.string.ArticleNone), () -> changeListType(row, 0))
+            .addChecked(row != null && row.isInList() && !row.isChecklist() && !row.isOrdered(), R.drawable.iv_list, getString(R.string.ArticleListBulleted), () -> changeListType(row, 1))
+            .addChecked(row != null && row.isInList() && !row.isChecklist() && row.isOrdered(), R.drawable.iv_ordered_list, getString(R.string.ArticleListNumbered), () -> changeListType(row, 2))
+            .addChecked(row != null && row.isInList() && row.isChecklist() && !row.isOrdered(), R.drawable.iv_todo, getString(R.string.ArticleListTodo), () -> changeListType(row, 3))
             .addChecked(row != null && row.block instanceof TL_iv.pageBlockDetails, R.drawable.iv_details, getString(R.string.ArticleToggleBlock), listView::insertDetails);
         final boolean canIndent = listView.canIndentSelection();
         final boolean canOutdent = listView.canOutdentSelection();
@@ -1226,17 +1250,19 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
             if (listView.history != null) listView.history.record();
             updateSendButton(true);
             pickerAlert.dismiss(true);
-            listView.post(() -> {
-                View v = listView.findViewByItemObject(row);
-                if (v instanceof RichMapCell) {
-                    ((RichMapCell) v).bind(row, listView.getMapDelegate());
-                } else {
-                    listView.adapter.update(false);
-                }
-            });
+            listView.post(() -> refreshMapRow(row));
         });
         pickerAlert.init();
         pickerAlert.show();
+    }
+
+    public void refreshMapRow(BlockRow row) {
+        View v = listView.findViewByItemObject(row);
+        if (v instanceof RichMapCell) {
+            ((RichMapCell) v).bind(row, listView.getMapDelegate());
+        } else {
+            listView.adapter.update(false);
+        }
     }
 
     private void openAttach(int allowedLayouts, int initialLayoutType) {
@@ -1564,6 +1590,20 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         }
     }
 
+    private static void renderLatexPreview(String src, String[] source, Utilities.Callback2<Bitmap, Boolean> done) {
+        if (!TextUtils.equals(src, source[0])) {
+            // A newer edit has queued its own render.
+            return;
+        }
+        Latex result = Latex.render(src, dp(26), false);
+        final boolean error = result == null;
+        if (error) {
+            result = Latex.render(getString(R.string.ArticleLatexError), dp(26), false);
+        }
+        final Bitmap bitmap = result != null ? result.bitmap : null;
+        AndroidUtilities.runOnUIThread(() -> done.run(bitmap, error));
+    }
+
     public static void showEditLatexSheet(Context context, String initialSource, Utilities.Callback<String> whenDone, Theme.ResourcesProvider resourcesProvider) {
         final BottomSheet.Builder b = new BottomSheet.Builder(context, true, resourcesProvider);
 
@@ -1590,27 +1630,7 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         final boolean[] error = new boolean[] { false };
         final int[] shiftDp = new int[] { 6 };
         final Utilities.Callback2<String, Utilities.Callback2<Bitmap, Boolean>> generate = (src, done) -> {
-            Utilities.themeQueue.postRunnable(() -> {
-                if (!TextUtils.equals(src, source[0])) {
-                    // a newer edit has queued its own render
-                    return;
-                }
-                boolean err = false;
-                Bitmap bitmap = null;
-                Latex r = Latex.render(src, dp(26), false);
-                if (r == null) {
-                    err = true;
-                    r = Latex.render(getString(R.string.ArticleLatexError), dp(26), false);
-                }
-                if (r != null) {
-                    bitmap = r.bitmap;
-                }
-                final boolean finalError = err;
-                final Bitmap finalBitmap = bitmap;
-                AndroidUtilities.runOnUIThread(() -> {
-                    done.run(finalBitmap, finalError);
-                });
-            });
+            Utilities.themeQueue.postRunnable(() -> renderLatexPreview(src, source, done));
         };
         final Runnable update = () -> {
             if (TextUtils.isEmpty(source[0].trim())) {
@@ -1744,6 +1764,10 @@ public static void l(java.lang.String p0, java.lang.String[] p1, org.telegram.me
 
     public static /* synthetic */ void lambda$showEditLatexSheet$32(String[] strArr, String str, Utilities.Callback2 callback2) {
         Utilities.themeQueue.postRunnable(new wb0(str, strArr, callback2, (byte) 20));
+    }
+
+    public static void r(String src, String[] source, Utilities.Callback2<Bitmap, Boolean> done) {
+        renderLatexPreview(src, source, done);
     }
 
 

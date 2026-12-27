@@ -113,7 +113,6 @@ import org.telegram.ui.Opexgram.n01;
 import org.telegram.ui.Opexgram.n73;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.oj1;
-import org.telegram.ui.Opexgram.oo3;
 import org.telegram.ui.Opexgram.p95;
 import org.telegram.ui.Opexgram.q95;
 import org.telegram.ui.Opexgram.uf4;
@@ -4378,6 +4377,10 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
 
         private static final float CONNECT_TOLERANCE = 1.5f;
 
+        public static int compareSectionStart(Section a, Section b) {
+            return Float.compare(a.from, b.from);
+        }
+
         public static void draw(
             List<Section> sections,
             float roundRadius,
@@ -4385,7 +4388,7 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
         ) {
             if (sections == null || sections.isEmpty()) return;
 
-            Collections.sort(sections, (a, b) -> Float.compare(a.from, b.from));
+            Collections.sort(sections, SectionsDrawer::compareSectionStart);
 
             groups.clear();
 

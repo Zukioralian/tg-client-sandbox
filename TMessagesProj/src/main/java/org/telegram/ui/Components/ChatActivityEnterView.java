@@ -268,6 +268,14 @@ import org.telegram.ui.Opexgram.gm1;
 import org.telegram.ui.Opexgram.gt1;
 import org.telegram.ui.Opexgram.gy5;
 import org.telegram.ui.Opexgram.hm1;
+import org.telegram.ui.Opexgram.eh4;
+import org.telegram.ui.Opexgram.fh4;
+import org.telegram.ui.Opexgram.i74;
+import org.telegram.ui.Opexgram.li7;
+import org.telegram.ui.Opexgram.n74;
+import org.telegram.ui.Opexgram.o13;
+import org.telegram.ui.Opexgram.o74;
+import org.telegram.ui.Opexgram.p74;
 import org.telegram.ui.Opexgram.ht1;
 import org.telegram.ui.Opexgram.il2;
 import org.telegram.ui.Opexgram.im1;
@@ -7473,6 +7481,207 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         return false;
     }
 
+    // Static entry points used by tj0, in dex switch order.
+    public static void h(ChatActivityEnterView view) { view.finishPopupTranslation(); }
+    public static void H1(ChatActivityEnterView view) { view.removeSendSuggestionHint(); }
+    public static void L(ChatActivityEnterView view) { view.syncVoiceAfterResume(); }
+    public static void Y1(ChatActivityEnterView view) { view.lambda$doneEditingMessage$107(); }
+    public static void K0(ChatActivityEnterView view) { view.showBusinessLinkSaved(); }
+    public static void w1(ChatActivityEnterView view) { view.settlePausedPreview(); }
+    public static void B(ChatActivityEnterView view) { view.lambda$openRichEditorWithHtml$121(); }
+    public static void P(ChatActivityEnterView view) { view.lambda$openRichEditorWithHtml$122(); }
+    public static void c0(ChatActivityEnterView view) { view.hideKeyboardAfterPause(); }
+    public static void L1(ChatActivityEnterView view) { view.rewriteFromPreview(); }
+    public static void I(ChatActivityEnterView view) { view.askAi(); }
+    public static void A1(ChatActivityEnterView view) { view.scheduleFromPreview(); }
+    public static void c1(ChatActivityEnterView view) { view.sendWhenOnlineFromPreview(); }
+    public static void O0(ChatActivityEnterView view) { view.suggestFromPreview(); }
+    public static void G1(ChatActivityEnterView view) { view.disableAutoRewriteFromPreview(); }
+    public static void e1(ChatActivityEnterView view) { view.openRichEditorWithoutFormatting(); }
+    public static void X(ChatActivityEnterView view) { view.showRichEditorPremium(); }
+    public static void Z0(ChatActivityEnterView view) { view.refreshSendAfterDictation(); }
+    public static void f(ChatActivityEnterView view) { view.showTopViewAfterKeyboard(); }
+    public static void B1(ChatActivityEnterView view) { view.openWebViewMenu(); }
+    public static void u1(ChatActivityEnterView view) { view.earlyClipReturn(); }
+    public static void S1(ChatActivityEnterView view) { view.lambda$openRichEditorWithHtml$121(); }
+    public static void Q(ChatActivityEnterView view) { view.lambda$openRichEditorWithHtml$122(); }
+    public static void m(ChatActivityEnterView view) { view.startVoiceTranscription(); }
+    public static void S(ChatActivityEnterView view) { view.removeBirthdayHint(); }
+    public static void m0(ChatActivityEnterView view) { view.voiceSendDimRunnable.run(); }
+    public static void B7(ChatActivityEnterView view) { view.aiEndFlow(); }
+    public static void X7(ChatActivityEnterView view) { view.dictUpdateControlsShift(); }
+
+    private void dismissPreviewForAction() {
+        if (messageSendPreview != null) {
+            messageSendPreview.dismiss(false);
+            messageSendPreview = null;
+        }
+    }
+
+    private void finishPopupTranslation() {
+        if (delegate != null) {
+            delegate.bottomPanelTranslationYChanged(0);
+        }
+        requestLayout();
+    }
+
+    private void syncVoiceAfterResume() {
+        if (!isPaused && !destroyed && audioToSend != null) ensureVoiceLive().sync();
+    }
+
+    private void showBusinessLinkSaved() {
+        BulletinFactory.of(parentFragment).createSuccessBulletin(getString(R.string.BusinessLinkSaved)).show();
+    }
+
+    private void settlePausedPreview() {
+        if (pausePreviewPendingUntil != 0 && !pausePreviewPending()) checkSendButton(true); // it never came: settle
+    }
+
+    private void hideKeyboardAfterPause() {
+        if (parentFragment == null || parentFragment.isLastFragment()) {
+            closeKeyboard();
+        }
+        hideKeyboardRunnable = null;
+    }
+
+    private void rewriteFromPreview() {
+        dismissPreviewForAction();
+        AndroidUtilities.runOnUIThread(this::lambda$onSendLongClick$54, 120);
+    }
+
+    private void askAi() {
+        CharSequence current = messageEditText == null ? null : messageEditText.getTextToUse();
+        if (messageSendPreview != null) {
+            messageSendPreview.dismiss(false);
+            messageSendPreview = null;
+        }
+        MessageObject threadMessage = getThreadMessage();
+        MessageObject replyTopMessage = threadMessage == null ? replyingTopMessage : threadMessage;
+        ChatActivity fragment = parentFragment;
+        int account = currentAccount;
+        long dialogId = dialog_id;
+        MessageObject replyMessage = replyingMessageObject;
+        wj0 restore = new wj0(this, (byte) 3);
+        String question = current == null ? li7.a(-0x4078721628L) : current.toString().trim();
+        if (question.isEmpty() || dialogId == 0 || !p74.h(li7.a(-0x5bab78721628L)) || !p74.k()) {
+            return;
+        }
+        int maxMessageLength = 0x1000;
+        try {
+            int configuredMax = MessagesController.getInstance(account).maxMessageLength;
+            if (configuredMax > 0) {
+                maxMessageLength = configuredMax;
+            }
+        } catch (Throwable ignored) {
+        }
+        int remaining = maxMessageLength - question.length();
+        int answerLimit = remaining - 2;
+        if (answerLimit < 200) {
+            BulletinFactory bulletinFactory = BulletinFactory.of(fragment);
+            x93.t(R.string.OpexgramAiAskTooLong, bulletinFactory, R.raw.error);
+            return;
+        }
+        Bulletin[] bulletin = new Bulletin[1];
+        n74[] request = new n74[1];
+        View fragmentView = fragment == null ? null : fragment.getFragmentView();
+        Theme.ResourcesProvider provider = fragment == null ? null : fragment.getResourceProvider();
+        eh4 fx = fh4.b(fragmentView, provider);
+        Runnable cancel = new o13(bulletin, fx, request, question, restore, (byte) 17);
+        try {
+            CircularProgressDrawable progress = new CircularProgressDrawable(
+                    AndroidUtilities.dp(18.0f), AndroidUtilities.dp(2.0f),
+                    Theme.getColor(Theme.key_undo_infoColor, fragment == null ? null : fragment.getResourceProvider()));
+            BulletinFactory bulletinFactory = BulletinFactory.of(fragment);
+            bulletin[0] = bulletinFactory.createSimpleBulletin(
+                    progress,
+                    LocaleController.getString(R.string.OpexgramAiAskRunning),
+                    LocaleController.getString(R.string.Cancel),
+                    cancel
+            ).setDuration(0x2bf20).show();
+        } catch (Throwable error) {
+            FileLog.e(error, true);
+            bulletin[0] = null;
+        }
+        StringBuilder system = new StringBuilder(li7.a(-0x4878721628L));
+        x93.v(-0x9478721628L, -0xc578721628L, system);
+        String language = null;
+        try {
+            Locale locale = LocaleController.getInstance().getCurrentLocale();
+            if (locale != null) {
+                language = locale.getDisplayLanguage(Locale.ENGLISH);
+            }
+            if (TextUtils.isEmpty(language)) {
+                language = li7.a(-0x22b78721628L);
+            }
+        } catch (Throwable ignored) {
+            language = li7.a(-0x22b78721628L);
+        }
+        x93.w(-0x10a78721628L, language, system);
+        x93.v(-0x10d78721628L, -0x15c78721628L, system);
+        system.append(li7.a(-0x1ac78721628L));
+        system.append(li7.a(-0x1e778721628L));
+        request[0] = o74.e(system.toString(), question,
+                new i74(bulletin, fx, question, restore, fragment, account, dialogId,
+                        replyMessage, replyTopMessage, answerLimit));
+        setFieldText("");
+        if (delegate != null) {
+            delegate.onMessageSend(null, false, 1, 0, 0L);
+        }
+    }
+
+    private void scheduleFromPreview() {
+        AlertsCreator.createScheduleDatePickerDialog(parentActivity, parentFragment.getDialogId(), new AlertsCreator.ScheduleDatePickerDelegate() {
+            @Override
+            public void didSelectDate(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
+                sendMessageInternal(notify, scheduleDate, scheduleRepeatPeriod, 0, true);
+                if (messageSendPreview != null) {
+                    messageSendPreview.dismissInstant();
+                    messageSendPreview = null;
+                }
+            }
+        }, resourcesProvider);
+    }
+
+    private void sendWhenOnlineFromPreview() {
+        sendMessageInternal(true, 0x7FFFFFFE, 0, 0, true);
+        dismissPreviewForAction();
+    }
+
+    private void suggestFromPreview() {
+        dismissPreviewForAction();
+        AndroidUtilities.runOnUIThread(this::lambda$onSendLongClick$58, 600);
+    }
+
+    private void disableAutoRewriteFromPreview() {
+        dismissPreviewForAction();
+        AiAlways.set(currentAccount, aiDialogId(), null);
+        updateAiAlways();
+        AndroidUtilities.runOnUIThread(() -> showAutoRewriteHint(false), 320);
+    }
+
+    private void showRichEditorPremium() {
+        if (parentFragment != null) {
+            parentFragment.showDialog(new PremiumFeatureBottomSheet(parentFragment, PremiumPreviewFragment.PREMIUM_FEATURE_RICH_EDITOR, true));
+        }
+    }
+
+    private void refreshSendAfterDictation() {
+        if (!destroyed && !recordingAudioVideo) checkSendButton(true);
+    }
+
+    private void showTopViewAfterKeyboard() {
+        showTopView(true, false, true);
+        showTopViewRunnable = null;
+    }
+
+    private void removeBirthdayHint() {
+        removeView(birthdayHint);
+    }
+
+    private void removeSendSuggestionHint() {
+        AndroidUtilities.removeFromParent(sendSuggestHintView);
+    }
+
     private ActionBarMenuSubItem actionScheduleButton;
     private boolean onSendLongClick(View view) {
         if (isInScheduleMode() || parentFragment != null && parentFragment.getChatMode() == ChatActivity.MODE_QUICK_REPLIES || animatorEphemeralMessageVisibility.getValue()) {
@@ -7778,27 +7987,10 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         final boolean autoRewriteOn = canAutoRewrite() && AiAlways.get(currentAccount, aiDialogId()) != null;
         boolean aiItem = false;
         if (autoRewriteOn) {
-            options.add(0, menuAiIcon(), getString(R.string.AIAutoRewriteTurnOff), Theme.key_actionBarDefaultSubmenuItemIcon, Theme.key_actionBarDefaultSubmenuItem, () -> {
-                if (messageSendPreview != null) {
-                    messageSendPreview.dismiss(false);
-                    messageSendPreview = null;
-                }
-                AiAlways.set(currentAccount, aiDialogId(), null);
-                updateAiAlways();
-                AndroidUtilities.runOnUIThread(() -> showAutoRewriteHint(false), 320);
-            });
+            options.add(0, menuAiIcon(), getString(R.string.AIAutoRewriteTurnOff), Theme.key_actionBarDefaultSubmenuItemIcon, Theme.key_actionBarDefaultSubmenuItem, this::disableAutoRewriteFromPreview);
             aiItem = true;
         } else if (canOpenAiEditor()) {
-            options.add(0, menuAiIcon(), getString(R.string.AIRewriteWithAI), Theme.key_actionBarDefaultSubmenuItemIcon, Theme.key_actionBarDefaultSubmenuItem, () -> {
-                if (messageSendPreview != null) {
-                    messageSendPreview.dismiss(false);
-                    messageSendPreview = null;
-                }
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (destroyed || !canOpenAiEditor()) return;
-                    openAiEditor();
-                }, 120);
-            });
+            options.add(0, menuAiIcon(), getString(R.string.AIRewriteWithAI), Theme.key_actionBarDefaultSubmenuItemIcon, Theme.key_actionBarDefaultSubmenuItem, this::rewriteFromPreview);
             aiItem = true;
         }
 
@@ -7808,43 +8000,16 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         options.addGapIf(aiItem && (scheduleButtonValue || sendWithoutSoundButtonValue
             || parentFragment != null && delegate != null && ChatObject.isMonoForum(parentFragment.getCurrentChat())));
         if (scheduleButtonValue) {
-            options.add(R.drawable.msg_calendar2, getString(self ? R.string.SetReminder : R.string.ScheduleMessage), () -> {
-                AlertsCreator.createScheduleDatePickerDialog(parentActivity, parentFragment.getDialogId(), new AlertsCreator.ScheduleDatePickerDelegate() {
-                    @Override
-                    public void didSelectDate(boolean notify, int scheduleDate, int scheduleRepeatPeriod) {
-                        sendMessageInternal(notify, scheduleDate, scheduleRepeatPeriod, 0, true);
-                        if (messageSendPreview != null) {
-                            messageSendPreview.dismissInstant();
-                            messageSendPreview = null;
-                        }
-                    }
-                }, resourcesProvider);
-            });
+            options.add(R.drawable.msg_calendar2, getString(self ? R.string.SetReminder : R.string.ScheduleMessage), this::scheduleFromPreview);
 
             if (!self && dialog_id > 0) {
-                options.add(R.drawable.msg_online, getString(R.string.SendWhenOnline), () -> {
-                    sendMessageInternal(true, 0x7FFFFFFE, 0, 0, true);
-                    if (messageSendPreview != null) {
-                        messageSendPreview.dismiss(false);
-                        messageSendPreview = null;
-                    }
-                });
+                options.add(R.drawable.msg_online, getString(R.string.SendWhenOnline), this::sendWhenOnlineFromPreview);
                 sendWhenOnlineButton = options.getLast();
             }
         }
 
         if (parentFragment != null && delegate != null && ChatObject.isMonoForum(parentFragment.getCurrentChat())) {
-            options.add(R.drawable.input_suggest_paid_24, getString(R.string.PostSuggestionsSendWithOffer), () -> {
-                if (messageSendPreview != null) {
-                    messageSendPreview.dismiss(false);
-                    messageSendPreview = null;
-                }
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (delegate != null) {
-                        delegate.didPressSuggestionButton();
-                    }
-                }, 600);
-            });
+            options.add(R.drawable.input_suggest_paid_24, getString(R.string.PostSuggestionsSendWithOffer), this::suggestFromPreview);
             /*
             options.add(R.drawable.input_suggest_paid_24, getString(R.string.PostSuggestionsSendWithOffer), () -> {
                 new StarsSuggestionSheet(getContext(), currentAccount, parentFragment.getDialogId(),
@@ -10345,9 +10510,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             dictCancelling = false;
         }
         // the field got its text while "recording" (checkSendButton waits for that to end): mic → send now
-        AndroidUtilities.runOnUIThread(() -> {
-            if (!destroyed && !recordingAudioVideo) checkSendButton(true);
-        }, 120);
+        AndroidUtilities.runOnUIThread(this::refreshSendAfterDictation, 120);
     }
 
     /** [DICT-VOICE] over a multi-line field the recording's bin sits on the bottom line, where the smiley is (a voice
@@ -10879,10 +11042,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             if (showTopViewRunnable != null) {
                 AndroidUtilities.cancelRunOnUIThread(showTopViewRunnable);
             }
-            AndroidUtilities.runOnUIThread(showTopViewRunnable = () -> {
-                showTopView(true, false, true);
-                showTopViewRunnable = null;
-            }, 200);
+            AndroidUtilities.runOnUIThread(showTopViewRunnable = this::showTopViewAfterKeyboard, 200);
             return;
         }
         needShowTopView = true;
@@ -11204,12 +11364,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         if (keyboardVisible) {
             showKeyboardOnResume = true;
         }
-        AndroidUtilities.runOnUIThread(hideKeyboardRunnable = () -> {
-            if (parentFragment == null || parentFragment.isLastFragment()) {
-                closeKeyboard();
-            }
-            hideKeyboardRunnable = null;
-        }, 500);
+        AndroidUtilities.runOnUIThread(hideKeyboardRunnable = this::hideKeyboardAfterPause, 500);
     }
 
     public void onResume() {
@@ -11217,9 +11372,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         // [VOICE-FIELD-KEEP] a paused voice restored in this chat brings its field text back (the draft may land a bit later)
         if (org.telegram.ui.VoiceLive.VoiceLive.isFieldMode()) {
             for (long d : new long[]{150, 500, 1200}) {
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (!isPaused && !destroyed && audioToSend != null) ensureVoiceLive().sync();
-                }, d);
+                AndroidUtilities.runOnUIThread(this::syncVoiceAfterResume, d);
             }
         }
         if (hideKeyboardRunnable != null) {
@@ -11911,11 +12064,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             return true; // [AI-ALWAYS] rewritten first, sent automatically afterwards
         }
         if (richDraftActive && !UserConfig.getInstance(currentAccount).isPremium()) {
-            RichEditor.openConversionSheet(getContext(), this::openRichEditorWithoutFormatting, () -> {
-                if (parentFragment != null) {
-                    parentFragment.showDialog(new PremiumFeatureBottomSheet(parentFragment, PremiumPreviewFragment.PREMIUM_FEATURE_RICH_EDITOR, true));
-                }
-            }, resourcesProvider);
+            RichEditor.openConversionSheet(getContext(), this::openRichEditorWithoutFormatting, this::showRichEditorPremium, resourcesProvider);
             return true;
         }
         if (isInScheduleMode()) {
@@ -12294,9 +12443,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
 
         BusinessLinkPresetMessage message = calculateBusinessLinkPresetMessage();
         lastSavedBusinessLinkMessage = message;
-        BusinessLinksController.getInstance(currentAccount).editLinkMessage(editingBusinessLink.link, message.text, message.entities, () -> {
-            BulletinFactory.of(parentFragment).createSuccessBulletin(getString(R.string.BusinessLinkSaved)).show();
-        });
+        BusinessLinksController.getInstance(currentAccount).editLinkMessage(editingBusinessLink.link, message.text, message.entities, this::showBusinessLinkSaved);
     }
 
     public void doneEditingMessage() {
@@ -15931,7 +16078,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             birthdayHint.setPadding(dp(12), 0, dp(12), 0);
             birthdayHint.setJointPx(1f, -(getWidth() - dp(12) - (messageEditTextContainer.getX() + attachLayout.getX() + giftButton.getX() + giftButton.getMeasuredWidth() / 2f)));
             addView(birthdayHint, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 200, Gravity.TOP, 0, -200 + 8, 0, 0));
-            birthdayHint.setOnHiddenListener(() -> removeView(birthdayHint));
+            birthdayHint.setOnHiddenListener(this::removeBirthdayHint);
             birthdayHint.setDuration(8000);
             birthdayHint.show();
         }
@@ -15953,7 +16100,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             sendSuggestHintView.setPadding(dp(12), 0, dp(12), 0);
             sendSuggestHintView.setJointPx(1f, -(getWidth() - dp(12) - (messageEditTextContainer.getX() + attachLayout.getX() + suggestButton.getX() + suggestButton.getMeasuredWidth() / 2f)));
             addView(sendSuggestHintView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 200, Gravity.TOP, 0, -200 + 8, 0, 0));
-            sendSuggestHintView.setOnHiddenListener(() -> AndroidUtilities.removeFromParent(sendSuggestHintView));
+            sendSuggestHintView.setOnHiddenListener(this::removeSendSuggestionHint);
             sendSuggestHintView.setDuration(8000);
             sendSuggestHintView.show();
             MessagesController.getGlobalMainSettings().edit().putInt("channelsuggesthint2", MessagesController.getGlobalMainSettings().getInt("channelsuggesthint2", 0) + 1).apply();
@@ -17712,12 +17859,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
                 updateBotButton(true);
                 onWindowSizeChanged();
                 if (smoothKeyboard && !keyboardVisible && currentHeight != previousHeight && allowAnimation) {
-                    Runnable onAnimationEndRunnuble = () -> {
-                        if (delegate != null) {
-                            delegate.bottomPanelTranslationYChanged(0);
-                        }
-                        requestLayout();
-                    };
+                    Runnable onAnimationEndRunnuble = this::finishPopupTranslation;
                     if (overrideKeyboardAnimation) {
                         this.animationEndRunnable = onAnimationEndRunnuble;
                     } else {
@@ -18433,9 +18575,7 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
             { // [VOICE-PAUSE-FLICKER] hold the button until the preview arrives (round video waits for the encoder: longer)
                 final long wait = isInVideoMode() ? PAUSE_PREVIEW_WAIT_VIDEO : PAUSE_PREVIEW_WAIT;
                 pausePreviewPendingUntil = SystemClock.uptimeMillis() + wait;
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (pausePreviewPendingUntil != 0 && !pausePreviewPending()) checkSendButton(true); // it never came: settle
-                }, wait + 16);
+                AndroidUtilities.runOnUIThread(this::settlePausedPreview, wait + 16);
             }
         } else if (id == NotificationCenter.recordResumed) {
             pausePreviewPendingUntil = 0; // [VOICE-PAUSE-FLICKER]

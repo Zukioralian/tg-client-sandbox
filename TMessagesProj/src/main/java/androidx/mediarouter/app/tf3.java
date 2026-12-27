@@ -57,10 +57,10 @@ public final class tf3 extends ArrayAdapter {
             if (Color.alpha(b) != 255) {
                 b = cw0.k(b, ((Integer) overlayListView.getTag()).intValue());
             }
-            mediaRouteVolumeSlider.setColor(b, b);
+            mediaRouteVolumeSlider.a(b, b);
             mediaRouteVolumeSlider.setTag(ch3Var);
             uf3Var.c0.put(ch3Var, mediaRouteVolumeSlider);
-            mediaRouteVolumeSlider.setHideThumb(!z);
+            mediaRouteVolumeSlider.b(!z);
             mediaRouteVolumeSlider.setEnabled(z);
             if (z) {
                 if (uf3Var.J) {

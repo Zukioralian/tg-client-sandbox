@@ -191,6 +191,10 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
 
     private final FrameLayout bulletinContainer;
 
+    public static void z0(AIEditorAlert alert, TL_aicompose.TL_aiComposeTone tone) {
+        alert.tonesController.unsave(tone);
+    }
+
     public AIEditorAlert(Context context, Theme.ResourcesProvider resourcesProvider) {
         // [AI-ALWAYS] stackFromEnd: the sheet's bottom (Apply row) stays put; content changes (loading -> result, the
         // 50/60dp Always cell) grow / shrink the sheet upward, the item animator moves the top edge smoothly
@@ -290,9 +294,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
                             }
                         }.show();
                     })
-                    .addIf(!tone.creator, R.drawable.msg_delete, getString(R.string.AIEditorRemoveStyle), true, () -> {
-                        tonesController.unsave(tone);
-                    })
+                    .addIf(!tone.creator, R.drawable.msg_delete, getString(R.string.AIEditorRemoveStyle), true, new org.telegram.ui.Opexgram.m(this, tone, (byte) 0))
                     .addIf(tone.creator, R.drawable.msg_delete, getString(R.string.AIEditorDeleteStyle), true, () -> {
                         new AlertDialog.Builder(getContext(), resourcesProvider)
                             .setTitle(getString(R.string.AIEditorDeleteStyle))
@@ -3184,6 +3186,13 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             adapter.update(true);
         }
 
+        public static void n0(AiStyleAlert alert, TL_aicompose.TL_aiComposeTone tone) {
+            final BaseFragment fragment = LaunchActivity.getSafeLastFragment();
+            if (fragment == null) return;
+            fragment.presentFragment(ProfileActivity.of(tone.author_id));
+            alert.dismiss();
+        }
+
         public void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
             adapter.itemsOffset = 1;
             items.add(UItem.asShadow(null));
@@ -3213,13 +3222,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
                         items.add(UItem.asShadow(formatPluralString("AIEditorUsedBy", t.installs_count)));
                     }
                 } else {
-                    items.add(UItem.asShadow(AndroidUtilities.replaceSingleLinkKey((t.installs_count > 0 ? formatPluralString("AIEditorUsedBy", t.installs_count) + " " : "") + (TextUtils.isEmpty(username) ? formatString(R.string.AIEditorCreatedBy, UserObject.getUserName(creator)) : formatString(R.string.AIEditorCreatedBy, "@" + username)), Theme.key_chat_messageLinkIn, AiStyleAlert.this.resourcesProvider, () -> {
-                        final BaseFragment fragment = LaunchActivity.getSafeLastFragment();
-                        if (fragment == null) return;
-                        fragment.presentFragment(ProfileActivity.of(t.author_id));
-
-                        dismiss();
-                    })));
+                    items.add(UItem.asShadow(AndroidUtilities.replaceSingleLinkKey((t.installs_count > 0 ? formatPluralString("AIEditorUsedBy", t.installs_count) + " " : "") + (TextUtils.isEmpty(username) ? formatString(R.string.AIEditorCreatedBy, UserObject.getUserName(creator)) : formatString(R.string.AIEditorCreatedBy, "@" + username)), Theme.key_chat_messageLinkIn, AiStyleAlert.this.resourcesProvider, new org.telegram.ui.Opexgram.m(this, t, (byte) 1))));
                 }
             }
             items.add(UItem.asSpace(dp(32)));

@@ -142,16 +142,10 @@ public class MemberRequestsBottomSheet extends UsersAlertBase {
                 if (fragment instanceof ChatActivity) {
                     boolean keyboardVisible = ((ChatActivity) fragment).needEnterText();
                     enterEventSent = true;
-                    AndroidUtilities.runOnUIThread(() -> {
-                        setFocusable(true);
-                        searchEditText.requestFocus();
-                        AndroidUtilities.runOnUIThread(() -> AndroidUtilities.showKeyboard(searchEditText));
-                    }, keyboardVisible ? 200 : 0);
+                    AndroidUtilities.runOnUIThread(() -> o0(this, searchEditText), keyboardVisible ? 200 : 0);
                 } else {
                     enterEventSent = true;
-                    setFocusable(true);
-                    searchEditText.requestFocus();
-                    AndroidUtilities.runOnUIThread(() -> AndroidUtilities.showKeyboard(searchEditText));
+                    o0(this, searchEditText);
                 }
             }
         }
@@ -173,6 +167,8 @@ public class MemberRequestsBottomSheet extends UsersAlertBase {
 
 
 public static void o0(org.telegram.ui.Components.MemberRequestsBottomSheet p0, org.telegram.ui.Components.EditTextBoldCursor p1) {
-        p0.lambda$onSearchViewTouched$1(p1);
+        p0.setFocusable(true);
+        p1.requestFocus();
+        AndroidUtilities.runOnUIThread(() -> AndroidUtilities.showKeyboard(p1));
     }
 }

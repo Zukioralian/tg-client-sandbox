@@ -319,16 +319,16 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
             if (req.source == null) {
                 req.source = "";
             }
-            ConnectionsManager.getInstance(accountNum).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                if (response instanceof TLRPC.TL_help_appUpdate) {
-                    final TLRPC.TL_help_appUpdate res = (TLRPC.TL_help_appUpdate) response;
-                    if (!res.can_not_skip) {
-                        setVisibility(GONE);
-                        SharedConfig.pendingAppUpdate = null;
-                        SharedConfig.saveConfig();
-                    }
-                }
-            }));
+            ConnectionsManager.getInstance(accountNum).sendRequest(req,
+                    (response, error) -> AndroidUtilities.runOnUIThread(() -> a(this, response)));
+        }
+    }
+
+    public static void a(BlockingUpdateView view, TLObject response) {
+        if (response instanceof TLRPC.TL_help_appUpdate && !((TLRPC.TL_help_appUpdate) response).can_not_skip) {
+            view.setVisibility(GONE);
+            SharedConfig.pendingAppUpdate = null;
+            SharedConfig.saveConfig();
         }
     }
 

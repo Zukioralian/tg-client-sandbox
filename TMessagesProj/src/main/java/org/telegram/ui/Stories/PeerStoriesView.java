@@ -1396,887 +1396,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
             }
         });
 
-        optionsIconView.setOnClickListener(v -> {
-            delegate.setPopupIsVisible(true);
-            editStoryItem = null;
-            final boolean[] popupStillVisible = new boolean[] { false };
-            if (isSelf) {
-                MessagesController.getInstance(currentAccount).getStoriesController().loadBlocklistAtFirst();
-                MessagesController.getInstance(currentAccount).getStoriesController().loadSendAs();
-                MessagesController.getInstance(currentAccount).getStoriesController().getDraftsController().load();
-            }
-            final boolean userCanEditStory = isSelf || MessagesController.getInstance(currentAccount).getStoriesController().canEditStory(currentStory.storyItem);
-            final boolean canEditStory = isSelf || ((isChannel || isBotsPreview()) && userCanEditStory);
-            final boolean speedControl = currentStory.isVideo;
-            final boolean albums = true;
-            final boolean hasSwipeBack = speedControl || albums;
-
-            popupMenu = new CustomPopupMenu(getContext(), resourcesProvider, hasSwipeBack) {
-                private boolean edit;
-
-                private void addViewStatistics(ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout, TL_stories.StoryItem storyItem) {
-                    if (isChannel && storyItem != null && !(storyItem.media instanceof TLRPC.TL_messageMediaVideoStream)) {
-                        TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
-                        if (chat != null) {
-                            TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(chat.id);
-                            if (chatFull == null) {
-                                chatFull = MessagesStorage.getInstance(currentAccount).loadChatInfo(chat.id, true, new CountDownLatch(1), false, false);
-                            }
-                            if (chatFull != null && chatFull.can_view_stats) {
-                                ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_stats, getString(R.string.ViewStatistics), false, resourcesProvider).setOnClickListener(v -> {
-                                    if (popupMenu != null) {
-                                        popupMenu.dismiss();
-                                    }
-                                    storyItem.dialogId = dialogId;
-                                    storyItem.messageId = storyItem.id;
-                                    MessageObject msg = new MessageObject(currentAccount, storyItem);
-                                    msg.generateThumbs(false);
-                                    storyViewer.presentFragment(new MessageStatisticActivity(msg, chat.id, false) {
-                                        @Override
-                                        public Theme.ResourcesProvider getResourceProvider() {
-                                            return new DarkThemeResourceProvider();
-                                        }
-
-                                        @Override
-                                        public boolean isLightStatusBar() {
-                                            return false;
-                                        }
-                                    });
-                                });
-                            }
-                        }
-                    }
-                }
-
-                private void addSpeedLayout(ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout, boolean addGap) {
-                    if (!speedControl || currentStory != null && currentStory.uploadingStory != null) {
-                        speedLayout = null;
-                        speedItem = null;
-                        return;
-                    }
-
-                    speedLayout = new ChooseSpeedLayout(getContext(), popupLayout.getSwipeBack(), new ChooseSpeedLayout.Callback() {
-                        @Override
-                        public void onSpeedSelected(float speed, boolean isFinal, boolean closeMenu) {
-                            if (storyViewer != null) {
-                                storyViewer.setSpeed(speed);
-                            }
-                            updateSpeedItem(isFinal);
-                            if (closeMenu && popupLayout.getSwipeBack() != null) {
-                                popupLayout.getSwipeBack().closeForeground();
-                            }
-                        }
-                    });
-                    speedLayout.update(StoryViewer.currentSpeed, true);
-
-                    speedItem = new ActionBarMenuSubItem(getContext(), false, false, false, resourcesProvider);
-                    speedItem.setTextAndIcon(getString(R.string.Speed), R.drawable.msg_speed, null);
-                    updateSpeedItem(true);
-                    speedItem.setMinimumWidth(AndroidUtilities.dp(196));
-                    speedItem.setRightIcon(R.drawable.msg_arrowright);
-                    popupLayout.addView(speedItem);
-                    LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) speedItem.getLayoutParams();
-                    if (LocaleController.isRTL) {
-                        layoutParams.gravity = Gravity.RIGHT;
-                    }
-                    layoutParams.width = LayoutHelper.MATCH_PARENT;
-                    layoutParams.height = AndroidUtilities.dp(48);
-                    speedItem.setLayoutParams(layoutParams);
-                    int swipeBackIndex = popupLayout.addViewToSwipeBack(speedLayout.speedSwipeBackLayout);
-                    speedItem.openSwipeBackLayout = () -> {
-                        if (popupLayout.getSwipeBack() != null) {
-                            popupLayout.getSwipeBack().openForeground(swipeBackIndex);
-                        }
-                    };
-                    speedItem.setOnClickListener(view -> {
-                        speedItem.openSwipeBack();
-                    });
-
-                    popupLayout.swipeBackGravityRight = true;
-
-                    if (addGap) {
-                        ActionBarPopupWindow.GapView gap = new ActionBarPopupWindow.GapView(getContext(), resourcesProvider, Theme.key_actionBarDefaultSubmenuSeparator);
-                        gap.setTag(R.id.fit_width_tag, 1);
-                        popupLayout.addView(gap, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8));
-                    }
-                }
-
-                private void addAlbumsLayout(ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout, boolean addGap) {
-                    if (currentStory.storyItem == null) {
-                        return;
-                    }
-                    final TL_stories.StoryItem storyItem = currentStory.storyItem;
-                    final HashSet<Integer> selectedAlbums;
-                    if (storyItem.albums != null) {
-                        selectedAlbums = new HashSet<>(storyItem.albums);
-                    } else {
-                        selectedAlbums = new HashSet<>();
-                    }
-
-                    ItemOptions options = ItemOptions.swipeback(popupLayout, resourcesProvider);
-                    options.add(R.drawable.ic_ab_back, getString(R.string.Back), () -> {
-                        if (popupLayout.getSwipeBack() != null) {
-                            popupLayout.getSwipeBack().closeForeground();
-                        }
-                    });
-                    options.addGap();
-                    ItemOptions.addAlbumsItemOptions(options, getStoriesController().getStoryAlbumsList(dialogId),
-                        selectedAlbums,
-                        storiesController.canCreateNewAlbum(dialogId),
-                        () -> {
-                            AlertsCreator.createStoriesAlbumEnterNameForCreate(getContext(), null, resourcesProvider, name -> {
-                                getStoriesController().createAlbum(dialogId, name, album -> {
-                                    storiesController.addStoryToAlbum(dialogId, album.album_id, storyItem);
-                                    BulletinFactory.of(storyContainer, resourcesProvider).createSimpleBulletin(
-                                        R.raw.contact_check,
-                                        AndroidUtilities.replaceTags(LocaleController.formatString(R.string.StoryAddedToAlbumX, album.title))
-                                    ).show();
-                                });
-                            });
-                            if (popupMenu != null) {
-                                popupMenu.dismiss();
-                            }
-                        },
-                        (b) -> {
-                            final boolean add = selectedAlbums.contains(b.album_id);
-                            final String bulletin;
-                            if (add) {
-                                storiesController.addStoryToAlbum(dialogId, b.album_id, storyItem);
-                                bulletin = LocaleController.formatString(R.string.StoryAddedToAlbumX, b.title);
-                            } else {
-                                storiesController.removeStoryFromAlbum(dialogId, b.album_id, storyItem);
-                                bulletin = LocaleController.formatString(R.string.StoryRemovedFromAlbumX, b.title);
-                            }
-                            BulletinFactory.of(storyContainer, resourcesProvider).createSimpleBulletin(
-                                R.raw.contact_check,
-                                AndroidUtilities.replaceTags(bulletin)
-                            ).show();
-
-                            if (popupMenu != null) {
-                                popupMenu.dismiss();
-                            }
-                        });
-
-                    albumLayout = options.getLinearLayout();
-                    int swipeBackIndex = popupLayout.addViewToSwipeBack(albumLayout);
-
-                    albumItem = new ActionBarMenuSubItem(getContext(), false, false, false, resourcesProvider);
-                    albumItem.setTextAndIcon(getString(R.string.StoriesAlbumAddToAlbum), R.drawable.menu_album_add, null);
-                    albumItem.openSwipeBackLayout = () -> {
-                        if (popupLayout.getSwipeBack() != null) {
-                            popupLayout.getSwipeBack().openForeground(swipeBackIndex);
-                        }
-                    };
-                    albumItem.setOnClickListener(view -> {
-                        albumItem.openSwipeBack();
-                    });
-
-                    popupLayout.addView(albumItem);
-                    popupLayout.swipeBackGravityRight = true;
-
-                    if (addGap) {
-                        ActionBarPopupWindow.GapView gap = new ActionBarPopupWindow.GapView(getContext(), resourcesProvider, Theme.key_actionBarDefaultSubmenuSeparator);
-                        gap.setTag(R.id.fit_width_tag, 1);
-                        popupLayout.addView(gap, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8));
-                    }
-                }
-
-                @Override
-                protected void onCreate(ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout) {
-                    if (canEditStory || currentStory.uploadingStory != null) {
-                        TL_stories.StoryItem storyItem = currentStory.storyItem;
-                        if (currentStory.uploadingStory != null) {
-                            ActionBarMenuSubItem item = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_cancel, getString(R.string.Cancel), false, resourcesProvider);
-                            item.setOnClickListener(v -> {
-                                if (currentStory.uploadingStory != null) {
-                                    currentStory.uploadingStory.cancel();
-                                    updateStoryItems();
-                                }
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                            });
-                        }
-                        if (storyItem == null) {
-                            return;
-                        }
-
-                        if ((isSelf || storiesController.canEditStories(dialogId)) && !currentStory.isLive) {
-                            addAlbumsLayout(popupLayout, true);
-                        }
-
-                        if (isSelf) {
-                            final StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy = storyItem.privacy.isEmpty() ?
-                                new StoryPrivacyBottomSheet.StoryPrivacy(StoryPrivacyBottomSheet.TYPE_SELECTED_CONTACTS, currentAccount, new ArrayList<>()):
-                                new StoryPrivacyBottomSheet.StoryPrivacy(currentAccount, storyItem.privacy);
-                            ActionBarMenuSubItem item = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_view_file, LocaleController.getString(R.string.WhoCanSee), false, resourcesProvider);
-                            item.setSubtext(storyPrivacy.toString());
-                            item.setOnClickListener(v -> {
-                                editPrivacy(storyPrivacy, storyItem);
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                            });
-                            item.setItemHeight(56);
-                        }
-                        addSpeedLayout(popupLayout, false);
-                        if (isSelf || speedControl) {
-                            ActionBarPopupWindow.GapView gap = new ActionBarPopupWindow.GapView(getContext(), resourcesProvider, Theme.key_actionBarDefaultSubmenuSeparator);
-                            gap.setTag(R.id.fit_width_tag, 1);
-                            popupLayout.addView(gap, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8));
-                        }
-
-                        if (!unsupported && !currentStory.isLive && (isBotsPreview() || MessagesController.getInstance(currentAccount).storiesEnabled()) && userCanEditStory) {
-                            editStoryItem = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_edit, getString(isBotsPreview() ? R.string.EditBotPreview : R.string.EditStory), false, resourcesProvider);
-                            editStoryItem.setOnClickListener(v -> {
-                                if (v.getAlpha() < 1) {
-                                    AndroidUtilities.shakeViewSpring(v, shiftDp = -shiftDp);
-                                    BulletinFactory.of(storyContainer, resourcesProvider).createErrorBulletin(getString(R.string.StoryEditWaitUpload)).show();
-                                    return;
-                                }
-                                Activity activity = AndroidUtilities.findActivity(context);
-                                if (activity == null) {
-                                    return;
-                                }
-                                edit = true;
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                                Runnable openEdit = () -> {
-                                    StoryRecorder editor = StoryRecorder.getInstance(activity, currentAccount);
-                                    long time = 0;
-                                    if (playerSharedScope != null && playerSharedScope.player != null) {
-                                        time = playerSharedScope.player.currentPosition;
-                                    }
-                                    StoryEntry entry = MessagesController.getInstance(currentAccount).getStoriesController().getDraftsController().getForEdit(currentStory.storyItem.dialogId, currentStory.storyItem);
-                                    if (entry == null || entry.isRepostMessage || entry.file == null || !entry.file.exists()) {
-                                        entry = StoryEntry.fromStoryItem(currentStory.getPath(), currentStory.storyItem);
-                                        entry.editStoryPeerId = dialogId;
-                                    }
-                                    if (entry != null) {
-                                        entry = entry.copy();
-                                    }
-                                    if (isBotsPreview()) {
-                                        entry.botId = dialogId;
-                                        entry.editingBotPreview = MessagesController.toInputMedia(currentStory.storyItem.media);
-                                        if (storyViewer.storiesList instanceof StoriesController.BotPreviewsList) {
-                                            StoriesController.BotPreviewsList list = (StoriesController.BotPreviewsList) storyViewer.storiesList;
-                                            entry.botLang = list.lang_code;
-                                        }
-                                    }
-                                    editor.openEdit(StoryRecorder.SourceView.fromStoryViewer(storyViewer), entry, time, true);
-                                    editor.setOnFullyOpenListener(() -> {
-                                        editOpened = true;
-                                        setActive(false);
-                                    });
-                                    editor.setOnPrepareCloseListener((t, close, sent, did) -> {
-                                        final long start = System.currentTimeMillis();
-                                        if (playerSharedScope.player == null) {
-                                            delegate.setPopupIsVisible(false);
-                                            setActive(true);
-                                            editOpened = false;
-                                            onImageReceiverThumbLoaded = () -> {
-                                                AndroidUtilities.cancelRunOnUIThread(close);
-                                                AndroidUtilities.runOnUIThread(close);
-                                            };
-                                            if (sent) {
-                                                updatePosition();
-                                            }
-                                            AndroidUtilities.runOnUIThread(close, 400);
-                                            return;
-                                        }
-                                        playerSharedScope.firstFrameRendered = playerSharedScope.player.firstFrameRendered = false;
-                                        playerSharedScope.player.setOnReadyListener(() -> {
-                                            AndroidUtilities.cancelRunOnUIThread(close);
-                                            AndroidUtilities.runOnUIThread(close, Math.max(0, 32L - (System.currentTimeMillis() - start)));
-                                        });
-                                        delegate.setPopupIsVisible(false);
-                                        if (muteIconView != null) {
-                                            muteIconView.setAnimation(sharedResources.muteDrawable);
-                                        }
-                                        if (videoDuration > 0 && t > videoDuration - 1400) {
-                                            t = 0L;
-                                        }
-                                        setActive(t, true);
-                                        editOpened = false;
-                                        AndroidUtilities.runOnUIThread(close, 400);
-                                        if (sent) {
-                                            updatePosition();
-                                        }
-                                    });
-                                };
-                                if (!delegate.releasePlayer(openEdit)) {
-                                    openEdit.run();
-                                }
-                            });
-                            if (storiesController.hasUploadingStories(dialogId) && currentStory.isVideo && !SharedConfig.allowPreparingHevcPlayers()) {
-                                editStoryItem.setAlpha(0.5f);
-                            }
-                        }
-
-                        if (currentStory.storyItem != null && currentStory.isVideo && !currentStory.isLive && (currentStory.storyItem.pinned || isEditBotsPreview())) {
-                            ActionBarMenuSubItem item = ActionBarMenuItem.addItem(popupLayout, R.drawable.menu_cover_stories, getString(R.string.StoryEditCoverMenu), false, resourcesProvider);
-                            item.setOnClickListener(v -> {
-                                File f = currentStory.getPath();
-                                if (f == null || !f.exists()) {
-                                    showDownloadAlert();
-                                    return;
-                                }
-                                Activity activity = AndroidUtilities.findActivity(context);
-                                if (activity == null) {
-                                    return;
-                                }
-                                edit = true;
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                                Runnable openEdit = () -> {
-                                    StoryRecorder editor = StoryRecorder.getInstance(activity, currentAccount);
-                                    long time = 0;
-                                    if (playerSharedScope != null && playerSharedScope.player != null) {
-                                        time = playerSharedScope.player.currentPosition;
-                                    }
-                                    StoryEntry entry = StoryEntry.fromStoryItem(currentStory.getPath(), currentStory.storyItem);
-                                    entry.editStoryPeerId = dialogId;
-                                    entry.cover = StoryEntry.getCoverTime(currentStory.storyItem);
-                                    if (entry != null) {
-                                        entry = entry.copy();
-                                    }
-                                    entry.isEditingCover = true;
-                                    entry.editingCoverDocument = currentStory.storyItem.media.document;
-                                    final TL_stories.StoryItem finalStoryItem = currentStory.storyItem;
-                                    entry.updateDocumentRef = whenDone -> {
-                                        if (finalStoryItem instanceof StoriesController.BotPreview && ((StoriesController.BotPreview) finalStoryItem).list != null) {
-                                            StoriesController.BotPreviewsList list = ((StoriesController.BotPreview) finalStoryItem).list;
-                                            list.reload(() -> {
-                                                for (int i = 0; i < list.messageObjects.size(); ++i) {
-                                                    MessageObject msg = list.messageObjects.get(i);
-                                                    if (msg == null || msg.storyItem == null || msg.storyItem.media == null) continue;
-                                                    if (storyItem.media.document != null) {
-                                                        if (msg.storyItem.media.document == null) continue;
-                                                        if (msg.storyItem.media.document.id == storyItem.media.document.id) {
-                                                            whenDone.run(msg.storyItem.media.document);
-                                                            return;
-                                                        }
-                                                    }
-                                                }
-                                                whenDone.run(null);
-                                            });
-                                        } else {
-                                            TL_stories.TL_stories_getStoriesByID req = new TL_stories.TL_stories_getStoriesByID();
-                                            req.peer = MessagesController.getInstance(currentAccount).getInputPeer(finalStoryItem.dialogId);
-                                            req.id.add(finalStoryItem.id);
-                                            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                                                if (res instanceof TL_stories.TL_stories_stories) {
-                                                    TL_stories.TL_stories_stories stories = (TL_stories.TL_stories_stories) res;
-                                                    MessagesController.getInstance(currentAccount).putUsers(stories.users, false);
-                                                    MessagesController.getInstance(currentAccount).putChats(stories.chats, false);
-                                                    for (int i = 0; i < stories.stories.size(); ++i) {
-                                                        if (stories.stories.get(i).id == finalStoryItem.id) {
-                                                            whenDone.run(stories.stories.get(i).media.document);
-                                                            return;
-                                                        }
-                                                    }
-                                                }
-                                                whenDone.run(null);
-                                            }));
-                                        }
-                                    };
-                                    if (isBotsPreview()) {
-                                        entry.botId = dialogId;
-                                        entry.editingBotPreview = MessagesController.toInputMedia(currentStory.storyItem.media);
-                                        if (storyViewer.storiesList instanceof StoriesController.BotPreviewsList) {
-                                            StoriesController.BotPreviewsList list = (StoriesController.BotPreviewsList) storyViewer.storiesList;
-                                            entry.botLang = list.lang_code;
-                                        }
-                                    }
-                                    editor.openEdit(StoryRecorder.SourceView.fromStoryViewer(storyViewer), entry, time, true);
-                                    editor.setOnFullyOpenListener(() -> {
-                                        editOpened = true;
-                                        setActive(false);
-                                    });
-                                    editor.setOnPrepareCloseListener((t, close, sent, did) -> {
-                                        final long start = System.currentTimeMillis();
-                                        if (playerSharedScope.player == null) {
-                                            delegate.setPopupIsVisible(false);
-                                            setActive(true);
-                                            editOpened = false;
-                                            onImageReceiverThumbLoaded = () -> {
-                                                AndroidUtilities.cancelRunOnUIThread(close);
-                                                AndroidUtilities.runOnUIThread(close);
-                                            };
-                                            if (sent) {
-                                                updatePosition();
-                                            }
-                                            AndroidUtilities.runOnUIThread(close, 400);
-                                            return;
-                                        }
-                                        playerSharedScope.firstFrameRendered = playerSharedScope.player.firstFrameRendered = false;
-                                        playerSharedScope.player.setOnReadyListener(() -> {
-                                            AndroidUtilities.cancelRunOnUIThread(close);
-                                            AndroidUtilities.runOnUIThread(close, Math.max(0, 32L - (System.currentTimeMillis() - start)));
-                                        });
-                                        delegate.setPopupIsVisible(false);
-                                        if (muteIconView != null) {
-                                            muteIconView.setAnimation(sharedResources.muteDrawable);
-                                        }
-                                        if (videoDuration > 0 && t > videoDuration - 1400) {
-                                            t = 0L;
-                                        }
-                                        setActive(t, true);
-                                        editOpened = false;
-                                        AndroidUtilities.runOnUIThread(close, 400);
-                                        if (sent) {
-                                            updatePosition();
-                                        }
-                                    });
-                                };
-                                if (!delegate.releasePlayer(openEdit)) {
-                                    openEdit.run();
-                                }
-                            });
-                        }
-
-                        if ((isSelf || (isChannel && MessagesController.getInstance(currentAccount).getStoriesController().canEditStories(storyItem.dialogId))) && !currentStory.isLive) {
-                            final boolean pin = !storyItem.pinned;
-                            String title;
-                            if (isSelf) {
-                                title = pin ? getString(R.string.SaveToProfile) : getString(R.string.ArchiveStory);
-                            } else {
-                                title = pin ? getString(R.string.SaveToPosts) : getString(R.string.RemoveFromPosts);
-                            }
-                            ActionBarMenuItem.addItem(popupLayout, pin ? R.drawable.msg_save_story : R.drawable.menu_unsave_story, title, false, resourcesProvider).setOnClickListener(v -> {
-                                ArrayList<TL_stories.StoryItem> storyItems = new ArrayList<>();
-                                storyItems.add(storyItem);
-                                MessagesController.getInstance(currentAccount).getStoriesController().updateStoriesPinned(dialogId, storyItems, pin, success -> {
-                                    if (success) {
-                                        storyItem.pinned = pin;
-                                        if (isSelf) {
-                                            BulletinFactory.of(storyContainer, resourcesProvider).createSimpleBulletin(pin ? R.raw.contact_check : R.raw.chats_archived, pin ? getString(R.string.StoryPinnedToProfile) : getString(R.string.StoryArchivedFromProfile)).show();
-                                        } else {
-                                            if (pin) {
-                                                BulletinFactory.of(storyContainer, resourcesProvider).createSimpleBulletin(R.raw.contact_check,
-                                                        getString(R.string.StoryPinnedToPosts),
-                                                        getString(R.string.StoryPinnedToPostsDescription)
-                                                ).show();
-                                            } else {
-                                                BulletinFactory.of(storyContainer, resourcesProvider).createSimpleBulletin(R.raw.chats_archived, getString(R.string.StoryUnpinnedFromPosts)).show();
-                                            }
-                                        }
-                                    } else {
-                                        BulletinFactory.of(storyContainer, resourcesProvider).createSimpleBulletin(R.raw.error, getString(R.string.UnknownError)).show();
-                                    }
-                                });
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                            });
-                        }
-
-                        addViewStatistics(popupLayout, storyItem);
-
-                        if (!unsupported && !currentStory.isLive) {
-                            final String str = currentStory.isVideo() ? getString(R.string.SaveVideo) : getString(R.string.SaveImage);
-                            ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_gallery, str, false, resourcesProvider).setOnClickListener(v -> {
-                                saveToGallery();
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                            });
-                        }
-
-                        if (!MessagesController.getInstance(currentAccount).premiumFeaturesBlocked() && !currentStory.isLive && !isChannel) {
-                            createStealthModeItem(popupLayout);
-                        }
-
-                        if (isChannel && allowShareLink) {
-                            ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_link, getString(R.string.CopyLink), false, resourcesProvider).setOnClickListener(v -> {
-                                AndroidUtilities.addToClipboard(currentStory.createLink());
-                                onLinkCopied();
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                            });
-                        }
-
-                        if (allowShareLink) {
-                            ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_shareout, getString(R.string.BotShare), false, resourcesProvider).setOnClickListener(v -> {
-                                shareStory(false);
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                            });
-                        }
-                        if (currentStory.storyItem != null && currentStory.storyItem.media instanceof TLRPC.TL_messageMediaVideoStream && LivePlayer.recording != null && LivePlayer.recording.equals(((TLRPC.TL_messageMediaVideoStream) currentStory.storyItem.media).call)) {
-                            final boolean isMuted = LivePlayer.recording != null && LivePlayer.recording.isMuted();
-                            ActionBarMenuSubItem muteItem = ActionBarMenuItem.addItem(popupLayout, isMuted ? R.drawable.msg_voice_unmuted : R.drawable.msg_voice_muted, isMuted ? getString(R.string.Unmute) : getString(R.string.Mute), false, resourcesProvider);
-                            muteItem.setOnClickListener(v -> {
-                                if (LivePlayer.recording != null) {
-                                    LivePlayer.recording.setMuted(!isMuted);
-                                }
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                            });
-
-                            ActionBarMenuSubItem rotateItem = ActionBarMenuItem.addItem(popupLayout, R.drawable.menu_camera_retake, getString(R.string.AccDescrSwitchCamera), false, resourcesProvider);
-                            rotateItem.setOnClickListener(v -> {
-                                if (LivePlayer.recording != null) {
-                                    LivePlayer.recording.switchCamera();
-                                }
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                            });
-                        }
-
-                        if (currentStory.isLive) {
-                            ActionBarMenuItem.addItem(popupLayout, R.drawable.menu_video_pip, getString(R.string.PipMinimize), false, resourcesProvider).setOnClickListener(v -> {
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                                if (storyViewer != null) {
-                                    storyViewer.switchToPip();
-                                }
-                            });
-                        }
-
-                        if (currentStory.isLive && (
-                            dialogId == UserConfig.getInstance(currentAccount).getClientUserId() ||
-                            ChatObject.canManageCalls(MessagesController.getInstance(currentAccount).getChat(-dialogId)) ||
-                            storyViewer.livePlayer != null && currentStory.isThisCall(storyViewer.livePlayer.getCallId()) && storyViewer.livePlayer.isCreator()
-                        )) {
-                            ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_settings_old, getString(R.string.LiveStorySettings), false, resourcesProvider).setOnClickListener(v -> {
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                                StoryPrivacyBottomSheet sheet = new StoryPrivacyBottomSheet(getContext(), 86400, resourcesProvider)
-                                    .setLive(true)
-                                    .setPeer(MessagesController.getInstance(currentAccount).getInputPeer(dialogId))
-                                    .setLiveSettings(true)
-                                    .allowCover(false)
-                                    .setCount(1)
-                                    .isEdit(false)
-                                    .set(storyViewer.livePlayer != null && storyViewer.livePlayer.areMessagesEnabled(), currentStory.allowScreenshots(), currentStory.storyItem != null && currentStory.storyItem.pinned, storyViewer.livePlayer == null ? 0 : (int) storyViewer.livePlayer.getSendPaidMessagesStars());
-                                sheet.whenSelectedRules((privacy, allowComments, allowScreenshots, keepInProfile, isRtmpStream, sendAs, pricePerComment, whenDone, cancelled) -> {
-                                    if ((currentStory.storyItem != null && currentStory.storyItem.pinned) != keepInProfile) {
-                                        MessagesController.getInstance(currentAccount).getStoriesController().updateStoriesPinned(dialogId, storyItems, keepInProfile, null);
-                                    }
-
-                                    final TLRPC.InputGroupCall call;
-                                    if (currentStory.storyItem != null && currentStory.storyItem.media instanceof TLRPC.TL_messageMediaVideoStream) {
-                                        call = ((TLRPC.TL_messageMediaVideoStream) currentStory.storyItem.media).call;
-                                    } else return;
-
-                                    final TL_phone.toggleGroupCallSettings req = new TL_phone.toggleGroupCallSettings();
-                                    req.call = call;
-                                    req.messages_enabled = allowComments;
-                                    req.send_paid_messages_stars = (long) pricePerComment;
-                                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
-                                        if (res instanceof TLRPC.Updates) {
-                                            MessagesController.getInstance(currentAccount).processUpdates((TLRPC.Updates) res, false);
-                                        }
-                                        AndroidUtilities.runOnUIThread(() -> {
-                                            sheet.dismiss();
-                                        });
-                                    });
-                                }, false);
-                                sheet.show();
-                            });
-                        }
-
-                        if (currentStory.isLive) {
-                            ActionBarMenuSubItem deleteItem = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_remove, getString(R.string.LiveStoryEnd), false, resourcesProvider);
-                            deleteItem.setSelectorColorKey(Theme.key_text_RedBold, .12f);
-                            deleteItem.setColors(resourcesProvider.getColor(Theme.key_text_RedBold), resourcesProvider.getColor(Theme.key_text_RedBold));
-                            deleteItem.setOnClickListener(v -> {
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                                new AlertDialog.Builder(getContext(), resourcesProvider)
-                                    .setTitle(getString(R.string.LiveStoryEndAlertTitle))
-                                    .setMessage(getString(R.string.LiveStoryEndAlertText))
-                                    .setPositiveButton(getString(R.string.LiveStoryEndAlertButton), (di, w) -> {
-                                        if (storyViewer.livePlayer != null) {
-                                            storyViewer.livePlayer.end();
-                                        } else {
-                                            deleteStory();
-                                        }
-                                    })
-                                    .setNegativeButton(getString(R.string.Cancel), null)
-                                    .makeRed(AlertDialog.BUTTON_POSITIVE)
-                                    .show();
-                            });
-                        }
-                        if (!currentStory.isLive && (isSelf || MessagesController.getInstance(currentAccount).getStoriesController().canDeleteStory(currentStory.storyItem))) {
-                            ActionBarMenuSubItem deleteItem = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_delete, getString(R.string.Delete), false, resourcesProvider);
-                            deleteItem.setSelectorColorKey(Theme.key_text_RedBold, .12f);
-                            deleteItem.setColors(resourcesProvider.getColor(Theme.key_text_RedBold), resourcesProvider.getColor(Theme.key_text_RedBold));
-                            deleteItem.setOnClickListener(v -> {
-                                deleteStory();
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                            });
-                        }
-                    } else {
-//                        ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_mute, LocaleController.getString(R.string.Mute), false, resourcesProvider).setOnClickListener(v -> {
-//                            if (popupMenu != null) {
-//                                popupMenu.dismiss();
-//                            }
-//                        });
-
-                        addSpeedLayout(popupLayout, true);
-
-                        final String key = NotificationsController.getSharedPrefKey(dialogId, 0);
-                        boolean muted = !NotificationsCustomSettingsActivity.areStoriesNotMuted(currentAccount, dialogId);
-                        TLRPC.User user = null;
-                        TLRPC.Chat chat = null;
-                        TLObject object;
-                        if (dialogId > 0) {
-                            object = user = MessagesController.getInstance(currentAccount).getUser(dialogId);
-                        } else {
-                            object = chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
-                        }
-                        String name = user == null ? (chat == null ? "" : chat.title) : UserObject.getFirstName(user).trim();
-                        int index = name.indexOf(" ");
-                        if (index > 0) {
-                            name = name.substring(0, index);
-                        }
-                        String finalName = name;
-                        if (!UserObject.isService(dialogId) && !isBotsPreview()) {
-                            if (!muted) {
-                                ActionBarMenuSubItem item = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_mute, getString(R.string.NotificationsStoryMute2), false, resourcesProvider);
-                                item.setOnClickListener(v -> {
-                                    MessagesController.getNotificationsSettings(currentAccount).edit().putBoolean("stories_" + key, false).apply();
-                                    NotificationsController.getInstance(currentAccount).updateServerNotificationsSettings(dialogId, 0);
-
-                                    BulletinFactory.of(storyContainer, resourcesProvider).createUsersBulletin(Arrays.asList(object), AndroidUtilities.replaceTags(LocaleController.formatString("NotificationsStoryMutedHint", R.string.NotificationsStoryMutedHint, finalName))).setTag(2).show();
-                                    if (popupMenu != null) {
-                                        popupMenu.dismiss();
-                                    }
-                                });
-                                item.setMultiline(false);
-                            } else {
-                                ActionBarMenuSubItem item = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_unmute, getString(R.string.NotificationsStoryUnmute2), false, resourcesProvider);
-                                item.setOnClickListener(v -> {
-                                    MessagesController.getNotificationsSettings(currentAccount).edit().putBoolean("stories_" + key, true).apply();
-                                    NotificationsController.getInstance(currentAccount).updateServerNotificationsSettings(dialogId, 0);
-                                    BulletinFactory.of(storyContainer, resourcesProvider).createUsersBulletin(Arrays.asList(object), AndroidUtilities.replaceTags(LocaleController.formatString("NotificationsStoryUnmutedHint", R.string.NotificationsStoryUnmutedHint, finalName))).setTag(2).show();
-                                    if (popupMenu != null) {
-                                        popupMenu.dismiss();
-                                    }
-                                });
-                                item.setMultiline(false);
-                            }
-                            MediaDataController.getInstance(currentAccount).loadHints(true);
-                            final boolean fromTopPeer = user != null && !user.contact && MediaDataController.getInstance(currentAccount).containsTopPeer(dialogId);
-                            boolean canShowArchive;
-                            boolean storiesIsHidden;
-                            if (dialogId > 0) {
-                                canShowArchive = user != null && user.contact;
-                                storiesIsHidden = user != null && user.stories_hidden;
-                            } else {
-                                canShowArchive = chat != null && !ChatObject.isNotInChat(chat);
-                                storiesIsHidden = chat != null && chat.stories_hidden;
-                            }
-                            if (fromTopPeer) {
-                                ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_delete, getString(R.string.StoriesRemoveFromRecent), false, resourcesProvider).setOnClickListener(v -> {
-                                    MediaDataController.getInstance(currentAccount).removePeer(dialogId);
-                                    storiesController.toggleHidden(dialogId, true, false, true);
-                                    if (popupMenu != null) {
-                                        popupMenu.dismiss();
-                                    }
-                                });
-                            } else if (canShowArchive) {
-                                if (!storiesIsHidden) {
-                                    ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_archive, getString(R.string.ArchivePeerStories), false, resourcesProvider).setOnClickListener(v -> {
-                                        toggleArchiveForStory(dialogId);
-                                        if (popupMenu != null) {
-                                            popupMenu.dismiss();
-                                        }
-                                    });
-                                } else {
-                                    ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_unarchive, getString(R.string.UnarchiveStories), false, resourcesProvider).setOnClickListener(v -> {
-                                        toggleArchiveForStory(dialogId);
-                                        if (popupMenu != null) {
-                                            popupMenu.dismiss();
-                                        }
-                                    });
-                                }
-                            }
-                        }
-
-                        if (currentStory.isLive) {
-                            ActionBarMenuItem.addItem(popupLayout, R.drawable.menu_video_pip, getString(R.string.PipMinimize), false, resourcesProvider).setOnClickListener(v -> {
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                                if (storyViewer != null) {
-                                    storyViewer.switchToPip();
-                                }
-                            });
-                        }
-
-                        if (!MessagesController.getInstance(currentAccount).premiumFeaturesBlocked() && currentStory.isVideo) {
-                            createQualityItem(popupLayout);
-                        }
-
-                        if (!unsupported && allowShare && !currentStory.isLive) {
-                            if (UserConfig.getInstance(currentAccount).isPremium()) {
-                                ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_gallery, getString(R.string.SaveToGallery), false, resourcesProvider).setOnClickListener(v -> {
-                                    saveToGallery();
-                                    if (popupMenu != null) {
-                                        popupMenu.dismiss();
-                                    }
-                                });
-                            } else if (!MessagesController.getInstance(currentAccount).premiumFeaturesBlocked()) {
-                                Drawable lockIcon = ContextCompat.getDrawable(context, R.drawable.msg_gallery_locked2);
-                                lockIcon.setColorFilter(new PorterDuffColorFilter(ColorUtils.blendARGB(Color.WHITE, Color.BLACK, 0.5f), PorterDuff.Mode.MULTIPLY));
-                                CombinedDrawable combinedDrawable = new CombinedDrawable(
-                                        ContextCompat.getDrawable(context, R.drawable.msg_gallery_locked1),
-                                        lockIcon
-                                ) {
-                                    @Override
-                                    public void setColorFilter(ColorFilter colorFilter) {
-
-                                    }
-                                };
-                                ActionBarMenuSubItem item = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_gallery, getString(R.string.SaveToGallery), false, resourcesProvider);
-                                item.setIcon(combinedDrawable);
-                                item.setOnClickListener(v -> {
-                                    item.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-                                    BulletinFactory bulletinFactory = BulletinFactory.global();
-                                    if (bulletinFactory != null) {
-                                        bulletinFactory.createSimpleBulletin(R.raw.ic_save_to_gallery, AndroidUtilities.replaceSingleTag(
-                                                getString(R.string.SaveStoryToGalleryPremiumHint),
-                                                () -> {
-                                                    PremiumFeatureBottomSheet sheet = new PremiumFeatureBottomSheet(storyViewer.fragment, PremiumPreviewFragment.PREMIUM_FEATURE_STORIES, false);
-                                                    delegate.showDialog(sheet);
-                                                })).show();
-                                    }
-                                });
-                            }
-                        }
-
-                        if (!MessagesController.getInstance(currentAccount).premiumFeaturesBlocked() && !isChannel) {
-                            createStealthModeItem(popupLayout);
-                        }
-                        if (allowShareLink) {
-                            ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_link2, getString(R.string.CopyLink), false, resourcesProvider).setOnClickListener(v -> {
-                                AndroidUtilities.addToClipboard(currentStory.createLink());
-                                onLinkCopied();
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                            });
-                        }
-                        if (allowShareLink) {
-                            ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_shareout, getString(R.string.BotShare), false, resourcesProvider).setOnClickListener(v -> {
-                                shareStory(false);
-                                if (popupMenu != null) {
-                                    popupMenu.dismiss();
-                                }
-                            });
-                        }
-
-                        if (currentStory.storyItem != null) {
-                            if (currentStory.storyItem.translated && TextUtils.equals(currentStory.storyItem.translatedLng, TranslateAlert2.getToLanguage())) {
-                                ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_translate, getString(R.string.HideTranslation), false, resourcesProvider).setOnClickListener(v -> {
-                                    currentStory.storyItem.translated = false;
-                                    MessagesController.getInstance(currentAccount).getStoriesController().getStoriesStorage().updateStoryItem(currentStory.storyItem.dialogId, currentStory.storyItem);
-                                    cancelTextSelection();
-                                    updatePosition();
-                                    if (popupMenu != null) {
-                                        popupMenu.dismiss();
-                                    }
-                                });
-                            } else if (MessagesController.getInstance(currentAccount).getTranslateController().canTranslateStory(currentStory.storyItem)) {
-                                ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_translate, getString(R.string.TranslateMessage), false, resourcesProvider).setOnClickListener(v -> {
-                                    currentStory.storyItem.translated = true;
-                                    cancelTextSelection();
-                                    if (delegate != null) {
-                                        delegate.setTranslating(true);
-                                    }
-                                    MessagesController.getInstance(currentAccount).getStoriesController().getStoriesStorage().updateStoryItem(currentStory.storyItem.dialogId, currentStory.storyItem);
-                                    final long start = System.currentTimeMillis();
-                                    final Runnable finishTranslate = () -> {
-                                        if (delegate != null) {
-                                            delegate.setTranslating(false);
-                                        }
-                                        PeerStoriesView.this.updatePosition();
-                                        checkBlackoutMode = true;
-                                        storyCaptionView.expand(true);
-                                    };
-                                    MessagesController.getInstance(currentAccount).getTranslateController().translateStory(currentStory.storyItem, () -> AndroidUtilities.runOnUIThread(finishTranslate, Math.max(0, 500L - (System.currentTimeMillis() - start))));
-                                    updatePosition();
-                                    checkBlackoutMode = true;
-                                    storyCaptionView.expand(true);
-                                    if (popupMenu != null) {
-                                        popupMenu.dismiss();
-                                    }
-                                });
-                            }
-                        }
-
-                        addViewStatistics(popupLayout, currentStory.storyItem);
-
-                        if (!unsupported) {
-                            if (!UserObject.isService(dialogId) && !isBotsPreview()) {
-                                ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_report, getString(R.string.ReportChat), false, resourcesProvider).setOnClickListener(v -> {
-                                    if (storyViewer != null) storyViewer.setOverlayVisible(true);
-                                    ReportBottomSheet.openStory(currentAccount, getContext(), currentStory.storyItem, BulletinFactory.of(storyContainer, resourcesProvider), resourcesProvider, status -> {
-                                        if (storyViewer != null) storyViewer.setOverlayVisible(false);
-                                    });
-                                    if (popupMenu != null) {
-                                        popupMenu.dismiss();
-                                    }
-                                });
-                            }
-                        }
-                    }
-
-                    final boolean hasStickers = currentStory != null && (
-//                        currentStory.uploadingStory != null && currentStory.uploadingStory.entry != null && currentStory.uploadingStory.entry.stickers != null && !currentStory.uploadingStory.entry.stickers.isEmpty() ||
-                        currentStory.storyItem != null && currentStory.storyItem.media != null && (
-                             MessageObject.isDocumentHasAttachedStickers(currentStory.storyItem.media.document) ||
-                             currentStory.storyItem.media.photo != null && currentStory.storyItem.media.photo.has_stickers
-                        )
-                    );
-                    ArrayList<TLRPC.InputStickerSet> setsFromCaption = getAnimatedEmojiSets(currentStory);
-                    final boolean hasEmojis = setsFromCaption != null && !setsFromCaption.isEmpty();
-                    if (hasStickers || hasEmojis) {
-                        ActionBarPopupWindow.GapView gap = new ActionBarPopupWindow.GapView(context, resourcesProvider, Theme.key_actionBarDefaultSubmenuSeparator);
-                        gap.setTag(R.id.fit_width_tag, 1);
-                        popupLayout.addView(gap, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8));
-
-                        TLObject obj = currentStory.storyItem.media.document != null ? currentStory.storyItem.media.document : currentStory.storyItem.media.photo;
-                        StoryContainsEmojiButton btn = new StoryContainsEmojiButton(context, currentAccount, obj, currentStory.storyItem, hasStickers, setsFromCaption, resourcesProvider);
-                        btn.setOnClickListener(v -> {
-                            BottomSheet alert = btn.getAlert();
-                            if (alert != null && delegate != null) {
-                                delegate.showDialog(alert);
-                                popupMenu.dismiss();
-                            }
-                        });
-                        btn.setTag(R.id.fit_width_tag, 1);
-                        popupLayout.addView(btn, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
-                    }
-                }
-
-                @Override
-                protected void onDismissed() {
-                    if (!edit && !popupStillVisible[0]) {
-                        AndroidUtilities.runOnUIThread(() -> {
-                            delegate.setPopupIsVisible(false);
-                        });
-                    }
-                    popupMenu = null;
-                    editStoryItem = null;
-                }
-            };
-            popupMenu.show(optionsIconView, 0, -ActionBar.getCurrentActionBarHeight() + AndroidUtilities.dp(6));
-        });
+        optionsIconView.setOnClickListener(new oc(this, resourcesProvider, storyViewer, context, sharedResources, (byte) 9));
 
         muteIconContainer = new FrameLayout(context) {
             @Override
@@ -2591,10 +1711,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                 lock.setSpan(coloredImageSpan, 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 button.setSubText(new SpannableStringBuilder().append(lock).append(getString(R.string.OptionPremiumRequiredTitle)), false);
                 layout.addView(button, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.CENTER_HORIZONTAL));
-                button.setOnClickListener(view -> {
-                    delegate.showDialog(new PremiumFeatureBottomSheet(storyViewer.fragment, PremiumPreviewFragment.PREMIUM_FEATURE_STORIES, false));
-                    sheet.dismiss();
-                });
+                button.setOnClickListener(new v84(this, sheet, (byte) 7));
 
                 sheet.setCustomView(layout);
                 delegate.showDialog(sheet);
@@ -5294,27 +4411,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                     } else if (currentStory.storyItem.fwd_from.from_name != null) {
                         ssb.append(currentStory.storyItem.fwd_from.from_name);
                     }
-                    headerView.setOnSubtitleClick(v -> {
-                        if (panel.peerId != null) {
-                            Bundle args = new Bundle();
-                            if (panel.peerId >= 0) {
-                                args.putLong("user_id", panel.peerId);
-                            } else {
-                                args.putLong("chat_id", -panel.peerId);
-                            }
-                            if (panel.isRepostMessage && panel.messageId != null) {
-                                args.putInt("message_id", panel.messageId);
-                                storyViewer.presentFragment(new ChatActivity(args));
-                            } else {
-                                storyViewer.presentFragment(new ProfileActivity(args));
-                            }
-                        } else {
-                            BulletinFactory.of(storyContainer, resourcesProvider)
-                                .createSimpleBulletin(R.raw.error, getString(R.string.StoryHidAccount))
-                                .setTag(3)
-                                .show(true);
-                        }
-                    });
+                    headerView.setOnSubtitleClick(new v84(this, panel, (byte) 8));
 
                     SpannableString dot = new SpannableString(".");
                     DotDividerSpan dotDividerSpan = new DotDividerSpan();
@@ -8532,19 +7629,886 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
     }
 
 
-        public /* synthetic */ void lambda$new$8(Theme.ResourcesProvider resourcesProvider, StoryViewer storyViewer, Context context, SharedResources sharedResources, View view) {
-        this.delegate.setPopupIsVisible(true);
-        this.editStoryItem = null;
-        boolean[] zArr = {false};
-        if (this.isSelf) {
-            MessagesController.getInstance(this.currentAccount).getStoriesController().loadBlocklistAtFirst();
-            MessagesController.getInstance(this.currentAccount).getStoriesController().loadSendAs();
-            MessagesController.getInstance(this.currentAccount).getStoriesController().getDraftsController().load();
+    public /* synthetic */ void lambda$new$8(Theme.ResourcesProvider resourcesProvider, StoryViewer storyViewer, Context context, SharedResources sharedResources, View v) {
+        delegate.setPopupIsVisible(true);
+        editStoryItem = null;
+        final boolean[] popupStillVisible = new boolean[] { false };
+        if (isSelf) {
+            MessagesController.getInstance(currentAccount).getStoriesController().loadBlocklistAtFirst();
+            MessagesController.getInstance(currentAccount).getStoriesController().loadSendAs();
+            MessagesController.getInstance(currentAccount).getStoriesController().getDraftsController().load();
         }
-        boolean z = this.isSelf || MessagesController.getInstance(this.currentAccount).getStoriesController().canEditStory(this.currentStory.storyItem);
-        AnonymousClass8 anonymousClass8 = new AnonymousClass8(getContext(), resourcesProvider, true, resourcesProvider, storyViewer, this.currentStory.isVideo, this.isSelf || ((this.isChannel || isBotsPreview()) && z), z, context, sharedResources, zArr);
-        this.popupMenu = anonymousClass8;
-        anonymousClass8.show(this.optionsIconView, 0, AndroidUtilities.dp(6.0f) + (-ActionBar.getCurrentActionBarHeight()));
+        final boolean userCanEditStory = isSelf || MessagesController.getInstance(currentAccount).getStoriesController().canEditStory(currentStory.storyItem);
+        final boolean canEditStory = isSelf || ((isChannel || isBotsPreview()) && userCanEditStory);
+        final boolean speedControl = currentStory.isVideo;
+        final boolean albums = true;
+        final boolean hasSwipeBack = speedControl || albums;
+
+        popupMenu = new CustomPopupMenu(getContext(), resourcesProvider, hasSwipeBack) {
+            private boolean edit;
+
+            private void addViewStatistics(ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout, TL_stories.StoryItem storyItem) {
+                if (isChannel && storyItem != null && !(storyItem.media instanceof TLRPC.TL_messageMediaVideoStream)) {
+                    TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+                    if (chat != null) {
+                        TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(chat.id);
+                        if (chatFull == null) {
+                            chatFull = MessagesStorage.getInstance(currentAccount).loadChatInfo(chat.id, true, new CountDownLatch(1), false, false);
+                        }
+                        if (chatFull != null && chatFull.can_view_stats) {
+                            ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_stats, getString(R.string.ViewStatistics), false, resourcesProvider).setOnClickListener(v -> {
+                                if (popupMenu != null) {
+                                    popupMenu.dismiss();
+                                }
+                                storyItem.dialogId = dialogId;
+                                storyItem.messageId = storyItem.id;
+                                MessageObject msg = new MessageObject(currentAccount, storyItem);
+                                msg.generateThumbs(false);
+                                storyViewer.presentFragment(new MessageStatisticActivity(msg, chat.id, false) {
+                                    @Override
+                                    public Theme.ResourcesProvider getResourceProvider() {
+                                        return new DarkThemeResourceProvider();
+                                    }
+
+                                    @Override
+                                    public boolean isLightStatusBar() {
+                                        return false;
+                                    }
+                                });
+                            });
+                        }
+                    }
+                }
+            }
+
+            private void addSpeedLayout(ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout, boolean addGap) {
+                if (!speedControl || currentStory != null && currentStory.uploadingStory != null) {
+                    speedLayout = null;
+                    speedItem = null;
+                    return;
+                }
+
+                speedLayout = new ChooseSpeedLayout(getContext(), popupLayout.getSwipeBack(), new ChooseSpeedLayout.Callback() {
+                    @Override
+                    public void onSpeedSelected(float speed, boolean isFinal, boolean closeMenu) {
+                        if (storyViewer != null) {
+                            storyViewer.setSpeed(speed);
+                        }
+                        updateSpeedItem(isFinal);
+                        if (closeMenu && popupLayout.getSwipeBack() != null) {
+                            popupLayout.getSwipeBack().closeForeground();
+                        }
+                    }
+                });
+                speedLayout.update(StoryViewer.currentSpeed, true);
+
+                speedItem = new ActionBarMenuSubItem(getContext(), false, false, false, resourcesProvider);
+                speedItem.setTextAndIcon(getString(R.string.Speed), R.drawable.msg_speed, null);
+                updateSpeedItem(true);
+                speedItem.setMinimumWidth(AndroidUtilities.dp(196));
+                speedItem.setRightIcon(R.drawable.msg_arrowright);
+                popupLayout.addView(speedItem);
+                LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) speedItem.getLayoutParams();
+                if (LocaleController.isRTL) {
+                    layoutParams.gravity = Gravity.RIGHT;
+                }
+                layoutParams.width = LayoutHelper.MATCH_PARENT;
+                layoutParams.height = AndroidUtilities.dp(48);
+                speedItem.setLayoutParams(layoutParams);
+                int swipeBackIndex = popupLayout.addViewToSwipeBack(speedLayout.speedSwipeBackLayout);
+                speedItem.openSwipeBackLayout = () -> {
+                    if (popupLayout.getSwipeBack() != null) {
+                        popupLayout.getSwipeBack().openForeground(swipeBackIndex);
+                    }
+                };
+                speedItem.setOnClickListener(view -> {
+                    speedItem.openSwipeBack();
+                });
+
+                popupLayout.swipeBackGravityRight = true;
+
+                if (addGap) {
+                    ActionBarPopupWindow.GapView gap = new ActionBarPopupWindow.GapView(getContext(), resourcesProvider, Theme.key_actionBarDefaultSubmenuSeparator);
+                    gap.setTag(R.id.fit_width_tag, 1);
+                    popupLayout.addView(gap, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8));
+                }
+            }
+
+            private void addAlbumsLayout(ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout, boolean addGap) {
+                if (currentStory.storyItem == null) {
+                    return;
+                }
+                final TL_stories.StoryItem storyItem = currentStory.storyItem;
+                final HashSet<Integer> selectedAlbums;
+                if (storyItem.albums != null) {
+                    selectedAlbums = new HashSet<>(storyItem.albums);
+                } else {
+                    selectedAlbums = new HashSet<>();
+                }
+
+                ItemOptions options = ItemOptions.swipeback(popupLayout, resourcesProvider);
+                options.add(R.drawable.ic_ab_back, getString(R.string.Back), () -> {
+                    if (popupLayout.getSwipeBack() != null) {
+                        popupLayout.getSwipeBack().closeForeground();
+                    }
+                });
+                options.addGap();
+                ItemOptions.addAlbumsItemOptions(options, getStoriesController().getStoryAlbumsList(dialogId),
+                    selectedAlbums,
+                    storiesController.canCreateNewAlbum(dialogId),
+                    () -> {
+                        AlertsCreator.createStoriesAlbumEnterNameForCreate(getContext(), null, resourcesProvider, name -> {
+                            getStoriesController().createAlbum(dialogId, name, album -> {
+                                storiesController.addStoryToAlbum(dialogId, album.album_id, storyItem);
+                                BulletinFactory.of(storyContainer, resourcesProvider).createSimpleBulletin(
+                                    R.raw.contact_check,
+                                    AndroidUtilities.replaceTags(LocaleController.formatString(R.string.StoryAddedToAlbumX, album.title))
+                                ).show();
+                            });
+                        });
+                        if (popupMenu != null) {
+                            popupMenu.dismiss();
+                        }
+                    },
+                    (b) -> {
+                        final boolean add = selectedAlbums.contains(b.album_id);
+                        final String bulletin;
+                        if (add) {
+                            storiesController.addStoryToAlbum(dialogId, b.album_id, storyItem);
+                            bulletin = LocaleController.formatString(R.string.StoryAddedToAlbumX, b.title);
+                        } else {
+                            storiesController.removeStoryFromAlbum(dialogId, b.album_id, storyItem);
+                            bulletin = LocaleController.formatString(R.string.StoryRemovedFromAlbumX, b.title);
+                        }
+                        BulletinFactory.of(storyContainer, resourcesProvider).createSimpleBulletin(
+                            R.raw.contact_check,
+                            AndroidUtilities.replaceTags(bulletin)
+                        ).show();
+
+                        if (popupMenu != null) {
+                            popupMenu.dismiss();
+                        }
+                    });
+
+                albumLayout = options.getLinearLayout();
+                int swipeBackIndex = popupLayout.addViewToSwipeBack(albumLayout);
+
+                albumItem = new ActionBarMenuSubItem(getContext(), false, false, false, resourcesProvider);
+                albumItem.setTextAndIcon(getString(R.string.StoriesAlbumAddToAlbum), R.drawable.menu_album_add, null);
+                albumItem.openSwipeBackLayout = () -> {
+                    if (popupLayout.getSwipeBack() != null) {
+                        popupLayout.getSwipeBack().openForeground(swipeBackIndex);
+                    }
+                };
+                albumItem.setOnClickListener(view -> {
+                    albumItem.openSwipeBack();
+                });
+
+                popupLayout.addView(albumItem);
+                popupLayout.swipeBackGravityRight = true;
+
+                if (addGap) {
+                    ActionBarPopupWindow.GapView gap = new ActionBarPopupWindow.GapView(getContext(), resourcesProvider, Theme.key_actionBarDefaultSubmenuSeparator);
+                    gap.setTag(R.id.fit_width_tag, 1);
+                    popupLayout.addView(gap, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8));
+                }
+            }
+
+            @Override
+            protected void onCreate(ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout) {
+                if (canEditStory || currentStory.uploadingStory != null) {
+                    TL_stories.StoryItem storyItem = currentStory.storyItem;
+                    if (currentStory.uploadingStory != null) {
+                        ActionBarMenuSubItem item = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_cancel, getString(R.string.Cancel), false, resourcesProvider);
+                        item.setOnClickListener(v -> {
+                            if (currentStory.uploadingStory != null) {
+                                currentStory.uploadingStory.cancel();
+                                updateStoryItems();
+                            }
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                        });
+                    }
+                    if (storyItem == null) {
+                        return;
+                    }
+
+                    if ((isSelf || storiesController.canEditStories(dialogId)) && !currentStory.isLive) {
+                        addAlbumsLayout(popupLayout, true);
+                    }
+
+                    if (isSelf) {
+                        final StoryPrivacyBottomSheet.StoryPrivacy storyPrivacy = storyItem.privacy.isEmpty() ?
+                            new StoryPrivacyBottomSheet.StoryPrivacy(StoryPrivacyBottomSheet.TYPE_SELECTED_CONTACTS, currentAccount, new ArrayList<>()):
+                            new StoryPrivacyBottomSheet.StoryPrivacy(currentAccount, storyItem.privacy);
+                        ActionBarMenuSubItem item = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_view_file, LocaleController.getString(R.string.WhoCanSee), false, resourcesProvider);
+                        item.setSubtext(storyPrivacy.toString());
+                        item.setOnClickListener(v -> {
+                            editPrivacy(storyPrivacy, storyItem);
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                        });
+                        item.setItemHeight(56);
+                    }
+                    addSpeedLayout(popupLayout, false);
+                    if (isSelf || speedControl) {
+                        ActionBarPopupWindow.GapView gap = new ActionBarPopupWindow.GapView(getContext(), resourcesProvider, Theme.key_actionBarDefaultSubmenuSeparator);
+                        gap.setTag(R.id.fit_width_tag, 1);
+                        popupLayout.addView(gap, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8));
+                    }
+
+                    if (!unsupported && !currentStory.isLive && (isBotsPreview() || MessagesController.getInstance(currentAccount).storiesEnabled()) && userCanEditStory) {
+                        editStoryItem = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_edit, getString(isBotsPreview() ? R.string.EditBotPreview : R.string.EditStory), false, resourcesProvider);
+                        editStoryItem.setOnClickListener(v -> {
+                            if (v.getAlpha() < 1) {
+                                AndroidUtilities.shakeViewSpring(v, shiftDp = -shiftDp);
+                                BulletinFactory.of(storyContainer, resourcesProvider).createErrorBulletin(getString(R.string.StoryEditWaitUpload)).show();
+                                return;
+                            }
+                            Activity activity = AndroidUtilities.findActivity(context);
+                            if (activity == null) {
+                                return;
+                            }
+                            edit = true;
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                            Runnable openEdit = () -> {
+                                StoryRecorder editor = StoryRecorder.getInstance(activity, currentAccount);
+                                long time = 0;
+                                if (playerSharedScope != null && playerSharedScope.player != null) {
+                                    time = playerSharedScope.player.currentPosition;
+                                }
+                                StoryEntry entry = MessagesController.getInstance(currentAccount).getStoriesController().getDraftsController().getForEdit(currentStory.storyItem.dialogId, currentStory.storyItem);
+                                if (entry == null || entry.isRepostMessage || entry.file == null || !entry.file.exists()) {
+                                    entry = StoryEntry.fromStoryItem(currentStory.getPath(), currentStory.storyItem);
+                                    entry.editStoryPeerId = dialogId;
+                                }
+                                if (entry != null) {
+                                    entry = entry.copy();
+                                }
+                                if (isBotsPreview()) {
+                                    entry.botId = dialogId;
+                                    entry.editingBotPreview = MessagesController.toInputMedia(currentStory.storyItem.media);
+                                    if (storyViewer.storiesList instanceof StoriesController.BotPreviewsList) {
+                                        StoriesController.BotPreviewsList list = (StoriesController.BotPreviewsList) storyViewer.storiesList;
+                                        entry.botLang = list.lang_code;
+                                    }
+                                }
+                                editor.openEdit(StoryRecorder.SourceView.fromStoryViewer(storyViewer), entry, time, true);
+                                editor.setOnFullyOpenListener(() -> {
+                                    editOpened = true;
+                                    setActive(false);
+                                });
+                                editor.setOnPrepareCloseListener((t, close, sent, did) -> {
+                                    final long start = System.currentTimeMillis();
+                                    if (playerSharedScope.player == null) {
+                                        delegate.setPopupIsVisible(false);
+                                        setActive(true);
+                                        editOpened = false;
+                                        onImageReceiverThumbLoaded = () -> {
+                                            AndroidUtilities.cancelRunOnUIThread(close);
+                                            AndroidUtilities.runOnUIThread(close);
+                                        };
+                                        if (sent) {
+                                            updatePosition();
+                                        }
+                                        AndroidUtilities.runOnUIThread(close, 400);
+                                        return;
+                                    }
+                                    playerSharedScope.firstFrameRendered = playerSharedScope.player.firstFrameRendered = false;
+                                    playerSharedScope.player.setOnReadyListener(() -> {
+                                        AndroidUtilities.cancelRunOnUIThread(close);
+                                        AndroidUtilities.runOnUIThread(close, Math.max(0, 32L - (System.currentTimeMillis() - start)));
+                                    });
+                                    delegate.setPopupIsVisible(false);
+                                    if (muteIconView != null) {
+                                        muteIconView.setAnimation(sharedResources.muteDrawable);
+                                    }
+                                    if (videoDuration > 0 && t > videoDuration - 1400) {
+                                        t = 0L;
+                                    }
+                                    setActive(t, true);
+                                    editOpened = false;
+                                    AndroidUtilities.runOnUIThread(close, 400);
+                                    if (sent) {
+                                        updatePosition();
+                                    }
+                                });
+                            };
+                            if (!delegate.releasePlayer(openEdit)) {
+                                openEdit.run();
+                            }
+                        });
+                        if (storiesController.hasUploadingStories(dialogId) && currentStory.isVideo && !SharedConfig.allowPreparingHevcPlayers()) {
+                            editStoryItem.setAlpha(0.5f);
+                        }
+                    }
+
+                    if (currentStory.storyItem != null && currentStory.isVideo && !currentStory.isLive && (currentStory.storyItem.pinned || isEditBotsPreview())) {
+                        ActionBarMenuSubItem item = ActionBarMenuItem.addItem(popupLayout, R.drawable.menu_cover_stories, getString(R.string.StoryEditCoverMenu), false, resourcesProvider);
+                        item.setOnClickListener(v -> {
+                            File f = currentStory.getPath();
+                            if (f == null || !f.exists()) {
+                                showDownloadAlert();
+                                return;
+                            }
+                            Activity activity = AndroidUtilities.findActivity(context);
+                            if (activity == null) {
+                                return;
+                            }
+                            edit = true;
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                            Runnable openEdit = () -> {
+                                StoryRecorder editor = StoryRecorder.getInstance(activity, currentAccount);
+                                long time = 0;
+                                if (playerSharedScope != null && playerSharedScope.player != null) {
+                                    time = playerSharedScope.player.currentPosition;
+                                }
+                                StoryEntry entry = StoryEntry.fromStoryItem(currentStory.getPath(), currentStory.storyItem);
+                                entry.editStoryPeerId = dialogId;
+                                entry.cover = StoryEntry.getCoverTime(currentStory.storyItem);
+                                if (entry != null) {
+                                    entry = entry.copy();
+                                }
+                                entry.isEditingCover = true;
+                                entry.editingCoverDocument = currentStory.storyItem.media.document;
+                                final TL_stories.StoryItem finalStoryItem = currentStory.storyItem;
+                                entry.updateDocumentRef = whenDone -> {
+                                    if (finalStoryItem instanceof StoriesController.BotPreview && ((StoriesController.BotPreview) finalStoryItem).list != null) {
+                                        StoriesController.BotPreviewsList list = ((StoriesController.BotPreview) finalStoryItem).list;
+                                        list.reload(() -> {
+                                            for (int i = 0; i < list.messageObjects.size(); ++i) {
+                                                MessageObject msg = list.messageObjects.get(i);
+                                                if (msg == null || msg.storyItem == null || msg.storyItem.media == null) continue;
+                                                if (storyItem.media.document != null) {
+                                                    if (msg.storyItem.media.document == null) continue;
+                                                    if (msg.storyItem.media.document.id == storyItem.media.document.id) {
+                                                        whenDone.run(msg.storyItem.media.document);
+                                                        return;
+                                                    }
+                                                }
+                                            }
+                                            whenDone.run(null);
+                                        });
+                                    } else {
+                                        TL_stories.TL_stories_getStoriesByID req = new TL_stories.TL_stories_getStoriesByID();
+                                        req.peer = MessagesController.getInstance(currentAccount).getInputPeer(finalStoryItem.dialogId);
+                                        req.id.add(finalStoryItem.id);
+                                        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
+                                            if (res instanceof TL_stories.TL_stories_stories) {
+                                                TL_stories.TL_stories_stories stories = (TL_stories.TL_stories_stories) res;
+                                                MessagesController.getInstance(currentAccount).putUsers(stories.users, false);
+                                                MessagesController.getInstance(currentAccount).putChats(stories.chats, false);
+                                                for (int i = 0; i < stories.stories.size(); ++i) {
+                                                    if (stories.stories.get(i).id == finalStoryItem.id) {
+                                                        whenDone.run(stories.stories.get(i).media.document);
+                                                        return;
+                                                    }
+                                                }
+                                            }
+                                            whenDone.run(null);
+                                        }));
+                                    }
+                                };
+                                if (isBotsPreview()) {
+                                    entry.botId = dialogId;
+                                    entry.editingBotPreview = MessagesController.toInputMedia(currentStory.storyItem.media);
+                                    if (storyViewer.storiesList instanceof StoriesController.BotPreviewsList) {
+                                        StoriesController.BotPreviewsList list = (StoriesController.BotPreviewsList) storyViewer.storiesList;
+                                        entry.botLang = list.lang_code;
+                                    }
+                                }
+                                editor.openEdit(StoryRecorder.SourceView.fromStoryViewer(storyViewer), entry, time, true);
+                                editor.setOnFullyOpenListener(() -> {
+                                    editOpened = true;
+                                    setActive(false);
+                                });
+                                editor.setOnPrepareCloseListener((t, close, sent, did) -> {
+                                    final long start = System.currentTimeMillis();
+                                    if (playerSharedScope.player == null) {
+                                        delegate.setPopupIsVisible(false);
+                                        setActive(true);
+                                        editOpened = false;
+                                        onImageReceiverThumbLoaded = () -> {
+                                            AndroidUtilities.cancelRunOnUIThread(close);
+                                            AndroidUtilities.runOnUIThread(close);
+                                        };
+                                        if (sent) {
+                                            updatePosition();
+                                        }
+                                        AndroidUtilities.runOnUIThread(close, 400);
+                                        return;
+                                    }
+                                    playerSharedScope.firstFrameRendered = playerSharedScope.player.firstFrameRendered = false;
+                                    playerSharedScope.player.setOnReadyListener(() -> {
+                                        AndroidUtilities.cancelRunOnUIThread(close);
+                                        AndroidUtilities.runOnUIThread(close, Math.max(0, 32L - (System.currentTimeMillis() - start)));
+                                    });
+                                    delegate.setPopupIsVisible(false);
+                                    if (muteIconView != null) {
+                                        muteIconView.setAnimation(sharedResources.muteDrawable);
+                                    }
+                                    if (videoDuration > 0 && t > videoDuration - 1400) {
+                                        t = 0L;
+                                    }
+                                    setActive(t, true);
+                                    editOpened = false;
+                                    AndroidUtilities.runOnUIThread(close, 400);
+                                    if (sent) {
+                                        updatePosition();
+                                    }
+                                });
+                            };
+                            if (!delegate.releasePlayer(openEdit)) {
+                                openEdit.run();
+                            }
+                        });
+                    }
+
+                    if ((isSelf || (isChannel && MessagesController.getInstance(currentAccount).getStoriesController().canEditStories(storyItem.dialogId))) && !currentStory.isLive) {
+                        final boolean pin = !storyItem.pinned;
+                        String title;
+                        if (isSelf) {
+                            title = pin ? getString(R.string.SaveToProfile) : getString(R.string.ArchiveStory);
+                        } else {
+                            title = pin ? getString(R.string.SaveToPosts) : getString(R.string.RemoveFromPosts);
+                        }
+                        ActionBarMenuItem.addItem(popupLayout, pin ? R.drawable.msg_save_story : R.drawable.menu_unsave_story, title, false, resourcesProvider).setOnClickListener(v -> {
+                            ArrayList<TL_stories.StoryItem> storyItems = new ArrayList<>();
+                            storyItems.add(storyItem);
+                            MessagesController.getInstance(currentAccount).getStoriesController().updateStoriesPinned(dialogId, storyItems, pin, success -> {
+                                if (success) {
+                                    storyItem.pinned = pin;
+                                    if (isSelf) {
+                                        BulletinFactory.of(storyContainer, resourcesProvider).createSimpleBulletin(pin ? R.raw.contact_check : R.raw.chats_archived, pin ? getString(R.string.StoryPinnedToProfile) : getString(R.string.StoryArchivedFromProfile)).show();
+                                    } else {
+                                        if (pin) {
+                                            BulletinFactory.of(storyContainer, resourcesProvider).createSimpleBulletin(R.raw.contact_check,
+                                                    getString(R.string.StoryPinnedToPosts),
+                                                    getString(R.string.StoryPinnedToPostsDescription)
+                                            ).show();
+                                        } else {
+                                            BulletinFactory.of(storyContainer, resourcesProvider).createSimpleBulletin(R.raw.chats_archived, getString(R.string.StoryUnpinnedFromPosts)).show();
+                                        }
+                                    }
+                                } else {
+                                    BulletinFactory.of(storyContainer, resourcesProvider).createSimpleBulletin(R.raw.error, getString(R.string.UnknownError)).show();
+                                }
+                            });
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                        });
+                    }
+
+                    addViewStatistics(popupLayout, storyItem);
+
+                    if (!unsupported && !currentStory.isLive) {
+                        final String str = currentStory.isVideo() ? getString(R.string.SaveVideo) : getString(R.string.SaveImage);
+                        ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_gallery, str, false, resourcesProvider).setOnClickListener(v -> {
+                            saveToGallery();
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                        });
+                    }
+
+                    if (!MessagesController.getInstance(currentAccount).premiumFeaturesBlocked() && !currentStory.isLive && !isChannel) {
+                        createStealthModeItem(popupLayout);
+                    }
+
+                    if (isChannel && allowShareLink) {
+                        ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_link, getString(R.string.CopyLink), false, resourcesProvider).setOnClickListener(v -> {
+                            AndroidUtilities.addToClipboard(currentStory.createLink());
+                            onLinkCopied();
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                        });
+                    }
+
+                    if (allowShareLink) {
+                        ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_shareout, getString(R.string.BotShare), false, resourcesProvider).setOnClickListener(v -> {
+                            shareStory(false);
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                        });
+                    }
+                    if (currentStory.storyItem != null && currentStory.storyItem.media instanceof TLRPC.TL_messageMediaVideoStream && LivePlayer.recording != null && LivePlayer.recording.equals(((TLRPC.TL_messageMediaVideoStream) currentStory.storyItem.media).call)) {
+                        final boolean isMuted = LivePlayer.recording != null && LivePlayer.recording.isMuted();
+                        ActionBarMenuSubItem muteItem = ActionBarMenuItem.addItem(popupLayout, isMuted ? R.drawable.msg_voice_unmuted : R.drawable.msg_voice_muted, isMuted ? getString(R.string.Unmute) : getString(R.string.Mute), false, resourcesProvider);
+                        muteItem.setOnClickListener(v -> {
+                            if (LivePlayer.recording != null) {
+                                LivePlayer.recording.setMuted(!isMuted);
+                            }
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                        });
+
+                        ActionBarMenuSubItem rotateItem = ActionBarMenuItem.addItem(popupLayout, R.drawable.menu_camera_retake, getString(R.string.AccDescrSwitchCamera), false, resourcesProvider);
+                        rotateItem.setOnClickListener(v -> {
+                            if (LivePlayer.recording != null) {
+                                LivePlayer.recording.switchCamera();
+                            }
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                        });
+                    }
+
+                    if (currentStory.isLive) {
+                        ActionBarMenuItem.addItem(popupLayout, R.drawable.menu_video_pip, getString(R.string.PipMinimize), false, resourcesProvider).setOnClickListener(v -> {
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                            if (storyViewer != null) {
+                                storyViewer.switchToPip();
+                            }
+                        });
+                    }
+
+                    if (currentStory.isLive && (
+                        dialogId == UserConfig.getInstance(currentAccount).getClientUserId() ||
+                        ChatObject.canManageCalls(MessagesController.getInstance(currentAccount).getChat(-dialogId)) ||
+                        storyViewer.livePlayer != null && currentStory.isThisCall(storyViewer.livePlayer.getCallId()) && storyViewer.livePlayer.isCreator()
+                    )) {
+                        ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_settings_old, getString(R.string.LiveStorySettings), false, resourcesProvider).setOnClickListener(v -> {
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                            StoryPrivacyBottomSheet sheet = new StoryPrivacyBottomSheet(getContext(), 86400, resourcesProvider)
+                                .setLive(true)
+                                .setPeer(MessagesController.getInstance(currentAccount).getInputPeer(dialogId))
+                                .setLiveSettings(true)
+                                .allowCover(false)
+                                .setCount(1)
+                                .isEdit(false)
+                                .set(storyViewer.livePlayer != null && storyViewer.livePlayer.areMessagesEnabled(), currentStory.allowScreenshots(), currentStory.storyItem != null && currentStory.storyItem.pinned, storyViewer.livePlayer == null ? 0 : (int) storyViewer.livePlayer.getSendPaidMessagesStars());
+                            sheet.whenSelectedRules((privacy, allowComments, allowScreenshots, keepInProfile, isRtmpStream, sendAs, pricePerComment, whenDone, cancelled) -> {
+                                if ((currentStory.storyItem != null && currentStory.storyItem.pinned) != keepInProfile) {
+                                    MessagesController.getInstance(currentAccount).getStoriesController().updateStoriesPinned(dialogId, storyItems, keepInProfile, null);
+                                }
+
+                                final TLRPC.InputGroupCall call;
+                                if (currentStory.storyItem != null && currentStory.storyItem.media instanceof TLRPC.TL_messageMediaVideoStream) {
+                                    call = ((TLRPC.TL_messageMediaVideoStream) currentStory.storyItem.media).call;
+                                } else return;
+
+                                final TL_phone.toggleGroupCallSettings req = new TL_phone.toggleGroupCallSettings();
+                                req.call = call;
+                                req.messages_enabled = allowComments;
+                                req.send_paid_messages_stars = (long) pricePerComment;
+                                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
+                                    if (res instanceof TLRPC.Updates) {
+                                        MessagesController.getInstance(currentAccount).processUpdates((TLRPC.Updates) res, false);
+                                    }
+                                    AndroidUtilities.runOnUIThread(() -> {
+                                        sheet.dismiss();
+                                    });
+                                });
+                            }, false);
+                            sheet.show();
+                        });
+                    }
+
+                    if (currentStory.isLive) {
+                        ActionBarMenuSubItem deleteItem = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_remove, getString(R.string.LiveStoryEnd), false, resourcesProvider);
+                        deleteItem.setSelectorColorKey(Theme.key_text_RedBold, .12f);
+                        deleteItem.setColors(resourcesProvider.getColor(Theme.key_text_RedBold), resourcesProvider.getColor(Theme.key_text_RedBold));
+                        deleteItem.setOnClickListener(v -> {
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                            new AlertDialog.Builder(getContext(), resourcesProvider)
+                                .setTitle(getString(R.string.LiveStoryEndAlertTitle))
+                                .setMessage(getString(R.string.LiveStoryEndAlertText))
+                                .setPositiveButton(getString(R.string.LiveStoryEndAlertButton), (di, w) -> {
+                                    if (storyViewer.livePlayer != null) {
+                                        storyViewer.livePlayer.end();
+                                    } else {
+                                        deleteStory();
+                                    }
+                                })
+                                .setNegativeButton(getString(R.string.Cancel), null)
+                                .makeRed(AlertDialog.BUTTON_POSITIVE)
+                                .show();
+                        });
+                    }
+                    if (!currentStory.isLive && (isSelf || MessagesController.getInstance(currentAccount).getStoriesController().canDeleteStory(currentStory.storyItem))) {
+                        ActionBarMenuSubItem deleteItem = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_delete, getString(R.string.Delete), false, resourcesProvider);
+                        deleteItem.setSelectorColorKey(Theme.key_text_RedBold, .12f);
+                        deleteItem.setColors(resourcesProvider.getColor(Theme.key_text_RedBold), resourcesProvider.getColor(Theme.key_text_RedBold));
+                        deleteItem.setOnClickListener(v -> {
+                            deleteStory();
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                        });
+                    }
+                } else {
+//                        ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_mute, LocaleController.getString(R.string.Mute), false, resourcesProvider).setOnClickListener(v -> {
+//                            if (popupMenu != null) {
+//                                popupMenu.dismiss();
+//                            }
+//                        });
+
+                    addSpeedLayout(popupLayout, true);
+
+                    final String key = NotificationsController.getSharedPrefKey(dialogId, 0);
+                    boolean muted = !NotificationsCustomSettingsActivity.areStoriesNotMuted(currentAccount, dialogId);
+                    TLRPC.User user = null;
+                    TLRPC.Chat chat = null;
+                    TLObject object;
+                    if (dialogId > 0) {
+                        object = user = MessagesController.getInstance(currentAccount).getUser(dialogId);
+                    } else {
+                        object = chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+                    }
+                    String name = user == null ? (chat == null ? "" : chat.title) : UserObject.getFirstName(user).trim();
+                    int index = name.indexOf(" ");
+                    if (index > 0) {
+                        name = name.substring(0, index);
+                    }
+                    String finalName = name;
+                    if (!UserObject.isService(dialogId) && !isBotsPreview()) {
+                        if (!muted) {
+                            ActionBarMenuSubItem item = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_mute, getString(R.string.NotificationsStoryMute2), false, resourcesProvider);
+                            item.setOnClickListener(v -> {
+                                MessagesController.getNotificationsSettings(currentAccount).edit().putBoolean("stories_" + key, false).apply();
+                                NotificationsController.getInstance(currentAccount).updateServerNotificationsSettings(dialogId, 0);
+
+                                BulletinFactory.of(storyContainer, resourcesProvider).createUsersBulletin(Arrays.asList(object), AndroidUtilities.replaceTags(LocaleController.formatString("NotificationsStoryMutedHint", R.string.NotificationsStoryMutedHint, finalName))).setTag(2).show();
+                                if (popupMenu != null) {
+                                    popupMenu.dismiss();
+                                }
+                            });
+                            item.setMultiline(false);
+                        } else {
+                            ActionBarMenuSubItem item = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_unmute, getString(R.string.NotificationsStoryUnmute2), false, resourcesProvider);
+                            item.setOnClickListener(v -> {
+                                MessagesController.getNotificationsSettings(currentAccount).edit().putBoolean("stories_" + key, true).apply();
+                                NotificationsController.getInstance(currentAccount).updateServerNotificationsSettings(dialogId, 0);
+                                BulletinFactory.of(storyContainer, resourcesProvider).createUsersBulletin(Arrays.asList(object), AndroidUtilities.replaceTags(LocaleController.formatString("NotificationsStoryUnmutedHint", R.string.NotificationsStoryUnmutedHint, finalName))).setTag(2).show();
+                                if (popupMenu != null) {
+                                    popupMenu.dismiss();
+                                }
+                            });
+                            item.setMultiline(false);
+                        }
+                        MediaDataController.getInstance(currentAccount).loadHints(true);
+                        final boolean fromTopPeer = user != null && !user.contact && MediaDataController.getInstance(currentAccount).containsTopPeer(dialogId);
+                        boolean canShowArchive;
+                        boolean storiesIsHidden;
+                        if (dialogId > 0) {
+                            canShowArchive = user != null && user.contact;
+                            storiesIsHidden = user != null && user.stories_hidden;
+                        } else {
+                            canShowArchive = chat != null && !ChatObject.isNotInChat(chat);
+                            storiesIsHidden = chat != null && chat.stories_hidden;
+                        }
+                        if (fromTopPeer) {
+                            ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_delete, getString(R.string.StoriesRemoveFromRecent), false, resourcesProvider).setOnClickListener(v -> {
+                                MediaDataController.getInstance(currentAccount).removePeer(dialogId);
+                                storiesController.toggleHidden(dialogId, true, false, true);
+                                if (popupMenu != null) {
+                                    popupMenu.dismiss();
+                                }
+                            });
+                        } else if (canShowArchive) {
+                            if (!storiesIsHidden) {
+                                ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_archive, getString(R.string.ArchivePeerStories), false, resourcesProvider).setOnClickListener(v -> {
+                                    toggleArchiveForStory(dialogId);
+                                    if (popupMenu != null) {
+                                        popupMenu.dismiss();
+                                    }
+                                });
+                            } else {
+                                ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_unarchive, getString(R.string.UnarchiveStories), false, resourcesProvider).setOnClickListener(v -> {
+                                    toggleArchiveForStory(dialogId);
+                                    if (popupMenu != null) {
+                                        popupMenu.dismiss();
+                                    }
+                                });
+                            }
+                        }
+                    }
+
+                    if (currentStory.isLive) {
+                        ActionBarMenuItem.addItem(popupLayout, R.drawable.menu_video_pip, getString(R.string.PipMinimize), false, resourcesProvider).setOnClickListener(v -> {
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                            if (storyViewer != null) {
+                                storyViewer.switchToPip();
+                            }
+                        });
+                    }
+
+                    if (!MessagesController.getInstance(currentAccount).premiumFeaturesBlocked() && currentStory.isVideo) {
+                        createQualityItem(popupLayout);
+                    }
+
+                    if (!unsupported && allowShare && !currentStory.isLive) {
+                        if (UserConfig.getInstance(currentAccount).isPremium()) {
+                            ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_gallery, getString(R.string.SaveToGallery), false, resourcesProvider).setOnClickListener(v -> {
+                                saveToGallery();
+                                if (popupMenu != null) {
+                                    popupMenu.dismiss();
+                                }
+                            });
+                        } else if (!MessagesController.getInstance(currentAccount).premiumFeaturesBlocked()) {
+                            Drawable lockIcon = ContextCompat.getDrawable(context, R.drawable.msg_gallery_locked2);
+                            lockIcon.setColorFilter(new PorterDuffColorFilter(ColorUtils.blendARGB(Color.WHITE, Color.BLACK, 0.5f), PorterDuff.Mode.MULTIPLY));
+                            CombinedDrawable combinedDrawable = new CombinedDrawable(
+                                    ContextCompat.getDrawable(context, R.drawable.msg_gallery_locked1),
+                                    lockIcon
+                            ) {
+                                @Override
+                                public void setColorFilter(ColorFilter colorFilter) {
+
+                                }
+                            };
+                            ActionBarMenuSubItem item = ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_gallery, getString(R.string.SaveToGallery), false, resourcesProvider);
+                            item.setIcon(combinedDrawable);
+                            item.setOnClickListener(v -> {
+                                item.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                                BulletinFactory bulletinFactory = BulletinFactory.global();
+                                if (bulletinFactory != null) {
+                                    bulletinFactory.createSimpleBulletin(R.raw.ic_save_to_gallery, AndroidUtilities.replaceSingleTag(
+                                            getString(R.string.SaveStoryToGalleryPremiumHint),
+                                            () -> {
+                                                PremiumFeatureBottomSheet sheet = new PremiumFeatureBottomSheet(storyViewer.fragment, PremiumPreviewFragment.PREMIUM_FEATURE_STORIES, false);
+                                                delegate.showDialog(sheet);
+                                            })).show();
+                                }
+                            });
+                        }
+                    }
+
+                    if (!MessagesController.getInstance(currentAccount).premiumFeaturesBlocked() && !isChannel) {
+                        createStealthModeItem(popupLayout);
+                    }
+                    if (allowShareLink) {
+                        ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_link2, getString(R.string.CopyLink), false, resourcesProvider).setOnClickListener(v -> {
+                            AndroidUtilities.addToClipboard(currentStory.createLink());
+                            onLinkCopied();
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                        });
+                    }
+                    if (allowShareLink) {
+                        ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_shareout, getString(R.string.BotShare), false, resourcesProvider).setOnClickListener(v -> {
+                            shareStory(false);
+                            if (popupMenu != null) {
+                                popupMenu.dismiss();
+                            }
+                        });
+                    }
+
+                    if (currentStory.storyItem != null) {
+                        if (currentStory.storyItem.translated && TextUtils.equals(currentStory.storyItem.translatedLng, TranslateAlert2.getToLanguage())) {
+                            ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_translate, getString(R.string.HideTranslation), false, resourcesProvider).setOnClickListener(v -> {
+                                currentStory.storyItem.translated = false;
+                                MessagesController.getInstance(currentAccount).getStoriesController().getStoriesStorage().updateStoryItem(currentStory.storyItem.dialogId, currentStory.storyItem);
+                                cancelTextSelection();
+                                updatePosition();
+                                if (popupMenu != null) {
+                                    popupMenu.dismiss();
+                                }
+                            });
+                        } else if (MessagesController.getInstance(currentAccount).getTranslateController().canTranslateStory(currentStory.storyItem)) {
+                            ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_translate, getString(R.string.TranslateMessage), false, resourcesProvider).setOnClickListener(v -> {
+                                currentStory.storyItem.translated = true;
+                                cancelTextSelection();
+                                if (delegate != null) {
+                                    delegate.setTranslating(true);
+                                }
+                                MessagesController.getInstance(currentAccount).getStoriesController().getStoriesStorage().updateStoryItem(currentStory.storyItem.dialogId, currentStory.storyItem);
+                                final long start = System.currentTimeMillis();
+                                final Runnable finishTranslate = () -> {
+                                    if (delegate != null) {
+                                        delegate.setTranslating(false);
+                                    }
+                                    PeerStoriesView.this.updatePosition();
+                                    checkBlackoutMode = true;
+                                    storyCaptionView.expand(true);
+                                };
+                                MessagesController.getInstance(currentAccount).getTranslateController().translateStory(currentStory.storyItem, () -> AndroidUtilities.runOnUIThread(finishTranslate, Math.max(0, 500L - (System.currentTimeMillis() - start))));
+                                updatePosition();
+                                checkBlackoutMode = true;
+                                storyCaptionView.expand(true);
+                                if (popupMenu != null) {
+                                    popupMenu.dismiss();
+                                }
+                            });
+                        }
+                    }
+
+                    addViewStatistics(popupLayout, currentStory.storyItem);
+
+                    if (!unsupported) {
+                        if (!UserObject.isService(dialogId) && !isBotsPreview()) {
+                            ActionBarMenuItem.addItem(popupLayout, R.drawable.msg_report, getString(R.string.ReportChat), false, resourcesProvider).setOnClickListener(v -> {
+                                if (storyViewer != null) storyViewer.setOverlayVisible(true);
+                                ReportBottomSheet.openStory(currentAccount, getContext(), currentStory.storyItem, BulletinFactory.of(storyContainer, resourcesProvider), resourcesProvider, status -> {
+                                    if (storyViewer != null) storyViewer.setOverlayVisible(false);
+                                });
+                                if (popupMenu != null) {
+                                    popupMenu.dismiss();
+                                }
+                            });
+                        }
+                    }
+                }
+
+                final boolean hasStickers = currentStory != null && (
+//                        currentStory.uploadingStory != null && currentStory.uploadingStory.entry != null && currentStory.uploadingStory.entry.stickers != null && !currentStory.uploadingStory.entry.stickers.isEmpty() ||
+                    currentStory.storyItem != null && currentStory.storyItem.media != null && (
+                         MessageObject.isDocumentHasAttachedStickers(currentStory.storyItem.media.document) ||
+                         currentStory.storyItem.media.photo != null && currentStory.storyItem.media.photo.has_stickers
+                    )
+                );
+                ArrayList<TLRPC.InputStickerSet> setsFromCaption = getAnimatedEmojiSets(currentStory);
+                final boolean hasEmojis = setsFromCaption != null && !setsFromCaption.isEmpty();
+                if (hasStickers || hasEmojis) {
+                    ActionBarPopupWindow.GapView gap = new ActionBarPopupWindow.GapView(context, resourcesProvider, Theme.key_actionBarDefaultSubmenuSeparator);
+                    gap.setTag(R.id.fit_width_tag, 1);
+                    popupLayout.addView(gap, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8));
+
+                    TLObject obj = currentStory.storyItem.media.document != null ? currentStory.storyItem.media.document : currentStory.storyItem.media.photo;
+                    StoryContainsEmojiButton btn = new StoryContainsEmojiButton(context, currentAccount, obj, currentStory.storyItem, hasStickers, setsFromCaption, resourcesProvider);
+                    btn.setOnClickListener(v -> {
+                        BottomSheet alert = btn.getAlert();
+                        if (alert != null && delegate != null) {
+                            delegate.showDialog(alert);
+                            popupMenu.dismiss();
+                        }
+                    });
+                    btn.setTag(R.id.fit_width_tag, 1);
+                    popupLayout.addView(btn, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+                }
+            }
+
+            @Override
+            protected void onDismissed() {
+                if (!edit && !popupStillVisible[0]) {
+                    AndroidUtilities.runOnUIThread(() -> {
+                        delegate.setPopupIsVisible(false);
+                    });
+                }
+                popupMenu = null;
+                editStoryItem = null;
+            }
+        };
+        popupMenu.show(optionsIconView, 0, -ActionBar.getCurrentActionBarHeight() + AndroidUtilities.dp(6));
     }
 
 
@@ -8552,6 +8516,34 @@ public static void o0(java.lang.Runnable p0) {
         org.telegram.ui.Stories.PeerStoriesView.lambda$openRepostStory$35(p0);
     }
 
+
+
+    public static void T(PeerStoriesView peerStoriesView, BottomSheet sheet, View view) {
+        peerStoriesView.delegate.showDialog(new PremiumFeatureBottomSheet(peerStoriesView.storyViewer.fragment, PremiumPreviewFragment.PREMIUM_FEATURE_STORIES, false));
+        sheet.dismiss();
+    }
+
+    public static void q0(PeerStoriesView peerStoriesView, StoryCaptionView.Panel panel, View view) {
+        if (panel.peerId != null) {
+            Bundle args = new Bundle();
+            if (panel.peerId >= 0) {
+                args.putLong("user_id", panel.peerId);
+            } else {
+                args.putLong("chat_id", -panel.peerId);
+            }
+            if (panel.isRepostMessage && panel.messageId != null) {
+                args.putInt("message_id", panel.messageId);
+                peerStoriesView.storyViewer.presentFragment(new ChatActivity(args));
+            } else {
+                peerStoriesView.storyViewer.presentFragment(new ProfileActivity(args));
+            }
+        } else {
+            BulletinFactory.of(peerStoriesView.storyContainer, peerStoriesView.resourcesProvider)
+                .createSimpleBulletin(R.raw.error, getString(R.string.StoryHidAccount))
+                .setTag(3)
+                .show(true);
+        }
+    }
 
     public static /* synthetic */ void lambda$openRepostStory$35(Runnable runnable) {
         AndroidUtilities.cancelRunOnUIThread(runnable);

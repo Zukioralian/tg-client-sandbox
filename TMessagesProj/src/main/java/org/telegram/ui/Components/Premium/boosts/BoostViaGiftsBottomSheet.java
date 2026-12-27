@@ -281,7 +281,7 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
                                         lastFragment.presentFragment(chatActivity);
                                     }
                                 } else {
-                                    AndroidUtilities.runOnUIThread(() -> NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.boostByChannelCreated, currentChat, true, prepaidGiveaway), 220);
+                                    AndroidUtilities.runOnUIThread(() -> E0(this, prepaidGiveaway), 220);
                                 }
                             }, error -> {
                                 actionBtn.updateLoading(false);
@@ -321,16 +321,7 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
                             dismiss();
                             ChatActivity chatActivity = ChatActivity.of(-currentChat.id);
                             lastFragment.presentFragment(chatActivity);
-                            lastFragment.whenFullyVisible(() -> {
-                                BulletinFactory.of(chatActivity)
-                                .createSimpleBulletin(
-                                    R.raw.stars_send,
-                                    getString(R.string.StarsGiveawaySentPopup),
-                                    AndroidUtilities.replaceTags(formatPluralStringComma("StarsGiveawaySentPopupInfo", (int) option.stars))
-                                )
-                                .setDuration(Bulletin.DURATION_PROLONG)
-                                .show(true);
-                            });
+                            lastFragment.whenFullyVisible(() -> q0(chatActivity, option));
                             if (fireworksOverlay != null) {
                                 fireworksOverlay.start(true);
                             }
@@ -395,6 +386,22 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
         loadOptions();
 
         NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.starGiveawayOptionsLoaded);
+    }
+
+    public static void q0(ChatActivity chatActivity, TL_stars.TL_starsGiveawayOption option) {
+        BulletinFactory.of(chatActivity)
+                .createSimpleBulletin(
+                        R.raw.stars_send,
+                        getString(R.string.StarsGiveawaySentPopup),
+                        AndroidUtilities.replaceTags(formatPluralStringComma("StarsGiveawaySentPopupInfo", (int) option.stars))
+                )
+                .setDuration(Bulletin.DURATION_PROLONG)
+                .show(true);
+    }
+
+    public static void E0(BoostViaGiftsBottomSheet sheet, TL_stories.PrepaidGiveaway prepaidGiveaway) {
+        NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(
+                NotificationCenter.boostByChannelCreated, sheet.currentChat, true, prepaidGiveaway);
     }
 
     @Override

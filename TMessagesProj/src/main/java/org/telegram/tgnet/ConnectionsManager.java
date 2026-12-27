@@ -398,16 +398,7 @@ public class ConnectionsManager extends BaseController {
     }
 
     public int sendRequestTypedAndProcessUpdates(TLMethod<TLRPC.Updates> method, Executor executor, Utilities.Callback2<TLRPC.Updates, TLRPC.TL_error> completionBlock, int dcId, int requestFlags) {
-        return sendRequestTyped(method, null, (result, err) -> {
-            if (result != null) {
-                getMessagesController().processUpdates(result, false);
-            }
-            if (executor != null) {
-                executor.execute(() -> completionBlock.run(result, err));
-            } else {
-                completionBlock.run(result, err);
-            }
-        }, dcId, requestFlags);
+        return sendRequestTyped(method, null, (result, err) -> z(this, executor, completionBlock, result, err), dcId, requestFlags);
     }
 
 
@@ -1776,7 +1767,14 @@ public static void s(org.telegram.tgnet.ConnectionsManager p0, java.lang.Runnabl
     }
 
 
-public static void z(org.telegram.tgnet.ConnectionsManager p0, java.util.concurrent.Executor p1, org.telegram.messenger.Utilities.Callback2 p2, org.telegram.tgnet.TLRPC.Updates p3, org.telegram.tgnet.TLRPC.TL_error p4) {
-        p0.lambda$sendRequestTypedAndProcessUpdates$5(p1, p2, p3, p4);
+public static void z(ConnectionsManager manager, Executor executor, Utilities.Callback2<TLRPC.Updates, TLRPC.TL_error> completionBlock, TLRPC.Updates result, TLRPC.TL_error err) {
+    if (result != null) {
+        manager.getMessagesController().processUpdates(result, false);
     }
+    if (executor != null) {
+        executor.execute(() -> completionBlock.run(result, err));
+    } else {
+        completionBlock.run(result, err);
+    }
+}
 }

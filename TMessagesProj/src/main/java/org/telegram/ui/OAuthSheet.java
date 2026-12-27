@@ -78,7 +78,6 @@ import org.telegram.ui.Opexgram.jb2;
 import org.telegram.ui.Opexgram.k72;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.of4;
-import org.telegram.ui.Opexgram.oo3;
 import org.telegram.ui.Opexgram.ta2;
 import org.telegram.ui.Opexgram.wq2;
 import org.telegram.ui.Opexgram.xb0;
@@ -141,6 +140,10 @@ public class OAuthSheet {
 
     public static void handle(boolean external, int currentAccount, TLRPC.TL_messages_requestUrlAuth request, TLRPC.UrlAuthResult result) {
         handle(external, currentAccount, request, result, null, null, null, false, null);
+    }
+
+    public static int compareAccountLoginTime(Integer a, Integer b) {
+        return Long.compare(UserConfig.getInstance(a).loginTime, UserConfig.getInstance(b).loginTime);
     }
 
     public static void handle(boolean external, int currentAccount, TLRPC.TL_messages_requestUrlAuth request, TLRPC.UrlAuthResult result, String originUrl, TLRPC.UrlAuthResult prevResult, String matchCode, boolean sentPhoneNumber, BotWebViewContainer webView) {
@@ -225,16 +228,7 @@ public class OAuthSheet {
                 accountNumbers.add(a);
             }
         }
-        Collections.sort(accountNumbers, (o1, o2) -> {
-            long l1 = UserConfig.getInstance(o1).loginTime;
-            long l2 = UserConfig.getInstance(o2).loginTime;
-            if (l1 > l2) {
-                return 1;
-            } else if (l1 < l2) {
-                return -1;
-            }
-            return 0;
-        });
+        Collections.sort(accountNumbers, OAuthSheet::compareAccountLoginTime);
 
         final boolean bot = request.peer != null;
         final boolean is_app = r.is_app;

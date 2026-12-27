@@ -2906,6 +2906,39 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
     private boolean onTop = true;
     private float onTopAnimated = 1.0f;
     private ValueAnimator adaptive_animator;
+
+    public static void g(ActionBar bar, SectionsScrollView list) {
+        bar.checkAdaptiveScroll(list);
+    }
+
+    public static void b(ActionBar bar, RecyclerView list) {
+        bar.checkAdaptiveScroll(list);
+    }
+
+    private void checkAdaptiveScroll(View list) {
+        final boolean onTop = !list.canScrollVertically(-1);
+        if (this.onTop == onTop) return;
+        if (adaptive_animator != null) {
+            adaptive_animator.cancel();
+        }
+        this.onTop = onTop;
+        adaptive_animator = ValueAnimator.ofFloat(onTopAnimated, onTop ? 1.0f : 0.0f);
+        adaptive_animator.addUpdateListener(anm -> {
+            onTopAnimated = (float) anm.getAnimatedValue();
+            adaptive_updateColor();
+        });
+        adaptive_animator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                onTopAnimated = onTop ? 1.0f : 0.0f;
+                adaptive_updateColor();
+            }
+        });
+        adaptive_animator.setDuration(320);
+        adaptive_animator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
+        adaptive_animator.start();
+    }
+
     public void setAdaptiveBackground(RecyclerView list) {
         setAdaptiveBackground(list, false, Theme.key_windowBackgroundGray, Theme.key_actionBarDefault);
     }
@@ -2916,27 +2949,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         this.adaptive_topColorKey = topColorKey;
         this.adaptive_lowerColorKey = lowerColorKey;
         this.adaptiveBackgroundStatic = AndroidUtilities.isTablet();
-        final Runnable checkScroll = () -> {
-            final boolean onTop = !list.canScrollVertically(-1);
-            if (ActionBar.this.onTop == onTop) return;
-            if (adaptive_animator != null)
-                adaptive_animator.cancel();
-            adaptive_animator = ValueAnimator.ofFloat(onTopAnimated, (ActionBar.this.onTop = onTop) ? 1.0f : 0.0f);
-            adaptive_animator.addUpdateListener(anm -> {
-                onTopAnimated = (float) anm.getAnimatedValue();
-                adaptive_updateColor();
-            });
-            adaptive_animator.addListener(new AnimatorListenerAdapter() {
-                @Override
-                public void onAnimationEnd(Animator animation) {
-                    onTopAnimated = onTop ? 1.0f : 0.0f;
-                    adaptive_updateColor();
-                }
-            });
-            adaptive_animator.setDuration(320);
-            adaptive_animator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
-            adaptive_animator.start();
-        };
+        final Runnable checkScroll = new org.telegram.ui.Opexgram.m(this, list, (byte) 3);
         list.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
@@ -2961,27 +2974,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         this.adaptive_lowerColorKey = lowerColorKey;
         this.adaptiveBackgroundStatic = AndroidUtilities.isTablet();
         adaptive_updateColor();
-        final Runnable checkScroll = () -> {
-            final boolean onTop = !list.canScrollVertically(-1);
-            if (ActionBar.this.onTop == onTop) return;
-            if (adaptive_animator != null)
-                adaptive_animator.cancel();
-            adaptive_animator = ValueAnimator.ofFloat(onTopAnimated, (ActionBar.this.onTop = onTop) ? 1.0f : 0.0f);
-            adaptive_animator.addUpdateListener(anm -> {
-                onTopAnimated = (float) anm.getAnimatedValue();
-                adaptive_updateColor();
-            });
-            adaptive_animator.addListener(new AnimatorListenerAdapter() {
-                @Override
-                public void onAnimationEnd(Animator animation) {
-                    onTopAnimated = onTop ? 1.0f : 0.0f;
-                    adaptive_updateColor();
-                }
-            });
-            adaptive_animator.setDuration(320);
-            adaptive_animator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
-            adaptive_animator.start();
-        };
+        final Runnable checkScroll = new org.telegram.ui.Opexgram.m(this, list, (byte) 2);
         list.onScroll(checkScroll);
         if (this.adaptiveBackground) {
             checkScroll.run();

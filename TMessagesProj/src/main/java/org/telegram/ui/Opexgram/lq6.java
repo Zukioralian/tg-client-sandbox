@@ -29,13 +29,11 @@ public abstract class lq6 {
             a = new pq6();
         } else if (i >= 26) {
             a = new oq6();
+        } else if (i >= 24 && nq6.c != null) {
+            a = new nq6();
         } else {
             if (i >= 24) {
-                if (nq6.c == null) {
-                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
-                } else {
-                    a = new nq6();
-                }
+                Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
             }
             a = new mq6();
         }

@@ -1879,8 +1879,7 @@ public class FilterTabsView extends FrameLayout {
                 }
             }
             MessagesController.getInstance(UserConfig.selectedAccount).lockFiltersInternal();
-            ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) -> {
-            });
+            ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, FilterTabsView::d);
             orderChanged = false;
         }
     }
@@ -2236,6 +2235,6 @@ public static void a(org.telegram.ui.Components.FilterTabsView.TouchHelperCallba
 
 
 public static void d(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
-        org.telegram.ui.Components.FilterTabsView.lambda$setIsEditing$4(p0, p1);
+        // The original callback ignores the response.
     }
 }

@@ -236,6 +236,10 @@ public class ArchivedStickersActivity extends BaseFragment implements Notificati
         getConnectionsManager().bindRequestToGuid(reqId, classGuid);
     }
 
+    public static void h(ArchivedStickersActivity activity, TLRPC.TL_messages_archivedStickers res) {
+        activity.lambda$processResponse$3(res);
+    }
+
     private void processResponse(TLRPC.TL_messages_archivedStickers res) {
         if (!isInTransition) {
             int added = 0;
@@ -256,7 +260,7 @@ public class ArchivedStickersActivity extends BaseFragment implements Notificati
                 listAdapter.notifyDataSetChanged();
             }
         } else {
-            doOnTransitionEnd = () -> processResponse(res);
+            doOnTransitionEnd = new org.telegram.ui.Opexgram.m(this, res, (byte) 7);
         }
     }
 
@@ -471,43 +475,17 @@ public class ArchivedStickersActivity extends BaseFragment implements Notificati
     }
 
 
-        public /* synthetic */ void lambda$getStickers$1(TLRPC.TL_error tL_error, TLObject tLObject) {
+    public /* synthetic */ void lambda$getStickers$1(TLRPC.TL_error tL_error, TLObject tLObject) {
         if (tL_error == null) {
             lambda$processResponse$3((TLRPC.TL_messages_archivedStickers) tLObject);
         }
     }
 
-
-        public void lambda$processResponse$3(TLRPC.TL_messages_archivedStickers tL_messages_archivedStickers) {
-        if (this.isInTransition) {
-            this.doOnTransitionEnd = new org.telegram.ui.Opexgram.m(this, tL_messages_archivedStickers, (byte) 7);
+    public void lambda$processResponse$3(TLRPC.TL_messages_archivedStickers res) {
+        if (isInTransition) {
+            doOnTransitionEnd = new org.telegram.ui.Opexgram.m(this, res, (byte) 7);
             return;
         }
-        ArrayList<TLRPC.StickerSetCovered> arrayList = tL_messages_archivedStickers.sets;
-        int size = arrayList.size();
-        int i = 0;
-        int i2 = 0;
-        while (i2 < size) {
-            TLRPC.StickerSetCovered stickerSetCovered = arrayList.get(i2);
-            i2++;
-            TLRPC.StickerSetCovered stickerSetCovered2 = stickerSetCovered;
-            if (!this.loadedSets.contains(Long.valueOf(stickerSetCovered2.set.id))) {
-                this.loadedSets.add(Long.valueOf(stickerSetCovered2.set.id));
-                this.sets.add(stickerSetCovered2);
-                i++;
-            }
-        }
-        this.endReached = i <= 0;
-        this.loadingStickers = false;
-        this.firstLoaded = true;
-        EmptyTextProgressView emptyTextProgressView = this.emptyView;
-        if (emptyTextProgressView != null) {
-            emptyTextProgressView.showTextView();
-        }
-        updateRows();
-        ListAdapter listAdapter = this.listAdapter;
-        if (listAdapter != null) {
-            listAdapter.notifyDataSetChanged();
-        }
+        processResponse(res);
     }
 }

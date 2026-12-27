@@ -8,7 +8,7 @@ import org.telegram.ui.CacheControlActivity;
 import org.telegram.ui.ChatActivity;
 import org.telegram.ui.Components.Premium.boosts.BoostRepository;
 import org.telegram.ui.Gifts.ResaleGiftsFragment;
-import org.telegram.ui.LoginActivity;
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.NewsTranslator;
 import org.telegram.ui.Stories.StoriesStorage;
 import org.telegram.ui.Stories.recorder.StoryRecorder;
@@ -58,10 +58,10 @@ public final /* synthetic */ class dz implements Runnable {
                 ChatActivity.F7(callback);
                 break;
             case 10:
-                LoginActivity.LoginPayView.G(callback);
+                AndroidUtilities.runOnUIThread(new dz(callback, (byte) 11));
                 break;
             case 11:
-                LoginActivity.LoginPayView.H(callback);
+                callback.run("CANCELLED");
                 break;
             case 12:
                 MediaDataController.lambda$loadStickers$98(callback);

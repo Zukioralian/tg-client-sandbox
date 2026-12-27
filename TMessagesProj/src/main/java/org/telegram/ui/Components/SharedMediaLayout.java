@@ -7574,6 +7574,20 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         }
     }
 
+    public static void R(SharedMediaLayout layout, TL_stories.StoryItem storyItem, ItemOptions options) {
+        layout.createAlbumForStory(storyItem, options);
+    }
+
+    private void createAlbumForStory(TL_stories.StoryItem storyItem, ItemOptions options) {
+        AlertsCreator.createStoriesAlbumEnterNameForCreate(getContext(), null, resourcesProvider, name -> {
+            getStoriesController().createAlbum(dialog_id, name, album -> {
+                getStoriesController().addStoryToAlbum(dialog_id, album.album_id, storyItem);
+                onStoryAlbumCreate(album);
+            });
+        });
+        options.dismiss();
+    }
+
     private boolean onItemLongClick(MessageObject item, View view, int a) {
         return onItemLongClick(item, view, a, true);
     }
@@ -7607,15 +7621,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             ItemOptions oi = options.makeSwipeback();
             oi.add(R.drawable.ic_ab_back, getString(R.string.Back), options::closeSwipeback);
             oi.addGap();
-            ItemOptions.addAlbumsItemOptions(oi, getStoriesController().getStoryAlbumsList(dialog_id), albumsSet, true, () -> {
-                AlertsCreator.createStoriesAlbumEnterNameForCreate(getContext(), null, resourcesProvider, name -> {
-                    getStoriesController().createAlbum(dialog_id, name, album -> {
-                        getStoriesController().addStoryToAlbum(dialog_id, album.album_id, storyItem);
-                        onStoryAlbumCreate(album);
-                    });
-                });
-                options.dismiss();
-            }, (b) -> {
+            ItemOptions.addAlbumsItemOptions(oi, getStoriesController().getStoryAlbumsList(dialog_id), albumsSet, true, () -> createAlbumForStory(storyItem, options), (b) -> {
                 final boolean add = albumsSet.contains(b.album_id);
                 final String bulletin;
                 if (add) {
@@ -9374,70 +9380,76 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     if (currentType == 1 || currentType == 4) {
                         final ArrayList<MessageObject> copy = new ArrayList<>(sharedMediaData[currentType].messages);
                         searchesInProgress++;
-                        Utilities.searchQueue.postRunnable(() -> {
-                            String search1 = query.trim().toLowerCase();
-                            if (search1.length() == 0) {
-                                updateSearchResults(new ArrayList<>());
-                                return;
-                            }
-                            String search2 = LocaleController.getInstance().getTranslitString(search1);
-                            if (search1.equals(search2) || search2.length() == 0) {
-                                search2 = null;
-                            }
-                            String[] search = new String[1 + (search2 != null ? 1 : 0)];
-                            search[0] = search1;
-                            if (search2 != null) {
-                                search[1] = search2;
-                            }
-
-                            ArrayList<MessageObject> resultArray = new ArrayList<>();
-
-                            for (int a = 0; a < copy.size(); a++) {
-                                MessageObject messageObject = copy.get(a);
-                                for (int b = 0; b < search.length; b++) {
-                                    String q = search[b];
-                                    String name = messageObject.getDocumentName();
-                                    if (name == null || name.length() == 0) {
-                                        continue;
-                                    }
-                                    name = name.toLowerCase();
-                                    if (name.contains(q)) {
-                                        resultArray.add(messageObject);
-                                        break;
-                                    }
-                                    if (currentType == 4) {
-                                        TLRPC.Document document;
-                                        if (messageObject.type == MessageObject.TYPE_TEXT) {
-                                            document = MessageObject.getMedia(messageObject.messageOwner).webpage.document;
-                                        } else {
-                                            document = MessageObject.getMedia(messageObject.messageOwner).document;
-                                        }
-                                        boolean ok = false;
-                                        for (int c = 0; c < document.attributes.size(); c++) {
-                                            TLRPC.DocumentAttribute attribute = document.attributes.get(c);
-                                            if (attribute instanceof TLRPC.TL_documentAttributeAudio) {
-                                                if (attribute.performer != null) {
-                                                    ok = attribute.performer.toLowerCase().contains(q);
-                                                }
-                                                if (!ok && attribute.title != null) {
-                                                    ok = attribute.title.toLowerCase().contains(q);
-                                                }
-                                                break;
-                                            }
-                                        }
-                                        if (ok) {
-                                            resultArray.add(messageObject);
-                                            break;
-                                        }
-                                    }
-                                }
-                            }
-
-                            updateSearchResults(resultArray);
-                        });
+                        Utilities.searchQueue.postRunnable(() -> searchDocuments(query, copy));
                     }
                 }, 300);
             }
+        }
+
+        public static void e(MediaSearchAdapter adapter, String query, ArrayList<MessageObject> documents) {
+            adapter.searchDocuments(query, documents);
+        }
+
+        private void searchDocuments(String query, ArrayList<MessageObject> copy) {
+            String search1 = query.trim().toLowerCase();
+            if (search1.length() == 0) {
+                updateSearchResults(new ArrayList<>());
+                return;
+            }
+            String search2 = LocaleController.getInstance().getTranslitString(search1);
+            if (search1.equals(search2) || search2.length() == 0) {
+                search2 = null;
+            }
+            String[] search = new String[1 + (search2 != null ? 1 : 0)];
+            search[0] = search1;
+            if (search2 != null) {
+                search[1] = search2;
+            }
+
+            ArrayList<MessageObject> resultArray = new ArrayList<>();
+
+            for (int a = 0; a < copy.size(); a++) {
+                MessageObject messageObject = copy.get(a);
+                for (int b = 0; b < search.length; b++) {
+                    String q = search[b];
+                    String name = messageObject.getDocumentName();
+                    if (name == null || name.length() == 0) {
+                        continue;
+                    }
+                    name = name.toLowerCase();
+                    if (name.contains(q)) {
+                        resultArray.add(messageObject);
+                        break;
+                    }
+                    if (currentType == 4) {
+                        TLRPC.Document document;
+                        if (messageObject.type == MessageObject.TYPE_TEXT) {
+                            document = MessageObject.getMedia(messageObject.messageOwner).webpage.document;
+                        } else {
+                            document = MessageObject.getMedia(messageObject.messageOwner).document;
+                        }
+                        boolean ok = false;
+                        for (int c = 0; c < document.attributes.size(); c++) {
+                            TLRPC.DocumentAttribute attribute = document.attributes.get(c);
+                            if (attribute instanceof TLRPC.TL_documentAttributeAudio) {
+                                if (attribute.performer != null) {
+                                    ok = attribute.performer.toLowerCase().contains(q);
+                                }
+                                if (!ok && attribute.title != null) {
+                                    ok = attribute.title.toLowerCase().contains(q);
+                                }
+                                break;
+                            }
+                        }
+                        if (ok) {
+                            resultArray.add(messageObject);
+                            break;
+                        }
+                    }
+                }
+            }
+
+            updateSearchResults(resultArray);
         }
 
         private void updateSearchResults(final ArrayList<MessageObject> documents) {
@@ -12722,35 +12734,41 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         }
 
         final String link = "https://" + MessagesController.getInstance(fragment.getCurrentAccount()).linkPrefix + "/"+ username + "/a/" + albumId;
-        options.add(R.drawable.media_share, getString(R.string.StoriesAlbumMenuShareLink), false, true, () -> {
-            ShareAlert alert = new ShareAlert(getContext(), null, link, false, link, false, resourcesProvider) {
-                @Override
-                protected void onSend(androidx.collection.LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
-                    AndroidUtilities.runOnUIThread(() -> {
-                        UndoView undoView;
-                        if (fragment instanceof ChatActivity) {
-                            undoView = ((ChatActivity) fragment).getUndoView();
-                        } else if (fragment instanceof ProfileActivity) {
-                            undoView = ((ProfileActivity) fragment).getUndoView();
+        options.add(R.drawable.media_share, getString(R.string.StoriesAlbumMenuShareLink), false, true, () -> shareStoryAlbum(link, fragment));
+    }
+
+    public static void t(SharedMediaLayout layout, String link, BaseFragment fragment) {
+        layout.shareStoryAlbum(link, fragment);
+    }
+
+    private void shareStoryAlbum(String link, BaseFragment fragment) {
+        ShareAlert alert = new ShareAlert(getContext(), null, link, false, link, false, resourcesProvider) {
+            @Override
+            protected void onSend(androidx.collection.LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
+                AndroidUtilities.runOnUIThread(() -> {
+                    UndoView undoView;
+                    if (fragment instanceof ChatActivity) {
+                        undoView = ((ChatActivity) fragment).getUndoView();
+                    } else if (fragment instanceof ProfileActivity) {
+                        undoView = ((ProfileActivity) fragment).getUndoView();
+                    } else {
+                        undoView = null;
+                    }
+                    if (undoView != null) {
+                        if (dids.size() == 1) {
+                            undoView.showWithAction(dids.valueAt(0).id, UndoView.ACTION_FWD_MESSAGES, count);
                         } else {
-                            undoView = null;
+                            undoView.showWithAction(0, UndoView.ACTION_FWD_MESSAGES, count, dids.size(), null, null);
                         }
-                        if (undoView != null) {
-                            if (dids.size() == 1) {
-                                undoView.showWithAction(dids.valueAt(0).id, UndoView.ACTION_FWD_MESSAGES, count);
-                            } else {
-                                undoView.showWithAction(0, UndoView.ACTION_FWD_MESSAGES, count, dids.size(), null, null);
-                            }
-                        }
-                    }, 100);
-                }
-            };
-            if (fragment != null) {
-                fragment.showDialog(alert);
-            } else {
-                alert.show();
+                    }
+                }, 100);
             }
-        });
+        };
+        if (fragment != null) {
+            fragment.showDialog(alert);
+        } else {
+            alert.show();
+        }
     }
 
     private void onStoryAlbumCreate(StoriesController.StoryAlbum album) {

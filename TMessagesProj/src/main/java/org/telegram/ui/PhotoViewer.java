@@ -14218,6 +14218,10 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         }
     }
 
+    public static int comparePhotoIds(MessageObject a, MessageObject b) {
+        return a.getId() - b.getId();
+    }
+
     private void onPhotoShow(final MessageObject messageObject, final TLRPC.FileLocation fileLocation, ImageLocation imageLocation, ImageLocation videoLocation, final ArrayList<MessageObject> messages, final ArrayList<SecureDocument> documents, final List<Object> photos, int index, final PlaceProviderObject object) {
         classGuid = ConnectionsManager.generateClassGuid();
         customTitle = null;
@@ -14746,7 +14750,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                             imagesArr.add(msg);
                             imagesByIds[0].put(msg.getId(), msg);
                         }
-                        Collections.sort(imagesArr, (a, b) -> a.getId() - b.getId());
+                        Collections.sort(imagesArr, PhotoViewer::comparePhotoIds);
                         currentIndex = -1;
                         for (int i = 0; i < imagesArr.size(); ++i) {
                             if (imagesArr.get(i) == currentMessageObject || imagesArr.get(i).getId() == currentMessageObject.getId()) {

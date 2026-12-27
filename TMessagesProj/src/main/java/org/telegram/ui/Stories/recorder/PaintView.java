@@ -212,7 +212,7 @@ import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 import org.telegram.messenger.R.style;
-import org.telegram.ui.Opexgram.wz;
+
 
 public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPaintView, PaintToolsView.Delegate, EntityView.EntityViewDelegate, PaintTextOptionsView.Delegate, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, StoryRecorder.Touchable {
 
@@ -1108,77 +1108,7 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
         doneButton = new PaintDoneView(context);
         doneButton.setPadding(dp(8), dp(8), dp(8), dp(8));
         doneButton.setBackground(Theme.createSelectorDrawable(Theme.ACTION_BAR_WHITE_SELECTOR_COLOR));
-        doneButton.setOnClickListener(v -> {
-            if (isColorListShown) {
-                colorPickerBottomSheet = new ColorPickerBottomSheet(context, this.resourcesProvider);
-                colorPickerBottomSheet.setColor(colorSwatch.color).setPipetteDelegate(new ColorPickerBottomSheet.PipetteDelegate() {
-                    private boolean hasPipette;
-
-                    @Override
-                    public void onStartColorPipette() {
-                        hasPipette = true;
-                    }
-
-                    @Override
-                    public void onStopColorPipette() {
-                        hasPipette = false;
-                    }
-
-                    @Override
-                    public ViewGroup getContainerView() {
-                        return pipetteContainerLayout;
-                    }
-
-                    @Override
-                    public View getSnapshotDrawingView() {
-                        return PaintView.this;
-                    }
-
-                    @Override
-                    public void onDrawImageOverCanvas(Bitmap bitmap, Canvas canvas) {
-                        Matrix matrix = renderView.getMatrix();
-                        canvas.save();
-                        canvas.translate(renderView.getX(), renderView.getY());
-                        canvas.concat(matrix);
-                        canvas.scale(renderView.getWidth() / (float) originalBitmap.getWidth(), renderView.getHeight() / (float) originalBitmap.getHeight(), 0, 0);
-                        canvas.drawBitmap(originalBitmap, 0, 0, null);
-                        canvas.restore();
-                    }
-
-                    @Override
-                    public boolean isPipetteVisible() {
-                        return hasPipette;
-                    }
-
-                    @Override
-                    public boolean isPipetteAvailable() {
-                        // TODO: Get bitmap from VideoPlayer to support videos
-                        return originalBitmap != null;
-                    }
-
-                    @Override
-                    public void onColorSelected(int color) {
-                        showColorList(false);
-
-                        palette.selectColor(color);
-                        palette.saveColors();
-                        setNewColor(color);
-                        colorsListView.setSelectedColorIndex(palette.getCurrentColorPosition());
-                        colorsListView.getAdapter().notifyDataSetChanged();
-                    }
-                }).setColorListener(color -> {
-                    palette.selectColor(color);
-                    palette.saveColors();
-                    setNewColor(color);
-                    colorsListView.setSelectedColorIndex(palette.getCurrentColorPosition());
-                    colorPickerBottomSheet = null;
-                }).show();
-                return;
-            }
-            if (onDoneButtonClickedListener != null) {
-                onDoneButtonClickedListener.run();
-            }
-        });
+        doneButton.setOnClickListener(new y5(this, context, originalBitmap, palette, (byte) 12));
         bottomLayout.addView(doneButton, LayoutHelper.createFrame(32, 32, Gravity.BOTTOM | Gravity.RIGHT, 0, 0, 12, 4));
 
         weightChooserView = new PaintWeightChooserView(context);
@@ -4371,26 +4301,11 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
                 parent.addView(editView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 44));
             } else if (entityView instanceof LocationView) {
                 TextView editView = createActionLayoutButton(1, getString(R.string.PaintEdit));
-                editView.setOnClickListener(v -> {
-                    selectEntity(null);
-                    showLocationAlert((LocationView) entityView, (location, area) -> {
-                        ((LocationView) entityView).setLocation(currentAccount, location, area);
-                        appearAnimation(entityView);
-                    });
-                    if (popupWindow != null && popupWindow.isShowing()) {
-                        popupWindow.dismiss(true);
-                    }
-                });
+                editView.setOnClickListener(new v84(this, (LocationView) entityView, (byte) 2));
                 parent.addView(editView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 44));
             } else if (entityView instanceof LinkView) {
                 TextView editView = createActionLayoutButton(1, getString(R.string.PaintEdit));
-                editView.setOnClickListener(v -> {
-                    selectEntity(null);
-                    showLinkAlert((LinkView) entityView);
-                    if (popupWindow != null && popupWindow.isShowing()) {
-                        popupWindow.dismiss(true);
-                    }
-                });
+                editView.setOnClickListener(new v84(this, (LinkView) entityView, (byte) 3));
                 parent.addView(editView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 44));
             }
 
@@ -4427,15 +4342,7 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
             if (entityView instanceof PhotoView && ((PhotoView) entityView).hasSegmentedImage()) {
                 PhotoView photoView = (PhotoView) entityView;
                 TextView cutView = createActionLayoutButton(5, getString(photoView.isSegmented() ? R.string.SegmentationUndoCutOut : R.string.SegmentationCutOut));
-                cutView.setOnClickListener(v -> {
-                    photoView.toggleSegmented(true);
-                    if (photoView.isSegmented()) {
-                        onSwitchSegmentedAnimation(photoView);
-                    }
-                    if (popupWindow != null && popupWindow.isShowing()) {
-                        popupWindow.dismiss(true);
-                    }
-                });
+                cutView.setOnClickListener(new v84(this, photoView, (byte) 4));
                 parent.addView(cutView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, 44));
                 photoView.highlightSegmented();
             }
@@ -5831,7 +5738,33 @@ public static void J() {
         return Boolean.TRUE;
     }
 
-        public /* synthetic */ void lambda$showMenuForEntity$50(EntityView entityView, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
+    public static void F0(PaintView paintView, LocationView locationView, View view) {
+        paintView.selectEntity(null);
+        paintView.showLocationAlert(locationView, (location, area) -> paintView.lambda$showMenuForEntity$50(locationView, location, area));
+        paintView.dismissEntityMenu();
+    }
+
+    public static void c0(PaintView paintView, LinkView linkView, View view) {
+        paintView.selectEntity(null);
+        paintView.showLinkAlert(linkView);
+        paintView.dismissEntityMenu();
+    }
+
+    public static void q0(PaintView paintView, PhotoView photoView, View view) {
+        photoView.toggleSegmented(true);
+        if (photoView.isSegmented()) {
+            paintView.onSwitchSegmentedAnimation(photoView);
+        }
+        paintView.dismissEntityMenu();
+    }
+
+    private void dismissEntityMenu() {
+        if (popupWindow != null && popupWindow.isShowing()) {
+            popupWindow.dismiss(true);
+        }
+    }
+
+    public /* synthetic */ void lambda$showMenuForEntity$50(EntityView entityView, TLRPC.MessageMedia messageMedia, TL_stories.MediaArea mediaArea) {
         ((LocationView) entityView).setLocation(this.currentAccount, messageMedia, mediaArea);
         appearAnimation(entityView);
     }
@@ -6004,69 +5937,77 @@ public static void L(org.telegram.ui.Stories.recorder.PaintView p0, org.telegram
     }
 
 
-    public /* synthetic */ void lambda$new$12(Context context, final Bitmap bitmap, final PersistColorPalette persistColorPalette, View view) {
-        if (this.isColorListShown) {
-            ColorPickerBottomSheet colorPickerBottomSheet = new ColorPickerBottomSheet(context, this.resourcesProvider);
-            this.colorPickerBottomSheet = colorPickerBottomSheet;
-            colorPickerBottomSheet.setColor(this.colorSwatch.color).setPipetteDelegate(new ColorPickerBottomSheet.PipetteDelegate() { // from class: org.telegram.ui.Stories.recorder.PaintView.12
+    public /* synthetic */ void lambda$new$11(PersistColorPalette palette, Integer color) {
+        palette.selectColor(color);
+        palette.saveColors();
+        setNewColor(color);
+        colorsListView.setSelectedColorIndex(palette.getCurrentColorPosition());
+        colorPickerBottomSheet = null;
+    }
+
+    public /* synthetic */ void lambda$new$12(Context context, Bitmap originalBitmap, PersistColorPalette palette, View view) {
+        if (isColorListShown) {
+            colorPickerBottomSheet = new ColorPickerBottomSheet(context, this.resourcesProvider);
+            colorPickerBottomSheet.setColor(colorSwatch.color).setPipetteDelegate(new ColorPickerBottomSheet.PipetteDelegate() {
                 private boolean hasPipette;
 
-                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
-                public ViewGroup getContainerView() {
-                    return PaintView.this.pipetteContainerLayout;
+                @Override
+                public void onStartColorPipette() {
+                    hasPipette = true;
                 }
 
-                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
+                @Override
+                public void onStopColorPipette() {
+                    hasPipette = false;
+                }
+
+                @Override
+                public ViewGroup getContainerView() {
+                    return pipetteContainerLayout;
+                }
+
+                @Override
                 public View getSnapshotDrawingView() {
                     return PaintView.this;
                 }
 
-                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
-                public boolean isPipetteAvailable() {
-                    return bitmap != null;
-                }
-
-                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
-                public boolean isPipetteVisible() {
-                    return this.hasPipette;
-                }
-
-                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
-                public void onColorSelected(int i) {
-                    PaintView.this.showColorList(false);
-                    persistColorPalette.selectColor(i);
-                    persistColorPalette.saveColors();
-                    PaintView.this.setNewColor(i);
-                    PaintView.this.colorsListView.setSelectedColorIndex(persistColorPalette.getCurrentColorPosition());
-                    PaintView.this.colorsListView.getAdapter().notifyDataSetChanged();
-                }
-
-                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
-                public void onDrawImageOverCanvas(Bitmap bitmap2, Canvas canvas) {
-                    Matrix matrix = PaintView.this.renderView.getMatrix();
+                @Override
+                public void onDrawImageOverCanvas(Bitmap bitmap, Canvas canvas) {
+                    Matrix matrix = renderView.getMatrix();
                     canvas.save();
-                    canvas.translate(PaintView.this.renderView.getX(), PaintView.this.renderView.getY());
+                    canvas.translate(renderView.getX(), renderView.getY());
                     canvas.concat(matrix);
-                    canvas.scale(PaintView.this.renderView.getWidth() / bitmap.getWidth(), PaintView.this.renderView.getHeight() / bitmap.getHeight(), 0.0f, 0.0f);
-                    canvas.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+                    canvas.scale(renderView.getWidth() / (float) originalBitmap.getWidth(), renderView.getHeight() / (float) originalBitmap.getHeight(), 0, 0);
+                    canvas.drawBitmap(originalBitmap, 0, 0, null);
                     canvas.restore();
                 }
 
-                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
-                public void onStartColorPipette() {
-                    this.hasPipette = true;
+                @Override
+                public boolean isPipetteVisible() {
+                    return hasPipette;
                 }
 
-                @Override // org.telegram.ui.Components.Paint.ColorPickerBottomSheet.PipetteDelegate
-                public void onStopColorPipette() {
-                    this.hasPipette = false;
+                @Override
+                public boolean isPipetteAvailable() {
+                    // TODO: Get bitmap from VideoPlayer to support videos
+                    return originalBitmap != null;
                 }
-            }).setColorListener(new wz(this, persistColorPalette, (byte) 2)).show();
-        } else {
-            Runnable runnable = this.onDoneButtonClickedListener;
-            if (runnable != null) {
-                runnable.run();
-            }
+
+                @Override
+                public void onColorSelected(int color) {
+                    showColorList(false);
+
+                    palette.selectColor(color);
+                    palette.saveColors();
+                    setNewColor(color);
+                    colorsListView.setSelectedColorIndex(palette.getCurrentColorPosition());
+                    colorsListView.getAdapter().notifyDataSetChanged();
+                }
+            }).setColorListener(color -> lambda$new$11(palette, color)).show();
+            return;
+        }
+        if (onDoneButtonClickedListener != null) {
+            onDoneButtonClickedListener.run();
         }
     }
 }

@@ -7,7 +7,6 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Components.Premium.GLIcon.DiamondSurfaceView;
 import org.telegram.ui.Gifts.OnchainGiftOffers;
 import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.LoginActivity;
 import org.telegram.ui.Stories.PeerStoriesView;
 import org.telegram.ui.Stories.StoriesController;
 
@@ -41,7 +40,7 @@ public final /* synthetic */ class a01 implements Runnable {
                 LaunchActivity.D(runnable);
                 break;
             case 5:
-                LoginActivity.LoginPayView.a(runnable);
+                runnable.run();
                 break;
             case 6:
                 MessagesController.lambda$unblockPeer$121(runnable);

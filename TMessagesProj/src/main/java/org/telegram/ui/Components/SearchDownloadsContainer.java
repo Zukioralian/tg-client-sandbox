@@ -182,24 +182,7 @@ public class SearchDownloadsContainer extends FrameLayout implements Notificatio
                 cell.didPressedButton();
             }
         });
-        recyclerListView.setOnItemLongClickListener((view, position) -> {
-            MessageObject messageObject = adapter.getMessage(position);
-            if (messageObject != null) {
-                if (!uiCallback.actionModeShowing()) {
-                    uiCallback.showActionMode();
-                    adapter.notifyItemRangeChanged(0, adapter.getItemCount());
-                }
-                if (uiCallback.actionModeShowing()) {
-                    uiCallback.toggleItemSelection(messageObject, view, 0);
-                    if (!uiCallback.actionModeShowing()) {
-                        adapter.notifyItemRangeChanged(0, adapter.getItemCount());
-                    }
-                    messageHashIdTmp.set(messageObject.getId(), messageObject.getDialogId());
-                }
-                return true;
-            }
-            return false;
-        });
+        recyclerListView.setOnItemLongClickListener(this::onDownloadLongClick);
         itemsEnterAnimator = new RecyclerItemsEnterAnimator(recyclerListView, true);
 
 
@@ -212,6 +195,25 @@ public class SearchDownloadsContainer extends FrameLayout implements Notificatio
         recyclerListView.setEmptyView(emptyView);
 
         FileLoader.getInstance(currentAccount).getCurrentLoadingFiles(currentLoadingFiles);
+    }
+
+    private boolean onDownloadLongClick(View view, int position) {
+        MessageObject messageObject = adapter.getMessage(position);
+        if (messageObject == null) {
+            return false;
+        }
+        if (!uiCallback.actionModeShowing()) {
+            uiCallback.showActionMode();
+            adapter.notifyItemRangeChanged(0, adapter.getItemCount());
+        }
+        if (uiCallback.actionModeShowing()) {
+            uiCallback.toggleItemSelection(messageObject, view, 0);
+            if (!uiCallback.actionModeShowing()) {
+                adapter.notifyItemRangeChanged(0, adapter.getItemCount());
+            }
+            messageHashIdTmp.set(messageObject.getId(), messageObject.getDialogId());
+        }
+        return true;
     }
 
     public void setPagesPaddings(int top, int bottom) {
@@ -270,17 +272,23 @@ public class SearchDownloadsContainer extends FrameLayout implements Notificatio
                 }
             }
 
-            AndroidUtilities.runOnUIThread(() -> {
-                for (int i = 0; i < moveToRecent.size(); i++) {
-                    DownloadController.getInstance(currentAccount).onDownloadComplete(moveToRecent.get(i));
-                }
-                if (!removeFromRecent.isEmpty()) {
-                    DownloadController.getInstance(currentAccount).deleteRecentFiles(removeFromRecent);
-                }
-                checkingFilesExist = false;
-                update(true);
-            });
+            AndroidUtilities.runOnUIThread(() -> onFilesChecked(moveToRecent, removeFromRecent));
         });
+    }
+
+    public static void a(SearchDownloadsContainer container, ArrayList<MessageObject> moveToRecent, ArrayList<MessageObject> removeFromRecent) {
+        container.onFilesChecked(moveToRecent, removeFromRecent);
+    }
+
+    private void onFilesChecked(ArrayList<MessageObject> moveToRecent, ArrayList<MessageObject> removeFromRecent) {
+        for (int i = 0; i < moveToRecent.size(); i++) {
+            DownloadController.getInstance(currentAccount).onDownloadComplete(moveToRecent.get(i));
+        }
+        if (!removeFromRecent.isEmpty()) {
+            DownloadController.getInstance(currentAccount).deleteRecentFiles(removeFromRecent);
+        }
+        checkingFilesExist = false;
+        update(true);
     }
 
     public void update(boolean animated) {
@@ -834,7 +842,7 @@ public class SearchDownloadsContainer extends FrameLayout implements Notificatio
     }
 
 
-public static boolean d(org.telegram.ui.Components.SearchDownloadsContainer p0, android.view.View p1, int p2) {
-        return p0.lambda$new$1(p1, p2);
+    public static boolean d(SearchDownloadsContainer container, View view, int position) {
+        return container.onDownloadLongClick(view, position);
     }
 }

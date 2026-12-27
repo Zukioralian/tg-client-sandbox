@@ -188,14 +188,7 @@ public class SellGiftEnterPriceSheet extends BottomSheet {
         layout.addView(footerLayout, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM));
 
         buttonView = new ButtonWithCounterView(context, resourcesProvider).setRound();
-        buttonView.setOnClickListener(v -> {
-            if (!buttonView.isEnabled() || buttonView.isLoading()) {
-                return;
-            }
-            AndroidUtilities.hideKeyboard(starsCountEditField);
-            buttonView.setLoading(true);
-            callback.run(inputAmount);
-        });
+        buttonView.setOnClickListener(v -> submitGiftPrice(callback));
 
         buttonView.setText(getString(R.string.ResellGiftButton), false);
         footerLayout.addView(buttonView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, 18, 0, 18, 8));
@@ -242,6 +235,19 @@ public class SellGiftEnterPriceSheet extends BottomSheet {
                 starsCountEditOutline.animateSelection(starsCountEditField.isFocused(), !TextUtils.isEmpty(starsCountEditField.getText()));
             }
         });
+    }
+
+    public static void m0(SellGiftEnterPriceSheet sheet, Utilities.Callback<AmountUtils.Amount> callback, View v) {
+        sheet.submitGiftPrice(callback);
+    }
+
+    private void submitGiftPrice(Utilities.Callback<AmountUtils.Amount> callback) {
+        if (!buttonView.isEnabled() || buttonView.isLoading()) {
+            return;
+        }
+        AndroidUtilities.hideKeyboard(starsCountEditField);
+        buttonView.setLoading(true);
+        callback.run(inputAmount);
     }
 
 

@@ -484,6 +484,27 @@ public class AffiliateProgramFragment extends GradientHeaderActivity implements 
 
     private boolean attached;
 
+    private void setProgramFromUser(TLRPC.UserFull info) {
+        new_program = false;
+        program = info.starref_program;
+        if (program == null) {
+            new_program = true;
+            program = getDefaultProgram();
+            initialProgram = null;
+        } else {
+            initialProgram = new TL_payments.starRefProgram();
+            initialProgram.commission_permille = program.commission_permille;
+            initialProgram.duration_months = program.duration_months;
+        }
+    }
+
+    public static void F(AffiliateProgramFragment fragment, TLRPC.UserFull info) {
+        if (info != null) {
+            fragment.setProgramFromUser(info);
+        }
+        fragment.update(true);
+    }
+
     @Override
     public boolean onFragmentCreate() {
         attached = true;
@@ -492,36 +513,11 @@ public class AffiliateProgramFragment extends GradientHeaderActivity implements 
         initialProgram = null;
         TLRPC.UserFull userFull = getMessagesController().getUserFull(bot_id);
         if (userFull != null) {
-            new_program = false;
-            program = userFull.starref_program;
-            if (program == null) {
-                new_program = true;
-                program = getDefaultProgram();
-                initialProgram = null;
-            } else {
-                initialProgram = new TL_payments.starRefProgram();
-                initialProgram.commission_permille = program.commission_permille;
-                initialProgram.duration_months = program.duration_months;
-            }
+            setProgramFromUser(userFull);
         } else {
             TLRPC.User user = getMessagesController().getUser(bot_id);
             if (user != null) {
-                getMessagesController().loadFullUser(user, getClassGuid(), true, info -> AndroidUtilities.runOnUIThread(() -> {
-                    if (info != null) {
-                        new_program = false;
-                        program = info.starref_program;
-                        if (program == null) {
-                            new_program = true;
-                            program = getDefaultProgram();
-                            initialProgram = null;
-                        } else {
-                            initialProgram = new TL_payments.starRefProgram();
-                            initialProgram.commission_permille = program.commission_permille;
-                            initialProgram.duration_months = program.duration_months;
-                        }
-                    }
-                    update(true);
-                }));
+                getMessagesController().loadFullUser(user, getClassGuid(), true, info -> AndroidUtilities.runOnUIThread(new m(this, info, (byte) 6)));
             }
         }
         return super.onFragmentCreate();

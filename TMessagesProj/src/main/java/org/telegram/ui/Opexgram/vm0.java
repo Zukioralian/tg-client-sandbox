@@ -17,39 +17,32 @@ public final /* synthetic */ class vm0 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        BlockRow blockRow = this.c;
-        ChatAttachAlertRichLayout chatAttachAlertRichLayout = this.b;
-        switch (b) {
+        ChatAttachAlertRichLayout layout = this.b;
+        BlockRow row = this.c;
+        switch (this.a) {
             case 0:
-                chatAttachAlertRichLayout.lambda$openLocationPicker$25(blockRow);
+                layout.refreshMapRow(row);
                 break;
             case 1:
-                chatAttachAlertRichLayout.lambda$showListMenu$14(blockRow);
-                break;
             case 2:
-                chatAttachAlertRichLayout.lambda$showListMenu$15(blockRow);
-                break;
             case 3:
-                chatAttachAlertRichLayout.lambda$showListMenu$16(blockRow);
-                break;
             case 4:
-                chatAttachAlertRichLayout.lambda$showListMenu$17(blockRow);
+                layout.changeListType(row, this.a - 1);
                 break;
             case 5:
-                chatAttachAlertRichLayout.lambda$showTextTypeMenu$8(blockRow);
+                layout.applyParagraph(row);
                 break;
             case 6:
-                chatAttachAlertRichLayout.lambda$showTextTypeMenu$9(blockRow);
+                layout.applyBlockquote(row);
                 break;
             case 7:
-                chatAttachAlertRichLayout.lambda$showTextTypeMenu$10(blockRow);
+                layout.applyPullquote(row);
                 break;
             case 8:
-                chatAttachAlertRichLayout.lambda$showTextTypeMenu$11(blockRow);
+                layout.applyPreformatted(row);
                 break;
             default:
-                chatAttachAlertRichLayout.lambda$showTextTypeMenu$12(blockRow);
+                layout.applyFooter(row);
                 break;
         }
     }

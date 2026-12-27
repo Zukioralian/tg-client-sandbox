@@ -1370,6 +1370,29 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
     private Runnable onClose;
     private boolean ignoreDelete;
 
+    public static void l(SecretMediaViewer viewer, Runnable onOpen, MessageObject messageObject) {
+        viewer.finishOpenAnimation(onOpen, messageObject);
+    }
+
+    private void finishOpenAnimation(Runnable onOpen, MessageObject messageObject) {
+        photoAnimationInProgress = 0;
+        imageMoveAnimation = null;
+        if (onOpen != null) {
+            onOpen.run();
+        }
+        if (containerView == null) {
+            return;
+        }
+        containerView.setLayerType(View.LAYER_TYPE_NONE, null);
+        containerView.invalidate();
+        secretDeleteTimer.setDestroyTime(messageObject.messageOwner.destroyTimeMillis, messageObject.messageOwner.ttl, false);
+        if (closeAfterAnimation) {
+            closePhoto(true, true);
+        } else if (ignoreDelete && MessagesController.getGlobalMainSettings().getInt("viewoncehint", 0) < 3) {
+            showSecretHint();
+        }
+    }
+
     public void openMedia(MessageObject messageObject, PhotoViewer.PhotoViewerProvider provider, Runnable onOpen, Runnable onClose) {
         if (parentActivity == null || messageObject == null || !messageObject.needDrawBluredPreview() || provider == null) {
             return;
@@ -1593,27 +1616,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
                 ObjectAnimator.ofFloat(seekbarContainer, View.ALPHA, isVideo ? 1f : 0f)
         );
         photoAnimationInProgress = 3;
-        final Runnable openRunnable = onOpen;
-        photoAnimationEndRunnable = () -> {
-            photoAnimationInProgress = 0;
-            imageMoveAnimation = null;
-            if (openRunnable != null) {
-                openRunnable.run();
-            }
-            if (containerView == null) {
-                return;
-            }
-            containerView.setLayerType(View.LAYER_TYPE_NONE, null);
-            containerView.invalidate();
-            secretDeleteTimer.setDestroyTime(messageObject.messageOwner.destroyTimeMillis, messageObject.messageOwner.ttl, false);
-            if (closeAfterAnimation) {
-                closePhoto(true, true);
-            } else {
-                if (ignoreDelete && MessagesController.getGlobalMainSettings().getInt("viewoncehint", 0) < 3) {
-                    showSecretHint();
-                }
-            }
-        };
+        photoAnimationEndRunnable = () -> finishOpenAnimation(onOpen, messageObject);
         imageMoveAnimation.setDuration(250);
         imageMoveAnimation.addListener(new AnimatorListenerAdapter() {
             @Override

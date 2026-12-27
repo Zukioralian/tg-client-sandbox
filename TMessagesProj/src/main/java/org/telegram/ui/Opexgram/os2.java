@@ -221,16 +221,16 @@ public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListe
                 LimitReachedBottomSheet.s0((LimitReachedBottomSheet) obj2, (ArrayList) obj, alertDialog, i);
                 break;
             case 11:
-                LoginActivity.LoginActivityNewPasswordView.g((LoginActivity.LoginActivityNewPasswordView) obj2, (TLRPC.auth_Authorization) obj, alertDialog, i);
+                ((LoginActivity.LoginActivityNewPasswordView) obj2).opexRecoveryAuthorized((TLRPC.auth_Authorization) obj);
                 break;
             case 12:
-                LoginActivity.LoginActivityPasswordView.a((LoginActivity.LoginActivityPasswordView) obj2, (TLRPC.TL_auth_passwordRecovery) obj, alertDialog, i);
+                ((LoginActivity.LoginActivityPasswordView) obj2).lambda$new$2((TLRPC.TL_auth_passwordRecovery) obj, alertDialog, i);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                LoginActivity.LoginActivitySmsView.g((LoginActivity.LoginActivitySmsView) obj2, (Context) obj, alertDialog, i);
+                ((LoginActivity.LoginActivitySmsView) obj2).opexSendSmsHelp((Context) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                LoginActivity.PhoneView.y((LoginActivity.PhoneView) obj2, (boolean[]) obj, alertDialog, i);
+                ((LoginActivity.PhoneView) obj2).opexConfirmFpnv((boolean[]) obj);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
                 MentionsAdapter.g((MentionsAdapter) obj2, (boolean[]) obj, alertDialog, i);
@@ -272,7 +272,7 @@ public final /* synthetic */ class os2 implements AlertDialog.OnButtonClickListe
                 LoginActivity.LoginActivitySetupEmail.h((LoginActivity.LoginActivitySetupEmail) obj2, (x82) obj, task);
                 break;
             default:
-                LoginActivity.PhoneView.M((LoginActivity.PhoneView) obj2, (CancellationTokenSource) obj, task);
+                ((LoginActivity.PhoneView) obj2).opexFinishFpnv((CancellationTokenSource) obj);
                 break;
         }
     }

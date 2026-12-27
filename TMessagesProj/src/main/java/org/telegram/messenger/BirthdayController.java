@@ -105,29 +105,36 @@ public class BirthdayController {
         }
 
         loading = true;
-        ConnectionsManager.getInstance(currentAccount).sendRequest(new TL_account.getBirthdays(), (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-            if (res instanceof TL_account.contactBirthdays) {
-                lastCheckDate = System.currentTimeMillis();
-                TL_account.contactBirthdays response = (TL_account.contactBirthdays) res;
-                state = BirthdayState.from(response);
+        ConnectionsManager.getInstance(currentAccount).sendRequest(new TL_account.getBirthdays(),
+                (res, err) -> AndroidUtilities.runOnUIThread(() -> onBirthdaysLoaded(res)));
+    }
 
-                MessagesController.getInstance(currentAccount).putUsers(response.users, false);
-                MessagesStorage.getInstance(currentAccount).putUsersAndChats(response.users, null, true, true);
+    public static void b(BirthdayController controller, TLObject response) {
+        controller.onBirthdaysLoaded(response);
+    }
 
-                SharedPreferences.Editor edit = MessagesController.getInstance(currentAccount).getMainSettings().edit();
-                edit.putLong("bday_check", lastCheckDate);
-                TL_birthdays birthdays = new TL_birthdays();
-                birthdays.contacts = response.contacts;
-                SerializedData data = new SerializedData(birthdays.getObjectSize());
-                birthdays.serializeToStream(data);
-                edit.putString("bday_contacts", Utilities.bytesToHex(data.toByteArray()));
-                edit.apply();
+    private void onBirthdaysLoaded(TLObject res) {
+        if (res instanceof TL_account.contactBirthdays) {
+            lastCheckDate = System.currentTimeMillis();
+            TL_account.contactBirthdays response = (TL_account.contactBirthdays) res;
+            state = BirthdayState.from(response);
 
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.premiumPromoUpdated);
+            MessagesController.getInstance(currentAccount).putUsers(response.users, false);
+            MessagesStorage.getInstance(currentAccount).putUsersAndChats(response.users, null, true, true);
 
-                loading = false;
-            }
-        }));
+            SharedPreferences.Editor edit = MessagesController.getInstance(currentAccount).getMainSettings().edit();
+            edit.putLong("bday_check", lastCheckDate);
+            TL_birthdays birthdays = new TL_birthdays();
+            birthdays.contacts = response.contacts;
+            SerializedData data = new SerializedData(birthdays.getObjectSize());
+            birthdays.serializeToStream(data);
+            edit.putString("bday_contacts", Utilities.bytesToHex(data.toByteArray()));
+            edit.apply();
+
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.premiumPromoUpdated);
+
+            loading = false;
+        }
     }
 
     public boolean contains() {

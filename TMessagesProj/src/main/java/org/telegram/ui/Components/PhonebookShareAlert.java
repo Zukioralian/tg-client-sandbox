@@ -60,6 +60,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Opexgram.oj;
+import org.telegram.ui.Opexgram.v84;
 
 public class PhonebookShareAlert extends BottomSheet {
 
@@ -663,307 +664,313 @@ public class PhonebookShareAlert extends BottomSheet {
         buttonTextView.setTypeface(AndroidUtilities.bold());
         ThemeBind.selectorBackground(buttonTextView, Theme.createSimpleSelectorRoundRectDrawable(AndroidUtilities.dp(8), getThemedColor(Theme.key_featuredStickers_addButton), getThemedColor(Theme.key_featuredStickers_addButtonPressed)), ThemeBind.of(Theme.key_featuredStickers_addButton), ThemeBind.of(Theme.key_featuredStickers_addButtonPressed), resourcesProvider);
         frameLayout.addView(buttonTextView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.LEFT | Gravity.BOTTOM, 14, 14, 14, 14));
-        buttonTextView.setOnClickListener(v -> {
-            if (isImport) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
-                builder.setTitle(LocaleController.getString(R.string.AddContactTitle));
-                builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-                builder.setItems(new CharSequence[]{
-                        LocaleController.getString(R.string.CreateNewContact),
-                        LocaleController.getString(R.string.AddToExistingContact)
-                }, new DialogInterface.OnClickListener() {
+        buttonTextView.setOnClickListener(new v84(this, resourcesProvider, (byte) 9));
+    }
 
-                    private void fillRowWithType(String type, ContentValues row) {
-                        if (type.startsWith("X-")) {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_CUSTOM);
-                            row.put(ContactsContract.CommonDataKinds.Phone.LABEL, type.substring(2));
-                        } else if ("PREF".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_MAIN);
-                        } else if ("HOME".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_HOME);
-                        } else if ("MOBILE".equalsIgnoreCase(type) || "CELL".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_MOBILE);
-                        } else if ("OTHER".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_OTHER);
-                        } else if ("WORK".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_WORK);
-                        } else if ("RADIO".equalsIgnoreCase(type) || "VOICE".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_RADIO);
-                        } else if ("PAGER".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_PAGER);
-                        } else if ("CALLBACK".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_CALLBACK);
-                        } else if ("CAR".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_CAR);
-                        } else if ("ASSISTANT".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_ASSISTANT);
-                        } else if ("MMS".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_MMS);
-                        } else if (type.startsWith("FAX")) {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_FAX_WORK);
-                        } else {
-                            row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_CUSTOM);
-                            row.put(ContactsContract.CommonDataKinds.Phone.LABEL, type);
-                        }
+    public static void n0(PhonebookShareAlert alert, Theme.ResourcesProvider resourcesProvider, View view) {
+        alert.onContactButtonClick(resourcesProvider);
+    }
+
+    private void onContactButtonClick(Theme.ResourcesProvider resourcesProvider) {
+        if (isImport) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(getContext());
+            builder.setTitle(LocaleController.getString(R.string.AddContactTitle));
+            builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+            builder.setItems(new CharSequence[]{
+                    LocaleController.getString(R.string.CreateNewContact),
+                    LocaleController.getString(R.string.AddToExistingContact)
+            }, new DialogInterface.OnClickListener() {
+
+                private void fillRowWithType(String type, ContentValues row) {
+                    if (type.startsWith("X-")) {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_CUSTOM);
+                        row.put(ContactsContract.CommonDataKinds.Phone.LABEL, type.substring(2));
+                    } else if ("PREF".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_MAIN);
+                    } else if ("HOME".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_HOME);
+                    } else if ("MOBILE".equalsIgnoreCase(type) || "CELL".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_MOBILE);
+                    } else if ("OTHER".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_OTHER);
+                    } else if ("WORK".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_WORK);
+                    } else if ("RADIO".equalsIgnoreCase(type) || "VOICE".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_RADIO);
+                    } else if ("PAGER".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_PAGER);
+                    } else if ("CALLBACK".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_CALLBACK);
+                    } else if ("CAR".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_CAR);
+                    } else if ("ASSISTANT".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_ASSISTANT);
+                    } else if ("MMS".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_MMS);
+                    } else if (type.startsWith("FAX")) {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Phone.TYPE_FAX_WORK);
+                    } else {
+                        row.put(ContactsContract.CommonDataKinds.Phone.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_CUSTOM);
+                        row.put(ContactsContract.CommonDataKinds.Phone.LABEL, type);
+                    }
+                }
+
+                private void fillUrlRowWithType(String type, ContentValues row) {
+                    if (type.startsWith("X-")) {
+                        row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_CUSTOM);
+                        row.put(ContactsContract.CommonDataKinds.Website.LABEL, type.substring(2));
+                    } else if ("HOMEPAGE".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_HOMEPAGE);
+                    } else if ("BLOG".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_BLOG);
+                    } else if ("PROFILE".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_PROFILE);
+                    } else if ("HOME".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_HOME);
+                    } else if ("WORK".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_WORK);
+                    } else if ("FTP".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_FTP);
+                    } else if ("OTHER".equalsIgnoreCase(type)) {
+                        row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_OTHER);
+                    } else {
+                        row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_CUSTOM);
+                        row.put(ContactsContract.CommonDataKinds.Website.LABEL, type);
+                    }
+                }
+
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                    Intent intent = null;
+                    if (which == 0) {
+                        intent = new Intent(ContactsContract.Intents.Insert.ACTION);
+                        intent.setType(ContactsContract.RawContacts.CONTENT_TYPE);
+                    } else if (which == 1) {
+                        intent = new Intent(Intent.ACTION_INSERT_OR_EDIT);
+                        intent.setType(ContactsContract.Contacts.CONTENT_ITEM_TYPE);
                     }
 
-                    private void fillUrlRowWithType(String type, ContentValues row) {
-                        if (type.startsWith("X-")) {
-                            row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_CUSTOM);
-                            row.put(ContactsContract.CommonDataKinds.Website.LABEL, type.substring(2));
-                        } else if ("HOMEPAGE".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_HOMEPAGE);
-                        } else if ("BLOG".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_BLOG);
-                        } else if ("PROFILE".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_PROFILE);
-                        } else if ("HOME".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_HOME);
-                        } else if ("WORK".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_WORK);
-                        } else if ("FTP".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_FTP);
-                        } else if ("OTHER".equalsIgnoreCase(type)) {
-                            row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_OTHER);
-                        } else {
-                            row.put(ContactsContract.CommonDataKinds.Website.TYPE, ContactsContract.CommonDataKinds.Website.TYPE_CUSTOM);
-                            row.put(ContactsContract.CommonDataKinds.Website.LABEL, type);
-                        }
+                    intent.putExtra(ContactsContract.Intents.Insert.NAME, ContactsController.formatName(currentUser.first_name, currentUser.last_name));
+
+                    ArrayList<ContentValues> data = new ArrayList<>();
+
+                    for (int a = 0; a < phones.size(); a++) {
+                        AndroidUtilities.VcardItem item = phones.get(a);
+
+                        ContentValues row = new ContentValues();
+                        row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE);
+                        row.put(ContactsContract.CommonDataKinds.Phone.NUMBER, item.getValue(false));
+
+                        String type = item.getRawType(false);
+                        fillRowWithType(type, row);
+                        data.add(row);
                     }
 
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        Intent intent = null;
-                        if (which == 0) {
-                            intent = new Intent(ContactsContract.Intents.Insert.ACTION);
-                            intent.setType(ContactsContract.RawContacts.CONTENT_TYPE);
-                        } else if (which == 1) {
-                            intent = new Intent(Intent.ACTION_INSERT_OR_EDIT);
-                            intent.setType(ContactsContract.Contacts.CONTENT_ITEM_TYPE);
-                        }
+                    boolean orgAdded = false;
+                    for (int a = 0; a < other.size(); a++) {
+                        AndroidUtilities.VcardItem item = other.get(a);
 
-                        intent.putExtra(ContactsContract.Intents.Insert.NAME, ContactsController.formatName(currentUser.first_name, currentUser.last_name));
-
-                        ArrayList<ContentValues> data = new ArrayList<>();
-
-                        for (int a = 0; a < phones.size(); a++) {
-                            AndroidUtilities.VcardItem item = phones.get(a);
-
+                        if (item.type == 1) {
                             ContentValues row = new ContentValues();
-                            row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE);
-                            row.put(ContactsContract.CommonDataKinds.Phone.NUMBER, item.getValue(false));
-
+                            row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Email.CONTENT_ITEM_TYPE);
+                            row.put(ContactsContract.CommonDataKinds.Email.ADDRESS, item.getValue(false));
                             String type = item.getRawType(false);
                             fillRowWithType(type, row);
                             data.add(row);
-                        }
+                        } else if (item.type == 3) {
+                            ContentValues row = new ContentValues();
+                            row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Website.CONTENT_ITEM_TYPE);
+                            row.put(ContactsContract.CommonDataKinds.Website.URL, item.getValue(false));
+                            String type = item.getRawType(false);
+                            fillUrlRowWithType(type, row);
+                            data.add(row);
+                        } else if (item.type == 4) {
+                            ContentValues row = new ContentValues();
+                            row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Note.CONTENT_ITEM_TYPE);
+                            row.put(ContactsContract.CommonDataKinds.Note.NOTE, item.getValue(false));
+                            data.add(row);
+                        } else if (item.type == 5) {
+                            ContentValues row = new ContentValues();
+                            row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Event.CONTENT_ITEM_TYPE);
+                            row.put(ContactsContract.CommonDataKinds.Event.START_DATE, item.getValue(false));
+                            row.put(ContactsContract.CommonDataKinds.Event.TYPE, ContactsContract.CommonDataKinds.Event.TYPE_BIRTHDAY);
+                            data.add(row);
+                        } else if (item.type == 2) {
+                            ContentValues row = new ContentValues();
+                            row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE);
+                            String[] args = item.getRawValue();
+                            if (args.length > 0) {
+                                row.put(ContactsContract.CommonDataKinds.StructuredPostal.POBOX, args[0]);
+                            }
+                            if (args.length > 1) {
+                                row.put(ContactsContract.CommonDataKinds.StructuredPostal.NEIGHBORHOOD, args[1]);
+                            }
+                            if (args.length > 2) {
+                                row.put(ContactsContract.CommonDataKinds.StructuredPostal.STREET, args[2]);
+                            }
+                            if (args.length > 3) {
+                                row.put(ContactsContract.CommonDataKinds.StructuredPostal.CITY, args[3]);
+                            }
+                            if (args.length > 4) {
+                                row.put(ContactsContract.CommonDataKinds.StructuredPostal.REGION, args[4]);
+                            }
+                            if (args.length > 5) {
+                                row.put(ContactsContract.CommonDataKinds.StructuredPostal.POSTCODE, args[5]);
+                            }
+                            if (args.length > 6) {
+                                row.put(ContactsContract.CommonDataKinds.StructuredPostal.COUNTRY, args[6]);
+                            }
 
-                        boolean orgAdded = false;
-                        for (int a = 0; a < other.size(); a++) {
-                            AndroidUtilities.VcardItem item = other.get(a);
-
-                            if (item.type == 1) {
-                                ContentValues row = new ContentValues();
-                                row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Email.CONTENT_ITEM_TYPE);
-                                row.put(ContactsContract.CommonDataKinds.Email.ADDRESS, item.getValue(false));
-                                String type = item.getRawType(false);
-                                fillRowWithType(type, row);
-                                data.add(row);
-                            } else if (item.type == 3) {
-                                ContentValues row = new ContentValues();
-                                row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Website.CONTENT_ITEM_TYPE);
-                                row.put(ContactsContract.CommonDataKinds.Website.URL, item.getValue(false));
-                                String type = item.getRawType(false);
-                                fillUrlRowWithType(type, row);
-                                data.add(row);
-                            } else if (item.type == 4) {
-                                ContentValues row = new ContentValues();
-                                row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Note.CONTENT_ITEM_TYPE);
-                                row.put(ContactsContract.CommonDataKinds.Note.NOTE, item.getValue(false));
-                                data.add(row);
-                            } else if (item.type == 5) {
-                                ContentValues row = new ContentValues();
-                                row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Event.CONTENT_ITEM_TYPE);
-                                row.put(ContactsContract.CommonDataKinds.Event.START_DATE, item.getValue(false));
-                                row.put(ContactsContract.CommonDataKinds.Event.TYPE, ContactsContract.CommonDataKinds.Event.TYPE_BIRTHDAY);
-                                data.add(row);
-                            } else if (item.type == 2) {
-                                ContentValues row = new ContentValues();
-                                row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE);
-                                String[] args = item.getRawValue();
-                                if (args.length > 0) {
-                                    row.put(ContactsContract.CommonDataKinds.StructuredPostal.POBOX, args[0]);
-                                }
-                                if (args.length > 1) {
-                                    row.put(ContactsContract.CommonDataKinds.StructuredPostal.NEIGHBORHOOD, args[1]);
-                                }
-                                if (args.length > 2) {
-                                    row.put(ContactsContract.CommonDataKinds.StructuredPostal.STREET, args[2]);
-                                }
-                                if (args.length > 3) {
-                                    row.put(ContactsContract.CommonDataKinds.StructuredPostal.CITY, args[3]);
-                                }
-                                if (args.length > 4) {
-                                    row.put(ContactsContract.CommonDataKinds.StructuredPostal.REGION, args[4]);
-                                }
-                                if (args.length > 5) {
-                                    row.put(ContactsContract.CommonDataKinds.StructuredPostal.POSTCODE, args[5]);
-                                }
-                                if (args.length > 6) {
-                                    row.put(ContactsContract.CommonDataKinds.StructuredPostal.COUNTRY, args[6]);
-                                }
-
-                                String type = item.getRawType(false);
-                                if ("HOME".equalsIgnoreCase(type)) {
-                                    row.put(ContactsContract.CommonDataKinds.StructuredPostal.TYPE, ContactsContract.CommonDataKinds.StructuredPostal.TYPE_HOME);
-                                } else if ("WORK".equalsIgnoreCase(type)) {
-                                    row.put(ContactsContract.CommonDataKinds.StructuredPostal.TYPE, ContactsContract.CommonDataKinds.StructuredPostal.TYPE_WORK);
-                                } else if ("OTHER".equalsIgnoreCase(type)) {
-                                    row.put(ContactsContract.CommonDataKinds.StructuredPostal.TYPE, ContactsContract.CommonDataKinds.StructuredPostal.TYPE_OTHER);
-                                }
-                                data.add(row);
-                            } else if (item.type == 20) {
-                                ContentValues row = new ContentValues();
-                                row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Im.CONTENT_ITEM_TYPE);
-                                String imType = item.getRawType(true);
-                                String type = item.getRawType(false);
-                                row.put(ContactsContract.CommonDataKinds.Im.DATA, item.getValue(false));
-                                if ("AIM".equalsIgnoreCase(imType)) {
-                                    row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_AIM);
-                                } else if ("MSN".equalsIgnoreCase(imType)) {
-                                    row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_MSN);
-                                } else if ("YAHOO".equalsIgnoreCase(imType)) {
-                                    row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_YAHOO);
-                                } else if ("SKYPE".equalsIgnoreCase(imType)) {
-                                    row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_SKYPE);
-                                } else if ("QQ".equalsIgnoreCase(imType)) {
-                                    row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_QQ);
-                                } else if ("GOOGLE-TALK".equalsIgnoreCase(imType)) {
-                                    row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_GOOGLE_TALK);
-                                } else if ("ICQ".equalsIgnoreCase(imType)) {
-                                    row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_ICQ);
-                                } else if ("JABBER".equalsIgnoreCase(imType)) {
-                                    row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_JABBER);
-                                } else if ("NETMEETING".equalsIgnoreCase(imType)) {
-                                    row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_NETMEETING);
-                                } else {
-                                    row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_CUSTOM);
-                                    row.put(ContactsContract.CommonDataKinds.Im.CUSTOM_PROTOCOL, item.getRawType(true));
-                                }
-                                if ("HOME".equalsIgnoreCase(type)) {
-                                    row.put(ContactsContract.CommonDataKinds.Im.TYPE, ContactsContract.CommonDataKinds.Im.TYPE_HOME);
-                                } else if ("WORK".equalsIgnoreCase(type)) {
-                                    row.put(ContactsContract.CommonDataKinds.Im.TYPE, ContactsContract.CommonDataKinds.Im.TYPE_WORK);
-                                } else if ("OTHER".equalsIgnoreCase(type)) {
-                                    row.put(ContactsContract.CommonDataKinds.Im.TYPE, ContactsContract.CommonDataKinds.Im.TYPE_OTHER);
-                                }
-                                data.add(row);
-                            } else if (item.type == 6) {
-                                if (orgAdded) {
+                            String type = item.getRawType(false);
+                            if ("HOME".equalsIgnoreCase(type)) {
+                                row.put(ContactsContract.CommonDataKinds.StructuredPostal.TYPE, ContactsContract.CommonDataKinds.StructuredPostal.TYPE_HOME);
+                            } else if ("WORK".equalsIgnoreCase(type)) {
+                                row.put(ContactsContract.CommonDataKinds.StructuredPostal.TYPE, ContactsContract.CommonDataKinds.StructuredPostal.TYPE_WORK);
+                            } else if ("OTHER".equalsIgnoreCase(type)) {
+                                row.put(ContactsContract.CommonDataKinds.StructuredPostal.TYPE, ContactsContract.CommonDataKinds.StructuredPostal.TYPE_OTHER);
+                            }
+                            data.add(row);
+                        } else if (item.type == 20) {
+                            ContentValues row = new ContentValues();
+                            row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Im.CONTENT_ITEM_TYPE);
+                            String imType = item.getRawType(true);
+                            String type = item.getRawType(false);
+                            row.put(ContactsContract.CommonDataKinds.Im.DATA, item.getValue(false));
+                            if ("AIM".equalsIgnoreCase(imType)) {
+                                row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_AIM);
+                            } else if ("MSN".equalsIgnoreCase(imType)) {
+                                row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_MSN);
+                            } else if ("YAHOO".equalsIgnoreCase(imType)) {
+                                row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_YAHOO);
+                            } else if ("SKYPE".equalsIgnoreCase(imType)) {
+                                row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_SKYPE);
+                            } else if ("QQ".equalsIgnoreCase(imType)) {
+                                row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_QQ);
+                            } else if ("GOOGLE-TALK".equalsIgnoreCase(imType)) {
+                                row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_GOOGLE_TALK);
+                            } else if ("ICQ".equalsIgnoreCase(imType)) {
+                                row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_ICQ);
+                            } else if ("JABBER".equalsIgnoreCase(imType)) {
+                                row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_JABBER);
+                            } else if ("NETMEETING".equalsIgnoreCase(imType)) {
+                                row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_NETMEETING);
+                            } else {
+                                row.put(ContactsContract.CommonDataKinds.Im.PROTOCOL, ContactsContract.CommonDataKinds.Im.PROTOCOL_CUSTOM);
+                                row.put(ContactsContract.CommonDataKinds.Im.CUSTOM_PROTOCOL, item.getRawType(true));
+                            }
+                            if ("HOME".equalsIgnoreCase(type)) {
+                                row.put(ContactsContract.CommonDataKinds.Im.TYPE, ContactsContract.CommonDataKinds.Im.TYPE_HOME);
+                            } else if ("WORK".equalsIgnoreCase(type)) {
+                                row.put(ContactsContract.CommonDataKinds.Im.TYPE, ContactsContract.CommonDataKinds.Im.TYPE_WORK);
+                            } else if ("OTHER".equalsIgnoreCase(type)) {
+                                row.put(ContactsContract.CommonDataKinds.Im.TYPE, ContactsContract.CommonDataKinds.Im.TYPE_OTHER);
+                            }
+                            data.add(row);
+                        } else if (item.type == 6) {
+                            if (orgAdded) {
+                                continue;
+                            }
+                            orgAdded = true;
+                            ContentValues row = new ContentValues();
+                            row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Organization.CONTENT_ITEM_TYPE);
+                            for (int b = a; b < other.size(); b++) {
+                                AndroidUtilities.VcardItem orgItem = other.get(b);
+                                if (orgItem.type != 6) {
                                     continue;
                                 }
-                                orgAdded = true;
-                                ContentValues row = new ContentValues();
-                                row.put(ContactsContract.Data.MIMETYPE, ContactsContract.CommonDataKinds.Organization.CONTENT_ITEM_TYPE);
-                                for (int b = a; b < other.size(); b++) {
-                                    AndroidUtilities.VcardItem orgItem = other.get(b);
-                                    if (orgItem.type != 6) {
+                                String type = orgItem.getRawType(true);
+                                if ("ORG".equalsIgnoreCase(type)) {
+                                    String[] value = orgItem.getRawValue();
+                                    if (value.length == 0) {
                                         continue;
                                     }
-                                    String type = orgItem.getRawType(true);
-                                    if ("ORG".equalsIgnoreCase(type)) {
-                                        String[] value = orgItem.getRawValue();
-                                        if (value.length == 0) {
-                                            continue;
-                                        }
-                                        if (value.length >= 1) {
-                                            row.put(ContactsContract.CommonDataKinds.Organization.COMPANY, value[0]);
-                                        }
-                                        if (value.length >= 2) {
-                                            row.put(ContactsContract.CommonDataKinds.Organization.DEPARTMENT, value[1]);
-                                        }
-                                    } else if ("TITLE".equalsIgnoreCase(type)) {
-                                        row.put(ContactsContract.CommonDataKinds.Organization.TITLE, orgItem.getValue(false));
-                                    } else if ("ROLE".equalsIgnoreCase(type)) {
-                                        row.put(ContactsContract.CommonDataKinds.Organization.TITLE, orgItem.getValue(false));
+                                    if (value.length >= 1) {
+                                        row.put(ContactsContract.CommonDataKinds.Organization.COMPANY, value[0]);
                                     }
-
-                                    String orgType = orgItem.getRawType(true);
-                                    if ("WORK".equalsIgnoreCase(orgType)) {
-                                        row.put(ContactsContract.CommonDataKinds.Organization.TYPE, ContactsContract.CommonDataKinds.Organization.TYPE_WORK);
-                                    } else if ("OTHER".equalsIgnoreCase(orgType)) {
-                                        row.put(ContactsContract.CommonDataKinds.Organization.TYPE, ContactsContract.CommonDataKinds.Organization.TYPE_OTHER);
+                                    if (value.length >= 2) {
+                                        row.put(ContactsContract.CommonDataKinds.Organization.DEPARTMENT, value[1]);
                                     }
+                                } else if ("TITLE".equalsIgnoreCase(type)) {
+                                    row.put(ContactsContract.CommonDataKinds.Organization.TITLE, orgItem.getValue(false));
+                                } else if ("ROLE".equalsIgnoreCase(type)) {
+                                    row.put(ContactsContract.CommonDataKinds.Organization.TITLE, orgItem.getValue(false));
                                 }
-                                data.add(row);
+
+                                String orgType = orgItem.getRawType(true);
+                                if ("WORK".equalsIgnoreCase(orgType)) {
+                                    row.put(ContactsContract.CommonDataKinds.Organization.TYPE, ContactsContract.CommonDataKinds.Organization.TYPE_WORK);
+                                } else if ("OTHER".equalsIgnoreCase(orgType)) {
+                                    row.put(ContactsContract.CommonDataKinds.Organization.TYPE, ContactsContract.CommonDataKinds.Organization.TYPE_OTHER);
+                                }
                             }
+                            data.add(row);
                         }
+                    }
 
-                        intent.putExtra("finishActivityOnSaveCompleted", true);
-                        intent.putParcelableArrayListExtra(ContactsContract.Intents.Insert.DATA, data);
+                    intent.putExtra("finishActivityOnSaveCompleted", true);
+                    intent.putParcelableArrayListExtra(ContactsContract.Intents.Insert.DATA, data);
 
-                        try {
-                            PhonebookShareAlert.this.parentFragment.getParentActivity().startActivity(intent);
-                            dismiss();
-                        } catch (Exception e) {
-                            FileLog.e(e);
-                        }
-                    }
-                });
-                builder.show();
-            } else {
-                StringBuilder builder;
-                if (!currentUser.restriction_reason.isEmpty()) {
-                    builder = new StringBuilder(currentUser.restriction_reason.get(0).text);
-                } else {
-                    builder = new StringBuilder(String.format(Locale.US, "BEGIN:VCARD\nVERSION:3.0\nFN:%1$s\nEND:VCARD", ContactsController.formatName(currentUser.first_name, currentUser.last_name)));
-                }
-                int idx = builder.lastIndexOf("END:VCARD");
-                if (idx >= 0) {
-                    currentUser.phone = null;
-                    for (int a = phones.size() - 1; a >= 0; a--) {
-                        AndroidUtilities.VcardItem item = phones.get(a);
-                        if (!item.checked) {
-                            continue;
-                        }
-                        if (currentUser.phone == null) {
-                            currentUser.phone = item.getValue(false);
-                        }
-                        for (int b = 0; b < item.vcardData.size(); b++) {
-                            builder.insert(idx, item.vcardData.get(b) + "\n");
-                        }
-                    }
-                    for (int a = other.size() - 1; a >= 0; a--) {
-                        AndroidUtilities.VcardItem item = other.get(a);
-                        if (!item.checked) {
-                            continue;
-                        }
-                        for (int b = item.vcardData.size() - 1; b >= 0; b--) {
-                            builder.insert(idx, item.vcardData.get(b) + "\n");
-                        }
-                    }
-                    currentUser.restriction_reason.clear();
-                    TLRPC.RestrictionReason reason = new TLRPC.RestrictionReason();
-                    reason.text = builder.toString();
-                    reason.reason = "";
-                    reason.platform = "";
-                    currentUser.restriction_reason.add(reason);
-                }
-                if (parentFragment instanceof ChatActivity && ((ChatActivity) parentFragment).isInScheduleMode()) {
-                    ChatActivity chatActivity = (ChatActivity) parentFragment;
-                    AlertsCreator.createScheduleDatePickerDialog(getContext(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> {
-                        delegate.didSelectContact(currentUser, notify, scheduleDate, 0, false, 0);
+                    try {
+                        PhonebookShareAlert.this.parentFragment.getParentActivity().startActivity(intent);
                         dismiss();
-                    }, resourcesProvider);
-                } else {
-                    long dialogId = 0;
-                    if (parentFragment instanceof ChatActivity) {
-                        dialogId = ((ChatActivity) parentFragment).getDialogId();
+                    } catch (Exception e) {
+                        FileLog.e(e);
                     }
-                    AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialogId, 1, this::opexConfirmPaidContact);
                 }
+            });
+            builder.show();
+        } else {
+            StringBuilder builder;
+            if (!currentUser.restriction_reason.isEmpty()) {
+                builder = new StringBuilder(currentUser.restriction_reason.get(0).text);
+            } else {
+                builder = new StringBuilder(String.format(Locale.US, "BEGIN:VCARD\nVERSION:3.0\nFN:%1$s\nEND:VCARD", ContactsController.formatName(currentUser.first_name, currentUser.last_name)));
             }
-        });
+            int idx = builder.lastIndexOf("END:VCARD");
+            if (idx >= 0) {
+                currentUser.phone = null;
+                for (int a = phones.size() - 1; a >= 0; a--) {
+                    AndroidUtilities.VcardItem item = phones.get(a);
+                    if (!item.checked) {
+                        continue;
+                    }
+                    if (currentUser.phone == null) {
+                        currentUser.phone = item.getValue(false);
+                    }
+                    for (int b = 0; b < item.vcardData.size(); b++) {
+                        builder.insert(idx, item.vcardData.get(b) + "\n");
+                    }
+                }
+                for (int a = other.size() - 1; a >= 0; a--) {
+                    AndroidUtilities.VcardItem item = other.get(a);
+                    if (!item.checked) {
+                        continue;
+                    }
+                    for (int b = item.vcardData.size() - 1; b >= 0; b--) {
+                        builder.insert(idx, item.vcardData.get(b) + "\n");
+                    }
+                }
+                currentUser.restriction_reason.clear();
+                TLRPC.RestrictionReason reason = new TLRPC.RestrictionReason();
+                reason.text = builder.toString();
+                reason.reason = "";
+                reason.platform = "";
+                currentUser.restriction_reason.add(reason);
+            }
+            if (parentFragment instanceof ChatActivity && ((ChatActivity) parentFragment).isInScheduleMode()) {
+                ChatActivity chatActivity = (ChatActivity) parentFragment;
+                AlertsCreator.createScheduleDatePickerDialog(getContext(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> {
+                    delegate.didSelectContact(currentUser, notify, scheduleDate, 0, false, 0);
+                    dismiss();
+                }, resourcesProvider);
+            } else {
+                long dialogId = 0;
+                if (parentFragment instanceof ChatActivity) {
+                    dialogId = ((ChatActivity) parentFragment).getDialogId();
+                }
+                AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialogId, 1, this::opexConfirmPaidContact);
+            }
+        }
     }
 
     public void opexConfirmPaidContact(Long payStars) {

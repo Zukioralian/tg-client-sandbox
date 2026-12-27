@@ -88,9 +88,7 @@ public class ChatReplyContainer extends FrameLayout {
                 .translationY(-dp(20))
                 .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT)
                 .setDuration(320)
-                .withEndAction(() -> {
-                    outgoing.setVisibility(View.GONE);
-                })
+                .withEndAction(() -> a(outgoing))
                 .start();
         } else {
             layouts[1].setVisibility(View.GONE);
@@ -200,6 +198,6 @@ public class ChatReplyContainer extends FrameLayout {
 
 
 public static void a(org.telegram.ui.Components.ChatReplyContainer.Layout p0) {
-        org.telegram.ui.Components.ChatReplyContainer.lambda$switchLayouts$0(p0);
+        p0.setVisibility(View.GONE);
     }
 }

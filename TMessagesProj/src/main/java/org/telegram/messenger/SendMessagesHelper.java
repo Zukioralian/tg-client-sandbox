@@ -3013,7 +3013,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                                 }
                                 getStatsController().incrementSentItemsCount(ApplicationLoader.getCurrentNetworkType(), StatsController.TYPE_MESSAGES, sentCount);
                             } else {
-                                AndroidUtilities.runOnUIThread(() -> AlertsCreator.processError(currentAccount, error, null, req));
+                                AndroidUtilities.runOnUIThread(() -> onForwardError(error, req));
                             }
                             for (int a1 = 0; a1 < newMsgObjArr.size(); a1++) {
                                 final TLRPC.Message newMsgObj1 = newMsgObjArr.get(a1);
@@ -3999,6 +3999,14 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         return waitingForVote.get(key);
     }
 
+    public static void a(SendMessagesHelper helper, TLRPC.TL_error error, TLRPC.TL_messages_forwardMessages request) {
+        helper.onForwardError(error, request);
+    }
+
+    private void onForwardError(TLRPC.TL_error error, TLRPC.TL_messages_forwardMessages request) {
+        AlertsCreator.processError(currentAccount, error, null, request);
+    }
+
     public int sendVote(final MessageObject messageObject, final ArrayList<TLRPC.PollAnswer> answers, final Runnable finishRunnable) {
         if (messageObject == null) {
             return 0;
@@ -4029,13 +4037,19 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 getMessagesController().processUpdates((TLRPC.Updates) response, false);
                 voteSendTime.put(messageObject.getPollId(), SystemClock.elapsedRealtime());
             }
-            AndroidUtilities.runOnUIThread(() -> {
-                waitingForVote.remove(key);
-                if (finishRunnable != null) {
-                    finishRunnable.run();
-                }
-            });
+            AndroidUtilities.runOnUIThread(() -> finishVote(key, finishRunnable));
         });
+    }
+
+    public static void h1(SendMessagesHelper helper, String key, Runnable finishRunnable) {
+        helper.finishVote(key, finishRunnable);
+    }
+
+    private void finishVote(String key, Runnable finishRunnable) {
+        waitingForVote.remove(key);
+        if (finishRunnable != null) {
+            finishRunnable.run();
+        }
     }
 
     private final HashMap<Integer, Boolean> waitingForTodoUpdate = new HashMap<>();

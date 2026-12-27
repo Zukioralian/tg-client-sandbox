@@ -2160,6 +2160,14 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
         return isInPreviewMode() && previewMenu != null;
     }
 
+    public static void i(BaseFragment currentFragment, BaseFragment fragment) {
+        if (currentFragment != null) {
+            currentFragment.onTransitionAnimationEnd(false, false);
+        }
+        fragment.onTransitionAnimationEnd(true, false);
+        fragment.onBecomeFullyVisible();
+    }
+
     @Override
     public boolean presentFragment(NavigationParams params) {
         BaseFragment fragment = params.fragment;
@@ -2365,13 +2373,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                 transitionAnimationStartTime = System.currentTimeMillis();
                 transitionAnimationInProgress = true;
                 layoutToIgnore = containerView;
-                onOpenAnimationEndRunnable = () -> {
-                    if (currentFragment != null) {
-                        currentFragment.onTransitionAnimationEnd(false, false);
-                    }
-                    fragment.onTransitionAnimationEnd(true, false);
-                    fragment.onBecomeFullyVisible();
-                };
+                onOpenAnimationEndRunnable = new org.telegram.ui.Opexgram.m(currentFragment, fragment, (byte) 5);
                 ArrayList<Animator> animators = new ArrayList<>();
                 animators.add(ObjectAnimator.ofFloat(this, View.ALPHA, 0.0f, 1.0f));
                 animators.add(ObjectAnimator.ofFloat(this, View.SCALE_X, 0.9f, 1.0f));
@@ -2920,13 +2922,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                 transitionAnimationInProgress = true;
                 layoutToIgnore = containerView;
 
-                onCloseAnimationEndRunnable = () -> {
-                    removeFragmentFromStackInternal(currentFragment, false);
-                    setVisibility(GONE);
-                    if (backgroundView != null) {
-                        backgroundView.setVisibility(GONE);
-                    }
-                };
+                onCloseAnimationEndRunnable = new org.telegram.ui.Opexgram.m(this, currentFragment, (byte) 4);
 
                 ArrayList<Animator> animators = new ArrayList<>();
                 animators.add(ObjectAnimator.ofFloat(this, View.ALPHA, 1.0f, 0.0f));
@@ -2953,14 +2949,22 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                 });
                 currentAnimation.start();
             } else {
-                removeFragmentFromStackInternal(currentFragment, false);
-                setVisibility(GONE);
-                if (backgroundView != null) {
-                    backgroundView.setVisibility(GONE);
-                }
+                finishLastFragmentClose(currentFragment);
             }
         }
         currentFragment.onFragmentClosed();
+    }
+
+    public static void e(ActionBarLayout layout, BaseFragment currentFragment) {
+        layout.finishLastFragmentClose(currentFragment);
+    }
+
+    private void finishLastFragmentClose(BaseFragment currentFragment) {
+        removeFragmentFromStackInternal(currentFragment, false);
+        setVisibility(GONE);
+        if (backgroundView != null) {
+            backgroundView.setVisibility(GONE);
+        }
     }
 
     @Override

@@ -267,31 +267,7 @@ public class MemberRequestsDelegate implements MemberRequestCell.OnClickListener
                 AndroidUtilities.hideKeyboard(fragment.getParentActivity().getCurrentFocus());
             }
             MemberRequestCell cell = (MemberRequestCell) view;
-            AndroidUtilities.runOnUIThread(() -> {
-                importer = cell.getImporter();
-                TLRPC.User user = users.get(importer.user_id);
-                if (user == null) {
-                    return;
-                }
-                fragment.getMessagesController().putUser(user, false);
-                boolean isLandscape = AndroidUtilities.displaySize.x > AndroidUtilities.displaySize.y;
-                boolean showProfile = user.photo == null || isLandscape;
-                if (showProfile) {
-                    isNeedRestoreList = true;
-                    fragment.dismissCurrentDialog();
-                    Bundle args = new Bundle();
-                    ProfileActivity profileActivity = new ProfileActivity(args);
-                    args.putLong("user_id", user.id);
-                    args.putBoolean("removeFragmentOnChatOpen", false);
-                    fragment.presentFragment(profileActivity);
-                } else if (previewDialog == null) {
-                    RecyclerListView parentListView = (RecyclerListView) cell.getParent();
-                    previewDialog = new PreviewDialog(fragment.getParentActivity(), parentListView, fragment.getResourceProvider(), isChannel);
-                    previewDialog.setImporter(importer, cell.getAvatarImageView());
-                    previewDialog.setOnDismissListener(dialog -> previewDialog = null);
-                    previewDialog.show();
-                }
-            }, isSearchExpanded ? 100 : 0);
+            AndroidUtilities.runOnUIThread(() -> c(this, cell), isSearchExpanded ? 100 : 0);
         }
     }
 
@@ -1184,7 +1160,33 @@ public static void f(org.telegram.ui.Delegates.MemberRequestsDelegate p0, boolea
     }
 
 
-public static void c(org.telegram.ui.Delegates.MemberRequestsDelegate p0, org.telegram.ui.Cells.MemberRequestCell p1) {
-        p0.lambda$onItemClick$1(p1);
+    public static void c(MemberRequestsDelegate delegate, MemberRequestCell cell) {
+        delegate.showMemberRequest(cell);
+    }
+
+    private void showMemberRequest(MemberRequestCell cell) {
+        importer = cell.getImporter();
+        TLRPC.User user = users.get(importer.user_id);
+        if (user == null) {
+            return;
+        }
+        fragment.getMessagesController().putUser(user, false);
+        boolean isLandscape = AndroidUtilities.displaySize.x > AndroidUtilities.displaySize.y;
+        boolean showProfile = user.photo == null || isLandscape;
+        if (showProfile) {
+            isNeedRestoreList = true;
+            fragment.dismissCurrentDialog();
+            Bundle args = new Bundle();
+            ProfileActivity profileActivity = new ProfileActivity(args);
+            args.putLong("user_id", user.id);
+            args.putBoolean("removeFragmentOnChatOpen", false);
+            fragment.presentFragment(profileActivity);
+        } else if (previewDialog == null) {
+            RecyclerListView parentListView = (RecyclerListView) cell.getParent();
+            previewDialog = new PreviewDialog(fragment.getParentActivity(), parentListView, fragment.getResourceProvider(), isChannel);
+            previewDialog.setImporter(importer, cell.getAvatarImageView());
+            previewDialog.setOnDismissListener(dialog -> previewDialog = null);
+            previewDialog.show();
+        }
     }
 }

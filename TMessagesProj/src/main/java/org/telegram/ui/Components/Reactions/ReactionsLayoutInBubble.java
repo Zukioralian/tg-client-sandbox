@@ -132,7 +132,9 @@ public class ReactionsLayoutInBubble {
 
     private static int pointer = 1;
 
-    private final static Comparator<TLObject> usersComparator = (user1, user2) -> (int) (getPeerId(user1) - getPeerId(user2));
+    public static int compareUsers(TLObject user1, TLObject user2) {
+        return (int) (getPeerId(user1) - getPeerId(user2));
+    }
 
     private static long getPeerId(TLObject object) {
         if (object instanceof TLRPC.User) {
@@ -1317,7 +1319,7 @@ public class ReactionsLayoutInBubble {
         public void setUsers(ArrayList<TLObject> users) {
             this.users = users;
             if (users != null) {
-                Collections.sort(users, usersComparator);
+                Collections.sort(users, ReactionsLayoutInBubble::compareUsers);
                 if (avatarsDrawable == null) {
                     avatarsDrawable = new AvatarsDrawable(parentView, false);
                     avatarsDrawable.transitionDuration = ChatListItemAnimator.DEFAULT_DURATION;

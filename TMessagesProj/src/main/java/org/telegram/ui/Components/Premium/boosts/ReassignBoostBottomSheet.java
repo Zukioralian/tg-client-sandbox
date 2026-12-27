@@ -113,27 +113,7 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
         actionButton = new GradientButtonWithCounterView(getContext(), true, resourcesProvider);
         actionButton.withCounterIcon();
         actionButton.setCounterColor(0xFF9874fc);
-        actionButton.setOnClickListener(view -> {
-            if (selectedBoosts.isEmpty()) {
-                return;
-            }
-            if (actionButton.isLoading()) {
-                return;
-            }
-            actionButton.setLoading(true);
-            List<Integer> slots = new ArrayList<>();
-            HashSet<Long> uniqueChannelIds = new HashSet<>();
-            for (TL_stories.TL_myBoost selectedBoost : selectedBoosts) {
-                slots.add(selectedBoost.slot);
-                uniqueChannelIds.add(DialogObject.getPeerDialogId(selectedBoost.peer));
-            }
-            BoostRepository.applyBoost(currentChat.id, slots, result -> {
-                MessagesController.getInstance(currentAccount).getBoostsController().getBoostsStats(-currentChat.id, tlPremiumBoostsStatus -> {
-                    dismiss();
-                    NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.boostedChannelByUser, result, slots.size(), uniqueChannelIds.size(), tlPremiumBoostsStatus);
-                });
-            }, this::opexBoostFailed);
-        });
+        actionButton.setOnClickListener(view -> applySelectedBoosts(currentChat));
 
         buttonContainer.addView(actionButton, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL));
         containerView.addView(buttonContainer, LayoutHelper.createFrameMarginPx(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL, backgroundPaddingLeft, 0, backgroundPaddingLeft, 0));
@@ -167,6 +147,32 @@ public class ReassignBoostBottomSheet extends BottomSheetWithRecyclerListView {
                 return AndroidUtilities.statusBarHeight;
             }
         });
+    }
+
+    public static void l0(ReassignBoostBottomSheet sheet, TLRPC.Chat currentChat, View v) {
+        sheet.applySelectedBoosts(currentChat);
+    }
+
+    private void applySelectedBoosts(TLRPC.Chat currentChat) {
+        if (selectedBoosts.isEmpty()) {
+            return;
+        }
+        if (actionButton.isLoading()) {
+            return;
+        }
+        actionButton.setLoading(true);
+        List<Integer> slots = new ArrayList<>();
+        HashSet<Long> uniqueChannelIds = new HashSet<>();
+        for (TL_stories.TL_myBoost selectedBoost : selectedBoosts) {
+            slots.add(selectedBoost.slot);
+            uniqueChannelIds.add(DialogObject.getPeerDialogId(selectedBoost.peer));
+        }
+        BoostRepository.applyBoost(currentChat.id, slots, result -> {
+            MessagesController.getInstance(currentAccount).getBoostsController().getBoostsStats(-currentChat.id, tlPremiumBoostsStatus -> {
+                dismiss();
+                NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.boostedChannelByUser, result, slots.size(), uniqueChannelIds.size(), tlPremiumBoostsStatus);
+            });
+        }, this::opexBoostFailed);
     }
 
     @Override

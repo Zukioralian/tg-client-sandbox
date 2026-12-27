@@ -88,7 +88,7 @@ public final /* synthetic */ class a02 implements RequestDelegate {
                 LoginActivity.PhoneView.G((String) obj, tLObject, tL_error, (LoginActivity.PhoneView) obj2);
                 break;
             case 12:
-                LoginActivity.PhoneView.a((LoginActivity.PhoneView) obj2, (HashMap) obj, tLObject, tL_error);
+                ((LoginActivity.PhoneView) obj2).lambda$new$14((HashMap) obj, tLObject, tL_error);
                 break;
             case 13:
                 ((MediaDataController) obj2).lambda$removeRecentGif$24((TLRPC.TL_messages_saveGif) obj, tLObject, tL_error);

@@ -1593,7 +1593,11 @@ public abstract class BaseFragment {
         final BlurredBackgroundDrawable glass = simpleGlass.factory.create(layout)
             .setColorProvider(BlurredBackgroundProviderImpl.bulletin(getResourceProvider()))
             .setRadius(dp(bulletin.isPillStyle() ? 24 : 16));
-        layout.setGlassBackground(glass, () -> glassEngine.unregisterDrawable(glass));
+        layout.setGlassBackground(glass, () -> b(this, glass));
+    }
+
+    public static void b(BaseFragment fragment, BlurredBackgroundDrawable glass) {
+        fragment.glassEngine.unregisterDrawable(glass);
     }
 
     /**

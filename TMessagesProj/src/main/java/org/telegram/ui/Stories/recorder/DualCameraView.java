@@ -152,8 +152,7 @@ public class DualCameraView extends CameraView {
                 event.data = obj;
                 event.peer = (success ? 1 : 0) | (vendor ? 2 : 0);
                 req.events.add(event);
-                ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) -> {
-                });
+                ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, DualCameraView::g0);
             } catch (Exception ignore) {
             }
         }
@@ -665,6 +664,6 @@ public class DualCameraView extends CameraView {
 
 
 public static void g0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
-        org.telegram.ui.Stories.recorder.DualCameraView.lambda$log$0(p0, p1);
+        // The original callback ignores the response.
     }
 }

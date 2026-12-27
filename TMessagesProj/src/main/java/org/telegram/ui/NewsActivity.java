@@ -153,7 +153,6 @@ import org.telegram.ui.Opexgram.ml2;
 import org.telegram.ui.Opexgram.mw6;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.of4;
-import org.telegram.ui.Opexgram.oo3;
 import org.telegram.ui.Opexgram.q95;
 import org.telegram.ui.Opexgram.rq5;
 import org.telegram.ui.Opexgram.sy1;
@@ -1365,6 +1364,10 @@ public static void a0(org.telegram.ui.NewsActivity p0, org.telegram.ui.Stories.r
         return true;
     }
 
+    public static int compareAlbumMessages(MessageObject a, MessageObject b) {
+        return Integer.compare(a.getId(), b.getId());
+    }
+
     /** Joins the message to an already listed album row; false when it starts a new row. */
     private boolean addToAlbum(FeedState state, MessageObject messageObject) {
         long dialogId = messageObject.getDialogId(), groupId = messageObject.messageOwner.grouped_id;
@@ -1379,7 +1382,7 @@ public static void a0(org.telegram.ui.NewsActivity p0, org.telegram.ui.Stories.r
                 album.add(main);
             }
             album.add(messageObject);
-            Collections.sort(album, (a, b) -> Integer.compare(a.getId(), b.getId()));
+            Collections.sort(album, NewsActivity::compareAlbumMessages);
             // The row shows its message's caption, so prefer the album message that has one.
             if (TextUtils.isEmpty(main.messageOwner.message) && !TextUtils.isEmpty(messageObject.messageOwner.message)) {
                 state.albums.remove(main);

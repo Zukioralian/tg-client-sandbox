@@ -1177,7 +1177,6 @@ public final class xf extends mf implements xl3, LayoutInflater.Factory2 {
 
     public final boolean t() {
         androidx.appcompat.widget.DecorToolbar toolbar;
-        jk6 jk6Var;
         boolean z = this.S;
         this.S = false;
         wf q = q(0);

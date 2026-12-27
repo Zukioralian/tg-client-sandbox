@@ -3963,6 +3963,16 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
         }
         openWebpageUrlInternal(url, anchor, progress);
     }
+
+    public static void g(ArticleViewer viewer, Browser.Progress progress) {
+        if (viewer.sheet != null) {
+            viewer.sheet.dismiss(true);
+        }
+        if (viewer.loadingProgress == progress) {
+            viewer.loadingProgress = null;
+        }
+    }
+
     private void openWebpageUrlInternal(String url, String anchor, Browser.Progress progress) {
         if (loadingProgress != null) {
             loadingProgress.cancel();
@@ -3987,14 +3997,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                 return false;
             }
             if (progress != null) {
-                progress.onEnd(() -> {
-                    if (sheet != null) {
-                        sheet.dismiss(true);
-                    }
-                    if (loadingProgress == progress) {
-                        loadingProgress = null;
-                    }
-                });
+                progress.onEnd(new org.telegram.ui.Opexgram.m(this, progress, (byte) 9));
             } else {
                 if (sheet != null) {
                     sheet.dismiss(true);
@@ -5861,13 +5864,15 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                 }
             });
             transitionAnimationStartTime = System.currentTimeMillis();
-            AndroidUtilities.runOnUIThread(() -> {
-                notificationsLocker.lock();
-                animatorSet.start();
-            });
+            AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.m(this, animatorSet, (byte) 8));
         }
         containerView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         return true;
+    }
+
+    public static void q(ArticleViewer viewer, AnimatorSet animatorSet) {
+        viewer.notificationsLocker.lock();
+        animatorSet.start();
     }
 
     private void showProgressView(boolean useLine, final boolean show) {
@@ -14218,15 +14223,17 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
         private SpannableString highlightDiff(CharSequence source, String language) {
             final SpannableString diffText = new SpannableString(source);
             setDiffMarkerSpans(diffText);
-            CodeHighlighting.highlightMasked(diffText, MarkdownParser.maskDiff(diffText), language, () -> {
-                // highlighting replaces color spans of the whole text
-                setDiffMarkerSpans(diffText);
-                if (text == diffText) {
-                    textContainer.requestLayout();
-                    invalidate();
-                }
-            });
+            CodeHighlighting.highlightMasked(diffText, MarkdownParser.maskDiff(diffText), language, new org.telegram.ui.Opexgram.m(this, diffText, (byte) 10));
             return diffText;
+        }
+
+        public static void a(BlockPreformattedCell cell, SpannableString diffText) {
+            // Highlighting replaces color spans of the whole text.
+            setDiffMarkerSpans(diffText);
+            if (cell.text == diffText) {
+                cell.textContainer.requestLayout();
+                cell.invalidate();
+            }
         }
 
         private static void setDiffMarkerSpans(SpannableString diffText) {

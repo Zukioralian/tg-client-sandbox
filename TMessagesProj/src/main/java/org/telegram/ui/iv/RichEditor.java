@@ -713,56 +713,7 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
         emojiButton.setContentDescription(getString(R.string.AccDescrEmojiButton));
         emojiButton.setOnClickListener(v -> toggleEmojiPopup());
 
-        addBlockButton(R.drawable.iv_text, 1).setOnClickListener(v -> {
-            if (currentMenuVisible != null) {
-                currentMenuVisible.dismiss();
-                currentMenuVisible = null;
-            }
-            final boolean premiumLock = !MessagesController.getInstance(currentAccount).richEditorAllowed() && !UserConfig.getInstance(currentAccount).isPremium();
-            final BlockRow row = listView.findFocusedRow();
-            final ItemOptions o = ItemOptions.makeOptions(RichEditor.this, v, true).dontFocus();
-            final ItemOptions headers = o.makeSwipeback();
-
-            headers.add(R.drawable.ic_ab_back, getString(R.string.Back), () -> o.closeSwipeback());
-            headers.addGap();
-
-            headers.addChecked(row != null && row.block instanceof TL_iv.pageBlockHeading1, R.drawable.iv_h1, getString(R.string.ArticleHeading1), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockHeading1()); o.dismiss(); });
-            headers.getLast().textView.setTypeface(AndroidUtilities.getTypeface("fonts/mw_bold.ttf"));
-            headers.getLast().textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, SharedConfig.fontSize + 2);
-
-            headers.addChecked(row != null && row.block instanceof TL_iv.pageBlockHeading2, R.drawable.iv_h2, getString(R.string.ArticleHeading2), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockHeading2()); o.dismiss(); });
-            headers.getLast().textView.setTypeface(AndroidUtilities.getTypeface("fonts/mw_bold.ttf"));
-            headers.getLast().textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, SharedConfig.fontSize + 1);
-
-            headers.addChecked(row != null && row.block instanceof TL_iv.pageBlockHeading3, R.drawable.iv_h3, getString(R.string.ArticleHeading3), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockHeading3()); o.dismiss(); });
-            headers.getLast().textView.setTypeface(AndroidUtilities.getTypeface("fonts/mw_bold.ttf"));
-            headers.getLast().textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, SharedConfig.fontSize);
-
-            headers.addChecked(row != null && row.block instanceof TL_iv.pageBlockHeading4, R.drawable.iv_h4, getString(R.string.ArticleHeading4), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockHeading4()); o.dismiss(); });
-            headers.getLast().textView.setTypeface(AndroidUtilities.getTypeface("fonts/mw_bold.ttf"));
-            headers.getLast().textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, SharedConfig.fontSize - 1);
-
-            headers.addChecked(row != null && row.block instanceof TL_iv.pageBlockHeading5, R.drawable.iv_h5, getString(R.string.ArticleHeading5), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockHeading5()); o.dismiss(); });
-            headers.getLast().textView.setTypeface(AndroidUtilities.getTypeface("fonts/mw_bold.ttf"));
-            headers.getLast().textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, SharedConfig.fontSize - 2);
-
-            headers.addChecked(row != null && row.block instanceof TL_iv.pageBlockHeading6, R.drawable.iv_h6, getString(R.string.ArticleHeading6), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockHeading6()); o.dismiss(); });
-            headers.getLast().textView.setTypeface(AndroidUtilities.getTypeface("fonts/mw_bold.ttf"));
-            headers.getLast().textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, SharedConfig.fontSize - 3);
-
-            o.addChecked(row != null && RichEditorListView.isHeading(row.block), new RequiresPremiumDrawable(context, R.drawable.iv_h).setPremium(premiumLock).setCutoutColorKey(Theme.key_actionBarDefaultSubmenuBackground), getString(R.string.ArticleHeading), () -> o.openSwipeback(headers));
-            o.getLast().textView.setTypeface(AndroidUtilities.bold());
-            o.getLast().setPadding(dp(LocaleController.isRTL ? 18 : 9), 0, dp(LocaleController.isRTL ? 9 : 18), 0);
-
-            o.addChecked(row != null && row.block instanceof TL_iv.pageBlockParagraph, R.drawable.iv_text2, getString(R.string.ArticleText), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockParagraph()); });
-            o.addChecked(row != null && row.block instanceof TL_iv.pageBlockBlockquote, R.drawable.iv_quote, getString(R.string.ArticleQuote), () -> { listView.turnInto(row, RichEditorListView.newBlockquote(), 0, 0, false, false); });
-            o.addChecked(row != null && row.block instanceof TL_iv.pageBlockPullquote, new RequiresPremiumDrawable(context, R.drawable.iv_pullquote).setPremium(premiumLock).setCutoutColorKey(Theme.key_actionBarDefaultSubmenuBackground), getString(R.string.ArticlePullquote), () -> { listView.turnInto(row, RichEditorListView.newPullquote(), 0, 0, false, false); });
-            o.getLast().setPadding(dp(LocaleController.isRTL ? 18 : 9), 0, dp(LocaleController.isRTL ? 9 : 18), 0);
-            o.addChecked(row != null && row.block instanceof TL_iv.pageBlockPreformatted, R.drawable.iv_code, getString(R.string.ArticleCode), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockPreformatted()); });;
-            o.addChecked(row != null && row.block instanceof TL_iv.pageBlockFooter, new RequiresPremiumDrawable(context, R.drawable.iv_footer).setPremium(premiumLock).setCutoutColorKey(Theme.key_actionBarDefaultSubmenuBackground), getString(R.string.ArticleFooter), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockFooter()); });;
-            o.getLast().setPadding(dp(LocaleController.isRTL ? 18 : 9), 0, dp(LocaleController.isRTL ? 9 : 18), 0);
-            currentMenuVisible = o.show();
-        });
+        addBlockButton(R.drawable.iv_text, 1).setOnClickListener(v -> showTextBlockMenu(context, v));
         addBlockButton(R.drawable.iv_lists, 2, true).setOnClickListener(v -> {
             if (currentMenuVisible != null) {
                 currentMenuVisible.dismiss();
@@ -1055,6 +1006,61 @@ public class RichEditor extends BaseFragment implements NotificationCenter.Notif
         }
 
         return fragmentView = container;
+    }
+
+    public static void d0(RichEditor editor, Context context, View v) {
+        editor.showTextBlockMenu(context, v);
+    }
+
+    private void showTextBlockMenu(Context context, View v) {
+        if (currentMenuVisible != null) {
+            currentMenuVisible.dismiss();
+            currentMenuVisible = null;
+        }
+        final boolean premiumLock = !MessagesController.getInstance(currentAccount).richEditorAllowed() && !UserConfig.getInstance(currentAccount).isPremium();
+        final BlockRow row = listView.findFocusedRow();
+        final ItemOptions o = ItemOptions.makeOptions(this, v, true).dontFocus();
+        final ItemOptions headers = o.makeSwipeback();
+
+        headers.add(R.drawable.ic_ab_back, getString(R.string.Back), () -> o.closeSwipeback());
+        headers.addGap();
+
+        headers.addChecked(row != null && row.block instanceof TL_iv.pageBlockHeading1, R.drawable.iv_h1, getString(R.string.ArticleHeading1), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockHeading1()); o.dismiss(); });
+        headers.getLast().textView.setTypeface(AndroidUtilities.getTypeface("fonts/mw_bold.ttf"));
+        headers.getLast().textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, SharedConfig.fontSize + 2);
+
+        headers.addChecked(row != null && row.block instanceof TL_iv.pageBlockHeading2, R.drawable.iv_h2, getString(R.string.ArticleHeading2), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockHeading2()); o.dismiss(); });
+        headers.getLast().textView.setTypeface(AndroidUtilities.getTypeface("fonts/mw_bold.ttf"));
+        headers.getLast().textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, SharedConfig.fontSize + 1);
+
+        headers.addChecked(row != null && row.block instanceof TL_iv.pageBlockHeading3, R.drawable.iv_h3, getString(R.string.ArticleHeading3), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockHeading3()); o.dismiss(); });
+        headers.getLast().textView.setTypeface(AndroidUtilities.getTypeface("fonts/mw_bold.ttf"));
+        headers.getLast().textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, SharedConfig.fontSize);
+
+        headers.addChecked(row != null && row.block instanceof TL_iv.pageBlockHeading4, R.drawable.iv_h4, getString(R.string.ArticleHeading4), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockHeading4()); o.dismiss(); });
+        headers.getLast().textView.setTypeface(AndroidUtilities.getTypeface("fonts/mw_bold.ttf"));
+        headers.getLast().textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, SharedConfig.fontSize - 1);
+
+        headers.addChecked(row != null && row.block instanceof TL_iv.pageBlockHeading5, R.drawable.iv_h5, getString(R.string.ArticleHeading5), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockHeading5()); o.dismiss(); });
+        headers.getLast().textView.setTypeface(AndroidUtilities.getTypeface("fonts/mw_bold.ttf"));
+        headers.getLast().textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, SharedConfig.fontSize - 2);
+
+        headers.addChecked(row != null && row.block instanceof TL_iv.pageBlockHeading6, R.drawable.iv_h6, getString(R.string.ArticleHeading6), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockHeading6()); o.dismiss(); });
+        headers.getLast().textView.setTypeface(AndroidUtilities.getTypeface("fonts/mw_bold.ttf"));
+        headers.getLast().textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, SharedConfig.fontSize - 3);
+
+        o.addChecked(row != null && RichEditorListView.isHeading(row.block), new RequiresPremiumDrawable(context, R.drawable.iv_h).setPremium(premiumLock).setCutoutColorKey(Theme.key_actionBarDefaultSubmenuBackground), getString(R.string.ArticleHeading), () -> o.openSwipeback(headers));
+        o.getLast().textView.setTypeface(AndroidUtilities.bold());
+        o.getLast().setPadding(dp(LocaleController.isRTL ? 18 : 9), 0, dp(LocaleController.isRTL ? 9 : 18), 0);
+
+        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockParagraph, R.drawable.iv_text2, getString(R.string.ArticleText), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockParagraph()); });
+        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockBlockquote, R.drawable.iv_quote, getString(R.string.ArticleQuote), () -> { listView.turnInto(row, RichEditorListView.newBlockquote(), 0, 0, false, false); });
+        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockPullquote, new RequiresPremiumDrawable(context, R.drawable.iv_pullquote).setPremium(premiumLock).setCutoutColorKey(Theme.key_actionBarDefaultSubmenuBackground), getString(R.string.ArticlePullquote), () -> { listView.turnInto(row, RichEditorListView.newPullquote(), 0, 0, false, false); });
+        o.getLast().setPadding(dp(LocaleController.isRTL ? 18 : 9), 0, dp(LocaleController.isRTL ? 9 : 18), 0);
+        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockPreformatted, R.drawable.iv_code, getString(R.string.ArticleCode), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockPreformatted()); });
+        o.addChecked(row != null && row.block instanceof TL_iv.pageBlockFooter, new RequiresPremiumDrawable(context, R.drawable.iv_footer).setPremium(premiumLock).setCutoutColorKey(Theme.key_actionBarDefaultSubmenuBackground), getString(R.string.ArticleFooter), () -> { listView.turnIntoKeepList(row, new TL_iv.pageBlockFooter()); });
+        o.getLast().setPadding(dp(LocaleController.isRTL ? 18 : 9), 0, dp(LocaleController.isRTL ? 9 : 18), 0);
+        currentMenuVisible = o.show();
     }
 
     @Override

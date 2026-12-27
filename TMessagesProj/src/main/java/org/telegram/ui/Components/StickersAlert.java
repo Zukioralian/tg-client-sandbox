@@ -550,75 +550,104 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
         parentActivity = (Activity) context;
         importingStickers = uris;
         importingSoftware = software;
-        Utilities.globalQueue.postRunnable(() -> {
-            ArrayList<SendMessagesHelper.ImportingSticker> stickers = new ArrayList<>();
-            BitmapFactory.Options opts = new BitmapFactory.Options();
-            opts.inJustDecodeBounds = true;
-            Boolean isAnimated = null;
-            for (int a = 0, N = uris.size(); a < N; a++) {
-                Object obj = uris.get(a);
-                if (obj instanceof Uri) {
-                    Uri uri = (Uri) obj;
-                    String ext = MediaController.getStickerExt(uri);
-                    if (ext == null) {
+        Utilities.globalQueue.postRunnable(() -> prepareImportStickers(uris, emoji));
+        init(context);
+    }
+
+    // Entry points used by the Opexgram fl5 and s16 dispatchers.
+    public static void w0(StickersAlert alert, ArrayList<Parcelable> uris, ArrayList<String> emoji) {
+        alert.prepareImportStickers(uris, emoji);
+    }
+
+    public static void O0(StickersAlert alert, ArrayList<SendMessagesHelper.ImportingSticker> stickers, Boolean isAnimated) {
+        alert.onImportStickersPrepared(stickers, isAnimated);
+    }
+
+    public static void L0(StickersAlert alert, String location, SendMessagesHelper.ImportingSticker sticker) {
+        alert.onImportStickerUploaded(location, sticker);
+    }
+
+    public static void k1(TLObject response, TLRPC.TL_error error, StickersAlert alert) {
+        alert.onStickerSetInstallResult(response, error);
+    }
+
+    public static void Q0(TextView message, String text, StickersAlert alert) {
+        alert.requestShortNameCheck(message, text);
+    }
+
+    public void lambda$showNameEnterAlert$41(TLObject response, EditTextBoldCursor editText, TextView message, TextView prefix, int[] state) {
+        applySuggestedShortName(response, editText, message, prefix, state);
+    }
+
+    private void prepareImportStickers(ArrayList<Parcelable> uris, ArrayList<String> emoji) {
+        ArrayList<SendMessagesHelper.ImportingSticker> stickers = new ArrayList<>();
+        BitmapFactory.Options opts = new BitmapFactory.Options();
+        opts.inJustDecodeBounds = true;
+        Boolean isAnimated = null;
+        for (int a = 0, N = uris.size(); a < N; a++) {
+            Object obj = uris.get(a);
+            if (obj instanceof Uri) {
+                Uri uri = (Uri) obj;
+                String ext = MediaController.getStickerExt(uri);
+                if (ext == null) {
+                    continue;
+                }
+                boolean animated = "tgs".equals(ext);
+                if (isAnimated == null) {
+                    isAnimated = animated;
+                } else if (isAnimated != animated) {
+                    continue;
+                }
+                if (isDismissed()) {
+                    return;
+                }
+                SendMessagesHelper.ImportingSticker importingSticker = new SendMessagesHelper.ImportingSticker();
+                importingSticker.animated = animated;
+                importingSticker.path = MediaController.copyFileToCache(uri, ext, (animated ? 64 : 512) * 1024);
+                if (importingSticker.path == null) {
+                    continue;
+                }
+                if (!animated) {
+                    BitmapFactory.decodeFile(importingSticker.path, opts);
+                    if ((opts.outWidth != 512 || opts.outHeight <= 0 || opts.outHeight > 512) && (opts.outHeight != 512 || opts.outWidth <= 0 || opts.outWidth > 512)) {
                         continue;
                     }
-                    boolean animated = "tgs".equals(ext);
-                    if (isAnimated == null) {
-                        isAnimated = animated;
-                    } else if (isAnimated != animated) {
-                        continue;
-                    }
-                    if (isDismissed()) {
-                        return;
-                    }
-                    SendMessagesHelper.ImportingSticker importingSticker = new SendMessagesHelper.ImportingSticker();
-                    importingSticker.animated = animated;
-                    importingSticker.path = MediaController.copyFileToCache(uri, ext, (animated ? 64 : 512) * 1024);
-                    if (importingSticker.path == null) {
-                        continue;
-                    }
-                    if (!animated) {
-                        BitmapFactory.decodeFile(importingSticker.path, opts);
-                        if ((opts.outWidth != 512 || opts.outHeight <= 0 || opts.outHeight > 512) && (opts.outHeight != 512 || opts.outWidth <= 0 || opts.outWidth > 512)) {
-                            continue;
-                        }
-                        importingSticker.mimeType = "image/" + ext;
-                        importingSticker.validated = true;
-                    } else {
-                        importingSticker.mimeType = "application/x-tgsticker";
-                    }
-                    if (emoji != null && emoji.size() == N && emoji.get(a) instanceof String) {
-                        importingSticker.emoji = emoji.get(a);
-                    } else {
-                        importingSticker.emoji = "#️⃣";
-                    }
-                    stickers.add(importingSticker);
-                    if (stickers.size() >= 200) {
-                        break;
-                    }
+                    importingSticker.mimeType = "image/" + ext;
+                    importingSticker.validated = true;
+                } else {
+                    importingSticker.mimeType = "application/x-tgsticker";
+                }
+                if (emoji != null && emoji.size() == N && emoji.get(a) instanceof String) {
+                    importingSticker.emoji = emoji.get(a);
+                } else {
+                    importingSticker.emoji = "#️⃣";
+                }
+                stickers.add(importingSticker);
+                if (stickers.size() >= 200) {
+                    break;
                 }
             }
-            Boolean isAnimatedFinal = isAnimated;
-            AndroidUtilities.runOnUIThread(() -> {
-                importingStickersPaths = stickers;
-                if (importingStickersPaths.isEmpty()) {
-                    dismiss();
-                } else {
-                    adapter.notifyDataSetChanged();
-                    if (isAnimatedFinal) {
-                        uploadImportStickers = new HashMap<>();
-                        for (int a = 0, N = importingStickersPaths.size(); a < N; a++) {
-                            SendMessagesHelper.ImportingSticker sticker = importingStickersPaths.get(a);
-                            uploadImportStickers.put(sticker.path, sticker);
-                            FileLoader.getInstance(currentAccount).uploadFile(sticker.path, false, true, ConnectionsManager.FileTypeFile);
-                        }
-                    }
-                    updateFields();
-                }
-            });
-        });
-        init(context);
+        }
+        Boolean isAnimatedFinal = isAnimated;
+        AndroidUtilities.runOnUIThread(() -> onImportStickersPrepared(stickers, isAnimatedFinal));
+    }
+
+    private void onImportStickersPrepared(ArrayList<SendMessagesHelper.ImportingSticker> stickers, Boolean isAnimated) {
+        importingStickersPaths = stickers;
+        if (importingStickersPaths.isEmpty()) {
+            dismiss();
+            return;
+        }
+        adapter.notifyDataSetChanged();
+        if (isAnimated) {
+            uploadImportStickers = new HashMap<>();
+            for (int a = 0, N = importingStickersPaths.size(); a < N; a++) {
+                SendMessagesHelper.ImportingSticker sticker = importingStickersPaths.get(a);
+                uploadImportStickers.put(sticker.path, sticker);
+                FileLoader.getInstance(currentAccount).uploadFile(sticker.path, false, true, ConnectionsManager.FileTypeFile);
+            }
+        }
+        updateFields();
     }
 
     public StickersAlert(Context context, BaseFragment baseFragment, TLRPC.InputStickerSet set, TLRPC.TL_messages_stickerSet loadedSet, StickersAlertDelegate stickersAlertDelegate, boolean forceRequest) {
@@ -1578,6 +1607,30 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
         }
     }
 
+    private void onStickerSetInstallResult(TLObject response, TLRPC.TL_error error) {
+        int type = MediaDataController.TYPE_IMAGE;
+        if (stickerSet.set.masks) {
+            type = MediaDataController.TYPE_MASK;
+        } else if (stickerSet.set.emojis) {
+            type = MediaDataController.TYPE_EMOJIPACKS;
+        }
+        try {
+            if (error == null) {
+                if (showTooltipWhenToggle) {
+                    Bulletin.make(parentFragment, new StickerSetBulletinLayout(pickerBottomFrameLayout.getContext(), stickerSet, StickerSetBulletinLayout.TYPE_ADDED, null, resourcesProvider), Bulletin.DURATION_SHORT).show();
+                }
+                if (response instanceof TLRPC.TL_messages_stickerSetInstallResultArchive) {
+                    MediaDataController.getInstance(currentAccount).processStickerSetInstallResultArchive(parentFragment, true, type, (TLRPC.TL_messages_stickerSetInstallResultArchive) response);
+                }
+            } else {
+                Toast.makeText(getContext(), LocaleController.getString(R.string.ErrorOccurred), Toast.LENGTH_SHORT).show();
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        MediaDataController.getInstance(currentAccount).loadStickers(type, false, true);
+    }
+
     private void updateFields() {
         if (titleTextView == null) {
             return;
@@ -1715,29 +1768,8 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
                     }
                     TLRPC.TL_messages_installStickerSet req = new TLRPC.TL_messages_installStickerSet();
                     req.stickerset = inputStickerSet;
-                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                        int type = MediaDataController.TYPE_IMAGE;
-                        if (stickerSet.set.masks) {
-                            type = MediaDataController.TYPE_MASK;
-                        } else if (stickerSet.set.emojis) {
-                            type = MediaDataController.TYPE_EMOJIPACKS;
-                        }
-                        try {
-                            if (error == null) {
-                                if (showTooltipWhenToggle) {
-                                    Bulletin.make(parentFragment, new StickerSetBulletinLayout(pickerBottomFrameLayout.getContext(), stickerSet, StickerSetBulletinLayout.TYPE_ADDED, null, resourcesProvider), Bulletin.DURATION_SHORT).show();
-                                }
-                                if (response instanceof TLRPC.TL_messages_stickerSetInstallResultArchive) {
-                                    MediaDataController.getInstance(currentAccount).processStickerSetInstallResultArchive(parentFragment, true, type, (TLRPC.TL_messages_stickerSetInstallResultArchive) response);
-                                }
-                            } else {
-                                Toast.makeText(getContext(), LocaleController.getString(R.string.ErrorOccurred), Toast.LENGTH_SHORT).show();
-                            }
-                        } catch (Exception e) {
-                            FileLog.e(e);
-                        }
-                        MediaDataController.getInstance(currentAccount).loadStickers(type, false, true);
-                    }));
+                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
+                            AndroidUtilities.runOnUIThread(() -> onStickerSetInstallResult(response, error)));
                 }, text, Theme.key_featuredStickers_buttonText, Theme.key_featuredStickers_addButton, Theme.key_featuredStickers_addButtonPressed);
             } else {
                 String text;
@@ -1781,7 +1813,7 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
         } else if (importingStickers != null) {
             titleTextView.setText(LocaleController.formatPluralString("Stickers", importingStickersPaths != null ? importingStickersPaths.size() : importingStickers.size()));
             if (uploadImportStickers == null || uploadImportStickers.isEmpty()) {
-                setButton(v -> showNameEnterAlert(), LocaleController.formatString("ImportStickers", R.string.ImportStickers, LocaleController.formatPluralString("Stickers", importingStickersPaths != null ? importingStickersPaths.size() : importingStickers.size())), Theme.key_dialogTextBlue2);
+                setButton(v -> showImportNameEnterAlert(), LocaleController.formatString("ImportStickers", R.string.ImportStickers, LocaleController.formatPluralString("Stickers", importingStickersPaths != null ? importingStickersPaths.size() : importingStickers.size())), Theme.key_dialogTextBlue2);
                 pickerBottomLayout.setEnabled(true);
             } else {
                 setButton(null, LocaleController.getString(R.string.ImportStickersProcessing), Theme.key_dialogTextGray2);
@@ -1793,7 +1825,7 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
         }
     }
 
-    private void showNameEnterAlert() {
+    private void showImportNameEnterAlert() {
         Context context = getContext();
 
         int[] state = new int[]{0};
@@ -1894,24 +1926,8 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
                 state[0] = 1;
                 TLRPC.TL_stickers_suggestShortName req = new TLRPC.TL_stickers_suggestShortName();
                 req.title = setTitle = editText.getText().toString();
-                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                    boolean set = false;
-                    if (response instanceof TLRPC.TL_stickers_suggestedShortName) {
-                        TLRPC.TL_stickers_suggestedShortName res = (TLRPC.TL_stickers_suggestedShortName) response;
-                        if (res.short_name != null) {
-                            editText.setText(res.short_name);
-                            editText.setSelection(0, editText.length());
-                            checkUrlAvailable(message, editText.getText().toString(), true);
-                            set = true;
-                        }
-                    }
-                    textView.setVisibility(View.VISIBLE);
-                    editText.setPadding(textView.getMeasuredWidth(), dp(4), 0, 0);
-                    if (!set) {
-                        editText.setText("");
-                    }
-                    state[0] = 2;
-                }));
+                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
+                        AndroidUtilities.runOnUIThread(() -> applySuggestedShortName(response, editText, message, textView, state)));
             } else if (state[0] == 2) {
                 state[0] = 3;
                 if (!lastNameAvailable) {
@@ -1929,6 +1945,21 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
                 dismiss();
             }
         });
+    }
+
+    private void applySuggestedShortName(TLObject response, EditTextBoldCursor editText, TextView message, TextView prefix, int[] state) {
+        String name = response instanceof TLRPC.TL_stickers_suggestedShortName ? ((TLRPC.TL_stickers_suggestedShortName) response).short_name : null;
+        if (name != null) {
+            editText.setText(name);
+            editText.setSelection(0, editText.length());
+            checkUrlAvailable(message, editText.getText().toString(), true);
+        }
+        prefix.setVisibility(View.VISIBLE);
+        editText.setPadding(prefix.getMeasuredWidth(), dp(4), 0, 0);
+        if (name == null) {
+            editText.setText("");
+        }
+        state[0] = 2;
     }
 
     private Runnable checkRunnable;
@@ -1987,25 +2018,27 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
         message.setText(LocaleController.getString(R.string.ImportStickersLinkChecking));
         ThemeBind.textColor(message, Theme.key_windowBackgroundWhiteGrayText8, resourcesProvider);
         lastCheckName = text;
-        checkRunnable = () -> {
-            TLRPC.TL_stickers_checkShortName req = new TLRPC.TL_stickers_checkShortName();
-            req.short_name = text;
-            checkReqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                checkReqId = 0;
-                if (lastCheckName != null && lastCheckName.equals(text)) {
-                    if (error == null && response instanceof TLRPC.TL_boolTrue) {
-                        message.setText(LocaleController.getString(R.string.ImportStickersLinkAvailable));
-                        ThemeBind.textColor(message, Theme.key_windowBackgroundWhiteGreenText, resourcesProvider);
-                        lastNameAvailable = true;
-                    } else {
-                        message.setText(LocaleController.getString(R.string.ImportStickersLinkTaken));
-                        ThemeBind.textColor(message, Theme.key_text_RedRegular, resourcesProvider);
-                        lastNameAvailable = false;
-                    }
-                }
-            }), ConnectionsManager.RequestFlagFailOnServerErrors);
-        };
+        checkRunnable = () -> requestShortNameCheck(message, text);
         AndroidUtilities.runOnUIThread(checkRunnable, 300);
+    }
+
+    private void requestShortNameCheck(TextView message, String text) {
+        TLRPC.TL_stickers_checkShortName req = new TLRPC.TL_stickers_checkShortName();
+        req.short_name = text;
+        checkReqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+            checkReqId = 0;
+            if (lastCheckName != null && lastCheckName.equals(text)) {
+                if (error == null && response instanceof TLRPC.TL_boolTrue) {
+                    message.setText(LocaleController.getString(R.string.ImportStickersLinkAvailable));
+                    ThemeBind.textColor(message, Theme.key_windowBackgroundWhiteGreenText, resourcesProvider);
+                    lastNameAvailable = true;
+                } else {
+                    message.setText(LocaleController.getString(R.string.ImportStickersLinkTaken));
+                    ThemeBind.textColor(message, Theme.key_text_RedRegular, resourcesProvider);
+                    lastNameAvailable = false;
+                }
+            }
+        }), 2);
     }
 
     @Override
@@ -2173,6 +2206,30 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
         Bulletin.removeDelegate((FrameLayout) containerView);
     }
 
+    private void onImportStickerUploaded(String location, SendMessagesHelper.ImportingSticker sticker) {
+        if (isDismissed()) {
+            return;
+        }
+        uploadImportStickers.remove(location);
+        if (!"application/x-tgsticker".equals(sticker.mimeType)) {
+            removeSticker(sticker);
+        } else {
+            sticker.validated = true;
+            int idx = importingStickersPaths.indexOf(sticker);
+            if (idx >= 0) {
+                RecyclerView.ViewHolder holder = gridView.findViewHolderForAdapterPosition(idx);
+                if (holder != null) {
+                    ((StickerEmojiCell) holder.itemView).setSticker(sticker);
+                }
+            } else {
+                adapter.notifyDataSetChanged();
+            }
+        }
+        if (uploadImportStickers.isEmpty()) {
+            updateFields();
+        }
+    }
+
     @Override
     public void didReceivedNotification(int id, int account, Object... args) {
         if (id == NotificationCenter.emojiLoaded) {
@@ -2189,29 +2246,7 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
             String location = (String) args[0];
             SendMessagesHelper.ImportingSticker sticker = uploadImportStickers.get(location);
             if (sticker != null) {
-                sticker.uploadMedia(currentAccount, (TLRPC.InputFile) args[1], () -> {
-                    if (isDismissed()) {
-                        return;
-                    }
-                    uploadImportStickers.remove(location);
-                    if (!"application/x-tgsticker".equals(sticker.mimeType)) {
-                        removeSticker(sticker);
-                    } else {
-                        sticker.validated = true;
-                        int idx = importingStickersPaths.indexOf(sticker);
-                        if (idx >= 0) {
-                            RecyclerView.ViewHolder holder = gridView.findViewHolderForAdapterPosition(idx);
-                            if (holder != null) {
-                                ((StickerEmojiCell) holder.itemView).setSticker(sticker);
-                            }
-                        } else {
-                            adapter.notifyDataSetChanged();
-                        }
-                    }
-                    if (uploadImportStickers.isEmpty()) {
-                        updateFields();
-                    }
-                });
+                sticker.uploadMedia(currentAccount, (TLRPC.InputFile) args[1], () -> onImportStickerUploaded(location, sticker));
             }
         } else if (id == NotificationCenter.fileUploadFailed) {
             if (uploadImportStickers == null) {

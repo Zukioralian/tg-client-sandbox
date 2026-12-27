@@ -309,11 +309,7 @@ public class GiftRecipientSheet extends BottomSheetWithRecyclerListView implemen
                 }
             }
         });
-        recyclerListView.addOnLayoutChangeListener((v, l, t, r, b, oldL, oldT, oldR, oldB) -> {
-            if (b - t != oldB - oldT) {
-                AndroidUtilities.runOnUIThread(() -> adapter.update(false)); // the space at the bottom
-            }
-        });
+        recyclerListView.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> l0(this, v, l, t, r, b, ol, ot, or, ob));
         recyclerListView.setOnItemClickListener((view, position) -> {
             final UItem item = adapter.getItem(position - 1);
             if (item == null) {
@@ -415,7 +411,9 @@ public class GiftRecipientSheet extends BottomSheetWithRecyclerListView implemen
 
 
 public static void l0(org.telegram.ui.Gifts.GiftRecipientSheet p0, android.view.View p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9) {
-        p0.lambda$new$3(p1, p2, p3, p4, p5, p6, p7, p8, p9);
+        if (p5 - p3 != p9 - p7) {
+            AndroidUtilities.runOnUIThread(() -> p0.adapter.update(false));
+        }
     }
 
 
