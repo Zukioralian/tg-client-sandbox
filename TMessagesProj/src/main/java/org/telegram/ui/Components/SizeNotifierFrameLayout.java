@@ -765,7 +765,12 @@ public class SizeNotifierFrameLayout extends FrameLayout implements Theme.Colora
 
     }
 
-    public static void b(org.telegram.ui.Components.SizeNotifierFrameLayout p0, int p1, int p2, float p3) {
-        p0.lambda$checkMotion$0(p1, p2, p3);
+    public static void b(SizeNotifierFrameLayout layout, int x, int y, float angle) {
+        layout.translationX = x;
+        layout.translationY = y;
+        layout.bgAngle = angle;
+        if (layout.backgroundView != null) {
+            layout.backgroundView.invalidate();
+        }
     }
 }
