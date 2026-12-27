@@ -8049,7 +8049,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
         MultipleStoriesSelector multipleStoriesSelector2 = this.storiesSelector;
         if (multipleStoriesSelector2 != null) {
             int i = -(AndroidUtilities.dp(24.0f) + this.captionEdit.getEditTextHeight());
-            multipleStoriesSelector2.setTranslationY(i - (this.timelineView == null ? 0 : r3.getContentHeight() - AndroidUtilities.dp(5.0f)));
+            multipleStoriesSelector2.setTranslationY(i - (this.timelineView == null ? 0 : this.timelineView.getContentHeight() - AndroidUtilities.dp(5.0f)));
         }
         Bulletin visibleBulletin = Bulletin.getVisibleBulletin();
         if (visibleBulletin != null && visibleBulletin.tag == 2) {
@@ -8190,7 +8190,7 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
         MultipleStoriesSelector multipleStoriesSelector = this.storiesSelector;
         if (multipleStoriesSelector != null) {
             int i = -(AndroidUtilities.dp(24.0f) + this.captionEdit.getEditTextHeight());
-            multipleStoriesSelector.setTranslationY(i - (this.timelineView == null ? 0 : r3.getContentHeight() - AndroidUtilities.dp(5.0f)));
+            multipleStoriesSelector.setTranslationY(i - (this.timelineView == null ? 0 : this.timelineView.getContentHeight() - AndroidUtilities.dp(5.0f)));
         }
     }
 
@@ -8541,13 +8541,13 @@ public static void e0(org.telegram.ui.Stories.recorder.StoryRecorder p0, android
     }
 
 
-public static void Y(org.telegram.messenger.Utilities.Callback p0) {
-        org.telegram.ui.Stories.recorder.StoryRecorder.lambda$initViews$34(p0);
+public static void Y(Utilities.Callback callback) {
+        callback.run(LaunchActivity.getSafeLastFragment());
     }
 
 
-public static boolean a1(android.view.View p0, android.view.MotionEvent p1) {
-        return org.telegram.ui.Stories.recorder.StoryRecorder.lambda$toggleTheme$117(p0, p1);
+public static boolean a1(View view, android.view.MotionEvent motionEvent) {
+        return true;
     }
 
     public void lambda$animateGalleryListView$75(boolean open) {
