@@ -39,8 +39,7 @@ public final class i52 {
                     if (i == null) {
                         i = AndroidUtilities.readRes(R.raw.opexgram_fx_wave);
                     }
-                    dj1.c();
-                    i52Var = new i52(view, dj1.b(i));
+                    i52Var = new i52(view, new RuntimeShader(i));
                     weakHashMap.put(view, i52Var);
                 } catch (Throwable th) {
                     FileLog.e(th);

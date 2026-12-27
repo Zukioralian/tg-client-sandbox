@@ -26,8 +26,7 @@ public final class a52 {
             if (e == null) {
                 e = AndroidUtilities.readRes(R.raw.opexgram_fx_aurora);
             }
-            dj1.c();
-            RuntimeShader b = dj1.b(e);
+            RuntimeShader b = new RuntimeShader(e);
             b.setFloatUniform("density", AndroidUtilities.density);
             b.setFloatUniform("ending", -1.0f);
             return new a52(b);

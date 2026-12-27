@@ -297,8 +297,7 @@ public final class li extends AbstractList implements List {
     }
 
     public final int j(int i) {
-        this.b.getClass();
-        if (i == r0.length - 1) {
+        if (i == this.b.length - 1) {
             return 0;
         }
         return i + 1;

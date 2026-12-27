@@ -57,9 +57,9 @@ public final class bx5 implements cx5 {
             float f = fArr2[i5];
             float f2 = fArr2[i5 + i3];
             long j3 = ex5Var.n * j;
-            long j4 = (r1 + 1) * j2;
+            long j4 = (ex5Var.m + 1) * j2;
             long j5 = j4 - j3;
-            fArr[i4] = (((r10 - j5) * f2) + (j5 * f)) / (j4 - (ex5Var.m * j2));
+            fArr[i4] = (((j2 - j5) * f2) + (j5 * f)) / j2;
             i2++;
         }
     }

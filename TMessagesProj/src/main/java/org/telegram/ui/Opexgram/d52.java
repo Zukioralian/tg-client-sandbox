@@ -317,7 +317,7 @@ public final class d52 extends Drawable {
                         while (i10 < 3) {
                             float f34 = f27;
                             wv0Var = wv0Var;
-                            wv0Var.f(canvas, radialGradientArr[(i10 + 2) % radialGradientArr.length], ((wv0.c((f30 * f31 * 0.02f * (i10 % 2 == 0 ? 1.0f : -1.0f)) + wv0.c((0.618034f * i10) + 0.2f)) * 0.7f) + f2) * f32, f24, Math.min(dpf22, AndroidUtilities.dpf2(150.0f)), rq5.C((((float) Math.sin((r6 * 2.3f) + (0.6f * f30 * f31))) * f27) + f27, f34, 1.0f, dpf2), 0.22f * min3);
+                            wv0Var.f(canvas, radialGradientArr[(i10 + 2) % radialGradientArr.length], ((wv0.c((f30 * f31 * 0.02f * (i10 % 2 == 0 ? 1.0f : -1.0f)) + wv0.c((0.618034f * i10) + 0.2f)) * 0.7f) + f2) * f32, f24, Math.min(dpf22, AndroidUtilities.dpf2(150.0f)), rq5.C((((float) Math.sin((i10 * 2.3f) + (0.6f * f30 * f31))) * f27) + f27, f34, 1.0f, dpf2), 0.22f * min3);
                             i10++;
                             dpf2 = dpf2;
                             dpf22 = dpf22;
@@ -350,7 +350,7 @@ public final class d52 extends Drawable {
                             } else {
                                 f6 = f43;
                                 f7 = f42;
-                                float sin2 = ((((float) Math.sin((r3 * 2.1f) + (1.2f * f39 * f31))) * f40) + f40) * 0.3f;
+                                float sin2 = ((((float) Math.sin((i11 * 2.1f) + (1.2f * f39 * f31))) * f40) + f40) * 0.3f;
                                 i2 = i11;
                                 wv0Var.f(canvas, radialGradientArr[i11 % radialGradientArr.length], c2, f24, AndroidUtilities.dpf2((wv0.c(c * 3.3f) * 26.0f) + 28.0f), rq5.C((((float) Math.sin(((f39 * 0.6f) * f31) - (c2 / AndroidUtilities.dpf2(60.0f)))) * f40) + f40, 0.25f, 0.45f + sin2, f38), (sin2 + 0.35f) * f35);
                             }

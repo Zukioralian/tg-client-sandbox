@@ -35,7 +35,7 @@ public class mm3 {
             Context context = this.a;
             Display defaultDisplay = ((WindowManager) context.getSystemService("window")).getDefaultDisplay();
             Point point = new Point();
-            lm3.a(defaultDisplay, point);
+            defaultDisplay.getRealSize(point);
             int min = Math.min(point.x, point.y);
             int dimensionPixelSize = context.getResources().getDimensionPixelSize(2131165206);
             Context context2 = this.a;

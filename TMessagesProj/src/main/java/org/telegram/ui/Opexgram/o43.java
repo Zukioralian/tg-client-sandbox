@@ -625,7 +625,7 @@ public final class o43 extends View {
             if (available) {
                 long playback = m();
                 if (this.m0 >= 0) {
-                    if (this.m0 >= lyrics.a.size() || playback < lyrics.a.get(this.m0).a - 600L) {
+                    if (this.m0 >= lyrics.a.size() || playback < ((a43) lyrics.a.get(this.m0)).a - 600L) {
                         this.m0 = -1;
                     }
                 }
@@ -683,7 +683,7 @@ public final class o43 extends View {
                 float shift = AndroidUtilities.lerp(old, current, transition);
                 float alpha = a(0, now);
                 if (alpha > 0.01f) {
-                    float progress = this.J < 0 ? Utilities.clamp01((float) playback / Math.max(1L, this.G.a.get(0).a)) : -1.0f;
+                    float progress = this.J < 0 ? Utilities.clamp01((float) playback / Math.max(1L, ((a43) this.G.a.get(0)).a)) : -1.0f;
                     f(canvas, y + shift, alpha, dimColor, 1.0f, progress);
                 }
             }
@@ -757,7 +757,7 @@ public final class o43 extends View {
                 float karaokeProgress = 0.0f;
                 boolean hasWords = false;
                 if (available && this.p != null && row < this.p.length && row < this.G.a.size()) {
-                    long lineStart = this.G.a.get(row).a;
+                    long lineStart = ((a43) this.G.a.get(row)).a;
                     long lineEnd = this.p[row];
                     karaokeProgress = Utilities.clamp01((float) (playback - lineStart) /
                             (float) Math.max(1L, lineEnd - lineStart));
@@ -890,7 +890,9 @@ public final class o43 extends View {
                     float halo = 0.0f;
                     boolean drawCharacterSpans = overlapsActiveWord && lineCount > 0 &&
                             layout.getParagraphDirection(0) != -1;
+                    String lyricText = null;
                     if (drawCharacterSpans) {
+                        lyricText = ((a43) this.G.a.get(row)).c;
                         firstChar = this.T[this.f0];
                         lastChar = Math.min(this.e0, this.T[this.g0 + 1]);
                         activeStart = this.T[this.V];
@@ -950,7 +952,7 @@ public final class o43 extends View {
                                 textPaint.setShader(null);
                                 textPaint.setColor(this.c0[character] < progressLine ? highlightedColor : rowColor);
                             }
-                            e(canvas, layout, this.G.a.get(row).c, character, progressX, halo, textPaint);
+                            e(canvas, layout, lyricText, character, progressX, halo, textPaint);
                         }
                         textPaint.setShader(null);
                     }
@@ -974,7 +976,7 @@ public final class o43 extends View {
                         for (int character = firstChar; character < lastChar; character++) {
                             if (this.c0[character] != progressLine || this.b0[character] <= progressX - glowWidth ||
                                     this.a0[character] >= progressX + glowWidth) continue;
-                            e(canvas, layout, this.G.a.get(row).c, character, progressX, halo, textPaint);
+                            e(canvas, layout, lyricText, character, progressX, halo, textPaint);
                         }
                         textPaint.setMaskFilter(null);
                         textPaint.setShader(null);

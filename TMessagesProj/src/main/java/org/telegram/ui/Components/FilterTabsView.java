@@ -144,20 +144,26 @@ public class FilterTabsView extends FrameLayout {
     public class Tab {
         public int id;
         public CharSequence title;
+        public int iconResource;
         public int titleWidth;
         public int counter;
         public boolean isDefault;
         public boolean isLocked;
         public boolean noanimate;
 
-        public Tab(int i, CharSequence title, boolean noanimate) {
+        public Tab(int i, CharSequence title, int iconResource, boolean noanimate) {
             this.id = i;
-            this.title = title;
+            this.iconResource = uf4.h() == 0 ? 0 : iconResource;
+            this.title = this.iconResource != 0 && uf4.h() == 1 ? "" : title;
             this.noanimate = noanimate;
         }
 
+        public int iconWidth() {
+            return iconResource == 0 ? 0 : dp(TextUtils.isEmpty(title) ? 24 : 29);
+        }
+
         public int getWidth(boolean store) {
-            int width = titleWidth = (int) Math.ceil(HintView2.measureCorrectly(title, textPaint));
+            int width = titleWidth = iconWidth() + (int) Math.ceil(HintView2.measureCorrectly(title, textPaint));
             int c;
             if (store) {
                 c = delegate.getTabCounter(id);
@@ -186,6 +192,14 @@ public class FilterTabsView extends FrameLayout {
         }
 
         public boolean setTitle(String newTitle, ArrayList<TLRPC.MessageEntity> newEntities, boolean noanimate) {
+            if (iconResource != 0 && uf4.h() == 1) {
+                this.noanimate = noanimate;
+                if (title != null && title.length() == 0) {
+                    return false;
+                }
+                title = "";
+                return true;
+            }
             if (TextUtils.equals(title, newTitle)) {
                 return false;
             }
@@ -318,6 +332,24 @@ public class FilterTabsView extends FrameLayout {
             setMeasuredDimension(w, MeasureSpec.getSize(heightMeasureSpec));
         }
 
+        private float drawTabIcon(Canvas canvas, float x) {
+            if (currentTab == null || currentTab.iconResource == 0) {
+                return 0;
+            }
+            Drawable icon = getTabIcon(currentTab.iconResource);
+            if (icon == null) {
+                return 0;
+            }
+            int size = dp(24);
+            int left = (int) x;
+            int top = (getMeasuredHeight() - size) / 2;
+            icon.setBounds(left, top, left + size, top + size);
+            icon.setColorFilter(emojiColorFilter);
+            icon.setAlpha(textPaint.getAlpha());
+            icon.draw(canvas);
+            return currentTab.iconWidth();
+        }
+
         @SuppressLint("DrawAllocation")
         @Override
         protected void onDraw(@NonNull Canvas canvas) {
@@ -426,12 +458,13 @@ public class FilterTabsView extends FrameLayout {
             }
 
 
+            float titleX = textX + drawTabIcon(canvas, textX);
             float titleOffsetX = 0;
             if (animateTextChange) {
                 titleOffsetX = titleXOffset * (animateTextChangeOut ? changeProgress : 1f - changeProgress);
                 if (titleAnimateStableLayout != null) {
                     canvas.save();
-                    canvas.translate(textX + textOffsetX + titleOffsetX, (getMeasuredHeight() - textHeight) / 2f + 1);
+                    canvas.translate(titleX + textOffsetX + titleOffsetX, (getMeasuredHeight() - textHeight) / 2f + 1);
                     titleAnimateStableLayout.draw(canvas);
                     AnimatedEmojiSpan.drawAnimatedEmojis(canvas, titleAnimateStableLayout, titleAnimateStableLayoutEmojis, 0, null, computeVerticalScrollOffset() - dp(6), computeVerticalScrollOffset() + computeVerticalScrollExtent(), 0, 1.0f, emojiColorFilter);
                     canvas.restore();
@@ -440,7 +473,7 @@ public class FilterTabsView extends FrameLayout {
                     canvas.save();
                     int alpha = textPaint.getAlpha();
                     textPaint.setAlpha((int) (alpha * (animateTextChangeOut ? 1f - changeProgress : changeProgress)));
-                    canvas.translate(textX + textOffsetX + titleOffsetX, (getMeasuredHeight() - textHeight) / 2f + 1);
+                    canvas.translate(titleX + textOffsetX + titleOffsetX, (getMeasuredHeight() - textHeight) / 2f + 1);
                     titleAnimateInLayout.draw(canvas);
                     AnimatedEmojiSpan.drawAnimatedEmojis(canvas, titleAnimateInLayout, titleAnimateInLayoutEmojis, 0, null, computeVerticalScrollOffset() - dp(6), computeVerticalScrollOffset() + computeVerticalScrollExtent(), 0, (animateTextChangeOut ? 1f - changeProgress : changeProgress), emojiColorFilter);
                     canvas.restore();
@@ -450,7 +483,7 @@ public class FilterTabsView extends FrameLayout {
                     canvas.save();
                     int alpha = textPaint.getAlpha();
                     textPaint.setAlpha((int) (alpha * (animateTextChangeOut ? changeProgress : 1f - changeProgress)));
-                    canvas.translate(textX + textOffsetX + titleOffsetX, (getMeasuredHeight() - textHeight) / 2f + 1);
+                    canvas.translate(titleX + textOffsetX + titleOffsetX, (getMeasuredHeight() - textHeight) / 2f + 1);
                     titleAnimateOutLayout.draw(canvas);
                     AnimatedEmojiSpan.drawAnimatedEmojis(canvas, titleAnimateOutLayout, titleAnimateOutLayoutEmojis, 0, null, computeVerticalScrollOffset() - dp(6), computeVerticalScrollOffset() + computeVerticalScrollExtent(), 0, (animateTextChangeOut ? changeProgress : 1f - changeProgress), emojiColorFilter);
                     canvas.restore();
@@ -459,7 +492,7 @@ public class FilterTabsView extends FrameLayout {
             } else {
                 if (textLayout != null) {
                     canvas.save();
-                    canvas.translate(textX + textOffsetX, (getMeasuredHeight() - textHeight) / 2f + 1);
+                    canvas.translate(titleX + textOffsetX, (getMeasuredHeight() - textHeight) / 2f + 1);
                     textLayout.draw(canvas);
                     AnimatedEmojiSpan.drawAnimatedEmojis(canvas, textLayout, textLayoutEmojis, 0, null, computeVerticalScrollOffset() - dp(6), computeVerticalScrollOffset() + computeVerticalScrollExtent(), 0, 1.0f, emojiColorFilter);
                     canvas.restore();
@@ -811,6 +844,7 @@ public class FilterTabsView extends FrameLayout {
     private ColorFilter emojiColorFilter = new PorterDuffColorFilter(0, PorterDuff.Mode.SRC_IN);
 
     private final ArrayList<Tab> tabs = new ArrayList<>();
+    private final SparseArray<Drawable> tabIcons = new SparseArray<>();
 
     private boolean isEditing;
     private long lastEditingAnimationTime;
@@ -1419,26 +1453,32 @@ public class FilterTabsView extends FrameLayout {
         return title;
     }
 
-    public void addTab(int id, int stableId, String text, ArrayList<TLRPC.MessageEntity> entities, boolean noanimate, boolean isDefault, boolean isLocked) {
-        int position = tabs.size();
-        if (position == 0 && selectedTabId == -1) {
-            selectedTabId = id;
+    private Drawable getTabIcon(int iconResource) {
+        Drawable icon = tabIcons.get(iconResource);
+        if (icon == null) {
+            try {
+                icon = getContext().getResources().getDrawable(iconResource).mutate();
+            } catch (Throwable ignored) {
+                return null;
+            }
+            tabIcons.put(iconResource, icon);
         }
-        positionToId.put(position, id);
-        positionToStableId.put(position, stableId);
-        idToPosition.put(id, position);
-        if (selectedTabId != -1 && selectedTabId == id) {
-            currentPosition = position;
-        }
+        return icon;
+    }
 
-        Tab tab = new Tab(id, text(text, entities), noanimate);
-        tab.isDefault = isDefault;
-        tab.isLocked = isLocked;
-        allTabsWidth += tab.getWidth(true) + dp(TAB_PADDING_WIDTH);
-        tabs.add(tab);
+    public void addTab(int id, int stableId, String text, ArrayList<TLRPC.MessageEntity> entities, boolean noanimate, boolean isDefault, boolean isLocked) {
+        addTab(id, stableId, text, entities, 0, noanimate, isDefault, isLocked);
+    }
+
+    public void addTab(int id, int stableId, String text, ArrayList<TLRPC.MessageEntity> entities, int iconResource, boolean noanimate, boolean isDefault, boolean isLocked) {
+        addTab(id, stableId, text(text, entities), iconResource, noanimate, isDefault, isLocked);
     }
 
     public void addTab(int id, int stableId, CharSequence text, boolean noanimate, boolean isDefault, boolean isLocked) {
+        addTab(id, stableId, text, 0, noanimate, isDefault, isLocked);
+    }
+
+    public void addTab(int id, int stableId, CharSequence text, int iconResource, boolean noanimate, boolean isDefault, boolean isLocked) {
         int position = tabs.size();
         if (position == 0 && selectedTabId == -1) {
             selectedTabId = id;
@@ -1450,7 +1490,7 @@ public class FilterTabsView extends FrameLayout {
             currentPosition = position;
         }
 
-        Tab tab = new Tab(id, text, noanimate);
+        Tab tab = new Tab(id, text, iconResource, noanimate);
         tab.isDefault = isDefault;
         tab.isLocked = isLocked;
         allTabsWidth += tab.getWidth(true) + dp(TAB_PADDING_WIDTH);

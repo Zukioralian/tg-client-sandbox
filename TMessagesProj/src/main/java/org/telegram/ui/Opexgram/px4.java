@@ -100,7 +100,8 @@ public final class px4 implements tv6 {
         long j2 = j + this.c;
         tx4 tx4Var = this.f;
         wu6 wu6Var = tx4Var.i;
-        long j3 = wu6Var.a == -9223372036854775807L ? -9223372036854775807L : (long) (((j2 - r3) * wu6Var.c) + wu6Var.b);
+        long anchor = wu6Var.a;
+        long j3 = anchor == -9223372036854775807L ? -9223372036854775807L : (long) (((j2 - anchor) * wu6Var.c) + wu6Var.b);
         if (j3 != -9223372036854775807L) {
             long j4 = tx4Var.h;
             if (j4 != -9223372036854775807L && j3 < j4 && (i = this.d) < 2) {

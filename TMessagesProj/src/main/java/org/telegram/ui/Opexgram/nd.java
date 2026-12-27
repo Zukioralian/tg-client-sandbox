@@ -54,7 +54,7 @@ public final /* synthetic */ class nd implements Runnable {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                AndroidUtilities.lambda$showProxyAlert$17((boolean[]) obj2, j, (ButtonSpan.TextViewButtons[]) obj);
+                AndroidUtilities.applyProxyCheckResult((boolean[]) obj2, j, (ButtonSpan.TextViewButtons[]) obj);
                 break;
             case 1:
                 BulletinFactory.lambda$createForwardedBulletin$7((kb) obj2, (BaseFragment) obj, j);

@@ -6,6 +6,10 @@ public final class nz1 extends k21 {
     public /* synthetic */ Object c;
     public int d;
 
+    public nz1(j21 completion) {
+        super(completion);
+    }
+
     @Override // ju
     public final Object invokeSuspend(Object obj) {
         this.c = obj;

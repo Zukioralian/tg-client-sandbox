@@ -160,7 +160,7 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
                 AlertsCreator.E1((AlertsCreator.ThemedCursorEditText) obj2, (Utilities.Callback) obj, alertDialog, i);
                 break;
             case 9:
-                AndroidUtilities.lambda$showProxyAlert$20((SharedPreferences) obj2, (o) obj, alertDialog, i);
+                AndroidUtilities.onProxyCheckConfirmed((SharedPreferences) obj2, (o) obj, alertDialog, i);
                 break;
             case 10:
             case 11:
@@ -218,7 +218,7 @@ public final /* synthetic */ class v implements AlertDialog.OnButtonClickListene
     }
 
     public final void run(long j) {
-        AndroidUtilities.lambda$showProxyAlert$18((boolean[]) this.b, (ButtonSpan.TextViewButtons[]) this.c, j);
+        AndroidUtilities.postProxyCheckResult((boolean[]) this.b, (ButtonSpan.TextViewButtons[]) this.c, j);
     }
 
     @Override // org.telegram.messenger.Utilities.Callback3Return

@@ -57,10 +57,10 @@ public final class ya1 {
                 if ((directPlaybackSupport & 1) == 0) {
                     return xm.d;
                 }
-                r4 = (directPlaybackSupport & 3) == 3;
+                boolean supportsVariableRate = (directPlaybackSupport & 3) == 3;
                 wm wmVar = new wm();
                 wmVar.a = true;
-                wmVar.b = r4;
+                wmVar.b = supportsVariableRate;
                 wmVar.c = booleanValue;
                 return wmVar.a();
             }

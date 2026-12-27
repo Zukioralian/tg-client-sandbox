@@ -202,7 +202,7 @@ public abstract class z30 {
             sr4Var.N(i33);
             int m2 = sr4Var.m();
             int i34 = i12;
-            gn8.a("childAtomSize must be positive", m2 > 0 ? 1 : i9);
+            gn8.a("childAtomSize must be positive", m2 > 0);
             int m3 = sr4Var.m();
             String str9 = str8;
             if (m3 == 1835557187) {

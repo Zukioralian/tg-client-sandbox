@@ -16,7 +16,7 @@ public abstract /* synthetic */ class w1 {
     }
 
     public static void c(cf1 cf1Var) {
-        if ((Build.VERSION.SDK_INT <= 23 || cf1Var != ForkJoinPool.commonPool()) && !cf1Var.a.isTerminated()) {
+        if ((Build.VERSION.SDK_INT <= 23 || (Object) cf1Var != ForkJoinPool.commonPool()) && !cf1Var.a.isTerminated()) {
             cf1Var.shutdown();
             throw null;
         }
@@ -24,7 +24,7 @@ public abstract /* synthetic */ class w1 {
 
     public static /* synthetic */ void d(qv3 qv3Var) {
         boolean isTerminated;
-        if ((Build.VERSION.SDK_INT <= 23 || qv3Var != ForkJoinPool.commonPool()) && !(isTerminated = qv3Var.isTerminated())) {
+        if ((Build.VERSION.SDK_INT <= 23 || (Object) qv3Var != ForkJoinPool.commonPool()) && !(isTerminated = qv3Var.isTerminated())) {
             qv3Var.shutdown();
             boolean z = false;
             while (!isTerminated) {
@@ -46,7 +46,7 @@ public abstract /* synthetic */ class w1 {
     public static void e(lw3 lw3Var) {
         boolean isTerminated;
         ExecutorService executorService = lw3Var.a;
-        if ((Build.VERSION.SDK_INT <= 23 || lw3Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
+        if ((Build.VERSION.SDK_INT <= 23 || (Object) lw3Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
             lw3Var.shutdown();
             boolean z = false;
             while (!isTerminated) {
@@ -68,7 +68,7 @@ public abstract /* synthetic */ class w1 {
     public static void f(ow3 ow3Var) {
         boolean isTerminated;
         ExecutorService executorService = ow3Var.a;
-        if ((Build.VERSION.SDK_INT <= 23 || ow3Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
+        if ((Build.VERSION.SDK_INT <= 23 || (Object) ow3Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
             ow3Var.shutdown();
             boolean z = false;
             while (!isTerminated) {
@@ -111,7 +111,7 @@ public abstract /* synthetic */ class w1 {
     public static void h(jm9 jm9Var) {
         boolean isTerminated;
         ExecutorService executorService = jm9Var.a;
-        if ((Build.VERSION.SDK_INT <= 23 || jm9Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
+        if ((Build.VERSION.SDK_INT <= 23 || (Object) jm9Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
             jm9Var.shutdown();
             boolean z = false;
             while (!isTerminated) {
@@ -133,7 +133,7 @@ public abstract /* synthetic */ class w1 {
     public static void i(zm9 zm9Var) {
         boolean isTerminated;
         ExecutorService executorService = zm9Var.a;
-        if ((Build.VERSION.SDK_INT <= 23 || zm9Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
+        if ((Build.VERSION.SDK_INT <= 23 || (Object) zm9Var != ForkJoinPool.commonPool()) && !(isTerminated = executorService.isTerminated())) {
             zm9Var.shutdown();
             boolean z = false;
             while (!isTerminated) {

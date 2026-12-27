@@ -80,14 +80,21 @@ public final class qg3 extends zf {
         Log.isLoggable("MediaRouteCtrlDialog", 3);
     }
 
+    private static int resolveThemeStyle(ContextThemeWrapper context) {
+        int style = pv8.g(context, 2130968876);
+        return style == 0 ? pv8.e(context) : style;
+    }
+
     /* JADX WARN: Illegal instructions before constructor call */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public qg3(Context context) {
-        super(r2, r0 == 0 ? pv8.e(r2) : r0);
-        ContextThemeWrapper a = pv8.a(context, false);
-        int g = pv8.g(a, 2130968876);
+        this(pv8.a(context, false));
+    }
+
+    private qg3(ContextThemeWrapper context) {
+        super(context, resolveThemeStyle(context));
         this.h = wg3.c;
         this.n = new ArrayList();
         this.p = new ArrayList();

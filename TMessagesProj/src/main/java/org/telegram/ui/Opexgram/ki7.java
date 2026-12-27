@@ -142,11 +142,11 @@ public final class ki7 extends ug7 {
                     }
                     return new ki7(obj6, objArr2, i5);
                 }
-                sArr = new Object[3];
-                sArr[z ? 1 : 0] = bArr;
-                sArr[i3] = Integer.valueOf(i9);
-                sArr[2] = obj2;
-                obj2 = sArr;
+                Object[] result = new Object[3];
+                result[z ? 1 : 0] = bArr;
+                result[i3] = Integer.valueOf(i9);
+                result[2] = obj2;
+                obj2 = result;
                 z4 = z;
             } else {
                 z = false;

@@ -102,7 +102,8 @@ public final class kc1 {
                 }
             }
         } else {
-            for (jc1 jc1Var2 : hashMap.values()) {
+            for (Object value : hashMap.values()) {
+                jc1 jc1Var2 = (jc1) value;
                 if (jc1Var2.b.contains(str)) {
                     jc1Var2.n = 0L;
                 }

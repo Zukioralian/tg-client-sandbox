@@ -85,7 +85,8 @@ public final class r43 {
         float f12 = this.i;
         path.rewind();
         if (f3 > 0.0f && min2 > 0.0f) {
-            float max2 = ((float) (6.283185307179586d * f3)) / Math.max(1, Math.round(r3 / Math.max(1.0f, f11)));
+            float circumference = (float) (6.283185307179586d * f3);
+            float max2 = circumference / Math.max(1, Math.round(circumference / Math.max(1.0f, f11)));
             int max3 = Math.max(8, Math.round(min2 / 2.0f));
             float f13 = min2 / max3;
             int i2 = 0;
@@ -94,7 +95,7 @@ public final class r43 {
                 float f15 = f8;
                 float f16 = f12;
                 double radians = Math.toRadians((i2 * f13) - 90.0f);
-                float sin = (((float) Math.sin(((((float) (Math.toRadians(r8) * r10)) + f16) / max2) * 3.141592653589793d * 2.0d)) * f10) + f3;
+                float sin = (((float) Math.sin(((((float) (radians * f3)) + f16) / max2) * 3.141592653589793d * 2.0d)) * f10) + f3;
                 int i3 = max3;
                 float f17 = f13;
                 float cos = (((float) Math.cos(radians)) * sin) + f;

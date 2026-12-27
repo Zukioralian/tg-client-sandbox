@@ -37,7 +37,8 @@ public final class sa7 implements Runnable {
                 ArrayList arrayList = new ArrayList();
                 ArrayList arrayList2 = new ArrayList();
                 HashMap hashMap = (HashMap) obj;
-                for (f82 f82Var : hashMap.keySet()) {
+                for (Object key : hashMap.keySet()) {
+                    f82 f82Var = (f82) key;
                     if (!f82Var.v() || ((qa7) hashMap.get(f82Var)).c) {
                         arrayList2.add(f82Var);
                     } else {
@@ -69,7 +70,8 @@ public final class sa7 implements Runnable {
                     if (va7Var.t && (zu5Var = va7Var.r) != null) {
                         zu5Var.a(new tu(zu5Var));
                     }
-                    for (f82 f82Var2 : hashMap.keySet()) {
+                    for (Object key : hashMap.keySet()) {
+                        f82 f82Var2 = (f82) key;
                         su suVar = (su) hashMap.get(f82Var2);
                         if (!f82Var2.v() || by5Var.h(context, f82Var2) == 0) {
                             f82Var2.a(suVar);
@@ -89,7 +91,8 @@ public final class sa7 implements Runnable {
                 } else {
                     HashSet hashSet = new HashSet((Set) ny0Var.a);
                     Map map = (Map) ny0Var.c;
-                    for (ve veVar : map.keySet()) {
+                    for (Object key : map.keySet()) {
+                        ve veVar = (ve) key;
                         if (!db7Var.i.containsKey(veVar.b)) {
                             map.get(veVar).getClass();
                             be4.c();

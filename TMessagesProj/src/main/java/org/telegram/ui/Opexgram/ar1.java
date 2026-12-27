@@ -1266,7 +1266,7 @@ public final class ar1 {
                                 i4 = readUnsignedShort3;
                             }
                             i3 = readInt;
-                            j = r9[i4] * i3;
+                            j = F[i4] * i3;
                             if (j < 0 || j > 2147483647L) {
                                 if (z2) {
                                     j2 = j;

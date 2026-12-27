@@ -189,7 +189,7 @@ public final class sn4 extends UniversalFragment {
         if (id == d) {
             vh4.a();
             nf4.a(this, vh4.e, color -> {
-                vh4.e(color);
+                vh4.e((Integer) color);
                 h();
             });
             return;

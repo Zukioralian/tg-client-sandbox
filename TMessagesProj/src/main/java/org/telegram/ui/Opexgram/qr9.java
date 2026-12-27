@@ -43,59 +43,48 @@ public abstract class qr9 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static String b(ContentResolver contentResolver, String str) {
-        Cursor query;
-        String str2;
+        Object obj;
         synchronized (qr9.class) {
             c(contentResolver);
-            Object obj = k;
-            if (f.containsKey(str)) {
-                String str3 = (String) f.get(str);
-                return str3 != null ? str3 : null;
+            obj = k;
+            HashMap hashMap = f;
+            if (hashMap.containsKey(str)) {
+                return (String) hashMap.get(str);
             }
-            for (String str4 : m) {
-                if (str.startsWith(str4)) {
-                    if (!l || f.isEmpty()) {
-                        String[] strArr = m;
-                        HashMap hashMap = f;
-                        query = contentResolver.query(b, null, null, strArr, null);
+            for (String prefix : m) {
+                if (str.startsWith(prefix)) {
+                    if (!l || hashMap.isEmpty()) {
+                        Cursor query = contentResolver.query(b, null, null, m, null);
                         TreeMap treeMap = new TreeMap();
                         if (query != null) {
-                            while (query.moveToNext()) {
-                                try {
+                            try {
+                                while (query.moveToNext()) {
                                     treeMap.put(query.getString(0), query.getString(1));
-                                } finally {
-                                    query.close();
                                 }
+                            } finally {
+                                query.close();
                             }
                         }
                         hashMap.putAll(treeMap);
                         l = true;
-                        if (f.containsKey(str) && (str2 = (String) f.get(str)) != null) {
-                            r3 = str2;
-                        }
                     }
-                    return r3;
+                    return (String) hashMap.get(str);
                 }
             }
-            query = contentResolver.query(a, null, null, new String[]{str}, null);
-            if (query != null) {
-                try {
-                    if (query.moveToFirst()) {
-                        String string = query.getString(1);
-                        if (string != null && string.equals(null)) {
-                            string = null;
-                        }
-                        d(obj, str, string);
-                        if (string != null) {
-                            r3 = string;
-                        }
-                        return r3;
-                    }
-                } finally {
-                }
-            }
-            d(obj, str, null);
         }
+        Cursor query = contentResolver.query(a, null, null, new String[]{str}, null);
+        String value = null;
+        if (query != null) {
+            try {
+                if (query.moveToFirst()) {
+                    value = query.getString(1);
+                }
+            } finally {
+                query.close();
+            }
+        }
+        d(obj, str, value);
+        return value;
     }
 
     public static void c(ContentResolver contentResolver) {

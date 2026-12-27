@@ -223,8 +223,9 @@ public abstract class g79 {
         while (b < 0) {
             int i5 = i3 + 1;
             i4 += 7;
-            j2 |= (r10 & Byte.MAX_VALUE) << i4;
-            b = bArr[i3];
+            byte next = bArr[i3];
+            j2 |= (next & Byte.MAX_VALUE) << i4;
+            b = next;
             i3 = i5;
         }
         j87Var.b = j2;

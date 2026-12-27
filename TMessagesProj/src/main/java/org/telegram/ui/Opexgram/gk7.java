@@ -125,7 +125,8 @@ public final class gk7 extends xg3 {
                 HashMap hashMap = new HashMap();
                 synchronized (this.c) {
                     try {
-                        for (String str2 : this.c.keySet()) {
+                        for (Object key : this.c.keySet()) {
+                            String str2 = (String) key;
                             xj7 xj7Var2 = (xj7) this.c.get(k79.a(str2));
                             if (xj7Var2 == null) {
                                 int i = ke8.n;

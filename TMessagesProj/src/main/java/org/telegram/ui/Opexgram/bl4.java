@@ -62,8 +62,9 @@ public final class bl4 {
             valueAnimator.setInterpolator(CubicBezierInterpolator.EmphasizedDecelerate);
             valueAnimator.setDuration(z ? 260L : 400L);
         } else {
-            valueAnimator.setInterpolator(z ? new h53(800.0f, 0.6f, 0.0f) : new h53(380.0f, 0.8f, 0.0f));
-            valueAnimator.setDuration(Math.round(r4.a * 1000.0f));
+            h53 interpolator = z ? new h53(800.0f, 0.6f, 0.0f) : new h53(380.0f, 0.8f, 0.0f);
+            valueAnimator.setInterpolator(interpolator);
+            valueAnimator.setDuration(Math.round(interpolator.a * 1000.0f));
         }
     }
 

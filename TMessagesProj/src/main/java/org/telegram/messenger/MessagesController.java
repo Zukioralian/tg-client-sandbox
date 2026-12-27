@@ -25341,6 +25341,63 @@ public static void u1(org.telegram.tgnet.ConnectionsManager p0, org.telegram.tgn
     }
 
 
+    public /* synthetic */ void lambda$processUpdateArray$442(long dialogId, ArrayList<Integer> ids) {
+        ArrayList<Long> dialogIds = getMessagesStorage().markMessagesAsDeleted(dialogId, ids, false, true, 0, 0);
+        getMessagesStorage().updateDialogsWithDeletedMessages(dialogId, -dialogId, ids, dialogIds);
+    }
+
+    public /* synthetic */ void lambda$deleteMessagesByPush$387(ArrayList<Integer> ids, long channelId) {
+        getNotificationCenter().postNotificationName(NotificationCenter.messagesDeleted, ids, channelId, Boolean.FALSE);
+        if (channelId == 0) {
+            for (int i = 0, count = ids.size(); i < count; i++) {
+                MessageObject message = dialogMessagesByIds.get(ids.get(i));
+                if (message != null) {
+                    message.deleted = true;
+                }
+            }
+        } else {
+            ArrayList<MessageObject> messages = dialogMessage.get(-channelId);
+            if (messages != null) {
+                for (int i = 0; i < messages.size(); i++) {
+                    MessageObject message = messages.get(i);
+                    for (int j = 0, count = ids.size(); j < count; j++) {
+                        if (message.getId() == ids.get(j)) {
+                            message.deleted = true;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public /* synthetic */ void lambda$generateJoinMessage$386(long chatId, ArrayList<MessageObject> messages) {
+        updateInterfaceWithMessages(-chatId, messages, 0);
+        getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+    }
+
+    public /* synthetic */ void lambda$getDifference$373(long dialogId, ArrayList<MessageObject> messages) {
+        AndroidUtilities.runOnUIThread(new ap3(this, dialogId, messages, (byte) 5));
+    }
+
+    public /* synthetic */ void lambda$getDifference$372(long dialogId, ArrayList<MessageObject> messages) {
+        updateInterfaceWithMessages(dialogId, messages, 0);
+        getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+    }
+
+    public /* synthetic */ void lambda$markAllTopicsAsRead$7(ArrayList<TLRPC.TL_forumTopic> topics, long dialogId) {
+        if (topics != null) {
+            for (int i = 0; i < topics.size(); i++) {
+                TLRPC.TL_forumTopic topic = topics.get(i);
+                getMessagesController().markDialogAsRead(dialogId, topic.top_message, 0, topic.topMessage != null ? topic.topMessage.date : 0, false,
+                        isMonoForum(dialogId) ? DialogObject.getPeerDialogId(topic.from_id) : topic.id, 0, true, 0);
+                getMessagesStorage().updateRepliesMaxReadId(-dialogId, isMonoForum(dialogId) ? DialogObject.getPeerDialogId(topic.from_id) : topic.id,
+                        topic.top_message, 0, true);
+            }
+        }
+        getMessagesStorage().getStorageQueue().postRunnable(new fr3(this, (byte) 3));
+    }
+
     public /* synthetic */ void lambda$markAllTopicsAsRead$6() {
         getMessagesStorage().resetAllUnreadCounters(false);
         AndroidUtilities.runOnUIThread(new fr3(this, (byte) 10));

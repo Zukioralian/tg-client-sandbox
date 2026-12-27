@@ -177,7 +177,8 @@ public final class a34 implements Handler.Callback, ServiceConnection {
                     }
                 }
             }
-            for (z24 z24Var2 : this.c.values()) {
+            for (Object value : this.c.values()) {
+                z24 z24Var2 = (z24) value;
                 z24Var2.d.add(x24Var);
                 a(z24Var2);
             }

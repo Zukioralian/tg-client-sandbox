@@ -65,16 +65,15 @@ public abstract class zh4 {
         return false;
     }
 
-    /* JADX WARN: Type inference failed for: r10v2, types: [android.app.Activity, org.telegram.ui.LaunchActivity] */
     public static void e(Runnable runnable, String str) {
         yh4 yh4Var = new yh4(runnable);
         boolean z = kk4.f;
-        LaunchActivity r10 = LaunchActivity.instance;
-        if (kk4.f || r10 == 0 || r10.isFinishing()) {
+        LaunchActivity activity = LaunchActivity.instance;
+        if (kk4.f || activity == null || activity.isFinishing()) {
             return;
         }
         kk4.f = true;
-        kk4 kk4Var = new kk4((LaunchActivity) r10, str, yh4Var);
+        kk4 kk4Var = new kk4(activity, str, yh4Var);
         try {
             kk4Var.show();
             Point point = AndroidUtilities.displaySize;

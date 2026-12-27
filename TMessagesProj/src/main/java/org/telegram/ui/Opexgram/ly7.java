@@ -22,7 +22,6 @@ public final class ly7 extends x2 {
         this.b = ay7Var;
         z19 z19Var = null;
         if (iBinder != null) {
-            int i2 = io9.b;
             IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.location.ILocationListener");
             hp9Var = queryLocalInterface instanceof hp9 ? (hp9) queryLocalInterface : new tm9(iBinder, "com.google.android.gms.location.ILocationListener", (byte) 5);
         } else {

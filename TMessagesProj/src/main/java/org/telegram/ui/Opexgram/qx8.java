@@ -168,7 +168,7 @@ public final class qx8 extends io8 implements uy8, r59, RandomAccess {
         int[] iArr = this.b;
         int i2 = iArr[i];
         if (i < this.c - 1) {
-            System.arraycopy(iArr, i + 1, iArr, i, (r2 - i) - 1);
+            System.arraycopy(iArr, i + 1, iArr, i, this.c - i - 1);
         }
         this.c--;
         modCount++;

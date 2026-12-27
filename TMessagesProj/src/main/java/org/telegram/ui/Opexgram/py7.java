@@ -42,7 +42,6 @@ public final class py7 implements Parcelable.Creator {
         ParcelFileDescriptor parcelFileDescriptor2 = null;
         String str6 = null;
         ParcelFileDescriptor parcelFileDescriptor3 = null;
-        r6 = null;
         JSONObject jSONObject = null;
         fi7 fi7Var = null;
         ArrayList arrayList2 = null;

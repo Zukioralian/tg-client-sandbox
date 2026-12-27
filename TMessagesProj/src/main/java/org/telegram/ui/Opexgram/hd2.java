@@ -132,8 +132,9 @@ public final class hd2 implements in1 {
                                 double d = r[i4];
                                 byte b3 = copyOf[gd2Var.b + 9];
                                 int i16 = (b3 & 96) >> 5;
-                                if (i16 != (b3 & 31)) {
-                                    d = ((i16 + 1.0d) / (r6 + 1)) * d;
+                                int denominator = b3 & 31;
+                                if (i16 != denominator) {
+                                    d = ((i16 + 1.0d) / (denominator + 1)) * d;
                                 }
                                 j4 = (long) (1000000.0d / d);
                             }

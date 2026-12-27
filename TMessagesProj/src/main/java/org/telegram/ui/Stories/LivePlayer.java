@@ -619,6 +619,38 @@ public static void n(org.telegram.ui.Stories.LivePlayer p0, int p1, org.telegram
     }
 
 
+    public /* synthetic */ void lambda$joinCall$2() {
+        onJoinCompleted();
+        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.liveStoryUpdated, call.id);
+        setPolling(true);
+    }
+
+    public /* synthetic */ void lambda$setConnected$4() {
+        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.liveStoryUpdated, getCallId());
+    }
+
+    public /* synthetic */ void lambda$setPolling$6() {
+        poll();
+    }
+
+    public /* synthetic */ void lambda$setPolling$7() {
+        poll2();
+    }
+
+    public /* synthetic */ void lambda$poll2$8() {
+        poll2();
+    }
+
+    public /* synthetic */ void lambda$poll$11() {
+        if (!destroyed) {
+            onJoinMissing();
+        }
+    }
+
+    public /* synthetic */ void lambda$poll$12() {
+        poll();
+    }
+
     public /* synthetic */ void lambda$poll$13(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (this.destroyed) {
             return;

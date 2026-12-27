@@ -61,7 +61,7 @@ public final class tk extends ku {
             InputStream open = this.a.open(path, 1);
             this.c = open;
             if (open.skip(j) < j) {
-                throw new sk(null, 2008);
+                throw new sk((Exception) null, 2008);
             }
             long j2 = y81Var.f;
             if (j2 != -1) {

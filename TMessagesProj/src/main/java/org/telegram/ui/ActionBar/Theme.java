@@ -1907,6 +1907,10 @@ public class Theme {
             return Theme.isCurrentThemeDark();
         }
 
+        default boolean isMonet() {
+            return Theme.isCurrentThemeMonet();
+        }
+
         default void applyServiceShaderMatrix(int w, int h, float translationX, float translationY) {
             Theme.applyServiceShaderMatrix(w, h, translationX, translationY);
         }
@@ -10090,6 +10094,10 @@ public class Theme {
     public static boolean isCurrentThemeMonet() {
         ThemeInfo themeInfo = currentTheme;
         return themeInfo != null && themeInfo.isMonet();
+    }
+
+    public static boolean isCurrentThemeMonet(ResourcesProvider resourcesProvider) {
+        return resourcesProvider != null ? resourcesProvider.isMonet() : isCurrentThemeMonet();
     }
 
 

@@ -78,6 +78,7 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.GCMParameterSpec;
 import android.content.DialogInterface;
 import android.view.View;
+import android.view.ViewGroup;
 import org.telegram.ui.Opexgram.h12;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.x93;

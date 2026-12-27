@@ -24,8 +24,7 @@ public final class c52 {
             if (b == null) {
                 b = AndroidUtilities.readRes(R.raw.opexgram_fx_glow);
             }
-            dj1.c();
-            RuntimeShader b2 = dj1.b(b);
+            RuntimeShader b2 = new RuntimeShader(b);
             b2.setFloatUniform("density", AndroidUtilities.density);
             b2.setFloatUniform("time", 0.0f);
             b2.setFloatUniform("shown", 0.0f);

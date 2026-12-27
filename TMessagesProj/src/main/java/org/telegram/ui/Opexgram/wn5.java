@@ -61,7 +61,8 @@ public final class wn5 {
                     this.h = max;
                     this.l = 0L;
                 }
-                float min3 = this.l == 0 ? 16.0f : Math.min(50.0f, j - r13);
+                long previousFrame = this.l;
+                float min3 = previousFrame == 0L ? 16.0f : Math.min(50.0f, j - previousFrame);
                 this.l = j;
                 float pow = 1.0f - ((float) Math.pow(0.7599999904632568d, min3 / 16.0f));
                 float f3 = (min3 * 0.35f) / 16.0f;

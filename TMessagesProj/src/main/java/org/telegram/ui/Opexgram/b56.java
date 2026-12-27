@@ -39,7 +39,8 @@ public final class b56 {
     }
 
     public static long b(long j) {
-        return ((j * 86400000) + 43200000) - TimeZone.getDefault().getOffset(r2);
+        long timestamp = (j * 86400000) + 43200000;
+        return timestamp - TimeZone.getDefault().getOffset(timestamp);
     }
 
     public static String c(long j) {

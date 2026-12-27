@@ -233,9 +233,7 @@ public final /* synthetic */ class d9 implements ActionBarMenuItem.ActionBarMenu
     }
 
     public final int run() {
-        int lambda$scrollToFragmentRow$24;
-        lambda$scrollToFragmentRow$24 = AndroidUtilities.lambda$scrollToFragmentRow$24((BaseFragment) this.b, (String) this.c, (RecyclerListView) this.d);
-        return lambda$scrollToFragmentRow$24;
+        return AndroidUtilities.scrollToFragmentRowByField((BaseFragment) this.b, (String) this.c, (RecyclerListView) this.d);
     }
 
     public /* synthetic */ d9(Object obj, Object obj2, Object obj3, byte b) {

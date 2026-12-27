@@ -56,7 +56,8 @@ public final class md1 {
         HashMap hashMap = this.c;
         ld1 ld1Var = null;
         long j4 = Long.MAX_VALUE;
-        for (ld1 ld1Var2 : hashMap.values()) {
+        for (Object value : hashMap.values()) {
+            ld1 ld1Var2 = (ld1) value;
             long j5 = ld1Var2.c;
             uk3 uk3Var2 = ld1Var2.d;
             if (j5 == -1 && i2 == ld1Var2.b && uk3Var != null) {

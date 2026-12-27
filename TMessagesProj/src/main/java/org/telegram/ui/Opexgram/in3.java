@@ -65,7 +65,7 @@ public final class in3 {
         if (list.size() == 1) {
             Long l = (Long) list.get(0);
             long longValue = l.longValue();
-            View backupImageView = new BackupImageView(parentActivity);
+            BackupImageView backupImageView = new BackupImageView(parentActivity);
             backupImageView.setRoundRadius(AndroidUtilities.dp(12.0f));
             AvatarDrawable avatarDrawable = new AvatarDrawable();
             MessagesController messagesController = MessagesController.getInstance(currentAccount);
@@ -95,7 +95,7 @@ public final class in3 {
         } else {
             z = true;
             int min = Math.min(3, list.size());
-            View avatarsImageView = new AvatarsImageView(parentActivity, false);
+            AvatarsImageView avatarsImageView = new AvatarsImageView(parentActivity, false);
             avatarsImageView.setStyle(11);
             MessagesController messagesController2 = MessagesController.getInstance(currentAccount);
             int i2 = 0;

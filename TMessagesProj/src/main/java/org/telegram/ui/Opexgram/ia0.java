@@ -42,8 +42,9 @@ public final class ia0 {
 
     public static float d(long j, long j2, long j3) {
         if (j != 0) {
-            if ((j3 - j) / j2 < 1.0f) {
-                return (float) Math.sin(Math.max(0.0f, r2) * 3.141592653589793d);
+            float progress = (float) (j3 - j) / (float) j2;
+            if (progress < 1.0f) {
+                return (float) Math.sin(Math.max(0.0f, progress) * Math.PI);
             }
         }
         return 0.0f;
@@ -179,7 +180,8 @@ public final class ia0 {
                 float lineBottom = layout.getLineBottom(lineForOffset) + totalPaddingTop;
                 float f38 = (lineTop + lineBottom) / 2.0f;
                 float max = Math.max(1.0f, lineBottom - lineTop);
-                float min2 = this.n == 0 ? 16.0f : Math.min(50.0f, j - r14);
+                long previousFrame = this.n;
+                float min2 = previousFrame == 0L ? 16.0f : Math.min(50.0f, j - previousFrame);
                 this.n = j;
                 int i6 = ep4Var.n;
                 boolean z11 = ep4Var.t;

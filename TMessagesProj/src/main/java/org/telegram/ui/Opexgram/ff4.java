@@ -25,7 +25,6 @@ public abstract class ff4 {
     }
 
     public static void b() {
-        Exception e = null;
         if (b) {
             return;
         }

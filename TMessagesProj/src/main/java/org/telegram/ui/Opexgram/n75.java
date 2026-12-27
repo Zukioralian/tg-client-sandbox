@@ -20,9 +20,10 @@ public final class n75 extends RecyclerView.ItemDecoration {
             Point point = AndroidUtilities.displaySize;
             float max = Math.max(point.x, point.y) * 0.5f;
             int extraInsetHeight = chatMessageCell.getExtraInsetHeight();
-            int length = currentPosition.siblingHeights.length;
+            float[] siblingHeights = currentPosition.siblingHeights;
+            int length = siblingHeights.length;
             for (int i = 0; i < length; i++) {
-                extraInsetHeight += (int) Math.ceil(r1[i] * max);
+                extraInsetHeight += (int) Math.ceil(siblingHeights[i] * max);
             }
             int round = (Math.round(AndroidUtilities.density * 7.0f) * (currentPosition.maxY - currentPosition.minY)) + extraInsetHeight;
             int size = currentMessagesGroup.posArray.size();

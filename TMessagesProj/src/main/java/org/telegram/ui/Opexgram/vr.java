@@ -14,7 +14,8 @@ public final class vr {
         long f = j - this.a.f();
         wr wrVar = (wr) this.b.get(o05Var);
         long j2 = wrVar.a;
-        return Math.min(Math.max((long) (Math.pow(3.0d, i - 1) * j2 * Math.max(1.0d, 9.210340371976184d / Math.log((j2 > 1 ? j2 : 2L) * r12))), f), wrVar.b);
+        int exponent = i - 1;
+        return Math.min(Math.max((long) (Math.pow(3.0d, exponent) * j2 * Math.max(1.0d, 9.210340371976184d / Math.log((j2 > 1 ? j2 : 2L) * exponent))), f), wrVar.b);
     }
 
     public final boolean equals(Object obj) {

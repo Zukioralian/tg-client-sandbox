@@ -25,6 +25,7 @@ public abstract class jy8 {
             i = 1;
         }
         int i4 = i2 >> 3;
-        return i * (i4 >= 16 ? 2500 << r5 : i4 >= 12 ? 10000 << (i4 & 1) : (i4 & 3) == 3 ? 60000 : 10000 << r5);
+        int shift = i4 & 3;
+        return i * (i4 >= 16 ? 2500 << shift : i4 >= 12 ? 10000 << (i4 & 1) : shift == 3 ? 60000 : 10000 << shift);
     }
 }

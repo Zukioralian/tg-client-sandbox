@@ -1,8 +1,8 @@
 package org.telegram.ui.Opexgram;
 import android.media.session.MediaSession;
 import android.os.Bundle;
-import android.os.Parcelable;
 import java.util.ArrayList;
+import java.util.Iterator;
 
 public final class tz0 {
     public static final String l;
@@ -72,7 +72,7 @@ public final class tz0 {
         boolean isEmpty = sj2Var.isEmpty();
         String str = o;
         if (!isEmpty) {
-            ArrayList<? extends Parcelable> arrayList = new ArrayList<>(sj2Var.size());
+            ArrayList<Bundle> arrayList = new ArrayList<>(sj2Var.size());
             int size = sj2Var.size();
             int i2 = 0;
             while (i2 < size) {
@@ -85,7 +85,7 @@ public final class tz0 {
         sj2 sj2Var2 = this.i;
         if (!sj2Var2.isEmpty()) {
             if (i >= 7) {
-                ArrayList<? extends Parcelable> arrayList2 = new ArrayList<>(sj2Var2.size());
+                ArrayList<Bundle> arrayList2 = new ArrayList<>(sj2Var2.size());
                 int size2 = sj2Var2.size();
                 int i3 = 0;
                 while (i3 < size2) {
@@ -96,7 +96,7 @@ public final class tz0 {
                 bundle.putParcelableArrayList(p, arrayList2);
             } else {
                 gb5 f = gw0.f(sj2Var2);
-                ArrayList<? extends Parcelable> arrayList3 = new ArrayList<>(f.d);
+                ArrayList<Bundle> arrayList3 = new ArrayList<>(f.d);
                 qj2 listIterator = f.listIterator(0);
                 while (listIterator.hasNext()) {
                     arrayList3.add(((gw0) listIterator.next()).j(i));
@@ -106,7 +106,7 @@ public final class tz0 {
         }
         gb5 gb5Var = this.k;
         if (!gb5Var.isEmpty()) {
-            ArrayList<? extends Parcelable> arrayList4 = new ArrayList<>(gb5Var.d);
+            ArrayList<Bundle> arrayList4 = new ArrayList<>(gb5Var.d);
             qj2 listIterator2 = gb5Var.listIterator(0);
             while (listIterator2.hasNext()) {
                 arrayList4.add(((gw0) listIterator2.next()).j(i));
@@ -116,8 +116,8 @@ public final class tz0 {
         mr5 mr5Var = this.b;
         mr5Var.getClass();
         Bundle bundle2 = new Bundle();
-        ArrayList<? extends Parcelable> arrayList5 = new ArrayList<>();
-        tr6 it = mr5Var.a.iterator();
+        ArrayList<Bundle> arrayList5 = new ArrayList<>();
+        Iterator<?> it = mr5Var.a.iterator();
         while (it.hasNext()) {
             arrayList5.add(((lr5) it.next()).a());
         }

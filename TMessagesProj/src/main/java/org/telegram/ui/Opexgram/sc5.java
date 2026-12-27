@@ -2,6 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.app.Activity;
 import android.app.FragmentManager;
 import android.os.Build;
+import static org.telegram.ui.Opexgram.uc5.a.Companion;
 
 public abstract class sc5 {
     /* JADX WARN: Multi-variable type inference failed */
@@ -17,7 +18,7 @@ public abstract class sc5 {
 
     public static void b(Activity activity) {
         if (Build.VERSION.SDK_INT >= 29) {
-            uc5.a.Companion.getClass();
+            Companion.getClass();
             tc5.a(activity);
         }
         FragmentManager fragmentManager = activity.getFragmentManager();

@@ -51498,6 +51498,61 @@ public static int w5(org.telegram.messenger.MessageObject p0, org.telegram.messe
     }
 
 
+    public /* synthetic */ void lambda$createView$79(String startParam) {
+        if (startParam != null && startParam.length() != 0) {
+            getMessagesController().sendBotStart(currentUser, startParam);
+            return;
+        }
+        getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of("/start", dialog_id, null, null, null, false, null, null, null, true, 0, 0, null, false));
+    }
+
+    public /* synthetic */ void lambda$openSearchWithText$413(String text) {
+        openSearchWithText(text);
+    }
+
+    public /* synthetic */ void lambda$openHashtagSearch$414(String hashtag) {
+        openHashtagSearch(hashtag);
+    }
+
+    public /* synthetic */ void lambda$didLongPressLink$462(String url) {
+        ArticleViewer.addBookmark(url, currentAccount, contentView, null, themeDelegate);
+    }
+
+    public /* synthetic */ void lambda$didLongPressUsername$482(String username) {
+        Browser.openUrl(getContext(), "https://fragment.com/username/" + username);
+    }
+
+    public /* synthetic */ void lambda$didPressPhoneNumber$499(String phone) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.fromParts("sms", phone, null));
+            intent.putExtra("sms_body", ContactsController.getInstance(currentAccount).getInviteText(1));
+            getParentActivity().startActivityForResult(intent, 500);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+    }
+
+    public /* synthetic */ void lambda$didPressPhoneNumber$500(String phone) {
+        Browser.openUrl(getContext(), "tel:" + phone);
+    }
+
+    public /* synthetic */ void lambda$didPressPhoneNumber$501(String phone) {
+        AndroidUtilities.addToClipboard(phone);
+        of4.w(BulletinFactory.of(this), R.string.PhoneCopied);
+    }
+
+    public /* synthetic */ void lambda$didPressPhoneNumber$505(String phone) {
+        Browser.openUrl(getContext(), "tel:" + phone);
+    }
+
+    public /* synthetic */ void lambda$didPressPhoneNumber$506(String phone) {
+        AndroidUtilities.addToClipboard(phone);
+        of4.w(BulletinFactory.of(this), R.string.PhoneCopied);
+    }
+
     public /* synthetic */ void lambda$didPressPhoneNumber$512(Browser.Progress progress, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.l((Object) this, (Object) progress, (Object) tLObject, (Object) callback, (byte) 15));
     }

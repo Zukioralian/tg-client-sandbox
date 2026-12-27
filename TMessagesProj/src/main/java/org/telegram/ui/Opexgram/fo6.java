@@ -113,9 +113,9 @@ public final class fo6 implements wa6 {
         int parseInt = attributeValue != null ? Integer.parseInt(attributeValue) : 30;
         String attributeValue2 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRateMultiplier");
         if (attributeValue2 != null) {
-            String str = et6.a;
-            wy8.f("frameRateMultiplier doesn't have 2 parts", attributeValue2.split(" ", -1).length == 2);
-            f2 = Integer.parseInt(r2[0]) / Integer.parseInt(r2[1]);
+            String[] frameRateParts = attributeValue2.split(" ", -1);
+            wy8.f("frameRateMultiplier doesn't have 2 parts", frameRateParts.length == 2);
+            f2 = Integer.parseInt(frameRateParts[0]) / (float) Integer.parseInt(frameRateParts[1]);
         } else {
             f2 = 1.0f;
         }
@@ -1121,12 +1121,16 @@ public final class fo6 implements wa6 {
             String group = matcher.group(1);
             group.getClass();
             double parseLong = Long.parseLong(group) * 3600;
-            matcher.group(2).getClass();
-            double parseLong2 = parseLong + (Long.parseLong(r13) * 60);
-            matcher.group(3).getClass();
-            double parseLong3 = parseLong2 + Long.parseLong(r13);
+            String minutes = matcher.group(2);
+            minutes.getClass();
+            double parseLong2 = parseLong + (Long.parseLong(minutes) * 60);
+            String seconds = matcher.group(3);
+            seconds.getClass();
+            double parseLong3 = parseLong2 + Long.parseLong(seconds);
             String group2 = matcher.group(4);
-            return (long) ((parseLong3 + (group2 != null ? Double.parseDouble(group2) : 0.0d) + (matcher.group(5) != null ? Long.parseLong(r13) / eo6Var.a : 0.0d) + (matcher.group(6) != null ? (Long.parseLong(r13) / eo6Var.b) / eo6Var.a : 0.0d)) * 1000000.0d);
+            String frames = matcher.group(5);
+            String subFrames = matcher.group(6);
+            return (long) ((parseLong3 + (group2 != null ? Double.parseDouble(group2) : 0.0d) + (frames != null ? (float) Long.parseLong(frames) / eo6Var.a : 0.0d) + (subFrames != null ? (Long.parseLong(subFrames) / (double) eo6Var.b) / eo6Var.a : 0.0d)) * 1000000.0d);
         }
         Matcher matcher2 = c.matcher(str);
         if (!matcher2.matches()) {

@@ -4,9 +4,9 @@ import java.util.HashMap;
 
 public enum ke0 {
     /* JADX INFO: Fake field, exist only in values array */
-    EF12(new String[0], "Cp437"),
+    EF12(new int[]{0, 2}, new String[0], "Cp437"),
     /* JADX INFO: Fake field, exist only in values array */
-    EF31(new String[]{"ISO-8859-1"}, "ISO8859_1"),
+    EF31(new int[]{1, 3}, new String[]{"ISO-8859-1"}, "ISO8859_1"),
     /* JADX INFO: Fake field, exist only in values array */
     ISO8859_2(4, "ISO-8859-2"),
     /* JADX INFO: Fake field, exist only in values array */
@@ -50,9 +50,9 @@ public enum ke0 {
     /* JADX INFO: Fake field, exist only in values array */
     UTF8(26, "UTF-8"),
     /* JADX INFO: Fake field, exist only in values array */
-    EF437(new String[]{"US-ASCII"}, "ASCII"),
+    EF437(new int[]{27, 170}, new String[]{"US-ASCII"}, "ASCII"),
     /* JADX INFO: Fake field, exist only in values array */
-    EF457(new String[0], "Big5"),
+    EF457(new int[]{28}, new String[0], "Big5"),
     /* JADX INFO: Fake field, exist only in values array */
     GB18030(29, "GB2312", "EUC_CN", "GBK"),
     /* JADX INFO: Fake field, exist only in values array */
@@ -86,8 +86,8 @@ public enum ke0 {
         return (ke0) d.get(charset.name());
     }
 
-    ke0(String[] strArr, String str) {
-        this.a = r2;
+    ke0(int[] codes, String[] strArr, String str) {
+        this.a = codes;
         this.b = strArr;
     }
 }

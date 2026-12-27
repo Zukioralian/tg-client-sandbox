@@ -208,9 +208,9 @@ public abstract class uh4 {
                 return (g3 >= 3.0d || g3 >= g4) ? i3 : -1;
             }
             if (g4 < 3.0d && g4 < g3) {
-                r1 = i3;
+                return i3;
             }
-            return r1;
+            return -1;
         }
     }
 

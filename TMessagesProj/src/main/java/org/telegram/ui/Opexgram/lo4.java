@@ -173,7 +173,8 @@ public final class lo4 implements NotificationCenter.NotificationCenterDelegate 
         if (i == NotificationCenter.sendingMessagesChanged) {
             synchronized (this) {
                 arrayList = null;
-                for (ko4 ko4Var : this.b.values()) {
+                for (Object value : this.b.values()) {
+                    ko4 ko4Var = (ko4) value;
                     jo4 jo4Var = ko4Var.c;
                     if (jo4Var != null) {
                         SendMessagesHelper sendMessagesHelper = SendMessagesHelper.getInstance(this.a);

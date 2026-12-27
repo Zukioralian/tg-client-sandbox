@@ -82,7 +82,8 @@ public abstract class yo4 {
                     }
                 }
             }
-            for (String str2 : a.keySet()) {
+            for (Object key : a.keySet()) {
+                String str2 = (String) key;
                 ArrayList arrayList2 = c;
                 if (!arrayList2.contains(str2)) {
                     arrayList2.add(str2);

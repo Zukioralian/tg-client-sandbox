@@ -42,13 +42,14 @@ public final class wn6 {
         byte[] bArr = this.a;
         ys1Var.a(0, 10, bArr);
         ys1Var.j();
+        int sampleCount = 0;
         if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
             byte b = bArr[7];
             if ((b & 254) == 186) {
-                r1 = 40 << ((bArr[((b & 255) == 187 ? 1 : 0) != 0 ? '\t' : '\b'] >> 4) & 7);
+                sampleCount = 40 << ((bArr[((b & 255) == 187 ? 1 : 0) != 0 ? '\t' : '\b'] >> 4) & 7);
             }
         }
-        if (r1 == 0) {
+        if (sampleCount == 0) {
             return;
         }
         this.b = true;

@@ -21,7 +21,7 @@ public final /* synthetic */ class jn3 implements Runnable {
         hn3 hn3Var;
         switch (this.a) {
             case 0:
-                zh4.l(new jn3(this.b, this.c, r1));
+                zh4.l(new jn3(this.b, this.c, (byte) 1));
                 return;
             default:
                 BaseFragment baseFragment = this.b;
@@ -31,9 +31,9 @@ public final /* synthetic */ class jn3 implements Runnable {
                     int currentAccount = baseFragment.getCurrentAccount();
                     synchronized (hn3.class) {
                         hn3 hn3Var2 = hn3.p;
-                        r1 = (hn3Var2 == null || hn3Var2.h) ? (byte) 0 : (byte) 1;
+                        byte isIdle = (hn3Var2 == null || hn3Var2.h) ? (byte) 0 : (byte) 1;
                         bulletinFactory = null;
-                        if (r1 != 0 || list == null || list.isEmpty()) {
+                        if (isIdle != 0 || list == null || list.isEmpty()) {
                             hn3Var = null;
                         } else {
                             hn3Var = new hn3(currentAccount, list, ln3Var);

@@ -120,7 +120,6 @@ public abstract class uj4 {
     }
 
     public static synchronized void b() {
-        Exception e = null;
         synchronized (uj4.class) {
             if (e) {
                 return;
@@ -148,7 +147,8 @@ public abstract class uj4 {
                     }
                 }
             }
-            for (String str2 : a.keySet()) {
+            for (Object key : a.keySet()) {
+                String str2 = (String) key;
                 ArrayList arrayList2 = c;
                 if (!arrayList2.contains(str2)) {
                     arrayList2.add(str2);
@@ -198,7 +198,8 @@ public abstract class uj4 {
                 return false;
             }
             int i = 0;
-            for (String str : a.keySet()) {
+            for (Object key : a.keySet()) {
+                String str = (String) key;
                 ArrayList arrayList = c;
                 if (i >= arrayList.size() || !str.equals(arrayList.get(i))) {
                     return false;

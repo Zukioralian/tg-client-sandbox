@@ -24,10 +24,10 @@ public final /* synthetic */ class o9 implements Runnable {
                 AlertsCreator.w2(arrayList);
                 break;
             case 1:
-                AndroidUtilities.lambda$recycleBitmaps$0(arrayList);
+                AndroidUtilities.recycleWeaklyReferencedBitmaps(arrayList);
                 break;
             case 2:
-                AndroidUtilities.lambda$recycleBitmaps$1(arrayList);
+                AndroidUtilities.queueBitmapRecycling(arrayList);
                 break;
             case 3:
                 DispatchQueuePoolBackground.lambda$finishCollectUpdateRunnables$3(arrayList);

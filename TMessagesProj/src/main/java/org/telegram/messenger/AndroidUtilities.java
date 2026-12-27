@@ -7222,7 +7222,7 @@ public class AndroidUtilities {
     }
 
 
-    public static /* synthetic */ int lambda$scrollToFragmentRow$24(BaseFragment baseFragment, String str, RecyclerListView recyclerListView) {
+    public static /* synthetic */ int scrollToFragmentRowByField(BaseFragment baseFragment, String str, RecyclerListView recyclerListView) {
         int i = -1;
         try {
             Field declaredField = baseFragment.getClass().getDeclaredField(str);
@@ -7240,10 +7240,10 @@ public class AndroidUtilities {
 
 
     public static void h(View view, ValueAnimator valueAnimator) {
-        lambda$shakeView$13(view, valueAnimator);
+        updateShakeTranslation(view, valueAnimator);
     }
 
-    private static void lambda$shakeView$13(View view, ValueAnimator valueAnimator) {
+    private static void updateShakeTranslation(View view, ValueAnimator valueAnimator) {
         float x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         float v = x * 4.0f;
         float v2 = (1.0f - x) * v;
@@ -7254,7 +7254,7 @@ public class AndroidUtilities {
     }
 
 
-        public static /* synthetic */ void lambda$recycleBitmaps$0(ArrayList arrayList) {
+        public static /* synthetic */ void recycleWeaklyReferencedBitmaps(ArrayList arrayList) {
         for (int i = 0; i < arrayList.size(); i++) {
             Bitmap bitmap = (Bitmap) ((WeakReference) arrayList.get(i)).get();
             ((WeakReference) arrayList.get(i)).clear();
@@ -7269,23 +7269,23 @@ public class AndroidUtilities {
     }
 
 
-        public static /* synthetic */ void lambda$showProxyAlert$18(boolean[] zArr, ButtonSpan.TextViewButtons[] textViewButtonsArr, long j) {
+        public static /* synthetic */ void postProxyCheckResult(boolean[] zArr, ButtonSpan.TextViewButtons[] textViewButtonsArr, long j) {
         runOnUIThread(new nd((Object) zArr, j, (Object) textViewButtonsArr, (byte) 0));
     }
 
 
-        public static /* synthetic */ void lambda$recycleBitmaps$1(ArrayList arrayList) {
+        public static /* synthetic */ void queueBitmapRecycling(ArrayList arrayList) {
         Utilities.globalQueue.postRunnable(new o9(arrayList, (byte) 1));
     }
 
 
-        public static /* synthetic */ void lambda$showProxyAlert$20(SharedPreferences sharedPreferences, Runnable runnable, AlertDialog alertDialog, int i) {
+        public static /* synthetic */ void onProxyCheckConfirmed(SharedPreferences sharedPreferences, Runnable runnable, AlertDialog alertDialog, int i) {
         sharedPreferences.edit().putBoolean("proxycheckstatusip", true).apply();
         runnable.run();
     }
 
 
-    public static /* synthetic */ void lambda$showProxyAlert$17(boolean[] zArr, long j, ButtonSpan.TextViewButtons[] textViewButtonsArr) {
+    public static /* synthetic */ void applyProxyCheckResult(boolean[] zArr, long j, ButtonSpan.TextViewButtons[] textViewButtonsArr) {
         zArr[0] = false;
         if (j == -1) {
             textViewButtonsArr[0].setText(LocaleController.getString(R.string.Unavailable));
@@ -7298,11 +7298,11 @@ public class AndroidUtilities {
 
 
 public static void g(boolean[] p0, org.telegram.ui.Components.ButtonSpan.TextViewButtons[] p1, org.telegram.utils.proxy.ProxySettings p2, android.app.Activity p3) {
-        org.telegram.messenger.AndroidUtilities.lambda$showProxyAlert$21(p0, p1, p2, p3);
+        org.telegram.messenger.AndroidUtilities.requestProxyAlertCheck(p0, p1, p2, p3);
     }
 
 
-    public static /* synthetic */ void lambda$showProxyAlert$21(boolean[] zArr, ButtonSpan.TextViewButtons[] textViewButtonsArr, ProxySettings proxySettings, Activity activity) {
+    public static /* synthetic */ void requestProxyAlertCheck(boolean[] zArr, ButtonSpan.TextViewButtons[] textViewButtonsArr, ProxySettings proxySettings, Activity activity) {
         if (zArr[0]) {
             return;
         }
@@ -7317,43 +7317,43 @@ public static void g(boolean[] p0, org.telegram.ui.Components.ButtonSpan.TextVie
 
 
 public static java.lang.String d(java.lang.Integer p0) {
-        return org.telegram.messenger.AndroidUtilities.lambda$formatSpannableSimple$15(p0);
+        return org.telegram.messenger.AndroidUtilities.simpleSpannablePlaceholder(p0);
     }
 
 
 public static void v(java.lang.Void p0) {
-        org.telegram.messenger.AndroidUtilities.lambda$setWaitingForSms$12(p0);
+        org.telegram.messenger.AndroidUtilities.onSmsListenerRegistered(p0);
     }
 
 
 public static java.lang.String k(java.lang.Integer p0) {
-        return org.telegram.messenger.AndroidUtilities.lambda$formatSpannable$16(p0);
+        return org.telegram.messenger.AndroidUtilities.indexedSpannablePlaceholder(p0);
     }
 
 
-    public static /* synthetic */ String lambda$formatSpannableSimple$15(Integer num) {
+    public static /* synthetic */ String simpleSpannablePlaceholder(Integer num) {
         return "%s";
     }
 
 
-    public static /* synthetic */ void lambda$setWaitingForSms$12(Void r0) {
+    public static /* synthetic */ void onSmsListenerRegistered(Void r0) {
         if (BuildVars.DEBUG_VERSION) {
             FileLog.d("sms listener registered");
         }
     }
 
 
-    public static /* synthetic */ String lambda$formatSpannable$16(Integer num) {
+    public static /* synthetic */ String indexedSpannablePlaceholder(Integer num) {
         return "%" + (num.intValue() + 1) + "$s";
     }
 
 
 public static void e(boolean[] p0, org.telegram.ui.Components.ButtonSpan.TextViewButtons[] p1, org.telegram.utils.proxy.ProxySettings p2) {
-        org.telegram.messenger.AndroidUtilities.lambda$showProxyAlert$19(p0, p1, p2);
+        org.telegram.messenger.AndroidUtilities.startProxyAlertCheck(p0, p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$showProxyAlert$19(boolean[] zArr, ButtonSpan.TextViewButtons[] textViewButtonsArr, ProxySettings proxySettings) {
+    public static /* synthetic */ void startProxyAlertCheck(boolean[] zArr, ButtonSpan.TextViewButtons[] textViewButtonsArr, ProxySettings proxySettings) {
         if (zArr[0]) {
             return;
         }

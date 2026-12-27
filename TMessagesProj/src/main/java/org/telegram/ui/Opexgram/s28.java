@@ -17,7 +17,8 @@ public abstract class s28 {
             i2++;
             zx0 zx0Var = (zx0) obj;
             f71 f71Var = new f71(zx0Var);
-            for (p65 p65Var : zx0Var.b) {
+            for (Object provided : zx0Var.b) {
+                p65 p65Var = (p65) provided;
                 boolean z = zx0Var.e;
                 g71 g71Var = new g71(p65Var, z);
                 if (!hashMap.containsKey(g71Var)) {
@@ -32,8 +33,10 @@ public abstract class s28 {
         }
         Iterator it = hashMap.values().iterator();
         while (it.hasNext()) {
-            for (f71 f71Var2 : (Set) it.next()) {
-                for (nf1 nf1Var : f71Var2.a.c) {
+            for (Object node : (Set) it.next()) {
+                f71 f71Var2 = (f71) node;
+                for (Object dependency : f71Var2.a.c) {
+                    nf1 nf1Var = (nf1) dependency;
                     if (!nf1Var.c) {
                         Set<f71> set2 = (Set) hashMap.get(new g71(nf1Var.a, nf1Var.b == 2));
                         if (set2 != null) {

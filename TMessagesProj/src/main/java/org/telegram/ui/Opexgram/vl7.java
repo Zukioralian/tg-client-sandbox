@@ -72,7 +72,6 @@ public abstract class vl7 {
         byte[] bArr2;
         boolean z3;
         boolean z4;
-        ByteArrayOutputStream byteArrayOutputStream;
         int i;
         vf1 vf1Var;
         FileInputStream a2;
@@ -284,31 +283,25 @@ public abstract class vl7 {
                     wf1VarArr3 = (wf1[]) vf1Var2.h;
                     byte[] bArr42222 = (byte[]) vf1Var2.d;
                     if (wf1VarArr3 != null && bArr42222 != null) {
-                        if (vf1Var2.a) {
+                        if (!vf1Var2.a) {
                             le6.f("This device doesn't support aot. Did you call deviceSupportsAotProfile()?");
                             return;
                         }
-                        try {
-                            byteArrayOutputStream = new ByteArrayOutputStream();
-                            try {
-                                byteArrayOutputStream.write(bArr);
-                                byteArrayOutputStream.write(bArr42222);
-                            } finally {
+                        try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
+                            byteArrayOutputStream.write(wl7.a);
+                            byteArrayOutputStream.write(bArr42222);
+                            if (wl7.i(byteArrayOutputStream, bArr42222, wf1VarArr3)) {
+                                vf1Var2.e = byteArrayOutputStream.toByteArray();
+                            } else {
+                                j35Var22222.h(5, null);
+                                vf1Var2.h = null;
                             }
                         } catch (IOException e10) {
                             j35Var22222.h(7, e10);
                         } catch (IllegalStateException e11) {
                             j35Var22222.h(8, e11);
                         }
-                        if (wl7.i(byteArrayOutputStream, bArr42222, wf1VarArr3)) {
-                            vf1Var2.e = byteArrayOutputStream.toByteArray();
-                            byteArrayOutputStream.close();
-                            vf1Var2.h = null;
-                        } else {
-                            j35Var22222.h(5, null);
-                            vf1Var2.h = null;
-                            byteArrayOutputStream.close();
-                        }
+                        vf1Var2.h = null;
                     }
                     bArr2 = (byte[]) vf1Var2.e;
                     if (bArr2 == null) {

@@ -134,7 +134,7 @@ public final class uh {
             CharSequence text = textView.getText();
             TransformationMethod transformationMethod = textView.getTransformationMethod();
             CharSequence charSequence = (transformationMethod == null || (transformation = transformationMethod.getTransformation(text, textView)) == null) ? text : transformation;
-            int b = oh.b(textView);
+            int b = textView.getMaxLines();
             TextPaint textPaint = this.h;
             if (textPaint == null) {
                 this.h = new TextPaint();
@@ -165,7 +165,7 @@ public final class uh {
         TextView textView = this.i;
         if (applyDimension != textView.getPaint().getTextSize()) {
             textView.getPaint().setTextSize(applyDimension);
-            boolean a = ph.a(textView);
+            boolean a = textView.isInLayout();
             if (textView.getLayout() != null) {
                 this.b = false;
                 try {

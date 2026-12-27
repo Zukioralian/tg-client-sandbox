@@ -2757,7 +2757,7 @@ public final class xb1 {
         ys1Var.readFully(this.a, 0, i);
         long j = 0;
         for (int i2 = 0; i2 < i; i2++) {
-            j = (j << 8) | (r5[i2] & 255);
+            j = (j << 8) | (this.a[i2] & 255);
         }
         return j;
     }

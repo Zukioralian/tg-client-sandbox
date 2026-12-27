@@ -2,6 +2,7 @@ package org.telegram.ui.Opexgram;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.FileInputStream;
+import java.io.IOException;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -15,7 +16,7 @@ public abstract class wl7 {
     public static final byte[] a = {112, 114, 111, 0};
     public static final byte[] b = {112, 114, 109, 0};
 
-    public static byte[] a(wf1[] wf1VarArr, byte[] bArr) {
+    public static byte[] a(wf1[] wf1VarArr, byte[] bArr) throws IOException {
         int i = 0;
         for (wf1 wf1Var : wf1VarArr) {
             i += ((((wf1Var.g << 1) + 7) & (-8)) / 8) + b(wf1Var.a, wf1Var.b, bArr).getBytes(StandardCharsets.UTF_8).length + 16 + (wf1Var.e << 1) + wf1Var.f;
@@ -326,12 +327,8 @@ public abstract class wl7 {
         return wf1VarArr;
     }
 
-    public static boolean i(ByteArrayOutputStream byteArrayOutputStream, byte[] bArr, wf1[] wf1VarArr) {
-        int i;
-        ArrayList arrayList;
-        int length;
+    public static boolean i(ByteArrayOutputStream byteArrayOutputStream, byte[] bArr, wf1[] wf1VarArr) throws IOException {
         byte[] bArr2 = yl7.a;
-        int i2 = 0;
         if (!Arrays.equals(bArr, bArr2)) {
             byte[] bArr3 = yl7.b;
             if (Arrays.equals(bArr, bArr3)) {
@@ -401,167 +398,109 @@ public abstract class wl7 {
             }
             return true;
         }
-        ArrayList arrayList2 = new ArrayList(3);
-        ArrayList arrayList3 = new ArrayList(3);
-        ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
-        try {
-            gm8.f(byteArrayOutputStream2, wf1VarArr.length);
-            int i5 = 2;
-            for (wf1 wf1Var3 : wf1VarArr) {
-                gm8.e(byteArrayOutputStream2, wf1Var3.c, 4);
-                gm8.e(byteArrayOutputStream2, wf1Var3.d, 4);
-                gm8.e(byteArrayOutputStream2, wf1Var3.g, 4);
-                String b4 = b(wf1Var3.a, wf1Var3.b, bArr2);
-                Charset charset3 = StandardCharsets.UTF_8;
-                int length2 = b4.getBytes(charset3).length;
-                gm8.f(byteArrayOutputStream2, length2);
-                i5 = i5 + 14 + length2;
-                byteArrayOutputStream2.write(b4.getBytes(charset3));
+        ArrayList<g87> sections = new ArrayList<>(3);
+        ArrayList<byte[]> payloads = new ArrayList<>(3);
+        g87 dexSection;
+        try (ByteArrayOutputStream dex = new ByteArrayOutputStream()) {
+            gm8.f(dex, wf1VarArr.length);
+            int expected = 2;
+            for (wf1 profile : wf1VarArr) {
+                gm8.e(dex, profile.c, 4);
+                gm8.e(dex, profile.d, 4);
+                gm8.e(dex, profile.g, 4);
+                byte[] key = b(profile.a, profile.b, bArr2).getBytes(StandardCharsets.UTF_8);
+                gm8.f(dex, key.length);
+                expected += 14 + key.length;
+                dex.write(key);
             }
-            byte[] byteArray = byteArrayOutputStream2.toByteArray();
-            if (i5 != byteArray.length) {
-                throw new IllegalStateException("Expected size " + i5 + ", does not match actual size " + byteArray.length);
+            byte[] data = dex.toByteArray();
+            if (expected != data.length) {
+                throw new IllegalStateException("Expected size " + expected + ", does not match actual size " + data.length);
             }
-            g87 g87Var = new g87(1, false, byteArray);
-            byteArrayOutputStream2.close();
-            arrayList2.add(g87Var);
-            ByteArrayOutputStream byteArrayOutputStream3 = new ByteArrayOutputStream();
-            int i6 = 0;
-            int i7 = 0;
-            while (i6 < wf1VarArr.length) {
-                try {
-                    wf1 wf1Var4 = wf1VarArr[i6];
-                    gm8.f(byteArrayOutputStream3, i6);
-                    gm8.f(byteArrayOutputStream3, wf1Var4.e);
-                    i7 = i7 + 4 + (wf1Var4.e << 1);
-                    int[] iArr = wf1Var4.h;
-                    int length3 = iArr.length;
-                    int i8 = i2;
-                    while (i2 < length3) {
-                        int i9 = iArr[i2];
-                        gm8.f(byteArrayOutputStream3, i9 - i8);
-                        i2++;
-                        i8 = i9;
-                    }
-                    i6++;
-                    i2 = 0;
-                } finally {
-                }
-            }
-            int i10 = 2;
-            byte[] byteArray2 = byteArrayOutputStream3.toByteArray();
-            if (i7 != byteArray2.length) {
-                throw new IllegalStateException("Expected size " + i7 + ", does not match actual size " + byteArray2.length);
-            }
-            g87 g87Var2 = new g87(3, true, byteArray2);
-            byteArrayOutputStream3.close();
-            arrayList2.add(g87Var2);
-            byteArrayOutputStream3 = new ByteArrayOutputStream();
-            int i11 = 0;
-            int i12 = 0;
-            while (i11 < wf1VarArr.length) {
-                try {
-                    wf1 wf1Var5 = wf1VarArr[i11];
-                    Iterator it3 = wf1Var5.i.entrySet().iterator();
-                    int i13 = 0;
-                    while (it3.hasNext()) {
-                        i13 |= ((Integer) ((Map.Entry) it3.next()).getValue()).intValue();
-                    }
-                    ByteArrayOutputStream byteArrayOutputStream4 = new ByteArrayOutputStream();
-                    try {
-                        k(byteArrayOutputStream4, wf1Var5);
-                        byte[] byteArray3 = byteArrayOutputStream4.toByteArray();
-                        byteArrayOutputStream4.close();
-                        byteArrayOutputStream4 = new ByteArrayOutputStream();
-                        try {
-                            l(byteArrayOutputStream4, wf1Var5);
-                            byte[] byteArray4 = byteArrayOutputStream4.toByteArray();
-                            byteArrayOutputStream4.close();
-                            gm8.f(byteArrayOutputStream3, i11);
-                            int length4 = byteArray3.length + 2 + byteArray4.length;
-                            int i14 = i12 + 6;
-                            ArrayList arrayList4 = arrayList3;
-                            gm8.e(byteArrayOutputStream3, length4, 4);
-                            gm8.f(byteArrayOutputStream3, i13);
-                            byteArrayOutputStream3.write(byteArray3);
-                            byteArrayOutputStream3.write(byteArray4);
-                            i12 = i14 + length4;
-                            i11++;
-                            arrayList3 = arrayList4;
-                        } finally {
-                        }
-                    } finally {
-                    }
-                } finally {
-                }
-            }
-            ArrayList arrayList5 = arrayList3;
-            byte[] byteArray5 = byteArrayOutputStream3.toByteArray();
-            if (i12 != byteArray5.length) {
-                throw new IllegalStateException("Expected size " + i12 + ", does not match actual size " + byteArray5.length);
-            }
-            g87 g87Var3 = new g87(4, true, byteArray5);
-            byteArrayOutputStream3.close();
-            arrayList2.add(g87Var3);
-            long size2 = 12 + (arrayList2.size() << 4);
-            gm8.e(byteArrayOutputStream, arrayList2.size(), 4);
-            int i15 = 0;
-            while (i15 < arrayList2.size()) {
-                g87 g87Var4 = (g87) arrayList2.get(i15);
-                int i16 = g87Var4.a;
-                byte[] bArr7 = g87Var4.b;
-                if (i16 == 1) {
-                    i = 0;
-                } else if (i16 == i10) {
-                    i = 1;
-                } else if (i16 == 3) {
-                    i = 2;
-                } else if (i16 == 4) {
-                    i = 3;
-                } else {
-                    if (i16 != 5) {
-                        throw null;
-                    }
-                    i = 4;
-                }
-                gm8.e(byteArrayOutputStream, i, 4);
-                gm8.e(byteArrayOutputStream, size2, 4);
-                if (g87Var4.c) {
-                    long length5 = bArr7.length;
-                    byte[] a6 = gm8.a(bArr7);
-                    arrayList = arrayList5;
-                    arrayList.add(a6);
-                    gm8.e(byteArrayOutputStream, a6.length, 4);
-                    gm8.e(byteArrayOutputStream, length5, 4);
-                    length = a6.length;
-                } else {
-                    arrayList = arrayList5;
-                    arrayList.add(bArr7);
-                    gm8.e(byteArrayOutputStream, bArr7.length, 4);
-                    gm8.e(byteArrayOutputStream, 0L, 4);
-                    length = bArr7.length;
-                }
-                size2 += length;
-                i15++;
-                arrayList5 = arrayList;
-                i10 = 2;
-            }
-            ArrayList arrayList6 = arrayList5;
-            for (int i17 = 0; i17 < arrayList6.size(); i17++) {
-                byteArrayOutputStream.write((byte[]) arrayList6.get(i17));
-            }
-            return true;
-        } finally {
-            try {
-                byteArrayOutputStream2.close();
-                throw th;
-            } catch (Throwable th) {
-                th.addSuppressed(th);
-            }
+            dexSection = new g87(1, false, data);
         }
+        sections.add(dexSection);
+
+        g87 classSection;
+        try (ByteArrayOutputStream classes = new ByteArrayOutputStream()) {
+            int expected = 0;
+            for (int index = 0; index < wf1VarArr.length; index++) {
+                wf1 profile = wf1VarArr[index];
+                gm8.f(classes, index);
+                gm8.f(classes, profile.e);
+                expected += 4 + (profile.e << 1);
+                int previous = 0;
+                for (int classId : profile.h) {
+                    gm8.f(classes, classId - previous);
+                    previous = classId;
+                }
+            }
+            byte[] data = classes.toByteArray();
+            if (expected != data.length) {
+                throw new IllegalStateException("Expected size " + expected + ", does not match actual size " + data.length);
+            }
+            classSection = new g87(3, true, data);
+        }
+        sections.add(classSection);
+
+        g87 methodSection;
+        try (ByteArrayOutputStream methods = new ByteArrayOutputStream()) {
+            int expected = 0;
+            for (int index = 0; index < wf1VarArr.length; index++) {
+                wf1 profile = wf1VarArr[index];
+                int flags = 0;
+                for (Map.Entry entry : ((Map<?, ?>) profile.i).entrySet()) {
+                    flags |= (Integer) entry.getValue();
+                }
+                byte[] bitmap;
+                try (ByteArrayOutputStream bitmapStream = new ByteArrayOutputStream()) {
+                    k(bitmapStream, profile);
+                    bitmap = bitmapStream.toByteArray();
+                }
+                byte[] hotMethods;
+                try (ByteArrayOutputStream hotStream = new ByteArrayOutputStream()) {
+                    l(hotStream, profile);
+                    hotMethods = hotStream.toByteArray();
+                }
+                gm8.f(methods, index);
+                int length = bitmap.length + 2 + hotMethods.length;
+                gm8.e(methods, length, 4);
+                gm8.f(methods, flags);
+                methods.write(bitmap);
+                methods.write(hotMethods);
+                expected += 6 + length;
+            }
+            byte[] data = methods.toByteArray();
+            if (expected != data.length) {
+                throw new IllegalStateException("Expected size " + expected + ", does not match actual size " + data.length);
+            }
+            methodSection = new g87(4, true, data);
+        }
+        sections.add(methodSection);
+
+        long offset = 12L + (sections.size() << 4);
+        gm8.e(byteArrayOutputStream, sections.size(), 4);
+        for (g87 section : sections) {
+            int type = section.a;
+            byte[] data = section.b;
+            if (type < 1 || type > 5) {
+                throw null;
+            }
+            gm8.e(byteArrayOutputStream, type - 1, 4);
+            gm8.e(byteArrayOutputStream, offset, 4);
+            byte[] payload = section.c ? gm8.a(data) : data;
+            payloads.add(payload);
+            gm8.e(byteArrayOutputStream, payload.length, 4);
+            gm8.e(byteArrayOutputStream, section.c ? data.length : 0, 4);
+            offset += payload.length;
+        }
+        for (byte[] payload : payloads) {
+            byteArrayOutputStream.write(payload);
+        }
+        return true;
     }
 
-    public static void j(ByteArrayOutputStream byteArrayOutputStream, wf1 wf1Var, String str) {
+    public static void j(ByteArrayOutputStream byteArrayOutputStream, wf1 wf1Var, String str) throws IOException {
         Charset charset = StandardCharsets.UTF_8;
         gm8.f(byteArrayOutputStream, str.getBytes(charset).length);
         gm8.f(byteArrayOutputStream, wf1Var.e);
@@ -571,7 +510,7 @@ public abstract class wl7 {
         byteArrayOutputStream.write(str.getBytes(charset));
     }
 
-    public static void k(ByteArrayOutputStream byteArrayOutputStream, wf1 wf1Var) {
+    public static void k(ByteArrayOutputStream byteArrayOutputStream, wf1 wf1Var) throws IOException {
         byte[] bArr = new byte[(((wf1Var.g << 1) + 7) & (-8)) / 8];
         for (Map.Entry entry : ((Map<?, ?>) wf1Var.i).entrySet()) {
             int intValue = ((Integer) entry.getKey()).intValue();

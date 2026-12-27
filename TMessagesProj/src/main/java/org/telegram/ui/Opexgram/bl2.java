@@ -16,7 +16,6 @@ import java.text.BreakIterator;
 import java.util.ArrayList;
 import org.telegram.messenger.LiteMode;
 import org.telegram.messenger.UserConfig;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
 import org.telegram.ui.Components.AnimatedEmojiSpan;
@@ -417,43 +416,10 @@ public final class bl2 implements TextWatcher {
         this.r.a();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:109:0x02bf  */
-    /* JADX WARN: Removed duplicated region for block: B:131:0x0340  */
-    /* JADX WARN: Removed duplicated region for block: B:193:0x0432  */
-    /* JADX WARN: Removed duplicated region for block: B:198:0x0224  */
-    /* JADX WARN: Removed duplicated region for block: B:238:0x020a  */
-    /* JADX WARN: Removed duplicated region for block: B:242:0x011a  */
-    /* JADX WARN: Removed duplicated region for block: B:63:0x0117  */
-    /* JADX WARN: Removed duplicated region for block: B:66:0x0123  */
-    /* JADX WARN: Removed duplicated region for block: B:92:0x0175  */
     @Override // android.text.TextWatcher
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         int i4;
         int following;
-        int i5;
-        String str;
-        int i6;
-        long j;
-        int i7;
-        long j2;
-        String str2;
-        AnimatedEmojiSpan animatedEmojiSpan;
-        boolean z;
-        boolean z2;
-        int size;
-        boolean z3;
-        boolean z4;
-        boolean z5;
-        boolean z6;
-        int i8;
-        boolean z7;
-        String str3;
-        int i9;
-        int i10;
-        AnimatedEmojiDrawable make;
         String str4 = this.s;
         this.s = null;
         ArrayList arrayList = this.l;
@@ -517,300 +483,161 @@ public final class bl2 implements TextWatcher {
                     size2--;
                     i14 = i19;
                 }
-                int i21 = i14;
                 EditTextBoldCursor editTextBoldCursor = this.b;
-                if (i21 > 0) {
-                    long j3 = 0;
+                if (i14 > 0) {
+                    boolean suppressRemoval = false;
                     if (charSequence2.isEmpty()) {
-                        long j4 = this.y;
-                        boolean z8 = j4 != 0 && currentAnimationTimeMillis - j4 < 1500;
+                        long lastClear = this.y;
+                        suppressRemoval = lastClear != 0L && currentAnimationTimeMillis - lastClear < 1500L;
                         this.y = 0L;
-                        if (z8) {
-                            z = true;
-                            z2 = i15 <= 0;
-                            size = arrayList.size() - 1;
-                            while (size >= 0) {
-                                long j5 = j3;
-                                int i22 = ((o62) arrayList.get(size)).a;
-                                if (i22 < p || i22 >= length) {
-                                    arrayList.remove(size);
-                                }
-                                size--;
-                                j3 = j5;
+                    }
+                    boolean replacing = i15 > 0;
+                    for (int index = arrayList.size() - 1; index >= 0; index--) {
+                        int offset = ((o62) arrayList.get(index)).a;
+                        if (offset < p || offset >= length) {
+                            arrayList.remove(index);
+                        }
+                    }
+                    if (!arrayList.isEmpty() && !suppressRemoval) {
+                        boolean overlay = this.n.j && LiteMode.isEnabled(0x20000);
+                        boolean overlayOnly = overlay && this.n.k == 4;
+                        boolean stagger = overlay && !replacing && arrayList.size() >= 5;
+                        if (stagger) {
+                            float left = Float.MAX_VALUE;
+                            float right = -Float.MAX_VALUE;
+                            for (int index = 0; index < arrayList.size(); index++) {
+                                o62 item = (o62) arrayList.get(index);
+                                left = Math.min(left, item.c);
+                                right = Math.max(right, item.c + item.e);
                             }
-                            long j6 = j3;
-                            if (!arrayList.isEmpty() && !z) {
-                                boolean z9 = !this.n.j && LiteMode.isEnabled(ConnectionsManager.RequestFlagSmallDownload);
-                                boolean z10 = !z9 && this.n.k == 4;
-                                z3 = (z9 || z2 || arrayList.size() < 5) ? false : true;
-                                if (z3) {
-                                    i5 = p;
-                                    z4 = z9;
-                                    z5 = z10;
-                                    z6 = z3;
-                                } else {
-                                    i5 = p;
-                                    float f = -3.4028235E38f;
-                                    float f2 = Float.MAX_VALUE;
-                                    int i23 = 0;
-                                    while (i23 < arrayList.size()) {
-                                        o62 o62Var = (o62) arrayList.get(i23);
-                                        f2 = Math.min(f2, o62Var.c);
-                                        f = Math.max(f, o62Var.c + o62Var.e);
-                                        i23++;
-                                        z9 = z9;
-                                    }
-                                    z4 = z9;
-                                    float max = Math.max(1.0f, f - f2);
-                                    boolean z11 = z10;
-                                    z6 = z3;
-                                    long min2 = Math.min(900L, (arrayList.size() * 14) + 260);
-                                    int i24 = 0;
-                                    while (i24 < arrayList.size()) {
-                                        o62 o62Var2 = (o62) arrayList.get(i24);
-                                        float f3 = max;
-                                        float f4 = min2;
-                                        o62Var2.p = Math.round(((o62Var2.c - f2) * f4) / f3);
-                                        o62Var2.q = Math.max(1L, Math.round((Math.max(1.0f, o62Var2.e) * f4) / f3));
-                                        i24++;
-                                        z2 = z2;
-                                        max = f3;
-                                        min2 = min2;
-                                        z11 = z11;
-                                    }
-                                    z5 = z11;
+                            float width = Math.max(1.0f, right - left);
+                            float duration = Math.min(900L, arrayList.size() * 14L + 260L);
+                            for (int index = 0; index < arrayList.size(); index++) {
+                                o62 item = (o62) arrayList.get(index);
+                                item.p = Math.round((item.c - left) * duration / width);
+                                item.q = Math.max(1L, Math.round(Math.max(1.0f, item.e) * duration / width));
+                            }
+                        }
+                        if ((this.n.i || stagger) && !overlayOnly) {
+                            for (int index = 0; index < arrayList.size(); index++) {
+                                o62 item = (o62) arrayList.get(index);
+                                AnimatedEmojiSpan span = item.k;
+                                if (item.m || (item.i && span == null) || this.d.a.size() >= 160) {
+                                    continue;
                                 }
-                                boolean z12 = z2;
-                                if ((!this.n.i || z6) && !z5) {
-                                    i8 = 0;
-                                    while (i8 < arrayList.size()) {
-                                        o62 o62Var3 = (o62) arrayList.get(i8);
-                                        boolean z13 = o62Var3.m;
-                                        AnimatedEmojiSpan animatedEmojiSpan3 = o62Var3.k;
-                                        if (z13 || (o62Var3.i && animatedEmojiSpan3 == null)) {
-                                            z7 = z12;
+                                if (span != null) {
+                                    int cacheType = span.standard ? 8 : span.cacheType;
+                                    if (cacheType < 0) {
+                                        cacheType = AnimatedEmojiDrawable.getCacheTypeForEnterView();
+                                    }
+                                    if (span.documentAbsolutePath != null) {
+                                        item.n = AnimatedEmojiDrawable.make(UserConfig.selectedAccount, cacheType,
+                                                span.getDocumentId(), span.documentAbsolutePath);
+                                    } else {
+                                        TLRPC.Document document = span.document;
+                                        if (document != null) {
+                                            item.n = AnimatedEmojiDrawable.make(UserConfig.selectedAccount, cacheType, document);
                                         } else {
-                                            boolean z14 = z12 || z6;
-                                            p62 p62Var = this.d;
-                                            ArrayList arrayList3 = p62Var.a;
-                                            z7 = z12;
-                                            if (arrayList3.size() < 160) {
-                                                if (animatedEmojiSpan3 != null) {
-                                                    if (animatedEmojiSpan3.standard) {
-                                                        i10 = 8;
-                                                    } else {
-                                                        i10 = animatedEmojiSpan3.cacheType;
-                                                        if (i10 < 0) {
-                                                            i10 = AnimatedEmojiDrawable.getCacheTypeForEnterView();
-                                                        }
-                                                    }
-                                                    if (animatedEmojiSpan3.documentAbsolutePath != null) {
-                                                        str3 = charSequence2;
-                                                        i9 = i15;
-                                                        make = AnimatedEmojiDrawable.make(UserConfig.selectedAccount, i10, animatedEmojiSpan3.getDocumentId(), animatedEmojiSpan3.documentAbsolutePath);
-                                                    } else {
-                                                        str3 = charSequence2;
-                                                        i9 = i15;
-                                                        TLRPC.Document document = animatedEmojiSpan3.document;
-                                                        if (document != null) {
-                                                            make = AnimatedEmojiDrawable.make(UserConfig.selectedAccount, i10, document);
-                                                        } else {
-                                                            long j7 = animatedEmojiSpan3.documentId;
-                                                            make = j7 != j6 ? AnimatedEmojiDrawable.make(UserConfig.selectedAccount, i10, j7) : null;
-                                                        }
-                                                    }
-                                                    o62Var3.n = make;
-                                                    if (make != null) {
-                                                        make.addView(editTextBoldCursor);
-                                                    } else {
-                                                        i8++;
-                                                        z12 = z7;
-                                                        i15 = i9;
-                                                        charSequence2 = str3;
-                                                    }
-                                                } else {
-                                                    str3 = charSequence2;
-                                                    i9 = i15;
-                                                }
-                                                p62Var.g = editTextBoldCursor;
-                                                o62Var3.r = currentAnimationTimeMillis + o62Var3.p;
-                                                o62Var3.o = z14;
-                                                arrayList3.add(o62Var3);
-                                                i8++;
-                                                z12 = z7;
-                                                i15 = i9;
-                                                charSequence2 = str3;
-                                            }
+                                            long documentId = span.documentId;
+                                            item.n = documentId != 0L ? AnimatedEmojiDrawable.make(UserConfig.selectedAccount, cacheType, documentId) : null;
                                         }
-                                        str3 = charSequence2;
-                                        i9 = i15;
-                                        i8++;
-                                        z12 = z7;
-                                        i15 = i9;
-                                        charSequence2 = str3;
                                     }
+                                    if (item.n == null) {
+                                        continue;
+                                    }
+                                    item.n.addView(editTextBoldCursor);
                                 }
-                                str = charSequence2;
-                                i6 = i15;
-                                if (z4) {
-                                    if (this.p == null) {
-                                        this.p = new cs4();
-                                        this.r = new bs4(this.p);
-                                    }
-                                    if (this.p.a(editTextBoldCursor, this.n, arrayList)) {
-                                        bs4 bs4Var = this.r;
-                                        bs4Var.getClass();
-                                        View rootView = editTextBoldCursor.getRootView();
-                                        WeakReference weakReference = bs4Var.d;
-                                        if (rootView == (weakReference == null ? null : (ViewGroup) weakReference.get())) {
-                                            bs4Var.invalidateSelf();
-                                        } else {
-                                            bs4Var.a();
-                                            if (!(rootView instanceof ViewGroup) || editTextBoldCursor.getWindowToken() == null) {
-                                                bs4Var.a.b();
-                                            } else {
-                                                ViewGroup viewGroup = (ViewGroup) rootView;
-                                                bs4Var.d = new WeakReference(viewGroup);
-                                                bs4Var.e = j6;
-                                                bs4Var.setBounds(0, 0, viewGroup.getWidth(), viewGroup.getHeight());
-                                                viewGroup.getOverlay().add(bs4Var);
-                                            }
-                                        }
-                                        if (this.n.u) {
-                                            editTextBoldCursor.performHapticFeedback(3);
-                                        }
-                                    }
-                                }
-                                ia0 ia0Var = this.e;
-                                if (i6 > 0) {
-                                    ArrayList arrayList4 = e82Var.a;
-                                    Editable text = editTextBoldCursor.getText();
-                                    TextPaint paint = editTextBoldCursor.getPaint();
-                                    v30 v30Var = e82Var.c;
-                                    AnimatedEmojiSpan animatedEmojiSpan4 = null;
-                                    v30Var.c = null;
-                                    v30Var.a = 0;
-                                    v30Var.d = null;
-                                    v30Var.b = false;
-                                    int i25 = i5;
-                                    while (i25 < i13 && arrayList4.size() < 160) {
-                                        int following2 = breakIterator.following(i25);
-                                        if (following2 == -1 || following2 > i13) {
-                                            following2 = i13;
-                                        }
-                                        int i26 = i25;
-                                        while (true) {
-                                            if (i26 >= following2) {
-                                                i7 = following2;
-                                                j2 = currentAnimationTimeMillis;
-                                                str2 = str;
-                                                break;
-                                            }
-                                            str2 = str;
-                                            char charAt = str2.charAt(i26);
-                                            if (Character.isWhitespace(charAt) || Character.isSpaceChar(charAt)) {
-                                                i26++;
-                                                currentAnimationTimeMillis = currentAnimationTimeMillis;
-                                                str = str2;
-                                                i25 = i25;
-                                                following2 = following2;
-                                                animatedEmojiSpan4 = null;
-                                            } else {
-                                                TextPaint c = v30Var.c(text, i25, following2, paint);
-                                                if (!v30Var.b) {
-                                                    if (ni3.h(text, i25, following2)) {
-                                                        if (yz4.z(text)) {
-                                                            AnimatedEmojiSpan[] animatedEmojiSpanArr = (AnimatedEmojiSpan[]) text.getSpans(i25, following2, AnimatedEmojiSpan.class);
-                                                            animatedEmojiSpan = animatedEmojiSpanArr.length > 0 ? animatedEmojiSpanArr[0] : null;
-                                                        } else {
-                                                            animatedEmojiSpan = animatedEmojiSpan4;
-                                                        }
-                                                        if (animatedEmojiSpan != null) {
-                                                            animatedEmojiSpan.extraScale = 0.0f;
-                                                            i7 = following2;
-                                                            j2 = currentAnimationTimeMillis;
-                                                            arrayList4.add(new d82(i25, i7, null, true, c, animatedEmojiSpan, currentAnimationTimeMillis));
-                                                        }
-                                                    } else {
-                                                        i7 = following2;
-                                                        arrayList4.add(new d82(i25, i7, str2.substring(i25, following2), ni3.m(text, i25, following2), c, null, currentAnimationTimeMillis));
-                                                        j2 = currentAnimationTimeMillis;
-                                                    }
-                                                }
-                                                i7 = following2;
-                                                j2 = currentAnimationTimeMillis;
-                                            }
-                                        }
-                                        currentAnimationTimeMillis = j2;
-                                        str = str2;
-                                        i25 = i7;
-                                        animatedEmojiSpan4 = null;
-                                    }
-                                    j = currentAnimationTimeMillis;
-                                    String str5 = str;
-                                    ia0Var.getClass();
-                                    boolean z15 = false;
-                                    boolean z16 = false;
-                                    for (int i27 = i5; i27 < i13 && (!z16 || !z15); i27++) {
-                                        char charAt2 = str5.charAt(i27);
-                                        if (charAt2 == ' ' && !z16) {
-                                            ia0Var.p = i27;
-                                            ia0Var.q = j;
-                                            z16 = true;
-                                        } else if (charAt2 == '\n' && !z15) {
-                                            ia0Var.r = j;
-                                            z15 = true;
-                                        }
-                                    }
+                                this.d.g = editTextBoldCursor;
+                                item.r = currentAnimationTimeMillis + item.p;
+                                item.o = replacing || stagger;
+                                this.d.a.add(item);
+                            }
+                        }
+                        if (overlay) {
+                            if (this.p == null) {
+                                this.p = new cs4();
+                                this.r = new bs4(this.p);
+                            }
+                            if (this.p.a(editTextBoldCursor, this.n, arrayList)) {
+                                bs4 drawable = this.r;
+                                View rootView = editTextBoldCursor.getRootView();
+                                WeakReference reference = drawable.d;
+                                if (rootView == (reference == null ? null : (ViewGroup) reference.get())) {
+                                    drawable.invalidateSelf();
                                 } else {
-                                    j = currentAnimationTimeMillis;
-                                    ia0Var.s = j;
+                                    drawable.a();
+                                    if (rootView instanceof ViewGroup && editTextBoldCursor.getWindowToken() != null) {
+                                        ViewGroup viewGroup = (ViewGroup) rootView;
+                                        drawable.d = new WeakReference<>(viewGroup);
+                                        drawable.e = 0L;
+                                        drawable.setBounds(0, 0, viewGroup.getWidth(), viewGroup.getHeight());
+                                        viewGroup.getOverlay().add(drawable);
+                                    } else {
+                                        drawable.a.b();
+                                    }
                                 }
-                                ia0Var.v = j;
-                                editTextBoldCursor.invalidate();
+                                if (this.n.u) {
+                                    editTextBoldCursor.performHapticFeedback(3);
+                                }
                             }
                         }
                     }
-                    z = false;
-                    if (i15 <= 0) {
-                    }
-                    size = arrayList.size() - 1;
-                    while (size >= 0) {
-                    }
-                    long j62 = j3;
-                    if (!arrayList.isEmpty()) {
-                        if (this.n.j) {
-                        }
-                        if (z9) {
-                        }
-                        if (z9) {
-                        }
-                        if (z3) {
-                        }
-                        boolean z122 = z2;
-                        if (!this.n.i) {
-                        }
-                        i8 = 0;
-                        while (i8 < arrayList.size()) {
-                        }
-                        str = charSequence2;
-                        i6 = i15;
-                        if (z4) {
-                        }
-                        ia0 ia0Var2 = this.e;
-                        if (i6 > 0) {
-                        }
-                        ia0Var2.v = j;
-                        editTextBoldCursor.invalidate();
-                    }
                 }
-                i5 = p;
-                str = charSequence2;
-                i6 = i15;
-                ia0 ia0Var22 = this.e;
-                if (i6 > 0) {
+                ia0 cursor = this.e;
+                if (i15 > 0) {
+                    Editable text = editTextBoldCursor.getText();
+                    TextPaint paint = editTextBoldCursor.getPaint();
+                    v30 styles = e82Var.c;
+                    styles.c = null;
+                    styles.a = 0;
+                    styles.d = null;
+                    styles.b = false;
+                    int start = p;
+                    while (start < i13 && arrayList2.size() < 160) {
+                        int end = breakIterator.following(start);
+                        if (end == -1 || end > i13) {
+                            end = i13;
+                        }
+                        for (int offset = start; offset < end; offset++) {
+                            char ch = charSequence2.charAt(offset);
+                            if (Character.isWhitespace(ch) || Character.isSpaceChar(ch)) {
+                                continue;
+                            }
+                            TextPaint style = styles.c(text, start, end, paint);
+                            if (!styles.b) {
+                                if (!ni3.h(text, start, end)) {
+                                    arrayList2.add(new d82(start, end, charSequence2.substring(start, end),
+                                            ni3.m(text, start, end), style, null, currentAnimationTimeMillis));
+                                } else if (yz4.z(text)) {
+                                    AnimatedEmojiSpan[] spans = text.getSpans(start, end, AnimatedEmojiSpan.class);
+                                    AnimatedEmojiSpan span = spans.length > 0 ? spans[0] : null;
+                                    if (span != null) {
+                                        span.extraScale = 0.0f;
+                                        arrayList2.add(new d82(start, end, null, true, style, span, currentAnimationTimeMillis));
+                                    }
+                                }
+                            }
+                            break;
+                        }
+                        start = end;
+                    }
+                    boolean foundSpace = false;
+                    boolean foundNewline = false;
+                    for (int offset = p; offset < i13 && (!foundSpace || !foundNewline); offset++) {
+                        char ch = charSequence2.charAt(offset);
+                        if (ch == ' ' && !foundSpace) {
+                            cursor.p = offset;
+                            cursor.q = currentAnimationTimeMillis;
+                            foundSpace = true;
+                        } else if (ch == '\n' && !foundNewline) {
+                            cursor.r = currentAnimationTimeMillis;
+                            foundNewline = true;
+                        }
+                    }
+                } else {
+                    cursor.s = currentAnimationTimeMillis;
                 }
-                ia0Var22.v = j;
+                cursor.v = currentAnimationTimeMillis;
                 editTextBoldCursor.invalidate();
             }
         }

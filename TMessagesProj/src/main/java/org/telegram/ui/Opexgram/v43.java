@@ -68,7 +68,8 @@ public final class v43 extends Drawable {
             f4 = f;
             f5 = f2;
         }
-        int length = (int) ((max / 650) % iArr2.length);
+        long step = max / 650;
+        int length = (int) (step % iArr2.length);
         float[] e = f53.e(iArr2[length]);
         int i2 = length + 1;
         float[] e2 = f53.e(iArr2[i2 % iArr2.length]);
@@ -87,7 +88,7 @@ public final class v43 extends Drawable {
             i3++;
             max = max;
         }
-        f53.c(this.c, this.d, f4, f5, Math.toRadians(this.i + (((max % 4666) * 360.0f) / 4666.0f) + (((r9 % 4) + sin) * 90.0f)), Math.min(f53.g(f7, iArr2[length]), f53.g(f7, iArr2[i2 % iArr2.length])));
+        f53.c(this.c, this.d, f4, f5, Math.toRadians(this.i + (((max % 4666) * 360.0f) / 4666.0f) + (((step % 4) + sin) * 90.0f)), Math.min(f53.g(f7, iArr2[length]), f53.g(f7, iArr2[i2 % iArr2.length])));
         int i4 = this.f;
         Paint paint2 = this.a;
         paint2.setColor(i4);

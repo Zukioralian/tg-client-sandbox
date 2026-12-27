@@ -26,14 +26,17 @@ public final class fg3 extends zf {
     public long w;
     public final bl x;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public fg3(Context context) {
-        super(r3, r0 == 0 ? pv8.e(r3) : r0);
-        ContextThemeWrapper a = pv8.a(context, false);
-        int g = pv8.g(a, 2130968876);
+        this(pv8.a(context, false));
+    }
+
+    private static int resolveTheme(ContextThemeWrapper context) {
+        int theme = pv8.g(context, 2130968876);
+        return theme == 0 ? pv8.e(context) : theme;
+    }
+
+    private fg3(ContextThemeWrapper context) {
+        super(context, resolveTheme(context));
         this.l = wg3.c;
         this.x = new bl((Object) this, (byte) 5);
         Context context2 = getContext();

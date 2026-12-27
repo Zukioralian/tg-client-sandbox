@@ -47,7 +47,8 @@ public abstract class qf6 {
         }
         context.getTheme().resolveAttribute(R.attr.disabledAlpha, typedValue, true);
         float f2 = typedValue.getFloat();
-        return cw0.o(c(context, i), Math.round(Color.alpha(r4) * f2));
+        int color = c(context, i);
+        return cw0.o(color, Math.round(Color.alpha(color) * f2));
     }
 
     public static int c(Context context, int i) {

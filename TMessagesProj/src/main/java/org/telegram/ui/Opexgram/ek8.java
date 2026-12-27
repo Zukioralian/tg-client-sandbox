@@ -19,60 +19,39 @@ public abstract class ek8 {
         return false;
     }
 
-    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    /* JADX WARN: Removed duplicated region for block: B:26:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:28:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public static int c(double d) {
-        boolean b;
         RoundingMode roundingMode = RoundingMode.CEILING;
         wy8.f("x must be positive and finite", d > 0.0d && kk8.b(d));
         int exponent = Math.getExponent(d);
-        if (Math.getExponent(d) < -1022) {
+        if (exponent < -1022) {
             return c(d * 4.503599627370496E15d) - 52;
         }
+        boolean increment = false;
         switch (mk1.a[roundingMode.ordinal()]) {
             case 1:
                 bv8.b(b(d));
-                return !r2 ? exponent + 1 : exponent;
+                break;
             case 2:
-                if (!r2) {
-                }
                 break;
             case 3:
-                r2 = !b(d);
-                if (!r2) {
-                }
+                increment = !b(d);
                 break;
             case 4:
-                r2 = exponent < 0;
-                b = b(d);
-                r2 &= !b;
-                if (!r2) {
-                }
+                increment = (exponent < 0) & !b(d);
                 break;
             case 5:
-                r2 = exponent >= 0;
-                b = b(d);
-                r2 &= !b;
-                if (!r2) {
-                }
+                increment = (exponent >= 0) & !b(d);
                 break;
             case 6:
             case 7:
             case 8:
-                double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
-                if (longBitsToDouble * longBitsToDouble > 2.0d) {
-                    r2 = true;
-                }
-                if (!r2) {
-                }
+                double significand = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 0xfffffffffffffL) | 0x3ff0000000000000L);
+                increment = significand * significand > 2.0d;
                 break;
             default:
                 h12.d();
                 return 0;
         }
+        return increment ? exponent + 1 : exponent;
     }
 }

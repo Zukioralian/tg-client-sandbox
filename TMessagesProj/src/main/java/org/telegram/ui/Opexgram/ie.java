@@ -543,6 +543,7 @@ public final class ie extends Drawable implements Drawable.Callback {
 
     @Override // android.graphics.drawable.Drawable
     public final int getOpacity() {
+        int opacity = -2;
         Drawable drawable = this.c;
         if (drawable != null && drawable.isVisible()) {
             fe feVar = this.a;
@@ -552,14 +553,14 @@ public final class ie extends Drawable implements Drawable.Callback {
             feVar.c();
             int i = feVar.h;
             Drawable[] drawableArr = feVar.g;
-            r1 = i > 0 ? drawableArr[0].getOpacity() : -2;
+            opacity = i > 0 ? drawableArr[0].getOpacity() : -2;
             for (int i2 = 1; i2 < i; i2++) {
-                r1 = Drawable.resolveOpacity(r1, drawableArr[i2].getOpacity());
+                opacity = Drawable.resolveOpacity(opacity, drawableArr[i2].getOpacity());
             }
-            feVar.s = r1;
+            feVar.s = opacity;
             feVar.r = true;
         }
-        return r1;
+        return opacity;
     }
 
     @Override // android.graphics.drawable.Drawable
@@ -817,69 +818,68 @@ public final class ie extends Drawable implements Drawable.Callback {
         return false;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:39:0x00d2, code lost:
-
-        if (h(r1) != false) goto L42;
-     */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onStateChange(int[] iArr) {
-        int i;
-        iu7 eeVar;
-        fe feVar = this.w;
-        int f = feVar.f(iArr);
-        if (f < 0) {
-            f = feVar.f(StateSet.WILD_CARD);
+    @Override
+    public final boolean onStateChange(int[] states) {
+        int target = this.w.f(states);
+        if (target < 0) {
+            target = this.w.f(StateSet.WILD_CARD);
         }
-        if (f != this.h) {
-            iu7 iu7Var = this.x;
-            if (iu7Var != null) {
-                if (f != this.y) {
-                    if (f == this.z && iu7Var.a()) {
-                        iu7Var.b();
-                        this.y = this.z;
-                        this.z = f;
-                    } else {
-                        i = this.y;
-                        iu7Var.d();
-                    }
-                }
-                r2 = true;
-            } else {
-                i = this.h;
-            }
-            this.x = null;
-            this.z = -1;
-            this.y = -1;
-            fe feVar2 = this.w;
-            int e = feVar2.e(i);
-            int e2 = feVar2.e(f);
-            if (e2 != 0 && e != 0) {
-                long j = (e << 32) | e2;
-                int longValue = (int) ((Long) feVar2.I.g(j, -1L)).longValue();
-                if (longValue >= 0) {
-                    boolean z = (((Long) feVar2.I.g(j, -1L)).longValue() & 8589934592L) != 0;
-                    h(longValue);
-                    Object obj = this.c;
-                    if (obj instanceof AnimationDrawable) {
-                        eeVar = new ge((AnimationDrawable) obj, (((Long) feVar2.I.g(j, -1L)).longValue() & 4294967296L) != 0, z);
-                    } else if (obj instanceof ne) {
-                        eeVar = new ee((ne) obj, (byte) 1);
-                    } else if (obj instanceof Animatable) {
-                        eeVar = new ee((Animatable) obj, (byte) 0);
-                    }
-                    eeVar.c();
-                    this.x = eeVar;
-                    this.z = i;
-                    this.y = f;
-                    r2 = true;
-                }
-            }
-        }
+        boolean changed = target != this.h && (selectTransition(target) || h(target));
         Drawable drawable = this.c;
-        return drawable != null ? r2 | drawable.setState(iArr) : r2;
+        return drawable != null ? changed | drawable.setState(states) : changed;
+    }
+
+    private boolean selectTransition(int target) {
+        int from;
+        iu7 current = this.x;
+        if (current != null) {
+            if (target == this.y) {
+                return true;
+            }
+            if (target == this.z && current.a()) {
+                current.b();
+                this.y = this.z;
+                this.z = target;
+                return true;
+            }
+            from = this.y;
+            current.d();
+        } else {
+            from = this.h;
+        }
+        this.x = null;
+        this.z = -1;
+        this.y = -1;
+        fe state = this.w;
+        int fromId = state.e(from);
+        int toId = state.e(target);
+        if (toId == 0 || fromId == 0) {
+            return false;
+        }
+        long key = ((long) fromId << 32) | toId;
+        int index = ((Long) state.I.g(key, -1L)).intValue();
+        if (index < 0) {
+            return false;
+        }
+        boolean reversible = ((Long) state.I.g(key, -1L) & 0x200000000L) != 0;
+        h(index);
+        Drawable drawable = this.c;
+        iu7 transition;
+        if (drawable instanceof AnimationDrawable) {
+            boolean reversed = ((Long) state.I.g(key, -1L) & 0x100000000L) != 0;
+            transition = new ge((AnimationDrawable) drawable, reversed, reversible);
+        } else if (drawable instanceof ne) {
+            transition = new ee((ne) drawable, (byte) 1);
+        } else if (drawable instanceof Animatable) {
+            transition = new ee((Animatable) drawable, (byte) 0);
+        } else {
+            return false;
+        }
+        transition.c();
+        this.x = transition;
+        this.z = from;
+        this.y = target;
+        return true;
     }
 
     @Override // android.graphics.drawable.Drawable.Callback

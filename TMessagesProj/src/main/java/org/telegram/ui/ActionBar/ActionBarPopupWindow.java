@@ -145,6 +145,9 @@ public class ActionBarPopupWindow extends PopupWindow {
 
         private int backgroundColor = Color.WHITE;
         protected Drawable backgroundDrawable;
+        private Drawable stockBackgroundDrawable;
+        private boolean ownBackground;
+        private boolean onGlass;
 
         private boolean fitItems;
         private final Theme.ResourcesProvider resourcesProvider;
@@ -175,7 +178,8 @@ public class ActionBarPopupWindow extends PopupWindow {
             this.resourcesProvider = resourcesProvider = Theme.getWindowsProvider(resourcesProvider);
 
             if (resId != 0) {
-                backgroundDrawable = Theme.createPopupShadowDrawable(context, resId);
+                stockBackgroundDrawable = Theme.createPopupShadowDrawable(context, resId);
+                backgroundDrawable = stockBackgroundDrawable;
                 setPadding(dp(8), dp(8), dp(8), dp(8));
             }
             if (backgroundDrawable != null) {
@@ -385,10 +389,37 @@ public class ActionBarPopupWindow extends PopupWindow {
             }
         }
 
+        public Theme.ResourcesProvider getResourcesProvider() {
+            return resourcesProvider;
+        }
+
+        public Drawable getStockBackgroundDrawable() {
+            return stockBackgroundDrawable;
+        }
+
+        public boolean hasOwnBackground() {
+            return ownBackground;
+        }
+
+        public boolean isOnGlass() {
+            return onGlass;
+        }
+
+        public void setGlassBackground(Drawable drawable) {
+            onGlass = drawable != null;
+            backgroundDrawable = onGlass ? drawable : stockBackgroundDrawable;
+            if (backgroundDrawable != null) {
+                backgroundDrawable.getPadding(bgPaddings);
+            }
+            invalidate();
+        }
+
         @Override
         public void setBackgroundDrawable(Drawable drawable) {
             backgroundColor = Color.WHITE;
             backgroundDrawable = drawable;
+            ownBackground = true;
+            onGlass = false;
             if (backgroundDrawable != null) {
                 backgroundDrawable.getPadding(bgPaddings);
             } else {
@@ -1192,6 +1223,7 @@ public class ActionBarPopupWindow extends PopupWindow {
     public static class GapView extends FrameLayout {
 
         Drawable shadowDrawable;
+        private int stockColor;
 
         public GapView(Context context, Theme.ResourcesProvider resourcesProvider) {
             this(context, resourcesProvider, Theme.key_actionBarDefaultSubmenuSeparator);
@@ -1200,7 +1232,7 @@ public class ActionBarPopupWindow extends PopupWindow {
         public GapView(Context context, int color, int shadowColor) {
             super(context);
             this.shadowDrawable = Theme.getThemedDrawable(getContext(), R.drawable.greydivider, shadowColor);
-            setBackgroundColor(color);
+            setColor(color);
         }
 
         public GapView(Context context, Theme.ResourcesProvider resourcesProvider, int colorKey) {
@@ -1208,7 +1240,12 @@ public class ActionBarPopupWindow extends PopupWindow {
         }
 
         public void setColor(int color) {
+            stockColor = color;
             setBackgroundColor(color);
+        }
+
+        public void setOnGlass(boolean onGlass, int color) {
+            setBackgroundColor(onGlass ? color : stockColor);
         }
 
         @Override

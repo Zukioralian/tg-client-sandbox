@@ -324,9 +324,6 @@ public class dx extends m12 {
         byte b = 13;
         boolean z = false;
         String str = null;
-        r5 = null;
-        r5 = null;
-        r5 = null;
         di diVar = null;
         if (!k()) {
             BiometricPrompt.Builder d = yw.d(requireContext().getApplicationContext());

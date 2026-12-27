@@ -59,7 +59,7 @@ public final class jg4 extends FrameLayout implements Theme.Colorable {
                 int i = 0;
                 while (i < 4) {
                     int i2 = i + 1;
-                    this.d.addTab(i, i2, LocaleController.getString(h[i]), (ArrayList) null, dg4.b(l[i]), false, i == 0, false);
+                    this.d.addTab(i, i2, LocaleController.getString(h[i]), null, dg4.b(l[i]), false, i == 0, false);
                     i = i2;
                 }
             } else {
@@ -69,7 +69,7 @@ public final class jg4 extends FrameLayout implements Theme.Colorable {
                     boolean isDefault = messagesController$DialogFilter.isDefault();
                     hg4 hg4Var3 = this.d;
                     if (isDefault) {
-                        hg4Var3.addTab(i3, i3 + 1, LocaleController.getString(R.string.FilterAllChats), (ArrayList) null, dg4.c(messagesController$DialogFilter), false, true, false);
+                        hg4Var3.addTab(i3, i3 + 1, LocaleController.getString(R.string.FilterAllChats), null, dg4.c(messagesController$DialogFilter), false, true, false);
                     } else {
                         hg4Var3.addTab(i3, i3 + 1, messagesController$DialogFilter.name, messagesController$DialogFilter.entities, dg4.c(messagesController$DialogFilter), messagesController$DialogFilter.title_noanimate, false, false);
                     }

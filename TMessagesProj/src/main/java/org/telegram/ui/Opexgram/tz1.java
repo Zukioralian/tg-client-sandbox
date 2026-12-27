@@ -387,7 +387,8 @@ public final class tz1 extends FrameLayout implements zk4 {
         float f3;
         ViewGroup viewGroup2 = this.b;
         viewGroup2.layout(0, 0, i3 - i, i4 - i2);
-        getLocationOnScreen(this.l);
+        int[] screenLocation = this.l;
+        getLocationOnScreen(screenLocation);
         qn3 qn3Var = this.a;
         ViewGroup viewGroup3 = qn3Var.d;
         pn3 pn3Var2 = qn3Var.b;
@@ -398,8 +399,8 @@ public final class tz1 extends FrameLayout implements zk4 {
             iArr[0] = 0;
             iArr[1] = 0;
         }
-        this.p = iArr[0] - (r1[0] - getTranslationX());
-        this.r = iArr[1] - (r1[1] - getTranslationY());
+        this.p = iArr[0] - (screenLocation[0] - getTranslationX());
+        this.r = iArr[1] - (screenLocation[1] - getTranslationY());
         int i8 = 8;
         View view = this.c;
         if (view == null || view.getVisibility() == 8) {
@@ -426,15 +427,17 @@ public final class tz1 extends FrameLayout implements zk4 {
             }
             float f4 = dp2 - paddingLeft;
             f = 12.0f;
-            float f5 = (pn3Var2.b - dp2) + paddingRight;
+            int containerWidth = pn3Var2.b;
+            float f5 = (containerWidth - dp2) + paddingRight;
             float f6 = measuredWidth;
             float f7 = f5 - f6;
-            float clamp2 = f7 < f4 ? (r11 - measuredWidth) / 2.0f : Utilities.clamp(f3, f7, f4);
+            float clamp2 = f7 < f4 ? (containerWidth - measuredWidth) / 2.0f : Utilities.clamp(f3, f7, f4);
             float paddingBottom = (pn3Var2.l + view.getPaddingBottom()) - measuredHeight;
             boolean z3 = LocaleController.isRTL || !pn3Var2.e;
             float centerX = pn3Var2.f ? rectF.centerX() : pn3Var2.e ? rectF.right - AndroidUtilities.dp(12.0f) : rectF.left + AndroidUtilities.dp(12.0f);
             float f8 = z3 ? centerX - clamp2 : (f6 + clamp2) - centerX;
-            ((ReactionsContainerLayout) view).bigCircleOffset = (int) Math.max(AndroidUtilities.dp(36.0f), Math.min(measuredWidth - r11, f8));
+            int circleInset = AndroidUtilities.dp(36.0f);
+            ((ReactionsContainerLayout) view).bigCircleOffset = (int) Math.max(circleInset, Math.min(measuredWidth - circleInset, f8));
             int round = Math.round(clamp2 + this.p);
             int round2 = Math.round(paddingBottom + this.r);
             view.layout(round, round2, measuredWidth + round, measuredHeight + round2);

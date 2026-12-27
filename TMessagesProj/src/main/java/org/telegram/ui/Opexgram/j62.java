@@ -5,14 +5,14 @@ import org.json.JSONObject;
 public final class j62 extends d51 {
     public final String e;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public j62(String str) {
-        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, fp1.a);
+    private static Bundle requestData(String str) {
         Bundle bundle = new Bundle();
         bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
+        return bundle;
+    }
+
+    public j62(String str) {
+        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", requestData(str), new Bundle(), false, fp1.a);
         this.e = str;
         if (str.length() != 0) {
             try {

@@ -1,6 +1,7 @@
 package org.telegram.ui.Opexgram;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
+import androidx.appcompat.widget.TooltipCompat;
 
 public final class q5 extends hg implements s5 {
     public final /* synthetic */ r5 d;
@@ -13,7 +14,7 @@ public final class q5 extends hg implements s5 {
         setFocusable(true);
         setVisibility(0);
         setEnabled(true);
-        p29.a(this, getContentDescription());
+        TooltipCompat.setTooltipText(this, getContentDescription());
         setOnTouchListener(new m5(this, this));
     }
 

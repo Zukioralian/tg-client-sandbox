@@ -51,6 +51,11 @@ public final class r84 extends RecyclerListView.SelectionAdapter {
         return this.n ? 2 : 1;
     }
 
+    @Override
+    public final boolean isEnabled(RecyclerView.ViewHolder holder) {
+        return holder.getItemViewType() == 1;
+    }
+
     @Override // androidx.recyclerview.widget.i
     public final void onBindViewHolder(RecyclerView.ViewHolder qVar, int i) {
         MessageObject messageObject = null;

@@ -31,7 +31,7 @@ public final class ge extends iu7 {
         }
         heVar.c = i2;
         ObjectAnimator ofInt = ObjectAnimator.ofInt(animationDrawable, "currentIndex", i, numberOfFrames);
-        ox0.a(ofInt, true);
+        ofInt.setAutoCancel(true);
         ofInt.setDuration(heVar.c);
         ofInt.setInterpolator(heVar);
         this.b = z2;

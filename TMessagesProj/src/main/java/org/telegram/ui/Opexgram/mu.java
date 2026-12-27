@@ -73,6 +73,7 @@ public final class mu {
             this.c = cArr.length - 1;
             this.g = bArr;
             boolean[] zArr2 = new boolean[i22];
+            int i3 = 0;
             while (i3 < this.f) {
             }
             this.h = z;
@@ -102,7 +103,10 @@ public final class mu {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public mu(String str, char[] cArr) {
-        this(str, cArr, r1, false);
+        this(str, cArr, createLookupTable(cArr), false);
+    }
+
+    private static byte[] createLookupTable(char[] cArr) {
         byte[] bArr = new byte[ConnectionsManager.RequestFlagNeedQuickAck];
         Arrays.fill(bArr, (byte) -1);
         for (int i = 0; i < cArr.length; i++) {
@@ -117,5 +121,6 @@ public final class mu {
             }
             bArr[c] = (byte) i;
         }
+        return bArr;
     }
 }

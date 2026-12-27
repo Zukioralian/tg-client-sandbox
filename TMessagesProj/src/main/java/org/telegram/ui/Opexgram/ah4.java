@@ -14,7 +14,6 @@ import org.telegram.messenger.R;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.Bulletin;
 import org.telegram.ui.Components.BulletinFactory;
-import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
@@ -95,7 +94,8 @@ public final class ah4 extends UniversalFragment {
 
         ArrayList<og4> customFonts = new ArrayList<>();
         sg4.b();
-        for (rg4 custom : sg4.c) {
+        for (Object entry : sg4.c) {
+            rg4 custom = (rg4) entry;
             if (og4.a(custom.a).isFile()) {
                 customFonts.add(new og4(custom));
             }
@@ -187,7 +187,7 @@ public final class ah4 extends UniversalFragment {
         if (item.object instanceof String && listView != null) {
             og4 font = og4.b((String) item.object);
             if (font != null && font.c) {
-                ItemOptions.makeOptions(this, listView, view)
+                kh5.b(this, listView, view)
                         .add(R.drawable.msg_delete, LocaleController.getString(R.string.Delete), true, new ra4(this, font, (byte) 21))
                         .show();
                 return true;
