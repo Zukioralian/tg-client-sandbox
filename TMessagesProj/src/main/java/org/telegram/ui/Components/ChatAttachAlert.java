@@ -9958,7 +9958,9 @@ public static java.lang.Long Y0(org.telegram.ui.Components.ChatAttachAlert p0) {
         return p0.lambda$new$31();
     }
 
-    public static void O(org.telegram.ui.Components.ChatAttachAlert p0, android.view.View p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8, int p9) {
-        p0.lambda$new$53(p1, p2, p3, p4, p5, p6, p7, p8, p9);
+    public static void O(ChatAttachAlert alert, View view, int left, int top, int right, int bottom, int oldLeft, int oldTop, int oldRight, int oldBottom) {
+        if (alert.container != null && (left != oldLeft || top != oldTop || right != oldRight || bottom != oldBottom)) {
+            alert.container.requestLayout();
+        }
     }
 }
