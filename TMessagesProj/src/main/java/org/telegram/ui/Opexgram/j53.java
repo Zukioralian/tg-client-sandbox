@@ -11,7 +11,7 @@ import android.widget.FrameLayout;
 import androidx.appcompat.widget.ActionBarContextView;
 import java.lang.reflect.Method;
 
-public class j53 implements vj4, b54, lh, i63 {
+public class j53 implements vj4, b54, lh, i63, bz1 {
     public static final Object c = new Object();
     public static j53 d;
 
