@@ -69,6 +69,7 @@ public class SenderSelectPopup extends ActionBarPopupWindow {
     private TLRPC.Peer defPeer;
     private TLRPC.TL_channels_sendAsPeers sendAsPeers;
     private final int currentAccount;
+    private int surfaceColor;
 
     private FrameLayout scrimPopupContainerLayout;
     private View headerShadow;
@@ -105,6 +106,7 @@ public class SenderSelectPopup extends ActionBarPopupWindow {
         this.defPeer = defPeer;
         this.sendAsPeers = sendAsPeers;
         this.currentAccount = parentFragment == null ? UserConfig.selectedAccount : parentFragment.getCurrentAccount();
+        surfaceColor = Theme.getColor(Theme.key_actionBarDefaultSubmenuBackground, resourcesProvider);
 
         scrimPopupContainerLayout = new BackButtonFrameLayout(context);
         scrimPopupContainerLayout.setLayoutParams(LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT));
@@ -574,7 +576,7 @@ public class SenderSelectPopup extends ActionBarPopupWindow {
     }
 
 
-public static int n(org.telegram.ui.Components.SenderSelectPopup p0) {
-        return p0.lambda$showAtLocation$3();
+public static int n(SenderSelectPopup p0) {
+        return p0.surfaceColor;
     }
 }
