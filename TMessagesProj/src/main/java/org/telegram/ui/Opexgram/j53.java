@@ -1,7 +1,6 @@
 package org.telegram.ui.Opexgram;
 
 import org.telegram.messenger.R;
-
 import org.telegram.messenger.AndroidUtilities;
 import android.content.Context;
 import android.graphics.Rect;
@@ -9,7 +8,6 @@ import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
-import androidx.appcompat.R;
 import androidx.appcompat.widget.ActionBarContextView;
 import java.lang.reflect.Method;
 
@@ -205,8 +203,8 @@ public class j53 implements vj4, b54, lh, i63 {
                 boolean hasStatusGuard = statusGuard != null;
                 if (hasStatusGuard && statusGuard.getVisibility() != View.VISIBLE) {
                     int colorId = (statusGuard.getWindowSystemUiVisibility() & View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) != 0
-                            ? R.color.abc_decor_view_status_guard_light
-                            : R.color.abc_decor_view_status_guard;
+                            ? androidx.appcompat.R.color.abc_decor_view_status_guard_light
+                            : androidx.appcompat.R.color.abc_decor_view_status_guard;
                     statusGuard.setBackgroundColor(context.getColor(colorId));
                 }
                 if (!delegate.M && hasStatusGuard) {
