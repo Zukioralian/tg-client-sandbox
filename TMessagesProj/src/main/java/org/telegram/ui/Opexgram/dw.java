@@ -94,10 +94,19 @@ public final /* synthetic */ class dw implements Runnable {
                 BotWebViewContainer.b(str, str2, (TLObject) obj5, tL_error, (TLRPC.TL_messages_requestUrlAuth) obj4, (BotWebViewContainer) obj6);
                 break;
             case 2:
+                BotWebViewContainer container = (BotWebViewContainer) obj6;
+                File file = (File) obj5;
+                AlertDialog dialog = (AlertDialog) obj4;
                 String str3 = (String) obj3;
                 String str4 = (String) obj2;
                 String str5 = (String) obj;
-                BotWebViewContainer.t((File) obj5, str3, str4, str5, (AlertDialog) obj4, (BotWebViewContainer) obj6);
+                if (file == null) {
+                    dialog.dismissUnless(500L);
+                    break;
+                }
+                int[] videoInfo = new int[11];
+                p20 onVideoInfo = new p20(container, videoInfo, file, dialog, str3, str4, str5, (byte) 0);
+                Utilities.globalQueue.postRunnable(new o(file, videoInfo, onVideoInfo, (byte) 14));
                 break;
             case 3:
                 CallLogActivity.lambda$showCallLinkSheet$21((TLObject) obj6, (String[]) obj5, (FrameLayout) obj4, (LinkSpanDrawable.LinksTextView) obj3, (BottomSheet) obj2, (Theme.ResourcesProvider) obj);

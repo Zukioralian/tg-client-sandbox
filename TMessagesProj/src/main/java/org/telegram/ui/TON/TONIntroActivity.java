@@ -291,12 +291,7 @@ public class TONIntroActivity extends GradientHeaderActivity implements Notifica
         itemAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
         itemAnimator.setDurations(350);
         listView.setItemAnimator(itemAnimator);
-        listView.setOnItemClickListener((view, position) -> {
-            if (adapter == null) return;
-            UItem item = adapter.getItem(position);
-            if (item == null) return;
-            onItemClick(item, position);
-        });
+        listView.setOnItemClickListener(this::onTonRowClick);
 
         fireworksOverlay = new FireworksOverlay(getContext());
         contentView.addView(fireworksOverlay, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
@@ -365,6 +360,13 @@ public class TONIntroActivity extends GradientHeaderActivity implements Notifica
         }
 
         return fragmentView;
+    }
+
+    public void onTonRowClick(View view, int position) {
+        if (adapter == null) return;
+        UItem item = adapter.getItem(position);
+        if (item == null) return;
+        onItemClick(item, position);
     }
 
     private void updateBalance() {
@@ -808,12 +810,7 @@ public class TONIntroActivity extends GradientHeaderActivity implements Notifica
 
             fixNavigationBar();
             recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, 0);
-            recyclerListView.setOnItemClickListener((view, position) -> {
-                if (adapter == null) return;
-                UItem item = adapter.getItem(position - 1);
-                if (item == null) return;
-                onItemClick(item, adapter);
-            });
+            recyclerListView.setOnItemClickListener(this::onStarsNeededRowClick);
             DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
             itemAnimator.setSupportsChangeAnimations(false);
             itemAnimator.setDelayAnimations(false);
@@ -843,6 +840,13 @@ public class TONIntroActivity extends GradientHeaderActivity implements Notifica
             if (adapter != null) {
                 adapter.update(false);
             }
+        }
+
+        public void onStarsNeededRowClick(View view, int position) {
+            if (adapter == null) return;
+            UItem item = adapter.getItem(position - 1);
+            if (item == null) return;
+            onItemClick(item, adapter);
         }
 
         @Override

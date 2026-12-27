@@ -107,7 +107,6 @@ import java.util.Locale;
 import android.view.KeyEvent;
 import org.telegram.ui.Opexgram.d10;
 import org.telegram.ui.Opexgram.i80;
-import org.telegram.ui.Opexgram.my;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.q95;
@@ -2307,7 +2306,7 @@ public static void n0(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.T
 
 
 public static void B(android.app.Activity p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.ChannelMonetizationLayout p3, org.telegram.ui.TwoStepVerificationActivity p4, boolean p5) {
-        p0.lambda$initWithdraw$25(p1, p2, p3, p4, p5);
+        p3.lambda$initWithdraw$25(p2, p4, p0, p5, p1);
     }
 
 
@@ -2325,6 +2324,10 @@ public static void K(org.telegram.ui.ChannelMonetizationLayout p0, org.telegram.
         p0.lambda$new$6(p1, p2);
     }
 
+
+    public /* synthetic */ void lambda$initWithdraw$24(TwoStepVerificationActivity passwordFragment, boolean stars, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(() -> lambda$initWithdraw$23(error, response, passwordFragment, stars));
+    }
 
     public /* synthetic */ void lambda$initWithdraw$23(TLRPC.TL_error tL_error, TLObject tLObject, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
         if (tL_error == null) {

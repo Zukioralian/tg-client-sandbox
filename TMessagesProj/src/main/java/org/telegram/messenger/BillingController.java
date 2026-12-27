@@ -360,6 +360,37 @@ public class BillingController implements PurchasesUpdatedListener, BillingClien
         }
     }
 
+    public static void i(BillingController controller, Activity activity, AccountInstance accountInstance, TLRPC.InputStorePaymentPurpose paymentPurpose, List<?> products, iw replacement) {
+        if (!controller.isReady() || activity == null) {
+            return;
+        }
+        // The legacy consumables callback captures hw/iw instead of the SDK parameter objects.
+        List<BillingFlowParams.ProductDetailsParams> productDetails = new ArrayList<>(products.size());
+        for (Object product : products) {
+            if (product instanceof hw) {
+                hw legacy = (hw) product;
+                BillingFlowParams.ProductDetailsParams.Builder builder = BillingFlowParams.ProductDetailsParams.newBuilder()
+                        .setProductDetails(com.android.billingclient.api.OpexgramProductDetailsFactory.fromJsonUnchecked(legacy.a.a));
+                if (legacy.b != null) {
+                    builder.setOfferToken(legacy.b);
+                }
+                productDetails.add(builder.build());
+            } else {
+                productDetails.add((BillingFlowParams.ProductDetailsParams) product);
+            }
+        }
+        BillingFlowParams.SubscriptionUpdateParams updateParams = null;
+        if (replacement != null) {
+            BillingFlowParams.SubscriptionUpdateParams.Builder builder = BillingFlowParams.SubscriptionUpdateParams.newBuilder()
+                    .setOldPurchaseToken(replacement.a);
+            if (replacement.b != 0) {
+                builder.setSubscriptionReplacementMode(replacement.b);
+            }
+            updateParams = builder.build();
+        }
+        controller.launchBillingFlow(activity, accountInstance, paymentPurpose, productDetails, updateParams, true);
+    }
+
     @Override
     public void onPurchasesUpdated(@NonNull BillingResult billing, @Nullable List<Purchase> list) {
         onPurchasesUpdatedInternal(billing, list, null);
@@ -698,7 +729,4 @@ public static void a(org.telegram.messenger.AccountInstance p0, org.telegram.tgn
     }
 
 
-public static void i(org.telegram.messenger.BillingController p0, android.app.Activity p1, org.telegram.messenger.AccountInstance p2, org.telegram.tgnet.TLRPC.InputStorePaymentPurpose p3, java.util.List p4, org.telegram.ui.Opexgram.iw p5) {
-        p0.lambda$launchBillingFlow$1(p1, p2, p3, p4, p5);
-    }
 }

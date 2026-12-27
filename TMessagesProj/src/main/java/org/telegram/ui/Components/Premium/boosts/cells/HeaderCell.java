@@ -60,6 +60,10 @@ public class HeaderCell extends FrameLayout {
 
     private final Paint[] paints;
 
+    public static Paint c(HeaderCell cell, Integer index) {
+        return cell.paints[index % cell.paints.length];
+    }
+
     public HeaderCell(@NonNull Context context, Theme.ResourcesProvider resourcesProvider) {
         super(context);
         this.resourcesProvider = resourcesProvider;
@@ -115,7 +119,7 @@ public class HeaderCell extends FrameLayout {
         starParticlesView.drawable.useBlur = false;
         starParticlesView.drawable.forceMaxAlpha = true;
         starParticlesView.drawable.checkBounds = true;
-        starParticlesView.drawable.getPaint = i -> paints[i % paints.length];
+        starParticlesView.drawable.getPaint = i -> c(this, i);
         starParticlesView.drawable.init();
         iconTextureView.setStarParticlesView(starParticlesView);
 

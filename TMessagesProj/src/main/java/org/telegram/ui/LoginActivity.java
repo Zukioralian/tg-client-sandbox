@@ -3610,16 +3610,18 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 requestPasskey(false);
                 return;
             }
-            FirebasePhoneNumberVerificationHelper.getVerificationSupportInfo(results -> {
-                if (!canStartAutoLogin()) {
-                    return;
-                }
-                if (results != null && !results.isEmpty()) {
-                    showFpnvConsent(results.get(0));
-                } else {
-                    requestPasskey(false);
-                }
-            });
+            FirebasePhoneNumberVerificationHelper.getVerificationSupportInfo(this::onFpnvSupportResults);
+        }
+
+        public final void onFpnvSupportResults(List<VerificationSupportResult> results) {
+            if (!canStartAutoLogin()) {
+                return;
+            }
+            if (results != null && !results.isEmpty()) {
+                showFpnvConsent(results.get(0));
+            } else {
+                requestPasskey(false);
+            }
         }
 
         // The system sheet opens only after the user agrees here; declining falls back to a passkey.
@@ -11092,6 +11094,13 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
 
         private ExplainStarsSheet.FeatureCell[] cells = new ExplainStarsSheet.FeatureCell[3];
 
+        public final void onPurchaseFinished(String error) {
+            FileLog.d("LoginBilling purchased done " + error);
+            if ("CANCELLED".equalsIgnoreCase(error)) {
+                button.setLoading(false);
+            }
+        }
+
         public LoginPayView(Context context) {
             super(context);
 
@@ -11432,13 +11441,7 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
                                         if (button.isLoading()) return;
                                         button.setLoading(true);
 
-                                        final Utilities.Callback<String> whenDone = error -> {
-                                            FileLog.d("LoginBilling purchased done " + error);
-                                            if ("CANCELLED".equalsIgnoreCase(error)) {
-                                                button.setLoading(false);
-                                                return;
-                                            }
-                                        };
+                                        final Utilities.Callback<String> whenDone = this::onPurchaseFinished;
                                         FileLog.d("LoginBilling, querying done purchases...");
 
                                         Runnable buy = () -> {

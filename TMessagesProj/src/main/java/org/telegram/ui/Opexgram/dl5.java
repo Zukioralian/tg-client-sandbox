@@ -2,10 +2,13 @@ package org.telegram.ui.Opexgram;
 
 import android.view.View;
 import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
 import androidx.car.app.navigation.model.Maneuver;
 import java.util.ArrayList;
+import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.SecretChatHelper;
 import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.messenger.Utilities;
 import org.telegram.messenger.simbinding.SimBindController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
@@ -45,76 +48,76 @@ public final /* synthetic */ class dl5 implements Runnable {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((SearchAdapterHelper) obj2).lambda$putRecentHashtags$7((ArrayList) obj);
+                ((SearchAdapterHelper) obj2).storeRecentHashtags((ArrayList<SearchAdapterHelper.HashtagObject>) obj);
                 break;
             case 1:
-                ((SecretChatHelper) obj2).lambda$performSendEncryptedRequest$6((TLRPC.Message) obj);
+                ((SecretChatHelper) obj2).onEncryptedSendError((TLRPC.Message) obj);
                 break;
             case 2:
-                ((SeekBarAccessibilityDelegate) obj2).lambda$postAccessibilityEventRunnable$0((View) obj);
+                ((SeekBarAccessibilityDelegate) obj2).sendAccessibilityEvent((View) obj, AccessibilityEvent.TYPE_VIEW_SELECTED);
                 break;
             case 3:
-                ((SelectAnimatedEmojiDialog) obj2).lambda$new$1((BaseFragment) obj);
+                ((SelectAnimatedEmojiDialog) obj2).openStickerSettings((BaseFragment) obj);
                 break;
             case 4:
-                ((SelectAudioAlert) obj2).lambda$loadSharedAudio$3((TLObject) obj);
+                ((SelectAudioAlert) obj2).applySharedAudioResults((TLObject) obj);
                 break;
             case 5:
-                ((SelectAudioAlert) obj2).lambda$loadLocalAudio$7((ArrayList) obj);
+                ((SelectAudioAlert) obj2).applyLocalAudioResults((ArrayList<MessageObject>) obj);
                 break;
             case 6:
-                ((SendMessagesHelper) obj2).lambda$sendMessage$19((ArrayList) obj);
+                ((SendMessagesHelper) obj2).showPriceChangedToast((ArrayList<MessageObject>) obj);
                 break;
             case 7:
-                ((SendMessagesHelper) obj2).lambda$performSendMessageRequest$95((TLRPC.TL_updateShortSentMessage) obj);
+                ((SendMessagesHelper) obj2).applyShortSentMessage((TLRPC.TL_updateShortSentMessage) obj);
                 break;
             case 8:
-                ((SendMessagesHelper.ImportingStickers) obj2).lambda$onMediaImport$0((String) obj);
+                ((SendMessagesHelper.ImportingStickers) obj2).finishMediaImport((String) obj);
                 break;
             case 9:
-                ((SenderSelectPopup) obj2).lambda$new$1((WindowManager) obj);
+                ((SenderSelectPopup) obj2).removeBulletinView((WindowManager) obj);
                 break;
             case 10:
-                ((SenderSelectPopup) obj2).lambda$new$0((ChatActivity) obj);
+                ((SenderSelectPopup) obj2).openPremiumForSender((ChatActivity) obj);
                 break;
             case 11:
-                ((SettingsActivity) obj2).lambda$onLongClick$17((String) obj);
+                ((SettingsActivity) obj2).copySettingsLink((String) obj);
                 break;
             case 12:
-                ((SettingsActivity) obj2).lambda$onClick$13((TLRPC.TL_attachMenuBot) obj);
+                ((SettingsActivity) obj2).launchAttachMenuBot((TLRPC.TL_attachMenuBot) obj);
                 break;
             case 13:
-                SharedMediaLayout.lambda$showFastScrollHint$39((SharedMediaLayout.MediaPage) obj2, (SharedMediaFastScrollTooltip) obj);
+                SharedMediaLayout.hideFastScrollHint((SharedMediaLayout.MediaPage) obj2, (SharedMediaFastScrollTooltip) obj);
                 break;
             case 14:
-                SharedMediaLayout.lambda$fillGiftsOptions$102((StarsController.GiftsList) obj2, (Runnable[]) obj);
+                SharedMediaLayout.sortGiftList((StarsController.GiftsList) obj2, (Runnable[]) obj);
                 break;
             case 15:
-                ((SharedMediaLayout) obj2).lambda$onStoryAlbumCreate$76((StoriesController.StoryAlbum) obj);
+                ((SharedMediaLayout) obj2).onStoryAlbumCreated((StoriesController.StoryAlbum) obj);
                 break;
             case 16:
-                ((SharedMediaLayout.MediaSearchAdapter) obj2).lambda$search$3((String) obj);
+                ((SharedMediaLayout.MediaSearchAdapter) obj2).runMediaSearch((String) obj);
                 break;
             case 17:
-                ((SharedMediaLayout.MediaSearchAdapter) obj2).lambda$updateSearchResults$4((ArrayList) obj);
+                ((SharedMediaLayout.MediaSearchAdapter) obj2).applyMediaSearchResults((ArrayList<MessageObject>) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                ((SimBindController) obj2).lambda$processUpdate$0((TL_account.updateSimBindState) obj);
+                ((SimBindController) obj2).applyUpdateState((TL_account.updateSimBindState) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                StarGiftSheet.lambda$openWalletTransferAlert$178((Runnable[]) obj2, (mm2) obj);
+                StarGiftSheet.completeWalletTransferEstimate((Runnable[]) obj2, (Utilities.Callback<Long>) obj);
                 break;
             case 20:
-                ((StarGiftSheet) obj2).lambda$repostStory$43((Long) obj);
+                ((StarGiftSheet) obj2).showRepostConfirmation((Long) obj);
                 break;
             case 21:
-                ((StarGiftSheet) obj2).lambda$doUpgrade$143((StarsController) obj);
+                ((StarGiftSheet) obj2).continueUpgradeAfterBalanceCheck((StarsController) obj);
                 break;
             case 22:
-                ((StarGiftSheet) obj2).lambda$toggleWear$23((TLRPC.Chat) obj);
+                ((StarGiftSheet) obj2).showWearStatistics((TLRPC.Chat) obj);
                 break;
             case 23:
-                ((StarGiftSheet) obj2).lambda$doUpgrade$140((TLRPC.Updates) obj);
+                ((StarGiftSheet) obj2).applyUpgradeUpdates((TLRPC.Updates) obj);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                 ((StarGiftSheet) obj2).lambda$doUpgrade$145((ChatActivity) obj);
@@ -129,10 +132,10 @@ public final /* synthetic */ class dl5 implements Runnable {
                 ((StarGiftSheet) obj2).lambda$showDeleteDescriptionAlert$79((CharSequence) obj);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                ((StarGiftSheet) obj2).lambda$show$125((TL_stars.TL_payments_uniqueStarGift) obj);
+                ((StarGiftSheet) obj2).showLoadedUniqueGift((TL_stars.TL_payments_uniqueStarGift) obj);
                 break;
             default:
-                StarGiftSheet.lambda$show$126((AlertDialog) obj2, (TLRPC.TL_error) obj);
+                StarGiftSheet.showUniqueGiftLoadError((AlertDialog) obj2, (TLRPC.TL_error) obj);
                 break;
         }
     }

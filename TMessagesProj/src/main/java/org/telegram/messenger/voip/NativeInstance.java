@@ -175,9 +175,13 @@ public class NativeInstance {
         AndroidUtilities.runOnUIThread(() -> unknownParticipantsCallback.run(taskPtr, ssrcs));
     }
 
+    public static void d(NativeInstance instance, int ssrc, String json) {
+        instance.payloadCallback.run(ssrc, json);
+    }
+
     private void onEmitJoinPayload(String json, int ssrc) {
         try {
-            AndroidUtilities.runOnUIThread(() -> payloadCallback.run(ssrc, json));
+            AndroidUtilities.runOnUIThread(() -> d(this, ssrc, json));
         } catch (Exception e) {
             FileLog.e(e);
         }

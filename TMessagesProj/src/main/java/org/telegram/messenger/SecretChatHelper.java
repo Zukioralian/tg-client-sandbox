@@ -803,18 +803,20 @@ public class SecretChatHelper extends BaseController {
                         });
                     } else {
                         getMessagesStorage().markMessageAsSendError(newMsgObj, 0);
-                        AndroidUtilities.runOnUIThread(() -> {
-                            newMsgObj.send_state = MessageObject.MESSAGE_SEND_STATE_SEND_ERROR;
-                            getNotificationCenter().postNotificationName(NotificationCenter.messageSendError, newMsgObj.id);
-                            getSendMessagesHelper().processSentMessage(newMsgObj.id);
-                            getSendMessagesHelper().removeFromSendingMessages(newMsgObj.id, false);
-                        });
+                        AndroidUtilities.runOnUIThread(() -> onEncryptedSendError(newMsgObj));
                     }
                 }, ConnectionsManager.RequestFlagInvokeAfter);
             } catch (Exception e) {
                 FileLog.e(e);
             }
         });
+    }
+
+    public void onEncryptedSendError(TLRPC.Message newMsgObj) {
+        newMsgObj.send_state = MessageObject.MESSAGE_SEND_STATE_SEND_ERROR;
+        getNotificationCenter().postNotificationName(NotificationCenter.messageSendError, newMsgObj.id);
+        getSendMessagesHelper().processSentMessage(newMsgObj.id);
+        getSendMessagesHelper().removeFromSendingMessages(newMsgObj.id, false);
     }
 
     private void applyPeerLayer(TLRPC.EncryptedChat chat, int newPeerLayer) {

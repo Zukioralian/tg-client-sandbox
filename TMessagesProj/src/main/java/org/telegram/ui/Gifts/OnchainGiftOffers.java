@@ -524,23 +524,27 @@ public class OnchainGiftOffers {
             .setMessage(message)
             // the deployment counts as sent (its intent done with, "Offer sent") only once the server took it: a send
             // that fails before that may be retried with the same intent
-            .setOnBroadcast(() -> {
-                if (onBroadcast != null) onBroadcast.run();
-                final CharSequence text = AndroidUtilities.replaceTags(formatString(R.string.GiftOnchainOfferSentText,
-                    OnchainGiftSale.gramText(message.amount), LocaleController.formatDateTime(expiresAt, true)));
-                AndroidUtilities.runOnUIThread(() -> {
-                    final BulletinFactory factory = globalBulletins();
-                    factory.createSimpleBulletin(R.raw.contact_check, getString(R.string.GiftOnchainOfferSentTitle), text).ignoreDetach().show();
-                });
-            })
+            .setOnBroadcast(() -> k(onBroadcast, message, expiresAt))
             .setCallbacks(() -> {
                 if (onSent != null) onSent.run();
-            }, success -> {
-                // the sheets are closed by now: a deployment that wasn't signed, wasn't taken by the server or failed
-                // on chain is told here; a sent one by "Offer sent" and then the card
-                if (!success) showFailed(gift, R.string.GiftOnchainOfferFailed);
-            }, err -> OnchainGiftSale.showError(context, currentAccount, resourcesProvider, sheet.getBulletinFactory(), err))
+            }, success -> onOfferSent(gift, success), err -> OnchainGiftSale.showError(context, currentAccount, resourcesProvider, sheet.getBulletinFactory(), err))
             .show();
+    }
+
+    public static void onOfferSent(TL_stars.TL_starGiftUnique gift, Boolean success) {
+            // the sheets are closed by now: a deployment that wasn't signed, wasn't taken by the server or failed
+            // on chain is told here; a sent one by "Offer sent" and then the card
+            if (!success) showFailed(gift, R.string.GiftOnchainOfferFailed);
+    }
+
+    public static void k(Runnable onBroadcast, GramWallet.PreparedMessage message, int expiresAt) {
+        if (onBroadcast != null) onBroadcast.run();
+        final CharSequence text = AndroidUtilities.replaceTags(formatString(R.string.GiftOnchainOfferSentText,
+            OnchainGiftSale.gramText(message.amount), LocaleController.formatDateTime(expiresAt, true)));
+        AndroidUtilities.runOnUIThread(() -> {
+            final BulletinFactory factory = globalBulletins();
+            factory.createSimpleBulletin(R.raw.contact_check, getString(R.string.GiftOnchainOfferSentTitle), text).ignoreDetach().show();
+        });
     }
 
     private static void showWithdrawAlert(Context context, int currentAccount, TLRPC.TL_messageActionStarGiftOnchainOffer action,

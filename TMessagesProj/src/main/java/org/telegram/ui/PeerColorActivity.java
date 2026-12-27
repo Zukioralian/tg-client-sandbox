@@ -3783,7 +3783,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
                 canvas.restore();
             }
         };
-        changeDayNightView.setOnTouchListener((v, event) -> true);
+        changeDayNightView.setOnTouchListener(PeerColorActivity::e);
         changeDayNightViewProgress = 0f;
         changeDayNightViewAnimator = ValueAnimator.ofFloat(0, 1f);
         changeDayNightViewAnimator.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
@@ -4316,7 +4316,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
     }
 
 
-public static boolean e(android.view.View p0, android.view.MotionEvent p1) {
-        return org.telegram.ui.PeerColorActivity.lambda$toggleTheme$13(p0, p1);
+    public static boolean e(View view, MotionEvent event) {
+        return true;
     }
 }

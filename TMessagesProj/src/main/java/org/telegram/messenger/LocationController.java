@@ -1633,7 +1633,7 @@ public static void z(org.telegram.messenger.LocationController p0, boolean p1) {
             return;
         }
         try {
-            ApplicationLoader.getLocationServiceProvider().getLastLocation(new zz2(this, (byte) 0));
+            ApplicationLoader.getLocationServiceProvider().getLastLocation(this::setLastKnownLocation);
             ApplicationLoader.getLocationServiceProvider().requestLocationUpdates(this.locationRequest, this.fusedLocationListener);
         } catch (Throwable th) {
             FileLog.e(th);
@@ -1654,6 +1654,7 @@ public static void q(org.telegram.messenger.LocationController p0, java.util.Arr
 
 
 public static void f(org.telegram.messenger.LocationController.LocationFetchCallback p0, java.lang.String p1, java.lang.String p2, org.telegram.tgnet.TLRPC.TL_messageMediaVenue p3, org.telegram.tgnet.TLRPC.TL_messageMediaVenue p4, android.location.Location p5) {
-        org.telegram.messenger.LocationController.lambda$fetchLocationAddress$28(p0, p1, p2, p3, p4, p5);
+        callbacks.remove(p0);
+        p0.onLocationAddressAvailable(p1, p2, p3, p4, p5);
     }
 }

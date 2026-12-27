@@ -763,7 +763,6 @@ public static void c(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL
                             @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
                             public void onAnimationEnd(Animator animator) {
                                 if (view2.getParent() != null) {
-                                    AnonymousClass4 anonymousClass4 = AnonymousClass4.this;
                                     overlayContainerView.removeView(view2);
                                 }
                                 overlayContainerView.getViewTreeObserver().removeOnPreDrawListener(onPreDrawListener);

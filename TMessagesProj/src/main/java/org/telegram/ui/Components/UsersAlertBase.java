@@ -269,16 +269,10 @@ public class UsersAlertBase extends BottomSheet {
         }
     
 
-public static boolean m(org.telegram.ui.Components.UsersAlertBase.SearchField p0, android.widget.TextView p1, int p2, android.view.KeyEvent p3) {
-        return p0.lambda$new$0(p1, p2, p3);
+        public static boolean m(SearchField field, TextView view, int actionId, KeyEvent event) {
+            return field.lambda$new$0(view, actionId, event);
+        }
     }
-
-
-    public void lambda$new$0() {
-        AndroidUtilities.hideKeyboard(this.searchView.searchEditText);
-        super.lambda$new$0();
-    }
-}
 
     protected void onSearchViewTouched(MotionEvent ev, EditTextBoldCursor searchEditText) {
 

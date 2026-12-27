@@ -889,11 +889,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                     botRequest.bot = MessagesController.getInstance(currentAccount).getInputUser(attachMenuBot.bot_id);
                     botRequest.enabled = true;
                     botRequest.write_allowed = true;
-                    ConnectionsManager.getInstance(currentAccount).sendRequest(botRequest, (response2, error2) -> AndroidUtilities.runOnUIThread(() -> {
-                        attachMenuBot.inactive = attachMenuBot.side_menu_disclaimer_needed = false;
-                        LaunchActivity.showAttachMenuBot(LaunchActivity.instance, currentAccount, attachMenuBot, null, true);
-                        MediaDataController.getInstance(currentAccount).updateAttachMenuBotsInCache();
-                    }), ConnectionsManager.RequestFlagInvokeAfter | ConnectionsManager.RequestFlagFailOnServerErrors);
+                    ConnectionsManager.getInstance(currentAccount).sendRequest(botRequest, (response2, error2) -> AndroidUtilities.runOnUIThread(() -> launchAttachMenuBot(attachMenuBot)), ConnectionsManager.RequestFlagInvokeAfter | ConnectionsManager.RequestFlagFailOnServerErrors);
                 }, null, null);
             } else {
                 LaunchActivity.showAttachMenuBot(LaunchActivity.instance, currentAccount, attachMenuBot, null, true);
@@ -1019,10 +1015,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             if (!TextUtils.isEmpty(link)) {
                 final String finalLink = link;
                 ItemOptions.makeOptions(this, view)
-                    .add(R.drawable.msg_link2, getString(R.string.CopyLink), () -> {
-                        AndroidUtilities.addToClipboard(finalLink);
-                        BulletinFactory.of(this).createCopyLinkBulletin().show();
-                    })
+                    .add(R.drawable.msg_link2, getString(R.string.CopyLink), () -> copySettingsLink(finalLink))
                     .setScrimViewBackground(listView.getClipBackground(view))
                     .show();
                 return true;
@@ -1830,6 +1823,18 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         AndroidUtilities.runOnUIThread(new js5((Object) this, (Object) tL_error, (Object) tLObject, (Object) str, (byte) 0));
     }
 
+
+    public void copySettingsLink(String link) {
+        AndroidUtilities.addToClipboard(link);
+        BulletinFactory.of(this).createCopyLinkBulletin().show();
+    }
+
+    public void launchAttachMenuBot(TLRPC.TL_attachMenuBot bot) {
+        bot.side_menu_disclaimer_needed = false;
+        bot.inactive = false;
+        LaunchActivity.showAttachMenuBot(LaunchActivity.instance, currentAccount, bot, null, true);
+        MediaDataController.getInstance(currentAccount).updateAttachMenuBotsInCache();
+    }
 
         public /* synthetic */ void lambda$onClick$14(TLRPC.TL_attachMenuBot tL_attachMenuBot, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dl5(this, tL_attachMenuBot, (byte) 12));

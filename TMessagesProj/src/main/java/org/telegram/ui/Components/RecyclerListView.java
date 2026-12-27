@@ -3813,6 +3813,13 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
                 cachedIsViewTypeShadow(this, isSectionView);
         setSections(callbacks.first, callbacks.second, padding, roundRadius, topPadding);
     }
+
+    public static Boolean l(SparseIntArray cache, Integer viewType) {
+        int cached = cache.get(viewType, -1);
+        if (cached == -1) return true;
+        return cached == 1;
+    }
+
     private static Pair<Utilities.CallbackReturn<View, Boolean>, Utilities.CallbackReturn<Integer, Boolean>> cachedIsViewTypeShadow(RecyclerListView listView, Utilities.CallbackReturn<View, Boolean> isSectionView) {
         SparseIntArray cache = new SparseIntArray();
         return new Pair<>(
@@ -3829,11 +3836,7 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
                     return false;
                 }
             },
-            (viewType) -> {
-                int cached = cache.get(viewType, -1);
-                if (cached == -1) return true;
-                return cached == 1;
-            }
+            viewType -> l(cache, viewType)
         );
     }
     public void setSections(

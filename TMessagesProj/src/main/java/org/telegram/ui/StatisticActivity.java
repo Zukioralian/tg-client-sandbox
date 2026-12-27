@@ -849,33 +849,7 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
             }
         });
 
-        recyclerListView.setOnItemClickListener((view, position) -> {
-            if (position >= adapter.recentPostsStartRow && position <= adapter.recentPostsEndRow) {
-                RecentPostInfo recentPostInfo = recentAllSortedDataLoaded.get(position - adapter.recentPostsStartRow);
-                MessageStatisticActivity activity = new MessageStatisticActivity(recentPostInfo, chatId, true);
-                presentFragment(activity);
-            } else if (position >= adapter.topAdminsStartRow && position <= adapter.topAdminsEndRow) {
-                int i = position - adapter.topAdminsStartRow;
-                topAdmins.get(i).onClick(this);
-            } else if (position >= adapter.topMembersStartRow && position <= adapter.topMembersEndRow) {
-                int i = position - adapter.topMembersStartRow;
-                topMembersVisible.get(i).onClick(this);
-            } else if (position >= adapter.topInviterStartRow && position <= adapter.topInviterEndRow) {
-                int i = position - adapter.topInviterStartRow;
-                topInviters.get(i).onClick(this);
-            } else if (position == adapter.expandTopMembersRow) {
-                int newCount = topMembersAll.size() - topMembersVisible.size();
-                int p = adapter.expandTopMembersRow;
-                topMembersVisible.clear();
-                topMembersVisible.addAll(topMembersAll);
-                if (adapter != null) {
-                    adapter.update();
-                    recyclerListView.setItemAnimator(animator);
-                    adapter.notifyItemRangeInserted(p + 1, newCount);
-                    adapter.notifyItemRemoved(p);
-                }
-            }
-        });
+        recyclerListView.setOnItemClickListener(this::onStatisticItemClick);
 
         recyclerListView.setOnItemLongClickListener((view, position) -> {
             if (position >= adapter.recentPostsStartRow && position <= adapter.recentPostsEndRow) {
@@ -967,10 +941,7 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
             tabsPinnedAnimator.setValue(monetizationLayout.areTabsPinned(), false);
         }
         // Only View properties change here: no layout requests or allocations during swipes.
-        contentLayout.getViewTreeObserver().addOnPreDrawListener(() -> {
-            updateHeaderOverlayPosition();
-            return true;
-        });
+        contentLayout.getViewTreeObserver().addOnPreDrawListener(() -> StatisticActivity.f(this));
         final SiblingRecyclerPagerLayout.ScrollCapture listCapture = (canvas, bounds, view) -> {
             RecyclerListView list = (RecyclerListView) view;
             Blur3Utils.captureRelativeParent(list, canvas, bounds, list, contentLayout);
@@ -3620,7 +3591,40 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
     }
 
 
-public static boolean f(org.telegram.ui.StatisticActivity p0) {
-        return p0.lambda$createView$13();
+    public static boolean f(StatisticActivity activity) {
+        activity.updateHeaderOverlayPosition();
+        return true;
+    }
+
+    public static void n(int position, View view, StatisticActivity activity) {
+        activity.onStatisticItemClick(view, position);
+    }
+
+    private void onStatisticItemClick(View view, int position) {
+        if (position >= adapter.recentPostsStartRow && position <= adapter.recentPostsEndRow) {
+            RecentPostInfo recentPostInfo = recentAllSortedDataLoaded.get(position - adapter.recentPostsStartRow);
+            MessageStatisticActivity activity = new MessageStatisticActivity(recentPostInfo, chatId, true);
+            presentFragment(activity);
+        } else if (position >= adapter.topAdminsStartRow && position <= adapter.topAdminsEndRow) {
+            int i = position - adapter.topAdminsStartRow;
+            topAdmins.get(i).onClick(this);
+        } else if (position >= adapter.topMembersStartRow && position <= adapter.topMembersEndRow) {
+            int i = position - adapter.topMembersStartRow;
+            topMembersVisible.get(i).onClick(this);
+        } else if (position >= adapter.topInviterStartRow && position <= adapter.topInviterEndRow) {
+            int i = position - adapter.topInviterStartRow;
+            topInviters.get(i).onClick(this);
+        } else if (position == adapter.expandTopMembersRow) {
+            int newCount = topMembersAll.size() - topMembersVisible.size();
+            int p = adapter.expandTopMembersRow;
+            topMembersVisible.clear();
+            topMembersVisible.addAll(topMembersAll);
+            if (adapter != null) {
+                adapter.update();
+                recyclerListView.setItemAnimator(animator);
+                adapter.notifyItemRangeInserted(p + 1, newCount);
+                adapter.notifyItemRemoved(p);
+            }
+        }
     }
 }

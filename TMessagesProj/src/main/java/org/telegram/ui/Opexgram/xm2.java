@@ -2,6 +2,7 @@ package org.telegram.ui.Opexgram;
 import android.animation.ValueAnimator;
 import android.view.View;
 import android.widget.TextView;
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Cells.PhotoAttachPhotoCell;
 import org.telegram.ui.Components.ItemOptions;
@@ -24,7 +25,6 @@ import org.telegram.ui.Stories.PeerStoriesView;
 import org.telegram.ui.Stories.ProfileStoriesView;
 import org.telegram.ui.Stories.recorder.MultipleStoriesSelector;
 import org.telegram.ui.Stories.recorder.PreviewButtons;
-import org.webrtc.PeerConnectionFactory;
 
 public final /* synthetic */ class xm2 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -41,7 +41,7 @@ public final /* synthetic */ class xm2 implements ValueAnimator.AnimatorUpdateLi
         Object obj = this.b;
         switch (b) {
             case 0:
-                ItemOptions.v((ItemOptions.DimView) obj, valueAnimator);
+                ((ItemOptions.DimView) obj).setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
             case 1:
                 JoinToSendSettingsView.a((JoinToSendSettingsView) obj, valueAnimator);
@@ -53,7 +53,12 @@ public final /* synthetic */ class xm2 implements ValueAnimator.AnimatorUpdateLi
                 ((LiveCaptionsDrawable) obj).lambda$setOn$0(valueAnimator);
                 break;
             case 4:
-                ((LiveCommentsView.LiveCommentView) obj).lambda$highlight$0(valueAnimator);
+                LiveCommentsView.LiveCommentView comment = (LiveCommentsView.LiveCommentView) obj;
+                float progress = (Float) valueAnimator.getAnimatedValue();
+                if (comment.background != null) {
+                    comment.background.setAlpha((int) (255 * AndroidUtilities.lerp(comment.backgroundViewAlpha, 1f, progress)));
+                    comment.layout.invalidate();
+                }
                 break;
             case 5:
                 LocationActivity.Q((LocationActivity) obj, valueAnimator);
@@ -99,7 +104,7 @@ public final /* synthetic */ class xm2 implements ValueAnimator.AnimatorUpdateLi
                 if (intValue != wj4Var.n) {
                     wj4Var.n = intValue;
                     wj4Var.requestLayout();
-                    j53 j53Var = wj4Var.r;
+                    j53 j53Var = (j53) wj4Var.r;
                     if (j53Var != null) {
                         j53Var.n(intValue);
                         break;
@@ -126,7 +131,7 @@ public final /* synthetic */ class xm2 implements ValueAnimator.AnimatorUpdateLi
                     break;
                 }
                 break;
-            case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
+            case 16:
                 np4 np4Var = (np4) obj;
                 np4Var.c = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 TextView textView = (TextView) np4Var.a.get();
@@ -148,7 +153,10 @@ public final /* synthetic */ class xm2 implements ValueAnimator.AnimatorUpdateLi
                 ((PeerStoriesView.PeerHeaderView) obj).lambda$setSubtitle$0(valueAnimator);
                 break;
             case 21:
-                PhotoAttachPhotoCell.a((PhotoAttachPhotoCell) obj, valueAnimator);
+                PhotoAttachPhotoCell cell = (PhotoAttachPhotoCell) obj;
+                if (cell.getParent() instanceof View) {
+                    ((View) cell.getParent()).invalidate();
+                }
                 break;
             case 22:
                 PinchToZoomHelper.a((PinchToZoomHelper) obj, valueAnimator);

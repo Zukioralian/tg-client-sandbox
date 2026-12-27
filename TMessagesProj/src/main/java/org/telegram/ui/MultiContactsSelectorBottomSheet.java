@@ -437,6 +437,10 @@ public class MultiContactsSelectorBottomSheet extends BottomSheetWithRecyclerLis
         actionButton.setEnabled(true);
     }
 
+    public final void dispatchSearch(String text) {
+        onSearch(text);
+    }
+
     private void onSearch(String text) {
         this.query = text;
         AndroidUtilities.cancelRunOnUIThread(remoteSearchRunnable);

@@ -290,6 +290,10 @@ public class ChatAttachAlertAudioLayout extends ChatAttachAlert.AttachAlertLayou
         }
     }
 
+    public static boolean d(ChatAttachAlertAudioLayout layout, MessageObject messageObject) {
+        return layout.needPlayMessage(messageObject);
+    }
+
     private boolean needPlayMessage(MessageObject messageObject) {
         playingAudio = messageObject;
         ArrayList<MessageObject> arrayList = new ArrayList<>();

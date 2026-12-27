@@ -978,17 +978,20 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
             }
         }
         ChatActivity chatActivity = (ChatActivity) parentAlert.baseFragment;
-        AlertsCreator.ensurePaidMessageConfirmation(parentAlert.currentAccount, parentAlert.getDialogId(), 1 + parentAlert.getAdditionalMessagesCount(), payStars -> {
-            if (chatActivity.isInScheduleMode()) {
-                AlertsCreator.createScheduleDatePickerDialog(chatActivity.getParentActivity(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> {
-                    delegate.sendPoll(poll, descriptionString, attachedMedia, correctAnswers, notify, scheduleDate, payStars);
-                    parentAlert.dismiss(true);
-                });
-            } else {
-                delegate.sendPoll(poll, descriptionString, attachedMedia, correctAnswers, true, 0, payStars);
+        AlertsCreator.ensurePaidMessageConfirmation(parentAlert.currentAccount, parentAlert.getDialogId(), 1 + parentAlert.getAdditionalMessagesCount(),
+                payStars -> sendConfirmedPoll(chatActivity, poll, correctAnswers, payStars));
+    }
+
+    private void sendConfirmedPoll(ChatActivity chatActivity, TLRPC.TL_messageMediaPoll poll, ArrayList<Integer> correctAnswers, Long payStars) {
+        if (chatActivity.isInScheduleMode()) {
+            AlertsCreator.createScheduleDatePickerDialog(chatActivity.getParentActivity(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> {
+                delegate.sendPoll(poll, descriptionString, attachedMedia, correctAnswers, notify, scheduleDate, payStars);
                 parentAlert.dismiss(true);
-            }
-        });
+            });
+        } else {
+            delegate.sendPoll(poll, descriptionString, attachedMedia, correctAnswers, true, 0, payStars);
+            parentAlert.dismiss(true);
+        }
     }
 
     @Override
@@ -3713,7 +3716,7 @@ public static void D(org.telegram.ui.Components.ChatAttachAlertPollLayout p0) {
         this.currentAttachAlert = null;
     }
 
-    public static void z(org.telegram.ui.Components.ChatAttachAlertPollLayout p0, org.telegram.ui.ChatActivity p1, org.telegram.tgnet.TLRPC.TL_messageMediaPoll p2, java.util.ArrayList p3, java.lang.Long p4) {
-        p0.lambda$onPollDoneButtonClick$8(p1, p2, p3, p4);
+    public static void z(ChatAttachAlertPollLayout layout, ChatActivity chatActivity, TLRPC.TL_messageMediaPoll poll, ArrayList<Integer> correctAnswers, Long payStars) {
+        layout.sendConfirmedPoll(chatActivity, poll, correctAnswers, payStars);
     }
 }

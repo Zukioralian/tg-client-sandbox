@@ -166,6 +166,11 @@ public class BotWebViewSheet extends Dialog implements NotificationCenter.Notifi
 
     public static HashSet<BotWebViewSheet> activeSheets = new HashSet<>();
 
+    public static Bulletin e(String str, BulletinFactory factory) {
+        return factory.createSimpleBulletin(R.raw.contact_check, AndroidUtilities.replaceTags(str))
+                .setDuration(DURATION_PROLONG);
+    }
+
     public void showJustAddedBulletin() {
         TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(botId);
         TLRPC.TL_attachMenuBot currentBot = null;
@@ -187,11 +192,7 @@ public class BotWebViewSheet extends Dialog implements NotificationCenter.Notifi
             str = LocaleController.formatString(R.string.BotAttachMenuShortcatAddedAttach, user.first_name);
         }
         AndroidUtilities.runOnUIThread(() -> {
-            showBulletin(b ->
-                b
-                    .createSimpleBulletin(R.raw.contact_check, AndroidUtilities.replaceTags(str))
-                    .setDuration(DURATION_PROLONG)
-            );
+            showBulletin(b -> e(str, b));
         }, 200);
     }
 

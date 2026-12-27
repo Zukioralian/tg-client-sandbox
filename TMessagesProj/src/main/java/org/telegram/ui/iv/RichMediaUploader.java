@@ -17,7 +17,6 @@ import org.telegram.tgnet.TLRPC;
 
 import java.io.File;
 import java.io.FileOutputStream;
-import org.telegram.ui.Opexgram.gn3;
 import org.telegram.ui.Opexgram.w65;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
@@ -139,14 +138,11 @@ public class RichMediaUploader implements NotificationCenter.NotificationCenterD
         resolvePhotoDimensions();
         Utilities.globalQueue.postRunnable(() -> {
             final String jpegPath = ensureJpegPath(path);
-            AndroidUtilities.runOnUIThread(() -> {
-                if (cancelled || finished) return;
-                beginUpload(jpegPath);
-            });
+            AndroidUtilities.runOnUIThread(() -> beginUpload(jpegPath));
         });
     }
 
-    private void beginUpload(String filePath) {
+    public void beginUpload(String filePath) {
         if (cancelled || finished) return;
         uploadPath = filePath;
         NotificationCenter nc = NotificationCenter.getInstance(currentAccount);
@@ -324,34 +320,40 @@ public class RichMediaUploader implements NotificationCenter.NotificationCenterD
             media.file = inputFile;
             req.media = media;
         }
-        requestToken = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (cancelled) return;
-            requestToken = 0;
-            if (isVideo || isAudio || isDocument) {
-                if (response instanceof TLRPC.TL_messageMediaDocument) {
-                    TLRPC.Document doc = ((TLRPC.TL_messageMediaDocument) response).document;
-                    if (doc != null) {
-                        if (isDocument) {
-                            finishWithDocument(doc);
-                        } else if (isAudio) {
-                            finishWithAudio(doc);
-                        } else {
-                            finishWithVideo(doc);
-                        }
-                        return;
+        requestToken = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> postUploadResponse(response));
+    }
+
+    private void postUploadResponse(TLObject response) {
+        AndroidUtilities.runOnUIThread(new w65(this, response, (byte) 17));
+    }
+
+    public void handleUploadResponse(TLObject response) {
+        if (cancelled) return;
+        requestToken = 0;
+        if (isVideo || isAudio || isDocument) {
+            if (response instanceof TLRPC.TL_messageMediaDocument) {
+                TLRPC.Document doc = ((TLRPC.TL_messageMediaDocument) response).document;
+                if (doc != null) {
+                    if (isDocument) {
+                        finishWithDocument(doc);
+                    } else if (isAudio) {
+                        finishWithAudio(doc);
+                    } else {
+                        finishWithVideo(doc);
                     }
-                }
-            } else {
-                if (response instanceof TLRPC.TL_messageMediaPhoto) {
-                    TLRPC.Photo photo = ((TLRPC.TL_messageMediaPhoto) response).photo;
-                    if (photo != null) {
-                        finishWithPhoto(photo);
-                        return;
-                    }
+                    return;
                 }
             }
-            finishWithError();
-        }));
+        } else {
+            if (response instanceof TLRPC.TL_messageMediaPhoto) {
+                TLRPC.Photo photo = ((TLRPC.TL_messageMediaPhoto) response).photo;
+                if (photo != null) {
+                    finishWithPhoto(photo);
+                    return;
+                }
+            }
+        }
+        finishWithError();
     }
 
     private void finishWithPhoto(TLRPC.Photo photo) {
@@ -433,13 +435,7 @@ public class RichMediaUploader implements NotificationCenter.NotificationCenterD
         }
     }
 
-
-public static void b(org.telegram.ui.iv.RichMediaUploader p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2) {
-        p0.lambda$sendUploadMediaRequest$5(p1, p2);
-    }
-
-
-    public /* synthetic */ void lambda$sendUploadMediaRequest$5(TLObject tLObject, TLRPC.TL_error tL_error) {
-        AndroidUtilities.runOnUIThread(new w65(this, tLObject, (byte) 17));
+    public static void b(RichMediaUploader uploader, TLObject response, TLRPC.TL_error error) {
+        uploader.postUploadResponse(response);
     }
 }

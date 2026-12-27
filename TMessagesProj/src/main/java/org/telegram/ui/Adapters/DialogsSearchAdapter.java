@@ -2698,8 +2698,12 @@ public static void G(org.telegram.ui.Adapters.DialogsSearchAdapter p0, java.util
     }
 
 
-public static void u(org.telegram.ui.Adapters.DialogsSearchAdapter.OnRecentSearchLoaded p0, java.util.ArrayList p1, org.telegram.ui.Opexgram.m33 p2) {
-        org.telegram.ui.Adapters.DialogsSearchAdapter.lambda$loadRecentSearch$7(p0, p1, p2);
+    public static void u(OnRecentSearchLoaded callback, ArrayList<RecentSearchObject> recent, m33 entries) {
+        LongSparseArray<RecentSearchObject> byId = new LongSparseArray<>(entries.m());
+        for (int i = 0; i < entries.m(); ++i) {
+            byId.put(entries.j(i), (RecentSearchObject) entries.n(i));
+        }
+        callback.setRecentSearch(recent, byId);
     }
 
 

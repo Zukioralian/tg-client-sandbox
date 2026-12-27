@@ -567,6 +567,7 @@ public class BotStorage {
         for (int i = 0; i < storages.size(); ++i) {
             final StorageConfig storage = storages.get(i);
             StorageCell cell = new StorageCell(storage, i < storages.size() - 1);
+            cell.setTag(storage.storage_id);
             ThemeBind.selectorBackground(cell, Theme.createSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourcesProvider), Theme.RIPPLE_MASK_ALL), null, ThemeBind.of(Theme.key_listSelector), resourcesProvider);
             cell.setOnClickListener(v -> {
                 selected[0] = storage.storage_id;
@@ -622,8 +623,9 @@ public class BotStorage {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            StorageCell c1StorageCell = (StorageCell) obj;
-            c1StorageCell.setChecked(TextUtils.equals(c1StorageCell.id, strArr[0]));
+            ViewGroup storageCell = (ViewGroup) obj;
+            RadioButton radioButton = (RadioButton) storageCell.getChildAt(0);
+            radioButton.setChecked(TextUtils.equals((String) storageCell.getTag(), strArr[0]), true);
         }
         buttonWithCounterView.setEnabled(strArr[0] != null);
     }

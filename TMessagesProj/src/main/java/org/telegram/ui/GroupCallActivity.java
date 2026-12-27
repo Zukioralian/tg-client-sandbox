@@ -9580,12 +9580,16 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
                 realAllowed = false;
         }
 
+        public void onStickerSetLoaded(TLRPC.TL_messages_stickerSet loaded) {
+            updateEmoji();
+        }
+
         private void updateEmoji() {
             if (real == null || lastEmoji == null) return;
             final int currentAccount = UserConfig.getProductionAccount();
             final TLRPC.InputStickerSet inputStickerSet = new TLRPC.TL_inputStickerSetShortName();
             inputStickerSet.short_name = "StaticEmoji"; // "RestrictedEmoji";
-            final TLRPC.TL_messages_stickerSet set = MediaDataController.getInstance(currentAccount).getStickerSet(inputStickerSet, 0, false, true, loaded -> updateEmoji());
+            final TLRPC.TL_messages_stickerSet set = MediaDataController.getInstance(currentAccount).getStickerSet(inputStickerSet, 0, false, true, this::onStickerSetLoaded);
             if (set == null) return;
 
             final String thisEmoji = lastEmoji.replace("\uFE0F", "");

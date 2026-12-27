@@ -1023,9 +1023,7 @@ public class StickerMakerView extends FrameLayout implements NotificationCenter.
                         FileLog.d("objimg: no objects");
                         return;
                     }
-                    detectedEmoji = ObjectDetectionEmojis.labelToEmoji(labels.get(0).getIndex());
-                    FileLog.d("objimg: detected #" + labels.get(0).getIndex() + " " + detectedEmoji + " " + labels.get(0).getText());
-                    Emoji.getEmojiDrawable(detectedEmoji); // preload
+                    applyDetectedLabel(labels.get(0).getIndex(), labels.get(0).getText());
                 })
                 .addOnFailureListener(e -> {
                 });
@@ -1036,6 +1034,12 @@ public class StickerMakerView extends FrameLayout implements NotificationCenter.
         for (int i = 0; i < Math.min(defaultReactions.size(), 9); ++i) {
             Emoji.getEmojiDrawable(defaultReactions.get(i).reaction);
         }
+    }
+
+    private void applyDetectedLabel(int index, String text) {
+        detectedEmoji = ObjectDetectionEmojis.labelToEmoji(index);
+        FileLog.d("objimg: detected #" + index + " " + detectedEmoji + " " + text);
+        Emoji.getEmojiDrawable(detectedEmoji); // preload
     }
 
     private void createSegmentImagePath(SegmentedObject object, int containerWidth, int containerHeight) {
@@ -1742,7 +1746,12 @@ public class StickerMakerView extends FrameLayout implements NotificationCenter.
     }
 
 
-public static void g(org.telegram.ui.Components.Paint.Views.StickerMakerView p0, java.util.List p1) {
-        p0.lambda$segment$10(p1);
+    public static void g(StickerMakerView view, List<vi2> labels) {
+        if (labels.isEmpty()) {
+            FileLog.d("objimg: no objects");
+            return;
+        }
+        vi2 label = labels.get(0);
+        view.applyDetectedLabel(label.c, label.a);
     }
 }

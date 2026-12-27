@@ -37,7 +37,7 @@ public final /* synthetic */ class at5 implements RecyclerListView.OnItemClickLi
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((ShareAlert.ShareSearchAdapter) obj).lambda$onCreateViewHolder$5(view, i);
+                ((ShareAlert.ShareSearchAdapter) obj).onHintDialogClick(view, i);
                 break;
             case 1:
                 ((SharingLocationsAlert) obj).lambda$new$0(view, i);
@@ -46,22 +46,22 @@ public final /* synthetic */ class at5 implements RecyclerListView.OnItemClickLi
                 ((StarAppsSheet) obj).lambda$new$0(view, i);
                 break;
             case 3:
-                StarsIntroActivity.A((StarsIntroActivity) obj, view, i);
+                ((StarsIntroActivity) obj).onStarsRowClick(view, i);
                 break;
             case 4:
-                StarsIntroActivity.GiftStarsSheet.n0((StarsIntroActivity.GiftStarsSheet) obj, view, i);
+                ((StarsIntroActivity.GiftStarsSheet) obj).onGiftRowClick(view, i);
                 break;
             case 5:
-                StarsIntroActivity.StarsNeededSheet.m0((StarsIntroActivity.StarsNeededSheet) obj, view, i);
+                ((StarsIntroActivity.StarsNeededSheet) obj).onStarsNeededRowClick(view, i);
                 break;
             case 6:
-                StarsIntroActivity.StarsOptionsSheet.n0((StarsIntroActivity.StarsOptionsSheet) obj, view, i);
+                ((StarsIntroActivity.StarsOptionsSheet) obj).onStarsOptionRowClick(view, i);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
                 StatisticActivity.n(i, view, (StatisticActivity) obj);
                 break;
             case 8:
-                ((StickerCategoriesListView) obj).lambda$new$1(view, i);
+                ((StickerCategoriesListView) obj).lambda$new$1(i, view);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
                 ((StickersAlert) obj).lambda$init$11(view, i);
@@ -70,25 +70,25 @@ public final /* synthetic */ class at5 implements RecyclerListView.OnItemClickLi
                 ((SuggestEmojiView) obj).lambda$createListView$1(view, i);
                 break;
             case 11:
-                TONIntroActivity.B((TONIntroActivity) obj, view, i);
+                ((TONIntroActivity) obj).onTonRowClick(view, i);
                 break;
             case VoIPService.STATE_EXCHANGING_KEYS /* 12 */:
-                TONIntroActivity.StarsNeededSheet.m0((TONIntroActivity.StarsNeededSheet) obj, view, i);
+                ((TONIntroActivity.StarsNeededSheet) obj).onStarsNeededRowClick(view, i);
                 break;
             case VoIPService.STATE_WAITING /* 13 */:
-                ((ThemeEditorView.EditorAlert) obj).lambda$new$0(view, i);
+                ((ThemeEditorView.EditorAlert) obj).onDescriptionClick(view, i);
                 break;
             case VoIPService.STATE_REQUESTING /* 14 */:
-                ThemePreviewActivity.J(i, view, (ThemePreviewActivity) obj);
+                ((ThemePreviewActivity) obj).onPatternClick(view, i);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
-                ThemesHorizontalListCell.k0((ThemesHorizontalListCell) obj, view, i);
+                ((ThemesHorizontalListCell) obj).onThemeClick(view, i);
                 break;
             case 16:
-                TooManyCommunitiesActivity.h((TooManyCommunitiesActivity) obj, view, i);
+                ((TooManyCommunitiesActivity) obj).onCommunityClick(view, i);
                 break;
             case VoIPService.STATE_BUSY /* 17 */:
-                TopicsFragment.s((TopicsFragment) obj, view, i);
+                ((TopicsFragment) obj).onTopicRowClick(view, i);
                 break;
             case 18:
                 ((TopicsSidePanel) obj).lambda$new$6(view, i);
@@ -97,10 +97,10 @@ public final /* synthetic */ class at5 implements RecyclerListView.OnItemClickLi
                 ((TrendingStickersLayout) obj).lambda$new$0(view, i);
                 break;
             case 20:
-                TwoStepVerificationActivity.x((TwoStepVerificationActivity) obj, view, i);
+                ((TwoStepVerificationActivity) obj).onPasswordRowClick(view, i);
                 break;
             default:
-                WallpapersListActivity.j((WallpapersListActivity) obj, view, i);
+                ((WallpapersListActivity) obj).onWallpaperRowClick(view, i);
                 break;
         }
     }

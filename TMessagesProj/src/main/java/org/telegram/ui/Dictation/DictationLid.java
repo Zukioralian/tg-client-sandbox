@@ -418,7 +418,7 @@ public final class DictationLid {
 
 
 public static void a(org.telegram.ui.Dictation.DictationLid.Result p0, int p1) {
-        org.telegram.ui.Dictation.DictationLid.lambda$predict$6(p0, p1);
+        p0.done(null, 0, p1);
     }
 
 

@@ -918,23 +918,25 @@ public class SavedMessagesController {
                     cursor2 = null;
                 }
             }
-            AndroidUtilities.runOnUIThread(() -> {
-                loadingCache = false;
-                loadedCache = true;
-
-                MessagesController.getInstance(currentAccount).putUsers(users, true);
-                MessagesController.getInstance(currentAccount).putChats(chats, true);
-                AnimatedEmojiDrawable.getDocumentFetcher(currentAccount).processDocuments(emojis);
-
-                cachedDialogs.clear();
-                cachedDialogs.addAll(dialogs);
-                updateAllDialogs(true);
-
-                if (whenDone != null && !loadingCacheOnly) {
-                    whenDone.run();
-                }
-            });
+            AndroidUtilities.runOnUIThread(() -> applyLoadedCache(users, chats, emojis, dialogs, whenDone));
         });
+    }
+
+    private void applyLoadedCache(ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.Document> emojis, ArrayList<SavedDialog> dialogs, Runnable whenDone) {
+        loadingCache = false;
+        loadedCache = true;
+
+        MessagesController.getInstance(currentAccount).putUsers(users, true);
+        MessagesController.getInstance(currentAccount).putChats(chats, true);
+        AnimatedEmojiDrawable.getDocumentFetcher(currentAccount).processDocuments(emojis);
+
+        cachedDialogs.clear();
+        cachedDialogs.addAll(dialogs);
+        updateAllDialogs(true);
+
+        if (whenDone != null && !loadingCacheOnly) {
+            whenDone.run();
+        }
     }
     private void updateDialogsLastMessage(ArrayList<SavedDialog> dialogs) {
         final long selfId = UserConfig.getInstance(currentAccount).getClientUserId();
@@ -989,37 +991,39 @@ public class SavedMessagesController {
                     cursor = null;
                 }
             }
-            AndroidUtilities.runOnUIThread(() -> {
-                MessagesController.getInstance(currentAccount).putUsers(users, true);
-                MessagesController.getInstance(currentAccount).putChats(chats, true);
-                AnimatedEmojiDrawable.getDocumentFetcher(currentAccount).processDocuments(emojis);
-
-                for (int i = 0; i < dialogsToDelete.size(); ++i) {
-                    removeDialog(dialogsToDelete.get(i));
-                }
-                for (int i = 0; i < newMessages.size(); ++i) {
-                    long did = newMessages.keyAt(i);
-                    TLRPC.Message message = newMessages.valueAt(i);
-                    MessageObject messageObject = new MessageObject(currentAccount, message, null, null, null, null, null, false, false, 0, false, false, true);
-                    for (int j = 0; j < loadedDialogs.size(); ++j) {
-                        SavedDialog d = loadedDialogs.get(j);
-                        if (d.dialogId == did) {
-                            d.top_message_id = messageObject.getId();
-                            d.message = messageObject;
-                        }
-                    }
-                    for (int j = 0; j < cachedDialogs.size(); ++j) {
-                        SavedDialog d = cachedDialogs.get(j);
-                        if (d.dialogId == did) {
-                            d.top_message_id = messageObject.getId();
-                            d.message = messageObject;
-                        }
-                    }
-                }
-
-                update();
-            });
+            AndroidUtilities.runOnUIThread(() -> applyLastMessages(users, chats, emojis, dialogsToDelete, newMessages));
         });
+    }
+
+    private void applyLastMessages(ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.Document> emojis, ArrayList<Long> dialogsToDelete, LongSparseArray<TLRPC.Message> newMessages) {
+        MessagesController.getInstance(currentAccount).putUsers(users, true);
+        MessagesController.getInstance(currentAccount).putChats(chats, true);
+        AnimatedEmojiDrawable.getDocumentFetcher(currentAccount).processDocuments(emojis);
+
+        for (int i = 0; i < dialogsToDelete.size(); ++i) {
+            removeDialog(dialogsToDelete.get(i));
+        }
+        for (int i = 0; i < newMessages.size(); ++i) {
+            long did = newMessages.keyAt(i);
+            TLRPC.Message message = newMessages.valueAt(i);
+            MessageObject messageObject = new MessageObject(currentAccount, message, null, null, null, null, null, false, false, 0, false, false, true);
+            for (int j = 0; j < loadedDialogs.size(); ++j) {
+                SavedDialog d = loadedDialogs.get(j);
+                if (d.dialogId == did) {
+                    d.top_message_id = messageObject.getId();
+                    d.message = messageObject;
+                }
+            }
+            for (int j = 0; j < cachedDialogs.size(); ++j) {
+                SavedDialog d = cachedDialogs.get(j);
+                if (d.dialogId == did) {
+                    d.top_message_id = messageObject.getId();
+                    d.message = messageObject;
+                }
+            }
+        }
+
+        update();
     }
 
     private final Runnable saveCacheRunnable = this::saveCache;
@@ -1044,21 +1048,23 @@ public class SavedMessagesController {
         }
         saving = true;
         MessagesStorage messagesStorage = MessagesStorage.getInstance(currentAccount);
-        messagesStorage.getStorageQueue().postRunnable(() -> {
-            SQLiteDatabase db = messagesStorage.getDatabase();
-            try {
-                SQLitePreparedStatement state2 = db.executeFast("DELETE FROM saved_dialogs WHERE forumChatId = ?");
-                state2.requery();
-                state2.bindLong(1, 0);
-                state2.step();
-                state2.dispose();
-            } catch (Exception e) {
-                FileLog.e(e);
-            }
-            AndroidUtilities.runOnUIThread(() -> {
-                saving = false;
-                loadedCache = false;
-            });
+        messagesStorage.getStorageQueue().postRunnable(() -> h(this, messagesStorage));
+    }
+
+    public static void h(SavedMessagesController controller, MessagesStorage messagesStorage) {
+        SQLiteDatabase db = messagesStorage.getDatabase();
+        try {
+            SQLitePreparedStatement state2 = db.executeFast("DELETE FROM saved_dialogs WHERE forumChatId = ?");
+            state2.requery();
+            state2.bindLong(1, 0);
+            state2.step();
+            state2.dispose();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        AndroidUtilities.runOnUIThread(() -> {
+            controller.saving = false;
+            controller.loadedCache = false;
         });
     }
 
@@ -1406,12 +1412,15 @@ public static void g(java.util.ArrayList p0, org.telegram.messenger.SavedMessage
     }
 
 
-public static void f(org.telegram.messenger.SavedMessagesController p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, java.util.ArrayList p4, org.telegram.ui.Opexgram.m33 p5) {
-        p0.lambda$updateDialogsLastMessage$8(p1, p2, p3, p4, p5);
+    public static void f(SavedMessagesController controller, ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.Document> emojis, ArrayList<Long> dialogsToDelete, m33 messages) {
+        LongSparseArray<TLRPC.Message> newMessages = new LongSparseArray<>(messages.m());
+        for (int i = 0; i < messages.m(); i++) {
+            newMessages.put(messages.j(i), (TLRPC.Message) messages.n(i));
+        }
+        controller.applyLastMessages(users, chats, emojis, dialogsToDelete, newMessages);
     }
 
-
-public static void m(org.telegram.messenger.SavedMessagesController p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, java.util.ArrayList p4, java.lang.Runnable p5) {
-        p0.lambda$loadCache$6(p1, p2, p3, p4, p5);
+    public static void m(SavedMessagesController controller, ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.Document> emojis, ArrayList<SavedDialog> dialogs, Runnable whenDone) {
+        controller.applyLoadedCache(users, chats, emojis, dialogs, whenDone);
     }
 }

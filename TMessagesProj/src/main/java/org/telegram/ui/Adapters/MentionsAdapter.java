@@ -2407,11 +2407,12 @@ public static int e(org.telegram.tgnet.TLRPC.TL_topPeer p0, org.telegram.tgnet.T
 
 
 public static void l(org.telegram.ui.Adapters.MentionsAdapter p0, java.lang.String p1) {
-        p0.lambda$scheduleUsernameResolve$12(p1);
+        p0.resolveUsernameIfMissing(p1);
     }
 
 
 public static void g(org.telegram.ui.Adapters.MentionsAdapter p0, boolean[] p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$processFoundUser$3(p1, p2, p3);
+        p1[0] = true;
+        p0.onLocationUnavailable();
     }
 }

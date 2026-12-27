@@ -214,53 +214,53 @@ public class RoundVideoRecorder extends FrameLayout {
 
         AndroidUtilities.cancelRunOnUIThread(stopRunnable);
         cameraView.destroy(true, null);
-        if (roundView != null) {
-            roundView.setDraw(false);
-        }
-        post(() -> {
-            if (roundView.getWidth() <= 0) {
-                cameraView.animate().scaleX(0).scaleY(1).withEndAction(() -> {
-                    if (getParent() instanceof ViewGroup) {
-                        ((ViewGroup) getParent()).removeView(this);
-                    }
-                }).start();
-                return;
-            }
+        roundView.setDraw(false);
+        post(() -> animateHideTo(roundView));
+    }
 
-            final float scale = (float) roundView.getWidth() / cameraView.getWidth();
-            if (cameraViewAnimator != null) {
-                cameraViewAnimator.cancel();
-            }
-            cameraViewAnimator = ValueAnimator.ofFloat(0, 1);
-            final float fromScale = cameraView.getScaleX();
-            final float toX = (roundView.getX() + roundView.getWidth() / 2f) - (cameraView.getX() + cameraView.getWidth() / 2f);
-            final float toY = (roundView.getY() + roundView.getHeight() / 2f) - (cameraView.getY() + cameraView.getHeight() / 2f);
-            cameraViewAnimator.addUpdateListener(anm -> {
-                final float t = (float) anm.getAnimatedValue();
-                cameraView.setScaleX(AndroidUtilities.lerp(fromScale, scale, t));
-                cameraView.setScaleY(AndroidUtilities.lerp(fromScale, scale, t));
-                cameraView.setTranslationX(toX * t);
-                cameraView.setTranslationY(toY * t);
-                cameraView.setAlpha(1f - t);
-                alpha = 1f - t;
-                invalidate();
-            });
-            cameraViewAnimator.addListener(new AnimatorListenerAdapter() {
-                @Override
-                public void onAnimationEnd(Animator animation) {
-                    if (roundView != null) {
-                        roundView.setDraw(true);
-                    }
-                    if (getParent() instanceof ViewGroup) {
-                        ((ViewGroup) getParent()).removeView(RoundVideoRecorder.this);
-                    }
+    public void animateHideTo(RoundView roundView) {
+        if (roundView.getWidth() <= 0) {
+            cameraView.animate().scaleX(0).scaleY(1).withEndAction(() -> {
+                if (getParent() instanceof ViewGroup) {
+                    ((ViewGroup) getParent()).removeView(this);
                 }
-            });
-            cameraViewAnimator.setDuration(320);
-            cameraViewAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
-            this.roundView = roundView;
-            cameraViewAnimator.start();
+            }).start();
+            return;
+        }
+
+        final float scale = (float) roundView.getWidth() / cameraView.getWidth();
+        if (cameraViewAnimator != null) {
+            cameraViewAnimator.cancel();
+        }
+        cameraViewAnimator = ValueAnimator.ofFloat(0, 1);
+        final float fromScale = cameraView.getScaleX();
+        final float toX = (roundView.getX() + roundView.getWidth() / 2f) - (cameraView.getX() + cameraView.getWidth() / 2f);
+        final float toY = (roundView.getY() + roundView.getHeight() / 2f) - (cameraView.getY() + cameraView.getHeight() / 2f);
+        cameraViewAnimator.addUpdateListener(anm -> {
+            final float t = (float) anm.getAnimatedValue();
+            cameraView.setScaleX(AndroidUtilities.lerp(fromScale, scale, t));
+            cameraView.setScaleY(AndroidUtilities.lerp(fromScale, scale, t));
+            cameraView.setTranslationX(toX * t);
+            cameraView.setTranslationY(toY * t);
+            cameraView.setAlpha(1f - t);
+            alpha = 1f - t;
+            invalidate();
         });
+        cameraViewAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                if (roundView != null) {
+                    roundView.setDraw(true);
+                }
+                if (getParent() instanceof ViewGroup) {
+                    ((ViewGroup) getParent()).removeView(RoundVideoRecorder.this);
+                }
+            }
+        });
+        cameraViewAnimator.setDuration(320);
+        cameraViewAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
+        this.roundView = roundView;
+        cameraViewAnimator.start();
     }
 
     public void stop() {

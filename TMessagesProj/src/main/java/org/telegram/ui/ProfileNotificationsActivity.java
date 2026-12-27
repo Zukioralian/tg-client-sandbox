@@ -389,15 +389,7 @@ public class ProfileNotificationsActivity extends BaseFragment implements Notifi
                 AlertDialog dialog = new AlertDialog.Builder(context, resourcesProvider)
                         .setTitle(LocaleController.getString(R.string.ResetCustomNotificationsAlertTitle))
                         .setMessage(LocaleController.getString(R.string.ResetCustomNotificationsAlert))
-                        .setPositiveButton(LocaleController.getString(R.string.Reset), (d, w) -> {
-                            needReset = true;
-
-                            MessagesController.getNotificationsSettings(currentAccount).edit().putBoolean("custom_" + key, false).remove("notify2_" + key).apply();
-                            finishFragment();
-                            if (delegate != null) {
-                                delegate.didRemoveException(dialogId);
-                            }
-                        })
+                        .setPositiveButton(LocaleController.getString(R.string.Reset), new org.telegram.ui.Opexgram.o35(this, key))
                         .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
                         .create();
                 showDialog(dialog);
@@ -477,15 +469,7 @@ public class ProfileNotificationsActivity extends BaseFragment implements Notifi
                 if (notifyMaxCount == 0) {
                     notifyMaxCount = 2;
                 }
-                AlertsCreator.createSoundFrequencyPickerDialog(getParentActivity(), notifyMaxCount, notifyDelay, (time, minute) -> {
-                    MessagesController.getNotificationsSettings(currentAccount).edit()
-                            .putInt("smart_max_count_" + key, time)
-                            .putInt("smart_delay_" + key, minute)
-                            .apply();
-                    if (adapter != null) {
-                        adapter.notifyItemChanged(smartRow);
-                    }
-                }, resourcesProvider);
+                AlertsCreator.createSoundFrequencyPickerDialog(getParentActivity(), notifyMaxCount, notifyDelay, new org.telegram.ui.Opexgram.o35(this, key), resourcesProvider);
             } else if (position == colorRow) {
                 if (getParentActivity() == null) {
                     return;
@@ -525,6 +509,28 @@ public class ProfileNotificationsActivity extends BaseFragment implements Notifi
 
         containerView = frameLayout;
         return fragmentView;
+    }
+
+    public void lambda$createView$4(String key, int time, int minute) {
+        MessagesController.getNotificationsSettings(currentAccount).edit()
+                .putInt("smart_max_count_" + key, time)
+                .putInt("smart_delay_" + key, minute)
+                .apply();
+        if (adapter != null) {
+            adapter.notifyItemChanged(smartRow);
+        }
+    }
+
+    public void lambda$createView$0(String key, AlertDialog dialog, int which) {
+        needReset = true;
+        MessagesController.getNotificationsSettings(currentAccount).edit()
+                .putBoolean("custom_" + key, false)
+                .remove("notify2_" + key)
+                .apply();
+        finishFragment();
+        if (delegate != null) {
+            delegate.didRemoveException(dialogId);
+        }
     }
 
     @Override

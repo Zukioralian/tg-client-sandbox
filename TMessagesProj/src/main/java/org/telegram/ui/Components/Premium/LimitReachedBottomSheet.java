@@ -2689,25 +2689,26 @@ public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView imp
             }
         }
         builder.setNegativeButton(getString(R.string.Cancel), null);
-        builder.setPositiveButton(getString(R.string.RevokeButton), (dialogInterface, interface2) -> {
-            dismiss();
-            for (int i = 0; i < channels.size(); i++) {
-                TLRPC.TL_channels_updateUsername req1 = new TLRPC.TL_channels_updateUsername();
-                TLRPC.Chat channel = channels.get(i);
-                req1.channel = MessagesController.getInputChannel(channel);
-                req1.username = "";
-                ConnectionsManager.getInstance(currentAccount).sendRequest(req1, (response1, error1) -> {
-                    if (response1 instanceof TLRPC.TL_boolTrue) {
-                        AndroidUtilities.runOnUIThread(onSuccessRunnable);
-                    }
-                }, ConnectionsManager.RequestFlagInvokeAfter);
-            }
-        });
+        builder.setPositiveButton(getString(R.string.RevokeButton), (dialog, which) -> revokeChannelLinks(channels));
         AlertDialog alertDialog = builder.create();
         alertDialog.show();
         TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
         if (button != null) {
             ThemeBind.textColor(button, Theme.key_text_RedBold, resourcesProvider);
+        }
+    }
+
+    private void revokeChannelLinks(ArrayList<TLRPC.Chat> channels) {
+        dismiss();
+        for (int i = 0; i < channels.size(); i++) {
+            TLRPC.TL_channels_updateUsername request = new TLRPC.TL_channels_updateUsername();
+            request.channel = MessagesController.getInputChannel(channels.get(i));
+            request.username = "";
+            ConnectionsManager.getInstance(currentAccount).sendRequest(request, (response, error) -> {
+                if (response instanceof TLRPC.TL_boolTrue) {
+                    AndroidUtilities.runOnUIThread(onSuccessRunnable);
+                }
+            }, ConnectionsManager.RequestFlagInvokeAfter);
         }
     }
 
@@ -3324,7 +3325,11 @@ public static void w0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet
     }
 
 
-public static void s0(org.telegram.ui.Components.Premium.LimitReachedBottomSheet p0, java.util.ArrayList p1, org.telegram.ui.ActionBar.AlertDialog p2, int p3) {
-        p0.lambda$revokeLinks$25(p1, p2, p3);
+    public static void s0(LimitReachedBottomSheet sheet, ArrayList<TLRPC.Chat> channels, AlertDialog dialog, int which) {
+        sheet.revokeChannelLinks(channels);
+    }
+
+    public static void N0(LimitReachedBottomSheet sheet, HashMap<Long, Long> prices) {
+        sheet.sendInviteMessages(prices);
     }
 }

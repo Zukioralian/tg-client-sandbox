@@ -808,6 +808,69 @@ public class TelegramMediaSession {
 
 
 public static void b(org.telegram.messenger.TelegramMediaSession p0, org.telegram.messenger.MessagesStorage p1, int p2) {
-        p0.lambda$loadChats$5(p1, p2);
+        ArrayList<Long> loadedDialogs = new ArrayList<>();
+        LongSparseArray<TLRPC.User> loadedUsers = new LongSparseArray<>();
+        LongSparseArray<TLRPC.Chat> loadedChats = new LongSparseArray<>();
+        try {
+            ArrayList<Long> usersToLoad = new ArrayList<>();
+            ArrayList<Long> chatsToLoad = new ArrayList<>();
+            SQLiteCursor cursor = p1.getDatabase().queryFinalized(String.format(Locale.US, "SELECT DISTINCT uid FROM media_v4 WHERE uid != 0 AND mid > 0 AND type = %d", MediaDataController.MEDIA_MUSIC));
+            while (cursor.next()) {
+                long dialogId = cursor.longValue(0);
+                if (DialogObject.isEncryptedDialog(dialogId)) {
+                    continue;
+                }
+                loadedDialogs.add(dialogId);
+                if (DialogObject.isUserDialog(dialogId)) {
+                    usersToLoad.add(dialogId);
+                } else {
+                    chatsToLoad.add(-dialogId);
+                }
+            }
+            cursor.dispose();
+            if (!usersToLoad.isEmpty()) {
+                ArrayList<TLRPC.User> usersArrayList = new ArrayList<>();
+                p1.getUsersInternal(usersToLoad, usersArrayList);
+                for (TLRPC.User user : usersArrayList) {
+                    loadedUsers.put(user.id, user);
+                }
+            }
+            if (!chatsToLoad.isEmpty()) {
+                ArrayList<TLRPC.Chat> chatsArrayList = new ArrayList<>();
+                p1.getChatsInternal(TextUtils.join(",", chatsToLoad), chatsArrayList);
+                for (TLRPC.Chat chat : chatsArrayList) {
+                    loadedChats.put(chat.id, chat);
+                }
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        final TelegramMediaSession session = p0;
+        final int account = p2;
+        AndroidUtilities.runOnUIThread(() -> {
+            if (account != session.currentAccount) {
+                return;
+            }
+            session.dialogs.clear();
+            session.dialogs.addAll(loadedDialogs);
+            session.users.clear();
+            for (int i = 0; i < loadedUsers.size(); i++) {
+                session.users.put(loadedUsers.keyAt(i), loadedUsers.valueAt(i));
+            }
+            session.chats.clear();
+            for (int i = 0; i < loadedChats.size(); i++) {
+                session.chats.put(loadedChats.keyAt(i), loadedChats.valueAt(i));
+            }
+            session.chatsLoaded = true;
+            session.loadingChats = false;
+            if (session.lastSelectedDialog == 0 && !session.dialogs.isEmpty()) {
+                session.lastSelectedDialog = session.dialogs.get(0);
+            }
+            ArrayList<PendingBrowseRequest> requests = new ArrayList<>(session.pendingBrowseRequests);
+            session.pendingBrowseRequests.clear();
+            for (PendingBrowseRequest request : requests) {
+                session.loadBrowseChildren(request.parentMediaId, request.callback);
+            }
+        });
     }
 }

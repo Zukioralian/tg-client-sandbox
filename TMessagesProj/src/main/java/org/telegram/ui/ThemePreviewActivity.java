@@ -2047,26 +2047,7 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
                             }
                         });
                         patternLayout[a].addView(patternsListView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 100, Gravity.LEFT | Gravity.TOP, 0, 76, 0, 0));
-                        patternsListView.setOnItemClickListener((view, position) -> {
-                            boolean previousMotion = selectedPattern != null;
-                            selectPattern(position);
-                            if (previousMotion == (selectedPattern == null)) {
-                                animateMotionChange();
-                                updateMotionButton();
-                            }
-                            updateSelectedPattern(true);
-                            backgroundCheckBoxView[1].setChecked(selectedPattern != null, true);
-                            patternsListView.invalidateViews();
-
-                            int left = view.getLeft();
-                            int right = view.getRight();
-                            int extra = dp(52);
-                            if (left - extra < 0) {
-                                patternsListView.smoothScrollBy(left - extra, 0);
-                            } else if (right + extra > patternsListView.getMeasuredWidth()) {
-                                patternsListView.smoothScrollBy(right + extra - patternsListView.getMeasuredWidth(), 0);
-                            }
-                        });
+                        patternsListView.setOnItemClickListener(this::onPatternClick);
 
                         intensityCell = new HeaderCell(context);
                         intensityCell.setText(LocaleController.getString(R.string.BackgroundIntensity));
@@ -2410,6 +2391,27 @@ public class ThemePreviewActivity extends BaseFragment implements DownloadContro
         }
 
         return fragmentView;
+    }
+
+    public void onPatternClick(View view, int position) {
+        boolean previousMotion = selectedPattern != null;
+        selectPattern(position);
+        if (previousMotion == (selectedPattern == null)) {
+            animateMotionChange();
+            updateMotionButton();
+        }
+        updateSelectedPattern(true);
+        backgroundCheckBoxView[1].setChecked(selectedPattern != null, true);
+        patternsListView.invalidateViews();
+
+        int left = view.getLeft();
+        int right = view.getRight();
+        int extra = dp(52);
+        if (left - extra < 0) {
+            patternsListView.smoothScrollBy(left - extra, 0);
+        } else if (right + extra > patternsListView.getMeasuredWidth()) {
+            patternsListView.smoothScrollBy(right + extra - patternsListView.getMeasuredWidth(), 0);
+        }
     }
 
     public boolean insideBottomSheet() {

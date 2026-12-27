@@ -419,7 +419,16 @@ public static void f(org.telegram.messenger.voip.VideoCapturerDevice p0, long p1
             this.nativePtr = j;
             if ("screen".equals(str)) {
                 if (this.videoCapturer == null) {
-                    this.videoCapturer = new ScreenCapturer(mediaProjectionPermissionResultData, new AnonymousClass1());
+                    this.videoCapturer = new ScreenCapturer(mediaProjectionPermissionResultData, new MediaProjection.Callback() {
+                        @Override
+                        public void onStop() {
+                            AndroidUtilities.runOnUIThread(() -> {
+                                if (VoIPService.getSharedInstance() != null) {
+                                    VoIPService.getSharedInstance().stopScreenCapture();
+                                }
+                            });
+                        }
+                    });
                     Point screenCaptureSize = getScreenCaptureSize();
                     this.currentWidth = screenCaptureSize.x;
                     this.currentHeight = screenCaptureSize.y;
@@ -447,7 +456,20 @@ public static void f(org.telegram.messenger.voip.VideoCapturerDevice p0, long p1
             }
             String str2 = deviceNames[i];
             if (this.videoCapturer == null) {
-                this.videoCapturer = camera2Enumerator.createCapturer(str2, new AnonymousClass2());
+                this.videoCapturer = camera2Enumerator.createCapturer(str2, new CameraVideoCapturer.CameraEventsHandler() {
+                    @Override public void onCameraError(String errorDescription) { }
+                    @Override public void onCameraDisconnected() { }
+                    @Override public void onCameraFreezed(String errorDescription) { }
+                    @Override public void onCameraOpening(String cameraName) { }
+                    @Override public void onFirstFrameAvailable() {
+                        AndroidUtilities.runOnUIThread(() -> {
+                            if (VoIPService.getSharedInstance() != null) {
+                                VoIPService.getSharedInstance().onCameraFirstFrameAvailable();
+                            }
+                        });
+                    }
+                    @Override public void onCameraClosed() { }
+                });
                 this.videoCapturerSurfaceTextureHelper = SurfaceTextureHelper.create("VideoCapturerThread", eglBase.getEglBaseContext());
                 this.handler.post(new xz5((Object) this, (Object) camera2Enumerator, (Object) str2, j, (byte) 13));
             } else {

@@ -9,14 +9,15 @@ import java.util.function.IntSupplier;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 import org.telegram.messenger.broadcast.BroadcastNetwork;
+import org.telegram.messenger.broadcast.RtmpStreamPlayer;
 import org.telegram.messenger.utils.CountdownTimer;
+import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.RightSlidingDialogContainer;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.ShareDialogCell;
 import org.telegram.ui.Cells.SharedPhotoVideoCell2;
-import org.telegram.ui.Cells.SlideIntChooseView;
 import org.telegram.ui.Charts.BaseChartView;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.Components.Paint.Views.StickerMakerView;
@@ -26,7 +27,6 @@ import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.SearchDownloadsContainer;
 import org.telegram.ui.Components.SearchViewPager;
 import org.telegram.ui.Components.SenderSelectPopup;
-import org.telegram.ui.Components.SharedMediaLayout;
 import org.telegram.ui.Components.SizeNotifierFrameLayout;
 import org.telegram.ui.Components.StickersArchiveAlert;
 import org.telegram.ui.Components.UItem;
@@ -48,6 +48,7 @@ import org.telegram.ui.Stories.StoriesListPlaceProvider;
 import org.telegram.ui.TopicsFragment;
 import org.webrtc.FrameDecryptor;
 import org.webrtc.FrameEncryptor;
+import org.webrtc.JniCommon;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.RtpParameters;
 import org.webrtc.RtpReceiver;
@@ -133,7 +134,10 @@ public final /* synthetic */ class qg5 implements BaseFragment.PreviewDelegate, 
                 ((RtpSender) obj).lambda$dispose$8(j);
                 break;
             default:
-                ((RtpTransceiver) obj).lambda$dispose$10(j);
+                RtpTransceiver transceiver = (RtpTransceiver) obj;
+                transceiver.getSender().dispose();
+                transceiver.getReceiver().dispose();
+                JniCommon.nativeReleaseRef(j);
                 break;
         }
     }
@@ -143,7 +147,13 @@ public final /* synthetic */ class qg5 implements BaseFragment.PreviewDelegate, 
         ((SpeechSettingsActivity) this.b).lambda$showVariants$8(canvas);
     }
 
-    public final void f(long j) {
+    @Override
+    public final void onStreamChannels(ArrayList<TL_phone.TL_groupCallStreamChannel> channels) {
+        ((RtmpStreamPlayer) this.b).lambda$new$0(channels);
+    }
+
+    @Override
+    public final void onDateSelected(long j) {
         StatisticActivity.BaseChartCell.b((StatisticActivity.BaseChartCell) this.b, j);
     }
 
@@ -164,10 +174,14 @@ public final /* synthetic */ class qg5 implements BaseFragment.PreviewDelegate, 
         Object obj = this.b;
         switch (b) {
             case 14:
-                SelfStoryViewsPage.lambda$new$0((SelfStoryViewsPage.ViewsModel) obj, z);
+                if (obj != null) {
+                    ((SelfStoryViewsPage.ViewsModel) obj).loadNext();
+                }
                 break;
             default:
-                SharedMediaLayout.o0((StoriesController.StoriesList) obj, z);
+                if (z) {
+                    ((StoriesController.StoriesList) obj).load(false, 30);
+                }
                 break;
         }
     }
@@ -250,7 +264,7 @@ public final /* synthetic */ class qg5 implements BaseFragment.PreviewDelegate, 
     }
 
     public final Object run(Object obj, Object obj2) {
-        return SlideIntChooseView.Options.a((Utilities.CallbackReturn) this.b, (Integer) obj, (Integer) obj2);
+        return (CharSequence) ((Utilities.CallbackReturn) this.b).run((Integer) obj2);
     }
 
     @Override // org.telegram.ui.ActionBar.BaseFragment.PreviewDelegate

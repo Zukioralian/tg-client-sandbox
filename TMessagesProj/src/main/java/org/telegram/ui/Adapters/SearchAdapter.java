@@ -142,100 +142,106 @@ public class SearchAdapter extends RecyclerListView.SelectionAdapter {
     }
 
     private void processSearch(final String query) {
-        AndroidUtilities.runOnUIThread(() -> {
-            lastQuery = query;
-            if (allowUsernameSearch) {
-                searchAdapterHelper.queryServerSearch(query, true, allowChats, allowBots, allowSelf, false, channelId, allowPhoneNumbers, -1, 1);
+        AndroidUtilities.runOnUIThread(() -> startSearch(query));
+    }
+
+    public static void b(SearchAdapter adapter, String query) {
+        adapter.startSearch(query);
+    }
+
+    private void startSearch(String query) {
+        lastQuery = query;
+        if (allowUsernameSearch) {
+            searchAdapterHelper.queryServerSearch(query, true, allowChats, allowBots, allowSelf, false, channelId, allowPhoneNumbers, -1, 1);
+        }
+        final int currentAccount = UserConfig.selectedAccount;
+        final ArrayList<TLRPC.TL_contact> contactsCopy = new ArrayList<>(ContactsController.getInstance(currentAccount).contacts);
+        searchInProgress = true;
+        searchReqId = searchPointer++;
+        int searchReqIdFinal = searchReqId;
+        notifyDataSetChanged();
+        Utilities.searchQueue.postRunnable(() -> {
+            String search1 = query.trim().toLowerCase();
+            if (search1.length() == 0) {
+                updateSearchResults(searchReqIdFinal, new ArrayList<>(), new ArrayList<>(), unregistredContacts);
+                return;
             }
-            final int currentAccount = UserConfig.selectedAccount;
-            final ArrayList<TLRPC.TL_contact> contactsCopy = new ArrayList<>(ContactsController.getInstance(currentAccount).contacts);
-            searchInProgress = true;
-            searchReqId = searchPointer++;
-            int searchReqIdFinal = searchReqId;
-            notifyDataSetChanged();
-            Utilities.searchQueue.postRunnable(() -> {
-                String search1 = query.trim().toLowerCase();
-                if (search1.length() == 0) {
-                    updateSearchResults(searchReqIdFinal, new ArrayList<>(), new ArrayList<>(), unregistredContacts);
-                    return;
+            String search2 = LocaleController.getInstance().getTranslitString(search1);
+            if (search1.equals(search2) || search2.length() == 0) {
+                search2 = null;
+            }
+            String[] search = new String[1 + (search2 != null ? 1 : 0)];
+            search[0] = search1;
+            if (search2 != null) {
+                search[1] = search2;
+            }
+
+            ArrayList<Object> resultArray = new ArrayList<>();
+            ArrayList<CharSequence> resultArrayNames = new ArrayList<>();
+            ArrayList<ContactsController.Contact> unregistredContacts = new ArrayList<>();
+
+            for (int a = 0; a < contactsCopy.size(); a++) {
+                TLRPC.TL_contact contact = contactsCopy.get(a);
+                TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(contact.user_id);
+                if (!allowSelf && user.self || onlyMutual && !user.mutual_contact || ignoreUsers != null && ignoreUsers.indexOfKey(contact.user_id) >= 0) {
+                    continue;
                 }
-                String search2 = LocaleController.getInstance().getTranslitString(search1);
-                if (search1.equals(search2) || search2.length() == 0) {
-                    search2 = null;
+
+                final String[] names = new String[3];
+                names[0] = ContactsController.formatName(user.first_name, user.last_name).toLowerCase();
+                names[1] = LocaleController.getInstance().getTranslitString(names[0]);
+                if (names[0].equals(names[1])) {
+                    names[1] = null;
                 }
-                String[] search = new String[1 + (search2 != null ? 1 : 0)];
-                search[0] = search1;
-                if (search2 != null) {
-                    search[1] = search2;
+                if (UserObject.isReplyUser(user)) {
+                    names[2] = LocaleController.getString(R.string.RepliesTitle).toLowerCase();
+                } else if (user.self) {
+                    names[2] = LocaleController.getString(R.string.SavedMessages).toLowerCase();
                 }
 
-                ArrayList<Object> resultArray = new ArrayList<>();
-                ArrayList<CharSequence> resultArrayNames = new ArrayList<>();
-                ArrayList<ContactsController.Contact> unregistredContacts = new ArrayList<>();
-
-                for (int a = 0; a < contactsCopy.size(); a++) {
-                    TLRPC.TL_contact contact = contactsCopy.get(a);
-                    TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(contact.user_id);
-                    if (!allowSelf && user.self || onlyMutual && !user.mutual_contact || ignoreUsers != null && ignoreUsers.indexOfKey(contact.user_id) >= 0) {
-                        continue;
-                    }
-
-                    final String[] names = new String[3];
-                    names[0] = ContactsController.formatName(user.first_name, user.last_name).toLowerCase();
-                    names[1] = LocaleController.getInstance().getTranslitString(names[0]);
-                    if (names[0].equals(names[1])) {
-                        names[1] = null;
-                    }
-                    if (UserObject.isReplyUser(user)) {
-                        names[2] = LocaleController.getString(R.string.RepliesTitle).toLowerCase();
-                    } else if (user.self) {
-                        names[2] = LocaleController.getString(R.string.SavedMessages).toLowerCase();
-                    }
-
-                    int found = 0;
-                    for (String q : search) {
-                        for (int i = 0; i < names.length; i++) {
-                            final String name = names[i];
-                            if (name != null && (name.startsWith(q) || name.contains(" " + q))) {
-                                found = 1;
-                                break;
-                            }
-                        }
-                        String username = UserObject.getPublicUsername(user);
-                        if (found == 0 && username != null && username.startsWith(q)) {
-                            found = 2;
-                        }
-                        if (found != 0) {
-                            if (found == 1) {
-                                resultArrayNames.add(AndroidUtilities.generateSearchName(user.first_name, user.last_name, q));
-                            } else {
-                                resultArrayNames.add(AndroidUtilities.generateSearchName("@" + UserObject.getPublicUsername(user), null, "@" + q));
-                            }
-                            resultArray.add(user);
+                int found = 0;
+                for (String q : search) {
+                    for (int i = 0; i < names.length; i++) {
+                        final String name = names[i];
+                        if (name != null && (name.startsWith(q) || name.contains(" " + q))) {
+                            found = 1;
                             break;
                         }
                     }
-                }
-
-                if (allUnregistredContacts == null) {
-                    allUnregistredContacts = new ArrayList<>();
-                    for (ContactsController.Contact contact : ContactsController.getInstance(currentAccount).phoneBookContacts) {
-                        ContactEntry contactEntry = new ContactEntry();
-                        contactEntry.contact = contact;
-                        contactEntry.q1 = (contact.first_name + " " + contact.last_name).toLowerCase();
-                        contactEntry.q2 = (contact.last_name + " " + contact.first_name).toLowerCase();
-                        allUnregistredContacts.add(contactEntry);
+                    String username = UserObject.getPublicUsername(user);
+                    if (found == 0 && username != null && username.startsWith(q)) {
+                        found = 2;
+                    }
+                    if (found != 0) {
+                        if (found == 1) {
+                            resultArrayNames.add(AndroidUtilities.generateSearchName(user.first_name, user.last_name, q));
+                        } else {
+                            resultArrayNames.add(AndroidUtilities.generateSearchName("@" + UserObject.getPublicUsername(user), null, "@" + q));
+                        }
+                        resultArray.add(user);
+                        break;
                     }
                 }
-                for (int i = 0; i < allUnregistredContacts.size(); i++) {
-                    ContactEntry contact = allUnregistredContacts.get(i);
-                    if ((search2 != null && (contact.q1.toLowerCase().contains(search2) || contact.q1.toLowerCase().contains(search2))) || contact.q1.toLowerCase().contains(search1) || contact.q1.toLowerCase().contains(search1)) {
-                        unregistredContacts.add(contact.contact);
-                    }
-                }
+            }
 
-                updateSearchResults(searchReqIdFinal, resultArray, resultArrayNames, unregistredContacts);
-            });
+            if (allUnregistredContacts == null) {
+                allUnregistredContacts = new ArrayList<>();
+                for (ContactsController.Contact contact : ContactsController.getInstance(currentAccount).phoneBookContacts) {
+                    ContactEntry contactEntry = new ContactEntry();
+                    contactEntry.contact = contact;
+                    contactEntry.q1 = (contact.first_name + " " + contact.last_name).toLowerCase();
+                    contactEntry.q2 = (contact.last_name + " " + contact.first_name).toLowerCase();
+                    allUnregistredContacts.add(contactEntry);
+                }
+            }
+            for (int i = 0; i < allUnregistredContacts.size(); i++) {
+                ContactEntry contact = allUnregistredContacts.get(i);
+                if ((search2 != null && (contact.q1.toLowerCase().contains(search2) || contact.q1.toLowerCase().contains(search2))) || contact.q1.toLowerCase().contains(search1) || contact.q1.toLowerCase().contains(search1)) {
+                    unregistredContacts.add(contact.contact);
+                }
+            }
+
+            updateSearchResults(searchReqIdFinal, resultArray, resultArrayNames, unregistredContacts);
         });
     }
 

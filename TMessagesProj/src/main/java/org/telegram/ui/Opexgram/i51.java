@@ -106,7 +106,7 @@ public final /* synthetic */ class i51 implements Runnable {
                 }
                 return;
             case 10:
-                ((se1) ((ni3) obj2).c).i.onVideoSizeChanged((uv6) obj);
+                ((rv6) ((se1) ((ni3) obj2).c).i).onVideoSizeChanged((uv6) obj);
                 return;
             case 11:
                 Callable callable = (Callable) obj2;

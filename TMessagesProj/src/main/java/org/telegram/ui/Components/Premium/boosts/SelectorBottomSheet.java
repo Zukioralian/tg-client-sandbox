@@ -177,63 +177,7 @@ public class SelectorBottomSheet extends BottomSheetWithRecyclerListView {
                 }
             }
         });
-        recyclerListView.setOnItemClickListener((view, position, x, y) -> {
-            if (view instanceof TextCell) {
-                allSelectedObjects.clear();
-                save(true);
-            } else if (view instanceof SelectorUserCell) {
-                TLRPC.User user = ((SelectorUserCell) view).getUser();
-                TLRPC.Chat chat = ((SelectorUserCell) view).getChat();
-                long id = user != null ? user.id : -chat.id;
-                if (selectedIds.contains(id)) {
-                    selectedIds.remove(id);
-                } else {
-                    selectedIds.add(id);
-                    allSelectedObjects.put(id, user != null ? user : chat);
-                }
-                if ((selectedIds.size() == 11 && type == TYPE_USER) || (selectedIds.size() == (BoostRepository.giveawayAddPeersMax() + 1) && type == TYPE_CHANNEL)) {
-                    selectedIds.remove(id);
-                    showMaximumUsersToast();
-                    return;
-                }
-                searchField.updateSpans(true, selectedIds, () -> updateList(true, false), null);
-                updateList(true, false);
-                if (chat != null && !ChatObject.isPublic(chat) && selectedIds.contains(id)) {
-                    BoostDialogs.showPrivateChannelAlert(chat, getBaseFragment().getContext(), resourcesProvider, () -> {
-                        selectedIds.remove(id);
-                        searchField.updateSpans(true, selectedIds, () -> updateList(true, false), null);
-                        updateList(true, false);
-                    }, this::clearSearchAfterSelectChannel);
-                } else {
-                    if (chat != null) {
-                        clearSearchAfterSelectChannel();
-                    }
-                }
-            }
-            if (view instanceof SelectorCountryCell) {
-                SelectorCountryCell countryCell = (SelectorCountryCell) view;
-                long id = countryCell.getCountry().default_name.hashCode();
-                if (selectedIds.contains(id)) {
-                    selectedIds.remove(id);
-                } else {
-                    selectedIds.add(id);
-                }
-                if (selectedIds.size() == (BoostRepository.giveawayCountriesMax() + 1) && type == TYPE_COUNTRY) {
-                    selectedIds.remove(id);
-                    showMaximumUsersToast();
-                    return;
-                }
-                searchField.updateSpans(true, selectedIds, () -> updateList(true, false), countriesList);
-                if (isSearching()) {
-                    query = null;
-                    searchField.setText("");
-                    updateList(false, false);
-                    updateList(true, true);
-                } else {
-                    updateList(true, false);
-                }
-            }
-        });
+        recyclerListView.setOnItemClickListener(this::onSelectorItemClick);
         DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
         itemAnimator.setDurations(350);
         itemAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
@@ -254,6 +198,62 @@ public class SelectorBottomSheet extends BottomSheetWithRecyclerListView {
         updateList(false, true);
         loadData(TYPE_USER, true, null);
         loadData(TYPE_COUNTRY, true, null);
+    }
+
+    private void onSelectorItemClick(View view, int position, float x, float y) {
+        if (view instanceof TextCell) {
+            allSelectedObjects.clear();
+            save(true);
+        } else if (view instanceof SelectorUserCell) {
+            TLRPC.User user = ((SelectorUserCell) view).getUser();
+            TLRPC.Chat chat = ((SelectorUserCell) view).getChat();
+            long id = user != null ? user.id : -chat.id;
+            if (selectedIds.contains(id)) {
+                selectedIds.remove(id);
+            } else {
+                selectedIds.add(id);
+                allSelectedObjects.put(id, user != null ? user : chat);
+            }
+            if ((selectedIds.size() == 11 && type == TYPE_USER) || (selectedIds.size() == (BoostRepository.giveawayAddPeersMax() + 1) && type == TYPE_CHANNEL)) {
+                selectedIds.remove(id);
+                showMaximumUsersToast();
+                return;
+            }
+            searchField.updateSpans(true, selectedIds, () -> updateList(true, false), null);
+            updateList(true, false);
+            if (chat != null && !ChatObject.isPublic(chat) && selectedIds.contains(id)) {
+                BoostDialogs.showPrivateChannelAlert(chat, getBaseFragment().getContext(), resourcesProvider, () -> {
+                    selectedIds.remove(id);
+                    searchField.updateSpans(true, selectedIds, () -> updateList(true, false), null);
+                    updateList(true, false);
+                }, this::clearSearchAfterSelectChannel);
+            } else if (chat != null) {
+                clearSearchAfterSelectChannel();
+            }
+        }
+        if (view instanceof SelectorCountryCell) {
+            SelectorCountryCell countryCell = (SelectorCountryCell) view;
+            long id = countryCell.getCountry().default_name.hashCode();
+            if (selectedIds.contains(id)) {
+                selectedIds.remove(id);
+            } else {
+                selectedIds.add(id);
+            }
+            if (selectedIds.size() == (BoostRepository.giveawayCountriesMax() + 1) && type == TYPE_COUNTRY) {
+                selectedIds.remove(id);
+                showMaximumUsersToast();
+                return;
+            }
+            searchField.updateSpans(true, selectedIds, () -> updateList(true, false), countriesList);
+            if (isSearching()) {
+                query = null;
+                searchField.setText("");
+                updateList(false, false);
+                updateList(true, true);
+            } else {
+                updateList(true, false);
+            }
+        }
     }
 
     public void clearSearchAfterSelectChannel() {
@@ -766,7 +766,7 @@ public static void m0(org.telegram.ui.Components.Premium.boosts.SelectorBottomSh
     }
 
 
-public static void v0(org.telegram.ui.Components.Premium.boosts.SelectorBottomSheet p0, android.view.View p1, int p2, float p3, float p4) {
-        p0.lambda$new$5(p1, p2, p3, p4);
+    public static void v0(SelectorBottomSheet sheet, View view, int position, float x, float y) {
+        sheet.onSelectorItemClick(view, position, x, y);
     }
 }

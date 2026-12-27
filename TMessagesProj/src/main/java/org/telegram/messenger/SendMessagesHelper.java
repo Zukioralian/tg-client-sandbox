@@ -610,13 +610,15 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             if (file == null) {
                 return;
             }
-            file.uploadMedia(currentAccount, inputFile, () -> {
-                uploadSet.remove(path);
-                getNotificationCenter().postNotificationName(NotificationCenter.stickersImportProgressChanged, shortName);
-                if (uploadSet.isEmpty()) {
-                    startImport();
-                }
-            });
+            file.uploadMedia(currentAccount, inputFile, () -> finishMediaImport(path));
+        }
+
+        public void finishMediaImport(String path) {
+            uploadSet.remove(path);
+            getNotificationCenter().postNotificationName(NotificationCenter.stickersImportProgressChanged, shortName);
+            if (uploadSet.isEmpty()) {
+                startImport();
+            }
         }
 
         private void startImport() {
@@ -2313,6 +2315,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         }
     }
 
+    public void showPriceChangedToast(ArrayList<MessageObject> newMsgArr) {
+        StarsController.getInstance(currentAccount).showPriceChangedToast(newMsgArr);
+    }
+
     public int sendMessage(ArrayList<MessageObject> messages, final long peer, boolean forwardFromMyName, boolean hideCaption, boolean notify, int scheduleDate, long payStars) {
         return sendMessage(messages, peer, forwardFromMyName, hideCaption, notify, scheduleDate, null, -1, payStars);
     }
@@ -3031,9 +3037,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                                 });
                             }
                             if (error != null && error.text != null && error.text.startsWith("ALLOW_PAYMENT_REQUIRED_")) {
-                                AndroidUtilities.runOnUIThread(() -> {
-                                    StarsController.getInstance(currentAccount).showPriceChangedToast(newMsgArr);
-                                });
+                                AndroidUtilities.runOnUIThread(() -> showPriceChangedToast(newMsgArr));
                             }
                         }, ConnectionsManager.RequestFlagCanCompress | ConnectionsManager.RequestFlagInvokeAfter);
                     };
@@ -8147,6 +8151,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         }, null, ConnectionsManager.RequestFlagCanCompress | ConnectionsManager.RequestFlagInvokeAfter);
     }
 
+    public void applyShortSentMessage(TLRPC.TL_updateShortSentMessage res) {
+        getMessagesController().processNewDifferenceParams(-1, res.pts, res.date, res.pts_count);
+    }
+
     private void performSendMessageRequest(final TLObject req, final MessageObject msgObj, final String originalPath, DelayedMessage delayedMessage, Object parentObject, HashMap<String, String> params, boolean scheduled) {
         performSendMessageRequest(req, msgObj, originalPath, null, false, delayedMessage, parentObject, params, scheduled);
     }
@@ -8456,7 +8464,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                                 }
                                 newMsgObj.unread = value < newMsgObj.id;
                             }
-                            Utilities.stageQueue.postRunnable(() -> getMessagesController().processNewDifferenceParams(-1, res.pts, res.date, res.pts_count));
+                            Utilities.stageQueue.postRunnable(() -> applyShortSentMessage(res));
                             sentMessages.add(newMsgObj);
                         } else if (response instanceof TLRPC.Updates) {
                             final TLRPC.Updates updates = (TLRPC.Updates) response;

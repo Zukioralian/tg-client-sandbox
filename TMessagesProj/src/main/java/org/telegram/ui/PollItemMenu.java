@@ -748,10 +748,7 @@ public class PollItemMenu extends Dialog {
 
         for (int i = 0, N = icons.size(); i < N; ++i) {
             final int option = options.get(i);
-            messageOptions.add(icons.get(i), items.get(i), () -> {
-                onOptionClick.run(option);
-                dismiss(option == ChatActivity.OPTION_DELETE || option == ChatActivity.OPTION_PIN);
-            });
+            messageOptions.add(icons.get(i), items.get(i), () -> b(this, onOptionClick, option));
         }
 
         messageOptions.setGapBackgroundColor(Theme.multAlpha(Theme.getColor(Theme.key_actionBarDefaultSubmenuItem, resourcesProvider), 0.06f));
@@ -825,6 +822,11 @@ public class PollItemMenu extends Dialog {
         }
 
         updateTranslation();
+    }
+
+    public static void b(PollItemMenu menu, Utilities.Callback<Integer> onOptionClick, int option) {
+        onOptionClick.run(option);
+        menu.dismiss(option == ChatActivity.OPTION_DELETE || option == ChatActivity.OPTION_PIN);
     }
 
     private float tx, ty;

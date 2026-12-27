@@ -88,7 +88,6 @@ import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.q95;
 import org.telegram.ui.Opexgram.rq5;
-import org.telegram.ui.Opexgram.w65;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.wv4;
 import org.telegram.ui.Opexgram.x93;
@@ -3675,7 +3674,7 @@ public class RichEditorListView extends UniversalRecyclerView {
         delegate.onContentChanged();
     }
 
-    private void focusFromHistory(RichEditorHistory.FocusState focus) {
+    public void focusFromHistory(RichEditorHistory.FocusState focus) {
         int idx = indexOfRowId(focus.rowId);
         if (idx < 0) return;
         View v = layoutManager.findViewByPosition(idx);
@@ -4450,7 +4449,7 @@ public class RichEditorListView extends UniversalRecyclerView {
         attachDocument(doc, path);
     }
 
-    void attachDocument(String path) {
+    public void attachDocument(String path) {
         if (TextUtils.isEmpty(path)) return;
         final File file = new File(path);
         if (!file.exists()) return;
@@ -4500,17 +4499,19 @@ public class RichEditorListView extends UniversalRecyclerView {
         if (uri == null) return;
         final Context context = getContext();
         if (context == null) return;
-        Utilities.globalQueue.postRunnable(() -> {
-            String path = null;
-            try { path = AndroidUtilities.getPath(uri); } catch (Exception e) { FileLog.e(e); }
-            if (TextUtils.isEmpty(path) || !new File(path).exists()) {
-                path = copyDocumentUriToCache(uri);
-            }
-            final String finalPath = path;
-            if (!TextUtils.isEmpty(finalPath) && new File(finalPath).exists()) {
-                AndroidUtilities.runOnUIThread(() -> attachDocument(finalPath));
-            }
-        });
+        Utilities.globalQueue.postRunnable(() -> resolveDocumentUri(uri));
+    }
+
+    public void resolveDocumentUri(Uri uri) {
+        String path = null;
+        try { path = AndroidUtilities.getPath(uri); } catch (Exception e) { FileLog.e(e); }
+        if (TextUtils.isEmpty(path) || !new File(path).exists()) {
+            path = copyDocumentUriToCache(uri);
+        }
+        final String finalPath = path;
+        if (!TextUtils.isEmpty(finalPath) && new File(finalPath).exists()) {
+            AndroidUtilities.runOnUIThread(() -> attachDocument(finalPath));
+        }
     }
 
     private String copyDocumentUriToCache(Uri uri) {

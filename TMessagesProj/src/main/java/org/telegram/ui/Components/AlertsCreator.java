@@ -239,7 +239,6 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 import org.telegram.messenger.R.style;
 import org.telegram.ui.Opexgram.ha;
-import org.telegram.ui.Opexgram.o35;
 
 public class AlertsCreator {
 
@@ -7601,24 +7600,7 @@ public class AlertsCreator {
             bindRadioColorCell(cell, Theme.key_radioBackground, Theme.key_dialogRadioBackgroundChecked, null);
             cell.setTextAndValue(descriptions[a], selected[0] == a);
             linearLayout.addView(cell);
-            cell.setOnClickListener(v -> {
-                selected[0] = (Integer) v.getTag();
-
-                final SharedPreferences preferences1 = MessagesController.getNotificationsSettings(UserConfig.selectedAccount);
-                SharedPreferences.Editor editor = preferences1.edit();
-                if (globalType == NotificationsController.TYPE_PRIVATE) {
-                    editor.putInt("popupAll", selected[0]);
-                } else if (globalType == NotificationsController.TYPE_GROUP) {
-                    editor.putInt("popupGroup", selected[0]);
-                } else {
-                    editor.putInt("popupChannel", selected[0]);
-                }
-                editor.commit();
-                builder.getDismissRunnable().run();
-                if (onSelect != null) {
-                    onSelect.run();
-                }
-            });
+            cell.setOnClickListener(v -> lambda$createPopupSelectDialog$216(selected, globalType, builder, onSelect, v));
         }
         builder.setTitle(LocaleController.getString(R.string.PopupNotification));
         builder.setView(linearLayout);
@@ -10182,9 +10164,25 @@ public static void W0(boolean p0, org.telegram.tgnet.TLRPC.Chat p1, org.telegram
 
 
     public static void lambda$createSoundFrequencyPickerDialog$188(NumberPicker numberPicker, NumberPicker numberPicker2, SoundFrequencyDelegate soundFrequencyDelegate, BottomSheet.Builder builder, View view) {
-        o35 o35Var = (o35) soundFrequencyDelegate;
-        o35Var.a.lambda$createView$4(o35Var.b, numberPicker.getValue() + 1, (numberPicker2.getValue() + 1) * 60);
+        soundFrequencyDelegate.didSelectValues(numberPicker.getValue() + 1, (numberPicker2.getValue() + 1) * 60);
         builder.getDismissRunnable().run();
+    }
+
+    public static void lambda$createPopupSelectDialog$216(int[] selected, int globalType, AlertDialog.Builder builder, Runnable onSelect, View view) {
+        selected[0] = (Integer) view.getTag();
+        SharedPreferences.Editor editor = MessagesController.getNotificationsSettings(UserConfig.selectedAccount).edit();
+        if (globalType == NotificationsController.TYPE_PRIVATE) {
+            editor.putInt("popupAll", selected[0]);
+        } else if (globalType == NotificationsController.TYPE_GROUP) {
+            editor.putInt("popupGroup", selected[0]);
+        } else {
+            editor.putInt("popupChannel", selected[0]);
+        }
+        editor.commit();
+        builder.getDismissRunnable().run();
+        if (onSelect != null) {
+            onSelect.run();
+        }
     }
 
 

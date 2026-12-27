@@ -1088,6 +1088,6 @@ public static void i(org.telegram.ui.Stories.StoriesStorage p0, long p1) {
 
 
 public static void c(org.telegram.messenger.Utilities.Callback p0) {
-        org.telegram.ui.Stories.StoriesStorage.lambda$getAllStories$0(p0);
+        p0.run(null);
     }
 }

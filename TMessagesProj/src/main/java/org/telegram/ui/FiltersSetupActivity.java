@@ -1379,10 +1379,10 @@ public static void c(org.telegram.ui.FiltersSetupActivity.FilterCell p0) {
         }
     
 
-public static void a(org.telegram.ui.FiltersSetupActivity.TouchHelperCallback p0) {
-        p0.lambda$new$0();
+        public static void a(TouchHelperCallback callback) {
+            callback.onReorderDone.run();
+        }
     }
-}
 
     protected void onDefaultTabMoved() {
         try {

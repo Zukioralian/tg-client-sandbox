@@ -1997,13 +1997,7 @@ public class FilteredSearchView extends FrameLayout implements Theme.Colorable, 
     }
 
 
-public static void e(org.telegram.ui.FilteredSearchView p0) {
-        p0.lambda$new$0();
-    }
-
-
-    public void lambda$new$0() {
-        AndroidUtilities.cancelRunOnUIThread(this.hideFloatingDateRunnable);
-        this.animatorFloatingDataVisible.a(false, true);
+public static void e(FilteredSearchView view) {
+        view.hideFloatingDateView();
     }
 }

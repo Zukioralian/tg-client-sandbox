@@ -284,20 +284,22 @@ public final class OpusDred {
         }
         final TLRPC.TL_messages_getVoipModels request = new TLRPC.TL_messages_getVoipModels();
         request.version = VOIP_MODELS_VERSION;
-        ConnectionsManager.getInstance(account).sendRequest(request, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            TLRPC.Document document = null;
-            if (response instanceof Vector) {
-                final Vector<?> models = (Vector<?>) response;
-                if (!models.objects.isEmpty() && models.objects.get(0) instanceof TLRPC.TL_voipModel) {
-                    document = ((TLRPC.TL_voipModel) models.objects.get(0)).document;
-                }
+        ConnectionsManager.getInstance(account).sendRequest(request, (response, error) -> AndroidUtilities.runOnUIThread(() -> l(account, response, error)));
+    }
+
+    public static void l(int account, TLObject response, TLRPC.TL_error error) {
+        TLRPC.Document document = null;
+        if (response instanceof Vector) {
+            final Vector<?> models = (Vector<?>) response;
+            if (!models.objects.isEmpty() && models.objects.get(0) instanceof TLRPC.TL_voipModel) {
+                document = ((TLRPC.TL_voipModel) models.objects.get(0)).document;
             }
-            if (document == null || document.size != WEIGHTS_SIZE) {
-                failed("messages.getVoipModels gave no blob of " + WEIGHTS_SIZE + " bytes" + (error != null ? ": " + error.text : ""));
-                return;
-            }
-            loadDocument(account, document);
-        }));
+        }
+        if (document == null || document.size != WEIGHTS_SIZE) {
+            failed("messages.getVoipModels gave no blob of " + WEIGHTS_SIZE + " bytes" + (error != null ? ": " + error.text : ""));
+            return;
+        }
+        loadDocument(account, document);
     }
 
     private static void loadDocument(int account, TLRPC.Document document) {

@@ -865,29 +865,7 @@ public class ThemeEditorView {
             listView.setGlowColor(0xfff5f6f7);
             listView.setItemAnimator(null);
             listView.setLayoutAnimation(null);
-            listView.setOnItemClickListener((view, position) -> {
-                if (position == 0) {
-                    return;
-                }
-                if (listView.getAdapter() == listAdapter) {
-                    currentThemeDesription = listAdapter.getItem(position - 1);
-                } else {
-                    currentThemeDesription = searchAdapter.getItem(position - 1);
-                }
-                currentThemeDesriptionPosition = position;
-                for (int a = 0; a < currentThemeDesription.size(); a++) {
-                    ThemeDescription description = currentThemeDesription.get(a);
-                    if (description.getCurrentKey() == Theme.key_chat_wallpaper) {
-                        wallpaperUpdater.showAlert(true);
-                        return;
-                    }
-                    description.startEditing();
-                    if (a == 0) {
-                        colorPicker.setColor(description.getCurrentColor());
-                    }
-                }
-                setColorPickerVisible(true);
-            });
+            listView.setOnItemClickListener(this::onDescriptionClick);
             listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
                 @Override
                 public void onScrolled(RecyclerView recyclerView, int dx, int dy) {
@@ -1006,6 +984,30 @@ public class ThemeEditorView {
             saveButton.setTypeface(AndroidUtilities.bold());
             linearLayout.addView(saveButton, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT));
             saveButton.setOnClickListener(v -> setColorPickerVisible(false));
+        }
+
+        public void onDescriptionClick(View view, int position) {
+            if (position == 0) {
+                return;
+            }
+            if (listView.getAdapter() == listAdapter) {
+                currentThemeDesription = listAdapter.getItem(position - 1);
+            } else {
+                currentThemeDesription = searchAdapter.getItem(position - 1);
+            }
+            currentThemeDesriptionPosition = position;
+            for (int a = 0; a < currentThemeDesription.size(); a++) {
+                ThemeDescription description = currentThemeDesription.get(a);
+                if (description.getCurrentKey() == Theme.key_chat_wallpaper) {
+                    wallpaperUpdater.showAlert(true);
+                    return;
+                }
+                description.startEditing();
+                if (a == 0) {
+                    colorPicker.setColor(description.getCurrentColor());
+                }
+            }
+            setColorPickerVisible(true);
         }
 
         private void runShadowAnimation(final int num, final boolean show) {

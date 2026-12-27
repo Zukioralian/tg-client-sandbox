@@ -49,6 +49,7 @@ import org.telegram.ui.MessageAuthorView;
 import org.telegram.ui.PassportActivity;
 import org.telegram.ui.PaymentFormActivity;
 import org.telegram.ui.PollItemMenu;
+import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import org.telegram.ui.Stories.recorder.PaintView;
 import org.telegram.ui.Wallet.GramWallet;
 
@@ -65,27 +66,13 @@ public final /* synthetic */ class ua3 implements Runnable {
         this.d = o52Var;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x03c3  */
-    /* JADX WARN: Type inference failed for: r6v22, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r6v23 */
-    /* JADX WARN: Type inference failed for: r6v27 */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
+    @Override
     public final void run() {
-        TL_chatlists.TL_chatlists_chatlistInvite tL_chatlists_chatlistInvite;
-        Dialog[] dialogArr;
-        Dialog[] dialogArr2;
-        boolean z;
         byte b = this.a;
         byte[] bArr = null;
         int i = -1;
         int i2 = 0;
-        r6 = 0;
         int i3 = 0;
-        i2 = 0;
         int i4 = this.c;
         Object obj = this.d;
         Object obj2 = this.b;
@@ -118,7 +105,7 @@ public final /* synthetic */ class ua3 implements Runnable {
                 ((MessagesController) obj2).lambda$checkCanOpenChat$478(i4, (BaseFragment) obj);
                 break;
             case 9:
-                ((MessagesController.DialogPhotos) obj2).lambda$loadCache$4(i4, (HashMap) obj);
+                ((MessagesController.DialogPhotos) obj2).applyPhotoCache(i4, (HashMap) obj);
                 break;
             case 10:
                 ((MessagesStorage) obj2).lambda$broadcastScheduledMessagesChange$243((Long) obj, i4);
@@ -163,167 +150,7 @@ public final /* synthetic */ class ua3 implements Runnable {
                 jf4Var.f();
                 break;
             case 21:
-                TL_chatlists.TL_chatlists_chatlistInvite tL_chatlists_chatlistInvite2 = (TLObject) obj;
-                BaseFragment baseFragment = (BaseFragment) ((WeakReference) obj2).get();
-                if (pf4.a(baseFragment)) {
-                    ArrayList arrayList = new ArrayList();
-                    if (tL_chatlists_chatlistInvite2 instanceof TL_chatlists.TL_chatlists_chatlistInvite) {
-                        tL_chatlists_chatlistInvite = tL_chatlists_chatlistInvite2;
-                        if (!tL_chatlists_chatlistInvite.peers.isEmpty()) {
-                            arrayList.addAll(tL_chatlists_chatlistInvite.peers);
-                            MessagesController.getInstance(i4).putChats(tL_chatlists_chatlistInvite.chats, false);
-                            MessagesController.getInstance(i4).putUsers(tL_chatlists_chatlistInvite.users, false);
-                        }
-                    } else if (tL_chatlists_chatlistInvite2 instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) {
-                        tL_chatlists_chatlistInvite = (TL_chatlists.TL_chatlists_chatlistInviteAlready) tL_chatlists_chatlistInvite2;
-                        if (((TL_chatlists.TL_chatlists_chatlistInviteAlready) tL_chatlists_chatlistInvite).missing_peers.isEmpty()) {
-                            rf4.b();
-                            break;
-                        } else {
-                            arrayList.addAll(((TL_chatlists.TL_chatlists_chatlistInviteAlready) tL_chatlists_chatlistInvite).missing_peers);
-                            MessagesController.getInstance(i4).putChats(((TL_chatlists.TL_chatlists_chatlistInviteAlready) tL_chatlists_chatlistInvite).chats, false);
-                            MessagesController.getInstance(i4).putUsers(((TL_chatlists.TL_chatlists_chatlistInviteAlready) tL_chatlists_chatlistInvite).users, false);
-                        }
-                    } else {
-                        tL_chatlists_chatlistInvite = null;
-                    }
-                    if (pf4.a(baseFragment)) {
-                        Context context = baseFragment.getContext();
-                        Theme.ResourcesProvider resourceProvider = baseFragment.getResourceProvider();
-                        Dialog[] dialogArr3 = new BottomSheet[1];
-                        LinearLayout m = of4.m(context, 1);
-                        m.setPadding(AndroidUtilities.dp(16.0f), AndroidUtilities.dp(18.0f), AndroidUtilities.dp(16.0f), AndroidUtilities.dp(8.0f));
-                        int currentAccount = baseFragment.getCurrentAccount();
-                        RLottieImageView qf4Var = new qf4(context, resourceProvider);
-                        ((qf4) qf4Var).n = 0;
-                        ((qf4) qf4Var).p = null;
-                        if (!arrayList.isEmpty()) {
-                            ArrayList arrayList2 = new ArrayList();
-                            MessagesController messagesController = MessagesController.getInstance(currentAccount);
-                            int i5 = 0;
-                            while (i5 < arrayList.size()) {
-                                Dialog[] dialogArr4 = dialogArr3;
-                                long peerId = MessageObject.getPeerId((TLRPC.Peer) arrayList.get(i5));
-                                TLRPC.User user = DialogObject.isUserDialog(peerId) ? messagesController.getUser(Long.valueOf(peerId)) : messagesController.getChat(Long.valueOf(-peerId));
-                                if (user != null) {
-                                    arrayList2.add(user);
-                                }
-                                i5++;
-                                dialogArr3 = dialogArr4;
-                            }
-                            dialogArr = dialogArr3;
-                            if (!arrayList2.isEmpty()) {
-                                int size = arrayList2.size() > 4 ? 3 : arrayList2.size();
-                                for (int i6 = 0; i6 < size; i6++) {
-                                    TLRPC.User user2 = (TLObject) arrayList2.get(i6);
-                                    ((qf4) qf4Var).d[i6] = ia4.a(user2);
-                                    boolean z2 = user2 instanceof TLRPC.User;
-                                    AvatarDrawable[] avatarDrawableArr = ((qf4) qf4Var).c;
-                                    if (z2) {
-                                        avatarDrawableArr[i6].setInfo(currentAccount, user2);
-                                    } else {
-                                        avatarDrawableArr[i6].setInfo(currentAccount, (TLRPC.Chat) user2);
-                                    }
-                                    ((qf4) qf4Var).b[i6].setForUserOrChat(user2, avatarDrawableArr[i6]);
-                                }
-                                ((qf4) qf4Var).n = size;
-                                if (arrayList2.size() > size) {
-                                    ((qf4) qf4Var).p = new Text("+" + (arrayList2.size() - size), 17.0f, AndroidUtilities.bold());
-                                }
-                                qf4Var.requestLayout();
-                                qf4Var.invalidate();
-                                m.addView((View) qf4Var, LayoutHelper.createLinear(-2, -2, 1, 0, 0, 0, 16));
-                                TextView makeTextView = TextHelper.makeTextView(context, 20.0f, Theme.key_dialogTextBlack, true, resourceProvider);
-                                makeTextView.setGravity(17);
-                                makeTextView.setText(LocaleController.getString(R.string.OpexgramCommunityTitle));
-                                m.addView(makeTextView, LayoutHelper.createLinear(-1, -2, 16.0f, 0.0f, 16.0f, 6.0f));
-                                int i7 = Theme.key_dialogTextGray2;
-                                TextView makeTextView2 = TextHelper.makeTextView(context, 14.0f, i7, false, resourceProvider);
-                                makeTextView2.setGravity(17);
-                                makeTextView2.setText(LocaleController.getString(R.string.OpexgramCommunitySubtitle));
-                                m.addView(makeTextView2, LayoutHelper.createLinear(-1, -2, 16.0f, 0.0f, 16.0f, 22.0f));
-                                sf4.a(m, context, resourceProvider, R.drawable.msg_channel, LocaleController.getString(R.string.OpexgramCommunityFeature1Title), LocaleController.getString(R.string.OpexgramCommunityFeature1Text));
-                                sf4.a(m, context, resourceProvider, R.drawable.msg_fave, LocaleController.getString(R.string.OpexgramCommunityFeature2Title), LocaleController.getString(R.string.OpexgramCommunityFeature2Text));
-                                sf4.a(m, context, resourceProvider, R.drawable.msg_discussion, LocaleController.getString(R.string.OpexgramCommunityFeature3Title), LocaleController.getString(R.string.OpexgramCommunityFeature3Text));
-                                View q = of4.q(context, resourceProvider);
-                                q.setText(LocaleController.getString(R.string.OpexgramCommunityOpen), false);
-                                dialogArr2 = dialogArr;
-                                q.setOnClickListener(new gb2(dialogArr2, baseFragment, tL_chatlists_chatlistInvite, (byte) 10));
-                                m.addView(q, LayoutHelper.createLinear(-1, 48, 7, 0, 12, 0, 4));
-                                TextView makeTextView3 = TextHelper.makeTextView(context, 14.0f, i7, true, resourceProvider);
-                                makeTextView3.setGravity(17);
-                                makeTextView3.setText(LocaleController.getString(R.string.OpexgramCommunityLater));
-                                makeTextView3.setBackground(Theme.createRadSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourceProvider), 8.0f, 8.0f));
-                                makeTextView3.setOnClickListener(new b4(dialogArr2, (byte) 3));
-                                m.addView(makeTextView3, LayoutHelper.createLinear(-1, 44, 7, 0, 4, 0, 2));
-                                z = false;
-                                BottomSheet.Builder builder = new BottomSheet.Builder(context, false, resourceProvider);
-                                builder.setCustomView(m);
-                                Dialog create = builder.create();
-                                dialogArr2[0] = create;
-                                ((BottomSheet) create).useBackgroundTopPadding = false;
-                                create.fixNavigationBar();
-                                if (baseFragment.showDialog(dialogArr2[0]) != null) {
-                                    rf4.a();
-                                    if (!rf4.e && !rf4.f) {
-                                        rf4.d = System.currentTimeMillis() + 1728000000 + ((long) (rf4.a.nextFloat() * 8.64E8f));
-                                        rf4.c().edit().putLong("next_show", rf4.d).apply();
-                                        break;
-                                    }
-                                }
-                            }
-                        } else {
-                            dialogArr = dialogArr3;
-                        }
-                        qf4Var = new RLottieImageView(context);
-                        qf4Var.setScaleType(ImageView.ScaleType.CENTER);
-                        qf4Var.setBackground(Theme.createCircleDrawable(AndroidUtilities.dp(96.0f), -3696085));
-                        qf4Var.setAnimation(R.raw.folder_in, 56, 56);
-                        qf4Var.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                        qf4Var.playAnimation();
-                        qf4Var.setLayoutParams(LayoutHelper.createLinear(96, 96));
-                        m.addView((View) qf4Var, LayoutHelper.createLinear(-2, -2, 1, 0, 0, 0, 16));
-                        TextView makeTextView4 = TextHelper.makeTextView(context, 20.0f, Theme.key_dialogTextBlack, true, resourceProvider);
-                        makeTextView4.setGravity(17);
-                        makeTextView4.setText(LocaleController.getString(R.string.OpexgramCommunityTitle));
-                        m.addView(makeTextView4, LayoutHelper.createLinear(-1, -2, 16.0f, 0.0f, 16.0f, 6.0f));
-                        int i72 = Theme.key_dialogTextGray2;
-                        TextView makeTextView22 = TextHelper.makeTextView(context, 14.0f, i72, false, resourceProvider);
-                        makeTextView22.setGravity(17);
-                        makeTextView22.setText(LocaleController.getString(R.string.OpexgramCommunitySubtitle));
-                        m.addView(makeTextView22, LayoutHelper.createLinear(-1, -2, 16.0f, 0.0f, 16.0f, 22.0f));
-                        sf4.a(m, context, resourceProvider, R.drawable.msg_channel, LocaleController.getString(R.string.OpexgramCommunityFeature1Title), LocaleController.getString(R.string.OpexgramCommunityFeature1Text));
-                        sf4.a(m, context, resourceProvider, R.drawable.msg_fave, LocaleController.getString(R.string.OpexgramCommunityFeature2Title), LocaleController.getString(R.string.OpexgramCommunityFeature2Text));
-                        sf4.a(m, context, resourceProvider, R.drawable.msg_discussion, LocaleController.getString(R.string.OpexgramCommunityFeature3Title), LocaleController.getString(R.string.OpexgramCommunityFeature3Text));
-                        View q2 = of4.q(context, resourceProvider);
-                        q2.setText(LocaleController.getString(R.string.OpexgramCommunityOpen), false);
-                        dialogArr2 = dialogArr;
-                        q2.setOnClickListener(new gb2(dialogArr2, baseFragment, tL_chatlists_chatlistInvite, (byte) 10));
-                        m.addView(q2, LayoutHelper.createLinear(-1, 48, 7, 0, 12, 0, 4));
-                        TextView makeTextView32 = TextHelper.makeTextView(context, 14.0f, i72, true, resourceProvider);
-                        makeTextView32.setGravity(17);
-                        makeTextView32.setText(LocaleController.getString(R.string.OpexgramCommunityLater));
-                        makeTextView32.setBackground(Theme.createRadSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourceProvider), 8.0f, 8.0f));
-                        makeTextView32.setOnClickListener(new b4(dialogArr2, (byte) 3));
-                        m.addView(makeTextView32, LayoutHelper.createLinear(-1, 44, 7, 0, 4, 0, 2));
-                        z = false;
-                        BottomSheet.Builder builder2 = new BottomSheet.Builder(context, false, resourceProvider);
-                        builder2.setCustomView(m);
-                        Dialog create2 = builder2.create();
-                        dialogArr2[0] = create2;
-                        ((BottomSheet) create2).useBackgroundTopPadding = false;
-                        create2.fixNavigationBar();
-                        if (baseFragment.showDialog(dialogArr2[0]) != null) {
-                        }
-                    } else {
-                        z = false;
-                    }
-                    pf4.a = z;
-                    break;
-                } else {
-                    pf4.a = false;
-                    break;
-                }
+                showCommunity((BaseFragment) ((WeakReference<?>) obj2).get(), (TLObject) obj, i4);
                 break;
             case 22:
                 rl4 rl4Var = (rl4) obj2;
@@ -345,7 +172,7 @@ public final /* synthetic */ class ua3 implements Runnable {
                         boolean r6 = i4 == 1;
                         if (ql4.i != r6) {
                             ql4.i = r6;
-                            ql4.b().putInt("selection_button", r6);
+                            ql4.b().putInt("selection_button", r6 ? 1 : 0);
                             ql4.a();
                             break;
                         }
@@ -372,15 +199,10 @@ public final /* synthetic */ class ua3 implements Runnable {
             case 23:
                 mp4 mp4Var = (mp4) obj2;
                 String str = (String) obj;
-                int i8 = 0;
-                while (true) {
-                    String[] strArr = fp4.f;
-                    if (i8 < strArr.length) {
-                        if (strArr[i8].equals(str)) {
-                            i = i8;
-                        } else {
-                            i8++;
-                        }
+                for (int i8 = 0; i8 < fp4.f.length; i8++) {
+                    if (fp4.f[i8].equals(str)) {
+                        i = i8;
+                        break;
                     }
                 }
                 if (i >= 0) {
@@ -416,6 +238,127 @@ public final /* synthetic */ class ua3 implements Runnable {
             default:
                 PollItemMenu.b((PollItemMenu) obj2, (Utilities.Callback) obj, i4);
                 break;
+        }
+    }
+
+    private static void showCommunity(BaseFragment baseFragment, TLObject response, int account) {
+        if (!pf4.a(baseFragment)) {
+            pf4.a = false;
+            return;
+        }
+        ArrayList<TLRPC.Peer> peers = new ArrayList<>();
+        TL_chatlists.chatlist_ChatlistInvite invite = null;
+        if (response instanceof TL_chatlists.TL_chatlists_chatlistInvite) {
+            TL_chatlists.TL_chatlists_chatlistInvite result = (TL_chatlists.TL_chatlists_chatlistInvite) response;
+            if (result.peers.isEmpty()) {
+                return;
+            }
+            invite = result;
+            peers.addAll(result.peers);
+            MessagesController.getInstance(account).putChats(result.chats, false);
+            MessagesController.getInstance(account).putUsers(result.users, false);
+        } else if (response instanceof TL_chatlists.TL_chatlists_chatlistInviteAlready) {
+            TL_chatlists.TL_chatlists_chatlistInviteAlready result = (TL_chatlists.TL_chatlists_chatlistInviteAlready) response;
+            if (result.missing_peers.isEmpty()) {
+                rf4.b();
+                return;
+            }
+            invite = result;
+            peers.addAll(result.missing_peers);
+            MessagesController.getInstance(account).putChats(result.chats, false);
+            MessagesController.getInstance(account).putUsers(result.users, false);
+        }
+        if (!pf4.a(baseFragment)) {
+            pf4.a = false;
+            return;
+        }
+        Context context = baseFragment.getContext();
+        Theme.ResourcesProvider resourceProvider = baseFragment.getResourceProvider();
+        BottomSheet[] sheet = new BottomSheet[1];
+        LinearLayout m = of4.m(context, 1);
+        m.setPadding(AndroidUtilities.dp(16.0f), AndroidUtilities.dp(18.0f), AndroidUtilities.dp(16.0f), AndroidUtilities.dp(8.0f));
+        int currentAccount = baseFragment.getCurrentAccount();
+        qf4 avatars = new qf4(context, resourceProvider);
+        avatars.n = 0;
+        avatars.p = null;
+        ArrayList<TLObject> objects = new ArrayList<>();
+        if (!peers.isEmpty()) {
+            MessagesController messagesController = MessagesController.getInstance(currentAccount);
+            for (TLRPC.Peer peer : peers) {
+                long peerId = MessageObject.getPeerId(peer);
+                TLObject object = DialogObject.isUserDialog(peerId) ? messagesController.getUser(peerId) : messagesController.getChat(-peerId);
+                if (object != null) {
+                    objects.add(object);
+                }
+            }
+        }
+        View header;
+        if (objects.isEmpty()) {
+            RLottieImageView animation = new RLottieImageView(context);
+            animation.setScaleType(ImageView.ScaleType.CENTER);
+            animation.setBackground(Theme.createCircleDrawable(AndroidUtilities.dp(96.0f), -3696085));
+            animation.setAnimation(R.raw.folder_in, 56, 56);
+            animation.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+            animation.playAnimation();
+            animation.setLayoutParams(LayoutHelper.createLinear(96, 96));
+            header = animation;
+        } else {
+            int size = objects.size() > 4 ? 3 : objects.size();
+            for (int i = 0; i < size; i++) {
+                TLObject object = objects.get(i);
+                avatars.d[i] = ia4.a(object);
+                AvatarDrawable avatar = avatars.c[i];
+                if (object instanceof TLRPC.User) {
+                    avatar.setInfo(currentAccount, (TLRPC.User) object);
+                } else {
+                    avatar.setInfo(currentAccount, (TLRPC.Chat) object);
+                }
+                avatars.b[i].setForUserOrChat(object, avatar);
+            }
+            avatars.n = size;
+            if (objects.size() > size) {
+                avatars.p = new Text("+" + (objects.size() - size), 17.0f, AndroidUtilities.bold());
+            }
+            avatars.requestLayout();
+            avatars.invalidate();
+            header = avatars;
+        }
+        m.addView(header, LayoutHelper.createLinear(-2, -2, 1, 0, 0, 0, 16));
+        TextView makeTextView = TextHelper.makeTextView(context, 20.0f, Theme.key_dialogTextBlack, true, resourceProvider);
+        makeTextView.setGravity(17);
+        makeTextView.setText(LocaleController.getString(R.string.OpexgramCommunityTitle));
+        m.addView(makeTextView, LayoutHelper.createLinear(-1, -2, 16.0f, 0.0f, 16.0f, 6.0f));
+        int i7 = Theme.key_dialogTextGray2;
+        TextView makeTextView2 = TextHelper.makeTextView(context, 14.0f, i7, false, resourceProvider);
+        makeTextView2.setGravity(17);
+        makeTextView2.setText(LocaleController.getString(R.string.OpexgramCommunitySubtitle));
+        m.addView(makeTextView2, LayoutHelper.createLinear(-1, -2, 16.0f, 0.0f, 16.0f, 22.0f));
+        sf4.a(m, context, resourceProvider, R.drawable.msg_channel, LocaleController.getString(R.string.OpexgramCommunityFeature1Title), LocaleController.getString(R.string.OpexgramCommunityFeature1Text));
+        sf4.a(m, context, resourceProvider, R.drawable.msg_fave, LocaleController.getString(R.string.OpexgramCommunityFeature2Title), LocaleController.getString(R.string.OpexgramCommunityFeature2Text));
+        sf4.a(m, context, resourceProvider, R.drawable.msg_discussion, LocaleController.getString(R.string.OpexgramCommunityFeature3Title), LocaleController.getString(R.string.OpexgramCommunityFeature3Text));
+        ButtonWithCounterView q = of4.q(context, resourceProvider);
+        q.setText(LocaleController.getString(R.string.OpexgramCommunityOpen), false);
+        q.setOnClickListener(new gb2(sheet, baseFragment, invite, (byte) 10));
+        m.addView(q, LayoutHelper.createLinear(-1, 48, 7, 0, 12, 0, 4));
+        TextView makeTextView3 = TextHelper.makeTextView(context, 14.0f, i7, true, resourceProvider);
+        makeTextView3.setGravity(17);
+        makeTextView3.setText(LocaleController.getString(R.string.OpexgramCommunityLater));
+        makeTextView3.setBackground(Theme.createRadSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourceProvider), 8.0f, 8.0f));
+        makeTextView3.setOnClickListener(new b4(sheet, (byte) 3));
+        m.addView(makeTextView3, LayoutHelper.createLinear(-1, 44, 7, 0, 4, 0, 2));
+        BottomSheet.Builder builder = new BottomSheet.Builder(context, false, resourceProvider);
+        builder.setCustomView(m);
+        sheet[0] = builder.create();
+        sheet[0].useBackgroundTopPadding = false;
+        sheet[0].fixNavigationBar();
+        if (baseFragment.showDialog(sheet[0]) == null) {
+            pf4.a = false;
+            return;
+        }
+        rf4.a();
+        if (!rf4.e && !rf4.f) {
+            rf4.d = System.currentTimeMillis() + 1728000000L + (long) (rf4.a.nextFloat() * 8.64E8f);
+            rf4.c().edit().putLong("next_show", rf4.d).apply();
         }
     }
 

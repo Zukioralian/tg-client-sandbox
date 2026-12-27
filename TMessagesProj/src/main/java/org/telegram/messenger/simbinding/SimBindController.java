@@ -75,10 +75,12 @@ public class SimBindController extends BaseController {
         if (update == null || update.state == null) {
             return;
         }
-        Utilities.stageQueue.postRunnable(() -> {
-            state = update.state;
-            stateTime = (int) (System.currentTimeMillis() / 1000);
-        });
+        Utilities.stageQueue.postRunnable(() -> applyUpdateState(update));
+    }
+
+    public void applyUpdateState(TL_account.updateSimBindState update) {
+        state = update.state;
+        stateTime = (int) (System.currentTimeMillis() / 1000);
     }
 
     /** Timer tick of the account (stage queue): retries of the diagnostics upload. */

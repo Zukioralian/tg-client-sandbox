@@ -3279,7 +3279,67 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
         if (hwFrameLayout != null) {
             hwFrameLayout.enableHwAcceleration();
         }
-        this.openCloseAnimator.addListener(new AnonymousClass10());
+        this.openCloseAnimator.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                super.onAnimationEnd(animation);
+                if (containerView != null) {
+                    containerView.disableHwAcceleration();
+                }
+                checkNavBarColor();
+                locker.unlock();
+                if (storiesIntro != null) {
+                    storiesIntro.stopAnimation();
+                    AndroidUtilities.removeFromParent(storiesIntro);
+                    storiesIntro = null;
+                }
+                if (transitionViewHolder.avatarImage != null) {
+                    transitionViewHolder.avatarImage.setVisible(true, true);
+                    transitionViewHolder.avatarImage = null;
+                }
+                if (transitionViewHolder.storyImage != null) {
+                    transitionViewHolder.storyImage.setAlpha(1f);
+                    transitionViewHolder.storyImage.setVisible(true, true);
+                }
+                if (transitionViewHolder.radialProgressUpload != null) {
+                    PeerStoriesView peerStoriesView = getCurrentPeerView();
+                    if (peerStoriesView != null && peerStoriesView.headerView.radialProgress != null) {
+                        transitionViewHolder.radialProgressUpload.copyParams(peerStoriesView.headerView.radialProgress);
+                    }
+                }
+                if (currentPlayerScope != null) {
+                    currentPlayerScope.invalidate();
+                }
+                if (surfaceView != null) {
+                    surfaceView.setVisibility(View.INVISIBLE);
+                }
+                release();
+                try {
+                    AndroidUtilities.runOnUIThread(() -> {
+                        try {
+                            if (windowView == null) {
+                                return;
+                            }
+                            if (ATTACH_TO_FRAGMENT) {
+                                AndroidUtilities.removeFromParent(windowView);
+                            } else {
+                                windowManager.removeView(windowView);
+                            }
+                            windowView = null;
+                            destroyPages();
+                        } catch (Exception ignored) {
+                        }
+                    });
+                } catch (Exception ignored) {
+                }
+                isShowing = false;
+                foundViewToClose = false;
+                if (onCloseListener != null) {
+                    onCloseListener.run();
+                    onCloseListener = null;
+                }
+            }
+        });
         this.openCloseAnimator.setDuration(320L);
         this.openCloseAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
         this.openCloseAnimator.start();

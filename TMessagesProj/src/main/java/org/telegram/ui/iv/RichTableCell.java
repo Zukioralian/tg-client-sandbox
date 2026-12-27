@@ -38,7 +38,6 @@ import android.text.SpannableStringBuilder;
 import org.telegram.ui.Opexgram.a25;
 import org.telegram.ui.Opexgram.gs4;
 import org.telegram.ui.Opexgram.of4;
-import org.telegram.ui.Opexgram.w65;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import org.telegram.messenger.AndroidUtilities;
@@ -848,12 +847,14 @@ public class RichTableCell extends RichBlockCell implements Theme.Colorable, Tex
         final int cc = Math.max(0, Math.min(c, model.colCount - 1));
         final TL_iv.pageTableCell anchor = model.grid[rr][cc];
         if (anchor == null) return;
-        post(() -> {
-            RichTableCellHost host = grid.hostForAnchor(anchor);
-            if (host == null) return;
-            host.editText.requestEditFocus();
-            host.editText.setSelection(host.editText.length());
-        });
+        post(() -> focusAnchor(anchor));
+    }
+
+    public void focusAnchor(TL_iv.pageTableCell anchor) {
+        RichTableCellHost host = grid.hostForAnchor(anchor);
+        if (host == null) return;
+        host.editText.requestEditFocus();
+        host.editText.setSelection(host.editText.length());
     }
 
     public boolean isEmpty() {

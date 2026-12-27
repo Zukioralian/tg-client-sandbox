@@ -8463,13 +8463,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     })
                     .addIf(withTranslate[0], R.drawable.msg_translate, getString(R.string.TranslateMessage), () -> {
                         if (!AndroidUtilities.isContextSafe(getContext())) return;
-                        TranslateAlert2.showAlert(getContext(), this, currentAccount, fromLanguage[0], toLang, finalText, null, false, span -> {
-                            if (span != null) {
-                                openUrl(span.getURL(), null);
-                                return true;
-                            }
-                            return false;
-                        }, null);
+                        TranslateAlert2.showAlert(getContext(), this, currentAccount, fromLanguage[0], toLang, finalText, null, false, span -> c1(this, span), null);
 //                        new TranslateAlert3(getContext(), getResourceProvider())
 //                            .setText(fromLanguage[0], finalText)
 //                            .setToLanguage(toLang)
@@ -16593,6 +16587,12 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             baseFragment.presentFragment(new ChangeNameActivity(resourcesProvider));
         }
 }
+
+    public static Boolean c1(ProfileActivity activity, URLSpan span) {
+        if (span == null) return false;
+        activity.openUrl(span.getURL(), null);
+        return true;
+    }
 
     private void openUrl(String url, Browser.Progress progress) {
         if (url.startsWith("@")) {

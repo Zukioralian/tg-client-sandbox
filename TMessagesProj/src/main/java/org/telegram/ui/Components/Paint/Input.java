@@ -43,6 +43,10 @@ public class Input {
 
     private final ShapeDetector detector;
     
+    public final void onShapeDetected(Shape shape) {
+        setShapeHelper(shape);
+    }
+
     private void setShapeHelper(Shape shape) {
         if (shape != null) {
             shape.thickness = renderView.getCurrentWeight();

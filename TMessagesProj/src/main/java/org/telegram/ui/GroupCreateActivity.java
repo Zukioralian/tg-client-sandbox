@@ -1724,7 +1724,7 @@ public static void e(org.telegram.ui.GroupCreateActivity.GroupCreateAdapter p0, 
 
         public /* synthetic */ void lambda$onBindViewHolder$1(View view) {
             GroupCreateActivity.this.selectedPremium = null;
-            GroupCreateActivity.this.selectedContacts.b();
+            GroupCreateActivity.this.selectedContacts.clear();
             GroupCreateActivity.this.spansContainer.removeAllSpans(true);
             GroupCreateActivity.this.checkVisibleRows();
             GroupCreateActivity.this.updateEditTextHint();

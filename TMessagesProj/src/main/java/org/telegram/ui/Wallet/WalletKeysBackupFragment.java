@@ -656,52 +656,7 @@ public class WalletKeysBackupFragment extends UniversalFragment implements Notif
             final String address = item.text.toString();
             final GramWallet wallet = GramWallet.getInstance(currentAccount);
             final GramWalletStorage storage = new GramWalletStorage(getContext(), currentAccount, address);
-            showRecoveryPhraseLearnAlert(getContext(), getResourceProvider(), done -> {
-                wallet.getAddressBalanceAndPublicKey(address, info -> {
-                    if (info == null) {
-                        done.run("ADDRESS_NO_INFO");
-                        return;
-                    }
-                    byte[] publicKey = info.publicKey;
-                    if (publicKey == null) {
-                        final byte[][] keys = storage.getPublicKeys();
-                        if (keys.length <= 0) {
-                            done.run("STORAGE_NO_PUBLIC_KEY");
-                            return;
-                        }
-                        publicKey = keys[0];
-                    }
-                    if (!storage.containsSecretPhrase(publicKey)) {
-                        done.run("STORAGE_OLD_PUBLIC_KEY");
-                        return;
-                    }
-                    storage.getSecretPhrase(publicKey, phrase -> {
-                        if (phrase == null) {
-                            done.run("STORAGE_FAILED");
-                            return;
-                        }
-                        done.run(null);
-                        final ArrayList<String> displayedWords = phrase.toWordsForDisplay();
-                        showRecoveryPhraseAlert(getContext(), displayedWords, resourceProvider, BuildVars.DEBUG_PRIVATE_VERSION && wallet.canSend() ? done2 -> {
-                            wallet.makeSureSecretPhraseBackedUpLocally(true, false, error -> {
-                                if (error != null) {
-                                    done2.run(error);
-                                    return;
-                                }
-                                try (SecretPhrase imported = SecretPhrase.fromWords(displayedWords)) {
-                                    wallet.importWallet(true, false, imported, error2 -> {
-                                        listView.adapter.update(true);
-                                        done2.run(error2);
-                                    });
-                                }
-                            });
-                        } : null, () -> {
-                            storage.wipe();
-                            listView.adapter.update(true);
-                        });
-                    }, false);
-                });
-            });
+            showRecoveryPhraseLearnAlert(getContext(), getResourceProvider(), done -> O(this, wallet, address, storage, done));
         }
     }
 
@@ -993,12 +948,56 @@ public static void P(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
     }
 
 
-public static void O(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.telegram.ui.Wallet.GramWallet p1, java.lang.String p2, org.telegram.ui.Wallet.GramWalletStorage p3, org.telegram.messenger.Utilities.Callback p4) {
-        p0.lambda$onClick$36(p1, p2, p3, p4);
+    public static void O(WalletKeysBackupFragment fragment, GramWallet wallet, String address, GramWalletStorage storage, Utilities.Callback<String> done) {
+        fragment.loadBackupAddress(wallet, address, storage, done);
     }
 
+    private void loadBackupAddress(GramWallet wallet, String address, GramWalletStorage storage, Utilities.Callback<String> done) {
+        wallet.getAddressBalanceAndPublicKey(address, info -> {
+            if (info == null) {
+                done.run("ADDRESS_NO_INFO");
+                return;
+            }
+            byte[] publicKey = info.publicKey;
+            if (publicKey == null) {
+                final byte[][] keys = storage.getPublicKeys();
+                if (keys.length <= 0) {
+                    done.run("STORAGE_NO_PUBLIC_KEY");
+                    return;
+                }
+                publicKey = keys[0];
+            }
+            if (!storage.containsSecretPhrase(publicKey)) {
+                done.run("STORAGE_OLD_PUBLIC_KEY");
+                return;
+            }
+            storage.getSecretPhrase(publicKey, phrase -> {
+                if (phrase == null) {
+                    done.run("STORAGE_FAILED");
+                    return;
+                }
+                done.run(null);
+                final ArrayList<String> displayedWords = phrase.toWordsForDisplay();
+                showRecoveryPhraseAlert(getContext(), displayedWords, resourceProvider, BuildVars.DEBUG_PRIVATE_VERSION && wallet.canSend() ? done2 -> {
+                    wallet.makeSureSecretPhraseBackedUpLocally(true, false, error -> k(this, done2, displayedWords, wallet, error));
+                } : null, () -> {
+                    storage.wipe();
+                    listView.adapter.update(true);
+                });
+            }, false);
+        });
+    }
 
-public static void k(org.telegram.ui.Wallet.WalletKeysBackupFragment p0, org.telegram.messenger.Utilities.Callback p1, java.util.ArrayList p2, org.telegram.ui.Wallet.GramWallet p3, java.lang.String p4) {
-        p0.lambda$onClick$31(p1, p2, p3, p4);
+    public static void k(WalletKeysBackupFragment fragment, Utilities.Callback<String> done2, ArrayList<String> displayedWords, GramWallet wallet, String error) {
+        if (error != null) {
+            done2.run(error);
+            return;
+        }
+        try (SecretPhrase imported = SecretPhrase.fromWords(displayedWords)) {
+            wallet.importWallet(true, false, imported, error2 -> {
+                fragment.listView.adapter.update(true);
+                done2.run(error2);
+            });
+        }
     }
 }

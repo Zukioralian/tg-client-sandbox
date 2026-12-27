@@ -100,6 +100,10 @@ public abstract class GiftInfoAdapter extends RecyclerListView.SelectionAdapter 
 
     protected abstract void afterCodeApplied();
 
+    public static void dispatchObjectClicked(GiftInfoAdapter adapter, TLObject object) {
+        adapter.onObjectClicked(object);
+    }
+
     protected abstract void onObjectClicked(TLObject object);
 
     protected abstract void onHiddenLinkClicked();

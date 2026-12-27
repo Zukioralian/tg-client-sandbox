@@ -66,6 +66,13 @@ import org.telegram.ui.Components.Paint.Views.EntityView;
 
 public class MessageEntityView extends EntityView {
 
+    public final void onTextureViewAvailable(TextureView textureView) {
+        this.textureView = textureView;
+        if (textureView != null) {
+            container.addView(textureView, 0);
+        }
+    }
+
     public void onTextureViewActivated() {
         textureViewActive = true;
         invalidateAll();
@@ -1000,12 +1007,7 @@ public class MessageEntityView extends EntityView {
         });
         container.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         if (videoTextureHolder != null && videoTextureHolder.active) {
-            videoTextureHolder.takeTextureView(textureView -> {
-                this.textureView = textureView;
-                if (textureView != null) {
-                    container.addView(textureView, 0);
-                }
-            }, (w, h) -> {
+            videoTextureHolder.takeTextureView(this::onTextureViewAvailable, (w, h) -> {
                 videoWidth = w;
                 videoHeight = h;
                 AndroidUtilities.runOnUIThread(this::onTextureViewActivated, 60);

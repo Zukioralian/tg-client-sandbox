@@ -114,13 +114,15 @@ public class RtmpLivePlayer extends LivePlayer {
 
     @Override
     protected void onJoinFailed(TLRPC.TL_error err) {
-        AndroidUtilities.runOnUIThread(() -> {
-            // a lost rejoin is asked for again: the player may wait for it
-            if (!destroyed && rejoining) {
-                FileLog.d("[LivePlayer] rejoin failed: " + (err != null ? err.text : null));
-                requestRejoin();
-            }
-        });
+        AndroidUtilities.runOnUIThread(() -> handleJoinFailure(err));
+    }
+
+    public void handleJoinFailure(TLRPC.TL_error err) {
+        // a lost rejoin is asked for again: the player may wait for it
+        if (!destroyed && rejoining) {
+            FileLog.d("[LivePlayer] rejoin failed: " + (err != null ? err.text : null));
+            requestRejoin();
+        }
     }
 
     /** The check found the join lost: join again while the stream plays its buffer. */

@@ -6989,21 +6989,23 @@ public class MessagesController extends BaseController implements NotificationCe
 
                 count = Math.max(count, photoEntries.size());
                 final int finalCount = count;
-                AndroidUtilities.runOnUIThread(() -> {
-                    photos.clear();
-                    lastLoadOffset = -1;
-                    lastLoadCount = -1;
-                    for (int i = 0; i < finalCount; ++i) {
-                        photos.add(null);
-                    }
-                    for (Map.Entry<Integer, TLRPC.Photo> entry : photoEntries.entrySet()) {
-                        photos.set(entry.getKey(), entry.getValue());
-                    }
-                    getNotificationCenter().postNotificationName(NotificationCenter.dialogPhotosUpdate, this);
-
-                    load(0, STEP);
-                });
+                AndroidUtilities.runOnUIThread(() -> applyPhotoCache(finalCount, photoEntries));
             });
+        }
+
+        public void applyPhotoCache(int finalCount, HashMap<Integer, TLRPC.Photo> photoEntries) {
+            photos.clear();
+            lastLoadOffset = -1;
+            lastLoadCount = -1;
+            for (int i = 0; i < finalCount; ++i) {
+                photos.add(null);
+            }
+            for (Map.Entry<Integer, TLRPC.Photo> entry : photoEntries.entrySet()) {
+                photos.set(entry.getKey(), entry.getValue());
+            }
+            getNotificationCenter().postNotificationName(NotificationCenter.dialogPhotosUpdate, this);
+
+            load(0, STEP);
         }
 
         private void saveCache() {

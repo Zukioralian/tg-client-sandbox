@@ -709,21 +709,23 @@ public class ThemesHorizontalListCell extends RecyclerListView implements Notifi
         horizontalLayoutManager.setOrientation(LinearLayoutManager.HORIZONTAL);
         setLayoutManager(horizontalLayoutManager);
         setAdapter(adapter = new ThemesListAdapter(context));
-        setOnItemClickListener((view1, position) -> {
-            selectTheme(((InnerThemeView) view1).themeInfo, view1);
-            int left = view1.getLeft();
-            int right = view1.getRight();
-            if (left < 0) {
-                smoothScrollBy(left - AndroidUtilities.dp(8), 0);
-            } else if (right > getMeasuredWidth()) {
-                smoothScrollBy(right - getMeasuredWidth(), 0);
-            }
-        });
+        setOnItemClickListener(this::onThemeClick);
         setOnItemLongClickListener((view12, position) -> {
             InnerThemeView innerThemeView = (InnerThemeView) view12;
             showOptionsForTheme(innerThemeView.themeInfo);
             return true;
         });
+    }
+
+    public void onThemeClick(View view, int position) {
+        selectTheme(((InnerThemeView) view).themeInfo, view);
+        int left = view.getLeft();
+        int right = view.getRight();
+        if (left < 0) {
+            smoothScrollBy(left - AndroidUtilities.dp(8), 0);
+        } else if (right > getMeasuredWidth()) {
+            smoothScrollBy(right - getMeasuredWidth(), 0);
+        }
     }
 
     public void selectTheme(Theme.ThemeInfo themeInfo) {

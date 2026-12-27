@@ -8,12 +8,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Business.QuickRepliesController;
 import org.telegram.ui.Components.StickersDialogs;
 import org.telegram.ui.Components.TermsOfServiceView;
-import org.telegram.ui.Components.ViewPagerFixed;
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.SessionBottomSheet;
 import org.telegram.ui.SessionsActivity;
-import org.telegram.ui.Stars.StarsController;
 import org.telegram.ui.Stories.StealthModeAlert;
-import org.telegram.ui.Stories.StoriesController;
 import org.telegram.ui.TopicsNotifySettingsFragments;
 import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.TwoStepVerificationSetupActivity;
@@ -44,29 +42,24 @@ public final /* synthetic */ class u65 implements RequestDelegate {
             case 4:
                 SessionsActivity.lambda$createView$1(tLObject, tL_error);
                 break;
-            case 5:
-                StarsController.GiftsList.lambda$sendPinnedOrder$6(tLObject, tL_error);
-                break;
             case 6:
                 StealthModeAlert.lambda$new$2(tLObject, tL_error);
                 break;
             case 7:
                 StickersDialogs.lambda$showDeleteForEveryOneDialog$6(tLObject, tL_error);
                 break;
+            case 5:
             case 8:
-                StoriesController.lambda$toggleHidden$6(tLObject, tL_error);
-                break;
             case 9:
-                StoriesController.lambda$setStoryReaction$22(tLObject, tL_error);
-                break;
             case 10:
-                StoriesController.StoriesList.lambda$markAsRead$9(tLObject, tL_error);
-                break;
+            case 17:
+                // These requests have no response-side actions in the APK.
+                return;
             case 11:
-                StoriesController.StoriesList.lambda$updatePinned$15(tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new nc5((byte) 22));
                 break;
             case 12:
-                StoriesController.StoriesList.lambda$updatePinnedOrder$17(tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new nc5((byte) 21));
                 break;
             case 13:
                 TermsOfServiceView.lambda$accept$7(tLObject, tL_error);
@@ -79,9 +72,6 @@ public final /* synthetic */ class u65 implements RequestDelegate {
                 break;
             case 16:
                 TwoStepVerificationSetupActivity.lambda$createView$19(tLObject, tL_error);
-                break;
-            case 17:
-                ViewPagerFixed.TabsView.lambda$setIsEditing$5(tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 VoIPService.lambda$createGroupInstance$71(tLObject, tL_error);

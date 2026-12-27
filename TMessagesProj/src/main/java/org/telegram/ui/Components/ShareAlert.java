@@ -3636,28 +3636,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                             cell.setChecked(selectedDialogs.indexOfKey(did) >= 0, animated);
                         }
                     });
-                    horizontalListView.setOnItemClickListener((view1, position) -> {
-                        HintDialogCell cell = (HintDialogCell) view1;
-                        TLRPC.TL_topPeer peer = MediaDataController.getInstance(currentAccount).hints.get(position);
-                        TLRPC.Dialog dialog = new TLRPC.TL_dialog();
-                        TLRPC.Chat chat = null;
-                        TLRPC.User user = null;
-                        long did = 0;
-                        if (peer.peer.user_id != 0) {
-                            did = peer.peer.user_id;
-                        } else if (peer.peer.channel_id != 0) {
-                            did = -peer.peer.channel_id;
-                        } else if (peer.peer.chat_id != 0) {
-                            did = -peer.peer.chat_id;
-                        }
-                        if (cell.isBlocked()) {
-                            showPremiumBlockedToast(cell, did);
-                            return;
-                        }
-                        dialog.id = did;
-                        selectDialog(null, dialog);
-                        cell.setChecked(selectedDialogs.indexOfKey(did) >= 0, true);
-                    });
+                    horizontalListView.setOnItemClickListener(this::onHintDialogClick);
                     view = horizontalListView;
                     break;
                 }
@@ -3680,6 +3659,27 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                 }
             }
             return new RecyclerListView.Holder(view);
+        }
+
+        public void onHintDialogClick(View view, int position) {
+            HintDialogCell cell = (HintDialogCell) view;
+            TLRPC.TL_topPeer peer = MediaDataController.getInstance(currentAccount).hints.get(position);
+            TLRPC.Dialog dialog = new TLRPC.TL_dialog();
+            long did = 0;
+            if (peer.peer.user_id != 0) {
+                did = peer.peer.user_id;
+            } else if (peer.peer.channel_id != 0) {
+                did = -peer.peer.channel_id;
+            } else if (peer.peer.chat_id != 0) {
+                did = -peer.peer.chat_id;
+            }
+            if (cell.isBlocked()) {
+                showPremiumBlockedToast(cell, did);
+                return;
+            }
+            dialog.id = did;
+            selectDialog(null, dialog);
+            cell.setChecked(selectedDialogs.indexOfKey(did) >= 0, true);
         }
 
         @Override

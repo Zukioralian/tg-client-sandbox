@@ -1568,14 +1568,7 @@ public class LPhotoPaintView extends SizeNotifierFrameLayoutPhoto implements IPh
             }
             return true;
         });
-        emojiBottomSheet.whenWidgetSelected(widget -> {
-            if (widget == EmojiBottomSheet.WIDGET_PHOTO) {
-                showPhotoAlert();
-            } else if (widget == EmojiBottomSheet.WIDGET_CAPTIONS && captions != null) {
-                captions.add();
-            }
-            return true;
-        });
+        emojiBottomSheet.whenWidgetSelected(widget -> P(this, widget));
         emojiBottomSheet.setOnDismissListener(di -> {
             if (stickersSheet == emojiBottomSheet) {
                 stickersSheet = null;
@@ -1585,6 +1578,15 @@ public class LPhotoPaintView extends SizeNotifierFrameLayoutPhoto implements IPh
         });
         emojiBottomSheet.show();
         onOpenCloseStickersAlert(true);
+    }
+
+    public static Boolean P(LPhotoPaintView view, Integer widget) {
+        if (widget == EmojiBottomSheet.WIDGET_PHOTO) {
+            view.showPhotoAlert();
+        } else if (widget == EmojiBottomSheet.WIDGET_CAPTIONS && view.captions != null) {
+            view.captions.add();
+        }
+        return true;
     }
 
     private void showPhotoAlert() {

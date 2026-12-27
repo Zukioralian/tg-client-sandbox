@@ -1,9 +1,12 @@
 package org.telegram.ui.Opexgram;
 
 import android.content.SharedPreferences;
+import java.util.ArrayList;
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.UserObject;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
@@ -11,7 +14,6 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.ui.Adapters.SearchAdapterHelper;
 import org.telegram.ui.ChannelMonetizationLayout;
-import org.telegram.ui.Components.Premium.boosts.BoostRepository;
 import org.telegram.ui.GroupCallActivity;
 import org.telegram.ui.ManageLinksActivity;
 import org.telegram.ui.NewsHiddenChannelsActivity;
@@ -41,40 +43,50 @@ public final /* synthetic */ class vz implements RequestDelegate {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                BoostRepository.lambda$searchContacts$37((MessagesController) obj2, z, (Utilities.Callback) obj, tLObject, tL_error);
+                if (tLObject instanceof TLRPC.TL_contacts_found) {
+                    TLRPC.TL_contacts_found found = (TLRPC.TL_contacts_found) tLObject;
+                    ((MessagesController) obj2).putUsers(found.users, false);
+                    ArrayList<TLRPC.User> result = new ArrayList<>();
+                    for (TLRPC.User user : found.users) {
+                        if (!user.self && !UserObject.isDeleted(user) && (z || !user.bot) && !UserObject.isService(user.id)) {
+                            result.add(user);
+                        }
+                    }
+                    AndroidUtilities.runOnUIThread(new rz((Utilities.Callback) obj, result, (byte) 1));
+                }
                 break;
             case 1:
                 ((ChannelMonetizationLayout) obj2).lambda$initWithdraw$24((TwoStepVerificationActivity) obj, z, tLObject, tL_error);
                 break;
             case 2:
-                ((ChatObject.Call) obj2).lambda$loadMembers$3(z, (TL_phone.getGroupParticipants) obj, tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new b9((ChatObject.Call) obj2, z, tLObject, (TL_phone.getGroupParticipants) obj, (byte) 10));
                 break;
             case 3:
-                ((GroupCallActivity) obj2).lambda$getLink$57((TLRPC.ChatFull) obj, z, tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new b9((GroupCallActivity) obj2, tLObject, (TLRPC.ChatFull) obj, z, (byte) 16));
                 break;
             case 4:
                 ((ManageLinksActivity) obj2).lambda$loadLinks$5((TLRPC.TL_chatInviteExported) obj, z, tLObject, tL_error);
                 break;
             case 5:
-                ((MediaDataController) obj2).lambda$loadStickersByEmojiOrName$85((String) obj, z, tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new my((String) obj, (MediaDataController) obj2, tLObject, tL_error, z));
                 break;
             case 6:
-                ((MediaDataController) obj2).lambda$loadAvatarConstructor$244((SharedPreferences) obj, z, tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new b9((MediaDataController) obj2, tLObject, (SharedPreferences) obj, z, (byte) 24));
                 break;
             case 7:
-                ((MessagesController) obj2).lambda$getBlockedPeers$124(z, (TLRPC.TL_contacts_getBlocked) obj, tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new b9((MessagesController) obj2, tLObject, z, (TLRPC.TL_contacts_getBlocked) obj, (byte) 25));
                 break;
             case 8:
-                ((MessagesController) obj2).lambda$updateEmojiStatus$37(z, (Runnable) obj, tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new d7((MessagesController) obj2, z, (Runnable) obj, (byte) 23));
                 break;
             case 9:
-                ((MessagesController.CommonChatsList) obj2).lambda$load$1((int[]) obj, z, tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new b9((MessagesController.CommonChatsList) obj2, (int[]) obj, tLObject, z, (byte) 27));
                 break;
             case 10:
-                ((NewsHiddenChannelsActivity) obj2).lambda$load$1((String) obj, z, tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new b9((NewsHiddenChannelsActivity) obj2, (String) obj, tLObject, z, (byte) 29));
                 break;
             case 11:
-                ((NewsLinks) obj2).lambda$showUsernameMenu$14((Utilities.Callback2) obj, z, tLObject, tL_error);
+                AndroidUtilities.runOnUIThread(new u04((NewsLinks) obj2, tLObject, (Utilities.Callback2) obj, z, (byte) 1));
                 break;
             case 12:
                 ((PaymentFormActivity) obj2).lambda$sendSavePassword$47(z, (String) obj, tLObject, tL_error);

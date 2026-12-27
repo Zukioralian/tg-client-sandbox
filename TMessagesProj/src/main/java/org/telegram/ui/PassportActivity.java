@@ -7033,6 +7033,52 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
         return true;
     }
 
+    public static void q(PassportActivity owner, SecureDocument document, int type) {
+        owner.uploadSelectedDocument(document, type);
+    }
+
+    private void uploadSelectedDocument(SecureDocument document, int type) {
+        if (uploadingFileType == UPLOADING_TYPE_SELFIE) {
+            if (selfieDocument != null) {
+                SecureDocumentCell cell = documentsCells.remove(selfieDocument);
+                if (cell != null) {
+                    selfieLayout.removeView(cell);
+                }
+                selfieDocument = null;
+            }
+        } else if (uploadingFileType == UPLOADING_TYPE_TRANSLATION) {
+            if (translationDocuments.size() >= 20) {
+                return;
+            }
+        } else if (uploadingFileType == UPLOADING_TYPE_FRONT) {
+            if (frontDocument != null) {
+                SecureDocumentCell cell = documentsCells.remove(frontDocument);
+                if (cell != null) {
+                    frontLayout.removeView(cell);
+                }
+                frontDocument = null;
+            }
+        } else if (uploadingFileType == UPLOADING_TYPE_REVERSE) {
+            if (reverseDocument != null) {
+                SecureDocumentCell cell = documentsCells.remove(reverseDocument);
+                if (cell != null) {
+                    reverseLayout.removeView(cell);
+                }
+                reverseDocument = null;
+            }
+        } else if (uploadingFileType == UPLOADING_TYPE_DOCUMENTS) {
+            if (documents.size() >= 20) {
+                return;
+            }
+        }
+        uploadingDocuments.put(document.path, document);
+        doneItem.setEnabled(false);
+        doneItem.setAlpha(0.5f);
+        FileLoader.getInstance(currentAccount).uploadFile(document.path, false, true, ConnectionsManager.FileTypePhoto);
+        addDocumentView(document, type);
+        updateUploadText(type);
+    }
+
     private void processSelectedFiles(final ArrayList<SendMessagesHelper.SendingMediaInfo> photos) {
         if (photos.isEmpty()) {
             return;
@@ -7075,47 +7121,7 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
 
                 final SecureDocument document = delegate.saveFile(secureFile);
                 document.type = type;
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (uploadingFileType == UPLOADING_TYPE_SELFIE) {
-                        if (selfieDocument != null) {
-                            SecureDocumentCell cell = documentsCells.remove(selfieDocument);
-                            if (cell != null) {
-                                selfieLayout.removeView(cell);
-                            }
-                            selfieDocument = null;
-                        }
-                    } else if (uploadingFileType == UPLOADING_TYPE_TRANSLATION) {
-                        if (translationDocuments.size() >= 20) {
-                            return;
-                        }
-                    } else if (uploadingFileType == UPLOADING_TYPE_FRONT) {
-                        if (frontDocument != null) {
-                            SecureDocumentCell cell = documentsCells.remove(frontDocument);
-                            if (cell != null) {
-                                frontLayout.removeView(cell);
-                            }
-                            frontDocument = null;
-                        }
-                    } else if (uploadingFileType == UPLOADING_TYPE_REVERSE) {
-                        if (reverseDocument != null) {
-                            SecureDocumentCell cell = documentsCells.remove(reverseDocument);
-                            if (cell != null) {
-                                reverseLayout.removeView(cell);
-                            }
-                            reverseDocument = null;
-                        }
-                    } else if (uploadingFileType == UPLOADING_TYPE_DOCUMENTS) {
-                        if (documents.size() >= 20) {
-                            return;
-                        }
-                    }
-                    uploadingDocuments.put(document.path, document);
-                    doneItem.setEnabled(false);
-                    doneItem.setAlpha(0.5f);
-                    FileLoader.getInstance(currentAccount).uploadFile(document.path, false, true, ConnectionsManager.FileTypePhoto);
-                    addDocumentView(document, type);
-                    updateUploadText(type);
-                });
+                AndroidUtilities.runOnUIThread(() -> q(this, document, type));
 
                 if (needRecoginze && !didRecognizeSuccessfully) {
                     try {

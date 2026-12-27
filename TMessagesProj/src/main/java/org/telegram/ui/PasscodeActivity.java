@@ -304,98 +304,7 @@ public class PasscodeActivity extends BaseFragment implements NotificationCenter
                 listView.setLayoutAnimation(null);
                 frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
                 listView.setAdapter(listAdapter = new ListAdapter(context));
-                listView.setOnItemClickListener((view, position) -> {
-                    if (!view.isEnabled()) {
-                        return;
-                    }
-                    if (position == disablePasscodeRow) {
-                        AlertDialog alertDialog = new AlertDialog.Builder(getParentActivity())
-                                .setTitle(LocaleController.getString(R.string.DisablePasscode))
-                                .setMessage(LocaleController.getString(R.string.DisablePasscodeConfirmMessage))
-                                .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
-                                .setPositiveButton(LocaleController.getString(R.string.DisablePasscodeTurnOff), (dialog, which) -> PasscodeActivity.h(this, dialog, which)).create();
-                        alertDialog.show();
-                        ThemeBind.textColor((TextView)alertDialog.getButton(Dialog.BUTTON_POSITIVE), Theme.key_text_RedBold);
-                    } else if (position == changePasscodeRow) {
-                        presentFragment(new PasscodeActivity(TYPE_SETUP_CODE));
-                    } else if (position == autoLockRow) {
-                        if (getParentActivity() == null) {
-                            return;
-                        }
-                        AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                        builder.setTitle(LocaleController.getString(R.string.AutoLock));
-                        final NumberPicker numberPicker = new NumberPicker(getParentActivity());
-                        numberPicker.setMinValue(0);
-                        numberPicker.setMaxValue(4);
-                        if (SharedConfig.autoLockIn == 0) {
-                            numberPicker.setValue(0);
-                        } else if (SharedConfig.autoLockIn == 60) {
-                            numberPicker.setValue(1);
-                        } else if (SharedConfig.autoLockIn == 60 * 5) {
-                            numberPicker.setValue(2);
-                        } else if (SharedConfig.autoLockIn == 60 * 60) {
-                            numberPicker.setValue(3);
-                        } else if (SharedConfig.autoLockIn == 60 * 60 * 5) {
-                            numberPicker.setValue(4);
-                        }
-                        numberPicker.setFormatter(value -> {
-                            if (value == 0) {
-                                return LocaleController.getString(R.string.AutoLockDisabled);
-                            } else if (value == 1) {
-                                return LocaleController.formatString("AutoLockInTime", R.string.AutoLockInTime, LocaleController.formatPluralString("Minutes", 1));
-                            } else if (value == 2) {
-                                return LocaleController.formatString("AutoLockInTime", R.string.AutoLockInTime, LocaleController.formatPluralString("Minutes", 5));
-                            } else if (value == 3) {
-                                return LocaleController.formatString("AutoLockInTime", R.string.AutoLockInTime, LocaleController.formatPluralString("Hours", 1));
-                            } else if (value == 4) {
-                                return LocaleController.formatString("AutoLockInTime", R.string.AutoLockInTime, LocaleController.formatPluralString("Hours", 5));
-                            }
-                            return "";
-                        });
-                        builder.setView(numberPicker);
-                        builder.setNegativeButton(LocaleController.getString(R.string.Done), (dialog, which) -> {
-                            which = numberPicker.getValue();
-                            if (which == 0) {
-                                SharedConfig.autoLockIn = 0;
-                            } else if (which == 1) {
-                                SharedConfig.autoLockIn = 60;
-                            } else if (which == 2) {
-                                SharedConfig.autoLockIn = 60 * 5;
-                            } else if (which == 3) {
-                                SharedConfig.autoLockIn = 60 * 60;
-                            } else if (which == 4) {
-                                SharedConfig.autoLockIn = 60 * 60 * 5;
-                            }
-                            listAdapter.notifyItemChanged(position);
-                            UserConfig.getInstance(currentAccount).saveConfig(false);
-                        });
-                        showDialog(builder.create());
-                    } else if (position == fingerprintRow) {
-                        SharedConfig.useFingerprintLock = !SharedConfig.useFingerprintLock;
-                        UserConfig.getInstance(currentAccount).saveConfig(false);
-                        ((TextCheckCell) view).setChecked(SharedConfig.useFingerprintLock);
-                    } else if (position == captureRow) {
-                        SharedConfig.allowScreenCapture = !SharedConfig.allowScreenCapture;
-                        UserConfig.getInstance(currentAccount).saveConfig(false);
-                        ((TextCheckCell) view).setChecked(SharedConfig.allowScreenCapture);
-                        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetPasscode, false);
-                        if (!SharedConfig.allowScreenCapture) {
-                            AlertsCreator.showSimpleAlert(PasscodeActivity.this, LocaleController.getString(R.string.ScreenCaptureAlert));
-                        }
-                    } else if (position == walletPasscodeRow) {
-                        final GramWallet wallet = GramWallet.getInstance(currentAccount);
-                        wallet.setNeedsPasscode(!wallet.needsPasscode());
-                        UserConfig.getInstance(currentAccount).saveConfig(false);
-                        ((TextCheckCell) view).setChecked(wallet.needsPasscode());
-                    } else if (position == walletFingerprintRow) {
-                        final GramWallet wallet = GramWallet.getInstance(currentAccount);
-                        final boolean isLocked = wallet.needsFingerprint();
-                        wallet.setNeedsFingerprint(!isLocked, success -> {
-                            if (!success) return;
-                            ((TextCheckCell) view).setChecked(!isLocked);
-                        });
-                    }
-                });
+                listView.setOnItemClickListener(this::onPasscodeSettingClick);
                 break;
             }
             case TYPE_SETUP_CODE:
@@ -729,12 +638,7 @@ public class PasscodeActivity extends BaseFragment implements NotificationCenter
         } else {
             ValueAnimator animator = ValueAnimator.ofFloat(visible ? 0 : 1, visible ? 1 : 0).setDuration(150);
             animator.setInterpolator(visible ? CubicBezierInterpolator.DEFAULT : Easings.easeInOutQuad);
-            animator.addUpdateListener(animation -> {
-                float val = (float) animation.getAnimatedValue();
-                keyboardView.setAlpha(val);
-                keyboardView.setTranslationY((1f - val) * dp(CustomPhoneKeyboardView.KEYBOARD_HEIGHT_DP) * 0.75f);
-                fragmentView.requestLayout();
-            });
+            animator.addUpdateListener(animation -> PasscodeActivity.n(this, animation));
             animator.addListener(new AnimatorListenerAdapter() {
                 @Override
                 public void onAnimationStart(Animator animation) {
@@ -1431,7 +1335,107 @@ public class PasscodeActivity extends BaseFragment implements NotificationCenter
     }
 
 
-public static void j(org.telegram.ui.PasscodeActivity p0, android.view.View p1, int p2) {
-        p0.lambda$createView$6(p1, p2);
+    public static void j(PasscodeActivity activity, View view, int position) {
+        activity.onPasscodeSettingClick(view, position);
+    }
+
+    public static void n(PasscodeActivity activity, ValueAnimator animation) {
+        float val = (float) animation.getAnimatedValue();
+        activity.keyboardView.setAlpha(val);
+        activity.keyboardView.setTranslationY((1f - val) * AndroidUtilities.dp(CustomPhoneKeyboardView.KEYBOARD_HEIGHT_DP) * 0.75f);
+        activity.fragmentView.requestLayout();
+    }
+
+    private void onPasscodeSettingClick(View view, int position) {
+        if (!view.isEnabled()) {
+            return;
+        }
+        if (position == disablePasscodeRow) {
+            AlertDialog alertDialog = new AlertDialog.Builder(getParentActivity())
+                    .setTitle(LocaleController.getString(R.string.DisablePasscode))
+                    .setMessage(LocaleController.getString(R.string.DisablePasscodeConfirmMessage))
+                    .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
+                    .setPositiveButton(LocaleController.getString(R.string.DisablePasscodeTurnOff), (dialog, which) -> PasscodeActivity.h(this, dialog, which)).create();
+            alertDialog.show();
+            ThemeBind.textColor((TextView)alertDialog.getButton(Dialog.BUTTON_POSITIVE), Theme.key_text_RedBold);
+        } else if (position == changePasscodeRow) {
+            presentFragment(new PasscodeActivity(TYPE_SETUP_CODE));
+        } else if (position == autoLockRow) {
+            if (getParentActivity() == null) {
+                return;
+            }
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setTitle(LocaleController.getString(R.string.AutoLock));
+            final NumberPicker numberPicker = new NumberPicker(getParentActivity());
+            numberPicker.setMinValue(0);
+            numberPicker.setMaxValue(4);
+            if (SharedConfig.autoLockIn == 0) {
+                numberPicker.setValue(0);
+            } else if (SharedConfig.autoLockIn == 60) {
+                numberPicker.setValue(1);
+            } else if (SharedConfig.autoLockIn == 60 * 5) {
+                numberPicker.setValue(2);
+            } else if (SharedConfig.autoLockIn == 60 * 60) {
+                numberPicker.setValue(3);
+            } else if (SharedConfig.autoLockIn == 60 * 60 * 5) {
+                numberPicker.setValue(4);
+            }
+            numberPicker.setFormatter(value -> {
+                if (value == 0) {
+                    return LocaleController.getString(R.string.AutoLockDisabled);
+                } else if (value == 1) {
+                    return LocaleController.formatString("AutoLockInTime", R.string.AutoLockInTime, LocaleController.formatPluralString("Minutes", 1));
+                } else if (value == 2) {
+                    return LocaleController.formatString("AutoLockInTime", R.string.AutoLockInTime, LocaleController.formatPluralString("Minutes", 5));
+                } else if (value == 3) {
+                    return LocaleController.formatString("AutoLockInTime", R.string.AutoLockInTime, LocaleController.formatPluralString("Hours", 1));
+                } else if (value == 4) {
+                    return LocaleController.formatString("AutoLockInTime", R.string.AutoLockInTime, LocaleController.formatPluralString("Hours", 5));
+                }
+                return "";
+            });
+            builder.setView(numberPicker);
+            builder.setNegativeButton(LocaleController.getString(R.string.Done), (dialog, which) -> {
+                which = numberPicker.getValue();
+                if (which == 0) {
+                    SharedConfig.autoLockIn = 0;
+                } else if (which == 1) {
+                    SharedConfig.autoLockIn = 60;
+                } else if (which == 2) {
+                    SharedConfig.autoLockIn = 60 * 5;
+                } else if (which == 3) {
+                    SharedConfig.autoLockIn = 60 * 60;
+                } else if (which == 4) {
+                    SharedConfig.autoLockIn = 60 * 60 * 5;
+                }
+                listAdapter.notifyItemChanged(position);
+                UserConfig.getInstance(currentAccount).saveConfig(false);
+            });
+            showDialog(builder.create());
+        } else if (position == fingerprintRow) {
+            SharedConfig.useFingerprintLock = !SharedConfig.useFingerprintLock;
+            UserConfig.getInstance(currentAccount).saveConfig(false);
+            ((TextCheckCell) view).setChecked(SharedConfig.useFingerprintLock);
+        } else if (position == captureRow) {
+            SharedConfig.allowScreenCapture = !SharedConfig.allowScreenCapture;
+            UserConfig.getInstance(currentAccount).saveConfig(false);
+            ((TextCheckCell) view).setChecked(SharedConfig.allowScreenCapture);
+            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetPasscode, false);
+            if (!SharedConfig.allowScreenCapture) {
+                AlertsCreator.showSimpleAlert(PasscodeActivity.this, LocaleController.getString(R.string.ScreenCaptureAlert));
+            }
+        } else if (position == walletPasscodeRow) {
+            final GramWallet wallet = GramWallet.getInstance(currentAccount);
+            wallet.setNeedsPasscode(!wallet.needsPasscode());
+            UserConfig.getInstance(currentAccount).saveConfig(false);
+            ((TextCheckCell) view).setChecked(wallet.needsPasscode());
+        } else if (position == walletFingerprintRow) {
+            final GramWallet wallet = GramWallet.getInstance(currentAccount);
+            final boolean isLocked = wallet.needsFingerprint();
+            wallet.setNeedsFingerprint(!isLocked, success -> {
+                if (!success) return;
+                ((TextCheckCell) view).setChecked(!isLocked);
+            });
+        }
     }
 }

@@ -740,6 +740,13 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
     private boolean tabsShown;
     private int tabsPosition = -1;
 
+    public static void showSimpleHeaderFragment(BaseFragment lastFragment, BaseFragment fragment) {
+        final BaseFragment.BottomSheetParams params = new BaseFragment.BottomSheetParams();
+        params.transitionFromLeft = true;
+        params.allowNestedScroll = false;
+        lastFragment.showAsSheet(fragment, params);
+    }
+
     /**
      * The glass header of the simple screens instead of the sheet's bar. It moves with the sheet's top and stays at the
      * top of the screen; its title shows as the list's title goes under it. The balance is a glass pill in it, the tabs
@@ -824,12 +831,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
             final BaseFragment lastFragment = LaunchActivity.getLastFragment();
             if (lastFragment == null) return;
             final org.telegram.ui.Components.ItemOptions options = org.telegram.ui.Components.ItemOptions.makeOptions(container, resourcesProvider, balanceView);
-            balanceView.open(options, fragment -> {
-                final BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
-                bottomSheetParams.transitionFromLeft = true;
-                bottomSheetParams.allowNestedScroll = false;
-                lastFragment.showAsSheet(fragment, bottomSheetParams);
-            }, () -> {
+            balanceView.open(options, fragment -> showSimpleHeaderFragment(lastFragment, fragment), () -> {
                 if (balanceMenuHost == null) {
                     balanceMenuHost = new GlassPillMenuHost(getSimpleMenuGlass(), BlurredBackgroundProviderImpl.simpleActionBar(resourcesProvider), resourcesProvider, dp(ResaleGiftsFragment.BalancePill.GLASS_PADDING_DP));
                 }

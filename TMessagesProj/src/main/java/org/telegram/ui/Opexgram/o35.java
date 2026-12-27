@@ -18,4 +18,9 @@ public final /* synthetic */ class o35 implements AlertDialog.OnButtonClickListe
     public final void onClick(AlertDialog alertDialog, int i) {
         this.a.lambda$createView$0(this.b, alertDialog, i);
     }
+
+    @Override
+    public void didSelectValues(int time, int minute) {
+        this.a.lambda$createView$4(this.b, time, minute);
+    }
 }

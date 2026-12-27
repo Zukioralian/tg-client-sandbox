@@ -1,18 +1,21 @@
 package org.telegram.ui.Opexgram;
+
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
 import android.view.View;
+import org.telegram.messenger.FileLog;
 import org.telegram.messenger.MediaController;
-import org.telegram.ui.Components.Premium.PremiumNotAvailableBottomSheet;
-import org.telegram.ui.Components.voip.VoIPHelper;
+import org.telegram.ui.Cells.CheckBoxCell;
 import org.telegram.ui.Components.voip.VoIPPiPView;
 import org.telegram.ui.Gifts.OnchainOfferSheet;
 import org.telegram.ui.Gifts.OnchainSellPriceSheet;
 import org.telegram.ui.MainTabsActivity;
+import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Stars.StarGiftPreviewSheet;
 import org.telegram.ui.Stars.StarGiftSheet;
 import org.telegram.ui.StatisticActivity;
-import org.telegram.ui.Stories.recorder.PaintView;
 import org.telegram.ui.Wallet.ProfileWalletCardDialog;
 import org.webrtc.PeerConnectionFactory;
 
@@ -45,16 +48,16 @@ public final /* synthetic */ class n53 implements View.OnClickListener {
                 OnchainSellPriceSheet.lambda$new$1(view);
                 break;
             case 4:
-                PaintView.g0(view);
+                PhotoViewer.getInstance().zoomOut();
                 break;
             case 5:
-                PremiumNotAvailableBottomSheet.k0(view);
+                openUrl(view, "https://play.google.com/store/apps/details?id=org.telegram.messenger");
                 break;
             case 6:
                 PremiumPreviewFragment.r(view);
                 break;
             case 7:
-                ProfileActivity.E(view);
+                openUrl(view, "https://fragment.com");
                 break;
             case 8:
                 ProfileWalletCardDialog.lambda$new$5(view);
@@ -84,11 +87,20 @@ public final /* synthetic */ class n53 implements View.OnClickListener {
                 StatisticActivity.q(view);
                 break;
             case 17:
-                VoIPHelper.q(view);
+                CheckBoxCell checkBox = (CheckBoxCell) view;
+                checkBox.setChecked(!checkBox.isChecked(), true);
                 break;
             default:
                 VoIPPiPView.lambda$new$1(view);
                 break;
+        }
+    }
+
+    private static void openUrl(View view, String url) {
+        try {
+            view.getContext().startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (ActivityNotFoundException e) {
+            FileLog.e(e);
         }
     }
 }

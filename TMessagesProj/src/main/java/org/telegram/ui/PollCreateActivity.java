@@ -703,101 +703,7 @@ public class PollCreateActivity extends BaseFragment implements NotificationCent
         itemTouchHelper.attachToRecyclerView(listView);
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT));
         listView.setAdapter(listAdapter);
-        listView.setOnItemClickListener((view, position) -> {
-            if (position == addAnswerRow) {
-                addNewField();
-            } else if (view instanceof TextCheckCell) {
-                TextCheckCell cell = (TextCheckCell) view;
-                boolean checked;
-                boolean wasChecksBefore = quizPoll;
-                if (suggestEmojiPanel != null) {
-                    suggestEmojiPanel.forceClose();
-                }
-                if (onlyAdding) {
-                    AndroidUtilities.shakeViewSpring(cell, shiftDp = -shiftDp);
-                    BotWebViewVibrationEffect.APP_ERROR.vibrate();
-                    return;
-                }
-                if (position == anonymousRow) {
-                    checked = anonymousPoll = !anonymousPoll;
-                } else if (position == allowAddingRow) {
-                    checked = allowAdding = !allowAdding;
-                } else if (position == allowMarkingRow) {
-                    checked = allowMarking = !allowMarking;
-                    int prevAddingRow = allowAddingRow;
-                    updateRows();
-                    if (allowAddingRow >= 0 && prevAddingRow < 0) {
-                        listAdapter.notifyItemInserted(allowAddingRow);
-                    } else if (prevAddingRow >= 0 && allowAddingRow < 0) {
-                        listAdapter.notifyItemRemoved(prevAddingRow);
-                    }
-                } else if (position == multipleRow) {
-                    checked = multipleChoise = !multipleChoise;
-                    if (multipleChoise && quizPoll) {
-                        int prevSolutionRow = solutionRow;
-                        quizPoll = false;
-                        updateRows();
-                        RecyclerView.ViewHolder holder = listView.findViewHolderForAdapterPosition(quizRow);
-                        if (holder != null) {
-                            ((TextCheckCell) holder.itemView).setChecked(false);
-                        } else {
-                            listAdapter.notifyItemChanged(quizRow);
-                        }
-                        listAdapter.notifyItemRangeRemoved(prevSolutionRow, 2);
-                    }
-                } else {
-                    if (quizOnly != 0) {
-                        return;
-                    }
-                    checked = quizPoll = !quizPoll;
-                    int prevSolutionRow = solutionRow;
-                    updateRows();
-                    if (quizPoll) {
-                        listAdapter.notifyItemRangeInserted(solutionRow, 2);
-                    } else {
-                        listAdapter.notifyItemRangeRemoved(prevSolutionRow, 2);
-                    }
-                    if (quizPoll && multipleChoise) {
-                        multipleChoise = false;
-                        RecyclerView.ViewHolder holder = listView.findViewHolderForAdapterPosition(multipleRow);
-                        if (holder != null) {
-                            ((TextCheckCell) holder.itemView).setChecked(false);
-                        } else {
-                            listAdapter.notifyItemChanged(multipleRow);
-                        }
-                    }
-                    if (quizPoll) {
-                        boolean was = false;
-                        for (int a = 0; a < answersChecks.length; a++) {
-                            if (was) {
-                                answersChecks[a] = false;
-                            } else if (answersChecks[a]) {
-                                was = true;
-                            }
-                        }
-                    }
-                }
-                if (hintShowed && !quizPoll) {
-                int count = listView.getChildCount();
-                    hintView.hide();
-                }
-                for (int a = answerStartRow; a < answerStartRow + answersCount; a++) {
-                    RecyclerView.ViewHolder holder = listView.findViewHolderForAdapterPosition(a);
-                    if (holder != null && holder.itemView instanceof PollEditTextCell) {
-                        PollEditTextCell pollEditTextCell = (PollEditTextCell) holder.itemView;
-                        pollEditTextCell.setShowCheckBox(quizPoll, true);
-                        pollEditTextCell.setChecked(answersChecks[a - answerStartRow], wasChecksBefore);
-                        if (pollEditTextCell.getTop() > AndroidUtilities.dp(40) && position == quizRow && !hintShowed) {
-                            hintView.showForView(pollEditTextCell.getCheckBox(), true);
-                            hintShowed = true;
-                        }
-                    }
-                }
-
-                cell.setChecked(checked);
-                checkDoneButton();
-            }
-        });
+        listView.setOnItemClickListener(this::onPollItemClick);
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
@@ -2223,7 +2129,103 @@ public class PollCreateActivity extends BaseFragment implements NotificationCent
     }
 
 
-public static void g(org.telegram.ui.PollCreateActivity p0, android.view.View p1, int p2) {
-        p0.lambda$createView$1(p1, p2);
+    public static void g(PollCreateActivity activity, View view, int position) {
+        activity.onPollItemClick(view, position);
+    }
+
+    private void onPollItemClick(View view, int position) {
+        if (position == addAnswerRow) {
+            addNewField();
+        } else if (view instanceof TextCheckCell) {
+            TextCheckCell cell = (TextCheckCell) view;
+            boolean checked;
+            boolean wasChecksBefore = quizPoll;
+            if (suggestEmojiPanel != null) {
+                suggestEmojiPanel.forceClose();
+            }
+            if (onlyAdding) {
+                AndroidUtilities.shakeViewSpring(cell, shiftDp = -shiftDp);
+                BotWebViewVibrationEffect.APP_ERROR.vibrate();
+                return;
+            }
+            if (position == anonymousRow) {
+                checked = anonymousPoll = !anonymousPoll;
+            } else if (position == allowAddingRow) {
+                checked = allowAdding = !allowAdding;
+            } else if (position == allowMarkingRow) {
+                checked = allowMarking = !allowMarking;
+                int prevAddingRow = allowAddingRow;
+                updateRows();
+                if (allowAddingRow >= 0 && prevAddingRow < 0) {
+                    listAdapter.notifyItemInserted(allowAddingRow);
+                } else if (prevAddingRow >= 0 && allowAddingRow < 0) {
+                    listAdapter.notifyItemRemoved(prevAddingRow);
+                }
+            } else if (position == multipleRow) {
+                checked = multipleChoise = !multipleChoise;
+                if (multipleChoise && quizPoll) {
+                    int prevSolutionRow = solutionRow;
+                    quizPoll = false;
+                    updateRows();
+                    RecyclerView.ViewHolder holder = listView.findViewHolderForAdapterPosition(quizRow);
+                    if (holder != null) {
+                        ((TextCheckCell) holder.itemView).setChecked(false);
+                    } else {
+                        listAdapter.notifyItemChanged(quizRow);
+                    }
+                    listAdapter.notifyItemRangeRemoved(prevSolutionRow, 2);
+                }
+            } else {
+                if (quizOnly != 0) {
+                    return;
+                }
+                checked = quizPoll = !quizPoll;
+                int prevSolutionRow = solutionRow;
+                updateRows();
+                if (quizPoll) {
+                    listAdapter.notifyItemRangeInserted(solutionRow, 2);
+                } else {
+                    listAdapter.notifyItemRangeRemoved(prevSolutionRow, 2);
+                }
+                if (quizPoll && multipleChoise) {
+                    multipleChoise = false;
+                    RecyclerView.ViewHolder holder = listView.findViewHolderForAdapterPosition(multipleRow);
+                    if (holder != null) {
+                        ((TextCheckCell) holder.itemView).setChecked(false);
+                    } else {
+                        listAdapter.notifyItemChanged(multipleRow);
+                    }
+                }
+                if (quizPoll) {
+                    boolean was = false;
+                    for (int a = 0; a < answersChecks.length; a++) {
+                        if (was) {
+                            answersChecks[a] = false;
+                        } else if (answersChecks[a]) {
+                            was = true;
+                        }
+                    }
+                }
+            }
+            if (hintShowed && !quizPoll) {
+                int count = listView.getChildCount();
+                hintView.hide();
+            }
+            for (int a = answerStartRow; a < answerStartRow + answersCount; a++) {
+                RecyclerView.ViewHolder holder = listView.findViewHolderForAdapterPosition(a);
+                if (holder != null && holder.itemView instanceof PollEditTextCell) {
+                    PollEditTextCell pollEditTextCell = (PollEditTextCell) holder.itemView;
+                    pollEditTextCell.setShowCheckBox(quizPoll, true);
+                    pollEditTextCell.setChecked(answersChecks[a - answerStartRow], wasChecksBefore);
+                    if (pollEditTextCell.getTop() > AndroidUtilities.dp(40) && position == quizRow && !hintShowed) {
+                        hintView.showForView(pollEditTextCell.getCheckBox(), true);
+                        hintShowed = true;
+                    }
+                }
+            }
+
+            cell.setChecked(checked);
+            checkDoneButton();
+        }
     }
 }

@@ -369,6 +369,10 @@ public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements
     }
 
     private MessageObject playingAudio;
+    public static boolean o0(SelectAudioAlert layout, MessageObject messageObject) {
+        return layout.needPlayMessage(messageObject);
+    }
+
     private boolean needPlayMessage(MessageObject messageObject) {
         playingAudio = messageObject;
         ArrayList<MessageObject> arrayList = new ArrayList<>();
@@ -521,28 +525,30 @@ public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements
             req.offset_id = 0;
             req.offset_peer = new TLRPC.TL_inputPeerEmpty();
         }
-        loadingSharedAudioRequestId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-            willLoadSharedAudio = false;
-            loadingSharedAudio = false;
-            if (res instanceof TLRPC.messages_Messages) {
-                final TLRPC.messages_Messages r = (TLRPC.messages_Messages) res;
-                MessagesController.getInstance(currentAccount).putUsers(r.users, false);
-                MessagesController.getInstance(currentAccount).putChats(r.chats, false);
+        loadingSharedAudioRequestId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> applySharedAudioResults(res)));
 
-                for (final TLRPC.Message message : r.messages) {
-                    final MessageObject messageObject = new MessageObject(currentAccount, message, false, true);
-                    sharedAudio.add(messageObject);
-                }
+        adapter.update(true);
+    }
 
-                sharedAudioHasMore = r instanceof TLRPC.TL_messages_messagesSlice && sharedAudio.size() < r.count;
-                nextSearchRate = r.next_rate;
-            } else {
-                sharedAudioHasMore = false;
-                nextSearchRate = 0;
+    public void applySharedAudioResults(TLObject res) {
+        willLoadSharedAudio = false;
+        loadingSharedAudio = false;
+        if (res instanceof TLRPC.messages_Messages) {
+            final TLRPC.messages_Messages r = (TLRPC.messages_Messages) res;
+            MessagesController.getInstance(currentAccount).putUsers(r.users, false);
+            MessagesController.getInstance(currentAccount).putChats(r.chats, false);
+
+            for (final TLRPC.Message message : r.messages) {
+                final MessageObject messageObject = new MessageObject(currentAccount, message, false, true);
+                sharedAudio.add(messageObject);
             }
-            adapter.update(true);
-        }));
 
+            sharedAudioHasMore = r instanceof TLRPC.TL_messages_messagesSlice && sharedAudio.size() < r.count;
+            nextSearchRate = r.next_rate;
+        } else {
+            sharedAudioHasMore = false;
+            nextSearchRate = 0;
+        }
         adapter.update(true);
     }
 
@@ -717,11 +723,7 @@ public class SelectAudioAlert extends BottomSheetWithRecyclerListView implements
             } catch (Exception e) {
                 FileLog.e(e);
             }
-            AndroidUtilities.runOnUIThread(() -> {
-                loadingLocalAudio = false;
-                localAudio.addAll(newAudioEntries);
-                adapter.update(true);
-            });
+            AndroidUtilities.runOnUIThread(() -> applyLocalAudioResults(newAudioEntries));
         });
     }
 
@@ -797,5 +799,11 @@ public static void l0(org.telegram.ui.Stories.recorder.SelectAudioAlert p0, org.
 
     public /* synthetic */ void lambda$loadSharedAudio$4(TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dl5(this, tLObject, (byte) 4));
+    }
+
+    public void applyLocalAudioResults(ArrayList<MessageObject> newAudioEntries) {
+        loadingLocalAudio = false;
+        localAudio.addAll(newAudioEntries);
+        adapter.update(true);
     }
 }

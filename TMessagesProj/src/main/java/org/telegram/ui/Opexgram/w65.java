@@ -6,7 +6,6 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.messenger.MessagesStorage;
 import org.telegram.messenger.SavedMessagesController;
-import org.telegram.messenger.Utilities.Callback;
 import org.telegram.messenger.ringtone.RingtoneDataStore;
 import org.telegram.messenger.ringtone.RingtoneUploader;
 import org.telegram.messenger.voip.Instance;
@@ -54,10 +53,10 @@ public final /* synthetic */ class w65 implements Runnable {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                QuickRepliesController.b((QuickRepliesController) obj2, (MessagesStorage) obj);
+                ((QuickRepliesController) obj2).writeRepliesToCache((MessagesStorage) obj);
                 break;
             case 1:
-                QuickRepliesController.w((QuickRepliesController) obj2, (TL_update.TL_updateQuickReplies) obj);
+                ((QuickRepliesController) obj2).applyQuickReplies((TL_update.TL_updateQuickReplies) obj);
                 break;
             case 2:
                 ((QuickShareSelectorOverlayLayout) obj2).lambda$open$0((String) obj);
@@ -75,16 +74,16 @@ public final /* synthetic */ class w65 implements Runnable {
                 ((RenderView) obj2).lambda$performInContext$3((Runnable) obj);
                 break;
             case Instance.NET_TYPE_ETHERNET /* 7 */:
-                ReportBottomSheet.o0((View[]) obj2, (TLRPC.TL_reportResultChooseOption) obj);
+                ReportBottomSheet.applyReportOption((View[]) obj2, (TLRPC.TL_reportResultChooseOption) obj);
                 break;
             case 8:
-                ReportBottomSheet.t0((View[]) obj2, (TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) obj);
+                ReportBottomSheet.applyReportOption((View[]) obj2, (TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) obj);
                 break;
             case Instance.NET_TYPE_OTHER_LOW_SPEED /* 9 */:
-                ReportBottomSheet.z0((View[]) obj2, (TLRPC.TL_reportResultAddComment) obj);
+                ReportBottomSheet.applyReportOption((View[]) obj2, (TLRPC.TL_reportResultAddComment) obj);
                 break;
             case 10:
-                ResaleGiftsFragment.BalancePill.b((ResaleGiftsFragment.BalancePill) obj2, (Utilities.Callback) obj);
+                ((ResaleGiftsFragment.BalancePill) obj2).openGrams((Utilities.Callback) obj);
                 break;
             case 11:
                 ((eh) obj2).f((Typeface) obj);
@@ -96,22 +95,22 @@ public final /* synthetic */ class w65 implements Runnable {
                 ((RichAIComposeSheet) obj2).lambda$onButtonClick$3((TLObject) obj);
                 break;
             case VoIPService.STATE_REQUESTING /* 14 */:
-                RichEditorListView.P0((RichEditorListView) obj2, (Uri) obj);
+                ((RichEditorListView) obj2).resolveDocumentUri((Uri) obj);
                 break;
             case VoIPService.STATE_WAITING_INCOMING /* 15 */:
-                RichEditorListView.y1((RichEditorListView) obj2, (String) obj);
+                ((RichEditorListView) obj2).attachDocument((String) obj);
                 break;
             case 16:
-                RichEditorListView.M0((RichEditorListView) obj2, (RichEditorHistory.FocusState) obj);
+                ((RichEditorListView) obj2).focusFromHistory((RichEditorHistory.FocusState) obj);
                 break;
             case VoIPService.STATE_BUSY /* 17 */:
-                RichMediaUploader.d((RichMediaUploader) obj2, (TLObject) obj);
+                ((RichMediaUploader) obj2).handleUploadResponse((TLObject) obj);
                 break;
             case 18:
-                RichMediaUploader.a((RichMediaUploader) obj2, (String) obj);
+                ((RichMediaUploader) obj2).beginUpload((String) obj);
                 break;
             case 19:
-                RichTableCell.d((RichTableCell) obj2, (TL_iv.pageTableCell) obj);
+                ((RichTableCell) obj2).focusAnchor((TL_iv.pageTableCell) obj);
                 break;
             case 20:
                 ((RingtoneDataStore) obj2).lambda$loadUserRingtones$1((TLObject) obj);
@@ -126,7 +125,7 @@ public final /* synthetic */ class w65 implements Runnable {
                 ((RingtoneUploader) obj2).lambda$error$2((TLRPC.TL_error) obj);
                 break;
             case 24:
-                RoundVideoRecorder.f((RoundVideoRecorder) obj2, (RoundView) obj);
+                ((RoundVideoRecorder) obj2).animateHideTo((RoundView) obj);
                 break;
             case 25:
                 ((RtcLivePlayer) obj2).lambda$startBroadcastListenerSession$9((NativeInstance) obj);
@@ -135,7 +134,7 @@ public final /* synthetic */ class w65 implements Runnable {
                 ((RtcLivePlayer) obj2).lambda$setWatchedEndpoint$11((String) obj);
                 break;
             case 27:
-                RtmpLivePlayer.t((RtmpLivePlayer) obj2, (TLRPC.TL_error) obj);
+                ((RtmpLivePlayer) obj2).handleJoinFailure((TLRPC.TL_error) obj);
                 break;
             case 28:
                 SavedMessagesController.h((SavedMessagesController) obj2, (MessagesStorage) obj);

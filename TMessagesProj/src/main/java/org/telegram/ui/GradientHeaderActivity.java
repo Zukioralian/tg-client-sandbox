@@ -99,6 +99,12 @@ public abstract class GradientHeaderActivity extends BaseFragment {
     private final Paint headerBgPaint = new Paint();
     private int minusHeaderHeight;
 
+    public static Boolean e(GradientHeaderActivity activity, View view) {
+        if (view.getParent() != activity.listView) return false;
+        final RecyclerView.ViewHolder viewHolder = activity.listView.getChildViewHolder(view);
+        return !UniversalAdapter.isShadow(viewHolder.getItemViewType());
+    }
+
     public void setMinusHeaderHeight(int h) {
         minusHeaderHeight = h;
     }
@@ -181,11 +187,7 @@ public abstract class GradientHeaderActivity extends BaseFragment {
         final RecyclerView.Adapter adapter = createAdapter();
         listView.setAdapter(adapter);
         if (adapter instanceof UniversalAdapter) {
-            listView.setSections(view -> {
-                if (view.getParent() != listView) return false;
-                final RecyclerView.ViewHolder viewHolder = listView.getChildViewHolder(view);
-                return !UniversalAdapter.isShadow(viewHolder.getItemViewType());
-            }, dp(12), dp(16), true);
+            listView.setSections(view -> e(this, view), dp(12), dp(16), true);
         } else {
             listView.setSections(true);
         }

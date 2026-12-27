@@ -11,6 +11,7 @@ import org.telegram.tgnet.tl.TL_toncenter;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.spoilers.SpoilersTextView;
 import org.telegram.ui.Gifts.GiftRecipientSheet;
 import org.telegram.ui.OAuthSheet;
@@ -77,7 +78,21 @@ public final /* synthetic */ class q92 implements Utilities.Callback2 {
                 ((StarGiftSheet) obj5).lambda$openCrafting$5((Utilities.Callback2) obj6, (ArrayList) obj3, (Runnable) obj4, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 10:
-                ((StarGiftSheet) obj5).lambda$depositWalletGift$191((Browser.Progress) obj6, (GiftRecipientSheet) obj3, (e06) obj4, (TL_stars.starGiftDepositPayload) obj, (TLRPC.TL_error) obj2);
+                StarGiftSheet giftSheet = (StarGiftSheet) obj5;
+                Browser.Progress progress = (Browser.Progress) obj6;
+                GiftRecipientSheet recipientSheet = (GiftRecipientSheet) obj3;
+                Utilities.Callback callback = (Utilities.Callback) obj4;
+                TL_stars.starGiftDepositPayload payload = (TL_stars.starGiftDepositPayload) obj;
+                TLRPC.TL_error error = (TLRPC.TL_error) obj2;
+                if (payload == null) {
+                    progress.end();
+                    BulletinFactory factory = recipientSheet != null
+                            ? BulletinFactory.of(recipientSheet.container, giftSheet.resourcesProvider)
+                            : giftSheet.getBulletinFactory();
+                    factory.showForError(error);
+                } else {
+                    callback.run(payload);
+                }
                 break;
             case 11:
                 WalletActivity.lambda$createTransactionSheetContent$61((boolean[]) obj5, (NewBottomSheet[]) obj6, (Theme.ResourcesProvider) obj3, (SpoilersTextView) obj4, (String) obj, (String) obj2);

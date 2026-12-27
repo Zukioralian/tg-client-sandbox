@@ -141,7 +141,6 @@ import org.telegram.ui.Opexgram.v84;
 import org.telegram.ui.Opexgram.w;
 import org.telegram.ui.Opexgram.w15;
 import org.telegram.ui.Opexgram.w35;
-import org.telegram.ui.Opexgram.w65;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.wv4;
 import org.telegram.ui.Opexgram.yc1;
@@ -2125,7 +2124,7 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
             final long gramsNano = lastEarningsNano + lastWalletNano;
             // the Grams open the wallet: Fragment lots are paid from it, the Earnings are moved there
             final Runnable openStars = () -> present.run(new StarsIntroActivity());
-            final Runnable openGrams = () -> present.run(withWallet() ? new org.telegram.ui.Wallet.WalletActivity() : new org.telegram.ui.TON.TONIntroActivity());
+            final Runnable openGrams = () -> openGrams(present);
             if (lastBalance > 0 && gramsNano > 0) {
                 options.add(R.drawable.settings_stars, getString(R.string.Gift2BalanceStars), LocaleController.formatNumber(lastBalance, ' '), openStars);
                 options.add(R.drawable.menu_gram_24, getString(R.string.Gift2BalanceGrams), formatGrams(gramsNano), openGrams);
@@ -2136,6 +2135,10 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
                 // no balance at all: the Stars, where they are bought
                 openStars.run();
             }
+        }
+
+        public void openGrams(Utilities.Callback<BaseFragment> present) {
+            present.run(withWallet() ? new org.telegram.ui.Wallet.WalletActivity() : new org.telegram.ui.TON.TONIntroActivity());
         }
 
         private static CharSequence formatGrams(long nano) {

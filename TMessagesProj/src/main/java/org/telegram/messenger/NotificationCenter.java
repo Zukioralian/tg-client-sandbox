@@ -615,7 +615,11 @@ public class NotificationCenter {
     }
 
     public void postNotificationNameOnUIThread(final int id, final Object... args) {
-        AndroidUtilities.runOnUIThread(() -> postNotificationName(id, args));
+        AndroidUtilities.runOnUIThread(new ua3(this, id, args, (byte) 15));
+    }
+
+    public static void c(NotificationCenter center, int id, Object[] args) {
+        center.lambda$postNotificationNameOnUIThread$1(id, args);
     }
 
     public void lambda$postNotificationNameOnUIThread$1(int i, Object... objArr) {
@@ -1076,7 +1080,7 @@ public class NotificationCenter {
 
     public Runnable listen(View view, final int id, final Utilities.Callback<Object[]> callback) {
         if (view == null || callback == null) {
-            return () -> {};
+            return NotificationCenter::h;
         }
         final NotificationCenterDelegate delegate = (_id, account, args) -> {
             if (_id == id) {
@@ -1300,11 +1304,7 @@ public class NotificationCenter {
 
 
 
-public static void h() {
-        org.telegram.messenger.NotificationCenter.lambda$listen$3();
-    }
-
-
-    public static /* synthetic */ void lambda$listen$3() {
+    // Unsubscribe action when listen() did not register an observer.
+    public static void h() {
     }
 }

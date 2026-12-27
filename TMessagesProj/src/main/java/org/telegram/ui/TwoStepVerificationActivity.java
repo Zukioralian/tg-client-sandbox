@@ -383,39 +383,7 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         listView.setVerticalScrollBarEnabled(false);
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         listView.setAdapter(listAdapter = new ListAdapter(context));
-        listView.setOnItemClickListener((view, position) -> {
-            if (position == setPasswordRow || position == changePasswordRow) {
-                TwoStepVerificationSetupActivity fragment = new TwoStepVerificationSetupActivity(currentAccount, TwoStepVerificationSetupActivity.TYPE_CREATE_PASSWORD_STEP_1, currentPassword);
-                fragment.addFragmentToClose(this);
-                fragment.setCurrentPasswordParams(currentPasswordHash, currentSecretId, currentSecret, false);
-                presentFragment(fragment);
-            } else if (position == setRecoveryEmailRow || position == changeRecoveryEmailRow) {
-                TwoStepVerificationSetupActivity fragment = new TwoStepVerificationSetupActivity(currentAccount, TwoStepVerificationSetupActivity.TYPE_ENTER_EMAIL, currentPassword);
-                fragment.addFragmentToClose(this);
-                fragment.setCurrentPasswordParams(currentPasswordHash, currentSecretId, currentSecret, true);
-                presentFragment(fragment);
-            } else if (position == turnPasswordOffRow) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-
-                String text = getString(R.string.TurnPasswordOffQuestion);
-                if (currentPassword.has_secure_values) {
-                    text += "\n\n" + getString(R.string.TurnPasswordOffPassport);
-                }
-                String title = getString(R.string.TurnPasswordOffQuestionTitle);
-                String buttonText = getString(R.string.Disable);
-
-                builder.setMessage(text);
-                builder.setTitle(title);
-                builder.setPositiveButton(buttonText, (dialogInterface, i) -> clearPassword());
-                builder.setNegativeButton(getString(R.string.Cancel), null);
-                AlertDialog alertDialog = builder.create();
-                showDialog(alertDialog);
-                TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                if (button != null) {
-                    ThemeBind.textColor(button, Theme.key_text_RedBold);
-                }
-            }
-        });
+        listView.setOnItemClickListener(this::onPasswordRowClick);
 
         radialProgressView = new RadialProgressView(context) {
             @Override
@@ -466,6 +434,40 @@ public class TwoStepVerificationActivity extends BaseFragment implements Notific
         }
 
         return fragmentView;
+    }
+
+    public void onPasswordRowClick(View view, int position) {
+        if (position == setPasswordRow || position == changePasswordRow) {
+            TwoStepVerificationSetupActivity fragment = new TwoStepVerificationSetupActivity(currentAccount, TwoStepVerificationSetupActivity.TYPE_CREATE_PASSWORD_STEP_1, currentPassword);
+            fragment.addFragmentToClose(this);
+            fragment.setCurrentPasswordParams(currentPasswordHash, currentSecretId, currentSecret, false);
+            presentFragment(fragment);
+        } else if (position == setRecoveryEmailRow || position == changeRecoveryEmailRow) {
+            TwoStepVerificationSetupActivity fragment = new TwoStepVerificationSetupActivity(currentAccount, TwoStepVerificationSetupActivity.TYPE_ENTER_EMAIL, currentPassword);
+            fragment.addFragmentToClose(this);
+            fragment.setCurrentPasswordParams(currentPasswordHash, currentSecretId, currentSecret, true);
+            presentFragment(fragment);
+        } else if (position == turnPasswordOffRow) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+
+            String text = getString(R.string.TurnPasswordOffQuestion);
+            if (currentPassword.has_secure_values) {
+                text += "\n\n" + getString(R.string.TurnPasswordOffPassport);
+            }
+            String title = getString(R.string.TurnPasswordOffQuestionTitle);
+            String buttonText = getString(R.string.Disable);
+
+            builder.setMessage(text);
+            builder.setTitle(title);
+            builder.setPositiveButton(buttonText, (dialogInterface, i) -> clearPassword());
+            builder.setNegativeButton(getString(R.string.Cancel), null);
+            AlertDialog alertDialog = builder.create();
+            showDialog(alertDialog);
+            TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (button != null) {
+                ThemeBind.textColor(button, Theme.key_text_RedBold);
+            }
+        }
     }
 
     @Override

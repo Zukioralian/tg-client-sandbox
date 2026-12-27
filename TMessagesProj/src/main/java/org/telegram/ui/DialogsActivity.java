@@ -9099,6 +9099,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
+    public boolean archiveInList(int type) {
+        return type == DIALOGS_TYPE_DEFAULT || ((type == DIALOGS_TYPE_FOLDER1 || type == DIALOGS_TYPE_FOLDER2)
+                && !onlySelect && initialDialogsType == DIALOGS_TYPE_DEFAULT && communityId == 0 && folderId == 0);
+    }
+
     public boolean hasHiddenArchive() {
         return !onlySelect && initialDialogsType == DIALOGS_TYPE_DEFAULT && communityId == 0 && folderId == 0 && getMessagesController().hasHiddenArchive();
     }
@@ -15887,8 +15892,8 @@ public static void y1(org.telegram.ui.DialogsActivity p0, boolean p1) {
     }
 
 
-public static void g1(android.content.Context p0) {
-        org.telegram.ui.DialogsActivity.lambda$createView$4(p0);
+    public static void g1(Context context) {
+        Theme.createChatResources(context, false);
     }
 
 

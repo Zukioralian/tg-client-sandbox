@@ -1848,6 +1848,26 @@ public class MessagePreviewView extends FrameLayout {
     private final ResourcesDelegate resourcesProvider;
     private final BlurredBackgroundDrawableViewFactory iBlur3Factory;
 
+    public final void onTabSelected(Integer id) {
+        if (tabsView.tabs.get(viewPager.getCurrentPosition()).id == id) {
+            return;
+        }
+
+        int pos = 0;
+        for (int i = 0; i < tabsView.tabs.size(); ++i) {
+            if (tabsView.tabs.get(i).id == id) {
+                pos = i;
+                break;
+            }
+        }
+
+        if (viewPager.getCurrentPosition() == pos) {
+            return;
+        }
+
+        viewPager.scrollToPosition(pos);
+    }
+
     @SuppressLint("ClickableViewAccessibility")
     public MessagePreviewView(@NonNull Context context, ChatActivity chatActivity, BlurredBackgroundDrawableViewFactory iBlur3Factory, MessagePreviewParams params, TLRPC.User user, TLRPC.Chat chat, int currentAccount, ResourcesDelegate resourcesProvider, int startTab, boolean showOutdatedQuote)  {
         super(context);
@@ -1943,25 +1963,7 @@ public class MessagePreviewView extends FrameLayout {
 //            addView(viewPager, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL));
 //        }
 
-        tabsView.setOnTabClick(id -> {
-            if (tabsView.tabs.get(viewPager.getCurrentPosition()).id == id) {
-                return;
-            }
-
-            int pos = 0;
-            for (int i = 0; i < tabsView.tabs.size(); ++i) {
-                if (tabsView.tabs.get(i).id == id) {
-                    pos = i;
-                    break;
-                }
-            }
-
-            if (viewPager.getCurrentPosition() == pos) {
-                return;
-            }
-
-            viewPager.scrollToPosition(pos);
-        });
+        tabsView.setOnTabClick(this::onTabSelected);
 
         setOnTouchListener((view, motionEvent) -> {
             if (motionEvent.getAction() == MotionEvent.ACTION_UP && !showOutdatedQuote) {

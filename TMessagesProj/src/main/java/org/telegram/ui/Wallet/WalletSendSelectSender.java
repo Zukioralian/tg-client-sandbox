@@ -123,41 +123,8 @@ public class WalletSendSelectSender extends UniversalFragment {
                 BulletinFactory.of(this).showForError(TextUtils.isEmpty(recipient) ? LocaleController.getString(R.string.WalletRecipientUnavailable) : "WALLET_CHANGED");
                 return;
             }
-            cancelEmulation = wallet.emulateSendNFT(recipient, collectible, (transaction, error) -> {
-                cancelEmulation = null;
-                if (destroyed) return;
-                continueButton.setLoading(false);
-                if (transaction == null || !GramWallet.addressEquals(sourceAddress, wallet.getAddress())) {
-                    selectingRecipient = false;
-                    BulletinFactory.of(this).showForError(error != null ? error : LocaleController.getString(R.string.WalletCollectibleTransferPrepareFailed));
-                    return;
-                }
-                if (user != null) {
-                    final TL_wallet.walletTransactionPeerUser peer = new TL_wallet.walletTransactionPeerUser();
-                    peer.user_id = user.id;
-                    peer.address = recipient;
-                    transaction.peer = peer;
-                }
-                WalletActivity.openTransactionSheet(getContext(), currentAccount, transaction, (comment, encrypted, done) -> {
-                    if (!GramWallet.addressEquals(sourceAddress, wallet.getAddress())) {
-                        done.run("WALLET_CHANGED");
-                        return;
-                    }
-                    wallet.sendNFT(user, recipient, collectible, comment, sendError -> {
-                        done.run(sendError);
-                        if (sendError == null && !destroyed) {
-                            if (getParentLayout() != null) {
-                                for (BaseFragment fragment : getParentLayout().getFragmentStack()) {
-                                    if (fragment instanceof WalletActivity) {
-                                        ((WalletActivity) fragment).showTransactions();
-                                    }
-                                }
-                            }
-                            finishFragment();
-                        }
-                    });
-                }, (comment, encrypted) -> selectingRecipient = false, getResourceProvider());
-            });
+            cancelEmulation = wallet.emulateSendNFT(recipient, collectible, (transaction, error) ->
+                    lambda$selectRecipient$3(wallet, user, recipient, transaction, error));
         };
         if (user != null) {
             wallet.resolveWallet(user, true, (resolved, error) -> {
@@ -952,28 +919,39 @@ public class WalletSendSelectSender extends UniversalFragment {
 
 
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$selectRecipient$3(GramWallet gramWallet, TLRPC.User user, String str, TL_wallet.walletTransaction wallettransaction, String str2) {
-        this.cancelEmulation = null;
-        if (this.destroyed) {
-            return;
-        }
-        this.continueButton.setLoading(false);
-        if (wallettransaction == null || !GramWallet.addressEquals(this.sourceAddress, gramWallet.getAddress())) {
-            this.selectingRecipient = false;
-            BulletinFactory of = BulletinFactory.of(this);
-            if (str2 == null) {
-                str2 = LocaleController.getString(R.string.WalletCollectibleTransferPrepareFailed);
-            }
-            of.showForError(str2);
+    public void lambda$selectRecipient$3(GramWallet wallet, TLRPC.User user, String recipient, TL_wallet.walletTransaction transaction, String error) {
+        cancelEmulation = null;
+        if (destroyed) return;
+        continueButton.setLoading(false);
+        if (transaction == null || !GramWallet.addressEquals(sourceAddress, wallet.getAddress())) {
+            selectingRecipient = false;
+            BulletinFactory.of(this).showForError(error != null ? error : LocaleController.getString(R.string.WalletCollectibleTransferPrepareFailed));
             return;
         }
         if (user != null) {
-            TL_wallet.walletTransactionPeerUser wallettransactionpeeruser = new TL_wallet.walletTransactionPeerUser();
-            wallettransactionpeeruser.user_id = user.id;
-            wallettransactionpeeruser.address = str;
-            wallettransaction.peer = wallettransactionpeeruser;
+            final TL_wallet.walletTransactionPeerUser peer = new TL_wallet.walletTransactionPeerUser();
+            peer.user_id = user.id;
+            peer.address = recipient;
+            transaction.peer = peer;
         }
-        WalletActivity.openTransactionSheet(getContext(), this.currentAccount, wallettransaction, new pj0(this, gramWallet, user, str, (byte) 2), new lr6(this, (byte) 2), getResourceProvider());
+        WalletActivity.openTransactionSheet(getContext(), currentAccount, transaction, (comment, encrypted, done) -> {
+            if (!GramWallet.addressEquals(sourceAddress, wallet.getAddress())) {
+                done.run("WALLET_CHANGED");
+                return;
+            }
+            wallet.sendNFT(user, recipient, collectible, comment, sendError -> {
+                done.run(sendError);
+                if (sendError == null && !destroyed) {
+                    if (getParentLayout() != null) {
+                        for (BaseFragment fragment : getParentLayout().getFragmentStack()) {
+                            if (fragment instanceof WalletActivity) {
+                                ((WalletActivity) fragment).showTransactions();
+                            }
+                        }
+                    }
+                    finishFragment();
+                }
+            });
+        }, (comment, encrypted) -> selectingRecipient = false, getResourceProvider());
     }
 }

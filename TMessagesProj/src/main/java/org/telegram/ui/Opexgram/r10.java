@@ -42,7 +42,8 @@ public final /* synthetic */ class r10 implements TwoStepVerificationActivity.Tw
         this.d = h94Var;
     }
 
-    public final void a(ArrayList arrayList) {
+    @Override
+    public final void onLoad(ArrayList<Long> arrayList) {
         VoIPService.j1((VoIPService) this.c, this.b, (int[]) this.d, arrayList);
     }
 

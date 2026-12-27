@@ -32,7 +32,6 @@ import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.oh4;
 import org.telegram.ui.Opexgram.sa3;
 import org.telegram.ui.Opexgram.tf4;
-import org.telegram.ui.Opexgram.w65;
 import org.telegram.ui.Opexgram.x65;
 import org.telegram.ui.Opexgram.y15;
 import org.telegram.tgnet.TLObject;
@@ -288,29 +287,31 @@ public class QuickRepliesController {
 
     private void saveToCache() {
         MessagesStorage storage = MessagesStorage.getInstance(currentAccount);
-        storage.getStorageQueue().postRunnable(() -> {
-            SQLitePreparedStatement state = null;
-            try {
-                SQLiteDatabase db = storage.getDatabase();
-                db.executeFast("DELETE FROM business_replies").stepThis().dispose();
-                state = db.executeFast("REPLACE INTO business_replies VALUES(?, ?, ?, ?)");
-                for (int i = 0; i < replies.size(); ++i) {
-                    QuickReply quickReply = replies.get(i);
-                    state.requery();
-                    state.bindInteger(1, quickReply.id);
-                    state.bindString(2, quickReply.name);
-                    state.bindInteger(3, quickReply.order);
-                    state.bindInteger(4, quickReply.messagesCount);
-                    state.step();
-                }
-            } catch (Exception e) {
-                FileLog.e(e);
-            } finally {
-                if (state != null) {
-                    state.dispose();
-                }
+        storage.getStorageQueue().postRunnable(() -> writeRepliesToCache(storage));
+    }
+
+    public void writeRepliesToCache(MessagesStorage storage) {
+        SQLitePreparedStatement state = null;
+        try {
+            SQLiteDatabase db = storage.getDatabase();
+            db.executeFast("DELETE FROM business_replies").stepThis().dispose();
+            state = db.executeFast("REPLACE INTO business_replies VALUES(?, ?, ?, ?)");
+            for (int i = 0; i < replies.size(); ++i) {
+                QuickReply quickReply = replies.get(i);
+                state.requery();
+                state.bindInteger(1, quickReply.id);
+                state.bindString(2, quickReply.name);
+                state.bindInteger(3, quickReply.order);
+                state.bindInteger(4, quickReply.messagesCount);
+                state.step();
             }
-        });
+        } catch (Exception e) {
+            FileLog.e(e);
+        } finally {
+            if (state != null) {
+                state.dispose();
+            }
+        }
     }
 
     private void updateOrder() {
@@ -621,36 +622,7 @@ public class QuickRepliesController {
             });
             return true;
         } else if (update instanceof TL_update.TL_updateQuickReplies) {
-            ensureLoaded(() -> {
-                ArrayList<TLRPC.TL_quickReply> quick_replies = ((TL_update.TL_updateQuickReplies) update).quick_replies;
-                ArrayList<QuickReply> oldReplies = new ArrayList<>(replies);
-                replies.clear();
-                for (int i = 0; i < quick_replies.size(); ++i) {
-                    TLRPC.TL_quickReply tlreply = quick_replies.get(i);
-                    QuickReply quickReply = null;
-                    for (int j = 0; j < oldReplies.size(); ++j) {
-                        if (oldReplies.get(j).id == tlreply.shortcut_id) {
-                            quickReply = oldReplies.get(j);
-                            break;
-                        }
-                    }
-                    if (quickReply == null) {
-                        quickReply = new QuickReply();
-                    }
-                    quickReply.id = tlreply.shortcut_id;
-                    quickReply.name = tlreply.shortcut;
-                    quickReply.messagesCount = tlreply.count;
-                    quickReply.order = i;
-                    quickReply.topMessageId = tlreply.top_message;
-                    if (quickReply.topMessage != null && quickReply.topMessage.getId() != tlreply.top_message) {
-                        quickReply.topMessage = null;
-                    }
-                    replies.add(quickReply);
-                    deleteLocalReply(quickReply.name);
-                }
-                saveToCache();
-                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.quickRepliesUpdated);
-            });
+            ensureLoaded(() -> applyQuickReplies((TL_update.TL_updateQuickReplies) update));
             return true;
         } else if (update instanceof TL_update.TL_updateNewQuickReply) {
             ensureLoaded(() -> {
@@ -724,6 +696,37 @@ public class QuickRepliesController {
             return true;
         }
         return false;
+    }
+
+    public void applyQuickReplies(TL_update.TL_updateQuickReplies update) {
+        ArrayList<TLRPC.TL_quickReply> quick_replies = update.quick_replies;
+        ArrayList<QuickReply> oldReplies = new ArrayList<>(replies);
+        replies.clear();
+        for (int i = 0; i < quick_replies.size(); ++i) {
+            TLRPC.TL_quickReply tlreply = quick_replies.get(i);
+            QuickReply quickReply = null;
+            for (int j = 0; j < oldReplies.size(); ++j) {
+                if (oldReplies.get(j).id == tlreply.shortcut_id) {
+                    quickReply = oldReplies.get(j);
+                    break;
+                }
+            }
+            if (quickReply == null) {
+                quickReply = new QuickReply();
+            }
+            quickReply.id = tlreply.shortcut_id;
+            quickReply.name = tlreply.shortcut;
+            quickReply.messagesCount = tlreply.count;
+            quickReply.order = i;
+            quickReply.topMessageId = tlreply.top_message;
+            if (quickReply.topMessage != null && quickReply.topMessage.getId() != tlreply.top_message) {
+                quickReply.topMessage = null;
+            }
+            replies.add(quickReply);
+            deleteLocalReply(quickReply.name);
+        }
+        saveToCache();
+        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.quickRepliesUpdated);
     }
 
     public void checkLocalMessages(ArrayList<MessageObject> messages) {

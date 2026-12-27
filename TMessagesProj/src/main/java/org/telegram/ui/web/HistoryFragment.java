@@ -43,12 +43,14 @@ public class HistoryFragment extends UniversalFragment {
     private final Runnable closeToTabs;
     private final Utilities.Callback<BrowserHistory.Entry> whenClicked;
 
-    private ArrayList<BrowserHistory.Entry> history = BrowserHistory.getHistory(loadedHistory -> {
+    private ArrayList<BrowserHistory.Entry> history = BrowserHistory.getHistory(this::onHistoryLoaded);
+
+    public final void onHistoryLoaded(ArrayList<BrowserHistory.Entry> loadedHistory) {
         history = loadedHistory;
         if (listView.isAttachedToWindow()) {
             listView.adapter.update(true);
         }
-    });
+    }
     private final ArrayList<BrowserHistory.Entry> searchResults = new ArrayList<>();
     private boolean searchLoading;
 

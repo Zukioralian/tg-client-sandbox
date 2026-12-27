@@ -561,8 +561,8 @@ public static void k(org.telegram.ui.Components.ItemOptions p0, org.telegram.ui.
     }
 
 
-public static void i(org.telegram.ui.Components.ChatNotificationsPopupWrapper.Callback p0) {
-        org.telegram.ui.Components.ChatNotificationsPopupWrapper.lambda$new$8(p0);
+    public static void i(Callback callback) {
+        callback.toggleMute();
     }
 
 

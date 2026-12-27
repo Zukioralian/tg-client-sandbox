@@ -43,7 +43,20 @@ public final /* synthetic */ class ig0 implements Utilities.Callback2 {
         Object obj7 = this.b;
         switch (b) {
             case 0:
-                ((ChatActivity) obj7).lambda$didPressTonAddress$474((boolean[]) obj6, (Browser.Progress) obj5, (TLRPC.User[]) obj4, (i80) obj3, (TL_wallet.walletUserAddress) obj, (String) obj2);
+                ChatActivity chat = (ChatActivity) obj7;
+                boolean[] cancelled = (boolean[]) obj6;
+                Browser.Progress progress = (Browser.Progress) obj5;
+                TLRPC.User[] user = (TLRPC.User[]) obj4;
+                i80 open = (i80) obj3;
+                TL_wallet.walletUserAddress address = (TL_wallet.walletUserAddress) obj;
+                if (cancelled[0]) {
+                    return;
+                }
+                if (progress != null) {
+                    progress.end();
+                }
+                user[0] = address != null && address.user_id != 0 ? chat.getMessagesController().getUser(address.user_id) : null;
+                open.run();
                 break;
             case 1:
                 ((ChatActivity) obj7).lambda$didLongPressUsername$484((Browser.Progress) obj5, (ChatMessageCell) obj6, (String) obj4, (CharacterStyle) obj3, (TLObject) obj, (Boolean) obj2);

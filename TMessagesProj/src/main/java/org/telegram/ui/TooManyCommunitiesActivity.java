@@ -92,7 +92,9 @@ public class TooManyCommunitiesActivity extends BaseFragment {
         }
     };
 
-    RecyclerListView.OnItemClickListener onItemClickListener = (view, position) -> {
+    RecyclerListView.OnItemClickListener onItemClickListener = this::onCommunityClick;
+
+    public void onCommunityClick(View view, int position) {
         if (view instanceof GroupCreateUserCell) {
             TLRPC.Chat chat = (TLRPC.Chat) ((GroupCreateUserCell) view).getObject();
             if (selectedIds.contains(chat.id)) {
@@ -111,7 +113,7 @@ public class TooManyCommunitiesActivity extends BaseFragment {
                 }
             }
         }
-    };
+    }
 
     RecyclerListView.OnItemLongClickListener onItemLongClickListener = (view, position) -> {
         onItemClickListener.onItemClick(view, position);

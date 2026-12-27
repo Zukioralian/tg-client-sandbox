@@ -80,6 +80,10 @@ public class RadioButtonCell extends FrameLayout {
         super.onMeasure(MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
     }
 
+    public TextView getTextView() {
+        return textView;
+    }
+
     public int itemId;
 
     public void setText(CharSequence text, String value, boolean divider, boolean checked) {

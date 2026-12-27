@@ -20,14 +20,11 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Cells.ChatMessageCell;
 import org.telegram.ui.Cells.TextCheckCell2;
 import org.telegram.ui.Cells.ThemesHorizontalListCell;
-import org.telegram.ui.Components.Premium.boosts.cells.TableCell;
 import org.telegram.ui.Components.TopicsTabsView;
-import org.telegram.ui.Components.TranscribeButton;
 import org.telegram.ui.Components.TranslateAlert2;
 import org.telegram.ui.Components.TranslateButton;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UndoView;
-import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Stories.StoryMediaAreasView;
 import org.telegram.ui.Stories.recorder.HintView2;
 import org.telegram.ui.Stories.recorder.StoryPrivacyBottomSheet;
@@ -65,7 +62,7 @@ public final /* synthetic */ class d86 implements Runnable {
                 StoryPrivacyBottomSheet.n0((StoryPrivacyBottomSheet) obj2, (HashMap) obj);
                 break;
             case 3:
-                TableCell.b((Utilities.Callback) obj2, (TLRPC.Chat) obj);
+                ((Utilities.Callback) obj2).run((TLRPC.Chat) obj);
                 break;
             case 4:
                 ((Theme.ThemeInfo) obj2).lambda$didReceivedNotification$0((File) obj);
@@ -95,13 +92,13 @@ public final /* synthetic */ class d86 implements Runnable {
                 ((TodoItemMenu) obj2).lambda$setCell$5((TLRPC.TodoItem) obj);
                 break;
             case PushListenerController.PUSH_TYPE_HUAWEI /* 13 */:
-                TopicsController.z((TopicsController) obj2, (HashMap) obj);
+                ((TopicsController) obj2).updateReadOutbox((HashMap) obj);
                 break;
             case 14:
-                TopicsController.h((TopicsController) obj2, (List) obj);
+                ((TopicsController) obj2).processUpdate((List) obj);
                 break;
             case 15:
-                TopicsController.n((TopicsController) obj2, (ArrayList) obj);
+                ((TopicsController) obj2).onTopicsDeletedServerSide((ArrayList) obj);
                 break;
             case 16:
                 TopicsController.E((TopicsController) obj2, (BaseFragment) obj);
@@ -110,10 +107,13 @@ public final /* synthetic */ class d86 implements Runnable {
                 TopicsTabsView.q((TopicsTabsView) obj2, (TLRPC.Updates) obj);
                 break;
             case 18:
-                TranscribeButton.j((ChatMessageCell.ChatMessageCellDelegate) obj2, (TLRPC.TL_messages_transcribedAudio) obj);
+                if (obj2 != null) {
+                    ((ChatMessageCell.ChatMessageCellDelegate) obj2).needShowPremiumBulletin(((TLRPC.TL_messages_transcribedAudio) obj).trial_remains_num > 0 ? 1 : 2);
+                }
                 break;
             case 19:
-                TranscribeButton.h((NotificationCenter) obj2, (NotificationCenter.NotificationCenterDelegate) obj);
+                ((NotificationCenter) obj2).removeObserver((NotificationCenter.NotificationCenterDelegate) obj, NotificationCenter.fileLoaded);
+                ((NotificationCenter) obj2).removeObserver((NotificationCenter.NotificationCenterDelegate) obj, NotificationCenter.fileLoadFailed);
                 break;
             case 20:
                 TranslateAlert2.q0((TranslateAlert2) obj2, (TLObject) obj);
@@ -143,7 +143,7 @@ public final /* synthetic */ class d86 implements Runnable {
                 UndoView.a((UndoView) obj2, (TLObject) obj);
                 break;
             default:
-                UniversalAdapter.a((UItem) obj2, (TextCheckCell2) obj);
+                ((UItem) obj2).clickCallback.onClick((TextCheckCell2) obj);
                 break;
         }
     }

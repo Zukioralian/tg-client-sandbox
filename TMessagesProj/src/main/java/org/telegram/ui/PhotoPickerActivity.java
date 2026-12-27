@@ -814,71 +814,7 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
         sizeNotifierFrameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.LEFT | Gravity.TOP));
         listView.setAdapter(listAdapter = new ListAdapter(context));
         ThemeBind.listGlowColor(listView, dialogBackgroundKey);
-        listView.setOnItemClickListener((view, position) -> {
-            if (selectedAlbum == null && searchResult.isEmpty()) {
-                if (position < recentSearches.size()) {
-                    String text = recentSearches.get(position);
-                    if (searchDelegate != null) {
-                        searchDelegate.shouldSearchText(text);
-                    } else {
-                        searchItem.getSearchField().setText(text);
-                        searchItem.getSearchField().setSelection(text.length());
-                        processSearch(searchItem.getSearchField());
-                    }
-                } else if (position == recentSearches.size() + 1) {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                    builder.setTitle(LocaleController.getString(R.string.ClearSearchAlertTitle));
-                    builder.setMessage(LocaleController.getString(R.string.ClearSearchAlert));
-                    builder.setPositiveButton(LocaleController.getString(R.string.ClearButton), (dialogInterface, i) -> {
-                        if (searchDelegate != null) {
-                            searchDelegate.shouldClearRecentSearch();
-                        } else {
-                            clearRecentSearch();
-                        }
-                    });
-                    builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-                    AlertDialog dialog = builder.create();
-                    showDialog(dialog);
-                    TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                    if (button != null) {
-                        ThemeBind.textColor(button, Theme.key_text_RedBold);
-                    }
-                    return;
-                }
-                return;
-            }
-            List<Object> arrayList;
-            if (selectedAlbum != null) {
-                arrayList = selectedAlbum.photosForViewer();
-            } else {
-                arrayList = (ArrayList) searchResult;
-            }
-            if (position < 0 || position >= arrayList.size()) {
-                return;
-            }
-            if (searchItem != null) {
-                AndroidUtilities.hideKeyboard(searchItem.getSearchField());
-            }
-            if (listSort) {
-                onListItemClick(view, arrayList.get(position));
-            } else {
-                int type;
-                if (selectPhotoType == PhotoAlbumPickerActivity.SELECT_TYPE_AVATAR || selectPhotoType == PhotoAlbumPickerActivity.SELECT_TYPE_AVATAR_VIDEO) {
-                    type = PhotoViewer.SELECT_TYPE_AVATAR;
-                } else if (selectPhotoType == PhotoAlbumPickerActivity.SELECT_TYPE_WALLPAPER) {
-                    type = PhotoViewer.SELECT_TYPE_WALLPAPER;
-                } else if (selectPhotoType == PhotoAlbumPickerActivity.SELECT_TYPE_QR) {
-                    type = PhotoViewer.SELECT_TYPE_QR;
-                } else if (chatActivity == null) {
-                    type = 4;
-                } else {
-                    type = 0;
-                }
-                PhotoViewer.getInstance().setParentActivity(PhotoPickerActivity.this);
-                PhotoViewer.getInstance().setMaxSelectedPhotos(maxSelectedPhotos, allowOrder);
-                PhotoViewer.getInstance().openPhotoForSelect(arrayList, position, type, isDocumentsPicker, provider, chatActivity);
-            }
-        });
+        listView.setOnItemClickListener(this::onPickerItemClick);
         if (maxSelectedPhotos != 1) {
             listView.setOnItemLongClickListener((view, position) -> {
                 if (listSort) {
@@ -1010,7 +946,7 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
             frameLayout2.setVisibility(View.INVISIBLE);
             frameLayout2.setTranslationY(AndroidUtilities.dp(48));
             sizeNotifierFrameLayout.addView(frameLayout2, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.LEFT | Gravity.BOTTOM));
-            frameLayout2.setOnTouchListener((v, event) -> true);
+            frameLayout2.setOnTouchListener(PhotoPickerActivity::r);
 
             if (commentTextView != null) {
                 commentTextView.onDestroy();
@@ -2135,12 +2071,77 @@ public static void i(org.telegram.ui.PhotoPickerActivity p0, java.lang.String p1
     }
 
 
-public static void j(int p0, android.view.View p1, org.telegram.ui.PhotoPickerActivity p2) {
-        p2.lambda$createView$1(p1, p0);
+    public static void j(int position, View view, PhotoPickerActivity activity) {
+        activity.onPickerItemClick(view, position);
     }
 
+    public static boolean r(View view, MotionEvent event) {
+        return true;
+    }
 
-public static boolean r(android.view.View p0, android.view.MotionEvent p1) {
-        return org.telegram.ui.PhotoPickerActivity.lambda$createView$3(p0, p1);
+    private void onPickerItemClick(View view, int position) {
+        if (selectedAlbum == null && searchResult.isEmpty()) {
+            if (position < recentSearches.size()) {
+                String text = recentSearches.get(position);
+                if (searchDelegate != null) {
+                    searchDelegate.shouldSearchText(text);
+                } else {
+                    searchItem.getSearchField().setText(text);
+                    searchItem.getSearchField().setSelection(text.length());
+                    processSearch(searchItem.getSearchField());
+                }
+            } else if (position == recentSearches.size() + 1) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+                builder.setTitle(LocaleController.getString(R.string.ClearSearchAlertTitle));
+                builder.setMessage(LocaleController.getString(R.string.ClearSearchAlert));
+                builder.setPositiveButton(LocaleController.getString(R.string.ClearButton), (dialogInterface, i) -> {
+                    if (searchDelegate != null) {
+                        searchDelegate.shouldClearRecentSearch();
+                    } else {
+                        clearRecentSearch();
+                    }
+                });
+                builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+                AlertDialog dialog = builder.create();
+                showDialog(dialog);
+                TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+                if (button != null) {
+                    ThemeBind.textColor(button, Theme.key_text_RedBold);
+                }
+                return;
+            }
+            return;
+        }
+        List<Object> arrayList;
+        if (selectedAlbum != null) {
+            arrayList = selectedAlbum.photosForViewer();
+        } else {
+            arrayList = (ArrayList) searchResult;
+        }
+        if (position < 0 || position >= arrayList.size()) {
+            return;
+        }
+        if (searchItem != null) {
+            AndroidUtilities.hideKeyboard(searchItem.getSearchField());
+        }
+        if (listSort) {
+            onListItemClick(view, arrayList.get(position));
+        } else {
+            int type;
+            if (selectPhotoType == PhotoAlbumPickerActivity.SELECT_TYPE_AVATAR || selectPhotoType == PhotoAlbumPickerActivity.SELECT_TYPE_AVATAR_VIDEO) {
+                type = PhotoViewer.SELECT_TYPE_AVATAR;
+            } else if (selectPhotoType == PhotoAlbumPickerActivity.SELECT_TYPE_WALLPAPER) {
+                type = PhotoViewer.SELECT_TYPE_WALLPAPER;
+            } else if (selectPhotoType == PhotoAlbumPickerActivity.SELECT_TYPE_QR) {
+                type = PhotoViewer.SELECT_TYPE_QR;
+            } else if (chatActivity == null) {
+                type = 4;
+            } else {
+                type = 0;
+            }
+            PhotoViewer.getInstance().setParentActivity(PhotoPickerActivity.this);
+            PhotoViewer.getInstance().setMaxSelectedPhotos(maxSelectedPhotos, allowOrder);
+            PhotoViewer.getInstance().openPhotoForSelect(arrayList, position, type, isDocumentsPicker, provider, chatActivity);
+        }
     }
 }

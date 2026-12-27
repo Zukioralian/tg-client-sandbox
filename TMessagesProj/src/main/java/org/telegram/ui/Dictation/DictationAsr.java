@@ -2001,6 +2001,19 @@ public static void h(java.lang.String p0, boolean[] p1, org.telegram.ui.Dictatio
 
 
 public static void f(java.lang.Runnable[] p0, boolean[] p1, org.telegram.ui.Dictation.DictationAsr.Route p2, org.telegram.ui.Dictation.DictationAsr.FileListener p3, java.lang.String p4, long[] p5) {
-        org.telegram.ui.Dictation.DictationAsr.lambda$transcribeFile$10(p0, p1, p2, p3, p4, p5);
+        Runnable listener = p0[0];
+        if (listener != null) {
+            if (!p1[0] && isDownloading(p2.model)) {
+                missingProgress(p5);
+                p3.onDownload(p4, true, p5[0], p5[1]);
+                return;
+            }
+            if (!p1[0] && !isDownloaded(p2.model)) {
+                return;
+            }
+        }
+        removeListener(listener);
+        p0[0] = null;
+        p3.onDownload(p4, false, 0, 0);
     }
 }

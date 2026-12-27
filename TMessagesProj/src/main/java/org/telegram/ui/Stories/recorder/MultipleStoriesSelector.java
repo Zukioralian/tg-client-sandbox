@@ -130,17 +130,19 @@ public class MultipleStoriesSelector extends FrameLayout {
     }
 
     private void updateItemsAnimated() {
-        AndroidUtilities.forEachViews(listView, view -> {
-            if (view instanceof EntryView) {
-                final int position = listView.getChildAdapterPosition(view);
-                final UItem item = listView.adapter.getItem(position);
-                if (item == null) return;
-                ((EntryView) view).setPosition(getPositionOf(position));
-                ((EntryView) view).setSelected(selectedStory == item.id, true);
-                ((EntryView) view).setChecked(selectedStories.contains(item.id), true);
-                view.setPressed(false);
-            }
-        });
+        AndroidUtilities.forEachViews(listView, this::updateStoryView);
+    }
+
+    public final void updateStoryView(View view) {
+        if (view instanceof EntryView) {
+            final int position = listView.getChildAdapterPosition(view);
+            final UItem item = listView.adapter.getItem(position);
+            if (item == null) return;
+            ((EntryView) view).setPosition(getPositionOf(position));
+            ((EntryView) view).setSelected(selectedStory == item.id, true);
+            ((EntryView) view).setChecked(selectedStories.contains(item.id), true);
+            view.setPressed(false);
+        }
     }
 
     private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {

@@ -744,41 +744,7 @@ public class WallpapersListActivity extends BaseFragment implements Notification
         listView.setAdapter(listAdapter = new ListAdapter(context));
         searchAdapter = new SearchAdapter(context);
         ThemeBind.listGlowColor(listView, Theme.key_avatar_backgroundActionBarBlue);
-        listView.setOnItemClickListener((view, position) -> {
-            if (getParentActivity() == null || listView.getAdapter() == searchAdapter) {
-                return;
-            }
-            if (position == uploadImageRow) {
-                updater.openGallery();
-            } else if (position == setColorRow) {
-                WallpapersListActivity activity = new WallpapersListActivity(TYPE_COLOR);
-                activity.patterns = patterns;
-                presentFragment(activity);
-            } else if (position == resetRow) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setTitle(LocaleController.getString(R.string.ResetChatBackgroundsAlertTitle));
-                builder.setMessage(LocaleController.getString(R.string.ResetChatBackgroundsAlert));
-                builder.setPositiveButton(LocaleController.getString(R.string.Reset), (dialogInterface, i) -> {
-                    if (simpleActionBar.isActionModeShowed()) {
-                        selectedWallPapers.clear();
-                        simpleActionBar.hideActionMode();
-                        updateRowsSelection();
-                    }
-                    progressDialog = new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER);
-                    progressDialog.setCanCancel(false);
-                    progressDialog.show();
-                    TL_account.resetWallPapers req = new TL_account.resetWallPapers();
-                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> loadWallpapers(false)));
-                });
-                builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-                AlertDialog dialog = builder.create();
-                showDialog(dialog);
-                TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                if (button != null) {
-                    ThemeBind.textColor(button, Theme.key_text_RedBold);
-                }
-            }
-        });
+        listView.setOnItemClickListener(this::onWallpaperRowClick);
 
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
@@ -815,6 +781,42 @@ public class WallpapersListActivity extends BaseFragment implements Notification
         updateRows();
 
         return fragmentView;
+    }
+
+    public void onWallpaperRowClick(View view, int position) {
+        if (getParentActivity() == null || listView.getAdapter() == searchAdapter) {
+            return;
+        }
+        if (position == uploadImageRow) {
+            updater.openGallery();
+        } else if (position == setColorRow) {
+            WallpapersListActivity activity = new WallpapersListActivity(TYPE_COLOR);
+            activity.patterns = patterns;
+            presentFragment(activity);
+        } else if (position == resetRow) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setTitle(LocaleController.getString(R.string.ResetChatBackgroundsAlertTitle));
+            builder.setMessage(LocaleController.getString(R.string.ResetChatBackgroundsAlert));
+            builder.setPositiveButton(LocaleController.getString(R.string.Reset), (dialogInterface, i) -> {
+                if (simpleActionBar.isActionModeShowed()) {
+                    selectedWallPapers.clear();
+                    simpleActionBar.hideActionMode();
+                    updateRowsSelection();
+                }
+                progressDialog = new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER);
+                progressDialog.setCanCancel(false);
+                progressDialog.show();
+                TL_account.resetWallPapers req = new TL_account.resetWallPapers();
+                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> loadWallpapers(false)));
+            });
+            builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+            AlertDialog dialog = builder.create();
+            showDialog(dialog);
+            TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (button != null) {
+                ThemeBind.textColor(button, Theme.key_text_RedBold);
+            }
+        }
     }
 
     @Override

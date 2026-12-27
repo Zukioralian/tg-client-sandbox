@@ -66,7 +66,6 @@ import org.telegram.ui.Opexgram.b25;
 import org.telegram.ui.Opexgram.dw;
 import org.telegram.ui.Opexgram.g10;
 import org.telegram.ui.Opexgram.q95;
-import org.telegram.ui.Opexgram.w65;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.xb0;
 import org.telegram.ui.Opexgram.yz4;
@@ -221,23 +220,31 @@ public class ReportBottomSheet extends BottomSheet {
         }
     }
 
+    public static void applyReportOption(View[] viewPages, TLRPC.TL_channels_sponsoredMessageReportResultChooseOption chooseOption) {
+        ((Page) viewPages[0]).setOption(chooseOption);
+    }
+
     private ReportBottomSheet setReportChooseOption(TLRPC.TL_channels_sponsoredMessageReportResultChooseOption chooseOption) {
         View[] viewPages = viewPager.getViewPages();
         if (viewPages[0] instanceof Page) {
             ((Page) viewPages[0]).bind(PAGE_TYPE_OPTIONS);
-            containerView.post(() -> ((Page) viewPages[0]).setOption(chooseOption));
+            containerView.post(() -> applyReportOption(viewPages, chooseOption));
         }
         if (viewPages[1] instanceof Page) {
             ((Page) viewPages[1]).bind(PAGE_TYPE_SUB_OPTIONS);
         }
         return this;
+    }
+
+    public static void applyReportOption(View[] viewPages, TLRPC.TL_reportResultChooseOption chooseOption) {
+        ((Page) viewPages[0]).setOption(chooseOption);
     }
 
     private ReportBottomSheet setReportChooseOption(TLRPC.TL_reportResultChooseOption chooseOption) {
         View[] viewPages = viewPager.getViewPages();
         if (viewPages[0] instanceof Page) {
             ((Page) viewPages[0]).bind(PAGE_TYPE_OPTIONS);
-            containerView.post(() -> ((Page) viewPages[0]).setOption(chooseOption));
+            containerView.post(() -> applyReportOption(viewPages, chooseOption));
         }
         if (viewPages[1] instanceof Page) {
             ((Page) viewPages[1]).bind(PAGE_TYPE_SUB_OPTIONS);
@@ -245,11 +252,15 @@ public class ReportBottomSheet extends BottomSheet {
         return this;
     }
 
+    public static void applyReportOption(View[] viewPages, TLRPC.TL_reportResultAddComment chooseOption) {
+        ((Page) viewPages[0]).setOption(chooseOption);
+    }
+
     private ReportBottomSheet setReportChooseOption(TLRPC.TL_reportResultAddComment chooseOption) {
         View[] viewPages = viewPager.getViewPages();
         if (viewPages[0] instanceof Page) {
             ((Page) viewPages[0]).bind(PAGE_TYPE_OPTIONS);
-            containerView.post(() -> ((Page) viewPages[0]).setOption(chooseOption));
+            containerView.post(() -> applyReportOption(viewPages, chooseOption));
         }
         if (viewPages[1] instanceof Page) {
             ((Page) viewPages[1]).bind(PAGE_TYPE_SUB_OPTIONS);

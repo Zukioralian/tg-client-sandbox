@@ -541,35 +541,37 @@ public class SearchAdapterHelper {
     }
 
     private void putRecentHashtags(final ArrayList<HashtagObject> arrayList) {
-        MessagesStorage.getInstance(currentAccount).getStorageQueue().postRunnable(() -> {
-            try {
-                MessagesStorage.getInstance(currentAccount).getDatabase().beginTransaction();
-                SQLitePreparedStatement state = MessagesStorage.getInstance(currentAccount).getDatabase().executeFast("REPLACE INTO hashtag_recent_v2 VALUES(?, ?)");
-                for (int a = 0; a < arrayList.size(); a++) {
-                    if (a == 100) {
-                        break;
-                    }
-                    HashtagObject hashtagObject = arrayList.get(a);
+        MessagesStorage.getInstance(currentAccount).getStorageQueue().postRunnable(() -> storeRecentHashtags(arrayList));
+    }
+
+    public void storeRecentHashtags(ArrayList<HashtagObject> arrayList) {
+        try {
+            MessagesStorage.getInstance(currentAccount).getDatabase().beginTransaction();
+            SQLitePreparedStatement state = MessagesStorage.getInstance(currentAccount).getDatabase().executeFast("REPLACE INTO hashtag_recent_v2 VALUES(?, ?)");
+            for (int a = 0; a < arrayList.size(); a++) {
+                if (a == 100) {
+                    break;
+                }
+                HashtagObject hashtagObject = arrayList.get(a);
+                state.requery();
+                state.bindString(1, hashtagObject.hashtag);
+                state.bindInteger(2, hashtagObject.date);
+                state.step();
+            }
+            state.dispose();
+            if (arrayList.size() > 100) {
+                state = MessagesStorage.getInstance(currentAccount).getDatabase().executeFast("DELETE FROM hashtag_recent_v2 WHERE id = ?");
+                for (int a = 100; a < arrayList.size(); a++) {
                     state.requery();
-                    state.bindString(1, hashtagObject.hashtag);
-                    state.bindInteger(2, hashtagObject.date);
+                    state.bindString(1, arrayList.get(a).hashtag);
                     state.step();
                 }
                 state.dispose();
-                if (arrayList.size() > 100) {
-                    state = MessagesStorage.getInstance(currentAccount).getDatabase().executeFast("DELETE FROM hashtag_recent_v2 WHERE id = ?");
-                    for (int a = 100; a < arrayList.size(); a++) {
-                        state.requery();
-                        state.bindString(1, arrayList.get(a).hashtag);
-                        state.step();
-                    }
-                    state.dispose();
-                }
-                MessagesStorage.getInstance(currentAccount).getDatabase().commitTransaction();
-            } catch (Exception e) {
-                FileLog.e(e);
             }
-        });
+            MessagesStorage.getInstance(currentAccount).getDatabase().commitTransaction();
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
     }
 
     public void removeUserId(long userId) {

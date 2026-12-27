@@ -1087,9 +1087,9 @@ public class StarGiftPreviewSheet extends BottomSheetWithRecyclerListView {
     }
 
 
-            public /* synthetic */ void lambda$new$0(int i, View view) {
-            selectTab(i);
-        }
+    public static void u0(StarGiftPreviewSheet sheet, int tab, View view) {
+        sheet.tabsSelectorView.selectTab(tab);
+    }
 
 
         public static /* synthetic */ void lambda$new$1(View view) {

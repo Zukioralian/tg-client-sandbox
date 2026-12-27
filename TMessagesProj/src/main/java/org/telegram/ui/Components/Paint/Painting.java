@@ -412,13 +412,15 @@ public class Painting {
         if (shape == null || shaders == null) {
             return;
         }
-        renderView.performInContext(() -> {
-            commitShapeInternal(shape, color, activeStrokeBounds);
-            activeStrokeBounds = null;
-        });
+        renderView.performInContext(() -> d(this, shape, color));
     }
 
-    private Slice commitShapeInternal(Shape shape, int color, RectF bounds) {
+    public static void d(Painting painting, Shape shape, int color) {
+        painting.commitShapeInternal(shape, color, painting.activeStrokeBounds);
+        painting.activeStrokeBounds = null;
+    }
+
+    private Slice painting.commitShapeInternal(Shape shape, int color, RectF bounds) {
         Brush brush = shape.brush;
         if (brush == null) {
             brush = this.brush;

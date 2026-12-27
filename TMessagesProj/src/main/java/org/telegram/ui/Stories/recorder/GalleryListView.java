@@ -197,6 +197,12 @@ public class GalleryListView extends FrameLayout implements NotificationCenter.N
     private final float ASPECT_RATIO;
     public final boolean onlyCollaging;
 
+    public final void onKeyboardHeight(int height) {
+        searchEmptyView.animate().translationY(-height / 2f + dp(80))
+            .setDuration(AdjustPanLayoutHelper.keyboardDuration)
+            .setInterpolator(AdjustPanLayoutHelper.keyboardInterpolator).start();
+    }
+
     public GalleryListView(
         int currentAccount,
         Context context,
@@ -432,7 +438,7 @@ public class GalleryListView extends FrameLayout implements NotificationCenter.N
         ThemeBind.textColor(searchEmptyView.title, Theme.key_windowBackgroundWhiteGrayText, resourcesProvider);
         searchEmptyView.title.setTypeface(null);
         searchEmptyView.title.setText(getString(R.string.SearchImagesType));
-        keyboardNotifier = new KeyboardNotifier(this, h -> searchEmptyView.animate().translationY(-h / 2f + dp(80)).setDuration(AdjustPanLayoutHelper.keyboardDuration).setInterpolator(AdjustPanLayoutHelper.keyboardInterpolator).start());
+        keyboardNotifier = new KeyboardNotifier(this, this::onKeyboardHeight);
         searchContainer.addView(searchEmptyView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.FILL));
         searchListView.setEmptyView(searchEmptyView);
 

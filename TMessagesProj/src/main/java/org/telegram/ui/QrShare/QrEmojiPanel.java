@@ -903,6 +903,11 @@ public static void a(org.telegram.ui.QrShare.QrEmojiPanel p0) {
     }
 
     public static void b(org.telegram.ui.QrShare.QrEmojiPanel.Delegate p0, android.view.View p1, int p2) {
-        org.telegram.ui.QrShare.QrEmojiPanel.lambda$new$0(p0, p1, p2);
+        if (p1 instanceof Cell) {
+            TLRPC.Document document = ((Cell) p1).document;
+            if (document != null && document.id != 0) {
+                p0.onEmojiPicked(document.id, document);
+            }
+        }
     }
 }

@@ -2336,9 +2336,7 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
                 final TL_stars.updatePaidMessagesPrice req = new TL_stars.updatePaidMessagesPrice();
                 req.channel = getMessagesController().getInputChannel(chatId);
                 req.send_paid_messages_stars = enablePrice ? starsPrice : 0;
-                getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-
-                }));
+                getConnectionsManager().sendRequest(req, ChatUsersActivity::j);
 
                 final TLRPC.Chat chat = getMessagesController().getChat(chatId);
                 if (chat != null) {
@@ -4529,7 +4527,8 @@ public static void m(org.telegram.ui.ChatUsersActivity p0, long p1, org.telegram
     }
 
 
-public static void j(org.telegram.tgnet.TLObject p0, org.telegram.tgnet.TLRPC.TL_error p1) {
-        org.telegram.ui.ChatUsersActivity.lambda$processDone$30(p0, p1);
+    public static void j(TLObject response, TLRPC.TL_error error) {
+        // The price is applied locally in processDone; the original completion only posts to the UI thread.
+        AndroidUtilities.runOnUIThread(() -> {});
     }
 }

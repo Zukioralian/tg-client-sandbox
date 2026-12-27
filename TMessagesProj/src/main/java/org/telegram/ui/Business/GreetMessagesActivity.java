@@ -276,6 +276,10 @@ public class GreetMessagesActivity extends BaseFragment implements NotificationC
         }
     }
 
+    public final void dispatchChooseInactivity(int index) {
+        chooseInactivity(index);
+    }
+
     private void chooseInactivity(int index) {
         inactivityDays = daysOfInactivity[index];
         checkDone(true);

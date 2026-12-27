@@ -1007,47 +1007,7 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
         recyclerListView.setAnimateEmptyView(true, RecyclerListView.EMPTY_VIEW_ANIMATION_TYPE_ALPHA);
         itemsEnterAnimator = new RecyclerItemsEnterAnimator(recyclerListView, true);
         recyclerListView.setItemsEnterAnimator(itemsEnterAnimator);
-        recyclerListView.setOnItemClickListener((view, position) -> {
-            if (getParentLayout() == null || getParentLayout().isInPreviewMode()) {
-                return;
-            }
-            final TLRPC.TL_forumTopic topic;
-            if (view instanceof TopicDialogCell) {
-                topic = ((TopicDialogCell) view).forumTopic;
-            } else {
-                return;
-            }
-
-            final boolean mono = getMessagesController().isMonoForum(-chatId);
-            final long topicId = topic == null ? 0 : mono ? DialogObject.getPeerDialogId(topic.from_id) : topic.id;
-
-            if (openedForSelect) {
-                if (onTopicSelectedListener != null) {
-                    onTopicSelectedListener.onTopicSelected(topic);
-                }
-                if (dialogsActivity != null) {
-                    dialogsActivity.didSelectResult(-chatId, topicId, true, false, this);
-                }
-                return;
-            }
-            if (selectedTopics.size() > 0) {
-                toggleSelection(view);
-                return;
-            }
-            if (inPreviewMode && AndroidUtilities.isTablet()) {
-                for (BaseFragment fragment : getParentLayout().getFragmentStack()) {
-                    if (fragment instanceof DialogsActivity && ((DialogsActivity) fragment).isMainDialogList()) {
-                        MessagesStorage.TopicKey topicKey = ((DialogsActivity) fragment).getOpenedDialogId();
-                        if (topicKey.dialogId == -chatId && topicKey.topicId == topicId) {
-                            return;
-                        }
-                    }
-                }
-                selectedTopicForTablet = topicId;
-                updateTopicsList(false, false);
-            }
-            ForumUtilities.openTopic(TopicsFragment.this, chatId, topic, 0);
-        });
+        recyclerListView.setOnItemClickListener(this::onTopicRowClick);
         recyclerListView.setOnItemLongClickListener((view, position, x, y) -> {
             if (openedForSelect || getParentLayout() == null || getParentLayout().isInPreviewMode()) {
                 return false;
@@ -1515,6 +1475,48 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
 
         ViewCompat.setOnApplyWindowInsetsListener(fragmentView, this::onApplyWindowInsets);
         return fragmentView;
+    }
+
+    public void onTopicRowClick(View view, int position) {
+        if (getParentLayout() == null || getParentLayout().isInPreviewMode()) {
+            return;
+        }
+        final TLRPC.TL_forumTopic topic;
+        if (view instanceof TopicDialogCell) {
+            topic = ((TopicDialogCell) view).forumTopic;
+        } else {
+            return;
+        }
+
+        final boolean mono = getMessagesController().isMonoForum(-chatId);
+        final long topicId = topic == null ? 0 : mono ? DialogObject.getPeerDialogId(topic.from_id) : topic.id;
+
+        if (openedForSelect) {
+            if (onTopicSelectedListener != null) {
+                onTopicSelectedListener.onTopicSelected(topic);
+            }
+            if (dialogsActivity != null) {
+                dialogsActivity.didSelectResult(-chatId, topicId, true, false, this);
+            }
+            return;
+        }
+        if (selectedTopics.size() > 0) {
+            toggleSelection(view);
+            return;
+        }
+        if (inPreviewMode && AndroidUtilities.isTablet()) {
+            for (BaseFragment fragment : getParentLayout().getFragmentStack()) {
+                if (fragment instanceof DialogsActivity && ((DialogsActivity) fragment).isMainDialogList()) {
+                    MessagesStorage.TopicKey topicKey = ((DialogsActivity) fragment).getOpenedDialogId();
+                    if (topicKey.dialogId == -chatId && topicKey.topicId == topicId) {
+                        return;
+                    }
+                }
+            }
+            selectedTopicForTablet = topicId;
+            updateTopicsList(false, false);
+        }
+        ForumUtilities.openTopic(TopicsFragment.this, chatId, topic, 0);
     }
 
     private void updateTopicsEmptyViewText() {

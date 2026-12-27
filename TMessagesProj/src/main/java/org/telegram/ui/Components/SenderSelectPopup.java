@@ -292,12 +292,7 @@ public class SenderSelectPopup extends ActionBarPopupWindow {
                 }
 
                 if (parentFragment != null) {
-                    Bulletin bulletin = Bulletin.make(bulletinContainer, new SelectSendAsPremiumHintBulletinLayout(context, parentFragment.themeDelegate, isChannel, () -> {
-                        if (parentFragment != null) {
-                            parentFragment.presentFragment(new PremiumPreviewFragment("select_sender"));
-                            dismiss();
-                        }
-                    }), Bulletin.DURATION_SHORT);
+                    Bulletin bulletin = Bulletin.make(bulletinContainer, new SelectSendAsPremiumHintBulletinLayout(context, parentFragment.themeDelegate, isChannel, () -> openPremiumForSender(parentFragment)), Bulletin.DURATION_SHORT);
                     bulletin.getLayout().addCallback(new Bulletin.Layout.Callback() {
                         @Override
                         public void onShow(@NonNull Bulletin.Layout layout) {
@@ -312,7 +307,7 @@ public class SenderSelectPopup extends ActionBarPopupWindow {
                     bulletin.show();
                 }
 
-                AndroidUtilities.runOnUIThread(bulletinHideCallback = () -> windowManager.removeView(bulletinContainer), Bulletin.DURATION_SHORT + 1000);
+                AndroidUtilities.runOnUIThread(bulletinHideCallback = () -> removeBulletinView(windowManager), Bulletin.DURATION_SHORT + 1000);
                 return;
             }
             clicked = true;
@@ -331,6 +326,17 @@ public class SenderSelectPopup extends ActionBarPopupWindow {
 
         recyclerContainer.addView(recyclerFrameLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
         scrimPopupContainerLayout.addView(recyclerContainer);
+    }
+
+    public void removeBulletinView(WindowManager windowManager) {
+        windowManager.removeView(bulletinContainer);
+    }
+
+    public void openPremiumForSender(ChatActivity fragment) {
+        if (fragment != null) {
+            fragment.presentFragment(new PremiumPreviewFragment("select_sender"));
+            dismiss();
+        }
     }
 
     @Override

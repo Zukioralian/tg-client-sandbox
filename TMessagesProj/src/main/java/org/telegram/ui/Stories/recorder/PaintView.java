@@ -4186,6 +4186,14 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
         }
     }
 
+    public static void M(PaintView view, Brush.Shape shape, int icon) {
+        if (view.renderView.getCurrentBrush() instanceof Brush.Shape) {
+            view.ignoreToolChangeAnimationOnce = true;
+        }
+        view.onBrushSelected(shape);
+        view.paintToolsView.animatePlusToIcon(icon);
+    }
+
     @Override
     public void onAddButtonPressed(View btn) {
         showPopup(() -> {
@@ -4193,13 +4201,7 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
             for (int a = 0; a < Brush.Shape.SHAPES_LIST.size(); a++) {
                 final Brush.Shape shape = Brush.Shape.SHAPES_LIST.get(a);
                 int icon = fill ? shape.getFilledIconRes() : shape.getIconRes();
-                PaintView.PopupButton button = buttonForPopup(shape.getShapeName(), icon, false, () -> {
-                    if (renderView.getCurrentBrush() instanceof Brush.Shape) {
-                        ignoreToolChangeAnimationOnce = true;
-                    }
-                    onBrushSelected(shape);
-                    paintToolsView.animatePlusToIcon(icon);
-                });
+                PaintView.PopupButton button = buttonForPopup(shape.getShapeName(), icon, false, () -> M(this, shape, icon));
                 button.setOnLongClickListener(e -> {
                     if (popupLayout != null) {
                         PersistColorPalette.getInstance(currentAccount).toggleFillShapes();

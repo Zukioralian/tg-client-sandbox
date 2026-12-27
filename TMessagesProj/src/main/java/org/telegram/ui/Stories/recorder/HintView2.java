@@ -9,6 +9,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
@@ -1530,22 +1531,24 @@ public class HintView2 extends View {
         if (!useBlur) return;
 
         drawingMyBlur = true;
-        AndroidUtilities.makeGlobalBlurBitmap(bitmap -> {
-            drawingMyBlur = false;
-            blurBitmapWidth = bitmap.getWidth();
-            blurBitmapHeight = bitmap.getHeight();
-            blurBitmapShader = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
-            blurBitmapMatrix = new Matrix();
-            blurBackgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            blurBackgroundPaint.setShader(blurBitmapShader);
-            ColorMatrix colorMatrix = new ColorMatrix();
-            colorMatrix.setSaturation(1.5f);
-            AndroidUtilities.adjustBrightnessColorMatrix(colorMatrix, Theme.isCurrentThemeDark() ? +.12f : -.08f);
-            blurBackgroundPaint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-            blurCutPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-            blurCutPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-            blurCutPaint.setPathEffect(new CornerPathEffect(rounding));
-        }, blurScale);
+        AndroidUtilities.makeGlobalBlurBitmap(this::onBlurBitmapReady, blurScale);
+    }
+
+    public final void onBlurBitmapReady(Bitmap bitmap) {
+        drawingMyBlur = false;
+        blurBitmapWidth = bitmap.getWidth();
+        blurBitmapHeight = bitmap.getHeight();
+        blurBitmapShader = new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
+        blurBitmapMatrix = new Matrix();
+        blurBackgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        blurBackgroundPaint.setShader(blurBitmapShader);
+        ColorMatrix colorMatrix = new ColorMatrix();
+        colorMatrix.setSaturation(1.5f);
+        AndroidUtilities.adjustBrightnessColorMatrix(colorMatrix, Theme.isCurrentThemeDark() ? +.12f : -.08f);
+        blurBackgroundPaint.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
+        blurCutPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        blurCutPaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        blurCutPaint.setPathEffect(new CornerPathEffect(rounding));
     }
 
     private void updateBlurBounds() {

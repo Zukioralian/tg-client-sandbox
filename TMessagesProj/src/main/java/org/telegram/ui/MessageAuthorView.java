@@ -96,13 +96,7 @@ public class MessageAuthorView extends FrameLayout implements Theme.Colorable {
         req.id = messageObject.getId();
 
         titleView.setAlpha(0);
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (response instanceof TLRPC.User) {
-                user = (TLRPC.User) response;
-                MessagesController.getInstance(currentAccount).putUser(user, false);
-            }
-            updateView();
-        }));
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> a(this, response, currentAccount)));
         setBackground(Theme.createRadSelectorDrawable(Theme.getColor(Theme.key_dialogButtonSelector), 6, 0));
         setEnabled(false);
     }
@@ -140,6 +134,14 @@ public class MessageAuthorView extends FrameLayout implements Theme.Colorable {
         ignoreLayout = false;
 
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+    }
+
+    public static void a(MessageAuthorView view, TLObject response, int currentAccount) {
+        if (response instanceof TLRPC.User) {
+            view.user = (TLRPC.User) response;
+            MessagesController.getInstance(currentAccount).putUser(view.user, false);
+        }
+        view.updateView();
     }
 
     private void updateView() {

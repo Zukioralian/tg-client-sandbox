@@ -458,12 +458,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         itemAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
         itemAnimator.setDurations(350);
         listView.setItemAnimator(itemAnimator);
-        listView.setOnItemClickListener((view, position) -> {
-            if (adapter == null) return;
-            UItem item = adapter.getItem(position);
-            if (item == null) return;
-            onItemClick(item, position);
-        });
+        listView.setOnItemClickListener(this::onStarsRowClick);
 
         fireworksOverlay = new FireworksOverlay(getContext());
         contentView.addView(fireworksOverlay, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
@@ -576,6 +571,13 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         updateButtonsLayouts(s.getBalance().amount > 0 && stats != null && stats.status != null && stats.status.overall_revenue.positive(), false);
 
         return fragmentView;
+    }
+
+    public void onStarsRowClick(View view, int position) {
+        if (adapter == null) return;
+        UItem item = adapter.getItem(position);
+        if (item == null) return;
+        onItemClick(item, position);
     }
 
     private void updateBalance() {
@@ -2872,12 +2874,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
             super(context, null, false, false, false, resourcesProvider);
 
             recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, 0);
-            recyclerListView.setOnItemClickListener((view, position) -> {
-                if (adapter == null) return;
-                UItem item = adapter.getItem(position - 1);
-                if (item == null) return;
-                onItemClick(item, adapter);
-            });
+            recyclerListView.setOnItemClickListener(this::onStarsOptionRowClick);
             DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
             itemAnimator.setSupportsChangeAnimations(false);
             itemAnimator.setDelayAnimations(false);
@@ -2909,6 +2906,13 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
             if (adapter != null) {
                 adapter.update(false);
             }
+        }
+
+        public void onStarsOptionRowClick(View view, int position) {
+            if (adapter == null) return;
+            UItem item = adapter.getItem(position - 1);
+            if (item == null) return;
+            onItemClick(item, adapter);
         }
 
         @Override
@@ -3097,12 +3101,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
 
             fixNavigationBar();
             recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, 0);
-            recyclerListView.setOnItemClickListener((view, position) -> {
-                if (adapter == null) return;
-                UItem item = adapter.getItem(position - 1);
-                if (item == null) return;
-                onItemClick(item, adapter);
-            });
+            recyclerListView.setOnItemClickListener(this::onStarsNeededRowClick);
             recyclerListView.setSections();
             DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
             itemAnimator.setSupportsChangeAnimations(false);
@@ -3194,6 +3193,13 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
             if (adapter != null) {
                 adapter.update(false);
             }
+        }
+
+        public void onStarsNeededRowClick(View view, int position) {
+            if (adapter == null) return;
+            UItem item = adapter.getItem(position - 1);
+            if (item == null) return;
+            onItemClick(item, adapter);
         }
 
         @Override
@@ -3426,12 +3432,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
 
             fixNavigationBar();
             recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, 0);
-            recyclerListView.setOnItemClickListener((view, position) -> {
-                if (adapter == null) return;
-                UItem item = adapter.getItem(position - 1);
-                if (item == null) return;
-                onItemClick(item, adapter);
-            });
+            recyclerListView.setOnItemClickListener(this::onGiftRowClick);
             DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
             itemAnimator.setSupportsChangeAnimations(false);
             itemAnimator.setDelayAnimations(false);
@@ -3484,6 +3485,13 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
             if (adapter != null) {
                 adapter.update(false);
             }
+        }
+
+        public void onGiftRowClick(View view, int position) {
+            if (adapter == null) return;
+            UItem item = adapter.getItem(position - 1);
+            if (item == null) return;
+            onItemClick(item, adapter);
         }
 
         @Override

@@ -1471,9 +1471,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                             limitReachedBottomSheet.setDialogId(did);
                             final TLRPC.Chat channel = m.getChat(-did);
                             if (channel != null) {
-                                limitReachedBottomSheet.showStatisticButtonInLink(() -> {
-                                    presentFragment(StatisticActivity.create(channel));
-                                });
+                                limitReachedBottomSheet.showStatisticButtonInLink(() -> showWearStatistics(channel));
                             }
                             limitReachedBottomSheet.show();
                         });
@@ -1782,21 +1780,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         StoryRecorder editor = StoryRecorder.getInstance(activity, currentAccount);
         editor.setOnPrepareCloseListener((t, close, sent, did) -> {
             if (sent) {
-                AndroidUtilities.runOnUIThread(() -> {
-                    String chatTitle = "";
-                    if (did < 0) {
-                        TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
-                        if (chat != null) {
-                            chatTitle = chat.title;
-                        }
-                    }
-                    getBulletinFactory()
-                        .createSimpleBulletin(R.raw.contact_check, AndroidUtilities.replaceTags(
-                            TextUtils.isEmpty(chatTitle) ?
-                                LocaleController.getString(R.string.GiftRepostedToProfile) :
-                                LocaleController.formatString(R.string.GiftRepostedToChannelProfile, chatTitle)
-                    )).ignoreDetach().show();
-                });
+                AndroidUtilities.runOnUIThread(() -> showRepostConfirmation(did));
                 editor.replaceSourceView(null);
                 if (shareAlert != null) {
                     shareAlert.dismiss();
@@ -6669,29 +6653,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     MessagesController.getInstance(currentAccount).putUsers(r.users, false);
                     MessagesController.getInstance(currentAccount).putChats(r.chats, false);
                     if (r.gift instanceof TL_stars.TL_starGiftUnique) {
-                        AndroidUtilities.runOnUIThread(() -> {
-                            slugStarGift = (TL_stars.TL_starGiftUnique) r.gift;
-                            set(slugStarGift, false);
-                            super.show();
-                        });
+                        AndroidUtilities.runOnUIThread(() -> showLoadedUniqueGift(r));
                         return;
                     }
                 }
-                AndroidUtilities.runOnUIThread(() -> {
-                    progressDialog.dismiss();
-                    BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                    if (lastFragment != null) {
-                        if (err != null && "STARGIFT_ALREADY_BURNED".equalsIgnoreCase(err.text)) {
-                            BulletinFactory.of(lastFragment)
-                                .createSimpleBulletin(R.raw.fire_on, getString(R.string.UniqueGiftNotFoundBurned))
-                                .show();
-                        } else {
-                            BulletinFactory.of(lastFragment)
-                                .createSimpleBulletin(R.raw.error, getString(R.string.UniqueGiftNotFound))
-                                .show();
-                        }
-                    }
-                });
+                AndroidUtilities.runOnUIThread(() -> showUniqueGiftLoadError(progressDialog, err));
             });
         } else if (savedStarGift == null && messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.action instanceof TLRPC.TL_messageActionStarGift) {
             final TLRPC.TL_messageActionStarGift action = (TLRPC.TL_messageActionStarGift) messageObject.messageOwner.action;
@@ -7195,6 +7161,72 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         return 0;
     }
 
+    public void continueUpgradeAfterBalanceCheck(StarsController starsController) {
+        if (!starsController.balanceAvailable()) {
+            getBulletinFactory()
+                .createSimpleBulletin(R.raw.error, formatString(R.string.UnknownErrorCode, "NO_BALANCE"))
+                .ignoreDetach()
+                .show();
+            return;
+        }
+        button.setLoading(false);
+        doUpgrade();
+    }
+
+    public void showWearStatistics(TLRPC.Chat chat) {
+        presentFragment(StatisticActivity.create(chat));
+    }
+
+    public void applyUpgradeUpdates(TLRPC.Updates updates) {
+        MessagesController.getInstance(currentAccount).processUpdates(updates, false);
+    }
+
+    public void showLoadedUniqueGift(TL_stars.TL_payments_uniqueStarGift result) {
+        slugStarGift = (TL_stars.TL_starGiftUnique) result.gift;
+        set(slugStarGift, false);
+        super.show();
+    }
+
+    public static void showUniqueGiftLoadError(AlertDialog progressDialog, TLRPC.TL_error error) {
+        progressDialog.dismiss();
+        BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+        if (lastFragment == null) {
+            return;
+        }
+        if (error != null && "STARGIFT_ALREADY_BURNED".equalsIgnoreCase(error.text)) {
+            BulletinFactory.of(lastFragment)
+                .createSimpleBulletin(R.raw.fire_on, LocaleController.getString(R.string.UniqueGiftNotFoundBurned))
+                .show();
+        } else {
+            BulletinFactory.of(lastFragment)
+                .createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.UniqueGiftNotFound))
+                .show();
+        }
+    }
+
+    public static void completeWalletTransferEstimate(Runnable[] cancelEmulation, Utilities.Callback<Long> callback) {
+        if (cancelEmulation[0] != null) {
+            cancelEmulation[0].run();
+        }
+        callback.run(0L);
+    }
+
+    public void showRepostConfirmation(Long dialogId) {
+        String chatTitle = "";
+        if (dialogId < 0) {
+            TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
+            if (chat != null) {
+                chatTitle = chat.title;
+            }
+        }
+        getBulletinFactory()
+            .createSimpleBulletin(R.raw.contact_check, AndroidUtilities.replaceTags(
+                TextUtils.isEmpty(chatTitle) ?
+                    LocaleController.getString(R.string.GiftRepostedToProfile) :
+                    LocaleController.formatString(R.string.GiftRepostedToChannelProfile, chatTitle)
+        )).ignoreDetach().show();
+    }
+
     private void doUpgrade() {
         if (button.isLoading()) return;
 
@@ -7247,26 +7279,14 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                         switchPage(PAGE_INFO, true);
                     });
 
-                    Utilities.stageQueue.postRunnable(() -> {
-                        MessagesController.getInstance(currentAccount).processUpdates((TLRPC.Updates) res, false);
-                    });
+                    Utilities.stageQueue.postRunnable(() -> applyUpgradeUpdates((TLRPC.Updates) res));
                 });
             });
         } else {
 
             StarsController s = StarsController.getInstance(currentAccount);
             if (!s.balanceAvailable()) {
-                s.getBalance(() -> {
-                    if (!s.balanceAvailable()) {
-                        getBulletinFactory()
-                            .createSimpleBulletin(R.raw.error, formatString(R.string.UnknownErrorCode, "NO_BALANCE"))
-                            .ignoreDetach()
-                            .show();
-                        return;
-                    }
-                    button.setLoading(false);
-                    doUpgrade();
-                });
+                s.getBalance(() -> continueUpgradeAfterBalanceCheck(s));
                 return;
             }
 
@@ -7896,10 +7916,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 openTransferAlert(selectedId, 0, text, false, p -> depositWalletGift(selectedId, deposit, fee, p, sheet));
             };
             // no estimate in time: the question without the fee, as when the emulation fails
-            final Runnable timeout = () -> {
-                if (cancelEmulation[0] != null) cancelEmulation[0].run();
-                show.run(0L);
-            };
+            final Runnable timeout = () -> completeWalletTransferEstimate(cancelEmulation, show);
             AndroidUtilities.runOnUIThread(timeout, 5000);
             cancelEmulation[0] = GramWallet.getInstance(currentAccount).emulateDepositNFT(deposit, (transaction, emulationError) -> {
                 AndroidUtilities.cancelRunOnUIThread(timeout);

@@ -5104,6 +5104,19 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     }
 
 
+    public static void hideFastScrollHint(MediaPage mediaPage, SharedMediaFastScrollTooltip tooltip) {
+        mediaPage.fastScrollHintView = null;
+        mediaPage.fastScrollHideHintRunnable = null;
+        tooltip.animate().alpha(0f).scaleX(0.5f).scaleY(0.5f).setDuration(220).setListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                if (tooltip.getParent() != null) {
+                    ((ViewGroup) tooltip.getParent()).removeView(tooltip);
+                }
+            }
+        }).start();
+    }
+
     private static void showFastScrollHint(MediaPage mediaPage, SharedMediaData[] sharedMediaData, boolean show) {
         if (show) {
             if (SharedConfig.fastScrollHintCount <= 0 || mediaPage.fastScrollHintView != null || mediaPage.fastScrollHinWasShown || mediaPage.listView.getFastScroll() == null || !mediaPage.listView.getFastScroll().isVisible || mediaPage.listView.getFastScroll().getVisibility() != View.VISIBLE || sharedMediaData[0].getTotalCount() < 50) {
@@ -5120,18 +5133,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             mediaPage.fastScrollHintView.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(150).start();
             mediaPage.invalidate();
 
-            AndroidUtilities.runOnUIThread(mediaPage.fastScrollHideHintRunnable = () -> {
-                mediaPage.fastScrollHintView = null;
-                mediaPage.fastScrollHideHintRunnable = null;
-                tooltip.animate().alpha(0f).scaleX(0.5f).scaleY(0.5f).setDuration(220).setListener(new AnimatorListenerAdapter() {
-                    @Override
-                    public void onAnimationEnd(Animator animation) {
-                        if (tooltip.getParent() != null) {
-                            ((ViewGroup) tooltip.getParent()).removeView(tooltip);
-                        }
-                    }
-                }).start();
-            }, 4000);
+            AndroidUtilities.runOnUIThread(mediaPage.fastScrollHideHintRunnable = () -> hideFastScrollHint(mediaPage, tooltip), 4000);
         } else {
             if (mediaPage.fastScrollHintView == null || mediaPage.fastScrollHideHintRunnable == null) {
                 return;
@@ -9370,19 +9372,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                 }
 
 
-                AndroidUtilities.runOnUIThread(searchRunnable = () -> {
-                    if (!sharedMediaData[currentType].messages.isEmpty() && (currentType == 1 || currentType == 4)) {
-                        MessageObject messageObject = sharedMediaData[currentType].messages.get(sharedMediaData[currentType].messages.size() - 1);
-                        queryServerSearch(query, messageObject.getId(), messageObject.getDialogId(), dialog_id == profileActivity.getUserConfig().getClientUserId() ? messageObject.getSavedDialogId() : 0);
-                    } else if (currentType == 3) {
-                        queryServerSearch(query, 0, dialog_id, topicId);
-                    }
-                    if (currentType == 1 || currentType == 4) {
-                        final ArrayList<MessageObject> copy = new ArrayList<>(sharedMediaData[currentType].messages);
-                        searchesInProgress++;
-                        Utilities.searchQueue.postRunnable(() -> searchDocuments(query, copy));
-                    }
-                }, 300);
+                AndroidUtilities.runOnUIThread(searchRunnable = () -> runMediaSearch(query), 300);
             }
         }
 
@@ -9452,34 +9442,49 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             updateSearchResults(resultArray);
         }
 
-        private void updateSearchResults(final ArrayList<MessageObject> documents) {
-            AndroidUtilities.runOnUIThread(() -> {
-                if (!searching) {
-                    return;
-                }
-                searchesInProgress--;
-                int oldItemCount = getItemCount();
-                searchResult = documents;
-                int count = getItemCount();
-                if (searchesInProgress == 0 || count != 0) {
-                    switchToCurrentSelectedMode(false);
-                }
+        public void runMediaSearch(String query) {
+            if (!sharedMediaData[currentType].messages.isEmpty() && (currentType == 1 || currentType == 4)) {
+                MessageObject messageObject = sharedMediaData[currentType].messages.get(sharedMediaData[currentType].messages.size() - 1);
+                queryServerSearch(query, messageObject.getId(), messageObject.getDialogId(), dialog_id == profileActivity.getUserConfig().getClientUserId() ? messageObject.getSavedDialogId() : 0);
+            } else if (currentType == 3) {
+                queryServerSearch(query, 0, dialog_id, topicId);
+            }
+            if (currentType == 1 || currentType == 4) {
+                final ArrayList<MessageObject> copy = new ArrayList<>(sharedMediaData[currentType].messages);
+                searchesInProgress++;
+                Utilities.searchQueue.postRunnable(() -> searchDocuments(query, copy));
+            }
+        }
 
-                for (int a = 0; a < mediaPages.length; a++) {
-                    if (mediaPages[a].selectedType == currentType) {
-                        if (searchesInProgress == 0 && count == 0) {
-                            mediaPages[a].emptyView.title.setText(getString("NoResult", R.string.NoResult));
-                            mediaPages[a].emptyView.button.setVisibility(View.GONE);
-                            mediaPages[a].emptyView.showProgress(false, true);
-                        } else if (oldItemCount == 0) {
-                            animateItemsEnter(mediaPages[a].listView, 0, null);
-                        }
+        private void updateSearchResults(final ArrayList<MessageObject> documents) {
+            AndroidUtilities.runOnUIThread(() -> applyMediaSearchResults(documents));
+        }
+
+        public void applyMediaSearchResults(final ArrayList<MessageObject> documents) {
+            if (!searching) {
+                return;
+            }
+            searchesInProgress--;
+            int oldItemCount = getItemCount();
+            searchResult = documents;
+            int count = getItemCount();
+            if (searchesInProgress == 0 || count != 0) {
+                switchToCurrentSelectedMode(false);
+            }
+
+            for (int a = 0; a < mediaPages.length; a++) {
+                if (mediaPages[a].selectedType == currentType) {
+                    if (searchesInProgress == 0 && count == 0) {
+                        mediaPages[a].emptyView.title.setText(getString("NoResult", R.string.NoResult));
+                        mediaPages[a].emptyView.button.setVisibility(View.GONE);
+                        mediaPages[a].emptyView.showProgress(false, true);
+                    } else if (oldItemCount == 0) {
+                        animateItemsEnter(mediaPages[a].listView, 0, null);
                     }
                 }
+            }
 
-                notifyDataSetChanged();
-
-            });
+            notifyDataSetChanged();
         }
 
         @Override
@@ -12772,11 +12777,13 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     }
 
     private void onStoryAlbumCreate(StoriesController.StoryAlbum album) {
-        AndroidUtilities.runOnUIThread(() -> {
-            if (storiesContainer != null) {
-                storiesContainer.scrollToAlbumId(album.album_id);
-            }
-        }, 100);
+        AndroidUtilities.runOnUIThread(() -> onStoryAlbumCreated(album), 100);
+    }
+
+    public void onStoryAlbumCreated(StoriesController.StoryAlbum album) {
+        if (storiesContainer != null) {
+            storiesContainer.scrollToAlbumId(album.album_id);
+        }
     }
 
     /* Story Albums Binding */
@@ -13335,6 +13342,12 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         }
     }
 
+    public static void sortGiftList(StarsController.GiftsList list, Runnable[] update) {
+        list.sort_by_date = !list.sort_by_date;
+        update[0].run();
+        list.invalidate(true);
+    }
+
     private boolean fillGiftsOptions(OptionsSink o) {
         if (giftsContainer == null) {
             return false;
@@ -13349,11 +13362,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         final ActionBarMenuSubItem sorting;
         boolean gap = false;
         if (!list.isCollection) {
-            sorting = o.add(R.drawable.menu_sort_value, getString(R.string.Gift2FilterSortByValue), false, false, () -> {
-                list.sort_by_date = !list.sort_by_date;
-                update[0].run();
-                list.invalidate(true);
-            });
+            sorting = o.add(R.drawable.menu_sort_value, getString(R.string.Gift2FilterSortByValue), false, false, () -> sortGiftList(list, update));
             gap = true;
         } else {
             sorting = null;

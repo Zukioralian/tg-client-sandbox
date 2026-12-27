@@ -2099,158 +2099,8 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
                 // A password request closed by the user is reported (ERROR_CANCELLED) like a closed passcode sheet
                 // (PASSCODE_FAILED): without it the caller never heard back and its button kept loading. Callers tell
                 // the two from errors with isCancelled().
-                getSecretPhrase(false, true, true, (phrase, error) -> {
-                    if (error != null) {
-                        if (whenSent != null) whenSent.run(error);
-                        else if (!isCancelled(error)) BulletinFactory.showError(error);
-                        return;
-                    }
-                    if (phrase == null) {
-                        if (whenSent != null) whenSent.run("NULL_ERROR");
-                        else BulletinFactory.showError("NULL_ERROR");
-                        return;
-                    }
-                    if (engine == null) {
-                        if (whenSent != null) whenSent.run("NULL_ENGINE");
-                        else BulletinFactory.showError("NULL_ENGINE");
-                        return;
-                    }
-
-                    if (collectible != null && !addressEquals(sourceAddress, getAddress())) {
-                        if (whenSent != null) whenSent.run("WALLET_CHANGED");
-                        return;
-                    }
-                    final TransactionsList transactions = getTransactions();
-                    final TL_wallet.walletTransaction transaction = new TL_wallet.walletTransaction();
-                    transaction.incoming = false;
-                    transaction.pending = true;
-                    transaction.comment = comment;
-                    transaction.comment_encrypted = false;
-                    transaction.comment_encrypted_preparing = collectible == null
-                            && comment_recipient_public_key != null && !TextUtils.isEmpty(comment);
-                    transaction.date = getConnectionsManager().getCurrentTime();
-                    transaction.amount = amount;
-                    transaction.nft = collectible;
-                    if (prepared != null && prepared.pendingAction != null) {
-                        // A server-prepared gift operation: the row is made the way the server's one will be (drawn
-                        // through OnchainGiftTransaction), not as a transfer to the sale or offer contract. Only its
-                        // look: the row stays outgoing for the matching, and isn't tracked as a collectible transfer.
-                        final TL_wallet.walletTransactionPeerOnchainGift peer = new TL_wallet.walletTransactionPeerOnchainGift();
-                        peer.action = prepared.pendingAction;
-                        peer.address = OnchainGiftTransaction.counterpartyOf(peer.action);
-                        transaction.peer = peer;
-                        transaction.nft = pendingGiftItem(prepared.pendingGift);
-                        transaction.amount = pendingGiftAmount(peer.action, amount);
-                    } else if (prepared != null && prepared.pendingStaking != null) {
-                        final TL_wallet.walletTransactionPeerStaking peer = new TL_wallet.walletTransactionPeerStaking();
-                        peer.action = prepared.pendingStaking;
-                        peer.address = address;
-                        transaction.peer = peer;
-                        transaction.amount = prepared.pendingStakingAmount;
-                    } else if (raw != null && collectible != null) {
-                        // Server-prepared deposit: the destination is the gift contract, show it like server's gift transfer.
-                        final TL_wallet.walletTransactionPeerTelegramGift peer = new TL_wallet.walletTransactionPeerTelegramGift();
-                        peer.own_profile = user != null && user.id == UserConfig.getInstance(currentAccount).getClientUserId();
-                        transaction.peer = peer;
-                    } else {
-                        transaction.peer = createRecipientPeer(user, address, domain);
-                    }
-
-                    final Runnable fail = () -> {
-                        if (!transaction.pending && !transaction.failed && !TextUtils.isEmpty(transaction.id)) return;
-                        transaction.pending = false;
-                        transaction.failed = true;
-                        broadcastCallbacks.remove(transaction);
-                        final Utilities.Callback<Boolean> whenCompleted = completionCallbacks.remove(transaction);
-                        if (whenCompleted != null) whenCompleted.run(false);
-                        if (collectible != null && nfts != null) nfts.onTransferUpdated(transaction);
-                        transactions.updatedTransactions();
-                        transactions.notifyUpdate();
-                        transactions.invalidate();
-                        onWalletPageUpdate();
-                    };
-                    final long random_id = Utilities.random.nextLong();
-                    transaction.random_id = random_id;
-                    if (prepared != null && prepared.topUp) rememberTopUp(prepared);
-                    pendingTransactions.add(0, transaction);
-                    if (collectible != null) getCollectibles().onTransferQueued(transaction);
-                    transactions.updatedTransactions();
-                    transactions.notifyUpdate();
-                    onWalletPageUpdate();
-
-                    final SendMessagesHelper sendMessages = SendMessagesHelper.getInstance(currentAccount);
-                    final MessageObject localMessage = user != null && user.id != UserConfig.getInstance(currentAccount).getClientUserId() && collectible == null
-                            ? sendMessages.createSendingGramTransfer(user, address, amount, transaction.comment, transaction.comment_encrypted, transaction.comment_encrypted_preparing, random_id)
-                            : null;
-                    // Normal chat history does not restore random_id from storage.
-                    transaction.localMessageId = localMessage == null ? 0 : localMessage.getId();
-
-                    if (whenQueued != null) whenQueued.run(transaction);
-                    if (whenSent != null) {
-                        whenSent.run(null);
-                    }
-
-                    final String relayer_address = gasless == null || TextUtils.isEmpty(gasless.relayer_address) || !gasless.available ? null : gasless.relayer_address;
-
-                    log("prepare sending");
-                    final Utilities.Callback3<TL_wallet.sendTransfer, String, String> onPrepared = (sendTransfer, encrypted_comment, error2) -> {
-                        if (sendTransfer == null) {
-                            fail.run();
-                            sendMessages.completeSendingGramTransfer(localMessage, null, false);
-                            err("failed sending: " + (error2 != null ? error2 : "NULL_ERROR"));
-                            return;
-                        }
-                        if (encrypted_comment != null) {
-                            transaction.comment = encrypted_comment;
-                            transaction.comment_encrypted = true;
-                        }
-                        if (addressEquals(getAddress(), address)) {
-                            sendTransfer.data_gasless = null;
-                        }
-                        transaction.comment_encrypted_preparing = false;
-                        sendMessages.updateSendingGramTransferComment(localMessage, transaction.comment, transaction.comment_encrypted);
-                        transaction.gasless = sendTransfer.data_gasless != null;
-                        transaction.gaslessMessageBodyHash = sendTransfer.gaslessMessageBodyHash;
-                        transaction.normalMessageBodyHash = sendTransfer.normalMessageBodyHash;
-                        transactions.updatedTransactions();
-                        transactions.notifyUpdate();
-                        sendTransfer.random_id = random_id;
-                        sendTransfer.user_id = MessagesController.getInstance(currentAccount).getInputUser(user);
-                        onWalletPageUpdate();
-                        log("prepared sendTransfer, sending");
-                        if (prepared != null) prepared.handedToServer = true;
-                        getConnectionsManager().sendRequestTyped(sendTransfer, AndroidUtilities::runOnUIThread, (updates, error3) -> {
-                            final TL_update.TL_updateSentWalletTransaction sentTransfer = getSentTransaction(updates);
-                            final boolean success = error3 == null && sentTransfer != null && isValidMessageHash(sentTransfer.msg_hash);
-                            final boolean confirmed = !transaction.pending && !transaction.failed && !TextUtils.isEmpty(transaction.id);
-                            sendMessages.completeSendingGramTransfer(localMessage, updates, success || confirmed);
-                            if (updates != null) processTransferUpdates(updates);
-                            if (!success) {
-                                fail.run();
-                                err("sendTransfer: " + (error3 != null && error3.text != null ? error3.text : "NULL_ERROR"));
-                                return;
-                            }
-
-                            log("transfer is sent, msg_hash=" + sentTransfer.msg_hash + ", gasless=" + sentTransfer.gasless);
-                            final Runnable whenBroadcast = broadcastCallbacks.remove(transaction);
-                            if (whenBroadcast != null) whenBroadcast.run();
-
-                            applySentTransaction(transaction, sentTransfer);
-                        });
-                    };
-                    if (raw != null && rawGasless != null) {
-                        engine.prepareTonConnectTransferPair(phrase, raw, rawGasless, "prepared:" + random_id,
-                                (transfer, prepareError) -> onPrepared.run(transfer, null, prepareError));
-                    } else if (raw != null) {
-                        engine.prepareTonConnectTransfer(phrase, raw, "deposit:" + random_id,
-                                (transfer, prepareError) -> onPrepared.run(transfer, null, prepareError));
-                    } else if (collectible != null) {
-                        engine.prepareSendNFT(phrase, address, collectible.address, comment,
-                                (transfer, prepareError) -> onPrepared.run(transfer, null, prepareError));
-                    } else {
-                        engine.prepareSend(phrase, address, amount, comment, comment_recipient_public_key, relayer_address, onPrepared);
-                    }
-                });
+                getSecretPhrase(false, true, true, (phrase, error) -> onSendPhrase(whenSent, collectible, sourceAddress,
+                        comment, comment_recipient_public_key, amount, prepared, address, raw, user, domain, whenQueued, rawGasless, phrase, error));
             };
             if (needsPasscode() && !needsFingerprint()) {
                 log("send " + address + ": asking passcode");
@@ -4327,12 +4177,8 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
 
         public /* synthetic */ void lambda$send$48(final String str, final Utilities.Callback callback, final TL_wallet.nftItem nftitem, final String str2, final String str3, final byte[] bArr, final long j, final PreparedMessage preparedMessage, final GramWalletTonConnect.Transaction transaction, final TLRPC.User user, final String str4, final Utilities.Callback callback2, final GramWalletTonConnect.Transaction transaction2) {
         log(x93.j("send ", str, ": ready, get secret phrase"));
-        getSecretPhrase(false, true, true, new Utilities.Callback2() { // from class: t92
-            @Override // org.telegram.messenger.Utilities.Callback2
-            public final void run(Object obj, Object obj2) {
-                this.lambda$send$47(callback, nftitem, str2, str3, bArr, j, preparedMessage, str, transaction, user, str4, callback2, transaction2, (GramWallet.SecretPhrase) obj, (String) obj2);
-            }
-        });
+        getSecretPhrase(false, true, true, (phrase, error) -> onSendPhrase(callback, nftitem, str2, str3, bArr, j,
+                preparedMessage, str, transaction, user, str4, callback2, transaction2, phrase, error));
     }
 
         public /* synthetic */ void lambda$resolveWallet$78(Utilities.Callback2 callback2, TLRPC.User user, TL_wallet.userAddresses useraddresses, TLRPC.TL_error tL_error) {
@@ -4517,12 +4363,161 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
         SecretPhrase.deliver(secretPhrase, new k72(callback, str, (byte) 1));
     }
 
-        public /* synthetic */ void lambda$send$47(org.telegram.messenger.Utilities.Callback r20, org.telegram.tgnet.tl.TL_wallet.nftItem r21, java.lang.String r22, java.lang.String r23, byte[] r24, long r25, final org.telegram.ui.Wallet.GramWallet.PreparedMessage r27, final java.lang.String r28, org.telegram.ui.Wallet.GramWalletTonConnect.Transaction r29, final org.telegram.tgnet.TLRPC.User r30, java.lang.String r31, org.telegram.messenger.Utilities.Callback r32, org.telegram.ui.Wallet.GramWalletTonConnect.Transaction r33, org.telegram.ui.Wallet.GramWallet.SecretPhrase r34, java.lang.String r35) {
-        /*
-            Method dump skipped, instructions count: 513
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Wallet.GramWallet.lambda$send$47(org.telegram.messenger.Utilities$Callback, org.telegram.tgnet.tl.TL_wallet$nftItem, java.lang.String, java.lang.String, byte[], long, org.telegram.ui.Wallet.GramWallet$PreparedMessage, java.lang.String, org.telegram.ui.Wallet.GramWalletTonConnect$Transaction, org.telegram.tgnet.TLRPC$User, java.lang.String, org.telegram.messenger.Utilities$Callback, org.telegram.ui.Wallet.GramWalletTonConnect$Transaction, org.telegram.ui.Wallet.GramWallet$SecretPhrase, java.lang.String):void");
+    private void onSendPhrase(Utilities.Callback<String> whenSent, TL_wallet.nftItem collectible, String sourceAddress,
+                              String comment, byte[] comment_recipient_public_key, long amount, PreparedMessage prepared,
+                              String address, GramWalletTonConnect.Transaction raw, TLRPC.User user, String domain,
+                              Utilities.Callback<TL_wallet.walletTransaction> whenQueued, GramWalletTonConnect.Transaction rawGasless,
+                              SecretPhrase phrase, String error) {
+        if (error != null) {
+            if (whenSent != null) whenSent.run(error);
+            else if (!isCancelled(error)) BulletinFactory.showError(error);
+            return;
+        }
+        if (phrase == null) {
+            if (whenSent != null) whenSent.run("NULL_ERROR");
+            else BulletinFactory.showError("NULL_ERROR");
+            return;
+        }
+        if (engine == null) {
+            if (whenSent != null) whenSent.run("NULL_ENGINE");
+            else BulletinFactory.showError("NULL_ENGINE");
+            return;
+        }
+
+        if (collectible != null && !addressEquals(sourceAddress, getAddress())) {
+            if (whenSent != null) whenSent.run("WALLET_CHANGED");
+            return;
+        }
+        final TransactionsList transactions = getTransactions();
+        final TL_wallet.walletTransaction transaction = new TL_wallet.walletTransaction();
+        transaction.incoming = false;
+        transaction.pending = true;
+        transaction.comment = comment;
+        transaction.comment_encrypted = false;
+        transaction.comment_encrypted_preparing = collectible == null
+                && comment_recipient_public_key != null && !TextUtils.isEmpty(comment);
+        transaction.date = getConnectionsManager().getCurrentTime();
+        transaction.amount = amount;
+        transaction.nft = collectible;
+        if (prepared != null && prepared.pendingAction != null) {
+            // A server-prepared gift operation: the row is made the way the server's one will be (drawn
+            // through OnchainGiftTransaction), not as a transfer to the sale or offer contract. Only its
+            // look: the row stays outgoing for the matching, and isn't tracked as a collectible transfer.
+            final TL_wallet.walletTransactionPeerOnchainGift peer = new TL_wallet.walletTransactionPeerOnchainGift();
+            peer.action = prepared.pendingAction;
+            peer.address = OnchainGiftTransaction.counterpartyOf(peer.action);
+            transaction.peer = peer;
+            transaction.nft = pendingGiftItem(prepared.pendingGift);
+            transaction.amount = pendingGiftAmount(peer.action, amount);
+        } else if (prepared != null && prepared.pendingStaking != null) {
+            final TL_wallet.walletTransactionPeerStaking peer = new TL_wallet.walletTransactionPeerStaking();
+            peer.action = prepared.pendingStaking;
+            peer.address = address;
+            transaction.peer = peer;
+            transaction.amount = prepared.pendingStakingAmount;
+        } else if (raw != null && collectible != null) {
+            // Server-prepared deposit: the destination is the gift contract, show it like server's gift transfer.
+            final TL_wallet.walletTransactionPeerTelegramGift peer = new TL_wallet.walletTransactionPeerTelegramGift();
+            peer.own_profile = user != null && user.id == UserConfig.getInstance(currentAccount).getClientUserId();
+            transaction.peer = peer;
+        } else {
+            transaction.peer = createRecipientPeer(user, address, domain);
+        }
+
+        final Runnable fail = () -> {
+            if (!transaction.pending && !transaction.failed && !TextUtils.isEmpty(transaction.id)) return;
+            transaction.pending = false;
+            transaction.failed = true;
+            broadcastCallbacks.remove(transaction);
+            final Utilities.Callback<Boolean> whenCompleted = completionCallbacks.remove(transaction);
+            if (whenCompleted != null) whenCompleted.run(false);
+            if (collectible != null && nfts != null) nfts.onTransferUpdated(transaction);
+            transactions.updatedTransactions();
+            transactions.notifyUpdate();
+            transactions.invalidate();
+            onWalletPageUpdate();
+        };
+        final long random_id = Utilities.random.nextLong();
+        transaction.random_id = random_id;
+        if (prepared != null && prepared.topUp) rememberTopUp(prepared);
+        pendingTransactions.add(0, transaction);
+        if (collectible != null) getCollectibles().onTransferQueued(transaction);
+        transactions.updatedTransactions();
+        transactions.notifyUpdate();
+        onWalletPageUpdate();
+
+        final SendMessagesHelper sendMessages = SendMessagesHelper.getInstance(currentAccount);
+        final MessageObject localMessage = user != null && user.id != UserConfig.getInstance(currentAccount).getClientUserId() && collectible == null
+                ? sendMessages.createSendingGramTransfer(user, address, amount, transaction.comment, transaction.comment_encrypted, transaction.comment_encrypted_preparing, random_id)
+                : null;
+        // Normal chat history does not restore random_id from storage.
+        transaction.localMessageId = localMessage == null ? 0 : localMessage.getId();
+
+        if (whenQueued != null) whenQueued.run(transaction);
+        if (whenSent != null) {
+            whenSent.run(null);
+        }
+
+        final String relayer_address = gasless == null || TextUtils.isEmpty(gasless.relayer_address) || !gasless.available ? null : gasless.relayer_address;
+
+        log("prepare sending");
+        final Utilities.Callback3<TL_wallet.sendTransfer, String, String> onPrepared = (sendTransfer, encrypted_comment, error2) -> {
+            if (sendTransfer == null) {
+                fail.run();
+                sendMessages.completeSendingGramTransfer(localMessage, null, false);
+                err("failed sending: " + (error2 != null ? error2 : "NULL_ERROR"));
+                return;
+            }
+            if (encrypted_comment != null) {
+                transaction.comment = encrypted_comment;
+                transaction.comment_encrypted = true;
+            }
+            if (addressEquals(getAddress(), address)) {
+                sendTransfer.data_gasless = null;
+            }
+            transaction.comment_encrypted_preparing = false;
+            sendMessages.updateSendingGramTransferComment(localMessage, transaction.comment, transaction.comment_encrypted);
+            transaction.gasless = sendTransfer.data_gasless != null;
+            transaction.gaslessMessageBodyHash = sendTransfer.gaslessMessageBodyHash;
+            transaction.normalMessageBodyHash = sendTransfer.normalMessageBodyHash;
+            transactions.updatedTransactions();
+            transactions.notifyUpdate();
+            sendTransfer.random_id = random_id;
+            sendTransfer.user_id = MessagesController.getInstance(currentAccount).getInputUser(user);
+            onWalletPageUpdate();
+            log("prepared sendTransfer, sending");
+            if (prepared != null) prepared.handedToServer = true;
+            getConnectionsManager().sendRequestTyped(sendTransfer, AndroidUtilities::runOnUIThread, (updates, error3) -> {
+                final TL_update.TL_updateSentWalletTransaction sentTransfer = getSentTransaction(updates);
+                final boolean success = error3 == null && sentTransfer != null && isValidMessageHash(sentTransfer.msg_hash);
+                final boolean confirmed = !transaction.pending && !transaction.failed && !TextUtils.isEmpty(transaction.id);
+                sendMessages.completeSendingGramTransfer(localMessage, updates, success || confirmed);
+                if (updates != null) processTransferUpdates(updates);
+                if (!success) {
+                    fail.run();
+                    err("sendTransfer: " + (error3 != null && error3.text != null ? error3.text : "NULL_ERROR"));
+                    return;
+                }
+
+                log("transfer is sent, msg_hash=" + sentTransfer.msg_hash + ", gasless=" + sentTransfer.gasless);
+                final Runnable whenBroadcast = broadcastCallbacks.remove(transaction);
+                if (whenBroadcast != null) whenBroadcast.run();
+
+                applySentTransaction(transaction, sentTransfer);
+            });
+        };
+        if (raw != null && rawGasless != null) {
+            engine.prepareTonConnectTransferPair(phrase, raw, rawGasless, "prepared:" + random_id,
+                    (transfer, prepareError) -> onPrepared.run(transfer, null, prepareError));
+        } else if (raw != null) {
+            engine.prepareTonConnectTransfer(phrase, raw, "deposit:" + random_id,
+                    (transfer, prepareError) -> onPrepared.run(transfer, null, prepareError));
+        } else if (collectible != null) {
+            engine.prepareSendNFT(phrase, address, collectible.address, comment,
+                    (transfer, prepareError) -> onPrepared.run(transfer, null, prepareError));
+        } else {
+            engine.prepareSend(phrase, address, amount, comment, comment_recipient_public_key, relayer_address, onPrepared);
+        }
     }
 
 

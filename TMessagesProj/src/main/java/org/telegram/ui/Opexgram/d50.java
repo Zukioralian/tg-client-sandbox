@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.os.ResultReceiver;
+import android.view.View;
 import android.support.v4.media.MediaBrowserCompat.MediaItem;
 import android.support.v4.media.MediaDescriptionCompat;
 import android.support.v4.media.MediaMetadataCompat;
@@ -16,7 +17,7 @@ import java.util.Objects;
 import java.util.ArrayList;
 
 public final class d50 implements Parcelable.Creator {
-    public static final d50 b = new d50((byte) (1));
+    public static final d50 b = new d50((byte) 1);
     public final /* synthetic */ byte a;
 
     public /* synthetic */ d50(byte b2) {
@@ -27,7 +28,7 @@ public final class d50 implements Parcelable.Creator {
     public final Object createFromParcel(final Parcel parcel) {
         Bundle bundle;
         wx0 wx0Var = null;
-        r2 = null;
+        boolean bool1 = false;
         Bundle bundle2 = null;
         Uri uri = null;
         Bundle bundle3 = null;
@@ -56,15 +57,15 @@ public final class d50 implements Parcelable.Creator {
                     } else if (c != 2) {
                         b09.y(parcel, readInt);
                     } else {
-                        r1 = b09.n(parcel, readInt);
+                        bool1 = b09.n(parcel, readInt);
                     }
                 }
                 b09.m(parcel, z);
-                return new df(wx0Var, r1);
+                return new df(wx0Var, bool1);
             case 2:
                 return new d6(parcel);
             case 3:
-                zg zgVar = new zg(parcel);
+                zg zgVar = new zg((Parcelable) View.BaseSavedState.CREATOR.createFromParcel(parcel));
                 zgVar.a = parcel.readByte() != 0;
                 return zgVar;
             case 4:
@@ -72,17 +73,18 @@ public final class d50 implements Parcelable.Creator {
             case 5:
                 return new zs(parcel);
             case 6:
+                boolean bool6 = false;
                 int z2 = b09.z(parcel);
                 while (parcel.dataPosition() < z2) {
                     int readInt2 = parcel.readInt();
                     if (((char) readInt2) != 1) {
                         b09.y(parcel, readInt2);
                     } else {
-                        r1 = b09.n(parcel, readInt2);
+                        bool6 = b09.n(parcel, readInt2);
                     }
                 }
                 b09.m(parcel, z2);
-                return new vt0(r1);
+                return new vt0(bool6);
             case 7:
                 int z3 = b09.z(parcel);
                 while (parcel.dataPosition() < z3) {
@@ -91,29 +93,31 @@ public final class d50 implements Parcelable.Creator {
                 b09.m(parcel, z3);
                 return new yt0();
             case 8:
+                boolean bool8 = false;
                 int z4 = b09.z(parcel);
                 while (parcel.dataPosition() < z4) {
                     int readInt3 = parcel.readInt();
                     if (((char) readInt3) != 1) {
                         b09.y(parcel, readInt3);
                     } else {
-                        r1 = b09.n(parcel, readInt3);
+                        bool8 = b09.n(parcel, readInt3);
                     }
                 }
                 b09.m(parcel, z4);
-                return new zt0(r1);
+                return new zt0(bool8);
             case 9:
+                boolean bool9 = false;
                 int z5 = b09.z(parcel);
                 while (parcel.dataPosition() < z5) {
                     int readInt4 = parcel.readInt();
                     if (((char) readInt4) != 1) {
                         b09.y(parcel, readInt4);
                     } else {
-                        r1 = b09.n(parcel, readInt4);
+                        bool9 = b09.n(parcel, readInt4);
                     }
                 }
                 b09.m(parcel, z5);
-                return new bu0(r1);
+                return new bu0(bool9);
             case 10:
                 int z6 = b09.z(parcel);
                 a41 a41Var = null;

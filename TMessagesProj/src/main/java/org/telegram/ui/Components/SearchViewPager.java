@@ -1005,50 +1005,52 @@ public class SearchViewPager extends ViewPagerFixed implements FilteredSearchVie
             args.putBoolean("onlySelect", true);
             args.putInt("dialogsType", DialogsActivity.DIALOGS_TYPE_FORWARD);
             DialogsActivity fragment = new DialogsActivity(args);
-            fragment.setDelegate((fragment1, dids, message, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment) -> {
-                ArrayList<MessageObject> fmessages = new ArrayList<>();
-                Iterator<FilteredSearchView.MessageHashId> idIterator = selectedFiles.keySet().iterator();
-                while (idIterator.hasNext()) {
-                    FilteredSearchView.MessageHashId hashId = idIterator.next();
-                    fmessages.add(selectedFiles.get(hashId));
-                }
-                selectedFiles.clear();
-
-                showActionMode(false);
-
-                if (dids.size() > 1 || dids.get(0).dialogId == AccountInstance.getInstance(currentAccount).getUserConfig().getClientUserId() || message != null) {
-                    for (int a = 0; a < dids.size(); a++) {
-                        long did = dids.get(a).dialogId;
-                        if (message != null) {
-                            AccountInstance.getInstance(currentAccount).getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of(message.toString(), did, null, null, null, true, null, null, null, true, 0, 0, null, false));
-                        }
-                        AccountInstance.getInstance(currentAccount).getSendMessagesHelper().sendMessage(fmessages, did, false,false, true, 0, 0);
-                    }
-                    fragment1.finishFragment();
-                } else {
-                    long did = dids.get(0).dialogId;
-                    Bundle args1 = new Bundle();
-                    args1.putBoolean("scrollToTopOnResume", true);
-                    if (DialogObject.isEncryptedDialog(did)) {
-                        args1.putInt("enc_id", DialogObject.getEncryptedChatId(did));
-                    } else {
-                        if (DialogObject.isUserDialog(did)) {
-                            args1.putLong("user_id", did);
-                        } else {
-                            args1.putLong("chat_id", -did);
-                        }
-                        if (!AccountInstance.getInstance(currentAccount).getMessagesController().checkCanOpenChat(args1, fragment1)) {
-                            return true;
-                        }
-                    }
-                    ChatActivity chatActivity = new ChatActivity(args1);
-                    fragment1.presentFragment(chatActivity, true);
-                    chatActivity.showFieldPanelForForward(true, fmessages);
-                }
-                return true;
-            });
+            fragment.setDelegate(this::onForwardDialogsSelected);
             parent.presentFragment(fragment);
         }
+    }
+
+    private boolean onForwardDialogsSelected(DialogsActivity fragment, ArrayList<MessagesStorage.TopicKey> dids, CharSequence message,
+                                             boolean param, boolean notify, int scheduleDate, int scheduleRepeatPeriod, TopicsFragment topicsFragment) {
+        ArrayList<MessageObject> fmessages = new ArrayList<>();
+        Iterator<FilteredSearchView.MessageHashId> idIterator = selectedFiles.keySet().iterator();
+        while (idIterator.hasNext()) {
+            FilteredSearchView.MessageHashId hashId = idIterator.next();
+            fmessages.add(selectedFiles.get(hashId));
+        }
+        selectedFiles.clear();
+        showActionMode(false);
+
+        if (dids.size() > 1 || dids.get(0).dialogId == AccountInstance.getInstance(currentAccount).getUserConfig().getClientUserId() || message != null) {
+            for (int a = 0; a < dids.size(); a++) {
+                long did = dids.get(a).dialogId;
+                if (message != null) {
+                    AccountInstance.getInstance(currentAccount).getSendMessagesHelper().sendMessage(SendMessagesHelper.SendMessageParams.of(message.toString(), did, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                }
+                AccountInstance.getInstance(currentAccount).getSendMessagesHelper().sendMessage(fmessages, did, false, false, true, 0, 0);
+            }
+            fragment.finishFragment();
+        } else {
+            long did = dids.get(0).dialogId;
+            Bundle args = new Bundle();
+            args.putBoolean("scrollToTopOnResume", true);
+            if (DialogObject.isEncryptedDialog(did)) {
+                args.putInt("enc_id", DialogObject.getEncryptedChatId(did));
+            } else {
+                if (DialogObject.isUserDialog(did)) {
+                    args.putLong("user_id", did);
+                } else {
+                    args.putLong("chat_id", -did);
+                }
+                if (!AccountInstance.getInstance(currentAccount).getMessagesController().checkCanOpenChat(args, fragment)) {
+                    return true;
+                }
+            }
+            ChatActivity chatActivity = new ChatActivity(args);
+            fragment.presentFragment(chatActivity, true);
+            chatActivity.showFieldPanelForForward(true, fmessages);
+        }
+        return true;
     }
 
     @Override
@@ -1736,7 +1738,8 @@ public static void s(org.telegram.ui.Components.SearchViewPager p0, java.util.Ar
     }
 
 
-public static boolean u(org.telegram.ui.Components.SearchViewPager p0, org.telegram.ui.DialogsActivity p1, java.util.ArrayList p2, java.lang.CharSequence p3, boolean p4, boolean p5, int p6, int p7, org.telegram.ui.TopicsFragment p8) {
-        return p0.lambda$onActionBarItemClick$4(p1, p2, p3, p4, p5, p6, p7, p8);
+    public static boolean u(SearchViewPager pager, DialogsActivity fragment, ArrayList<MessagesStorage.TopicKey> dids, CharSequence message,
+                            boolean param, boolean notify, int scheduleDate, int scheduleRepeatPeriod, TopicsFragment topicsFragment) {
+        return pager.onForwardDialogsSelected(fragment, dids, message, param, notify, scheduleDate, scheduleRepeatPeriod, topicsFragment);
     }
 }

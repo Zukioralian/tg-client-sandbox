@@ -57,37 +57,37 @@ public final /* synthetic */ class o52 implements Utilities.Callback {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                GalleryListView.i((GalleryListView) obj2, (Integer) obj);
+                ((GalleryListView) obj2).onKeyboardHeight(((Integer) obj).intValue());
                 break;
             case 1:
-                ((GiftInfoAdapter) obj2).onObjectClicked((TLObject) obj);
+                GiftInfoAdapter.dispatchObjectClicked((GiftInfoAdapter) obj2, (TLObject) obj);
                 break;
             case 2:
-                GiftSheet.M0((BaseFragment) obj2, (BaseFragment) obj);
+                GiftSheet.showSimpleHeaderFragment((BaseFragment) obj2, (BaseFragment) obj);
                 break;
             case 3:
-                GramWalletWidget.s((TLRPC.TL_widgetQueryTypeSignData) obj2, (GramWalletWidget.Delegate) obj);
+                ((GramWalletWidget.Delegate) obj).sendOutcome((TLRPC.TL_widgetQueryTypeSignData) obj2);
                 break;
             case 4:
-                GramWalletWidget.t((TLRPC.TL_widgetQueryTypeSentTransaction) obj2, (GramWalletWidget.Delegate) obj);
+                ((GramWalletWidget.Delegate) obj).sendOutcome((TLRPC.TL_widgetQueryTypeSentTransaction) obj2);
                 break;
             case 5:
-                ((GreetMessagesActivity) obj2).chooseInactivity(((Integer) obj).intValue());
+                ((GreetMessagesActivity) obj2).dispatchChooseInactivity(((Integer) obj).intValue());
                 break;
             case 6:
-                ((GroupCallActivity.EmojiSlot) obj2).lambda$updateEmoji$1((TLRPC.TL_messages_stickerSet) obj);
+                ((GroupCallActivity.EmojiSlot) obj2).onStickerSetLoaded((TLRPC.TL_messages_stickerSet) obj);
                 break;
             case 7:
                 ((HintDialogCell) obj2).lambda$showPremiumBlocked$1((Object[]) obj);
                 break;
             case 8:
-                HintView2.c((HintView2) obj2, (Bitmap) obj);
+                ((HintView2) obj2).onBlurBitmapReady((Bitmap) obj);
                 break;
             case 9:
-                HistoryFragment.g((HistoryFragment) obj2, (ArrayList) obj);
+                ((HistoryFragment) obj2).onHistoryLoaded((ArrayList) obj);
                 break;
             case 10:
-                Input.d((Input) obj2, (Shape) obj);
+                ((Input) obj2).onShapeDetected((Shape) obj);
                 break;
             case 11:
                 ((ws2) obj2).run();
@@ -102,19 +102,19 @@ public final /* synthetic */ class o52 implements Utilities.Callback {
                 ((LiteModeSettingsActivity) obj2).lambda$new$1((Boolean) obj);
                 break;
             case 15:
-                ((LoginActivity.LoginPayView) obj2).lambda$setParams$13((String) obj);
+                ((LoginActivity.LoginPayView) obj2).onPurchaseFinished((String) obj);
                 break;
             case 16:
-                ((LoginActivity.PhoneView) obj2).lambda$requestFpnv$27((List) obj);
+                ((LoginActivity.PhoneView) obj2).onFpnvSupportResults((List) obj);
                 break;
             case 17:
                 ((EditTextCaption) obj2).performMenuAction(((Integer) obj).intValue());
                 break;
             case 18:
-                MessageEntityView.P((MessageEntityView) obj2, (TextureView) obj);
+                ((MessageEntityView) obj2).onTextureViewAvailable((TextureView) obj);
                 break;
             case 19:
-                MessagePreviewView.b((MessagePreviewView) obj2, (Integer) obj);
+                ((MessagePreviewView) obj2).onTabSelected((Integer) obj);
                 break;
             case 20:
                 ((MessageSendPreview) obj2).lambda$allowEffectSelector$6((Integer) obj);
@@ -123,10 +123,10 @@ public final /* synthetic */ class o52 implements Utilities.Callback {
                 ((jv3) obj2).f(true);
                 break;
             case 22:
-                ((MultiContactsSelectorBottomSheet) obj2).onSearch((String) obj);
+                ((MultiContactsSelectorBottomSheet) obj2).dispatchSearch((String) obj);
                 break;
             case 23:
-                MultipleStoriesSelector.b((MultipleStoriesSelector) obj2, (View) obj);
+                ((MultipleStoriesSelector) obj2).updateStoryView((View) obj);
                 break;
             case 24:
                 ((NewContactBottomSheet) obj2).lambda$doOnDone$21((Boolean) obj);
@@ -135,7 +135,7 @@ public final /* synthetic */ class o52 implements Utilities.Callback {
                 ((View) obj2).invalidate();
                 break;
             case 26:
-                OnchainGiftOffers.d((TL_stars.TL_starGiftUnique) obj2, (Boolean) obj);
+                OnchainGiftOffers.onOfferSent((TL_stars.TL_starGiftUnique) obj2, (Boolean) obj);
                 break;
             case 27:
                 ((ButtonWithCounterView) obj2).setLoading(((Boolean) obj).booleanValue());

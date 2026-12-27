@@ -382,30 +382,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
         listView.setVerticalScrollbarPosition(LocaleController.isRTL ? RecyclerListView.SCROLLBAR_POSITION_LEFT : RecyclerListView.SCROLLBAR_POSITION_RIGHT);
         actionBar.setAdaptiveBackground(listView);
 
-        listView.setOnItemClickListener((view, position) -> {
-            if (position >= startRow && position < endRow) {
-                MessageObject message = messages.get(position - startRow);
-                if (message.isStory()) {
-                    if (checkIsDeletedStory(message)) {
-                        return;
-                    }
-                    getOrCreateStoryViewer().open(getContext(), message.storyItem, StoriesListPlaceProvider.of(listView));
-                    return;
-                }
-                long did = MessageObject.getDialogId(message.messageOwner);
-                Bundle args = new Bundle();
-                if (DialogObject.isUserDialog(did)) {
-                    args.putLong("user_id", did);
-                } else {
-                    args.putLong("chat_id", -did);
-                }
-                args.putInt("message_id", message.getId());
-                args.putBoolean("need_remove_previous_same_chat_activity", false);
-                if (getMessagesController().checkCanOpenChat(args, this)) {
-                    presentFragment(new ChatActivity(args));
-                }
-            }
-        });
+        listView.setOnItemClickListener(this::onMessageItemClick);
         listView.setOnItemLongClickListener(this::opexMessageLongClicked);
 
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
@@ -787,11 +764,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
                             e.printStackTrace();
                         }
                     } else if (response1 instanceof TL_stats.TL_statsGraphError) {
-                        AndroidUtilities.runOnUIThread(() -> {
-                            if (getParentActivity() != null) {
-                                Toast.makeText(getParentActivity(), ((TL_stats.TL_statsGraphError) response1).error, Toast.LENGTH_LONG).show();
-                            }
-                        });
+                        AndroidUtilities.runOnUIThread(() -> MessageStatisticActivity.o(this, (TL_stats.TL_statsGraphError) response1));
                     }
 
                     ChartData finalChildData = childData;
@@ -1347,12 +1320,38 @@ public static void l(org.telegram.ui.MessageStatisticActivity p0, android.view.V
     }
 
 
-public static void i(org.telegram.ui.MessageStatisticActivity p0, android.view.View p1, int p2) {
-        p0.lambda$createView$0(p1, p2);
+    public static void i(MessageStatisticActivity activity, View view, int position) {
+        activity.onMessageItemClick(view, position);
     }
 
+    public static void o(MessageStatisticActivity activity, TL_stats.TL_statsGraphError error) {
+        if (activity.getParentActivity() != null) {
+            Toast.makeText(activity.getParentActivity(), error.error, Toast.LENGTH_LONG).show();
+        }
+    }
 
-public static void o(org.telegram.ui.MessageStatisticActivity p0, org.telegram.tgnet.tl.TL_stats.TL_statsGraphError p1) {
-        p0.lambda$loadStat$8(p1);
+    private void onMessageItemClick(View view, int position) {
+        if (position >= startRow && position < endRow) {
+            MessageObject message = messages.get(position - startRow);
+            if (message.isStory()) {
+                if (checkIsDeletedStory(message)) {
+                    return;
+                }
+                getOrCreateStoryViewer().open(getContext(), message.storyItem, StoriesListPlaceProvider.of(listView));
+                return;
+            }
+            long did = MessageObject.getDialogId(message.messageOwner);
+            Bundle args = new Bundle();
+            if (DialogObject.isUserDialog(did)) {
+                args.putLong("user_id", did);
+            } else {
+                args.putLong("chat_id", -did);
+            }
+            args.putInt("message_id", message.getId());
+            args.putBoolean("need_remove_previous_same_chat_activity", false);
+            if (getMessagesController().checkCanOpenChat(args, this)) {
+                presentFragment(new ChatActivity(args));
+            }
+        }
     }
 }

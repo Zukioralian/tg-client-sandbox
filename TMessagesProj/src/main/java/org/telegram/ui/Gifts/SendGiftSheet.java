@@ -112,16 +112,12 @@ import org.telegram.ui.Opexgram.kw;
 import org.telegram.ui.Opexgram.m25;
 import org.telegram.ui.Opexgram.mm4;
 import org.telegram.ui.Opexgram.nb4;
-import org.telegram.ui.Opexgram.hw;
-import org.telegram.ui.Opexgram.n15;
-import org.telegram.ui.Opexgram.ni3;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.om4;
 import org.telegram.ui.Opexgram.rm0;
 import org.telegram.ui.Opexgram.rq5;
 import org.telegram.ui.Opexgram.sa3;
 import org.telegram.ui.Opexgram.uf4;
-import org.telegram.ui.Opexgram.v65;
 import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.yj;
 import java.util.HashSet;
@@ -901,15 +897,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
 
                     TLRPC.TL_payments_canPurchaseStore req = new TLRPC.TL_payments_canPurchaseStore();
                     req.purpose = giftPremium;
-                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                        if (response instanceof TLRPC.TL_boolTrue) {
-                            BillingController.getInstance().launchBillingFlow(getBaseFragment().getParentActivity(), AccountInstance.getInstance(currentAccount), giftPremium, Collections.singletonList(BillingFlowParams.ProductDetailsParams.newBuilder()
-                                    .setProductDetails(premiumTier.googlePlayProductDetails)
-                                    .build()));
-                        } else if (error != null) {
-                            AlertsCreator.processError(currentAccount, error, getBaseFragment(), req);
-                        }
-                    }));
+                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> D0(response, error, giftPremium, req, this));
                 }
             }
         }
@@ -1219,21 +1207,17 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
 
-    public void lambda$buyPremiumTier$20(TLObject tLObject, TLRPC.TL_inputStorePaymentGiftPremium tL_inputStorePaymentGiftPremium, TLRPC.TL_error tL_error, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
-        boolean z = false;
-        if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
-            if (tL_error != null) {
-                AlertsCreator.processError(this.currentAccount, tL_error, getBaseFragment(), tL_payments_canPurchaseStore, new Object[0]);
-            }
-        } else {
-            BillingController billingController = BillingController.getInstance();
-            Activity parentActivity = getBaseFragment().getParentActivity();
-            AccountInstance accountInstance = AccountInstance.getInstance(this.currentAccount);
-            ni3 ni3Var = new ni3((byte) 9, z);
-            ni3Var.I(new n15(this.premiumTier.googlePlayProductDetails.getOriginalJson()));
-            hw hwVar = ni3Var.d();
-            BillingFlowParams.ProductDetailsParams productDetailsParams = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(com.android.billingclient.api.OpexgramProductDetailsFactory.fromJsonUnchecked(hwVar.a.a)).setOfferToken(hwVar.b).build();
-            billingController.launchBillingFlow(parentActivity, accountInstance, tL_inputStorePaymentGiftPremium, Collections.singletonList(productDetailsParams));
+    public static void D0(TLObject response, TLRPC.TL_error error, TLRPC.TL_inputStorePaymentGiftPremium purpose, TLRPC.TL_payments_canPurchaseStore request, SendGiftSheet sheet) {
+        AndroidUtilities.runOnUIThread(() -> sheet.lambda$buyPremiumTier$20(response, purpose, error, request));
+    }
+
+    public void lambda$buyPremiumTier$20(TLObject response, TLRPC.TL_inputStorePaymentGiftPremium giftPremium, TLRPC.TL_error error, TLRPC.TL_payments_canPurchaseStore req) {
+        if (response instanceof TLRPC.TL_boolTrue) {
+            BillingController.getInstance().launchBillingFlow(getBaseFragment().getParentActivity(), AccountInstance.getInstance(currentAccount), giftPremium, Collections.singletonList(BillingFlowParams.ProductDetailsParams.newBuilder()
+                    .setProductDetails(premiumTier.googlePlayProductDetails)
+                    .build()));
+        } else if (error != null) {
+            AlertsCreator.processError(currentAccount, error, getBaseFragment(), req);
         }
     }
 

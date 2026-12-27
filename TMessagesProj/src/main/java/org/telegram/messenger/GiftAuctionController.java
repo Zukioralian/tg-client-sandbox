@@ -153,11 +153,7 @@ public class GiftAuctionController extends BaseController {
 
             if (res != null && !upgrades.get(res.gift.id, false)) {
                 upgrades.put(res.gift.id, true);
-                requestAuctionUpgrades(res.gift.id, attrs -> {
-                    getOrCreateAuction(res.gift.id).previewAttributes = attrs;
-                    onGiftAuctionStateReceivedInternal(res.gift.id, res);
-                    callback.run(res, err);
-                });
+                requestAuctionUpgrades(res.gift.id, attrs -> f(this, res, callback, err, attrs));
                 return;
             }
 
@@ -214,15 +210,7 @@ public class GiftAuctionController extends BaseController {
         }
 
         if (!StarsController.getInstance(currentAccount).balanceAvailable()) {
-            StarsController.getInstance(currentAccount).getBalance(() -> {
-                if (!StarsController.getInstance(currentAccount).balanceAvailable()) {
-                    if (whenDone != null) {
-                        whenDone.run(false, "NO_BALANCE");
-                    }
-                    return;
-                }
-                sendBid(giftId, params, amount, whenDone);
-            });
+            StarsController.getInstance(currentAccount).getBalance(() -> lambda$sendBid$6(whenDone, giftId, params, amount));
             return;
         }
 
@@ -792,6 +780,21 @@ public class GiftAuctionController extends BaseController {
     }
 
 
+    public /* synthetic */ void lambda$sendBid$6(Utilities.Callback2<Boolean, String> whenDone, long giftId, AuctionBidSheet.Params params, long amount) {
+        if (!StarsController.getInstance(currentAccount).balanceAvailable()) {
+            if (whenDone != null) {
+                whenDone.run(false, "NO_BALANCE");
+            }
+            return;
+        }
+        sendBid(giftId, params, amount, whenDone);
+    }
+
+    public static void f(GiftAuctionController controller, TL_payments.TL_StarGiftAuctionState state, Utilities.Callback2<TL_payments.TL_StarGiftAuctionState, TLRPC.TL_error> callback, TLRPC.TL_error error, ArrayList<TL_stars.StarGiftAttribute> attributes) {
+        controller.getOrCreateAuction(state.gift.id).previewAttributes = attributes;
+        controller.onGiftAuctionStateReceivedInternal(state.gift.id, state);
+        callback.run(state, error);
+    }
         public /* synthetic */ void lambda$requestGiftAuctionInternal$4(Utilities.Callback2 callback2, TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState, TLRPC.TL_error tL_error) {
         Utilities.Callback2 callback22;
         TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState2;
@@ -827,7 +830,4 @@ public class GiftAuctionController extends BaseController {
     }
 
 
-public static void f(org.telegram.messenger.GiftAuctionController p0, org.telegram.tgnet.tl.TL_payments.TL_StarGiftAuctionState p1, org.telegram.messenger.Utilities.Callback2 p2, org.telegram.tgnet.TLRPC.TL_error p3, java.util.ArrayList p4) {
-        p0.lambda$requestGiftAuctionInternal$3(p1, p2, p3, p4);
-    }
 }
