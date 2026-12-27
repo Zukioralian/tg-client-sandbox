@@ -77,7 +77,7 @@ public class PermanentLinkBottomSheet extends BottomSheet {
         ThemeBind.selectorBackground(closeView, Theme.createSelectorDrawable(getThemedColor(Theme.key_listSelector)), null, ThemeBind.of(Theme.key_listSelector), resourcesProvider);
         ThemeBind.colorFilter(closeView, Theme.key_sheet_other, resourcesProvider, PorterDuff.Mode.SRC_ATOP);
         closeView.setImageResource(R.drawable.ic_layer_close);
-        closeView.setOnClickListener((view) -> dismiss());
+        closeView.setOnClickListener(new d44(this, (byte) 13));
         int closeViewPadding = AndroidUtilities.dp(8);
         closeView.setPadding(closeViewPadding, closeViewPadding, closeViewPadding, closeViewPadding);
         frameLayout.addView(closeView, LayoutHelper.createFrame(36, 36, Gravity.TOP | Gravity.END, 6, 8, 8, 0));
@@ -90,7 +90,7 @@ public class PermanentLinkBottomSheet extends BottomSheet {
         imageView.setAnimation(linkIcon);
         linkActionView.setUsers(0, null);
         linkActionView.hideRevokeOption(true);
-        linkActionView.setDelegate(() -> generateLink(true));
+        linkActionView.setDelegate(new gs4(this, (byte) 4));
 
         titleView = new TextView(context);
         titleView.setText(LocaleController.getString(R.string.InviteLink));
@@ -118,12 +118,7 @@ public class PermanentLinkBottomSheet extends BottomSheet {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             manage.setLetterSpacing(0.025f);
         }
-        manage.setOnClickListener(view -> {
-            ManageLinksActivity manageFragment = new ManageLinksActivity(info.id, 0, 0);
-            manageFragment.setInfo(info, info.exported_invite);
-            fragment.presentFragment(manageFragment);
-            dismiss();
-        });
+        manage.setOnClickListener(new gb2(this, info, fragment, (byte) 11));
 
         linearLayout.addView(imageView, LayoutHelper.createLinear(90, 90, Gravity.CENTER_HORIZONTAL, 0, 33, 0, 0));
         linearLayout.addView(titleView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 60, 10, 60, 0));
@@ -296,13 +291,15 @@ public static void m0(org.telegram.ui.Components.PermanentLinkBottomSheet p0) {
     }
 
 
-public static void o0(org.telegram.ui.Components.PermanentLinkBottomSheet p0, android.view.View p1) {
-        p0.lambda$new$0(p1);
+    public static void n0(PermanentLinkBottomSheet sheet, TLRPC.ChatFull info, BaseFragment fragment, View view) {
+        ManageLinksActivity manageFragment = new ManageLinksActivity(info.id, 0, 0);
+        manageFragment.setInfo(info, info.exported_invite);
+        fragment.presentFragment(manageFragment);
+        sheet.dismiss();
     }
 
-
-    public void lambda$new$0() {
-        super.lambda$new$0();
+    public static void o0(PermanentLinkBottomSheet sheet, View view) {
+        sheet.dismiss();
     }
 
 

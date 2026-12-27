@@ -22,91 +22,91 @@ public final /* synthetic */ class rl implements Runnable {
                 chatActivity.startFireworks();
                 break;
             case 1:
-                chatActivity.lambda$openSearchWithText$413("");
+                chatActivity.openSearchWithText("");
                 break;
             case 2:
-                chatActivity.checkSavedMessagesHint();
+                ChatActivity.C5(chatActivity);
                 break;
             case 3:
-                chatActivity.checkConversionDateTimeToast();
+                ChatActivity.c9(chatActivity);
                 break;
             case 4:
-                chatActivity.lambda$applyDraftMaybe$282();
+                ChatActivity.S0(chatActivity);
                 break;
             case 5:
-                chatActivity.lambda$createTopicsTabs$108();
+                ChatActivity.L1(chatActivity);
                 break;
             case 6:
-                chatActivity.lambda$createTopicsTabs$109();
+                ChatActivity.A3(chatActivity);
                 break;
             case 7:
-                chatActivity.lambda$createView$81();
+                ChatActivity.E1(chatActivity);
                 break;
             case 8:
-                chatActivity.lambda$showPinnedProgress$194();
+                ChatActivity.a0(chatActivity);
                 break;
             case 9:
-                chatActivity.lambda$updateSelectedMessageReactions$197();
+                ChatActivity.k0(chatActivity);
                 break;
             case 10:
-                chatActivity.inlineUpdate1();
+                ChatActivity.b4(chatActivity);
                 break;
             case 11:
-                chatActivity.lambda$showGigagroupConvertAlert$235();
+                ChatActivity.c6(chatActivity);
                 break;
             case 12:
-                chatActivity.lambda$startMessageUnselect$191();
+                ChatActivity.v2(chatActivity);
                 break;
             case 13:
-                chatActivity.inlineUpdate2();
+                ChatActivity.N3(chatActivity);
                 break;
             case 14:
-                chatActivity.lambda$didReceivedNotification_messagesDidLoad$202();
+                ChatActivity.f6(chatActivity);
                 break;
             case 15:
-                chatActivity.lambda$didReceivedNotification_messagesDidLoad$203();
+                ChatActivity.c1(chatActivity);
                 break;
             case 16:
-                chatActivity.lambda$didReceivedNotification_messagesDidLoad$205();
+                ChatActivity.d1(chatActivity);
                 break;
             case 17:
-                chatActivity.lambda$createView$29();
+                ChatActivity.w2(chatActivity);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                chatActivity.lambda$didReceivedNotification5$215();
+                ChatActivity.E5(chatActivity);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                chatActivity.lambda$didReceivedNotification5$217();
+                ChatActivity.g8(chatActivity);
                 break;
             case 20:
-                chatActivity.lambda$checkGroupEmojiPackHint$242();
+                ChatActivity.a6(chatActivity);
                 break;
             case 21:
-                chatActivity.lambda$didReceivedNotification5$218();
+                ChatActivity.m9(chatActivity);
                 break;
             case 22:
                 chatActivity.checkSavedMessagesTagHint();
                 break;
             case 23:
-                chatActivity.lambda$onEditTextDialogClose$146();
+                ChatActivity.I1(chatActivity);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                chatActivity.lambda$scrollToMessageId$192();
+                ChatActivity.H5(chatActivity);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                chatActivity.showChecksHint();
+                ChatActivity.N0(chatActivity);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                chatActivity.lambda$firstLoadMessages$19();
+                ChatActivity.a8(chatActivity);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                chatActivity.lambda$showFieldPanel$170();
+                ChatActivity.N2(chatActivity);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                chatActivity.lambda$onResume$279();
+                ChatActivity.z2(chatActivity);
                 break;
             default:
-                chatActivity.lambda$showFieldPanel$171();
+                ChatActivity.S1(chatActivity);
                 break;
         }
     }

@@ -138,6 +138,10 @@ public class SvgHelper {
             lite = LiteMode.isEnabled(LiteMode.FLAG_CHAT_BACKGROUND);
         }
 
+        public static void clearShiftRunnable() {
+            shiftRunnable = null;
+        }
+
         private boolean aspectFill = true;
         private boolean aspectCenter = false;
 
@@ -206,7 +210,7 @@ public class SvgHelper {
                         if (shiftRunnable != null) {
                             AndroidUtilities.cancelRunOnUIThread(shiftRunnable);
                         }
-                        AndroidUtilities.runOnUIThread(shiftRunnable = () -> shiftRunnable = null, (int) (1000 / AndroidUtilities.screenRefreshRate) - 1);
+                        AndroidUtilities.runOnUIThread(shiftRunnable = SvgDrawable::clearShiftRunnable, (int) (1000 / AndroidUtilities.screenRefreshRate) - 1);
                     }
                 }
                 int offset;

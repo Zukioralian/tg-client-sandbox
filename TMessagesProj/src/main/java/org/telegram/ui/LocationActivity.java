@@ -767,7 +767,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
         emptyView.setPadding(0, dp(60 + 100), 0, 0);
         emptyView.setVisibility(View.GONE);
         frameLayout.addView(emptyView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
-        emptyView.setOnTouchListener((v, event) -> true);
+        emptyView.setOnTouchListener(LocationActivity::t);
 
         emptyImageView = new ImageView(context);
         emptyImageView.setImageResource(R.drawable.location_empty);
@@ -939,47 +939,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
             }
         });
         ((DefaultItemAnimator) listView.getItemAnimator()).setDelayAnimations(false);
-        listView.setOnItemLongClickListener((view, position) -> {
-            if (locationType == LOCATION_TYPE_LIVE) {
-                Object object = adapter.getItem(position);
-                if (object instanceof LiveLocation) {
-
-                    final LiveLocation location = (LiveLocation) object;
-
-                    ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout = new ActionBarPopupWindow.ActionBarPopupWindowLayout(context);
-                    ActionBarMenuSubItem cell = new ActionBarMenuSubItem(getParentActivity(), true, true, getResourceProvider());
-                    cell.setMinimumWidth(dp(200));
-                    cell.setTextAndIcon(getString(R.string.GetDirections), R.drawable.filled_directions);
-                    cell.setOnClickListener(e -> {
-                        openDirections(location);
-                        if (popupWindow != null) {
-                            popupWindow.dismiss();
-                        }
-                    });
-                    popupLayout.addView(cell);
-
-                    popupWindow = new ActionBarPopupWindow(popupLayout, LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT) {
-                        @Override
-                        public void dismiss() {
-                            super.dismiss();
-                            popupWindow = null;
-                        }
-                    };
-                    popupWindow.setOutsideTouchable(true);
-                    popupWindow.setClippingEnabled(true);
-                    popupWindow.setInputMethodMode(ActionBarPopupWindow.INPUT_METHOD_NOT_NEEDED);
-                    popupWindow.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED);
-
-                    int[] loc = new int[2];
-                    view.getLocationInWindow(loc);
-                    popupWindow.showAtLocation(view, Gravity.TOP, 0, loc[1] - dp(48 + 4));
-                    popupWindow.dimBehind();
-
-                    return true;
-                }
-            }
-            return false;
-        });
+        listView.setOnItemLongClickListener((view, position) -> showDirectionsPopup(context, view, position));
         listView.setOnItemClickListener((view, position) -> {
             selectedMarkerId = -1;
             if (locationType == LOCATION_TYPE_GROUP) {
@@ -1029,8 +989,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
                     location.geo._long = AndroidUtilities.fixLocationCoord(userLocation.getLongitude());
                     if (parentFragment != null && parentFragment.isInScheduleMode()) {
                         AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), parentFragment.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> {
-                            delegate.didSelectLocation(location, locationType, notify, scheduleDate, 0);
-                            finishFragment();
+                            sendScheduledLocation(location, notify, scheduleDate);
                         });
                     } else {
                         delegate.didSelectLocation(location, locationType, true, 0, 0);
@@ -1056,8 +1015,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
                 if (object instanceof TLRPC.TL_messageMediaVenue) {
                     if (parentFragment != null && parentFragment.isInScheduleMode()) {
                         AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), parentFragment.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> {
-                            delegate.didSelectLocation((TLRPC.TL_messageMediaVenue) object, locationType, notify, scheduleDate, 0);
-                            finishFragment();
+                            sendScheduledLocation((TLRPC.TL_messageMediaVenue) object, notify, scheduleDate);
                         });
                     } else {
                         delegate.didSelectLocation((TLRPC.TL_messageMediaVenue) object, locationType, true, 0, 0);
@@ -1831,23 +1789,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
                 }
             }
             return false;
-        }, (move, radius) -> {
-            LocationController.SharingLocationInfo info = getLocationController().getSharingLocationInfo(dialogId);
-            if (info == null) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setTitle(getString(R.string.ShareLocationAlertTitle));
-                builder.setMessage(getString(R.string.ShareLocationAlertText));
-                builder.setPositiveButton(getString(R.string.ShareLocationAlertButton), (dialog, id) -> shareLiveLocation(user, 900, radius));
-                builder.setNegativeButton(getString(R.string.Cancel), null);
-                showDialog(builder.create());
-                return false;
-            }
-            proximitySheet.setRadiusSet();
-            proximityButton.setImageResource(R.drawable.msg_location_alert2);
-            getUndoView().showWithAction(0, UndoView.ACTION_PROXIMITY_SET, radius, user, null, null);
-            getLocationController().setProximityLocation(dialogId, radius, true);
-            return true;
-        }, () -> {
+        }, (move, radius) -> applyProximityAlert(user, radius), () -> {
             if (map != null) {
                 map.setPadding(dp(70), 0, dp(70), getMapBottomPadding());
             }
@@ -1956,14 +1898,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
 
         final ImageReceiver receiver = new ImageReceiver();
         receiver.setCurrentAccount(currentAccount);
-        receiver.setDelegate((imageReceiver, set, thumb, memCache) -> {
-            if (!set || thumb) return;
-            if (liveLocation.marker == null) return;
-            Bitmap bitmap = createUserBitmap(liveLocation);
-            if (bitmap != null) {
-                liveLocation.marker.setIcon(bitmap);
-            }
-        });
+        receiver.setDelegate((imageReceiver, set, thumb, memCache) -> updateMarkerAvatar(liveLocation, set, thumb));
         receiver.onAttachedToWindow();
         receiver.setForUserOrChat(user != null ? user : chat, avatarDrawable);
         liveLocation.avatarReceiver = receiver;
@@ -3406,27 +3341,92 @@ public static void O(org.telegram.ui.LocationActivity p0, boolean p1) {
         this.showAllButton.setVisibility(8);
     }
 
+    private boolean applyProximityAlert(TLRPC.User user, int radius) {
+        LocationController.SharingLocationInfo info = getLocationController().getSharingLocationInfo(dialogId);
+        if (info == null) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setTitle(getString(R.string.ShareLocationAlertTitle));
+            builder.setMessage(getString(R.string.ShareLocationAlertText));
+            builder.setPositiveButton(getString(R.string.ShareLocationAlertButton), (dialog, id) -> shareLiveLocation(user, 900, radius));
+            builder.setNegativeButton(getString(R.string.Cancel), null);
+            showDialog(builder.create());
+            return false;
+        }
+        proximitySheet.setRadiusSet();
+        proximityButton.setImageResource(R.drawable.msg_location_alert2);
+        getUndoView().showWithAction(0, UndoView.ACTION_PROXIMITY_SET, radius, user, null, null);
+        getLocationController().setProximityLocation(dialogId, radius, true);
+        return true;
+    }
+
+    private boolean showDirectionsPopup(Context context, View view, int position) {
+        if (locationType != LOCATION_TYPE_LIVE) {
+            return false;
+        }
+        Object object = adapter.getItem(position);
+        if (!(object instanceof LiveLocation)) {
+            return false;
+        }
+        LiveLocation location = (LiveLocation) object;
+        ActionBarPopupWindow.ActionBarPopupWindowLayout popupLayout = new ActionBarPopupWindow.ActionBarPopupWindowLayout(context);
+        ActionBarMenuSubItem cell = new ActionBarMenuSubItem(getParentActivity(), true, true, getResourceProvider());
+        cell.setMinimumWidth(dp(200));
+        cell.setTextAndIcon(getString(R.string.GetDirections), R.drawable.filled_directions);
+        cell.setOnClickListener(e -> lambda$createView$8(location, e));
+        popupLayout.addView(cell);
+        popupWindow = new ActionBarPopupWindow(popupLayout, LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT) {
+            @Override
+            public void dismiss() {
+                super.dismiss();
+                popupWindow = null;
+            }
+        };
+        popupWindow.setOutsideTouchable(true);
+        popupWindow.setClippingEnabled(true);
+        popupWindow.setInputMethodMode(ActionBarPopupWindow.INPUT_METHOD_NOT_NEEDED);
+        popupWindow.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED);
+        int[] loc = new int[2];
+        view.getLocationInWindow(loc);
+        popupWindow.showAtLocation(view, Gravity.TOP, 0, loc[1] - dp(48 + 4));
+        popupWindow.dimBehind();
+        return true;
+    }
+
+    private void updateMarkerAvatar(LiveLocation liveLocation, boolean set, boolean thumb) {
+        if (set && !thumb && liveLocation.marker != null) {
+            Bitmap bitmap = createUserBitmap(liveLocation);
+            if (bitmap != null) {
+                liveLocation.marker.setIcon(bitmap);
+            }
+        }
+    }
+
+    private void sendScheduledLocation(TLRPC.MessageMedia location, boolean notify, int scheduleDate) {
+        delegate.didSelectLocation(location, locationType, notify, scheduleDate, 0);
+        finishFragment();
+    }
+
     public static boolean t(android.view.View p0, android.view.MotionEvent p1) {
-        return org.telegram.ui.LocationActivity.lambda$createView$6(p0, p1);
+        return true;
     }
 
     public static boolean l(int p0, org.telegram.tgnet.TLRPC.User p1, org.telegram.ui.LocationActivity p2, boolean p3) {
-        return p2.lambda$openProximityAlert$29(p1, p3, p0);
+        return p2.applyProximityAlert(p1, p0);
     }
 
     public static boolean S(org.telegram.ui.LocationActivity p0, android.content.Context p1, android.view.View p2, int p3) {
-        return p0.lambda$createView$9(p1, p2, p3);
+        return p0.showDirectionsPopup(p1, p2, p3);
     }
 
     public static void e(org.telegram.ui.LocationActivity p0, org.telegram.ui.LocationActivity.LiveLocation p1, org.telegram.messenger.ImageReceiver p2, boolean p3, boolean p4, boolean p5) {
-        p0.lambda$setupAvatarReceiver$32(p1, p2, p3, p4, p5);
+        p0.updateMarkerAvatar(p1, p3, p4);
     }
 
     public static void p(org.telegram.ui.LocationActivity p0, org.telegram.tgnet.TLRPC.TL_messageMediaVenue p1, boolean p2, int p3, int p4) {
-        p0.lambda$createView$14(p1, p2, p3, p4);
+        p0.sendScheduledLocation(p1, p2, p3);
     }
 
     public static void o(org.telegram.ui.LocationActivity p0, org.telegram.tgnet.TLRPC.TL_messageMediaGeo p1, boolean p2, int p3, int p4) {
-        p0.lambda$createView$13(p1, p2, p3, p4);
+        p0.sendScheduledLocation(p1, p2, p3);
     }
 }

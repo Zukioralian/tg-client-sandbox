@@ -8,7 +8,6 @@
 
 package org.telegram.messenger;
 
-import org.telegram.ui.Opexgram.tt3;
 
 import static org.telegram.messenger.MessagesController.LOAD_AROUND_DATE;
 import static org.telegram.messenger.MessagesController.LOAD_AROUND_MESSAGE;
@@ -131,7 +130,6 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Opexgram.iu3;
 import org.telegram.ui.Opexgram.fj1;
 import org.telegram.ui.Opexgram.to3;
-import org.telegram.ui.Opexgram.vs3;
 
 public class MessagesStorage extends BaseController {
 
@@ -8012,51 +8010,52 @@ public class MessagesStorage extends BaseController {
         if (participants == null) {
             return;
         }
-        storageQueue.postRunnable(() -> {
-            SQLiteCursor cursor = null;
-            try {
-                cursor = database.queryFinalized("SELECT info, pinned, online, inviter FROM chat_settings_v2 WHERE uid = " + participants.chat_id);
-                TLRPC.ChatFull info = null;
-                ArrayList<TLRPC.User> loadedUsers = new ArrayList<>();
-                if (cursor.next()) {
-                    NativeByteBuffer data = cursor.byteBufferValue(0);
-                    if (data != null) {
-                        info = TLRPC.ChatFull.TLdeserialize(data, data.readInt32(false), false);
-                        data.reuse();
-                        info.pinned_msg_id = cursor.intValue(1);
-                        info.online_count = cursor.intValue(2);
-                        info.inviterId = cursor.longValue(3);
-                    }
-                }
-                cursor.dispose();
-                cursor = null;
-                if (info instanceof TLRPC.TL_chatFull) {
-                    info.participants = participants;
-                    TLRPC.ChatFull finalInfo = info;
-                    AndroidUtilities.runOnUIThread(() -> getNotificationCenter().postNotificationName(NotificationCenter.chatInfoDidLoad, finalInfo, 0, false, false));
+        storageQueue.postRunnable(() -> updateChatParticipantsInternal(participants));
+    }
 
-                    SQLitePreparedStatement state = database.executeFast("REPLACE INTO chat_settings_v2 VALUES(?, ?, ?, ?, ?, ?, ?)");
-                    NativeByteBuffer data = new NativeByteBuffer(info.getObjectSize());
-                    info.serializeToStream(data);
-                    state.bindLong(1, info.id);
-                    state.bindByteBuffer(2, data);
-                    state.bindInteger(3, info.pinned_msg_id);
-                    state.bindInteger(4, info.online_count);
-                    state.bindLong(5, info.inviterId);
-                    state.bindInteger(6, info.invitesCount);
-                    state.bindInteger(7, info.participants_count);
-                    state.step();
-                    state.dispose();
+    private void updateChatParticipantsInternal(TLRPC.ChatParticipants participants) {
+        SQLiteCursor cursor = null;
+        try {
+            cursor = database.queryFinalized("SELECT info, pinned, online, inviter FROM chat_settings_v2 WHERE uid = " + participants.chat_id);
+            TLRPC.ChatFull info = null;
+            if (cursor.next()) {
+                NativeByteBuffer data = cursor.byteBufferValue(0);
+                if (data != null) {
+                    info = TLRPC.ChatFull.TLdeserialize(data, data.readInt32(false), false);
                     data.reuse();
-                }
-            } catch (Exception e) {
-                checkSQLException(e);
-            } finally {
-                if (cursor != null) {
-                    cursor.dispose();
+                    info.pinned_msg_id = cursor.intValue(1);
+                    info.online_count = cursor.intValue(2);
+                    info.inviterId = cursor.longValue(3);
                 }
             }
-        });
+            cursor.dispose();
+            cursor = null;
+            if (info instanceof TLRPC.TL_chatFull) {
+                info.participants = participants;
+                TLRPC.ChatFull finalInfo = info;
+                AndroidUtilities.runOnUIThread(() -> getNotificationCenter().postNotificationName(NotificationCenter.chatInfoDidLoad, finalInfo, 0, false, false));
+
+                SQLitePreparedStatement state = database.executeFast("REPLACE INTO chat_settings_v2 VALUES(?, ?, ?, ?, ?, ?, ?)");
+                NativeByteBuffer data = new NativeByteBuffer(info.getObjectSize());
+                info.serializeToStream(data);
+                state.bindLong(1, info.id);
+                state.bindByteBuffer(2, data);
+                state.bindInteger(3, info.pinned_msg_id);
+                state.bindInteger(4, info.online_count);
+                state.bindLong(5, info.inviterId);
+                state.bindInteger(6, info.invitesCount);
+                state.bindInteger(7, info.participants_count);
+                state.step();
+                state.dispose();
+                data.reuse();
+            }
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (cursor != null) {
+                cursor.dispose();
+            }
+        }
     }
 
     public void loadChannelAdmins(long chatId) {
@@ -8387,50 +8386,52 @@ public class MessagesStorage extends BaseController {
     }
 
     public void updateUserInfoContactBlocked(long userId, TL_account.RequirementToContact value) {
-        storageQueue.postRunnable(() -> {
-            SQLiteCursor cursor = null;
-            SQLitePreparedStatement state = null;
-            try {
-                TLRPC.UserFull userFull = null;
-                cursor = database.queryFinalized("SELECT uid, info, pinned FROM user_settings WHERE uid = " + userId);
-                boolean exist = cursor.next();
-                if (exist) {
-                    NativeByteBuffer data = cursor.byteBufferValue(1);
-                    userFull = TLRPC.UserFull.TLdeserialize(data, data.readInt32(true), true);
-                    if (userFull != null) {
-                        userFull.pinned_msg_id = cursor.intValue(2);
-                    }
-                    data.reuse();
+        storageQueue.postRunnable(() -> updateUserInfoContactBlockedInternal(userId, value));
+    }
+
+    private void updateUserInfoContactBlockedInternal(long userId, TL_account.RequirementToContact value) {
+        SQLiteCursor cursor = null;
+        SQLitePreparedStatement state = null;
+        try {
+            TLRPC.UserFull userFull = null;
+            cursor = database.queryFinalized("SELECT uid, info, pinned FROM user_settings WHERE uid = " + userId);
+            boolean exist = cursor.next();
+            if (exist) {
+                NativeByteBuffer data = cursor.byteBufferValue(1);
+                userFull = TLRPC.UserFull.TLdeserialize(data, data.readInt32(true), true);
+                if (userFull != null) {
+                    userFull.pinned_msg_id = cursor.intValue(2);
                 }
-                cursor.dispose();
-                cursor = null;
-                if (!exist || userFull == null) {
-                    return;
-                }
-                if (!UserObject.applyRequirementToContact(userFull, value)) {
-                    return;
-                }
-                state = database.executeFast("REPLACE INTO user_settings VALUES(?, ?, ?)");
-                NativeByteBuffer data = new NativeByteBuffer(userFull.getObjectSize());
-                userFull.serializeToStream(data);
-                state.bindLong(1, userId);
-                state.bindByteBuffer(2, data);
-                state.bindInteger(3, userFull.pinned_msg_id);
-                state.step();
-                state.dispose();
-                state = null;
                 data.reuse();
-            } catch (Exception e) {
-                checkSQLException(e);
-            } finally {
-                if (state != null) {
-                    state.dispose();
-                }
-                if (cursor != null) {
-                    cursor.dispose();
-                }
             }
-        });
+            cursor.dispose();
+            cursor = null;
+            if (!exist || userFull == null) {
+                return;
+            }
+            if (!UserObject.applyRequirementToContact(userFull, value)) {
+                return;
+            }
+            state = database.executeFast("REPLACE INTO user_settings VALUES(?, ?, ?)");
+            NativeByteBuffer data = new NativeByteBuffer(userFull.getObjectSize());
+            userFull.serializeToStream(data);
+            state.bindLong(1, userId);
+            state.bindByteBuffer(2, data);
+            state.bindInteger(3, userFull.pinned_msg_id);
+            state.step();
+            state.dispose();
+            state = null;
+            data.reuse();
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (state != null) {
+                state.dispose();
+            }
+            if (cursor != null) {
+                cursor.dispose();
+            }
+        }
     }
 
     public void saveChatInviter(long chatId, long inviterId) {
@@ -12268,43 +12269,45 @@ public class MessagesStorage extends BaseController {
     }
 
     public void getDownloadQueue(int type) {
-        storageQueue.postRunnable(() -> {
-            SQLiteCursor cursor = null;
-            try {
-                ArrayList<DownloadObject> objects = new ArrayList<>();
-                cursor = database.queryFinalized(String.format(Locale.US, "SELECT uid, type, data, parent FROM download_queue WHERE type = %d ORDER BY date DESC LIMIT 3", type));
-                while (cursor.next()) {
-                    DownloadObject downloadObject = new DownloadObject();
-                    downloadObject.type = cursor.intValue(1);
-                    downloadObject.id = cursor.longValue(0);
-                    downloadObject.parent = cursor.stringValue(3);
-                    NativeByteBuffer data = cursor.byteBufferValue(2);
-                    if (data != null) {
-                        TLRPC.MessageMedia messageMedia = TLRPC.MessageMedia.TLdeserialize(data, data.readInt32(false), false);
-                        data.reuse();
-                        if (messageMedia.document != null) {
-                            downloadObject.object = messageMedia.document;
-                            downloadObject.secret = (MessageObject.isVideoDocument(messageMedia.document) || MessageObject.isVoiceDocument(messageMedia.document) || MessageObject.isRoundVideoDocument(messageMedia.document)) && (messageMedia.ttl_seconds > 0 && messageMedia.ttl_seconds <= 60 || messageMedia.ttl_seconds == 0x7FFFFFFF);
-                        } else if (messageMedia.photo != null) {
-                            downloadObject.object = messageMedia.photo;
-                            downloadObject.secret = messageMedia.ttl_seconds > 0 && messageMedia.ttl_seconds <= 60 || messageMedia.ttl_seconds == 0x7FFFFFFF;
-                        }
-                        downloadObject.forceCache = (messageMedia.flags & 0x80000000) != 0;
-                    }
-                    objects.add(downloadObject);
-                }
-                cursor.dispose();
-                cursor = null;
+        storageQueue.postRunnable(() -> getDownloadQueueInternal(type));
+    }
 
-                AndroidUtilities.runOnUIThread(() -> getDownloadController().processDownloadObjects(type, objects));
-            } catch (Exception e) {
-                checkSQLException(e);
-            } finally {
-                if (cursor != null) {
-                    cursor.dispose();
+    private void getDownloadQueueInternal(int type) {
+        SQLiteCursor cursor = null;
+        try {
+            ArrayList<DownloadObject> objects = new ArrayList<>();
+            cursor = database.queryFinalized("SELECT uid, type, data, parent FROM download_queue WHERE type = " + type + " ORDER BY date DESC LIMIT 3");
+            while (cursor.next()) {
+                DownloadObject downloadObject = new DownloadObject();
+                downloadObject.type = cursor.intValue(1);
+                downloadObject.id = cursor.longValue(0);
+                downloadObject.parent = cursor.stringValue(3);
+                NativeByteBuffer data = cursor.byteBufferValue(2);
+                if (data != null) {
+                    TLRPC.MessageMedia messageMedia = TLRPC.MessageMedia.TLdeserialize(data, data.readInt32(false), false);
+                    data.reuse();
+                    if (messageMedia.document != null) {
+                        downloadObject.object = messageMedia.document;
+                        downloadObject.secret = (MessageObject.isVideoDocument(messageMedia.document) || MessageObject.isVoiceDocument(messageMedia.document) || MessageObject.isRoundVideoDocument(messageMedia.document)) && (messageMedia.ttl_seconds > 0 && messageMedia.ttl_seconds <= 60 || messageMedia.ttl_seconds == 0x7FFFFFFF);
+                    } else if (messageMedia.photo != null) {
+                        downloadObject.object = messageMedia.photo;
+                        downloadObject.secret = messageMedia.ttl_seconds > 0 && messageMedia.ttl_seconds <= 60 || messageMedia.ttl_seconds == 0x7FFFFFFF;
+                    }
+                    downloadObject.forceCache = (messageMedia.flags & 0x80000000) != 0;
                 }
+                objects.add(downloadObject);
             }
-        });
+            cursor.dispose();
+            cursor = null;
+
+            AndroidUtilities.runOnUIThread(() -> getDownloadController().processDownloadObjects(type, objects));
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (cursor != null) {
+                cursor.dispose();
+            }
+        }
     }
 
     public int getMessageMediaType(TLRPC.Message message) {
@@ -22342,73 +22345,7 @@ public class MessagesStorage extends BaseController {
 
 
     public /* synthetic */ void lambda$updateUserInfoContactBlocked$152(long j, TL_account.RequirementToContact requirementToContact) {
-        SQLiteCursor sQLiteCursor;
-        TLRPC.UserFull userFull;
-        SQLitePreparedStatement sQLitePreparedStatement = null;
-        try {
-            sQLiteCursor = this.database.queryFinalized("SELECT uid, info, pinned FROM user_settings WHERE uid = " + j, new Object[0]);
-            try {
-                try {
-                    boolean next = sQLiteCursor.next();
-                    if (next) {
-                        NativeByteBuffer byteBufferValue = sQLiteCursor.byteBufferValue(1);
-                        userFull = TLRPC.UserFull.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(true), true);
-                        if (userFull != null) {
-                            userFull.pinned_msg_id = sQLiteCursor.intValue(2);
-                        }
-                        byteBufferValue.reuse();
-                    } else {
-                        userFull = null;
-                    }
-                    sQLiteCursor.dispose();
-                    if (next && userFull != null && UserObject.applyRequirementToContact(userFull, requirementToContact)) {
-                        SQLitePreparedStatement executeFast = this.database.executeFast("REPLACE INTO user_settings VALUES(?, ?, ?)");
-                        try {
-                            NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(userFull.getObjectSize());
-                            userFull.serializeToStream(nativeByteBuffer);
-                            executeFast.bindLong(1, j);
-                            executeFast.bindByteBuffer(2, nativeByteBuffer);
-                            executeFast.bindInteger(3, userFull.pinned_msg_id);
-                            executeFast.step();
-                            executeFast.dispose();
-                            nativeByteBuffer.reuse();
-                        } catch (Exception e) {
-                            e = e;
-                            sQLiteCursor = null;
-                            sQLitePreparedStatement = executeFast;
-                            checkSQLException(e);
-                            if (sQLitePreparedStatement != null) {
-                                sQLitePreparedStatement.dispose();
-                            }
-                            if (sQLiteCursor != null) {
-                                sQLiteCursor.dispose();
-                            }
-                        } catch (Throwable th) {
-                            th = th;
-                            sQLiteCursor = null;
-                            sQLitePreparedStatement = executeFast;
-                            if (sQLitePreparedStatement != null) {
-                                sQLitePreparedStatement.dispose();
-                            }
-                            if (sQLiteCursor != null) {
-                                sQLiteCursor.dispose();
-                            }
-                            throw th;
-                        }
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-            }
-        } catch (Exception e3) {
-            e = e3;
-            sQLiteCursor = null;
-        } catch (Throwable th3) {
-            th = th3;
-            sQLiteCursor = null;
-        }
+        updateUserInfoContactBlockedInternal(j, requirementToContact);
     }
 
 
@@ -22428,70 +22365,7 @@ public class MessagesStorage extends BaseController {
 
 
     public /* synthetic */ void lambda$getDownloadQueue$207(int i) {
-        int i2;
-        SQLiteCursor sQLiteCursor = null;
-        try {
-            try {
-                ArrayList arrayList = new ArrayList();
-                SQLiteDatabase sQLiteDatabase = this.database;
-                Locale locale = Locale.US;
-                SQLiteCursor queryFinalized = sQLiteDatabase.queryFinalized("SELECT uid, type, data, parent FROM download_queue WHERE type = " + i + " ORDER BY date DESC LIMIT 3", new Object[0]);
-                boolean z = true;
-                while (true) {
-                    try {
-                        if (!queryFinalized.next()) {
-                            queryFinalized.dispose();
-                            AndroidUtilities.runOnUIThread(new tt3(this, i, arrayList, (byte) (z ? 1 : 0)));
-                            return;
-                        }
-                        DownloadObject downloadObject = new DownloadObject();
-                        downloadObject.type = queryFinalized.intValue(1);
-                        downloadObject.id = queryFinalized.longValue(0);
-                        downloadObject.parent = queryFinalized.stringValue(3);
-                        NativeByteBuffer byteBufferValue = queryFinalized.byteBufferValue(2);
-                        if (byteBufferValue != null) {
-                            TLRPC.MessageMedia TLdeserialize = TLRPC.MessageMedia.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                            byteBufferValue.reuse();
-                            TLRPC.Document document = TLdeserialize.document;
-                            if (document != null) {
-                                downloadObject.object = document;
-                                downloadObject.secret = (MessageObject.isVideoDocument(document) || MessageObject.isVoiceDocument(TLdeserialize.document) || MessageObject.isRoundVideoDocument(TLdeserialize.document)) && (((i2 = TLdeserialize.ttl_seconds) > 0 && i2 <= 60) || i2 == Integer.MAX_VALUE);
-                            } else {
-                                TLRPC.Photo photo = TLdeserialize.photo;
-                                if (photo != null) {
-                                    downloadObject.object = photo;
-                                    int i3 = TLdeserialize.ttl_seconds;
-                                    downloadObject.secret = (i3 > 0 && i3 <= 60) || i3 == Integer.MAX_VALUE;
-                                }
-                            }
-                            downloadObject.forceCache = (TLdeserialize.flags & TLObject.FLAG_31) != 0;
-                            z = downloadObject.forceCache;
-                        }
-                        arrayList.add(downloadObject);
-                    } catch (Exception e) {
-                        e = e;
-                        sQLiteCursor = queryFinalized;
-                        checkSQLException(e);
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                            return;
-                        }
-                        return;
-                    } catch (Throwable th) {
-                        th = th;
-                        sQLiteCursor = queryFinalized;
-                        if (sQLiteCursor != null) {
-                            sQLiteCursor.dispose();
-                        }
-                        throw th;
-                    }
-                }
-            } catch (Throwable th2) {
-                th = th2;
-            }
-        } catch (Exception e2) {
-            e = e2;
-        }
+        getDownloadQueueInternal(i);
     }
 
 
@@ -22533,8 +22407,12 @@ public static void x1(org.telegram.messenger.MessagesStorage p0, org.telegram.tg
     }
 
 
-public static void s0(org.telegram.messenger.Utilities.Callback4 p0, java.util.ArrayList p1, java.util.ArrayList p2, java.util.ArrayList p3, java.util.ArrayList p4) {
-        org.telegram.messenger.MessagesStorage.lambda$searchSavedByTag$119(p0, p1, p2, p3, p4);
+    public static void s0(Utilities.Callback4 p0, ArrayList p1, ArrayList p2, ArrayList p3, ArrayList p4) {
+        lambda$searchSavedByTag$119(p0, p1, p2, p3, p4);
+    }
+
+    private static /* synthetic */ void lambda$searchSavedByTag$119(Utilities.Callback4 callback, ArrayList messageObjects, ArrayList users, ArrayList chats, ArrayList animatedEmoji) {
+        callback.run(messageObjects, users, chats, animatedEmoji);
     }
 
 
@@ -22579,64 +22457,7 @@ public static void s0(org.telegram.messenger.Utilities.Callback4 p0, java.util.A
 
 
     public /* synthetic */ void lambda$updateChatParticipants$142(TLRPC.ChatParticipants chatParticipants) {
-        SQLiteCursor queryFinalized;
-        TLRPC.TL_chatFull tL_chatFull;
-        NativeByteBuffer byteBufferValue;
-        SQLiteCursor sQLiteCursor = null;
-        try {
-            try {
-                queryFinalized = this.database.queryFinalized("SELECT info, pinned, online, inviter FROM chat_settings_v2 WHERE uid = " + chatParticipants.chat_id, new Object[0]);
-            } catch (Throwable th) {
-                th = th;
-            }
-        } catch (Exception e) {
-            e = e;
-        }
-        try {
-            byte b = 1;
-            if (!queryFinalized.next() || (byteBufferValue = queryFinalized.byteBufferValue(0)) == null) {
-                tL_chatFull = 0;
-            } else {
-                TLRPC.ChatFull TLdeserialize = TLRPC.ChatFull.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
-                byteBufferValue.reuse();
-                TLdeserialize.pinned_msg_id = queryFinalized.intValue(1);
-                TLdeserialize.online_count = queryFinalized.intValue(2);
-                TLdeserialize.inviterId = queryFinalized.longValue(3);
-                tL_chatFull = TLdeserialize;
-            }
-            queryFinalized.dispose();
-            if (tL_chatFull instanceof TLRPC.TL_chatFull) {
-                tL_chatFull.participants = chatParticipants;
-                AndroidUtilities.runOnUIThread(new vs3(this, tL_chatFull, b));
-                SQLitePreparedStatement executeFast = this.database.executeFast("REPLACE INTO chat_settings_v2 VALUES(?, ?, ?, ?, ?, ?, ?)");
-                NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(tL_chatFull.getObjectSize());
-                tL_chatFull.serializeToStream(nativeByteBuffer);
-                executeFast.bindLong(1, tL_chatFull.id);
-                executeFast.bindByteBuffer(2, nativeByteBuffer);
-                executeFast.bindInteger(3, tL_chatFull.pinned_msg_id);
-                executeFast.bindInteger(4, tL_chatFull.online_count);
-                executeFast.bindLong(5, tL_chatFull.inviterId);
-                executeFast.bindInteger(6, tL_chatFull.invitesCount);
-                executeFast.bindInteger(7, tL_chatFull.participants_count);
-                executeFast.step();
-                executeFast.dispose();
-                nativeByteBuffer.reuse();
-            }
-        } catch (Exception e2) {
-            e = e2;
-            sQLiteCursor = queryFinalized;
-            checkSQLException(e);
-            if (sQLiteCursor != null) {
-                sQLiteCursor.dispose();
-            }
-        } catch (Throwable th2) {
-            th = th2;
-            sQLiteCursor = queryFinalized;
-            if (sQLiteCursor != null) {
-                sQLiteCursor.dispose();
-            }
-            throw th;
-        }
+        updateChatParticipantsInternal(chatParticipants);
     }
 
 

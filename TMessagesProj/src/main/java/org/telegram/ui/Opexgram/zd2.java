@@ -90,7 +90,7 @@ public abstract class zd2 {
         while (true) {
             double[] dArr11 = o;
             if (i5 >= dArr11.length) {
-                return;
+                break;
             }
             dArr11[i5] = i((i5 + 0.5d) / 255.0d);
             i5++;

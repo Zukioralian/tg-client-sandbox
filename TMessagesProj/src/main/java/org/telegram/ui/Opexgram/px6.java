@@ -12,15 +12,16 @@ public abstract class px6 {
 
     static {
         b = Build.VERSION.SDK_INT >= 27;
+        Method declaredMethod;
         try {
-            Method declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
-            a = declaredMethod;
-            if (declaredMethod.isAccessible()) {
-                return;
-            }
-            declaredMethod.setAccessible(true);
+            declaredMethod = View.class.getDeclaredMethod("computeFitSystemWindows", Rect.class, Rect.class);
         } catch (NoSuchMethodException unused) {
             Log.d("ViewUtils", "Could not find method computeFitSystemWindows. Oh well.");
+            declaredMethod = null;
+        }
+        a = declaredMethod;
+        if (declaredMethod != null && !declaredMethod.isAccessible()) {
+            declaredMethod.setAccessible(true);
         }
     }
 

@@ -138,28 +138,33 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
         AndroidUtilities.runOnUIThread(() -> onUser.run(user2));
     }
 
+    private void inviteBySms(String phone) {
+        final Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setData(Uri.parse("sms:+" + phone));
+        intent.putExtra("sms_body", LocaleController.formatString(R.string.InviteText2, "https://telegram.org/dl"));
+        getContext().startActivity(intent);
+    }
+
+    private void openContactProfile(TLRPC.User user) {
+        dismiss();
+        final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+        if (lastFragment != null) {
+            lastFragment.presentFragment(ProfileActivity.of(user.id));
+        }
+    }
+
     public void onPhoneUserResolved(String phone, TLRPC.User user) {
         if (user == null) {
             phoneStatusView.setImageDrawable(null);
-            underPhoneTextView.setText(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(getString(R.string.NewContactPhoneNotOnTelegram), () -> {
-                final Intent intent = new Intent(Intent.ACTION_VIEW);
-                intent.setData(Uri.parse("sms:+" + phone));
-                intent.putExtra("sms_body", LocaleController.formatString(R.string.InviteText2, "https://telegram.org/dl"));
-                getContext().startActivity(intent);
-            }), true, dp(8f / 3f), dp(1)));
+            underPhoneTextView.setText(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(
+                    getString(R.string.NewContactPhoneNotOnTelegram), () -> inviteBySms(phone)), true, dp(8f / 3f), dp(1)));
         } else {
             Drawable drawable = getContext().getResources().getDrawable(R.drawable.msg_text_check).mutate();
             ThemeBind.drawableColorFilter(phoneStatusView, drawable, Theme.key_windowBackgroundWhiteBlueIcon, resourcesProvider, PorterDuff.Mode.SRC_IN);
             phoneStatusView.setImageDrawable(drawable);
             if (user.contact) {
-                underPhoneTextView.setText(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(getString(R.string.NewContactPhoneInContacts), () -> {
-                    dismiss();
-
-                    final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                    if (lastFragment != null) {
-                        lastFragment.presentFragment(ProfileActivity.of(user.id));
-                    }
-                }), true, dp(8f / 3f), dp(1)));
+                underPhoneTextView.setText(AndroidUtilities.replaceArrows(AndroidUtilities.replaceSingleTag(
+                        getString(R.string.NewContactPhoneInContacts), () -> openContactProfile(user)), true, dp(8f / 3f), dp(1)));
             } else {
                 underPhoneTextView.setText(getString(R.string.NewContactPhoneOnTelegram));
             }
@@ -235,7 +240,7 @@ public class NewContactBottomSheet extends BottomSheet implements AdapterView.On
         contentLayout.setPadding(dp(16), 0, dp(16), 0);
         contentLayout.setOrientation(LinearLayout.VERTICAL);
         fragmentView.addView(contentLayout, LayoutHelper.createScroll(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP));;
-        contentLayout.setOnTouchListener((v, event) -> true);
+        contentLayout.setOnTouchListener(NewContactBottomSheet::o0);
 
         FrameLayout frameLayout = new FrameLayout(context);
         contentLayout.addView(frameLayout, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 0));
@@ -1638,17 +1643,15 @@ public static void C0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.tgn
     }
 
 
-public static boolean o0(android.view.View p0, android.view.MotionEvent p1) {
-        return org.telegram.ui.NewContactBottomSheet.lambda$createView$0(p0, p1);
+    public static boolean o0(View view, MotionEvent event) {
+        return true;
     }
 
-
-public static void z0(org.telegram.ui.NewContactBottomSheet p0, org.telegram.tgnet.TLRPC.User p1) {
-        p0.lambda$updatedPhone$15(p1);
+    public static void z0(NewContactBottomSheet sheet, TLRPC.User user) {
+        sheet.openContactProfile(user);
     }
 
-
-public static void G0(org.telegram.ui.NewContactBottomSheet p0, java.lang.String p1) {
-        p0.lambda$updatedPhone$14(p1);
+    public static void G0(NewContactBottomSheet sheet, String phone) {
+        sheet.inviteBySms(phone);
     }
 }

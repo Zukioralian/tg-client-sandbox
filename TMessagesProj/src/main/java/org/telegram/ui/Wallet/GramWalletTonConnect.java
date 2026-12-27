@@ -971,20 +971,27 @@ public class GramWalletTonConnect {
 
     private void signData(Pending request, SecretPhrase phrase, Utilities.Callback<String> callback) {
         if (!sameWallet(request) || expired(request)) { respond(request, phrase, null, 0, "Request expired or wallet changed", callback); return; }
-        Utilities.globalQueue.postRunnable(() -> {
-            JSONObject signed = null;
-            String error = null;
-            try {
-                signed = WalletEngine2.signData(phrase, request.session, request.address, request.publicKey,
-                        new JSONObject(request.data), manifestHost(request.session.manifest.url), connections.getCurrentTime());
-            } catch (Exception e) { error = exception("sign data", e); }
-            final JSONObject result = signed;
-            final String failure = error;
-            AndroidUtilities.runOnUIThread(() -> {
-                if (!sameWallet(request) || expired(request)) respond(request, phrase, null, 0, "Request expired or wallet changed", callback);
-                else respond(request, phrase, result, result == null ? 0 : -1, failure, callback);
-            });
-        });
+        Utilities.globalQueue.postRunnable(() -> lambda$signData$59(phrase, request, callback));
+    }
+
+    public /* synthetic */ void lambda$signData$59(SecretPhrase phrase, Pending request, Utilities.Callback<String> callback) {
+        JSONObject signed = null;
+        String error = null;
+        try {
+            signed = WalletEngine2.signData(phrase, request.session, request.address, request.publicKey,
+                    new JSONObject(request.data), manifestHost(request.session.manifest.url), connections.getCurrentTime());
+        } catch (Exception e) {
+            error = exception("sign data", e);
+        }
+        AndroidUtilities.runOnUIThread(new dw(this, request, phrase, callback, signed, error, (byte) 9));
+    }
+
+    private void lambda$signData$58(Pending request, SecretPhrase phrase, Utilities.Callback<String> callback, JSONObject result, String failure) {
+        if (!sameWallet(request) || expired(request)) {
+            respond(request, phrase, null, 0, "Request expired or wallet changed", callback);
+        } else {
+            respond(request, phrase, result, result == null ? 0 : -1, failure, callback);
+        }
     }
 
     private void signMessage(Pending request, SecretPhrase phrase, Utilities.Callback<String> callback) {
@@ -1025,24 +1032,33 @@ public class GramWalletTonConnect {
             if (transfer == null || error != null || !sameWallet(request) || expired(request)) {
                 respond(request, phrase, null, 0, error != null ? error : "Transfer unavailable or request expired", callback); return;
             }
-            Utilities.globalQueue.postRunnable(() -> {
-                String failure = null;
-                try {
-                    // Retry exactly these signed bytes and this MTProto random ID after a restart.
-                    String data = new JSONObject().put("boc", Base64.encodeToString(transfer.data_normal, Base64.NO_WRAP))
-                            .put("randomId", transfer.random_id).toString();
-                    if (!MessagesController.getMainSettings(currentAccount).edit().putString(key(request.session.id, request.messageId) + ".transfer", data).commit()) {
-                        throw new IllegalStateException("Could not save signed transfer");
-                    }
-                } catch (Exception e) { failure = exception("save transfer", e); }
-                final String saveError = failure;
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (saveError != null) callback.run(saveError);
-                    else if (!sameWallet(request) || expired(request)) callback.run("Request expired or wallet changed");
-                    else broadcast(request, phrase, transfer, callback);
-                });
-            });
+            Utilities.globalQueue.postRunnable(() -> lambda$sendTransaction$62(transfer, request, callback, phrase));
         });
+    }
+
+    public /* synthetic */ void lambda$sendTransaction$62(TL_wallet.sendTransfer transfer, Pending request, Utilities.Callback<String> callback, SecretPhrase phrase) {
+        String saveError = null;
+        try {
+            // Retry exactly these signed bytes and this MTProto random ID after a restart.
+            String data = new JSONObject().put("boc", Base64.encodeToString(transfer.data_normal, Base64.NO_WRAP))
+                    .put("randomId", transfer.random_id).toString();
+            if (!MessagesController.getMainSettings(currentAccount).edit().putString(key(request.session.id, request.messageId) + ".transfer", data).commit()) {
+                throw new IllegalStateException("Could not save signed transfer");
+            }
+        } catch (Exception e) {
+            saveError = exception("save transfer", e);
+        }
+        AndroidUtilities.runOnUIThread(new dw(this, saveError, callback, request, phrase, transfer, (byte) 8));
+    }
+
+    private void lambda$sendTransaction$61(String saveError, Utilities.Callback<String> callback, Pending request, SecretPhrase phrase, TL_wallet.sendTransfer transfer) {
+        if (saveError != null) {
+            callback.run(saveError);
+        } else if (!sameWallet(request) || expired(request)) {
+            callback.run("Request expired or wallet changed");
+        } else {
+            broadcast(request, phrase, transfer, callback);
+        }
     }
 
     private void broadcast(Pending request, SecretPhrase phrase, TL_wallet.sendTransfer transfer, Utilities.Callback<String> callback) {
@@ -1091,13 +1107,12 @@ public class GramWalletTonConnect {
     }
 
 
-public static void X(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p1, org.telegram.ui.Wallet.GramWallet.SecretPhrase p2, org.telegram.messenger.Utilities.Callback p3, org.json.JSONObject p4, java.lang.String p5) {
-        p0.lambda$signData$58(p1, p2, p3, p4, p5);
+    public static void X(GramWalletTonConnect owner, Pending request, SecretPhrase phrase, Utilities.Callback<String> callback, JSONObject result, String failure) {
+        owner.lambda$signData$58(request, phrase, callback, result, failure);
     }
 
-
-public static void t0(java.lang.String p0, org.telegram.messenger.Utilities.Callback p1, org.telegram.tgnet.tl.TL_wallet.sendTransfer p2, org.telegram.ui.Wallet.GramWallet.SecretPhrase p3, org.telegram.ui.Wallet.GramWalletTonConnect.Pending p4, org.telegram.ui.Wallet.GramWalletTonConnect p5) {
-        p0.lambda$sendTransaction$61(p1, p2, p3, p4, p5);
+    public static void t0(String saveError, Utilities.Callback<String> callback, TL_wallet.sendTransfer transfer, SecretPhrase phrase, Pending request, GramWalletTonConnect owner) {
+        owner.lambda$sendTransaction$61(saveError, callback, request, phrase, transfer);
     }
 
     private void retryResponse(long sessionId, int messageId, String saved, Utilities.Callback<String> callback) {
@@ -2073,22 +2088,6 @@ public static void K0(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegr
     }
 
 
-    public /* synthetic */ void lambda$sendTransaction$62(TL_wallet.sendTransfer sendtransfer, Pending pending, Utilities.Callback callback, GramWallet.SecretPhrase secretPhrase) {
-        String exception;
-        String jSONObject;
-        try {
-            jSONObject = new JSONObject().put("boc", Base64.encodeToString(sendtransfer.data_normal, 2)).put("randomId", sendtransfer.random_id).toString();
-        } catch (Exception e) {
-            exception = exception("save transfer", e);
-        }
-        if (!MessagesController.getMainSettings(this.currentAccount).edit().putString(key(pending.session.id, pending.messageId) + ".transfer", jSONObject).commit()) {
-            throw new IllegalStateException("Could not save signed transfer");
-        }
-        exception = null;
-        AndroidUtilities.runOnUIThread(new dw(this, exception, callback, pending, secretPhrase, sendtransfer, (byte) 8));
-    }
-
-
     public static /* synthetic */ void lambda$decide$55(GramWallet.SecretPhrase secretPhrase, Pending pending, TL_wallet.tonConnectChallenge tonconnectchallenge, Utilities.Callback callback, Utilities.Callback callback2) {
         String exception;
         byte[] bArr;
@@ -2245,7 +2244,6 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
     public /* synthetic */ void lambda$respond$67(Pending pending, int i, Object obj, String str, GramWallet.SecretPhrase secretPhrase, Utilities.Callback callback) {
         String exception;
         JSONObject jSONObject;
-        JSONObject put;
         try {
             JSONObject put2 = new JSONObject().put("id", pending.appRequestId);
             if (i < 0) {
@@ -2256,40 +2254,16 @@ public static void D(org.telegram.ui.Wallet.GramWalletTonConnect p0, org.telegra
                 }
                 put2.put("error", protocolError(i, str));
             }
-            put = new JSONObject().put("body", WalletEngine2.tonConnectCrypto(secretPhrase, pending.session, pending.address, pending.publicKey, new JSONObject().put("encrypt", put2)).getString("body")).put("traceId", pending.traceId).put("disconnect", i < 0 && "disconnect".equals(pending.method));
+            jSONObject = new JSONObject().put("body", WalletEngine2.tonConnectCrypto(secretPhrase, pending.session, pending.address, pending.publicKey, new JSONObject().put("encrypt", put2)).getString("body")).put("traceId", pending.traceId).put("disconnect", i < 0 && "disconnect".equals(pending.method));
+            if (!MessagesController.getMainSettings(this.currentAccount).edit().putString(key(pending.session.id, pending.messageId), jSONObject.toString()).commit()) {
+                throw new IllegalStateException("Could not save TON Connect response");
+            }
+            exception = null;
         } catch (Exception e) {
             exception = exception("encrypt response", e);
             jSONObject = null;
         }
-        if (!MessagesController.getMainSettings(this.currentAccount).edit().putString(key(pending.session.id, pending.messageId), put.toString()).commit()) {
-            throw new IllegalStateException("Could not save TON Connect response");
-        }
-        jSONObject = put;
-        exception = null;
         AndroidUtilities.runOnUIThread(new o20((Object) this, (Object) jSONObject, (Object) callback, exception, (Object) pending, (byte) 21));
-    }
-
-
-    public /* synthetic */ void lambda$signData$59(GramWallet.SecretPhrase secretPhrase, Pending pending, Utilities.Callback callback) {
-        GramWallet.SecretPhrase secretPhrase2;
-        String exception;
-        JSONObject jSONObject;
-        try {
-            secretPhrase2 = secretPhrase;
-        } catch (Exception e) {
-            e = e;
-            secretPhrase2 = secretPhrase;
-        }
-        try {
-            jSONObject = WalletEngine2.signData(secretPhrase2, pending.session, pending.address, pending.publicKey, new JSONObject(pending.data), manifestHost(pending.session.manifest.url), this.connections.getCurrentTime());
-            exception = null;
-        } catch (Exception e2) {
-            e = e2;
-            exception = exception("sign data", e);
-            jSONObject = null;
-            AndroidUtilities.runOnUIThread(new dw(this, pending, secretPhrase2, callback, jSONObject, exception, (byte) 9));
-        }
-        AndroidUtilities.runOnUIThread(new dw(this, pending, secretPhrase2, callback, jSONObject, exception, (byte) 9));
     }
 
 

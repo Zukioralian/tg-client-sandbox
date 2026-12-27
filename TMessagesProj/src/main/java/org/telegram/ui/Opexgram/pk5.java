@@ -9,6 +9,10 @@ public final class pk5 extends x41 {
     public long[] c;
     public long[] d;
 
+    public pk5(fm6 fm6Var) {
+        super(fm6Var);
+    }
+
     public static Serializable g(sr4 sr4Var, int i) {
         if (i == 0) {
             return Double.valueOf(Double.longBitsToDouble(sr4Var.u()));

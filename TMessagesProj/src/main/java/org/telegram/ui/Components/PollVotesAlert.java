@@ -8,7 +8,6 @@
 
 package org.telegram.ui.Components;
 
-import org.telegram.ui.Opexgram.b1;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 
@@ -1552,103 +1551,150 @@ public static void a(org.telegram.ui.Components.PollVotesAlert.SectionCell p0, a
 
 
         public /* synthetic */ void lambda$new$4(Context context, View view, int i) {
-        if (AndroidUtilities.isContextSafe(context)) {
-            ArrayList<Integer> arrayList = this.queries;
-            if (arrayList == null || arrayList.isEmpty()) {
-                int i2 = 0;
-                byte b = 1;
-                if (view instanceof TextCell) {
-                    int sectionForPosition = this.listAdapter.getSectionForPosition(i) - 1;
-                    int positionInSectionForPosition = this.listAdapter.getPositionInSectionForPosition(i) - 1;
-                    if (positionInSectionForPosition <= 0 || sectionForPosition < 0) {
-                        return;
-                    }
-                    VotesList votesList = this.voters.get(sectionForPosition);
-                    if (positionInSectionForPosition != votesList.getCount() || this.loadingMore.contains(votesList)) {
-                        return;
-                    }
-                    if (votesList.collapsed && votesList.collapsedCount < votesList.votes.size()) {
-                        int min = Math.min(votesList.collapsedCount + 50, votesList.votes.size());
-                        votesList.collapsedCount = min;
-                        if (min == votesList.votes.size()) {
-                            votesList.collapsed = false;
-                        }
-                        animateSectionUpdates(null);
-                        this.listAdapter.update(true);
-                        return;
-                    }
-                    this.loadingMore.add(votesList);
-                    TLRPC.TL_messages_getPollVotes tL_messages_getPollVotes = new TLRPC.TL_messages_getPollVotes();
-                    tL_messages_getPollVotes.peer = this.peer;
-                    tL_messages_getPollVotes.id = this.messageObject.getId();
-                    tL_messages_getPollVotes.limit = 50;
-                    int i3 = tL_messages_getPollVotes.flags;
-                    tL_messages_getPollVotes.option = votesList.option;
-                    tL_messages_getPollVotes.flags = i3 | 3;
-                    tL_messages_getPollVotes.offset = votesList.next_offset;
-                    getConnectionsManager().sendRequest(tL_messages_getPollVotes, new b1(this, votesList, b));
+            if (!AndroidUtilities.isContextSafe(context) || (queries != null && !queries.isEmpty())) {
+                return;
+            }
+            if (view instanceof TextCell) {
+                int section = listAdapter.getSectionForPosition(i) - 1;
+                int row = listAdapter.getPositionInSectionForPosition(i) - 1;
+                if (row <= 0 || section < 0) {
                     return;
                 }
-                if (view instanceof UserCell) {
-                    UserCell userCell = (UserCell) view;
-                    if (userCell.currentUser == null && userCell.currentChat == null) {
+                VotesList votesList = voters.get(section);
+                if (row != votesList.getCount() || loadingMore.contains(votesList)) {
+                    return;
+                }
+                if (votesList.collapsed && votesList.collapsedCount < votesList.votes.size()) {
+                    votesList.collapsedCount = Math.min(votesList.collapsedCount + 50, votesList.votes.size());
+                    if (votesList.collapsedCount == votesList.votes.size()) {
+                        votesList.collapsed = false;
+                    }
+                    animateSectionUpdates(null);
+                    listAdapter.update(true);
+                    return;
+                }
+                loadingMore.add(votesList);
+                TLRPC.TL_messages_getPollVotes req = new TLRPC.TL_messages_getPollVotes();
+                req.peer = peer;
+                req.id = messageObject.getId();
+                req.limit = 50;
+                req.option = votesList.option;
+                req.flags |= 3;
+                req.offset = votesList.next_offset;
+                getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                    if (!isShowing()) {
                         return;
                     }
-                    Bundle bundle = new Bundle();
+                    loadingMore.remove(votesList);
+                    if (response != null) {
+                        TLRPC.TL_messages_votesList res = (TLRPC.TL_messages_votesList) response;
+                        getMessagesController().putUsers(res.users, false);
+                        votesList.votes.addAll(res.votes);
+                        votesList.next_offset = res.next_offset;
+                        animateSectionUpdates(null);
+                        listAdapter.update(true);
+                    }
+                }));
+            } else if (view instanceof UserCell) {
+                UserCell userCell = (UserCell) view;
+                if (userCell.currentUser == null && userCell.currentChat == null) {
+                    return;
+                }
+                Bundle args = new Bundle();
+                if (userCell.currentUser != null) {
+                    args.putLong("user_id", userCell.currentUser.id);
+                } else {
+                    args.putLong("chat_id", userCell.currentChat.id);
+                }
+                dismiss();
+
+                BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+                if (lastFragment == null) {
+                    return;
+                }
+                ProfileActivity fragment = new ProfileActivity(args);
+                if (lastFragment instanceof ChatActivity) {
                     if (userCell.currentUser != null) {
-                        bundle.putLong("user_id", userCell.currentUser.id);
+                        TLRPC.User currentUser = ((ChatActivity) lastFragment).getCurrentUser();
+                        fragment.setPlayProfileAnimation(currentUser != null && currentUser.id == userCell.currentUser.id ? 1 : 0);
                     } else {
-                        bundle.putLong("chat_id", userCell.currentChat.id);
+                        TLRPC.Chat currentChat = ((ChatActivity) lastFragment).getCurrentChat();
+                        fragment.setPlayProfileAnimation(currentChat != null && currentChat.id == userCell.currentChat.id ? 1 : 0);
                     }
-                    lambda$new$0();
-                    BaseFragment safeLastFragment = LaunchActivity.getSafeLastFragment();
-                    if (safeLastFragment != null) {
-                        ProfileActivity profileActivity = new ProfileActivity(bundle);
-                        if (safeLastFragment instanceof ChatActivity) {
-                            if (userCell.currentUser != null) {
-                                TLRPC.User currentUser = ((ChatActivity) safeLastFragment).getCurrentUser();
-                                this.listView.getChildAt(0);
-                                if (currentUser != null && currentUser.id == userCell.currentUser.id) {
-                                    i2 = 1;
-                                }
-                                profileActivity.setPlayProfileAnimation(i2);
-                            } else {
-                                TLRPC.Chat currentChat = ((ChatActivity) safeLastFragment).getCurrentChat();
-                                if (currentChat != null && currentChat.id == userCell.currentChat.id) {
-                                    i2 = 1;
-                                }
-                                profileActivity.setPlayProfileAnimation(i2);
-                            }
-                        }
-                        safeLastFragment.presentFragment(profileActivity);
+                }
+                lastFragment.presentFragment(fragment);
+            }
+        }
+
+    private void lambda$new$0(Integer[] reqIds, int index, TLObject response, ArrayList<VotesList> loadedVoters, TLRPC.PollAnswerVoters answerVoters) {
+        queries.remove(reqIds[index]);
+        if (response == null) {
+            dismiss();
+            return;
+        }
+
+        TLRPC.TL_messages_votesList result = (TLRPC.TL_messages_votesList) response;
+        getMessagesController().putUsers(result.users, false);
+        if (!result.votes.isEmpty()) {
+            loadedVoters.add(new VotesList(result, answerVoters.option));
+        }
+        if (!queries.isEmpty()) {
+            return;
+        }
+
+        boolean countChanged = false;
+        for (VotesList loaded : loadedVoters) {
+            for (VotesList voter : voters) {
+                if (Arrays.equals(loaded.option, voter.option)) {
+                    voter.next_offset = loaded.next_offset;
+                    if (voter.count != loaded.count || voter.votes.size() != loaded.votes.size()) {
+                        countChanged = true;
                     }
+                    voter.count = loaded.count;
+                    voter.users = loaded.users;
+                    voter.votes = loaded.votes;
+                    break;
                 }
             }
         }
-    }
-
-
-            public /* synthetic */ void lambda$new$0(View view) {
-            onCollapseClick();
+        loadingResults = false;
+        if (listView == null) {
+            return;
+        }
+        if (currentSheetAnimationType != 0 || startAnimationRunnable != null || countChanged) {
+            if (countChanged) {
+                updateButtons();
+            }
+            listAdapter.notifyDataSetChanged();
+            return;
         }
 
+        int childCount = listView.getChildCount();
+        ArrayList<Animator> animators = new ArrayList<>();
+        for (int i = 0; i < childCount; i++) {
+            View child = listView.getChildAt(i);
+            if (!(child instanceof UserCell)) {
+                continue;
+            }
+            RecyclerView.ViewHolder holder = listView.findContainingViewHolder(child);
+            if (holder == null) {
+                continue;
+            }
+            UserCell cell = (UserCell) child;
+            cell.animators = animators;
+            cell.setEnabled(true);
+            listAdapter.onViewAttachedToWindow(holder);
+            cell.animators = null;
+        }
+        if (!animators.isEmpty()) {
+            AnimatorSet animatorSet = new AnimatorSet();
+            animatorSet.playTogether(animators);
+            animatorSet.setDuration(180);
+            animatorSet.start();
+        }
+    }
 
-                public void onCollapseClick() {
-                    VotesList votesList = (VotesList) getTag(R.id.object_tag);
-                    if (votesList.votes.size() <= 15) {
-                        return;
-                    }
-                    boolean z = votesList.collapsed;
-                    votesList.collapsed = !z;
-                    if (!z) {
-                        votesList.collapsedCount = 10;
-                    }
-                    PollVotesAlert.this.animateSectionUpdates(this);
-                    PollVotesAlert.this.listAdapter.update(true);
-                }
-
-
-public static void q0(org.telegram.ui.Components.PollVotesAlert p0, java.lang.Integer[] p1, int p2, org.telegram.tgnet.TLObject p3, java.util.ArrayList p4, org.telegram.tgnet.TLRPC.PollAnswerVoters p5) {
-        p0.lambda$new$0(p1, p2, p3, p4, p5);
+    public static void q0(PollVotesAlert alert, Integer[] reqIds, int index, TLObject response, ArrayList<VotesList> loadedVoters, TLRPC.PollAnswerVoters answerVoters) {
+        alert.lambda$new$0(reqIds, index, response, loadedVoters, answerVoters);
     }
 }

@@ -3849,13 +3849,13 @@ public static void p(org.telegram.ui.LoginActivity.PhoneView p0, int p1, org.tel
 
 
 public static void G(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.LoginActivity.PhoneView p3) {
-        p3.lambda$onNextPressed$22(p2, p0, p1);
+p3.lambda$onNextPressed$22(p0, p1, p2);
     }
 
 
 public static void B(java.lang.String p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.LoginActivity.PhoneView p3) {
-        p3.lambda$onNextPressed$21(p0, p1, p2);
-    }
+p3.lambda$onNextPressed$21(p2, p1, p0);
+}
 
 
 public static void o(org.telegram.ui.LoginActivity.PhoneView p0, org.telegram.ui.ActionBar.AlertDialog p1, boolean[] p2, android.content.DialogInterface p3) {
@@ -3876,13 +3876,31 @@ public static void o(org.telegram.ui.LoginActivity.PhoneView p0, org.telegram.ui
         }
 
         public /* synthetic */ void lambda$onNextPressed$22(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
-            AndroidUtilities.runOnUIThread(new g33((Object) this, (Object) tL_error, (Object) tLObject, (Object) str, (byte) 0));
-        }
+AndroidUtilities.runOnUIThread(new g33((Object) this, (Object) tL_error, (Object) tLObject, (Object) str, (byte) 0));
+}
 
 
-        public /* synthetic */ void lambda$onNextPressed$21(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
-            AndroidUtilities.runOnUIThread(new m13(this, tL_error, tLObject, str));
-        }
+public /* synthetic */ void lambda$onNextPressed$21(TLRPC.TL_error tL_error, TLObject tLObject, String str) {
+AndroidUtilities.runOnUIThread(() -> {
+nextPressed = false;
+LoginActivity.this.showDoneButton(false, true);
+if (tL_error == null) {
+TL_account.Password password = (TL_account.Password) tLObject;
+if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, true)) {
+AlertsCreator.showUpdateAppAlert(LoginActivity.this.getParentActivity(), LocaleController.getString("UpdateAppAlert", R.string.UpdateAppAlert), true);
+return;
+}
+Bundle bundle = new Bundle();
+SerializedData data = new SerializedData(password.getObjectSize());
+password.serializeToStream(data);
+bundle.putString("password", Utilities.bytesToHex(data.toByteArray()));
+bundle.putString("phoneFormated", str);
+LoginActivity.this.setPage(VIEW_PASSWORD, true, bundle, false);
+} else {
+LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), tL_error.text);
+}
+});
+}
 
 
         public /* synthetic */ void lambda$showFpnvConsent$29(AlertDialog alertDialog, boolean[] zArr, DialogInterface dialogInterface) {
@@ -3897,23 +3915,45 @@ public static void o(org.telegram.ui.LoginActivity.PhoneView p0, org.telegram.ui
 
 
 public static void K(org.telegram.ui.LoginActivity p0, android.animation.ValueAnimator p1) {
-        p0.lambda$setCustomKeyboardVisible$7(p1);
-    }
+float value = (float) p1.getAnimatedValue();
+p0.keyboardView.setAlpha(value);
+p0.keyboardView.setTranslationY((1.0f - value) * AndroidUtilities.dp(CustomPhoneKeyboardView.KEYBOARD_HEIGHT_DP));
+}
 
 
 public static void m(boolean p0, java.lang.String p1, org.telegram.ui.ActionBar.BaseFragment p2, org.telegram.ui.ActionBar.AlertDialog p3, int p4) {
-        org.telegram.ui.LoginActivity.lambda$needShowInvalidAlert$12(p0, p1, p2, p3, p4);
-    }
+try {
+PackageInfo info = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
+String version = String.format(Locale.US, "%s (%d)", info.versionName, info.versionCode);
+Intent mailer = new Intent(Intent.ACTION_SENDTO);
+mailer.setData(Uri.parse("mailto:"));
+mailer.putExtra(Intent.EXTRA_EMAIL, new String[]{p0 ? "recover@telegram.org" : "login@stel.com"});
+String issue = p0 ? "Banned phone number: " : "Invalid phone number: ";
+String status = p0 ? "banned" : "invalid";
+mailer.putExtra(Intent.EXTRA_SUBJECT, issue + p1);
+mailer.putExtra(Intent.EXTRA_TEXT, "I'm trying to use my mobile phone number: " + p1 + "\nBut Telegram says it's " + status + ". Please help.\n\nApp version: " + version + "\nOS version: SDK " + Build.VERSION.SDK_INT + "\nDevice Name: " + Build.MANUFACTURER + Build.MODEL + "\nLocale: " + Locale.getDefault());
+p2.getParentActivity().startActivity(Intent.createChooser(mailer, "Send email..."));
+} catch (Exception e) {
+AlertDialog.Builder builder = new AlertDialog.Builder(p2.getParentActivity());
+builder.setTitle(getString(R.string.RestorePasswordNoEmailTitle));
+builder.setMessage(getString("NoMailInstalled", R.string.NoMailInstalled));
+builder.setPositiveButton(getString("OK", R.string.OK), null);
+p2.showDialog(builder.create());
+}
+}
 
 
 public static void M(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org.telegram.tgnet.TLObject p2) {
-        p0.lambda$resendCodeFromSafetyNet$18(p1, p2);
-    }
+p0.lambda$resendCodeFromSafetyNet$18(p1, (TLRPC.auth_SentCode) p2);
+}
 
 
 public static void y(org.telegram.ui.LoginActivity p0, int p1, boolean p2, boolean p3) {
-        p0.lambda$showEditDoneProgress$15(p1, p2, p3);
-    }
+int previousDoneType = p0.currentDoneType;
+p0.currentDoneType = p1;
+p0.showEditDoneProgress(p2, p3, true);
+p0.currentDoneType = previousDoneType;
+}
 
 
 
@@ -5730,8 +5770,8 @@ public static void s() {
 
 
 public static void Q() {
-        org.telegram.ui.LoginActivity.LoginActivitySmsView.lambda$setParams$20();
-    }
+CallReceiver.checkLastReceivedCall();
+}
 
 
         public /* synthetic */ void lambda$setParams$21(View view, boolean z) {
@@ -5757,9 +5797,6 @@ public static void lambda$onNextPressed$35() {
     }
 
 
-        public /* synthetic */ void lambda$setParams$20() {
-            this.button.setLoading(false);
-        }
 
 
         public /* synthetic */ void lambda$onNextPressed$29(TL_account.confirmPhone confirmphone, TLObject tLObject, TLRPC.TL_error tL_error) {
@@ -5778,8 +5815,11 @@ public static void G(org.telegram.ui.LoginActivity p0) {
 
 
 public static void B(org.telegram.ui.LoginActivity p0, android.view.View p1) {
-        p0.lambda$createView$4(p1);
-    }
+if (p0.emailChangeSkipCallback != null) {
+p0.emailChangeSkipCallback.run();
+}
+p0.finishFragment();
+}
 
 
 public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org.telegram.tgnet.TLRPC.auth_SentCode p2, java.lang.Exception p3) {
@@ -5839,7 +5879,7 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
                     FileLog.e(e);
                 }
                 LoginActivity.this.getConnectionsManager().sendRequest(tL_auth_reportMissingCode, null, 8);
-                new AlertDialog.Builder(context).setTitle(LocaleController.getString(R.string.RestorePasswordNoEmailTitle)).setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.DidNotGetTheCodeInfo, this.phone))).setNeutralButton(LocaleController.getString(R.string.DidNotGetTheCodeHelpButton), new os2(this, context, (byte) 14)).setPositiveButton(LocaleController.getString(R.string.Close), null).setNegativeButton(LocaleController.getString(R.string.DidNotGetTheCodeEditNumberButton), new n23(this, (byte) 1)).show();
+                new AlertDialog.Builder(context).setTitle(LocaleController.getString(R.string.RestorePasswordNoEmailTitle)).setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.DidNotGetTheCodeInfo, this.phone))).setNeutralButton(LocaleController.getString(R.string.DidNotGetTheCodeHelpButton), new os2(this, context, (byte) 14)).setPositiveButton(LocaleController.getString(R.string.Close), null).setNegativeButton(LocaleController.getString(R.string.DidNotGetTheCodeEditNumberButton), (dialog, which) -> LoginActivity.this.setPage(VIEW_PHONE_INPUT, true, null, true)).show();
             }
         }
 }
@@ -6354,13 +6394,21 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
 
         public /* synthetic */ void lambda$new$6(AlertDialog alertDialog, int i) {
             Bundle bundle = new Bundle();
-            bundle.putString("phone", this.phone);
-            bundle.putString("ephone", this.emailPhone);
-            bundle.putString("phoneFormated", this.requestPhone);
+            bundle.putString("phone", LoginActivity.this.phone);
+bundle.putString("ephone", LoginActivity.this.emailPhone);
+bundle.putString("phoneFormated", this.requestPhone);
             TLRPC.TL_auth_resetLoginEmail tL_auth_resetLoginEmail = new TLRPC.TL_auth_resetLoginEmail();
             tL_auth_resetLoginEmail.phone_number = this.requestPhone;
             tL_auth_resetLoginEmail.phone_code_hash = this.phoneHash;
-            LoginActivity.this.getConnectionsManager().sendRequest(tL_auth_resetLoginEmail, new l13(this, bundle, tL_auth_resetLoginEmail, (byte) 1), 10);
+            LoginActivity.this.getConnectionsManager().sendRequest(tL_auth_resetLoginEmail, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+if (response instanceof TLRPC.TL_auth_sentCode) {
+LoginActivity.this.fillNextCodeParams(bundle, (TLRPC.TL_auth_sentCode) response);
+} else if (error != null && error.text != null && error.text.contains("PHONE_CODE_EXPIRED")) {
+LoginActivity.this.onBackPressed(true);
+LoginActivity.this.setPage(VIEW_PHONE_INPUT, true, null, true);
+LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString(R.string.CodeExpired));
+}
+}), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
         }
 
 
@@ -6389,7 +6437,7 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             if (i != 5) {
                 return false;
             }
-            lambda$onNextPressed$17(null);
+            onNextPressed(null);
             return true;
         }
 
@@ -6398,7 +6446,7 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
             byte b = 0;
             this.nextPressed = false;
             if (tL_error != null && "SRP_ID_INVALID".equals(tL_error.text)) {
-                ConnectionsManager.getInstance(((BaseFragment) LoginActivity.this).currentAccount).sendRequest(new TL_account.getPassword(), new w13(this, b), 8);
+                ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(new TL_account.getPassword(), new w13(this, b), 8);
                 return;
             }
             boolean z = tLObject instanceof TLRPC.TL_auth_authorization;
@@ -6476,16 +6524,15 @@ public static void g(org.telegram.ui.LoginActivity p0, android.os.Bundle p1, org
         public /* synthetic */ void lambda$onNextPressed$7(TLRPC.TL_error tL_error, TLObject tLObject) {
             if (tL_error == null) {
                 this.currentPassword = (TL_account.Password) tLObject;
-                lambda$onNextPressed$17(null);
+                onNextPressed(null);
             }
         }
 
 
 
 
-        @Override // org.telegram.ui.Components.SlideView
-        /* renamed from: onNextPressed */
-        public void lambda$onNextPressed$17(String str) {
+        @Override
+public void onNextPressed(String str) {
             if (this.nextPressed || this.currentPassword == null) {
                 return;
             }
@@ -6769,6 +6816,17 @@ public static void c(org.telegram.ui.LoginActivity.LoginActivityResetWaitView p0
 }
 
     public class LoginActivitySetupEmail extends SlideView {
+
+        public static void h(LoginActivitySetupEmail view, x82 signInClient, Task task) {
+            view.startGoogleSignIn(signInClient);
+        }
+
+        private void startGoogleSignIn(x82 signInClient) {
+            Activity activity = LoginActivity.this.getParentActivity();
+            if (activity != null && !activity.isFinishing()) {
+                activity.startActivityForResult(signInClient.f(), 200);
+            }
+        }
         private OutlineTextContainerView emailOutlineView;
         private EditTextBoldCursor emailField;
 
@@ -7173,7 +7231,7 @@ public static void h(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
                 } else if (tL_error.text.startsWith("FLOOD_WAIT")) {
                     LoginActivity.this.needShowAlert(LocaleController.getString(R.string.RestorePasswordNoEmailTitle), LocaleController.getString("FloodWait", R.string.FloodWait));
                 } else if (tL_error.code != -1000) {
-                    AlertsCreator.processError(((BaseFragment) LoginActivity.this).currentAccount, tL_error, LoginActivity.this, sendverifyemailcode, this.requestPhone);
+                    AlertsCreator.processError(LoginActivity.this.currentAccount, tL_error, LoginActivity.this, sendverifyemailcode, this.requestPhone);
                 }
             }
         }
@@ -7194,7 +7252,7 @@ public static void h(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
             if (i != 5) {
                 return false;
             }
-            lambda$onNextPressed$17(null);
+            onNextPressed(null);
             return true;
         }
 
@@ -7213,7 +7271,7 @@ public static void h(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
                     if (intValue == 200) {
                         try {
                             LoginActivitySetupEmail.this.googleAccount = (GoogleSignInAccount) uo8.b(intent).getResult(we.class);
-                            LoginActivitySetupEmail.this.lambda$onNextPressed$17(null);
+                            LoginActivitySetupEmail.this.onNextPressed(null);
                         } catch (we e) {
                             FileLog.e(e);
                         }
@@ -7225,20 +7283,26 @@ public static void h(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
             HashMap hashMap = new HashMap();
             String str = BuildVars.GOOGLE_AUTH_CLIENT_ID;
             vy8.f(str);
-            hashSet.add(GoogleSignInOptions.s);
-            if (hashSet.contains(GoogleSignInOptions.w)) {
-                Scope scope = GoogleSignInOptions.v;
-                if (hashSet.contains(scope)) {
-                    hashSet.remove(scope);
-                }
-            }
-            hashSet.add(GoogleSignInOptions.t);
-            x82 a = uo8.a(context, new GoogleSignInOptions(3, new ArrayList(hashSet), null, true, false, false, str, null, hashMap, null));
+            GoogleSignInOptions.Builder builder = new GoogleSignInOptions.Builder()
+.requestIdToken(str)
+.requestEmail();
+x82 a = uo8.a(context, builder.build());
             a.g().addOnCompleteListener(new os2(this, a, (byte) 13));
         }
 }
 
     public class LoginActivityEmailCodeView extends SlideView {
+
+        public static void c(LoginActivityEmailCodeView view, x82 signInClient, Task task) {
+            view.startGoogleSignIn(signInClient);
+        }
+
+        private void startGoogleSignIn(x82 signInClient) {
+            Activity activity = LoginActivity.this.getParentActivity();
+            if (activity != null) {
+                activity.startActivityForResult(signInClient.f(), 200);
+            }
+        }
 
         public void lambda$new$3(View view) {
             NotificationCenter.getGlobalInstance().addObserver(new NotificationCenter.NotificationCenterDelegate() { // from class: org.telegram.ui.LoginActivity.LoginActivityEmailCodeView.3
@@ -7251,7 +7315,7 @@ public static void h(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
                     if (intValue == 200) {
                         try {
                             LoginActivityEmailCodeView.this.googleAccount = (GoogleSignInAccount) uo8.b(intent).getResult(we.class);
-                            LoginActivityEmailCodeView.this.lambda$onNextPressed$17(null);
+                            LoginActivityEmailCodeView.this.onNextPressed(null);
                         } catch (we e) {
                             FileLog.e(e);
                         }
@@ -8172,7 +8236,7 @@ public static void h(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
 
         /* JADX INFO: Access modifiers changed from: private */
         public /* synthetic */ void lambda$onNextPressed$21(String str, TLObject tLObject, TLRPC.TL_error tL_error) {
-            AndroidUtilities.runOnUIThread(new m13(this, tL_error, tLObject, str));
+            AndroidUtilities.runOnUIThread(new m13((LoginActivity.LoginActivityEmailCodeView) this, tL_error, tLObject, str));
         }
 
 
@@ -8185,9 +8249,9 @@ public static void h(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
                 this.nextPressed = false;
                 LoginActivity.this.showDoneButton(false, true);
                 Bundle bundle = new Bundle();
-                bundle.putString("phone", this.phone);
-                bundle.putString("ephone", this.emailPhone);
-                bundle.putString("phoneFormated", this.requestPhone);
+                bundle.putString("phone", LoginActivity.this.phone);
+bundle.putString("ephone", LoginActivity.this.emailPhone);
+bundle.putString("phoneFormated", this.requestPhone);
                 bundle.putString("phoneHash", this.phoneHash);
                 bundle.putString("code", str);
                 if (tLObject instanceof TLRPC.TL_auth_authorizationSignUpRequired) {
@@ -8205,7 +8269,7 @@ public static void h(org.telegram.ui.LoginActivity p0, java.lang.String p1, java
                 loginActivityEmailCodeView = this;
                 byte b2 = 1;
                 if (tL_error.text.contains("SESSION_PASSWORD_NEEDED")) {
-                    ConnectionsManager.getInstance(((BaseFragment) LoginActivity.this).currentAccount).sendRequest(new TL_account.getPassword(), new k13(loginActivityEmailCodeView, str, b2), 10);
+                    ConnectionsManager.getInstance(LoginActivity.this.currentAccount).sendRequest(new TL_account.getPassword(), new k13(loginActivityEmailCodeView, str, b2), 10);
                 } else {
                     loginActivityEmailCodeView.nextPressed = false;
                     LoginActivity.this.showDoneButton(false, true);
@@ -11201,15 +11265,6 @@ public static void h(org.telegram.ui.LoginActivity.LoginActivityRegisterView p0,
         }
 
 
-        public /* synthetic */ void lambda$new$2(TLRPC.TL_auth_passwordRecovery tL_auth_passwordRecovery, AlertDialog alertDialog, int i) {
-            Bundle bundle = new Bundle();
-            bundle.putString("email_unconfirmed_pattern", tL_auth_passwordRecovery.email_pattern);
-            bundle.putString("password", this.passwordString);
-            bundle.putString("requestPhone", this.requestPhone);
-            bundle.putString("phoneHash", this.phoneHash);
-            bundle.putString("phoneCode", this.phoneCode);
-            LoginActivity.this.setPage(7, true, bundle, false);
-        }
 
 
 
@@ -12070,11 +12125,11 @@ public static void l(org.telegram.ui.LoginActivity.LoginPayView p0, org.telegram
                 Iterator it = list.iterator();
                 while (it.hasNext()) {
                     Purchase purchase = (Purchase) it.next();
-                    if (purchase.c().contains(str)) {
+                    if (purchase.getProducts().contains(str)) {
                         TLRPC.TL_payments_assignPlayMarketTransaction tL_payments_assignPlayMarketTransaction = new TLRPC.TL_payments_assignPlayMarketTransaction();
                         TLRPC.TL_dataJSON tL_dataJSON = new TLRPC.TL_dataJSON();
                         tL_payments_assignPlayMarketTransaction.receipt = tL_dataJSON;
-                        tL_dataJSON.data = purchase.a;
+                        tL_dataJSON.data = purchase.getOriginalJson();
                         tL_inputStorePaymentAuthCode.restore = true;
                         tL_payments_assignPlayMarketTransaction.purpose = tL_inputStorePaymentAuthCode;
                         LoginActivity.this.getConnectionsManager().sendRequest(tL_payments_assignPlayMarketTransaction, new w70(this, tL_inputStorePaymentAuthCode, purchase, tL_payments_canPurchaseStore, runnable, (byte) 4), 74);
@@ -12106,7 +12161,13 @@ public static void G(org.telegram.ui.LoginActivity p0) {
             this.button.setLoading(true);
             o52 o52Var = new o52(this, (byte) 15);
             FileLog.d("LoginBilling, querying done purchases...");
-            BillingController.getInstance().queryPurchases("inapp", new zb(this, str, tL_inputStorePaymentAuthCode, tL_payments_canPurchaseStore, new ui1((Object) this, (Object) n15Var, (Object) o52Var, (Object) tL_inputStorePaymentAuthCode, (byte) 29)));
+            BillingController.getInstance().queryPurchases("inapp", (result, purchases) -> AndroidUtilities.runOnUIThread(() -> {
+                kw purchaseResult = new kw();
+                purchaseResult.a = result.getResponseCode();
+                purchaseResult.c = result.getDebugMessage();
+                lambda$setParams$23(purchaseResult, purchases, str, tL_inputStorePaymentAuthCode, tL_payments_canPurchaseStore,
+                        new ui1((Object) this, (Object) n15Var, (Object) o52Var, (Object) tL_inputStorePaymentAuthCode, (byte) 29));
+            }));
         }
 }
 

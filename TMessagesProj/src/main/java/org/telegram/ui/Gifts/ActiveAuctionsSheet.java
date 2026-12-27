@@ -87,15 +87,17 @@ public class ActiveAuctionsSheet extends BottomSheetWithRecyclerListView impleme
         List<GiftAuctionController.Auction> auctions = GiftAuctionController.getInstance(currentAccount).getActiveAuctions();
         for (GiftAuctionController.Auction auction: auctions) {
             ActiveAuctionCell cell = new ActiveAuctionCell(context, resourcesProvider, auction);
-            cell.buttonView.setOnClickListener(v -> {
-                new AuctionBidSheet(context, resourcesProvider, null, auction).show();
-                dismiss();
-            });
+            cell.buttonView.setOnClickListener(v -> m0(this, context, resourcesProvider, auction, v));
             linearLayout.addView(cell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
             activeAuctionCells.put(auction.giftId, cell);
         }
 
         onActiveAuctionsUpdate(auctions);
+    }
+
+    public static void m0(ActiveAuctionsSheet sheet, Context context, Theme.ResourcesProvider resourcesProvider, GiftAuctionController.Auction auction, View view) {
+        new AuctionBidSheet(context, resourcesProvider, null, auction).show();
+        sheet.dismiss();
     }
 
     @Override

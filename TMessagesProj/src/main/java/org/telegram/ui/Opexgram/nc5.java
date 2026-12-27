@@ -1,129 +1,167 @@
 package org.telegram.ui.Opexgram;
 
-import androidx.car.app.navigation.model.Maneuver;
+import android.os.Environment;
+
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.BotWebViewVibrationEffect;
+import org.telegram.messenger.BuildVars;
+import org.telegram.messenger.FileLog;
+import org.telegram.messenger.ImageLoader;
+import org.telegram.messenger.LocaleController;
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.NotificationCenter;
+import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.SvgHelper;
+import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.simbinding.SimBindController;
+import org.telegram.ui.ActionBar.AlertDialog;
+import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
-import org.telegram.ui.Components.Paint.Views.StickerMakerView;
-import org.telegram.ui.Components.ShareAlert;
-import org.telegram.ui.Components.StickersDialogs;
-import org.telegram.ui.Components.TextPaintImageReceiverSpan;
-import org.telegram.ui.Components.TopicsTabsView;
+import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.voip.RtmpStreamPipContent;
-import org.telegram.ui.ReportBottomSheet;
-import org.telegram.ui.StakedDiceSheet;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.Stars.StarGiftSheet;
-import org.telegram.ui.Stars.StarsController;
-import org.telegram.ui.Stories.StealthModeAlert;
-import org.telegram.ui.Stories.StoriesController;
-import org.telegram.ui.Stories.recorder.StoryRecorder;
-import org.telegram.ui.ThemePreviewActivity;
-import org.telegram.ui.TopicsFragment;
+import org.telegram.ui.Stars.StarsIntroActivity;
 
-/* loaded from: classes3.dex */
-public final /* synthetic */ class nc5 implements Runnable {
-    public final /* synthetic */ byte a;
+import java.io.File;
 
-    private final void a() {
+public final class nc5 implements Runnable {
+    public final byte a;
+
+    public nc5(byte b) {
+        this.a = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                ReportBottomSheet.lambda$open$6();
-                break;
-            case 1:
-                break;
+    @Override
+    public void run() {
+        switch (a) {
+            case 0: {
+                BaseFragment fragment = LaunchActivity.getSafeLastFragment();
+                if (fragment != null) {
+                    BulletinFactory factory = BulletinFactory.of(fragment);
+                    if (factory != null) {
+                        factory.createSimpleBulletin(R.raw.msg_antispam,
+                                LocaleController.getString(R.string.ReportChatSent),
+                                LocaleController.getString(R.string.Reported2))
+                                .setDuration(Bulletin.DURATION_PROLONG).show();
+                    }
+                }
+                return;
+            }
             case 2:
                 RtmpStreamPipContent.update();
-                break;
+                return;
             case 3:
-                RtmpStreamPipContent.lambda$notifyVisibility$1();
-                break;
-            case 4:
-                ShareAlert.lambda$showPremiumBlockedToast$21();
-                break;
+                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.groupCallVisibilityChanged);
+                return;
+            case 4: {
+                BaseFragment fragment = LaunchActivity.getLastFragment();
+                if (fragment != null) {
+                    BaseFragment.BottomSheetParams params = new BaseFragment.BottomSheetParams();
+                    params.transitionFromLeft = true;
+                    params.allowNestedScroll = false;
+                    fragment.showAsSheet(new PremiumPreviewFragment("noncontacts"), params);
+                }
+                return;
+            }
             case 5:
                 SharedConfig.saveConfig();
-                break;
+                return;
             case 6:
-                SharedConfig.lambda$checkSaveToGalleryFiles$5();
-                break;
+                updateGalleryFiles();
+                return;
             case 7:
-                SharedConfig.lambda$checkSdCard$2();
-                break;
-            case 8:
-                SharedConfig.lambda$checkSdCard$0();
-                break;
+                showSdCardError();
+                return;
             case 9:
-                SimBindController.lambda$ensureSimListener$7();
-                break;
+                SimBindController.registerSimListener();
+                return;
             case 10:
-                SimBindController.lambda$dispatchSimEvent$8();
-                break;
-            case 11:
-                StakedDiceSheet.lambda$new$5();
-                break;
+                SimBindController.dispatchSimEventNow();
+                return;
             case 12:
-                StarGiftSheet.lambda$initTONTransfer$200();
-                break;
+                StarGiftSheet.d2();
+                return;
             case 13:
-                StarGiftSheet.lambda$deleteGift$118();
-                break;
+                StarGiftSheet.E3();
+                return;
             case 14:
-                StarGiftSheet.CraftTopView.lambda$playAnimation$10();
-                break;
-            case 15:
-                StarsController.lambda$showStarsTopupInternal$24();
-                break;
-            case 16:
-                StarsController.lambda$showStarsTopupInternal$25();
-                break;
-            case 17:
-                StealthModeAlert.lambda$new$1();
-                break;
-            case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                StickerMakerView.lambda$afterUploadingMedia$16();
-                break;
-            case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                StickersDialogs.lambda$showDeleteForEveryOneDialog$5();
-                break;
-            case 20:
-                StoriesController.lambda$processAllStoriesResponse$9();
-                break;
-            case 21:
-                StoriesController.StoriesList.lambda$updatePinnedOrder$16();
-                break;
-            case 22:
-                StoriesController.StoriesList.lambda$updatePinned$14();
-                break;
+                BotWebViewVibrationEffect.APP_ERROR.vibrate();
+                return;
+            case 15: {
+                BaseFragment fragment = LaunchActivity.getSafeLastFragment();
+                if (fragment != null) {
+                    fragment.presentFragment(new StarsIntroActivity());
+                }
+                return;
+            }
+            case 18:
+                NotificationCenter.getInstance(UserConfig.selectedAccount)
+                        .postNotificationNameOnUIThread(NotificationCenter.customStickerCreated);
+                return;
             case 23:
-                StoryRecorder.lambda$initViews$30();
-                break;
-            case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                SvgHelper.SvgDrawable.shiftRunnable = null;
-                break;
-            case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                TextPaintImageReceiverSpan.lambda$new$2();
-                break;
-            case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ThemePreviewActivity.lambda$applyWallpaperBackground$22();
-                break;
-            case Maneuver.TYPE_MERGE_LEFT /* 27 */:
+                MessagesController.getGlobalMainSettings().edit().putInt("storydualhint",
+                        MessagesController.getGlobalMainSettings().getInt("storydualhint", 0) + 1).apply();
+                return;
+            case 24:
+                SvgHelper.SvgDrawable.clearShiftRunnable();
+                return;
+            case 27:
                 Theme.setChangingWallpaper(false);
-                break;
-            case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                TopicsFragment.lambda$onDialogAnimationFinished$11();
-                break;
+                return;
             default:
-                TopicsTabsView.lambda$showTopicOptions$16();
-                break;
+                // Cases 1, 8, 11, 16, 17, 19–22, 25, 26, 28 and the default callback only return.
+                return;
         }
     }
 
-    public /* synthetic */ nc5(byte b) {
-        this.a = b;
+    private static void updateGalleryFiles() {
+        try {
+            File telegramPath = new File(Environment.getExternalStorageDirectory(), "Telegram");
+            File imagePath = new File(telegramPath, "Telegram Images");
+            imagePath.mkdir();
+            File videoPath = new File(telegramPath, "Telegram Video");
+            videoPath.mkdir();
+            boolean hide = BuildVars.NO_SCOPED_STORAGE;
+            updateNoMedia(imagePath, hide);
+            updateNoMedia(videoPath, hide);
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+    }
+
+    private static void updateNoMedia(File directory, boolean hide) {
+        if (directory.isDirectory()) {
+            File marker = new File(directory, ".nomedia");
+            if (hide) {
+                AndroidUtilities.createEmptyFile(marker);
+            } else {
+                marker.delete();
+            }
+        }
+    }
+
+    private static void showSdCardError() {
+        if (SharedConfig.readOnlyStorageDirAlertShowed) {
+            return;
+        }
+        BaseFragment fragment = LaunchActivity.getLastFragment();
+        if (fragment == null || fragment.getParentActivity() == null) {
+            return;
+        }
+        SharedConfig.storageCacheDir = null;
+        SharedConfig.saveConfig();
+        ImageLoader.getInstance().checkMediaPaths(new nc5((byte) 8));
+        SharedConfig.readOnlyStorageDirAlertShowed = true;
+        AlertDialog.Builder builder = new AlertDialog.Builder(fragment.getParentActivity());
+        builder.setTitle(LocaleController.getString(R.string.SdCardError));
+        builder.setSubtitle(LocaleController.getString(R.string.SdCardErrorDescription));
+        builder.setPositiveButton(LocaleController.getString(R.string.DoNotUseSDCard), new fi5((byte) 21));
+        AlertDialog dialog = builder.create();
+        dialog.setCanceledOnTouchOutside(false);
+        dialog.show();
     }
 }

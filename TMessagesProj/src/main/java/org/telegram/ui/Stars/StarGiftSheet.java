@@ -613,7 +613,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         walletDisplayLayout.addView(walletDisplayTextView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_VERTICAL, 9, 0, 0, 0));
         infoLayout.addView(walletDisplayLayout, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL, 0, -4, 0, 4));
         ScaleStateListAnimator.apply(walletDisplayLayout, 0.025f, 1.5f);
-        walletDisplayLayout.setOnClickListener(v -> toggleWalletDisplay());
+        walletDisplayLayout.setOnClickListener(this::lambda$new$0);
         walletDisplayLayout.setVisibility(View.GONE);
 
         upgradeLayout = new LinearLayout(context) {
@@ -733,11 +733,8 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         wearLayout.setAlpha(0.0f);
         craftLayout.setAlpha(0.0f);
 
-        topView = new TopView(context, resourcesProvider, this::onBackPressed, this::onMenuPressed, v -> openCrafting(true), this::onTransferClick, this::onWearPressed, this::onSharePressed, this::onResellPressed, this::onUpdatePriceClick);
-        topView.craftTopView.helpButton.setOnClickListener(v -> {
-            if (v.getAlpha() < 1) return;
-            openCraftInfo();
-        });
+        topView = new TopView(context, resourcesProvider, this::onBackPressed, this::onMenuPressed, this::onCraftClick, this::onTransferClick, this::onWearPressed, this::onSharePressed, this::onResellPressed, this::onUpdatePriceClick);
+        topView.craftTopView.helpButton.setOnClickListener(this::onCraftHelpClick);
         topView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, 0);
         container.addView(topView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.FILL_HORIZONTAL | Gravity.TOP));
         layoutManager.setReverseLayout(reverseLayout = true);
@@ -778,10 +775,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             }
         });
 
-        checkboxLayout.setOnClickListener(v -> {
-            if (button.isLoading()) return;
-            checkbox.setChecked(!checkbox.isChecked(), true);
-        });
+        checkboxLayout.setOnClickListener(this::onUpgradeCheckboxClick);
 
         fireworksOverlay = new FireworksOverlay(context);
         container.addView(fireworksOverlay, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
@@ -5309,78 +5303,101 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             req.flags |= 1;
         }
 
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-            if (res instanceof TLRPC.PaymentForm) {
-                final TLRPC.PaymentForm form = (TLRPC.PaymentForm) res;
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
+            lambda$showDeleteDescriptionAlert$84(text, gift, invoice, res, err));
+    }
 
-                long _stars = 0;
-                for (TLRPC.TL_labeledPrice price : form.invoice.prices) {
-                    _stars += price.amount;
-                }
-                final long stars = _stars;
+    public static void E0(CharSequence text, TLObject res, TLRPC.TL_error err,
+                          TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails invoice,
+                          TL_stars.TL_starGiftUnique gift, StarGiftSheet sheet) {
+        sheet.lambda$showDeleteDescriptionAlert$83(res, text, gift, invoice, err);
+    }
 
-                final LinearLayout layout = new LinearLayout(getContext());
-                layout.setOrientation(LinearLayout.VERTICAL);
-                layout.setPadding(dp(23), 0, dp(23), 0);
+    private void lambda$showDeleteDescriptionAlert$83(TLObject res, CharSequence text, TL_stars.TL_starGiftUnique gift,
+                                                     TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails invoice, TLRPC.TL_error err) {
+        if (res instanceof TLRPC.PaymentForm) {
+            final TLRPC.PaymentForm form = (TLRPC.PaymentForm) res;
 
-                final TextView textView = TextHelper.makeTextView(getContext(), 16, Theme.key_dialogTextBlack, false);
-                textView.setText(getString(R.string.Gift2RemoveDescriptionText));
-                layout.addView(textView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 16));
-
-                final TableView tableView = new TableView(getContext(), resourcesProvider);
-                final TableView.TableRowFullContent tableRow = tableView.addFullRow(text);
-                tableRow.setFilled(true);
-                SpoilersTextView textView2 = (SpoilersTextView) tableRow.getChildAt(0);
-                textView2.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
-                textView2.setGravity(Gravity.CENTER);
-                layout.addView(tableView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 0));
-
-                new AlertDialog.Builder(getContext(), resourcesProvider)
-                    .setTitle(getString(R.string.Gift2RemoveDescriptionTitle))
-                    .setView(layout)
-                    .setNegativeButton(getString(R.string.Cancel), null)
-                    .setPositiveButton(replaceStars(formatString(R.string.Gift2RemoveDescriptionButton, (int) stars)), (di, w) -> {
-                        if (gift == null) return;
-
-                        final Browser.Progress progress = di.makeButtonLoading(AlertDialog.BUTTON_POSITIVE);
-                        progress.init();
-
-                        final TL_stars.TL_payments_sendStarsForm req2 = new TL_stars.TL_payments_sendStarsForm();
-                        req2.form_id = form.form_id;
-                        req2.invoice = invoice;
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (res2, err2) -> AndroidUtilities.runOnUIThread(() -> {
-                            progress.end();
-                            di.dismiss();
-
-                            if (res2 instanceof TLRPC.TL_payments_paymentResult) {
-                                for (int i = 0; i < gift.attributes.size(); ++i) {
-                                    if (gift.attributes.get(i) instanceof TL_stars.starGiftAttributeOriginalDetails) {
-                                        gift.attributes.remove(i);
-                                        i--;
-                                    }
-                                }
-                                set(gift, savedStarGift != null ? savedStarGift.refunded : false);
-
-                                AndroidUtilities.runOnUIThread(() -> {
-                                    getBulletinFactory()
-                                        .createSimpleBulletin(R.raw.ic_delete, AndroidUtilities.replaceTags(formatString(R.string.GiftRemovedDescription, gift.title + " #" + gift.num)))
-                                        .show();
-                                });
-                            } else if (err2 != null && "BALANCE_TOO_LOW".equalsIgnoreCase(err2.text)) {
-                                new StarsIntroActivity.StarsNeededSheet(getContext(), resourcesProvider, stars, StarsIntroActivity.StarsNeededSheet.TYPE_REMOVE_GIFT_DESCRIPTION, null, () -> {
-                                    showDeleteDescriptionAlert(text);
-                                }, 0).show();
-                            } else if (err2 != null) {
-                                getBulletinFactory().showForError(err2);
-                            }
-                        }));
-                    })
-                    .show();
-
-            } else if (err != null) {
-                getBulletinFactory().showForError(err);
+            long _stars = 0;
+            for (TLRPC.TL_labeledPrice price : form.invoice.prices) {
+                _stars += price.amount;
             }
-        }));
+            final long stars = _stars;
+
+            final LinearLayout layout = new LinearLayout(getContext());
+            layout.setOrientation(LinearLayout.VERTICAL);
+            layout.setPadding(dp(23), 0, dp(23), 0);
+
+            final TextView textView = TextHelper.makeTextView(getContext(), 16, Theme.key_dialogTextBlack, false);
+            textView.setText(getString(R.string.Gift2RemoveDescriptionText));
+            layout.addView(textView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 16));
+
+            final TableView tableView = new TableView(getContext(), resourcesProvider);
+            final TableView.TableRowFullContent tableRow = tableView.addFullRow(text);
+            tableRow.setFilled(true);
+            SpoilersTextView textView2 = (SpoilersTextView) tableRow.getChildAt(0);
+            textView2.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
+            textView2.setGravity(Gravity.CENTER);
+            layout.addView(tableView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 0));
+
+            new AlertDialog.Builder(getContext(), resourcesProvider)
+                .setTitle(getString(R.string.Gift2RemoveDescriptionTitle))
+                .setView(layout)
+                .setNegativeButton(getString(R.string.Cancel), null)
+                .setPositiveButton(replaceStars(formatString(R.string.Gift2RemoveDescriptionButton, (int) stars)), (di, w) -> {
+                    if (gift == null) return;
+
+                    final Browser.Progress progress = di.makeButtonLoading(AlertDialog.BUTTON_POSITIVE);
+                    progress.init();
+
+                    final TL_stars.TL_payments_sendStarsForm req2 = new TL_stars.TL_payments_sendStarsForm();
+                    req2.form_id = form.form_id;
+                    req2.invoice = invoice;
+                    ConnectionsManager.getInstance(currentAccount).sendRequest(req2, new dr3(this, progress, di, gift, stars, text));
+                })
+                .show();
+
+        } else if (err != null) {
+            getBulletinFactory().showForError(err);
+        }
+    }
+
+    public static void x3(long stars, CharSequence text, Browser.Progress progress, TLObject res, TLRPC.TL_error err,
+                          TL_stars.TL_starGiftUnique gift, AlertDialog dialog, StarGiftSheet sheet) {
+        AndroidUtilities.runOnUIThread(() -> sheet.onDeleteDescriptionPayment(progress, dialog, res, gift, err, stars, text));
+    }
+
+    private void onDeleteDescriptionPayment(Browser.Progress progress, AlertDialog dialog, TLObject res,
+                                            TL_stars.TL_starGiftUnique gift, TLRPC.TL_error err, long stars, CharSequence text) {
+        progress.end();
+        dialog.dismiss();
+
+        if (res instanceof TLRPC.TL_payments_paymentResult) {
+            for (int i = 0; i < gift.attributes.size(); ++i) {
+                if (gift.attributes.get(i) instanceof TL_stars.starGiftAttributeOriginalDetails) {
+                    gift.attributes.remove(i);
+                    i--;
+                }
+            }
+            set(gift, savedStarGift != null && savedStarGift.refunded);
+            AndroidUtilities.runOnUIThread(() -> lambda$showDeleteDescriptionAlert$78(gift));
+        } else if (err != null && "BALANCE_TOO_LOW".equalsIgnoreCase(err.text)) {
+            new StarsIntroActivity.StarsNeededSheet(getContext(), resourcesProvider, stars,
+                StarsIntroActivity.StarsNeededSheet.TYPE_REMOVE_GIFT_DESCRIPTION, null,
+                () -> lambda$showDeleteDescriptionAlert$79(text), 0).show();
+        } else if (err != null) {
+            getBulletinFactory().showForError(err);
+        }
+    }
+
+    public void lambda$showDeleteDescriptionAlert$78(TL_stars.TL_starGiftUnique gift) {
+        getBulletinFactory()
+            .createSimpleBulletin(R.raw.ic_delete, AndroidUtilities.replaceTags(formatString(R.string.GiftRemovedDescription, gift.title + " #" + gift.num)))
+            .show();
+    }
+
+    public void lambda$showDeleteDescriptionAlert$79(CharSequence text) {
+        showDeleteDescriptionAlert(text);
     }
 
     private void setButtonTextResale(TL_stars.StarGift gift) {
@@ -6441,20 +6458,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                         }
                         dismiss();
                         // attached to the fragment itself (not this sheet being dismissed), after the sheet closes
-                        AndroidUtilities.runOnUIThread(() -> {
-                            BaseFragment fragment = LaunchActivity.getSafeLastFragment();
-                            // profile inside main tabs: use its own bulletin delegate, which lifts above the gifts button
-                            if (fragment instanceof ViewPagerActivity) {
-                                final BaseFragment visibleFragment = ((ViewPagerActivity) fragment).getCurrentVisibleFragment();
-                                if (visibleFragment != null) {
-                                    fragment = visibleFragment;
-                                }
-                            }
-                            (fragment != null ? BulletinFactory.of(fragment) : BulletinFactory.global())
-                                .createSimpleBulletin(R.raw.ic_delete, getString(R.string.Gift2Deleted))
-                                .ignoreDetach()
-                                .show();
-                        });
+                        AndroidUtilities.runOnUIThread(StarGiftSheet::E3);
                     } else if (err != null) {
                         getBulletinFactory().showForError(err);
                     } else {
@@ -6467,41 +6471,20 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             .show();
     }
 
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$doUpgrade$151(TLObject tLObject, String str, TL_stars.InputSavedStarGift inputSavedStarGift, TLRPC.TL_error tL_error, long j) {
-        TL_stars.SavedStarGift savedStarGift;
-        byte b = 0;
-        if (!(tLObject instanceof TLRPC.TL_payments_paymentResult)) {
-            if (tL_error == null || !"BALANCE_TOO_LOW".equals(tL_error.text)) {
-                getBulletinFactory().showForError(tL_error);
-                return;
-            } else if (MessagesController.getInstance(this.currentAccount).starsPurchaseAvailable()) {
-                StarsController.getInstance(this.currentAccount).invalidateBalance(new gz5(this, j, (byte) 5));
-                return;
-            } else {
-                this.button.setLoading(false);
-                StarsController.showNoSupportDialog(getContext(), this.resourcesProvider);
-                return;
+    public static void E3() {
+        BaseFragment fragment = LaunchActivity.getSafeLastFragment();
+        // profile inside main tabs: use its own bulletin delegate, which lifts above the gifts button
+        if (fragment instanceof ViewPagerActivity) {
+            final BaseFragment visibleFragment = ((ViewPagerActivity) fragment).getCurrentVisibleFragment();
+            if (visibleFragment != null) {
+                fragment = visibleFragment;
             }
         }
-        TLRPC.TL_payments_paymentResult tL_payments_paymentResult = (TLRPC.TL_payments_paymentResult) tLObject;
-        MessagesController.getInstance(this.currentAccount).putUsers(tL_payments_paymentResult.updates.users, false);
-        MessagesController.getInstance(this.currentAccount).putChats(tL_payments_paymentResult.updates.chats, false);
-        StarsController.getInstance(this.currentAccount).invalidateTransactions(false);
-        StarsController.getInstance(this.currentAccount).invalidateBalance();
-        if (!TextUtils.isEmpty(str) && (savedStarGift = this.savedStarGift) != null) {
-            savedStarGift.flags &= -65537;
-            savedStarGift.prepaid_upgrade_hash = null;
-        }
-        this.upgradedOnce = true;
-        this.upgrade_form = null;
-        applyNewGiftFromUpdates(inputSavedStarGift, tL_payments_paymentResult.updates, new oz5(this, str, (byte) 4));
-        Utilities.stageQueue.postRunnable(new k06(this, tL_payments_paymentResult, b));
+        (fragment != null ? BulletinFactory.of(fragment) : BulletinFactory.global())
+            .createSimpleBulletin(R.raw.ic_delete, getString(R.string.Gift2Deleted))
+            .ignoreDetach()
+            .show();
     }
-
-
-
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$openCrafting$5(Utilities.Callback2 callback2, ArrayList arrayList, Runnable runnable, TLRPC.Updates updates, TLRPC.TL_error tL_error) {
@@ -6551,16 +6534,6 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         if (profileGiftsList != null) {
             profileGiftsList.processCrafting(arrayList, null);
         }
-    }
-
-
-public static void R0(org.telegram.ui.Stars.StarGiftSheet p0, org.telegram.tgnet.TLObject p1, org.telegram.ui.Gifts.GiftRecipientSheet[] p2, java.lang.Long p3, java.lang.Runnable p4, org.telegram.tgnet.TLRPC.TL_error p5) {
-        p0.lambda$openTransfer$163(p1, p2, p3, p4, p5);
-    }
-
-
-public static void E0(java.lang.CharSequence p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.tgnet.TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails p3, org.telegram.tgnet.tl.TL_stars.TL_starGiftUnique p4, org.telegram.ui.Stars.StarGiftSheet p5) {
-        p0.lambda$showDeleteDescriptionAlert$83(p1, p2, p3, p4, p5);
     }
 
     private void toggleShow() {
@@ -7317,99 +7290,103 @@ public static void E0(java.lang.CharSequence p0, org.telegram.tgnet.TLObject p1,
             }
             final long formStars = _formStars;
 
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (res2, err2) -> AndroidUtilities.runOnUIThread(() -> {
-                if (res2 instanceof TLRPC.TL_payments_paymentResult) {
-                    TLRPC.TL_payments_paymentResult r = (TLRPC.TL_payments_paymentResult) res2;
-                    MessagesController.getInstance(currentAccount).putUsers(r.updates.users, false);
-                    MessagesController.getInstance(currentAccount).putChats(r.updates.chats, false);
-
-                    StarsController.getInstance(currentAccount).invalidateTransactions(false);
-                    StarsController.getInstance(currentAccount).invalidateBalance();
-
-                    if (!TextUtils.isEmpty(prepaid_upgrade_hash) && savedStarGift != null) {
-                        savedStarGift.flags &=~ 65536;
-                        savedStarGift.prepaid_upgrade_hash = null;
-                    }
-
-                    upgradedOnce = true;
-                    upgrade_form = null;
-                    applyNewGiftFromUpdates(inputStarGift, r.updates, () -> {
-                        button.setLoading(false);
-                        if (!TextUtils.isEmpty(prepaid_upgrade_hash)) {
-                            dismiss();
-
-                            final BaseFragment fragment = LaunchActivity.getLastFragment();
-                            if (fragment == null) return;
-
-                            ChatActivity chatActivity;
-                            if (!(fragment instanceof ChatActivity && ((ChatActivity) fragment).getDialogId() == dialogId)) {
-                                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.closeProfileActivity, dialogId, false);
-                                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.closeChatActivity, dialogId, false);
-                                chatActivity = ChatActivity.of(dialogId);
-                                chatActivity.whenFullyVisible(() -> {
-                                    BulletinFactory.of(chatActivity)
-                                        .createSimpleBulletin(
-                                                R.raw.gift,
-                                                getString(R.string.StarsGiftUpgradeCompleted),
-                                                AndroidUtilities.replaceTags(formatString(R.string.StarsGiftUpgradeCompletedText, DialogObject.getShortName(dialogId))),
-                                                getString(R.string.StarsGiftUpgradeCompletedMoreButton), () -> {
-                                                    final Bundle args = new Bundle();
-                                                    if (dialogId >= 0) {
-                                                        args.putLong("user_id", dialogId);
-                                                    } else {
-                                                        args.putLong("chat_id", -dialogId);
-                                                    }
-                                                    if (dialogId == UserConfig.getInstance(currentAccount).getClientUserId()) {
-                                                        args.putBoolean("my_profile", true);
-                                                    }
-                                                    args.putBoolean("open_gifts", true);
-                                                    args.putBoolean("open_gifts_upgradable", true);
-                                                    presentFragment(new ProfileActivity(args));
-                                                }
-                                        )
-                                        .show(true);
-                                });
-                                fragment.presentFragment(chatActivity);
-                            } else {
-                                chatActivity = (ChatActivity) fragment;
-                                BulletinFactory.of(chatActivity)
-                                    .createSimpleBulletin(R.raw.gift, getString(R.string.StarsGiftUpgradeCompleted), AndroidUtilities.replaceTags(formatString(R.string.StarsGiftUpgradeCompletedText, DialogObject.getShortName(dialogId))))
-                                    .show(true);
-                            }
-
-                        } else {
-                            switchPage(PAGE_INFO, true);
-                        }
-                    });
-
-                    Utilities.stageQueue.postRunnable(() -> {
-                        MessagesController.getInstance(currentAccount).processUpdates(r.updates, false);
-                    });
-                } else if (err2 != null && "BALANCE_TOO_LOW".equals(err2.text)) {
-                    if (!MessagesController.getInstance(currentAccount).starsPurchaseAvailable()) {
-                        button.setLoading(false);
-                        showNoSupportDialog(getContext(), resourcesProvider);
-                        return;
-                    }
-                    StarsController.getInstance(currentAccount).invalidateBalance(() -> {
-                        final boolean[] purchased = new boolean[] { false };
-                        StarsIntroActivity.StarsNeededSheet sheet = new StarsIntroActivity.StarsNeededSheet(getContext(), resourcesProvider, formStars, StarsIntroActivity.StarsNeededSheet.TYPE_STAR_GIFT_UPGRADE, null, () -> {
-                            purchased[0] = true;
-                            button.setLoading(false);
-                            doUpgrade();
-                        }, 0);
-                        sheet.setOnDismissListener(d -> {
-                            button.setLoading(false);
-                        });
-                        sheet.show();
-                    });
-                } else {
-                    getBulletinFactory()
-                        .showForError(err2);
-                }
-            }));
-
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (res, err) ->
+                lambda$doUpgrade$152(prepaid_upgrade_hash, inputStarGift, formStars, res, err));
         }
+    }
+
+    public void lambda$doUpgrade$151(TLObject res, String prepaidUpgradeHash, TL_stars.InputSavedStarGift inputStarGift,
+                                     TLRPC.TL_error err, long formStars) {
+        if (res instanceof TLRPC.TL_payments_paymentResult) {
+            TLRPC.TL_payments_paymentResult r = (TLRPC.TL_payments_paymentResult) res;
+            MessagesController.getInstance(currentAccount).putUsers(r.updates.users, false);
+            MessagesController.getInstance(currentAccount).putChats(r.updates.chats, false);
+
+            StarsController.getInstance(currentAccount).invalidateTransactions(false);
+            StarsController.getInstance(currentAccount).invalidateBalance();
+
+            if (!TextUtils.isEmpty(prepaidUpgradeHash) && savedStarGift != null) {
+                savedStarGift.flags &= ~65536;
+                savedStarGift.prepaid_upgrade_hash = null;
+            }
+
+            upgradedOnce = true;
+            upgrade_form = null;
+            applyNewGiftFromUpdates(inputStarGift, r.updates, () -> onUpgradeGiftApplied(prepaidUpgradeHash));
+            Utilities.stageQueue.postRunnable(() -> MessagesController.getInstance(currentAccount).processUpdates(r.updates, false));
+        } else if (err != null && "BALANCE_TOO_LOW".equals(err.text)) {
+            if (!MessagesController.getInstance(currentAccount).starsPurchaseAvailable()) {
+                button.setLoading(false);
+                showNoSupportDialog(getContext(), resourcesProvider);
+                return;
+            }
+            StarsController.getInstance(currentAccount).invalidateBalance(() -> showUpgradeStarsNeeded(formStars));
+        } else {
+            getBulletinFactory().showForError(err);
+        }
+    }
+
+    private void onUpgradeGiftApplied(String prepaidUpgradeHash) {
+        button.setLoading(false);
+        if (!TextUtils.isEmpty(prepaidUpgradeHash)) {
+            dismiss();
+
+            final BaseFragment fragment = LaunchActivity.getLastFragment();
+            if (fragment == null) return;
+
+            ChatActivity chatActivity;
+            if (!(fragment instanceof ChatActivity && ((ChatActivity) fragment).getDialogId() == dialogId)) {
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.closeProfileActivity, dialogId, false);
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.closeChatActivity, dialogId, false);
+                chatActivity = ChatActivity.of(dialogId);
+                chatActivity.whenFullyVisible(() -> lambda$doUpgrade$145(chatActivity));
+                fragment.presentFragment(chatActivity);
+            } else {
+                chatActivity = (ChatActivity) fragment;
+                BulletinFactory.of(chatActivity)
+                    .createSimpleBulletin(R.raw.gift, getString(R.string.StarsGiftUpgradeCompleted), AndroidUtilities.replaceTags(formatString(R.string.StarsGiftUpgradeCompletedText, DialogObject.getShortName(dialogId))))
+                    .show(true);
+            }
+        } else {
+            switchPage(PAGE_INFO, true);
+        }
+    }
+
+    public void lambda$doUpgrade$145(ChatActivity chatActivity) {
+        BulletinFactory.of(chatActivity)
+            .createSimpleBulletin(R.raw.gift, getString(R.string.StarsGiftUpgradeCompleted),
+                AndroidUtilities.replaceTags(formatString(R.string.StarsGiftUpgradeCompletedText, DialogObject.getShortName(dialogId))),
+                getString(R.string.StarsGiftUpgradeCompletedMoreButton), this::lambda$doUpgrade$144)
+            .show(true);
+    }
+
+    public void lambda$doUpgrade$144() {
+        final Bundle args = new Bundle();
+        if (dialogId >= 0) {
+            args.putLong("user_id", dialogId);
+        } else {
+            args.putLong("chat_id", -dialogId);
+        }
+        if (dialogId == UserConfig.getInstance(currentAccount).getClientUserId()) {
+            args.putBoolean("my_profile", true);
+        }
+        args.putBoolean("open_gifts", true);
+        args.putBoolean("open_gifts_upgradable", true);
+        presentFragment(new ProfileActivity(args));
+    }
+
+    private void showUpgradeStarsNeeded(long formStars) {
+        final boolean[] purchased = new boolean[] { false };
+        StarsIntroActivity.StarsNeededSheet sheet = new StarsIntroActivity.StarsNeededSheet(getContext(), resourcesProvider,
+            formStars, StarsIntroActivity.StarsNeededSheet.TYPE_STAR_GIFT_UPGRADE, null, () -> lambda$doUpgrade$148(purchased), 0);
+        sheet.setOnDismissListener(d -> button.setLoading(false));
+        sheet.show();
+    }
+
+    public void lambda$doUpgrade$148(boolean[] purchased) {
+        purchased[0] = true;
+        button.setLoading(false);
+        doUpgrade();
     }
 
     private void cantWithBlockchainGiftAlert(int action) {
@@ -7630,20 +7607,8 @@ public static void E0(java.lang.CharSequence p0, org.telegram.tgnet.TLObject p1,
                 if (userFull == null && user != null) {
                     final TLRPC.TL_users_getFullUser req = new TLRPC.TL_users_getFullUser();
                     req.id = MessagesController.getInstance(currentAccount).getInputUser(user);
-                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                        if (res instanceof TLRPC.TL_users_userFull) {
-                            final TLRPC.TL_users_userFull r = (TLRPC.TL_users_userFull) res;
-                            MessagesController.getInstance(currentAccount).putUsers(r.users, false);
-                            MessagesController.getInstance(currentAccount).putChats(r.chats, false);
-                            if (r.full_user != null && r.full_user.disallowed_stargifts != null && r.full_user.disallowed_stargifts.disallow_unique_stargifts) {
-                                BulletinFactory.of(sheet[0].container, resourcesProvider).createSimpleBulletin(R.raw.error, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.UserDisallowedGifts, DialogObject.getShortName(dialogId)))).show();
-                                return;
-                            }
-                            showAlert.run();
-                        } else {
-                            getBulletinFactory().makeForError(err).ignoreDetach().show();
-                        }
-                    }));
+                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) ->
+                        lambda$openTransfer$164(sheet, dialogId, showAlert, res, err));
                     return;
                 }
             }
@@ -7651,6 +7616,26 @@ public static void E0(java.lang.CharSequence p0, org.telegram.tgnet.TLObject p1,
         };
         sheet[0] = GiftRecipientSheet.createTransfer(getContext(), currentAccount, BirthdayController.getInstance(currentAccount).getState(), transfer, resourcesProvider);
         sheet[0].show();
+    }
+
+    public static void R0(StarGiftSheet sheet, TLObject res, GiftRecipientSheet[] recipients, Long dialogId,
+                          Runnable showAlert, TLRPC.TL_error err) {
+        sheet.lambda$openTransfer$163(res, recipients, dialogId, showAlert, err);
+    }
+
+    private void lambda$openTransfer$163(TLObject res, GiftRecipientSheet[] sheet, Long dialogId, Runnable showAlert, TLRPC.TL_error err) {
+        if (res instanceof TLRPC.TL_users_userFull) {
+            final TLRPC.TL_users_userFull r = (TLRPC.TL_users_userFull) res;
+            MessagesController.getInstance(currentAccount).putUsers(r.users, false);
+            MessagesController.getInstance(currentAccount).putChats(r.chats, false);
+            if (r.full_user != null && r.full_user.disallowed_stargifts != null && r.full_user.disallowed_stargifts.disallow_unique_stargifts) {
+                BulletinFactory.of(sheet[0].container, resourcesProvider).createSimpleBulletin(R.raw.error, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.UserDisallowedGifts, DialogObject.getShortName(dialogId)))).show();
+                return;
+            }
+            showAlert.run();
+        } else {
+            getBulletinFactory().makeForError(err).ignoreDetach().show();
+        }
     }
 
     private int walletDisplayRequestId;
@@ -8380,55 +8365,71 @@ public static void E0(java.lang.CharSequence p0, org.telegram.tgnet.TLObject p1,
             r.tmp_password = tmpPassword;
             req = r;
         }
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-            if (getContext() == null) return;
-            if (error != null && onTmpPasswordResult != null && error.text.startsWith("TMP_PASSWORD")) {
-                onTmpPasswordResult.run(true);
-                return;
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) ->
+            lambda$initTONTransfer$202(onTmpPasswordResult, passwordFragment, toWallet, response, error));
+    }
+
+    public void lambda$initTONTransfer$202(Utilities.Callback onTmpPasswordResult, TwoStepVerificationActivity passwordFragment,
+                                          boolean toWallet, TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(new i80(this, error, onTmpPasswordResult, passwordFragment, toWallet, response, (byte) 13));
+    }
+
+    public static void E2(Utilities.Callback onTmpPasswordResult, TLObject response, TLRPC.TL_error error,
+                          StarGiftSheet sheet, TwoStepVerificationActivity passwordFragment, boolean toWallet) {
+        sheet.lambda$initTONTransfer$201(error, onTmpPasswordResult, passwordFragment, toWallet, response);
+    }
+
+    public void lambda$initTONTransfer$201(TLRPC.TL_error error, Utilities.Callback onTmpPasswordResult,
+                                          TwoStepVerificationActivity passwordFragment, boolean toWallet, TLObject response) {
+        if (getContext() == null) return;
+        if (error != null && onTmpPasswordResult != null && error.text.startsWith("TMP_PASSWORD")) {
+            onTmpPasswordResult.run(true);
+            return;
+        }
+        if (onTmpPasswordResult != null) {
+            onTmpPasswordResult.run(false);
+        }
+        if (error != null) {
+            onTONTransferError(error, passwordFragment, toWallet);
+        } else {
+            if (passwordFragment != null) {
+                passwordFragment.needHideProgress();
+                passwordFragment.finishFragment();
             }
-            if (onTmpPasswordResult != null) {
-                onTmpPasswordResult.run(false);
-            }
-            if (error != null) {
-                onTONTransferError(error, passwordFragment, toWallet);
-            } else {
-                if (passwordFragment != null) {
-                    passwordFragment.needHideProgress();
-                    passwordFragment.finishFragment();
+            if (response instanceof TL_stars.starGiftWithdrawalUrl) {
+                Browser.openUrlInSystemBrowser(getContext(), ((TL_stars.starGiftWithdrawalUrl) response).url);
+            } else if (response instanceof TLRPC.TL_boolTrue) {
+                final TL_stars.TL_starGiftUnique gift = getUniqueGift();
+                // a gift that wasn't on chain before has no gift_address yet: the wallet knows it by its slug
+                GramWallet.getInstance(currentAccount).onCollectibleReceived(gift != null ? gift.gift_address : null, gift != null ? gift.slug : null);
+                // the gift is no longer the off-chain one the profile's list holds; kept on the profile, the
+                // number of gifts stays the same and nothing else would reload the list
+                final long selfId = UserConfig.getInstance(currentAccount).getClientUserId();
+                StarsController.getInstance(currentAccount).invalidateProfileGifts(selfId);
+                if (dialogId != 0 && dialogId != selfId) {
+                    StarsController.getInstance(currentAccount).invalidateProfileGifts(dialogId);
                 }
-                if (response instanceof TL_stars.starGiftWithdrawalUrl) {
-                    Browser.openUrlInSystemBrowser(getContext(), ((TL_stars.starGiftWithdrawalUrl) response).url);
-                } else if (response instanceof TLRPC.TL_boolTrue) {
-                    final TL_stars.TL_starGiftUnique gift = getUniqueGift();
-                    // a gift that wasn't on chain before has no gift_address yet: the wallet knows it by its slug
-                    GramWallet.getInstance(currentAccount).onCollectibleReceived(gift != null ? gift.gift_address : null, gift != null ? gift.slug : null);
-                    // the gift is no longer the off-chain one the profile's list holds; kept on the profile, the
-                    // number of gifts stays the same and nothing else would reload the list
-                    final long selfId = UserConfig.getInstance(currentAccount).getClientUserId();
-                    StarsController.getInstance(currentAccount).invalidateProfileGifts(selfId);
-                    if (dialogId != 0 && dialogId != selfId) {
-                        StarsController.getInstance(currentAccount).invalidateProfileGifts(dialogId);
-                    }
-                    if (gift != null && !TextUtils.isEmpty(gift.slug)) {
-                        // that reload may still get the old copy: the list is reloaded again once the server has the
-                        // wallet as the gift's owner
-                        OnchainGiftSale.syncGiftOwner(currentAccount, gift.slug, true);
-                        final TLRPC.Document document = gift.getDocument();
-                        showGiftMovedBulletin(document, getString(R.string.Gift2MovedToWallet), () -> {
-                            // "View": the wallet, on its collectibles
-                            final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                            if (lastFragment == null) return;
-                            final org.telegram.ui.Wallet.WalletActivity wallet = new org.telegram.ui.Wallet.WalletActivity();
-                            wallet.showCollectibles();
-                            lastFragment.presentFragment(wallet);
-                        });
-                    }
-                    dismiss();
-                } else if (response instanceof TLRPC.TL_boolFalse) {
-                    BulletinFactory.showError("NULL_ERROR");
+                if (gift != null && !TextUtils.isEmpty(gift.slug)) {
+                    // that reload may still get the old copy: the list is reloaded again once the server has the
+                    // wallet as the gift's owner
+                    OnchainGiftSale.syncGiftOwner(currentAccount, gift.slug, true);
+                    final TLRPC.Document document = gift.getDocument();
+                    showGiftMovedBulletin(document, getString(R.string.Gift2MovedToWallet), new nc5((byte) 12));
                 }
+                dismiss();
+            } else if (response instanceof TLRPC.TL_boolFalse) {
+                BulletinFactory.showError("NULL_ERROR");
             }
-        }));
+        }
+    }
+
+    public static void d2() {
+        // "View": the wallet, on its collectibles
+        final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+        if (lastFragment == null) return;
+        final WalletActivity wallet = new WalletActivity();
+        wallet.showCollectibles();
+        lastFragment.presentFragment(wallet);
     }
 
     private void onTONTransferError(TLRPC.TL_error error, TwoStepVerificationActivity passwordFragment, boolean toWallet) {
@@ -13072,8 +13073,23 @@ public static void E0(java.lang.CharSequence p0, org.telegram.tgnet.TLObject p1,
     }
 
 
-        public /* synthetic */ void lambda$new$0(View view) {
+    // Keep constructor listeners as method references: lambda$new$0 is an explicit adapter target.
+    public /* synthetic */ void lambda$new$0(View view) {
         toggleWalletDisplay();
+    }
+
+    private void onCraftClick(View view) {
+        openCrafting(true);
+    }
+
+    private void onCraftHelpClick(View view) {
+        if (view.getAlpha() < 1) return;
+        openCraftInfo();
+    }
+
+    private void onUpgradeCheckboxClick(View view) {
+        if (button.isLoading()) return;
+        checkbox.setChecked(!checkbox.isChecked(), true);
     }
 
 
@@ -13176,12 +13192,6 @@ public static void r0(org.telegram.ui.Stars.StarGiftSheet p0, org.telegram.messe
         showTimeoutAlert(getContext(), true, (int) j);
     }
 
-
-public static void E2(org.telegram.messenger.Utilities.Callback p0, org.telegram.tgnet.TLObject p1, org.telegram.tgnet.TLRPC.TL_error p2, org.telegram.ui.Stars.StarGiftSheet p3, org.telegram.ui.TwoStepVerificationActivity p4, boolean p5) {
-        p0.lambda$initTONTransfer$201(p1, p2, p3, p4, p5);
-    }
-
-
 public static void q4(org.telegram.ui.Stars.StarsIntroActivity p0, long p1) {
         org.telegram.ui.Stars.StarGiftSheet.lambda$convert$113(p0, p1);
     }
@@ -13195,62 +13205,6 @@ public static void L4(org.telegram.ui.StatisticActivity p0, long p1) {
     public /* synthetic */ void lambda$doUpgrade$152(String str, TL_stars.InputSavedStarGift inputSavedStarGift, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new gg0((Object) this, (Object) tLObject, (Object) str, (TLObject) inputSavedStarGift, (Object) tL_error, j, (byte) 4));
     }
-
-
-    public /* synthetic */ void lambda$initTONTransfer$201(TLRPC.TL_error tL_error, Utilities.Callback callback, TwoStepVerificationActivity twoStepVerificationActivity, boolean z, TLObject tLObject) {
-        String str;
-        String str2;
-        if (getContext() != null) {
-            if (tL_error != null && callback != null && tL_error.text.startsWith("TMP_PASSWORD")) {
-                callback.run(Boolean.TRUE);
-                return;
-            }
-            if (callback != null) {
-                callback.run(Boolean.FALSE);
-            }
-            if (tL_error != null) {
-                onTONTransferError(tL_error, twoStepVerificationActivity, z);
-                return;
-            }
-            if (twoStepVerificationActivity != null) {
-                twoStepVerificationActivity.needHideProgress();
-                twoStepVerificationActivity.finishFragment();
-            }
-            if (tLObject instanceof TL_stars.starGiftWithdrawalUrl) {
-                Browser.openUrlInSystemBrowser(getContext(), ((TL_stars.starGiftWithdrawalUrl) tLObject).url);
-                return;
-            }
-            if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
-                if (tLObject instanceof TLRPC.TL_boolFalse) {
-                    BulletinFactory.showError("NULL_ERROR");
-                    return;
-                }
-                return;
-            }
-            TL_stars.TL_starGiftUnique uniqueGift = getUniqueGift();
-            GramWallet gramWallet = GramWallet.getInstance(this.currentAccount);
-            if (uniqueGift != null) {
-                str = uniqueGift.gift_address;
-                str2 = uniqueGift.slug;
-            } else {
-                str = null;
-                str2 = null;
-            }
-            gramWallet.onCollectibleReceived(str, str2);
-            long clientUserId = UserConfig.getInstance(this.currentAccount).getClientUserId();
-            StarsController.getInstance(this.currentAccount).invalidateProfileGifts(clientUserId);
-            long j = this.dialogId;
-            if (j != 0 && j != clientUserId) {
-                StarsController.getInstance(this.currentAccount).invalidateProfileGifts(this.dialogId);
-            }
-            if (uniqueGift != null && !TextUtils.isEmpty(uniqueGift.slug)) {
-                OnchainGiftSale.syncGiftOwner(this.currentAccount, uniqueGift.slug, true);
-                showGiftMovedBulletin(uniqueGift.getDocument(), LocaleController.getString(R.string.Gift2MovedToWallet), new nc5((byte) 12));
-            }
-            lambda$new$0();
-        }
-    }
-
 
     public static /* synthetic */ void lambda$convert$113(StarsIntroActivity starsIntroActivity, long j) {
         BulletinFactory.of(starsIntroActivity).createSimpleBulletin(R.raw.stars_topup, LocaleController.getString(R.string.Gift2ConvertedTitle), LocaleController.formatPluralStringComma("Gift2Converted", (int) j)).show(true);

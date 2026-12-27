@@ -1440,36 +1440,8 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                     }
                 })
                 .addIf(isMine, R.drawable.menu_gift_add, getString(R.string.Gift2CollectionsAdd), this::addGifts)
-                .addIf(!TextUtils.isEmpty(username), R.drawable.msg_share, getString(R.string.Gift2CollectionsShare), () -> {
-                    final String link = MessagesController.getInstance(currentAccount).linkPrefix + "/" + username + "/c/" + collection.collection_id;
-                    new ShareAlert(context, null, link, false, link, false, resourcesProvider) {
-                        @Override
-                        protected void onSend(LongSparseArray<TLRPC.Dialog> dids, int count, TLRPC.TL_forumTopic topic, boolean showToast) {
-                            if (!showToast) return;
-                            final BulletinFactory bulletinFactory = BulletinFactory.of(fragment);
-                            if (bulletinFactory != null) {
-                                if (dids.size() == 1) {
-                                    long did = dids.keyAt(0);
-                                    if (did == UserConfig.getInstance(currentAccount).clientUserId) {
-                                        bulletinFactory.createSimpleBulletin(R.raw.saved_messages, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.GiftCollectionSharedToSavedMessages)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
-                                    } else if (did < 0) {
-                                        final TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-did);
-                                        bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.GiftCollectionSharedTo, topic != null ? topic.title : chat.title)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
-                                    } else {
-                                        final TLRPC.User user = MessagesController.getInstance(currentAccount).getUser(did);
-                                        bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatString(R.string.GiftCollectionSharedTo, user.first_name)), Bulletin.DURATION_PROLONG).hideAfterBottomSheet(false).show();
-                                    }
-                                } else {
-                                    bulletinFactory.createSimpleBulletin(R.raw.forward, AndroidUtilities.replaceTags(LocaleController.formatPluralString("GiftCollectionSharedToManyChats", dids.size(), dids.size()))).hideAfterBottomSheet(false).show();
-                                }
-                                try {
-                                    performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
-                                } catch (Exception ignored) {}
-                            }
-                        }
-                    }
-                        .show();
-                })
+                .addIf(!TextUtils.isEmpty(username), R.drawable.msg_share, getString(R.string.Gift2CollectionsShare),
+                    () -> m(this, currentAccount, username, collection, context, resourcesProvider, fragment))
                 .addIf(isMine, R.drawable.msg_edit, getString(R.string.Gift2CollectionsRename), () -> {
                     openEnterNameAlert(collection.title, newName -> renameGiftCollection(collection, newName));
                 })
@@ -2134,9 +2106,10 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                 }
             }
         }
-        public /* synthetic */ void lambda$new$0(StarsController.GiftsList giftsList, ArrayList arrayList, UniversalAdapter universalAdapter) {
+
+        public /* synthetic */ void lambda$new$0(StarsController.GiftsList giftsList, ArrayList<UItem> arrayList, UniversalAdapter universalAdapter) {
             ArrayList<TL_stars.SavedStarGift> gifts = giftsList.gifts;
-            for (int i = 0; i < gifts.size(); i++) {
+            for (int i = 0, size = gifts.size(); i < size; i++) {
                 TL_stars.SavedStarGift gift = gifts.get(i);
                 if (gift.pinned_to_top) {
                     arrayList.add(PeerColorActivity.GiftCell.Factory.asGiftCell(gift).setChecked(this.selectedGift == gift.gift.id).setSpanCount(1));
@@ -2185,30 +2158,8 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             final ButtonWithCounterView button = new ButtonWithCounterView(context, resourcesProvider);
 
             final StarsController.GiftsList giftsList = StarsController.getInstance(currentAccount).getProfileGiftsList(dialogId);
-            final UniversalRecyclerView listView = new UniversalRecyclerView(context, currentAccount, 0, (items, adapter) -> {
-                for (TL_stars.SavedStarGift g : giftsList.gifts) {
-                    if (g.pinned_to_top) {
-                        items.add(PeerColorActivity.GiftCell.Factory.asGiftCell(g).setChecked(selectedGift == g.gift.id).setSpanCount(1));
-                    }
-                }
-            }, (item, view, position, x, y) -> {
-                final long id = ((TL_stars.SavedStarGift) item.object).gift.id;
-                if (selectedGift == id) {
-                    selectedGift = 0;
-                } else {
-                    selectedGift = id;
-                }
-                button.setEnabled(selectedGift != 0);
-                if (view.getParent() instanceof ViewGroup) {
-                    final ViewGroup p = (ViewGroup) view.getParent();
-                    for (int i = 0; i < p.getChildCount(); ++i) {
-                        final View child = p.getChildAt(i);
-                        if (child instanceof PeerColorActivity.GiftCell) {
-                            ((PeerColorActivity.GiftCell) child).setSelected(selectedGift == ((PeerColorActivity.GiftCell) child).getGiftId(), true);
-                        }
-                    }
-                }
-            }, null, resourcesProvider) {
+            final UniversalRecyclerView listView = new UniversalRecyclerView(context, currentAccount, 0,
+                    new ij(this, giftsList, (byte) 26), new a25(this, button, (byte) 2), null, resourcesProvider) {
                 @Override
                 public Integer getSelectorColor(int position) {
                     return 0;
@@ -2222,27 +2173,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             button.setText(getString(R.string.Gift2UnpinAlertButton), false);
             layout.addView(button, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, 22, 9, 22, 9));
             button.setEnabled(false);
-            button.setOnClickListener(v -> {
-                final ArrayList<TL_stars.SavedStarGift> pinned = giftsList.getPinned();
-                int index = -1;
-                TL_stars.SavedStarGift replacing = null;
-                for (int i = 0; i < pinned.size(); ++i) {
-                    if (pinned.get(i).gift.id == selectedGift) {
-                        index = i;
-                        replacing = pinned.get(i);
-                        break;
-                    }
-                }
-                if (replacing == null) return;
-
-                replacing.pinned_to_top = false;
-                pinned.set(index, newPinned);
-                newPinned.pinned_to_top = true;
-                giftsList.setPinned(pinned);
-
-                dismiss();
-                whenDone.run().createSimpleBulletin(R.raw.ic_pin, formatString(R.string.Gift2ReplacedPinTitle, getGiftName(newPinned.gift)), formatString(R.string.Gift2ReplacedPinSubtitle, getGiftName(replacing.gift))).show();
-            });
+            button.setOnClickListener(new y5(this, giftsList, newPinned, whenDone, (byte) 14));
 
             setCustomView(layout);
         }
@@ -2334,8 +2265,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         }
     }
 
-
-    private void lambda$new$2(int account, String username, TL_stars.TL_starGiftCollection collection, Context context, Theme.ResourcesProvider resourcesProvider, BaseFragment fragment) {
+    private void shareCollection(int account, String username, TL_stars.TL_starGiftCollection collection, Context context, Theme.ResourcesProvider resourcesProvider, BaseFragment fragment) {
         final String link = MessagesController.getInstance(account).linkPrefix + "/" + username + "/c/" + collection.collection_id;
         new ShareAlert(context, null, link, false, link, false, resourcesProvider) {
             @Override
@@ -2366,12 +2296,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         }.show();
     }
 
-    public static void m(ProfileGiftsContainer preview, int account, String username, TL_stars.TL_starGiftCollection collection, Context context, Theme.ResourcesProvider resourcesProvider, BaseFragment fragment) {
-        preview.lambda$new$2(account, username, collection, context, resourcesProvider, fragment);
+    public static void m(ProfileGiftsContainer container, int account, String username, TL_stars.TL_starGiftCollection collection, Context context, Theme.ResourcesProvider resourcesProvider, BaseFragment fragment) {
+        container.shareCollection(account, username, collection, context, resourcesProvider, fragment);
     }
-
-
-
-
-
 }

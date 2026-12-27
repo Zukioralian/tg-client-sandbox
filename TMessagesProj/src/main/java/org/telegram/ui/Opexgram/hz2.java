@@ -15,9 +15,7 @@ public final class hz2 implements iz2 {
         String[] split = "en-Latn".split("-", -1);
         if (split.length > 2) {
             new Locale(split[0], split[1], split[2]);
-            return;
-        }
-        if (split.length > 1) {
+        } else if (split.length > 1) {
             new Locale(split[0], split[1]);
         } else if (split.length == 1) {
             new Locale(split[0]);

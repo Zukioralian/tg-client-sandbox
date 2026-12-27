@@ -71,7 +71,7 @@ public final /* synthetic */ class y5 implements View.OnClickListener {
         Object obj4 = this.b;
         switch (b) {
             case 0:
-                ((ActiveAuctionsSheet) obj4).lambda$new$0((Context) obj3, (Theme.ResourcesProvider) obj, (GiftAuctionController.Auction) obj2, view);
+                ActiveAuctionsSheet.m0((ActiveAuctionsSheet) obj4, (Context) obj3, (Theme.ResourcesProvider) obj, (GiftAuctionController.Auction) obj2, view);
                 break;
             case 1:
                 AlertsCreator.lambda$createSoundFrequencyPickerDialog$188((NumberPicker) obj4, (NumberPicker) obj3, (AlertsCreator.SoundFrequencyDelegate) obj, (BottomSheet.Builder) obj2, view);

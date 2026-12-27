@@ -4354,27 +4354,7 @@ public class MessagesController extends BaseController implements NotificationCe
 
                         }
                     }
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (uploadingWallpaper != null && uploadingWallpaperInfo.requestIds != null && wallPaper != null) {
-                            wallPaper.settings = settings;
-                            wallPaper.flags |= 4;
-                            overrideWallpaperInfo.slug = wallPaper.slug;
-                            overrideWallpaperInfo.saveOverrideWallpaper();
-                            ArrayList<TLRPC.WallPaper> wallpapers = new ArrayList<>();
-                            wallpapers.add(wallPaper);
-                            getMessagesStorage().putWallpapers(wallpapers, 2);
-                            TLRPC.PhotoSize image = FileLoader.getClosestPhotoSizeWithSize(wallPaper.document.thumbs, 320);
-                            if (image != null) {
-                                String newKey = image.location.volume_id + "_" + image.location.local_id + "@100_100";
-                                String oldKey = Utilities.MD5(path.getAbsolutePath()) + "@100_100";
-                                ImageLoader.getInstance().replaceImageInCache(oldKey, newKey, ImageLocation.getForDocument(image, wallPaper.document), false);
-                            }
-                            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.wallpapersNeedReload, wallPaper.slug);
-                            if (uploadingWallpaperInfo.requestIds != null && overrideWallpaperInfo.dialogId != 0) {
-                                uploadingWallpaperInfo.requestIds.add(ChatThemeController.getInstance(currentAccount).setWallpaperToPeer(overrideWallpaperInfo.dialogId, uploadingWallpaperFinal, overrideWallpaperInfo, null, null));
-                            }
-                        }
-                    });
+                    AndroidUtilities.runOnUIThread(() -> lambda$didReceivedNotification$50(wallPaper, settings, overrideWallpaperInfo, path, uploadingWallpaperFinal));
                 }));
             } else {
                 Object object = uploadingThemes.get(location);
@@ -7246,26 +7226,34 @@ public class MessagesController extends BaseController implements NotificationCe
             req.chat_id = chatId;
             req.user_id = getInputUser(user);
             req.is_admin = forceAdmin || rights.change_info || rights.delete_messages || rights.ban_users || rights.invite_users || rights.pin_messages || rights.add_admins || rights.manage_call;
-            RequestDelegate requestDelegate = (response, error) -> {
-                if (error == null) {
-                    AndroidUtilities.runOnUIThread(() -> {
-                        loadFullChat(chatId, 0, true);
-                        if (onSuccess != null) {
-                            onSuccess.run();
-                        }
-                    }, 1000);
-                } else {
-                    AndroidUtilities.runOnUIThread(() -> AlertsCreator.processError(currentAccount, error, parentFragment, req, false));
-                    if (onError != null) {
-                        AndroidUtilities.runOnUIThread(() -> onError.run(error));
-                    }
-                }
-            };
+            RequestDelegate requestDelegate = new dr3(this, chatId, onSuccess, parentFragment, req, onError);
             if (req.is_admin || addingNew || !TextUtils.isEmpty(botHash)) {
                 addUserToChat(chatId, user, 0, botHash, parentFragment, true, () -> getConnectionsManager().sendRequest(req, requestDelegate), onError);
             } else {
                 getConnectionsManager().sendRequest(req, requestDelegate);
             }
+        }
+    }
+
+    public static void Y2(MessagesController controller, long chatId, Runnable onSuccess, BaseFragment parentFragment,
+                          TLRPC.TL_messages_editChatAdmin req, ErrorDelegate onError, TLObject response, TLRPC.TL_error error) {
+        controller.lambda$setUserAdminRole$119(chatId, onSuccess, parentFragment, req, onError, response, error);
+    }
+
+    private void lambda$setUserAdminRole$119(long chatId, Runnable onSuccess, BaseFragment parentFragment,
+                                             TLRPC.TL_messages_editChatAdmin req, ErrorDelegate onError, TLObject response, TLRPC.TL_error error) {
+        if (error == null) {
+            AndroidUtilities.runOnUIThread(() -> {
+                loadFullChat(chatId, 0, true);
+                if (onSuccess != null) {
+                    onSuccess.run();
+                }
+            }, 1000L);
+            return;
+        }
+        AndroidUtilities.runOnUIThread(new g33(this, error, parentFragment, req, (byte) 19));
+        if (onError != null) {
+            AndroidUtilities.runOnUIThread(() -> onError.run(error));
         }
     }
 
@@ -12685,18 +12673,7 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
 
     public void addToViewsQueue(MessageObject messageObject) {
         if (messageObject == null) return;
-        Utilities.stageQueue.postRunnable(() -> {
-            long peer = messageObject.getDialogId();
-            int id = messageObject.getId();
-            ArrayList<Integer> ids = channelViewsToSend.get(peer);
-            if (ids == null) {
-                ids = new ArrayList<>();
-                channelViewsToSend.put(peer, ids);
-            }
-            if (!ids.contains(id)) {
-                ids.add(id);
-            }
-        });
+        Utilities.stageQueue.postRunnable(() -> lambda$addToViewsQueue$244(messageObject));
     }
 
     public void addToPollsQueue(long dialogId, ArrayList<MessageObject> visibleObjects) {
@@ -21308,23 +21285,7 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
                 }
                 int reqId = getConnectionsManager().sendRequest(req, (response, error) -> {
                     if (response != null) {
-                        AndroidUtilities.runOnUIThread(() -> {
-                            try {
-                                if (progressDialog != null) {
-                                    progressDialog.dismiss();
-                                }
-                                if (progress != null) {
-                                    progress.end();
-                                }
-                            } catch (Exception e) {
-                                FileLog.e(e);
-                            }
-                            TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
-                            putUsers(res.users, false);
-                            putChats(res.chats, false);
-                            getMessagesStorage().putUsersAndChats(res.users, res.chats, true, true);
-                            fragment.presentFragment(new ChatActivity(bundle), true);
-                        });
+                        AndroidUtilities.runOnUIThread(() -> lambda$checkCanOpenChat$475(progressDialog, progress, response, fragment, bundle));
                     }
                 });
                 if (progressDialog != null) {
@@ -25184,6 +25145,28 @@ public static void u1(org.telegram.tgnet.ConnectionsManager p0, org.telegram.tgn
     }
 
 
+    private void lambda$didReceivedNotification$50(TLRPC.WallPaper wallPaper, TLRPC.TL_wallPaperSettings settings, Theme.OverrideWallpaperInfo overrideWallpaperInfo, File path, String uploadingWallpaperFinal) {
+        if (uploadingWallpaper != null && uploadingWallpaperInfo.requestIds != null && wallPaper != null) {
+            wallPaper.settings = settings;
+            wallPaper.flags |= 4;
+            overrideWallpaperInfo.slug = wallPaper.slug;
+            overrideWallpaperInfo.saveOverrideWallpaper();
+            ArrayList<TLRPC.WallPaper> wallpapers = new ArrayList<>();
+            wallpapers.add(wallPaper);
+            getMessagesStorage().putWallpapers(wallpapers, 2);
+            TLRPC.PhotoSize image = FileLoader.getClosestPhotoSizeWithSize(wallPaper.document.thumbs, 320);
+            if (image != null) {
+                String newKey = image.location.volume_id + "_" + image.location.local_id + "@100_100";
+                String oldKey = Utilities.MD5(path.getAbsolutePath()) + "@100_100";
+                ImageLoader.getInstance().replaceImageInCache(oldKey, newKey, ImageLocation.getForDocument(image, wallPaper.document), false);
+            }
+            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.wallpapersNeedReload, wallPaper.slug);
+            if (uploadingWallpaperInfo.requestIds != null && overrideWallpaperInfo.dialogId != 0) {
+                uploadingWallpaperInfo.requestIds.add(ChatThemeController.getInstance(currentAccount).setWallpaperToPeer(overrideWallpaperInfo.dialogId, uploadingWallpaperFinal, overrideWallpaperInfo, null, null));
+            }
+        }
+    }
+
     public /* synthetic */ void lambda$didReceivedNotification$51(Theme.OverrideWallpaperInfo overrideWallpaperInfo, TLRPC.TL_wallPaperSettings tL_wallPaperSettings, String str, TLObject tLObject, TLRPC.TL_error tL_error) {
         TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) tLObject;
         File userPicture = WallpaperFiles.userPicture(overrideWallpaperInfo.originalFileName);
@@ -25695,15 +25678,14 @@ public static void Q(org.telegram.tgnet.TLRPC.Updates p0, org.telegram.tgnet.TLR
     public /* synthetic */ void lambda$addToViewsQueue$244(MessageObject messageObject) {
         long dialogId = messageObject.getDialogId();
         int id = messageObject.getId();
-        ArrayList arrayList = (ArrayList) this.channelViewsToSend.f(dialogId);
-        if (arrayList == null) {
-            arrayList = new ArrayList();
-            this.channelViewsToSend.k(dialogId, arrayList);
+        ArrayList<Integer> ids = channelViewsToSend.get(dialogId);
+        if (ids == null) {
+            ids = new ArrayList<>();
+            channelViewsToSend.put(dialogId, ids);
         }
-        if (arrayList.contains(Integer.valueOf(id))) {
-            return;
+        if (!ids.contains(id)) {
+            ids.add(id);
         }
-        arrayList.add(Integer.valueOf(id));
     }
 
 
@@ -25925,6 +25907,24 @@ public static void Q(org.telegram.tgnet.TLRPC.Updates p0, org.telegram.tgnet.TLR
         }
     }
 
+
+    private void lambda$checkCanOpenChat$475(AlertDialog progressDialog, Browser.Progress progress, TLObject response, BaseFragment fragment, Bundle bundle) {
+        try {
+            if (progressDialog != null) {
+                progressDialog.dismiss();
+            }
+            if (progress != null) {
+                progress.end();
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
+        putUsers(res.users, false);
+        putChats(res.chats, false);
+        getMessagesStorage().putUsersAndChats(res.users, res.chats, true, true);
+        fragment.presentFragment(new ChatActivity(bundle), true);
+    }
 
     public /* synthetic */ void lambda$checkCanOpenChat$476(AlertDialog alertDialog, Browser.Progress progress, BaseFragment baseFragment, Bundle bundle, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject != null) {

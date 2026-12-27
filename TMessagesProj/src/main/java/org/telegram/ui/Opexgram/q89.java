@@ -2,16 +2,14 @@ package org.telegram.ui.Opexgram;
 import android.content.Context;
 import java.util.ArrayList;
 
-public final class q89 extends x41 {
+public final class q89 extends x41.Cache {
     public final /* synthetic */ byte b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public /* synthetic */ q89(byte b) {
-        super((byte) 2);
         this.b = b;
     }
 
-    @Override // x41
+    @Override
     public final Object a(Object obj) {
         switch (this.b) {
             case 0:

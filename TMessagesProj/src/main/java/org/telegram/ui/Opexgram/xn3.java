@@ -1784,6 +1784,15 @@ public final class xn3 implements ik5 {
         return w52Var.unknownFields.hashCode() + (i3 * 53);
     }
 
+    // zd7.C(int, Object, ik5)
+    private static void C(zd7 zd7Var, int i, Object obj, ik5 ik5Var) {
+        jv0 jv0Var = (jv0) zd7Var.a;
+        l2 l2Var = (l2) obj;
+        jv0Var.A(i, 3);
+        ik5Var.g(l2Var, jv0Var.a);
+        jv0Var.A(i, 4);
+    }
+
     @Override // ik5
     public final void g(Object obj, zd7 zd7Var) {
         int i;
@@ -1935,7 +1944,7 @@ public final class xn3 implements ik5 {
                     break;
                 case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                     if (xn3Var.o(obj, i6, i5, i7, i3)) {
-                        zd7Var.C(i8, unsafe.getObject(obj, j), xn3Var.m(i6));
+                        C(zd7Var, i8, unsafe.getObject(obj, j), xn3Var.m(i6));
                         break;
                     } else {
                         continue;
@@ -2043,43 +2052,43 @@ public final class xn3 implements ik5 {
                     lk5.x(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, false);
                     continue;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_AND_EXIT_CCW_WITH_ANGLE /* 35 */:
-                    lk5.n(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0 ? 1 : 0);
+                    lk5.n(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0);
                     continue;
                 case Maneuver.TYPE_STRAIGHT /* 36 */:
-                    lk5.r(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0 ? 1 : 0);
+                    lk5.r(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0);
                     continue;
                 case Maneuver.TYPE_FERRY_BOAT /* 37 */:
-                    lk5.t(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0 ? 1 : 0);
+                    lk5.t(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0);
                     continue;
                 case Maneuver.TYPE_FERRY_TRAIN /* 38 */:
-                    lk5.z(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0 ? 1 : 0);
+                    lk5.z(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0);
                     continue;
                 case Maneuver.TYPE_DESTINATION /* 39 */:
-                    lk5.s(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0 ? 1 : 0);
+                    lk5.s(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0);
                     continue;
                 case Maneuver.TYPE_DESTINATION_STRAIGHT /* 40 */:
-                    lk5.q(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0 ? 1 : 0);
+                    lk5.q(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0);
                     continue;
                 case Maneuver.TYPE_DESTINATION_LEFT /* 41 */:
-                    lk5.p(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0 ? 1 : 0);
+                    lk5.p(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0);
                     continue;
                 case Maneuver.TYPE_DESTINATION_RIGHT /* 42 */:
-                    lk5.m(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0 ? 1 : 0);
+                    lk5.m(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0);
                     continue;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_CW /* 43 */:
-                    lk5.y(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0 ? 1 : 0);
+                    lk5.y(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0);
                     continue;
                 case Maneuver.TYPE_ROUNDABOUT_EXIT_CW /* 44 */:
-                    lk5.o(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0 ? 1 : 0);
+                    lk5.o(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0);
                     continue;
                 case Maneuver.TYPE_ROUNDABOUT_ENTER_CCW /* 45 */:
-                    lk5.u(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0 ? 1 : 0);
+                    lk5.u(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0);
                     continue;
                 case Maneuver.TYPE_ROUNDABOUT_EXIT_CCW /* 46 */:
-                    lk5.v(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0 ? 1 : 0);
+                    lk5.v(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0);
                     continue;
                 case Maneuver.TYPE_FERRY_BOAT_LEFT /* 47 */:
-                    lk5.w(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0 ? 1 : 0);
+                    lk5.w(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, i != 0);
                     continue;
                 case 48:
                     lk5.x(iArr[i6], (List) unsafe.getObject(obj, j), zd7Var, true);
@@ -2094,7 +2103,7 @@ public final class xn3 implements ik5 {
                             break;
                         } else {
                             for (int i21 = 0; i21 < list4.size(); i21++) {
-                                zd7Var.C(i20, list4.get(i21), m2);
+                                C(zd7Var, i20, list4.get(i21), m2);
                             }
                             break;
                         }
@@ -2249,7 +2258,7 @@ public final class xn3 implements ik5 {
                     }
                 case 68:
                     if (xn3Var.q(i8, i6, obj)) {
-                        zd7Var.C(i8, unsafe.getObject(obj, j), xn3Var.m(i6));
+                        C(zd7Var, i8, unsafe.getObject(obj, j), xn3Var.m(i6));
                         break;
                     } else {
                         continue;
@@ -2322,8 +2331,8 @@ public final class xn3 implements ik5 {
                 i = 0;
             }
             long j = J & 1048575;
-            if (I >= bu1.b.a) {
-                byte b = bu1.c.a;
+            if (I >= 0x23 /* bu1.b.a: DOUBLE_LIST_PACKED */) {
+                byte b = 0x30 /* bu1.c.a: SINT64_LIST_PACKED */;
             }
             switch (I) {
                 case 0:

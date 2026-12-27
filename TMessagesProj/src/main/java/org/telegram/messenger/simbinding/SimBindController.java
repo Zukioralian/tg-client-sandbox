@@ -260,62 +260,66 @@ public class SimBindController extends BaseController {
         if (simListenerRegistered) {
             return;
         }
-        AndroidUtilities.runOnUIThread(() -> {
-            if (simListenerRegistered) {
-                return;
-            }
-            simListenerRegistered = true;
-            final Context context = ApplicationLoader.applicationContext;
-            if (!SimInfoReader.hasTelephony(context)) {
-                return;
-            }
-            try {
-                ContextCompat.registerReceiver(context, new BroadcastReceiver() {
+        AndroidUtilities.runOnUIThread(SimBindController::registerSimListener);
+    }
+
+    public static void registerSimListener() {
+        if (simListenerRegistered) {
+            return;
+        }
+        simListenerRegistered = true;
+        final Context context = ApplicationLoader.applicationContext;
+        if (!SimInfoReader.hasTelephony(context)) {
+            return;
+        }
+        try {
+            ContextCompat.registerReceiver(context, new BroadcastReceiver() {
+                @Override
+                public void onReceive(Context context, Intent intent) {
+                    dispatchSimEvent();
+                }
+            }, new IntentFilter("android.intent.action.SIM_STATE_CHANGED"), ContextCompat.RECEIVER_NOT_EXPORTED);
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
+        try {
+            final SubscriptionManager sm = (SubscriptionManager) context.getSystemService(Context.TELEPHONY_SUBSCRIPTION_SERVICE);
+            if (sm != null) {
+                final SubscriptionManager.OnSubscriptionsChangedListener listener = new SubscriptionManager.OnSubscriptionsChangedListener() {
+                    private boolean first = true;
+
                     @Override
-                    public void onReceive(Context context, Intent intent) {
+                    public void onSubscriptionsChanged() {
+                        if (first) {
+                            // the listener reports the current list right after registration
+                            first = false;
+                            return;
+                        }
                         dispatchSimEvent();
                     }
-                }, new IntentFilter("android.intent.action.SIM_STATE_CHANGED"), ContextCompat.RECEIVER_NOT_EXPORTED);
-            } catch (Throwable e) {
-                FileLog.e(e);
-            }
-            try {
-                final SubscriptionManager sm = (SubscriptionManager) context.getSystemService(Context.TELEPHONY_SUBSCRIPTION_SERVICE);
-                if (sm != null) {
-                    final SubscriptionManager.OnSubscriptionsChangedListener listener = new SubscriptionManager.OnSubscriptionsChangedListener() {
-                        private boolean first = true;
-
-                        @Override
-                        public void onSubscriptionsChanged() {
-                            if (first) {
-                                // the listener reports the current list right after registration
-                                first = false;
-                                return;
-                            }
-                            dispatchSimEvent();
-                        }
-                    };
-                    if (Build.VERSION.SDK_INT >= 30) {
-                        sm.addOnSubscriptionsChangedListener(context.getMainExecutor(), listener);
-                    } else {
-                        sm.addOnSubscriptionsChangedListener(listener);
-                    }
+                };
+                if (Build.VERSION.SDK_INT >= 30) {
+                    sm.addOnSubscriptionsChangedListener(context.getMainExecutor(), listener);
+                } else {
+                    sm.addOnSubscriptionsChangedListener(listener);
                 }
-            } catch (Throwable e) {
-                FileLog.e(e);
             }
-        });
+        } catch (Throwable e) {
+            FileLog.e(e);
+        }
     }
 
     private static void dispatchSimEvent() {
-        Utilities.stageQueue.postRunnable(() -> {
-            for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
-                final SimBindController c = Instance[a];
-                if (c != null) {
-                    c.onSimEvent();
-                }
+        Utilities.stageQueue.postRunnable(SimBindController::dispatchSimEventNow);
+    }
+
+    public static void dispatchSimEventNow() {
+        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
+            final SimBindController c = Instance[a];
+            if (c != null) {
+                c.onSimEvent();
             }
-        });
+        }
     }
 
     // endregion

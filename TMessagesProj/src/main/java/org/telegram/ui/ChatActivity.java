@@ -985,6 +985,10 @@ public class ChatActivity extends BaseFragment implements
     private int hashtagSearchSelectedIndex;
     private int searchLastCount;
     private int searchLastIndex;
+    private boolean searchAiActive;
+    private r84 searchAiAdapter;
+    private int searchAiFound = -1;
+    private int searchAiToken;
     private UndoView undoView;
     private UndoView topUndoView;
     private Bulletin pinBulletin;
@@ -1349,9 +1353,7 @@ public class ChatActivity extends BaseFragment implements
     private boolean scrollToVideo;
     private Path aspectPath;
     private Paint aspectPaint;
-    private Runnable destroyTextureViewRunnable = () -> {
-        destroyTextureView();
-    };
+    private Runnable destroyTextureViewRunnable = this::destroyTextureView;
 
     private final GlassSourceBitmap scrimBlur3SourceBitmap = new GlassSourceBitmap();
     private BlurredBackgroundDrawableViewFactory scrimBlur3Factory = new BlurredBackgroundDrawableViewFactory(scrimBlur3SourceBitmap);
@@ -3614,33 +3616,35 @@ public class ChatActivity extends BaseFragment implements
             return;
         }
         firstMessagesLoaded = true;
-        final Runnable load = () -> {
-            waitingForLoad.add(lastLoadIndex);
-            if (chatMode == MODE_SEARCH) {
-                HashtagSearchController.getInstance(currentAccount).searchHashtag(searchingHashtag, classGuid, searchType, lastLoadIndex++);
-            } else if (startLoadFromDate != 0) {
-                getMessagesController().loadMessages(dialog_id, mergeDialogId, false, 30, 0, startLoadFromDate, true, 0, classGuid, 4, 0, chatMode, threadMessageId, replyMaxReadId, lastLoadIndex++, isTopic);
-            } else if (startLoadFromMessageId != 0 && (!isThreadChat() || startLoadFromMessageId == highlightMessageId || isTopic)) {
-                startLoadFromMessageIdSaved = startLoadFromMessageId;
-                if (migrated_to != 0) {
-                    mergeDialogId = migrated_to;
-                    getMessagesController().loadMessages(mergeDialogId, 0, loadInfo, initialMessagesSize, startLoadFromMessageId, 0, true, 0, classGuid, MessagesController.LOAD_AROUND_MESSAGE, 0, chatMode, threadMessageId, replyMaxReadId, lastLoadIndex++, isTopic);
-                } else {
-                    getMessagesController().loadMessages(dialog_id, mergeDialogId, loadInfo, initialMessagesSize, startLoadFromMessageId, 0, true, 0, classGuid, MessagesController.LOAD_AROUND_MESSAGE, 0, chatMode, threadMessageId, replyMaxReadId, lastLoadIndex++, isTopic);
-                }
-            } else {
-                if (historyPreloaded) {
-                    lastLoadIndex++;
-                } else {
-                    getMessagesController().loadMessages(dialog_id, mergeDialogId, loadInfo, initialMessagesSize, startLoadFromMessageId, 0, true, 0, classGuid, 2, 0, chatMode, threadMessageId, replyMaxReadId, lastLoadIndex++, isTopic);
-                }
-            }
-            if ((chatMode == 0 || chatMode == MODE_SAVED && getSavedDialogId() == getUserConfig().getClientUserId()) && (!isThreadChat() || isTopic)) {
-                waitingForLoad.add(lastLoadIndex);
-                getMessagesController().loadMessages(dialog_id, mergeDialogId, false, 1, 0, 0, true, 0, classGuid, 2, 0, MODE_SCHEDULED, chatMode == MODE_SAVED ? 0 : threadMessageId, replyMaxReadId, lastLoadIndex++, isTopic);
-            }
-        };
+        final Runnable load = this::loadInitialMessages;
         getMessagesController().checkSensitive(this, dialog_id, load, this::finishFragment);
+    }
+
+    private void loadInitialMessages() {
+        waitingForLoad.add(lastLoadIndex);
+        if (chatMode == MODE_SEARCH) {
+            HashtagSearchController.getInstance(currentAccount).searchHashtag(searchingHashtag, classGuid, searchType, lastLoadIndex++);
+        } else if (startLoadFromDate != 0) {
+            getMessagesController().loadMessages(dialog_id, mergeDialogId, false, 30, 0, startLoadFromDate, true, 0, classGuid, 4, 0, chatMode, threadMessageId, replyMaxReadId, lastLoadIndex++, isTopic);
+        } else if (startLoadFromMessageId != 0 && (!isThreadChat() || startLoadFromMessageId == highlightMessageId || isTopic)) {
+            startLoadFromMessageIdSaved = startLoadFromMessageId;
+            if (migrated_to != 0) {
+                mergeDialogId = migrated_to;
+                getMessagesController().loadMessages(mergeDialogId, 0, loadInfo, initialMessagesSize, startLoadFromMessageId, 0, true, 0, classGuid, MessagesController.LOAD_AROUND_MESSAGE, 0, chatMode, threadMessageId, replyMaxReadId, lastLoadIndex++, isTopic);
+            } else {
+                getMessagesController().loadMessages(dialog_id, mergeDialogId, loadInfo, initialMessagesSize, startLoadFromMessageId, 0, true, 0, classGuid, MessagesController.LOAD_AROUND_MESSAGE, 0, chatMode, threadMessageId, replyMaxReadId, lastLoadIndex++, isTopic);
+            }
+        } else {
+            if (historyPreloaded) {
+                lastLoadIndex++;
+            } else {
+                getMessagesController().loadMessages(dialog_id, mergeDialogId, loadInfo, initialMessagesSize, startLoadFromMessageId, 0, true, 0, classGuid, 2, 0, chatMode, threadMessageId, replyMaxReadId, lastLoadIndex++, isTopic);
+            }
+        }
+        if ((chatMode == 0 || chatMode == MODE_SAVED && getSavedDialogId() == getUserConfig().getClientUserId()) && (!isThreadChat() || isTopic)) {
+            waitingForLoad.add(lastLoadIndex);
+            getMessagesController().loadMessages(dialog_id, mergeDialogId, false, 1, 0, 0, true, 0, classGuid, 2, 0, MODE_SCHEDULED, chatMode == MODE_SAVED ? 0 : threadMessageId, replyMaxReadId, lastLoadIndex++, isTopic);
+        }
     }
 
     private void fillInviterId(boolean load) {
@@ -4768,9 +4772,7 @@ public class ChatActivity extends BaseFragment implements
                     boolean muted = MessagesController.getInstance(currentAccount).isDialogMuted(dialog_id, getTopicId());
                     if (muted) {
                         updateTitleIcons(true);
-                        AndroidUtilities.runOnUIThread(() -> {
-                            ChatActivity.this.toggleMute(true);
-                        }, 150);
+                        AndroidUtilities.runOnUIThread(this::toggleMuteFromMenu, 150);
                         headerItem.toggleSubMenu();
                         if (ChatActivity.this.getParentActivity() != null) {
                             BulletinFactory.createMuteBulletin(ChatActivity.this, false, themeDelegate).show();
@@ -9139,9 +9141,7 @@ public class ChatActivity extends BaseFragment implements
                                 null,
                                 null,
                                 true,
-                                () -> {
-                                    showBottomOverlayProgress(false, true);
-                                },
+                                this::hideJoinChatProgress,
                                 err -> {
                                     SharedPreferences preferences = MessagesController.getNotificationsSettings(currentAccount);
                                     preferences.edit().putLong("dialog_join_requested_time_" + dialog_id, System.currentTimeMillis()).commit();
@@ -9580,6 +9580,14 @@ public class ChatActivity extends BaseFragment implements
         }
 
         return fragmentView;
+    }
+
+    private void hideJoinChatProgress() {
+        showBottomOverlayProgress(false, true);
+    }
+
+    private void toggleMuteFromMenu() {
+        toggleMute(true);
     }
 
     private void createSearchHashtagViewsIfNeeded() {
@@ -10960,71 +10968,14 @@ public class ChatActivity extends BaseFragment implements
             createPinnedMessageView();
         }
         topicsTabs = new TopicsTabsView(getContext(), this, currentAccount, getDialogId(), areTopicsTabsEnabled(), getResourceProvider());
-        topicsTabs.doOnUpdateSideMenuPosition(() -> {
-            updateTopicsPanelItem();
-            invalidateChatListViewTopPadding();
-            AndroidUtilities.forEachViews(chatListView, view -> {
-                if (view instanceof ChatMessageCell) {
-                    final ChatMessageCell cell = (ChatMessageCell) view;
-                    cell.isAllChats = isAllChats();
-                    cell.isSideMenued = isSideMenued();
-                    final boolean newSideMenuEnabled = isSideMenuEnabled();
-                    if (cell.isSideMenuEnabled != newSideMenuEnabled) {
-                        cell.isSideMenuEnabled = newSideMenuEnabled;
-                        final int position = chatListView.getChildAdapterPosition(view);
-                        cell.relayout();
-                        if (position >= 0) {
-                            chatAdapter.notifyItemChanged(position);
-                        }
-                    }
-                    cell.sideMenuAlpha = getSideMenuAlpha();
-                    final int newSideMenuWidth = getSideMenuWidth();
-                    if (cell.sideMenuWidth != newSideMenuWidth) {
-                        cell.sideMenuWidth = newSideMenuWidth;
-                        cell.updateTranslation();
-                        cell.invalidate();
-                    }
-                } else if (view instanceof ChatActionCell) {
-                    final ChatActionCell cell = (ChatActionCell) view;
-                    cell.isAllChats = isAllChats();
-                    cell.isSideMenued = isSideMenued();
-                    cell.isSideMenuEnabled = isSideMenuEnabled();
-                    cell.sideMenuAlpha = getSideMenuAlpha();
-                    final int newSideMenuWidth = getSideMenuWidth();
-                    if (cell.sideMenuWidth != newSideMenuWidth) {
-                        cell.sideMenuWidth = newSideMenuWidth;
-                        cell.invalidate();
-                    }
-                } else if (view instanceof ChatUnreadCell) {
-                    ((ChatUnreadCell) view).getTextView().setTranslationX(getSideMenuWidth() / 2f);
-                } else if (view instanceof BotAskCell) {
-                    view.invalidate();
-                } else if (view instanceof BotHelpCell) {
-                    view.invalidate();
-                }
-            });
-            checkUi_topPanelLayoutWidth();
-            if (floatingDateView != null) {
-                floatingDateView.setTranslationX(getSideMenuWidth() / 2f);
-            }
-            if (floatingTopicSeparator != null) {
-                floatingTopicSeparator.setTranslationX(getSideMenuWidth() / 2f);
-            }
-            if (emptyViewContainer != null) {
-                emptyViewContainer.setTranslationX(getSideMenuWidth() / 2.f);
-            }
-            checkInsets();
-            checkUi_topFade();
-        });
+        topicsTabs.doOnUpdateSideMenuPosition(this::updateTopicsSideMenuPosition);
 
         topicsTabs.setSideMenuBackgroundDrawable(glassBackgroundDrawableFactory.create(topicsTabs, BlurredBackgroundProviderImpl.topPanelChatActivity(themeDelegate)));
         topicsTabs.setTopMenuBackgroundDrawable(glassBackgroundDrawableFactory.create(topicsTabs, BlurredBackgroundProviderImpl.topPanelChatActivity(themeDelegate)));
 
         int index = 8;
         topicsTabs.setCurrentTopic(getTopicId());
-        topicsTabs.setOnNewTopicSelected(() -> {
-            presentFragment(TopicCreateFragment.create(-dialog_id, 0).setOpenInChatActivity(this));
-        });
+        topicsTabs.setOnNewTopicSelected(this::openNewTopicInChat);
         topicsTabs.setOnTopicSelected((topicId, fromMessage) -> {
             if (topicId == getTopicId()) return;
             hasSendingMessagesInBotForum = false;
@@ -11262,6 +11213,67 @@ public class ChatActivity extends BaseFragment implements
         if (mentionContainer != null) {
             mentionContainer.bringToFront();
         }
+    }
+
+    private void updateTopicsSideMenuPosition() {
+        updateTopicsPanelItem();
+        invalidateChatListViewTopPadding();
+        AndroidUtilities.forEachViews(chatListView, view -> {
+            if (view instanceof ChatMessageCell) {
+                final ChatMessageCell cell = (ChatMessageCell) view;
+                cell.isAllChats = isAllChats();
+                cell.isSideMenued = isSideMenued();
+                final boolean newSideMenuEnabled = isSideMenuEnabled();
+                if (cell.isSideMenuEnabled != newSideMenuEnabled) {
+                    cell.isSideMenuEnabled = newSideMenuEnabled;
+                    final int position = chatListView.getChildAdapterPosition(view);
+                    cell.relayout();
+                    if (position >= 0) {
+                        chatAdapter.notifyItemChanged(position);
+                    }
+                }
+                cell.sideMenuAlpha = getSideMenuAlpha();
+                final int newSideMenuWidth = getSideMenuWidth();
+                if (cell.sideMenuWidth != newSideMenuWidth) {
+                    cell.sideMenuWidth = newSideMenuWidth;
+                    cell.updateTranslation();
+                    cell.invalidate();
+                }
+            } else if (view instanceof ChatActionCell) {
+                final ChatActionCell cell = (ChatActionCell) view;
+                cell.isAllChats = isAllChats();
+                cell.isSideMenued = isSideMenued();
+                cell.isSideMenuEnabled = isSideMenuEnabled();
+                cell.sideMenuAlpha = getSideMenuAlpha();
+                final int newSideMenuWidth = getSideMenuWidth();
+                if (cell.sideMenuWidth != newSideMenuWidth) {
+                    cell.sideMenuWidth = newSideMenuWidth;
+                    cell.invalidate();
+                }
+            } else if (view instanceof ChatUnreadCell) {
+                ((ChatUnreadCell) view).getTextView().setTranslationX(getSideMenuWidth() / 2f);
+            } else if (view instanceof BotAskCell) {
+                view.invalidate();
+            } else if (view instanceof BotHelpCell) {
+                view.invalidate();
+            }
+        });
+        checkUi_topPanelLayoutWidth();
+        if (floatingDateView != null) {
+            floatingDateView.setTranslationX(getSideMenuWidth() / 2f);
+        }
+        if (floatingTopicSeparator != null) {
+            floatingTopicSeparator.setTranslationX(getSideMenuWidth() / 2f);
+        }
+        if (emptyViewContainer != null) {
+            emptyViewContainer.setTranslationX(getSideMenuWidth() / 2.f);
+        }
+        checkInsets();
+        checkUi_topFade();
+    }
+
+    private void openNewTopicInChat() {
+        presentFragment(TopicCreateFragment.create(-dialog_id, 0).setOpenInChatActivity(this));
     }
 
     private void toggleIsAllChats() {
@@ -13820,7 +13832,7 @@ public class ChatActivity extends BaseFragment implements
 
     public void onEditTextDialogClose(boolean resetAdjust, boolean reset) {
         if (openKeyboardOnAttachMenuClose) {
-            AndroidUtilities.runOnUIThread(() -> chatActivityEnterView.openKeyboard(), 200);
+            AndroidUtilities.runOnUIThread(this::openKeyboardAfterDialogClose, 200);
             if (reset) {
                 openKeyboardOnAttachMenuClose = false;
             }
@@ -13828,6 +13840,10 @@ public class ChatActivity extends BaseFragment implements
         if (resetAdjust && !isInsideContainer) {
             AndroidUtilities.requestAdjustResize(getParentActivity(), classGuid);
         }
+    }
+
+    private void openKeyboardAfterDialogClose() {
+        chatActivityEnterView.openKeyboard();
     }
 
     public void doOnIdle(Runnable runnable) {
@@ -16000,11 +16016,7 @@ public class ChatActivity extends BaseFragment implements
             if (searchItem != null && actionBar.isSearchFieldVisible()) {
                 actionBar.closeSearchField(false);
                 chatActivityEnterView.setFieldFocused();
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (chatActivityEnterView != null && fieldPanelShown != 5) {
-                        chatActivityEnterView.openKeyboard();
-                    }
-                }, 100);
+                AndroidUtilities.runOnUIThread(this::openKeyboardForFieldPanel, 100);
             }
             boolean openKeyboard = false;
 //            if (messageObjectToReply != null && messageObjectToReply.getDialogId() != dialog_id && quote == null) {
@@ -16789,22 +16801,7 @@ public class ChatActivity extends BaseFragment implements
 
         if (showHint) {
             if (tapForForwardingOptionsHitRunnable == null) {
-                AndroidUtilities.runOnUIThread(tapForForwardingOptionsHitRunnable = () -> {
-                    final SimpleTextView replyObjectTextView = replyLayout.current().obj;
-                    final SimpleTextView replyObjectHintTextView = replyLayout.current().objHint;
-
-                    showTapForForwardingOptionsHit = !showTapForForwardingOptionsHit;
-                    replyObjectTextView.setPivotX(0);
-                    replyObjectHintTextView.setPivotX(0);
-                    if (showTapForForwardingOptionsHit) {
-                        replyObjectTextView.animate().alpha(0f).scaleX(0.98f).scaleY(0.98f).setDuration(150).start();
-                        replyObjectHintTextView.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(150).start();
-                    } else {
-                        replyObjectTextView.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(150).start();
-                        replyObjectHintTextView.animate().alpha(0f).scaleX(0.98f).scaleY(0.98f).setDuration(150).start();
-                    }
-                    AndroidUtilities.runOnUIThread(tapForForwardingOptionsHitRunnable, 6000);
-                }, 6000);
+                AndroidUtilities.runOnUIThread(tapForForwardingOptionsHitRunnable = this::toggleForwardingOptionsHint, 6000);
             }
         } else {
             final SimpleTextView replyObjectTextView = replyLayout.current().obj;
@@ -16820,6 +16817,29 @@ public class ChatActivity extends BaseFragment implements
         if (chatActivityEnterView != null) {
             chatActivityEnterView.updateSendButtonPaid();
         }
+    }
+
+    private void openKeyboardForFieldPanel() {
+        if (chatActivityEnterView != null && fieldPanelShown != 5) {
+            chatActivityEnterView.openKeyboard();
+        }
+    }
+
+    private void toggleForwardingOptionsHint() {
+        final SimpleTextView replyObjectTextView = replyLayout.current().obj;
+        final SimpleTextView replyObjectHintTextView = replyLayout.current().objHint;
+
+        showTapForForwardingOptionsHit = !showTapForForwardingOptionsHit;
+        replyObjectTextView.setPivotX(0);
+        replyObjectHintTextView.setPivotX(0);
+        if (showTapForForwardingOptionsHit) {
+            replyObjectTextView.animate().alpha(0f).scaleX(0.98f).scaleY(0.98f).setDuration(150).start();
+            replyObjectHintTextView.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(150).start();
+        } else {
+            replyObjectTextView.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(150).start();
+            replyObjectHintTextView.animate().alpha(0f).scaleX(0.98f).scaleY(0.98f).setDuration(150).start();
+        }
+        AndroidUtilities.runOnUIThread(tapForForwardingOptionsHitRunnable, 6000);
     }
 
     private void moveScrollToLastMessage(boolean skipSponsored) {
@@ -18355,19 +18375,21 @@ public class ChatActivity extends BaseFragment implements
         if (unselectRunnable != null) {
             AndroidUtilities.cancelRunOnUIThread(unselectRunnable);
         }
-        unselectRunnable = () -> {
-            highlightMessageId = Integer.MAX_VALUE;
-            highlightMessageQuoteFirst = false;
-            highlightMessageQuoteFirstTime = 0;
-            highlightMessageQuote = null;
-            highlightTaskId = null;
-            highlightPollOptionId = null;
-            highlightMessageQuoteOffset = -1;
-            showNoQuoteAlert = false;
-            updateVisibleRows();
-            unselectRunnable = null;
-        };
+        unselectRunnable = this::clearMessageHighlight;
         AndroidUtilities.runOnUIThread(unselectRunnable, highlightMessageQuote != null ? 2500 : 1000);
+    }
+
+    private void clearMessageHighlight() {
+        highlightMessageId = Integer.MAX_VALUE;
+        highlightMessageQuoteFirst = false;
+        highlightMessageQuoteFirstTime = 0;
+        highlightMessageQuote = null;
+        highlightTaskId = null;
+        highlightPollOptionId = null;
+        highlightMessageQuoteOffset = -1;
+        showNoQuoteAlert = false;
+        updateVisibleRows();
+        unselectRunnable = null;
     }
 
     private void removeSelectedMessageHighlight() {
@@ -18443,12 +18465,7 @@ public class ChatActivity extends BaseFragment implements
                 nextScrollLoadIndex = loadIndex;
                 nextScrollForce = forceScroll;
                 nextScrollForcePinnedMessageId = forcePinnedMessageId;
-                NotificationCenter.getInstance(currentAccount).doOnIdle(() -> {
-                    if (nextScrollToMessageId != 0) {
-                        scrollToMessageId(nextScrollToMessageId, nextScrollFromMessageId, nextScrollSelect, nextScrollLoadIndex, nextScrollForce, nextScrollForcePinnedMessageId);
-                        nextScrollToMessageId = 0;
-                    }
-                });
+                NotificationCenter.getInstance(currentAccount).doOnIdle(this::scrollToPendingMessage);
             }
             return;
         }
@@ -18621,13 +18638,17 @@ public class ChatActivity extends BaseFragment implements
         needSelectFromMessageId = select;
     }
 
+    private void scrollToPendingMessage() {
+        if (nextScrollToMessageId != 0) {
+            scrollToMessageId(nextScrollToMessageId, nextScrollFromMessageId, nextScrollSelect, nextScrollLoadIndex, nextScrollForce, nextScrollForcePinnedMessageId);
+            nextScrollToMessageId = 0;
+        }
+    }
+
     private void showPinnedProgress(boolean show) {
         if (show) {
             if (updatePinnedProgressRunnable == null) {
-                updatePinnedProgressRunnable = () -> {
-                    pinnedProgressIsShowing = true;
-                    updatePinnedListButton(true);
-                };
+                updatePinnedProgressRunnable = this::showDelayedPinnedProgress;
                 AndroidUtilities.runOnUIThread(updatePinnedProgressRunnable, 100);
             }
         } else {
@@ -18638,6 +18659,11 @@ public class ChatActivity extends BaseFragment implements
             pinnedProgressIsShowing = false;
             updatePinnedListButton(true);
         }
+    }
+
+    private void showDelayedPinnedProgress() {
+        pinnedProgressIsShowing = true;
+        updatePinnedListButton(true);
     }
 
     private void updatePagedownButtonVisibility(boolean animated) {
@@ -21031,11 +21057,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                 tagSelector.setSelectedReactionsInclusive(messageObjects);
                 hasReactions = !tagSelector.getSelectedReactions().isEmpty();
                 tagSelector.setHint(LocaleController.getString(!hasReactions ? R.string.SavedTagReactionsSelectedAddHint : R.string.SavedTagReactionsSelectedEditHint));
-                AndroidUtilities.runOnUIThread(() -> {
-                    if (tagSelector != null) {
-                        tagSelector.requestLayout();
-                    }
-                }, 120);
+                AndroidUtilities.runOnUIThread(this::requestTagSelectorLayout, 120);
             } else {
                 hasReactions = !ReactionsContainerLayout.getInclusiveReactions(messageObjects).isEmpty();
             }
@@ -21055,6 +21077,12 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                 selected.add(objs.valueAt(i));
             }
             selectionReactionsOverlay.setSelectedMessages(selected);
+        }
+    }
+
+    private void requestTagSelectorLayout() {
+        if (tagSelector != null) {
+            tagSelector.requestLayout();
         }
     }
 
@@ -22247,7 +22275,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                     NotificationCenter.closeChats, NotificationCenter.botKeyboardDidLoad, NotificationCenter.userInfoDidLoad, NotificationCenter.pinnedInfoDidLoad, NotificationCenter.needDeleteDialog/*, NotificationCenter.botInfoDidLoad*/};
             if (transitionAnimationIndex == 0) {
                 transitionAnimationIndex = getNotificationCenter().setAnimationInProgress(transitionAnimationIndex, alowedNotifications);
-                AndroidUtilities.runOnUIThread(() -> getNotificationCenter().onAnimationFinish(transitionAnimationIndex), 800);
+                AndroidUtilities.runOnUIThread(this::finishMessageLoadAnimation, 800);
             } else {
                 getNotificationCenter().updateAllowedNotifications(transitionAnimationIndex, alowedNotifications);
             }
@@ -23333,16 +23361,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
 
                 if (first && !waitForMoreMessages) {
                     if (chatListView != null) {
-                        AndroidUtilities.runOnUIThread(() -> {
-                            createEmptyView(false);
-                            if (!fragmentBeginToShow) {
-                                chatListView.setAnimateEmptyView(false, 0);
-                                chatListView.setEmptyView(emptyViewContainer);
-                                chatListView.setAnimateEmptyView(true, RecyclerListView.EMPTY_VIEW_ANIMATION_TYPE_ALPHA_SCALE);
-                            } else {
-                                chatListView.setEmptyView(emptyViewContainer);
-                            }
-                        });
+                        AndroidUtilities.runOnUIThread(this::attachMessageListEmptyView);
                     }
                 }
             } else {
@@ -23494,13 +23513,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
 
         if (isFirstLoading) {
             // Widgets on screen with no height yet are given the open animation's wait to get theirs.
-            AndroidUtilities.runOnUIThread(() -> WidgetMedia.whenShownHeightsKnown(() -> {
-                resumeDelayedFragmentAnimation();
-
-                AndroidUtilities.cancelRunOnUIThread(fragmentTransitionRunnable);
-                fragmentTransitionRunnable.run();
-                getNotificationCenter().runDelayedNotifications();
-            }, WIDGET_HEIGHTS_WAIT_MS));
+            AndroidUtilities.runOnUIThread(this::awaitWidgetHeightsForTransition);
         }
 
         if (did == dialog_id && !messages.isEmpty() && currentUser != null && (bottomOverlayStartButton != null && bottomOverlayStartButton.getVisibility() == View.VISIBLE)) {
@@ -23554,6 +23567,25 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                 }
             }
         }
+    }
+
+    private void finishMessageLoadAnimation() {
+        getNotificationCenter().onAnimationFinish(transitionAnimationIndex);
+    }
+
+    private void attachMessageListEmptyView() {
+        createEmptyView(false);
+        if (!fragmentBeginToShow) {
+            chatListView.setAnimateEmptyView(false, 0);
+            chatListView.setEmptyView(emptyViewContainer);
+            chatListView.setAnimateEmptyView(true, RecyclerListView.EMPTY_VIEW_ANIMATION_TYPE_ALPHA_SCALE);
+        } else {
+            chatListView.setEmptyView(emptyViewContainer);
+        }
+    }
+
+    private void awaitWidgetHeightsForTransition() {
+        WidgetMedia.whenShownHeightsKnown(this::lambda$didReceivedNotification_messagesDidLoad$204, WIDGET_HEIGHTS_WAIT_MS);
     }
 
     private void didReceivedNotification2(int id, int account, final Object... args) {
@@ -24930,36 +24962,11 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
             if (topicId != 0 && topicId != getSavedDialogId()) {
                 return;
             }
-            doOnIdle(() -> {
-                AndroidUtilities.forEachViews(chatListView, view -> {
-                    if (view instanceof ChatMessageCell) {
-                        MessageObject message = ((ChatMessageCell) view).getMessageObject();
-                        if (message != null) {
-                            message.forceUpdate = true;
-                            message.reactionsChanged = true;
-                        }
-                    }
-                });
-                if (chatAdapter != null) {
-                    chatAdapter.notifyDataSetChanged(true);
-                }
-            });
+            doOnIdle(this::refreshMessageReactionsOnIdle);
         } else if (id == NotificationCenter.updateAllMessages) {
             long dialogId = (long) args[0];
             if (dialog_id != dialogId) return;
-            doOnIdle(() -> {
-                AndroidUtilities.forEachViews(chatListView, view -> {
-                    if (view instanceof ChatMessageCell) {
-                        MessageObject message = ((ChatMessageCell) view).getMessageObject();
-                        if (message != null) {
-                            message.forceUpdate = true;
-                        }
-                    }
-                });
-                if (chatAdapter != null) {
-                    chatAdapter.notifyDataSetChanged(false);
-                }
-            });
+            doOnIdle(this::refreshAllMessagesOnIdle);
         } else if (id == NotificationCenter.didVerifyMessagesStickers) {
             ArrayList<TLRPC.Message> messages = (ArrayList<TLRPC.Message>) args[0];
             for (int a = 0, N = messages.size(); a < N; a++) {
@@ -25080,9 +25087,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                         }
                     }
 
-                    AndroidUtilities.runOnUIThread(() -> {
-                        updateMessagesVisiblePart(false);
-                    });
+                    AndroidUtilities.runOnUIThread(this::refreshVisibleMessagesAfterMediaUpdate);
                 }
             }
         } else if (id == NotificationCenter.animatedEmojiDocumentLoaded) {
@@ -25298,6 +25303,24 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
             }
             updatePinnedTopicStarterMessage();
         }
+    }
+
+    private void refreshMessageReactionsOnIdle() {
+        AndroidUtilities.forEachViews(chatListView, ChatActivity::lambda$didReceivedNotification5$214);
+        if (chatAdapter != null) {
+            chatAdapter.notifyDataSetChanged(true);
+        }
+    }
+
+    private void refreshAllMessagesOnIdle() {
+        AndroidUtilities.forEachViews(chatListView, ChatActivity::lambda$didReceivedNotification5$216);
+        if (chatAdapter != null) {
+            chatAdapter.notifyDataSetChanged(false);
+        }
+    }
+
+    private void refreshVisibleMessagesAfterMediaUpdate() {
+        updateMessagesVisiblePart(false);
     }
 
     private void didReceivedNotification6(int id, int account, final Object... args) {
@@ -26992,49 +27015,28 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
 
     private void showGigagroupConvertAlert() {
         if (chatInfo != null && !paused && currentChat.creator && currentChat.megagroup && !currentChat.gigagroup && chatInfo.pending_suggestions.contains("CONVERT_GIGAGROUP") && visibleDialog == null) {
-            AndroidUtilities.runOnUIThread(() -> {
-                if (chatInfo != null && !paused && currentChat.creator && currentChat.megagroup && !currentChat.gigagroup && chatInfo.pending_suggestions.contains("CONVERT_GIGAGROUP") && visibleDialog == null) {
-                    SharedPreferences preferences = MessagesController.getNotificationsSettings(currentAccount);
-                    int lastShowTime = preferences.getInt("group_convert_time", 0);
-                    int timeout = BuildVars.DEBUG_PRIVATE_VERSION ? 120 : 60 * 60 * 24 * 7;
-                    int currentTime = getConnectionsManager().getCurrentTime();
-                    if (Math.abs(currentTime - lastShowTime) >= timeout) {
-                        if (visibleDialog == null && getParentActivity() != null) {
-                            preferences.edit().putInt("group_convert_time", currentTime).commit();
-                            showDialog(AlertsCreator.createGigagroupConvertAlert(getParentActivity(), (dialog, which) -> showDialog(new GigagroupConvertAlert(getParentActivity(), ChatActivity.this) {
-                                @Override
-                                protected void onCovert() {
-                                    getMessagesController().convertToGigaGroup(getParentActivity(), currentChat, ChatActivity.this, (result) -> {
-                                        if (result) {
-                                            createUndoView();
-                                            if (undoView == null) {
-                                                return;
-                                            }
-                                            undoView.showWithAction(0, UndoView.ACTION_GIGAGROUP_SUCCESS, null);
-                                        }
-                                    });
-                                }
+            AndroidUtilities.runOnUIThread(this::showPendingGigagroupConvertAlert, 1000);
+        }
+    }
 
-                                @Override
-                                protected void onCancel() {
-                                    createUndoView();
-                                    if (undoView == null) {
-                                        return;
-                                    }
-                                    undoView.showWithAction(0, UndoView.ACTION_GIGAGROUP_CANCEL, null);
-                                    getMessagesController().removeSuggestion(dialog_id, "CONVERT_GIGAGROUP");
-                                }
-                            }), (dialog, which) -> {
-                                createUndoView();
-                                if (undoView == null) {
-                                    return;
-                                }
-                                undoView.showWithAction(0, UndoView.ACTION_GIGAGROUP_CANCEL, null);
-                            }).create());
+    private void showPendingGigagroupConvertAlert() {
+        if (chatInfo != null && !paused && currentChat.creator && currentChat.megagroup && !currentChat.gigagroup && chatInfo.pending_suggestions.contains("CONVERT_GIGAGROUP") && visibleDialog == null) {
+            SharedPreferences preferences = MessagesController.getNotificationsSettings(currentAccount);
+            int lastShowTime = preferences.getInt("group_convert_time", 0);
+            int timeout = BuildVars.DEBUG_PRIVATE_VERSION ? 120 : 60 * 60 * 24 * 7;
+            int currentTime = getConnectionsManager().getCurrentTime();
+            if (Math.abs(currentTime - lastShowTime) >= timeout) {
+                if (visibleDialog == null && getParentActivity() != null) {
+                    preferences.edit().putInt("group_convert_time", currentTime).commit();
+                    showDialog(AlertsCreator.createGigagroupConvertAlert(getParentActivity(), this::lambda$showGigagroupConvertAlert$233, (dialog, which) -> {
+                        createUndoView();
+                        if (undoView == null) {
+                            return;
                         }
-                    }
+                        undoView.showWithAction(0, UndoView.ACTION_GIGAGROUP_CANCEL, null);
+                    }).create());
                 }
-            }, 1000);
+            }
         }
     }
 
@@ -28921,16 +28923,17 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
     private void updateSearchCountText() {
         if (searchCountText != null) {
             boolean animated = !LocaleController.isRTL;
-            if (searchLastCount < 0) {
+            int count = searchAiActive ? searchAiFound : searchLastCount;
+            if (count < 0) {
                 searchCountText.setText("", animated);
-            } else if (searchLastCount == 0) {
+            } else if (count == 0) {
                 searchCountText.setText(LocaleController.getString(R.string.NoResult), animated);
-            } else if (searchingFiltered) {
-                searchCountText.setText(LocaleController.formatPluralString("TaggedMessages", searchLastCount), animated);
-            } else if (chatMode == MODE_SEARCH || isMessagesSearchListVisible()) {
-                searchCountText.setText(LocaleController.formatPluralString("SearchMessagesResultCount", searchLastCount, LocaleController.formatNumber(searchLastCount, ' ')), animated);
+            } else if (!searchAiActive && searchingFiltered) {
+                searchCountText.setText(LocaleController.formatPluralString("TaggedMessages", count), animated);
+            } else if (searchAiActive || chatMode == MODE_SEARCH || isMessagesSearchListVisible()) {
+                searchCountText.setText(LocaleController.formatPluralString("SearchMessagesResultCount", count, LocaleController.formatNumber(count, ' ')), animated);
             } else {
-                searchCountText.setText(LocaleController.formatString(R.string.Of, searchLastIndex + 1, searchLastCount), animated);
+                searchCountText.setText(LocaleController.formatString(R.string.Of, searchLastIndex + 1, count), animated);
             }
         }
     }
@@ -29363,15 +29366,17 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
             groupEmojiPackHint.setDuration(-1);
             groupEmojiPackHint.setPadding(dp(6), 0, dp(6), 0);
             groupEmojiPackHint.setGlass(glassBackgroundDrawableFactory);
-            AndroidUtilities.runOnUIThread(() -> {
-                FrameLayout.LayoutParams lp = LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL);
-                lp.bottomMargin = chatActivityEnterView.getMeasuredHeight();
-                contentView.addView(groupEmojiPackHint, lp);
-                groupEmojiPackHint.setTranslationY(-AndroidUtilities.navigationBarHeight);
-                groupEmojiPackHint.setJointPx(0, chatActivityEnterView.getEmojiButton().getX() + dp(22));
-                groupEmojiPackHint.show();
-            }, 300);
+            AndroidUtilities.runOnUIThread(this::attachGroupEmojiPackHint, 300);
         }
+    }
+
+    private void attachGroupEmojiPackHint() {
+        FrameLayout.LayoutParams lp = LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL);
+        lp.bottomMargin = chatActivityEnterView.getMeasuredHeight();
+        contentView.addView(groupEmojiPackHint, lp);
+        groupEmojiPackHint.setTranslationY(-AndroidUtilities.navigationBarHeight);
+        groupEmojiPackHint.setJointPx(0, chatActivityEnterView.getEmojiButton().getX() + dp(22));
+        groupEmojiPackHint.show();
     }
 
     public boolean groupEmojiPackHintWasVisible() {
@@ -31880,10 +31885,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
         }
 
         if (startVideoEdit != null) {
-            AndroidUtilities.runOnUIThread(() -> {
-                openVideoEditor(startVideoEdit, null);
-                startVideoEdit = null;
-            });
+            AndroidUtilities.runOnUIThread(this::editPendingVideo);
         }
 
         if (chatListView != null && (chatActivityEnterView == null || !chatActivityEnterView.isEditingMessage())) {
@@ -31905,6 +31907,11 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
         if (starReactionsOverlay != null) {
             starReactionsOverlay.bringToFront();
         }
+    }
+
+    private void editPendingVideo() {
+        openVideoEditor(startVideoEdit, null);
+        startVideoEdit = null;
     }
 
     public float getPullingDownOffset() {
@@ -32330,14 +32337,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                 chatActivityEnterView.setFieldText(message, true, true);
                 if (getArguments().getBoolean("hasUrl", false)) {
                     chatActivityEnterView.setSelection(draftMessage.message.indexOf('\n') + 1);
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (!BaseFragment.hasSheets(ChatActivity.this)) {
-                            if (chatActivityEnterView != null) {
-                                chatActivityEnterView.setFieldFocused(true);
-                                chatActivityEnterView.openKeyboard();
-                            }
-                        }
-                    }, 700);
+                    AndroidUtilities.runOnUIThread(this::focusDraftUrlField, 700);
                 }
                 chatActivityEnterView.setEffectId(draftMessage.effect);
             }
@@ -32379,6 +32379,13 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
                     updateBottomOverlay();
                 }
             }
+        }
+    }
+
+    private void focusDraftUrlField() {
+        if (!BaseFragment.hasSheets(this) && chatActivityEnterView != null) {
+            chatActivityEnterView.setFieldFocused(true);
+            chatActivityEnterView.openKeyboard();
         }
     }
 
@@ -45307,7 +45314,7 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
             if (!setup && ThemeEditorView.getInstance() == null) {
                 Theme.refreshThemeColors(true, true);
             } else {
-                AndroidUtilities.runOnUIThread(() -> NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewTheme, false, true, true));
+                AndroidUtilities.runOnUIThread(ThemeDelegate::g);
             }
         }
 
@@ -46078,11 +46085,10 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
         public TLRPC.WallPaper getCurrentWallpaper() {
             return wallpaper;
         }
-    
 
-public static void g() {
-        org.telegram.ui.ChatActivity.ThemeDelegate.lambda$new$0();
-    }
+        public static void g() {
+            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewTheme, false, true, true);
+        }
 
 
 public static void c(org.telegram.ui.ChatActivity.ThemeDelegate p0, org.telegram.ui.ActionBar.EmojiThemes p1, org.telegram.tgnet.TLRPC.WallPaper p2, boolean p3) {
@@ -50027,6 +50033,114 @@ public static void Q2(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
         runnable.run();
     }
 
+    public static void C5(ChatActivity activity) {
+        activity.checkSavedMessagesHint();
+    }
+
+    public static void c9(ChatActivity activity) {
+        activity.checkConversionDateTimeToast();
+    }
+
+    public static void S0(ChatActivity activity) {
+        activity.focusDraftUrlField();
+    }
+
+    public static void L1(ChatActivity activity) {
+        activity.updateTopicsSideMenuPosition();
+    }
+
+    public static void A3(ChatActivity activity) {
+        activity.openNewTopicInChat();
+    }
+
+    public static void E1(ChatActivity activity) {
+        activity.hideJoinChatProgress();
+    }
+
+    public static void a0(ChatActivity activity) {
+        activity.showDelayedPinnedProgress();
+    }
+
+    public static void k0(ChatActivity activity) {
+        activity.requestTagSelectorLayout();
+    }
+
+    public static void b4(ChatActivity activity) {
+        activity.inlineUpdate1();
+    }
+
+    public static void c6(ChatActivity activity) {
+        activity.showPendingGigagroupConvertAlert();
+    }
+
+    public static void v2(ChatActivity activity) {
+        activity.clearMessageHighlight();
+    }
+
+    public static void N3(ChatActivity activity) {
+        activity.inlineUpdate2();
+    }
+
+    public static void f6(ChatActivity activity) {
+        activity.finishMessageLoadAnimation();
+    }
+
+    public static void c1(ChatActivity activity) {
+        activity.attachMessageListEmptyView();
+    }
+
+    public static void d1(ChatActivity activity) {
+        activity.awaitWidgetHeightsForTransition();
+    }
+
+    public static void w2(ChatActivity activity) {
+        activity.toggleMuteFromMenu();
+    }
+
+    public static void E5(ChatActivity activity) {
+        activity.refreshMessageReactionsOnIdle();
+    }
+
+    public static void g8(ChatActivity activity) {
+        activity.refreshAllMessagesOnIdle();
+    }
+
+    public static void a6(ChatActivity activity) {
+        activity.attachGroupEmojiPackHint();
+    }
+
+    public static void m9(ChatActivity activity) {
+        activity.refreshVisibleMessagesAfterMediaUpdate();
+    }
+
+    public static void I1(ChatActivity activity) {
+        activity.openKeyboardAfterDialogClose();
+    }
+
+    public static void H5(ChatActivity activity) {
+        activity.scrollToPendingMessage();
+    }
+
+    public static void N0(ChatActivity activity) {
+        activity.showChecksHint();
+    }
+
+    public static void a8(ChatActivity activity) {
+        activity.loadInitialMessages();
+    }
+
+    public static void N2(ChatActivity activity) {
+        activity.openKeyboardForFieldPanel();
+    }
+
+    public static void z2(ChatActivity activity) {
+        activity.editPendingVideo();
+    }
+
+    public static void S1(ChatActivity activity) {
+        activity.toggleForwardingOptionsHint();
+    }
+
     public static /* synthetic */ void lambda$didReceivedNotification5$214(View view) {
         MessageObject messageObject;
         if (!(view instanceof ChatMessageCell) || (messageObject = ((ChatMessageCell) view).getMessageObject()) == null) {
@@ -51323,43 +51437,28 @@ public static void H4() {
 
 
     public void lambda$runAiSearch$121(int i, p84 p84Var, String str) {
-        String str2;
-        if (i == this.searchAiToken && this.searchAiActive) {
-            if (p84Var != null) {
-                String str3 = p84Var.a;
-                ArrayList arrayList = p84Var.b;
-                if (!TextUtils.isEmpty(str3) || !arrayList.isEmpty()) {
-                    r84 r84Var = this.searchAiAdapter;
-                    int i2 = p84Var.c;
-                    r84Var.n = false;
-                    r84Var.h = null;
-                    r84Var.f = str3;
-                    r84Var.l = i2;
-                    ArrayList arrayList2 = r84Var.d;
-                    arrayList2.clear();
-                    arrayList2.addAll(arrayList);
-                    r84Var.notifyDataSetChanged();
-                    this.searchAiFound = arrayList.size();
-                    updateSearchCountText();
-                }
-            }
-            r84 r84Var2 = this.searchAiAdapter;
-            boolean isEmpty = TextUtils.isEmpty(str);
-            int i3 = R.string.OpexgramAiSearchFailed;
-            if (isEmpty) {
-                str2 = LocaleController.getString(i3);
-            } else {
-                str2 = LocaleController.getString(i3) + "\n" + str;
-            }
-            r84Var2.n = false;
-            r84Var2.h = str2;
-            r84Var2.f = null;
-            r84Var2.l = 0;
-            r84Var2.d.clear();
-            r84Var2.notifyDataSetChanged();
-            this.searchAiFound = 0;
-            updateSearchCountText();
+        if (i != this.searchAiToken || !this.searchAiActive) {
+            return;
         }
+        r84 adapter = searchAiAdapter;
+        adapter.n = false;
+        adapter.d.clear();
+        if (p84Var != null && (!TextUtils.isEmpty(p84Var.a) || !p84Var.b.isEmpty())) {
+            adapter.h = null;
+            adapter.f = p84Var.a;
+            adapter.l = p84Var.c;
+            adapter.d.addAll(p84Var.b);
+            adapter.notifyDataSetChanged();
+            searchAiFound = p84Var.b.size();
+        } else {
+            String failure = LocaleController.getString(R.string.OpexgramAiSearchFailed);
+            adapter.h = TextUtils.isEmpty(str) ? failure : failure + "\n" + str;
+            adapter.f = null;
+            adapter.l = 0;
+            adapter.notifyDataSetChanged();
+            searchAiFound = 0;
+        }
+        updateSearchCountText();
     }
 
 
@@ -51577,7 +51676,29 @@ public static void Y6(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
 
 
     public /* synthetic */ void lambda$showGigagroupConvertAlert$233(AlertDialog alertDialog, int i) {
-        showDialog(new AnonymousClass96(getParentActivity(), this));
+        showDialog(new GigagroupConvertAlert(getParentActivity(), this) {
+            @Override
+            protected void onCovert() {
+                getMessagesController().convertToGigaGroup(getParentActivity(), currentChat, ChatActivity.this, result -> {
+                    if (result) {
+                        createUndoView();
+                        if (undoView != null) {
+                            undoView.showWithAction(0L, UndoView.ACTION_GIGAGROUP_SUCCESS, null);
+                        }
+                    }
+                });
+            }
+
+            @Override
+            protected void onCancel() {
+                createUndoView();
+                if (undoView == null) {
+                    return;
+                }
+                undoView.showWithAction(0L, UndoView.ACTION_GIGAGROUP_CANCEL, null);
+                getMessagesController().removeSuggestion(dialog_id, "CONVERT_GIGAGROUP");
+            }
+        });
     }
 
 
@@ -51603,9 +51724,8 @@ public static void Y6(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
         }
         EmojiPacksAlert emojiPacksAlert = new EmojiPacksAlert(this, getParentActivity(), this.themeDelegate, arrayList) { // from class: org.telegram.ui.ChatActivity.139
             @Override // org.telegram.ui.Components.EmojiPacksAlert, org.telegram.ui.ActionBar.BottomSheet, android.app.Dialog, android.content.DialogInterface, org.telegram.ui.ActionBar.BaseFragment.AttachedSheet
-            /* renamed from: dismiss */
-            public void lambda$new$0() {
-                super.lambda$new$0();
+            public void dismiss() {
+                super.dismiss();
                 ChatActivity.this.dimBehindView(false);
             }
         };
@@ -51770,9 +51890,8 @@ public static void Y6(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
         }
         EmojiPacksAlert emojiPacksAlert = new EmojiPacksAlert(this, getParentActivity(), this.themeDelegate, arrayList) { // from class: org.telegram.ui.ChatActivity.111
             @Override // org.telegram.ui.Components.EmojiPacksAlert, org.telegram.ui.ActionBar.BottomSheet, android.app.Dialog, android.content.DialogInterface, org.telegram.ui.ActionBar.BaseFragment.AttachedSheet
-            /* renamed from: dismiss */
-            public void lambda$new$0() {
-                super.lambda$new$0();
+            public void dismiss() {
+                super.dismiss();
                 ChatActivity.this.dimBehindView(false);
             }
         };
@@ -51859,10 +51978,9 @@ public static void Y6(org.telegram.ui.ChatActivity p0, org.telegram.tgnet.TLRPC.
     }
 
 
-                public void lambda$new$0() {
-                    super.lambda$new$0();
-                    ChatActivity.this.dimBehindView(false);
-                }
+    public /* synthetic */ void lambda$new$0() {
+        destroyTextureView();
+    }
 
 
 public static void K1(long[] p0, boolean[] p1, android.widget.ImageView p2, android.widget.ImageView p3) {
@@ -52061,7 +52179,7 @@ public static void Q6(org.telegram.ui.ChatActivity p0, org.telegram.messenger.Me
         if (getContext() == null) {
             return;
         }
-        float f = this.windowInsetsStateHolder.getInsets(2).d / AndroidUtilities.density;
+        float f = this.windowInsetsStateHolder.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom / AndroidUtilities.density;
         float width = ((view.getWidth() / 2.0f) + (this.contentView.getWidth() - (view.getX() + view.getWidth()))) / AndroidUtilities.density;
         HintView2 hintView2 = new HintView2(getContext(), 3);
         this.bottomSuggestHintView = hintView2;
@@ -52127,7 +52245,7 @@ public static void m1(org.telegram.ui.ChatActivity p0, org.telegram.messenger.br
         if (getContext() == null) {
             return;
         }
-        float f = this.windowInsetsStateHolder.getInsets(2).d / AndroidUtilities.density;
+        float f = this.windowInsetsStateHolder.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom / AndroidUtilities.density;
         float width = ((view.getWidth() / 2.0f) + (this.contentView.getWidth() - (view.getX() + view.getWidth()))) / AndroidUtilities.density;
         HintView2 hintView2 = new HintView2(getContext(), 3);
         this.bottomGiftHintView = hintView2;
@@ -52167,79 +52285,7 @@ public static void E8(org.telegram.ui.Cells.CheckBoxCell p0, java.util.concurren
 
 
     public void lambda$openSearchWithUser$415(TLRPC.User user) {
-        boolean z;
-        HintView2 hintView2 = this.savedMessagesHint;
-        byte b = 1;
-        if (hintView2 == null || !hintView2.shown()) {
-            z = false;
-        } else {
-            this.savedMessagesHint.hide();
-            z = true;
-        }
-        HintView2 hintView22 = this.savedMessagesSearchHint;
-        if (hintView22 != null && hintView22.shown()) {
-            this.savedMessagesSearchHint.hide();
-            z = true;
-        }
-        if (z) {
-            AndroidUtilities.runOnUIThread(new sh0(this, user, b), 200L);
-            return;
-        }
-        if (!this.actionBar.isSearchFieldVisible()) {
-            this.animatorSearchFieldVisibility.a(true, true);
-            ActionBarMenuItem actionBarMenuItem = this.headerItem;
-            if (actionBarMenuItem != null) {
-                actionBarMenuItem.setVisibility(8);
-            }
-            ActionBarMenu.LazyItem lazyItem = this.attachItem;
-            if (lazyItem != null) {
-                lazyItem.setVisibility(8);
-            }
-            ComposeDrawable composeDrawable = this.otherIcon;
-            if (composeDrawable != null) {
-                composeDrawable.setIconVisible(false);
-            }
-            ActionBarMenuItem actionBarMenuItem2 = this.searchItem;
-            if (actionBarMenuItem2 != null) {
-                actionBarMenuItem2.setVisibility(0);
-            }
-            ActionBarMenuItem actionBarMenuItem3 = this.searchIconItem;
-            if (actionBarMenuItem3 != null && this.showSearchAsIcon) {
-                actionBarMenuItem3.setVisibility(8);
-            }
-            ActionBarMenu.LazyItem lazyItem2 = this.audioCallIconItem;
-            if (lazyItem2 != null && this.showAudioCallAsIcon) {
-                lazyItem2.setVisibility(8);
-            }
-            ActionBarMenuItem actionBarMenuItem4 = this.topicCreateItem;
-            if (actionBarMenuItem4 != null) {
-                actionBarMenuItem4.setVisibility(8);
-            }
-            ActionBarMenuItem actionBarMenuItem5 = this.topicsPanelItem;
-            if (actionBarMenuItem5 != null) {
-                actionBarMenuItem5.setVisibility(8);
-            }
-            this.searchItemVisible = true;
-            updateSearchButtons(0, 0, -1);
-            updateBottomOverlay();
-            ImageView imageView = this.searchCalendarButton;
-            if (imageView != null) {
-                imageView.setVisibility(8);
-            }
-            ImageView imageView2 = this.searchUserButton;
-            if (imageView2 != null) {
-                imageView2.setVisibility(8);
-            }
-        }
-        ActionBarMenuItem actionBarMenuItem6 = this.searchItem;
-        if (actionBarMenuItem6 != null) {
-            this.preventReopenSearchWithText = true;
-            this.openSearchKeyboard = false;
-            actionBarMenuItem6.openSearch(false);
-            this.preventReopenSearchWithText = false;
-        }
-        searchUserMessages(user, null);
-        updatePinnedMessageView(true);
+        openSearchWithUser(user);
     }
 
 
@@ -52312,22 +52358,20 @@ public static void u(org.telegram.ui.ChatActivity p0, java.lang.String p1, andro
 
 
     public /* synthetic */ void lambda$didLongPressUsername$485(Browser.Progress progress, TLObject tLObject, Utilities.Callback2 callback2, boolean z) {
-        TLObject tLObject2;
         progress.end();
+        TLObject resolved = null;
         if (tLObject instanceof TLRPC.TL_contacts_resolvedPeer) {
-            TLRPC.TL_contacts_resolvedPeer tL_contacts_resolvedPeer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
-            getMessagesController().putUsers(tL_contacts_resolvedPeer.users, false);
-            getMessagesController().putChats(tL_contacts_resolvedPeer.chats, false);
-            long peerDialogId = DialogObject.getPeerDialogId(tL_contacts_resolvedPeer.peer);
+            TLRPC.TL_contacts_resolvedPeer peer = (TLRPC.TL_contacts_resolvedPeer) tLObject;
+            getMessagesController().putUsers(peer.users, false);
+            getMessagesController().putChats(peer.chats, false);
+            long peerDialogId = DialogObject.getPeerDialogId(peer.peer);
             if (peerDialogId >= 0) {
-                tLObject2 = getMessagesController().getUser(Long.valueOf(peerDialogId));
+                resolved = getMessagesController().getUser(Long.valueOf(peerDialogId));
             } else if (peerDialogId < 0) {
-                tLObject2 = getMessagesController().getChat(Long.valueOf(-peerDialogId));
+                resolved = getMessagesController().getChat(Long.valueOf(-peerDialogId));
             }
-            callback2.run(tLObject2, Boolean.valueOf(z));
         }
-        tLObject2 = null;
-        callback2.run(tLObject2, Boolean.valueOf(z));
+        callback2.run(resolved, Boolean.valueOf(z));
     }
 
 
@@ -52339,7 +52383,8 @@ public static void u(org.telegram.ui.ChatActivity p0, java.lang.String p1, andro
 
 
     public /* synthetic */ void lambda$updatePinnedMessageView$260(String str, View view) {
-        GroupCallSheet.show(getContext(), this.currentAccount, 0L, Uri.parse(str).getPathSegments().get(r7.getPathSegments().size() - 1), (Browser.Progress) null);
+        List<String> pathSegments = Uri.parse(str).getPathSegments();
+        GroupCallSheet.show(getContext(), this.currentAccount, 0L, pathSegments.get(pathSegments.size() - 1), (Browser.Progress) null);
     }
 
 

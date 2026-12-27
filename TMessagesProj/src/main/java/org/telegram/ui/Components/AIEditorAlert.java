@@ -101,7 +101,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import android.os.SystemClock;
 import android.view.KeyEvent;
-import org.telegram.ui.Opexgram.p7;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
@@ -407,10 +406,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, dp(6 + 48 + 12));
         recyclerListView.setClipToPadding(false);
         recyclerListView.setSections();
-        recyclerListView.setOnItemClickListener((view, position) -> {
-            final UItem item = adapter.getItem(position - 1);
-            if (item == null) return;
-        });
+        recyclerListView.setOnItemClickListener(this::lambda$new$14);
 
         takeTranslationIntoAccount = true;
         final DefaultItemAnimator itemAnimator = new DefaultItemAnimator() {
@@ -2542,12 +2538,8 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             progress.init();
             final TL_aicompose.deleteTone req = new TL_aicompose.deleteTone();
             req.tone = TL_aicompose.InputAiComposeTone.from(editing);
-            ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (bool, err) -> {
-                progress.end();
-                dialog.dismiss();
-                dismiss();
-                MessagesController.getInstance(currentAccount).getTonesController().remove(editing);
-            });
+            ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread,
+                (bool, err) -> o0(this, progress, dialog, bool, err));
         }
 
 
@@ -2647,20 +2639,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, dp(6 + 48 + 12));
             recyclerListView.setClipToPadding(false);
             recyclerListView.setSections();
-            recyclerListView.setOnItemClickListener((view, position) -> {
-                final UItem item = adapter.getItem(position - 1);
-                if (item == null) return;
-
-                if (item.id == 1) {
-                    new AlertDialog.Builder(getContext(), resourcesProvider)
-                        .setTitle(getString(R.string.AIEditorDeleteStyle))
-                        .setMessage(getString(R.string.AIEditorDeleteStyleText))
-                        .setNegativeButton(getString(R.string.Cancel), null)
-                        .setPositiveButton(getString(R.string.Delete), this::onDeleteToneConfirmed)
-                        .makeRed(AlertDialog.BUTTON_POSITIVE)
-                        .show();
-                }
-            });
+            recyclerListView.setOnItemClickListener((view, position) -> lambda$new$5(resourcesProvider, view, position));
 
             ignoreTouchActionBar = false;
             headerMoveTop = dp(12);
@@ -2701,64 +2680,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
 
             button = new ButtonWithCounterView(context, resourcesProvider).setRound();
             button.setText(getString(R.string.AIEditorStyleCreate));
-            button.setOnClickListener(v -> {
-                if (button.isLoading()) return;
-                if (!button.isEnabled()) {
-                    if (emoji_id == null) {
-                        openIconDialog();
-                    }
-                    return;
-                }
-
-                button.setLoading(true);
-                if (editing != null) {
-                    final TL_aicompose.updateTone req = new TL_aicompose.updateTone();
-                    req.flags |= TLObject.FLAG_0;
-                    req.display_author = checkbox.isChecked();
-                    req.tone = TL_aicompose.InputAiComposeTone.from(editing);
-                    req.flags |= TLObject.FLAG_1;
-                    req.emoji_id = emoji_id;
-                    req.flags |= TLObject.FLAG_2;
-                    req.title = titleCell.getText().toString();
-                    req.flags |= TLObject.FLAG_3;
-                    req.prompt = promptCell.getText().toString();
-                    ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (tone, err) -> {
-                        button.setLoading(false);
-                        if (tone != null) {
-                            if (onToneEdited != null) {
-                                onToneEdited.run(tone);
-                            }
-                            dismiss();
-                        } else if (err != null) {
-                            BulletinFactory.of(bulletinContainer, resourcesProvider)
-                                .showForError(err);
-                        }
-                    });
-
-                } else {
-                    final TL_aicompose.createTone req = new TL_aicompose.createTone();
-                    req.display_author = checkbox.isChecked();
-                    req.emoji_id = emoji_id;
-                    req.title = titleCell.getText().toString();
-                    req.prompt = promptCell.getText().toString();
-                    ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (tone, err) -> {
-                        button.setLoading(false);
-                        if (tone != null) {
-                            dismiss();
-                            if (onToneCreated != null) {
-                                onToneCreated.run(tone);
-                            }
-                        } else if (err != null) {
-                            if ("TONES_SAVED_TOO_MANY".equalsIgnoreCase(err.text)) {
-                                showStylesLimitToast(BulletinFactory.of(bulletinContainer, resourcesProvider), currentAccount);
-                            } else {
-                                BulletinFactory.of(bulletinContainer, resourcesProvider)
-                                    .showForError(err);
-                            }
-                        }
-                    });
-                }
-            });
+            button.setOnClickListener(view -> lambda$new$8(resourcesProvider, view));
             buttonContainer.addView(button, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.FILL));
             updateButton();
 
@@ -2922,82 +2844,88 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
                 FileLog.e(e);
             }
         }
-            public /* synthetic */ void lambda$new$8(final Theme.ResourcesProvider resourcesProvider, View view) {
-            if (this.button.isLoading()) {
-                return;
+
+        public void lambda$new$5(Theme.ResourcesProvider resourcesProvider, View view, int position) {
+            final UItem item = adapter.getItem(position - 1);
+            if (item == null) return;
+
+            if (item.id == 1) {
+                new AlertDialog.Builder(getContext(), resourcesProvider)
+                    .setTitle(getString(R.string.AIEditorDeleteStyle))
+                    .setMessage(getString(R.string.AIEditorDeleteStyleText))
+                    .setNegativeButton(getString(R.string.Cancel), null)
+                    .setPositiveButton(getString(R.string.Delete), this::onDeleteToneConfirmed)
+                    .makeRed(AlertDialog.BUTTON_POSITIVE)
+                    .show();
             }
-            if (!this.button.isEnabled()) {
-                if (this.emoji_id == null) {
-                    openIconDialog();
-                    return;
-                }
-                return;
-            }
-            this.button.setLoading(true);
-            if (this.editing == null) {
-                TL_aicompose.createTone createtone = new TL_aicompose.createTone();
-                createtone.display_author = this.checkbox.isChecked();
-                createtone.emoji_id = this.emoji_id.longValue();
-                createtone.title = this.titleCell.getText().toString();
-                createtone.prompt = this.promptCell.getText().toString();
-                final byte b = 1;
-                final AIEditorAlert.CreateAiStyleAlert self$2 = this;
-                ConnectionsManager.getInstance(this.currentAccount).sendRequestTyped(createtone, new p7((byte) 0), new Utilities.Callback2() { // from class: h0
-
-
-                    @Override // org.telegram.messenger.Utilities.Callback2
-                    public final void run(Object obj, Object obj2) {
-                        byte b2 = b;
-                        Theme.ResourcesProvider resourcesProvider2 = resourcesProvider;
-                        AIEditorAlert.CreateAiStyleAlert createAiStyleAlert = self$2;
-                        TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-                        TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                        switch (b2) {
-                            case 0:
-                                createAiStyleAlert.lambda$new$6(resourcesProvider2, aiComposeTone, tL_error);
-                                break;
-                            default:
-                                createAiStyleAlert.lambda$new$7(resourcesProvider2, aiComposeTone, tL_error);
-                                break;
-                        }
-                    }
-                });
-                return;
-            }
-            TL_aicompose.updateTone updatetone = new TL_aicompose.updateTone();
-            updatetone.flags |= 1;
-            updatetone.display_author = this.checkbox.isChecked();
-            updatetone.tone = TL_aicompose.InputAiComposeTone.from(this.editing);
-            updatetone.flags |= 2;
-            updatetone.emoji_id = this.emoji_id.longValue();
-            updatetone.flags |= 4;
-            updatetone.title = this.titleCell.getText().toString();
-            updatetone.flags |= 8;
-            updatetone.prompt = this.promptCell.getText().toString();
-            final byte b2 = 0;
-            final AIEditorAlert.CreateAiStyleAlert self$1 = this;
-            ConnectionsManager.getInstance(this.currentAccount).sendRequestTyped(updatetone, new p7((byte) 0), new Utilities.Callback2() { // from class: h0
-
-
-                @Override // org.telegram.messenger.Utilities.Callback2
-                public final void run(Object obj, Object obj2) {
-                    byte b22 = b2;
-                    Theme.ResourcesProvider resourcesProvider2 = resourcesProvider;
-                    AIEditorAlert.CreateAiStyleAlert createAiStyleAlert = self$1;
-                    TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
-                    TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                    switch (b22) {
-                        case 0:
-                            createAiStyleAlert.lambda$new$6(resourcesProvider2, aiComposeTone, tL_error);
-                            break;
-                        default:
-                            createAiStyleAlert.lambda$new$7(resourcesProvider2, aiComposeTone, tL_error);
-                            break;
-                    }
-                }
-            });
         }
 
+        public void lambda$new$8(Theme.ResourcesProvider resourcesProvider, View view) {
+            if (button.isLoading()) return;
+            if (!button.isEnabled()) {
+                if (emoji_id == null) {
+                    openIconDialog();
+                }
+                return;
+            }
+
+            button.setLoading(true);
+            if (editing != null) {
+                final TL_aicompose.updateTone req = new TL_aicompose.updateTone();
+                req.flags |= TLObject.FLAG_0;
+                req.display_author = checkbox.isChecked();
+                req.tone = TL_aicompose.InputAiComposeTone.from(editing);
+                req.flags |= TLObject.FLAG_1;
+                req.emoji_id = emoji_id;
+                req.flags |= TLObject.FLAG_2;
+                req.title = titleCell.getText().toString();
+                req.flags |= TLObject.FLAG_3;
+                req.prompt = promptCell.getText().toString();
+                ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread,
+                    (tone, err) -> onToneEdited(resourcesProvider, tone, err));
+
+            } else {
+                final TL_aicompose.createTone req = new TL_aicompose.createTone();
+                req.display_author = checkbox.isChecked();
+                req.emoji_id = emoji_id;
+                req.title = titleCell.getText().toString();
+                req.prompt = promptCell.getText().toString();
+                ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread,
+                    (tone, err) -> onToneCreated(resourcesProvider, tone, err));
+            }
+        }
+
+        public static void o0(CreateAiStyleAlert owner, Browser.Progress progress, AlertDialog dialog, TLRPC.Bool result, TLRPC.TL_error error) {
+            owner.lambda$new$3(progress, dialog, result, error);
+        }
+
+        private void onToneEdited(Theme.ResourcesProvider resourcesProvider, TL_aicompose.AiComposeTone tone, TLRPC.TL_error error) {
+            button.setLoading(false);
+            if (tone != null) {
+                if (onToneEdited != null) {
+                    onToneEdited.run(tone);
+                }
+                dismiss();
+            } else if (error != null) {
+                BulletinFactory.of(bulletinContainer, resourcesProvider).showForError(error);
+            }
+        }
+
+        private void onToneCreated(Theme.ResourcesProvider resourcesProvider, TL_aicompose.AiComposeTone tone, TLRPC.TL_error error) {
+            button.setLoading(false);
+            if (tone != null) {
+                dismiss();
+                if (onToneCreated != null) {
+                    onToneCreated.run(tone);
+                }
+            } else if (error != null) {
+                if ("TONES_SAVED_TOO_MANY".equalsIgnoreCase(error.text)) {
+                    showStylesLimitToast(BulletinFactory.of(bulletinContainer, resourcesProvider), currentAccount);
+                } else {
+                    BulletinFactory.of(bulletinContainer, resourcesProvider).showForError(error);
+                }
+            }
+        }
 
         public /* synthetic */ void lambda$new$3(Browser.Progress progress, AlertDialog alertDialog, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
             progress.end();
@@ -3007,9 +2935,13 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
         }
 
 
-}
+    }
 
     public static class AiStyleAlert extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
+
+        public void lambda$new$1(View view, int position) {
+            adapter.getItem(position - 1);
+        }
 
         public final TL_aicompose.AiComposeTone tone;
         private final AiTonesController tonesController;
@@ -3078,10 +3010,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
             recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, dp(6 + 48 + 12));
             recyclerListView.setClipToPadding(false);
             recyclerListView.setSections();
-            recyclerListView.setOnItemClickListener((view, position) -> {
-                final UItem item = adapter.getItem(position - 1);
-                if (item == null) return;
-            });
+            recyclerListView.setOnItemClickListener(this::lambda$new$1);
 
             ignoreTouchActionBar = false;
             headerMoveTop = dp(36);
@@ -3418,11 +3347,6 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
     }
 
 
-            public /* synthetic */ void lambda$new$1(View view) {
-            openIconDialog();
-        }
-
-
         public /* synthetic */ void lambda$selectStyle$23() {
         AndroidUtilities.showKeyboard(this.promptCell.editText);
     }
@@ -3453,8 +3377,8 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
     }
 
 
-        public /* synthetic */ void lambda$new$14(View view, int i) {
-        this.adapter.getItem(i - 1);
+    public void lambda$new$14(View view, int position) {
+        adapter.getItem(position - 1);
     }
 
 

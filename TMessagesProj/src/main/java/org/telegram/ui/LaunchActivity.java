@@ -10660,7 +10660,7 @@ public static void g0(org.telegram.ui.LaunchActivity p0, org.telegram.messenger.
 
 
 public static void B(android.os.Bundle p0, java.lang.String p1, org.telegram.tgnet.TLObject p2, org.telegram.tgnet.TLRPC.TL_error p3, org.telegram.tgnet.tl.TL_account.sendConfirmPhoneCode p4, org.telegram.ui.ActionBar.AlertDialog p5, org.telegram.ui.LaunchActivity p6) {
-        p0.lambda$handleIntent$11(p1, p2, p3, p4, p5, p6);
+        p6.lambda$handleIntent$11(p5, p3, p1, p0, p2, p4);
     }
 
 
@@ -10676,6 +10676,31 @@ public static void B(android.os.Bundle p0, java.lang.String p1, org.telegram.tgn
         } else {
             AlertsCreator.processError(this.currentAccount, tL_error, getActionBarLayout().getLastFragment(), sendconfirmphonecode, new Object[0]);
         }
+    }
+
+    public /* synthetic */ void lambda$handleIntent$17(int[] intentAccount, LocationController.SharingLocationInfo info) {
+        MessageObject messageObject = info.messageObject;
+        intentAccount[0] = messageObject.currentAccount;
+        switchToAccount(intentAccount[0], true);
+
+        LocationActivity locationActivity = new LocationActivity(2);
+        locationActivity.setMessageObject(messageObject);
+        final long dialogId = messageObject.getDialogId();
+        locationActivity.setDelegate((location, live, notify, scheduleDate, payStars) ->
+                SendMessagesHelper.getInstance(intentAccount[0]).sendMessage(
+                        SendMessagesHelper.SendMessageParams.of(location, dialogId, null, null, null, null, notify, scheduleDate, 0)));
+        presentFragment(locationActivity);
+    }
+
+    public static /* synthetic */ void lambda$runLinkRequest$62(Runnable callback, PaymentFormActivity.InvoiceStatus status) {
+        if (status == PaymentFormActivity.InvoiceStatus.PAID) {
+            callback.run();
+        }
+    }
+
+    public /* synthetic */ void lambda$showLanguageAlertInternal$178(LocaleController.LocaleInfo[] selectedLanguage, AlertDialog dialog, int which) {
+        LocaleController.getInstance().applyLanguage(selectedLanguage[0], true, false, currentAccount);
+        rebuildAllFragments(true);
     }
 
     public static void Y(java.lang.Runnable p0, org.telegram.ui.PaymentFormActivity.InvoiceStatus p1) {

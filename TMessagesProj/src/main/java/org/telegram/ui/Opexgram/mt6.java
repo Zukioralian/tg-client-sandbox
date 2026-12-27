@@ -1,4 +1,5 @@
 package org.telegram.ui.Opexgram;
+import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.security.MessageDigest;
@@ -26,7 +27,7 @@ public final class mt6 {
         return j;
     }
 
-    public final long b(ys1 ys1Var, boolean z, boolean z2, int i) {
+    public final long b(ys1 ys1Var, boolean z, boolean z2, int i) throws IOException {
         int i2;
         byte[] bArr = (byte[]) this.c;
         if (!this.b) {

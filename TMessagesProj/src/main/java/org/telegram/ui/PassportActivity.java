@@ -8383,12 +8383,7 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
                     arrayList2.add(LocaleController.getString(R.string.PassportAddPassportRegistration));
                 }
             }
-            builder2.setItems((CharSequence[]) arrayList2.toArray(new CharSequence[0]), new DialogInterface.OnClickListener() { // from class: ws4
-                @Override // android.content.DialogInterface.OnClickListener
-                public final void onClick(DialogInterface dialogInterface, int i3) {
-                    this.lambda$addField$61(tL_secureRequiredType, arrayList, z, dialogInterface, i3);
-                }
-            });
+                    builder2.setItems((CharSequence[]) arrayList2.toArray(new CharSequence[0]), (dialogInterface, which) -> openTypeActivity(tL_secureRequiredType, (TLRPC.TL_secureRequiredType) arrayList.get(which), arrayList, z));
             showDialog(builder2.create());
             return;
         }
@@ -8448,10 +8443,6 @@ public static void d(org.telegram.ui.PassportActivity.PhoneConfirmationView p0, 
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.PassportActivity.lambda$openAddDocumentAlert$23(java.util.ArrayList, android.content.DialogInterface, int):void");
     }
 
-
-        public /* synthetic */ void lambda$addField$61(TLRPC.TL_secureRequiredType tL_secureRequiredType, ArrayList arrayList, boolean z, DialogInterface dialogInterface, int i) {
-        openTypeActivity(tL_secureRequiredType, (TLRPC.TL_secureRequiredType) arrayList.get(i), arrayList, z);
-    }
 
 
         public /* synthetic */ void lambda$loadPasswordInfo$3(TLObject tLObject) {
@@ -8668,7 +8659,7 @@ public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p
             if (loadBitmap != null && (scaleAndSaveImage = ImageLoader.scaleAndSaveImage(loadBitmap, 2048.0f, 2048.0f, 89, false, 320, 320)) != null) {
                 TLRPC.TL_secureFile tL_secureFile = new TLRPC.TL_secureFile();
                 tL_secureFile.dc_id = (int) scaleAndSaveImage.location.volume_id;
-                tL_secureFile.id = r0.local_id;
+                tL_secureFile.id = scaleAndSaveImage.location.local_id;
                 tL_secureFile.date = (int) (System.currentTimeMillis() / 1000);
                 SecureDocument saveFile = this.delegate.saveFile(tL_secureFile);
                 saveFile.type = i;
@@ -8681,13 +8672,12 @@ public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p
                                 AndroidUtilities.runOnUIThread(new os4(this, recognize, b));
                                 z2 = true;
                             } catch (Throwable th) {
-                                th = th;
                                 z2 = true;
                                 FileLog.e(th);
                             }
                         }
-                    } catch (Throwable th2) {
-                        th = th2;
+                    } catch (Throwable th) {
+                        FileLog.e(th);
                     }
                 }
             }

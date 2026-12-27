@@ -16,16 +16,23 @@ public abstract class x41 {
         }
     }
 
-    public abstract Object a(Object obj);
+    // Only the HashMap branch of the merged DEX class implements the cache contract.
+    public abstract static class Cache extends x41 {
+        protected Cache() {
+            super((byte) 2);
+        }
 
-    public final Object b(Object obj) {
-        synchronized (((HashMap) this.a)) {
-            if (((HashMap) this.a).containsKey(obj)) {
-                return ((HashMap) this.a).get(obj);
+        public abstract Object a(Object obj);
+
+        public final Object b(Object obj) {
+            synchronized (((HashMap) this.a)) {
+                if (((HashMap) this.a).containsKey(obj)) {
+                    return ((HashMap) this.a).get(obj);
+                }
+                Object a = a(obj);
+                ((HashMap) this.a).put(obj, a);
+                return a;
             }
-            Object a = a(obj);
-            ((HashMap) this.a).put(obj, a);
-            return a;
         }
     }
 

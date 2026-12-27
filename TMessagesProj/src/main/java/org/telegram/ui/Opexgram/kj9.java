@@ -12,7 +12,7 @@ public abstract class kj9 {
         while (true) {
             String[] strArr = a;
             if (i >= 10) {
-                return;
+                break;
             }
             b.put(strArr[i], Integer.valueOf(i));
             i++;

@@ -282,10 +282,7 @@ public class CameraScanActivity extends BaseFragment {
         super();
         currentType = type;
         if (isQr()) {
-            Utilities.globalQueue.postRunnable(() -> {
-                qrReader = new QRCodeReader();
-                visionQrReader = new BarcodeDetector.Builder(ApplicationLoader.applicationContext).setBarcodeFormats(Barcode.QR_CODE).build();
-            });
+            Utilities.globalQueue.postRunnable(new m80(this, (byte) 7));
         }
 
         switch (SharedConfig.getDevicePerformanceClass()) {
@@ -1515,11 +1512,11 @@ public class CameraScanActivity extends BaseFragment {
     }
 
 
-        public void lambda$new$0() {
-            super.lambda$new$0();
-            this.val$actionBarLayout[0] = null;
-            this.val$cameraDelegate.onDismiss();
-        }
+    public void lambda$new$0() {
+        qrReader = new QRCodeReader();
+        visionQrReader = new BarcodeDetector.Builder(ApplicationLoader.applicationContext)
+                .setBarcodeFormats(Barcode.QR_CODE).build();
+    }
 
 
     public /* synthetic */ void lambda$processShot$17() {
