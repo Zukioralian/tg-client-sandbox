@@ -583,25 +583,31 @@ public class DialogsBotsAdapter extends UniversalAdapter {
             final TL_bots.getPopularAppBots req = new TL_bots.getPopularAppBots();
             req.limit = 20;
             req.offset = lastOffset == null ? "" : lastOffset;
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                if (res instanceof TL_bots.popularAppBots) {
-                    TL_bots.popularAppBots r = (TL_bots.popularAppBots) res;
-                    MessagesController.getInstance(currentAccount).putUsers(r.users, false);
-                    MessagesStorage.getInstance(currentAccount).putUsersAndChats(r.users, null, false, true);
-                    bots.addAll(r.users);
-                    lastOffset = r.next_offset;
-                    endReached = lastOffset == null;
-                    cacheTime = System.currentTimeMillis();
-                    saveCache();
-                    loading = false;
-                    whenUpdated.run();
-                } else {
-                    lastOffset = null;
-                    endReached = true;
-                    loading = false;
-                    whenUpdated.run();
-                }
-            }));
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> e(this, res)));
+        }
+
+        public static void e(PopularBots bots, TLObject res) {
+            bots.applyPopularBots(res);
+        }
+
+        private void applyPopularBots(TLObject res) {
+            if (res instanceof TL_bots.popularAppBots) {
+                TL_bots.popularAppBots r = (TL_bots.popularAppBots) res;
+                MessagesController.getInstance(currentAccount).putUsers(r.users, false);
+                MessagesStorage.getInstance(currentAccount).putUsersAndChats(r.users, null, false, true);
+                bots.addAll(r.users);
+                lastOffset = r.next_offset;
+                endReached = lastOffset == null;
+                cacheTime = System.currentTimeMillis();
+                saveCache();
+                loading = false;
+                whenUpdated.run();
+            } else {
+                lastOffset = null;
+                endReached = true;
+                loading = false;
+                whenUpdated.run();
+            }
         }
     }
 

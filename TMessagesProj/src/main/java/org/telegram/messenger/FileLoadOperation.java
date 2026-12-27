@@ -781,24 +781,30 @@ public class FileLoadOperation {
     protected long[] getDownloadedLengthFromOffset(final long offset, final long length) {
         final CountDownLatch countDownLatch = new CountDownLatch(1);
         final long[] result = new long[2];
-        Utilities.stageQueue.postRunnable(() -> {
-            try {
-                result[0] = getDownloadedLengthFromOffsetInternal(notLoadedBytesRanges, offset, length);
-            } catch (Throwable e) {
-                FileLog.e(e);
-                result[0] = 0;
-            }
-            if (state == stateFinished) {
-                result[1] = 1;
-            }
-            countDownLatch.countDown();
-        });
+        Utilities.stageQueue.postRunnable(() -> fillDownloadedLength(result, offset, length, countDownLatch));
         try {
             countDownLatch.await();
         } catch (Exception ignore) {
 
         }
         return result;
+    }
+
+    public static void z(FileLoadOperation operation, long[] result, long offset, long length, CountDownLatch countDownLatch) {
+        operation.fillDownloadedLength(result, offset, length, countDownLatch);
+    }
+
+    private void fillDownloadedLength(long[] result, long offset, long length, CountDownLatch countDownLatch) {
+        try {
+            result[0] = getDownloadedLengthFromOffsetInternal(notLoadedBytesRanges, offset, length);
+        } catch (Throwable e) {
+            FileLog.e(e);
+            result[0] = 0;
+        }
+        if (state == stateFinished) {
+            result[1] = 1;
+        }
+        countDownLatch.countDown();
     }
 
     public String getFileName() {

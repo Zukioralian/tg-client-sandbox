@@ -359,10 +359,12 @@ public final class DictationLid {
 
     /** How much speech {@code pcm} holds (ms, pauses cut out as below, capped at 30 s); no model needed. On the main thread. */
     public static void measureSpeech(byte[] pcm, Utilities.Callback<Integer> result) {
-        executor.execute(() -> {
-            final int ms = Math.min(speechOnly(pcm).length, MAX_SPEECH_BYTES) / 32;
-            AndroidUtilities.runOnUIThread(() -> result.run(ms));
-        });
+        executor.execute(() -> g(pcm, result));
+    }
+
+    public static void g(byte[] pcm, Utilities.Callback<Integer> result) {
+        final int ms = Math.min(speechOnly(pcm).length, MAX_SPEECH_BYTES) / 32;
+        AndroidUtilities.runOnUIThread(() -> result.run(ms));
     }
 
     /** 30 ms frames louder than the mic's own noise floor (+12 dB, at least −55 dBFS), plus 200 ms around them. */

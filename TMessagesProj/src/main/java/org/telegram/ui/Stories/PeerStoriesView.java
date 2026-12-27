@@ -5859,13 +5859,7 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                 subtitleView[0].setAlpha(0f);
                 subtitleView[0].setTranslationY(-AndroidUtilities.dp(4));
                 subtitleAnimator = ValueAnimator.ofFloat(0, 1);
-                subtitleAnimator.addUpdateListener(anm -> {
-                    float t = (float) anm.getAnimatedValue();
-                    subtitleView[0].setAlpha(t);
-                    subtitleView[0].setTranslationY((1f - t) * -AndroidUtilities.dp(4));
-                    subtitleView[1].setAlpha(1f - t);
-                    subtitleView[1].setTranslationY(t * AndroidUtilities.dp(4));
-                });
+                subtitleAnimator.addUpdateListener(this::lambda$setSubtitle$0);
                 subtitleAnimator.addListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationEnd(Animator animation) {
@@ -5884,6 +5878,18 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                 subtitleView[1].setVisibility(View.GONE);
                 subtitleView[1].setAlpha(0f);
             }
+        }
+
+        public static void a(PeerHeaderView view, ValueAnimator animation) {
+            view.lambda$setSubtitle$0(animation);
+        }
+
+        private void lambda$setSubtitle$0(ValueAnimator animation) {
+            float t = (float) animation.getAnimatedValue();
+            subtitleView[0].setAlpha(t);
+            subtitleView[0].setTranslationY((1f - t) * -AndroidUtilities.dp(4));
+            subtitleView[1].setAlpha(1f - t);
+            subtitleView[1].setTranslationY(t * AndroidUtilities.dp(4));
         }
 
         @Override
@@ -7498,20 +7504,27 @@ public class PeerStoriesView extends SizeNotifierFrameLayout implements Notifica
                 builder.setTitle(getString(R.string.DiscardVoiceMessageTitle));
                 builder.setMessage(getString(R.string.DiscardVoiceMessageDescription));
             }
-            builder.setPositiveButton(getString(R.string.DiscardVoiceMessageAction), (dialog, which) -> {
-                if (chatActivityEnterView != null) {
-                    if (forceCloseOnDiscard) {
-                        storyViewer.close(true);
-                    } else {
-                        chatActivityEnterView.cancelRecordingAudioVideo();
-                    }
-                }
-            });
+            builder.setPositiveButton(getString(R.string.DiscardVoiceMessageAction),
+                (dialog, which) -> lambda$checkRecordLocked$58(forceCloseOnDiscard, dialog, which));
             builder.setNegativeButton(getString(R.string.Continue), null);
             delegate.showDialog(builder.create());
             return true;
         }
         return false;
+    }
+
+    public static void s0(PeerStoriesView view, boolean forceCloseOnDiscard, AlertDialog dialog, int which) {
+        view.lambda$checkRecordLocked$58(forceCloseOnDiscard, dialog, which);
+    }
+
+    private void lambda$checkRecordLocked$58(boolean forceCloseOnDiscard, AlertDialog dialog, int which) {
+        if (chatActivityEnterView != null) {
+            if (forceCloseOnDiscard) {
+                storyViewer.close(true);
+            } else {
+                chatActivityEnterView.cancelRecordingAudioVideo();
+            }
+        }
     }
 
     private ValueAnimator outAnimator;

@@ -461,24 +461,7 @@ public class BusinessRecipientsHelper {
         fragment.allowSelf = false;
         fragment.allowBots = bot;
         fragment.doNotNewChats = !include && doNotExcludeNewChats;
-        fragment.setDelegate((ids, flags) -> {
-            if (include) {
-                includeFlags = flags;
-                alwaysShow.clear();
-                alwaysShow.addAll(ids);
-                for (int a = 0; a < alwaysShow.size(); a++) {
-                    neverShow.remove(alwaysShow.get(a));
-                }
-            } else {
-                excludeFlags = flags;
-                neverShow.clear();
-                neverShow.addAll(ids);
-                for (int a = 0; a < neverShow.size(); a++) {
-                    alwaysShow.remove(neverShow.get(a));
-                }
-            }
-            update.run();
-        });
+        fragment.setDelegate((ids, flags) -> onChatsSelected(include, ids, flags));
         if (this.fragment != null) {
             this.fragment.presentFragment(fragment);
         } else {
@@ -489,6 +472,29 @@ public class BusinessRecipientsHelper {
             bottomSheetParams.allowNestedScroll = false;
             lastFragment.showAsSheet(fragment, bottomSheetParams);
         }
+    }
+
+    private void onChatsSelected(boolean include, ArrayList<Long> ids, int flags) {
+        if (include) {
+            includeFlags = flags;
+            alwaysShow.clear();
+            alwaysShow.addAll(ids);
+            for (int a = 0; a < alwaysShow.size(); a++) {
+                neverShow.remove(alwaysShow.get(a));
+            }
+        } else {
+            excludeFlags = flags;
+            neverShow.clear();
+            neverShow.addAll(ids);
+            for (int a = 0; a < neverShow.size(); a++) {
+                alwaysShow.remove(neverShow.get(a));
+            }
+        }
+        update.run();
+    }
+
+    public static void b(BusinessRecipientsHelper helper, boolean include, ArrayList<Long> ids, int flags) {
+        helper.onChatsSelected(include, ids, flags);
     }
 
 }

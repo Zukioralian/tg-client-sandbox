@@ -377,12 +377,7 @@ public class CodeHighlighting {
         SERVICE.request(
                 result.toString(),
                 normalized,
-                answer ->
-                        AndroidUtilities.runOnUIThread(
-                                () -> {
-                                    apply(result, 0, result.length(), answer.tokens);
-                                    whenDone.run(result);
-                                }));
+                answer -> AndroidUtilities.runOnUIThread(() -> g(result, whenDone, answer)));
     }
 
     /**
@@ -397,12 +392,18 @@ public class CodeHighlighting {
         SERVICE.request(
                 masked,
                 normalized,
-                answer ->
-                        AndroidUtilities.runOnUIThread(
-                                () -> {
-                                    apply(text, 0, text.length(), answer.tokens);
-                                    if (whenDone != null) whenDone.run();
-                                }));
+                answer -> AndroidUtilities.runOnUIThread(() -> d(text, whenDone, answer)));
+    }
+
+    public static void d(Spannable text, Runnable whenDone, PrismaHighlightingService.Result result) {
+        apply(text, 0, text.length(), result.tokens);
+        if (whenDone != null) whenDone.run();
+    }
+
+    public static void g(SpannableString text, Utilities.Callback<SpannableString> whenDone,
+                         PrismaHighlightingService.Result result) {
+        apply(text, 0, text.length(), result.tokens);
+        whenDone.run(text);
     }
 
         public static void prepare() {

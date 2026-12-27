@@ -7928,18 +7928,24 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         TLRPC.TL_messages_unpinAllMessages req = new TLRPC.TL_messages_unpinAllMessages();
         req.peer = getInputPeer(chat != null ? -chat.id : user.id);
-        getConnectionsManager().sendRequest(req, (response, error) -> {
-            if (response != null) {
-                TLRPC.TL_messages_affectedHistory res = (TLRPC.TL_messages_affectedHistory) response;
-                if (ChatObject.isChannel(chat)) {
-                    processNewChannelDifferenceParams(res.pts, res.pts_count, chat.id);
-                } else {
-                    processNewDifferenceParams(-1, res.pts, -1, res.pts_count);
-                }
-                ArrayList<Integer> ids = new ArrayList<>();
-                getMessagesStorage().updatePinnedMessages(chat != null ? -chat.id : user.id, null, false, 0, 0, false, null);
+        getConnectionsManager().sendRequest(req, (response, error) -> onAllMessagesUnpinned(chat, user, response));
+    }
+
+    public static void w2(MessagesController controller, TLRPC.Chat chat, TLRPC.User user, TLObject response, TLRPC.TL_error error) {
+        controller.onAllMessagesUnpinned(chat, user, response);
+    }
+
+    private void onAllMessagesUnpinned(TLRPC.Chat chat, TLRPC.User user, TLObject response) {
+        if (response != null) {
+            TLRPC.TL_messages_affectedHistory res = (TLRPC.TL_messages_affectedHistory) response;
+            if (ChatObject.isChannel(chat)) {
+                processNewChannelDifferenceParams(res.pts, res.pts_count, chat.id);
+            } else {
+                processNewDifferenceParams(-1, res.pts, -1, res.pts_count);
             }
-        });
+            ArrayList<Integer> ids = new ArrayList<>();
+            getMessagesStorage().updatePinnedMessages(chat != null ? -chat.id : user.id, null, false, 0, 0, false, null);
+        }
     }
 
     public void pinMessage(TLRPC.Chat chat, TLRPC.User user, int id, boolean unpin, boolean oneSide, boolean notify) {
@@ -8729,11 +8735,17 @@ public class MessagesController extends BaseController implements NotificationCe
             req.id.file_reference = new byte[0];
         }
         req.unsave = false;
-        getConnectionsManager().sendRequest(req, (response, error) -> {
-            if (error != null && FileRefController.isFileRefError(error.text)) {
-                getFileRefController().requestReference(parentObject, req);
-            }
-        });
+        getConnectionsManager().sendRequest(req, (response, error) -> onGifSaved(parentObject, req, error));
+    }
+
+    public static void U7(MessagesController controller, Object parentObject, TLRPC.TL_messages_saveGif req, TLObject response, TLRPC.TL_error error) {
+        controller.onGifSaved(parentObject, req, error);
+    }
+
+    private void onGifSaved(Object parentObject, TLRPC.TL_messages_saveGif req, TLRPC.TL_error error) {
+        if (error != null && FileRefController.isFileRefError(error.text)) {
+            getFileRefController().requestReference(parentObject, req);
+        }
     }
 
     public void saveRecentSticker(Object parentObject, TLRPC.Document document, boolean asMask) {

@@ -182,12 +182,7 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
                     .addIf(!botUser.bot_has_main_app, R.drawable.msg_bot, getString(R.string.BotWebViewOpenBot), () -> {
                         presentFragment(ChatActivity.of(bot.bot_id));
                     })
-                    .add(R.drawable.msg_link2, getString(R.string.CopyLink), () -> {
-                        AndroidUtilities.addToClipboard(bot.url);
-                        BulletinFactory.of(this)
-                            .createSimpleBulletin(R.raw.copy, getString(R.string.AffiliateProgramLinkCopiedTitle), AndroidUtilities.replaceTags(formatString(R.string.AffiliateProgramLinkCopiedText, percents(bot.commission_permille), UserObject.getUserName(botUser))))
-                            .show();
-                    })
+                    .add(R.drawable.msg_link2, getString(R.string.CopyLink), () -> F(this, bot, botUser))
 //                    .addIf(bot.revoked, R.drawable.msg_leave, getString(R.string.Restore), () -> {
 //                        final AlertDialog progressDialog = new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER);
 //                        progressDialog.showDelayed(200);
@@ -215,15 +210,8 @@ public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity imp
                                 req.link = bot.url;
                                 req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
                                 req.revoked = true;
-                                getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                                    if (res instanceof TL_payments.connectedStarRefBots) {
-                                        TL_payments.connectedStarRefBots r = (TL_payments.connectedStarRefBots) res;
-                                        BotStarsController.getInstance(currentAccount).getChannelConnectedBots(dialogId).applyEdit(r);
-                                        BotStarsController.getInstance(currentAccount).getChannelSuggestedBots(dialogId).reload();
-                                        adapter.update(true);
-                                    }
-                                    progressDialog.dismiss();
-                                }));
+                                getConnectionsManager().sendRequest(req, (res, err) ->
+                                        AndroidUtilities.runOnUIThread(() -> T(this, res, progressDialog)));
                             })
                             .setNegativeButton(getString(R.string.Cancel), null)
                             .makeRed(AlertDialog.BUTTON_POSITIVE)
@@ -1254,6 +1242,25 @@ public static void Q(org.telegram.ui.bots.ChannelAffiliateProgramsFragment p0, o
         p0.lambda$createView$5(p1, p2, p3);
     }
 
+
+    public static void F(ChannelAffiliateProgramsFragment fragment, TL_payments.connectedBotStarRef bot, TLRPC.User user) {
+        AndroidUtilities.addToClipboard(bot.url);
+        BulletinFactory.of(fragment)
+                .createSimpleBulletin(R.raw.copy, getString(R.string.AffiliateProgramLinkCopiedTitle),
+                        AndroidUtilities.replaceTags(formatString(R.string.AffiliateProgramLinkCopiedText,
+                                percents(bot.commission_permille), UserObject.getUserName(user))))
+                .show();
+    }
+
+    public static void T(ChannelAffiliateProgramsFragment fragment, TLObject response, AlertDialog progressDialog) {
+        if (response instanceof TL_payments.connectedStarRefBots) {
+            TL_payments.connectedStarRefBots result = (TL_payments.connectedStarRefBots) response;
+            BotStarsController.getInstance(fragment.currentAccount).getChannelConnectedBots(fragment.dialogId).applyEdit(result);
+            BotStarsController.getInstance(fragment.currentAccount).getChannelSuggestedBots(fragment.dialogId).reload();
+            fragment.adapter.update(true);
+        }
+        progressDialog.dismiss();
+    }
 
     public /* synthetic */ void lambda$createView$5(AlertDialog alertDialog, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new wb0(this, tLObject, alertDialog, (byte) 1));

@@ -780,6 +780,10 @@ public class GiftAuctionController extends BaseController {
     }
 
 
+    public static void k(GiftAuctionController controller, Utilities.Callback2<Boolean, String> whenDone, long giftId, AuctionBidSheet.Params params, long amount) {
+        controller.lambda$sendBid$6(whenDone, giftId, params, amount);
+    }
+
     public /* synthetic */ void lambda$sendBid$6(Utilities.Callback2<Boolean, String> whenDone, long giftId, AuctionBidSheet.Params params, long amount) {
         if (!StarsController.getInstance(currentAccount).balanceAvailable()) {
             if (whenDone != null) {

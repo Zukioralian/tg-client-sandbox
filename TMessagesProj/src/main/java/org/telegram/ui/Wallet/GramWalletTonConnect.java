@@ -90,6 +90,7 @@ import org.telegram.ui.Opexgram.m72;
 import org.telegram.ui.Opexgram.mb2;
 import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.o20;
+import org.telegram.ui.Opexgram.ob2;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.p20;
 import org.telegram.ui.Opexgram.py1;
@@ -265,44 +266,53 @@ public class GramWalletTonConnect {
                 finish.run("Wallet is not ready");
                 return;
             }
-            wallet.getSecretPhrase(true, false, (borrowed, secretError) -> {
-                if (secretError != null || borrowed == null) {
-                    finish.run(secretError == null ? "Recovery phrase is unavailable" : secretError);
+            wallet.getSecretPhrase(true, false, (borrowed, secretError) ->
+                    onDisconnectPhrase(finish, session, address, publicKey, borrowed, secretError));
+        });
+    }
+
+    public static void h0(GramWalletTonConnect owner, Utilities.Callback<String> finish, TL_wallet.tonConnectSession session, String address,
+            byte[] publicKey, SecretPhrase borrowed, String secretError) {
+        owner.onDisconnectPhrase(finish, session, address, publicKey, borrowed, secretError);
+    }
+
+    private void onDisconnectPhrase(Utilities.Callback<String> finish, TL_wallet.tonConnectSession session,
+            String address, byte[] publicKey, SecretPhrase borrowed, String secretError) {
+        if (secretError != null || borrowed == null) {
+            finish.run(secretError == null ? "Recovery phrase is unavailable" : secretError);
+            return;
+        }
+
+        final SecretPhrase secretPhrase = borrowed.copy();
+        final Utilities.Callback<String> finishPhrase = failure -> {
+            secretPhrase.close();
+            finish.run(failure);
+        };
+        TL_wallet.tonConnectGetNextEventId next = new TL_wallet.tonConnectGetNextEventId();
+        next.session_id = session.id;
+        connections.sendRequestTyped(next, AndroidUtilities::runOnUIThread, (event, eventError) -> {
+            if (eventError != null || event == null) {
+                finishPhrase.run(rpc("getNextEventId", eventError));
+                return;
+            }
+            Utilities.globalQueue.postRunnable(() -> {
+                final Prepared prepared;
+                try {
+                    prepared = prepareDisconnect(secretPhrase, session, address, publicKey, event.event_id);
+                } catch (Exception e) {
+                    finishPhrase.run(exception("prepare disconnect", e));
                     return;
                 }
-
-                final SecretPhrase secretPhrase = borrowed.copy();
-                final Utilities.Callback<String> finishPhrase = failure -> {
-                    secretPhrase.close();
-                    finish.run(failure);
-                };
-                TL_wallet.tonConnectGetNextEventId next = new TL_wallet.tonConnectGetNextEventId();
-                next.session_id = session.id;
-                connections.sendRequestTyped(next, AndroidUtilities::runOnUIThread, (event, eventError) -> {
-                    if (eventError != null || event == null) {
-                        finishPhrase.run(rpc("getNextEventId", eventError));
+                AndroidUtilities.runOnUIThread(() -> {
+                    if (!TextUtils.equals(address, wallet.getAddress()) || !Arrays.equals(publicKey, wallet.getPublicKey())) {
+                        finishPhrase.run("Wallet or TON Connect session changed. Open the request again.");
                         return;
                     }
-                    Utilities.globalQueue.postRunnable(() -> {
-                        final Prepared prepared;
-                        try {
-                            prepared = prepareDisconnect(secretPhrase, session, address, publicKey, event.event_id);
-                        } catch (Exception e) {
-                            finishPhrase.run(exception("prepare disconnect", e));
-                            return;
-                        }
-                        AndroidUtilities.runOnUIThread(() -> {
-                            if (!TextUtils.equals(address, wallet.getAddress()) || !Arrays.equals(publicKey, wallet.getPublicKey())) {
-                                finishPhrase.run("Wallet or TON Connect session changed. Open the request again.");
-                                return;
-                            }
-                            TL_wallet.tonConnectCloseSession request = new TL_wallet.tonConnectCloseSession();
-                            request.session_id = session.id;
-                            request.body = prepared.body;
-                            connections.sendRequestTyped(request, AndroidUtilities::runOnUIThread, (result, error) ->
-                                    finishPhrase.run(error == null && result instanceof TLRPC.TL_boolTrue ? null : rpc("closeSession", error)));
-                        });
-                    });
+                    TL_wallet.tonConnectCloseSession request = new TL_wallet.tonConnectCloseSession();
+                    request.session_id = session.id;
+                    request.body = prepared.body;
+                    connections.sendRequestTyped(request, AndroidUtilities::runOnUIThread, (result, error) ->
+                            finishPhrase.run(error == null && result instanceof TLRPC.TL_boolTrue ? null : rpc("closeSession", error)));
                 });
             });
         });
@@ -948,23 +958,33 @@ public class GramWalletTonConnect {
             TL_wallet.tonConnectRegisterKey register = new TL_wallet.tonConnectRegisterKey();
             register.session_id = request.session.id;
             register.client_id = request.session.client_id;
-            connections.sendRequestTyped(register, AndroidUtilities::runOnUIThread, (challenge, error) -> {
-                if (challenge == null || error != null) { finishPhrase.run(rpc("registerKey", error)); return; }
-                Utilities.globalQueue.postRunnable(() -> {
-                    byte[] answer = null;
-                    String failure = null;
-                    try {
-                        JSONObject crypto = WalletEngine2.tonConnectCrypto(phrase, request.session, request.address, request.publicKey,
-                                new JSONObject().put("challenge", Base64.encodeToString(challenge.challenge, Base64.NO_WRAP)));
-                        answer = Base64.decode(crypto.getString("challengeAnswer"), Base64.NO_WRAP);
-                    } catch (Exception e) { failure = exception("decrypt challenge", e); }
-                    final byte[] result = answer;
-                    final String cryptoError = failure;
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (result == null) finishPhrase.run(cryptoError);
-                        else claim.run(result);
-                    });
-                });
+            connections.sendRequestTyped(register, AndroidUtilities::runOnUIThread, (challenge, error) ->
+                    onRegisterChallenge(finishPhrase, phrase, request, claim, challenge, error));
+        });
+    }
+
+    public static void i(w92 finishPhrase, SecretPhrase phrase, Pending request, ob2 claim,
+            TL_wallet.tonConnectChallenge challenge, TLRPC.TL_error error) {
+        onRegisterChallenge(finishPhrase, phrase, request, claim, challenge, error);
+    }
+
+    private static void onRegisterChallenge(Utilities.Callback<String> finishPhrase, SecretPhrase phrase,
+            Pending request, Utilities.Callback<byte[]> claim, TL_wallet.tonConnectChallenge challenge,
+            TLRPC.TL_error error) {
+        if (challenge == null || error != null) { finishPhrase.run(rpc("registerKey", error)); return; }
+        Utilities.globalQueue.postRunnable(() -> {
+            byte[] answer = null;
+            String failure = null;
+            try {
+                JSONObject crypto = WalletEngine2.tonConnectCrypto(phrase, request.session, request.address, request.publicKey,
+                        new JSONObject().put("challenge", Base64.encodeToString(challenge.challenge, Base64.NO_WRAP)));
+                answer = Base64.decode(crypto.getString("challengeAnswer"), Base64.NO_WRAP);
+            } catch (Exception e) { failure = exception("decrypt challenge", e); }
+            final byte[] result = answer;
+            final String cryptoError = failure;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (result == null) finishPhrase.run(cryptoError);
+                else claim.run(result);
             });
         });
     }
@@ -1062,22 +1082,31 @@ public class GramWalletTonConnect {
     }
 
     private void broadcast(Pending request, SecretPhrase phrase, TL_wallet.sendTransfer transfer, Utilities.Callback<String> callback) {
-        connections.sendRequestTyped(transfer, AndroidUtilities::runOnUIThread, (updates, error) -> {
-            boolean sent = false;
-            if (updates != null) {
-                sent = updates.update instanceof TL_update.TL_updateSentWalletTransaction;
-                for (TLRPC.Update update : updates.updates) sent |= update instanceof TL_update.TL_updateSentWalletTransaction;
-                Utilities.stageQueue.postRunnable(() -> MessagesController.getInstance(currentAccount).processUpdates(updates, false));
-            }
-            if (error != null && "WALLET_KEY_MISMATCH".equals(error.text)) wallet.invalidateState();
-            if (error == null && !sent || error != null && (error.code < 0 || error.code >= 500)) {
-                // Submission is uncertain: retain the prepared transfer for an idempotent retry.
-                callback.run(rpc("sendTransfer", error));
-                return;
-            }
-            respond(request, phrase, error == null ? Base64.encodeToString(transfer.data_normal, Base64.NO_WRAP) : null,
-                    error == null ? -1 : 0, error == null ? null : rpc("sendTransfer", error), callback);
-        });
+        connections.sendRequestTyped(transfer, AndroidUtilities::runOnUIThread, (updates, error) ->
+                onBroadcastUpdates(callback, request, phrase, transfer, updates, error));
+    }
+
+    public static void E0(GramWalletTonConnect owner, Utilities.Callback<String> callback, Pending request,
+            SecretPhrase phrase, TL_wallet.sendTransfer transfer, TLRPC.Updates updates, TLRPC.TL_error error) {
+        owner.onBroadcastUpdates(callback, request, phrase, transfer, updates, error);
+    }
+
+    private void onBroadcastUpdates(Utilities.Callback<String> callback, Pending request, SecretPhrase phrase,
+            TL_wallet.sendTransfer transfer, TLRPC.Updates updates, TLRPC.TL_error error) {
+        boolean sent = false;
+        if (updates != null) {
+            sent = updates.update instanceof TL_update.TL_updateSentWalletTransaction;
+            for (TLRPC.Update update : updates.updates) sent |= update instanceof TL_update.TL_updateSentWalletTransaction;
+            Utilities.stageQueue.postRunnable(() -> MessagesController.getInstance(currentAccount).processUpdates(updates, false));
+        }
+        if (error != null && "WALLET_KEY_MISMATCH".equals(error.text)) wallet.invalidateState();
+        if (error == null && !sent || error != null && (error.code < 0 || error.code >= 500)) {
+            // Submission is uncertain: retain the prepared transfer for an idempotent retry.
+            callback.run(rpc("sendTransfer", error));
+            return;
+        }
+        respond(request, phrase, error == null ? Base64.encodeToString(transfer.data_normal, Base64.NO_WRAP) : null,
+                error == null ? -1 : 0, error == null ? null : rpc("sendTransfer", error), callback);
     }
 
     private void respond(Pending request, SecretPhrase phrase, Object result, int code, String message, Utilities.Callback<String> callback) {

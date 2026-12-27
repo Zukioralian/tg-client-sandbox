@@ -3187,6 +3187,351 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
+    public static void g1(ProfileActivity activity, Context context, long did, View view, int position, float x, float y) {
+        activity.onProfileItemClick(context, did, view, position, x, y);
+    }
+
+    private void onProfileItemClick(Context context, long did, View view, int position, float x, float y) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        listView.stopScroll();
+        if (position == affiliateRow) {
+            TLRPC.User user = getMessagesController().getUser(userId);
+            if (userInfo != null && userInfo.starref_program != null) {
+                final long selfId = getUserConfig().getClientUserId();
+                BotStarsController.getInstance(currentAccount).getConnectedBot(getContext(), selfId, userId, connectedBot -> {
+                    if (connectedBot == null) {
+                        ChannelAffiliateProgramsFragment.showConnectAffiliateAlert(context, currentAccount, userInfo.starref_program, getUserConfig().getClientUserId(), resourcesProvider, false);
+                    } else {
+                        ChannelAffiliateProgramsFragment.showShareAffiliateAlert(context, currentAccount, connectedBot, selfId, resourcesProvider);
+                    }
+                });
+            } else if (user != null && user.bot_can_edit) {
+                presentFragment(new AffiliateProgramFragment(userId));
+            }
+        } else if (position == notificationsSimpleRow) {
+            boolean muted = getMessagesController().isDialogMuted(did, topicId);
+            getNotificationsController().muteDialog(did, topicId, !muted);
+            BulletinFactory.createMuteBulletin(ProfileActivity.this, !muted, null).show();
+            updateExceptions();
+            if (notificationsSimpleRow >= 0 && listAdapter != null) {
+                listAdapter.notifyItemChanged(notificationsSimpleRow);
+            }
+        } else if (position == addToContactsRow) {
+            TLRPC.User user = getMessagesController().getUser(userId);
+            Bundle args = new Bundle();
+            args.putLong("user_id", user.id);
+            args.putBoolean("addContact", true);
+            args.putString("phone", vcardPhone);
+            args.putString("first_name_card", vcardFirstName);
+            args.putString("last_name_card", vcardLastName);
+            openAddToContact(user, args);
+        } else if (position == deleteReactionRow) {
+            final AlertDialog dialog = AlertsCreator.showAlertWithCheckbox(
+                getContext(),
+                LocaleController.getString(R.string.DeleteReaction),
+                LocaleController.getString(R.string.DeleteAlertReaction),
+                getString(R.string.DeleteAlertReactionAll),
+                LocaleController.getString(R.string.Delete), (checked) -> {
+                    final long participantDid;
+                    if (userId != 0) {
+                        participantDid = userId;
+                    } else if (chatId != 0) {
+                        participantDid = -chatId;
+                    } else {
+                        participantDid = dialogId;
+                    }
+
+                    if (checked) {
+                        MessagesController.getInstance(currentAccount)
+                            .deleteAllReactionsFrom(reportReactionFromDialogId, participantDid);
+                    } else {
+                        MessagesController.getInstance(currentAccount)
+                            .deleteReactionsFromMessage(reportReactionFromDialogId, participantDid, reportReactionMessageId);
+                    }
+
+                    reportReactionMessageId = 0;
+                    updateListAnimated(false);
+
+                    final Bulletin.LottieLayout layout = new Bulletin.LottieLayout(getContext(), resourcesProvider);
+                    layout.setAnimation(R.raw.chats_infotip);
+                    layout.textView.setText(LocaleController.getString(R.string.ReactionDeleteSent));
+                    BulletinFactory.of(ProfileActivity.this).create(layout, Bulletin.DURATION_SHORT).show();
+                }, resourcesProvider
+            );
+
+            TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (button != null) {
+                ThemeBind.textColor(button, Theme.key_text_RedBold);
+            }
+        } else if (position == reportReactionRow) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), resourcesProvider);
+            builder.setTitle(LocaleController.getString(R.string.ReportReaction2));
+            builder.setMessage(LocaleController.getString(R.string.ReportAlertReaction));
+
+            TLRPC.Chat chat = getMessagesController().getChat(-reportReactionFromDialogId);
+            CheckBoxCell[] cells = new CheckBoxCell[1];
+            if (chat != null && ChatObject.canBlockUsers(chat)) {
+                LinearLayout linearLayout = new LinearLayout(getParentActivity());
+                linearLayout.setOrientation(LinearLayout.VERTICAL);
+                cells[0] = new CheckBoxCell(getParentActivity(), 1, resourcesProvider);
+                cells[0].setBackgroundDrawable(Theme.getSelectorDrawable(false));
+                cells[0].setText(LocaleController.getString(R.string.BanUser), "", true, false);
+                cells[0].setPadding(LocaleController.isRTL ? AndroidUtilities.dp(16) : AndroidUtilities.dp(8), 0, LocaleController.isRTL ? AndroidUtilities.dp(8) : AndroidUtilities.dp(16), 0);
+                linearLayout.addView(cells[0], LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
+                cells[0].setOnClickListener(v -> {
+                    cells[0].setChecked(!cells[0].isChecked(), true);
+                });
+                builder.setView(linearLayout);
+            }
+
+            builder.setPositiveButton(LocaleController.getString(R.string.ReportChat), (dialog, which) -> {
+                TLRPC.TL_messages_reportReaction req = new TLRPC.TL_messages_reportReaction();
+                req.user_id = getMessagesController().getInputUser(userId);
+                req.peer = getMessagesController().getInputPeer(reportReactionFromDialogId);
+                req.id = reportReactionMessageId;
+                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
+
+                });
+
+                if (cells[0] != null && cells[0].isChecked()) {
+                    TLRPC.User user = getMessagesController().getUser(userId);
+                    getMessagesController().deleteParticipantFromChat(-reportReactionFromDialogId, user);
+                }
+
+                reportReactionMessageId = 0;
+                updateListAnimated(false);
+                BulletinFactory.of(ProfileActivity.this).createReportSent(resourcesProvider).show();
+            });
+            builder.setNegativeButton(LocaleController.getString(R.string.Cancel), (dialog, which) -> {
+                dialog.dismiss();
+            });
+            AlertDialog dialog = builder.show();
+            TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+            if (button != null) {
+                ThemeBind.textColor(button, Theme.key_text_RedBold);
+            }
+        } else if (position == settingsKeyRow) {
+            Bundle args = new Bundle();
+            args.putInt("chat_id", DialogObject.getEncryptedChatId(dialogId));
+            presentFragment(new IdenticonActivity(args));
+        } else if (position == settingsTimerRow) {
+            showDialog(AlertsCreator.createTTLAlert(getParentActivity(), currentEncryptedChat, resourcesProvider).create());
+        } else if (position == notificationsRow) {
+            onNotificationsClicked(false, x, y, view);
+
+        } else if (position == unblockRow) {
+            getMessagesController().unblockPeer(userId);
+            if (BulletinFactory.canShowBulletin(ProfileActivity.this)) {
+                BulletinFactory.createBanBulletin(ProfileActivity.this, false).show();
+            }
+        } else if (position == inviteToBotRow) {
+            BotInvite.open(ProfileActivity.this, currentAccount, getMessagesController().getUser(userId));
+        } else if (position == addToGroupButtonRow) {
+            try {
+                actionBar.getActionBarMenuOnItemClick().onItemClick(invite_to_group);
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        } else if (position == sendMessageRow) {
+            onWriteButtonClick();
+        } else if (position == reportRow) {
+            ReportBottomSheet.openChat(ProfileActivity.this, getDialogId());
+        } else if (position >= membersStartRow && position < membersEndRow) {
+            TLRPC.ChatParticipant participant;
+            if (!sortedUsers.isEmpty()) {
+                participant = chatInfo.participants.participants.get(sortedUsers.get(position - membersStartRow));
+            } else {
+                participant = chatInfo.participants.participants.get(position - membersStartRow);
+            }
+            onMemberClick(participant, false, view);
+        } else if (position == addMemberRow) {
+            openAddMember();
+        } else if (position == usernameRow) {
+            processOnClickOrPress(position, view, x, y);
+        } else if (position == linkedCommunityRow) {
+            if (currentChat != null) {
+                showDialog(new CommunitySheet(this, currentChat.linked_community_id));
+            } else if (userId != 0) {
+                final TLRPC.User user = getMessagesController().getUser(userId);
+                if (user != null) {
+                    showDialog(new CommunitySheet(this, user.linked_community_id));
+                }
+            }
+        } else if (position == locationRow) {
+            if (chatInfo.location instanceof TLRPC.TL_channelLocation) {
+                LocationActivity fragment = new LocationActivity(LocationActivity.LOCATION_TYPE_GROUP_VIEW);
+                fragment.setChatLocation(chatId, (TLRPC.TL_channelLocation) chatInfo.location);
+                presentFragment(fragment);
+            }
+        } else if (position == joinRow) {
+            onJoinClicked(false);
+        } else if (position == subscribersRow) {
+            Bundle args = new Bundle();
+            args.putLong("chat_id", chatId);
+            args.putInt("type", ChatUsersActivity.TYPE_USERS);
+            ChatUsersActivity fragment = new ChatUsersActivity(args);
+            fragment.setInfo(chatInfo);
+            presentFragment(fragment);
+        } else if (position == subscribersRequestsRow) {
+            MemberRequestsActivity activity = new MemberRequestsActivity(chatId);
+            presentFragment(activity);
+        } else if (position == administratorsRow) {
+            Bundle args = new Bundle();
+            args.putLong("chat_id", chatId);
+            args.putInt("type", ChatUsersActivity.TYPE_ADMIN);
+            ChatUsersActivity fragment = new ChatUsersActivity(args);
+            fragment.setInfo(chatInfo);
+            presentFragment(fragment);
+        } else if (position == settingsRow) {
+            editItem.performClick();
+        } else if (position == botStarsBalanceRow) {
+            presentFragment(new BotStarsActivity(BotStarsActivity.TYPE_STARS, userId));
+        } else if (position == botTonBalanceRow) {
+            presentFragment(new BotStarsActivity(BotStarsActivity.TYPE_TON, userId));
+        } else if (position == channelBalanceRow) {
+            Bundle args = new Bundle();
+            args.putLong("chat_id", chatId);
+            args.putBoolean("start_from_monetization", true);
+            presentFragment(new StatisticActivity(args));
+        } else if (position == blockedUsersRow) {
+            Bundle args = new Bundle();
+            args.putLong("chat_id", chatId);
+            args.putInt("type", ChatUsersActivity.TYPE_BANNED);
+            ChatUsersActivity fragment = new ChatUsersActivity(args);
+            fragment.setInfo(chatInfo);
+            presentFragment(fragment);
+        } else if (position == notificationRow) {
+            presentFragment(new NotificationsSettingsActivity());
+        } else if (position == privacyRow) {
+            presentFragment(new PrivacySettingsActivity().setCurrentPassword(currentPassword));
+        } else if (position == dataRow) {
+            presentFragment(new DataSettingsActivity());
+        } else if (position == chatRow) {
+            presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC));
+        } else if (position == filtersRow) {
+            presentFragment(new FiltersSetupActivity());
+        } else if (position == stickersRow) {
+            presentFragment(new StickersActivity(MediaDataController.TYPE_IMAGE, null));
+        } else if (position == liteModeRow) {
+            presentFragment(new LiteModeSettingsActivity());
+        } else if (position == devicesRow) {
+            presentFragment(new SessionsActivity(0));
+        } else if (position == questionRow) {
+            showDialog(AlertsCreator.createSupportAlert(ProfileActivity.this, resourcesProvider));
+        } else if (position == faqRow) {
+            Browser.openUrl(getParentActivity(), LocaleController.getString(R.string.TelegramFaqUrl));
+        } else if (position == policyRow) {
+            Browser.openUrl(getParentActivity(), LocaleController.getString(R.string.PrivacyPolicyUrl));
+        } else if (position == sendLogsRow) {
+            sendLogs(getParentActivity(), false);
+        } else if (position == sendLastLogsRow) {
+            sendLogs(getParentActivity(), true);
+        } else if (position == clearLogsRow) {
+            FileLog.cleanupLogs();
+        } else if (position == switchBackendRow) {
+            if (getParentActivity() == null) {
+                return;
+            }
+            AlertDialog.Builder builder1 = new AlertDialog.Builder(getParentActivity(), resourcesProvider);
+            builder1.setMessage(LocaleController.getString(R.string.AreYouSure));
+            builder1.setTitle(LocaleController.getString(R.string.AppName));
+            builder1.setPositiveButton(LocaleController.getString(R.string.OK), (dialogInterface, i) -> {
+                SharedConfig.pushAuthKey = null;
+                SharedConfig.pushAuthKeyId = null;
+                SharedConfig.saveConfig();
+                getConnectionsManager().switchBackend(true);
+            });
+            builder1.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+            showDialog(builder1.create());
+        } else if (position == languageRow) {
+            presentFragment(new LanguageSelectActivity());
+        } else if (position == setUsernameRow) {
+            presentFragment(new ChangeUsernameActivity());
+        } else if (position == bioRow) {
+            presentFragment(new UserInfoActivity());
+        } else if (position == numberRow) {
+            presentFragment(new ActionIntroActivity(ActionIntroActivity.ACTION_TYPE_CHANGE_PHONE_NUMBER));
+        } else if (position == setAvatarRow) {
+            onWriteButtonClick();
+        } else if (position == premiumRow) {
+            presentFragment(new PremiumPreviewFragment("settings"));
+        } else if (position == starsRow) {
+            presentFragment(new StarsIntroActivity());
+        } else if (position == tonRow) {
+            presentFragment(new TONIntroActivity());
+        } else if (position == businessRow) {
+            presentFragment(new PremiumPreviewFragment(PremiumPreviewFragment.FEATURES_BUSINESS, "settings"));
+        } else if (position == premiumGiftingRow) {
+            GiftRecipientSheet.open(BirthdayController.getInstance(currentAccount).getState());
+        } else if (position == botPermissionLocation) {
+            if (botLocation != null) {
+                botLocation.setGranted(!botLocation.granted(), () -> {
+                    ((TextCell) view).setChecked(botLocation.granted());
+                });
+            }
+        } else if (position == botPermissionBiometry) {
+            if (botBiometry != null) {
+                botBiometry.setGranted(!botBiometry.granted());
+                ((TextCell) view).setChecked(botBiometry.granted());
+            }
+        } else if (position == botPermissionEmojiStatus) {
+            ((TextCell) view).setChecked(!((TextCell) view).isChecked());
+            if (botPermissionEmojiStatusReqId > 0) {
+                getConnectionsManager().cancelRequest(botPermissionEmojiStatusReqId, true);
+            }
+            TL_bots.toggleUserEmojiStatusPermission req = new TL_bots.toggleUserEmojiStatusPermission();
+            req.bot = getMessagesController().getInputUser(userId);
+            req.enabled = ((TextCell) view).isChecked();
+            if (userInfo != null) {
+                userInfo.bot_can_manage_emoji_status = req.enabled;
+            }
+            final int[] reqId = new int[1];
+            reqId[0] = botPermissionEmojiStatusReqId = getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
+                if (!(res instanceof TLRPC.TL_boolTrue)) {
+                    BulletinFactory.of(ProfileActivity.this).showForError(err);
+                }
+                if (botPermissionEmojiStatusReqId == reqId[0]) {
+                    botPermissionEmojiStatusReqId = 0;
+                }
+            }));
+        } else if (position == bizHoursRow) {
+            hoursExpanded = !hoursExpanded;
+            saveScrollPosition();
+            view.requestLayout();
+            listAdapter.notifyItemChanged(bizHoursRow);
+            if (savedScrollPosition >= 0) {
+                layoutManager.scrollToPositionWithOffset(savedScrollPosition, savedScrollOffset - listView.getPaddingTop());
+            }
+        } else if (position == bizLocationRow) {
+            openLocation(false);
+        } else if (position == channelRow) {
+            if (userInfo == null) return;
+            Bundle args = new Bundle();
+            args.putLong("chat_id", userInfo.personal_channel_id);
+            presentFragment(new ChatActivity(args));
+        } else if (position == idRow) {
+            AndroidUtilities.addToClipboard(Long.toString(userId));
+            BulletinFactory.of(ProfileActivity.this).createCopyBulletin(getString(R.string.OpexgramProfileIdCopied)).show();
+        } else if (position == birthdayRow) {
+            if (birthdayEffect != null && birthdayEffect.start()) {
+                return;
+            }
+            if (editRow(view, position)) {
+                return;
+            }
+            TextDetailCell cell = (TextDetailCell) view;
+            if (cell.hasImage()) {
+                onTextDetailCellImageClicked(cell.getImageView());
+            }
+        } else if (position == noteRow) {
+            editNotes(view, position);
+        } else {
+            processOnClickOrPress(position, view, x, y);
+        }
+    }
+
     @Override
     public View createView(Context context) {
         Theme.createProfileResources(context);
@@ -4973,346 +5318,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         listView.setGlowColor(0);
         listView.setAdapter(listAdapter);
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT));
-        listView.setOnItemClickListener((view, position, x, y) -> {
-            if (getParentActivity() == null) {
-                return;
-            }
-            listView.stopScroll();
-            if (position == affiliateRow) {
-                TLRPC.User user = getMessagesController().getUser(userId);
-                if (userInfo != null && userInfo.starref_program != null) {
-                    final long selfId = getUserConfig().getClientUserId();
-                    BotStarsController.getInstance(currentAccount).getConnectedBot(getContext(), selfId, userId, connectedBot -> {
-                        if (connectedBot == null) {
-                            ChannelAffiliateProgramsFragment.showConnectAffiliateAlert(context, currentAccount, userInfo.starref_program, getUserConfig().getClientUserId(), resourcesProvider, false);
-                        } else {
-                            ChannelAffiliateProgramsFragment.showShareAffiliateAlert(context, currentAccount, connectedBot, selfId, resourcesProvider);
-                        }
-                    });
-                } else if (user != null && user.bot_can_edit) {
-                    presentFragment(new AffiliateProgramFragment(userId));
-                }
-            } else if (position == notificationsSimpleRow) {
-                boolean muted = getMessagesController().isDialogMuted(did, topicId);
-                getNotificationsController().muteDialog(did, topicId, !muted);
-                BulletinFactory.createMuteBulletin(ProfileActivity.this, !muted, null).show();
-                updateExceptions();
-                if (notificationsSimpleRow >= 0 && listAdapter != null) {
-                    listAdapter.notifyItemChanged(notificationsSimpleRow);
-                }
-            } else if (position == addToContactsRow) {
-                TLRPC.User user = getMessagesController().getUser(userId);
-                Bundle args = new Bundle();
-                args.putLong("user_id", user.id);
-                args.putBoolean("addContact", true);
-                args.putString("phone", vcardPhone);
-                args.putString("first_name_card", vcardFirstName);
-                args.putString("last_name_card", vcardLastName);
-                openAddToContact(user, args);
-            } else if (position == deleteReactionRow) {
-                final AlertDialog dialog = AlertsCreator.showAlertWithCheckbox(
-                    getContext(),
-                    LocaleController.getString(R.string.DeleteReaction),
-                    LocaleController.getString(R.string.DeleteAlertReaction),
-                    getString(R.string.DeleteAlertReactionAll),
-                    LocaleController.getString(R.string.Delete), (checked) -> {
-                        final long participantDid;
-                        if (userId != 0) {
-                            participantDid = userId;
-                        } else if (chatId != 0) {
-                            participantDid = -chatId;
-                        } else {
-                            participantDid = dialogId;
-                        }
-
-                        if (checked) {
-                            MessagesController.getInstance(currentAccount)
-                                .deleteAllReactionsFrom(reportReactionFromDialogId, participantDid);
-                        } else {
-                            MessagesController.getInstance(currentAccount)
-                                .deleteReactionsFromMessage(reportReactionFromDialogId, participantDid, reportReactionMessageId);
-                        }
-
-                        reportReactionMessageId = 0;
-                        updateListAnimated(false);
-
-                        final Bulletin.LottieLayout layout = new Bulletin.LottieLayout(getContext(), resourcesProvider);
-                        layout.setAnimation(R.raw.chats_infotip);
-                        layout.textView.setText(LocaleController.getString(R.string.ReactionDeleteSent));
-                        BulletinFactory.of(ProfileActivity.this).create(layout, Bulletin.DURATION_SHORT).show();
-                    }, resourcesProvider
-                );
-
-                TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                if (button != null) {
-                    ThemeBind.textColor(button, Theme.key_text_RedBold);
-                }
-            } else if (position == reportReactionRow) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), resourcesProvider);
-                builder.setTitle(LocaleController.getString(R.string.ReportReaction2));
-                builder.setMessage(LocaleController.getString(R.string.ReportAlertReaction));
-
-                TLRPC.Chat chat = getMessagesController().getChat(-reportReactionFromDialogId);
-                CheckBoxCell[] cells = new CheckBoxCell[1];
-                if (chat != null && ChatObject.canBlockUsers(chat)) {
-                    LinearLayout linearLayout = new LinearLayout(getParentActivity());
-                    linearLayout.setOrientation(LinearLayout.VERTICAL);
-                    cells[0] = new CheckBoxCell(getParentActivity(), 1, resourcesProvider);
-                    cells[0].setBackgroundDrawable(Theme.getSelectorDrawable(false));
-                    cells[0].setText(LocaleController.getString(R.string.BanUser), "", true, false);
-                    cells[0].setPadding(LocaleController.isRTL ? AndroidUtilities.dp(16) : AndroidUtilities.dp(8), 0, LocaleController.isRTL ? AndroidUtilities.dp(8) : AndroidUtilities.dp(16), 0);
-                    linearLayout.addView(cells[0], LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT));
-                    cells[0].setOnClickListener(v -> {
-                        cells[0].setChecked(!cells[0].isChecked(), true);
-                    });
-                    builder.setView(linearLayout);
-                }
-
-                builder.setPositiveButton(LocaleController.getString(R.string.ReportChat), (dialog, which) -> {
-                    TLRPC.TL_messages_reportReaction req = new TLRPC.TL_messages_reportReaction();
-                    req.user_id = getMessagesController().getInputUser(userId);
-                    req.peer = getMessagesController().getInputPeer(reportReactionFromDialogId);
-                    req.id = reportReactionMessageId;
-                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
-
-                    });
-
-                    if (cells[0] != null && cells[0].isChecked()) {
-                        TLRPC.User user = getMessagesController().getUser(userId);
-                        getMessagesController().deleteParticipantFromChat(-reportReactionFromDialogId, user);
-                    }
-
-                    reportReactionMessageId = 0;
-                    updateListAnimated(false);
-                    BulletinFactory.of(ProfileActivity.this).createReportSent(resourcesProvider).show();
-                });
-                builder.setNegativeButton(LocaleController.getString(R.string.Cancel), (dialog, which) -> {
-                    dialog.dismiss();
-                });
-                AlertDialog dialog = builder.show();
-                TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                if (button != null) {
-                    ThemeBind.textColor(button, Theme.key_text_RedBold);
-                }
-            } else if (position == settingsKeyRow) {
-                Bundle args = new Bundle();
-                args.putInt("chat_id", DialogObject.getEncryptedChatId(dialogId));
-                presentFragment(new IdenticonActivity(args));
-            } else if (position == settingsTimerRow) {
-                showDialog(AlertsCreator.createTTLAlert(getParentActivity(), currentEncryptedChat, resourcesProvider).create());
-            } else if (position == notificationsRow) {
-                onNotificationsClicked(false, x, y, view);
-
-            } else if (position == unblockRow) {
-                getMessagesController().unblockPeer(userId);
-                if (BulletinFactory.canShowBulletin(ProfileActivity.this)) {
-                    BulletinFactory.createBanBulletin(ProfileActivity.this, false).show();
-                }
-            } else if (position == inviteToBotRow) {
-                BotInvite.open(ProfileActivity.this, currentAccount, getMessagesController().getUser(userId));
-            } else if (position == addToGroupButtonRow) {
-                try {
-                    actionBar.getActionBarMenuOnItemClick().onItemClick(invite_to_group);
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
-            } else if (position == sendMessageRow) {
-                onWriteButtonClick();
-            } else if (position == reportRow) {
-                ReportBottomSheet.openChat(ProfileActivity.this, getDialogId());
-            } else if (position >= membersStartRow && position < membersEndRow) {
-                TLRPC.ChatParticipant participant;
-                if (!sortedUsers.isEmpty()) {
-                    participant = chatInfo.participants.participants.get(sortedUsers.get(position - membersStartRow));
-                } else {
-                    participant = chatInfo.participants.participants.get(position - membersStartRow);
-                }
-                onMemberClick(participant, false, view);
-            } else if (position == addMemberRow) {
-                openAddMember();
-            } else if (position == usernameRow) {
-                processOnClickOrPress(position, view, x, y);
-            } else if (position == linkedCommunityRow) {
-                if (currentChat != null) {
-                    showDialog(new CommunitySheet(this, currentChat.linked_community_id));
-                } else if (userId != 0) {
-                    final TLRPC.User user = getMessagesController().getUser(userId);
-                    if (user != null) {
-                        showDialog(new CommunitySheet(this, user.linked_community_id));
-                    }
-                }
-            } else if (position == locationRow) {
-                if (chatInfo.location instanceof TLRPC.TL_channelLocation) {
-                    LocationActivity fragment = new LocationActivity(LocationActivity.LOCATION_TYPE_GROUP_VIEW);
-                    fragment.setChatLocation(chatId, (TLRPC.TL_channelLocation) chatInfo.location);
-                    presentFragment(fragment);
-                }
-            } else if (position == joinRow) {
-                onJoinClicked(false);
-            } else if (position == subscribersRow) {
-                Bundle args = new Bundle();
-                args.putLong("chat_id", chatId);
-                args.putInt("type", ChatUsersActivity.TYPE_USERS);
-                ChatUsersActivity fragment = new ChatUsersActivity(args);
-                fragment.setInfo(chatInfo);
-                presentFragment(fragment);
-            } else if (position == subscribersRequestsRow) {
-                MemberRequestsActivity activity = new MemberRequestsActivity(chatId);
-                presentFragment(activity);
-            } else if (position == administratorsRow) {
-                Bundle args = new Bundle();
-                args.putLong("chat_id", chatId);
-                args.putInt("type", ChatUsersActivity.TYPE_ADMIN);
-                ChatUsersActivity fragment = new ChatUsersActivity(args);
-                fragment.setInfo(chatInfo);
-                presentFragment(fragment);
-            } else if (position == settingsRow) {
-                editItem.performClick();
-            } else if (position == botStarsBalanceRow) {
-                presentFragment(new BotStarsActivity(BotStarsActivity.TYPE_STARS, userId));
-            } else if (position == botTonBalanceRow) {
-                presentFragment(new BotStarsActivity(BotStarsActivity.TYPE_TON, userId));
-            } else if (position == channelBalanceRow) {
-                Bundle args = new Bundle();
-                args.putLong("chat_id", chatId);
-                args.putBoolean("start_from_monetization", true);
-                presentFragment(new StatisticActivity(args));
-            } else if (position == blockedUsersRow) {
-                Bundle args = new Bundle();
-                args.putLong("chat_id", chatId);
-                args.putInt("type", ChatUsersActivity.TYPE_BANNED);
-                ChatUsersActivity fragment = new ChatUsersActivity(args);
-                fragment.setInfo(chatInfo);
-                presentFragment(fragment);
-            } else if (position == notificationRow) {
-                presentFragment(new NotificationsSettingsActivity());
-            } else if (position == privacyRow) {
-                presentFragment(new PrivacySettingsActivity().setCurrentPassword(currentPassword));
-            } else if (position == dataRow) {
-                presentFragment(new DataSettingsActivity());
-            } else if (position == chatRow) {
-                presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC));
-            } else if (position == filtersRow) {
-                presentFragment(new FiltersSetupActivity());
-            } else if (position == stickersRow) {
-                presentFragment(new StickersActivity(MediaDataController.TYPE_IMAGE, null));
-            } else if (position == liteModeRow) {
-                presentFragment(new LiteModeSettingsActivity());
-            } else if (position == devicesRow) {
-                presentFragment(new SessionsActivity(0));
-            } else if (position == questionRow) {
-                showDialog(AlertsCreator.createSupportAlert(ProfileActivity.this, resourcesProvider));
-            } else if (position == faqRow) {
-                Browser.openUrl(getParentActivity(), LocaleController.getString(R.string.TelegramFaqUrl));
-            } else if (position == policyRow) {
-                Browser.openUrl(getParentActivity(), LocaleController.getString(R.string.PrivacyPolicyUrl));
-            } else if (position == sendLogsRow) {
-                sendLogs(getParentActivity(), false);
-            } else if (position == sendLastLogsRow) {
-                sendLogs(getParentActivity(), true);
-            } else if (position == clearLogsRow) {
-                FileLog.cleanupLogs();
-            } else if (position == switchBackendRow) {
-                if (getParentActivity() == null) {
-                    return;
-                }
-                AlertDialog.Builder builder1 = new AlertDialog.Builder(getParentActivity(), resourcesProvider);
-                builder1.setMessage(LocaleController.getString(R.string.AreYouSure));
-                builder1.setTitle(LocaleController.getString(R.string.AppName));
-                builder1.setPositiveButton(LocaleController.getString(R.string.OK), (dialogInterface, i) -> {
-                    SharedConfig.pushAuthKey = null;
-                    SharedConfig.pushAuthKeyId = null;
-                    SharedConfig.saveConfig();
-                    getConnectionsManager().switchBackend(true);
-                });
-                builder1.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-                showDialog(builder1.create());
-            } else if (position == languageRow) {
-                presentFragment(new LanguageSelectActivity());
-            } else if (position == setUsernameRow) {
-                presentFragment(new ChangeUsernameActivity());
-            } else if (position == bioRow) {
-                presentFragment(new UserInfoActivity());
-            } else if (position == numberRow) {
-                presentFragment(new ActionIntroActivity(ActionIntroActivity.ACTION_TYPE_CHANGE_PHONE_NUMBER));
-            } else if (position == setAvatarRow) {
-                onWriteButtonClick();
-            } else if (position == premiumRow) {
-                presentFragment(new PremiumPreviewFragment("settings"));
-            } else if (position == starsRow) {
-                presentFragment(new StarsIntroActivity());
-            } else if (position == tonRow) {
-                presentFragment(new TONIntroActivity());
-            } else if (position == businessRow) {
-                presentFragment(new PremiumPreviewFragment(PremiumPreviewFragment.FEATURES_BUSINESS, "settings"));
-            } else if (position == premiumGiftingRow) {
-                GiftRecipientSheet.open(BirthdayController.getInstance(currentAccount).getState());
-            } else if (position == botPermissionLocation) {
-                if (botLocation != null) {
-                    botLocation.setGranted(!botLocation.granted(), () -> {
-                        ((TextCell) view).setChecked(botLocation.granted());
-                    });
-                }
-            } else if (position == botPermissionBiometry) {
-                if (botBiometry != null) {
-                    botBiometry.setGranted(!botBiometry.granted());
-                    ((TextCell) view).setChecked(botBiometry.granted());
-                }
-            } else if (position == botPermissionEmojiStatus) {
-                ((TextCell) view).setChecked(!((TextCell) view).isChecked());
-                if (botPermissionEmojiStatusReqId > 0) {
-                    getConnectionsManager().cancelRequest(botPermissionEmojiStatusReqId, true);
-                }
-                TL_bots.toggleUserEmojiStatusPermission req = new TL_bots.toggleUserEmojiStatusPermission();
-                req.bot = getMessagesController().getInputUser(userId);
-                req.enabled = ((TextCell) view).isChecked();
-                if (userInfo != null) {
-                    userInfo.bot_can_manage_emoji_status = req.enabled;
-                }
-                final int[] reqId = new int[1];
-                reqId[0] = botPermissionEmojiStatusReqId = getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (!(res instanceof TLRPC.TL_boolTrue)) {
-                        BulletinFactory.of(ProfileActivity.this).showForError(err);
-                    }
-                    if (botPermissionEmojiStatusReqId == reqId[0]) {
-                        botPermissionEmojiStatusReqId = 0;
-                    }
-                }));
-            } else if (position == bizHoursRow) {
-                hoursExpanded = !hoursExpanded;
-                saveScrollPosition();
-                view.requestLayout();
-                listAdapter.notifyItemChanged(bizHoursRow);
-                if (savedScrollPosition >= 0) {
-                    layoutManager.scrollToPositionWithOffset(savedScrollPosition, savedScrollOffset - listView.getPaddingTop());
-                }
-            } else if (position == bizLocationRow) {
-                openLocation(false);
-            } else if (position == channelRow) {
-                if (userInfo == null) return;
-                Bundle args = new Bundle();
-                args.putLong("chat_id", userInfo.personal_channel_id);
-                presentFragment(new ChatActivity(args));
-            } else if (position == idRow) {
-                AndroidUtilities.addToClipboard(Long.toString(userId));
-                BulletinFactory.of(ProfileActivity.this).createCopyBulletin(getString(R.string.OpexgramProfileIdCopied)).show();
-            } else if (position == birthdayRow) {
-                if (birthdayEffect != null && birthdayEffect.start()) {
-                    return;
-                }
-                if (editRow(view, position)) {
-                    return;
-                }
-                TextDetailCell cell = (TextDetailCell) view;
-                if (cell.hasImage()) {
-                    onTextDetailCellImageClicked(cell.getImageView());
-                }
-            } else if (position == noteRow) {
-                editNotes(view, position);
-            } else {
-                processOnClickOrPress(position, view, x, y);
-            }
-        });
+        listView.setOnItemClickListener((view, position, x, y) -> g1(this, context, did, view, position, x, y));
 
         listView.setOnItemLongClickListener(new RecyclerListView.OnItemLongClickListener() {
 

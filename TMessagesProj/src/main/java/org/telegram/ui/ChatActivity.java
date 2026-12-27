@@ -38670,25 +38670,27 @@ public static void C(org.telegram.ui.ChatActivity.ChatActivityFragmentView p0, i
         progressDialogCurrent = progress;
         progress.init();
 
-        reqId[0] = getConnectionsManager().sendRequestTyped(req, AndroidUtilities::runOnUIThread, (response, error) -> {
-            if (progressDialogCurrent != progress) return;
-            reqId[0] = 0;
-            progress.end();
-            if (!(response instanceof TLRPC.messages_Messages)) return;
-            final TLRPC.messages_Messages res = (TLRPC.messages_Messages) response;
-            getMessagesController().putUsers(res.users, false);
-            getMessagesController().putChats(res.chats, false);
-            TL_iv.RichMessage full = null;
-            for (int i = 0; i < res.messages.size(); ++i) {
-                final TLRPC.Message m = res.messages.get(i);
-                if (m != null && m.rich_message != null) {
-                    full = m.rich_message;
-                    break;
-                }
+        reqId[0] = getConnectionsManager().sendRequestTyped(req, AndroidUtilities::runOnUIThread, (response, error) ->
+                lambda$loadFullRichMessage$439(progress, reqId, cell, messageObject, response, error));
+    }
+
+    public /* synthetic */ void lambda$loadFullRichMessage$439(Browser.Progress progress, int[] reqId, ChatMessageCell cell, MessageObject messageObject, TLRPC.messages_Messages res, TLRPC.TL_error error) {
+        if (progressDialogCurrent != progress) return;
+        reqId[0] = 0;
+        progress.end();
+        if (res == null) return;
+        getMessagesController().putUsers(res.users, false);
+        getMessagesController().putChats(res.chats, false);
+        TL_iv.RichMessage full = null;
+        for (int i = 0; i < res.messages.size(); ++i) {
+            final TLRPC.Message m = res.messages.get(i);
+            if (m != null && m.rich_message != null) {
+                full = m.rich_message;
+                break;
             }
-            if (full == null) return;
-            applyFullRichMessageLocally(cell, messageObject, full);
-        });
+        }
+        if (full == null) return;
+        applyFullRichMessageLocally(cell, messageObject, full);
     }
 
     private void applyFullRichMessageLocally(ChatMessageCell cell, MessageObject messageObject, TL_iv.RichMessage richMessage) {
@@ -46991,19 +46993,21 @@ public static void c(org.telegram.ui.ChatActivity.ThemeDelegate p0, org.telegram
                 progress.onCancel(() -> cancelled[0] = true);
                 progress.init();
             }
-            wallet.resolveWallet(address, (w, error) -> {
-                if (cancelled[0]) {
-                    return;
-                }
-                if (progress != null) {
-                    progress.end();
-                }
-                user[0] = w != null && w.user_id != 0 ? getMessagesController().getUser(w.user_id) : null;
-                show.run();
-            });
+            wallet.resolveWallet(address, (w, error) -> lambda$didPressTonAddress$474(cancelled, progress, user, show, w, error));
         } else {
             show.run();
         }
+    }
+
+    public /* synthetic */ void lambda$didPressTonAddress$474(boolean[] cancelled, Browser.Progress progress, TLRPC.User[] user, Runnable show, TL_wallet.walletUserAddress w, String error) {
+        if (cancelled[0]) {
+            return;
+        }
+        if (progress != null) {
+            progress.end();
+        }
+        user[0] = w != null && w.user_id != 0 ? getMessagesController().getUser(w.user_id) : null;
+        show.run();
     }
 
     public void didLongPressCard(ChatMessageCell cell, CharacterStyle link, String card) {
@@ -47042,55 +47046,57 @@ public static void c(org.telegram.ui.ChatActivity.ThemeDelegate p0, org.telegram
         progress.init();
     }
 
+    public /* synthetic */ void lambda$didLongPressUsername$484(Browser.Progress progress, ChatMessageCell cell, String username, CharacterStyle link, TLObject obj, Boolean selling) {
+        progress.end();
+
+        boolean isUser = false, isChannel = false;
+        final long did;
+        if (obj instanceof TLRPC.User) {
+            did = ((TLRPC.User) obj).id;
+            isUser = true;
+        } else if (obj instanceof TLRPC.Chat) {
+            did = -((TLRPC.Chat) obj).id;
+            isChannel = ChatObject.isChannelAndNotMegaGroup((TLRPC.Chat) obj);
+        } else did = 0;
+
+        final ItemOptions options = ItemOptions.makeOptions(ChatActivity.this, cell, true);
+        final ScrimOptions dialog = new ScrimOptions(getContext(), themeDelegate);
+        options.setOnDismiss(dialog::dismissFast);
+
+        if (did != 0) {
+            options.add(isChannel ? R.drawable.msg_channel : R.drawable.msg_discussion, getString(isChannel ? R.string.ViewChannel : R.string.SendMessage), () -> {
+                presentFragment(ChatActivity.of(did));
+            });
+        }
+        options.add(R.drawable.msg_copy, getString(R.string.ProfileCopyUsername), () -> {
+            dialog.dismiss();
+            AndroidUtilities.addToClipboard("@" + username);
+            BulletinFactory.of(ChatActivity.this).createCopyBulletin(getString(R.string.UsernameCopied)).show();
+        });
+        if (selling) {
+            options.add(R.drawable.outline_gram_24, getString(R.string.BuyUsernameOnFragment), () -> {
+                Browser.openUrl(getContext(), "https://fragment.com/username/" + username);
+            });
+        }
+        options.addGap();
+        if (did != 0) {
+            options.addProfile(obj, getString(isUser ? R.string.ViewProfile : (isChannel ? R.string.ViewChannelProfile : R.string.ViewGroupProfile)), () -> {
+                presentFragment(ProfileActivity.of(did));
+            });
+        } else {
+            options.addText(getString(R.string.NoUsernameFound2), 13, dp(200));
+        }
+
+        dialog.setItemOptions(options);
+        dialog.setScrim(cell, link, null);
+        showDialog(dialog);
+    }
+
     public void didLongPressUsername(ChatMessageCell cell, CharacterStyle link, String username) {
         final Browser.Progress progress = makeProgressForLink(cell, link);
         TLObject cachedObject = getMessagesController().getUserOrChat(username);
-        Utilities.Callback2<TLObject, Boolean> open = (obj, selling) -> {
-            progress.end();
-
-            boolean isUser = false, isGroup = false, isChannel = false;
-            final long did;
-            if (obj instanceof TLRPC.User) {
-                did = ((TLRPC.User) obj).id;
-                isUser = true;
-            } else if (obj instanceof TLRPC.Chat) {
-                did = -((TLRPC.Chat) obj).id;
-                isChannel = ChatObject.isChannelAndNotMegaGroup((TLRPC.Chat) obj);
-                isGroup = !isChannel;
-            } else did = 0;
-
-            final ItemOptions options = ItemOptions.makeOptions(ChatActivity.this, cell, true);
-            final ScrimOptions dialog = new ScrimOptions(getContext(), themeDelegate);
-            options.setOnDismiss(dialog::dismissFast);
-
-            if (did != 0) {
-                options.add(isChannel ? R.drawable.msg_channel : R.drawable.msg_discussion, getString(isChannel ? R.string.ViewChannel : R.string.SendMessage), () -> {
-                    presentFragment(ChatActivity.of(did));
-                });
-            }
-            options.add(R.drawable.msg_copy, getString(R.string.ProfileCopyUsername), () -> {
-                dialog.dismiss();
-                AndroidUtilities.addToClipboard("@" + username);
-                BulletinFactory.of(ChatActivity.this).createCopyBulletin(getString(R.string.UsernameCopied)).show();
-            });
-            if (selling) {
-                options.add(R.drawable.outline_gram_24, getString(R.string.BuyUsernameOnFragment), () -> {
-                    Browser.openUrl(getContext(), "https://fragment.com/username/" + username);
-                });
-            }
-            options.addGap();
-            if (did != 0) {
-                options.addProfile(obj, getString(isUser ? R.string.ViewProfile : (isChannel ? R.string.ViewChannelProfile : R.string.ViewGroupProfile)), () -> {
-                    presentFragment(ProfileActivity.of(did));
-                });
-            } else {
-                options.addText(getString(R.string.NoUsernameFound2), 13, dp(200));
-            }
-
-            dialog.setItemOptions(options);
-            dialog.setScrim(cell, link, null);
-            showDialog(dialog);
-        };
+        Utilities.Callback2<TLObject, Boolean> open = (obj, selling) ->
+                lambda$didLongPressUsername$484(progress, cell, username, link, obj, selling);
         if (true || BuildVars.DEBUG_PRIVATE_VERSION) {
             TL_account.checkUsername req2 = new TL_account.checkUsername();
             req2.username = username;

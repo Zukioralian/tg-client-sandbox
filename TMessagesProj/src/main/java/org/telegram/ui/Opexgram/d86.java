@@ -65,7 +65,7 @@ public final /* synthetic */ class d86 implements Runnable {
                 ((Utilities.Callback) obj2).run((TLRPC.Chat) obj);
                 break;
             case 4:
-                ((Theme.ThemeInfo) obj2).lambda$didReceivedNotification$0((File) obj);
+                Theme.ThemeInfo.d((Theme.ThemeInfo) obj2, (File) obj);
                 break;
             case 5:
                 ((ThemeActivity) obj2).lambda$updateSunTime$22((String) obj);

@@ -1390,15 +1390,17 @@ public class DictationController implements DictationRecognizer.Listener, Dictat
         menu.open();
     }
 
+    public static void K(DictationController controller, long started, Utilities.Callback<String> done, String text, TLRPC.TL_error error) {
+        if (text == null) controller.showAiError(error);
+        final long wait = Math.max(0, started + MIN_THINK - SystemClock.uptimeMillis());
+        AndroidUtilities.runOnUIThread(() -> done.run(text), wait);
+    }
+
     /** [VOICE-LIVE-REVIEW] a style on a free text (the live transcript's review), result on the UI thread (null = failed) */
     public void runStyle(DictationAi.Style style, String src, org.telegram.messenger.Utilities.Callback<String> done) {
         ensureViews();
         final long started = SystemClock.uptimeMillis();
-        ai.apply(style, src, (text, error) -> {
-            if (text == null) showAiError(error);
-            final long wait = Math.max(0, started + MIN_THINK - SystemClock.uptimeMillis());
-            AndroidUtilities.runOnUIThread(() -> done.run(text), wait);
-        });
+        ai.apply(style, src, (text, error) -> K(this, started, done, text, error));
     }
 
     /** Secret chats: no Enhance / AI styles (the text would leave the device for the server). */

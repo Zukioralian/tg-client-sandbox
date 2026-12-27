@@ -43,20 +43,7 @@ public final /* synthetic */ class ig0 implements Utilities.Callback2 {
         Object obj7 = this.b;
         switch (b) {
             case 0:
-                ChatActivity chat = (ChatActivity) obj7;
-                boolean[] cancelled = (boolean[]) obj6;
-                Browser.Progress progress = (Browser.Progress) obj5;
-                TLRPC.User[] user = (TLRPC.User[]) obj4;
-                i80 open = (i80) obj3;
-                TL_wallet.walletUserAddress address = (TL_wallet.walletUserAddress) obj;
-                if (cancelled[0]) {
-                    return;
-                }
-                if (progress != null) {
-                    progress.end();
-                }
-                user[0] = address != null && address.user_id != 0 ? chat.getMessagesController().getUser(address.user_id) : null;
-                open.run();
+                ((ChatActivity) obj7).lambda$didPressTonAddress$474((boolean[]) obj6, (Browser.Progress) obj5, (TLRPC.User[]) obj4, (i80) obj3, (TL_wallet.walletUserAddress) obj, (String) obj2);
                 break;
             case 1:
                 ((ChatActivity) obj7).lambda$didLongPressUsername$484((Browser.Progress) obj5, (ChatMessageCell) obj6, (String) obj4, (CharacterStyle) obj3, (TLObject) obj, (Boolean) obj2);
@@ -65,16 +52,16 @@ public final /* synthetic */ class ig0 implements Utilities.Callback2 {
                 ((ChatActivity) obj7).lambda$loadFullRichMessage$439((Browser.Progress) obj5, (int[]) obj6, (ChatMessageCell) obj4, (MessageObject) obj3, (TLRPC.messages_Messages) obj, (TLRPC.TL_error) obj2);
                 break;
             case 3:
-                ((GramWallet) obj7).lambda$disableBackup$18((ui1) obj6, (GramWallet.PreparedDisableBackup) obj5, (GramWallet.SecretPhrase) obj4, (TL_wallet.walletTransaction) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
+                GramWallet.V((GramWallet) obj7, (ui1) obj6, (GramWallet.PreparedDisableBackup) obj5, (GramWallet.SecretPhrase) obj4, (TL_wallet.walletTransaction) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 4:
-                ((GramWallet) obj7).lambda$send$42((TL_wallet.walletTransaction) obj6, (SendMessagesHelper) obj5, (MessageObject) obj4, (Runnable) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
+                GramWallet.y((GramWallet) obj7, (TL_wallet.walletTransaction) obj6, (SendMessagesHelper) obj5, (MessageObject) obj4, (Runnable) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 5:
-                ((GramWalletTonConnect) obj7).lambda$disconnectSessionOnUIThread$15((Utilities.Callback) obj6, (TL_wallet.tonConnectSession) obj5, (String) obj4, (byte[]) obj3, (GramWallet.SecretPhrase) obj, (String) obj2);
+                GramWalletTonConnect.h0((GramWalletTonConnect) obj7, (Utilities.Callback) obj6, (TL_wallet.tonConnectSession) obj5, (String) obj4, (byte[]) obj3, (GramWallet.SecretPhrase) obj, (String) obj2);
                 break;
             case 6:
-                ((GramWalletTonConnect) obj7).lambda$broadcast$65((Utilities.Callback) obj6, (GramWalletTonConnect.Pending) obj5, (GramWallet.SecretPhrase) obj4, (TL_wallet.sendTransfer) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
+                GramWalletTonConnect.E0((GramWalletTonConnect) obj7, (Utilities.Callback) obj6, (GramWalletTonConnect.Pending) obj5, (GramWallet.SecretPhrase) obj4, (TL_wallet.sendTransfer) obj3, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 7:
                 ((NewsLinks) obj7).lambda$showUsernameMenu$12((Browser.Progress) obj5, (LinkSpanDrawable.LinksTextView) obj6, (String) obj4, (CharacterStyle) obj3, (TLObject) obj, (Boolean) obj2);

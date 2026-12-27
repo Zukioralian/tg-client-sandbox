@@ -1679,26 +1679,32 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
         message.append(AndroidUtilities.replaceTags(formatString("LocalDatabaseClearText2", R.string.LocalDatabaseClearText2, AndroidUtilities.formatFileSize(databaseSize))));
         builder.setMessage(message);
         builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-        builder.setPositiveButton(LocaleController.getString(R.string.CacheClear), (dialogInterface, i) -> {
-            if (getParentActivity() == null) {
-                return;
-            }
-            progressDialog = new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER);
-            progressDialog.setCanCancel(false);
-            progressDialog.showDelayed(500);
-            MessagesController.getInstance(currentAccount).clearQueryTime();
-            if (fullReset) {
-                getMessagesStorage().fullReset();
-            } else {
-                getMessagesStorage().clearLocalDatabase();
-            }
-        });
+        builder.setPositiveButton(LocaleController.getString(R.string.CacheClear), (dialogInterface, i) -> clearDatabaseConfirmed(fullReset));
         AlertDialog alertDialog = builder.create();
         showDialog(alertDialog);
         TextView button = (TextView) alertDialog.getButton(DialogInterface.BUTTON_POSITIVE);
         if (button != null) {
             ThemeBind.textColor(button, Theme.key_text_RedBold);
         }
+    }
+
+    private void clearDatabaseConfirmed(boolean fullReset) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        progressDialog = new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER);
+        progressDialog.setCanCancel(false);
+        progressDialog.showDelayed(500);
+        MessagesController.getInstance(currentAccount).clearQueryTime();
+        if (fullReset) {
+            getMessagesStorage().fullReset();
+        } else {
+            getMessagesStorage().clearLocalDatabase();
+        }
+    }
+
+    public static void o(CacheControlActivity activity, boolean fullReset, AlertDialog dialog, int which) {
+        activity.clearDatabaseConfirmed(fullReset);
     }
 
     @Override

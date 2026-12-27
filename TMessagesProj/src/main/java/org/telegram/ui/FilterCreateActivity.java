@@ -906,42 +906,48 @@ public class FilterCreateActivity extends BaseFragment {
         ArrayList<Long> arrayList = include ? newAlwaysShow : newNeverShow;
         UsersSelectActivity fragment = new UsersSelectActivity(include, arrayList, newFilterFlags);
         fragment.noChatTypes = filter.isChatlist();
-        fragment.setDelegate((ids, flags) -> {
-            newFilterFlags = flags;
-            if (include) {
-                onUpdate(true, newAlwaysShow, ids);
-                newAlwaysShow = ids;
-                for (int a = 0; a < newAlwaysShow.size(); a++) {
-                    newNeverShow.remove(newAlwaysShow.get(a));
-                }
-                ArrayList<Long> toRemove = new ArrayList<>();
-                for (int a = 0, N = newPinned.size(); a < N; a++) {
-                    Long did = newPinned.keyAt(a);
-                    if (DialogObject.isEncryptedDialog(did)) {
-                        continue;
-                    }
-                    if (newAlwaysShow.contains(did)) {
-                        continue;
-                    }
-                    toRemove.add(did);
-                }
-                for (int a = 0, N = toRemove.size(); a < N; a++) {
-                    newPinned.delete(toRemove.get(a));
-                }
-            } else {
-                onUpdate(false, newNeverShow, ids);
-                newNeverShow = ids;
-                for (int a = 0; a < newNeverShow.size(); a++) {
-                    Long id = newNeverShow.get(a);
-                    newAlwaysShow.remove(id);
-                    newPinned.delete(id);
-                }
-            }
-            fillFilterName();
-            checkDoneButton(false);
-            updateRows();
-        });
+        fragment.setDelegate((ids, flags) -> onChatsSelected(include, ids, flags));
         presentFragment(fragment);
+    }
+
+    private void onChatsSelected(boolean include, ArrayList<Long> ids, int flags) {
+        newFilterFlags = flags;
+        if (include) {
+            onUpdate(true, newAlwaysShow, ids);
+            newAlwaysShow = ids;
+            for (int a = 0; a < newAlwaysShow.size(); a++) {
+                newNeverShow.remove(newAlwaysShow.get(a));
+            }
+            ArrayList<Long> toRemove = new ArrayList<>();
+            for (int a = 0, N = newPinned.size(); a < N; a++) {
+                Long did = newPinned.keyAt(a);
+                if (DialogObject.isEncryptedDialog(did)) {
+                    continue;
+                }
+                if (newAlwaysShow.contains(did)) {
+                    continue;
+                }
+                toRemove.add(did);
+            }
+            for (int a = 0, N = toRemove.size(); a < N; a++) {
+                newPinned.delete(toRemove.get(a));
+            }
+        } else {
+            onUpdate(false, newNeverShow, ids);
+            newNeverShow = ids;
+            for (int a = 0; a < newNeverShow.size(); a++) {
+                Long id = newNeverShow.get(a);
+                newAlwaysShow.remove(id);
+                newPinned.delete(id);
+            }
+        }
+        fillFilterName();
+        checkDoneButton(false);
+        updateRows();
+    }
+
+    public static void C(FilterCreateActivity activity, boolean include, ArrayList<Long> ids, int flags) {
+        activity.onChatsSelected(include, ids, flags);
     }
 
     @Override

@@ -373,9 +373,7 @@ public class TranslateButton extends FrameLayout implements Theme.Colorable {
                         getString(R.string.TranslationBarHiddenForGroup) :
                         getString(R.string.TranslationBarHiddenForChat)
             );
-            BulletinFactory.of(fragment).createSimpleBulletin(R.raw.msg_translate, message, getString(R.string.UndoNoCaps), () -> {
-                translateController.setHideTranslateDialog(dialogId, false);
-            }).show();
+            BulletinFactory.of(fragment).createSimpleBulletin(R.raw.msg_translate, message, getString(R.string.UndoNoCaps), () -> d(this, translateController)).show();
             popupWindow.dismiss();
         });
         popupLayout.addView(hideButton);
@@ -388,10 +386,8 @@ public class TranslateButton extends FrameLayout implements Theme.Colorable {
         ThemeBind.textColor(cocoonButton, Theme.key_dialogTextBlack, resourcesProvider);
         ThemeBind.linkTextColor(cocoonButton, Theme.key_chat_messageLinkIn, resourcesProvider);
         cocoonButton.setEmojiColor(Theme.getColor(Theme.key_dialogTextBlack, resourcesProvider));
-        CharSequence cocoonText = TextUtils.concat(AndroidUtilities.replaceTags(getString(R.string.CocoonPoweredBy)), " ", AndroidUtilities.premiumText(getString(R.string.CocoonPoweredByLink), () -> {
-            popupWindow.dismiss();
-            showCocoonAlert(getContext(), resourcesProvider);
-        }));
+        CharSequence cocoonText = TextUtils.concat(AndroidUtilities.replaceTags(getString(R.string.CocoonPoweredBy)), " ",
+            AndroidUtilities.premiumText(getString(R.string.CocoonPoweredByLink), () -> b(this, popupWindow)));
         SpannableStringBuilder egg = new SpannableStringBuilder("🥚");
         egg.setSpan(new AnimatedEmojiSpan(5197252827247841976L, cocoonButton.getPaint().getFontMetricsInt()), 0, egg.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         SpannableStringBuilder eggSpaced = new SpannableStringBuilder(egg);
@@ -400,10 +396,7 @@ public class TranslateButton extends FrameLayout implements Theme.Colorable {
         cocoonText = AndroidUtilities.replaceCharSequence("🥚", cocoonText, egg);
         cocoonButton.setText(HintView2.cutInFancyHalfText(cocoonText, cocoonButton.getPaint()));
         ThemeBind.selectorBackground(cocoonButton, Theme.createRadSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourcesProvider), 0, 12), null, ThemeBind.of(Theme.key_listSelector), resourcesProvider);
-        cocoonButton.setOnClickListener(v -> {
-            popupWindow.dismiss();
-            showCocoonAlert(getContext(), resourcesProvider);
-        });
+        cocoonButton.setOnClickListener(v -> b(this, popupWindow));
         popupLayout.addView(cocoonButton);
 
         popupWindow.setPauseNotifications(true);
@@ -415,6 +408,15 @@ public class TranslateButton extends FrameLayout implements Theme.Colorable {
         popupWindow.setInputMethodMode(ActionBarPopupWindow.INPUT_METHOD_NOT_NEEDED);
         popupWindow.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_UNSPECIFIED);
         popupWindow.showAsDropDown(menuView, 0, -menuView.getMeasuredHeight() - dp(8));
+    }
+
+    public static void b(TranslateButton button, ActionBarPopupWindow popupWindow) {
+        popupWindow.dismiss();
+        showCocoonAlert(button.getContext(), button.resourcesProvider);
+    }
+
+    public static void d(TranslateButton button, TranslateController controller) {
+        controller.setHideTranslateDialog(button.dialogId, false);
     }
 
     public void updateText() {

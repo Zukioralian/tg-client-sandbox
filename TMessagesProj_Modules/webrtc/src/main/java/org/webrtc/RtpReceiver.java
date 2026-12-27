@@ -93,10 +93,11 @@ public class RtpReceiver {
   }
 
   public void setFrameDecryptor(FrameDecryptor frameDecryptor) {
-    lifecycleLock.run(
-        receiver ->
-            RtpReceiverJni.get()
-                .setFrameDecryptor(receiver, frameDecryptor.getNativeFrameDecryptor()));
+    lifecycleLock.run(receiver -> a(frameDecryptor, receiver));
+  }
+
+  public static void a(FrameDecryptor frameDecryptor, long receiver) {
+    RtpReceiverJni.get().setFrameDecryptor(receiver, frameDecryptor.getNativeFrameDecryptor());
   }
 
   @NativeMethods

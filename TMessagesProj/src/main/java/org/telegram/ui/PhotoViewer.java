@@ -13115,7 +13115,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         }
         maskPaintView = new MaskPaintView(parentActivity, currentAccount, bitmapToEdit, originalBitmap, centerImage.getOrientation(), state) {
             @Override
-            protected void onRenderViewAlphaUpdate(ValueAnimator animation) {
+            public void onRenderViewAlphaUpdate(ValueAnimator animation) {
                 super.onRenderViewAlphaUpdate(animation);
                 containerView.invalidate();
             }

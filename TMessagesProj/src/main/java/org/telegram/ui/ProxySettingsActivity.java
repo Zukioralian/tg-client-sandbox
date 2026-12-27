@@ -698,10 +698,7 @@ public class ProxySettingsActivity extends BaseFragment {
             } else if (animated) {
                 shareDoneAnimator = ValueAnimator.ofFloat(0f, 1f);
                 shareDoneAnimator.setDuration(200);
-                shareDoneAnimator.addUpdateListener(a -> {
-                    shareDoneProgress = AndroidUtilities.lerp(shareDoneProgressAnimValues, a.getAnimatedFraction());
-                    shareCell.setTextColor(ColorUtils.blendARGB(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText2), Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4), shareDoneProgress));
-                });
+                shareDoneAnimator.addUpdateListener(this::lambda$setShareDoneEnabled$5);
             }
             if (animated) {
                 shareDoneProgressAnimValues[0] = shareDoneProgress;
@@ -715,6 +712,15 @@ public class ProxySettingsActivity extends BaseFragment {
             doneItem.setActive(enabled, animated);
             shareDoneEnabled = enabled;
         }
+    }
+
+    public static void e(ProxySettingsActivity activity, ValueAnimator animation) {
+        activity.lambda$setShareDoneEnabled$5(animation);
+    }
+
+    private void lambda$setShareDoneEnabled$5(ValueAnimator animation) {
+        shareDoneProgress = AndroidUtilities.lerp(shareDoneProgressAnimValues, animation.getAnimatedFraction());
+        shareCell.setTextColor(ColorUtils.blendARGB(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText2), Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4), shareDoneProgress));
     }
 
     private void checkShareDone(boolean animated) {

@@ -34,6 +34,7 @@ import org.telegram.messenger.voip.ConferenceCall;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
 import org.telegram.tgnet.tl.TL_toncenter;
 import org.telegram.tgnet.tl.TL_update;
 import org.telegram.tgnet.tl.TL_wallet;
@@ -1390,29 +1391,38 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
                 whenSent.run(null);
             }
             log("disable backup: prepared sendTransfer, sending");
-            getConnectionsManager().sendRequestTyped(prepared.transfer, AndroidUtilities::runOnUIThread, (updates, error3) -> {
-                final TL_update.TL_updateSentWalletTransaction sentTransfer = getSentTransaction(updates);
-                if (updates != null) processTransferUpdates(updates);
-                if (sentTransfer == null || !isValidMessageHash(sentTransfer.msg_hash)) {
-                    fail.run();
-                    err("disable backup: sendTransfer: " + (error3 != null && error3.text != null ? error3.text : "NULL_ERROR"));
-                    return;
-                }
-                log("disable backup: transfer is sent, msg_hash=" + sentTransfer.msg_hash + ", gasless=" + sentTransfer.gasless);
-                final PendingDisableBackup pending = new PendingDisableBackup();
-                pending.msg_hash = sentTransfer.msg_hash;
-                pending.publicKey = prepared.newPublicKey;
-                pending.secretPhrase = replacement;
+            getConnectionsManager().sendRequestTyped(prepared.transfer, AndroidUtilities::runOnUIThread, (updates, error3) ->
+                    onDisableBackupUpdates(fail, prepared, replacement, transaction, updates, error3));
+        });
+    }
+
+    public static void V(GramWallet owner, ui1 fail, PreparedDisableBackup prepared, SecretPhrase replacement,
+            TL_wallet.walletTransaction transaction, TLRPC.Updates updates, TLRPC.TL_error error3) {
+        owner.onDisableBackupUpdates(fail, prepared, replacement, transaction, updates, error3);
+    }
+
+    private void onDisableBackupUpdates(Runnable fail, PreparedDisableBackup prepared, SecretPhrase replacement,
+            TL_wallet.walletTransaction transaction, TLRPC.Updates updates, TLRPC.TL_error error3) {
+        final TL_update.TL_updateSentWalletTransaction sentTransfer = getSentTransaction(updates);
+        if (updates != null) processTransferUpdates(updates);
+        if (sentTransfer == null || !isValidMessageHash(sentTransfer.msg_hash)) {
+            fail.run();
+            err("disable backup: sendTransfer: " + (error3 != null && error3.text != null ? error3.text : "NULL_ERROR"));
+            return;
+        }
+        log("disable backup: transfer is sent, msg_hash=" + sentTransfer.msg_hash + ", gasless=" + sentTransfer.gasless);
+        final PendingDisableBackup pending = new PendingDisableBackup();
+        pending.msg_hash = sentTransfer.msg_hash;
+        pending.publicKey = prepared.newPublicKey;
+        pending.secretPhrase = replacement;
 //                pending.publicKey = publicKey;
 //                pending.secretPhrase = currentPhrase;
-                if (sentTransfer.transaction != null) {
-                    pending.disableBackup();
-                } else {
-                    pendingDisableBackups.add(pending);
-                }
-                applySentTransaction(transaction, sentTransfer);
-            });
-        });
+        if (sentTransfer.transaction != null) {
+            pending.disableBackup();
+        } else {
+            pendingDisableBackups.add(pending);
+        }
+        applySentTransaction(transaction, sentTransfer);
     }
     public void disableBackupWithoutUpdatingPhrase(Utilities.Callback<String> whenDone) {
         log("disableBackupWithoutUpdatingPhrase");
@@ -1512,113 +1522,125 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
                     return;
                 }
 
-                getConnectionsManager().sendRequestTyped(new TL_wallet.getBackupHolderDcs(), AndroidUtilities::runOnUIThread, (holders, error) -> {
-                    if (holders == null) {
-                        err("enable backup: didnt get backup holders: " + (error == null || error.text == null ? "NULL_ERROR" : error.text));
-                        finish.run(error == null || error.text == null ? "NULL_ERROR" : error.text);
-                        return;
-                    }
+                getConnectionsManager().sendRequestTyped(new TL_wallet.getBackupHolderDcs(), AndroidUtilities::runOnUIThread, (holders, error) ->
+                        onBackupHolders(finish, phrase, public_key, holders, error));
+            });
+        });
+    }
 
-                    final int holdersCount = holders.objects.size();
-                    if (holdersCount != 3) {
-                        err("enable backup: expected three backup holders");
-                        finish.run("INVALID_BACKUP_HOLDERS_COUNT");
-                        return;
-                    }
+    public static void F0(GramWallet owner, w92 finish, SecretPhrase phrase, byte[] public_key,
+            Vector<TL_wallet.holderDc> holders, TLRPC.TL_error error) {
+        owner.onBackupHolders(finish, phrase, public_key, holders, error);
+    }
 
-                    final byte[][] parts = new byte[holdersCount][];
-                    byte[] phraseBytes = null, secret = null;
-                    byte[][] shares = null;
-                    try {
-                        phraseBytes = phrase.copyBytes();
-                        secret = padMnemonicBackup(phraseBytes);
-                        shares = splitMnemonicBackup(secret, new SecureRandom());
-                        if (BuildVars.LOGS_ENABLED) {
-                            final byte[] reconstructed = new byte[secret.length];
+    private void onBackupHolders(Utilities.Callback<String> finish, SecretPhrase phrase, byte[] public_key,
+            Vector<TL_wallet.holderDc> holders, TLRPC.TL_error error) {
+        if (holders == null) {
+            err("enable backup: didnt get backup holders: " + (error == null || error.text == null ? "NULL_ERROR" : error.text));
+            finish.run(error == null || error.text == null ? "NULL_ERROR" : error.text);
+            return;
+        }
+
+        final int holdersCount = holders.objects.size();
+        if (holdersCount != 3) {
+            err("enable backup: expected three backup holders");
+            finish.run("INVALID_BACKUP_HOLDERS_COUNT");
+            return;
+        }
+
+        final byte[][] parts = new byte[holdersCount][];
+        byte[] phraseBytes = null, secret = null;
+        byte[][] shares = null;
+        try {
+            phraseBytes = phrase.copyBytes();
+            secret = padMnemonicBackup(phraseBytes);
+            shares = splitMnemonicBackup(secret, new SecureRandom());
+            if (BuildVars.LOGS_ENABLED) {
+                final byte[] reconstructed = new byte[secret.length];
+                try {
+                    for (byte[] share : shares) {
+                        for (int i = 0; i < share.length; ++i) {
+                            reconstructed[i] ^= share[i];
+                        }
+                    }
+                    log("enable backup: diagnostics sharesReconstructPaddedMnemonic=" + Arrays.equals(secret, reconstructed));
+                } finally {
+                    Arrays.fill(reconstructed, (byte) 0);
+                }
+            }
+
+            for (int i = 0; i < holdersCount; ++i) {
+                final TL_wallet.holderDc holder = holders.objects.get(i);
+                Long privateKey = null, holderKey = null, sharedKey = null;
+                final SerializedData serialized = new SerializedData();
+                byte[] partBytes = null;
+                try {
+                    final TL_wallet.mnemonic_decryptedKeyPart part = new TL_wallet.mnemonic_decryptedKeyPart();
+                    part.share = shares[i];
+                    part.serializeToStream(serialized);
+                    partBytes = serialized.toByteArray();
+                    privateKey = ConferenceCall.key_generate_temporary_private_key();
+                    final byte[] publicKey = ConferenceCall.key_to_public_key(privateKey);
+                    holderKey = ConferenceCall.key_from_public_key(holder.public_key);
+                    sharedKey = ConferenceCall.key_from_ecdh(privateKey, holderKey);
+                    final byte[] encrypted = ConferenceCall.encrypt_message_for_one(sharedKey, partBytes);
+                    final byte[] envelope = new byte[32 + encrypted.length];
+                    System.arraycopy(publicKey, 0, envelope, 0, 32);
+                    System.arraycopy(encrypted, 0, envelope, 32, encrypted.length);
+                    parts[i] = envelope;
+                } finally {
+                    if (partBytes != null) Arrays.fill(partBytes, (byte) 0);
+                    serialized.cleanup();
+                    for (Long key : new Long[] {sharedKey, holderKey, privateKey}) {
+                        if (key != null) {
                             try {
-                                for (byte[] share : shares) {
-                                    for (int i = 0; i < share.length; ++i) {
-                                        reconstructed[i] ^= share[i];
-                                    }
-                                }
-                                log("enable backup: diagnostics sharesReconstructPaddedMnemonic=" + Arrays.equals(secret, reconstructed));
-                            } finally {
-                                Arrays.fill(reconstructed, (byte) 0);
+                                ConferenceCall.key_destroy(key);
+                            } catch (Exception ignore) {
                             }
-                        }
-
-                        for (int i = 0; i < holdersCount; ++i) {
-                            final TL_wallet.holderDc holder = holders.objects.get(i);
-                            Long privateKey = null, holderKey = null, sharedKey = null;
-                            final SerializedData serialized = new SerializedData();
-                            byte[] partBytes = null;
-                            try {
-                                final TL_wallet.mnemonic_decryptedKeyPart part = new TL_wallet.mnemonic_decryptedKeyPart();
-                                part.share = shares[i];
-                                part.serializeToStream(serialized);
-                                partBytes = serialized.toByteArray();
-                                privateKey = ConferenceCall.key_generate_temporary_private_key();
-                                final byte[] publicKey = ConferenceCall.key_to_public_key(privateKey);
-                                holderKey = ConferenceCall.key_from_public_key(holder.public_key);
-                                sharedKey = ConferenceCall.key_from_ecdh(privateKey, holderKey);
-                                final byte[] encrypted = ConferenceCall.encrypt_message_for_one(sharedKey, partBytes);
-                                final byte[] envelope = new byte[32 + encrypted.length];
-                                System.arraycopy(publicKey, 0, envelope, 0, 32);
-                                System.arraycopy(encrypted, 0, envelope, 32, encrypted.length);
-                                parts[i] = envelope;
-                            } finally {
-                                if (partBytes != null) Arrays.fill(partBytes, (byte) 0);
-                                serialized.cleanup();
-                                for (Long key : new Long[] {sharedKey, holderKey, privateKey}) {
-                                    if (key != null) {
-                                        try {
-                                            ConferenceCall.key_destroy(key);
-                                        } catch (Exception ignore) {
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    } catch (Exception e) {
-                        err("enable backup", e);
-                        finish.run(e.getMessage() == null ? "NULL_ERROR" : e.getMessage());
-                        return;
-                    } finally {
-                        if (phraseBytes != null) Arrays.fill(phraseBytes, (byte) 0);
-                        if (secret != null) Arrays.fill(secret, (byte) 0);
-                        if (shares != null) for (byte[] share : shares) Arrays.fill(share, (byte) 0);
-                    }
-                    for (int i = 0; i < parts.length; ++i) {
-                        if (parts[i] == null) {
-                            err("part " + i + " is null");
-                            finish.run("PART_" + i + "_NULL");
-                            return;
                         }
                     }
+                }
+            }
+        } catch (Exception e) {
+            err("enable backup", e);
+            finish.run(e.getMessage() == null ? "NULL_ERROR" : e.getMessage());
+            return;
+        } finally {
+            if (phraseBytes != null) Arrays.fill(phraseBytes, (byte) 0);
+            if (secret != null) Arrays.fill(secret, (byte) 0);
+            if (shares != null) for (byte[] share : shares) Arrays.fill(share, (byte) 0);
+        }
+        for (int i = 0; i < parts.length; ++i) {
+            if (parts[i] == null) {
+                err("part " + i + " is null");
+                finish.run("PART_" + i + "_NULL");
+                return;
+            }
+        }
 
-                    final TL_wallet.enableBackup request = new TL_wallet.enableBackup();
-                    request.parts = new ArrayList<>(Arrays.asList(parts));
-                    request.new_public_key = public_key;
-                    proveChallenge(phrase, (proof, error4) -> {
-                        if (proof == null) {
-                            finish.run(error4 == null ? "NULL_ERROR" : error4);
-                            return;
-                        }
+        final TL_wallet.enableBackup request = new TL_wallet.enableBackup();
+        request.parts = new ArrayList<>(Arrays.asList(parts));
+        request.new_public_key = public_key;
+        proveChallenge(phrase, (proof, error4) -> {
+            if (proof == null) {
+                finish.run(error4 == null ? "NULL_ERROR" : error4);
+                return;
+            }
 
-                        request.proof = new TL_wallet.walletOwnershipProof();
-                        request.proof.timestamp = proof.timestamp;
-                        request.proof.signature = proof.signature;
-                        getConnectionsManager().sendRequestTyped(request, AndroidUtilities::runOnUIThread, (state, error5) -> {
-                            if (error5 != null) {
-                                err("enable backup: server rejected request code=" + error5.code + " error=" + error5.text);
-                                finish.run(error5.text == null ? "NULL_ERROR" : error5.text);
-                                return;
-                            }
-                            log("enable backup: server accepted request");
-                            updateState(state);
-                            finish.run(null);
-                        });
-                    });
+            request.proof = new TL_wallet.walletOwnershipProof();
+            request.proof.timestamp = proof.timestamp;
+            request.proof.signature = proof.signature;
+            getConnectionsManager().sendRequestTyped(request, AndroidUtilities::runOnUIThread, (state, error5) -> {
+                if (error5 != null) {
+                    err("enable backup: server rejected request code=" + error5.code + " error=" + error5.text);
+                    finish.run(error5.text == null ? "NULL_ERROR" : error5.text);
+                    return;
+                }
+                log("enable backup: server accepted request");
+                updateState(state);
+                finish.run(null);
+            });
+        });
 //                    PasswordRequest.open(currentAccount, password -> {
 //                        request.password = password;
 //                        if (BuildVars.LOGS_ENABLED) {
@@ -1636,9 +1658,6 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
 //                        updateState(state);
 //                        finish.run(null);
 //                    });
-                });
-            });
-        });
     }
 
     public Runnable emulateSend(String address, long amount, String comment, byte[] comment_recipient_public_key, Utilities.Callback2<TL_wallet.walletTransaction, String> whenDone) {
@@ -2137,22 +2156,31 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
 
     public void decryptTransactionComment(String encryptedComment, String senderAddress, Utilities.Callback2<String /* comment */, String /* error */> whenDone) {
         log("decrypting transaction comment");
-        getSecretPhrase(true, false, (phrase, error) -> {
-            if (phrase == null) {
-                err("decrypting transaction comment, failed to get secret phrase");
-                whenDone.run(null, error == null ? "NULL_ERROR" : error);
-                return;
-            }
-            final String comment;
-            try {
-                comment = WalletEngine2.decryptComment(phrase, senderAddress, encryptedComment);
-            } catch (Exception e) {
-                err("failed to decrypt comment", e);
-                whenDone.run(null, e == null || e.getMessage() == null ? "NULL_ERROR" : e.getMessage());
-                return;
-            }
-            whenDone.run(comment, null);
-        });
+        getSecretPhrase(true, false, (phrase, error) ->
+                onCommentPhrase(whenDone, senderAddress, encryptedComment, phrase, error));
+    }
+
+    public static void z(GramWallet owner, Utilities.Callback2<String, String> whenDone, String senderAddress,
+            String encryptedComment, SecretPhrase phrase, String error) {
+        owner.onCommentPhrase(whenDone, senderAddress, encryptedComment, phrase, error);
+    }
+
+    private void onCommentPhrase(Utilities.Callback2<String, String> whenDone, String senderAddress,
+            String encryptedComment, SecretPhrase phrase, String error) {
+        if (phrase == null) {
+            err("decrypting transaction comment, failed to get secret phrase");
+            whenDone.run(null, error == null ? "NULL_ERROR" : error);
+            return;
+        }
+        final String comment;
+        try {
+            comment = WalletEngine2.decryptComment(phrase, senderAddress, encryptedComment);
+        } catch (Exception e) {
+            err("failed to decrypt comment", e);
+            whenDone.run(null, e == null || e.getMessage() == null ? "NULL_ERROR" : e.getMessage());
+            return;
+        }
+        whenDone.run(comment, null);
     }
 
     public static class PreviousWallet {
@@ -2501,25 +2529,8 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
         }
         final SecretPhrase owned = phrase.copy();
         log("import wallet: requesting proof challenge");
-        PasswordRequest.<TL_wallet.WalletState>open(currentAccount, (password, send) -> {
-            proveChallenge(owned, true, (proof, err2) -> {
-                if (proof == null) {
-                    whenDone.run(err2 == null ? "NULL_ERROR" : err2);
-                    send.run(null);
-                    return;
-                }
-                final TL_wallet.replaceWallet req = new TL_wallet.replaceWallet();
-                final TL_wallet.inputWalletImported replacement = new TL_wallet.inputWalletImported();
-                replacement.public_key = proof.publicKey;
-                replacement.anchor_public_key = anchor_public_key;
-                replacement.proof = new TL_wallet.walletOwnershipProof();
-                replacement.proof.signature = proof.signature;
-                replacement.proof.timestamp = proof.timestamp;
-                req.wallet = replacement;
-                req.password = password;
-                send.run(req);
-            });
-        }, (state, error, password) -> {
+        PasswordRequest.<TL_wallet.WalletState>open(currentAccount, (password, send) ->
+                onImportPassword(owned, whenDone, anchor_public_key, password, send), (state, error, password) -> {
             if (error != null && "WALLET_PROOF_EXPIRED".equalsIgnoreCase(error.text)) {
                 return;
             } else if (error != null) {
@@ -2532,6 +2543,44 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
                 .init(UserConfig.getInstance(currentAccount).getClientUserId(), public_key, owned, whenDone);
             onWalletChanged();
         }, sheet, progress, owned::close);
+    }
+
+    public static void c(GramWallet owner, SecretPhrase owned, Utilities.Callback<String> whenDone,
+            byte[] anchor_public_key, TLRPC.InputCheckPasswordSRP password,
+            Utilities.Callback<TLMethod<TL_wallet.WalletState>> send) {
+        owner.onImportPassword(owned, whenDone, anchor_public_key, password, send);
+    }
+
+    private void onImportPassword(SecretPhrase owned, Utilities.Callback<String> whenDone, byte[] anchor_public_key,
+            TLRPC.InputCheckPasswordSRP password, Utilities.Callback<TLMethod<TL_wallet.WalletState>> send) {
+        proveChallenge(owned, true, (proof, err2) ->
+                onImportProof(whenDone, send, anchor_public_key, password, proof, err2));
+    }
+
+    public static void S(Utilities.Callback<String> whenDone, Utilities.Callback<TLMethod<TL_wallet.WalletState>> send,
+            byte[] anchor_public_key, TLRPC.InputCheckPasswordSRP password, WalletEngine2.ImportedWalletProof proof,
+            String err2) {
+        onImportProof(whenDone, send, anchor_public_key, password, proof, err2);
+    }
+
+    private static void onImportProof(Utilities.Callback<String> whenDone,
+            Utilities.Callback<TLMethod<TL_wallet.WalletState>> send, byte[] anchor_public_key,
+            TLRPC.InputCheckPasswordSRP password, WalletEngine2.ImportedWalletProof proof, String err2) {
+        if (proof == null) {
+            whenDone.run(err2 == null ? "NULL_ERROR" : err2);
+            send.run(null);
+            return;
+        }
+        final TL_wallet.replaceWallet req = new TL_wallet.replaceWallet();
+        final TL_wallet.inputWalletImported replacement = new TL_wallet.inputWalletImported();
+        replacement.public_key = proof.publicKey;
+        replacement.anchor_public_key = anchor_public_key;
+        replacement.proof = new TL_wallet.walletOwnershipProof();
+        replacement.proof.signature = proof.signature;
+        replacement.proof.timestamp = proof.timestamp;
+        req.wallet = replacement;
+        req.password = password;
+        send.run(req);
     }
 
     private void onWalletChanged() {
@@ -2730,22 +2779,8 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
                 final TL_toncenter.performApiRequest request = new TL_toncenter.performApiRequest();
                 request.endpoint = "/api/v3/walletInformation";
                 request.query = "address=" + Uri.encode(address) + "&use_v2=false";
-                getConnectionsManager().sendRequestTyped(request, AndroidUtilities::runOnUIThread, (response, error) -> {
-                    if (response != null) {
-                        try {
-                            final JSONObject obj = new JSONObject(response.response.data);
-                            final String balanceString = obj.getString("balance");
-                            info.balance = Long.parseLong(balanceString);
-                            if (cachedAddressInfos.get(address) == info) {
-                                updatePreviousWallet(info);
-                                notifyUpdate();
-                            }
-                        } catch (Exception e) {
-                            err("failed to get balance of " + address, e);
-                        }
-                    }
-                    done.run();
-                }, MessagesController.getInstance(currentAccount).webFileDatacenterId, 0);
+                getConnectionsManager().sendRequestTyped(request, AndroidUtilities::runOnUIThread, (response, error) ->
+                        onAddressResponse(info, address, done, response, error), MessagesController.getInstance(currentAccount).webFileDatacenterId, 0);
             },
             done -> {
                 resolveWalletPublicKey(address, publicKey -> {
@@ -2760,6 +2795,29 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
         );
 
         return null;
+    }
+
+    public static void G(GramWallet owner, AddressInfo info, String address, Runnable done,
+            TL_toncenter.apiResponse response, TLRPC.TL_error error) {
+        owner.onAddressResponse(info, address, done, response, error);
+    }
+
+    private void onAddressResponse(AddressInfo info, String address, Runnable done, TL_toncenter.apiResponse response,
+            TLRPC.TL_error error) {
+        if (response != null) {
+            try {
+                final JSONObject obj = new JSONObject(response.response.data);
+                final String balanceString = obj.getString("balance");
+                info.balance = Long.parseLong(balanceString);
+                if (cachedAddressInfos.get(address) == info) {
+                    updatePreviousWallet(info);
+                    notifyUpdate();
+                }
+            } catch (Exception e) {
+                err("failed to get balance of " + address, e);
+            }
+        }
+        done.run();
     }
     private void resolveWalletPublicKey(String address, Utilities.Callback<byte[]> whenDone) {
         final TL_toncenter.performApiRequest request = new TL_toncenter.performApiRequest();
@@ -3562,24 +3620,33 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
             final String address = t.peer.address;
             final String domain = t.peer.domain;
             final String id = t.id;
-            resolveWallet(address, (resolved, error) -> {
-                if (resolved == null || resolved.user_id == 0) return;
-                if (MessagesController.getInstance(currentAccount).getUser(resolved.user_id) == null) return;
-                boolean updated = false;
-                for (TL_wallet.walletTransaction local : transactions) {
-                    if (!TextUtils.equals(local.id, id) || !(local.peer instanceof TL_wallet.walletTransactionPeerAddress)) continue;
-                    TL_wallet.walletTransactionPeerUser peer = new TL_wallet.walletTransactionPeerUser();
-                    peer.user_id = resolved.user_id;
-                    peer.address = address;
-                    peer.domain = domain;
-                    local.peer = peer;
-                    updated = true;
-                }
-                if (updated) {
-                    updatedTransactions();
-                    notifyUpdate();
-                }
-            });
+            resolveWallet(address, (resolved, error) ->
+                    onStreamPeer(id, address, domain, resolved, error));
+        }
+
+        public static void d(TransactionsList owner, String id, String address, String domain,
+                TL_wallet.walletUserAddress resolved, String error) {
+            owner.onStreamPeer(id, address, domain, resolved, error);
+        }
+
+        private void onStreamPeer(String id, String address, String domain, TL_wallet.walletUserAddress resolved,
+                String error) {
+            if (resolved == null || resolved.user_id == 0) return;
+            if (MessagesController.getInstance(currentAccount).getUser(resolved.user_id) == null) return;
+            boolean updated = false;
+            for (TL_wallet.walletTransaction local : transactions) {
+                if (!TextUtils.equals(local.id, id) || !(local.peer instanceof TL_wallet.walletTransactionPeerAddress)) continue;
+                TL_wallet.walletTransactionPeerUser peer = new TL_wallet.walletTransactionPeerUser();
+                peer.user_id = resolved.user_id;
+                peer.address = address;
+                peer.domain = domain;
+                local.peer = peer;
+                updated = true;
+            }
+            if (updated) {
+                updatedTransactions();
+                notifyUpdate();
+            }
         }
 
         private void insertStreamTransaction(TL_wallet.walletTransaction t) {
@@ -4487,24 +4554,8 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
             onWalletPageUpdate();
             log("prepared sendTransfer, sending");
             if (prepared != null) prepared.handedToServer = true;
-            getConnectionsManager().sendRequestTyped(sendTransfer, AndroidUtilities::runOnUIThread, (updates, error3) -> {
-                final TL_update.TL_updateSentWalletTransaction sentTransfer = getSentTransaction(updates);
-                final boolean success = error3 == null && sentTransfer != null && isValidMessageHash(sentTransfer.msg_hash);
-                final boolean confirmed = !transaction.pending && !transaction.failed && !TextUtils.isEmpty(transaction.id);
-                sendMessages.completeSendingGramTransfer(localMessage, updates, success || confirmed);
-                if (updates != null) processTransferUpdates(updates);
-                if (!success) {
-                    fail.run();
-                    err("sendTransfer: " + (error3 != null && error3.text != null ? error3.text : "NULL_ERROR"));
-                    return;
-                }
-
-                log("transfer is sent, msg_hash=" + sentTransfer.msg_hash + ", gasless=" + sentTransfer.gasless);
-                final Runnable whenBroadcast = broadcastCallbacks.remove(transaction);
-                if (whenBroadcast != null) whenBroadcast.run();
-
-                applySentTransaction(transaction, sentTransfer);
-            });
+            getConnectionsManager().sendRequestTyped(sendTransfer, AndroidUtilities::runOnUIThread, (updates, error3) ->
+                    onSendUpdates(transaction, sendMessages, localMessage, fail, updates, error3));
         };
         if (raw != null && rawGasless != null) {
             engine.prepareTonConnectTransferPair(phrase, raw, rawGasless, "prepared:" + random_id,
@@ -4518,6 +4569,31 @@ public static org.telegram.tgnet.TLMethod a(org.telegram.tgnet.TLRPC.InputCheckP
         } else {
             engine.prepareSend(phrase, address, amount, comment, comment_recipient_public_key, relayer_address, onPrepared);
         }
+    }
+
+    public static void y(GramWallet owner, TL_wallet.walletTransaction transaction, SendMessagesHelper sendMessages,
+            MessageObject localMessage, Runnable fail, TLRPC.Updates updates, TLRPC.TL_error error3) {
+        owner.onSendUpdates(transaction, sendMessages, localMessage, fail, updates, error3);
+    }
+
+    private void onSendUpdates(TL_wallet.walletTransaction transaction, SendMessagesHelper sendMessages,
+            MessageObject localMessage, Runnable fail, TLRPC.Updates updates, TLRPC.TL_error error3) {
+        final TL_update.TL_updateSentWalletTransaction sentTransfer = getSentTransaction(updates);
+        final boolean success = error3 == null && sentTransfer != null && isValidMessageHash(sentTransfer.msg_hash);
+        final boolean confirmed = !transaction.pending && !transaction.failed && !TextUtils.isEmpty(transaction.id);
+        sendMessages.completeSendingGramTransfer(localMessage, updates, success || confirmed);
+        if (updates != null) processTransferUpdates(updates);
+        if (!success) {
+            fail.run();
+            err("sendTransfer: " + (error3 != null && error3.text != null ? error3.text : "NULL_ERROR"));
+            return;
+        }
+
+        log("transfer is sent, msg_hash=" + sentTransfer.msg_hash + ", gasless=" + sentTransfer.gasless);
+        final Runnable whenBroadcast = broadcastCallbacks.remove(transaction);
+        if (whenBroadcast != null) whenBroadcast.run();
+
+        applySentTransaction(transaction, sentTransfer);
     }
 
 

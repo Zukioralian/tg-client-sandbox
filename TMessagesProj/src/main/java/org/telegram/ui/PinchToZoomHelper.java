@@ -307,10 +307,7 @@ public class PinchToZoomHelper {
             }
         }
         finishTransition = ValueAnimator.ofFloat(1f, 0);
-        finishTransition.addUpdateListener(valueAnimator -> {
-            finishProgress = (float) valueAnimator.getAnimatedValue();
-            invalidateViews();
-        });
+        finishTransition.addUpdateListener(this::lambda$finishZoom$0);
         finishTransition.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {
@@ -324,6 +321,15 @@ public class PinchToZoomHelper {
         finishTransition.setDuration(220);
         finishTransition.setInterpolator(CubicBezierInterpolator.DEFAULT);
         finishTransition.start();
+    }
+
+    public static void a(PinchToZoomHelper helper, ValueAnimator animation) {
+        helper.lambda$finishZoom$0(animation);
+    }
+
+    private void lambda$finishZoom$0(ValueAnimator animation) {
+        finishProgress = (float) animation.getAnimatedValue();
+        invalidateViews();
     }
 
     public void clear() {

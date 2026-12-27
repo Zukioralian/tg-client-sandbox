@@ -644,34 +644,9 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
 
                         final TL_stars.checkCanSendGift req = new TL_stars.checkCanSendGift();
                         req.gift_id = gift.id;
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                            progressDialog.dismiss();
-
-                            if (res instanceof TL_stars.checkCanSendGiftResultOk) {
-                                openSendSheet.run();
-                            } else if (res instanceof TL_stars.checkCanSendGiftResultFail) {
-                                final TL_stars.checkCanSendGiftResultFail fail = (TL_stars.checkCanSendGiftResultFail) res;
-                                final AlertDialog dialog = new AlertDialog.Builder(getContext(), resourcesProvider)
-                                    .setTitle(getString(R.string.GiftLocked))
-                                    .setMessage(MessageObject.formatTextWithEntities(fail.reason, false))
-                                    .setPositiveButton(getString(R.string.OK), null)
-                                    .show();
-                                final TextView textView = dialog.getMessageTextView();
-                                if (textView instanceof EffectsTextView) {
-                                    ((EffectsTextView) textView).setOnLinkPressListener(link -> {
-                                        dialog.dismiss();
-                                        if (closeParentSheet != null) {
-                                            closeParentSheet.run(false);
-                                        }
-                                        dismiss();
-                                        link.onClick(textView);
-                                    });
-                                }
-                            } else if (err != null) {
-                                BulletinFactory.of(GiftSheet.this.container, GiftSheet.this.resourcesProvider)
-                                    .showForError(err);
-                            }
-                        }));
+                        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(
+                            () -> onCheckCanSendGiftResult(progressDialog, res, openSendSheet, closeParentSheet, err)
+                        ));
                         return;
                     }
                     if (gift.require_premium && !UserConfig.getInstance(currentAccount).isPremium()) {
@@ -720,6 +695,40 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         actionBar.setTitle(getTitle());
         NotificationCenter.listenEmojiLoading(actionBar.getTitleTextView());
         setupSimpleHeader(context);
+    }
+
+    public static void L0(GiftSheet sheet, AlertDialog progressDialog, TLObject res, Runnable openSendSheet,
+                          Utilities.Callback<Boolean> closeParentSheet, TLRPC.TL_error err) {
+        sheet.onCheckCanSendGiftResult(progressDialog, res, openSendSheet, closeParentSheet, err);
+    }
+
+    private void onCheckCanSendGiftResult(AlertDialog progressDialog, TLObject res, Runnable openSendSheet,
+                                          Utilities.Callback<Boolean> closeParentSheet, TLRPC.TL_error err) {
+        progressDialog.dismiss();
+
+        if (res instanceof TL_stars.checkCanSendGiftResultOk) {
+            openSendSheet.run();
+        } else if (res instanceof TL_stars.checkCanSendGiftResultFail) {
+            final TL_stars.checkCanSendGiftResultFail fail = (TL_stars.checkCanSendGiftResultFail) res;
+            final AlertDialog dialog = new AlertDialog.Builder(getContext(), resourcesProvider)
+                .setTitle(getString(R.string.GiftLocked))
+                .setMessage(MessageObject.formatTextWithEntities(fail.reason, false))
+                .setPositiveButton(getString(R.string.OK), null)
+                .show();
+            final TextView textView = dialog.getMessageTextView();
+            if (textView instanceof EffectsTextView) {
+                ((EffectsTextView) textView).setOnLinkPressListener(link -> {
+                    dialog.dismiss();
+                    if (closeParentSheet != null) {
+                        closeParentSheet.run(false);
+                    }
+                    dismiss();
+                    link.onClick(textView);
+                });
+            }
+        } else if (err != null) {
+            BulletinFactory.of(container, resourcesProvider).showForError(err);
+        }
     }
 
     private TextView premiumTitleView, starsTitleView;

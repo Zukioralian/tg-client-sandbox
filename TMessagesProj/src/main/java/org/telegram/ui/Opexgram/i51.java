@@ -5,7 +5,6 @@ import android.os.Process;
 import android.os.StrictMode;
 import android.view.View;
 import androidx.car.app.navigation.model.Maneuver;
-import androidx.credentials.playservices.CredentialProviderPlayServicesImpl;
 import java.util.ArrayList;
 import java.util.concurrent.Callable;
 import org.telegram.messenger.DispatchQueue;
@@ -63,10 +62,10 @@ public final /* synthetic */ class i51 implements Runnable {
                     throw null;
                 }
             case 3:
-                CredentialProviderPlayServicesImpl.runFallbackClearCredFlow$lambda$27$lambda$26$lambda$25$lambda$24((a51) obj2, (Exception) obj);
+                ((a51) obj2).onError(new wt0(((Exception) obj).getMessage()));
                 return;
             case 4:
-                CredentialProviderPlayServicesImpl.onClearCredential$lambda$14$lambda$13$lambda$12((a51) obj2, (ca5) obj);
+                ((a51) obj2).onError(((ca5) obj).a);
                 return;
             case 5:
                 CustomEmojiReactionsWindow.f((CustomEmojiReactionsWindow) obj2, (ReactionsContainerLayout) obj);

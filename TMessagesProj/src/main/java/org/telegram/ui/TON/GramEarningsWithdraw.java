@@ -218,6 +218,12 @@ public class GramEarningsWithdraw {
         AndroidUtilities.runOnUIThread(() -> awaitWallet(currentAccount, needed, deadline, tick + 1, done), 2000);
     }
 
+    public static void p(BaseFragment fragment, long amount, Utilities.Callback2<TLRPC.InputCheckPasswordSRP, TwoStepVerificationActivity> fallbackToFragment, AlertDialog dialog, int which) {
+        final TwoStepVerificationActivity passwordFragment = new TwoStepVerificationActivity();
+        passwordFragment.setDelegate(1, password -> withdraw(fragment, amount, password, passwordFragment, fallbackToFragment, null));
+        passwordFragment.preload(() -> fragment.presentFragment(passwordFragment));
+    }
+
     /**
      * @param amount             the amount shown in the alert and withdrawn, in nanograms
      * @param fallbackToFragment called with the entered password when the direct withdrawal is not enabled for the
@@ -230,11 +236,7 @@ public class GramEarningsWithdraw {
             .setTitle(formatString(R.string.GramEarningsWithdrawTitle, GramWallet.formatGramsWithUnit(amount)))
             .setMessage(withIcons(getString(R.string.GramEarningsWithdrawText)))
             .setNegativeButton(getString(R.string.Cancel), null)
-            .setPositiveButton(getString(R.string.GramEarningsWithdrawButton), (di, w) -> {
-                final TwoStepVerificationActivity passwordFragment = new TwoStepVerificationActivity();
-                passwordFragment.setDelegate(1, password -> withdraw(fragment, amount, password, passwordFragment, fallbackToFragment, null));
-                passwordFragment.preload(() -> fragment.presentFragment(passwordFragment));
-            })
+            .setPositiveButton(getString(R.string.GramEarningsWithdrawButton), (di, w) -> p(fragment, amount, fallbackToFragment, di, w))
             .show();
     }
 

@@ -1099,6 +1099,16 @@ public class MediaDataController extends BaseController {
         }));
     }
 
+    public static void z0(MediaDataController controller, Object parentObject, TLRPC.TL_messages_saveRecentSticker req, TLObject response, TLRPC.TL_error error) {
+        controller.onRecentStickerSaved(parentObject, req, error);
+    }
+
+    private void onRecentStickerSaved(Object parentObject, TLRPC.TL_messages_saveRecentSticker req, TLRPC.TL_error error) {
+        if (error != null && FileRefController.isFileRefError(error.text) && parentObject != null) {
+            getFileRefController().requestReference(parentObject, req);
+        }
+    }
+
     public void addRecentSticker(int type, Object parentObject, TLRPC.Document document, int date, boolean remove) {
         if (type == TYPE_GREETINGS || !MessageObject.isStickerDocument(document) && !MessageObject.isAnimatedStickerDocument(document, true)) {
             return;
@@ -1155,11 +1165,7 @@ public class MediaDataController extends BaseController {
                     req.id.file_reference = new byte[0];
                 }
                 req.unsave = true;
-                getConnectionsManager().sendRequest(req, (response, error) -> {
-                    if (error != null && FileRefController.isFileRefError(error.text) && parentObject != null) {
-                        getFileRefController().requestReference(parentObject, req);
-                    }
-                });
+                getConnectionsManager().sendRequest(req, (response, error) -> onRecentStickerSaved(parentObject, req, error));
             }
             maxCount = getMessagesController().maxRecentStickersCount;
         }
@@ -1499,6 +1505,31 @@ public class MediaDataController extends BaseController {
         return getStickerSet(inputStickerSet, hash, cacheOnly, false, onResponse);
     }
 
+    public static void s2(MediaDataController controller, String key, Utilities.Callback<TLRPC.TL_messages_stickerSet> onResponse, TLRPC.InputStickerSet inputStickerSet, Boolean ok, TLRPC.TL_messages_stickerSet set) {
+        controller.onStickerSetFetched(key, onResponse, inputStickerSet, ok, set);
+    }
+
+    private void onStickerSetFetched(String key, Utilities.Callback<TLRPC.TL_messages_stickerSet> onResponse, TLRPC.InputStickerSet inputStickerSet, Boolean ok, TLRPC.TL_messages_stickerSet set) {
+        loadingStickerSetsKeys.remove(key);
+        if (onResponse != null) {
+            onResponse.run(set);
+        }
+        if (set != null) {
+            if (set.set != null) {
+                stickerSetsById.put(set.set.id, set);
+                stickerSetsByName.put(set.set.short_name.toLowerCase(), set);
+                if (inputStickerSet instanceof TLRPC.TL_inputStickerSetEmojiDefaultStatuses) {
+                    stickerSetDefaultStatuses = set;
+                }
+                if (inputStickerSet instanceof TLRPC.TL_inputStickerSetEmojiDefaultStatuses) {
+                    stickerSetDefaultChannelStatuses = set;
+                }
+            }
+            saveStickerSetIntoCache(set);
+            getNotificationCenter().postNotificationName(NotificationCenter.groupStickersDidLoad, set.set.id, set);
+        }
+    }
+
     public TLRPC.TL_messages_stickerSet getStickerSet(TLRPC.InputStickerSet inputStickerSet, Integer hash, boolean cacheOnly, boolean runWhenRemote, Utilities.Callback<TLRPC.TL_messages_stickerSet> onResponse) {
         if (inputStickerSet == null) {
             return null;
@@ -1587,26 +1618,7 @@ public class MediaDataController extends BaseController {
                 });
             });
         } else if (!cacheOnly) {
-            fetchStickerSetInternal(inputStickerSet, (ok, set) -> {
-                loadingStickerSetsKeys.remove(key);
-                if (onResponse != null) {
-                    onResponse.run(set);
-                }
-                if (set != null) {
-                    if (set.set != null) {
-                        stickerSetsById.put(set.set.id, set);
-                        stickerSetsByName.put(set.set.short_name.toLowerCase(), set);
-                        if (inputStickerSet instanceof TLRPC.TL_inputStickerSetEmojiDefaultStatuses) {
-                            stickerSetDefaultStatuses = set;
-                        }
-                        if (inputStickerSet instanceof TLRPC.TL_inputStickerSetEmojiDefaultStatuses) {
-                            stickerSetDefaultChannelStatuses = set;
-                        }
-                    }
-                    saveStickerSetIntoCache(set);
-                    getNotificationCenter().postNotificationName(NotificationCenter.groupStickersDidLoad, set.set.id, set);
-                }
-            });
+            fetchStickerSetInternal(inputStickerSet, (ok, set) -> onStickerSetFetched(key, onResponse, inputStickerSet, ok, set));
         } else {
             loadingStickerSetsKeys.remove(key);
         }
@@ -5120,8 +5132,16 @@ public class MediaDataController extends BaseController {
             } catch (Exception e) {
                 FileLog.e(e);
             }
-            AndroidUtilities.runOnUIThread(() -> getNotificationCenter().postNotificationName(NotificationCenter.musicDidLoad, dialogId, arrayListBegin, arrayListEnd, topicId));
+            AndroidUtilities.runOnUIThread(() -> notifyMusicLoaded(dialogId, arrayListBegin, arrayListEnd, topicId));
         });
+    }
+
+    public static void m(MediaDataController controller, long dialogId, ArrayList<MessageObject> arrayListBegin, ArrayList<MessageObject> arrayListEnd, long topicId) {
+        controller.notifyMusicLoaded(dialogId, arrayListBegin, arrayListEnd, topicId);
+    }
+
+    private void notifyMusicLoaded(long dialogId, ArrayList<MessageObject> arrayListBegin, ArrayList<MessageObject> arrayListEnd, long topicId) {
+        getNotificationCenter().postNotificationName(NotificationCenter.musicDidLoad, dialogId, arrayListBegin, arrayListEnd, topicId);
     }
     //---------------- MEDIA END ----------------
 

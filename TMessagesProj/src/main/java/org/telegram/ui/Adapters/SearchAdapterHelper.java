@@ -118,6 +118,34 @@ public class SearchAdapterHelper {
     public boolean isSearchInProgress() {
         return pendingRequestIds.size() > 0;
     }
+
+    public static void d(SearchAdapterHelper helper, String query, boolean allowSelf, TLObject response, TLRPC.TL_error error) {
+        helper.onChannelParticipantsLoaded(query, allowSelf, response, error);
+    }
+
+    private void onChannelParticipantsLoaded(String query, boolean allowSelf, TLObject response, TLRPC.TL_error error) {
+        if (error != null) {
+            return;
+        }
+        TLRPC.TL_channels_channelParticipants res = (TLRPC.TL_channels_channelParticipants) response;
+        lastFoundChannel = query.toLowerCase();
+        MessagesController.getInstance(currentAccount).putUsers(res.users, false);
+        MessagesController.getInstance(currentAccount).putChats(res.chats, false);
+        groupSearch.clear();
+        groupSearchMap.clear();
+        groupSearch.addAll(res.participants);
+        long currentUserId = UserConfig.getInstance(currentAccount).getClientUserId();
+        for (int a = 0, N = res.participants.size(); a < N; a++) {
+            TLRPC.ChannelParticipant participant = res.participants.get(a);
+            long peerId = MessageObject.getPeerId(participant.peer);
+            if (!allowSelf && peerId == currentUserId) {
+                groupSearch.remove(participant);
+                continue;
+            }
+            groupSearchMap.put(peerId, participant);
+        }
+    }
+
     public void queryServerSearch(String query, boolean allowUsername, boolean allowChats, boolean allowBots, boolean allowSelf, boolean canAddGroupsOnly, long channelId, boolean phoneNumbers, int type, int searchId) {
         queryServerSearch(query, allowUsername, allowChats, allowBots, allowSelf, canAddGroupsOnly, channelId, phoneNumbers, type, searchId, 0, null);
     }
@@ -159,27 +187,7 @@ public class SearchAdapterHelper {
                 req.limit = 50;
                 req.offset = 0;
                 req.channel = MessagesController.getInstance(currentAccount).getInputChannel(channelId);
-                requests.add(new Pair<>(req, (response, error) -> {
-                    if (error == null) {
-                        TLRPC.TL_channels_channelParticipants res = (TLRPC.TL_channels_channelParticipants) response;
-                        lastFoundChannel = query.toLowerCase();
-                        MessagesController.getInstance(currentAccount).putUsers(res.users, false);
-                        MessagesController.getInstance(currentAccount).putChats(res.chats, false);
-                        groupSearch.clear();
-                        groupSearchMap.clear();
-                        groupSearch.addAll(res.participants);
-                        long currentUserId = UserConfig.getInstance(currentAccount).getClientUserId();
-                        for (int a = 0, N = res.participants.size(); a < N; a++) {
-                            TLRPC.ChannelParticipant participant = res.participants.get(a);
-                            long peerId = MessageObject.getPeerId(participant.peer);
-                            if (!allowSelf && peerId == currentUserId) {
-                                groupSearch.remove(participant);
-                                continue;
-                            }
-                            groupSearchMap.put(peerId, participant);
-                        }
-                    }
-                }));
+                requests.add(new Pair<>(req, (response, error) -> onChannelParticipantsLoaded(query, allowSelf, response, error)));
             } else {
                 lastFoundChannel = query.toLowerCase();
             }

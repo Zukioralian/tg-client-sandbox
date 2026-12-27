@@ -786,6 +786,10 @@ public class TransactionCell extends FrameLayout implements Theme.Colorable {
         return getString(R.string.WalletStakingWithdrawal);
     }
 
+    public static /* synthetic */ void a(TransactionCell cell) {
+        cell.updatePayoutCountdown();
+    }
+
     private void updatePayoutCountdown() {
         removeCallbacks(payoutTicker);
         if (!awaitingPayout) return;

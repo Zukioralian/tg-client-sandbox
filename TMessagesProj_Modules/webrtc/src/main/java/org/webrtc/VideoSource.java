@@ -127,13 +127,20 @@ public class VideoSource extends MediaSource {
       @Nullable Integer maxPortraitPixelCount,
       @Nullable Integer maxFps) {
     runWithReference(
-        () ->
-            nativeAndroidVideoTrackSource.adaptOutputFormat(
-                targetLandscapeAspectRatio,
-                maxLandscapePixelCount,
-                targetPortraitAspectRatio,
-                maxPortraitPixelCount,
-                maxFps));
+        () -> f(this, targetLandscapeAspectRatio, maxLandscapePixelCount,
+            targetPortraitAspectRatio, maxPortraitPixelCount, maxFps));
+  }
+
+  public static void f(
+      VideoSource source,
+      AspectRatio targetLandscapeAspectRatio,
+      @Nullable Integer maxLandscapePixelCount,
+      AspectRatio targetPortraitAspectRatio,
+      @Nullable Integer maxPortraitPixelCount,
+      @Nullable Integer maxFps) {
+    source.nativeAndroidVideoTrackSource.adaptOutputFormat(
+        targetLandscapeAspectRatio, maxLandscapePixelCount, targetPortraitAspectRatio,
+        maxPortraitPixelCount, maxFps);
   }
 
   public void setIsScreencast(boolean isScreencast) {

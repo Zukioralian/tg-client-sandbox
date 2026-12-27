@@ -447,21 +447,8 @@ public class Weather {
         if (bot[0] == null) {
             TLRPC.TL_contacts_resolveUsername req = new TLRPC.TL_contacts_resolveUsername();
             req.username = username;
-            currentReqId[0] = connectionsManager.sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                currentReqId[0] = 0;
-                if (res instanceof TLRPC.TL_contacts_resolvedPeer) {
-                    TLRPC.TL_contacts_resolvedPeer r = (TLRPC.TL_contacts_resolvedPeer) res;
-                    messagesController.putUsers(r.users, false);
-                    messagesController.putChats(r.chats, false);
-                    long uid = DialogObject.getPeerDialogId(r.peer);
-                    bot[0] = messagesController.getUser(uid);
-                    if (bot[0] != null) {
-                        request.run();
-                        return;
-                    }
-                }
-                whenFetched.run(null);
-            }));
+            currentReqId[0] = connectionsManager.sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(
+                    () -> g(currentReqId, res, messagesController, bot, request, whenFetched)));
         } else {
             request.run();
         }
@@ -472,6 +459,23 @@ public class Weather {
                 currentReqId[0] = 0;
             }
         };
+    }
+
+    public static void g(int[] currentReqId, TLObject res, MessagesController messagesController, TLRPC.User[] bot,
+            Runnable request, Utilities.Callback<State> whenFetched) {
+        currentReqId[0] = 0;
+        if (res instanceof TLRPC.TL_contacts_resolvedPeer) {
+            TLRPC.TL_contacts_resolvedPeer r = (TLRPC.TL_contacts_resolvedPeer) res;
+            messagesController.putUsers(r.users, false);
+            messagesController.putChats(r.chats, false);
+            long uid = DialogObject.getPeerDialogId(r.peer);
+            bot[0] = messagesController.getUser(uid);
+            if (bot[0] != null) {
+                request.run();
+                return;
+            }
+        }
+        whenFetched.run(null);
     }
 
     @SuppressLint("MissingPermission")

@@ -93,7 +93,11 @@ public class RtpSender {
   }
 
   public boolean setParameters(RtpParameters parameters) {
-    return lifecycleLock.call(sender -> RtpSenderJni.get().setParameters(sender, parameters));
+    return lifecycleLock.call(sender -> g(parameters, sender));
+  }
+
+  public static Boolean g(RtpParameters parameters, long sender) {
+    return RtpSenderJni.get().setParameters(sender, parameters);
   }
 
   public RtpParameters getParameters() {
@@ -110,22 +114,25 @@ public class RtpSender {
   }
 
   public void setFrameEncryptor(FrameEncryptor frameEncryptor) {
-    lifecycleLock.run(
-        sender ->
-            RtpSenderJni.get().setFrameEncryptor(sender, frameEncryptor.getNativeFrameEncryptor()));
+    lifecycleLock.run(sender -> h(frameEncryptor, sender));
+  }
+
+  public static void h(FrameEncryptor frameEncryptor, long sender) {
+    RtpSenderJni.get().setFrameEncryptor(sender, frameEncryptor.getNativeFrameEncryptor());
   }
 
   public void dispose() {
-    lifecycleLock.dispose(
-        sender -> {
-          if (dtmfSender != null) {
-            dtmfSender.dispose();
-          }
-          if (cachedTrack != null && ownsTrack) {
-            cachedTrack.dispose();
-          }
-          JniCommon.nativeReleaseRef(sender);
-        });
+    lifecycleLock.dispose(sender -> d(this, sender));
+  }
+
+  public static void d(RtpSender sender, long nativeSender) {
+    if (sender.dtmfSender != null) {
+      sender.dtmfSender.dispose();
+    }
+    if (sender.cachedTrack != null && sender.ownsTrack) {
+      sender.cachedTrack.dispose();
+    }
+    JniCommon.nativeReleaseRef(nativeSender);
   }
 
   /** Returns a pointer to webrtc::RtpSenderInterface. */

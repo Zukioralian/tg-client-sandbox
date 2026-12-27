@@ -92,7 +92,11 @@ public class DiamondSurfaceView extends GLSurfaceView implements Choreographer.F
         // Older GLSurfaceView implementations overwrite a pending completion when
         // another redraw arrives. The replacement must also finish earlier requests,
         // or WindowManager can keep this and subsequent dialogs hidden indefinitely.
-        super.surfaceRedrawNeededAsync(holder, () -> finishRedraws(batch));
+        super.surfaceRedrawNeededAsync(holder, () -> e(this, batch));
+    }
+
+    public static void e(DiamondSurfaceView view, ArrayList<Runnable> batch) {
+        view.finishRedraws(batch);
     }
 
     private void finishRedraws(ArrayList<Runnable> batch) {

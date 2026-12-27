@@ -8867,35 +8867,41 @@ public class MessagesStorage extends BaseController {
     public TLRPC.Message getMessage(long dialogId, long msgId) {
         CountDownLatch countDownLatch = new CountDownLatch(1);
         AtomicReference<TLRPC.Message> ref = new AtomicReference<>();
-        storageQueue.postRunnable(() -> {
-            SQLiteCursor cursor = null;
-            try {
-                cursor = database.queryFinalized("SELECT data FROM messages_v2 WHERE uid = " + dialogId + " AND mid = " + msgId + " LIMIT 1");
-                while (cursor.next()) {
-                    NativeByteBuffer data = cursor.byteBufferValue(0);
-                    if (data != null) {
-                        TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
-                        data.reuse();
-                        ref.set(message);
-                    }
-                }
-                cursor.dispose();
-                cursor = null;
-            } catch (Exception e) {
-                checkSQLException(e);
-            } finally {
-                if (cursor != null) {
-                    cursor.dispose();
-                }
-                countDownLatch.countDown();
-            }
-        });
+        storageQueue.postRunnable(() -> readMessageIntoReference(dialogId, msgId, ref, countDownLatch));
         try {
             countDownLatch.await();
         } catch (Exception e) {
             checkSQLException(e);
         }
         return ref.get();
+    }
+
+    public static void f2(MessagesStorage storage, long dialogId, long msgId, AtomicReference<TLRPC.Message> ref, CountDownLatch countDownLatch) {
+        storage.readMessageIntoReference(dialogId, msgId, ref, countDownLatch);
+    }
+
+    private void readMessageIntoReference(long dialogId, long msgId, AtomicReference<TLRPC.Message> ref, CountDownLatch countDownLatch) {
+        SQLiteCursor cursor = null;
+        try {
+            cursor = database.queryFinalized("SELECT data FROM messages_v2 WHERE uid = " + dialogId + " AND mid = " + msgId + " LIMIT 1");
+            while (cursor.next()) {
+                NativeByteBuffer data = cursor.byteBufferValue(0);
+                if (data != null) {
+                    TLRPC.Message message = TLRPC.Message.TLdeserialize(data, data.readInt32(false), false);
+                    data.reuse();
+                    ref.set(message);
+                }
+            }
+            cursor.dispose();
+            cursor = null;
+        } catch (Exception e) {
+            checkSQLException(e);
+        } finally {
+            if (cursor != null) {
+                cursor.dispose();
+            }
+            countDownLatch.countDown();
+        }
     }
 
     private TLRPC.Message getMessageInternal(long dialogId, long msgId) {
@@ -16347,6 +16353,10 @@ public class MessagesStorage extends BaseController {
 
     public void updateDialogsWithDeletedMessages(long dialogId, long channelId, ArrayList<Integer> messages, ArrayList<Long> additionalDialogsToUpdate) {
         executeInStorageQueue(() -> updateDialogsWithDeletedMessagesInternal(dialogId, channelId, messages, additionalDialogsToUpdate));
+    }
+
+    public static void n3(MessagesStorage storage, long dialogId, long channelId, ArrayList<Integer> messages, ArrayList<Long> additionalDialogsToUpdate) {
+        storage.updateDialogsWithDeletedMessagesInternal(dialogId, channelId, messages, additionalDialogsToUpdate);
     }
 
     public ArrayList<Long> markMessagesAsDeleted(long dialogId, ArrayList<Integer> messages, boolean useQueue, boolean deleteFiles, int mode, int topicId) {

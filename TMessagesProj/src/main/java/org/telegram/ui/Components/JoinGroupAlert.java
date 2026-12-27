@@ -249,13 +249,7 @@ public class JoinGroupAlert extends BottomSheet {
                             null,
                             true,
                             this::dismiss,
-                            err -> {
-                                if (err != null && "INVITE_REQUEST_SENT".equals(err.text)) {
-                                    setOnDismissListener(di -> showBulletin(getContext(), fragment, bulletinFactory, isChannel));
-                                }
-                                dismiss();
-                                return false;
-                            }
+                            err -> handleJoinRequestError(isChannel, err)
                     );
                 } else {
                     final TLRPC.TL_messages_importChatInvite request = new TLRPC.TL_messages_importChatInvite();
@@ -410,6 +404,18 @@ public class JoinGroupAlert extends BottomSheet {
                 }, ConnectionsManager.RequestFlagFailOnServerErrors);
             });
         }
+    }
+
+    private boolean handleJoinRequestError(boolean isChannel, TLRPC.TL_error error) {
+        if (error != null && "INVITE_REQUEST_SENT".equals(error.text)) {
+            setOnDismissListener(di -> showBulletin(getContext(), fragment, bulletinFactory, isChannel));
+        }
+        dismiss();
+        return false;
+    }
+
+    public static boolean r0(JoinGroupAlert alert, boolean isChannel, TLRPC.TL_error error) {
+        return alert.handleJoinRequestError(isChannel, error);
     }
 
     private BulletinFactory bulletinFactory;

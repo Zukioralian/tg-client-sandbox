@@ -1973,6 +1973,46 @@ public class SecretChatHelper extends BaseController {
         });
     }
 
+    public static void p(SecretChatHelper helper, Context context, AlertDialog progressDialog,
+                         TLObject response, byte[] salt, TLRPC.User user) {
+        helper.onSecretChatCreated(context, progressDialog, response, salt, user);
+    }
+
+    private void onSecretChatCreated(Context context, AlertDialog progressDialog, TLObject response,
+                                     byte[] salt, TLRPC.User user) {
+        startingSecretChat = false;
+        if (!((Activity) context).isFinishing()) {
+            try {
+                progressDialog.dismiss();
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        }
+        TLRPC.EncryptedChat chat = (TLRPC.EncryptedChat) response;
+        chat.user_id = chat.participant_id;
+        chat.seq_in = -2;
+        chat.seq_out = 1;
+        chat.a_or_b = salt;
+        getMessagesController().putEncryptedChat(chat, false);
+        TLRPC.Dialog dialog = new TLRPC.TL_dialog();
+        dialog.id = DialogObject.makeEncryptedDialogId(chat.id);
+        dialog.unread_count = 0;
+        dialog.top_message = 0;
+        dialog.last_message_date = getConnectionsManager().getCurrentTime();
+        getMessagesController().dialogs_dict.put(dialog.id, dialog);
+        getMessagesController().allDialogs.add(dialog);
+        getMessagesController().sortDialogs(null);
+        getMessagesStorage().putEncryptedChat(chat, user, dialog);
+        getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+        getNotificationCenter().postNotificationName(NotificationCenter.encryptedChatCreated, chat);
+        Utilities.stageQueue.postRunnable(() -> {
+            if (!delayedEncryptedChatUpdates.isEmpty()) {
+                getMessagesController().processUpdateArray(delayedEncryptedChatUpdates, null, null, false, 0);
+                delayedEncryptedChatUpdates.clear();
+            }
+        });
+    }
+
     public void startSecretChat(Context context, TLRPC.User user) {
         if (user == null || context == null) {
             return;
@@ -2027,39 +2067,7 @@ public class SecretChatHelper extends BaseController {
                 req2.random_id = Utilities.random.nextInt();
                 getConnectionsManager().sendRequest(req2, (response1, error1) -> {
                     if (error1 == null) {
-                        AndroidUtilities.runOnUIThread(() -> {
-                            startingSecretChat = false;
-                            if (!((Activity) context).isFinishing()) {
-                                try {
-                                    progressDialog.dismiss();
-                                } catch (Exception e) {
-                                    FileLog.e(e);
-                                }
-                            }
-                            TLRPC.EncryptedChat chat = (TLRPC.EncryptedChat) response1;
-                            chat.user_id = chat.participant_id;
-                            chat.seq_in = -2;
-                            chat.seq_out = 1;
-                            chat.a_or_b = salt;
-                            getMessagesController().putEncryptedChat(chat, false);
-                            TLRPC.Dialog dialog = new TLRPC.TL_dialog();
-                            dialog.id = DialogObject.makeEncryptedDialogId(chat.id);
-                            dialog.unread_count = 0;
-                            dialog.top_message = 0;
-                            dialog.last_message_date = getConnectionsManager().getCurrentTime();
-                            getMessagesController().dialogs_dict.put(dialog.id, dialog);
-                            getMessagesController().allDialogs.add(dialog);
-                            getMessagesController().sortDialogs(null);
-                            getMessagesStorage().putEncryptedChat(chat, user, dialog);
-                            getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
-                            getNotificationCenter().postNotificationName(NotificationCenter.encryptedChatCreated, chat);
-                            Utilities.stageQueue.postRunnable(() -> {
-                                if (!delayedEncryptedChatUpdates.isEmpty()) {
-                                    getMessagesController().processUpdateArray(delayedEncryptedChatUpdates, null, null, false, 0);
-                                    delayedEncryptedChatUpdates.clear();
-                                }
-                            });
-                        });
+                        AndroidUtilities.runOnUIThread(() -> onSecretChatCreated(context, progressDialog, response1, salt, user));
                     } else {
                         delayedEncryptedChatUpdates.clear();
                         AndroidUtilities.runOnUIThread(() -> {

@@ -302,12 +302,17 @@ public class ProfileStoriesCollectionTabs extends FrameLayout implements Notific
         visibilityAnimator = ValueAnimator.ofFloat(visibilityFactor, visibility ? 1: 0);
         visibilityAnimator.setDuration(480L);
         visibilityAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
-        visibilityAnimator.addUpdateListener(a -> {
-            visibilityFactor = (float) a.getAnimatedValue();
-            onVisibilityChange(visibilityFactor);
-
-        });
+        visibilityAnimator.addUpdateListener(this::lambda$setVisibility$4);
         visibilityAnimator.start();
+    }
+
+    public static void a(ProfileStoriesCollectionTabs tabs, ValueAnimator animation) {
+        tabs.lambda$setVisibility$4(animation);
+    }
+
+    private void lambda$setVisibility$4(ValueAnimator animation) {
+        visibilityFactor = (float) animation.getAnimatedValue();
+        onVisibilityChange(visibilityFactor);
     }
 
     protected void onVisibilityChange(float factor) {

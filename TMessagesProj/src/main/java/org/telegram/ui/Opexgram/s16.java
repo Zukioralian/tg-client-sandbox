@@ -52,37 +52,37 @@ public final /* synthetic */ class s16 implements Runnable {
         Object obj6 = this.b;
         switch (b) {
             case 0:
-                ((StarsController) obj6).lambda$buyGiveaway$61((List) obj5, (Utilities.Callback2) obj4, (TLRPC.TL_inputStorePaymentStarsGiveaway) obj3, (kw) obj2, (Activity) obj);
+                StarsController.D0((kw) obj2, (Activity) obj, (List) obj5, (Utilities.Callback2) obj4, (TLRPC.TL_inputStorePaymentStarsGiveaway) obj3, (StarsController) obj6);
                 break;
             case 1:
-                ((StarsController) obj6).lambda$payAfterConfirmed$81((boolean[]) obj5, (MessageObject) obj4, (TLRPC.InputInvoice) obj3, (TLRPC.TL_payments_paymentFormStars) obj2, (Utilities.Callback) obj);
+                StarsController.t1((StarsController) obj6, (boolean[]) obj5, (MessageObject) obj4, (TLRPC.InputInvoice) obj3, (TLRPC.TL_payments_paymentFormStars) obj2, (Utilities.Callback) obj);
                 break;
             case 2:
-                ((StarsController) obj6).lambda$openPaymentForm$66((Runnable) obj5, (MessageObject) obj4, (TLRPC.InputInvoice) obj3, (TLRPC.TL_payments_paymentFormStars) obj2, (Utilities.Callback) obj);
+                StarsController.E0((StarsController) obj6, (Runnable) obj5, (MessageObject) obj4, (TLRPC.InputInvoice) obj3, (TLRPC.TL_payments_paymentFormStars) obj2, (Utilities.Callback) obj);
                 break;
             case 3:
-                ((StarsController) obj6).lambda$pay$63((TLObject) obj5, (MessageObject) obj4, (TLRPC.TL_inputInvoiceMessage) obj3, (Runnable) obj2, (TLRPC.TL_error) obj);
+                StarsController.G1((Runnable) obj2, (MessageObject) obj4, (TLObject) obj5, (TLRPC.TL_error) obj, (TLRPC.TL_inputInvoiceMessage) obj3, (StarsController) obj6);
                 break;
             case 4:
-                ((StarsController.GiftsCollections) obj6).lambda$createCollection$2((TLObject) obj5, (TL_stars.TL_starGiftCollection) obj4, (StarsController.GiftsList) obj3, (Utilities.Callback) obj2, (TLRPC.TL_error) obj);
+                StarsController.GiftsCollections.f((Utilities.Callback) obj2, (TLObject) obj5, (TLRPC.TL_error) obj, (TL_stars.TL_starGiftCollection) obj4, (StarsController.GiftsCollections) obj6, (StarsController.GiftsList) obj3);
                 break;
             case 5:
                 ((StickersAlert) obj6).lambda$showNameEnterAlert$41((TLObject) obj5, (EditTextBoldCursor) obj4, (TextView) obj3, (TextView) obj2, (int[]) obj);
                 break;
             case 6:
-                ((StoriesController.StoriesList) obj6).lambda$preloadCache$2((ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (HashSet) obj);
+                StoriesController.StoriesList.j((StoriesController.StoriesList) obj6, (ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (HashSet) obj);
                 break;
             case 7:
-                ((VideoSource) obj6).lambda$adaptOutputFormat$0((VideoSource.AspectRatio) obj5, (Integer) obj4, (VideoSource.AspectRatio) obj3, (Integer) obj2, (Integer) obj);
+                VideoSource.f((VideoSource) obj6, (VideoSource.AspectRatio) obj5, (Integer) obj4, (VideoSource.AspectRatio) obj3, (Integer) obj2, (Integer) obj);
                 break;
             case 8:
-                ((WalletEngine2) obj6).lambda$prepareTonConnectTransferPair$8((byte[]) obj5, (GramWalletTonConnect.Transaction) obj3, (String) obj2, (GramWalletTonConnect.Transaction) obj, (Utilities.Callback2) obj4);
+                WalletEngine2.v((WalletEngine2) obj6, (byte[]) obj5, (GramWalletTonConnect.Transaction) obj3, (String) obj2, (GramWalletTonConnect.Transaction) obj, (Utilities.Callback2) obj4);
                 break;
             case 9:
-                ((WalletEngine2) obj6).lambda$prepareSendNFT$29((String) obj5, (String) obj3, (String) obj2, (byte[]) obj, (Utilities.Callback2) obj4);
+                WalletEngine2.e0((WalletEngine2) obj6, (String) obj5, (String) obj3, (String) obj2, (byte[]) obj, (Utilities.Callback2) obj4);
                 break;
             default:
-                Weather.lambda$fetch$6((int[]) obj6, (TLObject) obj5, (MessagesController) obj4, (TLRPC.User[]) obj3, (Runnable) obj2, (Utilities.Callback) obj);
+                Weather.g((int[]) obj6, (TLObject) obj5, (MessagesController) obj4, (TLRPC.User[]) obj3, (Runnable) obj2, (Utilities.Callback) obj);
                 break;
         }
     }

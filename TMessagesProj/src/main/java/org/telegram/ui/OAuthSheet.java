@@ -939,6 +939,10 @@ public static void c(android.content.Context p0) {
 
 
 
+    public static void q(AlertDialog dialog, Runnable onSuccess, String domain, Theme.ResourcesProvider resourcesProvider, TLRPC.Bool result, TLRPC.TL_error error) {
+        lambda$handle$22(dialog, onSuccess, domain, resourcesProvider, result, error);
+    }
+
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$handle$22(AlertDialog alertDialog, Runnable runnable, String str, Theme.ResourcesProvider resourcesProvider, TLRPC.Bool bool, TLRPC.TL_error tL_error) {
         alertDialog.dismiss();

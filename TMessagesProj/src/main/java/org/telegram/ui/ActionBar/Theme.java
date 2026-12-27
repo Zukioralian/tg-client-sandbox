@@ -1813,6 +1813,15 @@ public class Theme {
             return false;
         }
 
+        public static void d(ThemeInfo themeInfo, File file) {
+            themeInfo.lambda$didReceivedNotification$0(file);
+        }
+
+        private void lambda$didReceivedNotification$0(File file) {
+            createBackground(file, newPathToWallpaper);
+            AndroidUtilities.runOnUIThread(this::onFinishLoadingRemoteTheme);
+        }
+
         @Override
         public void didReceivedNotification(int id, int account, Object... args) {
             if (id == NotificationCenter.fileLoaded || id == NotificationCenter.fileLoadFailed) {
@@ -1820,11 +1829,7 @@ public class Theme {
                 if (info != null && info.document != null) {
                     if (location.equals(loadingThemeWallpaperName)) {
                         loadingThemeWallpaperName = null;
-                        File file = (File) args[1];
-                        Utilities.globalQueue.postRunnable(() -> {
-                            createBackground(file, newPathToWallpaper);
-                            AndroidUtilities.runOnUIThread(this::onFinishLoadingRemoteTheme);
-                        });
+                        Utilities.globalQueue.postRunnable(new d86(this, (File) args[1], (byte) 4));
                     } else {
                         String name = FileLoader.getAttachFileName(info.document);
                         if (location.equals(name)) {
@@ -9211,6 +9216,16 @@ public class Theme {
         }
     }
 
+    public static void f(Drawable drawable) {
+        wallpaperLoadTask = null;
+        createCommonChatResources();
+        if (!disallowChangeServiceMessageColor) {
+            applyChatServiceMessageColor(null, null, drawable);
+            applyChatMessageSelectedBackgroundColor(null, drawable);
+        }
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewWallpapper);
+    }
+
     public static void loadWallpaper(boolean async) {
         if (wallpaper != null) {
             return;
@@ -9246,15 +9261,7 @@ public class Theme {
         if (async) {
             Utilities.themeQueue.postRunnable(wallpaperLoadTask = () -> {
                 Drawable drawable = loadWallpaperInternal(overrideWallpaper, patternSlug, intensity, wallpaperMotion, finalWallpaperDocument, defaultTheme);
-                AndroidUtilities.runOnUIThread(() -> {
-                    wallpaperLoadTask = null;
-                    createCommonChatResources();
-                    if (!disallowChangeServiceMessageColor) {
-                        applyChatServiceMessageColor(null, null, drawable);
-                        applyChatMessageSelectedBackgroundColor(null, drawable);
-                    }
-                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didSetNewWallpapper);
-                });
+                AndroidUtilities.runOnUIThread(() -> f(drawable));
             });
         } else {
             Drawable drawable = loadWallpaperInternal(overrideWallpaper, patternSlug, intensity, wallpaperMotion, finalWallpaperDocument, defaultTheme);

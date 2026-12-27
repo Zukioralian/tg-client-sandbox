@@ -1025,6 +1025,14 @@ public class TopicsController extends BaseController {
         });
     }
 
+    public static void E(TopicsController controller, BaseFragment fragment) {
+        fragment.showDialog(new AlertDialog.Builder(fragment.getContext())
+            .setTitle(LocaleController.getString(R.string.LimitReached))
+            .setMessage(LocaleController.formatString(R.string.LimitReachedPinnedTopics, MessagesController.getInstance(controller.currentAccount).config.topicsPinnedLimit.get()))
+            .setPositiveButton(LocaleController.getString(R.string.OK), null)
+            .create());
+    }
+
     public void pinTopic(long chatId, int topicId, boolean pin, BaseFragment fragment) {
         TL_forum.TL_messages_updatePinnedForumTopic req = new TL_forum.TL_messages_updatePinnedForumTopic();
         req.peer = getMessagesController().getInputPeer(-chatId);
@@ -1046,15 +1054,7 @@ public class TopicsController extends BaseController {
                         return;
                     }
                     applyPinnedOrder(chatId, prevOrder);
-                    AndroidUtilities.runOnUIThread(() -> {
-                        fragment.showDialog(
-                            new AlertDialog.Builder(fragment.getContext())
-                                .setTitle(LocaleController.getString(R.string.LimitReached))
-                                .setMessage(LocaleController.formatString(R.string.LimitReachedPinnedTopics, MessagesController.getInstance(currentAccount).config.topicsPinnedLimit.get()))
-                                .setPositiveButton(LocaleController.getString(R.string.OK), null)
-                                .create()
-                        );
-                    });
+                    AndroidUtilities.runOnUIThread(() -> E(this, fragment));
                 } else if ("PINNED_TOPIC_NOT_MODIFIED".equals(error.text)) {
                     reloadTopics(chatId, false);
                 }
@@ -1428,23 +1428,29 @@ public class TopicsController extends BaseController {
 
     public void loadTopic(long chatId, long topicId, Runnable runnable) {
         getMessagesStorage().loadTopics(-chatId, topics -> {
-            AndroidUtilities.runOnUIThread(() -> {
-                if (BuildVars.LOGS_ENABLED) {
-                    FileLog.d("loaded from cache " + chatId + " topics_count=" + (topics == null ? 0 : topics.size()));
-                }
-
-                processTopics(chatId, topics, null, true, LOAD_TYPE_PRELOAD, -1);
-                sortTopics(chatId);
-                if (findTopic(chatId, topicId) != null) {
-                    runnable.run();
-                } else {
-                    ArrayList<TLRPC.TL_forumTopic> topicToReload = new ArrayList<>();
-                    TLRPC.TL_forumTopic topic = new TLRPC.TL_forumTopic();
-                    topic.id = (int) topicId;
-                    reloadTopics(chatId, topicToReload, runnable);
-                }
-            });
+            AndroidUtilities.runOnUIThread(() -> processCachedTopic(chatId, topics, topicId, runnable));
         });
+    }
+
+    public static void a(long chatId, long topicId, Runnable runnable, ArrayList<TLRPC.TL_forumTopic> topics, TopicsController controller) {
+        controller.processCachedTopic(chatId, topics, topicId, runnable);
+    }
+
+    private void processCachedTopic(long chatId, ArrayList<TLRPC.TL_forumTopic> topics, long topicId, Runnable runnable) {
+        if (BuildVars.LOGS_ENABLED) {
+            FileLog.d("loaded from cache " + chatId + " topics_count=" + (topics == null ? 0 : topics.size()));
+        }
+
+        processTopics(chatId, topics, null, true, LOAD_TYPE_PRELOAD, -1);
+        sortTopics(chatId);
+        if (findTopic(chatId, topicId) != null) {
+            runnable.run();
+        } else {
+            ArrayList<TLRPC.TL_forumTopic> topicToReload = new ArrayList<>();
+            TLRPC.TL_forumTopic topic = new TLRPC.TL_forumTopic();
+            topic.id = (int) topicId;
+            reloadTopics(chatId, topicToReload, runnable);
+        }
     }
 
     private class TopicsLoadOffset {
@@ -1501,20 +1507,27 @@ public class TopicsController extends BaseController {
                     req.limit = 1;
                     request = req;
                 }
-                getConnectionsManager().sendRequest(request, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (response != null) {
-                        TLRPC.messages_Messages messages = (TLRPC.messages_Messages) response;
-                        topic.totalMessagesCount = messages.count;
-                        getMessagesStorage().updateTopicData(dialogId, topic, TOPIC_FLAG_TOTAL_MESSAGES_COUNT);
-                        if (messages.count == 0 && getMessagesController().isMonoForum(dialogId)) {
-                            getMessagesStorage().removeTopic(dialogId, topicId);
-                            onTopicsDeletedServerSide(-dialogId, topicId);
-                        }
-
-                        NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.topicsDidLoaded, -dialogId, true);
-                    }
-                }));
+                getConnectionsManager().sendRequest(request, (response, error) -> AndroidUtilities.runOnUIThread(
+                        () -> processTopicRepliesCount(response, topic, dialogId, topicId)));
             }
+        }
+    }
+
+    public static void k(TopicsController controller, TLObject response, TLRPC.TL_forumTopic topic, long dialogId, long topicId) {
+        controller.processTopicRepliesCount(response, topic, dialogId, topicId);
+    }
+
+    private void processTopicRepliesCount(TLObject response, TLRPC.TL_forumTopic topic, long dialogId, long topicId) {
+        if (response != null) {
+            TLRPC.messages_Messages messages = (TLRPC.messages_Messages) response;
+            topic.totalMessagesCount = messages.count;
+            getMessagesStorage().updateTopicData(dialogId, topic, TOPIC_FLAG_TOTAL_MESSAGES_COUNT);
+            if (messages.count == 0 && getMessagesController().isMonoForum(dialogId)) {
+                getMessagesStorage().removeTopic(dialogId, topicId);
+                onTopicsDeletedServerSide(-dialogId, topicId);
+            }
+
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.topicsDidLoaded, -dialogId, true);
         }
     }
 

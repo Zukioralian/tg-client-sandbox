@@ -238,35 +238,43 @@ public class WalletEngine2 implements AutoCloseable {
             String operationId, Utilities.Callback2<TL_wallet.sendTransfer, String> callback) {
         byte[] phrase = secretPhrase.copyBytes();
         try {
-            worker.execute(() -> {
-                TL_wallet.sendTransfer result = null;
-                String error = null;
-                try {
-                    if (closed) throw new IllegalStateException("Wallet engine is closed");
-                    resolveBeforeNewSend();
-                    if (isPendingPhase(nativeResolvePending(ptr).phase))
-                        throw new IllegalStateException("Previous wallet send is still unresolved");
-                    result = nativePrepareTonConnectTransfer(ptr, phrase, normal.fields(), normal.validUntil, operationId).transfer;
-                    result.data_gasless = null;
-                    result.gaslessMessageBodyHash = null;
-                    try {
-                        final TL_wallet.sendTransfer alternative = nativePrepareTonConnectTransfer(ptr, phrase, gasless.fields(), gasless.validUntil, operationId + ":gasless").transfer;
-                        result.data_gasless = alternative.data_gasless;
-                        result.gaslessMessageBodyHash = alternative.data_gasless == null ? null : alternative.gaslessMessageBodyHash;
-                    } catch (RuntimeException e) {
-                        FileLog.e(e);
-                    }
-                } catch (RuntimeException e) { error = GramWalletTonConnect.exception("wallet-engine transaction", e); }
-                finally { Arrays.fill(phrase, (byte) 0); }
-                final TL_wallet.sendTransfer transfer = result;
-                final String failure = error;
-                AndroidUtilities.runOnUIThread(() -> callback.run(closed ? null : transfer, closed ? "Wallet engine is closed" : failure));
-            });
+            worker.execute(() -> prepareTonConnectTransferPairOnWorker(phrase, normal, operationId, gasless, callback));
         } catch (RejectedExecutionException e) {
             Arrays.fill(phrase, (byte) 0);
             String failure = GramWalletTonConnect.exception("schedule transaction signing", e);
             AndroidUtilities.runOnUIThread(() -> callback.run(null, failure));
         }
+    }
+
+    public static void v(WalletEngine2 engine, byte[] phrase, GramWalletTonConnect.Transaction normal, String operationId,
+            GramWalletTonConnect.Transaction gasless, Utilities.Callback2<TL_wallet.sendTransfer, String> callback) {
+        engine.prepareTonConnectTransferPairOnWorker(phrase, normal, operationId, gasless, callback);
+    }
+
+    private void prepareTonConnectTransferPairOnWorker(byte[] phrase, GramWalletTonConnect.Transaction normal, String operationId,
+            GramWalletTonConnect.Transaction gasless, Utilities.Callback2<TL_wallet.sendTransfer, String> callback) {
+        TL_wallet.sendTransfer result = null;
+        String error = null;
+        try {
+            if (closed) throw new IllegalStateException("Wallet engine is closed");
+            resolveBeforeNewSend();
+            if (isPendingPhase(nativeResolvePending(ptr).phase))
+                throw new IllegalStateException("Previous wallet send is still unresolved");
+            result = nativePrepareTonConnectTransfer(ptr, phrase, normal.fields(), normal.validUntil, operationId).transfer;
+            result.data_gasless = null;
+            result.gaslessMessageBodyHash = null;
+            try {
+                final TL_wallet.sendTransfer alternative = nativePrepareTonConnectTransfer(ptr, phrase, gasless.fields(), gasless.validUntil, operationId + ":gasless").transfer;
+                result.data_gasless = alternative.data_gasless;
+                result.gaslessMessageBodyHash = alternative.data_gasless == null ? null : alternative.gaslessMessageBodyHash;
+            } catch (RuntimeException e) {
+                FileLog.e(e);
+            }
+        } catch (RuntimeException e) { error = GramWalletTonConnect.exception("wallet-engine transaction", e); }
+        finally { Arrays.fill(phrase, (byte) 0); }
+        final TL_wallet.sendTransfer transfer = result;
+        final String failure = error;
+        AndroidUtilities.runOnUIThread(() -> callback.run(closed ? null : transfer, closed ? "Wallet engine is closed" : failure));
     }
 
     void previewSignMessage(GramWalletTonConnect.Transaction request, Utilities.Callback<String> callback) {
@@ -612,41 +620,48 @@ public class WalletEngine2 implements AutoCloseable {
         }
         final byte[] phrase = secret_phrase.copyBytes();
         try {
-            worker.execute(() -> {
-                TL_wallet.sendTransfer transfer = null;
-                String error = null;
-                try {
-                    if (closed) throw new IllegalStateException("NO_WALLET_ENGINE");
-                    resolveBeforeNewSend();
-                    if (isPendingPhase(nativeResolvePending(ptr).phase)) {
-                        throw new IllegalStateException("Previous wallet send is still unresolved");
-                    }
-                    final String operationId = nftPreviewOperationId != null
-                            && java.util.Objects.equals(address, nftPreviewRecipient)
-                            && java.util.Objects.equals(gift_address, nftPreviewAddress)
-                            && java.util.Objects.equals(comment, nftPreviewComment)
-                            ? nftPreviewOperationId : UUID.randomUUID().toString();
-                    final PreparedSend prepared = nativePrepareSendNFT(ptr, phrase, address, gift_address,
-                            comment == null ? null : comment.getBytes(StandardCharsets.UTF_8), operationId, NFT_ATTACHED_NANOGRAMS, NFT_FORWARD_NANOGRAMS);
-                    if (prepared == null) throw new IllegalStateException("Could not prepare NFT transfer");
-                    transfer = prepared.transfer;
-                    nftPreviewOperationId = null;
-                } catch (RuntimeException e) {
-                    error = errorMessage(e);
-                } finally {
-                    Arrays.fill(phrase, (byte) 0);
-                }
-                final TL_wallet.sendTransfer result = transfer;
-                final String failure = error;
-                AndroidUtilities.runOnUIThread(() -> onResult.run(
-                        closed ? null : result, closed ? "NO_WALLET_ENGINE" : failure));
-            });
+            worker.execute(() -> prepareSendNFTOnWorker(address, gift_address, comment, phrase, onResult));
         } catch (RejectedExecutionException e) {
             Arrays.fill(phrase, (byte) 0);
             AndroidUtilities.runOnUIThread(() -> onResult.run(null, "NO_WALLET_ENGINE"));
         }
     }
 
+    public static void e0(WalletEngine2 engine, String address, String gift_address, String comment, byte[] phrase,
+            Utilities.Callback2<TL_wallet.sendTransfer, String> onResult) {
+        engine.prepareSendNFTOnWorker(address, gift_address, comment, phrase, onResult);
+    }
+
+    private void prepareSendNFTOnWorker(String address, String gift_address, String comment, byte[] phrase,
+            Utilities.Callback2<TL_wallet.sendTransfer, String> onResult) {
+        TL_wallet.sendTransfer transfer = null;
+        String error = null;
+        try {
+            if (closed) throw new IllegalStateException("NO_WALLET_ENGINE");
+            resolveBeforeNewSend();
+            if (isPendingPhase(nativeResolvePending(ptr).phase)) {
+                throw new IllegalStateException("Previous wallet send is still unresolved");
+            }
+            final String operationId = nftPreviewOperationId != null
+                    && java.util.Objects.equals(address, nftPreviewRecipient)
+                    && java.util.Objects.equals(gift_address, nftPreviewAddress)
+                    && java.util.Objects.equals(comment, nftPreviewComment)
+                    ? nftPreviewOperationId : UUID.randomUUID().toString();
+            final PreparedSend prepared = nativePrepareSendNFT(ptr, phrase, address, gift_address,
+                    comment == null ? null : comment.getBytes(StandardCharsets.UTF_8), operationId, NFT_ATTACHED_NANOGRAMS, NFT_FORWARD_NANOGRAMS);
+            if (prepared == null) throw new IllegalStateException("Could not prepare NFT transfer");
+            transfer = prepared.transfer;
+            nftPreviewOperationId = null;
+        } catch (RuntimeException e) {
+            error = errorMessage(e);
+        } finally {
+            Arrays.fill(phrase, (byte) 0);
+        }
+        final TL_wallet.sendTransfer result = transfer;
+        final String failure = error;
+        AndroidUtilities.runOnUIThread(() -> onResult.run(
+                closed ? null : result, closed ? "NO_WALLET_ENGINE" : failure));
+    }
     private static native TL_wallet.walletTransaction nativeEmulateSendNFT(long handle, String address,
             String nftAddress, byte[] comment, String operationId, long attachedNanograms, long forwardNanograms);
     private static native PreparedSend nativePrepareSendNFT(long handle, byte[] phrase, String address,

@@ -7591,6 +7591,15 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
     private AnimatorSet scrimAnimatorSet;
     private ActionBarPopupWindow scrimPopupWindow;
 
+    public static void w1(GroupCallActivity activity, TLRPC.User user, long peerId, AlertDialog dialog, int which) {
+        activity.addUserAndInviteToCall(user, peerId);
+    }
+
+    private void addUserAndInviteToCall(TLRPC.User user, long peerId) {
+        BaseFragment fragment = parentActivity.getActionBarLayout().getFragmentStack().get(parentActivity.getActionBarLayout().getFragmentStack().size() - 1);
+        accountInstance.getMessagesController().addUserToChat(getChatId(), user, 0, null, fragment, () -> inviteUserToCall(peerId, false));
+    }
+
     private void processSelectedOption(TLRPC.GroupCallParticipant participant, long peerId, int option) {
         VoIPService voIPService = VoIPService.getSharedInstance();
         if (voIPService == null) {
@@ -7693,10 +7702,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
                 });
             } else if (object instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) object;
-                builder.setPositiveButton(getString(R.string.VoipGroupAdd), (dialogInterface, i) -> {
-                    BaseFragment fragment = parentActivity.getActionBarLayout().getFragmentStack().get(parentActivity.getActionBarLayout().getFragmentStack().size() - 1);
-                    accountInstance.getMessagesController().addUserToChat(getChatId(), user, 0, null, fragment, () -> inviteUserToCall(peerId, false));
-                });
+                builder.setPositiveButton(getString(R.string.VoipGroupAdd), (dialogInterface, i) -> w1(this, user, peerId, dialogInterface, i));
             }
             builder.setNegativeButton(getString(R.string.Cancel), null);
             AlertDialog dialog = builder.create();

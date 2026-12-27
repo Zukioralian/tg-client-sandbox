@@ -3253,6 +3253,13 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 		}
 	}
 
+	public static void j1(VoIPService service, long taskPtr, int[] unknown, ArrayList<Long> ssrcs) {
+		if (sharedInstance == null || service.groupCall == null) {
+			return;
+		}
+		service.broadcastUnknownParticipants(taskPtr, unknown);
+	}
+
 	private void broadcastUnknownParticipants(long taskPtr, int[] unknown) {
 		if (groupCall == null || tgVoip[CAPTURE_DEVICE_CAMERA] == null) {
 			return;
@@ -3387,12 +3394,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 				if (sharedInstance == null || groupCall == null || type != CAPTURE_DEVICE_CAMERA) {
 					return;
 				}
-				groupCall.processUnknownVideoParticipants(unknown, (ssrcs) -> {
-					if (sharedInstance == null || groupCall == null) {
-						return;
-					}
-					broadcastUnknownParticipants(taskPtr, unknown);
-				});
+				groupCall.processUnknownVideoParticipants(unknown, (ssrcs) -> j1(this, taskPtr, unknown, ssrcs));
 			}, conference != null, groupCall != null && groupCall.call != null && groupCall.call.rtmp_stream ? CallAudioDevice.getMediaMode() : CallAudioDevice.getMode(currentAccount), GroupCallEngine.isReference(currentAccount),
 				type == CAPTURE_DEVICE_SCREEN ? OpusDred.GroupSettings.NONE : OpusDred.forGroupCall(currentAccount));
 			tgVoip[type].setOnStateUpdatedListener((state, inTransition) -> updateConnectionState(type, state, inTransition));

@@ -326,112 +326,118 @@ public class ManageLinksActivity extends BaseFragment implements NotificationCen
 
             linksLoading = true;
             TLRPC.TL_chatInviteExported inviteFinal = isPublic ? null : invite;
-            int reqId = getConnectionsManager().sendRequest(req, (response, error) -> {
-
-                TLRPC.TL_chatInviteExported permanentLink = null;
-                if (error == null) {
-                    TLRPC.TL_messages_exportedChatInvites invites = (TLRPC.TL_messages_exportedChatInvites) response;
-                    if (invites.invites.size() > 0 && inviteFinal != null) {
-                        for (int i = 0; i < invites.invites.size(); i++) {
-                            if (((TLRPC.TL_chatInviteExported) invites.invites.get(i)).link.equals(inviteFinal.link)) {
-                                permanentLink = (TLRPC.TL_chatInviteExported) invites.invites.remove(i);
-                                break;
-                            }
-                        }
-                    }
-                }
-
-                TLRPC.TL_chatInviteExported finalPermanentLink = permanentLink;
-                AndroidUtilities.runOnUIThread(() -> getNotificationCenter().doOnIdle(() -> {
-                    DiffCallback callback = saveListState();
-                    linksLoading = false;
-                    hasMore = false;
-                    if (finalPermanentLink != null) {
-                        invite = finalPermanentLink;
-                        if (info != null) {
-                            info.exported_invite = finalPermanentLink;
-                        }
-                    }
-                    boolean updateByDiffUtils = false;
-
-                    if (error == null) {
-                        TLRPC.TL_messages_exportedChatInvites invites = (TLRPC.TL_messages_exportedChatInvites) response;
-
-                        if (revoked) {
-                            for (int i = 0; i < invites.invites.size(); i++) {
-                                TLRPC.TL_chatInviteExported in = (TLRPC.TL_chatInviteExported) invites.invites.get(i);
-                                fixDate(in);
-                                this.revokedInvites.add(in);
-                            }
-                        } else {
-                            if (adminId != getAccountInstance().getUserConfig().clientUserId && this.invites.size() == 0 && invites.invites.size() > 0) {
-                                invite = (TLRPC.TL_chatInviteExported) invites.invites.get(0);
-                                invites.invites.remove(0);
-                            }
-                            for (int i = 0; i < invites.invites.size(); i++) {
-                                TLRPC.TL_chatInviteExported in = (TLRPC.TL_chatInviteExported) invites.invites.get(i);
-                                fixDate(in);
-                                this.invites.add(in);
-                            }
-                        }
-
-                        for (int i = 0; i < invites.users.size(); i++) {
-                            users.put(invites.users.get(i).id, invites.users.get(i));
-                        }
-                        int oldRowsCount = rowCount;
-                        if (invites.invites.size() == 0) {
-                            hasMore = false;
-                        } else if (revoked) {
-                            hasMore = this.revokedInvites.size() + 1 < invites.count;
-                        } else {
-                            hasMore = this.invites.size() + 1 < invites.count;
-                        }
-                        if (invites.invites.size() > 0 && isOpened) {
-                            if (recyclerItemsEnterAnimator != null && !isPaused) {
-                                recyclerItemsEnterAnimator.showItemsAnimated(oldRowsCount + 1);
-                            }
-                        } else {
-                            updateByDiffUtils = true;
-                        }
-                        if (info != null && !revoked) {
-                            info.invitesCount = invites.count;
-                            getMessagesStorage().saveChatLinksCount(currentChatId, info.invitesCount);
-                        }
-                    } else {
-                        hasMore = false;
-                    }
-
-                    boolean loadNext = false;
-                    if (!hasMore && !loadRevoked && adminId == getAccountInstance().getUserConfig().clientUserId) {
-                        hasMore = true;
-                        loadAdmins = true;
-                        loadNext = true;
-                    } else if (!hasMore && !loadRevoked) {
-                        hasMore = true;
-                        loadRevoked = true;
-                        loadNext = true;
-                    }
-
-                    if (!hasMore || (invites.size() + revokedInvites.size() + admins.size()) >= 5) {
-                        resumeDelayedFragmentAnimation();
-                    }
-
-                    if (loadNext) {
-                        loadLinks(false);
-                    }
-
-                    if (updateByDiffUtils && listViewAdapter != null && listView.getChildCount() > 0) {
-                        updateRecyclerViewAnimated(callback);
-                    } else {
-                        updateRows(true);
-                    }
-                }));
-            });
+            int reqId = getConnectionsManager().sendRequest(req, (response, error) ->
+                    onLinksLoaded(inviteFinal, revoked, response, error));
             getConnectionsManager().bindRequestToGuid(reqId, getClassGuid());
         }
         if (notify) {
             updateRows(true);
         }
+    }
+
+    public static void p(TLObject response, TLRPC.TL_chatInviteExported inviteFinal, TLRPC.TL_error error, ManageLinksActivity activity, boolean revoked) {
+        activity.onLinksLoaded(inviteFinal, revoked, response, error);
+    }
+
+    private void onLinksLoaded(TLRPC.TL_chatInviteExported inviteFinal, boolean revoked, TLObject response, TLRPC.TL_error error) {
+        TLRPC.TL_chatInviteExported permanentLink = null;
+        if (error == null) {
+            TLRPC.TL_messages_exportedChatInvites invites = (TLRPC.TL_messages_exportedChatInvites) response;
+            if (invites.invites.size() > 0 && inviteFinal != null) {
+                for (int i = 0; i < invites.invites.size(); i++) {
+                    if (((TLRPC.TL_chatInviteExported) invites.invites.get(i)).link.equals(inviteFinal.link)) {
+                        permanentLink = (TLRPC.TL_chatInviteExported) invites.invites.remove(i);
+                        break;
+                    }
+                }
+            }
+        }
+
+        TLRPC.TL_chatInviteExported finalPermanentLink = permanentLink;
+        AndroidUtilities.runOnUIThread(() -> getNotificationCenter().doOnIdle(() -> {
+            DiffCallback callback = saveListState();
+            linksLoading = false;
+            hasMore = false;
+            if (finalPermanentLink != null) {
+                invite = finalPermanentLink;
+                if (info != null) {
+                    info.exported_invite = finalPermanentLink;
+                }
+            }
+            boolean updateByDiffUtils = false;
+
+            if (error == null) {
+                TLRPC.TL_messages_exportedChatInvites invites = (TLRPC.TL_messages_exportedChatInvites) response;
+
+                if (revoked) {
+                    for (int i = 0; i < invites.invites.size(); i++) {
+                        TLRPC.TL_chatInviteExported in = (TLRPC.TL_chatInviteExported) invites.invites.get(i);
+                        fixDate(in);
+                        this.revokedInvites.add(in);
+                    }
+                } else {
+                    if (adminId != getAccountInstance().getUserConfig().clientUserId && this.invites.size() == 0 && invites.invites.size() > 0) {
+                        invite = (TLRPC.TL_chatInviteExported) invites.invites.get(0);
+                        invites.invites.remove(0);
+                    }
+                    for (int i = 0; i < invites.invites.size(); i++) {
+                        TLRPC.TL_chatInviteExported in = (TLRPC.TL_chatInviteExported) invites.invites.get(i);
+                        fixDate(in);
+                        this.invites.add(in);
+                    }
+                }
+
+                for (int i = 0; i < invites.users.size(); i++) {
+                    users.put(invites.users.get(i).id, invites.users.get(i));
+                }
+                int oldRowsCount = rowCount;
+                if (invites.invites.size() == 0) {
+                    hasMore = false;
+                } else if (revoked) {
+                    hasMore = this.revokedInvites.size() + 1 < invites.count;
+                } else {
+                    hasMore = this.invites.size() + 1 < invites.count;
+                }
+                if (invites.invites.size() > 0 && isOpened) {
+                    if (recyclerItemsEnterAnimator != null && !isPaused) {
+                        recyclerItemsEnterAnimator.showItemsAnimated(oldRowsCount + 1);
+                    }
+                } else {
+                    updateByDiffUtils = true;
+                }
+                if (info != null && !revoked) {
+                    info.invitesCount = invites.count;
+                    getMessagesStorage().saveChatLinksCount(currentChatId, info.invitesCount);
+                }
+            } else {
+                hasMore = false;
+            }
+
+            boolean loadNext = false;
+            if (!hasMore && !loadRevoked && adminId == getAccountInstance().getUserConfig().clientUserId) {
+                hasMore = true;
+                loadAdmins = true;
+                loadNext = true;
+            } else if (!hasMore && !loadRevoked) {
+                hasMore = true;
+                loadRevoked = true;
+                loadNext = true;
+            }
+
+            if (!hasMore || (invites.size() + revokedInvites.size() + admins.size()) >= 5) {
+                resumeDelayedFragmentAnimation();
+            }
+
+            if (loadNext) {
+                loadLinks(false);
+            }
+
+            if (updateByDiffUtils && listViewAdapter != null && listView.getChildCount() > 0) {
+                updateRecyclerViewAnimated(callback);
+            } else {
+                updateRows(true);
+            }
+        }));
     }
 
     private void updateRows(boolean notify) {

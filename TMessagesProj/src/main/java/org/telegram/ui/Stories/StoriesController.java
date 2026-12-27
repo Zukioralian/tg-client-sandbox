@@ -3604,37 +3604,45 @@ public static void b(org.telegram.ui.Stories.StoriesController.UploadingStory p0
                     }
                 }
 
-                AndroidUtilities.runOnUIThread(() -> {
-                    FileLog.d("StoriesList "+type+"{"+ dialogId +"} preloadCache {" + storyItemMessageIds(cacheResult) + "}");
-
-                    pinnedIds.clear();
-                    pinnedIds.addAll(pins);
-
-                    preloading = false;
-                    MessagesController.getInstance(currentAccount).putUsers(loadedUsers, true);
-                    MessagesController.getInstance(currentAccount).putChats(loadedChats, true);
-                    if (invalidateAfterPreload) {
-                        invalidateAfterPreload = false;
-                        toLoad = null;
-                        invalidateCache();
-                        return;
-                    }
-
-                    seenStories.addAll(seen);
-                    cachedObjects.clear();
-                    for (int i = 0; i < cacheResult.size(); ++i) {
-                        pushObject(cacheResult.get(i), true);
-                    }
-                    fill(false);
-
-                    if (toLoad != null) {
-                        toLoad.run(0);
-                        toLoad = null;
-                    }
-
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storiesListUpdated, StoriesList.this);
-                });
+                AndroidUtilities.runOnUIThread(() -> onCachePreloaded(cacheResult, pins, loadedUsers, loadedChats, seen));
             });
+        }
+
+        public static void j(StoriesList stories, ArrayList<MessageObject> cacheResult, ArrayList<Integer> pins,
+                ArrayList<TLRPC.User> loadedUsers, ArrayList<TLRPC.Chat> loadedChats, HashSet<Integer> seen) {
+            stories.onCachePreloaded(cacheResult, pins, loadedUsers, loadedChats, seen);
+        }
+
+        private void onCachePreloaded(ArrayList<MessageObject> cacheResult, ArrayList<Integer> pins,
+                ArrayList<TLRPC.User> loadedUsers, ArrayList<TLRPC.Chat> loadedChats, HashSet<Integer> seen) {
+            FileLog.d("StoriesList "+type+"{"+ dialogId +"} preloadCache {" + storyItemMessageIds(cacheResult) + "}");
+
+            pinnedIds.clear();
+            pinnedIds.addAll(pins);
+
+            preloading = false;
+            MessagesController.getInstance(currentAccount).putUsers(loadedUsers, true);
+            MessagesController.getInstance(currentAccount).putChats(loadedChats, true);
+            if (invalidateAfterPreload) {
+                invalidateAfterPreload = false;
+                toLoad = null;
+                invalidateCache();
+                return;
+            }
+
+            seenStories.addAll(seen);
+            cachedObjects.clear();
+            for (int i = 0; i < cacheResult.size(); ++i) {
+                pushObject(cacheResult.get(i), true);
+            }
+            fill(false);
+
+            if (toLoad != null) {
+                toLoad.run(0);
+                toLoad = null;
+            }
+
+            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.storiesListUpdated, this);
         }
 
         private void pushObject(MessageObject messageObject, boolean cachedOrLoaded) {

@@ -6391,6 +6391,54 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         return false;
     }
 
+    public static void q3(StarGiftSheet sheet, TL_stars.InputSavedStarGift inputStarGift, long giftDialogId, AlertDialog d, int which) {
+        sheet.deleteGift(inputStarGift, giftDialogId, d);
+    }
+
+    private void deleteGift(TL_stars.InputSavedStarGift inputStarGift, long giftDialogId, AlertDialog d) {
+        final Browser.Progress progress = d.makeButtonLoading(AlertDialog.BUTTON_POSITIVE);
+        progress.init();
+        final TL_stars.deleteStarGift req = new TL_stars.deleteStarGift();
+        req.stargift = inputStarGift;
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
+            progress.end();
+            if (res instanceof TLRPC.TL_boolTrue) {
+                // counters first: the list update below makes the profile re-check them (gifts tab hides at 0)
+                if (giftDialogId >= 0) {
+                    final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(giftDialogId);
+                    if (userFull != null) {
+                        userFull.stargifts_count = Math.max(0, userFull.stargifts_count - 1);
+                        if (userFull.stargifts_count <= 0) {
+                            userFull.flags2 &= ~256;
+                        }
+                    }
+                } else {
+                    final TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-giftDialogId);
+                    if (chatFull != null) {
+                        chatFull.stargifts_count = Math.max(0, chatFull.stargifts_count - 1);
+                        if (chatFull.stargifts_count <= 0) {
+                            chatFull.flags2 &= ~262144;
+                        }
+                    }
+                }
+                if (savedStarGift != null) {
+                    // opened from the profile gifts: remove it in place, reloading would scroll the list back to the top
+                    StarsController.getInstance(currentAccount).removeProfileGiftLocally(giftDialogId, savedStarGift);
+                } else {
+                    // opened from a chat message: the profile list isn't on screen, reload it (collections included)
+                    StarsController.getInstance(currentAccount).invalidateProfileGifts(giftDialogId);
+                }
+                dismiss();
+                // attached to the fragment itself (not this sheet being dismissed), after the sheet closes
+                AndroidUtilities.runOnUIThread(StarGiftSheet::E3);
+            } else if (err != null) {
+                getBulletinFactory().showForError(err);
+            } else {
+                getBulletinFactory().createErrorBulletin(getString(R.string.UnknownError)).show(false);
+            }
+        }));
+    }
+
     private void deleteGift() {
         final TL_stars.InputSavedStarGift inputStarGift = getInputStarGift();
         if (inputStarGift == null) return;
@@ -6407,49 +6455,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         new AlertDialog.Builder(getContext(), resourcesProvider)
             .setTitle(getString(R.string.Gift2DeleteOption))
             .setMessage(getString(R.string.Gift2DeleteText))
-            .setPositiveButton(getString(R.string.Delete), (d, w) -> {
-                final Browser.Progress progress = d.makeButtonLoading(AlertDialog.BUTTON_POSITIVE);
-                progress.init();
-                final TL_stars.deleteStarGift req = new TL_stars.deleteStarGift();
-                req.stargift = inputStarGift;
-                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    progress.end();
-                    if (res instanceof TLRPC.TL_boolTrue) {
-                        // counters first: the list update below makes the profile re-check them (gifts tab hides at 0)
-                        if (giftDialogId >= 0) {
-                            final TLRPC.UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(giftDialogId);
-                            if (userFull != null) {
-                                userFull.stargifts_count = Math.max(0, userFull.stargifts_count - 1);
-                                if (userFull.stargifts_count <= 0) {
-                                    userFull.flags2 &= ~256;
-                                }
-                            }
-                        } else {
-                            final TLRPC.ChatFull chatFull = MessagesController.getInstance(currentAccount).getChatFull(-giftDialogId);
-                            if (chatFull != null) {
-                                chatFull.stargifts_count = Math.max(0, chatFull.stargifts_count - 1);
-                                if (chatFull.stargifts_count <= 0) {
-                                    chatFull.flags2 &= ~262144;
-                                }
-                            }
-                        }
-                        if (savedStarGift != null) {
-                            // opened from the profile gifts: remove it in place, reloading would scroll the list back to the top
-                            StarsController.getInstance(currentAccount).removeProfileGiftLocally(giftDialogId, savedStarGift);
-                        } else {
-                            // opened from a chat message: the profile list isn't on screen, reload it (collections included)
-                            StarsController.getInstance(currentAccount).invalidateProfileGifts(giftDialogId);
-                        }
-                        dismiss();
-                        // attached to the fragment itself (not this sheet being dismissed), after the sheet closes
-                        AndroidUtilities.runOnUIThread(StarGiftSheet::E3);
-                    } else if (err != null) {
-                        getBulletinFactory().showForError(err);
-                    } else {
-                        getBulletinFactory().createErrorBulletin(getString(R.string.UnknownError)).show(false);
-                    }
-                }));
-            })
+            .setPositiveButton(getString(R.string.Delete), (d, w) -> q3(this, inputStarGift, giftDialogId, d, w))
             .setNegativeButton(getString(R.string.Cancel), null)
             .makeRed(AlertDialog.BUTTON_POSITIVE)
             .show();
@@ -6468,6 +6474,10 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             .createSimpleBulletin(R.raw.ic_delete, getString(R.string.Gift2Deleted))
             .ignoreDetach()
             .show();
+    }
+
+    public static void O1(StarGiftSheet sheet, Utilities.Callback2 callback, ArrayList gifts, Runnable runnable, TLRPC.Updates updates, TLRPC.TL_error error) {
+        sheet.lambda$openCrafting$5(callback, gifts, runnable, updates, error);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -8061,14 +8071,21 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final TL_stars.depositStarGift req = new TL_stars.depositStarGift();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
         req.slug = gift.slug;
-        ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread, (deposit, error) -> {
-            if (deposit == null) {
-                progress.end();
-                (sheet != null ? BulletinFactory.of(sheet.container, resourcesProvider) : getBulletinFactory()).showForError(error);
-                return;
-            }
-            send.run(deposit);
-        });
+        ConnectionsManager.getInstance(currentAccount).sendRequestTyped(req, AndroidUtilities::runOnUIThread,
+                (deposit, error) -> onWalletGiftDepositResponse(progress, sheet, send, deposit, error));
+    }
+
+    public static void o4(StarGiftSheet giftSheet, Browser.Progress progress, GiftRecipientSheet sheet, Utilities.Callback<TL_stars.starGiftDepositPayload> send, TL_stars.starGiftDepositPayload deposit, TLRPC.TL_error error) {
+        giftSheet.onWalletGiftDepositResponse(progress, sheet, send, deposit, error);
+    }
+
+    private void onWalletGiftDepositResponse(Browser.Progress progress, GiftRecipientSheet sheet, Utilities.Callback<TL_stars.starGiftDepositPayload> send, TL_stars.starGiftDepositPayload deposit, TLRPC.TL_error error) {
+        if (deposit == null) {
+            progress.end();
+            (sheet != null ? BulletinFactory.of(sheet.container, resourcesProvider) : getBulletinFactory()).showForError(error);
+            return;
+        }
+        send.run(deposit);
     }
 
     // Attached to the fragment itself (not a sheet that is being dismissed), after the sheets close
@@ -9425,14 +9442,16 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         private int endTime;
         private int startTime;
 
+        public static void a(StarGiftDrawableIcon icon, long remainingTime) {
+            icon.updateCountdownText(remainingTime, true);
+        }
+
         public void setCountdownRemainingTime(int startTime, int endTime) {
             this.startTime = startTime;
             this.endTime = endTime;
 
             if (countdownTimer == null) {
-                countdownTimer = new CountdownTimer((r) -> {
-                    updateCountdownText(r, true);
-                });
+                countdownTimer = new CountdownTimer(r -> a(this, r));
             }
 
             final int current = ConnectionsManager.getInstance(UserConfig.selectedAccount).getCurrentTime();

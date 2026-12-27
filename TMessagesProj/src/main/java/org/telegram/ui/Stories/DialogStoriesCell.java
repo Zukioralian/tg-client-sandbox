@@ -566,8 +566,7 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
                     return;
                 }
                 if (forward) {
-                    boolean hidden = type == TYPE_ARCHIVE;
-                    storiesController.loadNextStories(hidden);
+                    loadNextStories(type == TYPE_ARCHIVE);
                 }
             }).setPaginationParaments(type == TYPE_ARCHIVE, onlyUnreadStories, onlySelfStories), false);
         };
@@ -580,6 +579,16 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
             }
         }
 
+    }
+
+    private void loadNextStories(boolean hidden) {
+        storiesController.loadNextStories(hidden);
+    }
+
+    public static void f(DialogStoriesCell cell, boolean unused, boolean forward) {
+        if (!unused && forward) {
+            cell.loadNextStories(cell.type == TYPE_ARCHIVE);
+        }
     }
 
     private void checkLoadMore() {

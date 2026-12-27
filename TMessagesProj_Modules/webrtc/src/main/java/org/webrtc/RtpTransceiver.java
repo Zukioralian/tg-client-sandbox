@@ -219,8 +219,11 @@ public class RtpTransceiver {
    * https://w3c.github.io/webrtc-pc/#dom-rtcrtptransceiver-direction
    */
   public boolean setDirection(RtpTransceiverDirection rtpTransceiverDirection) {
-    return lifecycleLock.call(
-        transceiver -> RtpTransceiverJni.get().setDirection(transceiver, rtpTransceiverDirection));
+    return lifecycleLock.call(transceiver -> a(rtpTransceiverDirection, transceiver));
+  }
+
+  public static Boolean a(RtpTransceiverDirection direction, long transceiver) {
+    return RtpTransceiverJni.get().setDirection(transceiver, direction);
   }
 
   /**
@@ -257,12 +260,13 @@ public class RtpTransceiver {
 
   @CalledByNative
   public void dispose() {
-    lifecycleLock.dispose(
-        transceiver -> {
-          cachedSender.dispose();
-          cachedReceiver.dispose();
-          JniCommon.nativeReleaseRef(transceiver);
-        });
+    lifecycleLock.dispose(transceiver -> g(this, transceiver));
+  }
+
+  public static void g(RtpTransceiver transceiver, long nativeTransceiver) {
+    transceiver.cachedSender.dispose();
+    transceiver.cachedReceiver.dispose();
+    JniCommon.nativeReleaseRef(nativeTransceiver);
   }
 
   @NativeMethods

@@ -2203,21 +2203,24 @@ public class StoryPrivacyBottomSheet extends BottomSheet implements Notification
         });
 
         MessagesStorage storage = MessagesStorage.getInstance(currentAccount);
-        storage.getStorageQueue().postRunnable(() -> {
-            HashMap<Long, Integer> participantsCountByChat = storage.getSmallGroupsParticipantsCount();
-            if (participantsCountByChat == null || participantsCountByChat.isEmpty()) {
-                return;
-            }
-            AndroidUtilities.runOnUIThread(() -> {
-                if (smallChatsParticipantsCount == null) {
-                    smallChatsParticipantsCount = new HashMap<>();
-                }
-                smallChatsParticipantsCount.putAll(participantsCountByChat);
-            });
-        });
+        storage.getStorageQueue().postRunnable(() -> k0(this, storage));
 
         MessagesController.getInstance(currentAccount).getStoriesController().loadBlocklist(false);
         MessagesController.getInstance(currentAccount).getStoriesController().loadSendAs();
+    }
+
+    public static void k0(StoryPrivacyBottomSheet sheet, MessagesStorage storage) {
+        HashMap<Long, Integer> counts = storage.getSmallGroupsParticipantsCount();
+        if (counts != null && !counts.isEmpty()) {
+            AndroidUtilities.runOnUIThread(() -> n0(sheet, counts));
+        }
+    }
+
+    public static void n0(StoryPrivacyBottomSheet sheet, HashMap<Long, Integer> counts) {
+        if (sheet.smallChatsParticipantsCount == null) {
+            sheet.smallChatsParticipantsCount = new HashMap<>();
+        }
+        sheet.smallChatsParticipantsCount.putAll(counts);
     }
 
     private void init(Context context) {
@@ -3831,7 +3834,7 @@ public class StoryPrivacyBottomSheet extends BottomSheet implements Notification
                             updateHeight.run();
                         }
                         if (scroll) {
-                            post(() -> fullScroll(View.FOCUS_DOWN));
+                            post(() -> a(this));
                             scroll = false;
                         }
                     }
@@ -3855,6 +3858,14 @@ public class StoryPrivacyBottomSheet extends BottomSheet implements Notification
                     View child = getChildAt(a);
                     child.layout(0, 0, child.getMeasuredWidth(), child.getMeasuredHeight());
                 }
+            }
+
+            public static void a(SpansContainer container) {
+                container.scrollSearchToBottom();
+            }
+
+            private void scrollSearchToBottom() {
+                SearchUsersCell.this.fullScroll(View.FOCUS_DOWN);
             }
 
             public void removeSpan(final GroupCreateSpan span) {

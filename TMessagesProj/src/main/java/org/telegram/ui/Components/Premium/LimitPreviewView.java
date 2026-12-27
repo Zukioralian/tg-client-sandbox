@@ -415,6 +415,17 @@ public class LimitPreviewView extends LinearLayout implements Theme.Colorable {
     private boolean animatingRotation;
     private boolean lastProgressCenter;
 
+    public static void a(LimitPreviewView view, ValueAnimator animation) {
+        view.lambda$onLayout$1(animation);
+    }
+
+    private void lambda$onLayout$1(ValueAnimator animation) {
+        float p = (float) animation.getAnimatedValue();
+        float k = 0.5f;
+        float angle = -7;
+        limitIconRotation = p < k ? p / k * angle : angle * (1f - (p - k) / (1f - k));
+    }
+
     @Override
     protected void onLayout(boolean changed, int l, int t, int r, int b) {
         super.onLayout(changed, l, t, r, b);
@@ -526,12 +537,7 @@ public class LimitPreviewView extends LinearLayout implements Theme.Colorable {
             arrowAnimator.setInterpolator(new OvershootInterpolator());
             if (animateIncrease) {
                 final ValueAnimator valueAnimator1 = ValueAnimator.ofFloat(0, 1f);
-                valueAnimator1.addUpdateListener(animation -> {
-                    float p = (float) animation.getAnimatedValue();
-                    float k = 0.5f;
-                    float angle = -7;
-                    limitIconRotation = p < k ? p / k * angle : angle * (1f - (p - k) / (1f - k));
-                });
+                valueAnimator1.addUpdateListener(this::lambda$onLayout$1);
                 valueAnimator1.setDuration(500);
                 valueAnimator1.start();
                 arrowAnimator.setDuration(600);

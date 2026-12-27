@@ -143,6 +143,10 @@ public class TelegramMediaSession {
                 }, NotificationCenter.activeAccountChanged);
     }
 
+    public static /* synthetic */ void c(TelegramMediaSession session) {
+        session.onAccountSwitched();
+    }
+
     private void onAccountSwitched() {
         currentAccount = UserConfig.selectedAccount;
         lastSelectedDialog = AndroidUtilities.getPrefIntOrLong(

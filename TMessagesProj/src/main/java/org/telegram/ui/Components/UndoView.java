@@ -713,11 +713,8 @@ public class UndoView extends FrameLayout implements Theme.Colorable {
                         TLRPC.TL_payments_getPaymentReceipt req = new TLRPC.TL_payments_getPaymentReceipt();
                         req.msg_id = message.id;
                         req.peer = parentFragment.getMessagesController().getInputPeer(message.peer_id);
-                        parentFragment.getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                            if (response instanceof TLRPC.PaymentReceipt) {
-                                parentFragment.presentFragment(new PaymentFormActivity((TLRPC.PaymentReceipt) response));
-                            }
-                        }), ConnectionsManager.RequestFlagFailOnServerErrors);
+                        parentFragment.getConnectionsManager().sendRequest(req, (response, error) ->
+                            AndroidUtilities.runOnUIThread(() -> a(this, response)), ConnectionsManager.RequestFlagFailOnServerErrors);
                     });
                 }
             } else if (action == ACTION_VOIP_MUTED) {
@@ -1827,6 +1824,12 @@ public class UndoView extends FrameLayout implements Theme.Colorable {
     @Override
     public Drawable getBackground() {
         return backgroundDrawable;
+    }
+
+    public static void a(UndoView view, TLObject response) {
+        if (response instanceof TLRPC.PaymentReceipt) {
+            view.parentFragment.presentFragment(new PaymentFormActivity((TLRPC.PaymentReceipt) response));
+        }
     }
 
     private int getThemedColor(int key) {

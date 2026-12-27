@@ -7568,16 +7568,18 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         AndroidUtilities.runOnUIThread(this::createSearchViewPager, 200);
     }
 
+    public static void I0(DialogsActivity activity, BottomSheet[] bottomSheet) {
+        if (bottomSheet[0] != null) {
+            bottomSheet[0].dismiss();
+            bottomSheet[0] = null;
+        }
+        AndroidUtilities.runOnUIThread(() -> activity.presentFragment(new ArchiveSettingsActivity()), 300);
+    }
+
     public void showArchiveHelp() {
         getContactsController().loadGlobalPrivacySetting();
         BottomSheet[] bottomSheet = new BottomSheet[1];
-        ArchiveHelp archiveHelp = new ArchiveHelp(getContext(), currentAccount, getResourceProvider(), () -> {
-            if (bottomSheet[0] != null) {
-                bottomSheet[0].dismiss();
-                bottomSheet[0] = null;
-            }
-            AndroidUtilities.runOnUIThread(() -> presentFragment(new ArchiveSettingsActivity()), 300);
-        }, () -> {
+        ArchiveHelp archiveHelp = new ArchiveHelp(getContext(), currentAccount, getResourceProvider(), () -> I0(this, bottomSheet), () -> {
             if (bottomSheet[0] != null) {
                 bottomSheet[0].dismiss();
                 bottomSheet[0] = null;

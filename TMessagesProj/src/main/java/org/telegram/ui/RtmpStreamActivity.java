@@ -1937,10 +1937,7 @@ public static int s(java.util.function.IntSupplier p0, org.telegram.ui.ActionBar
             final boolean video = call.call.record_video_active;
             builder.setTitle(getString(R.string.VoipGroupStopRecordingTitle));
             builder.setMessage(getString(ChatObject.isChannelOrGiga(chat) ? R.string.VoipChannelStopRecordingText : R.string.VoipGroupStopRecordingText));
-            builder.setPositiveButton(getString(R.string.Stop), (dialog, which) -> {
-                call.toggleRecord(null, ChatObject.Call.RECORD_TYPE_AUDIO);
-                undoView.showWithAction(0, video ? UndoView.ACTION_VOIP_VIDEO_RECORDING_FINISHED : UndoView.ACTION_VOIP_RECORDING_FINISHED, null);
-            });
+            builder.setPositiveButton(getString(R.string.Stop), (dialog, which) -> finishRecording(video));
             builder.setNegativeButton(getString(R.string.Cancel), null);
             showAlert(builder.create());
             return;
@@ -1958,6 +1955,15 @@ public static int s(java.util.function.IntSupplier p0, org.telegram.ui.ActionBar
         });
         builder.setNegativeButton(getString(R.string.Cancel), (dialog, which) -> AndroidUtilities.hideKeyboard(editText));
         showAlertWithInput(builder, editText);
+    }
+
+    private void finishRecording(boolean video) {
+        call.toggleRecord(null, ChatObject.Call.RECORD_TYPE_AUDIO);
+        undoView.showWithAction(0, video ? UndoView.ACTION_VOIP_VIDEO_RECORDING_FINISHED : UndoView.ACTION_VOIP_RECORDING_FINISHED, null);
+    }
+
+    public static void F(RtmpStreamActivity activity, boolean video, AlertDialog dialog, int which) {
+        activity.finishRecording(video);
     }
 
     private void endStream() {

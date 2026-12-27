@@ -168,6 +168,31 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
         adapter.update(false);
     }
 
+    public static void v0(CreateRtmpStreamBottomSheet sheet, ButtonWithCounterView revokeBtn, long dialogId, AlertDialog dialog, int which) {
+        sheet.revokeStreamKey(revokeBtn, dialogId);
+    }
+
+    private void revokeStreamKey(ButtonWithCounterView revokeBtn, long dialogId) {
+        if (revokeBtn.isLoading()) return;
+        revokeBtn.setLoading(true);
+
+        final TL_phone.getGroupCallStreamRtmpUrl req = new TL_phone.getGroupCallStreamRtmpUrl();
+        req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
+        req.revoke = true;
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+            revokeBtn.setLoading(false);
+            if (response != null) {
+                if (response instanceof TL_phone.groupCallStreamRtmpUrl) {
+                    TL_phone.groupCallStreamRtmpUrl rtmpUrl = (TL_phone.groupCallStreamRtmpUrl) response;
+                    this.rtmpUrl = rtmpUrl.url;
+                    this.rtmpKey = rtmpUrl.key;
+                    this.rtmpKeySpoiled = new SpannableStringBuilder(rtmpKey);
+                    adapter.update(true);
+                }
+            }
+        }));
+    }
+
     public CreateRtmpStreamBottomSheet(BaseFragment fragment, TLRPC.Peer selectedPeer, long dialogId, boolean hasFewPeers, JoinCallAlert.JoinCallAlertDelegate joinCallDelegate) {
         super(fragment, false, false);
         this.story = false;
@@ -202,26 +227,7 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
                 new AlertDialog.Builder(context, resourcesProvider)
                     .setTitle(getString(R.string.LiveStoryRTMPRevokeTitle))
                     .setMessage(getString(R.string.LiveStoryRTMPRevokeText))
-                    .setPositiveButton(getString(R.string.RevokeButton), (di, w) -> {
-                        if (revokeBtn.isLoading()) return;
-                        revokeBtn.setLoading(true);
-
-                        final TL_phone.getGroupCallStreamRtmpUrl req = new TL_phone.getGroupCallStreamRtmpUrl();
-                        req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
-                        req.revoke = true;
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                            revokeBtn.setLoading(false);
-                            if (response != null) {
-                                if (response instanceof TL_phone.groupCallStreamRtmpUrl) {
-                                    TL_phone.groupCallStreamRtmpUrl rtmpUrl = (TL_phone.groupCallStreamRtmpUrl) response;
-                                    this.rtmpUrl = rtmpUrl.url;
-                                    this.rtmpKey = rtmpUrl.key;
-                                    this.rtmpKeySpoiled = new SpannableStringBuilder(rtmpKey);
-                                    adapter.update(true);
-                                }
-                            }
-                        }));
-                    })
+                    .setPositiveButton(getString(R.string.RevokeButton), (di, w) -> v0(this, revokeBtn, dialogId, di, w))
                     .setNegativeButton(getString(R.string.Cancel), null)
                     .makeRed(AlertDialog.BUTTON_POSITIVE)
                     .show();

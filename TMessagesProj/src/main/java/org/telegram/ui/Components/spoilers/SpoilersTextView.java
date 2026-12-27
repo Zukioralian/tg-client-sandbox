@@ -83,10 +83,8 @@ public class SpoilersTextView extends TextView implements TextSelectionHelper.Si
         this.links = new LinkSpanDrawable.LinkCollector(this);
         this.resourcesProvider = resourcesProvider;
 
-        clickDetector = new SpoilersClickDetector(this, spoilers, (eff, x, y) -> {
-            if (isSpoilersRevealed || revealPending || revealInProgress || !revealOnClick) return;
-            startReveal(x, y);
-        });
+        clickDetector = new SpoilersClickDetector(this, spoilers,
+                (eff, x, y) -> onSpoilerClicked(revealOnClick, x, y));
     }
 
     public void reveal() {
@@ -97,6 +95,15 @@ public class SpoilersTextView extends TextView implements TextSelectionHelper.Si
 
         startReveal(getWidth() / 2f - getPaddingLeft(),
             getHeight() / 2f - getPaddingTop() + getScrollY());
+    }
+
+    private void onSpoilerClicked(boolean revealOnClick, float x, float y) {
+        if (isSpoilersRevealed || revealPending || revealInProgress || !revealOnClick) return;
+        startReveal(x, y);
+    }
+
+    public static void d(SpoilersTextView view, boolean revealOnClick, SpoilerEffect effect, float x, float y) {
+        view.onSpoilerClicked(revealOnClick, x, y);
     }
 
     private void startReveal(float x, float y) {

@@ -420,7 +420,7 @@ public class Painting {
         painting.activeStrokeBounds = null;
     }
 
-    private Slice painting.commitShapeInternal(Shape shape, int color, RectF bounds) {
+    private Slice commitShapeInternal(Shape shape, int color, RectF bounds) {
         Brush brush = shape.brush;
         if (brush == null) {
             brush = this.brush;

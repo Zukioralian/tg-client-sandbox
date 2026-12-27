@@ -1450,30 +1450,40 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                         req.flags |= TLObject.FLAG_2;
                         req.in_app_origin = origin;
                         req.flags |= TLObject.FLAG_3;
-                        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                            if (response != null) {
-                                if (response instanceof TLRPC.TL_urlAuthResultRequest) {
-                                    OAuthSheet.handle(false, currentAccount, req, (TLRPC.TL_urlAuthResultRequest) response, null, null, null, false, this);
-                                } else if (response instanceof TLRPC.TL_urlAuthResultAccepted) {
-                                    OAuthSheet.handle(false, currentAccount, req, (TLRPC.TL_urlAuthResultAccepted) response, null, null, null, false, this);
-                                } else if (response instanceof TLRPC.TL_urlAuthResultDefault) {
-                                    AlertsCreator.showOpenUrlAlert(getContext(), url, false, true, true, false, 0L, null, null);
-                                }
-                            } else if (error != null) {
-                                if ("URL_EXPIRED".equalsIgnoreCase(error.text)) {
-                                    BulletinFactory.of(this, resourcesProvider)
-                                        .createSimpleBulletin(R.raw.error, getString(R.string.BotAuthLoggedInFailTitle), replaceSingleLinkBold(formatString(R.string.BotAuthLoggedInFail, origin), Theme.getColor(Theme.key_undo_cancelColor, resourcesProvider)))
-                                        .show();
-                                } else {
-                                    BulletinFactory.of(this, resourcesProvider).showForError(error);
-                                }
-                            }
-                        }), ConnectionsManager.RequestFlagFailOnServerErrors);
+                        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(
+                            () -> onUrlAuthResult(response, req, url, error, origin)
+                        ), ConnectionsManager.RequestFlagFailOnServerErrors);
                     }
                 } catch (Exception e) {
                     FileLog.e(e);
                 }
                 break;
+            }
+        }
+    }
+
+    public static void b(String url, String origin, TLObject response, TLRPC.TL_error error,
+                         TLRPC.TL_messages_requestUrlAuth req, BotWebViewContainer container) {
+        container.onUrlAuthResult(response, req, url, error, origin);
+    }
+
+    private void onUrlAuthResult(TLObject response, TLRPC.TL_messages_requestUrlAuth req, String url,
+                                 TLRPC.TL_error error, String origin) {
+        if (response != null) {
+            if (response instanceof TLRPC.TL_urlAuthResultRequest) {
+                OAuthSheet.handle(false, currentAccount, req, (TLRPC.TL_urlAuthResultRequest) response, null, null, null, false, this);
+            } else if (response instanceof TLRPC.TL_urlAuthResultAccepted) {
+                OAuthSheet.handle(false, currentAccount, req, (TLRPC.TL_urlAuthResultAccepted) response, null, null, null, false, this);
+            } else if (response instanceof TLRPC.TL_urlAuthResultDefault) {
+                AlertsCreator.showOpenUrlAlert(getContext(), url, false, true, true, false, 0L, null, null);
+            }
+        } else if (error != null) {
+            if ("URL_EXPIRED".equalsIgnoreCase(error.text)) {
+                BulletinFactory.of(this, resourcesProvider)
+                    .createSimpleBulletin(R.raw.error, getString(R.string.BotAuthLoggedInFailTitle), replaceSingleLinkBold(formatString(R.string.BotAuthLoggedInFail, origin), Theme.getColor(Theme.key_undo_cancelColor, resourcesProvider)))
+                    .show();
+            } else {
+                BulletinFactory.of(this, resourcesProvider).showForError(error);
             }
         }
     }

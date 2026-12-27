@@ -237,13 +237,7 @@ public class PremiumButtonView extends FrameLayout implements Loadable {
                 loadingAnimator = null;
             }
             loadingAnimator = ValueAnimator.ofFloat(loadingT, (this.loading = loading) ? 1 : 0);
-            loadingAnimator.addUpdateListener(anm -> {
-                loadingT = (float) anm.getAnimatedValue();
-                buttonTextView.invalidate();
-                if (overlayTextView != null) {
-                    overlayTextView.invalidate();
-                }
-            });
+            loadingAnimator.addUpdateListener(this::lambda$setLoading$0);
             loadingAnimator.addListener(new AnimatorListenerAdapter() {
                 @Override
                 public void onAnimationEnd(Animator animation) {
@@ -257,6 +251,18 @@ public class PremiumButtonView extends FrameLayout implements Loadable {
             loadingAnimator.setDuration(320);
             loadingAnimator.setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT);
             loadingAnimator.start();
+        }
+    }
+
+    public static void b(PremiumButtonView view, ValueAnimator animation) {
+        view.lambda$setLoading$0(animation);
+    }
+
+    private void lambda$setLoading$0(ValueAnimator animation) {
+        loadingT = (float) animation.getAnimatedValue();
+        buttonTextView.invalidate();
+        if (overlayTextView != null) {
+            overlayTextView.invalidate();
         }
     }
 

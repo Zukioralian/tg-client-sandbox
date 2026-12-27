@@ -5159,18 +5159,24 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 return super.delete();
             }
         };
-        recordQueue.postRunnable(() -> {
-            if (cropOpusFile(recordingAudioFile.getAbsolutePath(), newFile.getAbsolutePath(), startMs, endMs)) {
-                if (recordingAudioFile != null) {
-                    recordingAudioFile.delete();
-                }
-                recordingAudioFile = newFile;
-                recordTimeCount = endMs - startMs;
-                if (done != null) {
-                    AndroidUtilities.runOnUIThread(done);
-                }
+        recordQueue.postRunnable(() -> trimRecordingFile(newFile, startMs, endMs, done));
+    }
+
+    public static void D(MediaController controller, File newFile, long startMs, long endMs, Runnable done) {
+        controller.trimRecordingFile(newFile, startMs, endMs, done);
+    }
+
+    private void trimRecordingFile(File newFile, long startMs, long endMs, Runnable done) {
+        if (cropOpusFile(recordingAudioFile.getAbsolutePath(), newFile.getAbsolutePath(), startMs, endMs)) {
+            if (recordingAudioFile != null) {
+                recordingAudioFile.delete();
             }
-        });
+            recordingAudioFile = newFile;
+            recordTimeCount = endMs - startMs;
+            if (done != null) {
+                AndroidUtilities.runOnUIThread(done);
+            }
+        }
     }
 
     public void toggleRecordingPause(boolean voiceOnce) {
@@ -6277,74 +6283,80 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         }
         final AlertDialog finalProgress = progressDialog;
 
-        new Thread(() -> {
-            Uri savedUri = null;
-            boolean ok = false;
-            try {
-                if (Build.VERSION.SDK_INT >= 29) {
-                    final String filename = AndroidUtilities.generateFileName(0, "jpg");
-                    final ContentValues cv = new ContentValues();
-                    final Uri uriToInsert = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
-                    final File dirDest = new File(Environment.DIRECTORY_PICTURES, "Telegram");
-                    cv.put(MediaStore.MediaColumns.RELATIVE_PATH, dirDest + File.separator);
-                    cv.put(MediaStore.Images.Media.DISPLAY_NAME, filename);
-                    cv.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
-                    cv.put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg");
-                    final Uri dst = ApplicationLoader.applicationContext.getContentResolver().insert(uriToInsert, cv);
-                    if (dst != null) {
-                        try (OutputStream os = ApplicationLoader.applicationContext.getContentResolver().openOutputStream(dst)) {
-                            if (os != null) {
-                                writeMotionPhoto(photoFile, videoFile, os, cancelled);
-                                ok = !cancelled[0];
-                            }
+        new Thread(() -> saveMotionPhoto(photoFile, videoFile, cancelled, onSaved, finalProgress, finished)).start();
+    }
+
+    public static void E(File photoFile, File videoFile, boolean[] cancelled, Utilities.Callback<Uri> onSaved, AlertDialog finalProgress, boolean[] finished) {
+        saveMotionPhoto(photoFile, videoFile, cancelled, onSaved, finalProgress, finished);
+    }
+
+    private static void saveMotionPhoto(File photoFile, File videoFile, boolean[] cancelled, Utilities.Callback<Uri> onSaved, AlertDialog finalProgress, boolean[] finished) {
+        Uri savedUri = null;
+        boolean ok = false;
+        try {
+            if (Build.VERSION.SDK_INT >= 29) {
+                final String filename = AndroidUtilities.generateFileName(0, "jpg");
+                final ContentValues cv = new ContentValues();
+                final Uri uriToInsert = MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
+                final File dirDest = new File(Environment.DIRECTORY_PICTURES, "Telegram");
+                cv.put(MediaStore.MediaColumns.RELATIVE_PATH, dirDest + File.separator);
+                cv.put(MediaStore.Images.Media.DISPLAY_NAME, filename);
+                cv.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+                cv.put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg");
+                final Uri dst = ApplicationLoader.applicationContext.getContentResolver().insert(uriToInsert, cv);
+                if (dst != null) {
+                    try (OutputStream os = ApplicationLoader.applicationContext.getContentResolver().openOutputStream(dst)) {
+                        if (os != null) {
+                            writeMotionPhoto(photoFile, videoFile, os, cancelled);
+                            ok = !cancelled[0];
                         }
-                        if (ok) {
-                            savedUri = dst;
-                        } else {
-                            try {
-                                ApplicationLoader.applicationContext.getContentResolver().delete(dst, null, null);
-                            } catch (Exception ignored) {}
-                        }
                     }
-                } else {
-                    final File destDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Telegram");
-                    destDir.mkdirs();
-                    File destFile = new File(destDir, AndroidUtilities.generateFileName(0, "jpg"));
-                    if (!destFile.exists()) {
-                        destFile.createNewFile();
-                    }
-                    try (FileOutputStream fos = new FileOutputStream(destFile)) {
-                        writeMotionPhoto(photoFile, videoFile, fos, cancelled);
-                    }
-                    if (cancelled[0]) {
-                        destFile.delete();
+                    if (ok) {
+                        savedUri = dst;
                     } else {
-                        AndroidUtilities.addMediaToGallery(destFile.getAbsoluteFile());
-                        savedUri = Uri.fromFile(destFile);
-                        ok = true;
+                        try {
+                            ApplicationLoader.applicationContext.getContentResolver().delete(dst, null, null);
+                        } catch (Exception ignored) {}
                     }
                 }
-            } catch (Exception e) {
-                FileLog.e(e);
+            } else {
+                final File destDir = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Telegram");
+                destDir.mkdirs();
+                File destFile = new File(destDir, AndroidUtilities.generateFileName(0, "jpg"));
+                if (!destFile.exists()) {
+                    destFile.createNewFile();
+                }
+                try (FileOutputStream fos = new FileOutputStream(destFile)) {
+                    writeMotionPhoto(photoFile, videoFile, fos, cancelled);
+                }
+                if (cancelled[0]) {
+                    destFile.delete();
+                } else {
+                    AndroidUtilities.addMediaToGallery(destFile.getAbsoluteFile());
+                    savedUri = Uri.fromFile(destFile);
+                    ok = true;
+                }
             }
-            if (ok && onSaved != null) {
-                final Uri finalUri = savedUri;
-                AndroidUtilities.runOnUIThread(() -> onSaved.run(finalUri));
-            }
-            if (finalProgress != null) {
-                AndroidUtilities.runOnUIThread(() -> {
-                    try {
-                        if (finalProgress.isShowing()) {
-                            finalProgress.dismiss();
-                        } else {
-                            finished[0] = true;
-                        }
-                    } catch (Exception e) {
-                        FileLog.e(e);
+        } catch (Exception e) {
+            FileLog.e(e);
+        }
+        if (ok && onSaved != null) {
+            final Uri finalUri = savedUri;
+            AndroidUtilities.runOnUIThread(() -> onSaved.run(finalUri));
+        }
+        if (finalProgress != null) {
+            AndroidUtilities.runOnUIThread(() -> {
+                try {
+                    if (finalProgress.isShowing()) {
+                        finalProgress.dismiss();
+                    } else {
+                        finished[0] = true;
                     }
-                });
-            }
-        }).start();
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+            });
+        }
     }
 
     private static void writeMotionPhoto(File photoFile, File videoFile, OutputStream out, boolean[] cancelled) throws IOException {

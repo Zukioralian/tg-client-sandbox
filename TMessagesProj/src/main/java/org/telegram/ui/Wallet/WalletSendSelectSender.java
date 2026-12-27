@@ -919,6 +919,11 @@ public class WalletSendSelectSender extends UniversalFragment {
 
 
 
+    public static void k(WalletSendSelectSender owner, GramWallet wallet, TLRPC.User user, String recipient,
+            TL_wallet.walletTransaction transaction, String error) {
+        owner.lambda$selectRecipient$3(wallet, user, recipient, transaction, error);
+    }
+
     public void lambda$selectRecipient$3(GramWallet wallet, TLRPC.User user, String recipient, TL_wallet.walletTransaction transaction, String error) {
         cancelEmulation = null;
         if (destroyed) return;

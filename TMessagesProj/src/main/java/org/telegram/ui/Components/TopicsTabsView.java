@@ -943,6 +943,11 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
         return false;
     }
 
+    public static void q(TopicsTabsView view, TLRPC.Updates updates) {
+        TLRPC.Chat chat = updates.chats.get(0);
+        MessagesController.getInstance(view.currentAccount).loadFullChat(chat.id, 0, true);
+    }
+
     /** The topic's menu, over its tab, or over its row in the side panel (TopicsSidePanel), where there is no reordering. */
     public boolean showTopicOptions(TLRPC.TL_forumTopic topic, View view, boolean fromSidePanel) {
         {
@@ -1001,10 +1006,7 @@ public class TopicsTabsView extends FrameLayout implements NotificationCenter.No
                                             final TLRPC.Updates updates = (TLRPC.Updates) response;
                                             MessagesController.getInstance(currentAccount).processUpdates(updates, false);
                                             if (!updates.chats.isEmpty()) {
-                                                AndroidUtilities.runOnUIThread(() -> {
-                                                    TLRPC.Chat chat = updates.chats.get(0);
-                                                    MessagesController.getInstance(currentAccount).loadFullChat(chat.id, 0, true);
-                                                }, 1000);
+                                                AndroidUtilities.runOnUIThread(() -> q(this, updates), 1000);
                                             }
                                         }
                                     });

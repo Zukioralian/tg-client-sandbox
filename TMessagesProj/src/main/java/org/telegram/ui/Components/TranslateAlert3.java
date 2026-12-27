@@ -858,9 +858,8 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
             if (this.collapsed && !collapsed) {
                 shortTextView.setVisibility(View.VISIBLE);
                 textView.setVisibility(View.VISIBLE);
-                shortTextView.animate().alpha(0.0f).withEndAction(() -> {
-                    shortTextView.setVisibility(View.GONE);
-                }).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320).start();
+                shortTextView.animate().alpha(0.0f).withEndAction(this::lambda$set$0)
+                        .setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320).start();
                 textView.animate().alpha(1.0f).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320).start();
             } else {
                 shortTextView.setVisibility(collapsed ? View.VISIBLE : View.GONE);
@@ -880,6 +879,10 @@ public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
             copyButton.setOnClickListener(onCopyClick);
 
             setWillNotDraw(!(needDivider = divider));
+        }
+
+        public final /* synthetic */ void lambda$set$0() {
+            shortTextView.setVisibility(View.GONE);
         }
 
         @Override

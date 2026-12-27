@@ -48,7 +48,6 @@ import org.telegram.ui.Stories.StoriesListPlaceProvider;
 import org.telegram.ui.TopicsFragment;
 import org.webrtc.FrameDecryptor;
 import org.webrtc.FrameEncryptor;
-import org.webrtc.JniCommon;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.RtpParameters;
 import org.webrtc.RtpReceiver;
@@ -78,17 +77,13 @@ public final /* synthetic */ class qg5 implements BaseFragment.PreviewDelegate, 
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
     public final Object call(long j) {
-        Boolean lambda$setParameters$4;
-        Boolean lambda$setDirection$5;
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 5:
-                lambda$setParameters$4 = RtpSender.lambda$setParameters$4((RtpParameters) obj, j);
-                return lambda$setParameters$4;
+                return RtpSender.g((RtpParameters) obj, j);
             default:
-                lambda$setDirection$5 = RtpTransceiver.lambda$setDirection$5((RtpTransceiver.RtpTransceiverDirection) obj, j);
-                return lambda$setDirection$5;
+                return RtpTransceiver.a((RtpTransceiver.RtpTransceiverDirection) obj, j);
         }
     }
 
@@ -131,13 +126,10 @@ public final /* synthetic */ class qg5 implements BaseFragment.PreviewDelegate, 
         Object obj = this.b;
         switch (b) {
             case 6:
-                ((RtpSender) obj).lambda$dispose$8(j);
+                RtpSender.d((RtpSender) obj, j);
                 break;
             default:
-                RtpTransceiver transceiver = (RtpTransceiver) obj;
-                transceiver.getSender().dispose();
-                transceiver.getReceiver().dispose();
-                JniCommon.nativeReleaseRef(j);
+                RtpTransceiver.g((RtpTransceiver) obj, j);
                 break;
         }
     }
@@ -225,7 +217,7 @@ public final /* synthetic */ class qg5 implements BaseFragment.PreviewDelegate, 
 
     @Override // org.telegram.messenger.utils.CountdownTimer.Callback
     public final void onTimerUpdate(long j) {
-        ((StarGiftSheet.StarGiftDrawableIcon) this.b).lambda$setCountdownRemainingTime$0(j);
+        StarGiftSheet.StarGiftDrawableIcon.a((StarGiftSheet.StarGiftDrawableIcon) this.b, j);
     }
 
     public final void run(Object obj, Object obj2, Object obj3, Object obj4, Object obj5) {
@@ -255,10 +247,10 @@ public final /* synthetic */ class qg5 implements BaseFragment.PreviewDelegate, 
         Object obj = this.b;
         switch (b) {
             case 3:
-                RtpReceiver.lambda$setFrameDecryptor$5((FrameDecryptor) obj, j);
+                RtpReceiver.a((FrameDecryptor) obj, j);
                 break;
             default:
-                RtpSender.lambda$setFrameEncryptor$7((FrameEncryptor) obj, j);
+                RtpSender.h((FrameEncryptor) obj, j);
                 break;
         }
     }

@@ -334,6 +334,25 @@ public class TranslateAlert2 extends BottomSheet implements NotificationCenter.N
         return height >= listView.getHeight() - listView.getPaddingTop() - listView.getPaddingBottom();
     }
 
+    public static void q0(TranslateAlert2 alert, TLObject response) {
+        alert.reqId = null;
+        if (response instanceof TLRPC.TL_messages_translatedRichMessage translated &&
+            !translated.result.isEmpty() && translated.result.get(0) != null) {
+            alert.firstTranslation = false;
+            TL_iv.RichMessage rich = translated.result.get(0);
+            if (alert.richPreviewView != null) {
+                alert.richPreviewView.set(rich);
+                alert.adapter.updateMainView(alert.richPreviewView);
+            }
+        } else if (alert.firstTranslation) {
+            alert.dismiss();
+            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_ERROR, LocaleController.getString(R.string.TranslationFailedAlert2));
+        } else {
+            BulletinFactory.of((FrameLayout) alert.containerView, alert.resourcesProvider).createErrorBulletin(LocaleController.getString(R.string.TranslationFailedAlert2)).show();
+            alert.headerView.toLanguageTextView.setText(languageName(alert.toLanguage = alert.prevToLanguage));
+        }
+    }
+
     public void translate() {
         if (reqId != null) {
             ConnectionsManager.getInstance(currentAccount).cancelRequest(reqId, true);
@@ -364,26 +383,7 @@ public class TranslateAlert2 extends BottomSheet implements NotificationCenter.N
             req.id.add(reqMessageId);
             req.to_lang = normalizeLanguage(lang);
             reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
-                AndroidUtilities.runOnUIThread(() -> {
-                    reqId = null;
-                    if (res instanceof TLRPC.TL_messages_translatedRichMessage &&
-                        !((TLRPC.TL_messages_translatedRichMessage) res).result.isEmpty() &&
-                        ((TLRPC.TL_messages_translatedRichMessage) res).result.get(0) != null
-                    ) {
-                        firstTranslation = false;
-                        final TL_iv.RichMessage rich = ((TLRPC.TL_messages_translatedRichMessage) res).result.get(0);
-                        if (richPreviewView != null) {
-                            richPreviewView.set(rich);
-                            adapter.updateMainView(richPreviewView);
-                        }
-                    } else if (firstTranslation) {
-                        dismiss();
-                        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_ERROR, LocaleController.getString(R.string.TranslationFailedAlert2));
-                    } else {
-                        BulletinFactory.of((FrameLayout) containerView, resourcesProvider).createErrorBulletin(LocaleController.getString(R.string.TranslationFailedAlert2)).show();
-                        headerView.toLanguageTextView.setText(languageName(toLanguage = prevToLanguage));
-                    }
-                });
+                AndroidUtilities.runOnUIThread(() -> q0(this, res));
             });
             return;
         }

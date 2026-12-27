@@ -29,17 +29,19 @@ public class MediaStream {
     this.lifecycleLock = new NativeLifecycleLock("MediaStream", nativeStream);
   }
 
+  public static Boolean c(MediaStream stream, long nativeStream, AudioTrack track, long nativeTrack) {
+    if (MediaStreamJni.get().addAudioTrackToNativeStream(nativeStream, nativeTrack)) {
+      stream.audioTracks.add(track);
+      return true;
+    }
+    return false;
+  }
+
   public boolean addTrack(AudioTrack track) {
     return lifecycleLock.call(
         nativeStream ->
             track.lifecycleLock.call(
-                nativeTrack -> {
-                  if (MediaStreamJni.get().addAudioTrackToNativeStream(nativeStream, nativeTrack)) {
-                    audioTracks.add(track);
-                    return true;
-                  }
-                  return false;
-                }));
+                nativeTrack -> c(this, nativeStream, track, nativeTrack)));
   }
 
   public boolean addTrack(VideoTrack track) {

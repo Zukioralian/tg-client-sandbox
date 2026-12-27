@@ -129,10 +129,7 @@ public class PaintToolsView extends LinearLayout {
 
         nextSelectedAnimator = ValueAnimator.ofFloat(0, 1).setDuration(250);
         nextSelectedAnimator.setInterpolator(CubicBezierInterpolator.DEFAULT);
-        nextSelectedAnimator.addUpdateListener(animation -> {
-            nextSelectedIndexProgress = (float) animation.getAnimatedValue();
-            invalidate();
-        });
+        nextSelectedAnimator.addUpdateListener(this::lambda$animateNextIndex$3);
         nextSelectedAnimator.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {
@@ -144,6 +141,15 @@ public class PaintToolsView extends LinearLayout {
             }
         });
         nextSelectedAnimator.start();
+    }
+
+    public static void e(PaintToolsView view, ValueAnimator animation) {
+        view.lambda$animateNextIndex$3(animation);
+    }
+
+    private void lambda$animateNextIndex$3(ValueAnimator animation) {
+        nextSelectedIndexProgress = (float) animation.getAnimatedValue();
+        invalidate();
     }
 
     @Override

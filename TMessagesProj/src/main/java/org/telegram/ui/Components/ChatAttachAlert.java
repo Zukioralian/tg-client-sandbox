@@ -6510,6 +6510,18 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
         settle.start();
     }
 
+    public static void w0(ChatAttachAlert alert, AnimationNotificationsLocker locker,
+                          BottomSheet.BottomSheetDelegateInterface delegate) {
+        alert.currentSheetAnimation = null;
+        alert.appearSpringAnimation = null;
+        locker.unlock();
+        alert.currentSheetAnimationType = 0;
+        if (delegate != null) {
+            delegate.onOpenAnimationEnd();
+        }
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.startAllHeavyOperations, 512);
+    }
+
     @Override
     protected boolean onCustomOpenAnimation() {
         photoLayout.setTranslationX(0);
@@ -6543,16 +6555,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
         currentSheetAnimation.setInterpolator(openInterpolator);
         AnimationNotificationsLocker locker = new AnimationNotificationsLocker();
         BottomSheet.BottomSheetDelegateInterface delegate = super.delegate;
-        openAnimationEnd = () -> {
-            currentSheetAnimation = null;
-            appearSpringAnimation = null;
-            locker.unlock();
-            currentSheetAnimationType = 0;
-            if (delegate != null) {
-                delegate.onOpenAnimationEnd();
-            }
-            NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.startAllHeavyOperations, 512);
-        };
+        openAnimationEnd = () -> w0(this, locker, delegate);
         appearSpringAnimation.addEndListener((animation, cancelled, value, velocity) -> {
             if (appearSpringAnimation == animation && currentSheetAnimation != null && !currentSheetAnimation.isRunning()) {
                 runOpenAnimationEnd();

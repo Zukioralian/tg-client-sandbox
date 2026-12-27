@@ -394,51 +394,54 @@ public class NewsLinks {
         show(dialog, options, view, span, replaceText);
     }
 
+    public /* synthetic */ void lambda$showUsernameMenu$12(Browser.Progress progress, LinkSpanDrawable.LinksTextView view, String username, CharacterStyle span, TLObject obj, Boolean selling) {
+        progress.end();
+        if (fragment.getParentActivity() == null) return;
+
+        boolean isUser = false, isChannel = false;
+        final long did;
+        if (obj instanceof TLRPC.User) {
+            did = ((TLRPC.User) obj).id;
+            isUser = true;
+        } else if (obj instanceof TLRPC.Chat) {
+            did = -((TLRPC.Chat) obj).id;
+            isChannel = ChatObject.isChannelAndNotMegaGroup((TLRPC.Chat) obj);
+        } else did = 0;
+
+        final ItemOptions options = ItemOptions.makeOptions(fragment, view, true);
+        final ScrimOptions dialog = makeScrim(options);
+        if (did != 0) {
+            options.add(isChannel ? R.drawable.msg_channel : R.drawable.msg_discussion, getString(isChannel ? R.string.ViewChannel : R.string.SendMessage), () -> {
+                fragment.presentFragment(ChatActivity.of(did));
+            });
+        }
+        options.add(R.drawable.msg_copy, getString(R.string.ProfileCopyUsername), () -> {
+            dialog.dismiss();
+            AndroidUtilities.addToClipboard("@" + username);
+            BulletinFactory.of(fragment).createCopyBulletin(getString(R.string.UsernameCopied)).show();
+        });
+        if (selling) {
+            options.add(R.drawable.outline_gram_24, getString(R.string.BuyUsernameOnFragment), () -> {
+                Browser.openUrl(fragment.getContext(), "https://fragment.com/username/" + username);
+            });
+        }
+        options.addGap();
+        if (did != 0) {
+            options.addProfile(obj, getString(isUser ? R.string.ViewProfile : (isChannel ? R.string.ViewChannelProfile : R.string.ViewGroupProfile)), () -> {
+                fragment.presentFragment(ProfileActivity.of(did));
+            });
+        } else {
+            options.addText(getString(R.string.NoUsernameFound2), 13, dp(200));
+        }
+        show(dialog, options, view, span, null);
+    }
+
     /** As ChatActivity.didLongPressUsername. */
     private void showUsernameMenu(LinkSpanDrawable.LinksTextView view, CharacterStyle span, String username) {
         final Browser.Progress progress = makeProgress(view, span);
         final TLObject cachedObject = controller().getUserOrChat(username);
-        final Utilities.Callback2<TLObject, Boolean> open = (obj, selling) -> {
-            progress.end();
-            if (fragment.getParentActivity() == null) return;
-
-            boolean isUser = false, isChannel = false;
-            final long did;
-            if (obj instanceof TLRPC.User) {
-                did = ((TLRPC.User) obj).id;
-                isUser = true;
-            } else if (obj instanceof TLRPC.Chat) {
-                did = -((TLRPC.Chat) obj).id;
-                isChannel = ChatObject.isChannelAndNotMegaGroup((TLRPC.Chat) obj);
-            } else did = 0;
-
-            final ItemOptions options = ItemOptions.makeOptions(fragment, view, true);
-            final ScrimOptions dialog = makeScrim(options);
-            if (did != 0) {
-                options.add(isChannel ? R.drawable.msg_channel : R.drawable.msg_discussion, getString(isChannel ? R.string.ViewChannel : R.string.SendMessage), () -> {
-                    fragment.presentFragment(ChatActivity.of(did));
-                });
-            }
-            options.add(R.drawable.msg_copy, getString(R.string.ProfileCopyUsername), () -> {
-                dialog.dismiss();
-                AndroidUtilities.addToClipboard("@" + username);
-                BulletinFactory.of(fragment).createCopyBulletin(getString(R.string.UsernameCopied)).show();
-            });
-            if (selling) {
-                options.add(R.drawable.outline_gram_24, getString(R.string.BuyUsernameOnFragment), () -> {
-                    Browser.openUrl(fragment.getContext(), "https://fragment.com/username/" + username);
-                });
-            }
-            options.addGap();
-            if (did != 0) {
-                options.addProfile(obj, getString(isUser ? R.string.ViewProfile : (isChannel ? R.string.ViewChannelProfile : R.string.ViewGroupProfile)), () -> {
-                    fragment.presentFragment(ProfileActivity.of(did));
-                });
-            } else {
-                options.addText(getString(R.string.NoUsernameFound2), 13, dp(200));
-            }
-            show(dialog, options, view, span, null);
-        };
+        final Utilities.Callback2<TLObject, Boolean> open = (obj, selling) ->
+                lambda$showUsernameMenu$12(progress, view, username, span, obj, selling);
         final ConnectionsManager connections = ConnectionsManager.getInstance(currentAccount());
         TL_account.checkUsername req2 = new TL_account.checkUsername();
         req2.username = username;
@@ -566,15 +569,17 @@ public class NewsLinks {
                 progress.onCancel(() -> cancelled[0] = true);
                 progress.init();
             }
-            wallet.resolveWallet(address, (w, error) -> {
-                if (cancelled[0]) return;
-                if (progress != null) progress.end();
-                user[0] = w != null && w.user_id != 0 ? controller().getUser(w.user_id) : null;
-                show.run();
-            });
+            wallet.resolveWallet(address, (w, error) -> lambda$showTonAddressMenu$30(cancelled, progress, user, show, w, error));
         } else {
             show.run();
         }
+    }
+
+    public /* synthetic */ void lambda$showTonAddressMenu$30(boolean[] cancelled, Browser.Progress progress, TLRPC.User[] user, Runnable show, TL_wallet.walletUserAddress w, String error) {
+        if (cancelled[0]) return;
+        if (progress != null) progress.end();
+        user[0] = w != null && w.user_id != 0 ? controller().getUser(w.user_id) : null;
+        show.run();
     }
 
     /** As ChatActivity.didLongPressCard. */

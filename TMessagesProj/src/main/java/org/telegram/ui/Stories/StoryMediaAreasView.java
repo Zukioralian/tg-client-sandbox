@@ -368,14 +368,7 @@ public class StoryMediaAreasView extends FrameLayout implements View.OnClickList
         AndroidUtilities.replaceCharSequence(">", text, AndroidUtilities.isRTL(text) ? arrowLeft : arrowRight);
 
         thisHint.setText(text);
-        thisHint.setOnHiddenListener(() -> {
-            hintsContainer.removeView(thisHint);
-            if (thisHint == hintView) {
-                selectedArea = null;
-                invalidate();
-                onHintVisible(false);
-            }
-        });
+        thisHint.setOnHiddenListener(() -> b(this, thisHint));
         final int h = multiline ? 100 : 50;
         boolean top = selectedArea.getTranslationY() - dp(h) < AndroidUtilities.dp(100);
         thisHint.setDirection(top ? HintView2.DIRECTION_TOP : HintView2.DIRECTION_BOTTOM);
@@ -781,7 +774,7 @@ public class StoryMediaAreasView extends FrameLayout implements View.OnClickList
             }
         }
 
-        private final Runnable shineRunnable = this::shineInternal;
+        private final Runnable shineRunnable = () -> a(this);
 
         public void shine() {
             if (!supportsShining) {
@@ -789,6 +782,10 @@ public class StoryMediaAreasView extends FrameLayout implements View.OnClickList
             }
             AndroidUtilities.cancelRunOnUIThread(shineRunnable);
             AndroidUtilities.runOnUIThread(shineRunnable, 400L);
+        }
+
+        public static void a(AreaView area) {
+            area.shineInternal();
         }
 
         private void shineInternal() {
@@ -850,5 +847,14 @@ public static void a(org.telegram.ui.Stories.StoryMediaAreasView p0) {
             this.hintView = null;
         }
         onHintVisible(false);
+    }
+
+    public static void b(StoryMediaAreasView view, HintView2 hint) {
+        view.hintsContainer.removeView(hint);
+        if (hint == view.hintView) {
+            view.selectedArea = null;
+            view.invalidate();
+            view.onHintVisible(false);
+        }
     }
 }

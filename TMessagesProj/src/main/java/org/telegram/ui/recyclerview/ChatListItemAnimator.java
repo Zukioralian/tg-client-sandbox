@@ -1565,6 +1565,32 @@ public class ChatListItemAnimator extends DefaultItemAnimator {
         animatorSet.start();
     }
 
+    public static void k(ChatListItemAnimator animator, View view, RecyclerView.ViewHolder holder) {
+        view.setVisibility(View.VISIBLE);
+        if (animator.mRemoveAnimations.remove(holder)) {
+            animator.dispatchRemoveFinished(holder);
+            animator.dispatchFinishedWhenDone();
+        }
+        animator.thanosViews.remove(view);
+    }
+
+    public static void m(ChatListItemAnimator animator, ArrayList<View> views, ArrayList<RecyclerView.ViewHolder> holders) {
+        for (int i = 0; i < views.size(); ++i) {
+            views.get(i).setVisibility(View.VISIBLE);
+        }
+        boolean removed = false;
+        for (int i = 0; i < holders.size(); ++i) {
+            if (animator.mRemoveAnimations.remove(holders.get(i))) {
+                animator.dispatchRemoveFinished(holders.get(i));
+                removed = true;
+            }
+        }
+        if (removed) {
+            animator.dispatchFinishedWhenDone();
+        }
+        animator.thanosViews.removeAll(views);
+    }
+
     protected void animateRemoveImpl(final RecyclerView.ViewHolder holder, boolean thanos) {
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("animate remove impl " + (thanos ? " with thanos" : ""));
@@ -1574,14 +1600,7 @@ public class ChatListItemAnimator extends DefaultItemAnimator {
         if (thanos && getThanosEffectContainer != null) {
             ThanosEffect thanosEffect = getThanosEffectContainer.run();
             dispatchRemoveStarting(holder);
-            thanosEffect.animate(view, () -> {
-                view.setVisibility(View.VISIBLE);
-                if (mRemoveAnimations.remove(holder)) {
-                    dispatchRemoveFinished(holder);
-                    dispatchFinishedWhenDone();
-                }
-                thanosViews.remove(view);
-            });
+            thanosEffect.animate(view, () -> k(this, view, holder));
             thanosViews.add(view);
         } else {
             ObjectAnimator animator = ObjectAnimator.ofFloat(view, View.ALPHA, view.getAlpha(), 0f);
@@ -1622,22 +1641,7 @@ public class ChatListItemAnimator extends DefaultItemAnimator {
         for (int i = 0; i < holders.size(); ++i) {
             views.add(holders.get(i).itemView);
         }
-        thanosEffect.animateGroup(views, () -> {
-            for (int i = 0; i < views.size(); ++i) {
-                views.get(i).setVisibility(View.VISIBLE);
-            }
-            boolean removed = false;
-            for (int i = 0; i < holders.size(); ++i) {
-                if (mRemoveAnimations.remove(holders.get(i))) {
-                    dispatchRemoveFinished(holders.get(i));
-                    removed = true;
-                }
-            }
-            if (removed) {
-                dispatchFinishedWhenDone();
-            }
-            thanosViews.removeAll(views);
-        });
+        thanosEffect.animateGroup(views, () -> m(this, views, holders));
         thanosViews.add(views.get(0));
         recyclerListView.stopScroll();
     }

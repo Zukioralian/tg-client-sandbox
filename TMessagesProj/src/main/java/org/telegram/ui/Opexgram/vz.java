@@ -65,7 +65,7 @@ public final /* synthetic */ class vz implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new b9((GroupCallActivity) obj2, tLObject, (TLRPC.ChatFull) obj, z, (byte) 16));
                 break;
             case 4:
-                ((ManageLinksActivity) obj2).lambda$loadLinks$5((TLRPC.TL_chatInviteExported) obj, z, tLObject, tL_error);
+                ManageLinksActivity.p(tLObject, (TLRPC.TL_chatInviteExported) obj, tL_error, (ManageLinksActivity) obj2, z);
                 break;
             case 5:
                 AndroidUtilities.runOnUIThread(new my((String) obj, (MediaDataController) obj2, tLObject, tL_error, z));
@@ -92,7 +92,7 @@ public final /* synthetic */ class vz implements RequestDelegate {
                 ((PaymentFormActivity) obj2).lambda$sendSavePassword$47(z, (String) obj, tLObject, tL_error);
                 break;
             default:
-                ((SearchAdapterHelper) obj2).lambda$queryServerSearch$0((String) obj, z, tLObject, tL_error);
+                SearchAdapterHelper.d((SearchAdapterHelper) obj2, (String) obj, z, tLObject, tL_error);
                 break;
         }
     }

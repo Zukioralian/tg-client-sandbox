@@ -730,6 +730,10 @@ public class BotStarsActivity extends BaseFragment implements NotificationCenter
     }
 
     private Bulletin withdrawalBulletin;
+    public static void B(BotStarsActivity activity, long stars, TwoStepVerificationActivity passwordFragment, TLRPC.InputCheckPasswordSRP password) {
+        activity.initWithdraw(true, stars, password, passwordFragment);
+    }
+
     private void withdraw() {
         if (!balanceButton.isEnabled() || balanceButton.isLoading()) {
             return;
@@ -766,7 +770,7 @@ public class BotStarsActivity extends BaseFragment implements NotificationCenter
 
         final long stars = balanceEditTextValue;
         TwoStepVerificationActivity passwordFragment = new TwoStepVerificationActivity();
-        passwordFragment.setDelegate(1, password -> initWithdraw(true, stars, password, passwordFragment));
+        passwordFragment.setDelegate(1, password -> B(this, stars, passwordFragment, password));
         balanceButton.setLoading(true);
         passwordFragment.preload(() -> {
             balanceButton.setLoading(false);

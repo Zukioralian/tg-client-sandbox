@@ -48,35 +48,35 @@ public final /* synthetic */ class a00 implements Runnable {
         Object obj3 = this.d;
         switch (b) {
             case 0:
-                ((BoostViaGiftsBottomSheet) obj3).lambda$new$10((TL_stories.PrepaidGiveaway) obj2, (TL_stories.TL_prepaidStarsGiveaway) obj, this.b, this.c);
+                BoostViaGiftsBottomSheet.L0(this.b, this.c, (TL_stories.PrepaidGiveaway) obj2, (TL_stories.TL_prepaidStarsGiveaway) obj, (BoostViaGiftsBottomSheet) obj3);
                 break;
             case 1:
-                ChatNotificationsPopupWrapper.lambda$addAsItemOptions$17((ItemOptions) obj3, this.b, this.c, (BaseFragment) obj2, (Theme.ResourcesProvider) obj);
+                ChatNotificationsPopupWrapper.m((ItemOptions) obj3, this.b, this.c, (BaseFragment) obj2, (Theme.ResourcesProvider) obj);
                 break;
             case 2:
-                ((FileLoadOperation) obj3).lambda$getDownloadedLengthFromOffset$5((long[]) obj2, this.b, this.c, (CountDownLatch) obj);
+                FileLoadOperation.z((FileLoadOperation) obj3, (long[]) obj2, this.b, this.c, (CountDownLatch) obj);
                 break;
             case 3:
-                ((GiftAuctionController) obj3).lambda$sendBid$6((Utilities.Callback2) obj2, this.b, (AuctionBidSheet.Params) obj, this.c);
+                GiftAuctionController.k((GiftAuctionController) obj3, (Utilities.Callback2) obj2, this.b, (AuctionBidSheet.Params) obj, this.c);
                 break;
             case 4:
-                ((MediaController) obj3).lambda$trimCurrentRecording$24((File) obj2, this.b, this.c, (Runnable) obj);
+                MediaController.D((MediaController) obj3, (File) obj2, this.b, this.c, (Runnable) obj);
                 break;
             case 5:
                 long j = this.c;
-                ((MediaDataController) obj3).lambda$loadMusic$141(this.b, (ArrayList) obj2, (ArrayList) obj, j);
+                MediaDataController.m((MediaDataController) obj3, this.b, (ArrayList) obj2, (ArrayList) obj, j);
                 break;
             case 6:
-                ((MessagesStorage) obj3).lambda$getMessage$163(this.b, this.c, (AtomicReference) obj2, (CountDownLatch) obj);
+                MessagesStorage.f2((MessagesStorage) obj3, this.b, this.c, (AtomicReference) obj2, (CountDownLatch) obj);
                 break;
             case 7:
-                ((MessagesStorage) obj3).lambda$updateDialogsWithDeletedMessages$249(this.b, this.c, (ArrayList) obj2, (ArrayList) obj);
+                MessagesStorage.n3((MessagesStorage) obj3, this.b, this.c, (ArrayList) obj2, (ArrayList) obj);
                 break;
             case 8:
-                ((TopicsController) obj3).lambda$loadTopic$31(this.b, (ArrayList) obj2, this.c, (Runnable) obj);
+                TopicsController.a(this.b, this.c, (Runnable) obj, (ArrayList) obj2, (TopicsController) obj3);
                 break;
             default:
-                ((TopicsController) obj3).lambda$getTopicRepliesCount$33((TLObject) obj2, (TLRPC.TL_forumTopic) obj, this.b, this.c);
+                TopicsController.k((TopicsController) obj3, (TLObject) obj2, (TLRPC.TL_forumTopic) obj, this.b, this.c);
                 break;
         }
     }

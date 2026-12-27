@@ -1820,10 +1820,7 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
             ThemeBind.textColor(errorTextView, Theme.key_dialogTextGray4, resourcesProvider);
 
 
-            chartView.setDateSelectionListener(date -> {
-                zoomCanceled();
-                chartView.legendSignatureView.showProgress(false, false);
-            });
+            chartView.setDateSelectionListener(date -> b(this, date));
 
             chartView.legendSignatureView.showProgress(false, false);
             chartView.legendSignatureView.setOnTouchListener(new RecyclerListView.FoucsableOnTouchListener());
@@ -1845,6 +1842,11 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
             }
 
             addView(linearLayout);
+        }
+
+        public static void b(BaseChartCell cell, long date) {
+            cell.zoomCanceled();
+            cell.chartView.legendSignatureView.showProgress(false, false);
         }
 
         public abstract void onZoomed();

@@ -399,13 +399,8 @@ public class ChatNotificationsPopupWrapper {
             });
         });
 
-        options.add(R.drawable.msg_customize, getString(R.string.NotificationsCustomize), () -> {
-            o.dismiss();
-            Bundle args = new Bundle();
-            args.putLong("dialog_id", dialogId);
-            args.putLong("topic_id", topicId);
-            fragment.presentFragment(new ProfileNotificationsActivity(args, resourcesProvider));
-        });
+        options.add(R.drawable.msg_customize, getString(R.string.NotificationsCustomize),
+                () -> openNotificationSettings(o, dialogId, topicId, fragment, resourcesProvider));
 
         options.add(0, "", () -> {
             o.dismiss();
@@ -560,6 +555,18 @@ public static void k(org.telegram.ui.Components.ItemOptions p0, org.telegram.ui.
         AlertsCreator.createMuteForPickerDialog(itemOptions.getContext(), resourcesProvider, new yb(i, (Object) callback, (byte) 4));
     }
 
+
+    public static void m(ItemOptions o, long dialogId, long topicId, BaseFragment fragment, Theme.ResourcesProvider resourcesProvider) {
+        openNotificationSettings(o, dialogId, topicId, fragment, resourcesProvider);
+    }
+
+    private static void openNotificationSettings(ItemOptions o, long dialogId, long topicId, BaseFragment fragment, Theme.ResourcesProvider resourcesProvider) {
+        o.dismiss();
+        Bundle args = new Bundle();
+        args.putLong("dialog_id", dialogId);
+        args.putLong("topic_id", topicId);
+        fragment.presentFragment(new ProfileNotificationsActivity(args, resourcesProvider));
+    }
 
     public static void i(Callback callback) {
         callback.toggleMute();

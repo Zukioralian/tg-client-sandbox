@@ -1098,6 +1098,35 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         locationProvider.stop();
     }
 
+    public static void L1(SendMessagesHelper helper, TLRPC.TL_photo photo, MessageObject messageObject, File cacheFile, DelayedMessage message, String path) {
+        helper.onHttpPhotoLoaded(photo, messageObject, cacheFile, message, path);
+    }
+
+    private void onHttpPhotoLoaded(TLRPC.TL_photo photo, MessageObject messageObject, File cacheFile, DelayedMessage message, String path) {
+        if (photo != null) {
+            messageObject.messageOwner.media.photo = photo;
+            messageObject.messageOwner.attachPath = cacheFile.toString();
+            ArrayList<TLRPC.Message> messages = new ArrayList<>();
+            messages.add(messageObject.messageOwner);
+            getMessagesStorage().putMessages(messages, false, true, false, 0, messageObject.scheduled ? 1 : 0, 0);
+            getNotificationCenter().postNotificationName(NotificationCenter.updateMessageMedia, messageObject.messageOwner);
+            message.photoSize = photo.sizes.get(photo.sizes.size() - 1);
+            message.locationParent = photo;
+            message.httpLocation = null;
+            if (message.type == 4) {
+                message.performMediaUpload = true;
+                performSendDelayedMessage(message, message.messageObjects.indexOf(messageObject));
+            } else {
+                performSendDelayedMessage(message);
+            }
+        } else {
+            if (BuildVars.LOGS_ENABLED) {
+                FileLog.e("can't load image " + path + " to file " + cacheFile.toString());
+            }
+            message.markAsError();
+        }
+    }
+
     @Override
     public void didReceivedNotification(int id, int account, final Object... args) {
         if (id == NotificationCenter.fileUploadProgressChanged) {
@@ -1515,30 +1544,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                         final File cacheFile = new File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE), md5);
                         Utilities.globalQueue.postRunnable(() -> {
                             final TLRPC.TL_photo photo = generatePhotoSizes(cacheFile.toString(), null);
-                            AndroidUtilities.runOnUIThread(() -> {
-                                if (photo != null) {
-                                    messageObject.messageOwner.media.photo = photo;
-                                    messageObject.messageOwner.attachPath = cacheFile.toString();
-                                    ArrayList<TLRPC.Message> messages = new ArrayList<>();
-                                    messages.add(messageObject.messageOwner);
-                                    getMessagesStorage().putMessages(messages, false, true, false, 0, messageObject.scheduled ? 1 : 0, 0);
-                                    getNotificationCenter().postNotificationName(NotificationCenter.updateMessageMedia, messageObject.messageOwner);
-                                    message.photoSize = photo.sizes.get(photo.sizes.size() - 1);
-                                    message.locationParent = photo;
-                                    message.httpLocation = null;
-                                    if (message.type == 4) {
-                                        message.performMediaUpload = true;
-                                        performSendDelayedMessage(message, message.messageObjects.indexOf(messageObject));
-                                    } else {
-                                        performSendDelayedMessage(message);
-                                    }
-                                } else {
-                                    if (BuildVars.LOGS_ENABLED) {
-                                        FileLog.e("can't load image " + path + " to file " + cacheFile.toString());
-                                    }
-                                    message.markAsError();
-                                }
-                            });
+                            AndroidUtilities.runOnUIThread(() -> onHttpPhotoLoaded(photo, messageObject, cacheFile, message, path));
                         });
                     } else if (fileType == 1) {
                         String md5 = Utilities.MD5(path) + ".gif";
@@ -3722,13 +3728,19 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 req.flags |= TLObject.FLAG_18;
             }
         }
-        return getConnectionsManager().sendRequest(req, (response, error) -> {
-            if (error == null) {
-                getMessagesController().processUpdates((TLRPC.Updates) response, false);
-            } else {
-                AndroidUtilities.runOnUIThread(() -> AlertsCreator.processError(currentAccount, error, fragment, req));
-            }
-        });
+        return getConnectionsManager().sendRequest(req, (response, error) -> onMessageEditResponse(fragment, req, response, error));
+    }
+
+    public static void f0(SendMessagesHelper helper, BaseFragment fragment, TLRPC.TL_messages_editMessage req, TLObject response, TLRPC.TL_error error) {
+        helper.onMessageEditResponse(fragment, req, response, error);
+    }
+
+    private void onMessageEditResponse(BaseFragment fragment, TLRPC.TL_messages_editMessage req, TLObject response, TLRPC.TL_error error) {
+        if (error == null) {
+            getMessagesController().processUpdates((TLRPC.Updates) response, false);
+        } else {
+            AndroidUtilities.runOnUIThread(() -> AlertsCreator.processError(currentAccount, error, fragment, req));
+        }
     }
 
     public int editRichMessage(MessageObject messageObject, TL_iv.RichMessage rich, ArrayList<TLRPC.InputUser> users, final BaseFragment fragment, boolean onlyCheckbox) {
@@ -3976,11 +3988,19 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 req.data = data;
             }
             List<String> finalKeys = keys;
-            getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                waitingForCallback.remove(key);
-                finalKeys.remove(key);
-            }), ConnectionsManager.RequestFlagFailOnServerErrors);
+            getConnectionsManager().sendRequest(req, (response, error) -> onNotificationCallbackResponse(key, finalKeys), ConnectionsManager.RequestFlagFailOnServerErrors);
             getMessagesController().markDialogAsRead(dialogId, msgId, msgId, 0, false, 0, 0, true, 0);
+        });
+    }
+
+    public static void A(SendMessagesHelper helper, String key, List<String> keys, TLObject response, TLRPC.TL_error error) {
+        helper.onNotificationCallbackResponse(key, keys);
+    }
+
+    private void onNotificationCallbackResponse(String key, List<String> keys) {
+        AndroidUtilities.runOnUIThread(() -> {
+            waitingForCallback.remove(key);
+            keys.remove(key);
         });
     }
 
@@ -6749,6 +6769,50 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         return null;
     }
 
+    public static void m(SendMessagesHelper helper, TLObject res, TLRPC.InputMedia finalMedia, DelayedMessage message, String videoLocation, MessageObject messageObject) {
+        helper.onGroupCoverUploaded(res, finalMedia, message, videoLocation, messageObject);
+    }
+
+    private void onGroupCoverUploaded(TLObject res, TLRPC.InputMedia finalMedia, DelayedMessage message, String videoLocation, MessageObject messageObject) {
+        if (res instanceof TLRPC.TL_messageMediaPhoto) {
+            final TLRPC.TL_messageMediaPhoto mediaPhoto = (TLRPC.TL_messageMediaPhoto) res;
+            final TLRPC.Photo photo = mediaPhoto.photo;
+            final TLRPC.TL_inputPhoto inputPhoto = new TLRPC.TL_inputPhoto();
+            inputPhoto.id = photo.id;
+            inputPhoto.access_hash = photo.access_hash;
+            inputPhoto.file_reference = photo.file_reference;
+            if (finalMedia instanceof TLRPC.TL_inputMediaUploadedDocument) {
+                finalMedia.flags |= 64;
+                finalMedia.video_cover = inputPhoto;
+            } else if (finalMedia instanceof TLRPC.TL_inputMediaDocument) {
+                finalMedia.flags |= 8;
+                finalMedia.video_cover = inputPhoto;
+            }
+            message.coverFile = null;
+            message.coverPhotoSize = null;
+            if (message.extraHashMap != null) {
+                message.extraHashMap.remove(videoLocation + "_ct");
+            }
+            int index2 = message.messageObjects.indexOf(messageObject);
+            if (message.inputMedias != null && index2 >= 0 && index2 < message.inputMedias.size()) {
+                TLRPC.InputMedia inputMedia = message.inputMedias.get(index2);
+                if (inputMedia instanceof TLRPC.TL_inputMediaUploadedDocument) {
+                    inputMedia.flags |= 64;
+                    inputMedia.video_cover = inputPhoto;
+                }
+            }
+            message.photoSize = message.extraHashMap != null && message.extraHashMap.containsKey(videoLocation + "_t") ? (TLRPC.PhotoSize) message.extraHashMap.get(videoLocation + "_t") : null;
+            if (finalMedia.thumb == null && message.photoSize != null && message.photoSize.location != null) {
+                message.performMediaUpload = true;
+                performSendDelayedMessage(message, index2);
+            } else {
+                sendReadyToSendGroup(message, false, true);
+            }
+        } else {
+            message.markAsError();
+        }
+    }
+
     private void performSendDelayedMessage(final DelayedMessage message, int index) {
         if (message.type == 0) {
             if (message.httpLocation != null) {
@@ -7237,45 +7301,8 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                                 coverMedia.file = message.coverFile;
                                 req.media = coverMedia;
                                 final String videoLocation = documentLocation;
-                                getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                                    if (res instanceof TLRPC.TL_messageMediaPhoto) {
-                                        final TLRPC.TL_messageMediaPhoto mediaPhoto = (TLRPC.TL_messageMediaPhoto) res;
-                                        final TLRPC.Photo photo = mediaPhoto.photo;
-                                        final TLRPC.TL_inputPhoto inputPhoto = new TLRPC.TL_inputPhoto();
-                                        inputPhoto.id = photo.id;
-                                        inputPhoto.access_hash = photo.access_hash;
-                                        inputPhoto.file_reference = photo.file_reference;
-                                        if (finalMedia instanceof TLRPC.TL_inputMediaUploadedDocument) {
-                                            finalMedia.flags |= 64;
-                                            finalMedia.video_cover = inputPhoto;
-                                        } else if (finalMedia instanceof TLRPC.TL_inputMediaDocument) {
-                                            finalMedia.flags |= 8;
-                                            finalMedia.video_cover = inputPhoto;
-                                        }
-                                        message.coverFile = null;
-                                        message.coverPhotoSize = null;
-                                        if (message.extraHashMap != null) {
-                                            message.extraHashMap.remove(videoLocation + "_ct");
-                                        }
-                                        int index2 = message.messageObjects.indexOf(messageObject);
-                                        if (message.inputMedias != null && index2 >= 0 && index2 < message.inputMedias.size()) {
-                                            TLRPC.InputMedia inputMedia = message.inputMedias.get(index2);
-                                            if (inputMedia instanceof TLRPC.TL_inputMediaUploadedDocument) {
-                                                inputMedia.flags |= 64;
-                                                inputMedia.video_cover = inputPhoto;
-                                            }
-                                        }
-                                        message.photoSize = message.extraHashMap != null && message.extraHashMap.containsKey(videoLocation + "_t") ? (TLRPC.PhotoSize) message.extraHashMap.get(videoLocation + "_t") : null;
-                                        if (finalMedia.thumb == null && message.photoSize != null && message.photoSize.location != null) {
-                                            message.performMediaUpload = true;
-                                            performSendDelayedMessage(message, index2);
-                                        } else {
-                                            sendReadyToSendGroup(message, false, true);
-                                        }
-                                    } else {
-                                        message.markAsError();
-                                    }
-                                }));
+                                getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() ->
+                                        onGroupCoverUploaded(res, finalMedia, message, videoLocation, messageObject)));
                             } else if (message.photoSize != null) {
                                 String location = FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE) + "/" + message.photoSize.location.volume_id + "_" + message.photoSize.location.local_id + ".jpg";
                                 putToDelayedMessages(location, message);
@@ -9283,28 +9310,34 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
     protected void processUnsentMessages(final ArrayList<TLRPC.Message> messages, final ArrayList<TLRPC.Message> scheduledMessages, final ArrayList<TLRPC.User> users, final ArrayList<TLRPC.Chat> chats, final ArrayList<TLRPC.EncryptedChat> encryptedChats) {
-        AndroidUtilities.runOnUIThread(() -> {
-            getMessagesController().putUsers(users, true);
-            getMessagesController().putChats(chats, true);
-            getMessagesController().putEncryptedChats(encryptedChats, true);
-            for (int a = 0, N = messages.size(); a < N; a++) {
-                MessageObject messageObject = new MessageObject(currentAccount, messages.get(a), false, true);
-                long groupId = messageObject.getGroupId();
-                if (groupId != 0 && messageObject.messageOwner.params != null && !messageObject.messageOwner.params.containsKey("final")) {
-                    if (a == N - 1 || messages.get(a + 1).grouped_id != groupId) {
-                        messageObject.messageOwner.params.put("final", "1");
-                    }
+        AndroidUtilities.runOnUIThread(() -> retryUnsentMessages(users, chats, encryptedChats, messages, scheduledMessages));
+    }
+
+    public static void r1(SendMessagesHelper helper, ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.EncryptedChat> encryptedChats, ArrayList<TLRPC.Message> messages, ArrayList<TLRPC.Message> scheduledMessages) {
+        helper.retryUnsentMessages(users, chats, encryptedChats, messages, scheduledMessages);
+    }
+
+    private void retryUnsentMessages(ArrayList<TLRPC.User> users, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.EncryptedChat> encryptedChats, ArrayList<TLRPC.Message> messages, ArrayList<TLRPC.Message> scheduledMessages) {
+        getMessagesController().putUsers(users, true);
+        getMessagesController().putChats(chats, true);
+        getMessagesController().putEncryptedChats(encryptedChats, true);
+        for (int a = 0, N = messages.size(); a < N; a++) {
+            MessageObject messageObject = new MessageObject(currentAccount, messages.get(a), false, true);
+            long groupId = messageObject.getGroupId();
+            if (groupId != 0 && messageObject.messageOwner.params != null && !messageObject.messageOwner.params.containsKey("final")) {
+                if (a == N - 1 || messages.get(a + 1).grouped_id != groupId) {
+                    messageObject.messageOwner.params.put("final", "1");
                 }
+            }
+            retrySendMessage(messageObject, true, 0);
+        }
+        if (scheduledMessages != null) {
+            for (int a = 0; a < scheduledMessages.size(); a++) {
+                MessageObject messageObject = new MessageObject(currentAccount, scheduledMessages.get(a), false, true);
+                messageObject.scheduled = true;
                 retrySendMessage(messageObject, true, 0);
             }
-            if (scheduledMessages != null) {
-                for (int a = 0; a < scheduledMessages.size(); a++) {
-                    MessageObject messageObject = new MessageObject(currentAccount, scheduledMessages.get(a), false, true);
-                    messageObject.scheduled = true;
-                    retrySendMessage(messageObject, true, 0);
-                }
-            }
-        });
+        }
     }
 
     public ImportingStickers getImportingStickers(String shortName) {
@@ -9471,49 +9504,53 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             onStartImport.run(null);
             return;
         }
-        new Thread(() -> {
-            ImportingStickers importingStickers = new ImportingStickers();
-            importingStickers.title = title;
-            importingStickers.shortName = shortName;
-            importingStickers.software = sofrware;
-            HashMap<String, ImportingStickers> files = new HashMap<>();
-            for (int a = 0, N = paths.size(); a < N; a++) {
-                ImportingSticker sticker = paths.get(a);
-                final File f = new File(sticker.path);
-                long size;
-                if (!f.exists() || (size = f.length()) == 0) {
-                    if (a == 0) {
-                        AndroidUtilities.runOnUIThread(() -> {
-                            onStartImport.run(null);
-                        });
-                        return;
-                    }
-                    continue;
-                }
-                importingStickers.totalSize += size;
-                importingStickers.uploadMedia.add(sticker);
-                importingStickers.uploadSet.put(sticker.path, sticker);
-                files.put(sticker.path, importingStickers);
-            }
-            AndroidUtilities.runOnUIThread(() -> {
-                if (importingStickers.uploadMedia.get(0).item != null) {
-                    importingStickers.startImport();
-                } else {
-                    importingStickersFiles.putAll(files);
-                    importingStickersMap.put(shortName, importingStickers);
-                    importingStickers.initImport();
-                    getNotificationCenter().postNotificationName(NotificationCenter.historyImportProgressChanged, shortName);
-                    onStartImport.run(shortName);
-                }
+        new Thread(() -> collectImportStickers(title, shortName, sofrware, paths, onStartImport)).start();
+    }
 
-                Intent intent = new Intent(ApplicationLoader.applicationContext, ImportingService.class);
-                try {
-                    ApplicationLoader.applicationContext.startService(intent);
-                } catch (Throwable e) {
-                    FileLog.e(e);
+    public static void w0(SendMessagesHelper helper, String title, String shortName, String software, ArrayList<ImportingSticker> paths, MessagesStorage.StringCallback onStartImport) {
+        helper.collectImportStickers(title, shortName, software, paths, onStartImport);
+    }
+
+    private void collectImportStickers(String title, String shortName, String software, ArrayList<ImportingSticker> paths, MessagesStorage.StringCallback onStartImport) {
+        ImportingStickers importingStickers = new ImportingStickers();
+        importingStickers.title = title;
+        importingStickers.shortName = shortName;
+        importingStickers.software = software;
+        HashMap<String, ImportingStickers> files = new HashMap<>();
+        for (int a = 0, N = paths.size(); a < N; a++) {
+            ImportingSticker sticker = paths.get(a);
+            final File f = new File(sticker.path);
+            long size;
+            if (!f.exists() || (size = f.length()) == 0) {
+                if (a == 0) {
+                    AndroidUtilities.runOnUIThread(() -> onStartImport.run(null));
+                    return;
                 }
-            });
-        }).start();
+                continue;
+            }
+            importingStickers.totalSize += size;
+            importingStickers.uploadMedia.add(sticker);
+            importingStickers.uploadSet.put(sticker.path, sticker);
+            files.put(sticker.path, importingStickers);
+        }
+        AndroidUtilities.runOnUIThread(() -> {
+            if (importingStickers.uploadMedia.get(0).item != null) {
+                importingStickers.startImport();
+            } else {
+                importingStickersFiles.putAll(files);
+                importingStickersMap.put(shortName, importingStickers);
+                importingStickers.initImport();
+                getNotificationCenter().postNotificationName(NotificationCenter.historyImportProgressChanged, shortName);
+                onStartImport.run(shortName);
+            }
+
+            Intent intent = new Intent(ApplicationLoader.applicationContext, ImportingService.class);
+            try {
+                ApplicationLoader.applicationContext.startService(intent);
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
+        });
     }
 
     public TLRPC.TL_photo generatePhotoSizes(String path, Uri imageUri) {

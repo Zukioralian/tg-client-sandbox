@@ -423,6 +423,10 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
 
 
 
+    public static void f1(boolean[] loading, NewBottomSheet[] sheet, Theme.ResourcesProvider resourcesProvider, SpoilersTextView commentView, String text, String error) {
+        lambda$createTransactionSheetContent$61(loading, sheet, resourcesProvider, commentView, text, error);
+    }
+
     /* JADX INFO: Access modifiers changed from: private */
     public static /* synthetic */ void lambda$createTransactionSheetContent$61(boolean[] zArr, NewBottomSheet[] newBottomSheetArr, Theme.ResourcesProvider resourcesProvider, SpoilersTextView spoilersTextView, String str, String str2) {
         zArr[0] = false;

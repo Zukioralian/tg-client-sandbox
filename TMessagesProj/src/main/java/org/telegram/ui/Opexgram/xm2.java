@@ -141,7 +141,7 @@ public final /* synthetic */ class xm2 implements ValueAnimator.AnimatorUpdateLi
                 }
                 break;
             case 17:
-                ((PaidReactionButton.PaidReactionButtonEffectsView) obj).lambda$focusTo$0(valueAnimator);
+                PaidReactionButton.PaidReactionButtonEffectsView.c((PaidReactionButton.PaidReactionButtonEffectsView) obj, valueAnimator);
                 break;
             case 18:
                 PaintToolsView.e((PaintToolsView) obj, valueAnimator);
@@ -150,7 +150,7 @@ public final /* synthetic */ class xm2 implements ValueAnimator.AnimatorUpdateLi
                 PasscodeActivity.n((PasscodeActivity) obj, valueAnimator);
                 break;
             case 20:
-                ((PeerStoriesView.PeerHeaderView) obj).lambda$setSubtitle$0(valueAnimator);
+                PeerStoriesView.PeerHeaderView.a((PeerStoriesView.PeerHeaderView) obj, valueAnimator);
                 break;
             case 21:
                 PhotoAttachPhotoCell cell = (PhotoAttachPhotoCell) obj;

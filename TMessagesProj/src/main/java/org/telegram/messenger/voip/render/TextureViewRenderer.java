@@ -247,10 +247,16 @@ public class TextureViewRenderer extends TextureView
 
         @Override
         protected void onFirstFrameRendered() {
-            AndroidUtilities.runOnUIThread(() -> {
-                isFirstFrameRendered = true;
-                rendererEvents.onFirstFrameRendered();
-            });
+            AndroidUtilities.runOnUIThread(this::lambda$onFirstFrameRendered$0);
+        }
+
+        public static /* synthetic */ void k(TextureEglRenderer renderer) {
+            renderer.lambda$onFirstFrameRendered$0();
+        }
+
+        private void lambda$onFirstFrameRendered$0() {
+            isFirstFrameRendered = true;
+            rendererEvents.onFirstFrameRendered();
         }
     }
 

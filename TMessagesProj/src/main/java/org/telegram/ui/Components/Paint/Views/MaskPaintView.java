@@ -180,7 +180,7 @@ public class MaskPaintView extends FrameLayout {
 
     }
 
-    protected void onRenderViewAlphaUpdate(ValueAnimator animation) {
+    public void onRenderViewAlphaUpdate(ValueAnimator animation) {
 
     }
 

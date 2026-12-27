@@ -262,32 +262,7 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
             if (isPreparedGiveaway()) {
                 final TL_stories.TL_prepaidStarsGiveaway starsGiveaway = prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway ? (TL_stories.TL_prepaidStarsGiveaway) prepaidGiveaway : null;
                 final long stars = starsGiveaway != null ? starsGiveaway.stars : 0;
-                BoostDialogs.showStartGiveawayDialog(() -> {
-                    int dateInt = BoostRepository.prepareServerDate(selectedEndDate);
-                    boolean onlyNewSubscribers = selectedParticipantsType == ParticipantsTypeCell.TYPE_NEW;
-                    actionBtn.updateLoading(true);
-                    BoostRepository.launchPreparedGiveaway(prepaidGiveaway, selectedChats, selectedCountries, currentChat, dateInt, onlyNewSubscribers, isShowWinnersSelected, isAdditionalPrizeSelected, prepaidGiveaway.quantity, additionalPrize,
-                            result -> {
-                                dismiss();
-                                if (starsGiveaway != null) {
-                                    final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                                    if (lastFragment != null) {
-                                        final ChatActivity chatActivity = ChatActivity.of(dialogId);
-                                        chatActivity.whenFullyVisible(() -> {
-                                            BulletinFactory.of(chatActivity)
-                                                .createSimpleBulletin(R.raw.stars_topup, getString(R.string.StarsGiveawaySentPopup), AndroidUtilities.replaceTags(LocaleController.formatPluralStringComma("StarsGiveawaySentPopupInfo", (int) stars)))
-                                                .show(true);
-                                        });
-                                        lastFragment.presentFragment(chatActivity);
-                                    }
-                                } else {
-                                    AndroidUtilities.runOnUIThread(() -> E0(this, prepaidGiveaway), 220);
-                                }
-                            }, error -> {
-                                actionBtn.updateLoading(false);
-                                BoostDialogs.showToastError(getContext(), error);
-                            });
-                });
+                BoostDialogs.showStartGiveawayDialog(() -> launchPreparedGiveaway(prepaidGiveaway, starsGiveaway, dialogId, stars));
                 return;
             } else if (selectedBoostType == BoostTypeCell.TYPE_STARS) {
                 Activity activity = AndroidUtilities.findActivity(getContext());
@@ -386,6 +361,37 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
         loadOptions();
 
         NotificationCenter.getInstance(currentAccount).addWeakObserver(this, NotificationCenter.starGiveawayOptionsLoaded);
+    }
+
+    public static void L0(long dialogId, long stars, TL_stories.PrepaidGiveaway prepaidGiveaway, TL_stories.TL_prepaidStarsGiveaway starsGiveaway, BoostViaGiftsBottomSheet sheet) {
+        sheet.launchPreparedGiveaway(prepaidGiveaway, starsGiveaway, dialogId, stars);
+    }
+
+    private void launchPreparedGiveaway(TL_stories.PrepaidGiveaway prepaidGiveaway, TL_stories.TL_prepaidStarsGiveaway starsGiveaway, long dialogId, long stars) {
+        int dateInt = BoostRepository.prepareServerDate(selectedEndDate);
+        boolean onlyNewSubscribers = selectedParticipantsType == ParticipantsTypeCell.TYPE_NEW;
+        actionBtn.updateLoading(true);
+        BoostRepository.launchPreparedGiveaway(prepaidGiveaway, selectedChats, selectedCountries, currentChat, dateInt, onlyNewSubscribers, isShowWinnersSelected, isAdditionalPrizeSelected, prepaidGiveaway.quantity, additionalPrize,
+                result -> {
+                    dismiss();
+                    if (starsGiveaway != null) {
+                        final BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+                        if (lastFragment != null) {
+                            final ChatActivity chatActivity = ChatActivity.of(dialogId);
+                            chatActivity.whenFullyVisible(() -> {
+                                BulletinFactory.of(chatActivity)
+                                    .createSimpleBulletin(R.raw.stars_topup, getString(R.string.StarsGiveawaySentPopup), AndroidUtilities.replaceTags(LocaleController.formatPluralStringComma("StarsGiveawaySentPopupInfo", (int) stars)))
+                                    .show(true);
+                            });
+                            lastFragment.presentFragment(chatActivity);
+                        }
+                    } else {
+                        AndroidUtilities.runOnUIThread(() -> E0(this, prepaidGiveaway), 220);
+                    }
+                }, error -> {
+                    actionBtn.updateLoading(false);
+                    BoostDialogs.showToastError(getContext(), error);
+                });
     }
 
     public static void q0(ChatActivity chatActivity, TL_stars.TL_starsGiveawayOption option) {

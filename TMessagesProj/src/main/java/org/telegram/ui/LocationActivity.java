@@ -2009,12 +2009,20 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
         return liveLocation;
     }
 
+    public static void Q(LocationActivity activity, ValueAnimator animation) {
+        activity.lambda$onMapInit$33(animation);
+    }
+
+    private void lambda$onMapInit$33(ValueAnimator animation) {
+        glassEngine.invalidate();
+    }
+
     private void onMapInit() {
         if (map == null) {
             return;
         }
 
-        mapView.getView().animate().alpha(1).setStartDelay(200).setDuration(100).setUpdateListener(a -> glassEngine.invalidate()).start();
+        mapView.getView().animate().alpha(1).setStartDelay(200).setDuration(100).setUpdateListener(this::lambda$onMapInit$33).start();
 
         final float zoom = initialMaxZoom ? map.getMinZoomLevel() + 4 : map.getMaxZoomLevel() - 4;
         if (chatLocation != null) {

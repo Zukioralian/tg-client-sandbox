@@ -306,15 +306,17 @@ public class CustomEmojiReactionsWindow {
         this.reactionsContainerLayout = reactionsContainerLayout;
         reactionsContainerLayout.setOnSwitchedToLoopView(() -> containerView.invalidate()); //fixed emoji freeze
         reactionsContainerLayout.prepareAnimation(true);
-        AndroidUtilities.runOnUIThread(() -> {
-            isShowing = true;
-            containerView.invalidate();
-            reactionsContainerLayout.prepareAnimation(false);
-            createTransition(true);
-        }, 50);
+        AndroidUtilities.runOnUIThread(() -> f(this, reactionsContainerLayout), 50);
         if (type != TYPE_MESSAGE_EFFECTS) {
             NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.stopAllHeavyOperations, 7);
         }
+    }
+
+    public static void f(CustomEmojiReactionsWindow window, ReactionsContainerLayout layout) {
+        window.isShowing = true;
+        window.containerView.invalidate();
+        layout.prepareAnimation(false);
+        window.createTransition(true);
     }
 
     private BlurredBackgroundDrawable blurredBackgroundDrawable;

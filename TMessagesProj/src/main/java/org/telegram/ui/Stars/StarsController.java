@@ -1298,6 +1298,28 @@ public class StarsController {
         }));
     }
 
+    public static void D0(kw billingResult, Activity activity, List<n15> products, Utilities.Callback2<Boolean, String> whenDone,
+            TLRPC.TL_inputStorePaymentStarsGiveaway payload, StarsController controller) {
+        controller.onGiveawayProductsLoaded(products, whenDone, payload, billingResult, activity);
+    }
+
+    private void onGiveawayProductsLoaded(List<n15> products, Utilities.Callback2<Boolean, String> whenDone,
+            TLRPC.TL_inputStorePaymentStarsGiveaway payload, kw billingResult, Activity activity) {
+        if (products.isEmpty()) {
+            AndroidUtilities.runOnUIThread(new b70(whenDone, (byte) 8));
+            return;
+        }
+        n15 product = products.get(0);
+        if (product.a() == null) {
+            AndroidUtilities.runOnUIThread(new b70(whenDone, (byte) 9));
+            return;
+        }
+        TLRPC.TL_payments_canPurchaseStore checkReq = new TLRPC.TL_payments_canPurchaseStore();
+        checkReq.purpose = payload;
+        ConnectionsManager.getInstance(currentAccount).sendRequest(checkReq,
+                new qz(product, billingResult, whenDone, activity, payload, products, (byte) 6));
+    }
+
     public Runnable pay(MessageObject messageObject, Runnable whenShown) {
         final Context context = LaunchActivity.instance != null ? LaunchActivity.instance : ApplicationLoader.applicationContext;
         final Theme.ResourcesProvider resourcesProvider = getResourceProvider();
@@ -1329,18 +1351,44 @@ public class StarsController {
         }
         req.invoice = inputInvoice;
 
-        final int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-            if (res instanceof TLRPC.TL_payments_paymentFormStars) {
-                openPaymentForm(messageObject, inputInvoice, (TLRPC.TL_payments_paymentFormStars) res, whenShown, null);
-            } else {
-                bulletinError(err, "NO_PAYMENT_FORM");
-            }
+        final int reqId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(
+                () -> onPaymentFormReceived(res, messageObject, inputInvoice, whenShown, err)));
+
+        return () -> ConnectionsManager.getInstance(currentAccount).cancelRequest(reqId, true);
+    }
+
+    public static void G1(Runnable whenShown, MessageObject messageObject, TLObject res, TLRPC.TL_error err,
+            TLRPC.TL_inputInvoiceMessage inputInvoice, StarsController controller) {
+        controller.onPaymentFormReceived(res, messageObject, inputInvoice, whenShown, err);
+    }
+
+    private void onPaymentFormReceived(TLObject res, MessageObject messageObject, TLRPC.TL_inputInvoiceMessage inputInvoice,
+            Runnable whenShown, TLRPC.TL_error err) {
+        if (res instanceof TLRPC.TL_payments_paymentFormStars) {
+            openPaymentForm(messageObject, inputInvoice, (TLRPC.TL_payments_paymentFormStars) res, whenShown, null);
+        } else {
+            bulletinError(err, "NO_PAYMENT_FORM");
+        }
+        if (whenShown != null) {
+            whenShown.run();
+        }
+    }
+
+    public static void E0(StarsController controller, Runnable whenShown, MessageObject messageObject,
+            TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars form, Utilities.Callback<String> whenAllDone) {
+        controller.onPaymentBalanceLoaded(whenShown, messageObject, inputInvoice, form, whenAllDone);
+    }
+
+    private void onPaymentBalanceLoaded(Runnable whenShown, MessageObject messageObject, TLRPC.InputInvoice inputInvoice,
+            TLRPC.TL_payments_paymentFormStars form, Utilities.Callback<String> whenAllDone) {
+        if (!balanceAvailable()) {
+            bulletinError("NO_BALANCE");
             if (whenShown != null) {
                 whenShown.run();
             }
-        }));
-
-        return () -> ConnectionsManager.getInstance(currentAccount).cancelRequest(reqId, true);
+            return;
+        }
+        openPaymentForm(messageObject, inputInvoice, form, whenShown, whenAllDone);
     }
 
     private boolean paymentFormOpened;
@@ -1355,16 +1403,7 @@ public class StarsController {
         if (context == null) return;
 
         if (!balanceAvailable()) {
-            getBalance(() -> {
-                if (!balanceAvailable()) {
-                    bulletinError("NO_BALANCE");
-                    if (whenShown != null) {
-                        whenShown.run();
-                    }
-                    return;
-                }
-                openPaymentForm(messageObject, inputInvoice, form, whenShown, whenAllDone);
-            });
+            getBalance(() -> onPaymentBalanceLoaded(whenShown, messageObject, inputInvoice, form, whenAllDone));
             return;
         }
 
@@ -1541,6 +1580,21 @@ public class StarsController {
             .show();
     }
 
+    public static void t1(StarsController controller, boolean[] purchased, MessageObject messageObject,
+            TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars form, Utilities.Callback<Boolean> whenDone) {
+        controller.onStarsPurchased(purchased, messageObject, inputInvoice, form, whenDone);
+    }
+
+    private void onStarsPurchased(boolean[] purchased, MessageObject messageObject, TLRPC.InputInvoice inputInvoice,
+            TLRPC.TL_payments_paymentFormStars form, Utilities.Callback<Boolean> whenDone) {
+        purchased[0] = true;
+        payAfterConfirmed(messageObject, inputInvoice, form, success -> {
+            if (whenDone != null) {
+                whenDone.run(success);
+            }
+        });
+    }
+
     public void payAfterConfirmed(MessageObject messageObject, TLRPC.InputInvoice inputInvoice, TLRPC.TL_payments_paymentFormStars form, Utilities.Callback<Boolean> whenDone) {
         if (form == null) {
             return;
@@ -1636,14 +1690,8 @@ public class StarsController {
                     return;
                 }
                 final boolean[] purchased = new boolean[] { false };
-                StarsIntroActivity.StarsNeededSheet sheet = new StarsIntroActivity.StarsNeededSheet(context, resourcesProvider, stars, StarsIntroActivity.StarsNeededSheet.TYPE_BOT, bot, () -> {
-                    purchased[0] = true;
-                    payAfterConfirmed(messageObject, inputInvoice, form, success -> {
-                        if (whenDone != null) {
-                            whenDone.run(success);
-                        }
-                    });
-                }, dialogId);
+                StarsIntroActivity.StarsNeededSheet sheet = new StarsIntroActivity.StarsNeededSheet(context, resourcesProvider, stars, StarsIntroActivity.StarsNeededSheet.TYPE_BOT, bot,
+                        () -> onStarsPurchased(purchased, messageObject, inputInvoice, form, whenDone), dialogId);
                 sheet.setOnDismissListener(d -> {
                     if (whenDone != null && !purchased[0]) {
                         whenDone.run(false);
@@ -3345,36 +3393,45 @@ public class StarsController {
             final TL_stars.createStarGiftCollection req = new TL_stars.createStarGiftCollection();
             req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
             req.title = title;
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                creating = false;
-                if (res instanceof TL_stars.TL_starGiftCollection) {
-                    final TL_stars.TL_starGiftCollection loaded = (TL_stars.TL_starGiftCollection) res;
-                    collections.remove(tempCollection);
-                    collections.add(loaded);
-                    gifts.remove(-1);
-                    list.collectionId = loaded.collection_id;
-                    gifts.put(loaded.collection_id, list);
-                    refilterCollections();
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(
+                    () -> onCollectionCreated(res, tempCollection, list, created, err)));
+        }
 
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.starUserGiftCollectionsLoaded, dialogId, GiftsCollections.this);
+        public static void f(Utilities.Callback<TL_stars.TL_starGiftCollection> created, TLObject res, TLRPC.TL_error err,
+                TL_stars.TL_starGiftCollection tempCollection, GiftsCollections owner, GiftsList list) {
+            owner.onCollectionCreated(res, tempCollection, list, created, err);
+        }
 
-                    if (created != null) {
-                        created.run(loaded);
-                    }
-                } else {
-                    if (err != null) {
-                        BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                        if (lastFragment != null) {
-                            BulletinFactory.of(lastFragment).showForError(err);
-                        }
-                    }
-                    collections.remove(tempCollection);
-                    gifts.remove(-1);
-                    refilterCollections();
+        private void onCollectionCreated(TLObject res, TL_stars.TL_starGiftCollection tempCollection, GiftsList list,
+                Utilities.Callback<TL_stars.TL_starGiftCollection> created, TLRPC.TL_error err) {
+            creating = false;
+            if (res instanceof TL_stars.TL_starGiftCollection) {
+                final TL_stars.TL_starGiftCollection loaded = (TL_stars.TL_starGiftCollection) res;
+                collections.remove(tempCollection);
+                collections.add(loaded);
+                gifts.remove(-1);
+                list.collectionId = loaded.collection_id;
+                gifts.put(loaded.collection_id, list);
+                refilterCollections();
 
-                    NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.starUserGiftCollectionsLoaded, dialogId, GiftsCollections.this);
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.starUserGiftCollectionsLoaded, dialogId, this);
+
+                if (created != null) {
+                    created.run(loaded);
                 }
-            }));
+            } else {
+                if (err != null) {
+                    BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
+                    if (lastFragment != null) {
+                        BulletinFactory.of(lastFragment).showForError(err);
+                    }
+                }
+                collections.remove(tempCollection);
+                gifts.remove(-1);
+                refilterCollections();
+
+                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.starUserGiftCollectionsLoaded, dialogId, this);
+            }
         }
 
         public TL_stars.TL_starGiftCollection findById(int id) {
