@@ -1259,18 +1259,24 @@ public class MessageSendPreview extends Dialog implements NotificationCenter.Not
         void setHidden(boolean hidden);
 
 
-public static void d(org.telegram.ui.MessageSendPreview p0, android.view.View p1, int p2) {
-        p0.lambda$new$5(p1, p2);
+public static void d(MessageSendPreview preview, View view, int index) {
+        preview.onBackPressed();
     }
 
 
-public static void m(org.telegram.ui.MessageSendPreview p0, android.view.View p1) {
-        p0.lambda$new$1(p1);
+public static void m(MessageSendPreview preview, View view) {
+        AndroidUtilities.showKeyboard(view);
+        if (preview.anchorSendButton != null) {
+            preview.anchorPosition(preview.sendButtonInitialPosition);
+            preview.sendButton.setScaleX(preview.anchorSendButton.getScaleX());
+            preview.sendButton.setScaleY(preview.anchorSendButton.getScaleY());
+        }
     }
 
 
-public static void c(org.telegram.ui.MessageSendPreview p0, android.widget.EditText p1) {
-        p0.lambda$new$2(p1);
+public static void c(MessageSendPreview preview, EditText editText) {
+        preview.makeFocusable();
+        AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.s23(preview, editText, (byte) 26), 100L);
     }
 }
 
