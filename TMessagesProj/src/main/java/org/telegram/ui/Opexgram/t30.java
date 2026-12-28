@@ -2,6 +2,9 @@ package org.telegram.ui.Opexgram;
 import android.os.SystemClock;
 
 public final class t30<E extends Exception> implements z44 {
+    public t30() {
+        super();
+    }
     public long a;
     public long b;
     public Object c;

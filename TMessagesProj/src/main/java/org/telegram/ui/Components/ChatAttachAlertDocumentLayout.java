@@ -2131,15 +2131,19 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
         }
 
         private void updateSearchResults(final ArrayList<ListItem> result, String query) {
-            AndroidUtilities.runOnUIThread(() -> {
-                if (searching) {
-                    if (listView.getAdapter() != searchAdapter) {
-                        listView.setAdapter(searchAdapter);
-                    }
-                }
-                searchResult = result;
-                notifyDataSetChanged();
-            });
+            AndroidUtilities.runOnUIThread(() -> e(this, result));
+        }
+
+        public static void e(SearchAdapter adapter, ArrayList<ListItem> result) {
+            adapter.applySearchResults(result);
+        }
+
+        private void applySearchResults(ArrayList<ListItem> result) {
+            if (searching && listView.getAdapter() != searchAdapter) {
+                listView.setAdapter(searchAdapter);
+            }
+            searchResult = result;
+            notifyDataSetChanged();
         }
 
         @Override

@@ -22,7 +22,7 @@ public final /* synthetic */ class s41 implements Runnable {
                 buttonWithCounterView.setLoading(true);
                 break;
             default:
-                StoryPrivacyBottomSheet.lambda$done$4(buttonWithCounterView);
+                StoryPrivacyBottomSheet.o0(buttonWithCounterView);
                 break;
         }
     }

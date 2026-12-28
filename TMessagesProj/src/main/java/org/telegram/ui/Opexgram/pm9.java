@@ -3,6 +3,9 @@ import java.util.Iterator;
 import java.util.Set;
 
 public abstract class pm9 extends mi7 implements Set {
+    public pm9(byte kind) {
+        super(kind);
+    }
     public transient bh9 f;
 
     @Override // java.util.Collection, java.util.Set

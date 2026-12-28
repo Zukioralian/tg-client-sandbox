@@ -3,6 +3,9 @@ import android.os.Handler;
 import android.os.Looper;
 
 public class ya5 extends Handler {
+    public ya5(Looper looper) {
+        super(looper);
+    }
     public ya5() {
         super();
     }

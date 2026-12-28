@@ -4901,14 +4901,13 @@ public class StoryPrivacyBottomSheet extends BottomSheet implements Notification
     }
 
 
-    public static /* synthetic */ void lambda$done$4(ButtonWithCounterView buttonWithCounterView) {
-        if (buttonWithCounterView != null) {
-            buttonWithCounterView.setLoading(false);
+    public static void o0(ButtonWithCounterView button) {
+        if (button != null) {
+            button.setLoading(false);
         }
     }
 
-
-    public /* synthetic */ void lambda$done$2(StoryPrivacy storyPrivacy, Runnable runnable, AlertDialog alertDialog, int i) {
-        done(storyPrivacy, runnable, true);
+    public static void m0(StoryPrivacyBottomSheet sheet, StoryPrivacy privacy, Runnable loaded, AlertDialog dialog, int which) {
+        sheet.done(privacy, loaded, true);
     }
 }

@@ -1,6 +1,9 @@
 package org.telegram.ui.Opexgram;
 
 public final class ts extends k21 {
+    public ts(j21 completion) {
+        super(completion);
+    }
     public Object[] a;
     public int b;
     public int c;

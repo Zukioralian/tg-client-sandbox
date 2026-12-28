@@ -496,7 +496,7 @@ public final class zf2 implements xr4 {
                                     str15 = k(P2, Z, str14, hashMap3, s32Var);
                                 } else if (P2.startsWith("#EXT-X-SKIP")) {
                                     int parseInt = Integer.parseInt(l(P2, T, Collections.EMPTY_MAP, s32Var));
-                                    wy8.p((sf2Var2 == null || !arrayList12.isEmpty()) ? i7 : 1);
+                                    wy8.p(sf2Var2 != null && arrayList12.isEmpty());
                                     String str28 = et6.a;
                                     long j28 = sf2Var2.k;
                                     sj2 sj2Var = sf2Var2.r;
@@ -979,7 +979,8 @@ public final class zf2 implements xr4 {
                                                                     split6 = strArr2;
                                                                 }
                                                             }
-                                                            Boolean valueOf = k(P2, P0, null, hashMap3, s32Var) != null ? Boolean.valueOf(!r4.equals("NO")) : null;
+                                                            String flagValue = k(P2, P0, null, hashMap3, s32Var);
+                                                            Boolean valueOf = flagValue != null ? Boolean.valueOf(!flagValue.equals("NO")) : null;
                                                             String k15 = k(P2, Q0, null, hashMap3, s32Var);
                                                             if (k15 != null) {
                                                                 if (k15.equals("RANGE")) {

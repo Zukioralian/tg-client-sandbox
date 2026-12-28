@@ -2,6 +2,9 @@ package org.telegram.ui.Opexgram;
 import java.util.Iterator;
 
 public final class us extends k21 {
+    public us(j21 completion) {
+        super(completion);
+    }
     public Iterator a;
     public /* synthetic */ Object b;
     public int c;

@@ -3,6 +3,9 @@ import android.os.Bundle;
 import java.util.HashMap;
 
 public abstract class x41 {
+    protected x41() {
+        super();
+    }
     public Object a;
 
     public x41(byte b) {

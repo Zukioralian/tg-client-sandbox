@@ -3,16 +3,8 @@ package org.telegram.ui.Opexgram;
 public final class uk implements mf1 {
     public final char a;
 
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
     public uk(byte b) {
-        this('*');
-        switch (b) {
-            case 1:
-                this('_');
-                break;
-            default:
-                break;
-        }
+        this(b == 1 ? '_' : '*');
     }
 
     @Override // mf1

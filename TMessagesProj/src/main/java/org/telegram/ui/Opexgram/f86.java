@@ -56,7 +56,7 @@ public final /* synthetic */ class f86 implements AlertDialog.OnButtonClickListe
         NotificationCenter.NotificationCenterDelegate notificationCenterDelegate = this.b;
         switch (b) {
             case 0:
-                ((StoryPrivacyBottomSheet) notificationCenterDelegate).lambda$done$2((StoryPrivacyBottomSheet.StoryPrivacy) obj2, (Runnable) obj, alertDialog, i);
+                StoryPrivacyBottomSheet.m0((StoryPrivacyBottomSheet) notificationCenterDelegate, (StoryPrivacyBottomSheet.StoryPrivacy) obj2, (Runnable) obj, alertDialog, i);
                 break;
             case 4:
                 ((WalletKeysBackupFragment) notificationCenterDelegate).lambda$onClick$25((Boolean) obj2, (GramWallet) obj, alertDialog, i);

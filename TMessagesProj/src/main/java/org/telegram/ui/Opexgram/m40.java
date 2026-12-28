@@ -1,6 +1,9 @@
 package org.telegram.ui.Opexgram;
 
 public final /* synthetic */ class m40 extends v42 implements j42 {
+    public m40(int arity, Class owner, String name, String signature, int flags) {
+        super(arity, owner, name, signature, flags);
+    }
     public static final m40 a = new m40(2, n40.class, "createSegment", "createSegment(JLkotlinx/coroutines/channels/ChannelSegment;)Lkotlinx/coroutines/channels/ChannelSegment;", 1);
 
     @Override // j42
