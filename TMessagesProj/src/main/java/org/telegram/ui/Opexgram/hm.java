@@ -27,7 +27,7 @@ public final class hm {
         this.a = i;
         ek2 q = ek2.q(set);
         this.c = q;
-        tr6 it = q.iterator();
+        tr6 it = q.n();
         int i2 = 0;
         while (it.hasNext()) {
             i2 = Math.max(i2, Integer.bitCount(((Integer) it.next()).intValue()));

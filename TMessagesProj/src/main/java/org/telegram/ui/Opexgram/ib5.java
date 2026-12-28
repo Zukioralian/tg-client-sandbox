@@ -39,8 +39,12 @@ public final class ib5 extends ek2 {
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    /* renamed from: n */
     public final tr6 iterator() {
+        return n();
+    }
+
+    @Override
+    public final tr6 n() {
         return g().listIterator(0);
     }
 

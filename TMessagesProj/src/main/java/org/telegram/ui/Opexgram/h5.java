@@ -23,8 +23,8 @@ public final /* synthetic */ class h5 implements View.OnTouchListener {
     @Override // android.view.View.OnTouchListener
     public final boolean onTouch(View view, MotionEvent motionEvent) {
         boolean lambda$init$1;
-        mn2 mn2Var;
-        mn2 mn2Var2;
+        androidx.recyclerview.widget.ItemTouchHelper mn2Var;
+        androidx.recyclerview.widget.ItemTouchHelper mn2Var2;
         boolean lambda$createIdentityInterface$49;
         boolean lambda$createView$0;
         byte b = this.a;

@@ -45,6 +45,10 @@ public class j53 implements vj4, b54, lh, i63, bz1 {
         this.a = b;
     }
 
+    public j53(byte b, boolean unused) {
+        this.a = b;
+    }
+
     public j53(byte b) {
         this.a = b;
         if (b == 21) {

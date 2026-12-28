@@ -57,9 +57,13 @@ public abstract class ck2 extends mj2 implements Collection {
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
-    /* renamed from: n */
     public final tr6 iterator() {
-        return new zj2((tr6) o().iterator());
+        return n();
+    }
+
+    @Override
+    public final tr6 n() {
+        return new zj2(o().n());
     }
 
     public final ek2 o() {

@@ -24,8 +24,12 @@ public final class yj2 extends mj2 {
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
-    /* renamed from: n */
     public final tr6 iterator() {
+        return n();
+    }
+
+    @Override
+    public final tr6 n() {
         tj2 tj2Var = this.b;
         tj2Var.getClass();
         return new xj2(tj2Var);

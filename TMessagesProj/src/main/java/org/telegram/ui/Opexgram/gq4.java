@@ -35,7 +35,7 @@ public abstract class gq4 {
         while (true) {
             byte[] bArr3 = b;
             if (i >= 30) {
-                return;
+                break;
             }
             byte b3 = bArr3[i];
             if (b3 > 0) {

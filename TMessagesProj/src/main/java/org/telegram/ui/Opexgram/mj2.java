@@ -41,7 +41,7 @@ public abstract class mj2 extends AbstractCollection implements Serializable, Co
     }
 
     public int i(int i, Object[] objArr) {
-        Iterator it = iterator();
+        tr6 it = n();
         while (it.hasNext()) {
             objArr[i] = it.next();
             i++;
@@ -62,6 +62,8 @@ public abstract class mj2 extends AbstractCollection implements Serializable, Co
     }
 
     public abstract boolean m();
+
+    public abstract tr6 n();
 
     @Override // java.util.AbstractCollection, java.util.Collection
     public final boolean remove(Object obj) {

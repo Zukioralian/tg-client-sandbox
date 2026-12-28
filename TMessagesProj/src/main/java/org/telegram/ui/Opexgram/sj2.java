@@ -175,6 +175,11 @@ public abstract class sj2 extends mj2 implements List, RandomAccess {
 
     @Override // java.util.Collection, java.lang.Iterable, java.util.List
     public final Iterator iterator() {
+        return n();
+    }
+
+    @Override
+    public final tr6 n() {
         return listIterator(0);
     }
 

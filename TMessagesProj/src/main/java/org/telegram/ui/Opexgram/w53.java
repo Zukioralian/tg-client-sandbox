@@ -43,7 +43,7 @@ public final class w53 {
         int i3 = 1;
         int g = jv0.g(1);
         t77 t77Var = w77.d;
-        if (s77Var == t77Var) {
+        if ((Object) s77Var == t77Var) {
             g <<= 1;
         }
         switch (s77Var.ordinal()) {

@@ -31,7 +31,12 @@ public abstract class pn4 {
         on4 hapticsHolder = new on4(list, new String[]{LocaleController.getString(R.string.OpexgramSettings), LocaleController.getString(R.string.OpexgramCategoryGeneral), LocaleController.getString(R.string.OpexgramHaptics)}, R.drawable.msg_premium_speed, new hn4((byte) 2));
         hapticsHolder.a(1400, R.string.OpexgramHapticsEnable, R.string.OpexgramHapticsEnableInfo);
         hapticsHolder.a(1401, R.string.OpexgramHapticsStrength, R.string.OpexgramHapticsStrengthInfo);
-        hapticsHolder.a(1410, new String[]{LocaleController.getString(R.string.OpexgramSettings), LocaleController.getString(R.string.OpexgramCategoryGeneral), LocaleController.getString(R.string.OpexgramHaptics)}, 0);
+        ArrayList<lh4> haptics = new ArrayList<>(nh4.b.values());
+        int hapticCount = haptics.size();
+        int hapticId = 1410;
+        for (int index = 0; index < hapticCount; index++) {
+            hapticsHolder.a(hapticId++, haptics.get(index).c, 0);
+        }
         on4 badgeHolder = new on4(list, new String[]{LocaleController.getString(R.string.OpexgramSettings), LocaleController.getString(R.string.OpexgramCategoryGeneral), LocaleController.getString(R.string.OpexgramBadge)}, R.drawable.msg_smile_status, new hn4((byte) 5));
         badgeHolder.a(1192, R.string.OpexgramBadgeTiers, 0);
         badgeHolder.a(1193, R.string.OpexgramBadgeText, R.string.OpexgramBadgeTextInfo);

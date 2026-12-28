@@ -22,7 +22,7 @@ public final class sx0 {
         y80 y80Var2 = y80Var;
         l42 l42Var = sx0Var.c;
         Object obj2 = sx0Var.d;
-        CancellationException cancellationException2 = cancellationException;
+        Throwable cancellationException2 = cancellationException;
         if ((i & 16) != 0) {
             cancellationException2 = sx0Var.e;
         }

@@ -57,6 +57,11 @@ public final class bk2 extends ek2 {
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
     /* renamed from: n, reason: merged with bridge method [inline-methods] */
     public final tr6 iterator() {
+        return n();
+    }
+
+    @Override
+    public final tr6 n() {
         return g().listIterator(0);
     }
 

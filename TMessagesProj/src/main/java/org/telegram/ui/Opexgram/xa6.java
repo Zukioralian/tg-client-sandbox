@@ -79,61 +79,26 @@ public final class xa6 implements fm6 {
         throw new EOFException();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:17:0x004f  */
-    /* JADX WARN: Removed duplicated region for block: B:19:? A[RETURN, SYNTHETIC] */
-    @Override // fm6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
+    @Override
     public final void sampleMetadata(long j, int i, int i2, int i3, em6 em6Var) {
-        Exception e = null;
-        xa6 xa6Var;
-        int i4;
-        int i5;
-        int i6;
-        wa6 wa6Var;
-        byte[] bArr;
-        va6 va6Var;
-        ja jaVar;
         if (this.g == null) {
             this.a.sampleMetadata(j, i, i2, i3, em6Var);
             return;
         }
         wy8.f("DRM on subtitles is not supported", em6Var == null);
-        int i7 = (this.e - i3) - i2;
+        int start = this.e - i3 - i2;
         try {
-            wa6Var = this.g;
-            bArr = this.f;
-            va6Var = va6.c;
-            jaVar = new ja((Object) this, j, i, (byte) 7);
-            xa6Var = this;
-            i4 = i2;
-            i5 = i7;
-        } catch (RuntimeException e$1) {
-            e = e$1;
-            xa6Var = this;
-            i4 = i2;
-            i5 = i7;
-        }
-        try {
-            wa6Var.C(bArr, i5, i4, va6Var, jaVar);
-        } catch (RuntimeException e2) {
-            e = e2;
-            RuntimeException runtimeException = e;
-            if (!xa6Var.i) {
-                throw runtimeException;
+            this.g.C(this.f, start, i2, va6.c, new ja((Object) this, j, i, (byte) 7));
+        } catch (RuntimeException error) {
+            if (!this.i) {
+                throw error;
             }
-            ak7.g("SubtitleTranscodingTO", "Parsing subtitles failed, ignoring sample.", runtimeException);
-            i6 = i5 + i4;
-            xa6Var.d = i6;
-            if (i6 != xa6Var.e) {
-            }
+            ak7.g("SubtitleTranscodingTO", "Parsing subtitles failed, ignoring sample.", error);
         }
-        i6 = i5 + i4;
-        xa6Var.d = i6;
-        if (i6 != xa6Var.e) {
-            xa6Var.d = 0;
-            xa6Var.e = 0;
+        this.d = start + i2;
+        if (this.d == this.e) {
+            this.d = 0;
+            this.e = 0;
         }
     }
 

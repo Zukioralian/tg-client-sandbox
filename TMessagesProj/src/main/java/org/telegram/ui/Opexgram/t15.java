@@ -11,7 +11,7 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.SelectAnimatedEmojiDialog;
 
 public final /* synthetic */ class t15 implements Utilities.Callback {
-    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ NotificationCenter.NotificationCenterDelegate d;
@@ -20,6 +20,7 @@ public final /* synthetic */ class t15 implements Utilities.Callback {
     public final /* synthetic */ Object g;
 
     public /* synthetic */ t15(SendMessagesHelper sendMessagesHelper, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3, SendMessagesHelper.DelayedMessage delayedMessage, boolean z) {
+        this.a = 2;
         this.d = sendMessagesHelper;
         this.e = arrayList;
         this.f = arrayList2;
@@ -34,21 +35,22 @@ public final /* synthetic */ class t15 implements Utilities.Callback {
         Object obj3 = this.g;
         Object obj4 = this.f;
         Object obj5 = this.e;
-        SendMessagesHelper sendMessagesHelper = this.d;
+        NotificationCenter.NotificationCenterDelegate owner = this.d;
         switch (b) {
             case 0:
-                ((ProfileActivity) sendMessagesHelper).lambda$onMemberClick$65((TLRPC.ChannelParticipant) obj5, (TLRPC.User) obj4, (TLRPC.ChatParticipant) obj3, this.b, (String) obj2, (Integer) obj);
+                ((ProfileActivity) owner).lambda$onMemberClick$65((TLRPC.ChannelParticipant) obj5, (TLRPC.User) obj4, (TLRPC.ChatParticipant) obj3, this.b, (String) obj2, (Integer) obj);
                 break;
             case 1:
-                ((SelectAnimatedEmojiDialog) sendMessagesHelper).lambda$search$27(this.b, (LinkedHashSet) obj5, (String) obj2, (HashMap) obj4, (ArrayList) obj3, (Runnable) obj);
+                ((SelectAnimatedEmojiDialog) owner).lambda$search$27(this.b, (LinkedHashSet) obj5, (String) obj2, (HashMap) obj4, (ArrayList) obj3, (Runnable) obj);
                 break;
             default:
-                SendMessagesHelper.j((ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (SendMessagesHelper.DelayedMessage) obj2, sendMessagesHelper, (TLObject) obj, this.b);
+                SendMessagesHelper.j((ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (SendMessagesHelper.DelayedMessage) obj2, (SendMessagesHelper) owner, (TLObject) obj, this.b);
                 break;
         }
     }
 
     public /* synthetic */ t15(ProfileActivity profileActivity, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant chatParticipant, boolean z, String str) {
+        this.a = 0;
         this.d = profileActivity;
         this.e = channelParticipant;
         this.f = user;
@@ -58,6 +60,7 @@ public final /* synthetic */ class t15 implements Utilities.Callback {
     }
 
     public /* synthetic */ t15(SelectAnimatedEmojiDialog selectAnimatedEmojiDialog, boolean z, LinkedHashSet linkedHashSet, String str, HashMap hashMap, ArrayList arrayList) {
+        this.a = 1;
         this.d = selectAnimatedEmojiDialog;
         this.b = z;
         this.e = linkedHashSet;
