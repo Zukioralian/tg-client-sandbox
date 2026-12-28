@@ -183,6 +183,72 @@ import org.telegram.ui.Opexgram.u92;
 import org.telegram.ui.Opexgram.in5;
 
 public class SelectAnimatedEmojiDialog extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
+    public static void E(SelectAnimatedEmojiDialog owner, boolean queryFullyConsistsOfEmojis, LinkedHashSet<Long> documentIds, String query, HashMap<String, TLRPC.TL_availableReaction> availableReactions, ArrayList<ReactionsLayoutInBubble.VisibleReaction> reactions, Runnable next) {
+        if (queryFullyConsistsOfEmojis) {
+            ArrayList<TLRPC.TL_messages_stickerSet> stickerSets = MediaDataController.getInstance(owner.currentAccount).getStickerSets(MediaDataController.TYPE_EMOJIPACKS);
+            String emoticon;
+
+            for (int i = 0; i < stickerSets.size(); ++i) {
+                if (stickerSets.get(i).documents == null) {
+                    continue;
+                }
+                ArrayList<TLRPC.Document> documents = stickerSets.get(i).documents;
+                if (documents == null) {
+                    continue;
+                }
+                for (int j = 0; j < documents.size(); ++j) {
+                    emoticon = MessageObject.findAnimatedEmojiEmoticon(documents.get(j), null);
+                    long id = documents.get(j).id;
+                    if (emoticon != null && !documentIds.contains(id) && query.contains(emoticon.toLowerCase())) {
+                        documentIds.add(id);
+                    }
+                }
+            }
+
+            ArrayList<TLRPC.StickerSetCovered> featuredStickerSets = MediaDataController.getInstance(owner.currentAccount).getFeaturedEmojiSets();
+            for (int i = 0; i < featuredStickerSets.size(); ++i) {
+                if (featuredStickerSets.get(i) instanceof TLRPC.TL_stickerSetFullCovered &&
+                        ((TLRPC.TL_stickerSetFullCovered) featuredStickerSets.get(i)).keywords != null) {
+                    ArrayList<TLRPC.Document> documents = ((TLRPC.TL_stickerSetFullCovered) featuredStickerSets.get(i)).documents;
+                    if (documents == null) {
+                        continue;
+                    }
+                    for (int j = 0; j < documents.size(); ++j) {
+                        emoticon = MessageObject.findAnimatedEmojiEmoticon(documents.get(j), null);
+                        final long id = documents.get(j).id;
+                        if (emoticon != null && !documentIds.contains(id) && query.contains(emoticon)) {
+                            documentIds.add(id);
+                        }
+                    }
+                }
+            }
+
+            next.run();
+        } else {
+            MediaDataController.getInstance(owner.currentAccount).getEmojiSuggestions(
+                    lastSearchKeyboardLanguage, query, false,
+                    (result, alias) -> {
+                        try {
+                            for (int i = 0; i < result.size(); ++i) {
+                                if (result.get(i).emoji.startsWith("animated_")) {
+                                    documentIds.add(Long.parseLong(result.get(i).emoji.substring(9)));
+                                } else {
+                                    if (owner.type == TYPE_REACTIONS || owner.type == TYPE_TAGS || owner.type == TYPE_SET_DEFAULT_REACTION) {
+                                        TLRPC.TL_availableReaction reaction = availableReactions.get(result.get(i).emoji);
+                                        if (reaction != null) {
+                                            reactions.add(ReactionsLayoutInBubble.VisibleReaction.fromEmojicon(reaction));
+                                        }
+                                    }
+                                }
+                            }
+                        } catch (Exception ignore) {
+                        }
+                        next.run();
+                    },
+                    null, true, owner.type == TYPE_TOPIC_ICON, false, 30
+            );
+        }
+    }
 
     public final static int TYPE_EMOJI_STATUS = 0;
     public final static int TYPE_REACTIONS = 1;
@@ -2014,72 +2080,7 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
                             next.run();
                         });
                     };
-                    final Utilities.Callback<Runnable> searchEmojiSuggestions = next -> {
-                        if (queryFullyConsistsOfEmojis) {
-                            ArrayList<TLRPC.TL_messages_stickerSet> stickerSets = MediaDataController.getInstance(currentAccount).getStickerSets(MediaDataController.TYPE_EMOJIPACKS);
-                            String emoticon;
-
-                            for (int i = 0; i < stickerSets.size(); ++i) {
-                                if (stickerSets.get(i).documents == null) {
-                                    continue;
-                                }
-                                ArrayList<TLRPC.Document> documents = stickerSets.get(i).documents;
-                                if (documents == null) {
-                                    continue;
-                                }
-                                for (int j = 0; j < documents.size(); ++j) {
-                                    emoticon = MessageObject.findAnimatedEmojiEmoticon(documents.get(j), null);
-                                    long id = documents.get(j).id;
-                                    if (emoticon != null && !documentIds.contains(id) && query.contains(emoticon.toLowerCase())) {
-                                        documentIds.add(id);
-                                    }
-                                }
-                            }
-
-                            ArrayList<TLRPC.StickerSetCovered> featuredStickerSets = MediaDataController.getInstance(currentAccount).getFeaturedEmojiSets();
-                            for (int i = 0; i < featuredStickerSets.size(); ++i) {
-                                if (featuredStickerSets.get(i) instanceof TLRPC.TL_stickerSetFullCovered &&
-                                        ((TLRPC.TL_stickerSetFullCovered) featuredStickerSets.get(i)).keywords != null) {
-                                    ArrayList<TLRPC.Document> documents = ((TLRPC.TL_stickerSetFullCovered) featuredStickerSets.get(i)).documents;
-                                    if (documents == null) {
-                                        continue;
-                                    }
-                                    for (int j = 0; j < documents.size(); ++j) {
-                                        emoticon = MessageObject.findAnimatedEmojiEmoticon(documents.get(j), null);
-                                        final long id = documents.get(j).id;
-                                        if (emoticon != null && !documentIds.contains(id) && query.contains(emoticon)) {
-                                            documentIds.add(id);
-                                        }
-                                    }
-                                }
-                            }
-
-                            next.run();
-                        } else {
-                            MediaDataController.getInstance(currentAccount).getEmojiSuggestions(
-                                    lastSearchKeyboardLanguage, query, false,
-                                    (result, alias) -> {
-                                        try {
-                                            for (int i = 0; i < result.size(); ++i) {
-                                                if (result.get(i).emoji.startsWith("animated_")) {
-                                                    documentIds.add(Long.parseLong(result.get(i).emoji.substring(9)));
-                                                } else {
-                                                    if (type == TYPE_REACTIONS || type == TYPE_TAGS || type == TYPE_SET_DEFAULT_REACTION) {
-                                                        TLRPC.TL_availableReaction reaction = availableReactions.get(result.get(i).emoji);
-                                                        if (reaction != null) {
-                                                            reactions.add(ReactionsLayoutInBubble.VisibleReaction.fromEmojicon(reaction));
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        } catch (Exception ignore) {
-                                        }
-                                        next.run();
-                                    },
-                                    null, true, type == TYPE_TOPIC_ICON, false, 30
-                            );
-                        }
-                    };
+                    final Utilities.Callback<Runnable> searchEmojiSuggestions = next -> E(this, queryFullyConsistsOfEmojis, documentIds, query, availableReactions, reactions, next);
                     final Utilities.Callback<Runnable> searchAvatarConstructor = next -> {
                         if (type != TYPE_AVATAR_CONSTRUCTOR) {
                             next.run();

@@ -38,10 +38,10 @@ public final /* synthetic */ class t15 implements Utilities.Callback {
         NotificationCenter.NotificationCenterDelegate owner = this.d;
         switch (b) {
             case 0:
-                ((ProfileActivity) owner).lambda$onMemberClick$65((TLRPC.ChannelParticipant) obj5, (TLRPC.User) obj4, (TLRPC.ChatParticipant) obj3, this.b, (String) obj2, (Integer) obj);
+                ProfileActivity.k0((ProfileActivity) owner, (TLRPC.ChannelParticipant) obj5, (TLRPC.User) obj4, (TLRPC.ChatParticipant) obj3, this.b, (String) obj2, (Integer) obj);
                 break;
             case 1:
-                ((SelectAnimatedEmojiDialog) owner).lambda$search$27(this.b, (LinkedHashSet) obj5, (String) obj2, (HashMap) obj4, (ArrayList) obj3, (Runnable) obj);
+                SelectAnimatedEmojiDialog.E((SelectAnimatedEmojiDialog) owner, this.b, (LinkedHashSet) obj5, (String) obj2, (HashMap) obj4, (ArrayList) obj3, (Runnable) obj);
                 break;
             default:
                 SendMessagesHelper.j((ArrayList) obj5, (ArrayList) obj4, (ArrayList) obj3, (SendMessagesHelper.DelayedMessage) obj2, (SendMessagesHelper) owner, (TLObject) obj, this.b);

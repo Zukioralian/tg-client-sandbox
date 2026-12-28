@@ -484,6 +484,13 @@ import org.telegram.ui.Opexgram.js4;
 import org.telegram.ui.Opexgram.l26;
 
 public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate {
+    public static void k0(ProfileActivity owner, TLRPC.ChannelParticipant channelParticipant, TLRPC.User user, TLRPC.ChatParticipant participant, boolean editingAdmin, String rank, Integer action) {
+        if (channelParticipant != null) {
+            owner.openRightsEdit(action, user, participant, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, editingAdmin);
+        } else {
+            owner.openRightsEdit(action, user, participant, null, null, rank, editingAdmin);
+        }
+    }
     public static void J1(View view, Runnable action) {
         action.run();
     }
@@ -8085,13 +8092,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 return result;
             }
 
-            Utilities.Callback<Integer> openRightsEdit = action -> {
-                if (channelParticipant != null) {
-                    openRightsEdit(action, user, participant, channelParticipant.admin_rights, channelParticipant.banned_rights, channelParticipant.rank, editingAdmin);
-                } else {
-                    openRightsEdit(action, user, participant, null, null, rank, editingAdmin);
-                }
-            };
+            Utilities.Callback<Integer> openRightsEdit = action -> k0(this, channelParticipant, user, participant, editingAdmin, rank, action);
 
             Drawable bg = null;
             if (view.getParent() instanceof RecyclerListView) {
