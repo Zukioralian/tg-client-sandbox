@@ -64,7 +64,7 @@ public final /* synthetic */ class g70 implements Utilities.Callback {
                 StickerMakerView.k((StickerMakerView) obj3, i, (Utilities.Callback) obj2, (List) obj);
                 break;
             case 7:
-                Theme.lambda$applyThemeInBackground$4(i, (Runnable) obj3, (kj3) obj2, (SparseIntArray) obj);
+                Theme.r(i, (Runnable) obj3, (kj3) obj2, (SparseIntArray) obj);
                 break;
             case 8:
                 TranslateController.N((TranslateController) obj3, i, (Utilities.Callback) obj2, (TLRPC.TL_textWithEntities) obj);

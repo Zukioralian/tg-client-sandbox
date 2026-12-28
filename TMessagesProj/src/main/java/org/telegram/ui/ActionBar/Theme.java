@@ -6822,7 +6822,10 @@ public class Theme {
         if (BuildVars.LOGS_ENABLED) {
             Log.i("theme", "loading remote themes, hash " + req.hash);
         }
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> e(currentAccount, response, error));
+    }
+
+    public static void g(int currentAccount, TLObject response) {
             loadingRemoteThemes[currentAccount] = false;
             if (response instanceof TL_account.TL_themes) {
                 TL_account.TL_themes res = (TL_account.TL_themes) response;
@@ -6879,8 +6882,7 @@ public class Theme {
                                     oldServerThemes.remove(accent);
                                 } else {
                                     accent = info.createNewAccent(theme, currentAccount, false, i);
-                                    if (!TextUtils.isEmpty(accent.patternSlug)) {
-                                    }
+                                    TextUtils.isEmpty(accent.patternSlug);
                                 }
                                 accent.isDefault = theme.isDefault;
                             }
@@ -6941,7 +6943,6 @@ public class Theme {
                 }
                 MediaDataController.getInstance(currentAccount).generateEmojiPreviewThemes(emojiPreviewThemes, currentAccount);
             }
-        }));
     }
 
     public static String getBaseThemeKey(TLRPC.ThemeSettings settings) {
@@ -10079,7 +10080,7 @@ public class Theme {
 
 
 
-        public static /* synthetic */ void lambda$applyThemeInBackground$4(int i, Runnable runnable, Runnable runnable2, SparseIntArray sparseIntArray) {
+    public static void r(int i, Runnable runnable, org.telegram.ui.Opexgram.kj3 runnable2, SparseIntArray sparseIntArray) {
         AndroidUtilities.runOnUIThread(new x65(i, (Object) runnable, (Object) sparseIntArray, (Object) runnable2, (byte) 15));
     }
 
@@ -10089,7 +10090,7 @@ public class Theme {
     }
 
 
-    public static /* synthetic */ void lambda$checkCurrentRemoteTheme$7(ThemeAccent themeAccent, ThemeInfo themeInfo, TLRPC.TL_theme tL_theme, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static void k(ThemeAccent themeAccent, ThemeInfo themeInfo, TLRPC.TL_theme tL_theme, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new js5(tLObject, (Object) themeAccent, (Object) themeInfo, (TLObject) tL_theme, (byte) 21));
     }
 
@@ -10104,17 +10105,12 @@ public class Theme {
     }
 
 
-    public static /* synthetic */ void lambda$loadRemoteThemes$9(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static void e(int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new dt2(i, tLObject));
     }
 
 
-public static void m(java.lang.String[] p0, org.telegram.ui.ActionBar.Theme.ThemeInfo p1, boolean p2, boolean p3, java.lang.Runnable p4) {
-        org.telegram.ui.ActionBar.Theme.lambda$applyThemeInBackground$2(p0, p1, p2, p3, p4);
-    }
-
-
-    public static /* synthetic */ void lambda$applyThemeInBackground$2(String[] strArr, ThemeInfo themeInfo, boolean z, boolean z2, Runnable runnable) {
+    public static void m(String[] strArr, ThemeInfo themeInfo, boolean z, boolean z2, Runnable runnable) {
         String[] split;
         try {
             themedWallpaperFileOffset = currentColorsNoAccent.get(key_wallpaperFileOffset, -1);
@@ -10203,11 +10199,4 @@ public static void m(java.lang.String[] p0, org.telegram.ui.ActionBar.Theme.Them
     }
 
 
-    public static /* synthetic */ void lambda$loadRemoteThemes$8(int r16, org.telegram.tgnet.TLObject r17) {
-        /*
-            Method dump skipped, instructions count: 538
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.ActionBar.Theme.lambda$loadRemoteThemes$8(int, org.telegram.tgnet.TLObject):void");
-    }
 }

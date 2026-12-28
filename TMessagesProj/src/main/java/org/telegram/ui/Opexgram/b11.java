@@ -26,10 +26,10 @@ public final /* synthetic */ class b11 implements Runnable {
         ContactsController contactsController = this.b;
         switch (b) {
             case 0:
-                contactsController.lambda$loadPrivacySettings$63(tL_error, tLObject);
+                ContactsController.a(contactsController, tLObject, tL_error);
                 break;
             default:
-                contactsController.lambda$loadGlobalPrivacySetting$61(tL_error, tLObject);
+                ContactsController.p(contactsController, tLObject, tL_error);
                 break;
         }
     }

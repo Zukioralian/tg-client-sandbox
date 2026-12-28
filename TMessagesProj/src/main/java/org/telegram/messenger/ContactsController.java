@@ -2718,39 +2718,42 @@ public class ContactsController extends BaseController {
         });
     }
 
+    public static void p(ContactsController controller, TLObject response, TLRPC.TL_error error) {
+        if (error == null) {
+            controller.globalPrivacySettings = (TLRPC.GlobalPrivacySettings) response;
+            controller.loadingGlobalSettings = 2;
+        } else {
+            controller.loadingGlobalSettings = 0;
+        }
+        controller.getNotificationCenter().postNotificationName(NotificationCenter.privacyRulesUpdated);
+    }
+
     public void loadGlobalPrivacySetting() {
         if (loadingGlobalSettings == 0) {
             loadingGlobalSettings = 1;
             TL_account.getGlobalPrivacySettings req = new TL_account.getGlobalPrivacySettings();
-            getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                if (error == null) {
-                    globalPrivacySettings = (TLRPC.GlobalPrivacySettings) response;
-                    loadingGlobalSettings = 2;
-                } else {
-                    loadingGlobalSettings = 0;
-                }
-                getNotificationCenter().postNotificationName(NotificationCenter.privacyRulesUpdated);
-            }));
+            getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> p(this, response, error)));
         }
     }
 
     public void loadPrivacySettings() {
         loadPrivacySettings(false);
     }
+    public static void a(ContactsController controller, TLObject response, TLRPC.TL_error error) {
+        if (error == null) {
+            controller.deleteAccountTTL = ((TLRPC.TL_accountDaysTTL) response).days;
+            controller.loadingDeleteInfo = 2;
+        } else {
+            controller.loadingDeleteInfo = 0;
+        }
+        controller.getNotificationCenter().postNotificationName(NotificationCenter.privacyRulesUpdated);
+    }
+
     public void loadPrivacySettings(boolean force) {
         if (loadingDeleteInfo == 0) {
             loadingDeleteInfo = 1;
             TL_account.getAccountTTL req = new TL_account.getAccountTTL();
-            getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                if (error == null) {
-                    TLRPC.TL_accountDaysTTL ttl = (TLRPC.TL_accountDaysTTL) response;
-                    deleteAccountTTL = ttl.days;
-                    loadingDeleteInfo = 2;
-                } else {
-                    loadingDeleteInfo = 0;
-                }
-                getNotificationCenter().postNotificationName(NotificationCenter.privacyRulesUpdated);
-            }));
+            getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> a(this, response, error)));
         }
         loadGlobalPrivacySetting();
         for (int a = 0; a < loadingPrivacyInfo.length; a++) {

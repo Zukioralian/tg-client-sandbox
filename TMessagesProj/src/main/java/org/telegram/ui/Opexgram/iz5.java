@@ -60,7 +60,7 @@ public final /* synthetic */ class iz5 implements RequestDelegate {
                 ((SuggestBirthdayActionLayout) obj3).lambda$open$1((TLRPC.UserFull) obj2, (TL_account.TL_birthday) obj, tLObject, tL_error);
                 break;
             case 6:
-                Theme.lambda$checkCurrentRemoteTheme$7((Theme.ThemeAccent) obj3, (Theme.ThemeInfo) obj2, (TLRPC.TL_theme) obj, tLObject, tL_error);
+                Theme.k((Theme.ThemeAccent) obj3, (Theme.ThemeInfo) obj2, (TLRPC.TL_theme) obj, tLObject, tL_error);
                 break;
             case 7:
                 ((TwoStepVerificationActivity) obj3).lambda$processDone$34((byte[]) obj2, (byte[]) obj, tLObject, tL_error);

@@ -1824,16 +1824,18 @@ public class PushListenerController {
                     FileLog.d("FCM Registration not found.");
                 }
             }
-            Utilities.globalQueue.postRunnable(() -> {
-                try {
-                    SharedConfig.pushStringGetTimeStart = SystemClock.elapsedRealtime();
-                    FirebaseApp.initializeApp(ApplicationLoader.applicationContext);
-                    FirebaseMessaging.getInstance().getToken()
-                            .addOnCompleteListener(task -> a(this, task));
-                } catch (Throwable e) {
-                    FileLog.e(e);
-                }
-            });
+            Utilities.globalQueue.postRunnable(() -> b(this));
+        }
+
+        public static void b(GooglePushListenerServiceProvider provider) {
+            try {
+                SharedConfig.pushStringGetTimeStart = SystemClock.elapsedRealtime();
+                FirebaseApp.initializeApp(ApplicationLoader.applicationContext);
+                FirebaseMessaging.getInstance().getToken()
+                        .addOnCompleteListener(task -> a(provider, task));
+            } catch (Throwable e) {
+                FileLog.e(e);
+            }
         }
 
         public static void a(GooglePushListenerServiceProvider provider, com.google.android.gms.tasks.Task task) {

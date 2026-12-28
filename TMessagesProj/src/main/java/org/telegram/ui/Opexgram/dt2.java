@@ -26,7 +26,7 @@ public final /* synthetic */ class dt2 implements Runnable {
                 LaunchActivity.lambda$runLinkRequest$69(this.b, this.c);
                 break;
             default:
-                Theme.lambda$loadRemoteThemes$8(this.c, this.b);
+                Theme.g(this.c, this.b);
                 break;
         }
     }

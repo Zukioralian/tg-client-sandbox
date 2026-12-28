@@ -46,7 +46,7 @@ public final /* synthetic */ class f30 implements RequestDelegate {
                 OpusDred.lambda$download$8(i, tLObject, tL_error);
                 break;
             case 6:
-                Theme.lambda$loadRemoteThemes$9(i, tLObject, tL_error);
+                Theme.e(i, tLObject, tL_error);
                 break;
             case 7:
                 VoIPGroupNotification.lambda$decline$3(i, tLObject, tL_error);
