@@ -16588,126 +16588,94 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
         }
 
-            public /* synthetic */ void lambda$search$154(String str) {
-            SpannableStringBuilder spannableStringBuilder;
-            String str2;
-            String str3;
-            String[] strArr;
-            String str4;
-            ArrayList arrayList = new ArrayList();
-            ArrayList arrayList2 = new ArrayList();
-            ArrayList arrayList3 = new ArrayList();
-            String str5 = " ";
-            String[] split = str.split(" ");
-            String[] strArr2 = new String[split.length];
-            int i = 0;
-            while (true) {
-                spannableStringBuilder = null;
-                if (i >= split.length) {
-                    break;
+        public /* synthetic */ void lambda$search$154(String text) {
+            ArrayList<SearchResult> results = new ArrayList<>();
+            ArrayList<MessagesController.FaqSearchResult> faqResults = new ArrayList<>();
+            ArrayList<CharSequence> names = new ArrayList<>();
+            String[] searchArgs = text.split(" ");
+            String[] translitArgs = new String[searchArgs.length];
+            for (int a = 0; a < searchArgs.length; a++) {
+                translitArgs[a] = LocaleController.getInstance().getTranslitString(searchArgs[a]);
+                if (translitArgs[a].equals(searchArgs[a])) {
+                    translitArgs[a] = null;
                 }
-                String translitString = LocaleController.getInstance().getTranslitString(split[i]);
-                strArr2[i] = translitString;
-                if (translitString.equals(split[i])) {
-                    strArr2[i] = null;
-                }
-                i++;
             }
-            int i2 = 0;
-            while (true) {
-                SearchResult[] searchResultArr = this.searchArray;
-                if (i2 >= searchResultArr.length) {
-                    break;
+
+            for (int a = 0; a < searchArray.length; a++) {
+                SearchResult result = searchArray[a];
+                if (result == null) {
+                    continue;
                 }
-                SearchResult searchResult = searchResultArr[i2];
-                if (searchResult != null) {
-                    String str6 = " " + searchResult.searchTitle.toLowerCase();
-                    SpannableStringBuilder spannableStringBuilder2 = spannableStringBuilder;
-                    int i3 = 0;
-                    while (i3 < split.length) {
-                        if (split[i3].length() != 0) {
-                            String str7 = split[i3];
-                            int indexOf = str6.indexOf(" " + str7);
-                            if (indexOf < 0 && (str4 = strArr2[i3]) != null) {
-                                indexOf = str6.indexOf(" ".concat(str4));
-                                str7 = str4;
+                String title = " " + result.searchTitle.toLowerCase();
+                SpannableStringBuilder stringBuilder = null;
+                for (int i = 0; i < searchArgs.length; i++) {
+                    if (searchArgs[i].length() != 0) {
+                        String searchString = searchArgs[i];
+                        int index = title.indexOf(" " + searchString);
+                        if (index < 0 && translitArgs[i] != null) {
+                            searchString = translitArgs[i];
+                            index = title.indexOf(" " + searchString);
+                        }
+                        if (index >= 0) {
+                            if (stringBuilder == null) {
+                                stringBuilder = new SpannableStringBuilder(result.searchTitle);
                             }
-                            if (indexOf >= 0) {
-                                if (spannableStringBuilder2 == null) {
-                                    spannableStringBuilder2 = new SpannableStringBuilder(searchResult.searchTitle);
-                                }
-                                strArr = strArr2;
-                                spannableStringBuilder2.setSpan(new ForegroundColorSpan(this.fragment.getThemedColor(Theme.key_windowBackgroundWhiteBlueText4)), indexOf, str7.length() + indexOf, 33);
-                            }
+                            stringBuilder.setSpan(new ForegroundColorSpan(fragment.getThemedColor(Theme.key_windowBackgroundWhiteBlueText4)), index, index + searchString.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                         } else {
-                            strArr = strArr2;
+                            break;
                         }
-                        if (spannableStringBuilder2 != null && i3 == split.length - 1 && isSearchResultAvailable(this.currentAccount, searchResult.guid)) {
-                            if (searchResult.guid == 502) {
-                                int i4 = 0;
-                                while (true) {
-                                    if (i4 >= 5) {
-                                        i4 = -1;
-                                        break;
-                                    } else if (!UserConfig.getInstance(i4).isClientActivated()) {
-                                        break;
-                                    } else {
-                                        i4++;
-                                    }
-                                }
-                                if (i4 < 0) {
+                    }
+                    if (stringBuilder != null && i == searchArgs.length - 1) {
+                        if (!isSearchResultAvailable(currentAccount, result.guid)) {
+                            continue;
+                        }
+                        if (result.guid == 502) {
+                            int freeAccount = -1;
+                            for (int b = 0; b < 5; b++) {
+                                if (!UserConfig.getInstance(b).isClientActivated()) {
+                                    freeAccount = b;
+                                    break;
                                 }
                             }
-                            arrayList.add(searchResult);
-                            arrayList3.add(spannableStringBuilder2);
+                            if (freeAccount < 0) {
+                                continue;
+                            }
                         }
-                        i3++;
-                        strArr2 = strArr;
+                        results.add(result);
+                        names.add(stringBuilder);
                     }
                 }
-                i2++;
-                strArr2 = strArr2;
-                spannableStringBuilder = null;
             }
-            String[] strArr3 = strArr2;
-            if (this.faqWebPage != null) {
-                int size = this.faqSearchArray.size();
-                int i5 = 0;
-                while (i5 < size) {
-                    MessagesController.FaqSearchResult faqSearchResult = this.faqSearchArray.get(i5);
-                    String str8 = str5 + faqSearchResult.title.toLowerCase();
-                    int i6 = 0;
-                    SpannableStringBuilder spannableStringBuilder3 = null;
-                    while (i6 < split.length) {
-                        if (split[i6].length() != 0) {
-                            String str9 = split[i6];
-                            int indexOf2 = str8.indexOf(str5 + str9);
-                            if (indexOf2 < 0 && (str3 = strArr3[i6]) != null) {
-                                indexOf2 = str8.indexOf(str5.concat(str3));
-                                str9 = str3;
+            if (faqWebPage != null) {
+                for (int a = 0, N = faqSearchArray.size(); a < N; a++) {
+                    MessagesController.FaqSearchResult result = faqSearchArray.get(a);
+                    String title = " " + result.title.toLowerCase();
+                    SpannableStringBuilder stringBuilder = null;
+                    for (int i = 0; i < searchArgs.length; i++) {
+                        if (searchArgs[i].length() != 0) {
+                            String searchString = searchArgs[i];
+                            int index = title.indexOf(" " + searchString);
+                            if (index < 0 && translitArgs[i] != null) {
+                                searchString = translitArgs[i];
+                                index = title.indexOf(" " + searchString);
                             }
-                            if (indexOf2 >= 0) {
-                                if (spannableStringBuilder3 == null) {
-                                    spannableStringBuilder3 = new SpannableStringBuilder(faqSearchResult.title);
+                            if (index >= 0) {
+                                if (stringBuilder == null) {
+                                    stringBuilder = new SpannableStringBuilder(result.title);
                                 }
-                                str2 = str5;
-                                spannableStringBuilder3.setSpan(new ForegroundColorSpan(this.fragment.getThemedColor(Theme.key_windowBackgroundWhiteBlueText4)), indexOf2, str9.length() + indexOf2, 33);
+                                stringBuilder.setSpan(new ForegroundColorSpan(fragment.getThemedColor(Theme.key_windowBackgroundWhiteBlueText4)), index, index + searchString.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                            } else {
+                                break;
                             }
-                        } else {
-                            str2 = str5;
                         }
-                        if (spannableStringBuilder3 != null && i6 == split.length - 1) {
-                            arrayList2.add(faqSearchResult);
-                            arrayList3.add(spannableStringBuilder3);
+                        if (stringBuilder != null && i == searchArgs.length - 1) {
+                            faqResults.add(result);
+                            names.add(stringBuilder);
                         }
-                        i6++;
-                        str5 = str2;
                     }
-                    i5++;
-                    str5 = str5;
                 }
             }
-            AndroidUtilities.runOnUIThread(new o13((Object) this, (Object) str, (Object) arrayList, (Object) arrayList2, (Object) arrayList3, (byte) 29));
+            AndroidUtilities.runOnUIThread(new o13((Object) this, (Object) text, (Object) results, (Object) faqResults, (Object) names, (byte) 29));
         }
 
             public static /* synthetic */ void lambda$onCreateSearchArray$1(BaseFragment baseFragment, Theme.ResourcesProvider resourcesProvider) {

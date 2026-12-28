@@ -166,12 +166,6 @@ public class FilterCreateActivity extends BaseFragment {
             }
         } else if (item.viewType == VIEW_TYPE_CREATE_LINK || item.viewType == VIEW_TYPE_BUTTON && item.iconResId == R.drawable.msg2_link2) {
             onClickCreateLink(view);
-        } else if (item.viewType == VIEW_TYPE_EDIT) {
-              PollEditTextCell cell = (PollEditTextCell) view;
-              cell.getTextView().requestFocus();
-              AndroidUtilities.showKeyboard(cell.getTextView());
-              EditEmojiTextCell cell = (EditEmojiTextCell) view;
-              cell.editTextEmoji.openKeyboard();
         }
     }
     public static void i(FilterCreateActivity owner, TL_chatlists.TL_chatlists_exportedChatlistInvite response) {
