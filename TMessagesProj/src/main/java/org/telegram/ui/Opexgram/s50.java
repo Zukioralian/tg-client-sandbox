@@ -299,7 +299,7 @@ public abstract class s50 {
 
     public static Bundle j(Collection collection, q50 q50Var) {
         Bundle bundle = new Bundle(2);
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+        ArrayList<Bundle> arrayList = new ArrayList<>();
         Iterator it = collection.iterator();
         int i = 0;
         while (it.hasNext()) {
@@ -324,7 +324,7 @@ public abstract class s50 {
 
     public static Bundle l(Map map, q50 q50Var) {
         Bundle bundle = new Bundle(2);
-        ArrayList<? extends Parcelable> arrayList = new ArrayList<>();
+        ArrayList<Bundle> arrayList = new ArrayList<>();
         int i = 0;
         for (Map.Entry entry : ((Map<?, ?>) map).entrySet()) {
             Bundle bundle2 = new Bundle(2);
