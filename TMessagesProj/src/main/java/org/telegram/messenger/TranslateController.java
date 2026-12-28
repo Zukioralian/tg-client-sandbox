@@ -72,6 +72,10 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.RequestDelegate;
 
 public class TranslateController extends BaseController {
+    public static void N(TranslateController owner, int id, Utilities.Callback callback, TLRPC.TL_textWithEntities result) {
+        owner.loadingSummarizations.remove(Integer.valueOf(id));
+        callback.run(result);
+    }
     public static String H(Language language) {
         return language.displayName;
     }

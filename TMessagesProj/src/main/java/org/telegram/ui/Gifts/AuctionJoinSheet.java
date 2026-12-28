@@ -95,6 +95,9 @@ import org.telegram.ui.Gifts.GiftSheet;
 import org.telegram.ui.Opexgram.nb;
 
 public class AuctionJoinSheet extends BottomSheetWithRecyclerListView implements GiftAuctionController.OnAuctionUpdateListener {
+    public static void x0(View view, Runnable action) {
+        action.run();
+    }
     private final TL_stars.StarGift starGift;
     private final long giftId;
     private final LinearLayout linearLayout;

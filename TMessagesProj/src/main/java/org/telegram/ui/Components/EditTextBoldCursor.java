@@ -76,6 +76,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EditTextBoldCursor extends EditTextEffects {
+    public static void i(EditTextBoldCursor owner, Canvas canvas) {
+        owner.hintLayout.draw(canvas);
+    }
 
     private static Field mEditor;
     private static Field mShowCursorField;

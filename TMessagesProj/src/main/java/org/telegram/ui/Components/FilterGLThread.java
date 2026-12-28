@@ -30,6 +30,15 @@ import javax.microedition.khronos.egl.EGLSurface;
 import javax.microedition.khronos.opengles.GL10;
 
 public class FilterGLThread extends DispatchQueue {
+    public static void k(FilterGLThread owner, FilterShaders.FilterShadersDelegate delegate) {
+        owner.filterShaders.setDelegate(delegate);
+    }
+
+    public static void e(FilterGLThread owner, StoryEntry.HDRInfo info) {
+        owner.makeCurrentContext();
+        owner.setupVideoShader(info);
+        owner.filterShaders.updateHDRInfo(info);
+    }
     public static void h(FilterGLThread owner, Bitmap[] object, CountDownLatch countDownLatch) {
         GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, owner.filterShaders.getRenderFrameBuffer());
         GLES20.glFramebufferTexture2D(GLES20.GL_FRAMEBUFFER, GLES20.GL_COLOR_ATTACHMENT0, GLES20.GL_TEXTURE_2D, owner.filterShaders.getRenderTexture(owner.blurred ? 0 : 1), 0);

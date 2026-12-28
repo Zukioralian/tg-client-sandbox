@@ -81,6 +81,9 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class BoostDialogs {
+    public static void k(Utilities.Callback callback, TLRPC.TL_premiumGiftCodeOption option, AlertDialog dialog, int which) {
+        callback.run(option);
+    }
     public static void r(AtomicBoolean accepted, Runnable action, AlertDialog dialog, int which) {
         accepted.set(true);
         action.run();

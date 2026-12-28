@@ -121,6 +121,23 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubscriber {
+    public static void B0(boolean[] sent, org.telegram.ui.Opexgram.m92 action) {
+        if (!sent[0]) {
+            sent[0] = true;
+            action.run();
+        }
+    }
+
+    public static void v0(GramWallet owner, TLRPC.Updates updates) {
+        org.telegram.messenger.MessagesController.getInstance(owner.currentAccount).processUpdates(updates, false);
+    }
+
+    public static void W(int token, GramWallet owner) {
+        owner.listeningTokens.remove(Integer.valueOf(token));
+        if (owner.listeningTokens.isEmpty()) {
+            owner.onWalletPageUpdate();
+        }
+    }
 
     public static void onSecretPhraseBackupFinished(Utilities.Callback<String> whenDone, String error2, SecretPhrase value) {
         whenDone.run(error2);

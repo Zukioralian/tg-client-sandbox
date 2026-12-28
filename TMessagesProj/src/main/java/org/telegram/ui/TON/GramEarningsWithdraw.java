@@ -61,6 +61,9 @@ import org.telegram.ui.TON.GramEarningsWithdraw;
  * alert", "… sending", "… sent · toast".
  */
 public class GramEarningsWithdraw {
+    public static void v(BaseFragment fragment) {
+        fragment.presentFragment(new WalletActivity());
+    }
 
     /** Replaces ⚙ and 💎 with the Settings and Gram icons, as in "(⚙ Settings → 💎 Money)". */
     public static CharSequence withIcons(CharSequence text) {

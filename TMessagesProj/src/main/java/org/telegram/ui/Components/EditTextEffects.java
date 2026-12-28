@@ -30,6 +30,9 @@ import java.util.List;
 import java.util.Stack;
 
 public class EditTextEffects extends EditText {
+    public static void a(EditTextEffects owner, SpoilerEffect effect, float x, float y) {
+        owner.onSpoilerClicked(effect, x, y);
+    }
     private final static int SPOILER_TIMEOUT = 10000;
 
     private List<SpoilerEffect> spoilers = new ArrayList<>();

@@ -119,6 +119,120 @@ import org.telegram.ui.Opexgram.va2;
 import java.util.Collection;
 
 public class GramWalletTonConnect {
+    public static void y(Utilities.Callback2 callback, TL_wallet.inputTonConnectOauthSession session, String error) {
+        callback.run(session, error);
+    }
+
+    public static void r0(GramWalletTonConnect owner, TLRPC.Updates updates) {
+        MessagesController.getInstance(owner.currentAccount).processUpdates(updates, false);
+    }
+
+    public static void d0(GramWalletTonConnect.ConnectRequest context, Utilities.Callback callback, String error) {
+        context.busy = false;
+        callback.run(error);
+    }
+
+    public static void R(GramWalletTonConnect owner, TL_wallet.tonConnectSession session, Utilities.Callback whenDone) {
+        owner.disconnectSessionOnUIThread(session, failure -> K(failure, whenDone));
+    }
+
+    public static void z0(GramWalletTonConnect owner, GramWalletTonConnect.ConnectRequest context, Utilities.Callback whenDone) {
+        owner.approveSessionOnUIThread(context, failure -> T(failure, whenDone));
+    }
+
+    public static void T(String failure, Utilities.Callback whenDone) {
+        log("approve session", failure);
+        whenDone.run(failure);
+    }
+
+    public static void K(String failure, Utilities.Callback whenDone) {
+        log("disconnect session", failure);
+        whenDone.run(failure);
+    }
+
+    public static void z(GramWalletTonConnect owner, GramWalletTonConnect.Pending request, Utilities.Callback callback, String error) {
+        request.busy = false;
+        if (request.onProcessed == null && owner.activeRequest == request) owner.activeRequest = null;
+        callback.run(error);
+    }
+
+    public static void L(JSONObject data, NavBottomSheet sheet, Theme.ResourcesProvider resourcesProvider, View view) {
+        if (AndroidUtilities.addToClipboard(data.optString("text"))) {
+            BulletinFactory.of(sheet.topBulletinContainer, resourcesProvider)
+                    .createCopyBulletin(LocaleController.getString(R.string.WalletSigningDataCopied)).show();
+        }
+    }
+
+    public static void A(ScrollView scroll, GramWalletTonConnect.Pending request, ButtonWithCounterView sign) {
+        if (!scroll.canScrollVertically(1)) request.previewReady = true;
+        sign.setEnabled(request.previewReady && !request.isBusy() && !request.isProcessed());
+    }
+
+    public static void n(String error, Utilities.Callback whenDone, TL_wallet.tonConnectSession session, GramWalletTonConnect owner) {
+        AndroidUtilities.runOnUIThread(() -> {
+            if (!owner.disconnecting.remove(session.id)) return;
+            if (error == null) {
+                owner.sessions.removeIf(s -> s.id == session.id);
+                owner.wallet.notifyUpdate();
+            }
+            whenDone.run(error);
+        });
+    }
+
+    public static void w0(GramWalletTonConnect owner, org.telegram.ui.Opexgram.gj finish, TL_wallet.tonConnectSession session) {
+        owner.onDisconnectReady(finish, session);
+    }
+
+    private void onDisconnectReady(Utilities.Callback<String> finish, TL_wallet.tonConnectSession session) {
+        String address = wallet.getAddress();
+        byte[] walletKey = wallet.getPublicKey();
+        byte[] publicKey = walletKey == null ? null : walletKey.clone();
+        if (address == null || publicKey == null) {
+            finish.run("Wallet is not ready");
+            return;
+        }
+        wallet.getSecretPhrase(true, false, (borrowed, secretError) ->
+                onDisconnectPhrase(finish, session, address, publicKey, borrowed, secretError));
+    }
+
+    public static void p0(GramWalletTonConnect owner, TL_wallet.tonConnectPending pending, TL_wallet.tonConnectRequest request, GramWallet.SecretPhrase phrase, String address, byte[] publicKey, org.telegram.ui.Opexgram.mb2 finishPhrase, long sessionId, int messageId) {
+        owner.decodePendingRequest(pending, request, phrase, address, publicKey, finishPhrase, sessionId, messageId);
+    }
+
+    private void decodePendingRequest(TL_wallet.tonConnectPending pending, TL_wallet.tonConnectRequest request,
+            SecretPhrase phrase, String address, byte[] publicKey, Utilities.Callback2<Pending, String> finishPhrase,
+            long sessionId, int messageId) {
+        Pending decoded = null;
+        String failure = null;
+        try {
+            decoded = new Pending(pending, request, decodeRequest(phrase, pending.session, address, publicKey,
+                    request.body, connections.getCurrentTime()), address, publicKey);
+        } catch (Exception e) { failure = exception("decode request", e); }
+        final Pending loaded = decoded;
+        final String decodeError = failure;
+        AndroidUtilities.runOnUIThread(() -> {
+            loadingRequest = false;
+            if (loaded == null) { finishPhrase.run(null, decodeError); return; }
+            if (!sameWallet(loaded) || expired(loaded)) { finishPhrase.run(null, "Request expired or wallet changed"); return; }
+            activeRequest = loaded;
+            if ("sendTransaction".equals(loaded.method) && loaded.transaction != null && MessagesController.getMainSettings(currentAccount).contains(key(sessionId, messageId) + ".transfer")) {
+                loaded.busy = true;
+                sendTransaction(loaded, phrase, result -> {
+                    loaded.busy = false;
+                    release(loaded);
+                    finishPhrase.run(null, result);
+                });
+            } else if (loaded.errorCode >= 0 || "disconnect".equals(loaded.method)) {
+                phrase.close();
+                decide(loaded, false, result -> {
+                    release(loaded);
+                    finishPhrase.run(null, result);
+                });
+            } else {
+                finishPhrase.run(loaded, null);
+            }
+        });
+    }
 
     public void onPendingLoadFailed(Utilities.Callback2<Pending, String> callback, String error) {
         loadingRequest = false;
@@ -126,10 +240,7 @@ public class GramWalletTonConnect {
     }
 
     public static void onSessionApprovalFinished(ConnectRequest context, Utilities.Callback<String> whenDone, String error) {
-        AndroidUtilities.runOnUIThread(() -> {
-                        context.busy = false;
-                        whenDone.run(error);
-                    });
+        AndroidUtilities.runOnUIThread(() -> d0(context, whenDone, error));
     }
 
 
@@ -224,17 +335,11 @@ public class GramWalletTonConnect {
     }
 
     public void approveSession(ConnectRequest context, Utilities.Callback<String> whenDone) {
-        AndroidUtilities.runOnUIThread(() -> approveSessionOnUIThread(context, failure -> {
-            log("approve session", failure);
-            whenDone.run(failure);
-        }));
+        AndroidUtilities.runOnUIThread(() -> z0(this, context, whenDone));
     }
 
     public void disconnectSession(TL_wallet.tonConnectSession session, Utilities.Callback<String /* error */> whenDone) {
-        AndroidUtilities.runOnUIThread(() -> disconnectSessionOnUIThread(session, failure -> {
-            log("disconnect session", failure);
-            whenDone.run(failure);
-        }));
+        AndroidUtilities.runOnUIThread(() -> R(this, session, whenDone));
     }
 
     private void disconnectSessionOnUIThread(TL_wallet.tonConnectSession session, Utilities.Callback<String> whenDone) {
@@ -246,29 +351,12 @@ public class GramWalletTonConnect {
             whenDone.run("A TON Connect operation is already in progress");
             return;
         }
-        Utilities.Callback<String> finish = error -> AndroidUtilities.runOnUIThread(() -> {
-            if (!disconnecting.remove(session.id)) return;
-            if (error == null) {
-                sessions.removeIf(s -> s.id == session.id);
-                wallet.notifyUpdate();
-            }
-            whenDone.run(error);
-        });
+        Utilities.Callback<String> finish = error -> n(error, whenDone, session, this);
         if (session.closed) {
             finish.run(null);
             return;
         }
-        wallet.whenReady(() -> {
-            String address = wallet.getAddress();
-            byte[] walletKey = wallet.getPublicKey();
-            byte[] publicKey = walletKey == null ? null : walletKey.clone();
-            if (address == null || publicKey == null) {
-                finish.run("Wallet is not ready");
-                return;
-            }
-            wallet.getSecretPhrase(true, false, (borrowed, secretError) ->
-                    onDisconnectPhrase(finish, session, address, publicKey, borrowed, secretError));
-        });
+        wallet.whenReady(() -> onDisconnectReady(finish, session));
     }
 
     public static void h0(GramWalletTonConnect owner, Utilities.Callback<String> finish, TL_wallet.tonConnectSession session, String address,
@@ -806,38 +894,7 @@ public class GramWalletTonConnect {
                         phrase.close();
                         callback.run(value, failure);
                     };
-                    Utilities.globalQueue.postRunnable(() -> {
-                        Pending decoded = null;
-                        String failure = null;
-                        try {
-                            decoded = new Pending(pending, request, decodeRequest(phrase, pending.session, address, publicKey,
-                                    request.body, connections.getCurrentTime()), address, publicKey);
-                        } catch (Exception e) { failure = exception("decode request", e); }
-                        final Pending loaded = decoded;
-                        final String decodeError = failure;
-                        AndroidUtilities.runOnUIThread(() -> {
-                            loadingRequest = false;
-                            if (loaded == null) { finishPhrase.run(null, decodeError); return; }
-                            if (!sameWallet(loaded) || expired(loaded)) { finishPhrase.run(null, "Request expired or wallet changed"); return; }
-                            activeRequest = loaded;
-                            if ("sendTransaction".equals(loaded.method) && loaded.transaction != null && MessagesController.getMainSettings(currentAccount).contains(key(sessionId, messageId) + ".transfer")) {
-                                loaded.busy = true;
-                                sendTransaction(loaded, phrase, result -> {
-                                    loaded.busy = false;
-                                    release(loaded);
-                                    finishPhrase.run(null, result);
-                                });
-                            } else if (loaded.errorCode >= 0 || "disconnect".equals(loaded.method)) {
-                                phrase.close();
-                                decide(loaded, false, result -> {
-                                    release(loaded);
-                                    finishPhrase.run(null, result);
-                                });
-                            } else {
-                                finishPhrase.run(loaded, null);
-                            }
-                        });
-                    });
+                    Utilities.globalQueue.postRunnable(() -> decodePendingRequest(pending, request, phrase, address, publicKey, finishPhrase, sessionId, messageId));
                 });
             });
         });
@@ -896,11 +953,7 @@ public class GramWalletTonConnect {
             callback.run("Request expired, was processed, or the wallet changed"); return;
         }
         request.busy = true;
-        Utilities.Callback<String> finish = error -> {
-            request.busy = false;
-            if (request.onProcessed == null && activeRequest == request) activeRequest = null;
-            callback.run(error);
-        };
+        Utilities.Callback<String> finish = error -> z(this, request, callback, error);
         String saved = MessagesController.getMainSettings(currentAccount).getString(key(request.session.id, request.messageId), null);
         if (saved != null) {
             retryResponse(request.session.id, request.messageId, saved, finish);
@@ -1561,12 +1614,7 @@ public class GramWalletTonConnect {
         }
         card.addView(content, LayoutHelper.createLinear(-1, -2));
         if (text) {
-            content.setOnClickListener(v -> {
-                if (AndroidUtilities.addToClipboard(data.optString("text"))) {
-                    BulletinFactory.of(sheet.topBulletinContainer, resourcesProvider)
-                            .createCopyBulletin(LocaleController.getString(R.string.WalletSigningDataCopied)).show();
-                }
-            });
+            content.setOnClickListener(v -> L(data, sheet, resourcesProvider, v));
         }
         ScrollView scroll = new ScrollView(context) {
             @Override protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
@@ -1601,10 +1649,7 @@ public class GramWalletTonConnect {
         sheet.setDelegate(new BottomSheet.BottomSheetDelegate() {
             @Override public boolean canDismiss() { return !request.isBusy(); }
         });
-        Runnable updateRead = () -> {
-            if (!scroll.canScrollVertically(1)) request.previewReady = true;
-            sign.setEnabled(request.previewReady && !request.isBusy() && !request.isProcessed());
-        };
+        Runnable updateRead = () -> A(scroll, request, sign);
         scroll.getViewTreeObserver().addOnScrollChangedListener(updateRead::run);
         scroll.getViewTreeObserver().addOnGlobalLayoutListener(updateRead::run);
         Utilities.Callback<Boolean> decide = declined -> {

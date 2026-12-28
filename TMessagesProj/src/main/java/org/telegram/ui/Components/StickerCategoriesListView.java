@@ -50,6 +50,9 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class StickerCategoriesListView extends RecyclerListView implements Theme.Colorable {
+    public static void i0(StickerCategoriesListView owner, int dx) {
+        owner.onScrolled(dx, 0);
+    }
 
     @IntDef({
         CategoriesType.DEFAULT,

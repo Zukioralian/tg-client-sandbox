@@ -284,6 +284,9 @@ import org.telegram.messenger.R.id;
 import org.telegram.messenger.R.string;
 
 public class ChatAttachAlert extends AttachSheetDialog implements NotificationCenter.NotificationCenterDelegate, BottomSheet.BottomSheetDelegateInterface, FactorAnimator.Target {
+    public static void P(ChatAttachAlert owner, DialogInterface dialog) {
+        owner.onDismissPromptCancelled();
+    }
 
     public static final int LAYOUT_TYPE_PHOTO = 1;
     public static final int LAYOUT_TYPE_MUSIC = 3;

@@ -241,6 +241,13 @@ import org.telegram.messenger.R.style;
 import org.telegram.ui.Opexgram.ha;
 
 public class AlertsCreator {
+    public static void j0(org.telegram.ui.Opexgram.v8 action, Object[] args) {
+        action.run();
+    }
+
+    public static void t0(long minDate, NumberPicker day, NumberPicker month, NumberPicker year, NumberPicker picker, int oldValue, int newValue) {
+        checkCalendarDate(minDate, day, month, year);
+    }
     public static void v1(boolean[] checked, int index, View view) {
         CheckBoxCell cell = (CheckBoxCell) view;
         boolean value = !checked[index];

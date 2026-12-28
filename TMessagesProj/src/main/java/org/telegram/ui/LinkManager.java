@@ -103,6 +103,9 @@ import org.telegram.messenger.R.string;
 import org.telegram.ui.Opexgram.vv2;
 
 public class LinkManager {
+    public static void l(LinkManager owner, String dappClientId, String traceId, String returnTo, int attempt) {
+        owner.requestTonConnectTransaction(dappClientId, traceId, returnTo, attempt + 1);
+    }
     public static void u(LinkManager owner, TLObject response, TLRPC.TL_error error) {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.ct2(owner, response, (byte) 10));
     }

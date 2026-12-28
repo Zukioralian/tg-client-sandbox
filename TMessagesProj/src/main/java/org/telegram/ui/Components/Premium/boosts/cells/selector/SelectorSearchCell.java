@@ -54,6 +54,9 @@ import java.util.List;
 
 @SuppressLint("ViewConstructor")
 public class SelectorSearchCell extends ScrollView implements Theme.Colorable {
+    public static void a(SelectorSearchCell owner, HashSet ids, Runnable afterDelete, View view) {
+        owner.onDeleteSpanClicked(view, ids, afterDelete);
+    }
 
     private final Theme.ResourcesProvider resourcesProvider;
     private EditTextBoldCursor editText;

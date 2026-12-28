@@ -110,6 +110,9 @@ import org.telegram.messenger.R.string;
  * (bot commands, a reply's media timestamps, a link to a message of the same chat, URL login) is left out.
  */
 public class NewsLinks {
+    public static void r(NewsLinks owner, TLRPC.User[] users) {
+        owner.fragment.presentFragment(org.telegram.ui.ProfileActivity.of(users[0].id));
+    }
     public static void y(NewsLinks links, TLRPC.User user) {
         links.fragment.presentFragment(ChatActivity.of(user.id));
     }

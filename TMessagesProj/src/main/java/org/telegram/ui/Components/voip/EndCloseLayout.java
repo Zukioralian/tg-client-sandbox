@@ -35,6 +35,9 @@ import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.LayoutHelper;
 
 public class EndCloseLayout extends FrameLayout {
+    public static void a(EndCloseLayout owner, View.OnClickListener listener) {
+        owner.endCloseView.setOnClickListener(listener);
+    }
     private final EndCloseView endCloseView;
     private final TransitionSet transitionSet;
     private boolean isClosedState = false;

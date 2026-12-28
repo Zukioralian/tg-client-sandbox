@@ -224,6 +224,14 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class WalletActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void Q0(View view, Runnable action) {
+        action.run();
+    }
+
+    public static void p(GramWallet wallet, TL_wallet.currencyRate rate, ItemOptions options, View view) {
+        wallet.currencies.setCurrency(rate.currency);
+        options.dismiss();
+    }
 
     private static final int TAB_TRANSACTIONS = 0;
     private static final int TAB_COLLECTIBLES = 1;

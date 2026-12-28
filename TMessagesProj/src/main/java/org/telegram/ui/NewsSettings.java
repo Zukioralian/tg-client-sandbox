@@ -45,6 +45,9 @@ import org.telegram.ui.Components.TranslateAlert2;
  * NotificationCenter.newsSettingsUpdated follows a server answer that changed the cache. UI thread.
  */
 public class NewsSettings {
+    public static void c(int account, TL_feed.FeedSettings settings) {
+        apply(account, settings);
+    }
 
     /** Added's sources card: none, the archive question, the folders question. */
     public static final int CARD_NONE = 0, CARD_ARCHIVE = 1, CARD_FOLDERS = 2;

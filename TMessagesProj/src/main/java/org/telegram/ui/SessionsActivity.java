@@ -122,6 +122,13 @@ import org.telegram.ui.SessionBottomSheet;
 import org.telegram.ui.SessionsActivity;
 
 public class SessionsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void C(SessionsActivity owner, int index) {
+        owner.bots.remove(index);
+        owner.updateRows();
+        if (owner.listAdapter != null) {
+            owner.listAdapter.notifyDataSetChanged();
+        }
+    }
     public static void z(SessionsActivity activity) {
         BusinessChatbotController.getInstance(activity.currentAccount).invalidate(true);
     }

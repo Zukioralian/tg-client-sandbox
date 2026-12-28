@@ -67,6 +67,10 @@ import java.util.Locale;
  * sends withdraw_all since the position keeps growing; the burn's fee comes from the balance.
  */
 public class WalletStakeFragment extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static boolean k(WalletStakeFragment owner) {
+        owner.updateCenterGeometry();
+        return true;
+    }
 
     private final boolean unstake;
 

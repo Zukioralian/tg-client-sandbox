@@ -39,6 +39,9 @@ import org.telegram.ui.Opexgram.wv4;
 import org.telegram.messenger.Utilities;
 
 public class SavedMessagesController {
+    public static void q(ArrayList dialogs, SavedMessagesController owner, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.oh4(owner, response, dialogs, error, (byte) 25));
+    }
 
     public void saveDialogsCache(MessagesStorage messagesStorage, ArrayList<SavedDialog> dialogsToSave) {
         SQLiteDatabase db = messagesStorage.getDatabase();

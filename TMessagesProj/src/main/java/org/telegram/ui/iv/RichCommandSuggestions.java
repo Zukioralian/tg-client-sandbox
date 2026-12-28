@@ -17,6 +17,10 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.iv.RichCommand;
 
 public class RichCommandSuggestions {
+    public static void a(RichCommandSuggestions owner, RichTextCell cell, RichCommand command, View view) {
+        owner.hide();
+        cell.selectCommand(command);
+    }
 
     // Builds the popup menu anchored correctly for the host: a fragment-based ItemOptions for the
     // full editor, or an alert-container-based one for the attach sheet (so it isn't drawn behind it).

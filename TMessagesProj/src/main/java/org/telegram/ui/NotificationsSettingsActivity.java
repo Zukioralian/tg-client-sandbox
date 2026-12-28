@@ -86,6 +86,10 @@ import org.telegram.ui.Opexgram.pi1;
 import org.telegram.ui.ActionBar.INavigationLayout;
 
 public class NotificationsSettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void f(NotificationsSettingsActivity owner, int position) {
+        owner.updateVibrate = true;
+        owner.adapter.notifyItemChanged(position);
+    }
 
     public void onNotificationSettingsReset() {
         getMessagesController().enableJoined = true;

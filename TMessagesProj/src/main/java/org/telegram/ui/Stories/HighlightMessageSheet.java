@@ -39,6 +39,10 @@ import java.util.Arrays;
 import java.util.stream.Collectors;
 
 public class HighlightMessageSheet {
+    public static void b(Utilities.Callback callback, long[] value, BottomSheet sheet, android.view.View view) {
+        callback.run(value[0]);
+        sheet.dismiss();
+    }
 
     public static int TIER_PERIOD = 0;
     public static int TIER_LENGTH = 1;

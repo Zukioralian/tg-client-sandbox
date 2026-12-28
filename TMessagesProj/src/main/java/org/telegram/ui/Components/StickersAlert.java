@@ -161,6 +161,13 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class StickersAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
+    public static void F0(MediaDataController controller, TLObject response, TLRPC.TL_error error, StickersAlert owner) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.js5(owner, (Object) error, response, controller, (byte) 16));
+    }
+
+    public static void B0(TLObject response, TLRPC.TL_error error, TLRPC.TL_messages_getAttachedStickers request, StickersAlert owner) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.js5(owner, (Object) error, response, request, (byte) 15));
+    }
 
     public final static boolean DISABLE_STICKER_EDITOR = false;
     public final static int STICKERS_MAX_COUNT = 120;

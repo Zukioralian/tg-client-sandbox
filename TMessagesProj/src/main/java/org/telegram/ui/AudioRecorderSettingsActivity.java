@@ -28,6 +28,9 @@ import org.telegram.utils.settings.SharedSettings;
 
 /** Configures the second-generation voice-message recorder. */
 public class AudioRecorderSettingsActivity extends BaseFragment {
+    public static void f(AudioRecorderSettingsActivity owner, View view, int position) {
+        owner.onRowClicked(position);
+    }
     private static final int TYPE_HEADER = 0;
     private static final int TYPE_CHECK = 1;
     private static final int TYPE_VALUE = 2;

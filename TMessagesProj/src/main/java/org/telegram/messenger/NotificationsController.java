@@ -408,44 +408,7 @@ public class NotificationsController extends BaseController implements Notificat
 
     // Wallet requests are local notifications, never synthetic chat messages or stored FCM messages.
     public void showTonConnectNotification(String dapp, long time) {
-        notificationsQueue.postRunnable(() -> {
-            if (!getUserConfig().isClientActivated()
-                    || !SharedConfig.showNotificationsForAllAccounts && currentAccount != UserConfig.selectedAccount) {
-                return;
-            }
-            try {
-                String channelId = "wallet_tonconnect_" + currentAccount;
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    systemNotificationManager.createNotificationChannel(new NotificationChannel(
-                            channelId, "TON Connect", NotificationManager.IMPORTANCE_DEFAULT));
-                }
-                boolean hidePreview = AndroidUtilities.needShowPasscode() || SharedConfig.isWaitingForPasscodeEnter
-                        || !getAccountInstance().getNotificationsSettings().getBoolean("EnablePreviewAll", true);
-                String message = TextUtils.isEmpty(dapp) || hidePreview
-                        ? LocaleController.getString(R.string.NotificationWalletTonConnectRequest)
-                        : LocaleController.formatString(R.string.NotificationWalletTonConnectRequestDapp, dapp);
-                Intent intent = new Intent(ApplicationLoader.applicationContext, LaunchActivity.class);
-                intent.setAction(Intent.ACTION_VIEW);
-                intent.setData(Uri.parse("tg://resolve?domain=sendgrams"));
-                intent.putExtra("currentAccount", currentAccount);
-                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                PendingIntent contentIntent = PendingIntent.getActivity(ApplicationLoader.applicationContext,
-                        currentAccount, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                NotificationCompat.Builder builder = new NotificationCompat.Builder(ApplicationLoader.applicationContext, channelId)
-                        .setSmallIcon(R.drawable.notification)
-                        .setContentTitle(LocaleController.getString(R.string.AppName))
-                        .setContentText(message)
-                        .setStyle(new NotificationCompat.BigTextStyle().bigText(message))
-                        .setCategory(NotificationCompat.CATEGORY_EVENT)
-                        .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
-                        .setWhen(time)
-                        .setAutoCancel(true)
-                        .setContentIntent(contentIntent);
-                notificationManager.notify("wallet_tonconnect", currentAccount, builder.build());
-            } catch (Exception e) {
-                FileLog.e(e);
-            }
-        });
+        notificationsQueue.postRunnable(new dt3(this, dapp, time, (byte) 9));
     }
 
     private String getGramTransferNotification(MessageObject messageObject, String name) {
@@ -6731,40 +6694,42 @@ public class NotificationsController extends BaseController implements Notificat
         }
     }
 
-        public void lambda$showTonConnectNotification$2(String str, long j) {
-        if (getUserConfig().isClientActivated()) {
-            if (SharedConfig.showNotificationsForAllAccounts || this.currentAccount == UserConfig.selectedAccount) {
-                try {
-                    String str2 = "wallet_tonconnect_" + this.currentAccount;
-                    if (Build.VERSION.SDK_INT >= 26) {
-                        NotificationManager notificationManager2 = systemNotificationManager;
-                        gd.g();
-                        notificationManager2.createNotificationChannel(new NotificationChannel(str2, "TON Connect", 3));
-                    }
-                    String string = (TextUtils.isEmpty(str) || (AndroidUtilities.needShowPasscode() || SharedConfig.isWaitingForPasscodeEnter || !getAccountInstance().getNotificationsSettings().getBoolean("EnablePreviewAll", true))) ? LocaleController.getString(R.string.NotificationWalletTonConnectRequest) : LocaleController.formatString(R.string.NotificationWalletTonConnectRequestDapp, str);
-                    Intent intent = new Intent(ApplicationLoader.applicationContext, (Class<?>) LaunchActivity.class);
-                    intent.setAction("android.intent.action.VIEW");
-                    intent.setData(Uri.parse("tg://resolve?domain=sendgrams"));
-                    intent.putExtra("currentAccount", this.currentAccount);
-                    intent.addFlags(67108864);
-                    PendingIntent activity = PendingIntent.getActivity(ApplicationLoader.applicationContext, this.currentAccount, intent, 201326592);
-                    j24 j24Var = new j24(ApplicationLoader.applicationContext, str2);
-                    j24Var.F.icon = R.drawable.notification;
-                    j24Var.e = j24.c(LocaleController.getString(R.string.AppName));
-                    j24Var.f = j24.c(string);
-                    e24 e24Var = new e24((byte) 0);
-                    e24Var.f = j24.c(string);
-                    j24Var.j(e24Var);
-                    j24Var.u = "event";
-                    j24Var.x = 0;
-                    j24Var.F.when = j;
-                    j24Var.f(16, true);
-                    j24Var.g = activity;
-                    notificationManager.notify("wallet_tonconnect", this.currentAccount, j24Var.b());
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
+    public static void R(NotificationsController owner, String dapp, long time) {
+        if (!owner.getUserConfig().isClientActivated()
+                || !SharedConfig.showNotificationsForAllAccounts && owner.currentAccount != UserConfig.selectedAccount) {
+            return;
+        }
+        try {
+            String channelId = "wallet_tonconnect_" + owner.currentAccount;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                systemNotificationManager.createNotificationChannel(new NotificationChannel(
+                        channelId, "TON Connect", NotificationManager.IMPORTANCE_DEFAULT));
             }
+            boolean hidePreview = AndroidUtilities.needShowPasscode() || SharedConfig.isWaitingForPasscodeEnter
+                    || !owner.getAccountInstance().getNotificationsSettings().getBoolean("EnablePreviewAll", true);
+            String message = TextUtils.isEmpty(dapp) || hidePreview
+                    ? LocaleController.getString(R.string.NotificationWalletTonConnectRequest)
+                    : LocaleController.formatString(R.string.NotificationWalletTonConnectRequestDapp, dapp);
+            Intent intent = new Intent(ApplicationLoader.applicationContext, LaunchActivity.class);
+            intent.setAction(Intent.ACTION_VIEW);
+            intent.setData(Uri.parse("tg://resolve?domain=sendgrams"));
+            intent.putExtra("currentAccount", owner.currentAccount);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            PendingIntent contentIntent = PendingIntent.getActivity(ApplicationLoader.applicationContext,
+                    owner.currentAccount, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            NotificationCompat.Builder builder = new NotificationCompat.Builder(ApplicationLoader.applicationContext, channelId)
+                    .setSmallIcon(R.drawable.notification)
+                    .setContentTitle(LocaleController.getString(R.string.AppName))
+                    .setContentText(message)
+                    .setStyle(new NotificationCompat.BigTextStyle().bigText(message))
+                    .setCategory(NotificationCompat.CATEGORY_EVENT)
+                    .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+                    .setWhen(time)
+                    .setAutoCancel(true)
+                    .setContentIntent(contentIntent);
+            notificationManager.notify("wallet_tonconnect", owner.currentAccount, builder.build());
+        } catch (Exception e) {
+            FileLog.e(e);
         }
     }
 

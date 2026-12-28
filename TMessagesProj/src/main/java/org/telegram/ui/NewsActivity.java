@@ -189,6 +189,9 @@ import org.telegram.ui.Opexgram.pn;
 import org.telegram.ui.Opexgram.rh0;
 
 public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFragmentDelegate, NotificationCenter.NotificationCenterDelegate, WindowAnimatedInsetsProvider.Listener {
+    public static void b0(NewsActivity owner, int page, View view) {
+        owner.onNewPostsPillClick(page);
+    }
 
     private GlassSourceColor saveInterestsBlurSource;
 

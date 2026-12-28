@@ -26,6 +26,9 @@ import org.telegram.tgnet.TLObject;
  * The owner of a bot invites users to a new private chat with it (messages.inviteUsersToBot).
  */
 public class BotInvite {
+    public static void a(int account, TLRPC.User bot, ArrayList users) {
+        invite(account, bot, users);
+    }
 
     public static final int MAX_USERS = 10;
 

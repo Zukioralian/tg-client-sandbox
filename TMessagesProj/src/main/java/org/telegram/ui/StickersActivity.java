@@ -120,6 +120,9 @@ import org.telegram.ui.StickersActivity;
 import org.telegram.ui.Opexgram.p66;
 
 public class StickersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void s(StickersActivity owner, StickerSetCell cell) {
+        owner.toggleSelected(cell);
+    }
 
     private static final int MENU_ARCHIVE = 0;
     private static final int MENU_DELETE = 1;

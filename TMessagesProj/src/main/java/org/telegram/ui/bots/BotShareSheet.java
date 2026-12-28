@@ -83,6 +83,9 @@ import org.telegram.ui.Opexgram.j10;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 
 public class BotShareSheet extends BottomSheetWithRecyclerListView {
+    public static void u0(HttpGetFileTask task, android.content.DialogInterface dialog) {
+        task.cancel(true);
+    }
 
     private final int currentAccount;
     private final long botId;

@@ -162,6 +162,21 @@ import org.telegram.messenger.R.string;
 import org.telegram.ui.Opexgram.y16;
 
 public class StarsController {
+    public static void S(StarsController owner, int requestId) {
+        org.telegram.tgnet.ConnectionsManager.getInstance(owner.currentAccount).cancelRequest(requestId, true);
+    }
+
+    public static void b0(StarsController owner, int index, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.b25(owner, index, response, (byte) 14));
+    }
+
+    public static void f(StarsController owner, Runnable done, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.fl5(owner, response, done, (byte) 18));
+    }
+
+    public static void r(Utilities.Callback callback, TLObject response, TLRPC.TL_error error, StarsController owner) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.js5(owner, response, error, callback, (byte) 10));
+    }
 
     /** Bulletin.TimerView remembering its color, so that a ThemeBind binding can follow theme changes */
     private static class ThemedTimerView extends Bulletin.TimerView {

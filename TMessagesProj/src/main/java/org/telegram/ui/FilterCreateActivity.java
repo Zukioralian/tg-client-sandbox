@@ -135,6 +135,9 @@ import org.telegram.ui.Opexgram.nb;
 import org.telegram.ui.Opexgram.v9;
 
 public class FilterCreateActivity extends BaseFragment {
+    public static void i(FilterCreateActivity owner, TL_chatlists.TL_chatlists_exportedChatlistInvite response) {
+        owner.onEdit(response.invite);
+    }
 
     private RecyclerListView listView;
     private ListAdapter adapter;

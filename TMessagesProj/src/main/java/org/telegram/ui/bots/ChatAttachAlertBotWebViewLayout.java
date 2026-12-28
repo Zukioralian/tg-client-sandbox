@@ -91,6 +91,9 @@ import org.telegram.ui.bots.ChatAttachAlertBotWebViewLayout;
 import org.telegram.ui.Opexgram.v9;
 
 public class ChatAttachAlertBotWebViewLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
+    public static void d(ChatAttachAlertBotWebViewLayout owner, int index, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.a4(owner, response, index, (byte) 11));
+    }
     public static void l(ChatAttachAlertBotWebViewLayout owner, TLObject response, TLRPC.TL_error error) {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.tk0(owner, error, (byte) 2));
     }

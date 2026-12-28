@@ -84,7 +84,7 @@ public final /* synthetic */ class dt3 implements Runnable {
                 NativeInstance.e((NativeInstance) obj2, j, (int[]) obj);
                 break;
             case 9:
-                ((NotificationsController) obj2).lambda$showTonConnectNotification$2((String) obj, j);
+                NotificationsController.R((NotificationsController) obj2, (String) obj, j);
                 break;
             case 10:
                 NotificationsController.x(((NotificationsController) obj2), j, (Consumer) obj);

@@ -19,6 +19,10 @@ import java.util.HashSet;
 import java.util.Locale;
 
 public class UnconfirmedAuthController {
+    public static void f(boolean[] results, int index, Runnable done, Boolean value) {
+        results[index] = value;
+        done.run();
+    }
 
     private final int currentAccount;
 

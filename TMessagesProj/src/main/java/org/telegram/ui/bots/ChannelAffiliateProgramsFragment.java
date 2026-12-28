@@ -108,6 +108,9 @@ import org.telegram.ui.bots.ChannelAffiliateProgramsFragment;
 import org.telegram.ui.Opexgram.nd;
 
 public class ChannelAffiliateProgramsFragment extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
+    public static void R(ChannelAffiliateProgramsFragment owner, TL_payments.connectedBotStarRef ref) {
+        owner.presentFragment(org.telegram.ui.ChatActivity.of(ref.bot_id));
+    }
     public static void V(ChannelAffiliateProgramsFragment fragment, TLRPC.User user) {
         fragment.getMessagesController().openApp(user, fragment.getClassGuid());
     }

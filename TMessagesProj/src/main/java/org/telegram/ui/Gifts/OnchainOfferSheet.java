@@ -53,6 +53,9 @@ import org.telegram.ui.Wallet.WalletActivity;
  * Duration), the wallet's balance pill above it.
  */
 public class OnchainOfferSheet extends BottomSheet {
+    public static void o0(OnchainOfferSheet owner, int duration) {
+        owner.setDuration(duration);
+    }
 
     private static final int[] DURATIONS = { 21600, 43200, 86400, 129600, 172800, 259200 };
     private static final int DEFAULT_DURATION = 172800;

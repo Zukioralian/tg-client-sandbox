@@ -158,6 +158,9 @@ import org.telegram.ui.Gifts.GiftSheet;
 import org.telegram.ui.Gifts.ProfileGiftsContainer;
 
 public class ProfileGiftsContainer extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+    public static void f(ProfileGiftsContainer owner, BaseFragment fragment, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.wv4(owner, error, fragment, (byte) 7));
+    }
     public static void d(StarsController.GiftsList list, int flag, Runnable update, View view) {
         list.toggleTypeIncludeFlag(flag);
         update.run();

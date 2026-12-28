@@ -42,6 +42,9 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 import java.util.ArrayList;
 
 public class EnableTopicsActivity extends BaseFragment {
+    public static void f(EnableTopicsActivity owner, UItem item, View view, int position, float x, float y) {
+        owner.onItemClick(item, view, position, x, y);
+    }
 
     private long dialogId;
     private TLRPC.Chat currentChat;

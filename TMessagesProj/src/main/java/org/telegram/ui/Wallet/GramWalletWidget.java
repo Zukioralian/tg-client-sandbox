@@ -71,6 +71,9 @@ import org.telegram.ui.Wallet.NavBottomSheet;
  * answer, never the signed message. UI thread.
  */
 public final class GramWalletWidget {
+    public static void q(int account, org.telegram.ui.Opexgram.pb2 observer) {
+        NotificationCenter.getInstance(account).removeObserver(observer, NotificationCenter.walletUpdate);
+    }
 
     /** Where the call came from: the widget's message. Exactly one of these is called, once. */
     public interface Delegate {

@@ -24,6 +24,9 @@ import org.telegram.tgnet.tl.TL_wallet;
  * polled until it changes instead of being updated by the client.
  */
 public class GramWalletStaking {
+    public static void h(GramWalletStaking owner, TL_wallet.walletStakingInfo info) {
+        owner.pollAfterSend(info);
+    }
 
     public void onStakingPreparationFailed(Utilities.Callback<String> sent, String error) {
         preparing = false;

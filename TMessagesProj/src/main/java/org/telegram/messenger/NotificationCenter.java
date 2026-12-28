@@ -46,6 +46,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Cells.FeedPinchArt;
 
 public class NotificationCenter {
+    public static void a(NotificationCenter owner, View view, View.OnAttachStateChangeListener listener, org.telegram.ui.Opexgram.w14 observer, int id) {
+        view.removeOnAttachStateChangeListener(listener);
+        owner.removeObserver(observer, id);
+    }
     public static void d(int expectedId, Utilities.Callback callback, int id, int account, Object[] args) {
         if (id == expectedId) {
             callback.run(args);

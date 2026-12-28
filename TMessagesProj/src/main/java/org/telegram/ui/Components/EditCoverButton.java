@@ -29,6 +29,9 @@ import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
 
 @SuppressLint("ViewConstructor")
 public class EditCoverButton extends View {
+    public static void a(EditCoverButton owner, Bitmap bitmap) {
+        owner.setImage(bitmap);
+    }
 
     private final Text text;
     private final Drawable arrowDrawable;

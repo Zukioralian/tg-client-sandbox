@@ -443,6 +443,9 @@ import org.telegram.ui.Opexgram.zi;
 @SuppressWarnings("unchecked")
 @OptIn(markerClass = UnstableApi.class)
 public class PhotoViewer implements NotificationCenter.NotificationCenterDelegate, GestureDetector2.OnGestureListener, GestureDetector2.OnDoubleTapListener, FactorAnimator.Target {
+    public static void U(PhotoViewer owner, int count) {
+        owner.redraw(count + 1);
+    }
     public static boolean v0(PhotoViewer viewer) {
         return viewer.currentEditMode == 0 && viewer.animationInProgress == 0;
     }

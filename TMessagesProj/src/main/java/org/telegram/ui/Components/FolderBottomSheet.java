@@ -103,6 +103,11 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
+    public static void E0(FolderBottomSheet owner, Utilities.Callback callback, int index, Boolean success) {
+        owner.success = success;
+        owner.dismiss();
+        callback.run(index);
+    }
     public static void m0(ArrayList inputPeers, BaseFragment fragment, FolderBottomSheet owner) {
         owner.reqId = -1;
         BulletinFactory.of(fragment)

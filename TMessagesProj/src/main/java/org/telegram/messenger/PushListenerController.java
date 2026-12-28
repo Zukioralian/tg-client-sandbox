@@ -46,6 +46,9 @@ import org.telegram.ui.Opexgram.yz4;
 
 @Keep
 public class PushListenerController {
+    public static void f(int account, TLRPC.TL_updates updates) {
+        org.telegram.messenger.MessagesController.getInstance(account).processUpdates(updates, false);
+    }
     public static final int PUSH_TYPE_FIREBASE = 2,
         PUSH_TYPE_HUAWEI = 13;
 

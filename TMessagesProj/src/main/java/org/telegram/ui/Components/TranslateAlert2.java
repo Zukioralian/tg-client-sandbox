@@ -108,6 +108,9 @@ import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.TranslateAlert2;
 
 public class TranslateAlert2 extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
+    public static void l0(TLObject response, TLRPC.TL_error error, TLRPC.TL_textWithEntities text, TranslateAlert2 owner) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.js5(owner, (Object) error, response, text, (byte) 24));
+    }
 
     private Integer reqId;
     private CharSequence reqText;

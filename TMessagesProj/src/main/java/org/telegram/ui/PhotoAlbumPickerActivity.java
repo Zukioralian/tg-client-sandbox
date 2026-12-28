@@ -91,6 +91,9 @@ import org.telegram.ui.Components.EditTextCaption;
 import org.telegram.ui.PhotoPickerActivity;
 
 public class PhotoAlbumPickerActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void i(PhotoAlbumPickerActivity picker, GallerySnapshot current, int[] indices) {
+        onGalleryUpdate(picker, current, indices);
+    }
 
     public interface PhotoAlbumPickerActivityDelegate {
         void didSelectPhotos(ArrayList<SendMessagesHelper.SendingMediaInfo> photos, boolean notify, int scheduleDate);
