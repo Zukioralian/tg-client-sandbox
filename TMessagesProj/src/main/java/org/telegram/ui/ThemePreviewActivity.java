@@ -192,6 +192,9 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.WallpapersListActivity;
 
 public class ThemePreviewActivity extends BaseFragment implements DownloadController.FileDownloadProgressListener, NotificationCenter.NotificationCenterDelegate {
+    public static boolean L(View view, MotionEvent event) {
+        return true;
+    }
 
     public final ThemeDelegate themeDelegate = new ThemeDelegate() {
         @Override

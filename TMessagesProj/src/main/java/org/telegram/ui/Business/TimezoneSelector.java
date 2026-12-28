@@ -44,6 +44,9 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 import java.util.ArrayList;
 
 public class TimezoneSelector extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void f(TimezoneSelector selector, UItem item, View view, int position, float x, float y) {
+        selector.onClick(item, view, position, x, y);
+    }
 
     private ActionBarMenuItem searchItem;
     private UniversalRecyclerView listView;

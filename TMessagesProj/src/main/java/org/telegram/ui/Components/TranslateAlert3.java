@@ -82,6 +82,10 @@ import org.telegram.ui.Components.TranslateAlert3;
 import org.telegram.ui.Components.UItem;
 
 public class TranslateAlert3 extends BottomSheetWithRecyclerListView {
+    public static void A0(TranslateAlert3 alert, String language) {
+        alert.from_lang = language;
+        alert.adapter.update(true);
+    }
 
     private ImageView closeView;
 

@@ -89,6 +89,9 @@ import org.telegram.ui.Components.UniversalRecyclerView;
 import org.telegram.ui.Opexgram.nt;
 
 public class BusinessLinksActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void i(BusinessLinksActivity activity, TL_account.TL_businessChatLink link, AlertDialog dialog, int which) {
+        BusinessLinksController.getInstance(activity.currentAccount).deleteLinkUndoable(activity, link.link);
+    }
 
     private final static int BUTTON_ADD = 1;
 

@@ -241,6 +241,13 @@ import org.telegram.ui.Opexgram.vz;
 import org.telegram.ui.Opexgram.er3;
 
 public class MessagesController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
+    public static Long t4(String value) {
+        return Utilities.tryParseLong(value, 0L);
+    }
+
+    public static String F6(Long value) {
+        return String.valueOf(value);
+    }
 
     public void applyChatAboutUpdate(TLRPC.ChatFull info, String about) {
         info.about = about;

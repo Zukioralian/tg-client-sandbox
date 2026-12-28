@@ -105,6 +105,9 @@ import org.telegram.ui.Opexgram.vy4;
 import org.telegram.ui.Opexgram.w80;
 
 public class ActionBarLayout extends FrameLayout implements INavigationLayout, FloatingDebugProvider {
+    public static void c(org.telegram.ui.Opexgram.n4 action) {
+        AndroidUtilities.runOnUIThread(action);
+    }
 
     public org.telegram.ui.Opexgram.l77 onApplyWindowInsetsCompat(View view, org.telegram.ui.Opexgram.l77 insets) {
         onApplyWindowInsets(view, WindowInsetsCompat.toWindowInsetsCompat(insets.g(), view));

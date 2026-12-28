@@ -691,6 +691,18 @@ public class ChatActivity extends BaseFragment implements
         InstantCameraViewBase.Delegate,
         FactorAnimator.Target
 {
+    public static void F7(Utilities.Callback callback) {
+        callback.run(null);
+    }
+
+    public static void q(ChatActivity activity, GlassEngine engine) {
+        engine.invalidate();
+        activity.invalidateMessagesVisiblePart();
+    }
+
+    public static void m6(ChatActivity activity, View cell, TLRPC.ReactionCount reaction, View view) {
+        activity.pressedReaction(cell, reaction, 0f, 0f);
+    }
     private final static boolean PULL_DOWN_BACK_FRAGMENT = false;
     private final static boolean DISABLE_PROGRESS_VIEW = true;
     private final static int SKELETON_DISAPPEAR_MS = 200;

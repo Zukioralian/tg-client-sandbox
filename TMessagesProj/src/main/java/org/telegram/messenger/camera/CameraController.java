@@ -63,6 +63,9 @@ import java.io.Serializable;
 import org.telegram.messenger.camera.CameraController;
 
 public class CameraController implements MediaRecorder.OnInfoListener {
+    public static void a(CameraController controller, Runnable callback) {
+        controller.initCamera(callback, true);
+    }
 
     private static final int CORE_POOL_SIZE = 1;
     private static final int MAX_POOL_SIZE = 1;

@@ -86,6 +86,9 @@ import org.telegram.ui.web.AddressBarList;
 import org.telegram.ui.web.BrowserHistory;
 
 public class AddressBarList extends FrameLayout {
+    public static void j(AddressBarList bar) {
+        bar.listView.adapter.update(true);
+    }
 
     public static final int MAX_RECENTS = 20;
     public final int currentAccount = UserConfig.selectedAccount;

@@ -72,6 +72,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.RequestDelegate;
 
 public class TranslateController extends BaseController {
+    public static String H(Language language) {
+        return language.displayName;
+    }
 
     public static final String UNKNOWN_LANGUAGE = "und";
 

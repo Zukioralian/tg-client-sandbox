@@ -67,6 +67,9 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
+    public static TLRPC.TL_chatBannedRights v0(TLRPC.ChannelParticipant participant) {
+        return participant == null ? null : participant.banned_rights;
+    }
     private UniversalAdapter adapter;
 
     private ButtonWithCounterView actionButton;

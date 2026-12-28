@@ -40,6 +40,10 @@ import org.telegram.ui.Opexgram.sl;
 import android.animation.TimeInterpolator;
 
 public class AutoDeleteMessagesActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void e(AutoDeleteMessagesActivity activity, View view, AlertDialog dialog, int which) {
+        dialog.dismiss();
+        activity.selectRadioButton(view, true);
+    }
 
     private final static int ONE_DAY = 60 * 24;
     private final static int ONE_WEEK = 60 * 24 * 7;

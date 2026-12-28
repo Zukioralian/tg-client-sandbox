@@ -203,6 +203,9 @@ import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.Opexgram.ha;
 
 public class ChannelAdminLogActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void D(ChannelAdminLogActivity activity, String url, AlertDialog dialog, int which) {
+        Browser.openUrl(activity.getParentActivity(), url, true);
+    }
 
     private final @NonNull GlassSourceWrapped navbarContentSourceWallpaper;
     private final @NonNull BlurredBackgroundDrawableViewFactory navbarContentDrawableFactory;

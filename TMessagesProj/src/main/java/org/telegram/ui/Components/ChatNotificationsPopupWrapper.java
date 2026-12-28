@@ -42,6 +42,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ChatNotificationsPopupWrapper;
 
 public class ChatNotificationsPopupWrapper {
+    public static void l(ChatNotificationsPopupWrapper wrapper, long dialogId, long topicId, HashSet exceptions) {
+        wrapper.update(dialogId, topicId, exceptions);
+    }
 
     View backItem;
     ActionBarMenuSubItem soundToggle;

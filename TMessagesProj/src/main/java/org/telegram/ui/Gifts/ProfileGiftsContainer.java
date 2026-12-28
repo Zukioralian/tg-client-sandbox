@@ -158,6 +158,10 @@ import org.telegram.ui.Gifts.GiftSheet;
 import org.telegram.ui.Gifts.ProfileGiftsContainer;
 
 public class ProfileGiftsContainer extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+    public static void d(StarsController.GiftsList list, int flag, Runnable update, View view) {
+        list.toggleTypeIncludeFlag(flag);
+        update.run();
+    }
 
     public void onGiftSettingsUpdated(TLRPC.TL_error err, BaseFragment fragment) {
         checkboxRequestId = -1;

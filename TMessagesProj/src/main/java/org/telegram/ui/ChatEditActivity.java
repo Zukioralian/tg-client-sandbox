@@ -153,6 +153,9 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class ChatEditActivity extends BaseFragment implements ImageUpdater.ImageUpdaterDelegate, NotificationCenter.NotificationCenterDelegate {
+    public static boolean o0(View view, MotionEvent event) {
+        return true;
+    }
 
     private SimpleActionBarDoneButton doneButton;
 

@@ -119,6 +119,11 @@ import org.webrtc.EglBase;
 
 @SuppressLint("NewApi")
 public class CameraView extends FrameLayout implements TextureView.SurfaceTextureListener, CameraController.ICameraView, CameraController.ErrorCallback  {
+    public static void h(CameraView view, CameraGLThread thread) {
+        view.updateCameraInfoSize(0);
+        thread.reinitForNewCamera();
+        view.addToDualWait(350L);
+    }
 
     public boolean WRITE_TO_FILE_IN_BACKGROUND = false;
 

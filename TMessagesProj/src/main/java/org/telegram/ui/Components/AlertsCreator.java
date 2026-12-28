@@ -241,6 +241,10 @@ import org.telegram.messenger.R.style;
 import org.telegram.ui.Opexgram.ha;
 
 public class AlertsCreator {
+    public static void V0(ThemedCursorEditText editText) {
+        editText.requestFocus();
+        AndroidUtilities.showKeyboard(editText);
+    }
 
     public static void B(TLRPC.TL_langPackLanguage language, LaunchActivity activity, AlertDialog dialogInterface, int i) {
         String key;

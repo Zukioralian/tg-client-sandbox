@@ -128,6 +128,9 @@ import org.telegram.ui.Components.CheckBox2;
 import org.telegram.ui.Stories.LiveCommentsView;
 
 public class LiveCommentsView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+    public static void o(LiveCommentsView comments, long sendAs, TLRPC.TL_textWithEntities text, long stars) {
+        comments.send(sendAs, text, stars);
+    }
 
     public static final int MAX_MESSAGES_COUNT = 2_000;
 

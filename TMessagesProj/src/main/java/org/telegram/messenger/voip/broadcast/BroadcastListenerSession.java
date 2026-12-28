@@ -26,6 +26,16 @@ import java.util.List;
  * so the engine may be stopped right after it.
  */
 public final class BroadcastListenerSession implements BroadcastController.Host {
+    public static void d(BroadcastListenerSession session, ArrayList requests) {
+        session.hardwareVideo.setRequests(requests);
+        session.controller.setRequestedVideoChannels(requests);
+    }
+
+    public static void a(BroadcastListenerSession session, Runnable action) {
+        if (!session.isStopped()) {
+            action.run();
+        }
+    }
 
     public interface Listener {
         /** The call must rejoin, then call rejoined(). On the session's thread. */

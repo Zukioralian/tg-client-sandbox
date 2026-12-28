@@ -115,6 +115,9 @@ import org.telegram.messenger.R.string;
 import org.telegram.messenger.R.style;
 
 public class TodoItemMenu extends Dialog {
+    public static void q(TodoItemMenu menu) {
+        menu.updateTranslation();
+    }
 
     public final Context context;
     public final Theme.ResourcesProvider resourcesProvider;

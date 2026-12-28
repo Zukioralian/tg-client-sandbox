@@ -57,7 +57,7 @@ public final /* synthetic */ class a85 implements Runnable {
                 ((RecordedAudioPlayerView) obj).lambda$new$0();
                 break;
             case 5:
-                ((RecyclerListView) obj).lambda$highlightRowInternal$0();
+                RecyclerListView.o((RecyclerListView) obj);
                 break;
             case 6:
                 ResaleGiftsFragment.h((ViewGroup) obj);

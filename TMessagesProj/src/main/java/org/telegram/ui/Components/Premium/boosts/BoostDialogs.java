@@ -81,6 +81,10 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class BoostDialogs {
+    public static void r(AtomicBoolean accepted, Runnable action, AlertDialog dialog, int which) {
+        accepted.set(true);
+        action.run();
+    }
 
     public static void onGiveawayPrizeSelected(TLRPC.TL_payments_giveawayInfoResults giveawayInfo, AlertDialog dialog, int which) {
         BaseFragment fragment = LaunchActivity.getLastFragment();

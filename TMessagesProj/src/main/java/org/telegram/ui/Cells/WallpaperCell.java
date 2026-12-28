@@ -47,6 +47,9 @@ import org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable;
 import org.telegram.ui.WallpapersListActivity;
 
 public class WallpaperCell extends FrameLayout implements Theme.Colorable {
+    public static void b(WallpaperCell cell, WallpaperView wallpaper, int index, View view) {
+        cell.onWallpaperClick(wallpaper.currentWallpaper, index);
+    }
 
     int size;
     public boolean drawStubBackground = true;

@@ -95,6 +95,10 @@ import org.telegram.messenger.R.string;
  * The own QR also keeps the theme and the free codes on the server, see {@link QrShareServer}.
  */
 public class QrShareActivity extends BaseFragment {
+    public static void t(QrShareActivity activity, AnimatorSet animation) {
+        activity.lockTransition();
+        animation.start();
+    }
 
     public void onBackdropPaletteLoaded(QrBackdrops backdrops, java.util.List<TLRPC.TL_shareThemeBackdropOption> shownPalette) {
         final java.util.List<TLRPC.TL_shareThemeBackdropOption> list = backdrops.getList();

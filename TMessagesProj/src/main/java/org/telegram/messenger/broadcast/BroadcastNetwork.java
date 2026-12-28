@@ -17,6 +17,9 @@ import org.telegram.ui.Opexgram.v20;
  * answers mapped as the controller expects. Answers are posted to the executor.
  */
 public final class BroadcastNetwork {
+    public static void c(BroadcastController.PartCallback callback, BroadcastController.PartAnswer answer) {
+        callback.onAnswer(answer);
+    }
 
     public interface StreamChannelsListener {
         /** Called on the executor with every successful getGroupCallStreamChannels answer. */

@@ -67,6 +67,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class ThemesHorizontalListCell extends RecyclerListView implements NotificationCenter.NotificationCenterDelegate {
+    public static boolean i0(ThemesHorizontalListCell cell, View view, int position) {
+        cell.showOptionsForTheme(((InnerThemeView) view).themeInfo);
+        return true;
+    }
 
     public static byte[] bytes = new byte[1024];
 

@@ -52,6 +52,9 @@ import org.telegram.messenger.R.drawable;
 
 /** [NEWS-TRANSLATE] Language menu with a pinned search: single choice (the target) or multiple (Don't translate). */
 public class NewsLanguageMenu {
+    public static void b(EditTextBoldCursor field, View view) {
+        field.setText("");
+    }
 
     /** With the keyboard open the menu ends 8dp above it, moving up only as far as ~4.5 result rows need. */
     private static void followKeyboard(ItemOptions o, LinearLayout column, int fullHeight) {

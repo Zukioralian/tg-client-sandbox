@@ -185,6 +185,9 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class Theme {
+    public static void j(Utilities.Callback callback, File file, String assetName, String[] wallpaperLink) {
+        callback.run(getThemeFileValues(file, assetName, wallpaperLink));
+    }
 
     public static final String DEFAULT_BACKGROUND_SLUG = "d";
     public static final String THEME_BACKGROUND_SLUG = "t";

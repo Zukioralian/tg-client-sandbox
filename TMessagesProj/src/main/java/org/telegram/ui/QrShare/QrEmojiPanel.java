@@ -73,6 +73,11 @@ import org.telegram.ui.QrShare.QrEmojiPanel;
  */
 @SuppressLint("ViewConstructor")
 public class QrEmojiPanel extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+    public static void e(QrEmojiPanel panel, TLRPC.Document document) {
+        if (document != null) {
+            panel.reload();
+        }
+    }
 
     public interface Delegate {
         void onEmojiPicked(long documentId, @Nullable TLRPC.Document document);

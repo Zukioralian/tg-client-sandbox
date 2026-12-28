@@ -484,6 +484,12 @@ import org.telegram.ui.Opexgram.js4;
 import org.telegram.ui.Opexgram.l26;
 
 public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate {
+    public static boolean L0(ProfileActivity activity) {
+        activity.updateHeaderBlurHeight();
+        activity.updateHeaderBlurViews();
+        activity.updateHeaderButtonsColors();
+        return true;
+    }
 
     public void restoreAvatarTransitionPosition(ChatAvatarContainer avatarContainer, BaseFragment previousFragment) {
         prevAvatarTranslation = ViewPositionWatcher.computeXCoordinateInParent(avatarContainer.avatarImageView, (ViewGroup) previousFragment.fragmentView);

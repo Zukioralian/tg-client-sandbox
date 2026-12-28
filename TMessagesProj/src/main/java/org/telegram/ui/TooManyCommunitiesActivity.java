@@ -53,6 +53,10 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class TooManyCommunitiesActivity extends BaseFragment {
+    public static boolean i(TooManyCommunitiesActivity activity, View view, int position) {
+        activity.onItemClickListener.onItemClick(view, position);
+        return true;
+    }
 
     public static final int TYPE_JOIN = 0;
     public static final int TYPE_EDIT = 1;

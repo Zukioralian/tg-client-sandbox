@@ -4543,35 +4543,28 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
     }
 
 
-public static java.lang.Boolean m(android.view.View p0) {
-        return org.telegram.ui.Components.RecyclerListView.lambda$setSections$2(p0);
-    }
-
-
-    public static /* synthetic */ Boolean lambda$setSections$2(View view) {
+    public static Boolean m(View view) {
         return Boolean.valueOf(((view instanceof TextInfoPrivacyCell) || (view instanceof ShadowSectionCell) || (view instanceof FiltersSetupActivity.HintInnerCell) || (view instanceof GraySectionCell) || (view instanceof CollapseTextCell) || Objects.equals(view.getTag(), -33024)) ? false : true);
     }
 
-
-        public /* synthetic */ void lambda$highlightRowInternal$0() {
-        this.removeHighlighSelectionRunnable = null;
-        this.pendingHighlightPosition = null;
-        Drawable drawable = this.selectorDrawable;
+    public static void o(RecyclerListView list) {
+        list.removeHighlighSelectionRunnable = null;
+        list.pendingHighlightPosition = null;
+        Drawable drawable = list.selectorDrawable;
         if (drawable != null) {
             Drawable current = drawable.getCurrent();
             if (current instanceof TransitionDrawable) {
                 ((TransitionDrawable) current).resetTransition();
             }
         }
-        Drawable drawable2 = this.selectorDrawable;
+        Drawable drawable2 = list.selectorDrawable;
         if (drawable2 == null || !drawable2.isStateful()) {
             return;
         }
-        this.selectorDrawable.setState(StateSet.NOTHING);
+        list.selectorDrawable.setState(StateSet.NOTHING);
     }
 
-
-        public static /* synthetic */ Boolean lambda$cachedIsViewTypeShadow$3(RecyclerListView recyclerListView, Utilities.CallbackReturn callbackReturn, SparseIntArray sparseIntArray, View view) {
+    public static Boolean n(RecyclerListView recyclerListView, Utilities.CallbackReturn callbackReturn, SparseIntArray sparseIntArray, View view) {
         try {
             if (view.getParent() != recyclerListView) {
                 return Boolean.FALSE;
@@ -4588,18 +4581,12 @@ public static java.lang.Boolean m(android.view.View p0) {
         }
     }
 
-
-public static void k(org.telegram.ui.Components.RecyclerListView p0, android.graphics.Canvas p1, java.lang.Float p2, java.lang.Float p3, java.lang.Float p4, java.lang.Float p5, java.lang.Float p6) {
-        p0.lambda$drawSectionsBackgroundsInternal$7(p1, p2, p3, p4, p5, p6);
-    }
-
-
-    public /* synthetic */ void lambda$drawSectionsBackgroundsInternal$7(Canvas canvas, Float f, Float f2, Float f3, Float f4, Float f5) {
+    public static void k(RecyclerListView list, Canvas canvas, Float f, Float f2, Float f3, Float f4, Float f5) {
         if (f2.floatValue() <= f.floatValue()) {
             return;
         }
         RectF rectF = AndroidUtilities.rectTmp;
-        rectF.set(this.sectionsItemDecoration.padding + getPaddingLeft(), f.floatValue(), (getWidth() - this.sectionsItemDecoration.padding) - getPaddingRight(), f2.floatValue());
-        drawSectionBackgroundRect(canvas, rectF, f3.floatValue(), f4.floatValue(), f5.floatValue());
+        rectF.set(list.sectionsItemDecoration.padding + list.getPaddingLeft(), f.floatValue(), (list.getWidth() - list.sectionsItemDecoration.padding) - list.getPaddingRight(), f2.floatValue());
+        list.drawSectionBackgroundRect(canvas, rectF, f3.floatValue(), f4.floatValue(), f5.floatValue());
     }
 }

@@ -33,7 +33,7 @@ public final /* synthetic */ class y implements Utilities.CallbackReturn {
         Boolean lambda$new$8;
         Drawable lambda$openEditOrReplaceMenu$19;
         Boolean lambda$openStickersView$29;
-        Boolean lambda$cachedIsViewTypeShadow$3;
+        Boolean cachedShadow;
         byte b = this.a;
         Object obj2 = this.d;
         Object obj3 = this.c;
@@ -51,8 +51,8 @@ public final /* synthetic */ class y implements Utilities.CallbackReturn {
                 lambda$openStickersView$29 = ((PaintView) obj4).lambda$openStickersView$29((boolean[]) obj3, (EmojiBottomSheet) obj2, (Integer) obj);
                 return lambda$openStickersView$29;
             default:
-                lambda$cachedIsViewTypeShadow$3 = RecyclerListView.lambda$cachedIsViewTypeShadow$3((RecyclerListView) obj4, (Utilities.CallbackReturn) obj3, (SparseIntArray) obj2, (View) obj);
-                return lambda$cachedIsViewTypeShadow$3;
+                cachedShadow = RecyclerListView.n((RecyclerListView) obj4, (Utilities.CallbackReturn) obj3, (SparseIntArray) obj2, (View) obj);
+                return cachedShadow;
         }
     }
 }

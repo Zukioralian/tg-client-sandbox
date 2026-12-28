@@ -54,6 +54,9 @@ import java.util.ArrayList;
 import java.util.HashSet;
 
 public class ScrollSlidingTextTabStrip extends HorizontalScrollView implements Theme.Colorable {
+    public static void c(ScrollSlidingTextTabStrip strip, int pageId, View view) {
+        strip.scrollTo(pageId, strip.tabsContainer.indexOfChild(view), view);
+    }
 
     public interface ScrollSlidingTabStripDelegate {
         void onPageSelected(int page, boolean forward);

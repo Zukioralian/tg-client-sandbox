@@ -118,6 +118,9 @@ import org.telegram.ui.QrShare.QrShareView;
  * - the free code's chip burns down over a minute with sparks at the edge and a rolling countdown.
  */
 public class QrShareView extends View {
+    public static void c(Utilities.Callback callback, QrCodeLayer.Code code) {
+        callback.run(code);
+    }
 
     public interface Delegate {
         void onClose();

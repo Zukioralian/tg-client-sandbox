@@ -46,6 +46,11 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Cells.FeedPinchArt;
 
 public class NotificationCenter {
+    public static void d(int expectedId, Utilities.Callback callback, int id, int account, Object[] args) {
+        if (id == expectedId) {
+            callback.run(args);
+        }
+    }
 
     private final static long EXPIRE_NOTIFICATIONS_TIME = 5017;
     private static int totalEvents = 1;

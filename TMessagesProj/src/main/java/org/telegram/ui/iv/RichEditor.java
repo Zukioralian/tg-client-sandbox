@@ -136,6 +136,9 @@ import org.telegram.ui.iv.RichEditor;
 import org.telegram.ui.iv.RichEditorListView;
 
 public class RichEditor extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void Q(RichEditor editor, int action, View view) {
+        editor.listView.onFormattingClicked(action);
+    }
 
     private CharSequence initialText;
     private TL_iv.RichMessage initialRichMessage;

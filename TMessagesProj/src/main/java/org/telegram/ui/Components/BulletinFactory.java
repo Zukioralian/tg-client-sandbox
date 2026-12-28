@@ -74,6 +74,9 @@ import org.telegram.ui.Components.AnimatedEmojiSpan;
 import org.telegram.ui.Components.Bulletin;
 
 public final class BulletinFactory {
+    public static void c(Bulletin bulletin, CharSequence text) {
+        bulletin.onLoaded(text);
+    }
 
     public static BulletinFactory of(BaseFragment fragment) {
         if (fragment == null) return global();

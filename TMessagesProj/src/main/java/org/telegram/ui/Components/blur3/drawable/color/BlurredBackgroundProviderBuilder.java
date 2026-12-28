@@ -8,6 +8,9 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Stories.DarkThemeResourceProvider;
 
 public class BlurredBackgroundProviderBuilder implements BlurredBackgroundProvider {
+    public static int a(int first, int second, Theme.ResourcesProvider provider, boolean useFirst) {
+        return useFirst ? first : second;
+    }
     private final Theme.ResourcesProvider resourcesProvider;
 
     public BlurredBackgroundProviderBuilder(Theme.ResourcesProvider resourcesProvider) {

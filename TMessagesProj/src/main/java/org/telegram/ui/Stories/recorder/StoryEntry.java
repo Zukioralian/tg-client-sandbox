@@ -74,6 +74,13 @@ import org.telegram.ui.Opexgram.n20;
 import org.telegram.ui.Opexgram.w66;
 
 public class StoryEntry {
+    public static Bitmap o(File file, BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(file.getPath(), options);
+    }
+
+    public static Bitmap b(File file, BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(file.getPath(), options);
+    }
 
     public static final int MAX_ENTRIES = 10;
     public final int currentAccount = UserConfig.selectedAccount;

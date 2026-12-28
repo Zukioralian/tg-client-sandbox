@@ -34,6 +34,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class QRScanner {
+    public static void b(QRScanner scanner, Detected detected) {
+        scanner.listener.run(detected);
+    }
 
     private final AtomicReference<BarcodeDetector> detector = new AtomicReference<>();
     private final AtomicBoolean paused = new AtomicBoolean(false);

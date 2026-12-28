@@ -250,6 +250,13 @@ import org.telegram.messenger.R.string;
 
 @SuppressWarnings("unchecked")
 public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, DialogCell.DialogCellDelegate, RecyclerListView.SectionContentAboveTop {
+    public static void H0(SharedMediaLayout layout, int id, View view) {
+        layout.onActionBarItemClick(view, id);
+    }
+
+    public static void Y0(SharedMediaLayout layout, long dialogId, int albumId, String name) {
+        layout.getStoriesController().renameAlbum(dialogId, albumId, name);
+    }
     public static final int TAB_PHOTOVIDEO = 0;
     public static final int TAB_FILES = 1;
     public static final int TAB_VOICE = 2;

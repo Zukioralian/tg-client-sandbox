@@ -49,6 +49,9 @@ import org.telegram.ui.Components.BlurringShader;
 import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
 
 public class CaptionPhotoViewer extends CaptionContainerView {
+    public static void B(CaptionPhotoViewer viewer, HintView2 hint) {
+        viewer.removeView(hint);
+    }
 
     private boolean addPhotoVisible;
     private final ImageView addPhotoButton;

@@ -42,6 +42,14 @@ import java.util.concurrent.TimeUnit;
  * be used as a helper class for rendering on SurfaceViews and TextureViews.
  */
 public class VoIPEglRenderer implements VideoSink {
+    public static void g(VoIPEglRenderer renderer, Looper looper) {
+        renderer.logD("Quitting render thread.");
+        looper.quit();
+    }
+
+    public static void a(VoIPEglRenderer renderer, VoIPGlGenericDrawer.TextureCallback callback) {
+        renderer.frameDrawer.getRenderBufferBitmap(renderer.drawer, renderer.rotation, callback);
+    }
   private static final String TAG = "VoIPEglRenderer";
   private static final long LOG_INTERVAL_SEC = 4;
 
