@@ -97,6 +97,9 @@ import org.telegram.ui.Components.TopicsSidePanel;
  * topics tabs, opened from the action bar or by a swipe. In saved messages it has the saved chats.
  */
 public class TopicsSidePanel extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+    public static void i(View v) {
+        if (v instanceof TagButton) ((TagButton) v).updateChosen(true);
+    }
 
     public static final int PANEL_WIDTH = 288;
     private static final int PANEL_RADIUS = 24;
@@ -438,9 +441,7 @@ public class TopicsSidePanel extends FrameLayout implements NotificationCenter.N
             } else {
                 chosenClosed = tag.closed.equals(chosenClosed) ? null : tag.closed;
             }
-            AndroidUtilities.forEachViews(tagsView, v -> {
-                if (v instanceof TagButton) ((TagButton) v).updateChosen(true);
-            });
+            AndroidUtilities.forEachViews(tagsView, TopicsSidePanel::i);
             scheduleServerSearch(false);
             update();
         });

@@ -30,6 +30,13 @@ import org.telegram.ui.Components.LayoutHelper;
 
 @SuppressLint("ViewConstructor")
 public class VoIPStatusTextView extends FrameLayout {
+    public static void a(View in, View out, ValueAnimator valueAnimator) {
+        float v = (float) valueAnimator.getAnimatedValue();
+        in.setTranslationY(AndroidUtilities.dp(8) * (1f - v));
+        in.setAlpha(v);
+        out.setTranslationY(-AndroidUtilities.dp(6) * v);
+        out.setAlpha(1f - v);
+    }
 
     TextView[] textView = new TextView[2];
     TextView reconnectTextView;
@@ -184,13 +191,7 @@ public class VoIPStatusTextView extends FrameLayout {
         in.setAlpha(0f);
         animationInProgress = true;
         animator = ValueAnimator.ofFloat(0, 1f);
-        animator.addUpdateListener(valueAnimator -> {
-            float v = (float) valueAnimator.getAnimatedValue();
-            in.setTranslationY(AndroidUtilities.dp(8) * (1f - v));
-            in.setAlpha(v);
-            out.setTranslationY(-AndroidUtilities.dp(6) * v);
-            out.setAlpha(1f - v);
-        });
+        animator.addUpdateListener(valueAnimator -> a(in, out, valueAnimator));
         animator.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {

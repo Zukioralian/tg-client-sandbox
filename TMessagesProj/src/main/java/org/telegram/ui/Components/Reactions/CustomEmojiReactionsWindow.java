@@ -78,6 +78,18 @@ import java.util.HashSet;
 import java.util.List;
 
 public class CustomEmojiReactionsWindow {
+    public static void c(CustomEmojiReactionsWindow owner, ArrayList<View> finalAnimatedViews, ValueAnimator animation) {
+        owner.applyUpdateCascadeEnterFrame(finalAnimatedViews, animation);
+    }
+
+    private void applyUpdateCascadeEnterFrame(ArrayList<View> finalAnimatedViews, ValueAnimator animation) {
+        float s = (float) animation.getAnimatedValue();
+        for (int i = 0; i < finalAnimatedViews.size(); i++) {
+            View v = finalAnimatedViews.get(i);
+            setScaleForChild(v, s);
+        }
+        selectAnimatedEmojiDialog.emojiGridViewContainer.invalidate();
+    }
 
     public ContainerView containerView;
     WindowManager windowManager;
@@ -610,14 +622,7 @@ public class CustomEmojiReactionsWindow {
         if (animatedViews != null) {
             ValueAnimator valueAnimator = ValueAnimator.ofFloat(0, 1f);
             ArrayList<View> finalAnimatedViews = animatedViews;
-            valueAnimator.addUpdateListener(animation -> {
-                float s = (float) animation.getAnimatedValue();
-                for (int i = 0; i < finalAnimatedViews.size(); i++) {
-                    View v = finalAnimatedViews.get(i);
-                    setScaleForChild(v, s);
-                }
-                selectAnimatedEmojiDialog.emojiGridViewContainer.invalidate();
-            });
+            valueAnimator.addUpdateListener(animation -> applyUpdateCascadeEnterFrame(finalAnimatedViews, animation));
             animators.add(valueAnimator);
             valueAnimator.addListener(new AnimatorListenerAdapter() {
                 @Override

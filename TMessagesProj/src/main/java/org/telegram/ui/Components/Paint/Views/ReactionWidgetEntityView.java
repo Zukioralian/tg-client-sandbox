@@ -26,6 +26,27 @@ import java.util.List;
 import java.util.Objects;
 
 public class ReactionWidgetEntityView extends EntityView {
+    public static void O(ReactionWidgetEntityView owner, boolean[] mirrored, ValueAnimator animation) {
+        owner.applyMirrorFrame(mirrored, animation);
+    }
+
+    private void applyMirrorFrame(boolean[] mirrored, ValueAnimator animation) {
+        float progress = (float) animation.getAnimatedValue();
+        if (progress < 0.5f) {
+            setRotationY(90 * (progress / 0.5f));
+            drawScale = 0.7f + 0.3f * (1f - (progress / 0.5f));
+            invalidate();
+        } else {
+            if (!mirrored[0]) {
+                mirrored[0] = true;
+                storyReactionWidgetBackground.setMirror(mirror, false);
+            }
+            progress -= 0.5f;
+            setRotationY(-90 * (1f - progress / 0.5f));
+            drawScale = 0.7f + 0.3f * (progress / 0.5f);
+            invalidate();
+        }
+    }
 
     Size baseSize;
     StoryReactionWidgetBackground storyReactionWidgetBackground = new StoryReactionWidgetBackground(this);
@@ -187,23 +208,7 @@ public class ReactionWidgetEntityView extends EntityView {
         } else {
             boolean[] mirrored = new boolean[] {false};
             ValueAnimator animator = ValueAnimator.ofFloat(0, 1f);
-            animator.addUpdateListener(animation -> {
-                float progress = (float) animation.getAnimatedValue();
-                if (progress < 0.5f) {
-                    setRotationY(90 * (progress / 0.5f));
-                    drawScale = 0.7f + 0.3f * (1f - (progress / 0.5f));
-                    invalidate();
-                } else {
-                    if (!mirrored[0]) {
-                        mirrored[0] = true;
-                        storyReactionWidgetBackground.setMirror(mirror, false);
-                    }
-                    progress -= 0.5f;
-                    setRotationY(-90 * (1f - progress / 0.5f));
-                    drawScale = 0.7f + 0.3f * (progress / 0.5f);
-                    invalidate();
-                }
-            });
+            animator.addUpdateListener(animation -> applyMirrorFrame(mirrored, animation));
             animator.addListener(new AnimatorListenerAdapter() {
                 @Override
                 public void onAnimationEnd(Animator animation) {

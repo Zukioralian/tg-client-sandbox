@@ -59,6 +59,19 @@ import java.util.Collections;
 import java.util.List;
 
 public class ProfileStoriesView extends View implements NotificationCenter.NotificationCenterDelegate {
+    public static void a(ProfileStoriesView owner, boolean[] vibrated, ValueAnimator anm) {
+        owner.applyAnimateNewStoryFrame(vibrated, anm);
+    }
+
+    private void applyAnimateNewStoryFrame(boolean[] vibrated, ValueAnimator anm) {
+        float t = (float) anm.getAnimatedValue();
+        if (!vibrated[0] && t > .2f) {
+            vibrated[0] = true;
+            vibrateNewStory();
+        }
+        newStoryBounceT = Math.max(1, t);
+        invalidate();
+    }
 
     private static final int CIRCLES_MAX = 3;
     public static final String FRAGMENT_TRANSITION_PROPERTY = "fragmentTransitionProgress";
@@ -472,15 +485,7 @@ public class ProfileStoriesView extends View implements NotificationCenter.Notif
         final boolean[] vibrated = new boolean[] { false };
 
         newStoryBounce = ValueAnimator.ofFloat(0, 1);
-        newStoryBounce.addUpdateListener(anm -> {
-            float t = (float) anm.getAnimatedValue();
-            if (!vibrated[0] && t > .2f) {
-                vibrated[0] = true;
-                vibrateNewStory();
-            }
-            newStoryBounceT = Math.max(1, t);
-            invalidate();
-        });
+        newStoryBounce.addUpdateListener(anm -> applyAnimateNewStoryFrame(vibrated, anm));
         newStoryBounce.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {

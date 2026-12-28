@@ -443,6 +443,11 @@ import org.telegram.ui.Opexgram.zi;
 @SuppressWarnings("unchecked")
 @OptIn(markerClass = UnstableApi.class)
 public class PhotoViewer implements NotificationCenter.NotificationCenterDelegate, GestureDetector2.OnGestureListener, GestureDetector2.OnDoubleTapListener, FactorAnimator.Target {
+    public static void N1(SurfaceTexture texture) {
+        if (texture != null) {
+            texture.release();
+        }
+    }
     public static void U(PhotoViewer owner, int count) {
         owner.redraw(count + 1);
     }
@@ -23920,11 +23925,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
 
     private void completePipExpand() {
         if (usedSurfaceView) {
-            pipSession.completeExpand(texture -> {
-                if (texture != null) {
-                    texture.release();
-                }
-            });
+            pipSession.completeExpand(PhotoViewer::N1);
             AndroidUtilities.runOnUIThread(() -> checkChangedTextureView(false));
         } else {
             pipSession.completeExpand(texture -> {

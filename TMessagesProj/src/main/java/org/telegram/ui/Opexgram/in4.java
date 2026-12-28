@@ -72,34 +72,34 @@ public final /* synthetic */ class in4 implements Utilities.Callback {
                 PhotoViewer.lambda$completeEmbedPipExpand$173((SurfaceTexture) obj);
                 break;
             case 14:
-                PhotoViewer.lambda$completePipExpand$174((SurfaceTexture) obj);
+                PhotoViewer.N1((SurfaceTexture) obj);
                 break;
             case 15:
                 ProfileActivity.lambda$checkCanSendStoryForPosting$53((Boolean) obj);
                 break;
             case 16:
-                QuickRepliesActivity.lambda$clearSelection$1((View) obj);
+                QuickRepliesActivity.t((View) obj);
                 break;
             case 17:
-                RestrictedLanguagesSelectActivity.lambda$checkRestrictedLanguages$2((HashSet) obj);
+                RestrictedLanguagesSelectActivity.i((HashSet) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                RtmpStreamActivity.lambda$new$1((Boolean) obj);
+                RtmpStreamActivity.f((Boolean) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                SelectAnimatedEmojiDialog.lambda$setEnterAnimationInProgress$40((View) obj);
+                SelectAnimatedEmojiDialog.s((View) obj);
                 break;
             case 20:
                 SendMessagesHelper.lambda$sendCallback$42((String) obj);
                 break;
             case 21:
-                StickersAlert.lambda$disableEditMode$51((View) obj);
+                StickersAlert.I0((View) obj);
                 break;
             case 22:
-                StickersAlert.lambda$enableEditMode$49((View) obj);
+                StickersAlert.M0((View) obj);
                 break;
             case 23:
-                TopicsSidePanel.lambda$new$5((View) obj);
+                TopicsSidePanel.i((View) obj);
                 break;
             default:
                 UnconfirmedAuthHintCell.lambda$set$1((ArrayList) obj);

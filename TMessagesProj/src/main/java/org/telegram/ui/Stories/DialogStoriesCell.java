@@ -1525,6 +1525,18 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
 
 
     public class StoryCell extends FrameLayout {
+        public static void a(StoryCell owner, View oldTextView, ValueAnimator animation) {
+            owner.applySetDialogIdFrame(oldTextView, animation);
+        }
+
+        private void applySetDialogIdFrame(View oldTextView, ValueAnimator animation) {
+            float progress = (float) animation.getAnimatedValue();
+            oldTextView.setAlpha(1f - progress);
+            oldTextView.setTranslationY(-dp(5) * progress);
+
+            textView.setAlpha(progress);
+            textView.setTranslationY(dp(5) * (1f - progress));
+        }
         public boolean drawInParent;
         public int position;
         public boolean isLast;
@@ -1651,14 +1663,7 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
                             textAnimator = null;
                         }
                         textAnimator = ValueAnimator.ofFloat(0, 1f);
-                        textAnimator.addUpdateListener(animation -> {
-                            float progress = (float) animation.getAnimatedValue();
-                            oldTextView.setAlpha(1f - progress);
-                            oldTextView.setTranslationY(-dp(5) * progress);
-
-                            textView.setAlpha(progress);
-                            textView.setTranslationY(dp(5) * (1f - progress));
-                        });
+                        textAnimator.addUpdateListener(animation -> applySetDialogIdFrame(oldTextView, animation));
                         textAnimator.addListener(new AnimatorListenerAdapter() {
                             @Override
                             public void onAnimationEnd(Animator animation) {

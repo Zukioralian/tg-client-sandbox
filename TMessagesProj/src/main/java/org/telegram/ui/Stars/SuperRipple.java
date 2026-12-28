@@ -22,6 +22,14 @@ import java.util.ArrayList;
 
 @RequiresApi(api = Build.VERSION_CODES.TIRAMISU)
 public class SuperRipple extends ISuperRipple {
+    public static void a(SuperRipple owner, Effect effect, ValueAnimator anm) {
+        owner.applyAnimateFrame(effect, anm);
+    }
+
+    private void applyAnimateFrame(Effect effect, ValueAnimator anm) {
+        effect.t = (float) anm.getAnimatedValue();
+        updateProperties();
+    }
 
     public static boolean supports() {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU;
@@ -109,10 +117,7 @@ public class SuperRipple extends ISuperRipple {
         final ValueAnimator animator = ValueAnimator.ofFloat(0f, duration);
         final Effect effect = new Effect(cx, cy, intensity, animator);
 
-        animator.addUpdateListener(anm -> {
-            effect.t = (float) anm.getAnimatedValue();
-            updateProperties();
-        });
+        animator.addUpdateListener(anm -> applyAnimateFrame(effect, anm));
         animator.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {

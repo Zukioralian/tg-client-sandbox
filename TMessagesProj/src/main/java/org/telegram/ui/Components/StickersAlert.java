@@ -161,6 +161,17 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class StickersAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
+    public static void I0(View view) {
+        if (view instanceof StickerEmojiCell) {
+            ((StickerEmojiCell) view).disableEditMode(true);
+        }
+    }
+
+    public static void M0(View view) {
+        if (view instanceof StickerEmojiCell) {
+            ((StickerEmojiCell) view).enableEditMode(true);
+        }
+    }
     public static void X0(StickersAlert owner, CharSequence text, Utilities.Callback<Boolean> whenDone) {
         owner.titleTextView.setText(text);
         TLRPC.TL_stickers_renameStickerSet req = new TLRPC.TL_stickers_renameStickerSet();
@@ -2591,11 +2602,7 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
         dragAndDropHelper.attachToRecyclerView(gridView);
         isEditModeEnabled = true;
         stickersShaker.startShake();
-        AndroidUtilities.forEachViews(gridView, view -> {
-            if (view instanceof StickerEmojiCell) {
-                ((StickerEmojiCell) view).enableEditMode(true);
-            }
-        });
+        AndroidUtilities.forEachViews(gridView, StickersAlert::M0);
         optionsButton.postDelayed(() -> adapter.notifyDataSetChanged(), 200);
 //        optionsButton.animate().alpha(0f).start();
         pickerBottomLayout.setText(LocaleController.getString(R.string.Done), true);
@@ -2609,11 +2616,7 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
         dragAndDropHelper.attachToRecyclerView(null);
         isEditModeEnabled = false;
         stickersShaker.stopShake(true);
-        AndroidUtilities.forEachViews(gridView, view -> {
-            if (view instanceof StickerEmojiCell) {
-                ((StickerEmojiCell) view).disableEditMode(true);
-            }
-        });
+        AndroidUtilities.forEachViews(gridView, StickersAlert::I0);
         optionsButton.postDelayed(() -> adapter.notifyDataSetChanged(), 200);
 //        optionsButton.animate().alpha(1f).start();
         pickerBottomLayout.setText(LocaleController.getString(R.string.EditStickers), true);

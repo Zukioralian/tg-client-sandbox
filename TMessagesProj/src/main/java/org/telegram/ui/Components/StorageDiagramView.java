@@ -35,6 +35,17 @@ import org.telegram.ui.CacheControlActivity;
 import org.telegram.ui.Storage.CacheModel;
 
 public class StorageDiagramView extends View implements NotificationCenter.NotificationCenterDelegate {
+    public static void a(StorageDiagramView owner, ClearViewData[] data, ValueAnimator animation) {
+        owner.applyUpdateFrame(data, animation);
+    }
+
+    private void applyUpdateFrame(ClearViewData[] data, ValueAnimator animation) {
+        float v = (float) animation.getAnimatedValue();
+        for (int i = 0; i < data.length; i++) {
+            drawingPercentage[i] = startFromPercentage[i] * (1f - v) + animateToPercentage[i] * v;
+        }
+        invalidate();
+    }
 
     private RectF rectF = new RectF();
     private ClearViewData[] data;
@@ -378,13 +389,7 @@ public class StorageDiagramView extends View implements NotificationCenter.Notif
                 valueAnimator.cancel();
             }
             valueAnimator = ValueAnimator.ofFloat(0, 1f);
-            valueAnimator.addUpdateListener(animation -> {
-                float v = (float) animation.getAnimatedValue();
-                for (int i = 0; i < data.length; i++) {
-                    drawingPercentage[i] = startFromPercentage[i] * (1f - v) + animateToPercentage[i] * v;
-                }
-                invalidate();
-            });
+            valueAnimator.addUpdateListener(animation -> applyUpdateFrame(data, animation));
             valueAnimator.addListener(new AnimatorListenerAdapter() {
                 @Override
                 public void onAnimationEnd(Animator animation) {

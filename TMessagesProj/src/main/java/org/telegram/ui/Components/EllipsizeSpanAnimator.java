@@ -14,6 +14,18 @@ import org.telegram.ui.Components.Reactions.HwEmojis;
 import java.util.ArrayList;
 
 public class EllipsizeSpanAnimator {
+    public static void a(EllipsizeSpanAnimator owner, TextAlphaSpan target, ValueAnimator valueAnimator) {
+        owner.applyCreateEllipsizeAnimatorFrame(target, valueAnimator);
+    }
+
+    private void applyCreateEllipsizeAnimatorFrame(TextAlphaSpan target, ValueAnimator valueAnimator) {
+        target.setAlpha((int) valueAnimator.getAnimatedValue());
+        for (int i = 0; i < ellipsizedViews.size(); i++) {
+            if (!HwEmojis.isHwEnabled()) {
+                ellipsizedViews.get(i).invalidate();
+            }
+        }
+    }
 
     private final TextAlphaSpan[] ellSpans = new TextAlphaSpan[]{new TextAlphaSpan(), new TextAlphaSpan(), new TextAlphaSpan()};
     private final AnimatorSet ellAnimator;
@@ -80,14 +92,7 @@ public class EllipsizeSpanAnimator {
 
     private Animator createEllipsizeAnimator(TextAlphaSpan target, int startVal, int endVal, int startDelay, int duration) {
         ValueAnimator a = ValueAnimator.ofInt(startVal, endVal);
-        a.addUpdateListener(valueAnimator -> {
-            target.setAlpha((int) valueAnimator.getAnimatedValue());
-            for (int i = 0; i < ellipsizedViews.size(); i++) {
-                if (!HwEmojis.isHwEnabled()) {
-                    ellipsizedViews.get(i).invalidate();
-                }
-            }
-        });
+        a.addUpdateListener(valueAnimator -> applyCreateEllipsizeAnimatorFrame(target, valueAnimator));
         a.setDuration(duration);
         a.setStartDelay(startDelay);
         a.setInterpolator(CubicBezierInterpolator.DEFAULT);

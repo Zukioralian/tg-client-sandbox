@@ -183,6 +183,10 @@ import org.telegram.ui.Opexgram.u92;
 import org.telegram.ui.Opexgram.in5;
 
 public class SelectAnimatedEmojiDialog extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
+    public static void s(View child) {
+        child.setScaleX(1);
+        child.setScaleY(1);
+    }
     public static void E(SelectAnimatedEmojiDialog owner, boolean queryFullyConsistsOfEmojis, LinkedHashSet<Long> documentIds, String query, HashMap<String, TLRPC.TL_availableReaction> availableReactions, ArrayList<ReactionsLayoutInBubble.VisibleReaction> reactions, Runnable next) {
         if (queryFullyConsistsOfEmojis) {
             ArrayList<TLRPC.TL_messages_stickerSet> stickerSets = MediaDataController.getInstance(owner.currentAccount).getStickerSets(MediaDataController.TYPE_EMOJIPACKS);
@@ -6481,10 +6485,7 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
         if (this.enterAnimationInProgress != enterAnimationInProgress) {
             this.enterAnimationInProgress = enterAnimationInProgress;
             if (!enterAnimationInProgress) {
-                AndroidUtilities.forEachViews(emojiGridView, (child) -> {
-                    child.setScaleX(1);
-                    child.setScaleY(1);
-                });
+                AndroidUtilities.forEachViews(emojiGridView, SelectAnimatedEmojiDialog::s);
                 for (int i = 0; i < emojiTabs.contentView.getChildCount(); ++i) {
                     View child = emojiTabs.contentView.getChildAt(i);
                     child.setScaleX(1);

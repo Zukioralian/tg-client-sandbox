@@ -25,6 +25,24 @@ import org.telegram.ui.ActionBar.Theme;
 import java.util.ArrayList;
 
 public class ForumBubbleDrawable extends Drawable {
+    public static void a(ForumBubbleDrawable owner, int[] fromColors, ValueAnimator animation) {
+        owner.applyMoveNexColorFrame(fromColors, animation);
+    }
+
+    private void applyMoveNexColorFrame(int[] fromColors, ValueAnimator animation) {
+        float v = (float) animation.getAnimatedValue();
+
+        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+        gradient = new LinearGradient(0, 100, 0, 0, new int[]{ColorUtils.blendARGB(fromColors[0], currentColors[0], v), ColorUtils.blendARGB(fromColors[1], currentColors[1], v)}, null, Shader.TileMode.CLAMP);
+        gradient.setLocalMatrix(gradientMatrix);
+        paint.setShader(gradient);
+        svgDrawable.setPaint(paint, 0);
+
+        topPaint.setColor(ColorUtils.blendARGB(ColorUtils.blendARGB(fromColors[1], currentColors[1], v), Color.WHITE, 0.1f));
+        strokePaint.setColor(ColorUtils.blendARGB(ColorUtils.blendARGB(fromColors[0], currentColors[0], v), Color.BLACK, 0.1f));
+        invalidateSelf();
+    }
 
 
     SvgHelper.SvgDrawable svgDrawable;
@@ -132,20 +150,7 @@ public class ForumBubbleDrawable extends Drawable {
 
         invalidateSelf();
         ValueAnimator valueAnimator = ValueAnimator.ofFloat(0, 1f);
-        valueAnimator.addUpdateListener(animation -> {
-            float v = (float) animation.getAnimatedValue();
-
-            Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-
-            gradient = new LinearGradient(0, 100, 0, 0, new int[]{ColorUtils.blendARGB(fromColors[0], currentColors[0], v), ColorUtils.blendARGB(fromColors[1], currentColors[1], v)}, null, Shader.TileMode.CLAMP);
-            gradient.setLocalMatrix(gradientMatrix);
-            paint.setShader(gradient);
-            svgDrawable.setPaint(paint, 0);
-
-            topPaint.setColor(ColorUtils.blendARGB(ColorUtils.blendARGB(fromColors[1], currentColors[1], v), Color.WHITE, 0.1f));
-            strokePaint.setColor(ColorUtils.blendARGB(ColorUtils.blendARGB(fromColors[0], currentColors[0], v), Color.BLACK, 0.1f));
-            invalidateSelf();
-        });
+        valueAnimator.addUpdateListener(animation -> applyMoveNexColorFrame(fromColors, animation));
         valueAnimator.setDuration(200);
         valueAnimator.start();
 

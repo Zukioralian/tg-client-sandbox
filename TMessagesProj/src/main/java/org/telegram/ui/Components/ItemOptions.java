@@ -118,6 +118,17 @@ import org.telegram.ui.Components.BlurringShader;
 import org.telegram.ui.Components.MessagePreviewView;
 
 public class ItemOptions {
+    public static void w(ItemOptions owner, RectF scrimViewBounds, ValueAnimator anm) {
+        owner.applyShowFrame(scrimViewBounds, anm);
+    }
+
+    private void applyShowFrame(RectF scrimViewBounds, ValueAnimator anm) {
+        final float t = (float) anm.getAnimatedValue();
+        if (dimView != null) {
+            dimView.setProgress(t);
+        }
+        followMovingScrim(t, scrimViewBounds);
+    }
 
     public static ItemOptions makeOptions(@NonNull BaseFragment fragment, @NonNull View scrimView) {
         return new ItemOptions(fragment, scrimView, false, true, false);
@@ -1637,13 +1648,7 @@ public class ItemOptions {
                 dimAnimator = null;
             }
             dimAnimator = ValueAnimator.ofFloat(0, 1);
-            dimAnimator.addUpdateListener((anm) -> {
-                final float t = (float) anm.getAnimatedValue();
-                if (dimView != null) {
-                    dimView.setProgress(t);
-                }
-                followMovingScrim(t, scrimViewBounds);
-            });
+            dimAnimator.addUpdateListener(anm -> applyShowFrame(scrimViewBounds, anm));
             dimAnimator.addListener(new AnimatorListenerAdapter() {
                 @Override
                 public void onAnimationEnd(Animator animation) {

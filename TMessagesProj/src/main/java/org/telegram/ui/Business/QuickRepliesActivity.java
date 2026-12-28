@@ -102,6 +102,11 @@ import org.telegram.ui.Business.QuickRepliesController;
 import org.telegram.ui.Opexgram.in4;
 
 public class QuickRepliesActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void t(View view) {
+        if (view instanceof QuickReplyView) {
+            ((QuickReplyView) view).setChecked(false, true);
+        }
+    }
 
     private UniversalRecyclerView listView;
 
@@ -282,11 +287,7 @@ public class QuickRepliesActivity extends BaseFragment implements NotificationCe
 
     private void clearSelection() {
         selected.clear();
-        AndroidUtilities.forEachViews(listView, view -> {
-            if (view instanceof QuickReplyView) {
-                ((QuickReplyView) view).setChecked(false, true);
-            }
-        });
+        AndroidUtilities.forEachViews(listView, QuickRepliesActivity::t);
         simpleActionBar.hideActionMode();
         listView.allowReorder(false);
     }

@@ -29,6 +29,22 @@ import org.telegram.utils.wallpaper.drawable.MotionBackgroundDrawable;
 
 @SuppressLint("ViewConstructor")
 public class VoIpGradientLayout extends FrameLayout {
+    public static void c(VoIpGradientLayout owner, VoIPBackgroundProvider backgroundProvider, ValueAnimator animation) {
+        owner.applyNewFrame(backgroundProvider, animation);
+    }
+
+    private void applyNewFrame(VoIPBackgroundProvider backgroundProvider, ValueAnimator animation) {
+        backgroundProvider.setDegree((int) animation.getAnimatedValue());
+        int degree = backgroundProvider.getDegree();
+        if ((degree >= 0 && degree <= 2) || (degree >= 180 && degree <= 182)) {
+            if (isPaused) {
+                defaultAnimatorSet.pause();
+                if (connectedAnimatorSet != null) {
+                    connectedAnimatorSet.pause();
+                }
+            }
+        }
+    }
 
     public enum GradientState {
         CALLING,
@@ -139,18 +155,7 @@ public class VoIpGradientLayout extends FrameLayout {
 
         defaultAnimatorSet = new AnimatorSet();
         ValueAnimator rotationAnimator = ValueAnimator.ofInt(0, 360);
-        rotationAnimator.addUpdateListener(animation -> {
-            backgroundProvider.setDegree((int) animation.getAnimatedValue());
-            int degree = backgroundProvider.getDegree();
-            if ((degree >= 0 && degree <= 2) || (degree >= 180 && degree <= 182)) {
-                if (isPaused) {
-                    defaultAnimatorSet.pause();
-                    if (connectedAnimatorSet != null) {
-                        connectedAnimatorSet.pause();
-                    }
-                }
-            }
-        });
+        rotationAnimator.addUpdateListener(animation -> applyNewFrame(backgroundProvider, animation));
         rotationAnimator.setRepeatCount(ValueAnimator.INFINITE);
         rotationAnimator.setRepeatMode(ValueAnimator.RESTART);
         defaultAnimatorSet.setInterpolator(new LinearInterpolator());

@@ -53,6 +53,10 @@ import org.telegram.ui.Opexgram.y4;
 import org.telegram.ui.Opexgram.yc1;
 
 public class ChatListItemAnimator extends DefaultItemAnimator {
+    public static void j(ChatActionCell.TransitionParams params, ChatActionCell chatActionCell, ValueAnimator animation) {
+        params.animateChangeProgress = (float) animation.getAnimatedValue();
+        chatActionCell.invalidate();
+    }
 
     public static final long DEFAULT_DURATION = 250;
     public static final Interpolator DEFAULT_INTERPOLATOR = new CubicBezierInterpolator(0.19919472913616398, 0.010644531250000006, 0.27920937042459737, 0.91025390625);
@@ -979,10 +983,7 @@ public class ChatListItemAnimator extends DefaultItemAnimator {
             if (moveInfoExtended.animateChangeInternal) {
                 ValueAnimator valueAnimator = ValueAnimator.ofFloat(0, 1f);
                 params.animateChange = true;
-                valueAnimator.addUpdateListener(animation -> {
-                    params.animateChangeProgress = (float) animation.getAnimatedValue();
-                    chatActionCell.invalidate();
-                });
+                valueAnimator.addUpdateListener(animation -> j(params, chatActionCell, animation));
                 animatorSet.playTogether(valueAnimator);
             }
         }

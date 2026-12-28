@@ -297,6 +297,16 @@ import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.fk0;
 
 public class AndroidUtilities {
+    public static void u(IntColorCallback onUpdate, Window window, ValueAnimator a) {
+        int tcolor = (int) a.getAnimatedValue();
+        if (onUpdate != null) {
+            onUpdate.run(tcolor);
+        }
+        try {
+            window.setNavigationBarColor(tcolor);
+        } catch (Exception ignore) {
+        }
+    }
     public static void t(Runnable callback, View view, float translation, im1 animation, boolean canceled, float value, float velocity) {
         if (callback != null) {
             callback.run();
@@ -5621,16 +5631,7 @@ public class AndroidUtilities {
             }
         } else {
             ValueAnimator animator = ValueAnimator.ofArgb(window.getNavigationBarColor(), color);
-            animator.addUpdateListener(a -> {
-                int tcolor = (int) a.getAnimatedValue();
-                if (onUpdate != null) {
-                    onUpdate.run(tcolor);
-                }
-                try {
-                    window.setNavigationBarColor(tcolor);
-                } catch (Exception ignore) {
-                }
-            });
+            animator.addUpdateListener(a -> u(onUpdate, window, a));
             animator.addListener(new AnimatorListenerAdapter() {
                 @Override
                 public void onAnimationEnd(Animator animation) {

@@ -73,6 +73,14 @@ import org.telegram.ui.Components.voip.GroupCallRenderersContainer;
 
 @SuppressLint("ViewConstructor")
 public class GroupCallRenderersContainer extends FrameLayout {
+    public static void c(GroupCallRenderersContainer owner, GroupCallMiniTextureView newFullscreenTextureView, ValueAnimator valueAnimator) {
+        owner.applyRequestFullscreenFrame(newFullscreenTextureView, valueAnimator);
+    }
+
+    private void applyRequestFullscreenFrame(GroupCallMiniTextureView newFullscreenTextureView, ValueAnimator valueAnimator) {
+        newFullscreenTextureView.setAlpha((Float) valueAnimator.getAnimatedValue());
+        invalidate();
+    }
 
     private final int touchSlop;
     public boolean inFullscreenMode;
@@ -869,10 +877,7 @@ public class GroupCallRenderersContainer extends FrameLayout {
                     newFullscreenTextureView.setAlpha(0);
                     outFullscreenTextureView = fullscreenTextureView;
                     replaceFullscreenViewAnimator = ValueAnimator.ofFloat(0f, 1f);
-                    replaceFullscreenViewAnimator.addUpdateListener(valueAnimator -> {
-                        newFullscreenTextureView.setAlpha((Float) valueAnimator.getAnimatedValue());
-                        invalidate();
-                    });
+                    replaceFullscreenViewAnimator.addUpdateListener(valueAnimator -> applyRequestFullscreenFrame(newFullscreenTextureView, valueAnimator));
                     replaceFullscreenViewAnimator.addListener(new AnimatorListenerAdapter() {
                         @Override
                         public void onAnimationEnd(Animator animation) {

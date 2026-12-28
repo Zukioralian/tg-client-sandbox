@@ -58,6 +58,26 @@ import java.util.List;
 import java.util.Set;
 
 public class RestrictedLanguagesSelectActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void i(HashSet<String> languages) {
+        final String currentLangCode = LocaleController.getInstance().getCurrentLocaleInfo().pluralLangCode;
+
+        languages.addAll(getRestrictedLanguages());
+        SharedPreferences.Editor edit = MessagesController.getGlobalMainSettings().edit();
+        if (languages.size() == 1 && TextUtils.equals(languages.iterator().next(), currentLangCode)) {
+            edit.remove("translate_button_restricted_languages");
+        } else {
+            edit.putStringSet("translate_button_restricted_languages", languages);
+        }
+        edit.putInt("translate_button_restricted_languages_version", LAST_DO_NOT_TRANSLATE_VERSION).apply();
+        invalidateRestrictedLanguages();
+
+        for (int i = 0; i < UserConfig.MAX_ACCOUNT_COUNT; ++i) {
+            final int account = i;
+            try {
+                MessagesController.getInstance(account).getTranslateController().checkRestrictedLanguagesUpdate();
+            } catch (Exception ignore) {}
+        }
+    }
 
     private ListAdapter listAdapter;
     private RecyclerListView listView;
@@ -549,26 +569,7 @@ public class RestrictedLanguagesSelectActivity extends BaseFragment implements N
         int version = MessagesController.getGlobalMainSettings().getInt("translate_button_restricted_languages_version", 0);
 
         if (version != LAST_DO_NOT_TRANSLATE_VERSION || accountsChanged && !manualChanged) {
-            getExtendedDoNotTranslate(languages -> {
-                final String currentLangCode = LocaleController.getInstance().getCurrentLocaleInfo().pluralLangCode;
-
-                languages.addAll(getRestrictedLanguages());
-                SharedPreferences.Editor edit = MessagesController.getGlobalMainSettings().edit();
-                if (languages.size() == 1 && TextUtils.equals(languages.iterator().next(), currentLangCode)) {
-                    edit.remove("translate_button_restricted_languages");
-                } else {
-                    edit.putStringSet("translate_button_restricted_languages", languages);
-                }
-                edit.putInt("translate_button_restricted_languages_version", LAST_DO_NOT_TRANSLATE_VERSION).apply();
-                invalidateRestrictedLanguages();
-
-                for (int i = 0; i < UserConfig.MAX_ACCOUNT_COUNT; ++i) {
-                    final int account = i;
-                    try {
-                        MessagesController.getInstance(account).getTranslateController().checkRestrictedLanguagesUpdate();
-                    } catch (Exception ignore) {}
-                }
-            });
+            getExtendedDoNotTranslate(RestrictedLanguagesSelectActivity::i);
         }
     }
 

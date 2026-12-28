@@ -284,6 +284,21 @@ import org.telegram.messenger.R.id;
 import org.telegram.messenger.R.string;
 
 public class ChatAttachAlert extends AttachSheetDialog implements NotificationCenter.NotificationCenterDelegate, BottomSheet.BottomSheetDelegateInterface, FactorAnimator.Target {
+    public static void l0(ChatAttachAlert owner, AttachAlertLayout layout, ValueAnimator a) {
+        owner.applyFinishOpenAnimationNowFrame(layout, a);
+    }
+
+    private void applyFinishOpenAnimationNowFrame(AttachAlertLayout layout, ValueAnimator a) {
+        if (openOvershootSettle != a) {
+            return;
+        }
+        final float value = (float) a.getAnimatedValue();
+        sheetMetrics.openOvershoot = value;
+        layout.setTranslationY(-value);
+        if (containerView != null) {
+            containerView.invalidate();
+        }
+    }
     public static void P(ChatAttachAlert owner, DialogInterface dialog) {
         owner.onDismissPromptCancelled();
     }
@@ -6485,17 +6500,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
         }
         final AttachAlertLayout layout = currentAttachLayout;
         final ValueAnimator settle = ValueAnimator.ofFloat(overshoot, 0);
-        settle.addUpdateListener(a -> {
-            if (openOvershootSettle != a) {
-                return;
-            }
-            final float value = (float) a.getAnimatedValue();
-            sheetMetrics.openOvershoot = value;
-            layout.setTranslationY(-value);
-            if (containerView != null) {
-                containerView.invalidate();
-            }
-        });
+        settle.addUpdateListener(a -> applyFinishOpenAnimationNowFrame(layout, a));
         settle.addListener(new AnimatorListenerAdapter() {
             @Override
             public void onAnimationEnd(Animator animation) {

@@ -117,6 +117,10 @@ import org.telegram.ui.Opexgram.wv4;
  * it, clear of them. Other group calls have {@link GroupCallActivity}.
  */
 public class RtmpStreamActivity extends Dialog implements NotificationCenter.NotificationCenterDelegate, VoIPService.StateListener {
+    public static void f(Boolean shown) {
+        NotificationCenter.getGlobalInstance().postNotificationName(
+                shown ? NotificationCenter.stopAllHeavyOperations : NotificationCenter.startAllHeavyOperations, HEAVY_OPERATIONS_LAYER);
+    }
 
     public void onChatInviteExported(TLObject response, TLRPC.ChatFull chatFull) {
         if (response instanceof TLRPC.TL_chatInviteExported) {
@@ -462,8 +466,7 @@ public class RtmpStreamActivity extends Dialog implements NotificationCenter.Not
         // the menus grow out of the menu button on its glass: the same blurred screen, fill and rim
         menuOverlay = new SimpleActionBarMenuOverlay(context);
         // the animated emoji and stickers of the chat above the sheet stop while a menu is shown
-        menuOverlay.setOnShownChanged(shown -> NotificationCenter.getGlobalInstance().postNotificationName(
-            shown ? NotificationCenter.stopAllHeavyOperations : NotificationCenter.startAllHeavyOperations, HEAVY_OPERATIONS_LAYER));
+        menuOverlay.setOnShownChanged(RtmpStreamActivity::f);
         actionBar.setMenuOverlayProvider(() -> menuOverlay);
         final SimpleActionBarMenu menu = actionBar.createMenu();
         final SimpleActionBarMenuItem pipItem = menu.addItem(ITEM_PIP, R.drawable.msg_voice_pip);
