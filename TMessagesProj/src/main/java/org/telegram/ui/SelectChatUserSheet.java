@@ -219,17 +219,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
 
         recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, dp(48 + 10 + 10));
         recyclerListView.setClipToPadding(false);
-        recyclerListView.setOnItemClickListener((view, position) -> {
-            position--;
-            final UItem item = adapter.getItem(position);
-            if (item == null) return;
-            if (item.object instanceof TLRPC.User || item.object instanceof TLRPC.Chat) {
-                ((ProfileSearchCell) view).setChecked(true, true);
-                selectedOwner = (TLObject) item.object;
-                updateButton(true);
-                adapter.update(true);
-            }
-        });
+        recyclerListView.setOnItemClickListener(this::selectOwner);
         final DefaultItemAnimator itemAnimator = new DefaultItemAnimator() {
             @Override
             protected void onMoveAnimationUpdate(RecyclerView.ViewHolder holder) {
@@ -1021,7 +1011,19 @@ public static void o0(org.telegram.ui.SelectChatUserSheet p0, org.telegram.tgnet
     }
 
 
-public static void p0(org.telegram.ui.SelectChatUserSheet p0, android.view.View p1, int p2) {
-        p0.lambda$new$1(p1, p2);
+    public static void p0(SelectChatUserSheet owner, View view, int position) {
+        owner.selectOwner(view, position);
+    }
+
+    private void selectOwner(View view, int position) {
+        position--;
+        final UItem item = adapter.getItem(position);
+        if (item == null) return;
+        if (item.object instanceof TLRPC.User || item.object instanceof TLRPC.Chat) {
+            ((ProfileSearchCell) view).setChecked(true, true);
+            selectedOwner = (TLObject) item.object;
+            updateButton(true);
+            adapter.update(true);
+        }
     }
 }

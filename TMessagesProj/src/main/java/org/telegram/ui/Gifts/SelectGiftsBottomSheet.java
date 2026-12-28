@@ -235,27 +235,7 @@ public class SelectGiftsBottomSheet extends BottomSheetWithRecyclerListView impl
         this.recyclerListView.setSelectorType(9);
         this.recyclerListView.setSelectorDrawableColor(0);
         this.recyclerListView.setLayoutManager(layoutManager);
-        this.recyclerListView.setOnItemClickListener((view, position) -> {
-            if (adapter == null)
-                return;
-            final UItem item = adapter.getItem(position - 1);
-            if (item != null && item.object instanceof TL_stars.SavedStarGift) {
-                TL_stars.SavedStarGift g = (TL_stars.SavedStarGift) item.object;
-                final long id = g.msg_id == 0 ? g.saved_id : g.msg_id;
-                if (selectedGiftIds.contains(id)) {
-                    selectedGiftIds.remove(id);
-                    ((GiftSheet.GiftCell) view).setChecked(false, true);
-                    item.checked = false;
-                } else {
-                    selectedGiftIds.add(id);
-                    ((GiftSheet.GiftCell) view).setChecked(true, true);
-                    item.checked = true;
-                }
-
-                button.setEnabled(selectedGiftIds.size() > 0);
-                button.setCount(selectedGiftIds.size(), true);
-            }
-        });
+        this.recyclerListView.setOnItemClickListener(this::toggleGiftSelection);
         this.recyclerListView.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
@@ -433,7 +413,29 @@ public class SelectGiftsBottomSheet extends BottomSheetWithRecyclerListView impl
     private int lastThemeBackgroundColor;
 
 
-public static void l0(org.telegram.ui.Gifts.SelectGiftsBottomSheet p0, android.view.View p1, int p2) {
-        p0.lambda$new$1(p1, p2);
+    public static void l0(SelectGiftsBottomSheet owner, View view, int position) {
+        owner.toggleGiftSelection(view, position);
+    }
+
+    private void toggleGiftSelection(View view, int position) {
+        if (adapter == null)
+            return;
+        final UItem item = adapter.getItem(position - 1);
+        if (item != null && item.object instanceof TL_stars.SavedStarGift) {
+            TL_stars.SavedStarGift g = (TL_stars.SavedStarGift) item.object;
+            final long id = g.msg_id == 0 ? g.saved_id : g.msg_id;
+            if (selectedGiftIds.contains(id)) {
+                selectedGiftIds.remove(id);
+                ((GiftSheet.GiftCell) view).setChecked(false, true);
+                item.checked = false;
+            } else {
+                selectedGiftIds.add(id);
+                ((GiftSheet.GiftCell) view).setChecked(true, true);
+                item.checked = true;
+            }
+
+            button.setEnabled(selectedGiftIds.size() > 0);
+            button.setCount(selectedGiftIds.size(), true);
+        }
     }
 }

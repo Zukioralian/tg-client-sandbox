@@ -50,7 +50,7 @@ public final /* synthetic */ class zm0 implements Utilities.Callback2 {
         Object obj6 = this.f;
         switch (b) {
             case 0:
-                ChatAttachAlertRichLayout.lambda$showEditLatexSheet$33((String) obj6, (String[]) obj5, (ImageView) obj4, this.e, this.d, (int[]) obj3, this.c, (HorizontalScrollView) callback, this.b, (Bitmap) obj, (Boolean) obj2);
+                ChatAttachAlertRichLayout.z((String) obj6, (String[]) obj5, (ImageView) obj4, this.e, this.d, (int[]) obj3, this.c, (HorizontalScrollView) callback, this.b, (Bitmap) obj, (Boolean) obj2);
                 break;
             default:
                 GramWalletTonConnect.w(this.b, (GramWalletTonConnect.Pending) obj6, (boolean[]) obj5, this.c, this.d, (GramWallet) obj4, (TextView) obj3, (NavBottomSheet) callback, this.e, (TL_wallet.walletTransaction) obj, (String) obj2);

@@ -306,6 +306,21 @@ public class CommunityUtils {
             doCommitRunnable = null;
         }
 
+        public static void f(PendingRequests owner, long dialogId) {
+            owner.undoJoinRequest(dialogId);
+        }
+
+        private void undoJoinRequest(long dialogId) {
+            doCommitRunnable = null;
+            hiddenJoinRequests.remove(dialogId);
+            totalCount++;
+
+            calcUnreadPendingRequests();
+            if (delegate != null) {
+                delegate.updateAdapter();
+            }
+        }
+
         private void onResolveJoinRequest(long dialogId, boolean add) {
             hiddenJoinRequests.put(dialogId, null);
             totalCount--;
@@ -377,16 +392,7 @@ public class CommunityUtils {
             if (LocaleController.isRTL) {
                 layout.avatarsImageView.setTranslationX(dp(32 - (count - 1) * 12));
             }
-            layout.setButton(new Bulletin.UndoButton(context, true, true, resourcesProvider).setText(LocaleController.getString(R.string.UndoNoCaps)).setUndoAction(() -> {
-                doCommitRunnable = null;
-                hiddenJoinRequests.remove(dialogId);
-                totalCount++;
-
-                calcUnreadPendingRequests();
-                if (delegate != null) {
-                    delegate.updateAdapter();
-                }
-            }).setDelayedAction(doCommitRunnable));
+            layout.setButton(new Bulletin.UndoButton(context, true, true, resourcesProvider).setText(LocaleController.getString(R.string.UndoNoCaps)).setUndoAction(() -> f(this, dialogId)).setDelayedAction(doCommitRunnable));
 
             bulletinFactory.create(layout, Bulletin.DURATION_PROLONG).show();
         }

@@ -1604,6 +1604,26 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
         AndroidUtilities.runOnUIThread(() -> done.run(bitmap, error));
     }
 
+    public static void z(String currentSource, String[] source, ImageView previewView, Theme.ResourcesProvider resourcesProvider,
+            boolean wasError, int[] shiftDp, ButtonWithCounterView button, HorizontalScrollView previewScroll,
+            boolean[] error, Bitmap bitmap, Boolean err) {
+        if (!TextUtils.equals(currentSource, source[0])) return;
+        if (err) {
+            ThemeBind.colorFilter(previewView, Theme.key_text_RedBold, resourcesProvider, PorterDuff.Mode.SRC_IN);
+            if (!wasError) {
+                AndroidUtilities.shakeViewSpring(previewView, shiftDp[0] = -shiftDp[0]);
+            }
+        } else {
+            ThemeBind.colorFilter(previewView, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider, PorterDuff.Mode.SRC_IN);
+        }
+        if (bitmap != null) {
+            previewView.setImageBitmap(bitmap);
+        }
+        button.setEnabled(!err);
+        previewScroll.setVisibility(bitmap != null ? View.VISIBLE : View.GONE);
+        error[0] = err;
+    }
+
     public static void showEditLatexSheet(Context context, String initialSource, Utilities.Callback<String> whenDone, Theme.ResourcesProvider resourcesProvider) {
         final BottomSheet.Builder b = new BottomSheet.Builder(context, true, resourcesProvider);
 
@@ -1640,23 +1660,8 @@ public class ChatAttachAlertRichLayout extends ChatAttachAlert.AttachAlertLayout
             }
             final boolean wasError = error[0];
             final String currentSource = source[0];
-            generate.run(currentSource, (bitmap, err) -> {
-                if (!TextUtils.equals(currentSource, source[0])) return;
-                if (err) {
-                    ThemeBind.colorFilter(previewView, Theme.key_text_RedBold, resourcesProvider, PorterDuff.Mode.SRC_IN);
-                    if (!wasError) {
-                        AndroidUtilities.shakeViewSpring(previewView, shiftDp[0] = -shiftDp[0]);
-                    }
-                } else {
-                    ThemeBind.colorFilter(previewView, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider, PorterDuff.Mode.SRC_IN);
-                }
-                if (bitmap != null) {
-                    previewView.setImageBitmap(bitmap);
-                }
-                button.setEnabled(!err);
-                previewScroll.setVisibility(bitmap != null ? View.VISIBLE : View.GONE);
-                error[0] = err;
-            });
+            generate.run(currentSource, (bitmap, err) -> z(currentSource, source, previewView, resourcesProvider,
+                    wasError, shiftDp, button, previewScroll, error, bitmap, err));
         };
 
         final EditTextCell editCell = new EditTextCell(context, getString(R.string.ArticleLatexEquation), true, false, -1, resourcesProvider);

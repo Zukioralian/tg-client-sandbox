@@ -1219,33 +1219,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final int[] containerLocation = new int[2];
         container.getLocationInWindow(containerLocation);
         final ItemOptions options = ItemOptions.makeOptions(container, resourcesProvider, btn)
-            .addIf(getUniqueGift() != null && isMineWithActions(currentAccount, DialogObject.getPeerDialogId(getUniqueGift().owner_id)) && giftsList instanceof StarsController.GiftsList && savedStarGift != null && getInputStarGift() != null, (savedStarGift != null && savedStarGift.pinned_to_top) ? R.drawable.msg_unpin : R.drawable.msg_pin, getString((savedStarGift != null && savedStarGift.pinned_to_top) ? R.string.Gift2Unpin : R.string.Gift2Pin), () -> {
-                if (savedStarGift.unsaved) {
-                    savedStarGift.unsaved = false;
-                    final StarsController.GiftsCollections collections = StarsController.getInstance(currentAccount).getProfileGiftCollectionsList(dialogId, false);
-                    if (collections != null) {
-                        collections.updateGiftsUnsaved(savedStarGift, savedStarGift.unsaved);
-                    }
-
-                    final TL_stars.saveStarGift req = new TL_stars.saveStarGift();
-                    req.stargift = getInputStarGift();
-                    req.unsave = savedStarGift.unsaved;
-                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, null, ConnectionsManager.RequestFlagInvokeAfter);
-                }
-
-                final boolean newPinned = !savedStarGift.pinned_to_top;
-                if (((StarsController.GiftsList) giftsList).togglePinned(savedStarGift, newPinned, false)) {
-                    new ProfileGiftsContainer.UnpinSheet(getContext(), dialogId, savedStarGift, resourcesProvider, this::getBulletinFactory).show();
-                } else if (newPinned) {
-                    getBulletinFactory()
-                        .createSimpleBulletin(R.raw.ic_pin, getString(R.string.Gift2PinnedTitle), getString(R.string.Gift2PinnedSubtitle))
-                        .show();
-                } else {
-                    getBulletinFactory()
-                        .createSimpleBulletin(R.raw.ic_unpin, getString(R.string.Gift2Unpinned))
-                        .show();
-                }
-            })
+            .addIf(getUniqueGift() != null && isMineWithActions(currentAccount, DialogObject.getPeerDialogId(getUniqueGift().owner_id)) && giftsList instanceof StarsController.GiftsList && savedStarGift != null && getInputStarGift() != null, (savedStarGift != null && savedStarGift.pinned_to_top) ? R.drawable.msg_unpin : R.drawable.msg_pin, getString((savedStarGift != null && savedStarGift.pinned_to_top) ? R.string.Gift2Unpin : R.string.Gift2Pin), this::toggleGiftPin)
             .addIf(canCraft(), R.drawable.outline_craft, getString(R.string.GiftCraft), () -> {
                 openCrafting(true);
             })
@@ -1289,24 +1263,233 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         return walletTransaction == null && OnchainGiftOffers.canOffer(currentAccount, getUniqueGift(), walletCollectible != null || isInMyWallet(getUniqueGift()) || isHostedByMe(getUniqueGift()));
     }
 
+    private void finishGiftRoll() {
+        final ImageReceiver fromImageView = roller.modelRoller != null && roller.modelRoller.current != null ? roller.modelRoller.current.imageReceiver : null;
+        final BackupImageView toImageView = topView.imageView[0];
+        if (fromImageView != null && toImageView != null && toImageView.getImageReceiver() != null) {
+            final RLottieDrawable fromAnimation = fromImageView.getLottieAnimation();
+            final RLottieDrawable toAnimation = toImageView.getImageReceiver().getLottieAnimation();
+            if (toAnimation != null && fromAnimation != null) {
+                toAnimation.setProgress(fromAnimation.getProgress(), false);
+            } else if (toAnimation == null && fromAnimation != null) {
+                fromImageView.clearImage();
+                toImageView.setImageDrawable(fromAnimation);
+            }
+        }
+
+        topView.imageLayout.setAlpha(1.0f);
+        topView.imagesRollView.setAlpha(0.0f);
+
+        if (upgradedOnce && viewPager != null && giftsList != null && getListPosition() >= 0 && giftsList.findGiftToUpgrade(getListPosition()) >= 0) {
+            button.setFilled(false);
+            final int index = giftsList.findGiftToUpgrade(getListPosition());
+            SpannableStringBuilder sb = new SpannableStringBuilder();
+            sb.append(getString(R.string.Gift2UpgradeNext));
+            final Object nextGift = giftsList.get(index);
+            if (nextGift instanceof TL_stars.SavedStarGift && ((TL_stars.SavedStarGift) nextGift).gift != null) {
+                final TLRPC.Document giftDocument = ((TL_stars.SavedStarGift) nextGift).gift.getDocument();
+                if (giftDocument != null) {
+                    sb.append(" e");
+                    sb.setSpan(new AnimatedEmojiSpan(giftDocument, button.getTextPaint().getFontMetricsInt()), sb.length() - 1, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                }
+            }
+            button.setText(sb, true);
+            button.setSubText(null, true);
+            button.setOnClickListener(v -> {
+                overrideNextIndex = index;
+                viewPager.scrollToPosition(viewPager.getCurrentPosition() + (index > getListPosition() ? +1 : -1));
+            });
+        } else {
+            button.setFilled(true);
+            button.setText(getString(R.string.OK), true);
+            button.setSubText(null, true);
+            button.setOnClickListener(v -> onBackPressed());
+        }
+    }
+
+    private void showUpgradeResult() {
+        String product = "";
+        if (getGift() != null) {
+            product = getGift().title + " #" + LocaleController.formatNumber(getGift().num, ',');
+        }
+        getBulletinFactory()
+            .createSimpleBulletin(R.raw.gift_upgrade, getString(R.string.Gift2UpgradedTitle), AndroidUtilities.replaceTags(formatString(R.string.Gift2UpgradedText, product)))
+            .setDuration(Bulletin.DURATION_PROLONG)
+            .ignoreDetach()
+            .show();
+
+        if (fireworksOverlay != null) {
+            fireworksOverlay.start(true);
+        }
+    }
+
+    private void finishGiftOffer() {
+        if (closeParentSheet != null) {
+            closeParentSheet.run(false);
+        }
+        dismiss();
+    }
+
+    private void finishOnchainUpdate() {
+        if (onGiftUpdatedListener != null) {
+            onGiftUpdatedListener.run();
+        }
+        dismiss();
+    }
+
+    private void toggleGiftPin() {
+        if (savedStarGift.unsaved) {
+            savedStarGift.unsaved = false;
+            final StarsController.GiftsCollections collections = StarsController.getInstance(currentAccount).getProfileGiftCollectionsList(dialogId, false);
+            if (collections != null) {
+                collections.updateGiftsUnsaved(savedStarGift, savedStarGift.unsaved);
+            }
+
+            final TL_stars.saveStarGift req = new TL_stars.saveStarGift();
+            req.stargift = getInputStarGift();
+            req.unsave = savedStarGift.unsaved;
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, null, ConnectionsManager.RequestFlagInvokeAfter);
+        }
+
+        final boolean newPinned = !savedStarGift.pinned_to_top;
+        if (((StarsController.GiftsList) giftsList).togglePinned(savedStarGift, newPinned, false)) {
+            new ProfileGiftsContainer.UnpinSheet(getContext(), dialogId, savedStarGift, resourcesProvider, this::getBulletinFactory).show();
+        } else if (newPinned) {
+            getBulletinFactory()
+                .createSimpleBulletin(R.raw.ic_pin, getString(R.string.Gift2PinnedTitle), getString(R.string.Gift2PinnedSubtitle))
+                .show();
+        } else {
+            getBulletinFactory()
+                .createSimpleBulletin(R.raw.ic_unpin, getString(R.string.Gift2Unpinned))
+                .show();
+        }
+    }
+
+    public static void E4(StarGiftSheet owner) {
+        owner.finishGiftRoll();
+    }
+
+    public static void b1(StarGiftSheet owner) {
+        owner.showUpgradeResult();
+    }
+
+    public static void M3(StarGiftSheet owner) {
+        owner.recyclerListView.scrollToPosition(owner.adapter.getItemCount() - 1);
+    }
+
+    public static void v1(StarGiftSheet owner) {
+        owner.finishGiftOffer();
+    }
+
+    public static void g2(StarGiftSheet owner) {
+        owner.openUpgradePrices();
+    }
+
+    public static void B4(StarGiftSheet owner) {
+        owner.finishGiftOffer();
+    }
+
+    public static void K2(StarGiftSheet owner) {
+        new PremiumFeatureBottomSheet(owner.getDummyFragment(), PremiumPreviewFragment.PREMIUM_FEATURE_EMOJI_STATUS, false).show();
+    }
+
+    public static void q1(StarGiftSheet owner) {
+        owner.finishOnchainUpdate();
+    }
+
+    public static void u2(StarGiftSheet owner) {
+        new ExplainStarsSheet(owner.getContext()).show();
+    }
+
+    public static void T4(StarGiftSheet owner) {
+        owner.finishOnchainUpdate();
+    }
+
+    public static void T2(StarGiftSheet owner) {
+        owner.openUpgradableGifts();
+    }
+
+    public static void r4(StarGiftSheet owner) {
+        owner.finishOnchainUpdate();
+    }
+
+    public static void w2(StarGiftSheet owner) {
+        owner.toggleShow();
+    }
+
+    public static void l3(StarGiftSheet owner) {
+        owner.button.setLoading(false);
+        owner.switchPage(PAGE_INFO, true);
+    }
+
+    public static void J3(StarGiftSheet owner) {
+        owner.convert();
+    }
+
+    public static void H4(StarGiftSheet owner) {
+        owner.tickUpgradePrice();
+    }
+
+    public static void w0(StarGiftSheet owner) {
+        owner.toggleGiftPin();
+    }
+
+    public static void k2(StarGiftSheet owner) {
+        owner.openWalletTransfer();
+    }
+
+    public static void Q2(StarGiftSheet owner) {
+        owner.openOnchainSell();
+    }
+
+    public static void W2(StarGiftSheet owner) {
+        owner.openOnchainChangePrice();
+    }
+
+    public static void p1(StarGiftSheet owner) {
+        owner.openOnchainUnlist();
+    }
+
+    public static void G3(StarGiftSheet owner) {
+        owner.openInProfile();
+    }
+
+    public static void i2(StarGiftSheet owner) {
+        owner.deleteGift();
+    }
+
+    public static void p0(StarGiftSheet owner) {
+        owner.openCrafting(true);
+    }
+
+    public static void k3(StarGiftSheet owner) {
+        owner.onUpdatePriceClick(null);
+    }
+
+    public static void Q0(StarGiftSheet owner) {
+        owner.onSharePressed(null);
+    }
+
+    public static void d3(StarGiftSheet owner) {
+        owner.showOnchainOfferSheet();
+    }
+
+    public static void h2(StarGiftSheet owner) {
+        owner.showGiftOfferSheet();
+    }
+
+    public static void Z3(StarGiftSheet owner) {
+        owner.openSetAsTheme();
+    }
+
     private void showOnchainOfferSheet() {
         final TL_stars.TL_starGiftUnique giftUnique = getUniqueGift();
-        new OnchainOfferSheet(getContext(), currentAccount, giftUnique, DialogObject.getPeerDialogId(giftUnique.owner_id), resourcesProvider, () -> {
-            if (closeParentSheet != null) {
-                closeParentSheet.run(false);
-            }
-            dismiss();
-        }).show();
+        new OnchainOfferSheet(getContext(), currentAccount, giftUnique, DialogObject.getPeerDialogId(giftUnique.owner_id), resourcesProvider, this::finishGiftOffer).show();
     }
 
     private void showGiftOfferSheet() {
         final TL_stars.TL_starGiftUnique giftUnique = getUniqueGift();
-        new GiftOfferSheet(getContext(), currentAccount, DialogObject.getPeerDialogId(giftUnique.owner_id), giftUnique, resourcesProvider, () -> {
-            if (closeParentSheet != null) {
-                closeParentSheet.run(false);
-            }
-            dismiss();
-        }).show();
+        new GiftOfferSheet(getContext(), currentAccount, DialogObject.getPeerDialogId(giftUnique.owner_id), giftUnique, resourcesProvider, this::finishGiftOffer).show();
     }
 
     private boolean canSetAsTheme() {
@@ -5199,63 +5382,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         actionBar.setTitle(getTitle());
 
         if (roller != null) {
-            if (roller.set(gift, rolling, () -> {
-                final ImageReceiver fromImageView = roller.modelRoller != null && roller.modelRoller.current != null ? roller.modelRoller.current.imageReceiver : null;
-                final BackupImageView toImageView = topView.imageView[0];
-                if (fromImageView != null && toImageView != null && toImageView.getImageReceiver() != null) {
-                    final RLottieDrawable fromAnimation = fromImageView.getLottieAnimation();
-                    final RLottieDrawable toAnimation = toImageView.getImageReceiver().getLottieAnimation();
-                    if (toAnimation != null && fromAnimation != null) {
-                        toAnimation.setProgress(fromAnimation.getProgress(), false);
-                    } else if (toAnimation == null && fromAnimation != null) {
-                        fromImageView.clearImage();
-                        toImageView.setImageDrawable(fromAnimation);
-                    }
-                }
-
-                topView.imageLayout.setAlpha(1.0f);
-                topView.imagesRollView.setAlpha(0.0f);
-
-                if (upgradedOnce && viewPager != null && giftsList != null && getListPosition() >= 0 && giftsList.findGiftToUpgrade(getListPosition()) >= 0) {
-                    button.setFilled(false);
-                    final int index = giftsList.findGiftToUpgrade(getListPosition());
-                    SpannableStringBuilder sb = new SpannableStringBuilder();
-                    sb.append(getString(R.string.Gift2UpgradeNext));
-                    final Object nextGift = giftsList.get(index);
-                    if (nextGift instanceof TL_stars.SavedStarGift && ((TL_stars.SavedStarGift) nextGift).gift != null) {
-                        final TLRPC.Document giftDocument = ((TL_stars.SavedStarGift) nextGift).gift.getDocument();
-                        if (giftDocument != null) {
-                            sb.append(" e");
-                            sb.setSpan(new AnimatedEmojiSpan(giftDocument, button.getTextPaint().getFontMetricsInt()), sb.length() - 1, sb.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                        }
-                    }
-                    button.setText(sb, true);
-                    button.setSubText(null, true);
-                    button.setOnClickListener(v -> {
-                        overrideNextIndex = index;
-                        viewPager.scrollToPosition(viewPager.getCurrentPosition() + (index > getListPosition() ? +1 : -1));
-                    });
-                } else {
-                    button.setFilled(true);
-                    button.setText(getString(R.string.OK), true);
-                    button.setSubText(null, true);
-                    button.setOnClickListener(v -> onBackPressed());
-                }
-            }, () -> {
-                String product = "";
-                if (getGift() != null) {
-                    product = getGift().title + " #" + LocaleController.formatNumber(getGift().num, ',');
-                }
-                getBulletinFactory()
-                    .createSimpleBulletin(R.raw.gift_upgrade, getString(R.string.Gift2UpgradedTitle), AndroidUtilities.replaceTags(formatString(R.string.Gift2UpgradedText, product)))
-                    .setDuration(Bulletin.DURATION_PROLONG)
-                    .ignoreDetach()
-                    .show();
-
-                if (fireworksOverlay != null) {
-                    fireworksOverlay.start(true);
-                }
-            })) {
+            if (roller.set(gift, rolling, this::finishGiftRoll, this::showUpgradeResult)) {
                 topView.imageLayout.setAlpha(0.0f);
                 topView.imagesRollView.setAlpha(1.0f);
 
@@ -7389,11 +7516,11 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         BulletinFactory.of(chatActivity)
             .createSimpleBulletin(R.raw.gift, getString(R.string.StarsGiftUpgradeCompleted),
                 AndroidUtilities.replaceTags(formatString(R.string.StarsGiftUpgradeCompletedText, DialogObject.getShortName(dialogId))),
-                getString(R.string.StarsGiftUpgradeCompletedMoreButton), this::lambda$doUpgrade$144)
+                getString(R.string.StarsGiftUpgradeCompletedMoreButton), this::openUpgradableGifts)
             .show(true);
     }
 
-    public void lambda$doUpgrade$144() {
+    private void openUpgradableGifts() {
         final Bundle args = new Bundle();
         if (dialogId >= 0) {
             args.putLong("user_id", dialogId);
@@ -7815,12 +7942,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final org.telegram.ui.Gifts.OnchainSellPriceSheet[] sheet = new org.telegram.ui.Gifts.OnchainSellPriceSheet[1];
         sheet[0] = new org.telegram.ui.Gifts.OnchainSellPriceSheet(getContext(), currentAccount, resourcesProvider, price -> {
             sheet[0].dismiss();
-            OnchainGiftSale.list(getContext(), currentAccount, gift, price, resourcesProvider, button::setLoading, getBulletinFactory(), () -> {
-                if (onGiftUpdatedListener != null) {
-                    onGiftUpdatedListener.run();
-                }
-                dismiss();
-            });
+            OnchainGiftSale.list(getContext(), currentAccount, gift, price, resourcesProvider, button::setLoading, getBulletinFactory(), this::finishOnchainUpdate);
         });
         final AppGlobalConfig sellConfig = MessagesController.getInstance(currentAccount).config;
         // The server prepares the listing and picks its kind, the confirmation names it. Until then: a gift of the
@@ -7838,12 +7960,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             final org.telegram.ui.Gifts.OnchainSellPriceSheet[] sheet = new org.telegram.ui.Gifts.OnchainSellPriceSheet[1];
             sheet[0] = new org.telegram.ui.Gifts.OnchainSellPriceSheet(getContext(), currentAccount, resourcesProvider, price -> {
                 sheet[0].dismiss();
-                OnchainGiftSale.changePrice(getContext(), currentAccount, gift, price, resourcesProvider, button::setLoading, getBulletinFactory(), () -> {
-                    if (onGiftUpdatedListener != null) {
-                        onGiftUpdatedListener.run();
-                    }
-                    dismiss();
-                });
+                OnchainGiftSale.changePrice(getContext(), currentAccount, gift, price, resourcesProvider, button::setLoading, getBulletinFactory(), this::finishOnchainUpdate);
             });
             sheet[0].setChangePrice(gift.getResellAmount(AmountUtils.Currency.TON).asNano());
             sheet[0].show();
@@ -7861,12 +7978,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     private void openOnchainUnlist() {
         final TL_stars.TL_starGiftUnique gift = getUniqueGift();
         if (!canSellOnchain()) return;
-        OnchainGiftSale.cancel(getContext(), currentAccount, gift, resourcesProvider, button::setLoading, getBulletinFactory(), () -> {
-            if (onGiftUpdatedListener != null) {
-                onGiftUpdatedListener.run();
-            }
-            dismiss();
-        });
+        OnchainGiftSale.cancel(getContext(), currentAccount, gift, resourcesProvider, button::setLoading, getBulletinFactory(), this::finishOnchainUpdate);
     }
 
     private void openWalletTransfer() {
@@ -8339,18 +8451,22 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
             openTONTransferPassword(toWallet, progress, dismiss);
             return;
         }
-        initTONTransfer(tmpPassword.tmp_password, null, toWallet, tmpInvalid -> {
-            if (tmpInvalid) {
-                final UserConfig userConfig = UserConfig.getInstance(currentAccount);
-                userConfig.tmpPassword = null;
-                userConfig.saveConfig(false);
-                openTONTransferPassword(toWallet, progress, dismiss);
-            } else {
-                progress.end();
-                dialog.dismiss();
-                dismiss.run();
-            }
-        });
+        initTONTransfer(tmpPassword.tmp_password, null, toWallet,
+                tmpInvalid -> S2(this, toWallet, progress, dismiss, dialog, tmpInvalid));
+    }
+
+    public static void S2(StarGiftSheet owner, boolean toWallet, Browser.Progress progress, Runnable dismiss,
+            DialogInterface dialog, Boolean tmpInvalid) {
+        if (tmpInvalid) {
+            final UserConfig userConfig = UserConfig.getInstance(owner.currentAccount);
+            userConfig.tmpPassword = null;
+            userConfig.saveConfig(false);
+            owner.openTONTransferPassword(toWallet, progress, dismiss);
+        } else {
+            progress.end();
+            dialog.dismiss();
+            dismiss.run();
+        }
     }
 
     private void openTONTransferPassword(boolean toWallet, Browser.Progress progress, Runnable dismiss) {

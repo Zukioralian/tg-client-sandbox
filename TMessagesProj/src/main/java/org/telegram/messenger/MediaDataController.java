@@ -11785,6 +11785,8 @@ public static void D(org.telegram.messenger.MediaDataController p0, int p1, bool
                         i = 7;
                     } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPoll) {
                         i = 8;
+                    } else {
+                        continue;
                     }
                     i2 = i;
                 }

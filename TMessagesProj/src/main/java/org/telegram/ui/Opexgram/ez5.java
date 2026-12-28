@@ -19,94 +19,94 @@ public final /* synthetic */ class ez5 implements Runnable {
         StarGiftSheet starGiftSheet = this.b;
         switch (b) {
             case 0:
-                starGiftSheet.lambda$set$74();
+                StarGiftSheet.E4(starGiftSheet);
                 break;
             case 1:
-                starGiftSheet.lambda$set$75();
+                StarGiftSheet.b1(starGiftSheet);
                 break;
             case 2:
-                starGiftSheet.lambda$set$77();
+                StarGiftSheet.M3(starGiftSheet);
                 break;
             case 3:
-                starGiftSheet.lambda$showOnchainOfferSheet$16();
+                StarGiftSheet.v1(starGiftSheet);
                 break;
             case 4:
-                starGiftSheet.openUpgradePrices();
+                StarGiftSheet.g2(starGiftSheet);
                 break;
             case 5:
-                starGiftSheet.lambda$showGiftOfferSheet$17();
+                StarGiftSheet.B4(starGiftSheet);
                 break;
             case 6:
-                starGiftSheet.lambda$toggleWear$22();
+                StarGiftSheet.K2(starGiftSheet);
                 break;
             case 7:
-                starGiftSheet.lambda$openOnchainUnlist$174();
+                StarGiftSheet.q1(starGiftSheet);
                 break;
             case 8:
-                starGiftSheet.lambda$set$94();
+                StarGiftSheet.u2(starGiftSheet);
                 break;
             case 9:
-                starGiftSheet.lambda$openOnchainChangePrice$171();
+                StarGiftSheet.T4(starGiftSheet);
                 break;
             case 10:
-                starGiftSheet.lambda$doUpgrade$144();
+                StarGiftSheet.T2(starGiftSheet);
                 break;
             case 11:
-                starGiftSheet.lambda$openOnchainSell$169();
+                StarGiftSheet.r4(starGiftSheet);
                 break;
             case 12:
-                starGiftSheet.toggleShow();
+                StarGiftSheet.w2(starGiftSheet);
                 break;
             case 13:
-                starGiftSheet.lambda$doUpgrade$139();
+                StarGiftSheet.l3(starGiftSheet);
                 break;
             case 14:
-                starGiftSheet.convert();
+                StarGiftSheet.J3(starGiftSheet);
                 break;
             case 15:
-                starGiftSheet.tickUpgradePrice();
+                StarGiftSheet.H4(starGiftSheet);
                 break;
             case 16:
-                starGiftSheet.lambda$openCrafting$9();
+                starGiftSheet.onBackPressed();
                 break;
             case 17:
-                starGiftSheet.lambda$onMenuPressed$11();
+                StarGiftSheet.w0(starGiftSheet);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                starGiftSheet.openWalletTransfer();
+                StarGiftSheet.k2(starGiftSheet);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
-                starGiftSheet.openOnchainSell();
+                StarGiftSheet.Q2(starGiftSheet);
                 break;
             case 20:
-                starGiftSheet.openOnchainChangePrice();
+                StarGiftSheet.W2(starGiftSheet);
                 break;
             case 21:
-                starGiftSheet.openOnchainUnlist();
+                StarGiftSheet.p1(starGiftSheet);
                 break;
             case 22:
-                starGiftSheet.openInProfile();
+                StarGiftSheet.G3(starGiftSheet);
                 break;
             case 23:
-                starGiftSheet.deleteGift();
+                StarGiftSheet.i2(starGiftSheet);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
-                starGiftSheet.lambda$onMenuPressed$12();
+                StarGiftSheet.p0(starGiftSheet);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                starGiftSheet.lambda$onMenuPressed$13();
+                StarGiftSheet.k3(starGiftSheet);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                starGiftSheet.lambda$onMenuPressed$15();
+                StarGiftSheet.Q0(starGiftSheet);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
-                starGiftSheet.showOnchainOfferSheet();
+                StarGiftSheet.d3(starGiftSheet);
                 break;
             case Maneuver.TYPE_MERGE_RIGHT /* 28 */:
-                starGiftSheet.showGiftOfferSheet();
+                StarGiftSheet.h2(starGiftSheet);
                 break;
             default:
-                starGiftSheet.openSetAsTheme();
+                StarGiftSheet.Z3(starGiftSheet);
                 break;
         }
     }

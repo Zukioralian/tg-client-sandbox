@@ -37,7 +37,7 @@ public final /* synthetic */ class ob2 implements Utilities.Callback {
                 GramWalletTonConnect.p((GramWalletTonConnect) obj5, (GramWalletTonConnect.Pending) obj4, (w92) obj3, this.b, (GramWallet.SecretPhrase) obj2, (byte[]) obj);
                 break;
             default:
-                ((StarGiftSheet) obj5).lambda$startTONTransfer$195(this.b, (Browser.Progress) obj4, (Runnable) obj3, (DialogInterface) obj2, (Boolean) obj);
+                StarGiftSheet.S2((StarGiftSheet) obj5, this.b, (Browser.Progress) obj4, (Runnable) obj3, (DialogInterface) obj2, (Boolean) obj);
                 break;
         }
     }
