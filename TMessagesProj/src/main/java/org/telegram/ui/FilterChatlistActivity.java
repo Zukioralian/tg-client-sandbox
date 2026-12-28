@@ -106,6 +106,74 @@ import org.telegram.ui.ActionBar.SimpleActionBar;
 import org.telegram.ui.FilterChatlistActivity;
 
 public class FilterChatlistActivity extends BaseFragment {
+    public static void n(FilterChatlistActivity owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        if (getParentActivity() == null) {
+            return;
+        }
+
+        if (view instanceof GroupCreateUserCell) {
+            long did = peers.get(position - chatsStartRow);
+            if (selectedPeers.contains(did)) {
+                selectedPeers.remove(did);
+                peersChanged = true;
+                checkDoneButton();
+                ((GroupCreateUserCell) view).setChecked(false, true);
+            } else if (allowedPeers.contains(did)) {
+                if (selectedPeers.size() + 1 > getMaxChats()) {
+                    showDialog(new LimitReachedBottomSheet(this, getContext(), LimitReachedBottomSheet.TYPE_CHATS_IN_FOLDER, currentAccount, null));
+                    return;
+                }
+                selectedPeers.add(did);
+                peersChanged = true;
+                checkDoneButton();
+                ((GroupCreateUserCell) view).setChecked(true, true);
+            } else {
+                AndroidUtilities.shakeViewSpring(view, shiftDp = -shiftDp);
+                BotWebViewVibrationEffect.APP_ERROR.vibrate();
+                ArrayList<TLObject> array = new ArrayList<>();
+                String text;
+                if (did >= 0) {
+                    array.add(getMessagesController().getUser(did));
+                    TLRPC.User user = getMessagesController().getUser(did);
+                    if (user != null && user.bot) {
+                        text = LocaleController.getString(R.string.FilterInviteBotToast);
+                    } else {
+                        text = LocaleController.getString(R.string.FilterInviteUserToast);
+                    }
+                } else {
+                    TLRPC.Chat chat = getMessagesController().getChat(-did);
+                    if (ChatObject.isChannelAndNotMegaGroup(chat)) {
+                        if (ChatObject.isPublic(chat)) {
+                            text = LocaleController.getString(R.string.FilterInviteChannelToast);
+                        } else {
+                            text = LocaleController.getString(R.string.FilterInvitePrivateChannelToast);
+                        }
+                    } else {
+                        if (ChatObject.isPublic(chat)) {
+                            text = LocaleController.getString(R.string.FilterInviteGroupToast);
+                        } else {
+                            text = LocaleController.getString(R.string.FilterInvitePrivateGroupToast);
+                        }
+                    }
+                    array.add(chat);
+                }
+                if (lastClickedDialogId != did || System.currentTimeMillis() - lastClicked > Bulletin.DURATION_SHORT) {
+                    lastClickedDialogId = did;
+                    lastClicked = System.currentTimeMillis();
+                    BulletinFactory.of(this).createChatsBulletin(array, text, null).show();
+                }
+                return;
+            }
+            checkPeersChanged();
+
+            updateHeaderCell(true);
+            updateHintCell(true);
+        }
+    }
 
     private RecyclerListView listView;
     private ListAdapter adapter;
@@ -192,70 +260,7 @@ public class FilterChatlistActivity extends BaseFragment {
         listView.setSectionsDrawBackground(true);
 frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         listView.setAdapter(adapter = new ListAdapter());
-        listView.setOnItemClickListener((view, position) -> {
-            if (getParentActivity() == null) {
-                return;
-            }
-
-            if (view instanceof GroupCreateUserCell) {
-                long did = peers.get(position - chatsStartRow);
-                if (selectedPeers.contains(did)) {
-                    selectedPeers.remove(did);
-                    peersChanged = true;
-                    checkDoneButton();
-                    ((GroupCreateUserCell) view).setChecked(false, true);
-                } else if (allowedPeers.contains(did)) {
-                    if (selectedPeers.size() + 1 > getMaxChats()) {
-                        showDialog(new LimitReachedBottomSheet(this, getContext(), LimitReachedBottomSheet.TYPE_CHATS_IN_FOLDER, currentAccount, null));
-                        return;
-                    }
-                    selectedPeers.add(did);
-                    peersChanged = true;
-                    checkDoneButton();
-                    ((GroupCreateUserCell) view).setChecked(true, true);
-                } else {
-                    AndroidUtilities.shakeViewSpring(view, shiftDp = -shiftDp);
-                    BotWebViewVibrationEffect.APP_ERROR.vibrate();
-                    ArrayList<TLObject> array = new ArrayList<>();
-                    String text;
-                    if (did >= 0) {
-                        array.add(getMessagesController().getUser(did));
-                        TLRPC.User user = getMessagesController().getUser(did);
-                        if (user != null && user.bot) {
-                            text = LocaleController.getString(R.string.FilterInviteBotToast);
-                        } else {
-                            text = LocaleController.getString(R.string.FilterInviteUserToast);
-                        }
-                    } else {
-                        TLRPC.Chat chat = getMessagesController().getChat(-did);
-                        if (ChatObject.isChannelAndNotMegaGroup(chat)) {
-                            if (ChatObject.isPublic(chat)) {
-                                text = LocaleController.getString(R.string.FilterInviteChannelToast);
-                            } else {
-                                text = LocaleController.getString(R.string.FilterInvitePrivateChannelToast);
-                            }
-                        } else {
-                            if (ChatObject.isPublic(chat)) {
-                                text = LocaleController.getString(R.string.FilterInviteGroupToast);
-                            } else {
-                                text = LocaleController.getString(R.string.FilterInvitePrivateGroupToast);
-                            }
-                        }
-                        array.add(chat);
-                    }
-                    if (lastClickedDialogId != did || System.currentTimeMillis() - lastClicked > Bulletin.DURATION_SHORT) {
-                        lastClickedDialogId = did;
-                        lastClicked = System.currentTimeMillis();
-                        BulletinFactory.of(this).createChatsBulletin(array, text, null).show();
-                    }
-                    return;
-                }
-                checkPeersChanged();
-
-                updateHeaderCell(true);
-                updateHintCell(true);
-            }
-        });
+        listView.setOnItemClickListener(this::onListRowClicked);
 
         getMessagesController().updateFilterDialogs(filter);
         peers.clear();

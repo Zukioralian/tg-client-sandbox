@@ -135,6 +135,45 @@ import org.telegram.ui.Opexgram.nb;
 import org.telegram.ui.Opexgram.v9;
 
 public class FilterCreateActivity extends BaseFragment {
+    public static void w(FilterCreateActivity owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        ItemInner item = items.get(position);
+        if (item == null) {
+            return;
+        }
+        if (item.onClickListener != null) {
+            item.onClickListener.onClick(view);
+        } else if (item.viewType == VIEW_TYPE_CHAT) {
+            UserCell cell = (UserCell) view;
+            showRemoveAlert(item, cell.getName(), cell.getCurrentObject(), item.include);
+        } else if (item.viewType == VIEW_TYPE_LINK) {
+            Runnable open = () -> {
+                FilterChatlistActivity fragment = new FilterChatlistActivity(filter, item.link);
+                fragment.setOnEdit(this::onEdit);
+                fragment.setOnDelete(this::onDelete);
+                presentFragment(fragment);
+            };
+            if (doneItem.isActive()) {
+                save(false, open);
+            } else {
+                open.run();
+            }
+        } else if (item.viewType == VIEW_TYPE_CREATE_LINK || item.viewType == VIEW_TYPE_BUTTON && item.iconResId == R.drawable.msg2_link2) {
+            onClickCreateLink(view);
+        } else if (item.viewType == VIEW_TYPE_EDIT) {
+              PollEditTextCell cell = (PollEditTextCell) view;
+              cell.getTextView().requestFocus();
+              AndroidUtilities.showKeyboard(cell.getTextView());
+              EditEmojiTextCell cell = (EditEmojiTextCell) view;
+              cell.editTextEmoji.openKeyboard();
+        }
+    }
     public static void i(FilterCreateActivity owner, TL_chatlists.TL_chatlists_exportedChatlistInvite response) {
         owner.onEdit(response.invite);
     }
@@ -584,41 +623,7 @@ public class FilterCreateActivity extends BaseFragment {
         listView.setSectionsDrawBackground(true);
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         listView.setAdapter(adapter = new ListAdapter(context));
-        listView.setOnItemClickListener((view, position) -> {
-            if (getParentActivity() == null) {
-                return;
-            }
-            ItemInner item = items.get(position);
-            if (item == null) {
-                return;
-            }
-            if (item.onClickListener != null) {
-                item.onClickListener.onClick(view);
-            } else if (item.viewType == VIEW_TYPE_CHAT) {
-                UserCell cell = (UserCell) view;
-                showRemoveAlert(item, cell.getName(), cell.getCurrentObject(), item.include);
-            } else if (item.viewType == VIEW_TYPE_LINK) {
-                Runnable open = () -> {
-                    FilterChatlistActivity fragment = new FilterChatlistActivity(filter, item.link);
-                    fragment.setOnEdit(this::onEdit);
-                    fragment.setOnDelete(this::onDelete);
-                    presentFragment(fragment);
-                };
-                if (doneItem.isActive()) {
-                    save(false, open);
-                } else {
-                    open.run();
-                }
-            } else if (item.viewType == VIEW_TYPE_CREATE_LINK || item.viewType == VIEW_TYPE_BUTTON && item.iconResId == R.drawable.msg2_link2) {
-                onClickCreateLink(view);
-            } else if (item.viewType == VIEW_TYPE_EDIT) {
-//                PollEditTextCell cell = (PollEditTextCell) view;
-//                cell.getTextView().requestFocus();
-//                AndroidUtilities.showKeyboard(cell.getTextView());
-//                EditEmojiTextCell cell = (EditEmojiTextCell) view;
-//                cell.editTextEmoji.openKeyboard();
-            }
-        });
+        listView.setOnItemClickListener(this::onListRowClicked);
         listView.setOnItemLongClickListener((view, position) -> {
             ItemInner item = items.get(position);
             if (item == null) {
@@ -2425,6 +2430,23 @@ public class FilterCreateActivity extends BaseFragment {
     }
 
     public static class FilterInvitesBottomSheet extends BottomSheetWithRecyclerListView {
+        public static void l0(FilterInvitesBottomSheet owner, android.view.View view, int position) {
+            owner.onListRowClicked(view, position);
+        }
+
+        private void onListRowClicked(android.view.View view, int position) {
+            position--;
+            if (position < 0 || position >= items.size()) {
+                return;
+            }
+            ItemInner item = items.get(position);
+            if (item.viewType == VIEW_TYPE_LINK) {
+                dismiss();
+                getBaseFragment().presentFragment(new FilterChatlistActivity(filter, item.link));
+            } else if (item.viewType == VIEW_TYPE_CREATE_LINK) {
+                createLink();
+            }
+        }
         public static void o0(TLObject response, TLRPC.TL_error error, FilterInvitesBottomSheet owner) {
             org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.nu1(owner, error, response, (byte) 5));
         }
@@ -2815,19 +2837,7 @@ public class FilterCreateActivity extends BaseFragment {
         public void onViewCreated(FrameLayout containerView) {
             super.onViewCreated(containerView);
             recyclerListView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-            recyclerListView.setOnItemClickListener((view, position) -> {
-                position--;
-                if (position < 0 || position >= items.size()) {
-                    return;
-                }
-                ItemInner item = items.get(position);
-                if (item.viewType == VIEW_TYPE_LINK) {
-                    dismiss();
-                    getBaseFragment().presentFragment(new FilterChatlistActivity(filter, item.link));
-                } else if (item.viewType == VIEW_TYPE_CREATE_LINK) {
-                    createLink();
-                }
-            });
+            recyclerListView.setOnItemClickListener(this::onListRowClicked);
 
             DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
             itemAnimator.setSupportsChangeAnimations(false);

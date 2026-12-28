@@ -44,6 +44,37 @@ import java.util.List;
 import org.telegram.tgnet.TLObject;
 
 public class ArchivedStickersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void g(ArchivedStickersActivity owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        if (position >= stickersStartRow && position < stickersEndRow && getParentActivity() != null) {
+            final TLRPC.StickerSetCovered stickerSet = sets.get(position - stickersStartRow);
+            TLRPC.InputStickerSet inputStickerSet;
+            if (stickerSet.set.id != 0) {
+                inputStickerSet = new TLRPC.TL_inputStickerSetID();
+                inputStickerSet.id = stickerSet.set.id;
+            } else {
+                inputStickerSet = new TLRPC.TL_inputStickerSetShortName();
+                inputStickerSet.short_name = stickerSet.set.short_name;
+            }
+            inputStickerSet.access_hash = stickerSet.set.access_hash;
+            final StickersAlert stickersAlert = new StickersAlert(getParentActivity(), ArchivedStickersActivity.this, inputStickerSet, null, null, false);
+            stickersAlert.setInstallDelegate(new StickersAlert.StickersAlertInstallDelegate() {
+                @Override
+                public void onStickerSetInstalled() {
+                    ((ArchivedStickerSetCell) view).setDrawProgress(true, true);
+                    installingStickerSets.put(stickerSet.set.id, stickerSet);
+                }
+
+                @Override
+                public void onStickerSetUninstalled() {
+                }
+            });
+            showDialog(stickersAlert);
+        }
+    }
     public static void f(TLObject response, TLRPC.TL_error error, ArchivedStickersActivity owner) {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.o(owner, error, response, (byte) 3));
     }
@@ -149,33 +180,7 @@ public class ArchivedStickersActivity extends BaseFragment implements Notificati
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         frameLayout.addView(emptyView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         listView.setAdapter(listAdapter);
-        listView.setOnItemClickListener((view, position) -> {
-            if (position >= stickersStartRow && position < stickersEndRow && getParentActivity() != null) {
-                final TLRPC.StickerSetCovered stickerSet = sets.get(position - stickersStartRow);
-                TLRPC.InputStickerSet inputStickerSet;
-                if (stickerSet.set.id != 0) {
-                    inputStickerSet = new TLRPC.TL_inputStickerSetID();
-                    inputStickerSet.id = stickerSet.set.id;
-                } else {
-                    inputStickerSet = new TLRPC.TL_inputStickerSetShortName();
-                    inputStickerSet.short_name = stickerSet.set.short_name;
-                }
-                inputStickerSet.access_hash = stickerSet.set.access_hash;
-                final StickersAlert stickersAlert = new StickersAlert(getParentActivity(), ArchivedStickersActivity.this, inputStickerSet, null, null, false);
-                stickersAlert.setInstallDelegate(new StickersAlert.StickersAlertInstallDelegate() {
-                    @Override
-                    public void onStickerSetInstalled() {
-                        ((ArchivedStickerSetCell) view).setDrawProgress(true, true);
-                        installingStickerSets.put(stickerSet.set.id, stickerSet);
-                    }
-
-                    @Override
-                    public void onStickerSetUninstalled() {
-                    }
-                });
-                showDialog(stickersAlert);
-            }
-        });
+        listView.setOnItemClickListener(this::onListRowClicked);
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(RecyclerView recyclerView, int dx, int dy) {

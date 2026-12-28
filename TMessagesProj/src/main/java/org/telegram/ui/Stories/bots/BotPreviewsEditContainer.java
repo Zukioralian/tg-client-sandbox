@@ -675,6 +675,32 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
 
     private int setColumnsCount = Utilities.clamp(SharedConfig.storiesColumnsCount, 6, 2);
     public class BotPreviewsEditLangContainer extends FrameLayout {
+        public static void f(BotPreviewsEditLangContainer owner, android.view.View view, int position) {
+            owner.onListRowClicked(view, position);
+        }
+
+        private void onListRowClicked(android.view.View view, int position) {
+            if (view instanceof SharedPhotoVideoCell2) {
+                SharedPhotoVideoCell2 cell = (SharedPhotoVideoCell2) view;
+                MessageObject obj = cell.getMessageObject();
+
+                if (isActionModeShowed()) {
+                    if (BotPreviewsEditContainer.this.isSelected(obj)) {
+                        BotPreviewsEditContainer.this.unselect(obj);
+                    } else {
+                        BotPreviewsEditContainer.this.select(obj);
+                    }
+                } else {
+                    fragment.getOrCreateStoryViewer().open(
+                        getContext(),
+                        obj.getId(),
+                        list,
+                        StoriesListPlaceProvider.of(listView)
+                            .addBottomClip(fragment instanceof ProfileActivity && ((ProfileActivity) fragment).myProfile ? dp(68) : 0)
+                    );
+                }
+            }
+        }
 
         public boolean onPreviewItemLongClick(View view, int position) {
             if (isActionModeShowed()) return false;
@@ -922,28 +948,7 @@ public class BotPreviewsEditContainer extends FrameLayout implements Theme.Color
                     }
                 }
             });
-            this.listView.setOnItemClickListener((view, position) -> {
-                if (view instanceof SharedPhotoVideoCell2) {
-                    SharedPhotoVideoCell2 cell = (SharedPhotoVideoCell2) view;
-                    MessageObject obj = cell.getMessageObject();
-
-                    if (isActionModeShowed()) {
-                        if (BotPreviewsEditContainer.this.isSelected(obj)) {
-                            BotPreviewsEditContainer.this.unselect(obj);
-                        } else {
-                            BotPreviewsEditContainer.this.select(obj);
-                        }
-                    } else {
-                        fragment.getOrCreateStoryViewer().open(
-                            getContext(),
-                            obj.getId(),
-                            list,
-                            StoriesListPlaceProvider.of(listView)
-                                .addBottomClip(fragment instanceof ProfileActivity && ((ProfileActivity) fragment).myProfile ? dp(68) : 0)
-                        );
-                    }
-                }
-            });
+            this.listView.setOnItemClickListener(this::onListRowClicked);
             this.listView.setOnItemLongClickListener(this::onPreviewItemLongClick);
 
             this.supportingListView = new SharedMediaLayout.InternalListView(context);

@@ -116,6 +116,23 @@ import org.telegram.ui.PhotoViewer;
 
 @SuppressLint("ViewConstructor")
 public class FilteredSearchView extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
+    public static void a(FilteredSearchView owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        if (view instanceof SharedDocumentCell) {
+            FilteredSearchView.this.onItemClick(position, view, ((SharedDocumentCell) view).getMessage(), 0);
+        } else if (view instanceof SharedLinkCell) {
+            FilteredSearchView.this.onItemClick(position, view, ((SharedLinkCell) view).getMessage(), 0);
+        } else if (view instanceof SharedAudioCell) {
+            FilteredSearchView.this.onItemClick(position, view, ((SharedAudioCell) view).getMessage(), 0);
+        } else if (view instanceof ContextLinkCell) {
+            FilteredSearchView.this.onItemClick(position, view, ((ContextLinkCell) view).getMessageObject(), 0);
+        } else if (view instanceof DialogCell) {
+            FilteredSearchView.this.onItemClick(position, view, ((DialogCell) view).getMessage(), 0);
+        }
+    }
     private static final int ANIMATOR_ID_FLOATING_DATE_VISIBLE = 0;
     private final BoolAnimator animatorFloatingDataVisible = new BoolAnimator(ANIMATOR_ID_FLOATING_DATE_VISIBLE, this, CubicBezierInterpolator.EASE_OUT_QUINT, 380);
 
@@ -339,19 +356,7 @@ public class FilteredSearchView extends FrameLayout implements Theme.Colorable, 
                 return super.drawChild(canvas, child, drawingTime);
             }
         };
-        recyclerListView.setOnItemClickListener((view, position) -> {
-            if (view instanceof SharedDocumentCell) {
-                FilteredSearchView.this.onItemClick(position, view, ((SharedDocumentCell) view).getMessage(), 0);
-            } else if (view instanceof SharedLinkCell) {
-                FilteredSearchView.this.onItemClick(position, view, ((SharedLinkCell) view).getMessage(), 0);
-            } else if (view instanceof SharedAudioCell) {
-                FilteredSearchView.this.onItemClick(position, view, ((SharedAudioCell) view).getMessage(), 0);
-            } else if (view instanceof ContextLinkCell) {
-                FilteredSearchView.this.onItemClick(position, view, ((ContextLinkCell) view).getMessageObject(), 0);
-            } else if (view instanceof DialogCell) {
-                FilteredSearchView.this.onItemClick(position, view, ((DialogCell) view).getMessage(), 0);
-            }
-        });
+        recyclerListView.setOnItemClickListener(this::onListRowClicked);
         recyclerListView.setOnItemLongClickListener(new RecyclerListView.OnItemLongClickListenerExtended() {
             @Override
             public boolean onItemClick(View view, int position, float x, float y) {

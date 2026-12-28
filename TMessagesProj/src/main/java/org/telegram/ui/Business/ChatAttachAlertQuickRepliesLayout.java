@@ -79,6 +79,35 @@ import org.telegram.ui.Business.QuickRepliesController;
 
 @SuppressLint("ViewConstructor")
 public class ChatAttachAlertQuickRepliesLayout extends ChatAttachAlert.AttachAlertLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
+    public static void c(ChatAttachAlertQuickRepliesLayout owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        Object object;
+        if (listView.getAdapter() == searchAdapter) {
+            object = searchAdapter.getItem(position);
+        } else {
+            int section = listAdapter.getSectionForPosition(position);
+            int row = listAdapter.getPositionInSectionForPosition(position);
+            if (row < 0 || section < 0) {
+                return;
+            }
+            object = listAdapter.getItem(section, row);
+        }
+        if (object instanceof QuickRepliesController.QuickReply) {
+            if (!UserConfig.getInstance(parentAlert.currentAccount).isPremium()) {
+                if (parentAlert.baseFragment != null) {
+                    new PremiumFeatureBottomSheet(parentAlert.baseFragment, getContext(), parentAlert.currentAccount, true, PremiumPreviewFragment.PREMIUM_FEATURE_BUSINESS_QUICK_REPLIES, false, null).show();
+                }
+                return;
+            }
+            AlertsCreator.ensurePaidMessageConfirmation(parentAlert.currentAccount, parentAlert.getDialogId(), ((QuickRepliesController.QuickReply) object).getMessagesCount(), payStars -> {
+                QuickRepliesController.getInstance(parentAlert.currentAccount).sendQuickReplyTo(parentAlert.getDialogId(), (QuickRepliesController.QuickReply) object);
+                parentAlert.dismiss();
+            });
+        }
+    }
 
     private static final int ANIMATOR_ID_FADE_VISIBLE = 0;
 
@@ -414,31 +443,7 @@ public class ChatAttachAlertQuickRepliesLayout extends ChatAttachAlert.AttachAle
         addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT, 0, 0, 0, 0));
         listView.setAdapter(listAdapter = new ShareAdapter(context));
         ThemeBind.listGlowColor(listView, Theme.key_dialogScrollGlow, resourcesProvider);
-        listView.setOnItemClickListener((view, position) -> {
-            Object object;
-            if (listView.getAdapter() == searchAdapter) {
-                object = searchAdapter.getItem(position);
-            } else {
-                int section = listAdapter.getSectionForPosition(position);
-                int row = listAdapter.getPositionInSectionForPosition(position);
-                if (row < 0 || section < 0) {
-                    return;
-                }
-                object = listAdapter.getItem(section, row);
-            }
-            if (object instanceof QuickRepliesController.QuickReply) {
-                if (!UserConfig.getInstance(parentAlert.currentAccount).isPremium()) {
-                    if (parentAlert.baseFragment != null) {
-                        new PremiumFeatureBottomSheet(parentAlert.baseFragment, getContext(), parentAlert.currentAccount, true, PremiumPreviewFragment.PREMIUM_FEATURE_BUSINESS_QUICK_REPLIES, false, null).show();
-                    }
-                    return;
-                }
-                AlertsCreator.ensurePaidMessageConfirmation(parentAlert.currentAccount, parentAlert.getDialogId(), ((QuickRepliesController.QuickReply) object).getMessagesCount(), payStars -> {
-                    QuickRepliesController.getInstance(parentAlert.currentAccount).sendQuickReplyTo(parentAlert.getDialogId(), (QuickRepliesController.QuickReply) object);
-                    parentAlert.dismiss();
-                });
-            }
-        });
+        listView.setOnItemClickListener(this::onListRowClicked);
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(RecyclerView recyclerView, int dx, int dy) {

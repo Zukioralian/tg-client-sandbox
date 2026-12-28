@@ -45,6 +45,15 @@ public class CollageLayoutButton extends ToggleButton2 {
     }
 
     public static class CollageLayoutListView extends FrameLayout {
+        public static void b(CollageLayoutListView owner, android.view.View view, int position) {
+            owner.onListRowClicked(view, position);
+        }
+
+        private void onListRowClicked(android.view.View view, int position) {
+            if (onLayoutClick != null) {
+                onLayoutClick.run(CollageLayout.getLayouts().get(position));
+            }
+        }
 
         public final RecyclerListView listView;
 
@@ -142,11 +151,7 @@ public class CollageLayoutButton extends ToggleButton2 {
             listView.setClipToPadding(false);
             listView.setVisibility(View.GONE);
             listView.setWillNotDraw(false);
-            listView.setOnItemClickListener((view, position) -> {
-                if (onLayoutClick != null) {
-                    onLayoutClick.run(CollageLayout.getLayouts().get(position));
-                }
-            });
+            listView.setOnItemClickListener(this::onListRowClicked);
             addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 56));
         }
 

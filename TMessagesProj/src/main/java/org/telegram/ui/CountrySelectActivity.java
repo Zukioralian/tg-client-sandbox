@@ -76,6 +76,30 @@ import org.telegram.messenger.R.drawable;
 import org.telegram.messenger.R.string;
 
 public class CountrySelectActivity extends BaseFragment {
+    public static void e(CountrySelectActivity owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        Country country;
+        if (searching && searchWas) {
+            country = searchListViewAdapter.getItem(position);
+        } else {
+            int section = listViewAdapter.getSectionForPosition(position);
+            int row = listViewAdapter.getPositionInSectionForPosition(position);
+            if (row < 0 || section < 0) {
+                return;
+            }
+            country = listViewAdapter.getItem(section, row);
+        }
+        if (position < 0) {
+            return;
+        }
+        finishFragment();
+        if (country != null && delegate != null) {
+            delegate.didSelectCountry(country);
+        }
+    }
 
     public interface CountrySelectActivityDelegate {
         void didSelectCountry(Country country);
@@ -211,26 +235,7 @@ public class CountrySelectActivity extends BaseFragment {
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         frameLayout.addView(emptyView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
-        listView.setOnItemClickListener((view, position) -> {
-            Country country;
-            if (searching && searchWas) {
-                country = searchListViewAdapter.getItem(position);
-            } else {
-                int section = listViewAdapter.getSectionForPosition(position);
-                int row = listViewAdapter.getPositionInSectionForPosition(position);
-                if (row < 0 || section < 0) {
-                    return;
-                }
-                country = listViewAdapter.getItem(section, row);
-            }
-            if (position < 0) {
-                return;
-            }
-            finishFragment();
-            if (country != null && delegate != null) {
-                delegate.didSelectCountry(country);
-            }
-        });
+        listView.setOnItemClickListener(this::onListRowClicked);
 
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override

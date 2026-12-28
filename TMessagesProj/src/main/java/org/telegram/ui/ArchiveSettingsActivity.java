@@ -38,6 +38,43 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public class ArchiveSettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void e(ArchiveSettingsActivity owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        if (position < 0 || position >= items.size()) {
+            return;
+        }
+        ItemInner item = items.get(position);
+        if (item.id == 1) {
+            settings.keep_archived_unmuted = !settings.keep_archived_unmuted;
+            ((TextCheckCell) view).setChecked(settings.keep_archived_unmuted);
+            changed = true;
+        } else if (item.id == 4) {
+            settings.keep_archived_folders = !settings.keep_archived_folders;
+            ((TextCheckCell) view).setChecked(settings.keep_archived_folders);
+            changed = true;
+        } else if (item.id == 7) {
+            if (!getUserConfig().isPremium() && !getMessagesController().config.autoarchiveAvailable.get() && !settings.archive_and_mute_new_noncontact_peers) {
+                final Bulletin.SimpleLayout layout = new Bulletin.SimpleLayout(getContext(), getResourceProvider());
+                layout.textView.setText(AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.UnlockPremium), Theme.key_undo_cancelColor, 0, () -> {
+                    presentFragment(new PremiumPreviewFragment("settings"));
+                }));
+                layout.textView.setSingleLine(false);
+                layout.textView.setPadding(0, dp(4), 0, dp(4));
+                layout.imageView.setImageResource(R.drawable.msg_settings_premium);
+                Bulletin.make(this, layout, 3500).show();
+
+                AndroidUtilities.shakeViewSpring(view, shiftDp = -shiftDp);
+                BotWebViewVibrationEffect.APP_ERROR.vibrate();
+                return;
+            }
+            settings.archive_and_mute_new_noncontact_peers = !settings.archive_and_mute_new_noncontact_peers;
+            ((TextCheckCell) view).setChecked(settings.archive_and_mute_new_noncontact_peers);
+            changed = true;
+        }
+    }
     public static void f(ArchiveSettingsActivity activity) {
         activity.presentFragment(new PremiumPreviewFragment("settings"));
     }
@@ -92,39 +129,7 @@ public class ArchiveSettingsActivity extends BaseFragment implements Notificatio
         itemAnimator.setSupportsChangeAnimations(false);
         listView.setItemAnimator(itemAnimator);
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
-        listView.setOnItemClickListener((view, position) -> {
-            if (position < 0 || position >= items.size()) {
-                return;
-            }
-            ItemInner item = items.get(position);
-            if (item.id == 1) {
-                settings.keep_archived_unmuted = !settings.keep_archived_unmuted;
-                ((TextCheckCell) view).setChecked(settings.keep_archived_unmuted);
-                changed = true;
-            } else if (item.id == 4) {
-                settings.keep_archived_folders = !settings.keep_archived_folders;
-                ((TextCheckCell) view).setChecked(settings.keep_archived_folders);
-                changed = true;
-            } else if (item.id == 7) {
-                if (!getUserConfig().isPremium() && !getMessagesController().config.autoarchiveAvailable.get() && !settings.archive_and_mute_new_noncontact_peers) {
-                    final Bulletin.SimpleLayout layout = new Bulletin.SimpleLayout(getContext(), getResourceProvider());
-                    layout.textView.setText(AndroidUtilities.replaceSingleTag(LocaleController.getString(R.string.UnlockPremium), Theme.key_undo_cancelColor, 0, () -> {
-                        presentFragment(new PremiumPreviewFragment("settings"));
-                    }));
-                    layout.textView.setSingleLine(false);
-                    layout.textView.setPadding(0, dp(4), 0, dp(4));
-                    layout.imageView.setImageResource(R.drawable.msg_settings_premium);
-                    Bulletin.make(this, layout, 3500).show();
-
-                    AndroidUtilities.shakeViewSpring(view, shiftDp = -shiftDp);
-                    BotWebViewVibrationEffect.APP_ERROR.vibrate();
-                    return;
-                }
-                settings.archive_and_mute_new_noncontact_peers = !settings.archive_and_mute_new_noncontact_peers;
-                ((TextCheckCell) view).setChecked(settings.archive_and_mute_new_noncontact_peers);
-                changed = true;
-            }
-        });
+        listView.setOnItemClickListener(this::onListRowClicked);
 
         getContactsController().loadGlobalPrivacySetting();
         settings = getContactsController().getGlobalPrivacySettings();

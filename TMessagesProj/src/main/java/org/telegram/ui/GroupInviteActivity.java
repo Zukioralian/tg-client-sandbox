@@ -53,6 +53,47 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Opexgram.s70;
 
 public class GroupInviteActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void f(GroupInviteActivity owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        if (position == copyLinkRow || position == linkRow) {
+            if (invite == null) {
+                return;
+            }
+            try {
+                android.content.ClipboardManager clipboard = (android.content.ClipboardManager) ApplicationLoader.applicationContext.getSystemService(Context.CLIPBOARD_SERVICE);
+                android.content.ClipData clip = android.content.ClipData.newPlainText("label", invite.link);
+                clipboard.setPrimaryClip(clip);
+                BulletinFactory.createCopyLinkBulletin(this).show();
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        } else if (position == shareLinkRow) {
+            if (invite == null) {
+                return;
+            }
+            try {
+                Intent intent = new Intent(Intent.ACTION_SEND);
+                intent.setType("text/plain");
+                intent.putExtra(Intent.EXTRA_TEXT, invite.link);
+                getParentActivity().startActivityForResult(Intent.createChooser(intent, LocaleController.getString(R.string.InviteToGroupByLink)), 500);
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        } else if (position == revokeLinkRow) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+            builder.setMessage(LocaleController.getString(R.string.RevokeAlert));
+            builder.setTitle(LocaleController.getString(R.string.RevokeLink));
+            builder.setPositiveButton(LocaleController.getString(R.string.RevokeButton), this::onRevokeLinkConfirmed);
+            builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
+            showDialog(builder.create());
+        }
+    }
 
     private ListAdapter listAdapter;
     private RecyclerListView listView;
@@ -136,43 +177,7 @@ public class GroupInviteActivity extends BaseFragment implements NotificationCen
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT));
         frameLayout.addView(emptyView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT, Gravity.TOP | Gravity.LEFT));
         listView.setAdapter(listAdapter);
-        listView.setOnItemClickListener((view, position) -> {
-            if (getParentActivity() == null) {
-                return;
-            }
-            if (position == copyLinkRow || position == linkRow) {
-                if (invite == null) {
-                    return;
-                }
-                try {
-                    android.content.ClipboardManager clipboard = (android.content.ClipboardManager) ApplicationLoader.applicationContext.getSystemService(Context.CLIPBOARD_SERVICE);
-                    android.content.ClipData clip = android.content.ClipData.newPlainText("label", invite.link);
-                    clipboard.setPrimaryClip(clip);
-                    BulletinFactory.createCopyLinkBulletin(this).show();
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
-            } else if (position == shareLinkRow) {
-                if (invite == null) {
-                    return;
-                }
-                try {
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/plain");
-                    intent.putExtra(Intent.EXTRA_TEXT, invite.link);
-                    getParentActivity().startActivityForResult(Intent.createChooser(intent, LocaleController.getString(R.string.InviteToGroupByLink)), 500);
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
-            } else if (position == revokeLinkRow) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                builder.setMessage(LocaleController.getString(R.string.RevokeAlert));
-                builder.setTitle(LocaleController.getString(R.string.RevokeLink));
-                builder.setPositiveButton(LocaleController.getString(R.string.RevokeButton), this::onRevokeLinkConfirmed);
-                builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
-                showDialog(builder.create());
-            }
-        });
+        listView.setOnItemClickListener(this::onListRowClicked);
 
         return fragmentView;
     }

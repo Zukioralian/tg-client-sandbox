@@ -83,6 +83,122 @@ import org.telegram.ui.Opexgram.n20;
 import org.telegram.ui.Opexgram.v9;
 
 public class ChatLinkActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void p(ChatLinkActivity owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        final TLRPC.Chat chat;
+        if (listView.getAdapter() == searchAdapter) {
+            chat = searchAdapter.getItem(position);
+        } else if (position >= chatStartRow && position < chatEndRow) {
+            chat = chats.get(position - chatStartRow);
+        } else {
+            chat = null;
+        }
+        if (chat != null) {
+            if (isChannel && info.linked_chat_id == 0) {
+                showLinkAlert(chat, true);
+            } else {
+                Bundle args = new Bundle();
+                args.putLong("chat_id", chat.id);
+                presentFragment(new ChatActivity(args));
+            }
+            return;
+        }
+        if (position == createChatRow) {
+            if (isChannel && info.linked_chat_id == 0) {
+                Bundle args = new Bundle();
+                long[] array = new long[]{getUserConfig().getClientUserId()};
+                args.putLongArray("result", array);
+                args.putInt("chatType", ChatObject.CHAT_TYPE_MEGAGROUP);
+                if (currentChat != null) {
+                    String title = LocaleController.formatString("GroupCreateDiscussionDefaultName", R.string.GroupCreateDiscussionDefaultName, currentChat.title);
+                    args.putString("title", title);
+                }
+                GroupCreateFinalActivity activity = new GroupCreateFinalActivity(args);
+                activity.setDelegate(new GroupCreateFinalActivity.GroupCreateFinalActivityDelegate() {
+                    @Override
+                    public void didStartChatCreation() {
+
+                    }
+
+                    @Override
+                    public void didFinishChatCreation(GroupCreateFinalActivity fragment, long chatId) {
+                        linkChat(getMessagesController().getChat(chatId), fragment);
+                    }
+
+                    @Override
+                    public void didFailChatCreation() {
+
+                    }
+                });
+                presentFragment(activity);
+            } else {
+                if (chats.isEmpty()) {
+                    return;
+                }
+                TLRPC.Chat c = chats.get(0);
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
+                String title;
+                String message;
+                if (isChannel) {
+                    title = getString(R.string.DiscussionUnlinkGroup);
+                    message = LocaleController.formatString("DiscussionUnlinkChannelAlert", R.string.DiscussionUnlinkChannelAlert, c.title);
+                } else {
+                    title = getString(R.string.DiscussionUnlinkChannel);
+                    message = LocaleController.formatString("DiscussionUnlinkGroupAlert", R.string.DiscussionUnlinkGroupAlert, c.title);
+                }
+                builder.setTitle(title);
+                builder.setMessage(AndroidUtilities.replaceTags(message));
+                builder.setPositiveButton(getString(R.string.DiscussionUnlink), (dialogInterface, i) -> {
+                    if (!isChannel || info.linked_chat_id != 0) {
+                        final AlertDialog[] progressDialog = new AlertDialog[]{new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER)};
+                        TLRPC.TL_channels_setDiscussionGroup req = new TLRPC.TL_channels_setDiscussionGroup();
+                        if (isChannel) {
+                            req.broadcast = MessagesController.getInputChannel(currentChat);
+                            req.group = new TLRPC.TL_inputChannelEmpty();
+                        } else {
+                            req.broadcast = new TLRPC.TL_inputChannelEmpty();
+                            req.group = MessagesController.getInputChannel(currentChat);
+                        }
+                        int requestId = getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+                            try {
+                                progressDialog[0].dismiss();
+                            } catch (Throwable ignore) {
+
+                            }
+                            progressDialog[0] = null;
+                            info.linked_chat_id = 0;
+                            NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.chatInfoDidLoad, info, 0, false, false);
+                            AndroidUtilities.runOnUIThread(() -> getMessagesController().loadFullChat(currentChatId, 0, true), 1000);
+                            if (!isChannel) {
+                                finishFragment();
+                            }
+                        }));
+                        AndroidUtilities.runOnUIThread(() -> {
+                            if (progressDialog[0] == null) {
+                                return;
+                            }
+                            progressDialog[0].setOnCancelListener(dialog -> ConnectionsManager.getInstance(currentAccount).cancelRequest(requestId, true));
+                            showDialog(progressDialog[0]);
+                        }, 500);
+                    }
+                });
+                builder.setNegativeButton(getString(R.string.Cancel), null);
+                AlertDialog dialog = builder.create();
+                showDialog(dialog);
+                TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
+                if (button != null) {
+                    ThemeBind.textColor(button, Theme.key_text_RedBold);
+                }
+            }
+        }
+    }
     public static void n(ChatLinkActivity owner, TLObject response, TLRPC.TL_error error) {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.tk0(owner, response, (byte) 22));
     }
@@ -421,118 +537,7 @@ public class ChatLinkActivity extends BaseFragment implements NotificationCenter
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         frameLayout.addView(emptyView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
-        listView.setOnItemClickListener((view, position) -> {
-            if (getParentActivity() == null) {
-                return;
-            }
-            final TLRPC.Chat chat;
-            if (listView.getAdapter() == searchAdapter) {
-                chat = searchAdapter.getItem(position);
-            } else if (position >= chatStartRow && position < chatEndRow) {
-                chat = chats.get(position - chatStartRow);
-            } else {
-                chat = null;
-            }
-            if (chat != null) {
-                if (isChannel && info.linked_chat_id == 0) {
-                    showLinkAlert(chat, true);
-                } else {
-                    Bundle args = new Bundle();
-                    args.putLong("chat_id", chat.id);
-                    presentFragment(new ChatActivity(args));
-                }
-                return;
-            }
-            if (position == createChatRow) {
-                if (isChannel && info.linked_chat_id == 0) {
-                    Bundle args = new Bundle();
-                    long[] array = new long[]{getUserConfig().getClientUserId()};
-                    args.putLongArray("result", array);
-                    args.putInt("chatType", ChatObject.CHAT_TYPE_MEGAGROUP);
-                    if (currentChat != null) {
-                        String title = LocaleController.formatString("GroupCreateDiscussionDefaultName", R.string.GroupCreateDiscussionDefaultName, currentChat.title);
-                        args.putString("title", title);
-                    }
-                    GroupCreateFinalActivity activity = new GroupCreateFinalActivity(args);
-                    activity.setDelegate(new GroupCreateFinalActivity.GroupCreateFinalActivityDelegate() {
-                        @Override
-                        public void didStartChatCreation() {
-
-                        }
-
-                        @Override
-                        public void didFinishChatCreation(GroupCreateFinalActivity fragment, long chatId) {
-                            linkChat(getMessagesController().getChat(chatId), fragment);
-                        }
-
-                        @Override
-                        public void didFailChatCreation() {
-
-                        }
-                    });
-                    presentFragment(activity);
-                } else {
-                    if (chats.isEmpty()) {
-                        return;
-                    }
-                    TLRPC.Chat c = chats.get(0);
-
-                    AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                    String title;
-                    String message;
-                    if (isChannel) {
-                        title = getString(R.string.DiscussionUnlinkGroup);
-                        message = LocaleController.formatString("DiscussionUnlinkChannelAlert", R.string.DiscussionUnlinkChannelAlert, c.title);
-                    } else {
-                        title = getString(R.string.DiscussionUnlinkChannel);
-                        message = LocaleController.formatString("DiscussionUnlinkGroupAlert", R.string.DiscussionUnlinkGroupAlert, c.title);
-                    }
-                    builder.setTitle(title);
-                    builder.setMessage(AndroidUtilities.replaceTags(message));
-                    builder.setPositiveButton(getString(R.string.DiscussionUnlink), (dialogInterface, i) -> {
-                        if (!isChannel || info.linked_chat_id != 0) {
-                            final AlertDialog[] progressDialog = new AlertDialog[]{new AlertDialog(getParentActivity(), AlertDialog.ALERT_TYPE_SPINNER)};
-                            TLRPC.TL_channels_setDiscussionGroup req = new TLRPC.TL_channels_setDiscussionGroup();
-                            if (isChannel) {
-                                req.broadcast = MessagesController.getInputChannel(currentChat);
-                                req.group = new TLRPC.TL_inputChannelEmpty();
-                            } else {
-                                req.broadcast = new TLRPC.TL_inputChannelEmpty();
-                                req.group = MessagesController.getInputChannel(currentChat);
-                            }
-                            int requestId = getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                                try {
-                                    progressDialog[0].dismiss();
-                                } catch (Throwable ignore) {
-
-                                }
-                                progressDialog[0] = null;
-                                info.linked_chat_id = 0;
-                                NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.chatInfoDidLoad, info, 0, false, false);
-                                AndroidUtilities.runOnUIThread(() -> getMessagesController().loadFullChat(currentChatId, 0, true), 1000);
-                                if (!isChannel) {
-                                    finishFragment();
-                                }
-                            }));
-                            AndroidUtilities.runOnUIThread(() -> {
-                                if (progressDialog[0] == null) {
-                                    return;
-                                }
-                                progressDialog[0].setOnCancelListener(dialog -> ConnectionsManager.getInstance(currentAccount).cancelRequest(requestId, true));
-                                showDialog(progressDialog[0]);
-                            }, 500);
-                        }
-                    });
-                    builder.setNegativeButton(getString(R.string.Cancel), null);
-                    AlertDialog dialog = builder.create();
-                    showDialog(dialog);
-                    TextView button = (TextView) dialog.getButton(DialogInterface.BUTTON_POSITIVE);
-                    if (button != null) {
-                        ThemeBind.textColor(button, Theme.key_text_RedBold);
-                    }
-                }
-            }
-        });
+        listView.setOnItemClickListener(this::onListRowClicked);
 
         updateRows();
         return fragmentView;

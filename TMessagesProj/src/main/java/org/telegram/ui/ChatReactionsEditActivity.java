@@ -38,6 +38,30 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 
 public class ChatReactionsEditActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void i(ChatReactionsEditActivity owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        if (position <= (2)) return;
+
+        AvailableReactionCell cell = (AvailableReactionCell) view;
+        TLRPC.TL_availableReaction react = availableReactions.get(position - (3));
+        boolean nc = !chatReactions.contains(react.reaction);
+        if (nc) {
+            chatReactions.add(react.reaction);
+        } else {
+            chatReactions.remove(react.reaction);
+            if (chatReactions.isEmpty()) {
+                if (listAdapter != null) {
+                    listAdapter.notifyItemRangeRemoved((2), 1 + availableReactions.size());
+                }
+                setCheckedEnableReactionCell(SELECT_TYPE_NONE, true);
+            }
+        }
+
+        cell.setChecked(nc, true);
+    }
     private final static int TYPE_INFO = 0, TYPE_HEADER = 1, TYPE_REACTION = 2, TYPE_CONTROLS_CONTAINER = 3;
 
     public final static String KEY_CHAT_ID = "chat_id";
@@ -215,26 +239,7 @@ public class ChatReactionsEditActivity extends BaseFragment implements Notificat
                 return position == 1 ? TYPE_INFO : position == 2 ? TYPE_HEADER : TYPE_REACTION;
             }
         });
-        listView.setOnItemClickListener((view, position) -> {
-            if (position <= (2)) return;
-
-            AvailableReactionCell cell = (AvailableReactionCell) view;
-            TLRPC.TL_availableReaction react = availableReactions.get(position - (3));
-            boolean nc = !chatReactions.contains(react.reaction);
-            if (nc) {
-                chatReactions.add(react.reaction);
-            } else {
-                chatReactions.remove(react.reaction);
-                if (chatReactions.isEmpty()) {
-                    if (listAdapter != null) {
-                        listAdapter.notifyItemRangeRemoved((2), 1 + availableReactions.size());
-                    }
-                    setCheckedEnableReactionCell(SELECT_TYPE_NONE, true);
-                }
-            }
-
-            cell.setChecked(nc, true);
-        });
+        listView.setOnItemClickListener(this::onListRowClicked);
         ll.addView(listView, LayoutHelper.createFrameMatchParent());
         listView.setSections();
         listView.setSectionsDrawBackground(true);

@@ -89,6 +89,42 @@ import org.telegram.ui.Opexgram.q95;
 import org.telegram.tgnet.TLObject;
 
 public class InviteContactsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, View.OnClickListener, FactorAnimator.Target, WindowAnimatedInsetsProvider.Listener {
+    public static void f(InviteContactsActivity owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        if (position == 0 && !searching) {
+            try {
+                Intent intent = new Intent(Intent.ACTION_SEND);
+                intent.setType("text/plain");
+                String text = ContactsController.getInstance(currentAccount).getInviteText(0);
+                intent.putExtra(Intent.EXTRA_TEXT, text);
+                getParentActivity().startActivityForResult(Intent.createChooser(intent, text), 500);
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+            return;
+        }
+        if (!(view instanceof InviteUserCell)) {
+            return;
+        }
+        InviteUserCell cell = (InviteUserCell) view;
+        ContactsController.Contact contact = cell.getContact();
+        if (contact == null) {
+            return;
+        }
+        final GroupCreateSpan selectedSpan = selectedContacts.get(contact.key);
+        if (selectedSpan != null) {
+            spansContainer.removeSpan(selectedSpan);
+        } else {
+            GroupCreateSpan span = new GroupCreateSpan(getContext(), null, contact, true, resourceProvider);
+            spansContainer.addSpan(span);
+            span.setOnClickListener(InviteContactsActivity.this);
+        }
+        updateHint();
+        cell.setChecked(selectedSpan == null, true);
+    }
     private static final int search_button = 1;
 
     private static final int ANIMATOR_ID_SELECTED_STRIP_HEIGHT = 3;
@@ -464,38 +500,7 @@ public class InviteContactsActivity extends BaseFragment implements Notification
         listView.setVerticalScrollbarPosition(LocaleController.isRTL ? View.SCROLLBAR_POSITION_LEFT : View.SCROLLBAR_POSITION_RIGHT);
         contentView.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         contentView.addView(emptyView);
-        listView.setOnItemClickListener((view, position) -> {
-            if (position == 0 && !searching) {
-                try {
-                    Intent intent = new Intent(Intent.ACTION_SEND);
-                    intent.setType("text/plain");
-                    String text = ContactsController.getInstance(currentAccount).getInviteText(0);
-                    intent.putExtra(Intent.EXTRA_TEXT, text);
-                    getParentActivity().startActivityForResult(Intent.createChooser(intent, text), 500);
-                } catch (Exception e) {
-                    FileLog.e(e);
-                }
-                return;
-            }
-            if (!(view instanceof InviteUserCell)) {
-                return;
-            }
-            InviteUserCell cell = (InviteUserCell) view;
-            ContactsController.Contact contact = cell.getContact();
-            if (contact == null) {
-                return;
-            }
-            final GroupCreateSpan selectedSpan = selectedContacts.get(contact.key);
-            if (selectedSpan != null) {
-                spansContainer.removeSpan(selectedSpan);
-            } else {
-                GroupCreateSpan span = new GroupCreateSpan(getContext(), null, contact, true, resourceProvider);
-                spansContainer.addSpan(span);
-                span.setOnClickListener(InviteContactsActivity.this);
-            }
-            updateHint();
-            cell.setChecked(selectedSpan == null, true);
-        });
+        listView.setOnItemClickListener(this::onListRowClicked);
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {

@@ -75,6 +75,32 @@ import java.util.Locale;
 import java.util.Objects;
 
 public class GroupStickersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void g(GroupStickersActivity owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        if (getParentActivity() == null) {
+            return;
+        }
+        if (searching) {
+            if (position > searchAdapter.searchEntries.size()) {
+                onStickerSetClicked(((StickerSetCell) view).isChecked(), searchAdapter.localSearchEntries.get(position - searchAdapter.searchEntries.size() - 1), false);
+            } else if (position != searchAdapter.searchEntries.size()) {
+                onStickerSetClicked(((StickerSetCell) view).isChecked(), searchAdapter.searchEntries.get(position), true);
+            }
+            return;
+        }
+
+        if (position >= stickersStartRow && position < stickersEndRow) {
+            TLRPC.TL_messages_stickerSet stickerSet = MediaDataController.getInstance(currentAccount).getStickerSets(getStickerSetType()).get(position - stickersStartRow);
+            onStickerSetClicked(((StickerSetCell) view).isChecked(), stickerSet, false);
+        }
+
+        if (position == currentEmojiPackRow) {
+            onStickerSetClicked(true, selectedStickerSet, false);
+        }
+    }
     public static void e(GroupStickersActivity owner, TLObject response, TLRPC.TL_error error) {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.py1(owner, error, (byte) 14));
     }
@@ -232,28 +258,7 @@ public class GroupStickersActivity extends BaseFragment implements NotificationC
         frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         frameLayout.addView(emptyFrameView);
         listView.setAdapter(listAdapter);
-        listView.setOnItemClickListener((view, position) -> {
-            if (getParentActivity() == null) {
-                return;
-            }
-            if (searching) {
-                if (position > searchAdapter.searchEntries.size()) {
-                    onStickerSetClicked(((StickerSetCell) view).isChecked(), searchAdapter.localSearchEntries.get(position - searchAdapter.searchEntries.size() - 1), false);
-                } else if (position != searchAdapter.searchEntries.size()) {
-                    onStickerSetClicked(((StickerSetCell) view).isChecked(), searchAdapter.searchEntries.get(position), true);
-                }
-                return;
-            }
-
-            if (position >= stickersStartRow && position < stickersEndRow) {
-                TLRPC.TL_messages_stickerSet stickerSet = MediaDataController.getInstance(currentAccount).getStickerSets(getStickerSetType()).get(position - stickersStartRow);
-                onStickerSetClicked(((StickerSetCell) view).isChecked(), stickerSet, false);
-            }
-
-            if (position == currentEmojiPackRow) {
-                onStickerSetClicked(true, selectedStickerSet, false);
-            }
-        });
+        listView.setOnItemClickListener(this::onListRowClicked);
         listView.setOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {

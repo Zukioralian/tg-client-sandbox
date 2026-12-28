@@ -104,6 +104,21 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
+    public static void B(DialogsSearchAdapter owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view1, int position) {
+        if (view1 instanceof HintDialogCell && ((HintDialogCell) view1).isBlocked()) {
+            if (delegate != null) {
+                delegate.didPressedBlockedDialog(view1, ((HintDialogCell) view1).getDialogId());
+            }
+            return;
+        }
+        if (delegate != null) {
+            delegate.didPressedOnSubDialog((Long) view1.getTag());
+        }
+    }
     public static void b(android.view.View view, Runnable action) {
         action.run();
     }
@@ -1715,17 +1730,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                 horizontalListView.setLayoutManager(layoutManager);
                 //horizontalListView.setDisallowInterceptTouchEvents(true);
                 horizontalListView.setAdapter(new CategoryAdapterRecycler(mContext, currentAccount, false, dialogsType == DialogsActivity.DIALOGS_TYPE_FORWARD, resourcesProvider));
-                horizontalListView.setOnItemClickListener((view1, position) -> {
-                    if (view1 instanceof HintDialogCell && ((HintDialogCell) view1).isBlocked()) {
-                        if (delegate != null) {
-                            delegate.didPressedBlockedDialog(view1, ((HintDialogCell) view1).getDialogId());
-                        }
-                        return;
-                    }
-                    if (delegate != null) {
-                        delegate.didPressedOnSubDialog((Long) view1.getTag());
-                    }
-                });
+                horizontalListView.setOnItemClickListener(this::onListRowClicked);
                 horizontalListView.setOnItemLongClickListener((view12, position) -> {
                     if (delegate != null) {
                         delegate.needRemoveHint((Long) view12.getTag());

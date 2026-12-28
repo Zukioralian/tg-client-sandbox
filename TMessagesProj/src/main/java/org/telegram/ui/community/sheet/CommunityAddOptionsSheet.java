@@ -39,6 +39,18 @@ import org.telegram.ui.Opexgram.m95;
 import org.telegram.ui.Opexgram.x93;
 
 public class CommunityAddOptionsSheet extends BottomSheetWithRecyclerListView {
+    public static void n0(CommunityAddOptionsSheet owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        UItem item = adapter.getItem(position - 1);
+        if (item.id == ROW_ID_VISIBLE) {
+            setIsHidden(false);
+        } else if (item.id == ROW_ID_HIDDEN) {
+            setIsHidden(true);
+        }
+    }
     private static final int ROW_ID_HIDDEN = 150;
     private static final int ROW_ID_VISIBLE = 151;
 
@@ -81,14 +93,7 @@ public class CommunityAddOptionsSheet extends BottomSheetWithRecyclerListView {
         recyclerListView.setPadding(backgroundPaddingLeft, 0, backgroundPaddingLeft, AndroidUtilities.navigationBarHeight + dp(12 + 48 + 4));
         recyclerListView.setSections();
         recyclerListView.setClipToPadding(false);
-        recyclerListView.setOnItemClickListener((view, position) -> {
-            UItem item = adapter.getItem(position - 1);
-            if (item.id == ROW_ID_VISIBLE) {
-                setIsHidden(false);
-            } else if (item.id == ROW_ID_HIDDEN) {
-                setIsHidden(true);
-            }
-        });
+        recyclerListView.setOnItemClickListener(this::onListRowClicked);
 
         ButtonWithCounterView button = new ButtonWithCounterView(context, resourcesProvider);
 

@@ -81,6 +81,19 @@ import org.telegram.ui.Components.Premium.boosts.cells.selector.SelectorUserCell
 import org.telegram.ui.Opexgram.k7;
 
 public class AffiliateProgramFragment extends GradientHeaderActivity implements NotificationCenter.NotificationCenterDelegate {
+    public static void K(AffiliateProgramFragment owner, android.view.View view, int position) {
+        owner.onListRowClicked(view, position);
+    }
+
+    private void onListRowClicked(android.view.View view, int position) {
+        if (adapter == null) return;
+        UItem item = adapter.getItem(position);
+        if (item.id == BUTTON_END) {
+            end();
+        } else if (item.id == BUTTON_EXAMPLES) {
+            presentFragment(new SuggestedAffiliateProgramsFragment(bot_id));
+        }
+    }
 
     public static void onProgramUpdateConfirmed(Runnable send, AlertDialog dialog, int which) {
         send.run();
@@ -238,15 +251,7 @@ public class AffiliateProgramFragment extends GradientHeaderActivity implements 
 
         ((FrameLayout) fragmentView).addView(buttonLayout, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM | Gravity.FILL_HORIZONTAL));
         listView.setPadding(0, 0, 0, dp(10 + 48 + 10 + 16));
-        listView.setOnItemClickListener((view, position) -> {
-            if (adapter == null) return;
-            UItem item = adapter.getItem(position);
-            if (item.id == BUTTON_END) {
-                end();
-            } else if (item.id == BUTTON_EXAMPLES) {
-                presentFragment(new SuggestedAffiliateProgramsFragment(bot_id));
-            }
-        });
+        listView.setOnItemClickListener(this::onListRowClicked);
         DefaultItemAnimator itemAnimator = new DefaultItemAnimator();
         itemAnimator.setSupportsChangeAnimations(false);
         itemAnimator.setDelayAnimations(false);
