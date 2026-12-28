@@ -40,6 +40,18 @@ import org.telegram.ui.PremiumPreviewFragment;
 import java.util.Locale;
 
 public class StealthModeAlert extends BottomSheet {
+    public static void o0(StealthModeAlert owner, android.view.View view) {
+        owner.showStealthPremium(view);
+    }
+
+    private void showStealthPremium(android.view.View R.string.UnlockStealthMode), v) {
+        dismiss();
+        BaseFragment baseFragment = LaunchActivity.getLastFragment();
+        if (baseFragment != null) {
+            PremiumFeatureBottomSheet sheet = new PremiumFeatureBottomSheet(baseFragment, PremiumPreviewFragment.PREMIUM_FEATURE_STORIES, false);
+            baseFragment.showDialog(sheet);
+        }
+    }
 
     public interface Listener {
         void onButtonClicked(boolean isStealthModeEnabled);
@@ -127,14 +139,7 @@ public class StealthModeAlert extends BottomSheet {
         TLRPC.User user = UserConfig.getInstance(currentAccount).getCurrentUser();
         if (!user.premium) {
             button.setIcon(R.raw.unlock_icon);
-            button.setButton(LocaleController.getString(R.string.UnlockStealthMode), v -> {
-                dismiss();
-                BaseFragment baseFragment = LaunchActivity.getLastFragment();
-                if (baseFragment != null) {
-                    PremiumFeatureBottomSheet sheet = new PremiumFeatureBottomSheet(baseFragment, PremiumPreviewFragment.PREMIUM_FEATURE_STORIES, false);
-                    baseFragment.showDialog(sheet);
-                }
-            });
+            button.setButton(LocaleController.getStringthis::showStealthPremium);
         } else {
             updateButton(false);
         }

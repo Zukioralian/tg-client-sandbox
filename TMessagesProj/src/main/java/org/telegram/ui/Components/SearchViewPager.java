@@ -105,6 +105,13 @@ import org.telegram.ui.Components.blur3.capture.IBlur3Hash;
 import org.telegram.ui.TopicsFragment;
 
 public class SearchViewPager extends ViewPagerFixed implements FilteredSearchView.UiCallback, NotificationCenter.NotificationCenterDelegate, IBlur3Capture {
+    public static void q(SearchViewPager owner, View view) {
+        owner.onActionModeCloseClick(view);
+    }
+
+    private void onActionModeCloseClick(View v) {
+        hideActionMode();
+    }
 
     protected final ViewPagerAdapter viewPagerAdapter;
     public FrameLayout searchContainer;
@@ -886,7 +893,7 @@ public class SearchViewPager extends ViewPagerFixed implements FilteredSearchVie
                 actionModeCloseView.setImageDrawable(new BackDrawable(true));
                 ThemeBind.colorFilter(actionModeCloseView, Theme.key_actionBarActionModeDefaultIcon, PorterDuff.Mode.MULTIPLY);
                 ThemeBind.selectorBackground(actionModeCloseView, Theme.createSelectorDrawable(Theme.getColor(Theme.key_actionBarActionModeDefaultSelector)), null, ThemeBind.of(Theme.key_actionBarActionModeDefaultSelector));
-                actionModeCloseView.setOnClickListener(v -> hideActionMode());
+                actionModeCloseView.setOnClickListenerthis::onActionModeCloseClick);
                 actionMode.addView(actionModeCloseView, LayoutHelper.createLinear(54, 54, 0f, Gravity.CENTER_VERTICAL));
             }
 

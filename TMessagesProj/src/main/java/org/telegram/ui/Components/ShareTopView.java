@@ -638,6 +638,13 @@ public class ShareTopView extends FrameLayout implements NotificationCenter.Noti
     }
 
     public class Layout extends FrameLayout {
+        public static void a(Layout owner, View view) {
+            owner.onClosePreviewClick(view);
+        }
+
+        private void onClosePreviewClick(View v) {
+            dismissWebPagePreview();
+        }
 
         public boolean active = true;
 
@@ -708,7 +715,7 @@ public class ShareTopView extends FrameLayout implements NotificationCenter.Noti
             ThemeBind.colorFilter(closeButton, Theme.key_glass_defaultIcon, resourcesProvider, PorterDuff.Mode.MULTIPLY);
             closeButton.setBackground(Theme.createSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourcesProvider), 1, dp(18)));
             closeButton.setVisibility(GONE);
-            closeButton.setOnClickListener(v -> dismissWebPagePreview());
+            closeButton.setOnClickListenerthis::onClosePreviewClick);
             container.addView(closeButton, LayoutHelper.createLinear(36, 36, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 0, 0, 4, 0));
         }
     }

@@ -115,13 +115,13 @@ public final /* synthetic */ class w35 implements View.OnClickListener {
                 ((j06) obj).run();
                 break;
             case 23:
-                ((StarGiftSheet.ResaleBuyTransferAlert) obj).lambda$onUpdateCurrency$2(view);
+                StarGiftSheet.ResaleBuyTransferAlert.d((StarGiftSheet.ResaleBuyTransferAlert) obj, view);
                 break;
             case 24:
                 ((h36) obj).run();
                 break;
             case 25:
-                ((StarsIntroActivity.StarsNeededSheet.HeaderView) obj).lambda$new$0(view);
+                StarsIntroActivity.StarsNeededSheet.HeaderView.a((StarsIntroActivity.StarsNeededSheet.HeaderView) obj, view);
                 break;
             case 26:
                 Runnable runnable = ((d56) obj).h;

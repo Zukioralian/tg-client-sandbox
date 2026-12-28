@@ -9923,6 +9923,13 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
     }
 
     public static class ResaleBuyTransferAlert {
+        public static void d(ResaleBuyTransferAlert owner, View view) {
+            owner.onBalanceCloudClick(view);
+        }
+
+        private void onBalanceCloudClick(View v) {
+            ;
+        }
         public static void b(ResaleBuyTransferAlert owner, AmountUtils.Currency currency, TLRPC.TL_payments_paymentFormStarGift form) {
             owner.onCurrencyFormLoaded(currency, form);
         }
@@ -10157,7 +10164,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
             if (balanceCloud != null) {
                 if (currency == AmountUtils.Currency.STARS) {
-                    balanceCloud.setOnClickListener(v -> {
+                    balanceCloud.setOnClickListenerthis::onBalanceCloudClick);
                         new StarsIntroActivity.StarsOptionsSheet(context, resourcesProvider).show();
                     });
                 } else {

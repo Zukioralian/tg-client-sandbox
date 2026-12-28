@@ -113,6 +113,13 @@ import java.util.Arrays;
 import java.util.Locale;
 
 public class SecretMediaViewer implements NotificationCenter.NotificationCenterDelegate, GestureDetector.OnGestureListener, GestureDetector.OnDoubleTapListener {
+    public static void c(SecretMediaViewer owner, View view) {
+        owner.onDeleteTimerClick(view);
+    }
+
+    private void onDeleteTimerClick(View v) {
+        ;
+    }
     public static void f(SecretMediaViewer owner, ClickableSpan link, TextView widget) {
         owner.onLinkClick(link, widget);
     }
@@ -1569,7 +1576,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
 
         if (ignoreDelete) {
             secretDeleteTimer.setOnce();
-            secretDeleteTimer.setOnClickListener(v -> {
+            secretDeleteTimer.setOnClickListenerthis::onDeleteTimerClick);
                 if (currentMessageObject == null || currentMessageObject.messageOwner.destroyTime == 0 && currentMessageObject.messageOwner.ttl != 0x7FFFFFFF) {
                     return;
                 }

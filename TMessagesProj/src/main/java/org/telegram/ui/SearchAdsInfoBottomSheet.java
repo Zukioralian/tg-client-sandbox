@@ -56,6 +56,13 @@ import org.telegram.ui.Opexgram.w35;
 import org.telegram.ui.Opexgram.x93;
 
 public class SearchAdsInfoBottomSheet extends BottomSheetWithRecyclerListView {
+    public static void l0(SearchAdsInfoBottomSheet owner, View view) {
+        owner.onDismissButtonClick(view);
+    }
+
+    private void onDismissButtonClick(View e) {
+        dismiss();
+    }
 
     private static final int ITEM_HORIZONTAL_PADDING = 27;
     private static final int ICON_SIZE = 24;
@@ -163,7 +170,7 @@ public class SearchAdsInfoBottomSheet extends BottomSheetWithRecyclerListView {
         buttonTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
         buttonTextView.setText(LocaleController.getString(R.string.SearchAdsAboutUnderstood));
         ThemeBind.selectorBackground(buttonTextView, Theme.AdaptiveRipple.filledRect(Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider), 24), ThemeBind.of(Theme.key_featuredStickers_addButton), ThemeBind.adaptiveRipple(Theme.key_featuredStickers_addButton), resourcesProvider);
-        buttonTextView.setOnClickListener(e -> dismiss());
+        buttonTextView.setOnClickListenerthis::onDismissButtonClick);
         linearLayout.addView(buttonTextView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, 0, 14, 22, 14, 14));
 
         adapter.update(false);

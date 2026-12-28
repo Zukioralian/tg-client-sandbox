@@ -96,19 +96,23 @@ public class EditCoverButton extends View {
             setImage((Bitmap) null);
             return;
         }
+        Utilities.globalQueue.postRunnable(new org.telegram.ui.Opexgram.uk1(this, path, (byte) 1));
+    }
 
-        Utilities.globalQueue.postRunnable(() -> {
-            final Bitmap frame = BitmapFactory.decodeFile(path);
-            final Bitmap bitmap = Bitmap.createBitmap(dp(26), dp(26), Bitmap.Config.ARGB_8888);
-            final Canvas canvas = new Canvas(bitmap);
-            final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-            canvas.translate(bitmap.getWidth() / 2.0f, bitmap.getHeight() / 2.0f);
-            final float scale = Math.max((float) bitmap.getWidth() / frame.getWidth(), (float) bitmap.getHeight() / frame.getHeight());
-            canvas.scale(scale, scale);
-            canvas.drawBitmap(frame, -frame.getWidth() / 2.0f, -frame.getHeight() / 2.0f, paint);
+    public static void b(EditCoverButton owner, String path) {
+        owner.decodeCoverImage(path);
+    }
 
-            AndroidUtilities.runOnUIThread(() -> setImage(frame));
-        });
+    private void decodeCoverImage(String path) {
+        final Bitmap frame = BitmapFactory.decodeFile(path);
+        final Bitmap bitmap = Bitmap.createBitmap(dp(26), dp(26), Bitmap.Config.ARGB_8888);
+        final Canvas canvas = new Canvas(bitmap);
+        final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        canvas.translate(bitmap.getWidth() / 2.0f, bitmap.getHeight() / 2.0f);
+        final float scale = Math.max((float) bitmap.getWidth() / frame.getWidth(), (float) bitmap.getHeight() / frame.getHeight());
+        canvas.scale(scale, scale);
+        canvas.drawBitmap(frame, -frame.getWidth() / 2.0f, -frame.getHeight() / 2.0f, paint);
+        AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.uk1(this, frame, (byte) 2));
     }
 
     @Override
@@ -147,11 +151,5 @@ public class EditCoverButton extends View {
         }
 
         return super.dispatchTouchEvent(event);
-    }
-
-
-        public void lambda$setImage$0(Bitmap bitmap) {
-        this.imageReceiver.setImageBitmap(bitmap);
-        invalidate();
     }
 }

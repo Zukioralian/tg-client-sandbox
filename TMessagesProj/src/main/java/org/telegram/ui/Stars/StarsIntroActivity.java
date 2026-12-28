@@ -3327,6 +3327,14 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         }
 
         public static class HeaderView extends LinearLayout {
+            public static void a(HeaderView owner, View view) {
+                owner.onHeaderBalanceClick(view);
+            }
+
+            private void onHeaderBalanceClick(View v) {
+                ;
+            }
+
             private final FrameLayout topView;
             public final StarParticlesView particlesView;
             public final GLIconTextureView iconView;
@@ -3355,7 +3363,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
 
                 balanceView = new StarsBalanceView(context, currentAccount, resourcesProvider);
                 ScaleStateListAnimator.apply(balanceView);
-                balanceView.setOnClickListener(v -> {
+                balanceView.setOnClickListenerthis::onHeaderBalanceClick);
                     if (balanceView.lastBalance <= 0) return;
                     BaseFragment lastFragment = LaunchActivity.getLastFragment();
                     if (lastFragment != null) {

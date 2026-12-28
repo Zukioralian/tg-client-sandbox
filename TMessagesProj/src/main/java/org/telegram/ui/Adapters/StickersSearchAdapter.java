@@ -43,6 +43,23 @@ import java.util.HashMap;
 import java.util.List;
 
 public class StickersSearchAdapter extends RecyclerListView.SelectionAdapter {
+    public static void a(StickersSearchAdapter owner, View view) {
+        owner.onFeaturedPackClick(view);
+    }
+
+    private void onFeaturedPackClick(View v) {
+        final FeaturedStickerSetInfoCell cell = (FeaturedStickerSetInfoCell) v.getParent();
+        TLRPC.StickerSetCovered pack = cell.getStickerSet();
+        if (pack == null || installingStickerSets.indexOfKey(pack.set.id) >= 0 || removingStickerSets.indexOfKey(pack.set.id) >= 0) {
+            return;
+        }
+        if (cell.isInstalled()) {
+            removingStickerSets.put(pack.set.id, pack);
+            delegate.onStickerSetRemove(cell.getStickerSet());
+        } else {
+            installStickerSet(pack, cell);
+        }
+    }
 
     public static final int PAYLOAD_ANIMATED = 0;
 
@@ -355,19 +372,7 @@ public class StickersSearchAdapter extends RecyclerListView.SelectionAdapter {
                 break;
             case 3:
                 view = new FeaturedStickerSetInfoCell(context, 17, true, true, resourcesProvider);
-                ((FeaturedStickerSetInfoCell) view).setAddOnClickListener(v -> {
-                    final FeaturedStickerSetInfoCell cell = (FeaturedStickerSetInfoCell) v.getParent();
-                    TLRPC.StickerSetCovered pack = cell.getStickerSet();
-                    if (pack == null || installingStickerSets.indexOfKey(pack.set.id) >= 0 || removingStickerSets.indexOfKey(pack.set.id) >= 0) {
-                        return;
-                    }
-                    if (cell.isInstalled()) {
-                        removingStickerSets.put(pack.set.id, pack);
-                        delegate.onStickerSetRemove(cell.getStickerSet());
-                    } else {
-                        installStickerSet(pack, cell);
-                    }
-                });
+                ((FeaturedStickerSetInfoCell) view).setAddOnClickListenerthis::onFeaturedPackClick);
                 break;
             case 4:
                 view = new View(context);

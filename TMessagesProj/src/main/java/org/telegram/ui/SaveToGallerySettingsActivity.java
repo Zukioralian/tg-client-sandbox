@@ -76,6 +76,13 @@ import org.telegram.messenger.MessagesStorage;
 import org.telegram.ui.ActionBar.SimpleActionBar;
 
 public class SaveToGallerySettingsActivity extends BaseFragment {
+    public static void h(SaveToGallerySettingsActivity owner, View view) {
+        owner.saveNewGalleryException(view);
+    }
+
+    private void saveNewGalleryException(View v) {
+        ;
+    }
 
     private void bindColorfullIconBackground(TextCheckCell cell, int key) {
         for (int i = 0; i < cell.getChildCount(); ++i) {
@@ -288,7 +295,7 @@ public class SaveToGallerySettingsActivity extends BaseFragment {
             textView.setTypeface(AndroidUtilities.bold());
             ThemeBind.textColor(textView, Theme.key_featuredStickers_buttonText);
             button.addView(textView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER));
-            button.setOnClickListener(v -> {
+            button.setOnClickListenerthis::saveNewGalleryException);
                 if (isNewException) {
                     LongSparseArray<SaveToGallerySettingsHelper.DialogException> allExceptions = getUserConfig().getSaveGalleryExceptions(type);
                     allExceptions.put(dialogException.dialogId, dialogException);

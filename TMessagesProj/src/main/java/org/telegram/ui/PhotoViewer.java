@@ -24874,7 +24874,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
         }
         EditCoverButton editCoverButton = this.editCoverButton;
         if (editCoverButton != null) {
-            editCoverButton.lambda$setImage$0(bitmap);
+            editCoverButton.setImage(bitmap);
         }
         switchToEditMode(0);
         if (this.checkImageView.isChecked()) {

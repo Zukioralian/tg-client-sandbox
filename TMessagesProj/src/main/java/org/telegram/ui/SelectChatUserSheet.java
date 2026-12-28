@@ -87,6 +87,13 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
+    public static void v0(SelectChatUserSheet owner, View view) {
+        owner.onTransferButtonClick(view);
+    }
+
+    private void onTransferButtonClick(View v) {
+        ;
+    }
     public static void l0(SelectChatUserSheet owner, ArrayList<UItem> items, UniversalAdapter adapter) {
         owner.fillItems(items, adapter);
     }
@@ -275,7 +282,7 @@ public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
         button.setColor(getThemedColor(Theme.key_fill_RedNormal));
         updateButton(false);
         containerView.addView(button, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.FILL_HORIZONTAL | Gravity.BOTTOM, 10 + (backgroundPaddingLeft / AndroidUtilities.density), 10, 10 + (backgroundPaddingLeft / AndroidUtilities.density), 10));
-        button.setOnClickListener(v -> {
+        button.setOnClickListenerthis::onTransferButtonClick);
             if (!(selectedOwner instanceof TLRPC.User)) return;
             if (button.isLoading()) return;
             button.setLoading(true);

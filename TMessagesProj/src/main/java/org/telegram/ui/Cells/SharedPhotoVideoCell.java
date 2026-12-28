@@ -55,6 +55,13 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
 public class SharedPhotoVideoCell extends FrameLayout implements Theme.Colorable {
+    public static void b(SharedPhotoVideoCell owner, View view) {
+        owner.onPhotoVideoClick(view);
+    }
+
+    private void onPhotoVideoClick(View v) {
+        ;
+    }
 
     private PhotoVideoView[] photoVideoViews;
     private MessageObject[] messageObjects;
@@ -289,7 +296,7 @@ public class SharedPhotoVideoCell extends FrameLayout implements Theme.Colorable
             addView(photoVideoViews[a]);
             photoVideoViews[a].setVisibility(INVISIBLE);
             photoVideoViews[a].setTag(a);
-            photoVideoViews[a].setOnClickListener(v -> {
+            photoVideoViews[a].setOnClickListenerthis::onPhotoVideoClick);
                 if (delegate != null) {
                     int a1 = (Integer) v.getTag();
                     delegate.didClickItem(SharedPhotoVideoCell.this, indeces[a1], messageObjects[a1], a1);

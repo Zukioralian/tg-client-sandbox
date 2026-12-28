@@ -63,6 +63,13 @@ import org.telegram.ui.Components.chat.ViewPositionWatcher;
 import java.util.ArrayList;
 
 public class ScrimOptions extends Dialog {
+    public static void e(ScrimOptions owner, View view) {
+        owner.onPopupBackgroundClick(view);
+    }
+
+    private void onPopupBackgroundClick(View v) {
+        onBackPressed();
+    }
     public static void c(View cutToContainer, Utilities.Callback2<Bitmap, Bitmap> bitmaps, Bitmap bitmap) {
         makeBlurPair(cutToContainer, bitmaps, bitmap);
     }
@@ -182,7 +189,7 @@ public class ScrimOptions extends Dialog {
                 checkBitmapMatrix();
             }
         };
-        windowView.setOnClickListener(v -> onBackPressed());
+        windowView.setOnClickListenerthis::onPopupBackgroundClick);
 
         containerView = new SizeNotifierFrameLayout(context);
         containerView.setClipToPadding(false);

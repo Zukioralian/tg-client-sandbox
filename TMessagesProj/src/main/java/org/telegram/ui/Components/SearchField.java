@@ -29,6 +29,13 @@ import org.telegram.ui.Opexgram.x4;
 
 @SuppressWarnings("FieldCanBeLocal")
 public class SearchField extends FrameLayout implements Theme.Colorable {
+    public static void a(SearchField owner, View view) {
+        owner.clearSearchAndShowKeyboard(view);
+    }
+
+    private void clearSearchAndShowKeyboard(View v) {
+        ;
+    }
 
     private View searchBackground;
     private ImageView searchIconImageView;
@@ -84,7 +91,7 @@ public class SearchField extends FrameLayout implements Theme.Colorable {
             lp = LayoutHelper.createFrame(36, 36, Gravity.RIGHT | Gravity.TOP, horizontalMargin, 11, horizontalMargin, 0);
         }
         addView(clearSearchImageView, lp);
-        clearSearchImageView.setOnClickListener(v -> {
+        clearSearchImageView.setOnClickListenerthis::clearSearchAndShowKeyboard);
             searchEditText.setText("");
             AndroidUtilities.showKeyboard(searchEditText);
         });

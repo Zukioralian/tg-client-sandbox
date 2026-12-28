@@ -115,6 +115,13 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
     private boolean wasCheckedAllList;
 
     public class TextDetailProxyCell extends FrameLayout implements Theme.Colorable {
+        public static void b(TextDetailProxyCell owner, View view) {
+            owner.openProxySettings(view);
+        }
+
+        private void openProxySettings(View v) {
+            presentFragment(new ProxySettingsActivity(currentInfo));
+        }
 
         @Override
         public void updateColors() {
@@ -177,7 +184,7 @@ public class ProxyListActivity extends BaseFragment implements NotificationCente
             checkImageView.setScaleType(ImageView.ScaleType.CENTER);
             checkImageView.setContentDescription(getString(R.string.Edit));
             addView(checkImageView, LayoutHelper.createFrame(48, 48, (LocaleController.isRTL ? Gravity.LEFT : Gravity.RIGHT) | Gravity.TOP, 8, 8, 8, 0));
-            checkImageView.setOnClickListener(v -> presentFragment(new ProxySettingsActivity(currentInfo)));
+            checkImageView.setOnClickListenerthis::openProxySettings);
 
             checkBox = new CheckBox2(context, 21);
             checkBox.setColor(Theme.key_checkbox, Theme.key_radioBackground, Theme.key_checkboxCheck);

@@ -33,6 +33,13 @@ import me.vkryl.android.animator.FactorAnimator;
  * A glass button appears only while it is active; an accent button stays and dims when inactive.
  */
 public class SimpleActionBarDoneButton extends View implements FactorAnimator.Target {
+    public static void a(SimpleActionBarDoneButton owner, View view) {
+        owner.onDoneViewClick(view);
+    }
+
+    private void onDoneViewClick(View v) {
+        onClick();
+    }
     public enum Style {
         /** White glass, shown only while active. */
         GLASS,
@@ -91,7 +98,7 @@ public class SimpleActionBarDoneButton extends View implements FactorAnimator.Ta
         updateTextWidth();
 
         setContentDescription(text);
-        setOnClickListener(v -> onClick());
+        setOnClickListenerthis::onDoneViewClick);
     }
 
     public Style getStyle() {

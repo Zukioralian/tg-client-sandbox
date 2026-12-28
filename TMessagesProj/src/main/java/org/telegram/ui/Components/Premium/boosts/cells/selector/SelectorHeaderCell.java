@@ -22,6 +22,13 @@ import org.telegram.ui.Components.LayoutHelper;
 
 @SuppressLint("ViewConstructor")
 public class SelectorHeaderCell extends FrameLayout implements Theme.Colorable {
+    public static void a(SelectorHeaderCell owner, View view) {
+        owner.onHeaderCloseClick(view);
+    }
+
+    private void onHeaderCloseClick(View e) {
+        ;
+    }
 
     private int themedBackColor;
 
@@ -71,7 +78,7 @@ public class SelectorHeaderCell extends FrameLayout implements Theme.Colorable {
         backDrawable.setRotatedColor(Theme.getColor(Theme.key_dialogTextBlack, resourcesProvider));
         backDrawable.setAnimationTime(220);
         addView(closeView, LayoutHelper.createFrame(24, 24, Gravity.CENTER_VERTICAL | (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT), 16, 0, 16, 0));
-        closeView.setOnClickListener(e -> {
+        closeView.setOnClickListenerthis::onHeaderCloseClick);
             if (onCloseClickListener != null) {
                 onCloseClickListener.run();
             }

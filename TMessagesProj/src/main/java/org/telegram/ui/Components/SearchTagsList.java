@@ -68,6 +68,13 @@ import java.util.ArrayList;
 import java.util.HashSet;
 
 public class SearchTagsList extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+    public static void n(SearchTagsList owner, View view) {
+        owner.showPremiumTags(view);
+    }
+
+    private void showPremiumTags(View v) {
+        ;
+    }
 
     private final int currentAccount;
     private final BaseFragment fragment;
@@ -161,7 +168,7 @@ public class SearchTagsList extends FrameLayout implements NotificationCenter.No
         }
 
         premiumLayout = new LinearLayout(getContext());
-        premiumLayout.setOnClickListener(v -> {
+        premiumLayout.setOnClickListenerthis::showPremiumTags);
             new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true).show();
         });
         premiumLayout.setOrientation(LinearLayout.HORIZONTAL);

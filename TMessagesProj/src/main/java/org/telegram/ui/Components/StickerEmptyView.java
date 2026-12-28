@@ -33,6 +33,13 @@ import org.telegram.ui.Components.spoilers.SpoilersTextView;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 public class StickerEmptyView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+    public static void c(StickerEmptyView owner, View view) {
+        owner.replaySticker(view);
+    }
+
+    private void replaySticker(View view) {
+        stickerView.getImageReceiver().startAnimation();
+    }
 
     public final static int STICKER_TYPE_NO_CONTACTS = 0;
     public final static int STICKER_TYPE_SEARCH = 1;
@@ -102,7 +109,7 @@ public class StickerEmptyView extends FrameLayout implements NotificationCenter.
         };
         linearLayout.setOrientation(LinearLayout.VERTICAL);
         stickerView = new BackupImageView(context);
-        stickerView.setOnClickListener(view -> stickerView.getImageReceiver().startAnimation());
+        stickerView.setOnClickListenerthis::replaySticker);
 
         title = new SpoilersTextView(context);
 
