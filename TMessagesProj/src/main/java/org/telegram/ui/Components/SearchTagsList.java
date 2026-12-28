@@ -73,7 +73,7 @@ public class SearchTagsList extends FrameLayout implements NotificationCenter.No
     }
 
     private void showPremiumTags(View v) {
-        ;
+        new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true).show();
     }
 
     private final int currentAccount;
@@ -168,9 +168,7 @@ public class SearchTagsList extends FrameLayout implements NotificationCenter.No
         }
 
         premiumLayout = new LinearLayout(getContext());
-        premiumLayout.setOnClickListenerthis::showPremiumTags);
-            new PremiumFeatureBottomSheet(fragment, PremiumPreviewFragment.PREMIUM_FEATURE_SAVED_TAGS, true).show();
-        });
+        premiumLayout.setOnClickListener(this::showPremiumTags);
         premiumLayout.setOrientation(LinearLayout.HORIZONTAL);
         ScaleStateListAnimator.apply(premiumLayout, 0.03f, 1.25f);
 

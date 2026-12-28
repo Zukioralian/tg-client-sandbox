@@ -118,7 +118,14 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
     }
 
     private void onDeleteTimerClick(View v) {
-        ;
+        if (currentMessageObject == null || currentMessageObject.messageOwner.destroyTime == 0 && currentMessageObject.messageOwner.ttl != 0x7FFFFFFF) {
+            return;
+        }
+        if (secretHint.shown()) {
+            secretHint.hide();
+            return;
+        }
+        showSecretHint();
     }
     public static void f(SecretMediaViewer owner, ClickableSpan link, TextView widget) {
         owner.onLinkClick(link, widget);
@@ -1576,16 +1583,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
 
         if (ignoreDelete) {
             secretDeleteTimer.setOnce();
-            secretDeleteTimer.setOnClickListenerthis::onDeleteTimerClick);
-                if (currentMessageObject == null || currentMessageObject.messageOwner.destroyTime == 0 && currentMessageObject.messageOwner.ttl != 0x7FFFFFFF) {
-                    return;
-                }
-                if (secretHint.shown()) {
-                    secretHint.hide();
-                    return;
-                }
-                showSecretHint();
-            });
+            secretDeleteTimer.setOnClickListener(this::onDeleteTimerClick);
         } else {
             secretDeleteTimer.setOnClickListener(null);
         }

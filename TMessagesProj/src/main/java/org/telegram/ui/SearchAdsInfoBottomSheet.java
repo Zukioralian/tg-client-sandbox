@@ -170,7 +170,7 @@ public class SearchAdsInfoBottomSheet extends BottomSheetWithRecyclerListView {
         buttonTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
         buttonTextView.setText(LocaleController.getString(R.string.SearchAdsAboutUnderstood));
         ThemeBind.selectorBackground(buttonTextView, Theme.AdaptiveRipple.filledRect(Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider), 24), ThemeBind.of(Theme.key_featuredStickers_addButton), ThemeBind.adaptiveRipple(Theme.key_featuredStickers_addButton), resourcesProvider);
-        buttonTextView.setOnClickListenerthis::onDismissButtonClick);
+        buttonTextView.setOnClickListener(this::onDismissButtonClick);
         linearLayout.addView(buttonTextView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, 0, 14, 22, 14, 14));
 
         adapter.update(false);

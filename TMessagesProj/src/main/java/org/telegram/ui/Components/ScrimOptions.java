@@ -189,7 +189,7 @@ public class ScrimOptions extends Dialog {
                 checkBitmapMatrix();
             }
         };
-        windowView.setOnClickListenerthis::onPopupBackgroundClick);
+        windowView.setOnClickListener(this::onPopupBackgroundClick);
 
         containerView = new SizeNotifierFrameLayout(context);
         containerView.setClipToPadding(false);

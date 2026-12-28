@@ -60,7 +60,10 @@ public class SharedPhotoVideoCell extends FrameLayout implements Theme.Colorable
     }
 
     private void onPhotoVideoClick(View v) {
-        ;
+        if (delegate != null) {
+            int a1 = (Integer) v.getTag();
+            delegate.didClickItem(SharedPhotoVideoCell.this, indeces[a1], messageObjects[a1], a1);
+        }
     }
 
     private PhotoVideoView[] photoVideoViews;
@@ -296,12 +299,7 @@ public class SharedPhotoVideoCell extends FrameLayout implements Theme.Colorable
             addView(photoVideoViews[a]);
             photoVideoViews[a].setVisibility(INVISIBLE);
             photoVideoViews[a].setTag(a);
-            photoVideoViews[a].setOnClickListenerthis::onPhotoVideoClick);
-                if (delegate != null) {
-                    int a1 = (Integer) v.getTag();
-                    delegate.didClickItem(SharedPhotoVideoCell.this, indeces[a1], messageObjects[a1], a1);
-                }
-            });
+            photoVideoViews[a].setOnClickListener(this::onPhotoVideoClick);
             photoVideoViews[a].setOnLongClickListener(v -> {
                 if (delegate != null) {
                     int a12 = (Integer) v.getTag();

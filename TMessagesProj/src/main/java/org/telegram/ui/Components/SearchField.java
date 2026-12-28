@@ -34,7 +34,8 @@ public class SearchField extends FrameLayout implements Theme.Colorable {
     }
 
     private void clearSearchAndShowKeyboard(View v) {
-        ;
+        searchEditText.setText("");
+        AndroidUtilities.showKeyboard(searchEditText);
     }
 
     private View searchBackground;
@@ -91,10 +92,7 @@ public class SearchField extends FrameLayout implements Theme.Colorable {
             lp = LayoutHelper.createFrame(36, 36, Gravity.RIGHT | Gravity.TOP, horizontalMargin, 11, horizontalMargin, 0);
         }
         addView(clearSearchImageView, lp);
-        clearSearchImageView.setOnClickListenerthis::clearSearchAndShowKeyboard);
-            searchEditText.setText("");
-            AndroidUtilities.showKeyboard(searchEditText);
-        });
+        clearSearchImageView.setOnClickListener(this::clearSearchAndShowKeyboard);
 
         searchEditText = new EditTextBoldCursor(context) {
             @Override

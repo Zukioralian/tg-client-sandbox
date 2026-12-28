@@ -81,7 +81,12 @@ public class SaveToGallerySettingsActivity extends BaseFragment {
     }
 
     private void saveNewGalleryException(View v) {
-        ;
+        if (isNewException) {
+            LongSparseArray<SaveToGallerySettingsHelper.DialogException> allExceptions = getUserConfig().getSaveGalleryExceptions(type);
+            allExceptions.put(dialogException.dialogId, dialogException);
+            getUserConfig().updateSaveGalleryExceptions(type, allExceptions);
+        }
+        finishFragment();
     }
 
     private void bindColorfullIconBackground(TextCheckCell cell, int key) {
@@ -295,14 +300,7 @@ public class SaveToGallerySettingsActivity extends BaseFragment {
             textView.setTypeface(AndroidUtilities.bold());
             ThemeBind.textColor(textView, Theme.key_featuredStickers_buttonText);
             button.addView(textView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER));
-            button.setOnClickListenerthis::saveNewGalleryException);
-                if (isNewException) {
-                    LongSparseArray<SaveToGallerySettingsHelper.DialogException> allExceptions = getUserConfig().getSaveGalleryExceptions(type);
-                    allExceptions.put(dialogException.dialogId, dialogException);
-                    getUserConfig().updateSaveGalleryExceptions(type, allExceptions);
-                }
-                finishFragment();
-            });
+            button.setOnClickListener(this::saveNewGalleryException);
             frameLayout.addView(button, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.BOTTOM, 16, 16, 16, 16));
 
         }

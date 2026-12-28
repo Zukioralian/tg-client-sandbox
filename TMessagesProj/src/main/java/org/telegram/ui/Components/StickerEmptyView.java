@@ -109,7 +109,7 @@ public class StickerEmptyView extends FrameLayout implements NotificationCenter.
         };
         linearLayout.setOrientation(LinearLayout.VERTICAL);
         stickerView = new BackupImageView(context);
-        stickerView.setOnClickListenerthis::replaySticker);
+        stickerView.setOnClickListener(this::replaySticker);
 
         title = new SpoilersTextView(context);
 

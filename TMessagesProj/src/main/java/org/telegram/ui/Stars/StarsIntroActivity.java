@@ -3332,7 +3332,14 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
             }
 
             private void onHeaderBalanceClick(View v) {
-                ;
+                if (balanceView.lastBalance <= 0) return;
+                BaseFragment lastFragment = LaunchActivity.getLastFragment();
+                if (lastFragment != null) {
+                    BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
+                    bottomSheetParams.transitionFromLeft = true;
+                    bottomSheetParams.allowNestedScroll = false;
+                    lastFragment.showAsSheet(new StarsIntroActivity(), bottomSheetParams);
+                }
             }
 
             private final FrameLayout topView;
@@ -3363,16 +3370,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
 
                 balanceView = new StarsBalanceView(context, currentAccount, resourcesProvider);
                 ScaleStateListAnimator.apply(balanceView);
-                balanceView.setOnClickListenerthis::onHeaderBalanceClick);
-                    if (balanceView.lastBalance <= 0) return;
-                    BaseFragment lastFragment = LaunchActivity.getLastFragment();
-                    if (lastFragment != null) {
-                        BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
-                        bottomSheetParams.transitionFromLeft = true;
-                        bottomSheetParams.allowNestedScroll = false;
-                        lastFragment.showAsSheet(new StarsIntroActivity(), bottomSheetParams);
-                    }
-                });
+                balanceView.setOnClickListener(this::onHeaderBalanceClick);
                 topView.addView(balanceView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.RIGHT, 0, 0, 0, 0));
 
                 addView(topView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 150));

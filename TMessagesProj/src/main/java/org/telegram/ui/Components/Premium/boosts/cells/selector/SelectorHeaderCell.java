@@ -27,7 +27,9 @@ public class SelectorHeaderCell extends FrameLayout implements Theme.Colorable {
     }
 
     private void onHeaderCloseClick(View e) {
-        ;
+        if (onCloseClickListener != null) {
+            onCloseClickListener.run();
+        }
     }
 
     private int themedBackColor;
@@ -78,11 +80,7 @@ public class SelectorHeaderCell extends FrameLayout implements Theme.Colorable {
         backDrawable.setRotatedColor(Theme.getColor(Theme.key_dialogTextBlack, resourcesProvider));
         backDrawable.setAnimationTime(220);
         addView(closeView, LayoutHelper.createFrame(24, 24, Gravity.CENTER_VERTICAL | (LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT), 16, 0, 16, 0));
-        closeView.setOnClickListenerthis::onHeaderCloseClick);
-            if (onCloseClickListener != null) {
-                onCloseClickListener.run();
-            }
-        });
+        closeView.setOnClickListener(this::onHeaderCloseClick);
     }
 
     @Override

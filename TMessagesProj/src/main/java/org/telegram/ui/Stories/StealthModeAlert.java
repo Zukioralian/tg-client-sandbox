@@ -44,7 +44,7 @@ public class StealthModeAlert extends BottomSheet {
         owner.showStealthPremium(view);
     }
 
-    private void showStealthPremium(android.view.View R.string.UnlockStealthMode), v) {
+    private void showStealthPremium(android.view.View v) {
         dismiss();
         BaseFragment baseFragment = LaunchActivity.getLastFragment();
         if (baseFragment != null) {
@@ -139,7 +139,7 @@ public class StealthModeAlert extends BottomSheet {
         TLRPC.User user = UserConfig.getInstance(currentAccount).getCurrentUser();
         if (!user.premium) {
             button.setIcon(R.raw.unlock_icon);
-            button.setButton(LocaleController.getStringthis::showStealthPremium);
+            button.setButton(LocaleController.getString(R.string.UnlockStealthMode), this::showStealthPremium);
         } else {
             updateButton(false);
         }

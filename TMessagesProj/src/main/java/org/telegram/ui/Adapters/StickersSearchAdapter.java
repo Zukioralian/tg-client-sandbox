@@ -372,7 +372,7 @@ public class StickersSearchAdapter extends RecyclerListView.SelectionAdapter {
                 break;
             case 3:
                 view = new FeaturedStickerSetInfoCell(context, 17, true, true, resourcesProvider);
-                ((FeaturedStickerSetInfoCell) view).setAddOnClickListenerthis::onFeaturedPackClick);
+                ((FeaturedStickerSetInfoCell) view).setAddOnClickListener(this::onFeaturedPackClick);
                 break;
             case 4:
                 view = new View(context);

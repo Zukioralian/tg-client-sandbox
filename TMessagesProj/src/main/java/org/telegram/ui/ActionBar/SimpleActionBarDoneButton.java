@@ -98,7 +98,7 @@ public class SimpleActionBarDoneButton extends View implements FactorAnimator.Ta
         updateTextWidth();
 
         setContentDescription(text);
-        setOnClickListenerthis::onDoneViewClick);
+        setOnClickListener(this::onDoneViewClick);
     }
 
     public Style getStyle() {
