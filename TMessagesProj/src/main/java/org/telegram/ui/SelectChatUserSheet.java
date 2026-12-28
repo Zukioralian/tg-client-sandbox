@@ -87,6 +87,9 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class SelectChatUserSheet extends BottomSheetWithRecyclerListView {
+    public static void l0(SelectChatUserSheet owner, ArrayList<UItem> items, UniversalAdapter adapter) {
+        owner.fillItems(items, adapter);
+    }
 
     @Override
     protected CharSequence getTitle() {

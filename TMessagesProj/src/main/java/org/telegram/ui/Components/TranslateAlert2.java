@@ -108,6 +108,27 @@ import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Components.TranslateAlert2;
 
 public class TranslateAlert2 extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
+    public static void r0(TranslateAlert2 owner, String res, Boolean rateLimit) {
+        owner.onAlternativeTranslation(res, rateLimit);
+    }
+
+    private void onAlternativeTranslation(String res, Boolean rateLimit) {
+        if (res != null) {
+            firstTranslation = false;
+            textView.setText(preprocessText(res));
+            adapter.updateMainView(textViewContainer);
+        } else {
+            if (isDismissed()) return;
+            if (firstTranslation) {
+                dismiss();
+                NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_ERROR, LocaleController.getString(rateLimit ? R.string.TranslationFailedAlert1 : R.string.TranslationFailedAlert2));
+            } else {
+                BulletinFactory.of((FrameLayout) containerView, resourcesProvider).createErrorBulletin(LocaleController.getString(rateLimit ? R.string.TranslationFailedAlert1 : R.string.TranslationFailedAlert2)).show();
+                headerView.toLanguageTextView.setText(languageName(toLanguage = prevToLanguage));
+                adapter.updateMainView(textViewContainer);
+            }
+        }
+    }
     public static void l0(TLObject response, TLRPC.TL_error error, TLRPC.TL_textWithEntities text, TranslateAlert2 owner) {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.js5(owner, (Object) error, response, text, (byte) 24));
     }
@@ -497,27 +518,7 @@ public class TranslateAlert2 extends BottomSheet implements NotificationCenter.N
         }
         final String toLng = _toLng;
 
-        alternativeTranslate(text, fromLng, toLng, (res, rateLimit) -> {
-            if (res != null) {
-                firstTranslation = false;
-                textView.setText(preprocessText(res));
-                adapter.updateMainView(textViewContainer);
-            } else {
-                if (isDismissed()) return;
-//                if ("system".equals(MessagesController.getInstance(currentAccount).translationsManualEnabled)) {
-//                    translateSystem();
-//                    return;
-//                }
-                if (firstTranslation) {
-                    dismiss();
-                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_ERROR, LocaleController.getString(rateLimit ? R.string.TranslationFailedAlert1 : R.string.TranslationFailedAlert2));
-                } else {
-                    BulletinFactory.of((FrameLayout) containerView, resourcesProvider).createErrorBulletin(LocaleController.getString(rateLimit ? R.string.TranslationFailedAlert1 : R.string.TranslationFailedAlert2)).show();
-                    headerView.toLanguageTextView.setText(languageName(toLanguage = prevToLanguage));
-                    adapter.updateMainView(textViewContainer);
-                }
-            }
-        });
+        alternativeTranslate(text, fromLng, toLng, this::onAlternativeTranslation);
     }
 
     private static int lastIndexOfSafe(String text, String target, int start, int end) {

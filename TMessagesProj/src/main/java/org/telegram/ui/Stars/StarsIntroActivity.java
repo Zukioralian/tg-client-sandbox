@@ -1662,6 +1662,9 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         }
 
         public static class Page extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+            public static void b(Page owner, ArrayList<UItem> items, UniversalAdapter adapter) {
+                owner.fillItems(items, adapter);
+            }
 
             private final UniversalRecyclerView listView;
             private final Theme.ResourcesProvider resourcesProvider;

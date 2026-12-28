@@ -116,6 +116,9 @@ import org.telegram.ui.iv.RichTextCell;
 import org.webrtc.MediaStreamTrack;
 
 public class RichEditorListView extends UniversalRecyclerView {
+    public static void X0(RichEditorListView owner, int position, ArrayList<UItem> items) {
+        owner.onRowsReordered(position, items);
+    }
 
     public void onCodeLanguageSelected(BlockRow row, String lng) {
         updateLanguageOf(row, lng)

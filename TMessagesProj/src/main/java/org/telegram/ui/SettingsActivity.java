@@ -155,6 +155,9 @@ import org.telegram.ui.Opexgram.dl5;
 import org.telegram.ui.Opexgram.js5;
 
 public class SettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate, MainTabsActivity.TabFragmentDelegate, FactorAnimator.Target {
+    public static void m(SettingsActivity owner, ArrayList<UItem> items, UniversalAdapter adapter) {
+        owner.fillItems(items, adapter);
+    }
 
     private static final int ANIMATOR_ID_SEARCH_PAGE_VISIBLE = 0;
 

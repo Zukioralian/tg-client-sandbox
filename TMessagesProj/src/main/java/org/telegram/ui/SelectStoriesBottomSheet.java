@@ -36,6 +36,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class SelectStoriesBottomSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
+    public static void m0(SelectStoriesBottomSheet owner, ArrayList<UItem> items, UniversalAdapter adapter) {
+        owner.fillItems(items, adapter);
+    }
     private final ExtendedGridLayoutManager layoutManager;
 
     private final FrameLayout buttonContainer;

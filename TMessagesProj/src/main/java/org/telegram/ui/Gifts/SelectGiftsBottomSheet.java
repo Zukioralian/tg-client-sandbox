@@ -52,6 +52,9 @@ import java.util.ArrayList;
 import java.util.HashSet;
 
 public class SelectGiftsBottomSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
+    public static void n0(SelectGiftsBottomSheet owner, ArrayList<UItem> items, UniversalAdapter adapter) {
+        owner.fillItems(items, adapter);
+    }
 
     private final long dialogId;
     private final int collectionId;

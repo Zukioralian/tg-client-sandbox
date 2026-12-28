@@ -65,6 +65,9 @@ import org.telegram.ui.TON.TONIntroActivity;
 import java.util.ArrayList;
 
 public class StakedDiceSheet extends BottomSheetWithRecyclerListView {
+    public static void o0(StakedDiceSheet owner, ArrayList<UItem> items, UniversalAdapter adapter) {
+        owner.fillItems(items, adapter);
+    }
 
     private final BalanceCloud balanceCloud;
 

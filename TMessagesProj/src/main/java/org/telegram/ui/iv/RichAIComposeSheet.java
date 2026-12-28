@@ -53,6 +53,9 @@ import org.telegram.ui.Opexgram.yc1;
 import org.telegram.ui.iv.RichAIComposeSheet;
 
 public class RichAIComposeSheet extends BottomSheetWithRecyclerListView {
+    public static void m0(RichAIComposeSheet owner, ArrayList<UItem> items, UniversalAdapter adapter) {
+        owner.fillItems(items, adapter);
+    }
 
     private final int currentAccount;
     private final Utilities.Callback<TL_iv.RichMessage> onAddToPage;

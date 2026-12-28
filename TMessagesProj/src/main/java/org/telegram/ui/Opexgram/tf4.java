@@ -1,4 +1,6 @@
 package org.telegram.ui.Opexgram;
+
+import com.opexgram.core.OpexgramSecrets;
 import android.content.SharedPreferences;
 import android.os.SystemClock;
 import androidx.car.app.navigation.model.Maneuver;

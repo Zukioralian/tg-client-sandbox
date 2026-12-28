@@ -161,6 +161,24 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class StickersAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
+    public static void X0(StickersAlert owner, CharSequence text, Utilities.Callback<Boolean> whenDone) {
+        owner.titleTextView.setText(text);
+        TLRPC.TL_stickers_renameStickerSet req = new TLRPC.TL_stickers_renameStickerSet();
+        req.stickerset = MediaDataController.getInputStickerSet(owner.stickerSet.set);
+        req.title = text.toString();
+        ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+            boolean success = false;
+            if (response instanceof TLRPC.TL_messages_stickerSet) {
+                TLRPC.TL_messages_stickerSet newset = (TLRPC.TL_messages_stickerSet) response;
+                MediaDataController.getInstance(UserConfig.selectedAccount).putStickerSet(newset);
+                if (!MediaDataController.getInstance(UserConfig.selectedAccount).isStickerPackInstalled(newset.set.id)) {
+                    MediaDataController.getInstance(UserConfig.selectedAccount).toggleStickerSet(null, newset, 2, null, false, false);
+                }
+                success = true;
+            }
+            whenDone.run(success);
+        }));
+    }
     public static void F0(MediaDataController controller, TLObject response, TLRPC.TL_error error, StickersAlert owner) {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.js5(owner, (Object) error, response, controller, (byte) 16));
     }
@@ -1588,24 +1606,8 @@ public class StickersAlert extends BottomSheet implements NotificationCenter.Not
                 enableEditMode();
             }
         } else if (id == 4) {
-            StickersDialogs.showNameEditorDialog(stickerSet.set, resourcesProvider, getContext(), (text, whenDone) -> {
-                titleTextView.setText(text);
-                TLRPC.TL_stickers_renameStickerSet req = new TLRPC.TL_stickers_renameStickerSet();
-                req.stickerset = MediaDataController.getInputStickerSet(stickerSet.set);
-                req.title = text.toString();
-                ConnectionsManager.getInstance(UserConfig.selectedAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                    boolean success = false;
-                    if (response instanceof TLRPC.TL_messages_stickerSet) {
-                        TLRPC.TL_messages_stickerSet newset = (TLRPC.TL_messages_stickerSet) response;
-                        MediaDataController.getInstance(UserConfig.selectedAccount).putStickerSet(newset);
-                        if (!MediaDataController.getInstance(UserConfig.selectedAccount).isStickerPackInstalled(newset.set.id)) {
-                            MediaDataController.getInstance(UserConfig.selectedAccount).toggleStickerSet(null, newset, 2, null, false, false);
-                        }
-                        success = true;
-                    }
-                    whenDone.run(success);
-                }));
-            });
+            StickersDialogs.showNameEditorDialog(stickerSet.set, resourcesProvider, getContext(),
+                    (text, whenDone) -> X0(this, text, whenDone));
         } else if (id == 5) {
             StickersDialogs.showDeleteForEveryOneDialog(stickerSet.set, resourcesProvider, getContext(), () -> {
                 dismiss();

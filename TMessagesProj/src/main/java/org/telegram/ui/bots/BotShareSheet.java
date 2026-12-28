@@ -83,6 +83,12 @@ import org.telegram.ui.Opexgram.j10;
 import org.telegram.messenger.BotInlineKeyboard.ButtonCustom;
 
 public class BotShareSheet extends BottomSheetWithRecyclerListView {
+    public static void n0(AlertDialog progressDialog, Context context, int currentAccount, long botId,
+            TLRPC.TL_messages_preparedInlineMessage result, File[] finalFile, Theme.ResourcesProvider resourcesProvider,
+            Runnable whenOpened, Utilities.Callback2<String, ArrayList<Long>> whenDone) {
+        progressDialog.dismiss();
+        new BotShareSheet(context, currentAccount, botId, result, finalFile[0], null, resourcesProvider, whenOpened, whenDone).show();
+    }
     public static void u0(HttpGetFileTask task, android.content.DialogInterface dialog) {
         task.cancel(true);
     }
@@ -125,10 +131,8 @@ public class BotShareSheet extends BottomSheetWithRecyclerListView {
                     }
                 }
                 final File[] finalFile = new File[1];
-                final Runnable open = () -> {
-                    progressDialog.dismiss();
-                    new BotShareSheet(context, currentAccount, botId, result, finalFile[0], null, resourcesProvider, whenOpened, whenDone).show();
-                };
+                final Runnable open = () -> n0(progressDialog, context, currentAccount, botId, result, finalFile,
+                        resourcesProvider, whenOpened, whenDone);
                 if (result != null && result.result.content != null && !TextUtils.isEmpty(result.result.content.url) && (
                     result.result.send_message instanceof TLRPC.TL_botInlineMessageMediaAuto ||
                     result.result.send_message instanceof TLRPC.TL_botInlineMessageMediaWebPage

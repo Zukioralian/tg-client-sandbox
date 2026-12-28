@@ -161,6 +161,9 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.Target {
+    public static void O(ResaleGiftsFragment owner, ArrayList<UItem> items, UniversalAdapter adapter) {
+        owner.fillItems(items, adapter);
+    }
 
     public void showBalancePillMenu(BalancePill balanceView, ItemOptions options) {
         showPillMenu(balanceView, balanceView.getContent(), false, options);
@@ -2709,6 +2712,9 @@ public class ResaleGiftsFragment extends BaseFragment implements FactorAnimator.
     }
 
     public static class SelectGiftSheet extends BottomSheetWithRecyclerListView {
+        public static void x0(SelectGiftSheet owner, ArrayList<UItem> items, UniversalAdapter adapter) {
+            owner.fillItems(items, adapter);
+        }
 
         private final String collectionName;
         private final State state;

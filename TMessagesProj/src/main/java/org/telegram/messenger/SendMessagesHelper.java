@@ -196,6 +196,11 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Amount;
 import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
 
 public class SendMessagesHelper extends BaseController implements NotificationCenter.NotificationCenterDelegate {
+    public static void M1(SendMessagesHelper owner, TLRPC.Updates updates, TLRPC.TL_error error) {
+        if (updates != null) {
+            owner.getMessagesController().processUpdates(updates, false);
+        }
+    }
     public static void j(ArrayList<MessageObject> msgObjs, ArrayList<String> originalPaths, ArrayList<Object> parentObjects, DelayedMessage delayedMessage, SendMessagesHelper owner, TLObject request, boolean scheduled) {
         owner.performSendMessageRequestMulti(request, msgObjs, originalPaths, parentObjects, delayedMessage, scheduled);
     }

@@ -50,10 +50,10 @@ public final /* synthetic */ class ld5 implements Utilities.Callback2 {
         Object obj3 = this.b;
         switch (b) {
             case 0:
-                ((ResaleGiftsFragment) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);
+                ResaleGiftsFragment.O((ResaleGiftsFragment) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 1:
-                ((ResaleGiftsFragment.SelectGiftSheet) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);
+                ResaleGiftsFragment.SelectGiftSheet.x0((ResaleGiftsFragment.SelectGiftSheet) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 2:
                 ((RevenueSharingAdsInfoBottomSheet) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);
@@ -65,7 +65,7 @@ public final /* synthetic */ class ld5 implements Utilities.Callback2 {
                 RichEditorListView.lambda$new$0((RichEditorListView[]) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 5:
-                ((RichEditorListView) obj3).onRowsReordered(((Integer) obj).intValue(), (ArrayList) obj2);
+                RichEditorListView.X0((RichEditorListView) obj3, ((Integer) obj).intValue(), (ArrayList) obj2);
                 break;
             case 6:
                 gk5 gk5Var = (gk5) obj3;
@@ -128,7 +128,7 @@ public final /* synthetic */ class ld5 implements Utilities.Callback2 {
                 SelectChatUserSheet.l0((SelectChatUserSheet) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 10:
-                ((SelectGiftsBottomSheet) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);
+                SelectGiftsBottomSheet.n0((SelectGiftsBottomSheet) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 11:
                 SelectStoriesBottomSheet.m0((SelectStoriesBottomSheet) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
@@ -143,7 +143,7 @@ public final /* synthetic */ class ld5 implements Utilities.Callback2 {
                 StakedDiceSheet.o0((StakedDiceSheet) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 15:
-                ((StarGiftPreviewSheet) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);
+                StarGiftPreviewSheet.s0((StarGiftPreviewSheet) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case PeerConnectionFactory.Options.ADAPTER_TYPE_LOOPBACK /* 16 */:
                 ((StarsIntroActivity) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);
@@ -158,7 +158,7 @@ public final /* synthetic */ class ld5 implements Utilities.Callback2 {
                 ((StarsIntroActivity.StarsOptionsSheet) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 20:
-                ((StarsIntroActivity.StarsTransactionsLayout.Page) obj3).fillItems((ArrayList) obj, (UniversalAdapter) obj2);
+                StarsIntroActivity.StarsTransactionsLayout.Page.b((StarsIntroActivity.StarsTransactionsLayout.Page) obj3, (ArrayList) obj, (UniversalAdapter) obj2);
                 break;
             case 21:
                 z46 z46Var = (z46) obj3;

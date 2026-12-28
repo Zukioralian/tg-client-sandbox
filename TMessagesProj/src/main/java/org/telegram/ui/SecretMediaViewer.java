@@ -113,6 +113,9 @@ import java.util.Arrays;
 import java.util.Locale;
 
 public class SecretMediaViewer implements NotificationCenter.NotificationCenterDelegate, GestureDetector.OnGestureListener, GestureDetector.OnDoubleTapListener {
+    public static void f(SecretMediaViewer owner, ClickableSpan link, TextView widget) {
+        owner.onLinkClick(link, widget);
+    }
 
     private class FrameLayoutDrawer extends FrameLayout {
         public FrameLayoutDrawer(Context context) {

@@ -85,6 +85,9 @@ import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.core.BitwiseUtils;
 
 public class StarGiftPreviewSheet extends BottomSheetWithRecyclerListView {
+    public static void s0(StarGiftPreviewSheet owner, ArrayList<UItem> items, UniversalAdapter adapter) {
+        owner.fillItems(items, adapter);
+    }
     private static final int TAB_MODELS = 0;
     private static final int TAB_BACKDROPS = 1;
     private static final int TAB_PATTERNS = 2;
