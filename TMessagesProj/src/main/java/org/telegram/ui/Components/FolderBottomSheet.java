@@ -103,6 +103,20 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
+    public static void m0(ArrayList inputPeers, BaseFragment fragment, FolderBottomSheet owner) {
+        owner.reqId = -1;
+        BulletinFactory.of(fragment)
+            .createSimpleBulletin(R.raw.ic_delete, formatString(R.string.FolderLinkDeletedTitle, owner.title), formatPluralString("FolderLinkDeletedSubtitle", inputPeers.size()))
+            .setDuration(Bulletin.DURATION_PROLONG)
+            .show();
+        owner.success = true;
+        owner.dismiss();
+        owner.getBaseFragment().getMessagesController().invalidateChatlistFolderUpdate(owner.filterId);
+    }
+
+    public static void D0(FolderBottomSheet owner, TLObject request, Pair pair) {
+        owner.reqId = owner.getBaseFragment().getConnectionsManager().sendRequest(request, new org.telegram.ui.Opexgram.a02(owner, pair, (byte) 0));
+    }
     public static void p0(BaseFragment fragment, int id, Utilities.Callback callback, TLObject response, TLRPC.TL_error error) {
         org.telegram.messenger.AndroidUtilities.runOnUIThread(new org.telegram.ui.Opexgram.n4(fragment, response, id, callback, (byte) 22));
     }
@@ -492,16 +506,7 @@ public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
                 }
                 if (undoView == null) {
                     button.setLoading(true);
-                    reqId = getBaseFragment().getConnectionsManager().sendRequest(reqObject, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                        reqId = -1;
-                        BulletinFactory.of(fragment)
-                            .createSimpleBulletin(R.raw.ic_delete, formatString(R.string.FolderLinkDeletedTitle, title), formatPluralString("FolderLinkDeletedSubtitle", inputPeers.size()))
-                            .setDuration(Bulletin.DURATION_PROLONG)
-                            .show();
-                        success = true;
-                        dismiss();
-                        getBaseFragment().getMessagesController().invalidateChatlistFolderUpdate(filterId);
-                    }));
+                    reqId = getBaseFragment().getConnectionsManager().sendRequest(reqObject, (res, err) -> AndroidUtilities.runOnUIThread(() -> m0(inputPeers, fragment, this)));
                     return;
                 }
 

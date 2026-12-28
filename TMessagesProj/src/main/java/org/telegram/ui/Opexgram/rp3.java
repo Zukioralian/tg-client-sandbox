@@ -58,7 +58,7 @@ public final /* synthetic */ class rp3 implements RequestDelegate {
                 MessagesController.lambda$markMentionMessageAsRead$247(tLObject, tL_error);
                 break;
             case 11:
-                MessagesController.lambda$setContentSettings$528(tLObject, tL_error);
+                MessagesController.C5(tLObject, tL_error);
                 break;
             case 12:
                 MessagesController.lambda$deleteParticipantFromChat$328(tLObject, tL_error);

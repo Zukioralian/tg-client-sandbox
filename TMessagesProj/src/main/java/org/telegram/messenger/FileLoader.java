@@ -48,6 +48,31 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.Utilities;
 
 public class FileLoader extends BaseController {
+    public static void m(FileLoader owner, TLRPC.FileLocation location, String ext) {
+        owner.forceLoadingFile = getAttachFileName(location, ext);
+        FileLoadOperation operation = owner.loadOperationPaths.get(owner.forceLoadingFile);
+        if (operation != null) {
+            if (operation.isPreloadVideoOperation()) {
+                operation.setIsPreloadVideoOperation(false);
+            }
+            operation.setForceRequest(true);
+            operation.setPriority(owner.getPriorityValue(PRIORITY_STREAM));
+            operation.getQueue().remove(operation);
+            operation.getQueue().add(operation);
+            operation.getQueue().checkLoadingOperations();
+        }
+    }
+
+    public static void i(FileLoadOperation operation, FileLoader owner, FileLoaderPriorityQueue queue) {
+        if (queue.remove(operation)) {
+            owner.loadOperationPaths.remove(operation.getFileName());
+            queue.checkLoadingOperations(operation.isStory);
+        }
+    }
+
+    public static void k(FileLoader owner, TLRPC.Document document, Object parentObject) {
+        owner.loadFileInternal(document, null, null, null, null, parentObject, null, 0, FileStreamLoadOperation.getStreamPrioriy(document), pendingPlayerStream, 0, false, 0);
+    }
 
     private static final int PRIORITY_STREAM = 4;
     public static final int PRIORITY_HIGH = 3;
@@ -547,20 +572,7 @@ public class FileLoader extends BaseController {
         if (location == null) {
             return;
         }
-        fileLoaderQueue.postRunnable(() -> {
-            forceLoadingFile = getAttachFileName(location, ext);
-            FileLoadOperation operation = loadOperationPaths.get(forceLoadingFile);
-            if (operation != null) {
-                if (operation.isPreloadVideoOperation()) {
-                    operation.setIsPreloadVideoOperation(false);
-                }
-                operation.setForceRequest(true);
-                operation.setPriority(getPriorityValue(PRIORITY_STREAM));
-                operation.getQueue().remove(operation);
-                operation.getQueue().add(operation);
-                operation.getQueue().checkLoadingOperations();
-            }
-        });
+        fileLoaderQueue.postRunnable(() -> m(this, location, ext));
     }
 
     public void cancelLoadFile(TLRPC.Document document) {
@@ -1193,7 +1205,7 @@ public class FileLoader extends BaseController {
     private static final FileLoadOperationStream pendingPlayerStream = () -> {};
 
     public void startVideoStream(TLRPC.Document document, Object parentObject) {
-        fileLoaderQueue.postRunnable(() -> loadFileInternal(document, null, null, null, null, parentObject, null, 0, FileStreamLoadOperation.getStreamPrioriy(document), pendingPlayerStream, 0, false, 0));
+        fileLoaderQueue.postRunnable(() -> k(this, document, parentObject));
     }
 
     protected FileLoadOperation loadStreamFile(final FileLoadOperationStream stream, final TLRPC.Document document, final ImageLocation location, final Object parentObject, final long offset, final boolean priority, int loadingPriority) {
@@ -1231,12 +1243,7 @@ public class FileLoader extends BaseController {
     }
 
     private void checkDownloadQueue(FileLoadOperation operation, FileLoaderPriorityQueue queue, long delay) {
-        fileLoaderQueue.postRunnable(() -> {
-            if (queue.remove(operation)) {
-                loadOperationPaths.remove(operation.getFileName());
-                queue.checkLoadingOperations(operation.isStory);
-            }
-        }, delay);
+        fileLoaderQueue.postRunnable(() -> i(operation, this, queue), delay);
     }
 
     public void setDelegate(FileLoaderDelegate fileLoaderDelegate) {

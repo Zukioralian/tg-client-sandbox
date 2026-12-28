@@ -114,29 +114,7 @@ public final class sn1 {
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:108:0x0163, code lost:
-
-        if (r0 != false) goto L98;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:109:0x0168, code lost:
-
-        ((ix5) r11).b();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:110:0x016e, code lost:
-
-        return r11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:112:0x0166, code lost:
-
-        if (r0 == false) goto L104;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0086 A[Catch: all -> 0x016f, TryCatch #0 {all -> 0x016f, blocks: (B:28:0x0054, B:30:0x0075, B:32:0x007f, B:34:0x0082, B:36:0x0086, B:38:0x0096, B:40:0x0099, B:44:0x00a6, B:46:0x00ac, B:51:0x00cb, B:73:0x00d6, B:77:0x00e4, B:78:0x00ee, B:63:0x00ff, B:66:0x0106, B:54:0x010b, B:56:0x0116, B:84:0x011d, B:86:0x0121, B:88:0x0129, B:90:0x012d, B:93:0x0135, B:96:0x0143, B:97:0x0149, B:99:0x0159, B:114:0x0050, B:116:0x005d, B:118:0x0061, B:120:0x006e), top: B:113:0x0050 }] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public final CharSequence e(CharSequence charSequence, int i2, int i3) {
-        int i4;
-        rq6[] rq6VarArr;
         vr6 vr6Var = null;
         if (!(b() == 1)) {
             le6.f("Not initialized yet");
@@ -171,77 +149,72 @@ public final class sn1 {
             boolean z = charSequence instanceof ix5;
             if (z) {
                 ((ix5) charSequence).a();
-            } else {
-                try {
-                    if (!(charSequence instanceof Spannable)) {
-                        if ((charSequence instanceof Spanned) && ((Spanned) charSequence).nextSpanTransition(i2 - 1, i3 + 1, rq6.class) <= i3) {
-                            vr6Var = new vr6(charSequence);
-                        }
-                        if (vr6Var != null && (rq6VarArr = (rq6[]) vr6Var.b.getSpans(i2, i3, rq6.class)) != null && rq6VarArr.length > 0) {
-                            for (rq6 rq6Var : rq6VarArr) {
-                                int spanStart = vr6Var.b.getSpanStart(rq6Var);
-                                int spanEnd = vr6Var.b.getSpanEnd(rq6Var);
-                                if (spanStart != i3) {
-                                    vr6Var.removeSpan(rq6Var);
-                                }
-                                i2 = Math.min(spanStart, i2);
-                                i3 = Math.max(spanEnd, i3);
+            }
+            try {
+                if (z || charSequence instanceof Spannable) {
+                    vr6Var = new vr6((Spannable) charSequence);
+                } else if (charSequence instanceof Spanned && ((Spanned) charSequence).nextSpanTransition(i2 - 1, i3 + 1, rq6.class) <= i3) {
+                    vr6Var = new vr6(charSequence);
+                }
+                if (vr6Var != null) {
+                    rq6[] spans = vr6Var.b.getSpans(i2, i3, rq6.class);
+                    if (spans != null) {
+                        for (rq6 span : spans) {
+                            int start = vr6Var.b.getSpanStart(span);
+                            int end = vr6Var.b.getSpanEnd(span);
+                            if (start != i3) {
+                                vr6Var.removeSpan(span);
                             }
-                        }
-                        if (i2 == i3 && i2 < charSequence.length()) {
-                            eo1 eo1Var = new eo1((av3) ((ir5) ni3Var.b).d);
-                            int codePointAt = Character.codePointAt(charSequence, i2);
-                            vr6 vr6Var2 = vr6Var;
-                            int i5 = 0;
-                            loop1: while (true) {
-                                i4 = i2;
-                                while (i2 < i3 && i5 < Integer.MAX_VALUE) {
-                                    int a = eo1Var.a(codePointAt);
-                                    if (a == 1) {
-                                        i4 += Character.charCount(Character.codePointAt(charSequence, i4));
-                                        if (i4 < i3) {
-                                            codePointAt = Character.codePointAt(charSequence, i4);
-                                        }
-                                        i2 = i4;
-                                    } else if (a == 2) {
-                                        i2 += Character.charCount(codePointAt);
-                                        if (i2 < i3) {
-                                            codePointAt = Character.codePointAt(charSequence, i2);
-                                        }
-                                    } else if (a == 3) {
-                                        if (!ni3Var.u(charSequence, i4, i2, ((av3) eo1Var.f).b)) {
-                                            if (vr6Var2 == null) {
-                                                vr6Var2 = new vr6((Spannable) new SpannableString(charSequence));
-                                            }
-                                            vr6Var2.setSpan(new rq6(((av3) eo1Var.f).b), i4, i2, 33);
-                                            i5++;
-                                        }
-                                    }
-                                }
-                            }
-                            if (eo1Var.a == 2 && ((av3) eo1Var.e).b != null && ((eo1Var.c > 1 || eo1Var.d()) && i5 < Integer.MAX_VALUE && !ni3Var.u(charSequence, i4, i2, ((av3) eo1Var.e).b))) {
-                                if (vr6Var2 == null) {
-                                    vr6Var2 = new vr6(charSequence);
-                                }
-                                vr6Var2.setSpan(new rq6(((av3) eo1Var.e).b), i4, i2, 33);
-                            }
-                            if (vr6Var2 != null) {
-                                return vr6Var2.b;
-                            }
+                            i2 = Math.min(i2, start);
+                            i3 = Math.max(i3, end);
                         }
                     }
-                } finally {
-                    if (z) {
-                        ((ix5) charSequence).b();
+                }
+                if (i2 == i3 || i2 >= charSequence.length()) {
+                    return charSequence;
+                }
+                eo1 state = new eo1((av3) ((ir5) ni3Var.b).d);
+                int codePoint = Character.codePointAt(charSequence, i2);
+                int count = 0;
+                int start = i2;
+                while (i2 < i3 && count < Integer.MAX_VALUE) {
+                    int action = state.a(codePoint);
+                    if (action == 1) {
+                        start += Character.charCount(Character.codePointAt(charSequence, start));
+                        if (start < i3) {
+                            codePoint = Character.codePointAt(charSequence, start);
+                        }
+                        i2 = start;
+                    } else if (action == 2) {
+                        i2 += Character.charCount(codePoint);
+                        if (i2 < i3) {
+                            codePoint = Character.codePointAt(charSequence, i2);
+                        }
+                    } else if (action == 3) {
+                        if (!ni3Var.u(charSequence, start, i2, ((av3) state.f).b)) {
+                            if (vr6Var == null) {
+                                vr6Var = new vr6((Spannable) new SpannableString(charSequence));
+                            }
+                            vr6Var.setSpan(new rq6(((av3) state.f).b), start, i2, 33);
+                            count++;
+                        }
+                        start = i2;
                     }
                 }
-            }
-            vr6Var = new vr6((Spannable) charSequence);
-            if (vr6Var != null) {
-                while (r6 < r5) {
+                if (state.a == 2 && ((av3) state.e).b != null && (state.c > 1 || state.d())
+                        && count < Integer.MAX_VALUE && !ni3Var.u(charSequence, start, i2, ((av3) state.e).b)) {
+                    if (vr6Var == null) {
+                        vr6Var = new vr6(charSequence);
+                    }
+                    vr6Var.setSpan(new rq6(((av3) state.e).b), start, i2, 33);
                 }
-            }
-            if (i2 == i3) {
+                if (vr6Var != null) {
+                    return vr6Var.b;
+                }
+            } finally {
+                if (z) {
+                    ((ix5) charSequence).b();
+                }
             }
         }
         return charSequence;

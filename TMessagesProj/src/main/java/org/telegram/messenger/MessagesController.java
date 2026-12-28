@@ -241,6 +241,15 @@ import org.telegram.ui.Opexgram.vz;
 import org.telegram.ui.Opexgram.er3;
 
 public class MessagesController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
+    public static void C5(TLObject response, TLRPC.TL_error error) {
+        AndroidUtilities.runOnUIThread(() -> P8(error));
+    }
+
+    public static void P8(TLRPC.TL_error error) {
+        if (error != null) {
+            BulletinFactory.showError(error);
+        }
+    }
     public static Long t4(String value) {
         return Utilities.tryParseLong(value, 0L);
     }
@@ -23176,11 +23185,7 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
 
         TL_account.setContentSettings req = new TL_account.setContentSettings();
         req.sensitive_enabled = showSensitiveContent;
-        getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-            if (err != null) {
-                BulletinFactory.showError(err);
-            }
-        }));
+        getConnectionsManager().sendRequest(req, MessagesController::C5);
     }
 
     public boolean showSensitiveContent() {

@@ -442,14 +442,12 @@ public final class oy5 implements wa6 {
     */
     public final void b(sr4 sr4Var, Charset charset) {
         int i;
-        ry5 ry5Var;
         while (true) {
             String n = sr4Var.n(charset);
             if (n == null) {
                 return;
             }
             int i2 = 0;
-            int i3 = 91;
             if ("[Script Info]".equalsIgnoreCase(n)) {
                 while (true) {
                     String n2 = sr4Var.n(charset);
@@ -457,7 +455,8 @@ public final class oy5 implements wa6 {
                         break;
                     }
                     if (sr4Var.a() != 0) {
-                        if ((sr4Var.h(charset) != 0 ? wr8.b(r2 >>> 8) : 1114112) == 91) {
+                        int next = sr4Var.h(charset);
+                        if ((next != 0 ? wr8.b(next >>> 8) : 1114112) == 91) {
                             break;
                         }
                     }
@@ -465,226 +464,220 @@ public final class oy5 implements wa6 {
                     if (split.length == 2) {
                         String c = qv7.c(split[0].trim());
                         c.getClass();
-                        if (c.equals("playresx")) {
-                            this.e = Float.parseFloat(split[1].trim());
-                        } else if (c.equals("playresy")) {
-                            try {
+                        try {
+                            if (c.equals("playresx")) {
+                                this.e = Float.parseFloat(split[1].trim());
+                            } else if (c.equals("playresy")) {
                                 this.f = Float.parseFloat(split[1].trim());
-                            } catch (NumberFormatException unused) {
                             }
+                        } catch (NumberFormatException unused) {
                         }
                     }
                 }
             } else if ("[V4+ Styles]".equalsIgnoreCase(n)) {
-                LinkedHashMap linkedHashMap = new LinkedHashMap();
+                LinkedHashMap<String, ry5> linkedHashMap = new LinkedHashMap<>();
+                py5 py5Var = null;
                 while (true) {
-                    py5 py5Var = null;
-                    while (true) {
-                        String n3 = sr4Var.n(charset);
-                        if (n3 != null) {
-                            if (sr4Var.a() != 0) {
-                                if ((sr4Var.h(charset) != 0 ? wr8.b(r0 >>> 8) : 1114112) == i3) {
-                                }
+                    String n3 = sr4Var.n(charset);
+                    if (n3 == null) {
+                        break;
+                    }
+                    if (sr4Var.a() != 0) {
+                        int next = sr4Var.h(charset);
+                        if ((next != 0 ? wr8.b(next >>> 8) : 1114112) == 91) {
+                            break;
+                        }
+                    }
+                    int i4 = -1;
+                    if (n3.startsWith("Format:")) {
+                        String[] split2 = TextUtils.split(n3.substring(7), ",");
+                        int i5 = -1;
+                        int i6 = -1;
+                        int i7 = -1;
+                        int i8 = -1;
+                        int i9 = -1;
+                        int i10 = -1;
+                        int i11 = -1;
+                        int i12 = -1;
+                        int i13 = -1;
+                        int i14 = -1;
+                        for (int i15 = i2; i15 < split2.length; i15++) {
+                            String c2 = qv7.c(split2[i15].trim());
+                            c2.getClass();
+                            switch (c2.hashCode()) {
+                                case -1178781136:
+                                    if (c2.equals("italic")) {
+                                        i = i2;
+                                        break;
+                                    }
+                                    i = -1;
+                                    break;
+                                case -1026963764:
+                                    if (c2.equals("underline")) {
+                                        i = 1;
+                                        break;
+                                    }
+                                    i = -1;
+                                    break;
+                                case -192095652:
+                                    if (c2.equals("strikeout")) {
+                                        i = 2;
+                                        break;
+                                    }
+                                    i = -1;
+                                    break;
+                                case -70925746:
+                                    if (c2.equals("primarycolour")) {
+                                        i = 3;
+                                        break;
+                                    }
+                                    i = -1;
+                                    break;
+                                case 3029637:
+                                    if (c2.equals("bold")) {
+                                        i = 4;
+                                        break;
+                                    }
+                                    i = -1;
+                                    break;
+                                case 3373707:
+                                    if (c2.equals("name")) {
+                                        i = 5;
+                                        break;
+                                    }
+                                    i = -1;
+                                    break;
+                                case 366554320:
+                                    if (c2.equals("fontsize")) {
+                                        i = 6;
+                                        break;
+                                    }
+                                    i = -1;
+                                    break;
+                                case 767321349:
+                                    if (c2.equals("borderstyle")) {
+                                        i = 7;
+                                        break;
+                                    }
+                                    i = -1;
+                                    break;
+                                case 1767875043:
+                                    if (c2.equals("alignment")) {
+                                        i = 8;
+                                        break;
+                                    }
+                                    i = -1;
+                                    break;
+                                case 1988365454:
+                                    if (c2.equals("outlinecolour")) {
+                                        i = 9;
+                                        break;
+                                    }
+                                    i = -1;
+                                    break;
+                                default:
+                                    i = -1;
+                                    break;
                             }
-                            int i4 = -1;
-                            if (n3.startsWith("Format:")) {
-                                String[] split2 = TextUtils.split(n3.substring(7), ",");
-                                int i5 = -1;
-                                int i6 = -1;
-                                int i7 = -1;
-                                int i8 = -1;
-                                int i9 = -1;
-                                int i10 = -1;
-                                int i11 = -1;
-                                int i12 = -1;
-                                int i13 = -1;
-                                int i14 = -1;
-                                for (int i15 = i2; i15 < split2.length; i15++) {
-                                    String c2 = qv7.c(split2[i15].trim());
-                                    c2.getClass();
-                                    switch (c2.hashCode()) {
-                                        case -1178781136:
-                                            if (c2.equals("italic")) {
-                                                i = i2;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case -1026963764:
-                                            if (c2.equals("underline")) {
-                                                i = 1;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case -192095652:
-                                            if (c2.equals("strikeout")) {
-                                                i = 2;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case -70925746:
-                                            if (c2.equals("primarycolour")) {
-                                                i = 3;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case 3029637:
-                                            if (c2.equals("bold")) {
-                                                i = 4;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case 3373707:
-                                            if (c2.equals("name")) {
-                                                i = 5;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case 366554320:
-                                            if (c2.equals("fontsize")) {
-                                                i = 6;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case 767321349:
-                                            if (c2.equals("borderstyle")) {
-                                                i = 7;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case 1767875043:
-                                            if (c2.equals("alignment")) {
-                                                i = 8;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        case 1988365454:
-                                            if (c2.equals("outlinecolour")) {
-                                                i = 9;
-                                                break;
-                                            }
-                                            i = -1;
-                                            break;
-                                        default:
-                                            i = -1;
-                                            break;
-                                    }
-                                    switch (i) {
-                                        case 0:
-                                            i11 = i15;
-                                            break;
-                                        case 1:
-                                            i12 = i15;
-                                            break;
-                                        case 2:
-                                            i13 = i15;
-                                            break;
-                                        case 3:
-                                            i7 = i15;
-                                            break;
-                                        case 4:
-                                            i10 = i15;
-                                            break;
-                                        case 5:
-                                            i5 = i15;
-                                            break;
-                                        case 6:
-                                            i9 = i15;
-                                            break;
-                                        case 7:
-                                            i14 = i15;
-                                            break;
-                                        case 8:
-                                            i6 = i15;
-                                            break;
-                                        case 9:
-                                            i8 = i15;
-                                            break;
-                                    }
-                                }
-                                if (i5 != -1) {
-                                    py5Var = new py5(i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, split2.length);
-                                }
+                            switch (i) {
+                                case 0:
+                                    i11 = i15;
+                                    break;
+                                case 1:
+                                    i12 = i15;
+                                    break;
+                                case 2:
+                                    i13 = i15;
+                                    break;
+                                case 3:
+                                    i7 = i15;
+                                    break;
+                                case 4:
+                                    i10 = i15;
+                                    break;
+                                case 5:
+                                    i5 = i15;
+                                    break;
+                                case 6:
+                                    i9 = i15;
+                                    break;
+                                case 7:
+                                    i14 = i15;
+                                    break;
+                                case 8:
+                                    i6 = i15;
+                                    break;
+                                case 9:
+                                    i8 = i15;
+                                    break;
+                            }
+                        }
+                        py5Var = i5 == -1 ? null : new py5(i5, i6, i7, i8, i9, i10, i11, i12, i13, i14, split2.length);
+                    } else if (n3.startsWith("Style:")) {
+                        if (py5Var == null) {
+                            ak7.f("SsaParser", "Skipping 'Style:' line before 'Format:' line: ".concat(n3));
+                        } else {
+                            wy8.g(n3.startsWith("Style:"));
+                            String[] split3 = TextUtils.split(n3.substring(6), ",");
+                            int length = split3.length;
+                            int i16 = py5Var.k;
+                            if (length != i16) {
+                                int length2 = split3.length;
+                                String str = et6.a;
+                                Locale locale = Locale.US;
+                                StringBuilder s = xu0.s("Skipping malformed 'Style:' line (expected ", i16, " values, found ", length2, "): '");
+                                s.append(n3);
+                                s.append("'");
+                                ak7.f("SsaStyle", s.toString());
                             } else {
-                                if (n3.startsWith("Style:")) {
-                                    if (py5Var == null) {
-                                        ak7.f("SsaParser", "Skipping 'Style:' line before 'Format:' line: ".concat(n3));
-                                    } else {
-                                        wy8.g(n3.startsWith("Style:"));
-                                        String[] split3 = TextUtils.split(n3.substring(6), ",");
-                                        int length = split3.length;
-                                        int i16 = py5Var.k;
-                                        if (length != i16) {
-                                            int length2 = split3.length;
-                                            String str = et6.a;
-                                            Locale locale = Locale.US;
-                                            StringBuilder s = xu0.s("Skipping malformed 'Style:' line (expected ", i16, " values, found ", length2, "): '");
-                                            s.append(n3);
-                                            s.append("'");
-                                            ak7.f("SsaStyle", s.toString());
-                                        } else {
-                                            try {
-                                                String trim = split3[py5Var.a].trim();
-                                                int i17 = py5Var.b;
-                                                int a = i17 != -1 ? ry5.a(split3[i17].trim()) : -1;
-                                                int i18 = py5Var.c;
-                                                Integer c3 = i18 != -1 ? ry5.c(split3[i18].trim()) : null;
-                                                int i19 = py5Var.d;
-                                                Integer c4 = i19 != -1 ? ry5.c(split3[i19].trim()) : null;
-                                                int i20 = py5Var.e;
-                                                float f = -3.4028235E38f;
-                                                if (i20 != -1) {
-                                                    String trim2 = split3[i20].trim();
-                                                    try {
-                                                        f = Float.parseFloat(trim2);
-                                                    } catch (NumberFormatException e) {
-                                                        ak7.g("SsaStyle", "Failed to parse font size: '" + trim2 + "'", e);
-                                                    }
-                                                }
-                                                float f2 = f;
-                                                int i21 = py5Var.f;
-                                                boolean z = i21 != -1 && ry5.b(split3[i21].trim());
-                                                int i22 = py5Var.g;
-                                                boolean z2 = i22 != -1 && ry5.b(split3[i22].trim());
-                                                int i23 = py5Var.h;
-                                                boolean z3 = i23 != -1 && ry5.b(split3[i23].trim());
-                                                int i24 = py5Var.i;
-                                                boolean z4 = i24 != -1 && ry5.b(split3[i24].trim());
-                                                int i25 = py5Var.j;
-                                                if (i25 != -1) {
-                                                    String trim3 = split3[i25].trim();
-                                                    try {
-                                                        int parseInt = Integer.parseInt(trim3.trim());
-                                                        if (parseInt == 1 || parseInt == 3) {
-                                                            i4 = parseInt;
-                                                        }
-                                                    } catch (NumberFormatException unused2) {
-                                                    }
-                                                    ak7.f("SsaStyle", "Ignoring unknown BorderStyle: " + trim3);
-                                                }
-                                                ry5Var = new ry5(trim, a, c3, c4, f2, z, z2, z3, z4, i4);
-                                            } catch (RuntimeException e2) {
-                                                ak7.g("SsaStyle", "Skipping malformed 'Style:' line: '" + n3 + "'", e2);
-                                            }
-                                            if (ry5Var != null) {
-                                                linkedHashMap.put(ry5Var.a, ry5Var);
-                                            }
-                                        }
-                                        ry5Var = null;
-                                        if (ry5Var != null) {
+                                ry5 ry5Var;
+                                try {
+                                    String trim = split3[py5Var.a].trim();
+                                    int i17 = py5Var.b;
+                                    int a = i17 != -1 ? ry5.a(split3[i17].trim()) : -1;
+                                    int i18 = py5Var.c;
+                                    Integer c3 = i18 != -1 ? ry5.c(split3[i18].trim()) : null;
+                                    int i19 = py5Var.d;
+                                    Integer c4 = i19 != -1 ? ry5.c(split3[i19].trim()) : null;
+                                    int i20 = py5Var.e;
+                                    float f = -3.4028235E38f;
+                                    if (i20 != -1) {
+                                        String trim2 = split3[i20].trim();
+                                        try {
+                                            f = Float.parseFloat(trim2);
+                                        } catch (NumberFormatException e) {
+                                            ak7.g("SsaStyle", "Failed to parse font size: '" + trim2 + "'", e);
                                         }
                                     }
+                                    float f2 = f;
+                                    int i21 = py5Var.f;
+                                    boolean z = i21 != -1 && ry5.b(split3[i21].trim());
+                                    int i22 = py5Var.g;
+                                    boolean z2 = i22 != -1 && ry5.b(split3[i22].trim());
+                                    int i23 = py5Var.h;
+                                    boolean z3 = i23 != -1 && ry5.b(split3[i23].trim());
+                                    int i24 = py5Var.i;
+                                    boolean z4 = i24 != -1 && ry5.b(split3[i24].trim());
+                                    int i25 = py5Var.j;
+                                    if (i25 != -1) {
+                                        String trim3 = split3[i25].trim();
+                                        try {
+                                            int parseInt = Integer.parseInt(trim3.trim());
+                                            if (parseInt == 1 || parseInt == 3) {
+                                                i4 = parseInt;
+                                            }
+                                        } catch (NumberFormatException unused2) {
+                                        }
+                                        if (i4 == -1) {
+                                            ak7.f("SsaStyle", "Ignoring unknown BorderStyle: " + trim3);
+                                        }
+                                    }
+                                    ry5Var = new ry5(trim, a, c3, c4, f2, z, z2, z3, z4, i4);
+                                } catch (RuntimeException e2) {
+                                    ak7.g("SsaStyle", "Skipping malformed 'Style:' line: '" + n3 + "'", e2);
+                                    continue;
                                 }
-                                i2 = 0;
-                                i3 = 91;
+                                linkedHashMap.put(ry5Var.a, ry5Var);
                             }
                         }
                     }

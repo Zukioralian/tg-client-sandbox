@@ -27,6 +27,25 @@ import org.telegram.ui.Opexgram.yz4;
 import org.telegram.messenger.CacheByChatsController;
 
 public class FilePathDatabase {
+    public static void h(FilePathDatabase owner, File file, FilePathDatabase.FileMeta fileMeta) {
+        owner.ensureDatabaseCreated();
+        SQLitePreparedStatement state = null;
+        try {
+            state = owner.database.executeFast("REPLACE INTO paths_by_dialog_id VALUES(?, ?, ?, ?)");
+            state.requery();
+            state.bindString(1, owner.shield(file.getPath()));
+            state.bindLong(2, fileMeta.dialogId);
+            state.bindInteger(3, fileMeta.messageId);
+            state.bindInteger(4, fileMeta.messageType);
+            state.step();
+        } catch (Exception e) {
+            FileLog.e(e);
+        } finally {
+            if (state != null) {
+                state.dispose();
+            }
+        }
+    }
 
     public final static int FLAG_LOCALLY_CREATED = 1; //file is locally created, skip file size check in FileLoader
 
@@ -484,25 +503,7 @@ public class FilePathDatabase {
         if (file == null || fileMeta == null) {
             return;
         }
-        postRunnable(() -> {
-            ensureDatabaseCreated();
-            SQLitePreparedStatement state = null;
-            try {
-                state = database.executeFast("REPLACE INTO paths_by_dialog_id VALUES(?, ?, ?, ?)");
-                state.requery();
-                state.bindString(1, shield(file.getPath()));
-                state.bindLong(2, fileMeta.dialogId);
-                state.bindInteger(3, fileMeta.messageId);
-                state.bindInteger(4, fileMeta.messageType);
-                state.step();
-            } catch (Exception e) {
-                FileLog.e(e);
-            } finally {
-               if (state != null) {
-                   state.dispose();
-               }
-            }
-        });
+        postRunnable(() -> h(this, file, fileMeta));
     }
 
     public FileMeta getFileDialogId(File file, FileMeta metaTmp) {

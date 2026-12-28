@@ -130,9 +130,9 @@ public final class up4 implements NotificationCenter.NotificationCenterDelegate 
         }
         s = true;
         w = System.currentTimeMillis();
-        TLRPC.Chat userOrChat = MessagesController.getInstance(i).getUserOrChat("opexgramCI");
+        TLObject userOrChat = MessagesController.getInstance(i).getUserOrChat("opexgramCI");
         if (userOrChat instanceof TLRPC.Chat) {
-            k(i, userOrChat, runnable);
+            k(i, (TLRPC.Chat) userOrChat, runnable);
             return;
         }
         TLObject tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();

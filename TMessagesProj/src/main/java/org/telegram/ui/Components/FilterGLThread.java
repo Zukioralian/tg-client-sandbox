@@ -30,6 +30,15 @@ import javax.microedition.khronos.egl.EGLSurface;
 import javax.microedition.khronos.opengles.GL10;
 
 public class FilterGLThread extends DispatchQueue {
+    public static void h(FilterGLThread owner, Bitmap[] object, CountDownLatch countDownLatch) {
+        GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, owner.filterShaders.getRenderFrameBuffer());
+        GLES20.glFramebufferTexture2D(GLES20.GL_FRAMEBUFFER, GLES20.GL_COLOR_ATTACHMENT0, GLES20.GL_TEXTURE_2D, owner.filterShaders.getRenderTexture(owner.blurred ? 0 : 1), 0);
+        GLES20.glClear(0);
+        object[0] = owner.getRenderBufferBitmap();
+        countDownLatch.countDown();
+        GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, 0);
+        GLES20.glClear(0);
+    }
 
     private static final int EGL_CONTEXT_CLIENT_VERSION = 0x3098;
     private static final int EGL_OPENGL_ES2_BIT = 4;
@@ -583,15 +592,7 @@ public class FilterGLThread extends DispatchQueue {
         final CountDownLatch countDownLatch = new CountDownLatch(1);
         final Bitmap[] object = new Bitmap[1];
         try {
-            if (postRunnable(() -> {
-                GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, filterShaders.getRenderFrameBuffer());
-                GLES20.glFramebufferTexture2D(GLES20.GL_FRAMEBUFFER, GLES20.GL_COLOR_ATTACHMENT0, GLES20.GL_TEXTURE_2D, filterShaders.getRenderTexture(blurred ? 0 : 1), 0);
-                GLES20.glClear(0);
-                object[0] = getRenderBufferBitmap();
-                countDownLatch.countDown();
-                GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, 0);
-                GLES20.glClear(0);
-            })) {
+            if (postRunnable(() -> h(this, object, countDownLatch))) {
                 countDownLatch.await();
             }
         } catch (Exception e) {
