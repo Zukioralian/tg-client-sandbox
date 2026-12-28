@@ -31,7 +31,7 @@ public final /* synthetic */ class cn1 implements EglThread.ReleaseMonitor, s42,
         throw new bb6("Fragment " + obj + obj2);
     }
 
-    public static /* synthetic */ void f(String str) {
+    public static /* synthetic */ void f(String str) throws IOException {
         throw new IOException(str);
     }
 

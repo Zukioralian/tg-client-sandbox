@@ -18,7 +18,7 @@ import java.io.IOException;
 import java.util.Collections;
 import java.util.TreeMap;
 
-public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6, zs1, com.google.android.gms.tasks.Continuation {
+public final class wv3 implements qy2, WindowInsetsProvider, jl1, g44, pu0, uw6, zs1, com.google.android.gms.tasks.Continuation {
     public static final wv3 b = new wv3((byte) 1);
     public static final wv3 f = new wv3((byte) 5);
     public static final wv3 l = new wv3((byte) 7);
@@ -40,6 +40,28 @@ public final class wv3 implements WindowInsetsProvider, jl1, g44, pu0, uw6, zs1,
     }
     public static wv3 v = new wv3((byte) 20);
     public final /* synthetic */ byte a;
+
+    @Override
+    public final void j() {
+        // The original SNTP load has no cancellation hook.
+    }
+
+    @Override
+    public final void load() throws java.io.IOException {
+        synchronized (km7.a) {
+            synchronized (km7.b) {
+                if (km7.c) {
+                    return;
+                }
+            }
+            long offset = km7.b();
+            synchronized (km7.b) {
+                android.os.SystemClock.elapsedRealtime();
+                km7.d = offset;
+                km7.c = true;
+            }
+        }
+    }
 
     public /* synthetic */ wv3(byte b2) {
         this.a = b2;

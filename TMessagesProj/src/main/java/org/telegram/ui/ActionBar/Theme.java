@@ -9573,7 +9573,7 @@ public class Theme {
         if (holder == null && document != null) {
             final File file = FileLoader.getInstance(UserConfig.selectedAccount).getPathToAttach(document, true);
             if (file.exists()) {
-                holder = WallpaperMaskStore.loadOrCreate(key, () -> new FileInputStream(file));
+                holder = WallpaperMaskStore.loadOrCreate(key, () -> l(file));
             }
         }
         if (holder != null) {
@@ -10084,7 +10084,7 @@ public class Theme {
     }
 
 
-        public static /* synthetic */ InputStream lambda$getAccentPatternMask$14(File file) {
+    public static InputStream l(File file) throws java.io.FileNotFoundException {
         return new FileInputStream(file);
     }
 

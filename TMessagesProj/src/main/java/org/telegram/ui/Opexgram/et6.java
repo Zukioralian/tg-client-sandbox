@@ -489,7 +489,7 @@ public abstract class et6 {
         return Arrays.copyOf(objArr, i2);
     }
 
-    public static long W(String str) {
+    public static long W(String str) throws wr4 {
         Matcher matcher = d.matcher(str);
         if (!matcher.matches()) {
             throw wr4.a("Invalid date/time format: " + str, null);

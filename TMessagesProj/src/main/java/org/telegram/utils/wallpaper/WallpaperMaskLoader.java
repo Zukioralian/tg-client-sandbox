@@ -178,9 +178,13 @@ public final class WallpaperMaskLoader implements NotificationCenter.Notificatio
         FileLoader.getInstance(account).loadFile(ImageLocation.getForDocument(job.document), job.parentObject != null ? job.parentObject : "wallpaper", null, FileLoader.PRIORITY_NORMAL, 1);
     }
 
+    public static InputStream f(File file) throws java.io.FileNotFoundException {
+        return new FileInputStream(file);
+    }
+
     private void rasterize(Job job, File file) {
         queue.postRunnable(() -> {
-            final WallpaperBitmapHolder holder = WallpaperMaskStore.loadOrCreate(job.key, () -> new FileInputStream(file));
+            final WallpaperBitmapHolder holder = WallpaperMaskStore.loadOrCreate(job.key, () -> f(file));
             AndroidUtilities.runOnUIThread(() -> finish(job, holder));
         });
     }

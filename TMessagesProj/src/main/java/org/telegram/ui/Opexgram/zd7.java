@@ -25,13 +25,167 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-public final class zd7 implements z45 {
+public final class zd7 implements z45, ny2 {
     public static zd7 b;
     public static final to9 d = new to9((byte) 1);
     public Object a;
 
     public zd7(Object obj) {
         this.a = obj;
+    }
+
+    private static ly2 loadInfo(yr4 request, long elapsed, long duration, boolean includeResponse) {
+        ly2 info = new ly2(request.a, request.b, elapsed);
+        if (includeResponse) {
+            y56 response = request.d;
+            info.d = response.c;
+            info.e = response.d;
+            info.f = duration;
+            info.g = response.b;
+        }
+        return info;
+    }
+
+    @Override
+    public final void f(qy2 loadable, long elapsed, long duration, boolean released) {
+        yr4 request = (yr4) loadable;
+        ((s71) this.a).x(request, elapsed, duration);
+    }
+
+    @Override
+    public final void p(qy2 loadable, long elapsed, long duration, int retryCount) {
+        yr4 request = (yr4) loadable;
+        s71 source = (s71) this.a;
+        ly2 info = loadInfo(request, elapsed, duration, retryCount != 0);
+        source.r.s(new my2(info), request.c, -1, null, 0, null, -9223372036854775807L, -9223372036854775807L, retryCount);
+    }
+
+    @Override
+    public final void j(qy2 loadable, long elapsed, long duration) {
+        yr4 request = (yr4) loadable;
+        s71 source = (s71) this.a;
+        my2 event = new my2(loadInfo(request, elapsed, duration, true));
+        source.n.getClass();
+        source.r.m(event, request.c);
+        j71 manifest = (j71) request.f;
+        int previousSize = source.J == null ? 0 : source.J.l.size();
+        long firstStart = manifest.b(0).b;
+        int removed = 0;
+        while (removed < previousSize && source.J.b(removed).b < firstStart) {
+            removed++;
+        }
+        if (manifest.d) {
+            boolean stale = false;
+            if (previousSize - removed > manifest.l.size()) {
+                ak7.f("DashMediaSource", "Loaded out of sync manifest");
+                stale = true;
+            } else if (source.P != -9223372036854775807L && manifest.h * 1000L <= source.P) {
+                ak7.f("DashMediaSource", "Loaded stale dynamic manifest: " + manifest.h + ", " + source.P);
+                stale = true;
+            }
+            if (stale) {
+                if (source.O++ < source.n.m(request.c)) {
+                    source.I.postDelayed(source.w, Math.min((source.O - 1) * 1000, 5000));
+                } else {
+                    source.H = new iv0();
+                }
+                return;
+            }
+            source.O = 0;
+        }
+        source.J = manifest;
+        source.K &= manifest.d;
+        source.L = elapsed - duration;
+        source.M = elapsed;
+        source.Q += removed;
+        android.net.Uri requested = request.b.a;
+        synchronized (source.u) {
+            for (Object entry : source.B) {
+                if (requested.equals(((kz2) entry).a)) {
+                    source.B = !manifest.m.isEmpty() ? manifest.m : sj2.u(new kz2(pz7.a(request.d.c)));
+                    break;
+                }
+            }
+        }
+        if (!source.J.d || source.N != -9223372036854775807L) {
+            source.z(true);
+            return;
+        }
+        d4 timing = source.J.i;
+        if (timing == null) {
+            source.w();
+            return;
+        }
+        String scheme = timing.b;
+        if ("urn:mpeg:dash:utc:direct:2014".equals(scheme) || "urn:mpeg:dash:utc:direct:2012".equals(scheme)) {
+            try {
+                source.N = et6.W(timing.c) - source.M;
+                source.z(true);
+            } catch (wr4 error) {
+                source.y(error);
+            }
+        } else if ("urn:mpeg:dash:utc:http-iso:2014".equals(scheme) || "urn:mpeg:dash:utc:http-iso:2012".equals(scheme)) {
+            source.A(timing, new r71());
+        } else if ("urn:mpeg:dash:utc:http-xsdate:2014".equals(scheme) || "urn:mpeg:dash:utc:http-xsdate:2012".equals(scheme)) {
+            source.A(timing, new ke2((byte) 16));
+        } else if ("urn:mpeg:dash:utc:ntp:2014".equals(scheme) || "urn:mpeg:dash:utc:ntp:2012".equals(scheme)) {
+            source.w();
+        } else {
+            source.y(new IOException("Unsupported UTC timing scheme"));
+        }
+    }
+
+    @Override
+    public final oy2 w(qy2 loadable, long elapsed, long duration, IOException error, int errorCount) {
+        yr4 request = (yr4) loadable;
+        s71 source = (s71) this.a;
+        my2 event = new my2(loadInfo(request, elapsed, duration, true));
+        i8 failure = new i8(error, errorCount, (byte) 7);
+        int locations;
+        int excluded = 0;
+        synchronized (source.u) {
+            locations = source.B.size();
+            for (Object entry : source.B) {
+                Long until = (Long) source.A.get(((kz2) entry).b);
+                if (until != null && until > elapsed) {
+                    excluded++;
+                }
+            }
+        }
+        jy2 options = new jy2(locations, excluded, 1, 0, false);
+        source.n.getClass();
+        ky2 fallback = kf9.l(options, failure);
+        if (fallback != null && fallback.a == 1) {
+            android.net.Uri requested = request.b.a;
+            kz2 location = null;
+            synchronized (source.u) {
+                for (Object entry : source.B) {
+                    kz2 candidate = (kz2) entry;
+                    if (requested.equals(candidate.a)) {
+                        location = candidate;
+                        break;
+                    }
+                }
+                if (location != null) {
+                    source.A.put(location.b, elapsed + fallback.b);
+                }
+            }
+            if (location != null) {
+                source.I.postDelayed(source.w, 0L);
+                source.r.q(event, request.c, error, true);
+                source.n.getClass();
+                return di.n;
+            }
+        }
+        source.n.getClass();
+        long delay = kf9.n(failure);
+        oy2 action = delay == -9223372036854775807L ? di.p : new oy2(0, delay);
+        boolean retry = action.a();
+        source.r.q(event, request.c, error, !retry);
+        if (!retry) {
+            source.n.getClass();
+        }
+        return action;
     }
 
     public final void b(ar5 stream) {

@@ -176,7 +176,7 @@ public final class zf2 implements xr4 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static sf2 d(wf2 wf2Var, sf2 sf2Var, di diVar, Uri uri, s32 s32Var) {
+    public static sf2 d(wf2 wf2Var, sf2 sf2Var, di diVar, Uri uri, s32 s32Var) throws IOException {
         HashMap hashMap;
         Iterator it;
         mf2 mf2Var;
@@ -2422,7 +2422,7 @@ public final class zf2 implements xr4 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final Object j(Uri uri, w81 w81Var) {
+    public final Object j(Uri uri, w81 w81Var) throws IOException {
         String trim;
         BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(w81Var));
         ArrayDeque arrayDeque = new ArrayDeque();

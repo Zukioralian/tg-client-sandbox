@@ -43,22 +43,16 @@ public final /* synthetic */ class no4 implements qo4, StoryEntry.DecodeBitmap, 
         }
     }
 
-    public final InputStream open() {
-        InputStream lambda$getAccentPatternMask$14;
-        InputStream lambda$saveAccentWallpaper$26;
-        InputStream lambda$applyWallpaperBackground$21;
-        byte b = this.a;
+    @Override
+    public final InputStream open() throws java.io.FileNotFoundException {
         File file = this.b;
-        switch (b) {
+        switch (this.a) {
             case 4:
-                lambda$getAccentPatternMask$14 = Theme.lambda$getAccentPatternMask$14(file);
-                return lambda$getAccentPatternMask$14;
+                return Theme.l(file);
             case 5:
-                lambda$saveAccentWallpaper$26 = ThemePreviewActivity.lambda$saveAccentWallpaper$26(file);
-                return lambda$saveAccentWallpaper$26;
+                return ThemePreviewActivity.M(file);
             case 6:
-                lambda$applyWallpaperBackground$21 = ThemePreviewActivity.lambda$applyWallpaperBackground$21(file);
-                return lambda$applyWallpaperBackground$21;
+                return ThemePreviewActivity.q(file);
             default:
                 return WallpaperMaskLoader.f(file);
         }

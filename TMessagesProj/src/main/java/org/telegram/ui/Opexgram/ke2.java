@@ -242,7 +242,7 @@ public class ke2 implements s21, v41, pb5, jy0, wm6, k98, g44, xr4, yz1, zs1, rk
     }
 
     @Override // xr4
-    public final Object j(Uri uri, w81 w81Var) {
+    public final Object j(Uri uri, w81 w81Var) throws java.io.IOException {
         return Long.valueOf(et6.W(new BufferedReader(new InputStreamReader(w81Var)).readLine()));
     }
 

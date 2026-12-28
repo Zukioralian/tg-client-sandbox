@@ -18,12 +18,11 @@ public abstract class km7 {
         }
     }
 
-    public static long b() {
+    public static long b() throws java.io.IOException {
         byte b2;
         SocketTimeoutException socketTimeoutException;
         byte[] bArr;
-        DatagramSocket datagramSocket = new DatagramSocket();
-        try {
+        try (DatagramSocket datagramSocket = new DatagramSocket()) {
             synchronized (b) {
             }
             datagramSocket.setSoTimeout(1000);
@@ -86,7 +85,6 @@ public abstract class km7 {
                         cn1.f("SNTP: Zero transmitTime");
                     }
                     long j6 = (j5 + (((d4 - j5) + (d3 - d2)) / 2)) - elapsedRealtime2;
-                    datagramSocket.close();
                     return j6;
                 } catch (SocketTimeoutException e) {
                     if (socketTimeoutException == null) {
@@ -107,7 +105,6 @@ public abstract class km7 {
             }
             socketTimeoutException2.getClass();
             throw socketTimeoutException2;
-        } finally {
         }
     }
 
