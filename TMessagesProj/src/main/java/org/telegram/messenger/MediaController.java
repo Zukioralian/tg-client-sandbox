@@ -205,6 +205,19 @@ import org.xmlpull.v1.XmlPullParserException;
 import org.telegram.ui.Opexgram.pq0;
 
 public class MediaController implements AudioManager.OnAudioFocusChangeListener, NotificationCenter.NotificationCenterDelegate, SensorEventListener {
+    public static void n(MediaController owner, VideoPlayer playerFinal, ValueAnimator valueAnimator1) {
+        owner.applyCleanupPlayerFrame(playerFinal, valueAnimator1);
+    }
+
+    private void applyCleanupPlayerFrame(VideoPlayer playerFinal, ValueAnimator valueAnimator1) {
+        float volume;
+        if (audioFocus != AUDIO_NO_FOCUS_CAN_DUCK) {
+            volume = VOLUME_NORMAL;
+        } else {
+            volume = VOLUME_DUCK;
+        }
+        playerFinal.setVolume(volume * (float) valueAnimator1.getAnimatedValue());
+    }
 
     private native int startRecord(String path, int sampleRate);
 
@@ -2578,15 +2591,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             if (!CastSync.isActive() && audioPlayer.isPlaying() && playingMessageObject != null && !playingMessageObject.isVoice()) {
                 VideoPlayer playerFinal = audioPlayer;
                 ValueAnimator valueAnimator = ValueAnimator.ofFloat(audioVolume, 0);
-                valueAnimator.addUpdateListener(valueAnimator1 -> {
-                    float volume;
-                    if (audioFocus != AUDIO_NO_FOCUS_CAN_DUCK) {
-                        volume = VOLUME_NORMAL;
-                    } else {
-                        volume = VOLUME_DUCK;
-                    }
-                    playerFinal.setVolume(volume * (float) valueAnimator1.getAnimatedValue());
-                });
+                valueAnimator.addUpdateListener(valueAnimator1 -> applyCleanupPlayerFrame(playerFinal, valueAnimator1));
                 valueAnimator.addListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationEnd(Animator animation) {
