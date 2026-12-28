@@ -22,7 +22,7 @@ public final /* synthetic */ class in5 implements Utilities.Callback {
     public final void run(Object obj) {
         switch (this.a) {
             case 0:
-                SelectAnimatedEmojiDialog.lambda$search$22(this.b, this.c, (ArrayList) obj);
+                SelectAnimatedEmojiDialog.j(this.b, this.c, (ArrayList) obj);
                 break;
             default:
                 SelectAnimatedEmojiDialog.lambda$search$20(this.b, this.c, (TLRPC.TL_emojiList) obj);

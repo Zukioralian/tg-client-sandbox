@@ -45,7 +45,7 @@ public final /* synthetic */ class a85 implements Runnable {
                 ((RLottieNative) obj).recycle();
                 break;
             case 1:
-                ((ReactionsContainerLayout) obj).lambda$showCustomEmojiReactionDialog$3();
+                ReactionsContainerLayout.b((ReactionsContainerLayout) obj);
                 break;
             case 2:
                 ((RecentVotersCell) obj).lambda$createListView$0();

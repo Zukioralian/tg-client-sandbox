@@ -438,23 +438,8 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
                 }
             }
         });
-        recyclerListView.setOnItemClickListener((view, position) -> {
-            if (delegate != null && view instanceof ReactionHolderView) {
-                ReactionHolderView reactionHolderView = (ReactionHolderView) view;
-                delegate.onReactionClicked(this, reactionHolderView.currentReaction, false, false);
-            }
-        });
-        recyclerListView.setOnItemLongClickListener((view, position) -> {
-            if (type == TYPE_MESSAGE_EFFECTS) {
-                return false;
-            }
-            if (delegate != null && view instanceof ReactionHolderView) {
-                ReactionHolderView reactionHolderView = (ReactionHolderView) view;
-                delegate.onReactionClicked(this, reactionHolderView.currentReaction, true, false);
-                return true;
-            }
-            return false;
-        });
+        recyclerListView.setOnItemClickListener((view, position) -> f(this, view, position));
+        recyclerListView.setOnItemLongClickListener((view, position) -> c(this, type, view, position));
         addView(recyclerListView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         setClipChildren(false);
         setClipToPadding(false);
@@ -538,13 +523,7 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
         }
         reactionsWindow.setLongPressEnabled(delegate == null || delegate.allowLongPress());
         invalidateLoopViews();
-        reactionsWindow.onDismissListener(() -> {
-            reactionsWindow = null;
-            invalidateLoopViews();
-            if (delegate != null) {
-                delegate.onEmojiWindowDismissed();
-            }
-        });
+        reactionsWindow.onDismissListener(() -> b(this));
         onShownCustomEmojiReactionDialog();
         //animatePullingBack();
     }
@@ -2742,37 +2721,31 @@ public class ReactionsContainerLayout extends FrameLayout implements Notificatio
     }
 
 
-
-        public /* synthetic */ void lambda$showCustomEmojiReactionDialog$3() {
-        this.reactionsWindow = null;
-        invalidateLoopViews();
-        ReactionsContainerDelegate reactionsContainerDelegate = this.delegate;
-        if (reactionsContainerDelegate != null) {
-            reactionsContainerDelegate.onEmojiWindowDismissed();
+    public static void b(ReactionsContainerLayout owner) {
+        owner.reactionsWindow = null;
+        owner.invalidateLoopViews();
+        ReactionsContainerDelegate delegate = owner.delegate;
+        if (delegate != null) {
+            delegate.onEmojiWindowDismissed();
         }
     }
 
-
-        public /* synthetic */ void lambda$new$0(View view, int i) {
-        ReactionsContainerDelegate reactionsContainerDelegate = this.delegate;
-        if (reactionsContainerDelegate == null || !(view instanceof ReactionHolderView)) {
-            return;
+    public static void f(ReactionsContainerLayout owner, View view, int position) {
+        ReactionsContainerDelegate delegate = owner.delegate;
+        if (delegate != null && view instanceof ReactionHolderView) {
+            delegate.onReactionClicked(owner, ((ReactionHolderView) view).currentReaction, false, false);
         }
-        reactionsContainerDelegate.onReactionClicked(this, ((ReactionHolderView) view).currentReaction, false, false);
     }
 
-
-public static boolean c(org.telegram.ui.Components.ReactionsContainerLayout p0, int p1, android.view.View p2, int p3) {
-        return p0.lambda$new$1(p1, p2, p3);
-    }
-
-
-    public /* synthetic */ boolean lambda$new$1(int i, View view, int i2) {
-        ReactionsContainerDelegate reactionsContainerDelegate;
-        if (i == 5 || (reactionsContainerDelegate = this.delegate) == null || !(view instanceof ReactionHolderView)) {
+    public static boolean c(ReactionsContainerLayout owner, int type, View view, int position) {
+        if (type == TYPE_MESSAGE_EFFECTS) {
             return false;
         }
-        reactionsContainerDelegate.onReactionClicked(this, ((ReactionHolderView) view).currentReaction, true, false);
+        ReactionsContainerDelegate delegate = owner.delegate;
+        if (delegate == null || !(view instanceof ReactionHolderView)) {
+            return false;
+        }
+        delegate.onReactionClicked(owner, ((ReactionHolderView) view).currentReaction, true, false);
         return true;
     }
 }

@@ -58,7 +58,7 @@ public final /* synthetic */ class tx6 implements Runnable {
                 ((VoIPService) obj3).lambda$onBroadcastStateChanged$17((ChatObject.Call) obj2, (NativeInstance) obj);
                 break;
             case 4:
-                WalletActivity.lambda$createView$7((ky6) obj3, (ItemOptions) obj2, (ItemOptions) obj);
+                WalletActivity.l((ky6) obj3, (ItemOptions) obj2, (ItemOptions) obj);
                 break;
             case 5:
                 WalletActivity.lambda$createTransactionSheetContent$69((Utilities.Callback3) obj3, (NewBottomSheet[]) obj2, (TL_wallet.walletTransactionPeerUser) obj);

@@ -25088,4 +25088,8 @@ public static void s0(org.telegram.ui.PhotoViewer p0, boolean p1) {
         }
         this.resetButton.setVisibility(8);
     }
+
+    public static void O1(android.view.View view) {
+        view.setVisibility(android.view.View.GONE);
+    }
 }

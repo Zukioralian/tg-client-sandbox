@@ -65,7 +65,7 @@ public final /* synthetic */ class xz5 implements Runnable {
                 StarsController.lambda$buyStarGift$129((ChatActivity) obj3, (TL_stars.StarGift) obj2, (SpannableStringBuilder) obj, j);
                 break;
             case 5:
-                ((StarsController) obj2).lambda$showStarsTopup$23((Activity) obj3, j, (String) obj);
+                StarsController.z1((StarsController) obj2, (Activity) obj3, j, (String) obj);
                 break;
             case 6:
                 ((StarsController) obj2).lambda$getStarGiftPreview$143((TLObject) obj3, j, (Utilities.Callback) obj);

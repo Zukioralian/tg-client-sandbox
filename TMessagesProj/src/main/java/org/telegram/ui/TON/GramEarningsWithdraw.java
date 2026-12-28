@@ -635,4 +635,8 @@ public class GramEarningsWithdraw {
     public static /* synthetic */ void lambda$doWithdraw$18(int i, Utilities.Callback2 callback2, TLRPC.InputCheckPasswordSRP inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, Runnable runnable, BaseFragment baseFragment, long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new j10(i, tL_error, callback2, inputCheckPasswordSRP, twoStepVerificationActivity, runnable, baseFragment, j));
     }
+
+    public static void o(org.telegram.messenger.Utilities.Callback2 done, TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new d01(done, response, error, (byte) 1));
+    }
 }

@@ -5194,4 +5194,14 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
             NotificationCenter.getInstance(this.currentAccount).lambda$postNotificationNameOnUIThread$1(NotificationCenter.messagesFeeUpdated, Long.valueOf(j2));
         }
     }
+
+    public static void z1(org.telegram.ui.Stars.StarsController owner, android.app.Activity activity, long amount, java.lang.String purpose) {
+        owner.showStarsTopupInternal(activity, amount, purpose);
+    }
+
+    public static void M1(org.telegram.messenger.Utilities.Callback2 done, java.lang.Long amount, java.lang.Boolean status) {
+        if (done != null) {
+            done.run(amount, status);
+        }
+    }
 }

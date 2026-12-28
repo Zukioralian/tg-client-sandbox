@@ -37,7 +37,7 @@ public final /* synthetic */ class fj1 implements Runnable {
         Object obj2 = this.e;
         switch (b) {
             case 0:
-                DictationLid.lambda$predict$7((DictationLid.Result) obj2, this.d, (float[]) obj, this.c, this.b);
+                DictationLid.c((DictationLid.Result) obj2, this.d, (float[]) obj, this.c, this.b);
                 break;
             case 1:
                 ((LaunchActivity) obj2).lambda$openStory$185((TLObject) obj, this.b, this.c, this.d);

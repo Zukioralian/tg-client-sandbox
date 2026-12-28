@@ -924,14 +924,7 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
             if (!SharedConfig.isPassportConfigLoaded()) {
                 TLRPC.TL_help_getPassportConfig req = new TLRPC.TL_help_getPassportConfig();
                 req.hash = SharedConfig.passportConfigHash;
-                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (response instanceof TLRPC.TL_help_passportConfig) {
-                        TLRPC.TL_help_passportConfig res = (TLRPC.TL_help_passportConfig) response;
-                        SharedConfig.setPassportConfig(res.countries_langs.data, res.hash);
-                    } else {
-                        SharedConfig.getCountryLangs();
-                    }
-                }));
+                ConnectionsManager.getInstance(currentAccount).sendRequest(req, PassportActivity::G);
             }
         }
     }
@@ -8748,5 +8741,18 @@ public static void v0(org.telegram.ui.PassportActivity p0, java.util.ArrayList p
         }
         this.inputFields[0].requestFocus();
         AndroidUtilities.showKeyboard(this.inputFields[0]);
+    }
+
+    public static void y0(TLObject response) {
+        if (response instanceof TLRPC.TL_help_passportConfig) {
+            TLRPC.TL_help_passportConfig config = (TLRPC.TL_help_passportConfig) response;
+            SharedConfig.setPassportConfig(config.countries_langs.data, config.hash);
+        } else {
+            SharedConfig.getCountryLangs();
+        }
+    }
+
+    public static void G(TLObject response, TLRPC.TL_error error) {
+        org.telegram.messenger.AndroidUtilities.runOnUIThread(new tp3(response, (byte) 1));
     }
 }

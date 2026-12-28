@@ -47,7 +47,7 @@ public final /* synthetic */ class tf0 implements Predicate {
                 lambda$applyChatLinkMessageMaybe$281 = ((ChatActivity) obj2).lambda$applyChatLinkMessageMaybe$281((TLRPC.MessageEntity) obj);
                 return lambda$applyChatLinkMessageMaybe$281;
             case 1:
-                lambda$updateParticipantMessageCounts$5 = DeleteMessagesBottomSheet.lambda$updateParticipantMessageCounts$5((TLRPC.InputPeer) obj2, (MessageObject) obj);
+                lambda$updateParticipantMessageCounts$5 = DeleteMessagesBottomSheet.z0((TLRPC.InputPeer) obj2, (MessageObject) obj);
                 return lambda$updateParticipantMessageCounts$5;
             case 2:
                 lambda$performDelete$20 = DeleteMessagesBottomSheet.lambda$performDelete$20((TLObject) obj2, (MessageObject) obj);

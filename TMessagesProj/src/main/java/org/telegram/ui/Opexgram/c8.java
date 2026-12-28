@@ -36,7 +36,7 @@ public final /* synthetic */ class c8 implements Runnable {
                 PhotoViewer.lambda$showPhotoQualityHint$178(view);
                 break;
             case 5:
-                PhotoViewer.lambda$showEditCaption$140(view);
+                PhotoViewer.O1(view);
                 break;
             case 6:
                 view.invalidate();

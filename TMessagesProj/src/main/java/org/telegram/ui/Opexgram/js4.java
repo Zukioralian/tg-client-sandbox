@@ -70,7 +70,7 @@ public final /* synthetic */ class js4 implements Runnable {
                 ProfileActivity.lambda$sendLogs$127((AlertDialog) obj2, z, (Activity) obj);
                 break;
             case 8:
-                ((RichEditorListView) obj2).lambda$showTableCellMenu$25((RichTableCell) obj, z);
+                RichEditorListView.w1((RichEditorListView) obj2, (RichTableCell) obj, z);
                 break;
             case 9:
                 RichInlineButtonEditor.showInlineUserPicker((BaseFragment) obj2, (RichEditorListView.InlineButtonEdit) obj, z);

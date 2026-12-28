@@ -986,4 +986,12 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
         }
         this.adapter.updateBoostCounter(getSelectedSliderValueWithBoosts());
     }
+
+    public static void r0(org.telegram.ui.Components.Premium.boosts.BoostViaGiftsBottomSheet owner, android.content.DialogInterface dialog) {
+        owner.adapter.setPausedStars(true);
+    }
+
+    public static void K0(org.telegram.ui.Components.Premium.boosts.BoostViaGiftsBottomSheet owner, android.content.DialogInterface dialog) {
+        owner.adapter.setPausedStars(true);
+    }
 }

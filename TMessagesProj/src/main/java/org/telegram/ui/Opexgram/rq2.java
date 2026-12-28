@@ -116,7 +116,7 @@ public final /* synthetic */ class rq2 implements RecyclerListView.OnItemClickLi
                 ((ReactedUsersListView) obj).lambda$new$0(view, i);
                 break;
             case 21:
-                ((ReactionsContainerLayout) obj).lambda$new$0(view, i);
+                ReactionsContainerLayout.f((ReactionsContainerLayout) obj, view, i);
                 break;
             case 22:
                 ReactionsDoubleTapManageActivity.f((ReactionsDoubleTapManageActivity) obj, view, i);

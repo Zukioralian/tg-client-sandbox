@@ -23,7 +23,7 @@ public final /* synthetic */ class tp3 implements Runnable {
                 MessagesController.lambda$performLogout$338(tLObject);
                 break;
             default:
-                PassportActivity.lambda$new$0(tLObject);
+                PassportActivity.y0(tLObject);
                 break;
         }
     }

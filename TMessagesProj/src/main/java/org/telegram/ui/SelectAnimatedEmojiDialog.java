@@ -6919,4 +6919,11 @@ public static void h(java.util.LinkedHashSet p0, java.lang.Runnable p1, java.uti
         }
         return true;
     }
+
+    public static void j(java.util.LinkedHashSet results, java.lang.Runnable done, java.util.ArrayList items) {
+        if (items != null) {
+            results.addAll(items);
+        }
+        done.run();
+    }
 }

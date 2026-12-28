@@ -151,4 +151,8 @@ public class VoipAudioManager {
         public static /* synthetic */ void lambda$isBluetoothAndSpeakerOnAsync$3(Utilities.Callback2 callback2, boolean z, boolean z2) {
         callback2.run(Boolean.valueOf(z), Boolean.valueOf(z2));
     }
+
+    public static void c(android.media.AudioManager manager, android.media.AudioDeviceInfo device) {
+        manager.setCommunicationDevice(device);
+    }
 }

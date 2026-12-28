@@ -3037,4 +3037,8 @@ public static void t(org.telegram.ui.ChatRightsEditActivity p0, org.telegram.tgn
             lambda$initTransfer$14(inputCheckPasswordSRP, twoStepVerificationActivity);
         }
     }
+
+    public static void x(org.telegram.ui.ChatRightsEditActivity owner, org.telegram.ui.TwoStepVerificationActivity fragment, TLRPC.InputCheckPasswordSRP password) {
+        owner.initTransfer(password, fragment);
+    }
 }

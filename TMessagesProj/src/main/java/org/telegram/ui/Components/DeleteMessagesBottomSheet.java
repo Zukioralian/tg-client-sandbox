@@ -1403,4 +1403,8 @@ public static void p0(org.telegram.tgnet.TLRPC.Bool p0, org.telegram.tgnet.TLRPC
 
     public static /* synthetic */ void lambda$performDelete$14(TLRPC.Bool bool, TLRPC.TL_error tL_error) {
     }
+
+    public static boolean z0(TLRPC.InputPeer peer, org.telegram.messenger.MessageObject message) {
+        return org.telegram.messenger.MessageObject.peersEqual(peer, message.messageOwner.from_id);
+    }
 }

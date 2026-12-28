@@ -2992,4 +2992,8 @@ public static void a(org.telegram.ui.bots.BotWebViewSheet p0, org.telegram.ui.bo
             this.options = null;
         }
     }
+
+    public static void e0(BotWebViewSheet owner, String message) {
+        owner.showBulletin(new org.telegram.ui.Opexgram.h30(message, (byte) 0));
+    }
 }

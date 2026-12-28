@@ -113,7 +113,7 @@ public final /* synthetic */ class v9 implements RequestDelegate {
                 FilterCreateActivity.FilterInvitesBottomSheet.o0(tLObject, tL_error, ((FilterCreateActivity.FilterInvitesBottomSheet) obj));
                 break;
             case 21:
-                GramEarningsWithdraw.lambda$loadStatus$4((Utilities.Callback2) obj, tLObject, tL_error);
+                GramEarningsWithdraw.o((Utilities.Callback2) obj, tLObject, tL_error);
                 break;
             case 22:
                 GreetMessagesActivity.i(tLObject, tL_error, ((GreetMessagesActivity) obj));

@@ -22,10 +22,10 @@ public final /* synthetic */ class d00 implements DialogInterface.OnShowListener
         KeyEvent.Callback callback = this.b;
         switch (b) {
             case 0:
-                ((BoostViaGiftsBottomSheet) callback).lambda$updateRows$26(dialogInterface);
+                BoostViaGiftsBottomSheet.r0((BoostViaGiftsBottomSheet) callback, dialogInterface);
                 break;
             case 1:
-                ((BoostViaGiftsBottomSheet) callback).lambda$updateRows$23(dialogInterface);
+                BoostViaGiftsBottomSheet.K0((BoostViaGiftsBottomSheet) callback, dialogInterface);
                 break;
             default:
                 ChatRightsEditActivity.lambda$createView$4((DatePicker) callback, dialogInterface);

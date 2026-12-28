@@ -37,7 +37,7 @@ public final /* synthetic */ class n7 implements Utilities.Callback2 {
                 MessagesController.lambda$createCommunity$269(this.b, (TLRPC.Updates) obj, (TLRPC.TL_error) obj2);
                 break;
             case 5:
-                StarsController.lambda$payAfterConfirmed$88(this.b, (Long) obj, (Boolean) obj2);
+                StarsController.M1(this.b, (Long) obj, (Boolean) obj2);
                 break;
             default:
                 this.b.run((TLRPC.TL_messages_botWidgetQueryAnswer) obj, (TLRPC.TL_error) obj2);

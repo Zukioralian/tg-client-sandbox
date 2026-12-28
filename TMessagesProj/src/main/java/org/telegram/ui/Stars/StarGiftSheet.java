@@ -13407,4 +13407,8 @@ public static void W4(org.telegram.ui.ActionBar.AlertDialog p0, int p1) {
 
     public static /* synthetic */ void lambda$onResellPressed$37(AlertDialog alertDialog, int i) {
     }
+
+    public static void q2(org.telegram.ui.Stars.StarGiftSheet owner, org.telegram.ui.TwoStepVerificationActivity fragment, boolean toWallet, TLRPC.InputCheckPasswordSRP password) {
+        owner.requestTmpPasswordAndTransfer(password, fragment, toWallet);
+    }
 }

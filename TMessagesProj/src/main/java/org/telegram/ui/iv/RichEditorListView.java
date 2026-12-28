@@ -7975,4 +7975,9 @@ public static void Z0(org.telegram.ui.iv.RichEditorListView p0, android.net.Uri 
         */
         throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.iv.RichEditorListView.lambda$attachExternalMedia$46(android.net.Uri, boolean, java.lang.String, int, org.telegram.ui.iv.BlockRow):void");
     }
+
+    public static void w1(org.telegram.ui.iv.RichEditorListView owner, org.telegram.ui.iv.RichTableCell cell, boolean highlighted) {
+        cell.applyHeaderToggle(!highlighted);
+        owner.exitCellSelectionMode();
+    }
 }

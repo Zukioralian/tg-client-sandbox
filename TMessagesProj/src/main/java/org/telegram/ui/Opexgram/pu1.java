@@ -25,7 +25,7 @@ public final /* synthetic */ class pu1 implements Runnable {
                 FileLoader.lambda$deleteFiles$18(arrayList, i);
                 break;
             default:
-                StoryPrivacySelector.lambda$getSaved$4(i, arrayList);
+                StoryPrivacySelector.b(i, arrayList);
                 break;
         }
     }

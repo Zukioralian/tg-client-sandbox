@@ -3883,4 +3883,8 @@ public static void J0(org.telegram.ui.Gifts.GiftSheet p0, org.telegram.ui.Stars.
             i++;
         }
     }
+
+    public static void D0(org.telegram.ui.Stars.StarGiftSheet sheet, TLRPC.TL_error error) {
+        sheet.getBulletinFactory().showForError(error);
+    }
 }

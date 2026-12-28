@@ -5318,4 +5318,9 @@ public static void H(org.telegram.tgnet.TLRPC.User p0, org.telegram.tgnet.tl.TL_
         }
         Browser.openUrl(safeLastFragment.getContext(), onrampsession.url);
     }
+
+    public static void l(org.telegram.ui.Opexgram.ky6 before, org.telegram.ui.Components.ItemOptions options, org.telegram.ui.Components.ItemOptions page) {
+        before.run();
+        options.openSwipeback(page);
+    }
 }

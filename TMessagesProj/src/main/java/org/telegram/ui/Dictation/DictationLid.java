@@ -449,4 +449,8 @@ public static void k(byte[] p0, int p1, org.telegram.ui.Dictation.DictationLid.R
         }
         AndroidUtilities.runOnUIThread(new fj1(result, nativePredict, fArr, SystemClock.elapsedRealtime() - elapsedRealtime, i2));
     }
+
+    public static void c(org.telegram.ui.Dictation.DictationLid.Result result, boolean success, float[] scores, long time, int index) {
+        result.done(success ? scores : null, time, index);
+    }
 }
