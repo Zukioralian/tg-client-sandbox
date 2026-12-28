@@ -1733,6 +1733,7 @@ public final class k32 implements xs1 {
                                     int i10 = sr4Var4.b;
                                     long C9 = sr4Var4.C();
                                     int m4 = sr4Var4.m();
+                                    int headerSize = C9 == 1 ? 16 : 8;
                                     if (C9 == 1) {
                                         if (sr4Var4.a() < 8) {
                                             break;
@@ -1741,7 +1742,7 @@ public final class k32 implements xs1 {
                                     } else if (C9 == 0) {
                                         C9 = sr4Var4.c - i10;
                                     }
-                                    if (C9 < (C9 == 1 ? 16 : 8)) {
+                                    if (C9 < headerSize) {
                                         break;
                                     }
                                     long j14 = i10;
@@ -1751,7 +1752,7 @@ public final class k32 implements xs1 {
                                     if (m4 != 1952871009) {
                                         j2 = C9;
                                         j3 = j14;
-                                    } else if (C9 < r7 + 16) {
+                                    } else if (C9 < headerSize + 16) {
                                         sr4Var4.N((int) (j14 + C9));
                                     } else {
                                         int e2 = z30.e(sr4Var4.m());

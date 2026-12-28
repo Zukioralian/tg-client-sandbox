@@ -20,13 +20,13 @@ public final /* synthetic */ class iw1 implements Utilities.Callback {
         FilterCreateActivity filterCreateActivity = this.b;
         switch (b) {
             case 0:
-                filterCreateActivity.lambda$deleteFolder$15((Boolean) obj);
+                FilterCreateActivity.F(filterCreateActivity, (Boolean) obj);
                 break;
             case 1:
-                filterCreateActivity.onEdit((TL_chatlists.TL_exportedChatlistInvite) obj);
+                FilterCreateActivity.n(filterCreateActivity, (TL_chatlists.TL_exportedChatlistInvite) obj);
                 break;
             default:
-                filterCreateActivity.onDelete((TL_chatlists.TL_exportedChatlistInvite) obj);
+                FilterCreateActivity.H(filterCreateActivity, (TL_chatlists.TL_exportedChatlistInvite) obj);
                 break;
         }
     }

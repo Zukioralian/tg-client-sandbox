@@ -60,7 +60,7 @@ public final class t91 extends qb6 implements j42 {
     public final Object invokeSuspend(Object obj) {
         byte b = this.a;
         int i = this.e;
-        c31 c31Var = c31.a;
+        Object c31Var = c31.a;
         z91 z91Var = this.d;
         switch (b) {
             case 0: {

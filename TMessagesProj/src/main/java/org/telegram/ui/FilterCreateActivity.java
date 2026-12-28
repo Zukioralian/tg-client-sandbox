@@ -831,6 +831,18 @@ public class FilterCreateActivity extends BaseFragment {
         updateRows();
     }
 
+    public static void F(FilterCreateActivity activity, Boolean result) {
+        activity.finishFragment();
+    }
+
+    public static void n(FilterCreateActivity activity, TL_chatlists.TL_exportedChatlistInvite invite) {
+        activity.onEdit(invite);
+    }
+
+    public static void H(FilterCreateActivity activity, TL_chatlists.TL_exportedChatlistInvite invite) {
+        activity.onDelete(invite);
+    }
+
     private void deleteFolder(View view) {
         if (filter != null && filter.isChatlist()) {
             FolderBottomSheet.showForDeletion(this, filter.id, success -> {
