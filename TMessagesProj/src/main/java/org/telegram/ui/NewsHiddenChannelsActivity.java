@@ -315,6 +315,12 @@ public class NewsHiddenChannelsActivity extends UniversalFragment {
 
     /** A channel row (ManageChatUserCell) with its ⋮ button. */
     public static class ChannelRow extends UItem.UItemFactory<ManageChatUserCell> {
+        public static boolean a(Utilities.Callback2 callback, long id, ManageChatUserCell cell, boolean selected) {
+            if (selected) {
+                callback.run(id, cell);
+            }
+            return true;
+        }
         static { setup(new ChannelRow()); }
 
         @Override

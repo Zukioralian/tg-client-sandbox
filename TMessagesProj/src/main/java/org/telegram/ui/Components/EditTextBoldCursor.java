@@ -1504,12 +1504,11 @@ public class EditTextBoldCursor extends EditTextEffects {
 
 
 
-        public /* synthetic */ boolean lambda$startActionMode$2() {
-        FloatingActionMode floatingActionMode = this.floatingActionMode;
-        if (floatingActionMode == null) {
-            return true;
+    public static boolean j(EditTextBoldCursor field) {
+        FloatingActionMode mode = field.floatingActionMode;
+        if (mode != null) {
+            mode.updateViewLocationInWindow();
         }
-        floatingActionMode.updateViewLocationInWindow();
         return true;
     }
 }

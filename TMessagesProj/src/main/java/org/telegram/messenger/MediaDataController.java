@@ -187,6 +187,13 @@ import org.telegram.ui.Opexgram.vz;
 
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {
+    public static void k1(boolean[] done, ArrayList[] result, Runnable action, ArrayList documents) {
+        if (!done[0]) {
+            result[0] = documents;
+            action.run();
+            done[0] = true;
+        }
+    }
 
     public void onPremiumPreviewStickersLoaded(TLRPC.TL_error error, TLObject response) {
         if (error != null) {

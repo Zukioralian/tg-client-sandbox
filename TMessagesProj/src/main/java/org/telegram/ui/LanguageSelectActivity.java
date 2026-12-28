@@ -76,6 +76,10 @@ import org.telegram.ui.Opexgram.yc1;
 import org.telegram.ui.ActionBar.INavigationLayout;
 
 public class LanguageSelectActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void e(LanguageSelectActivity activity, ArrayList result) {
+        activity.searchResult = result;
+        activity.searchListViewAdapter.notifyDataSetChanged();
+    }
 
     private ListAdapter listAdapter;
     private RecyclerListView listView;

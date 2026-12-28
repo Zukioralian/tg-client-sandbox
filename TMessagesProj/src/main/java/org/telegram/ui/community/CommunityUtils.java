@@ -60,6 +60,13 @@ import org.telegram.ui.Opexgram.x93;
 import org.telegram.ui.Opexgram.zw0;
 
 public class CommunityUtils {
+    public static void d(int type, ChatActivity activity, boolean success) {
+        if (type != 2) {
+            activity.onPageDownClicked();
+            activity.startFireworks();
+        }
+        showCommunityLinkSuccessToast(BulletinFactory.of(activity), type, success);
+    }
     public static final boolean COLLAPSED_SUPPORT = true;
 
     private CommunityUtils() {
@@ -135,6 +142,9 @@ public class CommunityUtils {
     }
 
     public static class PendingRequests implements CommunityPendingRequestCell.ClickDelegate {
+        public static void g(PendingRequests requests, boolean approve) {
+            requests.onResolveAllJoinRequests(approve, false);
+        }
         private final Context context;
         private final Theme.ResourcesProvider resourcesProvider;
         private final BulletinFactory bulletinFactory;

@@ -134,6 +134,9 @@ import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.xf0;
 
 public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout implements Theme.Colorable, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, NotificationCenter.NotificationCenterDelegate {
+    public static void e(ChatAttachAlertPollLayout layout, float from, float to, ValueAnimator animation) {
+        layout.emojiView.setTranslationY(AndroidUtilities.lerp(from, to, (Float) animation.getAnimatedValue()));
+    }
 
     private final boolean todo;
 

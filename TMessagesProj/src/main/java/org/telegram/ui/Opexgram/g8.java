@@ -24,7 +24,6 @@ public final /* synthetic */ class g8 implements ViewTreeObserver.OnPreDrawListe
     public final boolean onPreDraw() {
         boolean lambda$new$64;
         boolean lambda$new$28;
-        boolean lambda$startActionMode$2;
         boolean lambda$show$14;
         boolean lambda$new$0;
         byte b = this.a;
@@ -39,8 +38,7 @@ public final /* synthetic */ class g8 implements ViewTreeObserver.OnPreDrawListe
                 lambda$new$28 = ((ChatAttachAlertLocationLayout) obj).lambda$new$28();
                 return lambda$new$28;
             case 3:
-                lambda$startActionMode$2 = ((EditTextBoldCursor) obj).lambda$startActionMode$2();
-                return lambda$startActionMode$2;
+                return EditTextBoldCursor.j((EditTextBoldCursor) obj);
             case 4:
                 lambda$show$14 = ItemOptions.lambda$show$14((ItemOptions.DimView) obj);
                 return lambda$show$14;

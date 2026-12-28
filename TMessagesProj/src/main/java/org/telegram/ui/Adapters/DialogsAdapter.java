@@ -1395,6 +1395,10 @@ public class DialogsAdapter extends RecyclerListView.SelectionAdapter implements
     }
 
     public static class DialogsPreloader {
+        public static void a(DialogsPreloader preloader) {
+            preloader.networkRequestCount = 0;
+            preloader.start();
+        }
 
         private final int MAX_REQUEST_COUNT = 4;
         private final int MAX_NETWORK_REQUEST_COUNT = 10 - MAX_REQUEST_COUNT;

@@ -244,6 +244,9 @@ public class LinkSpanDrawable<S extends CharacterStyle> {
     }
 
     public static class LinkCollector {
+        public static void a(LinkCollector collector, LoadingDrawable loading) {
+            collector.removeLoading(loading, false);
+        }
 
         private View mParent;
 
@@ -907,6 +910,13 @@ public class LinkSpanDrawable<S extends CharacterStyle> {
     }
 
     public static class ClickableSmallTextView extends SimpleTextView {
+        public static void a(ClickableSmallTextView view, LinkSpanDrawable link) {
+            if (view.pressedLink == link) {
+                view.performLongClick();
+                view.pressedLink = null;
+                view.links.clear();
+            }
+        }
         private Theme.ResourcesProvider resourcesProvider;
         public ClickableSmallTextView(Context context) {
             this(context, null);

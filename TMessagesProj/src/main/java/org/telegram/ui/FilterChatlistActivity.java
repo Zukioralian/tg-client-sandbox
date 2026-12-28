@@ -886,6 +886,9 @@ frameLayout.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT
     }
 
     public static class InviteLinkCell extends FrameLayout {
+        public static void f(InviteLinkCell cell) {
+            cell.linkBox.getBackground().setState(new int[0]);
+        }
 
         FrameLayout linkBox;
         SimpleTextView spoilerTextView;

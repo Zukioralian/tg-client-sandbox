@@ -103,6 +103,10 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class FolderBottomSheet extends BottomSheetWithRecyclerListView {
+    public static void C0(FolderBottomSheet sheet, Pair pair) {
+        sheet.reqId = -1;
+        ((Runnable) pair.first).run();
+    }
 
     @Override
     public void onThemeColorsChanged() {

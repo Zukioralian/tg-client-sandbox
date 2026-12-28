@@ -741,6 +741,10 @@ public class BlurringShader {
     }
 
     public static class StoryBlurDrawer {
+        public static void a(StoryBlurDrawer drawer, ValueAnimator animation) {
+            drawer.oldPaintAlpha = (Float) animation.getAnimatedValue();
+            drawer.view.invalidate();
+        }
 
         public static final int BLUR_TYPE_BACKGROUND = 0;
         public static final int BLUR_TYPE_CAPTION = 1;

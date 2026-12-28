@@ -40,6 +40,12 @@ import org.telegram.messenger.ChatObject;
 
 @Keep
 public class ConferenceCall {
+    public static void j(long time, Runnable callback, ConferenceCall call, TLObject response, TLRPC.TL_error error) {
+        call.processUpdates(-1, time, response, error);
+        if (callback != null) {
+            callback.run();
+        }
+    }
 
     @Keep
     public static final class CallParticipant {

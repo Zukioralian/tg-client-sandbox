@@ -151,6 +151,11 @@ import org.telegram.ui.Opexgram.pn;
 import org.telegram.ui.Opexgram.rh0;
 
 public class BotWebViewSheet extends Dialog implements NotificationCenter.NotificationCenterDelegate, BottomSheetTabsOverlay.Sheet {
+    public static void z(BotWebViewSheet sheet, TLRPC.UserFull user) {
+        if (user != null && user.bot_info != null && user.bot_info.app_settings != null) {
+            sheet.applyAppBotSettings(user.bot_info.app_settings, true);
+        }
+    }
     public final static int TYPE_WEB_VIEW_BUTTON = 0,
             TYPE_SIMPLE_WEB_VIEW_BUTTON = 1,
             TYPE_BOT_MENU_BUTTON = 2,

@@ -50,6 +50,9 @@ import org.telegram.ui.Opexgram.py1;
 import org.telegram.ui.Opexgram.z4;
 
 public class FlashViews {
+    public static void a(FlashViews views, Runnable action) {
+        views.flashTo(0f, 240L, action);
+    }
 
     public static final int[] COLORS = new int[]{0xffffffff, 0xfffeee8c, 0xff8cdfff};
     public static int getColor(float warmth) {

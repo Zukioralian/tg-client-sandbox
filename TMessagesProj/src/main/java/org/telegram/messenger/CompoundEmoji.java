@@ -163,6 +163,9 @@ public class CompoundEmoji {
     }
 
     public static class CompoundEmojiDrawable extends Emoji.EmojiDrawable {
+        public static void a(CompoundEmojiDrawable drawable) {
+            drawable.invalidate();
+        }
         private DrawableInfo left, right;
         private static Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
         private static Rect rect = new Rect();

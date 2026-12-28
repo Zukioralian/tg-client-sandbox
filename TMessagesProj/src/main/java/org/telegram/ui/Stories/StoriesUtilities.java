@@ -1486,6 +1486,10 @@ public class StoriesUtilities {
     }
 
     public static class UserStoriesLoadOperation {
+        public static void c(UserStoriesLoadOperation operation, View view, long dialogId) {
+            view.invalidate();
+            MessagesController.getInstance(operation.currentAccount).getStoriesController().setLoading(dialogId, false);
+        }
 
         int guid = ConnectionsManager.generateClassGuid();
         long dialogId;

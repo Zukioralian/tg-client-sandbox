@@ -124,6 +124,11 @@ import org.telegram.ui.Components.Paint.Views.StickerMakerView;
 
 @SuppressLint("ViewConstructor")
 public class StickerMakerView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {
+    public static void B(StickerMakerView maker, ArrayList segments, Utilities.Callback callback, SegmentedObject segment) {
+        maker.empty = true;
+        maker.objects = (SegmentedObject[]) segments.toArray(new SegmentedObject[0]);
+        callback.run(segment);
+    }
 
     public int currentAccount = -1;
     private final AnimatedFloat segmentBorderAlpha = new AnimatedFloat(0, (View) null, 0, 420, CubicBezierInterpolator.EASE_OUT_QUINT);

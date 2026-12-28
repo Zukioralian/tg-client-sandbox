@@ -36,6 +36,11 @@ import org.telegram.ui.Opexgram.tf4;
 import org.telegram.ui.Components.Paint.PaintTypeface;
 
 public class PaintTypeface {
+    public static void f(ArrayList fonts) {
+        typefaces = fonts;
+        loadingTypefaces = false;
+        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.customTypefacesLoaded);
+    }
     private final static boolean SYSTEM_FONTS_ENABLED = true;
 
     public static final PaintTypeface ROBOTO_MEDIUM = new PaintTypeface("roboto", "PhotoEditorTypefaceRoboto", new LazyTypeface(() -> AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM)));

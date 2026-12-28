@@ -107,6 +107,9 @@ import org.telegram.ui.Components.TrendingStickersLayout;
 import org.telegram.ui.PollCreateActivity;
 
 public class PollCreateActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate {
+    public static void j(PollCreateActivity activity, float from, float to, ValueAnimator animation) {
+        activity.emojiView.setTranslationY(AndroidUtilities.lerp(from, to, (Float) animation.getAnimatedValue()));
+    }
 
     private ActionBarMenuItem doneItem;
     private ListAdapter listAdapter;

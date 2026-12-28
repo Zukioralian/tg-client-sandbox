@@ -1505,6 +1505,9 @@ public class LiveCommentsView extends FrameLayout implements NotificationCenter.
     }
 
     public static class LiveCommentView extends FrameLayout implements ItemOptions.ScrimView {
+        public static int a(Pair left, Pair right) {
+            return (Integer) left.first - (Integer) right.first;
+        }
 
         private boolean drawParticles = false;
         private boolean drawStar = true;

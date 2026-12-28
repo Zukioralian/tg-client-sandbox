@@ -602,6 +602,12 @@ public final class FeedTelemetry {
      * than an hour (a timed one by its end) is dropped before every send.
      */
     public static final class Outbox {
+        public static void c(Outbox outbox, int generation, Runnable callback, ArrayList batch) {
+            if (generation == outbox.generation && outbox.sending && callback != null) {
+                callback.run();
+            }
+            outbox.done(generation, batch, -5);
+        }
         /** A batch's result; a value >= 0 is FLOOD_WAIT_X's X. NO_ANSWER: none within ANSWER_TIMEOUT. */
         public static final int ACCEPTED = -1, DENIED = -2, REFUSED = -3, RETRY = -4, NO_ANSWER = -5;
         static final int MAX_AGE = 3600;

@@ -2308,6 +2308,9 @@ public class Bulletin {
 
     @SuppressLint("ViewConstructor")
     public static final class UndoButton extends Button implements Theme.Colorable {
+        public static void a(UndoButton button, View view) {
+            button.undo();
+        }
 
         private final Theme.ResourcesProvider resourcesProvider;
         private Runnable undoAction;

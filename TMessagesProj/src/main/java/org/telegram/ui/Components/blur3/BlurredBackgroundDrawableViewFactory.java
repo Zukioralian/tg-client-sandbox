@@ -16,6 +16,13 @@ import java.lang.ref.WeakReference;
 import me.vkryl.core.reference.ReferenceList;
 
 public class BlurredBackgroundDrawableViewFactory {
+    public static void a(BlurredBackgroundDrawable drawable, WeakReference reference, View source, android.graphics.RectF bounds) {
+        drawable.setSourceOffset(bounds.left, bounds.top);
+        View target = (View) reference.get();
+        if (target != null) {
+            target.invalidate();
+        }
+    }
 
     private final GlassSource glassSource;
     private final GlassSource frostedSource;

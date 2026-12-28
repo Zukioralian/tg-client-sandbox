@@ -41,6 +41,12 @@ import org.telegram.ui.Opexgram.nt;
  * The editor is its {@link Host}: it makes the entity's view its own way and gives the video.
  */
 public class CaptionsController {
+    public static void f(CaptionsController controller, CaptionsView view) {
+        controller.captions.stop();
+        if (view.getParent() != null) {
+            controller.host.removeEntity(view);
+        }
+    }
 
     /** Of the usual text size (a ninth of the editor's width): the size slider's range for captions, and their size at first. */
     public static final float MIN_SIZE = .3f, DEFAULT_SIZE = .5f, MAX_SIZE = 1.1f;

@@ -21,6 +21,9 @@ import org.telegram.ui.Components.AutoDeletePopupWrapper;
 import org.telegram.ui.Components.LinkSpanDrawable;
 
 public class AutoDeletePopupWrapper {
+    public static void k(AutoDeletePopupWrapper wrapper) {
+        wrapper.callback.showGlobalAutoDeleteScreen();
+    }
 
     public static void onCustomAutoDeleteDate(Callback callback, boolean notify, int timeInMinutes, int scheduleRepeatPeriod) {
         callback.setAutoDeleteHistory(timeInMinutes * 60, timeInMinutes == 0 ? UndoView.ACTION_AUTO_DELETE_OFF : UndoView.ACTION_AUTO_DELETE_ON);

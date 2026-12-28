@@ -110,6 +110,14 @@ public class ChatAttachAlertContactsLayout extends ChatAttachAlert.AttachAlertLa
     }
 
     public static class UserCell extends FrameLayout {
+        public static void b(UserCell cell, CharSequence status) {
+            cell.setStatus(status);
+        }
+
+        public static void c(UserCell cell, CharSequenceCallback callback) {
+            CharSequence status = callback.run();
+            AndroidUtilities.runOnUIThread(() -> b(cell, status));
+        }
 
         private final Theme.ResourcesProvider resourcesProvider;
         private BackupImageView avatarImageView;

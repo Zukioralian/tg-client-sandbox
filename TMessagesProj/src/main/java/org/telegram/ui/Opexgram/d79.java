@@ -4,6 +4,10 @@ import java.util.Arrays;
 public final class d79 {
     public final Float a;
 
+    public d79(yp8 builder) {
+        this.a = builder.a;
+    }
+
     public final boolean equals(Object obj) {
         if (obj == this) {
             return true;

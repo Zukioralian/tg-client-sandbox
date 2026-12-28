@@ -1338,6 +1338,9 @@ public class MessageObject {
     }
 
     public static class GroupedMessages {
+        public static int a(GroupedMessagePosition left, GroupedMessagePosition right) {
+            return left.minX - right.minX;
+        }
         public long groupId;
         public boolean hasSibling;
         public boolean hasCaption;

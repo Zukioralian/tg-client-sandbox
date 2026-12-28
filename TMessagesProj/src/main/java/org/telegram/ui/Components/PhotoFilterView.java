@@ -1391,6 +1391,10 @@ public static void a(org.telegram.ui.Components.PhotoFilterView.ToolsAdapter p0,
 }
 
     public static class EnhanceView extends View {
+        public static void a(EnhanceView view) {
+            view.shown = false;
+            view.invalidate();
+        }
 
         private TextPaint topTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private TextPaint bottomTextPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);

@@ -10,6 +10,14 @@ public final class t29 extends LinkedHashMap {
     public static final t29 b;
     public boolean a = true;
 
+    public t29() {
+        super();
+    }
+
+    public t29(Map entries) {
+        super(entries);
+    }
+
     static {
         t29 t29Var = new t29();
         b = t29Var;

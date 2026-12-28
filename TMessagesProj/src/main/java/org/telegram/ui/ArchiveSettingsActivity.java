@@ -38,6 +38,9 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public class ArchiveSettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void f(ArchiveSettingsActivity activity) {
+        activity.presentFragment(new PremiumPreviewFragment("settings"));
+    }
 
     private RecyclerListView listView;
     private ListAdapter adapter;

@@ -3,6 +3,9 @@ import java.lang.reflect.Field;
 import sun.misc.Unsafe;
 
 public final class ds6 extends es6 {
+    public ds6(Unsafe unsafe) {
+        super(unsafe);
+    }
     @Override // es6
     public final boolean h() {
         if (!super.h()) {

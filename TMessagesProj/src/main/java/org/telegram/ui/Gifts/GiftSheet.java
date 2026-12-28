@@ -1382,6 +1382,11 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
     }
 
     public static class GiftCell extends FrameLayout implements Theme.Colorable {
+        public static void b(TL_stars.SavedStarGift gift, GiftCell cell) {
+            if (!gift.unsaved) {
+                cell.lockView.setVisibility(View.GONE);
+            }
+        }
 
         /** Scale of the white Gram diamond in the price pill of a gift that is on sale for Grams. */
         private static final float GRAM_PRICE_ICON_SCALE = 1.2f;

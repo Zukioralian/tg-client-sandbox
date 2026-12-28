@@ -691,6 +691,11 @@ public class ChatActivity extends BaseFragment implements
         InstantCameraViewBase.Delegate,
         FactorAnimator.Target
 {
+    public static void h0(ChatActivity activity, ActionBarPopupWindow.ActionBarPopupWindowLayout layout, int index, View view) {
+        if (activity.contentView != null && activity.getParentActivity() != null) {
+            layout.getSwipeBack().openForeground(index);
+        }
+    }
     public static void F7(Utilities.Callback callback) {
         callback.run(null);
     }

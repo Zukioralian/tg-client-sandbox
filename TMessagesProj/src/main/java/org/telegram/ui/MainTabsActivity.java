@@ -125,6 +125,15 @@ import org.telegram.ui.ViewPagerActivity;
 import org.telegram.utils.glass.source.GlassSource;
 
 public class MainTabsActivity extends ViewPagerActivity implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
+    public static void j(MainTabsActivity activity, int account, ItemOptions options, View view) {
+        if (activity.currentAccount != account) {
+            options.dismiss();
+            LaunchActivity launch = LaunchActivity.instance;
+            if (launch != null) {
+                launch.switchToAccount(account, true);
+            }
+        }
+    }
 
     private static final int INDEX_CHATS = 0;
     private static final int INDEX_CONTACTS = 1;

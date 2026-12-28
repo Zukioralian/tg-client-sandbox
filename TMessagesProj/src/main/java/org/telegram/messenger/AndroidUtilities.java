@@ -297,6 +297,14 @@ import org.telegram.ui.Opexgram.nd;
 import org.telegram.ui.Opexgram.fk0;
 
 public class AndroidUtilities {
+    public static void t(Runnable callback, View view, float translation, im1 animation, boolean canceled, float value, float velocity) {
+        if (callback != null) {
+            callback.run();
+        }
+        view.setTranslationX(translation);
+        view.setTag(R.id.spring_tag, null);
+        view.setTag(R.id.spring_was_translation_x_tag, null);
+    }
     public final static int REPLACING_TAG_TYPE_LINK = 0;
     public final static int REPLACING_TAG_TYPE_BOLD = 1;
     public final static int REPLACING_TAG_TYPE_LINKBOLD = 2;

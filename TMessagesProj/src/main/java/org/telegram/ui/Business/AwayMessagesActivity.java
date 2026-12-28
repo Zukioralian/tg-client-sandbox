@@ -49,6 +49,10 @@ import org.telegram.ui.Business.AwayMessagesActivity;
 import org.telegram.ui.Business.QuickRepliesController;
 
 public class AwayMessagesActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
+    public static void i(AwayMessagesActivity activity) {
+        activity.listView.adapter.update(true);
+        activity.checkDone(true);
+    }
 
     private static final int done_button = 1;
     private SimpleActionBarDoneButton doneButton;

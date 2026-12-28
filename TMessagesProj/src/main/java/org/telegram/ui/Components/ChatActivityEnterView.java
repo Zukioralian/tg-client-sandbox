@@ -20220,6 +20220,9 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
 
     @SuppressLint("ViewConstructor")
     public static class SendButton extends View implements ItemOptions.ScrimView {
+        public static void a(SendButton button, ValueAnimator animation) {
+            button.countBounceScale = (Float) animation.getAnimatedValue();
+        }
         private boolean iconDimmed;
         private final AnimatedFloat iconDimT = new AnimatedFloat(this, 0, 260, CubicBezierInterpolator.EASE_OUT_QUINT);
 

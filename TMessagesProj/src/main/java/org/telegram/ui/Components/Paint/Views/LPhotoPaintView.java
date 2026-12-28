@@ -163,6 +163,13 @@ import org.telegram.ui.Opexgram.dt1;
 import org.telegram.ui.Opexgram.zi;
 
 public class LPhotoPaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPaintView, PaintToolsView.Delegate, EntityView.EntityViewDelegate, PaintTextOptionsView.Delegate, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, NotificationCenter.NotificationCenterDelegate {
+    public static void L(LPhotoPaintView editor, View view) {
+        if (view instanceof EntityView) {
+            EntityView entity = (EntityView) view;
+            entity.updateSelectionView();
+            editor.selectEntity(entity);
+        }
+    }
     public PaintCancelView cancelButton;
     public PaintDoneView doneButton;
     private float offsetTranslationY;

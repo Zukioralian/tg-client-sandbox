@@ -30,6 +30,11 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
 public class JoinToSendSettingsView extends LinearLayout {
+    public static void e(TLRPC.ChatFull chat, BaseFragment fragment) {
+        Bundle args = new Bundle();
+        args.putLong("user_id", chat.guard_bot_id);
+        fragment.presentFragment(new ProfileActivity(args));
+    }
 
     public HeaderCell joinHeaderCell;
     public TextCheckCell joinToSendCell;

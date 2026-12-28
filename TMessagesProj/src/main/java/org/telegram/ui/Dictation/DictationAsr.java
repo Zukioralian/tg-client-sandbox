@@ -1249,6 +1249,9 @@ public final class DictationAsr {
 
     /** One dictation: the captured audio from a point on, live, through a tinyasr session on its own thread. */
     public static final class Session {
+        public static void a(Session session, int index) {
+            session.run(index);
+        }
 
         public interface Listener {
             /** On the main thread: the final text so far, and the words after it that may still change; {@code join}: they

@@ -2425,6 +2425,9 @@ public class ActionBarMenuItem extends FrameLayout {
 
     @SuppressLint("ViewConstructor")
     public static class SearchFilterView extends FrameLayout implements FactorAnimator.Target, Theme.Colorable {
+        public static void a(SearchFilterView filter) {
+            filter.setSelectedForDelete(false);
+        }
         private final BoolAnimator animatorIsSelected = new BoolAnimator(0, this, CubicBezierInterpolator.EASE_OUT_QUINT, 380);
 
         Drawable thumbDrawable;

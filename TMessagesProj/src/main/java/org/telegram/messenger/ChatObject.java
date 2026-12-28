@@ -202,6 +202,9 @@ public class ChatObject {
     }
 
     public static class Call {
+        public static int f(TL_update.TL_updateGroupCallParticipants left, TL_update.TL_updateGroupCallParticipants right) {
+            return AndroidUtilities.compare(left.version, right.version);
+        }
         public final static int RECORD_TYPE_AUDIO = 0,
             RECORD_TYPE_VIDEO_PORTAIT = 1,
             RECORD_TYPE_VIDEO_LANDSCAPE = 2;

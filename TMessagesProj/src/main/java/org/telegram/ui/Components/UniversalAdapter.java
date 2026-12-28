@@ -61,6 +61,11 @@ import java.util.ArrayList;
 import me.vkryl.core.BitwiseUtils;
 
 public class UniversalAdapter extends AdapterWithDiffUtils {
+    public static void d(UItem item, int value) {
+        if (item.intCallback != null) {
+            item.intCallback.run(value);
+        }
+    }
 
     public static final int VIEW_TYPE_VIEWPORT_CUSTOM = -5;
     public static final int VIEW_TYPE_CUSTOM_SHADOW = -4;

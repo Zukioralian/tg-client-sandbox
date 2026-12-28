@@ -34,6 +34,11 @@ import org.telegram.ui.Opexgram.yz4;
 import org.telegram.tgnet.TLObject;
 
 public class ReportAlert extends BottomSheet {
+    public static void l0(ReportAlert alert, int option, View view) {
+        AndroidUtilities.hideKeyboard(alert.editText);
+        alert.onSend(option, alert.editText.getText().toString());
+        alert.dismiss();
+    }
 
     private BottomSheetCell clearButton;
     private EditTextBoldCursor editText;

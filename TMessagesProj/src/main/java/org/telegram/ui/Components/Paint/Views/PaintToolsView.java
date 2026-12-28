@@ -25,6 +25,9 @@ import org.telegram.ui.Components.RLottieDrawable;
 import org.telegram.ui.Components.RLottieImageView;
 
 public class PaintToolsView extends LinearLayout {
+    public static void c(View view) {
+        view.performClick();
+    }
     private RLottieImageView[] buttons = new RLottieImageView[Brush.BRUSHES_LIST.size() + 2];
     private Delegate delegate;
     private Paint selectorPaint = new Paint(Paint.ANTI_ALIAS_FLAG);

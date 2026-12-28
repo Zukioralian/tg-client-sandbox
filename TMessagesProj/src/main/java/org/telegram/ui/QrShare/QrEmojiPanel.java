@@ -745,6 +745,13 @@ public class QrEmojiPanel extends FrameLayout implements NotificationCenter.Noti
 
     /** The strip of pack tabs: Recent, then a tab per pack with its first emoji; the active one sits in a white circle. */
     public class Tabs extends HorizontalScrollView {
+        public static void a(Tabs tabs, int index, View view) {
+            tabs.selectSection(index);
+        }
+
+        private void selectSection(int index) {
+            QrEmojiPanel.this.scrollToSection(index);
+        }
 
         /** Drawn under the strip in its visible bounds: the island's glass. */
         public @Nullable BoundsDraw underDraw;

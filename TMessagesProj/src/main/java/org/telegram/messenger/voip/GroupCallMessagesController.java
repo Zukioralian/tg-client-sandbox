@@ -33,6 +33,9 @@ import org.telegram.ui.Opexgram.py1;
 import java.util.Iterator;
 
 public class GroupCallMessagesController extends BaseController {
+    public static void e(GroupCallMessagesController controller, String id) {
+        controller.sentMessageIds.remove(id);
+    }
 
     public interface CallMessageListener {
         void onNewGroupCallMessage(long callId, GroupCallMessage message);

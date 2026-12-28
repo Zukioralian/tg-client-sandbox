@@ -37,6 +37,12 @@ import org.telegram.ui.Opexgram.xz5;
 import org.telegram.ui.Opexgram.js4;
 
 public class VideoCapturerDevice {
+    public static void c(VideoCapturerDevice device, Point size) {
+        VideoCapturer capturer = device.videoCapturer;
+        if (capturer != null) {
+            capturer.changeCaptureFormat(size.x, size.y, 30);
+        }
+    }
 
     private static final int CAPTURE_WIDTH = 1280;
     private static final int CAPTURE_HEIGHT = 720;

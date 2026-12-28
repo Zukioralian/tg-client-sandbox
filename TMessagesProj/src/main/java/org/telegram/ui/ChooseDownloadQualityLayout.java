@@ -32,6 +32,9 @@ import org.telegram.ui.Components.VideoPlayer;
 import java.util.ArrayList;
 
 public class ChooseDownloadQualityLayout {
+    public static void a(ChooseDownloadQualityLayout layout, MessageObject message, VideoPlayer.Quality quality, android.view.View view) {
+        layout.callback.onQualitySelected(message, quality);
+    }
 
     public final ActionBarPopupWindow.ActionBarPopupWindowLayout layout;
     public final LinearLayout buttonsLayout;

@@ -443,6 +443,9 @@ import org.telegram.ui.Opexgram.zi;
 @SuppressWarnings("unchecked")
 @OptIn(markerClass = UnstableApi.class)
 public class PhotoViewer implements NotificationCenter.NotificationCenterDelegate, GestureDetector2.OnGestureListener, GestureDetector2.OnDoubleTapListener, FactorAnimator.Target {
+    public static boolean v0(PhotoViewer viewer) {
+        return viewer.currentEditMode == 0 && viewer.animationInProgress == 0;
+    }
 
     public void startPipAnimationOnce(boolean[] started, Runnable start) {
         if (!started[0]) {
@@ -3974,6 +3977,11 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
     public static class CaptionScrollView extends NestedScrollView {
+        public static void k(CaptionScrollView scroll, im1 animation, float value, float velocity) {
+            scroll.overScrollY = value;
+            scroll.velocityY = velocity;
+            scroll.onScrollUpdate();
+        }
 
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
 

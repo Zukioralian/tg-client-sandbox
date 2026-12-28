@@ -293,6 +293,9 @@ import org.telegram.ui.Opexgram.cj;
 import org.telegram.ui.Opexgram.dj;
 
 public class ArticleViewer extends IArticleViewer implements NotificationCenter.NotificationCenterDelegate {
+    public static void d(BlockChannelCell cell) {
+        cell.setState(2, false);
+    }
 
     public static HashSet<ArticleViewer> activeSheets = new HashSet<>();
 
@@ -12695,6 +12698,9 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
     }
 
     public static class BlockPhotoCell extends FrameLayout implements DownloadController.FileDownloadProgressListener, TextSelectionHelper.ArticleSelectableView {
+        public static void a(BlockPhotoCell cell) {
+            cell.requestLayout();
+        }
 
         private final IArticleViewer parent;
         private final WebpageAdapter adapter;
@@ -15947,6 +15953,14 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
     }
 
     public class Sheet implements BaseFragment.AttachedSheet, BottomSheetTabsOverlay.Sheet {
+        public static void a(Sheet sheet) {
+            sheet.releaseAndDestroy();
+        }
+
+        private void releaseAndDestroy() {
+            release();
+            ArticleViewer.this.destroy();
+        }
         public final boolean halfSize() {
             return true;
         }
