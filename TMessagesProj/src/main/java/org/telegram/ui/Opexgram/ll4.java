@@ -97,8 +97,9 @@ public final class ll4 extends LinearLayout implements Theme.Colorable {
         ArrayList arrayList = new ArrayList(hashSet2);
         int size2 = arrayList.size();
         int i2 = 0;
+        kl4 kl4Var;
         while (true) {
-            kl4 kl4Var = this.l;
+            kl4Var = this.l;
             if (i2 >= size2) {
                 break;
             }

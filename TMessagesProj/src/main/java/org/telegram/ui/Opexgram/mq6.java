@@ -97,78 +97,43 @@ public class mq6 extends c39 {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:30:0x0065 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    @Override // c39
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
+    @Override
     public Typeface b(Context context, r02[] r02VarArr, int i) {
-        File file;
-        File c2;
-        Typeface createFromFile;
-        String readlink;
-        if (r02VarArr.length >= 1) {
+        if (r02VarArr.length < 1) {
+            return null;
+        }
+        r02 font = c39.e(r02VarArr, i);
+        android.content.ContentResolver resolver = context.getContentResolver();
+        try (ParcelFileDescriptor descriptor = resolver.openFileDescriptor(font.a, "r", null)) {
+            if (descriptor == null) {
+                return null;
+            }
+            File file = null;
             try {
-                ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(c39.e(r02VarArr, i).a, "r", null);
-                if (openFileDescriptor != null) {
-                    try {
-                        try {
-                            readlink = Os.readlink("/proc/self/fd/" + openFileDescriptor.getFd());
-                        } finally {
-                        }
-                    } catch (ErrnoException unused) {
-                    }
-                    try {
-                        if (OsConstants.S_ISREG(Os.stat(readlink).st_mode)) {
-                            file = new File(readlink);
-                            if (file == null && file.canRead()) {
-                                Typeface createFromFile2 = Typeface.createFromFile(file);
-                                openFileDescriptor.close();
-                                return createFromFile2;
-                            }
-                            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
-                            c2 = d39.c(context);
-                            if (c2 != null) {
-                                try {
-                                } catch (RuntimeException unused2) {
-                                } catch (Throwable th) {
-                                    c2.delete();
-                                    throw th;
-                                }
-                                if (d39.b(fileInputStream, c2)) {
-                                    createFromFile = Typeface.createFromFile(c2.getPath());
-                                    c2.delete();
-                                    fileInputStream.close();
-                                    openFileDescriptor.close();
-                                    return createFromFile;
-                                }
-                                c2.delete();
-                            }
-                            createFromFile = null;
-                            fileInputStream.close();
-                            openFileDescriptor.close();
-                            return createFromFile;
-                        }
-                        c2 = d39.c(context);
-                        if (c2 != null) {
-                        }
-                        createFromFile = null;
-                        fileInputStream.close();
-                        openFileDescriptor.close();
-                        return createFromFile;
-                    } finally {
-                    }
-                    file = null;
-                    if (file == null) {
-                    }
-                    FileInputStream fileInputStream2 = new FileInputStream(openFileDescriptor.getFileDescriptor());
-                } else if (openFileDescriptor != null) {
-                    openFileDescriptor.close();
+                String path = Os.readlink("/proc/self/fd/" + descriptor.getFd());
+                if (OsConstants.S_ISREG(Os.stat(path).st_mode)) {
+                    file = new File(path);
+                }
+            } catch (ErrnoException ignored) {
+            }
+            if (file != null && file.canRead()) {
+                return Typeface.createFromFile(file);
+            }
+            try (FileInputStream input = new FileInputStream(descriptor.getFileDescriptor())) {
+                File copy = d39.c(context);
+                if (copy == null) {
                     return null;
                 }
-            } catch (IOException unused3) {
+                try {
+                    return d39.b(input, copy) ? Typeface.createFromFile(copy.getPath()) : null;
+                } catch (RuntimeException ignored) {
+                    return null;
+                } finally {
+                    copy.delete();
+                }
             }
+        } catch (IOException ignored) {
+            return null;
         }
-        return null;
     }
 }

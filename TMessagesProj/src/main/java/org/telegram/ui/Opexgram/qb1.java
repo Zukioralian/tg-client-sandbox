@@ -88,6 +88,7 @@ public final class qb1 extends Handler {
                         }
                         sb1 sb1Var = (sb1) this.c;
                         id3 m = sb1Var.k.m(sb1Var.l, (dr1) rb1Var.d);
+                        obj = m;
                         synchronized (((sb1) this.c).o) {
                             try {
                                 j53 j53Var = ((sb1) this.c).y;

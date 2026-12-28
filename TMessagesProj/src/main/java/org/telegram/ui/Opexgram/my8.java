@@ -1,6 +1,6 @@
 package org.telegram.ui.Opexgram;
 import android.graphics.Path;
-import androidx.car.app.navigation.model.Maneuver;
+
 import java.util.ArrayList;
 
 public abstract class my8 {
@@ -33,131 +33,68 @@ public abstract class my8 {
         return fArr2;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x0082, code lost:
-
-        if (r13 == 0) goto L35;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0041  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x0091 A[Catch: NumberFormatException -> 0x00b2, LOOP:3: B:25:0x0065->B:35:0x0091, LOOP_END, TryCatch #0 {NumberFormatException -> 0x00b2, blocks: (B:22:0x0051, B:25:0x0065, B:27:0x006b, B:31:0x0077, B:35:0x0091, B:38:0x0096, B:43:0x00a8, B:54:0x00ab), top: B:21:0x0051 }] */
-    /* JADX WARN: Removed duplicated region for block: B:36:0x0094 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:38:0x0096 A[Catch: NumberFormatException -> 0x00b2, TryCatch #0 {NumberFormatException -> 0x00b2, blocks: (B:22:0x0051, B:25:0x0065, B:27:0x006b, B:31:0x0077, B:35:0x0091, B:38:0x0096, B:43:0x00a8, B:54:0x00ab), top: B:21:0x0051 }] */
-    /* JADX WARN: Removed duplicated region for block: B:40:0x00a5  */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x00a8 A[Catch: NumberFormatException -> 0x00b2, TryCatch #0 {NumberFormatException -> 0x00b2, blocks: (B:22:0x0051, B:25:0x0065, B:27:0x006b, B:31:0x0077, B:35:0x0091, B:38:0x0096, B:43:0x00a8, B:54:0x00ab), top: B:21:0x0051 }] */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x00ce A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public static at4[] c(String str) {
-        int i;
-        String trim;
-        float[] fArr;
-        ArrayList arrayList = new ArrayList();
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 1;
-        while (i4 < str.length()) {
-            while (i4 < str.length()) {
-                char charAt = str.charAt(i4);
-                if ((charAt - 'Z') * (charAt - 'A') > 0) {
-                    if ((charAt - 'z') * (charAt - 'a') > 0) {
-                        continue;
-                        i4++;
-                    }
+        ArrayList<at4> nodes = new ArrayList<>();
+        int start = 0;
+        int end = 1;
+        while (end < str.length()) {
+            while (end < str.length()) {
+                char ch = str.charAt(end);
+                if (((ch - 'Z') * (ch - 'A') <= 0 || (ch - 'z') * (ch - 'a') <= 0) && ch != 'e' && ch != 'E') {
+                    break;
                 }
-                if (charAt != 'e' && charAt != 'E') {
-                    trim = str.substring(i3, i4).trim();
-                    if (!trim.isEmpty()) {
-                        if (trim.charAt(i2) == 'z' || trim.charAt(i2) == 'Z') {
-                            fArr = new float[i2];
-                        } else {
-                            try {
-                                float[] fArr2 = new float[trim.length()];
-                                int length = trim.length();
-                                int i5 = i2;
-                                int i6 = 1;
-                                while (i6 < length) {
-                                    int i7 = i2;
-                                    int i8 = i7;
-                                    int i9 = i8;
-                                    int i10 = i9;
-                                    for (int i11 = i6; i11 < trim.length(); i11++) {
-                                        char charAt2 = trim.charAt(i11);
-                                        if (charAt2 != ' ') {
-                                            if (charAt2 != 'E' && charAt2 != 'e') {
-                                                switch (charAt2) {
-                                                    case Maneuver.TYPE_ROUNDABOUT_EXIT_CW /* 44 */:
-                                                        break;
-                                                    case Maneuver.TYPE_ROUNDABOUT_ENTER_CCW /* 45 */:
-                                                        if (i11 != i6) {
-                                                        }
-                                                        i7 = 0;
-                                                        break;
-                                                    case Maneuver.TYPE_ROUNDABOUT_EXIT_CCW /* 46 */:
-                                                        if (i8 == 0) {
-                                                            i7 = 0;
-                                                            i8 = 1;
-                                                            break;
-                                                        }
-                                                        i7 = 0;
-                                                        i9 = 1;
-                                                        i10 = 1;
-                                                        break;
-                                                    default:
-                                                        i7 = 0;
-                                                        break;
-                                                }
-                                            } else {
-                                                i7 = 1;
-                                            }
-                                            if (i9 == 0) {
-                                                if (i6 < i11) {
-                                                    fArr2[i5] = Float.parseFloat(trim.substring(i6, i11));
-                                                    i5++;
-                                                }
-                                                i6 = i10 == 0 ? i11 : i11 + 1;
-                                                i2 = 0;
-                                            }
-                                        }
-                                        i7 = 0;
-                                        i9 = 1;
-                                        if (i9 == 0) {
-                                        }
-                                    }
-                                    if (i6 < i11) {
-                                    }
-                                    if (i10 == 0) {
-                                    }
-                                    i2 = 0;
+                end++;
+            }
+            String segment = str.substring(start, end).trim();
+            if (!segment.isEmpty()) {
+                char command = segment.charAt(0);
+                float[] values;
+                if (command == 'z' || command == 'Z') {
+                    values = new float[0];
+                } else {
+                    try {
+                        float[] buffer = new float[segment.length()];
+                        int count = 0;
+                        int pos = 1;
+                        while (pos < segment.length()) {
+                            int cursor = pos;
+                            boolean exponent = false;
+                            boolean dot = false;
+                            boolean reuse = false;
+                            while (cursor < segment.length()) {
+                                char ch = segment.charAt(cursor);
+                                if (ch == ' ' || ch == ',') {
+                                    break;
                                 }
-                                fArr = b(fArr2, i5);
-                                i2 = 0;
-                            } catch (NumberFormatException e) {
-                                le6.g(x93.j("error in parsing \"", trim, "\""), e);
-                                return null;
+                                if ((ch == '-' && cursor != pos && !exponent) || (ch == '.' && dot)) {
+                                    reuse = true;
+                                    break;
+                                }
+                                if (ch == '.') {
+                                    dot = true;
+                                }
+                                exponent = ch == 'e' || ch == 'E';
+                                cursor++;
                             }
+                            if (pos < cursor) {
+                                buffer[count++] = Float.parseFloat(segment.substring(pos, cursor));
+                            }
+                            pos = reuse ? cursor : cursor + 1;
                         }
-                        arrayList.add(new at4(trim.charAt(i2), fArr));
+                        values = b(buffer, count);
+                    } catch (NumberFormatException e) {
+                        le6.g(x93.j("error in parsing \"", segment, "\""), e);
+                        return null;
                     }
-                    i3 = i4;
-                    i4++;
-                    i2 = 0;
                 }
-                i4++;
+                nodes.add(new at4(command, values));
             }
-            trim = str.substring(i3, i4).trim();
-            if (!trim.isEmpty()) {
-            }
-            i3 = i4;
-            i4++;
-            i2 = 0;
+            start = end++;
         }
-        if (i4 - i3 != 1 || i3 >= str.length()) {
-            i = 0;
-        } else {
-            i = 0;
-            arrayList.add(new at4(str.charAt(i3), new float[0]));
+        if (end - start == 1 && start < str.length()) {
+            nodes.add(new at4(str.charAt(start), new float[0]));
         }
-        return (at4[]) arrayList.toArray(new at4[i]);
+        return nodes.toArray(new at4[0]);
     }
 
     public static Path d(String str) {

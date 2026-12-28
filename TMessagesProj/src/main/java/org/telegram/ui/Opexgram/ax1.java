@@ -405,7 +405,7 @@ public final class ax1 implements q81, zs1 {
         return null;
     }
 
-    public final id3 m(UUID uuid, dr1 dr1Var) {
+    public final id3 m(UUID uuid, dr1 dr1Var) throws jd3 {
         String str = dr1Var.b;
         if (this.a || TextUtils.isEmpty(str)) {
             str = (String) this.c;
@@ -414,8 +414,7 @@ public final class ax1 implements q81, zs1 {
             Map map = Collections.EMPTY_MAP;
             Uri uri = Uri.EMPTY;
             wy8.l(uri, "The uri must be set.");
-            ax1.<RuntimeException>throwUnchecked(new jd3(new y81(uri, 1, null, map, 0L, -1L, null, 0), uri, lb5.h, 0L, new IllegalStateException("No license URL")));
-        return null;
+            throw new jd3(new y81(uri, 1, null, map, 0L, -1L, null, 0), uri, lb5.h, 0L, new IllegalStateException("No license URL"));
         }
         HashMap hashMap = new HashMap();
         UUID uuid2 = u60.f;
@@ -429,7 +428,7 @@ public final class ax1 implements q81, zs1 {
         return vk8.a(((ax1) this.b).createDataSource(), str, dr1Var.a, hashMap);
     }
 
-    public final id3 n(er1 er1Var) {
+    public final id3 n(er1 er1Var) throws jd3 {
         Charset charset = StandardCharsets.UTF_8;
         byte[][] bArr = {"{\"signedRequest\":\"".getBytes(charset), er1Var.a, "\"}".getBytes(charset)};
         long j = 0;

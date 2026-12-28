@@ -24,7 +24,7 @@ public abstract class p60 {
         return copyOf;
     }
 
-    public static byte[] b(InputStream inputStream) {
+    public static byte[] b(InputStream inputStream) throws java.io.IOException {
         inputStream.getClass();
         ArrayDeque arrayDeque = new ArrayDeque(20);
         int i = ConnectionsManager.RequestFlagNeedQuickAck;
