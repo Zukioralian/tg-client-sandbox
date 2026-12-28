@@ -24,6 +24,19 @@ import org.telegram.tgnet.tl.TL_wallet;
  * polled until it changes instead of being updated by the client.
  */
 public class GramWalletStaking {
+    public static void f(GramWalletStaking owner, TL_wallet.walletStakingInfo base, GramWallet wallet, Boolean success) {
+        owner.onPreparedStakeCompleted(base, wallet, success);
+    }
+
+    private void onPreparedStakeCompleted(TL_wallet.walletStakingInfo base, GramWallet wallet, Boolean success) {
+        if (success) {
+            pollAfterSend(base);
+        } else {
+            stopPolling();
+            load(true);
+        }
+        wallet.invalidateState();
+    }
     public static void h(GramWalletStaking owner, TL_wallet.walletStakingInfo info) {
         owner.pollAfterSend(info);
     }
@@ -360,15 +373,7 @@ public class GramWalletStaking {
             final GramWallet.PreparedMessage message = new GramWallet.PreparedMessage(prepared.destination, prepared.value, prepared.body, null, GramWallet.PreparedMessage.MODE_DEFAULT)
                 .withPendingStaking(action.run(prepared), amount.run(prepared));
             final TL_wallet.walletStakingInfo base = info;
-            wallet.sendPreparedMessage(message, whenSent, success -> {
-                if (success) {
-                    pollAfterSend(base);
-                } else {
-                    stopPolling();
-                    load(true);
-                }
-                wallet.invalidateState();
-            }, () -> pollAfterSend(base));
+            wallet.sendPreparedMessage(message, whenSent, success -> onPreparedStakeCompleted(base, wallet, success), () -> pollAfterSend(base));
         });
     }
 

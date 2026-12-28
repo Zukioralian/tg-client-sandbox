@@ -24,6 +24,11 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 
 public class ChannelBoostsController {
+    public static void c(CanApplyBoost canApplyBoost, TL_stories.TL_premium_boostsStatus boostsStatus, Utilities.Callback<CanApplyBoost> consumer, TL_stories.TL_premium_myBoosts myBoosts) {
+        canApplyBoost.isMaxLvl = boostsStatus.next_level_boosts <= 0;
+        canApplyBoost.setMyBoosts(myBoosts);
+        consumer.run(canApplyBoost);
+    }
 
     private final int currentAccount;
     private final MessagesController messagesController;
@@ -77,11 +82,7 @@ public class ChannelBoostsController {
         canApplyBoost.currentPeer = messagesController.getPeer(dialogId);
         canApplyBoost.currentDialogId = dialogId;
         canApplyBoost.currentChat = messagesController.getChat(-dialogId);
-        BoostRepository.getMyBoosts(myBoosts -> {
-            canApplyBoost.isMaxLvl = boostsStatus.next_level_boosts <= 0;
-            canApplyBoost.setMyBoosts(myBoosts);
-            consumer.run(canApplyBoost);
-        }, error -> {
+        BoostRepository.getMyBoosts(myBoosts -> ChannelBoostsController.c(canApplyBoost, boostsStatus, consumer, myBoosts), error -> {
             if (error.text.startsWith("FLOOD_WAIT")) {
                 canApplyBoost.floodWait = Utilities.parseInt(error.text);
             } else if (error.text.startsWith("BOOSTS_EMPTY")) {

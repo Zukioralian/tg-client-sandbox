@@ -52,7 +52,7 @@ public final /* synthetic */ class y4 implements ValueAnimator.AnimatorUpdateLis
                 ((ActionBarMenuSlider) obj).lambda$setValue$0(valueAnimator);
                 break;
             case 1:
-                ActionBarPopupWindow.lambda$startAnimation$2((ActionBarPopupWindow.ActionBarPopupWindowLayout) obj, valueAnimator);
+                ActionBarPopupWindow.c((ActionBarPopupWindow.ActionBarPopupWindowLayout) obj, valueAnimator);
                 break;
             case 2:
                 ((AdjustPanLayoutHelper) obj).lambda$animateHeight$0(valueAnimator);

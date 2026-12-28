@@ -148,42 +148,7 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
             }
         }
 
-        Utilities.globalQueue.postRunnable(() -> {
-            long cacheSize = 0;
-            File cache1 = ApplicationLoader.applicationContext.getDatabasePath("webview.db");
-            if (cache1 != null && cache1.exists()) {
-                cacheSize += cache1.length();
-            }
-            File cache2 = ApplicationLoader.applicationContext.getDatabasePath("webviewCache.db");
-            if (cache2 != null && cache2.exists()) {
-                cacheSize += cache2.length();
-            }
-            File dir = new File(ApplicationLoader.applicationContext.getApplicationInfo().dataDir, "app_webview");
-            if (dir.exists()) {
-                cacheSize += getDirectorySize(dir, false);
-            }
-            File dir2 = new File(ApplicationLoader.applicationContext.getApplicationInfo().dataDir, "cache/WebView");
-            if (dir2.exists()) {
-                cacheSize += getDirectorySize(dir2, null);
-            }
-
-            long cookieSize = 0;
-            File dir3 = new File(ApplicationLoader.applicationContext.getApplicationInfo().dataDir, "app_webview");
-            if (dir3.exists()) {
-                cookieSize += getDirectorySize(dir3, true);
-            }
-
-            final long finalCacheSize = cacheSize;
-            final long finalCookiesSize = cookieSize;
-
-            AndroidUtilities.runOnUIThread(() -> {
-                this.cacheSize = finalCacheSize;
-                this.cookiesSize = finalCookiesSize;
-                if (listView != null && listView.adapter != null && listView.isAttachedToWindow()) {
-                    listView.adapter.update(true);
-                }
-            });
-        });
+        Utilities.globalQueue.postRunnable(this::readBrowserSizes);
     }
 
     private int lastAddIconBgColor, lastAddIconColor;
@@ -780,28 +745,45 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
     }
 
 
-public static void p(org.telegram.ui.web.WebBrowserSettings p0) {
-        p0.lambda$loadSizes$2();
+    public static void p(WebBrowserSettings owner) {
+        owner.readBrowserSizes();
     }
 
+    private void readBrowserSizes() {
+        long cacheSize = 0;
+        File cache1 = ApplicationLoader.applicationContext.getDatabasePath("webview.db");
+        if (cache1 != null && cache1.exists()) {
+            cacheSize += cache1.length();
+        }
+        File cache2 = ApplicationLoader.applicationContext.getDatabasePath("webviewCache.db");
+        if (cache2 != null && cache2.exists()) {
+            cacheSize += cache2.length();
+        }
+        File dir = new File(ApplicationLoader.applicationContext.getApplicationInfo().dataDir, "app_webview");
+        if (dir.exists()) {
+            cacheSize += getDirectorySize(dir, false);
+        }
+        File dir2 = new File(ApplicationLoader.applicationContext.getApplicationInfo().dataDir, "cache/WebView");
+        if (dir2.exists()) {
+            cacheSize += getDirectorySize(dir2, null);
+        }
 
-    public /* synthetic */ void lambda$loadSizes$2() {
-        File databasePath = ApplicationLoader.applicationContext.getDatabasePath("webview.db");
-        long length = (databasePath == null || !databasePath.exists()) ? 0L : databasePath.length();
-        File databasePath2 = ApplicationLoader.applicationContext.getDatabasePath("webviewCache.db");
-        if (databasePath2 != null && databasePath2.exists()) {
-            length += databasePath2.length();
+        long cookieSize = 0;
+        File dir3 = new File(ApplicationLoader.applicationContext.getApplicationInfo().dataDir, "app_webview");
+        if (dir3.exists()) {
+            cookieSize += getDirectorySize(dir3, true);
         }
-        File file = new File(ApplicationLoader.applicationContext.getApplicationInfo().dataDir, "app_webview");
-        if (file.exists()) {
-            length += getDirectorySize(file, Boolean.FALSE);
+
+        final long finalCacheSize = cacheSize;
+        final long finalCookiesSize = cookieSize;
+        AndroidUtilities.runOnUIThread(() -> o(this, finalCacheSize, finalCookiesSize));
+    }
+
+    public static void o(WebBrowserSettings owner, long cacheSize, long cookiesSize) {
+        owner.cacheSize = cacheSize;
+        owner.cookiesSize = cookiesSize;
+        if (owner.listView != null && owner.listView.adapter != null && owner.listView.isAttachedToWindow()) {
+            owner.listView.adapter.update(true);
         }
-        File file2 = new File(ApplicationLoader.applicationContext.getApplicationInfo().dataDir, "cache/WebView");
-        if (file2.exists()) {
-            length += getDirectorySize(file2, null);
-        }
-        long j = length;
-        File file3 = new File(ApplicationLoader.applicationContext.getApplicationInfo().dataDir, "app_webview");
-        AndroidUtilities.runOnUIThread(new ho(this, j, file3.exists() ? getDirectorySize(file3, Boolean.TRUE) : 0L, (byte) 5));
     }
 }

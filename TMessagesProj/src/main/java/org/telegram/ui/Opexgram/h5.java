@@ -32,7 +32,7 @@ public final /* synthetic */ class h5 implements View.OnTouchListener {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                lambda$init$1 = ((ActionBarPopupWindow) obj2).lambda$init$1((ActionBarPopupWindow.ActionBarPopupWindowLayout) obj, view, motionEvent);
+                lambda$init$1 = ActionBarPopupWindow.b((ActionBarPopupWindow) obj2, (ActionBarPopupWindow.ActionBarPopupWindowLayout) obj, view, motionEvent);
                 return lambda$init$1;
             case 1:
                 return EmojiPacksAlert.n0((EmojiPacksAlert) obj2, (um0) obj, view, motionEvent);

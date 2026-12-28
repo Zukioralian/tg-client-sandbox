@@ -134,6 +134,21 @@ import org.telegram.ui.Opexgram.ij;
 import org.telegram.ui.Opexgram.xf0;
 
 public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout implements Theme.Colorable, SizeNotifierFrameLayout.SizeNotifierFrameLayoutDelegate, NotificationCenter.NotificationCenterDelegate {
+    public static void u(ChatAttachAlertPollLayout owner, ChatActivity chatActivity, TLRPC.TL_messageMediaToDo todo, Long payStars) {
+        owner.sendConfirmedTodo(chatActivity, todo, payStars);
+    }
+
+    private void sendConfirmedTodo(ChatActivity chatActivity, TLRPC.TL_messageMediaToDo todo, Long payStars) {
+        if (chatActivity.isInScheduleMode()) {
+            AlertsCreator.createScheduleDatePickerDialog(chatActivity.getParentActivity(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> {
+                delegate.sendPoll(todo, null, null, null, notify, scheduleDate, payStars);
+                parentAlert.dismiss(true);
+            });
+        } else {
+            delegate.sendPoll(todo, null, null, null, true, 0, payStars);
+            parentAlert.dismiss(true);
+        }
+    }
     public static void v(View view, DialogInterface dialog) {
         view.setTag(null);
     }
@@ -864,17 +879,7 @@ public class ChatAttachAlertPollLayout extends ChatAttachAlert.AttachAlertLayout
             todo.todo.list.add(task);
         }
         ChatActivity chatActivity = (ChatActivity) parentAlert.baseFragment;
-        AlertsCreator.ensurePaidMessageConfirmation(parentAlert.currentAccount, parentAlert.getDialogId(), 1 + parentAlert.getAdditionalMessagesCount(), payStars -> {
-            if (chatActivity.isInScheduleMode()) {
-                AlertsCreator.createScheduleDatePickerDialog(chatActivity.getParentActivity(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> {
-                    delegate.sendPoll(todo, null, null, null, notify, scheduleDate, payStars);
-                    parentAlert.dismiss(true);
-                });
-            } else {
-                delegate.sendPoll(todo, null, null, null, true, 0, payStars);
-                parentAlert.dismiss(true);
-            }
-        });
+        AlertsCreator.ensurePaidMessageConfirmation(parentAlert.currentAccount, parentAlert.getDialogId(), 1 + parentAlert.getAdditionalMessagesCount(), payStars -> sendConfirmedTodo(chatActivity, todo, payStars));
     }
 
     private boolean smoothScrollToOption = false;

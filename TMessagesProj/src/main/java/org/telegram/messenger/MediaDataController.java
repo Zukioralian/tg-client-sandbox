@@ -187,6 +187,40 @@ import org.telegram.ui.Opexgram.vz;
 
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {
+    public static void e0(String emoji, BackupImageView imageView, String filter, TLRPC.TL_messages_stickerSet set) {
+        if (set == null) return;
+        TLRPC.Document document = null;
+        final ArrayList<Emoji.EmojiSpanRange> emojis = Emoji.parseEmojis(emoji);
+        for (int i = 0; i < emojis.size(); ++i) {
+            emojis.get(i).code = Emoji.fixEmoji(emojis.get(i).code.toString());
+        }
+        for (int i = 0; i < set.documents.size(); ++i) {
+            final TLRPC.Document d = set.documents.get(i);
+            boolean containsEveryEmoji = true;
+            for (final Emoji.EmojiSpanRange thisEmoji : emojis) {
+                boolean containsThisEmoji = false;
+                for (int j = 0; j < set.packs.size(); ++j) {
+                    if (set.packs.get(j).documents.contains(d.id) && TextUtils.equals(Emoji.fixEmoji(set.packs.get(j).emoticon), thisEmoji.code)) {
+                        containsThisEmoji = true;
+                        break;
+                    }
+                }
+                if (!containsThisEmoji) {
+                    containsEveryEmoji = false;
+                    break;
+                }
+            }
+            if (containsEveryEmoji) {
+                document = d;
+                break;
+            }
+        }
+        if (document != null) {
+            Drawable thumbDrawable = DocumentObject.getSvgThumb(document, Theme.key_windowBackgroundWhiteGrayIcon, 0.2f, 1f, null);
+            imageView.setImage(ImageLocation.getForDocument(document), filter, thumbDrawable, 0, document);
+            imageView.invalidate();
+        }
+    }
     public static void k1(boolean[] done, ArrayList[] result, Runnable action, ArrayList documents) {
         if (!done[0]) {
             result[0] = documents;
@@ -1323,40 +1357,7 @@ public class MediaDataController extends BaseController {
     public void setPlaceholderImage(BackupImageView imageView, String setName, String emoji, String filter) {
         final TLRPC.InputStickerSet inputStickerSet = new TLRPC.TL_inputStickerSetShortName();
         inputStickerSet.short_name = setName;
-        MediaDataController.getInstance(currentAccount).getStickerSet(inputStickerSet, 0, false, set -> {
-            if (set == null) return;
-            TLRPC.Document document = null;
-            final ArrayList<Emoji.EmojiSpanRange> emojis = Emoji.parseEmojis(emoji);
-            for (int i = 0; i < emojis.size(); ++i) {
-                emojis.get(i).code = Emoji.fixEmoji(emojis.get(i).code.toString());
-            }
-            for (int i = 0; i < set.documents.size(); ++i) {
-                final TLRPC.Document d = set.documents.get(i);
-                boolean containsEveryEmoji = true;
-                for (final Emoji.EmojiSpanRange thisEmoji : emojis) {
-                    boolean containsThisEmoji = false;
-                    for (int j = 0; j < set.packs.size(); ++j) {
-                        if (set.packs.get(j).documents.contains(d.id) && TextUtils.equals(Emoji.fixEmoji(set.packs.get(j).emoticon), thisEmoji.code)) {
-                            containsThisEmoji = true;
-                            break;
-                        }
-                    }
-                    if (!containsThisEmoji) {
-                        containsEveryEmoji = false;
-                        break;
-                    }
-                }
-                if (containsEveryEmoji) {
-                    document = d;
-                    break;
-                }
-            }
-            if (document != null) {
-                Drawable thumbDrawable = DocumentObject.getSvgThumb(document, Theme.key_windowBackgroundWhiteGrayIcon, 0.2f, 1f, null);
-                imageView.setImage(ImageLocation.getForDocument(document), filter, thumbDrawable, 0, document);
-                imageView.invalidate();
-            }
-        });
+        MediaDataController.getInstance(currentAccount).getStickerSet(inputStickerSet, 0, false, set -> MediaDataController.e0(emoji, imageView, filter, set));
     }
 
     public static String inputSetKey(TLRPC.InputStickerSet i) {

@@ -95,6 +95,17 @@ import org.telegram.ui.Gifts.GiftSheet;
 import org.telegram.ui.Opexgram.nb;
 
 public class AuctionJoinSheet extends BottomSheetWithRecyclerListView implements GiftAuctionController.OnAuctionUpdateListener {
+    public static void p0(AuctionJoinSheet owner, boolean[] pending, Theme.ResourcesProvider resourcesProvider, List<TL_stars.TL_StarGiftAuctionAcquiredGift> gifts) {
+        owner.showAcquiredGiftsResult(pending, resourcesProvider, gifts);
+    }
+
+    private void showAcquiredGiftsResult(boolean[] pending, Theme.ResourcesProvider resourcesProvider, List<TL_stars.TL_StarGiftAuctionAcquiredGift> gifts) {
+        pending[0] = false;
+        if (auction != null) {
+            new AcquiredGiftsSheet(getContext(), resourcesProvider, auction, gifts).show();
+            dismiss();
+        }
+    }
     public static void x0(View view, Runnable action) {
         action.run();
     }
@@ -259,13 +270,7 @@ public class AuctionJoinSheet extends BottomSheetWithRecyclerListView implements
                 return;
             }
             pending[0] = true;
-            GiftAuctionController.getInstance(currentAccount).getOrRequestAcquiredGifts(giftId, gifts -> {
-                pending[0] = false;
-                if (auction != null) {
-                    new AcquiredGiftsSheet(getContext(), resourcesProvider, auction, gifts).show();
-                    dismiss();
-                }
-            });
+            GiftAuctionController.getInstance(currentAccount).getOrRequestAcquiredGifts(giftId, gifts -> showAcquiredGiftsResult(pending, resourcesProvider, gifts));
         });
         ScaleStateListAnimator.apply(itemsBought, 0.02f, 1.5f);
 

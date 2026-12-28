@@ -29,6 +29,13 @@ import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.ui.Dictation.DictationAsr;
 
 public class FileRefController extends BaseController {
+    public static void e(FileRefController owner, String locationKey, String parentKey, StoriesController.BotPreview newStoryItem) {
+        owner.postBotPreviewReference(locationKey, parentKey, newStoryItem);
+    }
+
+    private void postBotPreviewReference(String locationKey, String parentKey, StoriesController.BotPreview newStoryItem) {
+        Utilities.stageQueue.postRunnable(() -> FileRefController.s(this, locationKey, parentKey, newStoryItem));
+    }
 
     private static class Requester {
         private TLRPC.InputFileLocation location;
@@ -524,11 +531,7 @@ public class FileRefController extends BaseController {
                 sendErrorToObject(args, 0);
                 return;
             }
-            storyItem.list.requestReference(storyItem, newStoryItem -> {
-                Utilities.stageQueue.postRunnable(() -> {
-                    onRequestComplete(locationKey, parentKey, newStoryItem, null, true, false);
-                });
-            });
+            storyItem.list.requestReference(storyItem, newStoryItem -> postBotPreviewReference(locationKey, parentKey, newStoryItem));
         } else if (parentObject instanceof TL_stories.StoryItem) {
             TL_stories.StoryItem storyItem = (TL_stories.StoryItem) parentObject;
             TL_stories.TL_stories_getStoriesByID req = new TL_stories.TL_stories_getStoriesByID();

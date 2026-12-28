@@ -145,6 +145,29 @@ import org.telegram.ui.Components.Premium.LimitReachedBottomSheet;
 import org.telegram.ui.Components.Premium.PremiumGradient;
 
 public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
+    public static void C0(LimitReachedBottomSheet owner, Loadable button, TL_stories.TL_premium_myBoosts arg, TL_stories.TL_premium_boostsStatus tlPremiumBoostsStatus) {
+        owner.onChannelBoostStatsLoaded(button, arg, tlPremiumBoostsStatus);
+    }
+
+    private void onChannelBoostStatsLoaded(Loadable button, TL_stories.TL_premium_myBoosts arg, TL_stories.TL_premium_boostsStatus tlPremiumBoostsStatus) {
+        button.setLoading(false);
+        if (tlPremiumBoostsStatus == null) {
+            return;
+        }
+        boostsStatus.boosts += 1;
+        if (type == TYPE_BOOSTS_FOR_REMOVE_RESTRICTIONS) {
+            TLRPC.ChatFull chatFull = getChatFull();
+            if (chatFull != null) {
+                chatFull.boosts_applied++;
+            }
+        }
+        limitPreviewIncreaseCurrentValue();
+        setBoostsStats(tlPremiumBoostsStatus, isCurrentChat);
+        canApplyBoost.isMaxLvl = boostsStatus.next_level_boosts <= 0;
+        canApplyBoost.boostedNow = true;
+        canApplyBoost.setMyBoosts(arg);
+        onBoostSuccess();
+    }
     public static final int TYPE_PIN_DIALOGS = 0;
     public static final int TYPE_PUBLIC_LINKS = 2;
     public static final int TYPE_FOLDERS = 3;
@@ -793,25 +816,7 @@ public class LimitReachedBottomSheet extends BottomSheetWithRecyclerListView imp
         }
         button.setLoading(true);
         MessagesController.getInstance(currentAccount).getBoostsController().applyBoost(dialogId, canApplyBoost.slot, arg -> {
-            MessagesController.getInstance(currentAccount).getBoostsController().getBoostsStats(dialogId, tlPremiumBoostsStatus -> {
-                button.setLoading(false);
-                if (tlPremiumBoostsStatus == null) {
-                    return;
-                }
-                boostsStatus.boosts += 1;
-                if (type == TYPE_BOOSTS_FOR_REMOVE_RESTRICTIONS) {
-                    TLRPC.ChatFull chatFull = getChatFull();
-                    if (chatFull != null) {
-                        chatFull.boosts_applied++;
-                    }
-                }
-                limitPreviewIncreaseCurrentValue();
-                setBoostsStats(tlPremiumBoostsStatus, isCurrentChat);
-                canApplyBoost.isMaxLvl = boostsStatus.next_level_boosts <= 0;
-                canApplyBoost.boostedNow = true;
-                canApplyBoost.setMyBoosts(arg);
-                onBoostSuccess();
-            });
+            MessagesController.getInstance(currentAccount).getBoostsController().getBoostsStats(dialogId, tlPremiumBoostsStatus -> onChannelBoostStatsLoaded(button, arg, tlPremiumBoostsStatus));
         }, error -> {
             if (error.text.startsWith("FLOOD_WAIT")) {
                 int seconds = Utilities.parseInt(error.text);

@@ -241,6 +241,13 @@ import org.telegram.ui.Opexgram.vz;
 import org.telegram.ui.Opexgram.er3;
 
 public class MessagesController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
+    public static void X5(boolean[] cancelled, TL_bots.BotInfo[] botInfo, Runnable open, TLRPC.UserFull userFull1) {
+        if (cancelled[0]) return;
+        if (userFull1 != null) {
+            botInfo[0] = userFull1.bot_info;
+        }
+        AndroidUtilities.runOnUIThread(open);
+    }
     public static void C5(TLObject response, TLRPC.TL_error error) {
         AndroidUtilities.runOnUIThread(() -> P8(error));
     }
@@ -23098,13 +23105,7 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
                     TLRPC.UserFull userFull = getUserFull(bot.id);
                     if (userFull == null) {
                         if (cancelled[0]) return;
-                        loadFullUser(bot, classGuid, true, userFull1 -> {
-                            if (cancelled[0]) return;
-                            if (userFull1 != null) {
-                                botInfo[0] = userFull1.bot_info;
-                            }
-                            AndroidUtilities.runOnUIThread(open);
-                        });
+                        loadFullUser(bot, classGuid, true, userFull1 -> MessagesController.X5(cancelled, botInfo, open, userFull1));
                     } else {
                         botInfo[0] = userFull.bot_info;
                         open.run();

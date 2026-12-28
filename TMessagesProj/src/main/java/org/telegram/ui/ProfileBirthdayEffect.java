@@ -228,6 +228,46 @@ public class ProfileBirthdayEffect extends View {
     }
 
     public static class BirthdayEffectFetcher {
+        public static void c(BirthdayEffectFetcher owner, HashSet<Integer> digits, ArrayList<Integer> order, TLRPC.TL_messages_stickerSet set) {
+            owner.onDigitStickerSetLoaded(digits, order, set);
+        }
+
+        private void onDigitStickerSetLoaded(HashSet<Integer> digits, ArrayList<Integer> order, TLRPC.TL_messages_stickerSet set) {
+            HashMap<Integer, TLRPC.Document> documents = new HashMap<>();
+
+            for (Integer digit : digits) {
+                TLRPC.Document d = SelectAnimatedEmojiDialog.findSticker(set, digit + "\uFE0F\u20E3");
+                if (d == null) {
+                    d = SelectAnimatedEmojiDialog.findSticker(set, digit + "\u20E3");
+                }
+                if (d == null) {
+                    FileLog.e("couldn't find " + (digit + "\uFE0F\u20E3") + " emoji in " + numbersEmojipack);
+                    return;
+                }
+                documents.put(digit, d);
+            }
+
+            HashMap<Integer, ImageReceiverAsset> assets = new HashMap<>();
+            for (Map.Entry<Integer, TLRPC.Document> entry : documents.entrySet()) {
+                final int digit = entry.getKey();
+                ImageReceiverAsset asset = new ImageReceiverAsset();
+                allAssets.add(asset);
+                asset.setEmoji(entry.getValue(), "80_80", set, () -> {
+                    loadedAssets.add(asset);
+                    checkWhenLoaded();
+                });
+                asset.onAttachedToWindow();
+                assets.put(digit, asset);
+            }
+
+            for (int i = 0; i < order.size(); ++i) {
+                final int digit = order.get(i);
+                digitAssets.add(assets.get(digit));
+            }
+
+            setsLoaded[0] = true;
+            checkWhenLoaded();
+        }
 
         public void onInteractionStickerSetLoaded(String interaction, TLRPC.TL_messages_stickerSet set) {
             TLRPC.Document document = SelectAnimatedEmojiDialog.findSticker(set, interaction);
@@ -306,43 +346,7 @@ public class ProfileBirthdayEffect extends View {
 
                 TLRPC.TL_inputStickerSetShortName inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
                 inputStickerSetShortName.short_name = numbersEmojipack;
-                MediaDataController.getInstance(currentAccount).getStickerSet(inputStickerSetShortName, 0, false, set -> {
-
-                    HashMap<Integer, TLRPC.Document> documents = new HashMap<>();
-
-                    for (Integer digit : digits) {
-                        TLRPC.Document d = SelectAnimatedEmojiDialog.findSticker(set, digit + "\uFE0F\u20E3");
-                        if (d == null) {
-                            d = SelectAnimatedEmojiDialog.findSticker(set, digit + "\u20E3");
-                        }
-                        if (d == null) {
-                            FileLog.e("couldn't find " + (digit + "\uFE0F\u20E3") + " emoji in " + numbersEmojipack);
-                            return;
-                        }
-                        documents.put(digit, d);
-                    }
-
-                    HashMap<Integer, ImageReceiverAsset> assets = new HashMap<>();
-                    for (Map.Entry<Integer, TLRPC.Document> entry : documents.entrySet()) {
-                        final int digit = entry.getKey();
-                        ImageReceiverAsset asset = new ImageReceiverAsset();
-                        allAssets.add(asset);
-                        asset.setEmoji(entry.getValue(), "80_80", set, () -> {
-                            loadedAssets.add(asset);
-                            checkWhenLoaded();
-                        });
-                        asset.onAttachedToWindow();
-                        assets.put(digit, asset);
-                    }
-
-                    for (int i = 0; i < order.size(); ++i) {
-                        final int digit = order.get(i);
-                        digitAssets.add(assets.get(digit));
-                    }
-
-                    setsLoaded[0] = true;
-                    checkWhenLoaded();
-                });
+                MediaDataController.getInstance(currentAccount).getStickerSet(inputStickerSetShortName, 0, false, set -> onDigitStickerSetLoaded(digits, order, set));
             }
 
             final String interaction = interactions[Utilities.random.nextInt(interactions.length)];

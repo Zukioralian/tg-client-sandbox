@@ -176,7 +176,7 @@ public final /* synthetic */ class gj implements Utilities.Callback {
                     break;
                 }
             default:
-                ((ProfileBirthdayEffect.BirthdayEffectFetcher) this.b).lambda$new$1((HashSet) this.c, (ArrayList) this.d, (TLRPC.TL_messages_stickerSet) obj);
+                ProfileBirthdayEffect.BirthdayEffectFetcher.c((ProfileBirthdayEffect.BirthdayEffectFetcher) this.b, (HashSet) this.c, (ArrayList) this.d, (TLRPC.TL_messages_stickerSet) obj);
                 break;
         }
     }

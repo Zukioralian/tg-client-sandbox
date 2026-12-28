@@ -121,6 +121,46 @@ import org.telegram.messenger.R.raw;
 import org.telegram.messenger.R.string;
 
 public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubscriber {
+    public static void H0(GramWallet owner, Utilities.Callback2<TL_wallet.walletUserAddress, String> whenDone, String address, byte[] publicKey) {
+        owner.onAddressKeyResolved(whenDone, address, publicKey);
+    }
+
+    private void onAddressKeyResolved(Utilities.Callback2<TL_wallet.walletUserAddress, String> whenDone, String address, byte[] publicKey) {
+        if (publicKey == null) {
+            whenDone.run(null, null);
+            return;
+        }
+        final TL_wallet.walletUserAddress walletAddress = new TL_wallet.walletUserAddress();
+        walletAddress.user_id = 0;
+        walletAddress.address = address;
+        walletAddress.public_key = publicKey;
+        cachedWalletResolvesByAddress.put(walletAddress.address, walletAddress);
+        whenDone.run(walletAddress, null);
+    }
+
+    public static void L(GramWallet owner, Utilities.Callback<Boolean> whenCompleted, Runnable whenBroadcast, TL_wallet.walletTransaction transaction) {
+        owner.registerPreparedCallbacks(whenCompleted, whenBroadcast, transaction);
+    }
+
+    private void registerPreparedCallbacks(Utilities.Callback<Boolean> whenCompleted, Runnable whenBroadcast, TL_wallet.walletTransaction transaction) {
+        if (whenCompleted != null) completionCallbacks.put(transaction, whenCompleted);
+        if (whenBroadcast != null) broadcastCallbacks.put(transaction, whenBroadcast);
+    }
+
+    public static void Q(GramWallet owner, PreparedDisableBackup prepared, Utilities.Callback2<PreparedDisableBackup, String> whenDone, String error3) {
+        owner.onBackupPreparationStored(prepared, whenDone, error3);
+    }
+
+    private void onBackupPreparationStored(PreparedDisableBackup prepared, Utilities.Callback2<PreparedDisableBackup, String> whenDone, String error3) {
+        if (error3 != null) {
+            prepared.close();
+            err("prepare disable backup, failed to save secret phrase to local storage: " + error3);
+            whenDone.run(null, error3);
+        } else {
+            log("prepare disable backup: done!");
+            whenDone.run(prepared, null);
+        }
+    }
     public static void B0(boolean[] sent, org.telegram.ui.Opexgram.m92 action) {
         if (!sent[0]) {
             sent[0] = true;
@@ -1324,16 +1364,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
                     UserConfig.getInstance(currentAccount).getClientUserId(),
                     newPublicKey,
                     newSecretPhrase,
-                    error3 -> {
-                        if (error3 != null) {
-                            prepared.close();
-                            err("prepare disable backup, failed to save secret phrase to local storage: " + error3);
-                            whenDone.run(null, error3);
-                        } else {
-                            log("prepare disable backup: done!");
-                            whenDone.run(prepared, null);
-                        }
-                    }
+                    error3 -> onBackupPreparationStored(prepared, whenDone, error3)
                 );
             });
         });
@@ -1984,10 +2015,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
                 err("sendPreparedMessage: invalid gasless message, sending the normal one", e);
             }
         }
-        send(null, friendlyAddress, message.amount, null, null, null, null, whenSent, whenCompleted == null && whenBroadcast == null ? null : transaction -> {
-            if (whenCompleted != null) completionCallbacks.put(transaction, whenCompleted);
-            if (whenBroadcast != null) broadcastCallbacks.put(transaction, whenBroadcast);
-        }, raw, rawGasless, message);
+        send(null, friendlyAddress, message.amount, null, null, null, null, whenSent, whenCompleted == null && whenBroadcast == null ? null : transaction -> registerPreparedCallbacks(whenCompleted, whenBroadcast, transaction), raw, rawGasless, message);
     }
 
     /** Emulates sendPreparedMessage with a fake signature to estimate its fee; never unlocks the phrase. */
@@ -2719,18 +2747,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
         req.addresses.add(address);
         getConnectionsManager().sendRequestTyped(req, AndroidUtilities::runOnUIThread, (res, err) -> {
             if (res == null || res.addresses.size() <= 0) {
-                resolveWalletPublicKey(address, publicKey -> {
-                    if (publicKey == null) {
-                        whenDone.run(null, null);
-                        return;
-                    }
-                    final TL_wallet.walletUserAddress walletAddress = new TL_wallet.walletUserAddress();
-                    walletAddress.user_id = 0;
-                    walletAddress.address = address;
-                    walletAddress.public_key = publicKey;
-                    cachedWalletResolvesByAddress.put(walletAddress.address, walletAddress);
-                    whenDone.run(walletAddress, null);
-                });
+                resolveWalletPublicKey(address, publicKey -> onAddressKeyResolved(whenDone, address, publicKey));
                 return;
             }
             MessagesController.getInstance(currentAccount).putUsers(res.users, false);

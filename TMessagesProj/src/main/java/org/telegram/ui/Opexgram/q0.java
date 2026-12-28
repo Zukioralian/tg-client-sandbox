@@ -102,7 +102,7 @@ public final /* synthetic */ class q0 implements View.OnClickListener {
                 ((BusinessBotButton) obj).lambda$new$0(view);
                 break;
             case 19:
-                ((BusinessLinksActivity.BusinessLinkView) obj).lambda$new$0(view);
+                BusinessLinksActivity.BusinessLinkView.a((BusinessLinksActivity.BusinessLinkView) obj, view);
                 break;
             case 20:
                 ((a4) obj).run();

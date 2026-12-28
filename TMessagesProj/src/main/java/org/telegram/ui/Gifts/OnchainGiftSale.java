@@ -83,6 +83,9 @@ import org.telegram.messenger.utils.tlutils.AmountUtils.Currency;
  * wallet signs it and sends it with wallet.sendTransfer.
  */
 public class OnchainGiftSale {
+    public static void k(TL_stars.TL_starGiftUnique gift, Boolean fixed, String name, Boolean success) {
+        showGlobalBulletin(gift, formatString(!success ? R.string.GiftOnchainFailed : fixed ? R.string.GiftOnchainListedFixed : R.string.GiftOnchainListed, name));
+    }
 
     public static void onGiftUnlisted(TL_stars.TL_starGiftUnique gift, String name, Boolean success) {
         showGlobalBulletin(gift, formatString(success ? R.string.GiftOnchainUnlisted : R.string.GiftOnchainFailed, name));
@@ -532,7 +535,7 @@ public class OnchainGiftSale {
                     // a fixed price sale is not on Fragment
                     showGlobalBulletin(gift, formatString(fixed ? R.string.GiftOnchainSellSentFixed : R.string.GiftOnchainSellSent, name));
                     syncGiftState(currentAccount, gift.slug, true, amount);
-                }, success -> showGlobalBulletin(gift, formatString(!success ? R.string.GiftOnchainFailed : fixed ? R.string.GiftOnchainListedFixed : R.string.GiftOnchainListed, name)),
+                }, success -> OnchainGiftSale.k(gift, fixed, name, success),
                     error -> showError(context, currentAccount, resourcesProvider, sheet.getBulletinFactory(), error, fixed))
                 .show();
         });

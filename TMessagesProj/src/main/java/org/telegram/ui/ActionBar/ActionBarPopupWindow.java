@@ -843,18 +843,7 @@ public class ActionBarPopupWindow extends PopupWindow {
     private void init() {
         View contentView = getContentView();
         if (contentView instanceof ActionBarPopupWindowLayout && ((ActionBarPopupWindowLayout) contentView).getSwipeBack() != null) {
-            setTouchInterceptor((v, e) -> {
-                if (e.getAction() == MotionEvent.ACTION_DOWN) {
-                    Drawable backgroundDrawable = ((ActionBarPopupWindowLayout) contentView).getBackgroundDrawable();
-                    AndroidUtilities.rectTmp.set(backgroundDrawable.getBounds());
-                    AndroidUtilities.rectTmp.offset(contentView.getX(), contentView.getY());
-                    if (!AndroidUtilities.rectTmp.contains(e.getX(), e.getY())) {
-                        dismiss();
-                        return true;
-                    }
-                }
-                return false;
-            });
+            setTouchInterceptor((v, e) -> b(this, (ActionBarPopupWindowLayout) contentView, v, e));
         }
         if (superListenerField != null) {
             try {
@@ -986,19 +975,7 @@ public class ActionBarPopupWindow extends PopupWindow {
         }
         AnimatorSet windowAnimatorSet = new AnimatorSet();
         ValueAnimator childtranslations = ValueAnimator.ofFloat(0, 1);
-        childtranslations.addUpdateListener(anm -> {
-            final int count2 = content.getItemsCount();
-            final float t = (float) anm.getAnimatedValue();
-            for (int a = 0; a < count2; a++) {
-                View child = content.getItemAt(a);
-                if (child instanceof GapView) {
-                    continue;
-                }
-                float at = AndroidUtilities.cascade(t, content.shownFromBottom ? count2 - 1 - a : a, count2, 4);
-                child.setTranslationY((1f - at) * dp(-6));
-                child.setAlpha(at * (child.isEnabled() ? 1f : 0.5f));
-            }
-        });
+        childtranslations.addUpdateListener(anm -> c(content, anm));
         content.updateAnimation = false;
         content.clipChildren = true;
         windowAnimatorSet.playTogether(
@@ -1259,7 +1236,7 @@ public class ActionBarPopupWindow extends PopupWindow {
     }
 
 
-    public static /* synthetic */ void lambda$startAnimation$2(ActionBarPopupWindowLayout actionBarPopupWindowLayout, ValueAnimator valueAnimator) {
+    public static void c(ActionBarPopupWindowLayout actionBarPopupWindowLayout, ValueAnimator valueAnimator) {
         int itemsCount = actionBarPopupWindowLayout.getItemsCount();
         float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
         for (int i = 0; i < itemsCount; i++) {
@@ -1273,7 +1250,11 @@ public class ActionBarPopupWindow extends PopupWindow {
     }
 
 
-        public /* synthetic */ boolean lambda$init$1(View view, View view2, MotionEvent motionEvent) {
+    public static boolean b(ActionBarPopupWindow owner, ActionBarPopupWindowLayout content, View view, MotionEvent event) {
+        return owner.dismissOnOutsideTouch(content, view, event);
+    }
+
+    private boolean dismissOnOutsideTouch(View view, View view2, MotionEvent motionEvent) {
         if (motionEvent.getAction() != 0) {
             return false;
         }
