@@ -3668,25 +3668,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             float rad = (float) Math.sqrt(Math.pow(width, 2) + Math.pow(height, 2));
 
             isSpoilerRevealing = true;
-            spoilerPressed.setOnRippleEndCallback(() -> post(() -> {
-                isSpoilerRevealing = false;
-                getMessageObject().isSpoilersRevealed = true;
-                if (explanationLayout != null) {
-                    for (MessageObject.TextLayoutBlock block : explanationLayout.textLayoutBlocks) {
-                        block.spoilers.clear();
-                    }
-                }
-                if (captionLayout != null) {
-                    for (MessageObject.TextLayoutBlock block : captionLayout.textLayoutBlocks) {
-                        block.spoilers.clear();
-                    }
-                } else if (currentMessageObject.textLayoutBlocks != null) {
-                    for (MessageObject.TextLayoutBlock block : currentMessageObject.textLayoutBlocks) {
-                        block.spoilers.clear();
-                    }
-                }
-                invalidate();
-            }));
+            spoilerPressed.setOnRippleEndCallback(() -> s(this));
             if (explanationLayout != null) {
                 for (MessageObject.TextLayoutBlock block : explanationLayout.textLayoutBlocks) {
                     int offX = block.isRtl() ? (int) explanationLayout.textXOffset : 0;
@@ -11043,7 +11025,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         invalidatesParent = value;
     }
 
-    boolean invalidateParentForce() {
+    public boolean invalidateParentForce() {
         return (
             !links.isEmpty() ||
             !reactionsLayoutInBubble.isEmpty ||
@@ -24709,6 +24691,78 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         invalidate();
     }
 
+
+    public static void j(ChatMessageCell cell) {
+        cell.scheduleUpdateRelativeDates();
+    }
+
+    public static void w(ChatMessageCell cell) {
+        cell.doUpdateRelativeDates();
+    }
+
+    public static void u(ChatMessageCell cell) {
+        if (cell.replyPressed && !cell.replySelectorPressed && cell.replySelectorCanBePressed) {
+            cell.replySelectorPressed = true;
+            cell.replySelector.setState(new int[]{android.R.attr.state_pressed, android.R.attr.state_enabled});
+        }
+    }
+
+    public static void h(ChatMessageCell cell) {
+        cell.replySelector.setState(new int[0]);
+        cell.invalidate();
+    }
+
+    public static void o(ChatMessageCell cell) {
+        h(cell);
+    }
+
+    public static void k(ChatMessageCell cell) {
+        ChatMessageCellDelegate delegate = cell.delegate;
+        if (delegate != null) {
+            delegate.didPressSideButton(cell);
+        }
+    }
+
+    public static void q(ChatMessageCell cell) {
+        ChatMessageCellDelegate delegate = cell.delegate;
+        if (delegate != null) {
+            delegate.forceUpdateNoAnimation(cell, false);
+        }
+    }
+
+    public static void r(ChatMessageCell cell) {
+        cell.getMessageObject().replyMessageObject.isSpoilersRevealed = true;
+        cell.replySpoilers.clear();
+        cell.invalidate();
+    }
+
+    public static void s(ChatMessageCell cell) {
+        cell.post(new org.telegram.ui.Opexgram.mq0(cell, (byte) 7));
+    }
+
+    public static void p(ChatMessageCell cell) {
+        cell.finishSpoilerReveal();
+    }
+
+    private void finishSpoilerReveal() {
+        isSpoilerRevealing = false;
+        getMessageObject().isSpoilersRevealed = true;
+        if (explanationLayout != null) {
+            for (MessageObject.TextLayoutBlock block : explanationLayout.textLayoutBlocks) {
+                block.spoilers.clear();
+            }
+        }
+        if (captionLayout != null) {
+            for (MessageObject.TextLayoutBlock block : captionLayout.textLayoutBlocks) {
+                block.spoilers.clear();
+            }
+        } else if (currentMessageObject.textLayoutBlocks != null) {
+            for (MessageObject.TextLayoutBlock block : currentMessageObject.textLayoutBlocks) {
+                block.spoilers.clear();
+            }
+        }
+        invalidate();
+    }
 
 public static void x(org.telegram.ui.Cells.ChatMessageCell p0, org.telegram.messenger.MessageObject p1) {
         p0.lambda$requestPkPass$14(p1);

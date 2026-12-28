@@ -30,6 +30,14 @@ import org.telegram.ui.Cells.TextSelectionHelper;
 import java.util.ArrayList;
 
 public class QuoteHighlight extends Path {
+    public static void a(ChatMessageCell cell) {
+        if (cell != null) cell.invalidate();
+        if (cell.getParent() instanceof View) ((View) cell.getParent()).invalidate();
+    }
+
+    public static void b(ChatMessageCell cell) {
+        a(cell);
+    }
 
     public final ChatMessageCell cell;
     public final int id, start, end;
@@ -75,10 +83,7 @@ public class QuoteHighlight extends Path {
         int taskId
     ) {
         this.cell = cell;
-        this.t = new AnimatedFloat(0, () -> {
-            if (cell != null) cell.invalidate();
-            if (cell.getParent() instanceof View) ((View) cell.getParent()).invalidate();
-        }, 350, 420, CubicBezierInterpolator.EASE_OUT_QUINT);
+        this.t = new AnimatedFloat(0, () -> a(cell), 350, 420, CubicBezierInterpolator.EASE_OUT_QUINT);
         this.id = id;
         this.start = -taskId;
         this.end = -taskId;
@@ -94,10 +99,7 @@ public class QuoteHighlight extends Path {
             byte[] taskId
     ) {
         this.cell = cell;
-        this.t = new AnimatedFloat(0, () -> {
-            if (cell != null) cell.invalidate();
-            if (cell.getParent() instanceof View) ((View) cell.getParent()).invalidate();
-        }, 350, 420, CubicBezierInterpolator.EASE_OUT_QUINT);
+        this.t = new AnimatedFloat(0, () -> b(cell), 350, 420, CubicBezierInterpolator.EASE_OUT_QUINT);
         this.id = id;
         this.pollOptionId = taskId;
         this.start = 0; //-taskId;

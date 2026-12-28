@@ -237,43 +237,11 @@ public abstract class qv5 implements ga1 {
         }
     }
 
-    /* JADX WARN: Type inference failed for: r4v1, types: [ov5] */
-    /* JADX WARN: Type inference failed for: r4v2, types: [ov5] */
     public final void p(final fa1 fa1Var, Executor executor) {
         synchronized (this.b) {
             this.o = executor;
-            final byte b = 0;
-            this.p = new Runnable() { // from class: ov5
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b2 = b;
-                    fa1 fa1Var2 = fa1Var;
-                    switch (b2) {
-                        case 0:
-                            fa1Var2.a();
-                            break;
-                        default:
-                            fa1Var2.b();
-                            break;
-                    }
-                }
-            };
-            final byte b2 = 1;
-            this.q = new Runnable() { // from class: ov5
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b22 = b2;
-                    fa1 fa1Var2 = fa1Var;
-                    switch (b22) {
-                        case 0:
-                            fa1Var2.a();
-                            break;
-                        default:
-                            fa1Var2.b();
-                            break;
-                    }
-                }
-            };
+            this.p = new ov5(fa1Var, (byte) 0);
+            this.q = new ov5(fa1Var, (byte) 1);
         }
     }
 

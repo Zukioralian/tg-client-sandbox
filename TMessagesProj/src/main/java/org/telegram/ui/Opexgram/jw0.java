@@ -322,7 +322,7 @@ public abstract class jw0 {
                                                     }
                                                     r0 = z;
                                                     if (zd7Var.k("gcm.n.default_light_settings")) {
-                                                        r0 = (z ? 1 : 0) | 4;
+                                                        r0 = z | 4;
                                                     }
                                                     notification.defaults = r0;
                                                     if ((r0 & 4) != 0) {

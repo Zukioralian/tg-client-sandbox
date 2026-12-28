@@ -6,9 +6,9 @@ import android.util.Log;
 /* loaded from: classes.dex */
 public final class ct1 {
     public final Context a;
-    public boolean b = false;
+    public int b;
     public boolean c = true;
-    public boolean d = false;
+    public int d;
 
     public ct1(Context context) {
         this.a = context;
@@ -18,10 +18,10 @@ public final class ct1 {
     public final dt1 a() {
         boolean z;
         l88 l88Var = new l88();
-        boolean z2 = this.d;
-        l88Var.a = z2 ? 1 : 0;
-        boolean z3 = this.b;
-        l88Var.b = z3 ? 1 : 0;
+        int z2 = this.d;
+        l88Var.a = z2;
+        int z3 = this.b;
+        l88Var.b = z3;
         boolean z4 = false;
         l88Var.c = 0;
         l88Var.d = false;

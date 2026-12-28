@@ -56,8 +56,6 @@ public final class s71 extends bv {
     static {
         ae3.a("media3.exoplayer.dash");
     }
-
-    /* JADX WARN: Type inference failed for: r2v10, types: [o71] */
     /* JADX WARN: Type inference failed for: r2v9, types: [o71] */
     /* JADX WARN: Type inference failed for: r3v1, types: [int, short] */
     public s71(zd3 zd3Var, q81 q81Var, xr4 xr4Var, ni3 ni3Var, wf8 wf8Var, jl1 jl1Var, kf9 kf9Var, long j, long j2) {
@@ -75,7 +73,6 @@ public final class s71 extends bv {
         this.q = (int) j2;
         this.l = wf8Var;
         this.o = new ir5((byte) 6);
-        final byte b = 0;
         this.i = false;
         this.r = i(null);
         this.u = new Object();
@@ -87,51 +84,8 @@ public final class s71 extends bv {
         this.N = -9223372036854775807L;
         this.t = new zd7(this);
         this.z = new vg5(this, (byte) 14);
-        final s71 self$2 = this;
-        this.w = new Runnable() { // from class: o71
-
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                s71 s71Var = self$2;
-                switch (b2) {
-                    case 0:
-                        s71Var.D();
-                        break;
-                    default:
-                        try {
-                            s71Var.z(false);
-                            break;
-                        } catch (Exception e) {
-                            s71Var.H = new IOException(e);
-                        }
-                }
-            }
-        };
-        final byte b2 = 1;
-        final s71 self$1 = this;
-        this.x = new Runnable() { // from class: o71
-
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                s71 s71Var = self$1;
-                switch (b22) {
-                    case 0:
-                        s71Var.D();
-                        break;
-                    default:
-                        try {
-                            s71Var.z(false);
-                            break;
-                        } catch (Exception e) {
-                            s71Var.H = new IOException(e);
-                        }
-                }
-            }
-        };
+        this.w = new o71(this, (byte) 0);
+        this.x = new o71(this, (byte) 1);
     }
 
     public static boolean v(tu4 tu4Var) {

@@ -31,7 +31,7 @@ public final class t00 implements Utilities.Callback2 {
                 DeleteMessagesBottomSheet.p0((TLRPC.Bool) obj, (TLRPC.TL_error) obj2);
                 break;
             case 2:
-                DialogCell dialogCell = (View) obj;
+                View dialogCell = (View) obj;
                 RectF rectF = (RectF) obj2;
                 float scaleX = dialogCell.getScaleX();
                 float scaleY = dialogCell.getScaleY();
@@ -41,7 +41,7 @@ public final class t00 implements Utilities.Callback2 {
                     rectF.set(nv1.y(rectF.left, pivotX, scaleX, pivotX), nv1.y(rectF.top, pivotY, scaleY, pivotY), nv1.y(rectF.right, pivotX, scaleX, pivotX), nv1.y(rectF.bottom, pivotY, scaleY, pivotY));
                 }
                 if (dialogCell instanceof DialogCell) {
-                    DialogCell dialogCell2 = dialogCell;
+                    DialogCell dialogCell2 = (DialogCell) dialogCell;
                     float clipProgress = dialogCell2.getClipProgress();
                     if (clipProgress != 0.0f) {
                         rectF.top = Math.max(rectF.top, (dialogCell2.getTopClip() * clipProgress) + dialogCell.getY());
@@ -53,8 +53,8 @@ public final class t00 implements Utilities.Callback2 {
                         float y = dialogCell.getY();
                         int childCount = recyclerListView.getChildCount();
                         for (int i = 0; i < childCount; i++) {
-                            DialogCell childAt = recyclerListView.getChildAt(i);
-                            if (childAt != dialogCell && (childAt instanceof DialogCell) && childAt.getVisibility() == 0 && (childAt.isMoving() || (z && recyclerListView.getChildAdapterPosition(childAt) != -1))) {
+                            View childAt = recyclerListView.getChildAt(i);
+                            if (childAt != dialogCell && (childAt instanceof DialogCell) && childAt.getVisibility() == 0 && (((DialogCell) childAt).isMoving() || (z && recyclerListView.getChildAdapterPosition(childAt) != -1))) {
                                 float y2 = childAt.getY();
                                 float height = childAt.getHeight() + y2;
                                 float f = rectF.bottom;

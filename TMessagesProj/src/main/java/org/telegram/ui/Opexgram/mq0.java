@@ -26,40 +26,40 @@ public final /* synthetic */ class mq0 implements Runnable {
                 chatMessageCell.invalidateParentForce();
                 break;
             case 2:
-                chatMessageCell.scheduleUpdateRelativeDates();
+                ChatMessageCell.j(chatMessageCell);
                 break;
             case 3:
-                chatMessageCell.doUpdateRelativeDates();
+                ChatMessageCell.w(chatMessageCell);
                 break;
             case 5:
-                chatMessageCell.lambda$checkReplyTouchEvent$4();
+                ChatMessageCell.u(chatMessageCell);
                 break;
             case 6:
-                chatMessageCell.lambda$checkReplyTouchEvent$5();
+                ChatMessageCell.h(chatMessageCell);
                 break;
             case 7:
-                chatMessageCell.lambda$checkSpoilersMotionEvent$0();
+                ChatMessageCell.p(chatMessageCell);
                 break;
             case 8:
-                ChatMessageCell.lambda$checkSpoilersMotionEvent$2(chatMessageCell);
+                ChatMessageCell.r(chatMessageCell);
                 break;
             case 9:
-                chatMessageCell.lambda$drawPkPass$15();
+                ChatMessageCell.q(chatMessageCell);
                 break;
             case 10:
-                chatMessageCell.lambda$onLongPress$10();
+                ChatMessageCell.o(chatMessageCell);
                 break;
             case 11:
-                chatMessageCell.lambda$checkSpoilersMotionEvent$1();
+                ChatMessageCell.s(chatMessageCell);
                 break;
             case 12:
-                chatMessageCell.lambda$setMessageContent$8();
+                ChatMessageCell.k(chatMessageCell);
                 break;
             case 13:
-                QuoteHighlight.lambda$new$0(chatMessageCell);
+                QuoteHighlight.a(chatMessageCell);
                 break;
             default:
-                QuoteHighlight.lambda$new$1(chatMessageCell);
+                QuoteHighlight.b(chatMessageCell);
                 break;
         }
     }
