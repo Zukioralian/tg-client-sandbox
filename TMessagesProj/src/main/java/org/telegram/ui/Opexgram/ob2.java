@@ -9,7 +9,7 @@ import org.telegram.ui.Wallet.GramWalletTonConnect;
 
 /* loaded from: classes4.dex */
 public final /* synthetic */ class ob2 implements Utilities.Callback {
-    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
@@ -17,6 +17,7 @@ public final /* synthetic */ class ob2 implements Utilities.Callback {
     public final /* synthetic */ Object f;
 
     public /* synthetic */ ob2(StarGiftSheet starGiftSheet, boolean z, Browser.Progress progress, Runnable runnable, DialogInterface dialogInterface) {
+        this.a = 1;
         this.c = starGiftSheet;
         this.b = z;
         this.d = progress;
@@ -33,7 +34,7 @@ public final /* synthetic */ class ob2 implements Utilities.Callback {
         Object obj5 = this.c;
         switch (b) {
             case 0:
-                ((GramWalletTonConnect) obj5).lambda$decide$53((GramWalletTonConnect.Pending) obj4, (w92) obj3, this.b, (GramWallet.SecretPhrase) obj2, (byte[]) obj);
+                GramWalletTonConnect.p((GramWalletTonConnect) obj5, (GramWalletTonConnect.Pending) obj4, (w92) obj3, this.b, (GramWallet.SecretPhrase) obj2, (byte[]) obj);
                 break;
             default:
                 ((StarGiftSheet) obj5).lambda$startTONTransfer$195(this.b, (Browser.Progress) obj4, (Runnable) obj3, (DialogInterface) obj2, (Boolean) obj);
@@ -42,6 +43,7 @@ public final /* synthetic */ class ob2 implements Utilities.Callback {
     }
 
     public /* synthetic */ ob2(GramWalletTonConnect gramWalletTonConnect, GramWalletTonConnect.Pending pending, w92 w92Var, boolean z, GramWallet.SecretPhrase secretPhrase) {
+        this.a = 0;
         this.c = gramWalletTonConnect;
         this.d = pending;
         this.e = w92Var;

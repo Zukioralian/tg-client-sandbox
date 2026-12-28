@@ -25,10 +25,10 @@ public final /* synthetic */ class vv2 implements Utilities.Callback2 {
         LinkManager linkManager = this.b;
         switch (b) {
             case 0:
-                linkManager.lambda$handleSettings$12(str, (TL_account.Passkeys) obj, (TLRPC.TL_error) obj2);
+                LinkManager.a(linkManager, str, (TL_account.Passkeys) obj, (TLRPC.TL_error) obj2);
                 break;
             default:
-                linkManager.lambda$handleTc$30(str, (GramWalletTonConnect.ConnectRequest) obj, (String) obj2);
+                LinkManager.H(linkManager, str, (GramWalletTonConnect.ConnectRequest) obj, (String) obj2);
                 break;
         }
     }

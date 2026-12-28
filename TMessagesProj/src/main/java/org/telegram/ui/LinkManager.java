@@ -103,6 +103,60 @@ import org.telegram.messenger.R.string;
 import org.telegram.ui.Opexgram.vv2;
 
 public class LinkManager {
+    public static void f(LinkManager owner, String third) {
+        if ("disable".equalsIgnoreCase(third))
+            owner.scrollTo("disablePasscodeRow");
+        if ("change".equalsIgnoreCase(third))
+            owner.scrollTo("changePasscodeRow");
+        if ("auto-lock".equalsIgnoreCase(third))
+            owner.scrollTo("autoLockRow");
+        if ("fingerprint".equalsIgnoreCase(third))
+            owner.scrollTo("fingerprintRow");
+    }
+
+    public static void e(LinkManager owner, String third) {
+        if ("disable".equalsIgnoreCase(third))
+            owner.scrollTo("turnPasswordOffRow");
+        if ("change".equalsIgnoreCase(third))
+            owner.scrollTo("changePasswordRow");
+        if ("change-email".equalsIgnoreCase(third))
+            owner.scrollTo("emailRow");
+    }
+
+    public static void a(LinkManager owner, String third, TL_account.Passkeys passkeys, TLRPC.TL_error error) {
+        owner.done();
+        if (passkeys == null) return;
+
+        owner.presentFragment(new PasskeysActivity(passkeys.passkeys));
+
+        if ("create".equalsIgnoreCase(third))
+            owner.scrollTo("addPasskeyRow");
+    }
+
+    public static void x(LinkManager owner, String target) {
+        if (owner.canOpenTonConnectTransaction()) owner.returnFromTonConnect(target);
+    }
+
+    public static void o(LinkManager owner, String target) {
+        owner.returnFromTonConnect(target);
+    }
+
+    public static void H(LinkManager owner, String returnTo, GramWalletTonConnect.ConnectRequest session, String error) {
+        owner.done();
+        if (session == null) {
+            BulletinFactory.showError(error == null ? LocaleController.getString(R.string.WalletTonConnectSessionResponseEmpty) : error);
+            return;
+        }
+        final BaseFragment fragment = LaunchActivity.getSafeLastFragment();
+        if (fragment == null || fragment.getContext() == null) return;
+        GramWalletTonConnect.showConnectSheet(
+            fragment.getContext(),
+            owner.currentAccount,
+            session,
+            fragment.getResourceProvider(),
+            new uv2(owner, returnTo, (byte) 1)
+        );
+    }
     public static void l(LinkManager owner, String dappClientId, String traceId, String returnTo, int attempt) {
         owner.requestTonConnectTransaction(dappClientId, traceId, returnTo, attempt + 1);
     }
@@ -816,16 +870,7 @@ public class LinkManager {
                 return true;
             }
             if (!TextUtils.isEmpty(third) && "passcode".equalsIgnoreCase(second)) {
-                final Runnable opened = () -> {
-                    if ("disable".equalsIgnoreCase(third))
-                        scrollTo("disablePasscodeRow");
-                    if ("change".equalsIgnoreCase(third))
-                        scrollTo("changePasscodeRow");
-                    if ("auto-lock".equalsIgnoreCase(third))
-                        scrollTo("autoLockRow");
-                    if ("fingerprint".equalsIgnoreCase(third))
-                        scrollTo("fingerprintRow");
-                };
+                final Runnable opened = new uv2(this, third, (byte) 0);
 
                 final BaseFragment f = PasscodeActivity.determineOpenFragment();
                 presentFragment(f);
@@ -849,14 +894,7 @@ public class LinkManager {
                     if (!TwoStepVerificationActivity.canHandleCurrentPassword(password, false)) {
                         AlertsCreator.showUpdateAppAlert(activity, getString(R.string.UpdateAppAlert), true);
                     }
-                    final Runnable opened = () -> {
-                        if ("disable".equalsIgnoreCase(third))
-                            scrollTo("turnPasswordOffRow");
-                        if ("change".equalsIgnoreCase(third))
-                            scrollTo("changePasswordRow");
-                        if ("change-email".equalsIgnoreCase(third))
-                            scrollTo("emailRow");
-                    };
+                    final Runnable opened = new uv2(this, third, (byte) 2);
                     if (password.has_password) {
                         final TwoStepVerificationActivity fragment = new TwoStepVerificationActivity();
                         fragment.setPassword(password);
@@ -878,15 +916,7 @@ public class LinkManager {
             }
             if (!TextUtils.isEmpty(third) && "passkey".equalsIgnoreCase(second) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 init();
-                setRequestId(getConnectionsManager().sendRequestTyped(new TL_account.getPasskeys(), AndroidUtilities::runOnUIThread, (passkeys, error) -> {
-                    done();
-                    if (passkeys == null) return;
-
-                    presentFragment(new PasskeysActivity(passkeys.passkeys));
-
-                    if ("create".equalsIgnoreCase(third))
-                        scrollTo("addPasskeyRow");
-                }));
+                setRequestId(getConnectionsManager().sendRequestTyped(new TL_account.getPasskeys(), AndroidUtilities::runOnUIThread, new vv2(this, third, (byte) 0)));
                 return true;
             }
             if (!TextUtils.isEmpty(third) && "auto-delete".equalsIgnoreCase(second) && getUserConfig().getGlobalTTl() >= 0) {
@@ -1715,9 +1745,7 @@ public class LinkManager {
                         if (fragment == null || fragment.getContext() == null) break;
                         done();
                         GramWalletTonConnect.openTransactionRequest(activity, currentAccount, item.session_id,
-                                item.msg_id, fragment.getResourceProvider(), () -> {
-                                    if (canOpenTonConnectTransaction()) returnFromTonConnect(returnTo);
-                                });
+                                item.msg_id, fragment.getResourceProvider(), new uv2(this, returnTo, (byte) 3));
                         return;
                     }
                 }
@@ -1773,22 +1801,7 @@ public class LinkManager {
             init();
             final GramWallet wallet = GramWallet.getInstance(currentAccount);
             wallet.whenReady(() -> {
-                wallet.tonConnect.createSession(dappClientId, manifestUrl, requestJson, traceId, embeddedRequest, (session, error) -> {
-                    done();
-                    if (session == null) {
-                        BulletinFactory.showError(error == null ? LocaleController.getString(R.string.WalletTonConnectSessionResponseEmpty) : error);
-                        return;
-                    }
-                    final BaseFragment fragment = LaunchActivity.getSafeLastFragment();
-                    if (fragment == null || fragment.getContext() == null) return;
-                    GramWalletTonConnect.showConnectSheet(
-                        fragment.getContext(),
-                        currentAccount,
-                        session,
-                        fragment.getResourceProvider(),
-                        () -> returnFromTonConnect(returnTo)
-                    );
-                });
+                wallet.tonConnect.createSession(dappClientId, manifestUrl, requestJson, traceId, embeddedRequest, new vv2(this, returnTo, (byte) 1));
             });
         }
 

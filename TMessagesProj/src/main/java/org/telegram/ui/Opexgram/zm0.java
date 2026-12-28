@@ -16,7 +16,7 @@ import org.telegram.ui.iv.ChatAttachAlertRichLayout;
 
 /* loaded from: classes4.dex */
 public final /* synthetic */ class zm0 implements Utilities.Callback2 {
-    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ byte a;
     public final /* synthetic */ boolean[] b;
     public final /* synthetic */ ButtonWithCounterView c;
     public final /* synthetic */ boolean d;
@@ -28,6 +28,7 @@ public final /* synthetic */ class zm0 implements Utilities.Callback2 {
     public final /* synthetic */ KeyEvent.Callback j;
 
     public /* synthetic */ zm0(String str, String[] strArr, ImageView imageView, Theme.ResourcesProvider resourcesProvider, boolean z, int[] iArr, ButtonWithCounterView buttonWithCounterView, HorizontalScrollView horizontalScrollView, boolean[] zArr) {
+        this.a = 0;
         this.f = str;
         this.g = strArr;
         this.h = imageView;
@@ -52,12 +53,13 @@ public final /* synthetic */ class zm0 implements Utilities.Callback2 {
                 ChatAttachAlertRichLayout.lambda$showEditLatexSheet$33((String) obj6, (String[]) obj5, (ImageView) obj4, this.e, this.d, (int[]) obj3, this.c, (HorizontalScrollView) callback, this.b, (Bitmap) obj, (Boolean) obj2);
                 break;
             default:
-                GramWalletTonConnect.lambda$showTransactionSheet$94(this.b, (GramWalletTonConnect.Pending) obj6, (boolean[]) obj5, this.c, this.d, (GramWallet) obj4, (TextView) obj3, (NavBottomSheet) callback, this.e, (TL_wallet.walletTransaction) obj, (String) obj2);
+                GramWalletTonConnect.w(this.b, (GramWalletTonConnect.Pending) obj6, (boolean[]) obj5, this.c, this.d, (GramWallet) obj4, (TextView) obj3, (NavBottomSheet) callback, this.e, (TL_wallet.walletTransaction) obj, (String) obj2);
                 break;
         }
     }
 
     public /* synthetic */ zm0(boolean[] zArr, GramWalletTonConnect.Pending pending, boolean[] zArr2, ButtonWithCounterView buttonWithCounterView, boolean z, GramWallet gramWallet, TextView textView, NavBottomSheet navBottomSheet, Theme.ResourcesProvider resourcesProvider) {
+        this.a = 1;
         this.b = zArr;
         this.f = pending;
         this.g = zArr2;

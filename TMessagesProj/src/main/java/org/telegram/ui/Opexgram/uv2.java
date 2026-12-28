@@ -21,16 +21,16 @@ public final /* synthetic */ class uv2 implements Runnable {
         LinkManager linkManager = this.b;
         switch (b) {
             case 0:
-                linkManager.lambda$handleSettings$8(str);
+                LinkManager.f(linkManager, str);
                 break;
             case 1:
-                linkManager.lambda$handleTc$29(str);
+                LinkManager.o(linkManager, str);
                 break;
             case 2:
-                linkManager.lambda$handleSettings$9(str);
+                LinkManager.e(linkManager, str);
                 break;
             default:
-                linkManager.lambda$requestTonConnectTransaction$26(str);
+                LinkManager.x(linkManager, str);
                 break;
         }
     }

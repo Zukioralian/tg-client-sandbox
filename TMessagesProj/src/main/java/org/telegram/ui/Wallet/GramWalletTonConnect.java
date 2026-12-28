@@ -119,6 +119,161 @@ import org.telegram.ui.Opexgram.va2;
 import java.util.Collection;
 
 public class GramWalletTonConnect {
+    public static void S(GramWalletTonConnect owner, Utilities.Callback<String> finishPhrase, SecretPhrase secretPhrase,
+            TL_wallet.tonConnectSession session, String address, byte[] publicKey, ConnectRequest context,
+            TL_wallet.tonConnectChallenge challenge, TLRPC.TL_error registerError) {
+        if (registerError != null || challenge == null) {
+            finishPhrase.run(rpc("registerKey", registerError));
+            return;
+        }
+        Utilities.globalQueue.postRunnable(() -> {
+            final Prepared prepared;
+            try {
+                prepared = prepareConnect(secretPhrase, session, address, publicKey,
+                        context.json, context.manifestUrl, context.embedded, challenge, owner.connections.getCurrentTime());
+            } catch (Exception e) {
+                String failure = exception("prepare connect challenge", e);
+                AndroidUtilities.runOnUIThread(() -> finishPhrase.run(failure));
+                return;
+            }
+            AndroidUtilities.runOnUIThread(() -> {
+                if (!owner.canSubmit(context, session, address, publicKey)) {
+                    Arrays.fill(prepared.challengeAnswer, (byte) 0);
+                    finishPhrase.run("Wallet or TON Connect session changed. Open the request again.");
+                    return;
+                }
+                TL_wallet.tonConnectSubmitConnectResult submit = new TL_wallet.tonConnectSubmitConnectResult();
+                submit.session_id = session.id;
+                submit.challenge_answer = prepared.challengeAnswer;
+                submit.body = prepared.body;
+                submit.trace_id = context.traceId;
+                owner.connections.sendRequestTyped(submit, AndroidUtilities::runOnUIThread, (result, submitError) -> {
+                    Arrays.fill(prepared.challengeAnswer, (byte) 0);
+                    finishPhrase.run(submitError == null && result instanceof TLRPC.TL_boolTrue ? null : rpc("submitConnectResult", submitError));
+                    owner.requestSessions();
+                });
+            });
+        });
+    }
+
+    public static void B0(GramWalletTonConnect owner, Utilities.Callback2<TL_wallet.inputTonConnectOauthSession, String> whenDone,
+            TL_wallet.tonConnectSession session, String address, byte[] publicKey, JSONArray items,
+            TLRPC.TL_urlAuthResultRequest auth, SecretPhrase borrowed, String error) {
+        if (error != null || borrowed == null) {
+            whenDone.run(null, error == null ? "Recovery phrase is unavailable" : error);
+            return;
+        }
+        final SecretPhrase phrase = borrowed.copy();
+        final Utilities.Callback2<TL_wallet.inputTonConnectOauthSession, String> finish = (result, failure) -> {
+            phrase.close();
+            AndroidUtilities.runOnUIThread(() -> y(whenDone, result, failure));
+        };
+        Utilities.globalQueue.postRunnable(() -> {
+            final Prepared identity;
+            try {
+                identity = prepareConnect(phrase, session, address, publicKey, items, auth.domain,
+                        null, null, owner.connections.getCurrentTime());
+            } catch (Exception e) {
+                finish.run(null, exception("prepare OAuth identity", e));
+                return;
+            }
+            AndroidUtilities.runOnUIThread(() -> {
+                if (!TextUtils.equals(address, owner.wallet.getAddress()) || !Arrays.equals(publicKey, owner.wallet.getPublicKey())
+                        || session.client_id != null && !identity.clientId.equalsIgnoreCase(session.client_id)) {
+                    finish.run(null, "Wallet or TON Connect session changed. Open the request again.");
+                    return;
+                }
+                TL_wallet.tonConnectRegisterKey register = new TL_wallet.tonConnectRegisterKey();
+                register.session_id = session.id;
+                register.client_id = identity.clientId;
+                owner.connections.sendRequestTyped(register, AndroidUtilities::runOnUIThread, (challenge, registerError) -> {
+                    if (registerError != null || challenge == null) {
+                        finish.run(null, rpc("registerKey", registerError));
+                        return;
+                    }
+                    Utilities.globalQueue.postRunnable(() -> {
+                        final Prepared prepared;
+                        try {
+                            prepared = prepareConnect(phrase, session, address, publicKey, items, auth.domain,
+                                    null, challenge, owner.connections.getCurrentTime());
+                        } catch (Exception e) {
+                            finish.run(null, exception("prepare OAuth connect", e));
+                            return;
+                        }
+                        AndroidUtilities.runOnUIThread(() -> {
+                            if (!TextUtils.equals(address, owner.wallet.getAddress()) || !Arrays.equals(publicKey, owner.wallet.getPublicKey())) {
+                                Arrays.fill(prepared.challengeAnswer, (byte) 0);
+                                finish.run(null, "Wallet changed. Open the request again.");
+                                return;
+                            }
+                            TL_wallet.inputTonConnectOauthSession result = new TL_wallet.inputTonConnectOauthSession();
+                            result.session_id = session.id;
+                            result.challenge_answer = prepared.challengeAnswer;
+                            result.body = prepared.body;
+                            result.proof = prepared.proof;
+                            finish.run(result, null);
+                        });
+                    });
+                });
+            });
+        });
+    }
+
+    public static void p(GramWalletTonConnect owner, Pending request, w92 finishPhrase, boolean declined, SecretPhrase phrase, byte[] answer) {
+        owner.claimPendingRequest(request, finishPhrase, declined, phrase, answer);
+    }
+
+    private void claimPendingRequest(Pending request, Utilities.Callback<String> finishPhrase, boolean declined, SecretPhrase phrase, byte[] answer) {
+        if (expired(request) || !sameWallet(request)) {
+            if (answer != null) Arrays.fill(answer, (byte) 0);
+            finishPhrase.run("Request expired or wallet changed"); return;
+        }
+        TL_wallet.tonConnectClaimRequest rpc = new TL_wallet.tonConnectClaimRequest();
+        rpc.session_id = request.session.id;
+        rpc.msg_id = request.messageId;
+        rpc.app_request_id = request.appRequestId;
+        rpc.declined = declined;
+        rpc.challenge_answer = answer;
+        connections.sendRequestTyped(rpc, AndroidUtilities::runOnUIThread, (claimed, claimError) -> {
+            if (answer != null) Arrays.fill(answer, (byte) 0);
+            if (claimError != null || !(claimed instanceof TLRPC.TL_boolTrue)) {
+                if (claimError != null && ("TONCONNECT_REQUEST_ALREADY_CLAIMED".equals(claimError.text)
+                        || "TONCONNECT_REQUEST_EXPIRED".equals(claimError.text) || "TONCONNECT_REQUEST_NOT_FOUND".equals(claimError.text))) request.processed = true;
+                finishPhrase.run(rpc("claimRequest", claimError)); return;
+            }
+            request.claimed = true;
+            if (declined || request.errorCode >= 0) {
+                respond(request, phrase, null, declined ? 300 : request.errorCode, declined ? "User declined the request" : request.errorMessage, finishPhrase);
+            } else if ("disconnect".equals(request.method)) {
+                respond(request, phrase, new JSONObject(), -1, null, finishPhrase);
+            } else if ("signData".equals(request.method)) {
+                signData(request, phrase, finishPhrase);
+            } else if ("signMessage".equals(request.method)) {
+                signMessage(request, phrase, finishPhrase);
+            } else {
+                sendTransaction(request, phrase, finishPhrase);
+            }
+        });
+    }
+
+    public static void w(boolean[] dismissed, Pending request, boolean[] previewReady, ButtonWithCounterView confirm,
+            boolean signMessage, GramWallet wallet, TextView status, NavBottomSheet sheet, Theme.ResourcesProvider resourcesProvider,
+            TL_wallet.walletTransaction preview, String error) {
+        if (dismissed[0] || request.isBusy() || request.isProcessed()) return;
+        previewReady[0] = request.previewReady;
+        confirm.setEnabled(previewReady[0]);
+        if (previewReady[0] && !signMessage) {
+            CharSequence amount = GramWallet.formatGramCapital(preview.fee, true);
+            CharSequence currency = wallet.formatCurrency(preview.fee, true);
+            status.setText(TextUtils.isEmpty(currency)
+                    ? LocaleController.formatSpannable(R.string.WalletFeeAmount, amount)
+                    : LocaleController.formatSpannable(R.string.WalletFeeAmountWithCurrency, amount, currency));
+        } else if (!previewReady[0]) {
+            String failure = error != null ? error : LocaleController.getString(R.string.WalletTransactionSimulationFailed);
+            if (error == null) log("preview", failure);
+            BulletinFactory.showError(failure, sheet.topBulletinContainer, resourcesProvider);
+        }
+    }
     public static void y(Utilities.Callback2 callback, TL_wallet.inputTonConnectOauthSession session, String error) {
         callback.run(session, error);
     }
@@ -460,40 +615,8 @@ public class GramWalletTonConnect {
                         TL_wallet.tonConnectRegisterKey register = new TL_wallet.tonConnectRegisterKey();
                         register.session_id = session.id;
                         register.client_id = identity.clientId;
-                        connections.sendRequestTyped(register, AndroidUtilities::runOnUIThread, (challenge, registerError) -> {
-                            if (registerError != null || challenge == null) {
-                                finishPhrase.run(rpc("registerKey", registerError));
-                                return;
-                            }
-                            Utilities.globalQueue.postRunnable(() -> {
-                                final Prepared prepared;
-                                try {
-                                    prepared = prepareConnect(secretPhrase, session, address, publicKey,
-                                            context.json, context.manifestUrl, context.embedded, challenge, connections.getCurrentTime());
-                                } catch (Exception e) {
-                                    String failure = exception("prepare connect challenge", e);
-                                    AndroidUtilities.runOnUIThread(() -> finishPhrase.run(failure));
-                                    return;
-                                }
-                                AndroidUtilities.runOnUIThread(() -> {
-                                    if (!canSubmit(context, session, address, publicKey)) {
-                                        Arrays.fill(prepared.challengeAnswer, (byte) 0);
-                                        finishPhrase.run("Wallet or TON Connect session changed. Open the request again.");
-                                        return;
-                                    }
-                                    TL_wallet.tonConnectSubmitConnectResult submit = new TL_wallet.tonConnectSubmitConnectResult();
-                                    submit.session_id = session.id;
-                                    submit.challenge_answer = prepared.challengeAnswer;
-                                    submit.body = prepared.body;
-                                    submit.trace_id = context.traceId;
-                                    connections.sendRequestTyped(submit, AndroidUtilities::runOnUIThread, (result, submitError) -> {
-                                        Arrays.fill(prepared.challengeAnswer, (byte) 0);
-                                        finishPhrase.run(submitError == null && result instanceof TLRPC.TL_boolTrue ? null : rpc("submitConnectResult", submitError));
-                                        requestSessions();
-                                    });
-                                });
-                            });
-                        });
+                        connections.sendRequestTyped(register, AndroidUtilities::runOnUIThread, (challenge, registerError) ->
+                                S(this, finishPhrase, secretPhrase, session, address, publicKey, context, challenge, registerError));
                     });
                 });
             });
@@ -533,66 +656,8 @@ public class GramWalletTonConnect {
                 whenDone.run(null, "Wallet or TON Connect session changed. Open the request again.");
                 return;
             }
-            wallet.getSecretPhrase(true, false, (borrowed, error) -> {
-                if (error != null || borrowed == null) {
-                    whenDone.run(null, error == null ? "Recovery phrase is unavailable" : error);
-                    return;
-                }
-                final SecretPhrase phrase = borrowed.copy();
-                final Utilities.Callback2<TL_wallet.inputTonConnectOauthSession, String> finish = (result, failure) -> {
-                    phrase.close();
-                    AndroidUtilities.runOnUIThread(() -> whenDone.run(result, failure));
-                };
-                Utilities.globalQueue.postRunnable(() -> {
-                    final Prepared identity;
-                    try {
-                        identity = prepareConnect(phrase, session, address, publicKey, items, auth.domain,
-                                null, null, connections.getCurrentTime());
-                    } catch (Exception e) {
-                        finish.run(null, exception("prepare OAuth identity", e));
-                        return;
-                    }
-                    AndroidUtilities.runOnUIThread(() -> {
-                        if (!TextUtils.equals(address, wallet.getAddress()) || !Arrays.equals(publicKey, wallet.getPublicKey())
-                                || session.client_id != null && !identity.clientId.equalsIgnoreCase(session.client_id)) {
-                            finish.run(null, "Wallet or TON Connect session changed. Open the request again.");
-                            return;
-                        }
-                        TL_wallet.tonConnectRegisterKey register = new TL_wallet.tonConnectRegisterKey();
-                        register.session_id = session.id;
-                        register.client_id = identity.clientId;
-                        connections.sendRequestTyped(register, AndroidUtilities::runOnUIThread, (challenge, registerError) -> {
-                            if (registerError != null || challenge == null) {
-                                finish.run(null, rpc("registerKey", registerError));
-                                return;
-                            }
-                            Utilities.globalQueue.postRunnable(() -> {
-                                final Prepared prepared;
-                                try {
-                                    prepared = prepareConnect(phrase, session, address, publicKey, items, auth.domain,
-                                            null, challenge, connections.getCurrentTime());
-                                } catch (Exception e) {
-                                    finish.run(null, exception("prepare OAuth connect", e));
-                                    return;
-                                }
-                                AndroidUtilities.runOnUIThread(() -> {
-                                    if (!TextUtils.equals(address, wallet.getAddress()) || !Arrays.equals(publicKey, wallet.getPublicKey())) {
-                                        Arrays.fill(prepared.challengeAnswer, (byte) 0);
-                                        finish.run(null, "Wallet changed. Open the request again.");
-                                        return;
-                                    }
-                                    TL_wallet.inputTonConnectOauthSession result = new TL_wallet.inputTonConnectOauthSession();
-                                    result.session_id = session.id;
-                                    result.challenge_answer = prepared.challengeAnswer;
-                                    result.body = prepared.body;
-                                    result.proof = prepared.proof;
-                                    finish.run(result, null);
-                                });
-                            });
-                        });
-                    });
-                });
-            });
+            wallet.getSecretPhrase(true, false, (borrowed, error) ->
+                    B0(this, whenDone, session, address, publicKey, items, auth, borrowed, error));
         });
     }
 
@@ -972,38 +1037,7 @@ public class GramWalletTonConnect {
                 sendTransaction(request, phrase, finishPhrase);
                 return;
             }
-            Utilities.Callback<byte[]> claim = answer -> {
-                if (expired(request) || !sameWallet(request)) {
-                    if (answer != null) Arrays.fill(answer, (byte) 0);
-                    finishPhrase.run("Request expired or wallet changed"); return;
-                }
-                TL_wallet.tonConnectClaimRequest rpc = new TL_wallet.tonConnectClaimRequest();
-                rpc.session_id = request.session.id;
-                rpc.msg_id = request.messageId;
-                rpc.app_request_id = request.appRequestId;
-                rpc.declined = declined;
-                rpc.challenge_answer = answer;
-                connections.sendRequestTyped(rpc, AndroidUtilities::runOnUIThread, (claimed, claimError) -> {
-                    if (answer != null) Arrays.fill(answer, (byte) 0);
-                    if (claimError != null || !(claimed instanceof TLRPC.TL_boolTrue)) {
-                        if (claimError != null && ("TONCONNECT_REQUEST_ALREADY_CLAIMED".equals(claimError.text)
-                                || "TONCONNECT_REQUEST_EXPIRED".equals(claimError.text) || "TONCONNECT_REQUEST_NOT_FOUND".equals(claimError.text))) request.processed = true;
-                        finishPhrase.run(rpc("claimRequest", claimError)); return;
-                    }
-                    request.claimed = true;
-                    if (declined || request.errorCode >= 0) {
-                        respond(request, phrase, null, declined ? 300 : request.errorCode, declined ? "User declined the request" : request.errorMessage, finishPhrase);
-                    } else if ("disconnect".equals(request.method)) {
-                        respond(request, phrase, new JSONObject(), -1, null, finishPhrase);
-                    } else if ("signData".equals(request.method)) {
-                        signData(request, phrase, finishPhrase);
-                    } else if ("signMessage".equals(request.method)) {
-                        signMessage(request, phrase, finishPhrase);
-                    } else {
-                        sendTransaction(request, phrase, finishPhrase);
-                    }
-                });
-            };
+            Utilities.Callback<byte[]> claim = answer -> claimPendingRequest(request, finishPhrase, declined, phrase, answer);
             if (request.session.closed) {
                 claim.run(null);
                 return;
@@ -1862,22 +1896,8 @@ public class GramWalletTonConnect {
         });
         sheet.show();
         AndroidUtilities.runOnUIThread(expiry, delay);
-        controller.preview(request, (preview, error) -> {
-            if (dismissed[0] || request.isBusy() || request.isProcessed()) return;
-            previewReady[0] = request.previewReady;
-            confirm.setEnabled(previewReady[0]);
-            if (previewReady[0] && !signMessage) {
-                CharSequence amount = GramWallet.formatGramCapital(preview.fee, true);
-                CharSequence currency = wallet.formatCurrency(preview.fee, true);
-                status.setText(TextUtils.isEmpty(currency)
-                        ? LocaleController.formatSpannable(R.string.WalletFeeAmount, amount)
-                        : LocaleController.formatSpannable(R.string.WalletFeeAmountWithCurrency, amount, currency));
-            } else if (!previewReady[0]) {
-                String failure = error != null ? error : LocaleController.getString(R.string.WalletTransactionSimulationFailed);
-                if (error == null) log("preview", failure);
-                BulletinFactory.showError(failure, sheet.topBulletinContainer, resourcesProvider);
-            }
-        });
+        controller.preview(request, (preview, error) -> w(dismissed, request, previewReady, confirm, signMessage,
+                wallet, status, sheet, resourcesProvider, preview, error));
         return sheet;
     }
 
