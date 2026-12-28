@@ -38,7 +38,7 @@ public final /* synthetic */ class rg1 implements Runnable {
                 ((MessagesStorage) obj2).lambda$loadPendingTasks$21(this.b, this.c, (TLRPC.InputPeer) obj, j);
                 break;
             default:
-                ((StarsController) obj2).lambda$stopPaidMessages$149((TLObject) obj, this.b, this.d, this.c);
+                StarsController.w1((StarsController) obj2, (TLObject) obj, this.b, this.d, this.c);
                 break;
         }
     }

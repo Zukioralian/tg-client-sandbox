@@ -19,7 +19,7 @@ public final /* synthetic */ class l26 implements Runnable {
         ProfileActivity profileActivity = this.b;
         switch (b) {
             case 0:
-                StarsController.lambda$buyStarGift$127(profileActivity);
+                StarsController.T1(profileActivity);
                 break;
             default:
                 profileActivity.lambda$onBlockContactClicked$57();

@@ -2459,58 +2459,7 @@ public class StarsController {
         final ArrayList<TLRPC.Chat> chats = new ArrayList<>();
         final ArrayList<TL_stars.StarGift> result = new ArrayList<>();
         final MessagesStorage storage = MessagesStorage.getInstance(currentAccount);
-        storage.getStorageQueue().postRunnable(() -> {
-            final SQLiteDatabase db = storage.getDatabase();
-            int hash = 0;
-            long time = 0;
-            SQLiteCursor cursor = null;
-            try {
-                cursor = db.queryFinalized("SELECT data, hash, time FROM star_gifts2 ORDER BY pos ASC");
-                while (cursor.next()) {
-                    final NativeByteBuffer data = cursor.byteBufferValue(0);
-                    if (data != null) {
-                        TL_stars.StarGift gift = TL_stars.StarGift.TLdeserialize(data, data.readInt32(false), false);
-                        if (gift != null) {
-                            result.add(gift);
-                        }
-                        data.reuse();
-                        hash = (int) cursor.longValue(1);
-                        time = cursor.longValue(2);
-                    }
-                }
-
-                final ArrayList<Long> usersToLoad = new ArrayList<>();
-                final ArrayList<Long> chatsToLoad = new ArrayList<>();
-                for (TL_stars.StarGift starGift : result) {
-                    if (starGift.released_by != null) {
-                        final long dialogId = DialogObject.getPeerDialogId(starGift.released_by);
-                        if (dialogId > 0) {
-                            usersToLoad.add(dialogId);
-                        } else if (dialogId < 0) {
-                            chatsToLoad.add(-dialogId);
-                        }
-                    }
-                }
-
-                if (!chatsToLoad.isEmpty()) {
-                    storage.getChatsInternal(TextUtils.join(",", chatsToLoad), chats);
-                }
-                if (!usersToLoad.isEmpty()) {
-                    storage.getUsersInternal(usersToLoad, users);
-                }
-            } catch (Exception e) {
-                FileLog.e(e);
-            } finally {
-                if (cursor != null) {
-                    cursor.dispose();
-                }
-            }
-            final int finalHash = hash;
-            final long finalTime = time;
-            AndroidUtilities.runOnUIThread(() -> {
-                whenDone.run(result, finalHash, finalTime, users, chats);
-            });
-        });
+        storage.getStorageQueue().postRunnable(() -> I0(storage, result, chats, users, whenDone));
     }
     private void saveStarGiftsCached(ArrayList<TL_stars.StarGift> gifts, int hash, long time) {
         final MessagesStorage storage = MessagesStorage.getInstance(currentAccount);
@@ -4750,7 +4699,11 @@ public class StarsController {
         return balance.asNano() >= amount.asNano();
     }
 
-        public /* synthetic */ void lambda$subscribeTo$74(boolean[] zArr, String str, TLRPC.ChatInvite chatInvite, boolean[] zArr2, Utilities.Callback2 callback2, Utilities.Callback callback) {
+    public static void N0(StarsController owner, boolean[] zArr, String str, TLRPC.ChatInvite chatInvite, boolean[] zArr2, Utilities.Callback2 callback2, Utilities.Callback callback) {
+        owner.dispatchSubscribeToN0(zArr, str, chatInvite, zArr2, callback2, callback);
+    }
+
+    private void dispatchSubscribeToN0(boolean[] zArr, String str, TLRPC.ChatInvite chatInvite, boolean[] zArr2, Utilities.Callback2 callback2, Utilities.Callback callback) {
         zArr[0] = true;
         payAfterConfirmed(str, chatInvite, new m16(zArr2, callback2, callback));
     }
@@ -4773,12 +4726,20 @@ public class StarsController {
         ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_payments_canPurchaseStore, new qz(n15Var, kwVar, callback2, activity, (TLRPC.InputStorePaymentPurpose) tL_inputStorePaymentStarsGift, list, (byte) 5));
     }
 
-        public /* synthetic */ void lambda$getStarGift$114(boolean[] zArr, NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr) {
+    public static void q0(StarsController owner, boolean[] zArr, NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr) {
+        owner.dispatchGetStarGiftq0(zArr, notificationCenterDelegateArr);
+    }
+
+    private void dispatchGetStarGiftq0(boolean[] zArr, NotificationCenter.NotificationCenterDelegate[] notificationCenterDelegateArr) {
         zArr[0] = true;
         NotificationCenter.getInstance(this.currentAccount).removeObserver(notificationCenterDelegateArr[0], NotificationCenter.starGiftsLoaded);
     }
 
-        public /* synthetic */ void lambda$payAfterConfirmed$83(TLObject tLObject, MessageObject messageObject, TLRPC.InputInvoice inputInvoice, Utilities.Callback callback, BulletinFactory bulletinFactory, TLRPC.TL_error tL_error) {
+    public static void o1(StarsController owner, TLObject tLObject, MessageObject messageObject, TLRPC.InputInvoice inputInvoice, Utilities.Callback callback, BulletinFactory bulletinFactory, TLRPC.TL_error tL_error) {
+        owner.dispatchPayAfterConfirmedo1(tLObject, messageObject, inputInvoice, callback, bulletinFactory, tL_error);
+    }
+
+    private void dispatchPayAfterConfirmedo1(TLObject tLObject, MessageObject messageObject, TLRPC.InputInvoice inputInvoice, Utilities.Callback callback, BulletinFactory bulletinFactory, TLRPC.TL_error tL_error) {
         if (tLObject instanceof TLRPC.TL_payments_paymentFormStars) {
             payAfterConfirmed(messageObject, inputInvoice, (TLRPC.TL_payments_paymentFormStars) tLObject, callback);
             return;
@@ -4789,7 +4750,11 @@ public class StarsController {
         x93.u(R.string.UnknownErrorCode, new Object[]{tL_error != null ? tL_error.text : "FAILED_GETTING_FORM"}, bulletinFactory, R.raw.error);
     }
 
-        public /* synthetic */ void lambda$subscribeTo$78(boolean[] zArr, Utilities.Callback2 callback2) {
+    public static void A0(StarsController owner, boolean[] zArr, Utilities.Callback2 callback2) {
+        owner.dispatchSubscribeToA0(zArr, callback2);
+    }
+
+    private void dispatchSubscribeToA0(boolean[] zArr, Utilities.Callback2 callback2) {
         this.paymentFormOpened = false;
         if (zArr[0] || callback2 == null) {
             return;
@@ -4798,11 +4763,19 @@ public class StarsController {
         zArr[0] = true;
     }
 
-        public /* synthetic */ void lambda$updateMediaPrice$93(TLObject tLObject) {
+    public static void j1(StarsController owner, TLObject tLObject) {
+        owner.dispatchUpdateMediaPricej1(tLObject);
+    }
+
+    private void dispatchUpdateMediaPricej1(TLObject tLObject) {
         MessagesController.getInstance(this.currentAccount).lambda$processUpdates$396((TLRPC.Updates) tLObject, false);
     }
 
-        public /* synthetic */ void lambda$getBalance$0(TLObject tLObject, Runnable runnable) {
+    public static void K0(StarsController owner, TLObject tLObject, Runnable runnable) {
+        owner.dispatchGetBalanceK0(tLObject, runnable);
+    }
+
+    private void dispatchGetBalanceK0(TLObject tLObject, Runnable runnable) {
         boolean z;
         boolean z2;
         boolean z3 = !this.balanceLoaded;
@@ -4872,7 +4845,11 @@ public class StarsController {
         }
     }
 
-        public /* synthetic */ void lambda$loadTransactions$17(int i, TLObject tLObject) {
+    public static void M0(StarsController owner, int i, TLObject tLObject) {
+        owner.dispatchLoadTransactionsM0(i, tLObject);
+    }
+
+    private void dispatchLoadTransactionsM0(int i, TLObject tLObject) {
         this.loading[i] = false;
         if (tLObject instanceof TL_stars.StarsStatus) {
             TL_stars.StarsStatus starsStatus = (TL_stars.StarsStatus) tLObject;
@@ -4889,7 +4866,11 @@ public class StarsController {
         }
     }
 
-        public /* synthetic */ void lambda$loadStarGifts$103(ArrayList arrayList, Integer num, Long l, ArrayList arrayList2, ArrayList arrayList3) {
+    public static void m(StarsController owner, ArrayList arrayList, Integer num, Long l, ArrayList arrayList2, ArrayList arrayList3) {
+        owner.dispatchLoadStarGiftsm(arrayList, num, l, arrayList2, arrayList3);
+    }
+
+    private void dispatchLoadStarGiftsm(ArrayList arrayList, Integer num, Long l, ArrayList arrayList2, ArrayList arrayList3) {
         MessagesController.getInstance(this.currentAccount).putUsers(arrayList2, true);
         MessagesController.getInstance(this.currentAccount).putChats(arrayList3, true);
         this.giftsCacheLoaded = true;
@@ -4908,7 +4889,11 @@ public class StarsController {
         loadStarGifts();
     }
 
-        public /* synthetic */ void lambda$getResellingGiftForm$135(TLObject tLObject, TLRPC.TL_error tL_error, Utilities.Callback callback) {
+    public static void n1(Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error, StarsController owner) {
+        owner.dispatchGetResellingGiftFormn1(tLObject, tL_error, callback);
+    }
+
+    private void dispatchGetResellingGiftFormn1(TLObject tLObject, TLRPC.TL_error tL_error, Utilities.Callback callback) {
         if (tLObject instanceof TLRPC.TL_payments_paymentFormStarGift) {
             callback.run((TLRPC.TL_payments_paymentFormStarGift) tLObject);
         } else {
@@ -4917,7 +4902,11 @@ public class StarsController {
         }
     }
 
-        public /* synthetic */ void lambda$openPaymentForm$72(boolean[] zArr, Utilities.Callback callback) {
+    public static void h1(StarsController owner, boolean[] zArr, Utilities.Callback callback) {
+        owner.dispatchOpenPaymentFormh1(zArr, callback);
+    }
+
+    private void dispatchOpenPaymentFormh1(boolean[] zArr, Utilities.Callback callback) {
         this.paymentFormOpened = false;
         if (zArr[0] || callback == null) {
             return;
@@ -4926,7 +4915,11 @@ public class StarsController {
         zArr[0] = true;
     }
 
-        public /* synthetic */ void lambda$beforeSendingFinalRequest$153(HashSet hashSet, Runnable runnable) {
+    public static void p0(StarsController owner, HashSet hashSet, Runnable runnable) {
+        owner.dispatchBeforeSendingFinalRequestp0(hashSet, runnable);
+    }
+
+    private void dispatchBeforeSendingFinalRequestp0(HashSet hashSet, Runnable runnable) {
         Iterator it = hashSet.iterator();
         while (it.hasNext()) {
             Integer num = (Integer) it.next();
@@ -4938,7 +4931,7 @@ public class StarsController {
     }
 
 
-    public static void lambda$buy$35(List list, Utilities.Callback2 callback2, TLRPC.TL_inputStorePaymentStarsTopup tL_inputStorePaymentStarsTopup, TL_stars.TL_starsTopupOption tL_starsTopupOption, Activity activity) {
+    public static void G(List list, Utilities.Callback2 callback2, TLRPC.TL_inputStorePaymentStarsTopup tL_inputStorePaymentStarsTopup, TL_stars.TL_starsTopupOption tL_starsTopupOption, Activity activity) {
         if (list.isEmpty()) {
             FileLog.d("StarsController.buy queryProductDetails done: no products");
             AndroidUtilities.runOnUIThread(new b70(callback2, (byte) 13));
@@ -4968,26 +4961,80 @@ public class StarsController {
 
 
 public static void X(org.telegram.ui.Stars.StarsController p0, boolean p1, int p2) {
-        p0.lambda$beforeSendingMessage$152(p1, p2);
+        p0.dispatchBeforeSendingMessageX(p1, p2);
     }
 
 
-    public static /* synthetic */ void lambda$getStarGiftsCached$109(org.telegram.messenger.MessagesStorage r14, java.util.ArrayList r15, java.util.ArrayList r16, java.util.ArrayList r17, org.telegram.messenger.Utilities.Callback5 r18) {
-        /*
-            Method dump skipped, instructions count: 218
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.ui.Stars.StarsController.lambda$getStarGiftsCached$109(org.telegram.messenger.MessagesStorage, java.util.ArrayList, java.util.ArrayList, java.util.ArrayList, org.telegram.messenger.Utilities$Callback5):void");
+    public static void I0(MessagesStorage storage, ArrayList<TL_stars.StarGift> result, ArrayList<TLRPC.Chat> chats, ArrayList<TLRPC.User> users, Utilities.Callback5<ArrayList<TL_stars.StarGift>, Integer, Long, ArrayList<TLRPC.User>, ArrayList<TLRPC.Chat>> whenDone) {
+        final SQLiteDatabase db = storage.getDatabase();
+        int hash = 0;
+        long time = 0;
+        SQLiteCursor cursor = null;
+        try {
+            cursor = db.queryFinalized("SELECT data, hash, time FROM star_gifts2 ORDER BY pos ASC");
+            while (cursor.next()) {
+                final NativeByteBuffer data = cursor.byteBufferValue(0);
+                if (data != null) {
+                    TL_stars.StarGift gift = TL_stars.StarGift.TLdeserialize(data, data.readInt32(false), false);
+                    if (gift != null) {
+                        result.add(gift);
+                    }
+                    data.reuse();
+                    hash = (int) cursor.longValue(1);
+                    time = cursor.longValue(2);
+                }
+            }
+
+            final ArrayList<Long> usersToLoad = new ArrayList<>();
+            final ArrayList<Long> chatsToLoad = new ArrayList<>();
+            for (int i = 0, size = result.size(); i < size; i++) {
+                TL_stars.StarGift starGift = result.get(i);
+                if (starGift.released_by != null) {
+                    final long dialogId = DialogObject.getPeerDialogId(starGift.released_by);
+                    if (dialogId > 0) {
+                        usersToLoad.add(dialogId);
+                    } else if (dialogId < 0) {
+                        chatsToLoad.add(-dialogId);
+                    }
+                }
+            }
+
+            if (!chatsToLoad.isEmpty()) {
+                storage.getChatsInternal(TextUtils.join(",", chatsToLoad), chats);
+            }
+            if (!usersToLoad.isEmpty()) {
+                storage.getUsersInternal(usersToLoad, users);
+            }
+        } catch (Exception e) {
+            FileLog.e(e);
+        } finally {
+            if (cursor != null) {
+                cursor.dispose();
+            }
+        }
+        final int finalHash = hash;
+        final long finalTime = time;
+        AndroidUtilities.runOnUIThread(() -> {
+            whenDone.run(result, finalHash, finalTime, users, chats);
+        });
     }
 
 
-    public /* synthetic */ void lambda$payAfterConfirmed$89(boolean[] zArr, String str, TLRPC.ChatInvite chatInvite, Utilities.Callback2 callback2) {
+    public static void P0(StarsController owner, boolean[] zArr, String str, TLRPC.ChatInvite chatInvite, Utilities.Callback2 callback2) {
+        owner.dispatchPayAfterConfirmedP0(zArr, str, chatInvite, callback2);
+    }
+
+    private void dispatchPayAfterConfirmedP0(boolean[] zArr, String str, TLRPC.ChatInvite chatInvite, Utilities.Callback2 callback2) {
         zArr[0] = true;
         payAfterConfirmed(str, chatInvite, new n7(callback2, (byte) 5));
     }
 
 
-    public /* synthetic */ void lambda$getUserStarGift$145(AlertDialog alertDialog, TLObject tLObject, TL_stars.InputSavedStarGift inputSavedStarGift, Utilities.Callback callback) {
+    public static void w(StarsController owner, AlertDialog alertDialog, TLObject tLObject, TL_stars.InputSavedStarGift inputSavedStarGift, Utilities.Callback callback) {
+        owner.dispatchGetUserStarGiftw(alertDialog, tLObject, inputSavedStarGift, callback);
+    }
+
+    private void dispatchGetUserStarGiftw(AlertDialog alertDialog, TLObject tLObject, TL_stars.InputSavedStarGift inputSavedStarGift, Utilities.Callback callback) {
         TL_stars.SavedStarGift savedStarGift;
         alertDialog.dismiss();
         if (tLObject instanceof TL_stars.TL_payments_savedStarGifts) {
@@ -5016,7 +5063,7 @@ public static void X(org.telegram.ui.Stars.StarsController p0, boolean p1, int p
     }
 
 
-    public /* synthetic */ void lambda$beforeSendingMessage$152(boolean z, int i) {
+    private void dispatchBeforeSendingMessageX(boolean z, int i) {
         if (z) {
             this.sendingPaidMessagesIds.remove(Integer.valueOf(i));
             Runnable remove = this.postponedPaidMessages.remove(Integer.valueOf(i));
@@ -5027,32 +5074,40 @@ public static void X(org.telegram.ui.Stars.StarsController p0, boolean p1, int p
     }
 
 
-    public /* synthetic */ void lambda$getUserStarGift$146(AlertDialog alertDialog, TL_stars.InputSavedStarGift inputSavedStarGift, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static void y1(StarsController owner, AlertDialog alertDialog, TL_stars.InputSavedStarGift inputSavedStarGift, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        owner.dispatchGetUserStarGifty1(alertDialog, inputSavedStarGift, callback, tLObject, tL_error);
+    }
+
+    private void dispatchGetUserStarGifty1(AlertDialog alertDialog, TL_stars.InputSavedStarGift inputSavedStarGift, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new v65(this, alertDialog, tLObject, inputSavedStarGift, callback, (byte) 12));
     }
 
 
-    public /* synthetic */ void lambda$pay$64(MessageObject messageObject, TLRPC.TL_inputInvoiceMessage tL_inputInvoiceMessage, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static void W(StarsController owner, MessageObject messageObject, TLRPC.TL_inputInvoiceMessage tL_inputInvoiceMessage, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        owner.dispatchPayW(messageObject, tL_inputInvoiceMessage, runnable, tLObject, tL_error);
+    }
+
+    private void dispatchPayW(MessageObject messageObject, TLRPC.TL_inputInvoiceMessage tL_inputInvoiceMessage, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new s16((Object) this, (Object) tLObject, (Object) messageObject, (Object) tL_inputInvoiceMessage, (Object) runnable, (Object) tL_error, (byte) 3));
     }
 
 
 public static void D(org.telegram.ui.Stars.StarsController p0, org.telegram.tgnet.TLObject p1, org.telegram.messenger.MessageObject p2, long p3, java.lang.Runnable p4) {
-        p0.lambda$updateMediaPrice$94(p1, p2, p3, p4);
+        p0.dispatchUpdateMediaPriceD(p1, p2, p3, p4);
     }
 
 
 public static void h(org.telegram.ui.Stars.StarsController p0, org.telegram.messenger.Utilities.Callback2 p1, long p2, java.lang.Object p3, org.telegram.tgnet.TLRPC.TL_textWithEntities p4) {
-        p0.lambda$buyPremiumGift$115(p1, p2, p3, p4);
+        p0.dispatchBuyPremiumGifth(p1, p2, p3, p4);
     }
 
 
 public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.TL_stars.StarGift p1, android.text.SpannableStringBuilder p2, long p3, java.lang.String p4) {
-        org.telegram.ui.Stars.StarsController.lambda$buyStarGift$128(p0, p1, p2, p3, p4);
+        org.telegram.ui.Stars.StarsController.dispatchBuyStarGifte1(p0, p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$updateMediaPrice$94(TLObject tLObject, MessageObject messageObject, long j, Runnable runnable) {
+    private void dispatchUpdateMediaPriceD(TLObject tLObject, MessageObject messageObject, long j, Runnable runnable) {
         if (!(tLObject instanceof TLRPC.TL_messages_messages)) {
             runnable.run();
             return;
@@ -5069,7 +5124,7 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
     }
 
 
-    public /* synthetic */ void lambda$buyPremiumGift$115(Utilities.Callback2 callback2, long j, Object obj, TLRPC.TL_textWithEntities tL_textWithEntities) {
+    private void dispatchBuyPremiumGifth(Utilities.Callback2 callback2, long j, Object obj, TLRPC.TL_textWithEntities tL_textWithEntities) {
         if (balanceAvailable()) {
             buyPremiumGift(j, obj, tL_textWithEntities, callback2);
             return;
@@ -5081,7 +5136,7 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
     }
 
 
-    public static /* synthetic */ void lambda$buyStarGift$128(ProfileActivity profileActivity, TL_stars.StarGift starGift, CharSequence charSequence, long j, String str) {
+    private static void dispatchBuyStarGifte1(ProfileActivity profileActivity, TL_stars.StarGift starGift, CharSequence charSequence, long j, String str) {
         AndroidUtilities.runOnUIThread(new l26(profileActivity, (byte) 0), 200L);
         BulletinFactory of = BulletinFactory.of(profileActivity);
         TLRPC.Document document = starGift.sticker;
@@ -5093,12 +5148,16 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
     }
 
 
-    public /* synthetic */ void lambda$updateMediaPrice$95(MessageObject messageObject, long j, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static void B0(StarsController owner, MessageObject messageObject, long j, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
+        owner.dispatchUpdateMediaPriceB0(messageObject, j, runnable, tLObject, tL_error);
+    }
+
+    private void dispatchUpdateMediaPriceB0(MessageObject messageObject, long j, Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new z10(this, tLObject, messageObject, j, runnable));
     }
 
 
-    public static /* synthetic */ void lambda$subscribeTo$76(Utilities.Callback callback, boolean[] zArr, Utilities.Callback2 callback2, Long l, Boolean bool) {
+    public static void S1(Utilities.Callback callback, boolean[] zArr, Utilities.Callback2 callback2, Long l, Boolean bool) {
         if (callback != null) {
             callback.run(Boolean.TRUE);
         }
@@ -5109,7 +5168,11 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
     }
 
 
-    public static /* synthetic */ void lambda$subscribeTo$73(boolean[] zArr, Utilities.Callback2 callback2, Utilities.Callback callback, Long l, Boolean bool) {
+    public static void X1(Utilities.Callback callback, boolean[] zArr, Utilities.Callback2 callback2, Long l, Boolean bool) {
+        dispatchSubscribeToX1(zArr, callback2, callback, l, bool);
+    }
+
+    private static void dispatchSubscribeToX1(boolean[] zArr, Utilities.Callback2 callback2, Utilities.Callback callback, Long l, Boolean bool) {
         zArr[0] = true;
         if (callback2 != null) {
             callback2.run(bool.booleanValue() ? "paid" : "failed", l);
@@ -5120,7 +5183,11 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
     }
 
 
-    public /* synthetic */ void lambda$payAfterConfirmed$84(MessageObject messageObject, TLRPC.InputInvoice inputInvoice, Utilities.Callback callback, BulletinFactory bulletinFactory, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static void a1(StarsController owner, MessageObject messageObject, TLRPC.InputInvoice inputInvoice, Utilities.Callback callback, BulletinFactory bulletinFactory, TLObject tLObject, TLRPC.TL_error tL_error) {
+        owner.dispatchPayAfterConfirmeda1(messageObject, inputInvoice, callback, bulletinFactory, tLObject, tL_error);
+    }
+
+    private void dispatchPayAfterConfirmeda1(MessageObject messageObject, TLRPC.InputInvoice inputInvoice, Utilities.Callback callback, BulletinFactory bulletinFactory, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new p20((Object) this, (Object) tLObject, (Object) messageObject, (Object) inputInvoice, (Object) callback, (Object) bulletinFactory, (Object) tL_error, (byte) 13));
     }
 
@@ -5146,7 +5213,7 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
     }
 
 
-    public static /* synthetic */ void lambda$buyStarGift$127(ProfileActivity profileActivity) {
+    public static void T1(ProfileActivity profileActivity) {
         SharedMediaLayout sharedMediaLayout = profileActivity.sharedMediaLayout;
         if (sharedMediaLayout != null) {
             sharedMediaLayout.scrollToPage(14);
@@ -5176,7 +5243,11 @@ public static void e1(org.telegram.ui.ProfileActivity p0, org.telegram.tgnet.tl.
     }
 
 
-    public /* synthetic */ void lambda$stopPaidMessages$149(TLObject tLObject, long j, long j2, boolean z) {
+    public static void w1(StarsController owner, TLObject tLObject, long j, long j2, boolean z) {
+        owner.dispatchStopPaidMessagesw1(tLObject, j, j2, z);
+    }
+
+    private void dispatchStopPaidMessagesw1(TLObject tLObject, long j, long j2, boolean z) {
         TLRPC.PeerSettings peerSettings;
         if (tLObject instanceof TLRPC.TL_boolTrue) {
             if (j != 0) {

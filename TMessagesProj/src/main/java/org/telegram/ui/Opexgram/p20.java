@@ -111,13 +111,13 @@ public final /* synthetic */ class p20 implements Runnable {
                 SecretChatHelper.C((SecretChatHelper) obj7, (TLRPC.EncryptedChat) obj5, (TLRPC.DecryptedMessage) obj6, (TLRPC.Message) obj4, (TLRPC.InputEncryptedFile) obj2, (MessageObject) obj, (String) obj3);
                 break;
             case 11:
-                ((StarsController) obj7).lambda$subscribeTo$74((boolean[]) obj5, (String) obj3, (TLRPC.ChatInvite) obj6, (boolean[]) obj4, (Utilities.Callback2) obj2, (Utilities.Callback) obj);
+                StarsController.N0((StarsController) obj7, (boolean[]) obj5, (String) obj3, (TLRPC.ChatInvite) obj6, (boolean[]) obj4, (Utilities.Callback2) obj2, (Utilities.Callback) obj);
                 break;
             case 12:
                 ((StarsController) obj7).lambda$buyGift$48((List) obj5, (Utilities.Callback2) obj6, (TLRPC.TL_inputStorePaymentStarsGift) obj4, (TL_stars.TL_starsGiftOption) obj3, (kw) obj2, (Activity) obj);
                 break;
             case 13:
-                ((StarsController) obj7).lambda$payAfterConfirmed$83((TLObject) obj5, (MessageObject) obj6, (TLRPC.InputInvoice) obj4, (Utilities.Callback) obj3, (BulletinFactory) obj2, (TLRPC.TL_error) obj);
+                StarsController.o1((StarsController) obj7, (TLObject) obj5, (MessageObject) obj6, (TLRPC.InputInvoice) obj4, (Utilities.Callback) obj3, (BulletinFactory) obj2, (TLRPC.TL_error) obj);
                 break;
             default:
                 ((StarsReactionsSheet) obj7).lambda$animate3dIcon$14((LiveCommentsView.LiveCommentView[]) obj6, (int[]) obj5, (RectF) obj4, (View) obj3, (ReactionsLayoutInBubble) obj2, (ReactionsLayoutInBubble.ReactionButton) obj);

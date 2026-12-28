@@ -64,7 +64,7 @@ public final /* synthetic */ class d20 implements RequestDelegate {
                 ((StarGiftSheet) obj3).lambda$doUpgrade$152((String) obj2, (TL_stars.InputSavedStarGift) obj, this.b, tLObject, tL_error);
                 break;
             case 7:
-                ((StarsController) obj3).lambda$updateMediaPrice$95((MessageObject) obj2, this.b, (Runnable) obj, tLObject, tL_error);
+                StarsController.B0((StarsController) obj3, (MessageObject) obj2, this.b, (Runnable) obj, tLObject, tL_error);
                 break;
             default:
                 ((TopicsController) obj3).lambda$pinTopic$24((BaseFragment) obj2, this.b, (ArrayList) obj, tLObject, tL_error);

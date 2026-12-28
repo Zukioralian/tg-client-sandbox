@@ -58,7 +58,7 @@ public final /* synthetic */ class c16 implements Runnable {
                 ((StarReactionsOverlay) obj2).lambda$new$1((ChatActivity) obj);
                 break;
             case 1:
-                ((StarsController) obj2).lambda$updateMediaPrice$93((TLRPC.Updates) obj);
+                StarsController.j1((StarsController) obj2, (TLRPC.Updates) obj);
                 break;
             case 2:
                 ((StarsController.GiftsList) obj2).lambda$processCrafting$2((TLObject) obj);

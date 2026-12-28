@@ -101,7 +101,7 @@ public final /* synthetic */ class w70 implements RequestDelegate {
                 ((SendMessagesHelper) obj5).lambda$performSendDelayedMessage$59((TLRPC.InputMedia) obj4, (SendMessagesHelper.DelayedMessage) obj3, (String) obj2, (MessageObject) obj, tLObject, tL_error);
                 break;
             case 12:
-                ((StarsController) obj5).lambda$payAfterConfirmed$84((MessageObject) obj4, (TLRPC.InputInvoice) obj3, (Utilities.Callback) obj2, (BulletinFactory) obj, tLObject, tL_error);
+                StarsController.a1((StarsController) obj5, (MessageObject) obj4, (TLRPC.InputInvoice) obj3, (Utilities.Callback) obj2, (BulletinFactory) obj, tLObject, tL_error);
                 break;
             case 13:
                 ((StickersAlert) obj5).lambda$showNameEnterAlert$42((EditTextBoldCursor) obj4, (TextView) obj3, (TextView) obj2, (int[]) obj, tLObject, tL_error);

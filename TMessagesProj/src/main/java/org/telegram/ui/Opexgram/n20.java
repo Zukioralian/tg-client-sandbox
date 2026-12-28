@@ -109,10 +109,10 @@ public final /* synthetic */ class n20 implements RequestDelegate {
                 ((StarGiftSheet) obj4).lambda$showDeleteDescriptionAlert$84((CharSequence) obj, (TL_stars.TL_starGiftUnique) obj3, (TLRPC.TL_inputInvoiceStarGiftDropOriginalDetails) obj2, tLObject, tL_error);
                 break;
             case 16:
-                ((StarsController) obj4).lambda$getUserStarGift$146((AlertDialog) obj, (TL_stars.InputSavedStarGift) obj3, (Utilities.Callback) obj2, tLObject, tL_error);
+                StarsController.y1((StarsController) obj4, (AlertDialog) obj, (TL_stars.InputSavedStarGift) obj3, (Utilities.Callback) obj2, tLObject, tL_error);
                 break;
             case 17:
-                ((StarsController) obj4).lambda$pay$64((MessageObject) obj, (TLRPC.TL_inputInvoiceMessage) obj3, (Runnable) obj2, tLObject, tL_error);
+                StarsController.W((StarsController) obj4, (MessageObject) obj, (TLRPC.TL_inputInvoiceMessage) obj3, (Runnable) obj2, tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
                 ((StarsController.GiftsCollections) obj4).lambda$createCollection$3((TL_stars.TL_starGiftCollection) obj, (StarsController.GiftsList) obj3, (Utilities.Callback) obj2, tLObject, tL_error);

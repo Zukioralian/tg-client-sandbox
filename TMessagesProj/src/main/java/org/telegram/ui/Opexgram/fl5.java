@@ -112,19 +112,19 @@ public final /* synthetic */ class fl5 implements Runnable {
                 ((StarGiftSheet) obj3).lambda$set$65((TL_stars.TL_starGiftUnique) obj2, (String) obj);
                 break;
             case 18:
-                ((StarsController) obj3).lambda$getBalance$0((TLObject) obj2, (Runnable) obj);
+                StarsController.K0((StarsController) obj3, (TLObject) obj2, (Runnable) obj);
                 break;
             case 19:
-                ((StarsController) obj3).lambda$beforeSendingFinalRequest$153((HashSet) obj2, (Runnable) obj);
+                StarsController.p0((StarsController) obj3, (HashSet) obj2, (Runnable) obj);
                 break;
             case 20:
-                ((StarsController) obj3).lambda$openPaymentForm$72((boolean[]) obj2, (Utilities.Callback) obj);
+                StarsController.h1((StarsController) obj3, (boolean[]) obj2, (Utilities.Callback) obj);
                 break;
             case 21:
-                ((StarsController) obj3).lambda$getStarGift$114((boolean[]) obj2, (NotificationCenter.NotificationCenterDelegate[]) obj);
+                StarsController.q0((StarsController) obj3, (boolean[]) obj2, (NotificationCenter.NotificationCenterDelegate[]) obj);
                 break;
             case 22:
-                ((StarsController) obj3).lambda$subscribeTo$78((boolean[]) obj2, (Utilities.Callback2) obj);
+                StarsController.A0((StarsController) obj3, (boolean[]) obj2, (Utilities.Callback2) obj);
                 break;
             case 23:
                 StarsIntroActivity.lambda$showMediaPriceSheet$98((boolean[]) obj3, (EditTextBoldCursor) obj2, (BottomSheet[]) obj);

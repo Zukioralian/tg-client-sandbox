@@ -22,10 +22,10 @@ public final /* synthetic */ class m16 implements Utilities.Callback2 {
         Boolean bool = (Boolean) obj2;
         switch (this.a) {
             case 0:
-                StarsController.lambda$subscribeTo$76(this.d, this.b, this.c, l, bool);
+                StarsController.S1(this.d, this.b, this.c, l, bool);
                 break;
             default:
-                StarsController.lambda$subscribeTo$73(this.b, this.c, this.d, l, bool);
+                StarsController.X1(this.d, this.b, this.c, l, bool);
                 break;
         }
     }

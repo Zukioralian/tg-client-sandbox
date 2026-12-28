@@ -98,7 +98,7 @@ public final /* synthetic */ class js5 implements Runnable {
                 ((StarGiftSheet.CraftTopView) obj4).lambda$playAnimation$11((TL_stars.StarGift) obj3, (ArrayList) obj2, (Runnable) obj);
                 break;
             case 10:
-                ((StarsController) obj4).lambda$getResellingGiftForm$135((TLObject) obj2, (TLRPC.TL_error) obj3, (Utilities.Callback) obj);
+                StarsController.n1((Utilities.Callback) obj, (TLObject) obj2, (TLRPC.TL_error) obj3, (StarsController) obj4);
                 break;
             case 11:
                 StatisticActivity.ChartCell.h((StatisticActivity.ChartCell) obj4, (ChartData) obj3, (String) obj, (StatisticActivity.ZoomCancelable) obj2);

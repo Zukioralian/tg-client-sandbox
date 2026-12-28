@@ -93,16 +93,16 @@ public final /* synthetic */ class v65 implements Runnable {
                 ((SendMessagesHelper) obj5).lambda$didReceivedNotification$2((File) obj4, (MessageObject) obj, (SendMessagesHelper.DelayedMessage) obj3, (String) obj2);
                 break;
             case 9:
-                ((StarsController) obj5).lambda$payAfterConfirmed$89((boolean[]) obj4, (String) obj3, (TLRPC.ChatInvite) obj2, (Utilities.Callback2) obj);
+                StarsController.P0((StarsController) obj5, (boolean[]) obj4, (String) obj3, (TLRPC.ChatInvite) obj2, (Utilities.Callback2) obj);
                 break;
             case 10:
-                StarsController.lambda$getStarGiftsCached$109((MessagesStorage) obj5, (ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (Utilities.Callback5) obj);
+                StarsController.I0((MessagesStorage) obj5, (ArrayList) obj4, (ArrayList) obj3, (ArrayList) obj2, (Utilities.Callback5) obj);
                 break;
             case 11:
-                StarsController.lambda$buy$35((List) obj5, (Utilities.Callback2) obj4, (TLRPC.TL_inputStorePaymentStarsTopup) obj3, (TL_stars.TL_starsTopupOption) obj2, (Activity) obj);
+                StarsController.G((List) obj5, (Utilities.Callback2) obj4, (TLRPC.TL_inputStorePaymentStarsTopup) obj3, (TL_stars.TL_starsTopupOption) obj2, (Activity) obj);
                 break;
             case 12:
-                ((StarsController) obj5).lambda$getUserStarGift$145((AlertDialog) obj4, (TLObject) obj3, (TL_stars.InputSavedStarGift) obj2, (Utilities.Callback) obj);
+                StarsController.w((StarsController) obj5, (AlertDialog) obj4, (TLObject) obj3, (TL_stars.InputSavedStarGift) obj2, (Utilities.Callback) obj);
                 break;
             case 13:
                 ((StickersAlert) obj5).lambda$checkUrlAvailable$45((String) obj4, (TLRPC.TL_error) obj3, (TLObject) obj2, (TextView) obj);

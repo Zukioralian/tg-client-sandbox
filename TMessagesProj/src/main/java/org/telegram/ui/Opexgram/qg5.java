@@ -225,7 +225,7 @@ public final /* synthetic */ class qg5 implements BaseFragment.PreviewDelegate, 
         Object obj6 = this.b;
         switch (b) {
             case 24:
-                ((StarsController) obj6).lambda$loadStarGifts$103((ArrayList) obj, (Integer) obj2, (Long) obj3, (ArrayList) obj4, (ArrayList) obj5);
+                StarsController.m((StarsController) obj6, (ArrayList) obj, (Integer) obj2, (Long) obj3, (ArrayList) obj4, (ArrayList) obj5);
                 break;
             default:
                 ((StarsIntroActivity.StarsTransactionsLayout.Page) obj6).onClick((UItem) obj, (View) obj2, ((Integer) obj3).intValue(), ((Float) obj4).floatValue(), ((Float) obj5).floatValue());

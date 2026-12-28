@@ -146,7 +146,7 @@ public final /* synthetic */ class b25 implements Runnable {
                 ((StarGiftSheet.CraftTopView) obj2).lambda$playAnimation$9(i, (TL_stars.StarGift) obj);
                 break;
             case 14:
-                ((StarsController) obj2).lambda$loadTransactions$17(i, (TLObject) obj);
+                StarsController.M0((StarsController) obj2, i, (TLObject) obj);
                 break;
             case 15:
                 StarsIntroActivity.lambda$showTransactionSheet$41((Context) obj2, i, (String) obj);
