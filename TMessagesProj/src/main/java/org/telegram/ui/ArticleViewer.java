@@ -16719,6 +16719,16 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
     }
 
     public static class ErrorContainer extends FrameLayout {
+        public static void a(ErrorContainer owner, ValueAnimator anm) {
+            owner.updateDarkColors(anm);
+        }
+
+        private void updateDarkColors(ValueAnimator anm) {
+            float t = (float) anm.getAnimatedValue();
+            titleView.setTextColor(ColorUtils.blendARGB(0xFF000000, 0xFFFFFFFF, t));
+            descriptionView.setTextColor(ColorUtils.blendARGB(0xFF000000, 0xFFFFFFFF, t));
+            codeView.setTextColor(ColorUtils.blendARGB(0xFF000000, 0xFFFFFFFF, t));
+        }
 
         public final LinearLayout layout;
         private boolean imageViewSet;
@@ -16776,12 +16786,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
             }
             if (animated) {
                 darkAnimator = ValueAnimator.ofFloat(dark ? 0 : 1, dark ? 1 : 0);
-                darkAnimator.addUpdateListener(anm -> {
-                    float t = (float) anm.getAnimatedValue();
-                    titleView.setTextColor(ColorUtils.blendARGB(0xFF000000, 0xFFFFFFFF, t));
-                    descriptionView.setTextColor(ColorUtils.blendARGB(0xFF000000, 0xFFFFFFFF, t));
-                    codeView.setTextColor(ColorUtils.blendARGB(0xFF000000, 0xFFFFFFFF, t));
-                });
+                darkAnimator.addUpdateListener(this::updateDarkColors);
                 darkAnimator.start();
             } else {
                 titleView.setTextColor(!dark ? 0xFF000000 : 0xFFFFFFFF);

@@ -67,6 +67,13 @@ import org.telegram.ui.Components.RecyclerListView;
 import org.telegram.ui.Opexgram.cb;
 
 public class SuggestEmojiView extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
+    public static boolean a(SuggestEmojiView owner, at5 listener, View view, MotionEvent event) {
+        return owner.handlePreviewTouch(listener, event);
+    }
+
+    private boolean handlePreviewTouch(RecyclerListView.OnItemClickListener onItemClickListener, MotionEvent event) {
+        return ContentPreviewViewer.getInstance().onTouch(event, listView, 0, onItemClickListener, getPreviewDelegate(), resourcesProvider);
+    }
 
     public final static int DIRECTION_TO_BOTTOM = 0;
     public final static int DIRECTION_TO_TOP = 1;
@@ -345,7 +352,7 @@ public class SuggestEmojiView extends FrameLayout implements NotificationCenter.
         listView.setOnItemClickListener(onItemClickListener = (view, position) -> {
             onClick(((EmojiImageView) view).emoji);
         });
-        listView.setOnTouchListener((v, event) -> ContentPreviewViewer.getInstance().onTouch(event, listView, 0, onItemClickListener, getPreviewDelegate(), resourcesProvider));
+        listView.setOnTouchListener((v, event) -> handlePreviewTouch(onItemClickListener, event));
 
         containerView.addView(listView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 44 + 8));
         addView(containerView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 8 + 44 + 8 + 6.66f, Gravity.BOTTOM));

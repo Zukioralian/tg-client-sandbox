@@ -64,7 +64,7 @@ public final /* synthetic */ class y4 implements ValueAnimator.AnimatorUpdateLis
                 AnimatedTextView.AnimatedTextDrawable.d((AnimatedTextView.AnimatedTextDrawable) obj, valueAnimator);
                 break;
             case 5:
-                ((ArticleViewer.ErrorContainer) obj).lambda$setDark$0(valueAnimator);
+                ArticleViewer.ErrorContainer.a((ArticleViewer.ErrorContainer) obj, valueAnimator);
                 break;
             case 6:
                 AttachBotIntroTopView.b((AttachBotIntroTopView) obj, valueAnimator);

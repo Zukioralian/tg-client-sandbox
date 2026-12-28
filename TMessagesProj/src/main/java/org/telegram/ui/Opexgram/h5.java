@@ -54,7 +54,7 @@ public final /* synthetic */ class h5 implements View.OnTouchListener {
                 lambda$createIdentityInterface$49 = ((PassportActivity) obj2).lambda$createIdentityInterface$49((Context) obj, view, motionEvent);
                 return lambda$createIdentityInterface$49;
             case 5:
-                lambda$createView$0 = StickerSetCell.Factory.lambda$createView$0((UniversalRecyclerView) obj2, (StickerSetCell) obj, view, motionEvent);
+                lambda$createView$0 = StickerSetCell.Factory.a((UniversalRecyclerView) obj2, (StickerSetCell) obj, view, motionEvent);
                 return lambda$createView$0;
             default:
                 return SuggestEmojiView.a((SuggestEmojiView) obj2, (at5) obj, view, motionEvent);

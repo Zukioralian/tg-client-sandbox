@@ -94,6 +94,7 @@ import org.telegram.ui.Opexgram.nv1;
 import org.telegram.ui.Opexgram.of4;
 import org.telegram.ui.Opexgram.ro4;
 import org.telegram.ui.Opexgram.ti0;
+import org.telegram.ui.Opexgram.um0;
 import org.telegram.ui.Opexgram.w80;
 import org.telegram.ui.Opexgram.yz4;
 import org.telegram.messenger.SendMessagesHelper;
@@ -106,6 +107,70 @@ import org.telegram.ui.Components.LinkSpanDrawable;
 import org.telegram.ui.Components.RecyclerListView;
 
 public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
+    public static boolean n0(EmojiPacksAlert owner, um0 listener, View view, MotionEvent event) {
+        return owner.handlePreviewTouch(listener, event);
+    }
+
+    private boolean handlePreviewTouch(RecyclerListView.OnItemClickListener stickersOnItemClickListener, MotionEvent event) {
+        return ContentPreviewViewer.getInstance().onTouch(event, listView, 0, stickersOnItemClickListener, previewDelegate, resourcesProvider);
+    }
+
+    public static void s0(EmojiPacksAlert owner, ArrayList<TLRPC.InputStickerSet> stickerSets, BaseFragment fragment, Theme.ResourcesProvider finalResourceProvider, View view, int position) {
+        owner.onPackItemClick(stickerSets, fragment, finalResourceProvider, view, position);
+    }
+
+    private void onPackItemClick(ArrayList<TLRPC.InputStickerSet> stickerSets, BaseFragment fragment, Theme.ResourcesProvider finalResourceProvider, View view, int position) {
+        if (stickerSets == null || stickerSets.size() <= 1) {
+            if (popupWindow != null) {
+                popupWindow.dismiss();
+                popupWindow = null;
+                return;
+            }
+            if (fragment instanceof ChatActivity && ((ChatActivity) fragment).getChatActivityEnterView().getVisibility() == View.VISIBLE && view instanceof EmojiImageView) {
+                final AnimatedEmojiSpan span = ((EmojiImageView) view).span;
+                try {
+                    SpannableString text = new SpannableString(MessageObject.findAnimatedEmojiEmoticon(span.document == null ? AnimatedEmojiDrawable.findDocument(currentAccount, span.getDocumentId()) : span.document));
+                    text.setSpan(span, 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    ((Editable) ((ChatActivity) fragment).getChatActivityEnterView().messageEditText.getText()).append(text);
+                    onCloseByLink();
+                    dismiss();
+                } catch (Exception ignore) {}
+                try {
+                    view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+                } catch (Exception e) {}
+            }
+            return;
+        }
+        if (SystemClock.elapsedRealtime() - premiumButtonClicked < 250) {
+            return;
+        }
+        int i = 0;
+        int sz = 0;
+        for (int j = 0; i < customEmojiPacks.data.length; ++i) {
+            sz = customEmojiPacks.data[i].size();
+            if (customEmojiPacks.data.length > 1) {
+                sz = Math.min(gridLayoutManager.getSpanCount() * 2, sz);
+            }
+            j += 1 + sz + 1;
+            if (position < j) {
+                break;
+            }
+        }
+        TLRPC.TL_messages_stickerSet stickerSet = customEmojiPacks.stickerSets == null || i >= customEmojiPacks.stickerSets.size() ? null : customEmojiPacks.stickerSets.get(i);
+        if (stickerSet != null && stickerSet.set != null) {
+            ArrayList<TLRPC.InputStickerSet> inputStickerSets = new ArrayList<>();
+            TLRPC.TL_inputStickerSetID inputStickerSet = new TLRPC.TL_inputStickerSetID();
+            inputStickerSet.id = stickerSet.set.id;
+            inputStickerSet.access_hash = stickerSet.set.access_hash;
+            inputStickerSets.add(inputStickerSet);
+            new EmojiPacksAlert(fragment, getContext(), finalResourceProvider, inputStickerSets) {
+                @Override
+                protected void onCloseByLink() {
+                    EmojiPacksAlert.this.dismiss();
+                }
+            }.show();
+        }
+    }
 
     private LongSparseArray<AnimatedEmojiDrawable> animatedEmojiDrawables;
 
@@ -385,59 +450,8 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
             }
         });
         final Theme.ResourcesProvider finalResourceProvider = resourceProvider;
-        RecyclerListView.OnItemClickListener stickersOnItemClickListener;
-        listView.setOnItemClickListener(stickersOnItemClickListener = (view, position) -> {
-            if (stickerSets == null || stickerSets.size() <= 1) {
-                if (popupWindow != null) {
-                    popupWindow.dismiss();
-                    popupWindow = null;
-                    return;
-                }
-                if (fragment instanceof ChatActivity && ((ChatActivity) fragment).getChatActivityEnterView().getVisibility() == View.VISIBLE && view instanceof EmojiImageView) {
-                    final AnimatedEmojiSpan span = ((EmojiImageView) view).span;
-                    try {
-                        SpannableString text = new SpannableString(MessageObject.findAnimatedEmojiEmoticon(span.document == null ? AnimatedEmojiDrawable.findDocument(currentAccount, span.getDocumentId()) : span.document));
-                        text.setSpan(span, 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                        ((Editable) ((ChatActivity) fragment).getChatActivityEnterView().messageEditText.getText()).append(text);
-                        onCloseByLink();
-                        dismiss();
-                    } catch (Exception ignore) {}
-                    try {
-                        view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
-                    } catch (Exception e) {}
-                }
-                return;
-            }
-            if (SystemClock.elapsedRealtime() - premiumButtonClicked < 250) {
-                return;
-            }
-            int i = 0;
-            int sz = 0;
-            for (int j = 0; i < customEmojiPacks.data.length; ++i) {
-                sz = customEmojiPacks.data[i].size();
-                if (customEmojiPacks.data.length > 1) {
-                    sz = Math.min(gridLayoutManager.getSpanCount() * 2, sz);
-                }
-                j += 1 + sz + 1;
-                if (position < j) {
-                    break;
-                }
-            }
-            TLRPC.TL_messages_stickerSet stickerSet = customEmojiPacks.stickerSets == null || i >= customEmojiPacks.stickerSets.size() ? null : customEmojiPacks.stickerSets.get(i);
-            if (stickerSet != null && stickerSet.set != null) {
-                ArrayList<TLRPC.InputStickerSet> inputStickerSets = new ArrayList<>();
-                TLRPC.TL_inputStickerSetID inputStickerSet = new TLRPC.TL_inputStickerSetID();
-                inputStickerSet.id = stickerSet.set.id;
-                inputStickerSet.access_hash = stickerSet.set.access_hash;
-                inputStickerSets.add(inputStickerSet);
-                new EmojiPacksAlert(fragment, getContext(), finalResourceProvider, inputStickerSets) {
-                    @Override
-                    protected void onCloseByLink() {
-                        EmojiPacksAlert.this.dismiss();
-                    }
-                }.show();
-            }
-        });
+        final um0 stickersOnItemClickListener = new um0(this, stickerSets, fragment, finalResourceProvider);
+        listView.setOnItemClickListener(stickersOnItemClickListener);
         listView.setOnItemLongClickListener((view, position) -> {
             if (view instanceof EmojiImageView) {
                 final AnimatedEmojiSpan span = ((EmojiImageView) view).span;
@@ -490,7 +504,7 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
             }
             return false;
         });
-        listView.setOnTouchListener((v, event) -> ContentPreviewViewer.getInstance().onTouch(event, listView, 0, stickersOnItemClickListener, previewDelegate, resourcesProvider));
+        listView.setOnTouchListener((v, event) -> n0(this, stickersOnItemClickListener, v, event));
         gridLayoutManager.setReverseLayout(false);
         gridLayoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
             @Override

@@ -52,6 +52,18 @@ import java.util.stream.IntStream;
 public class AnimatedTextView extends View {
 
     public static class AnimatedTextDrawable extends Drawable {
+        public static void d(AnimatedTextDrawable owner, ValueAnimator anm) {
+            owner.updateTextProgress(anm);
+        }
+
+        private void updateTextProgress(ValueAnimator anm) {
+            rawT = (float) anm.getAnimatedValue();
+            t = interpolate(rawT);
+            invalidateSelf();
+            if (widthUpdatedListener != null) {
+                widthUpdatedListener.run();
+            }
+        }
 
         private final TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private int gravity = 0;
@@ -549,14 +561,7 @@ public class AnimatedTextView extends View {
                 if (widthUpdatedListener != null) {
                     widthUpdatedListener.run();
                 }
-                animator.addUpdateListener(anm -> {
-                    rawT = (float) anm.getAnimatedValue();
-                    t = interpolate(rawT);
-                    invalidateSelf();
-                    if (widthUpdatedListener != null) {
-                        widthUpdatedListener.run();
-                    }
-                });
+                animator.addUpdateListener(this::updateTextProgress);
                 animator.addListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationEnd(Animator animation) {

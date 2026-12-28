@@ -563,10 +563,7 @@ public abstract class TextSelectionHelper<Cell extends TextSelectionHelper.Selec
     }
     private Rect popupRect;
 
-    protected final Runnable showActionsRunnable = () -> {
-        textSelectionOverlay.invalidate();
-        showActions();
-    };
+    protected final Runnable showActionsRunnable = () -> TextSelectionHelper.a(this);
 
     private void showActions() {
         if (textSelectionOverlay == null) {
@@ -3893,7 +3890,7 @@ public abstract class TextSelectionHelper<Cell extends TextSelectionHelper.Selec
             if (stringBuilder.length() > 0) {
                 ReplaceCopyTextSpannable[] repl = stringBuilder.getSpans(0, stringBuilder.length() - 1, ReplaceCopyTextSpannable.class);
                 if (repl != null && repl.length > 0) {
-                    java.util.Arrays.sort(repl, (a, b) -> stringBuilder.getSpanStart(b) - stringBuilder.getSpanStart(a));
+                    java.util.Arrays.sort(repl, (a, b) -> J(stringBuilder, a, b));
                     for (ReplaceCopyTextSpannable s : repl) {
                         final int start = stringBuilder.getSpanStart(s);
                         final int end = stringBuilder.getSpanEnd(s);
@@ -3987,12 +3984,8 @@ public abstract class TextSelectionHelper<Cell extends TextSelectionHelper.Selec
             return false;
         }
 
-        public static /* synthetic */ int lambda$getSelectedText$0(SpannableStringBuilder spannableStringBuilder, ReplaceCopyTextSpannable replaceCopyTextSpannable, ReplaceCopyTextSpannable replaceCopyTextSpannable2) {
-            return spannableStringBuilder.getSpanStart(replaceCopyTextSpannable2) - spannableStringBuilder.getSpanStart(replaceCopyTextSpannable);
-        }
-
-        public static /* synthetic */ int J(SpannableStringBuilder spannableStringBuilder, ReplaceCopyTextSpannable replaceCopyTextSpannable, ReplaceCopyTextSpannable replaceCopyTextSpannable2) {
-            return lambda$getSelectedText$0(spannableStringBuilder, replaceCopyTextSpannable, replaceCopyTextSpannable2);
+        public static int J(SpannableStringBuilder builder, ReplaceCopyTextSpannable first, ReplaceCopyTextSpannable second) {
+            return builder.getSpanStart(second) - builder.getSpanStart(first);
         }
     }
 
@@ -4153,13 +4146,8 @@ public abstract class TextSelectionHelper<Cell extends TextSelectionHelper.Selec
     }
 
 
-public static void a(org.telegram.ui.Cells.TextSelectionHelper p0) {
-        p0.lambda$new$1();
-    }
-
-
-    public /* synthetic */ void lambda$new$1() {
-        this.textSelectionOverlay.invalidate();
-        showActions();
+    public static void a(TextSelectionHelper<?> owner) {
+        owner.textSelectionOverlay.invalidate();
+        owner.showActions();
     }
 }

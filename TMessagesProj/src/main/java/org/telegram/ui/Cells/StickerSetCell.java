@@ -720,6 +720,12 @@ public class StickerSetCell extends FrameLayout implements Theme.Colorable {
     }
 
     public static final class Factory extends UItem.UItemFactory<StickerSetCell> {
+        public static boolean a(UniversalRecyclerView universalListView, StickerSetCell cell, View v, MotionEvent event) {
+            if (event.getAction() == MotionEvent.ACTION_DOWN && universalListView.itemTouchHelper != null) {
+                universalListView.itemTouchHelper.startDrag(universalListView.getChildViewHolder(cell));
+            }
+            return false;
+        }
         static { setup(new Factory()); }
 
         @SuppressLint("ClickableViewAccessibility")
@@ -728,12 +734,7 @@ public class StickerSetCell extends FrameLayout implements Theme.Colorable {
             final StickerSetCell cell = new StickerSetCell(context, 1);
             if (listView instanceof UniversalRecyclerView) {
                 final UniversalRecyclerView universalListView = (UniversalRecyclerView) listView;
-                cell.setOnReorderButtonTouchListener((v, event) -> {
-                    if (event.getAction() == MotionEvent.ACTION_DOWN && universalListView.itemTouchHelper != null) {
-                        universalListView.itemTouchHelper.startDrag(universalListView.getChildViewHolder(cell));
-                    }
-                    return false;
-                });
+                cell.setOnReorderButtonTouchListener((v, event) -> Factory.a(universalListView, cell, v, event));
             }
             return cell;
         }
