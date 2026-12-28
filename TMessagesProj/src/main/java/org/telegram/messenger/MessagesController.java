@@ -21109,6 +21109,12 @@ public static void Y1(org.telegram.messenger.MessagesController p0, org.telegram
         return false;
     }
 
+    public static void t2(BaseFragment fragment) {
+        if (fragment != null) {
+            fragment.presentFragment(new ThemeActivity(ThemeActivity.THEME_TYPE_BASIC).highlightSensitiveRow());
+        }
+    }
+
     public void checkSensitive(BaseFragment fragment, long did, Runnable done, Runnable canceled) {
         ArrayList<TLRPC.RestrictionReason> reasons = null;
         if (did < 0) {

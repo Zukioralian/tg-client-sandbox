@@ -1,5 +1,4 @@
 package org.telegram.ui.Opexgram;
-import android.animation.ValueAnimator;
 import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.util.Log;
@@ -523,22 +522,10 @@ public class mn2 extends i95 implements n95 {
         return true;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:71:0x0093, code lost:
-
-        if (r8 > 0) goto L41;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:32:0x00b5  */
-    /* JADX WARN: Removed duplicated region for block: B:35:0x00be  */
-    /* JADX WARN: Removed duplicated region for block: B:45:0x00f4  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
     public void select(RecyclerView.ViewHolder qVar, int i) {
         boolean z;
         RecyclerView.ViewHolder qVar2;
-        int i2;
-        VelocityTracker velocityTracker;
-        float f;
+        int i2 = 0;
         if (qVar == this.mSelected && i == this.mActionState) {
             return;
         }
@@ -566,122 +553,46 @@ public class mn2 extends i95 implements n95 {
                     int convertToAbsoluteDirection = (hn2Var.convertToAbsoluteDirection(movementFlags, recyclerView.getLayoutDirection()) & 65280) >> 8;
                     if (convertToAbsoluteDirection != 0) {
                         int i5 = (movementFlags & 65280) >> 8;
-                        if (Math.abs(this.mDx) > Math.abs(this.mDy)) {
-                            i2 = checkHorizontalSwipe(qVar3, convertToAbsoluteDirection);
-                            if (i2 <= 0) {
-                                i2 = a(qVar3, convertToAbsoluteDirection);
-                            } else if ((i5 & i2) == 0) {
-                                i2 = hn2.convertToRelativeDirection(i2, this.mRecyclerView.getLayoutDirection());
-                            }
-                            velocityTracker = this.mVelocityTracker;
-                            if (velocityTracker != null) {
-                                velocityTracker.recycle();
-                                this.mVelocityTracker = null;
-                            }
-                            float f2 = 0.0f;
-                            if (!shouldSwipeBack) {
-                                if (i2 == 1 || i2 == 2) {
-                                    f = Math.signum(this.mDy) * this.mRecyclerView.getHeight();
-                                } else if (i2 == 4 || i2 == 8 || i2 == 16 || i2 == 32) {
-                                    f2 = Math.signum(this.mDx) * this.mRecyclerView.getWidth();
-                                    f = 0.0f;
-                                }
-                                int i6 = i3 != 2 ? i2 > 0 ? 2 : 4 : 8;
-                                b(this.mTmpPosition);
-                                float[] fArr = this.mTmpPosition;
-                                float f3 = f2;
-                                float f4 = f;
-                                float f5 = fArr[0];
-                                float f6 = fArr[1];
-                                qVar2 = null;
-                                en2 en2Var = new en2(this, qVar3, i3, f5, f6, f3, f4, i2, qVar3);
-                                long animationDuration = this.mCallback.getAnimationDuration(this.mRecyclerView, i6, f3 - f5, f4 - f6);
-                                ValueAnimator valueAnimator = en2Var.h;
-                                valueAnimator.setDuration(animationDuration);
-                                this.mRecoverAnimations.add(en2Var);
-                                qVar3.setIsRecyclable(false);
-                                valueAnimator.start();
-                                z = true;
-                            }
-                            f = 0.0f;
-                            if (i3 != 2) {
-                            }
-                            b(this.mTmpPosition);
-                            float[] fArr2 = this.mTmpPosition;
-                            float f32 = f2;
-                            float f42 = f;
-                            float f52 = fArr2[0];
-                            float f62 = fArr2[1];
-                            qVar2 = null;
-                            en2 en2Var2 = new en2(this, qVar3, i3, f52, f62, f32, f42, i2, qVar3);
-                            long animationDuration2 = this.mCallback.getAnimationDuration(this.mRecyclerView, i6, f32 - f52, f42 - f62);
-                            ValueAnimator valueAnimator2 = en2Var2.h;
-                            valueAnimator2.setDuration(animationDuration2);
-                            this.mRecoverAnimations.add(en2Var2);
-                            qVar3.setIsRecyclable(false);
-                            valueAnimator2.start();
-                            z = true;
-                        } else {
+                        boolean horizontalFirst = Math.abs(this.mDx) > Math.abs(this.mDy);
+                        if (!horizontalFirst) {
                             i2 = a(qVar3, convertToAbsoluteDirection);
-                            if (i2 <= 0) {
-                                i2 = checkHorizontalSwipe(qVar3, convertToAbsoluteDirection);
-                                if (i2 > 0) {
-                                    if ((i5 & i2) == 0) {
-                                        i2 = hn2.convertToRelativeDirection(i2, this.mRecyclerView.getLayoutDirection());
-                                    }
+                        }
+                        if (i2 <= 0) {
+                            i2 = checkHorizontalSwipe(qVar3, convertToAbsoluteDirection);
+                            if (i2 > 0) {
+                                if ((i5 & i2) == 0) {
+                                    i2 = hn2.convertToRelativeDirection(i2, this.mRecyclerView.getLayoutDirection());
                                 }
+                            } else {
+                                i2 = horizontalFirst ? Math.max(0, a(qVar3, convertToAbsoluteDirection)) : 0;
                             }
-                            velocityTracker = this.mVelocityTracker;
-                            if (velocityTracker != null) {
-                            }
-                            float f22 = 0.0f;
-                            if (!shouldSwipeBack) {
-                            }
-                            f = 0.0f;
-                            if (i3 != 2) {
-                            }
-                            b(this.mTmpPosition);
-                            float[] fArr22 = this.mTmpPosition;
-                            float f322 = f22;
-                            float f422 = f;
-                            float f522 = fArr22[0];
-                            float f622 = fArr22[1];
-                            qVar2 = null;
-                            en2 en2Var22 = new en2(this, qVar3, i3, f522, f622, f322, f422, i2, qVar3);
-                            long animationDuration22 = this.mCallback.getAnimationDuration(this.mRecyclerView, i6, f322 - f522, f422 - f622);
-                            ValueAnimator valueAnimator22 = en2Var22.h;
-                            valueAnimator22.setDuration(animationDuration22);
-                            this.mRecoverAnimations.add(en2Var22);
-                            qVar3.setIsRecyclable(false);
-                            valueAnimator22.start();
-                            z = true;
                         }
                     }
                 }
-                i2 = 0;
-                velocityTracker = this.mVelocityTracker;
-                if (velocityTracker != null) {
+                if (this.mVelocityTracker != null) {
+                    this.mVelocityTracker.recycle();
+                    this.mVelocityTracker = null;
                 }
-                float f222 = 0.0f;
+                float targetX = 0.0f;
+                float targetY = 0.0f;
                 if (!shouldSwipeBack) {
+                    if (i2 == 1 || i2 == 2) {
+                        targetY = Math.signum(this.mDy) * this.mRecyclerView.getHeight();
+                    } else if (i2 == 4 || i2 == 8 || i2 == 16 || i2 == 32) {
+                        targetX = Math.signum(this.mDx) * this.mRecyclerView.getWidth();
+                    }
                 }
-                f = 0.0f;
-                if (i3 != 2) {
-                }
+                int animationType = i3 == 2 ? 8 : (i2 > 0 ? 2 : 4);
                 b(this.mTmpPosition);
-                float[] fArr222 = this.mTmpPosition;
-                float f3222 = f222;
-                float f4222 = f;
-                float f5222 = fArr222[0];
-                float f6222 = fArr222[1];
+                float startX = this.mTmpPosition[0];
+                float startY = this.mTmpPosition[1];
                 qVar2 = null;
-                en2 en2Var222 = new en2(this, qVar3, i3, f5222, f6222, f3222, f4222, i2, qVar3);
-                long animationDuration222 = this.mCallback.getAnimationDuration(this.mRecyclerView, i6, f3222 - f5222, f4222 - f6222);
-                ValueAnimator valueAnimator222 = en2Var222.h;
-                valueAnimator222.setDuration(animationDuration222);
-                this.mRecoverAnimations.add(en2Var222);
+                en2 animation = new en2(this, qVar3, i3, startX, startY, targetX, targetY, i2, qVar3);
+                long duration = this.mCallback.getAnimationDuration(this.mRecyclerView, animationType, targetX - startX, targetY - startY);
+                animation.h.setDuration(duration);
+                this.mRecoverAnimations.add(animation);
                 qVar3.setIsRecyclable(false);
-                valueAnimator222.start();
+                animation.h.start();
                 z = true;
             } else {
                 qVar2 = null;

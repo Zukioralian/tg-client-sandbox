@@ -134,7 +134,6 @@ public final class jc1 implements ny2 {
         long j3;
         int i;
         sf2 sf2Var2;
-        Object r1 = null;
         iv0 iv0Var;
         boolean z3;
         rf2 rf2Var;
@@ -193,14 +192,12 @@ public final class jc1 implements ny2 {
                                         }
                                     }
                                 }
-                                r1 = null;
                                 sf2Var2 = new sf2(sf2Var.d, sf2Var.a, sf2Var.b, sf2Var.e, sf2Var.g, j9, true, i, sf2Var.k, sf2Var.l, sf2Var.m, sf2Var.n, sf2Var.c, sf2Var.o, sf2Var.p, sf2Var.q, sj2Var3, sf2Var.s, sf2Var.v, sf2Var.t, sf2Var.w, sf2Var.x);
                             }
                             j = j7 + j3;
                             long j92 = j;
                             if (sf2Var.i) {
                             }
-                            r1 = null;
                             sf2Var2 = new sf2(sf2Var.d, sf2Var.a, sf2Var.b, sf2Var.e, sf2Var.g, j92, true, i, sf2Var.k, sf2Var.l, sf2Var.m, sf2Var.n, sf2Var.c, sf2Var.o, sf2Var.p, sf2Var.q, sj2Var3, sf2Var.s, sf2Var.v, sf2Var.t, sf2Var.w, sf2Var.x);
                         }
                     }
@@ -208,35 +205,31 @@ public final class jc1 implements ny2 {
                     long j922 = j;
                     if (sf2Var.i) {
                     }
-                    r1 = null;
                     sf2Var2 = new sf2(sf2Var.d, sf2Var.a, sf2Var.b, sf2Var.e, sf2Var.g, j922, true, i, sf2Var.k, sf2Var.l, sf2Var.m, sf2Var.n, sf2Var.c, sf2Var.o, sf2Var.p, sf2Var.q, sj2Var3, sf2Var.s, sf2Var.v, sf2Var.t, sf2Var.w, sf2Var.x);
                 } else if (!z4) {
                     z2 = true;
                     sj2Var = sj2Var2;
                     j2 = j4;
                     sf2Var2 = sf2Var3;
-                    r1 = null;
                 } else if (sf2Var3.o) {
                     sj2Var = sj2Var2;
                     j2 = j4;
                     sf2Var2 = sf2Var3;
-                    r1 = null;
                     z2 = true;
                 } else {
                     z2 = true;
                     sj2Var = sj2Var2;
                     sf2Var2 = new sf2(sf2Var3.d, sf2Var3.a, sf2Var3.b, sf2Var3.e, sf2Var3.g, sf2Var3.h, sf2Var3.i, sf2Var3.j, sf2Var3.k, sf2Var3.l, sf2Var3.m, sf2Var3.n, sf2Var3.c, true, sf2Var3.p, sf2Var3.q, sf2Var3.r, sf2Var3.s, sf2Var3.v, sf2Var3.t, sf2Var3.w, sf2Var3.x);
-                    r1 = null;
                     j2 = j4;
                 }
                 this.e = sf2Var2;
                 Uri uri = this.a;
                 if (sf2Var2 == sf2Var3) {
-                    this.r = r1;
+                    this.r = null;
                     this.h = elapsedRealtime;
                     if (uri.equals(lc1Var.F)) {
                         lc1Var.z = uri;
-                        lc1Var.F = r1;
+                        lc1Var.F = null;
                     }
                     if (uri.equals(lc1Var.z)) {
                         if (lc1Var.E == null) {
@@ -257,7 +250,7 @@ public final class jc1 implements ny2 {
                         iv0Var = new iv0();
                         z3 = z2;
                     } else {
-                        iv0Var = ((double) (elapsedRealtime - this.h)) > ((double) et6.i0(sf2Var6.m)) * 3.5d ? new iv0() : r1;
+                        iv0Var = ((double) (elapsedRealtime - this.h)) > ((double) et6.i0(sf2Var6.m)) * 3.5d ? new iv0() : null;
                         z3 = false;
                     }
                     if (iv0Var != null) {

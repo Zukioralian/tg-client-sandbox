@@ -57,9 +57,10 @@ public final class dx5 implements cx5 {
             short s = sArr2[i5];
             short s2 = sArr2[i5 + i3];
             long j3 = ex5Var.n * j;
-            long j4 = (r1 + 1) * j2;
+            int m = ex5Var.m;
+            long j4 = (m + 1) * j2;
             long j5 = j4 - j3;
-            long j6 = j4 - (ex5Var.m * j2);
+            long j6 = j4 - (m * j2);
             sArr[i4] = (short) ((((j6 - j5) * s2) + (s * j5)) / j6);
             i2++;
         }

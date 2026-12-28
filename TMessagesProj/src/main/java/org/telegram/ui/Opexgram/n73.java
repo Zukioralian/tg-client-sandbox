@@ -74,7 +74,7 @@ public abstract class n73 {
         DialogsAdapter adapter;
         int e;
         int e2;
-        return (!(recyclerListView.getAdapter() instanceof DialogsAdapter) || (e = e((adapter = recyclerListView.getAdapter()), i)) == 0 || (e2 = e(adapter, i + 1)) == 0 || e2 == e) ? false : true;
+        return (!(recyclerListView.getAdapter() instanceof DialogsAdapter) || (e = e((adapter = (DialogsAdapter) recyclerListView.getAdapter()), i)) == 0 || (e2 = e(adapter, i + 1)) == 0 || e2 == e) ? false : true;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -83,7 +83,7 @@ public abstract class n73 {
         int i;
         DialogsAdapter adapter;
         int e;
-        if (recyclerListView == 0 || !recyclerListView.hasSections() || !recyclerListView.splitSections() || (sectionsPadding = recyclerListView.getSectionsPadding()) <= 0) {
+        if (recyclerListView == null || !recyclerListView.hasSections() || !recyclerListView.splitSections() || (sectionsPadding = recyclerListView.getSectionsPadding()) <= 0) {
             return false;
         }
         if (view == null || view.getParent() != recyclerListView) {
@@ -93,7 +93,7 @@ public abstract class n73 {
             i = recyclerListView.getChildAdapterPosition(view);
         }
         float dp = AndroidUtilities.dp(24.0f);
-        float lerp = (!(recyclerListView.getAdapter() instanceof DialogsAdapter) || (e = e((adapter = recyclerListView.getAdapter()), i)) == 0 || e(adapter, i + 1) != e || view == null) ? dp : AndroidUtilities.lerp(dp, AndroidUtilities.dp(8.0f), f(view));
+        float lerp = (!(recyclerListView.getAdapter() instanceof DialogsAdapter) || (e = e((adapter = (DialogsAdapter) recyclerListView.getAdapter()), i)) == 0 || e(adapter, i + 1) != e || view == null) ? dp : AndroidUtilities.lerp(dp, AndroidUtilities.dp(8.0f), f(view));
         canvas.clipRect(0.0f, 0.0f, recyclerListView.getMeasuredWidth(), f);
         float f2 = sectionsPadding;
         canvas.translate(f2, 0.0f);

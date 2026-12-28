@@ -4863,14 +4863,14 @@ public class LocaleController {
     }
 
 
-    public static /* synthetic */ void lambda$applyLanguage$9() {
+    public static void notifyInterfaceReload() {
         NotificationCenter.getGlobalInstance().lambda$postNotificationNameOnUIThread$1(NotificationCenter.reloadInterface, new Object[0]);
     }
 
 
 
     /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ void lambda$applyRemoteLanguage$14(int[] iArr, int[] iArr2, Runnable runnable) {
+    public static void onRemoteLanguagePartLoaded(int[] iArr, int[] iArr2, Runnable runnable) {
         int i = iArr[0] + 1;
         iArr[0] = i;
         if (i < iArr2[0] || runnable == null) {
@@ -4882,17 +4882,17 @@ public class LocaleController {
 
 
 
-        public /* synthetic */ void lambda$applyLanguage$7(LocaleInfo localeInfo, int i, Runnable runnable) {
+    public void applyRemoteLanguageForced(LocaleInfo localeInfo, int i, Runnable runnable) {
         applyRemoteLanguage(localeInfo, null, true, i, runnable);
     }
 
 
 public static void j(org.telegram.messenger.LocaleController p0, boolean p1, int p2, org.telegram.tgnet.TLObject p3, org.telegram.tgnet.TLRPC.TL_error p4) {
-        p0.lambda$loadRemoteLanguages$13(p1, p2, p3, p4);
+        p0.onRemoteLanguagesResponse(p1, p2, p3, p4);
     }
 
 
-    public /* synthetic */ void lambda$loadRemoteLanguages$13(boolean z, int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public void onRemoteLanguagesResponse(boolean z, int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tLObject instanceof Vector) {
             AndroidUtilities.runOnUIThread(new rk0((Object) this, tLObject, z, i, (byte) 5));
         }
@@ -4900,11 +4900,11 @@ public static void j(org.telegram.messenger.LocaleController p0, boolean p1, int
 
 
 public static void d(org.telegram.messenger.LocaleController p0, org.telegram.tgnet.Vector p1, boolean p2, int p3) {
-        p0.lambda$loadRemoteLanguages$12(p1, p2, p3);
+        p0.processRemoteLanguages(p1, p2, p3);
     }
 
 
-    public /* synthetic */ void lambda$loadRemoteLanguages$12(TLObject tLObject, boolean z, int i) {
+    public void processRemoteLanguages(TLObject tLObject, boolean z, int i) {
         this.loadingRemoteLanguages = false;
         Vector vector = (Vector) tLObject;
         int size = this.remoteLanguages.size();

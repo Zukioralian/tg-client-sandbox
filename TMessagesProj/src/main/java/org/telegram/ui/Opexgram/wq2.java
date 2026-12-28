@@ -68,7 +68,7 @@ public final /* synthetic */ class wq2 implements Runnable {
                 LiteMode.c();
                 return;
             case 5:
-                LocaleController.lambda$applyLanguage$9();
+                LocaleController.notifyInterfaceReload();
                 return;
             case 6:
                 LocationController.lambda$setLastKnownLocation$10();

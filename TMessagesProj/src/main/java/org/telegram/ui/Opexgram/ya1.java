@@ -78,11 +78,8 @@ public final class ya1 {
                 return xm.d;
             }
             wm wmVar3 = new wm();
-            if (i2 > 32 && playbackOffloadSupport == 2) {
-                r4 = true;
-            }
             wmVar3.a = true;
-            wmVar3.b = r4;
+            wmVar3.b = i2 > 32 && playbackOffloadSupport == 2;
             wmVar3.c = booleanValue;
             return wmVar3.a();
         } catch (IllegalArgumentException unused) {

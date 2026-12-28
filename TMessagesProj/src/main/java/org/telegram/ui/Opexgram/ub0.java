@@ -74,6 +74,13 @@ public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListe
         this.b = zx0Var;
     }
 
+    @Override
+    public final void onDone(AvatarConstructorFragment.BackgroundGradient gradient, long documentId,
+                             TLRPC.Document document, AvatarConstructorFragment.PreviewView previewView) {
+        ChatAttachAlertPhotoLayout.s((ChatAttachAlertPhotoLayout) this.b, (AvatarConstructorFragment) this.c,
+                gradient, documentId, document, previewView);
+    }
+
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:132:0x021c A[Catch: all -> 0x02f9, TryCatch #1 {all -> 0x02f9, blocks: (B:96:0x01a6, B:98:0x01bd, B:100:0x01c7, B:102:0x01cd, B:105:0x01e5, B:106:0x01e9, B:108:0x01ef, B:111:0x01f7, B:114:0x01fb, B:117:0x0209, B:126:0x020d, B:132:0x021c, B:133:0x022a, B:135:0x0230, B:137:0x0235, B:139:0x023b, B:141:0x0244, B:143:0x024a, B:146:0x0254, B:148:0x026b, B:154:0x028e, B:158:0x0299, B:163:0x02a2, B:164:0x02a6, B:166:0x0283, B:171:0x02a7, B:173:0x02af, B:175:0x02bb, B:177:0x02bf, B:179:0x02c5, B:181:0x02d0, B:183:0x02d4, B:184:0x02de, B:186:0x02ec, B:188:0x02f1, B:157:0x0295), top: B:95:0x01a6, inners: #0 }] */
     /* JADX WARN: Removed duplicated region for block: B:135:0x0230 A[Catch: all -> 0x02f9, TryCatch #1 {all -> 0x02f9, blocks: (B:96:0x01a6, B:98:0x01bd, B:100:0x01c7, B:102:0x01cd, B:105:0x01e5, B:106:0x01e9, B:108:0x01ef, B:111:0x01f7, B:114:0x01fb, B:117:0x0209, B:126:0x020d, B:132:0x021c, B:133:0x022a, B:135:0x0230, B:137:0x0235, B:139:0x023b, B:141:0x0244, B:143:0x024a, B:146:0x0254, B:148:0x026b, B:154:0x028e, B:158:0x0299, B:163:0x02a2, B:164:0x02a6, B:166:0x0283, B:171:0x02a7, B:173:0x02af, B:175:0x02bb, B:177:0x02bf, B:179:0x02c5, B:181:0x02d0, B:183:0x02d4, B:184:0x02de, B:186:0x02ec, B:188:0x02f1, B:157:0x0295), top: B:95:0x01a6, inners: #0 }] */
@@ -95,9 +102,6 @@ public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListe
         String str3;
         String publicUsername;
         byte b = 0;
-        r5 = 0;
-        r5 = 0;
-        r5 = 0;
         int i2 = 0;
         switch (this.a) {
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
@@ -157,7 +161,7 @@ public final /* synthetic */ class ub0 implements AlertDialog.OnButtonClickListe
                     uo0Var3.j();
                     return;
                 }
-                TLRPC.TL_messages_messagesSlice tL_messages_messagesSlice = (TLRPC.messages_Messages) tLObject;
+                TLRPC.messages_Messages tL_messages_messagesSlice = (TLRPC.messages_Messages) tLObject;
                 ArrayList arrayList = new ArrayList(((TLRPC.messages_Messages) tL_messages_messagesSlice).messages);
                 Collections.reverse(arrayList);
                 if (tL_messages_messagesSlice instanceof TLRPC.TL_messages_messagesSlice) {

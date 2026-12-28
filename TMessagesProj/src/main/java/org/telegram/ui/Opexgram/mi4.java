@@ -99,7 +99,7 @@ public final class mi4 extends FrameLayout implements Theme.Colorable {
     }
 
     @Override
-    public final void addColorKeys(HashSet<String> hashSet) {
+    public final void addColorKeys(HashSet<Integer> hashSet) {
     }
 
     public final void b() {
@@ -195,8 +195,9 @@ public final class mi4 extends FrameLayout implements Theme.Colorable {
         int[] iArr = li4.a;
         int length = iArr.length;
         int i3 = 0;
+        int i4;
         while (true) {
-            int i4 = this.a;
+            i4 = this.a;
             if (i3 >= length) {
                 break;
             }

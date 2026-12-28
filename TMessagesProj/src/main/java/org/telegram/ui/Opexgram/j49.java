@@ -4821,17 +4821,18 @@ public final class j49 implements q69 {
 
     public final void v(hx8 hx8Var, hx8 hx8Var2, int i) {
         int y = y(i);
-        int i2 = this.a[i];
+        int[] fields = this.a;
+        int i2 = fields[i];
         long j = y & 1048575;
         if (q(i2, i, hx8Var2)) {
             Object l = q(i2, i, hx8Var) ? ca9.l(hx8Var, j) : null;
             Object l2 = ca9.l(hx8Var2, j);
             if (l != null && l2 != null) {
                 ca9.d(j, hx8Var, ay8.b(l, l2));
-                ca9.c(r1[i + 2] & 1048575, i2, hx8Var);
+                ca9.c(fields[i + 2] & 1048575, i2, hx8Var);
             } else if (l2 != null) {
                 ca9.d(j, hx8Var, l2);
-                ca9.c(r1[i + 2] & 1048575, i2, hx8Var);
+                ca9.c(fields[i + 2] & 1048575, i2, hx8Var);
             }
         }
     }

@@ -389,7 +389,7 @@ public final class wz1 {
         vz1 vz1Var = this.p;
         LinearLayout linearLayout = this.c;
         int indexOfChild = linearLayout.indexOfChild(vz1Var) + 1;
-        int indexOfChild2 = linearLayout.indexOfChild(this.d[r6.length - 1]);
+        int indexOfChild2 = linearLayout.indexOfChild(this.d[this.d.length - 1]);
         int i = 0;
         if (indexOfChild > 0 && indexOfChild2 >= indexOfChild) {
             while (indexOfChild <= indexOfChild2) {
@@ -631,7 +631,7 @@ public final class wz1 {
                         arrayList.add(uz1Var);
                         r5.addView(uz1Var, arrayList.size() - i);
                     }
-                    View view2 = viewArr[i14];
+                    ActionBarMenuSubItem view2 = viewArr[i14];
                     TextView textView = uz1Var.b;
                     uz1Var.d = view2;
                     int iconResId = view2.getIconResId();
@@ -639,7 +639,7 @@ public final class wz1 {
                         uz1Var.e = iconResId;
                         uz1Var.a.setImageResource(iconResId);
                     }
-                    CharSequence text = ((ActionBarMenuSubItem) view2).textView.getText();
+                    CharSequence text = view2.textView.getText();
                     if (textView != null && !TextUtils.equals(textView.getText(), text)) {
                         textView.setText(text);
                     }

@@ -77,7 +77,7 @@ public final /* synthetic */ class fy2 implements Runnable {
                 LivePlayer.n((LivePlayer) this.c, this.b, (TLObject) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 1:
-                ((LocaleController) this.c).lambda$applyLanguage$7((LocaleController.LocaleInfo) this.d, this.b, (Runnable) this.e);
+                ((LocaleController) this.c).applyRemoteLanguageForced((LocaleController.LocaleInfo) this.d, this.b, (Runnable) this.e);
                 return;
             case 2:
                 ((MediaDataController) this.c).lambda$loadArchivedStickersCount$71((TLRPC.TL_error) this.e, (TLObject) this.d, this.b);

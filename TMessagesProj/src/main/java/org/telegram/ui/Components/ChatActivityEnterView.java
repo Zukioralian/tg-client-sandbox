@@ -12269,6 +12269,14 @@ public static void c(org.telegram.ui.Components.ChatActivityEnterView.ControlsVi
         return false;
     }
 
+    public static void h0(BaseFragment parentFragment) {
+        if (parentFragment != null) {
+            new PremiumFeatureBottomSheet(parentFragment, PremiumPreviewFragment.PREMIUM_FEATURE_ANIMATED_EMOJI, false).show();
+        } else if (parentFragment.getContext() instanceof LaunchActivity) {
+            ((LaunchActivity) parentFragment.getContext()).presentFragment(new PremiumPreviewFragment(null));
+        }
+    }
+
     public static boolean checkPremiumAnimatedEmoji(int currentAccount, long dialogId, BaseFragment parentFragment, FrameLayout container, CharSequence message) {
         if (message == null || parentFragment == null) {
             return false;

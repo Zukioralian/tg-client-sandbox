@@ -77,7 +77,7 @@ public final /* synthetic */ class wr2 implements Runnable {
                 ((LivePlayer) obj3).lambda$poll2$9((TLObject) obj2, (TLRPC.TL_error) obj);
                 break;
             case 9:
-                LocaleController.lambda$applyRemoteLanguage$14((int[]) obj3, (int[]) obj2, (Runnable) obj);
+                LocaleController.onRemoteLanguagePartLoaded((int[]) obj3, (int[]) obj2, (Runnable) obj);
                 break;
             case 10:
                 ((LocationActivity) obj3).lambda$onCheckGlScreenshot$46((Bitmap) obj, (GLSurfaceView) obj2);

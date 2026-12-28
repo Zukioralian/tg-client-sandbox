@@ -43,20 +43,19 @@ public abstract class su8 {
         jArr[0] = j2;
         jArr[i] = max;
         while (i3 < i) {
+            i2 = i;
             if (jArr2 != null) {
-                i2 = i3 + 1;
-                while (i2 < i && i2 < jArr2.length) {
-                    long j3 = jArr2[i2];
+                for (int next = i3 + 1; next < i && next < jArr2.length; next++) {
+                    long j3 = jArr2[next];
                     if (j3 > jArr[i3] && j3 < max) {
+                        i2 = next;
                         break;
-                    } else {
-                        i2++;
                     }
                 }
             }
-            i2 = i;
             long j4 = jArr[i3];
-            jArr[i2] = i2 == i ? max : jArr2[i2];
+            long end = i2 == i ? max : jArr2[i2];
+            jArr[i2] = end;
             float f = 0.0f;
             float f2 = 0.0f;
             for (int i4 = i3; i4 < i2; i4++) {
@@ -67,7 +66,7 @@ public abstract class su8 {
                 int i6 = i3 << 1;
                 f += (iArr[i6 + 1] - iArr[i6]) + 0.6f;
                 i3++;
-                jArr[i3] = ((long) ((f / f2) * (r9 - j4))) + j4;
+                jArr[i3] = ((long) ((f / f2) * (end - j4))) + j4;
             }
             i3 = i2;
         }

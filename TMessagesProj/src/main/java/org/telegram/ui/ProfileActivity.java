@@ -16229,6 +16229,114 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             notifyDataSetChanged();
         }
 
+        public static void M0(BaseFragment fragment) {
+            fragment.presentFragment(new DataSettingsActivity());
+        }
+
+        public static void W1(BaseFragment fragment) {
+            fragment.presentFragment(new DataSettingsActivity());
+        }
+
+        public static void T0(BaseFragment fragment) {
+            fragment.presentFragment(new DataSettingsActivity());
+        }
+
+        public static void A0(BaseFragment fragment) {
+            fragment.presentFragment(new DataSettingsActivity());
+        }
+
+        public static void l0(BaseFragment fragment) {
+            fragment.presentFragment(new DataSettingsActivity());
+        }
+
+        public static void N1(BaseFragment fragment) {
+            fragment.presentFragment(new NotificationsCustomSettingsActivity(0, new ArrayList<>(), null, true));
+        }
+
+        public static void S1(BaseFragment fragment) {
+            fragment.presentFragment(new ProxyListActivity());
+        }
+
+        public static void T(BaseFragment fragment) {
+            fragment.presentFragment(new ProxyListActivity());
+        }
+
+        public static void Y1(BaseFragment fragment) {
+            fragment.presentFragment(new DataSettingsActivity());
+        }
+
+        public static void g1(BaseFragment fragment) {
+            fragment.presentFragment(new DataSettingsActivity());
+        }
+
+        public static void q1(BaseFragment fragment) {
+            fragment.presentFragment(new ReactionsDoubleTapManageActivity());
+        }
+
+        public static void z1(BaseFragment fragment) {
+            fragment.presentFragment(new DataSettingsActivity());
+        }
+
+        public static void f(BaseFragment fragment) {
+            fragment.presentFragment(new DataSettingsActivity());
+        }
+
+        public static void b0(BaseFragment fragment) {
+            fragment.presentFragment(new DataSettingsActivity());
+        }
+
+        public static void U(BaseFragment fragment) {
+            rq5.u(0, fragment);
+        }
+
+        public static void G(BaseFragment fragment) {
+            rq5.u(0, fragment);
+        }
+
+        public static void g0(BaseFragment fragment) {
+            fragment.presentFragment(new WallpapersListActivity(0));
+        }
+
+        public static void E1(BaseFragment fragment) {
+            fragment.presentFragment(new NotificationsCustomSettingsActivity(2, new ArrayList<>(), null, true));
+        }
+
+        public static void j(BaseFragment fragment) {
+            fragment.presentFragment(new WallpapersListActivity(1));
+        }
+
+        public static void R0(BaseFragment fragment) {
+            fragment.presentFragment(new WallpapersListActivity(0));
+        }
+
+        public static void b(BaseFragment fragment) {
+            rq5.u(0, fragment);
+        }
+
+        public static void c(BaseFragment fragment) {
+            fragment.presentFragment(new NotificationsSettingsActivity());
+        }
+
+        public static void p1(BaseFragment fragment) {
+            rq5.u(3, fragment);
+        }
+
+        public static void p0(BaseFragment fragment) {
+            rq5.u(3, fragment);
+        }
+
+        public static void o(BaseFragment fragment) {
+            rq5.u(0, fragment);
+        }
+
+        public static void j1(BaseFragment fragment) {
+            rq5.u(0, fragment);
+        }
+
+        public static int p(SearchAdapter adapter, Object first, Object second) {
+            return Integer.compare(adapter.getNum(first), adapter.getNum(second));
+        }
+
         private int getNum(Object o) {
             if (o instanceof SearchResult) {
                 return ((SearchResult) o).num;

@@ -60,7 +60,7 @@ public final /* synthetic */ class sp4 implements Runnable {
         TLRPC.Chat chat = null;
         int i4 = this.d;
         Runnable runnable = this.c;
-        TLRPC.messages_Messages messages_messages = this.b;
+        TLObject messages_messages = this.b;
         switch (b) {
             case 0:
                 if (messages_messages instanceof TLRPC.TL_contacts_resolvedPeer) {
@@ -90,7 +90,7 @@ public final /* synthetic */ class sp4 implements Runnable {
                         break;
                     }
                 } else {
-                    TLRPC.messages_Messages messages_messages2 = messages_messages;
+                    TLRPC.messages_Messages messages_messages2 = (TLRPC.messages_Messages) messages_messages;
                     MessagesController.getInstance(i4).putUsers(messages_messages2.users, false);
                     MessagesController.getInstance(i4).putChats(messages_messages2.chats, false);
                     ArrayList arrayList = messages_messages2.messages;

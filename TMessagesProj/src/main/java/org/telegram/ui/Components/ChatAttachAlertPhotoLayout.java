@@ -1663,172 +1663,183 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
         if (docId != 0) {
             avatarConstructorFragment.startFrom(docId, parentAlert.forUser);
         }
-        avatarConstructorFragment.setDelegate((gradient, documentId, document, previewView) -> {
-            selectedPhotos.clear();
-            Bitmap bitmap = Bitmap.createBitmap(800, 800, Bitmap.Config.ARGB_8888);
-            Canvas canvas = new Canvas(bitmap);
-            GradientTools gradientTools = new GradientTools();
-            if (gradient != null) {
-                gradientTools.setColors(gradient.color1, gradient.color2, gradient.color3, gradient.color4);
-            } else {
-                gradientTools.setColors(AvatarConstructorFragment.defaultColors[0][0], AvatarConstructorFragment.defaultColors[0][1],  AvatarConstructorFragment.defaultColors[0][2], AvatarConstructorFragment.defaultColors[0][3]);
+        avatarConstructorFragment.setDelegate((gradient, documentId, document, previewView) ->
+                s(this, avatarConstructorFragment, gradient, documentId, document, previewView));
+    }
+
+    public static void s(ChatAttachAlertPhotoLayout layout, AvatarConstructorFragment fragment,
+                         AvatarConstructorFragment.BackgroundGradient gradient, long documentId,
+                         TLRPC.Document document, AvatarConstructorFragment.PreviewView previewView) {
+        layout.onAvatarConstructed(fragment, gradient, documentId, document, previewView);
+    }
+
+    private void onAvatarConstructed(AvatarConstructorFragment avatarConstructorFragment,
+                                     AvatarConstructorFragment.BackgroundGradient gradient, long documentId,
+                                     TLRPC.Document document, AvatarConstructorFragment.PreviewView previewView) {
+        selectedPhotos.clear();
+        Bitmap bitmap = Bitmap.createBitmap(800, 800, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        GradientTools gradientTools = new GradientTools();
+        if (gradient != null) {
+            gradientTools.setColors(gradient.color1, gradient.color2, gradient.color3, gradient.color4);
+        } else {
+            gradientTools.setColors(AvatarConstructorFragment.defaultColors[0][0], AvatarConstructorFragment.defaultColors[0][1],  AvatarConstructorFragment.defaultColors[0][2], AvatarConstructorFragment.defaultColors[0][3]);
+        }
+        gradientTools.setBounds(0, 0, 800, 800);
+        canvas.drawRect(0, 0, 800, 800, gradientTools.paint);
+
+        File file = new File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE), SharedConfig.getLastLocalId() + "avatar_background.png");
+        try {
+            file.createNewFile();
+
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            bitmap.compress(Bitmap.CompressFormat.PNG, 0, bos);
+            byte[] bitmapdata = bos.toByteArray();
+
+            FileOutputStream fos = new FileOutputStream(file);
+            fos.write(bitmapdata);
+            fos.flush();
+            fos.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        float scale = AvatarConstructorFragment.STICKER_DEFAULT_SCALE;
+        int imageX, imageY;
+        imageX = imageY = (int) (800 * (1f - scale) / 2f);
+        int imageSize = (int) (800 * scale);
+
+        ImageReceiver imageReceiver = previewView.getImageReceiver();
+        if (imageReceiver.getAnimation() != null) {
+            Bitmap firstFrame = imageReceiver.getAnimation().getFirstFrame(null);
+            ImageReceiver firstFrameReceiver = new ImageReceiver();
+            firstFrameReceiver.setImageBitmap(firstFrame);
+            firstFrameReceiver.setImageCoords(imageX, imageY, imageSize, imageSize);
+            firstFrameReceiver.setRoundRadius((int) (imageSize * AvatarConstructorFragment.STICKER_DEFAULT_ROUND_RADIUS));
+            firstFrameReceiver.draw(canvas);
+            firstFrameReceiver.clearImage();
+            firstFrame.recycle();
+        } else {
+            if (imageReceiver.getLottieAnimation() != null) {
+                imageReceiver.getLottieAnimation().setCurrentFrame(0, false, true);
             }
-            gradientTools.setBounds(0, 0, 800, 800);
-            canvas.drawRect(0, 0, 800, 800, gradientTools.paint);
+            imageReceiver.setImageCoords(imageX, imageY, imageSize, imageSize);
+            imageReceiver.setRoundRadius((int) (imageSize * AvatarConstructorFragment.STICKER_DEFAULT_ROUND_RADIUS));
+            imageReceiver.draw(canvas);
+        }
 
-            File file = new File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE), SharedConfig.getLastLocalId() + "avatar_background.png");
-            try {
-                file.createNewFile();
+        File thumb = new File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE), SharedConfig.getLastLocalId() + "avatar_background.png");
+        try {
+            thumb.createNewFile();
 
-                ByteArrayOutputStream bos = new ByteArrayOutputStream();
-                bitmap.compress(Bitmap.CompressFormat.PNG, 0, bos);
-                byte[] bitmapdata = bos.toByteArray();
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            bitmap.compress(Bitmap.CompressFormat.PNG, 0, bos);
+            byte[] bitmapdata = bos.toByteArray();
 
-                FileOutputStream fos = new FileOutputStream(file);
-                fos.write(bitmapdata);
-                fos.flush();
-                fos.close();
-            } catch (IOException e) {
-                e.printStackTrace();
+            FileOutputStream fos = new FileOutputStream(thumb);
+            fos.write(bitmapdata);
+            fos.flush();
+            fos.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        MediaController.PhotoEntry photoEntry;
+        if (previewView.hasAnimation()) {
+            photoEntry = new MediaController.PhotoEntry(0, 0, 0, file.getPath(), 0, false, 0, 0, 0);
+            photoEntry.thumbPath = thumb.getPath();
+
+            if (previewView.documentId != 0) {
+                TLRPC.TL_videoSizeEmojiMarkup emojiMarkup = new TLRPC.TL_videoSizeEmojiMarkup();
+                emojiMarkup.emoji_id = previewView.documentId;
+                emojiMarkup.background_colors.add(previewView.backgroundGradient.color1);
+                if (previewView.backgroundGradient.color2 != 0) {
+                    emojiMarkup.background_colors.add(previewView.backgroundGradient.color2);
+                }
+                if (previewView.backgroundGradient.color3 != 0) {
+                    emojiMarkup.background_colors.add(previewView.backgroundGradient.color3);
+                }
+                if (previewView.backgroundGradient.color4 != 0) {
+                    emojiMarkup.background_colors.add(previewView.backgroundGradient.color4);
+                }
+                photoEntry.emojiMarkup = emojiMarkup;
+            } else if (previewView.document != null) {
+                TLRPC.TL_videoSizeStickerMarkup emojiMarkup = new TLRPC.TL_videoSizeStickerMarkup();
+                emojiMarkup.sticker_id = previewView.document.id;
+                emojiMarkup.stickerset = MessageObject.getInputStickerSet(previewView.document);
+                emojiMarkup.background_colors.add(previewView.backgroundGradient.color1);
+                if (previewView.backgroundGradient.color2 != 0) {
+                    emojiMarkup.background_colors.add(previewView.backgroundGradient.color2);
+                }
+                if (previewView.backgroundGradient.color3 != 0) {
+                    emojiMarkup.background_colors.add(previewView.backgroundGradient.color3);
+                }
+                if (previewView.backgroundGradient.color4 != 0) {
+                    emojiMarkup.background_colors.add(previewView.backgroundGradient.color4);
+                }
+                photoEntry.emojiMarkup = emojiMarkup;
             }
 
-            float scale = AvatarConstructorFragment.STICKER_DEFAULT_SCALE;
-            int imageX, imageY;
-            imageX = imageY = (int) (800 * (1f - scale) / 2f);
-            int imageSize = (int) (800 * scale);
+            photoEntry.editedInfo = new VideoEditedInfo();
+            photoEntry.editedInfo.originalPath = file.getPath();
+            photoEntry.editedInfo.resultWidth = 800;
+            photoEntry.editedInfo.resultHeight = 800;
+            photoEntry.editedInfo.originalWidth = 800;
+            photoEntry.editedInfo.originalHeight = 800;
+            photoEntry.editedInfo.isPhoto = true;
+            photoEntry.editedInfo.bitrate = -1;
+            photoEntry.editedInfo.muted = true;
 
-            ImageReceiver imageReceiver = previewView.getImageReceiver();
-            if (imageReceiver.getAnimation() != null) {
-                Bitmap firstFrame = imageReceiver.getAnimation().getFirstFrame(null);
-                ImageReceiver firstFrameReceiver = new ImageReceiver();
-                firstFrameReceiver.setImageBitmap(firstFrame);
-                firstFrameReceiver.setImageCoords(imageX, imageY, imageSize, imageSize);
-                firstFrameReceiver.setRoundRadius((int) (imageSize * AvatarConstructorFragment.STICKER_DEFAULT_ROUND_RADIUS));
-                firstFrameReceiver.draw(canvas);
-                firstFrameReceiver.clearImage();
-                firstFrame.recycle();
-            } else {
-                if (imageReceiver.getLottieAnimation() != null) {
-                    imageReceiver.getLottieAnimation().setCurrentFrame(0, false, true);
-                }
-                imageReceiver.setImageCoords(imageX, imageY, imageSize, imageSize);
-                imageReceiver.setRoundRadius((int) (imageSize * AvatarConstructorFragment.STICKER_DEFAULT_ROUND_RADIUS));
-                imageReceiver.draw(canvas);
+            photoEntry.editedInfo.start = photoEntry.editedInfo.startTime = 0;
+            photoEntry.editedInfo.endTime = previewView.getDuration();
+            photoEntry.editedInfo.framerate = 30;
+
+            photoEntry.editedInfo.avatarStartTime = 0;
+            photoEntry.editedInfo.estimatedSize = (int) (photoEntry.editedInfo.endTime / 1000.0f * 115200);
+            photoEntry.editedInfo.estimatedDuration = photoEntry.editedInfo.endTime;
+
+            VideoEditedInfo.MediaEntity mediaEntity = new VideoEditedInfo.MediaEntity();
+            mediaEntity.type = 0;
+
+            if (document == null) {
+                document = AnimatedEmojiDrawable.findDocument(UserConfig.selectedAccount, documentId);
+            }
+            if (document == null) {
+                return;
+            }
+            mediaEntity.viewWidth = (int) (800 * scale);
+            mediaEntity.viewHeight = (int) (800 * scale);
+            mediaEntity.width = scale;
+            mediaEntity.height = scale;
+            mediaEntity.x = (1f - scale) / 2f;
+            mediaEntity.y = (1f - scale) / 2f;
+            mediaEntity.document = document;
+            mediaEntity.parentObject = null;
+            mediaEntity.text = FileLoader.getInstance(UserConfig.selectedAccount).getPathToAttach(document, true).getAbsolutePath();
+            mediaEntity.roundRadius = AvatarConstructorFragment.STICKER_DEFAULT_ROUND_RADIUS;
+            if (MessageObject.isAnimatedStickerDocument(document, true) || MessageObject.isVideoStickerDocument(document)) {
+                boolean isAnimatedSticker = MessageObject.isAnimatedStickerDocument(document, true);
+                mediaEntity.subType |= isAnimatedSticker ? 1 : 4;
+            }
+            if (MessageObject.isTextColorEmoji(document)) {
+                mediaEntity.color = 0xFFFFFFFF;
+                mediaEntity.subType |= 8;
             }
 
-            File thumb = new File(FileLoader.getDirectory(FileLoader.MEDIA_DIR_CACHE), SharedConfig.getLastLocalId() + "avatar_background.png");
-            try {
-                thumb.createNewFile();
-
-                ByteArrayOutputStream bos = new ByteArrayOutputStream();
-                bitmap.compress(Bitmap.CompressFormat.PNG, 0, bos);
-                byte[] bitmapdata = bos.toByteArray();
-
-                FileOutputStream fos = new FileOutputStream(thumb);
-                fos.write(bitmapdata);
-                fos.flush();
-                fos.close();
-            } catch (IOException e) {
-                e.printStackTrace();
+            photoEntry.editedInfo.mediaEntities = new ArrayList<>();
+            photoEntry.editedInfo.mediaEntities.add(mediaEntity);
+        } else {
+            photoEntry = new MediaController.PhotoEntry(0, 0, 0, thumb.getPath(), 0, false, 0, 0, 0);
+        }
+        selectedPhotos.put(-1, photoEntry);
+        selectedPhotosOrder.add(-1);
+        parentAlert.delegate.didPressedButton(7, true, false, 0, 0, 0, parentAlert.isCaptionAbove(), false, 0);
+        if (!avatarConstructorFragment.finishOnDone) {
+            if (parentAlert.baseFragment != null) {
+                parentAlert.baseFragment.removeSelfFromStack();
             }
-
-            MediaController.PhotoEntry photoEntry;
-            if (previewView.hasAnimation()) {
-                photoEntry = new MediaController.PhotoEntry(0, 0, 0, file.getPath(), 0, false, 0, 0, 0);
-                photoEntry.thumbPath = thumb.getPath();
-
-                if (previewView.documentId != 0) {
-                    TLRPC.TL_videoSizeEmojiMarkup emojiMarkup = new TLRPC.TL_videoSizeEmojiMarkup();
-                    emojiMarkup.emoji_id = previewView.documentId;
-                    emojiMarkup.background_colors.add(previewView.backgroundGradient.color1);
-                    if (previewView.backgroundGradient.color2 != 0) {
-                        emojiMarkup.background_colors.add(previewView.backgroundGradient.color2);
-                    }
-                    if (previewView.backgroundGradient.color3 != 0) {
-                        emojiMarkup.background_colors.add(previewView.backgroundGradient.color3);
-                    }
-                    if (previewView.backgroundGradient.color4 != 0) {
-                        emojiMarkup.background_colors.add(previewView.backgroundGradient.color4);
-                    }
-                    photoEntry.emojiMarkup = emojiMarkup;
-                } else if (previewView.document != null) {
-                    TLRPC.TL_videoSizeStickerMarkup emojiMarkup = new TLRPC.TL_videoSizeStickerMarkup();
-                    emojiMarkup.sticker_id = previewView.document.id;
-                    emojiMarkup.stickerset = MessageObject.getInputStickerSet(previewView.document);
-                    emojiMarkup.background_colors.add(previewView.backgroundGradient.color1);
-                    if (previewView.backgroundGradient.color2 != 0) {
-                        emojiMarkup.background_colors.add(previewView.backgroundGradient.color2);
-                    }
-                    if (previewView.backgroundGradient.color3 != 0) {
-                        emojiMarkup.background_colors.add(previewView.backgroundGradient.color3);
-                    }
-                    if (previewView.backgroundGradient.color4 != 0) {
-                        emojiMarkup.background_colors.add(previewView.backgroundGradient.color4);
-                    }
-                    photoEntry.emojiMarkup = emojiMarkup;
-                }
-
-                photoEntry.editedInfo = new VideoEditedInfo();
-                photoEntry.editedInfo.originalPath = file.getPath();
-                photoEntry.editedInfo.resultWidth = 800;
-                photoEntry.editedInfo.resultHeight = 800;
-                photoEntry.editedInfo.originalWidth = 800;
-                photoEntry.editedInfo.originalHeight = 800;
-                photoEntry.editedInfo.isPhoto = true;
-                photoEntry.editedInfo.bitrate = -1;
-                photoEntry.editedInfo.muted = true;
-
-                photoEntry.editedInfo.start = photoEntry.editedInfo.startTime = 0;
-                photoEntry.editedInfo.endTime = previewView.getDuration();
-                photoEntry.editedInfo.framerate = 30;
-
-                photoEntry.editedInfo.avatarStartTime = 0;
-                photoEntry.editedInfo.estimatedSize = (int) (photoEntry.editedInfo.endTime / 1000.0f * 115200);
-                photoEntry.editedInfo.estimatedDuration = photoEntry.editedInfo.endTime;
-
-                VideoEditedInfo.MediaEntity mediaEntity = new VideoEditedInfo.MediaEntity();
-                mediaEntity.type = 0;
-
-                if (document == null) {
-                    document = AnimatedEmojiDrawable.findDocument(UserConfig.selectedAccount, documentId);
-                }
-                if (document == null) {
-                    return;
-                }
-                mediaEntity.viewWidth = (int) (800 * scale);
-                mediaEntity.viewHeight = (int) (800 * scale);
-                mediaEntity.width = scale;
-                mediaEntity.height = scale;
-                mediaEntity.x = (1f - scale) / 2f;
-                mediaEntity.y = (1f - scale) / 2f;
-                mediaEntity.document = document;
-                mediaEntity.parentObject = null;
-                mediaEntity.text = FileLoader.getInstance(UserConfig.selectedAccount).getPathToAttach(document, true).getAbsolutePath();
-                mediaEntity.roundRadius = AvatarConstructorFragment.STICKER_DEFAULT_ROUND_RADIUS;
-                if (MessageObject.isAnimatedStickerDocument(document, true) || MessageObject.isVideoStickerDocument(document)) {
-                    boolean isAnimatedSticker = MessageObject.isAnimatedStickerDocument(document, true);
-                    mediaEntity.subType |= isAnimatedSticker ? 1 : 4;
-                }
-                if (MessageObject.isTextColorEmoji(document)) {
-                    mediaEntity.color = 0xFFFFFFFF;
-                    mediaEntity.subType |= 8;
-                }
-
-                photoEntry.editedInfo.mediaEntities = new ArrayList<>();
-                photoEntry.editedInfo.mediaEntities.add(mediaEntity);
-            } else {
-                photoEntry = new MediaController.PhotoEntry(0, 0, 0, thumb.getPath(), 0, false, 0, 0, 0);
-            }
-            selectedPhotos.put(-1, photoEntry);
-            selectedPhotosOrder.add(-1);
-            parentAlert.delegate.didPressedButton(7, true, false, 0, 0, 0, parentAlert.isCaptionAbove(), false, 0);
-            if (!avatarConstructorFragment.finishOnDone) {
-                if (parentAlert.baseFragment != null) {
-                    parentAlert.baseFragment.removeSelfFromStack();
-                }
-                avatarConstructorFragment.finishFragment();
-            }
-        });
+            avatarConstructorFragment.finishFragment();
+        }
     }
 
     private boolean checkSendMediaEnabled(MediaController.PhotoEntry photoEntry) {
