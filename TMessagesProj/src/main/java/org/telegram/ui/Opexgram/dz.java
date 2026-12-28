@@ -64,19 +64,19 @@ public final /* synthetic */ class dz implements Runnable {
                 callback.run("CANCELLED");
                 break;
             case 12:
-                MediaDataController.lambda$loadStickers$98(callback);
+                MediaDataController.C(callback);
                 break;
             case 13:
-                MediaDataController.lambda$loadStickers$99(callback);
+                MediaDataController.O1(callback);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                MediaDataController.lambda$loadStickers$94(callback);
+                MediaDataController.g2(callback);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
-                MediaDataController.lambda$loadStickers$95(callback);
+                MediaDataController.x3(callback);
                 break;
             case 16:
-                MediaDataController.lambda$loadStickers$96(callback);
+                MediaDataController.N2(callback);
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_LEFT /* 17 */:
                 MediaDataController.lambda$loadBotInfo$200(callback);

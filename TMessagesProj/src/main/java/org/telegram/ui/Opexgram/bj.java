@@ -66,7 +66,7 @@ public final /* synthetic */ class bj implements Runnable {
                 LiveStreamTextureView.b((LiveStreamTextureView) obj, i2, i);
                 break;
             case 8:
-                ((MediaDataController) obj).lambda$processLoadedStickers$106(i2, i);
+                MediaDataController.o3((MediaDataController) obj, i2, i);
                 break;
             case 9:
                 NotificationsController.d0(((NotificationsController) obj), i2, i);

@@ -80,10 +80,10 @@ public final /* synthetic */ class fy2 implements Runnable {
                 ((LocaleController) this.c).applyRemoteLanguageForced((LocaleController.LocaleInfo) this.d, this.b, (Runnable) this.e);
                 return;
             case 2:
-                ((MediaDataController) this.c).lambda$loadArchivedStickersCount$71((TLRPC.TL_error) this.e, (TLObject) this.d, this.b);
+                MediaDataController.H2(this.b, (MediaDataController) this.c, (TLObject) this.d, (TLRPC.TL_error) this.e);
                 return;
             case 3:
-                ((MediaDataController) this.c).lambda$putDiceStickersToCache$90((TLRPC.TL_messages_stickerSet) this.d, (String) this.e, this.b);
+                MediaDataController.x((MediaDataController) this.c, (TLRPC.TL_messages_stickerSet) this.d, (String) this.e, this.b);
                 return;
             case 4:
                 rk3 rk3Var = (rk3) this.c;

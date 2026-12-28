@@ -83,7 +83,7 @@ public final /* synthetic */ class ab implements RequestDelegate {
                 // auth.cancelCode is fire-and-forget; the view already stopped its timers.
                 break;
             case Maneuver.TYPE_ON_RAMP_SHARP_RIGHT /* 18 */:
-                MediaDataController.lambda$markFeaturedStickersByIdAsRead$66(tLObject, tL_error);
+                MediaDataController.o2(tLObject, tL_error);
                 break;
             case Maneuver.TYPE_ON_RAMP_U_TURN_LEFT /* 19 */:
                 MediaDataController.lambda$removePeer$154(tLObject, tL_error);
@@ -98,7 +98,7 @@ public final /* synthetic */ class ab implements RequestDelegate {
                 MediaDataController.lambda$saveDraft$190(tLObject, tL_error);
                 break;
             case 23:
-                MediaDataController.lambda$markFeaturedStickersAsRead$65(tLObject, tL_error);
+                MediaDataController.h2(tLObject, tL_error);
                 break;
             case Maneuver.TYPE_OFF_RAMP_NORMAL_RIGHT /* 24 */:
                 MessagesController.lambda$unregistedPush$337(tLObject, tL_error);

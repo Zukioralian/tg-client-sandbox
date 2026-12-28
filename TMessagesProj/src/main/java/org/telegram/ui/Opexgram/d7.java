@@ -114,7 +114,7 @@ public final /* synthetic */ class d7 implements Runnable {
                 ((MediaDataController) this.c).lambda$loadBotKeyboard$198((MessagesStorage.TopicKey) this.d, this.b);
                 return;
             case 21:
-                ((MediaDataController) this.c).lambda$buildShortcuts$143(this.b, (ArrayList) this.d);
+                MediaDataController.p0((MediaDataController) this.c, this.b, (ArrayList) this.d);
                 return;
             case 22:
                 ((MessagesController) this.c).lambda$processDialogsUpdate$243(this.b, (TLRPC.messages_Dialogs) this.d);

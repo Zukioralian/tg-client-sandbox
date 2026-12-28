@@ -137,7 +137,7 @@ public final /* synthetic */ class wb3 implements GenericProvider, vi3, ok3, m01
         Void r1 = (Void) obj;
         switch (this.a) {
             case 0:
-                lambda$getEntities$184 = MediaDataController.lambda$getEntities$184(r1);
+                lambda$getEntities$184 = MediaDataController.j3(r1);
                 return lambda$getEntities$184;
             default:
                 lambda$getEntities$185 = MediaDataController.lambda$getEntities$185(r1);

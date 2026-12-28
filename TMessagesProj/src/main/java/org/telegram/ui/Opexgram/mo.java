@@ -38,7 +38,7 @@ public final /* synthetic */ class mo implements Runnable {
                 xa1Var2.L(H, 1006, new ja(H, this.b, this.c, this.d));
                 break;
             case 2:
-                ((MediaDataController) obj).lambda$getMediaCounts$131(this.c, this.d, this.b);
+                MediaDataController.v1((MediaDataController) obj, this.c, this.d, this.b);
                 break;
             case 3:
                 NotificationsController.X(((NotificationsController) obj), this.c, this.d, this.b);

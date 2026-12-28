@@ -78,7 +78,7 @@ public final /* synthetic */ class ua3 implements Runnable {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((MediaDataController) obj2).lambda$loadStickers$93(i4, (Utilities.Callback) obj);
+                MediaDataController.I0((MediaDataController) obj2, i4, (Utilities.Callback) obj);
                 break;
             case 1:
                 ((MediaDataController) obj2).lambda$putPremiumPromoToCache$10((TLRPC.TL_help_premiumPromo) obj, i4);
@@ -87,7 +87,7 @@ public final /* synthetic */ class ua3 implements Runnable {
                 ((MediaDataController) obj2).lambda$updateEmojiStatuses$236(i4, (TL_account.TL_emojiStatuses) obj);
                 break;
             case 3:
-                ((MediaDataController) obj2).lambda$toggleStickerSetInternal$116((TLRPC.StickerSet) obj, i4);
+                MediaDataController.r((MediaDataController) obj2, (TLRPC.StickerSet) obj, i4);
                 break;
             case 4:
                 MessageAuthorView.a((MessageAuthorView) obj2, (TLObject) obj, i4);

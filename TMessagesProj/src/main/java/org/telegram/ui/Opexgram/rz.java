@@ -35,7 +35,7 @@ public final /* synthetic */ class rz implements Runnable {
                 callback.run(arrayList);
                 break;
             case 4:
-                MediaDataController.lambda$loadStickers$92(callback, arrayList);
+                MediaDataController.v2(callback, arrayList);
                 break;
             default:
                 callback.run(arrayList);

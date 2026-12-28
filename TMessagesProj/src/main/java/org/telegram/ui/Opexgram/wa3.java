@@ -32,7 +32,7 @@ public final /* synthetic */ class wa3 implements RequestDelegate {
         Object obj2 = this.b;
         switch (b) {
             case 0:
-                ((MediaDataController) obj2).lambda$getMediaCounts$129((int[]) obj, this.c, this.d, tLObject, tL_error);
+                MediaDataController.z1((MediaDataController) obj2, (int[]) obj, this.c, this.d, tLObject, tL_error);
                 break;
             case 1:
                 ((MediaDataController) obj2).lambda$loadPinnedMessageInternal$164(this.c, this.d, (TLRPC.TL_channels_getMessages) obj, tLObject, tL_error);

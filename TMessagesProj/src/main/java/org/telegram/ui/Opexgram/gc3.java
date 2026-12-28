@@ -31,7 +31,7 @@ public final /* synthetic */ class gc3 implements Runnable {
         byte b2 = this.b;
         switch (b) {
             case 0:
-                ((MediaDataController) obj4).lambda$removeMultipleStickerSets$110((boolean[]) obj3, (ArrayList) obj2, b2, (int[]) obj);
+                MediaDataController.a((MediaDataController) obj4, (boolean[]) obj3, (ArrayList) obj2, b2, (int[]) obj);
                 break;
             default:
                 AndroidUtilities.runOnUIThread(new n((byte) 26, (jn4) obj, ro4.l(b2, null, (String) obj4, (String) obj3, (no4) obj2)));

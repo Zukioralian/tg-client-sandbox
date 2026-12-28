@@ -142,7 +142,7 @@ public final /* synthetic */ class j20 implements RequestDelegate {
                 AndroidUtilities.runOnUIThread(new o13(obj3, tLObject, obj2, obj, tL_error, (byte) 3));
                 break;
             default:
-                ((MediaDataController) obj3).lambda$addRecentSticker$21(obj2, (TLRPC.TL_messages_faveSticker) obj, tLObject, tL_error);
+                MediaDataController.l1((MediaDataController) obj3, obj2, (TLRPC.TL_messages_faveSticker) obj, tLObject, tL_error);
                 break;
         }
     }

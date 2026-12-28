@@ -109,7 +109,7 @@ public final /* synthetic */ class s23 implements Runnable {
                 MediaDataController.lambda$fillWithAnimatedEmoji$230((boolean[]) obj2, (ic3) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_SLIGHT_RIGHT /* 14 */:
-                ((MediaDataController) obj2).lambda$loadGroupStickerSet$44((TLRPC.StickerSet) obj);
+                MediaDataController.Y0((MediaDataController) obj2, (TLRPC.StickerSet) obj);
                 break;
             case Maneuver.TYPE_ON_RAMP_NORMAL_LEFT /* 15 */:
                 ((MediaDataController) obj2).lambda$loadHints$147((TLRPC.TL_contacts_topPeers) obj);

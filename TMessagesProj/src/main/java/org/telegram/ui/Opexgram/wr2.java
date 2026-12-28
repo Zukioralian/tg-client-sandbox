@@ -125,10 +125,10 @@ public final /* synthetic */ class wr2 implements Runnable {
                 ((ManageLinksActivity) obj3).lambda$deleteLink$13((TLRPC.TL_error) obj, (TLRPC.TL_chatInviteExported) obj2);
                 break;
             case Maneuver.TYPE_FORK_LEFT /* 25 */:
-                ((MediaDataController) obj3).lambda$processLoadedDiceStickers$88((String) obj, (TLRPC.TL_messages_stickerSet) obj2);
+                MediaDataController.z((MediaDataController) obj3, (String) obj, (TLRPC.TL_messages_stickerSet) obj2);
                 break;
             case Maneuver.TYPE_FORK_RIGHT /* 26 */:
-                ((MediaDataController) obj3).lambda$verifyAnimatedStickerMessage$68((TLRPC.Message) obj, (String) obj2);
+                MediaDataController.A((MediaDataController) obj3, (TLRPC.Message) obj, (String) obj2);
                 break;
             case Maneuver.TYPE_MERGE_LEFT /* 27 */:
                 ((MediaDataController) obj3).lambda$processLoadedMedia$135((ArrayList) obj, (pb3) obj2);

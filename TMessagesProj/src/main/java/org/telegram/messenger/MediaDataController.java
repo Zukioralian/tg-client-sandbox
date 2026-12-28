@@ -3018,39 +3018,7 @@ public class MediaDataController extends BaseController {
         }
         loadingStickers[type] = true;
         if (cache) {
-            getMessagesStorage().getStorageQueue().postRunnable(() -> {
-                ArrayList<TLRPC.TL_messages_stickerSet> newStickerArray = new ArrayList<>();
-                int date = 0;
-                long hash = 0;
-                SQLiteCursor cursor = null;
-                try {
-                    cursor = getMessagesStorage().getDatabase().queryFinalized("SELECT data, date, hash FROM stickers_v2 WHERE id = " + (type + 1));
-                    if (cursor.next()) {
-                        NativeByteBuffer data = cursor.byteBufferValue(0);
-                        if (data != null) {
-                            int count = data.readInt32(false);
-                            for (int a = 0; a < count; a++) {
-                                TLRPC.TL_messages_stickerSet stickerSet = TLRPC.TL_messages_stickerSet.TLdeserialize(data, data.readInt32(false), false);
-                                newStickerArray.add(stickerSet);
-                            }
-                            data.reuse();
-                        }
-                        date = cursor.intValue(1);
-                        hash = calcStickersHash(newStickerArray);
-                    }
-                } catch (Throwable e) {
-                    FileLog.e(e);
-                } finally {
-                    if (cursor != null) {
-                        cursor.dispose();
-                    }
-                }
-                processLoadedStickers(type, newStickerArray, true, date, hash, () -> {
-                    if (onFinish != null) {
-                        onFinish.run(newStickerArray);
-                    }
-                });
-            });
+            getMessagesStorage().getStorageQueue().postRunnable(() -> readCachedStickerSets(type, onFinish));
         } else {
             if (type == TYPE_FEATURED || type == TYPE_FEATURED_EMOJIPACKS) {
                 final boolean emoji = type == TYPE_FEATURED_EMOJIPACKS;
@@ -5070,176 +5038,7 @@ public class MediaDataController extends BaseController {
             }
         }
         boolean recreateShortcuts = Build.VERSION.SDK_INT >= 30;
-        Utilities.globalQueue.postRunnable(() -> {
-            try {
-                if (SharedConfig.directShareHash == null) {
-                    SharedConfig.directShareHash = UUID.randomUUID().toString();
-                    ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE).edit().putString("directShareHash2", SharedConfig.directShareHash).commit();
-                }
-
-                ArrayList<String> shortcutsToUpdate = new ArrayList<>();
-                ArrayList<String> newShortcutsIds = new ArrayList<>();
-                ArrayList<String> shortcutsToDelete = new ArrayList<>();
-
-                if (recreateShortcuts) {
-                    ShortcutManagerCompat.removeAllDynamicShortcuts(ApplicationLoader.applicationContext);
-                } else {
-                    List<ShortcutInfoCompat> currentShortcuts = ShortcutManagerCompat.getDynamicShortcuts(ApplicationLoader.applicationContext);
-                    if (currentShortcuts != null && !currentShortcuts.isEmpty()) {
-                        newShortcutsIds.add("compose");
-                        for (int a = 0; a < hintsFinal.size(); a++) {
-                            TLRPC.TL_topPeer hint = hintsFinal.get(a);
-                            newShortcutsIds.add("did3_" + MessageObject.getPeerId(hint.peer));
-                        }
-                        for (int a = 0; a < currentShortcuts.size(); a++) {
-                            String id = currentShortcuts.get(a).getId();
-                            if (!newShortcutsIds.remove(id)) {
-                                shortcutsToDelete.add(id);
-                            }
-                            shortcutsToUpdate.add(id);
-                        }
-                        if (newShortcutsIds.isEmpty() && shortcutsToDelete.isEmpty()) {
-                            return;
-                        }
-                    }
-
-                    if (!shortcutsToDelete.isEmpty()) {
-                        ShortcutManagerCompat.removeDynamicShortcuts(ApplicationLoader.applicationContext, shortcutsToDelete);
-                    }
-                }
-
-                Intent intent = new Intent(ApplicationLoader.applicationContext, LaunchActivity.class);
-                intent.setAction("new_dialog");
-                ArrayList<ShortcutInfoCompat> arrayList = new ArrayList<>();
-                ShortcutInfoCompat shortcut = new ShortcutInfoCompat.Builder(ApplicationLoader.applicationContext, "compose")
-                        .setShortLabel(LocaleController.getString(R.string.NewConversationShortcut))
-                        .setLongLabel(LocaleController.getString(R.string.NewConversationShortcut))
-                        .setIcon(IconCompat.createWithResource(ApplicationLoader.applicationContext, R.drawable.shortcut_compose))
-                        .setRank(0)
-                        .setIntent(intent)
-                        .build();
-                if (recreateShortcuts) {
-                    ShortcutManagerCompat.pushDynamicShortcut(ApplicationLoader.applicationContext, shortcut);
-                } else {
-                    arrayList.add(shortcut);
-                    if (shortcutsToUpdate.contains("compose")) {
-                        ShortcutManagerCompat.updateShortcuts(ApplicationLoader.applicationContext, arrayList);
-                    } else {
-                        ShortcutManagerCompat.addDynamicShortcuts(ApplicationLoader.applicationContext, arrayList);
-                    }
-                    arrayList.clear();
-                }
-
-
-                HashSet<String> category = new HashSet<>(1);
-                category.add(SHORTCUT_CATEGORY);
-
-                for (int a = 0; a < hintsFinal.size(); a++) {
-                    Intent shortcutIntent = new Intent(ApplicationLoader.applicationContext, OpenChatReceiver.class);
-                    TLRPC.TL_topPeer hint = hintsFinal.get(a);
-
-                    TLRPC.User user = null;
-                    TLRPC.Chat chat = null;
-                    long peerId = MessageObject.getPeerId(hint.peer);
-                    if (DialogObject.isUserDialog(peerId)) {
-                        shortcutIntent.putExtra("userId", peerId);
-                        user = getMessagesController().getUser(peerId);
-                    } else {
-                        chat = getMessagesController().getChat(-peerId);
-                        shortcutIntent.putExtra("chatId", -peerId);
-                    }
-                    if ((user == null || UserObject.isDeleted(user)) && chat == null) {
-                        continue;
-                    }
-
-                    String name;
-                    TLRPC.FileLocation photo = null;
-
-                    if (user != null) {
-                        name = ContactsController.formatName(user.first_name, user.last_name);
-                        if (user.photo != null) {
-                            photo = user.photo.photo_small;
-                        }
-                    } else {
-                        name = chat.title;
-                        if (chat.photo != null) {
-                            photo = chat.photo.photo_small;
-                        }
-                    }
-
-                    shortcutIntent.putExtra("currentAccount", currentAccount);
-                    shortcutIntent.setAction("com.tmessages.openchat" + peerId);
-                    shortcutIntent.putExtra("dialogId", peerId);
-                    shortcutIntent.putExtra("hash", SharedConfig.directShareHash);
-                    shortcutIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-
-                    Bitmap bitmap = null;
-                    if (photo != null) {
-                        try {
-                            File path = getFileLoader().getPathToAttach(photo, true);
-                            bitmap = BitmapFactory.decodeFile(path.toString());
-                            if (bitmap != null) {
-                                int size = AndroidUtilities.dp(48);
-                                Bitmap result = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
-                                Canvas canvas = new Canvas(result);
-                                if (roundPaint == null) {
-                                    roundPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
-                                    bitmapRect = new RectF();
-                                    erasePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-                                    erasePaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                                    roundPath = new Path();
-                                    roundPath.addCircle(size / 2, size / 2, size / 2 - AndroidUtilities.dp(2), Path.Direction.CW);
-                                    roundPath.toggleInverseFillType();
-                                }
-                                bitmapRect.set(AndroidUtilities.dp(2), AndroidUtilities.dp(2), AndroidUtilities.dp(46), AndroidUtilities.dp(46));
-                                canvas.drawBitmap(bitmap, null, bitmapRect, roundPaint);
-                                canvas.drawPath(roundPath, erasePaint);
-                                try {
-                                    canvas.setBitmap(null);
-                                } catch (Exception ignore) {
-
-                                }
-                                bitmap = result;
-                            }
-                        } catch (Throwable e) {
-                            FileLog.e(e);
-                        }
-                    }
-
-                    String id = "did3_" + peerId;
-                    if (TextUtils.isEmpty(name)) {
-                        name = " ";
-                    }
-                    ShortcutInfoCompat.Builder builder = new ShortcutInfoCompat.Builder(ApplicationLoader.applicationContext, id)
-                            .setShortLabel(name)
-                            .setLongLabel(name)
-                            .setRank(1 + a)
-                            .setIntent(shortcutIntent);
-                    if (SharedConfig.directShare) {
-                        builder.setCategories(category);
-                    }
-                    if (bitmap != null) {
-                        builder.setIcon(IconCompat.createWithBitmap(bitmap));
-                    } else {
-                        builder.setIcon(IconCompat.createWithResource(ApplicationLoader.applicationContext, R.drawable.shortcut_user));
-                    }
-
-                    if (recreateShortcuts) {
-                        ShortcutManagerCompat.pushDynamicShortcut(ApplicationLoader.applicationContext, builder.build());
-                    } else {
-                        arrayList.add(builder.build());
-                        if (shortcutsToUpdate.contains(id)) {
-                            ShortcutManagerCompat.updateShortcuts(ApplicationLoader.applicationContext, arrayList);
-                        } else {
-                            ShortcutManagerCompat.addDynamicShortcuts(ApplicationLoader.applicationContext, arrayList);
-                        }
-                        arrayList.clear();
-                    }
-                }
-            } catch (Throwable ignore) {
-
-            }
-        });
+        Utilities.globalQueue.postRunnable(() -> publishHintShortcuts(recreateShortcuts, hintsFinal));
     }
 
     private static final int TOP_PEER_TYPE_BOT_INLINE = 1;
@@ -10671,7 +10470,11 @@ public class MediaDataController extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$removeRecentGif$24(TLRPC.TL_messages_saveGif tL_messages_saveGif, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static void h0(MediaDataController owner, TLRPC.TL_messages_saveGif tL_messages_saveGif, TLObject tLObject, TLRPC.TL_error tL_error) {
+        owner.dispatchRemoveRecentGifh0(tL_messages_saveGif, tLObject, tL_error);
+    }
+
+    private void dispatchRemoveRecentGifh0(TLRPC.TL_messages_saveGif tL_messages_saveGif, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null || !FileRefController.isFileRefError(tL_error.text)) {
             return;
         }
@@ -10702,14 +10505,18 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$loadStickers$94(Utilities.Callback callback) {
+    public static void g2(Utilities.Callback callback) {
         if (callback != null) {
             callback.run(null);
         }
     }
 
 
-        public /* synthetic */ void lambda$putDiceStickersToCache$90(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, String str, int i) {
+    public static void x(MediaDataController owner, TLRPC.TL_messages_stickerSet tL_messages_stickerSet, String str, int i) {
+        owner.dispatchPutDiceStickersToCachex(tL_messages_stickerSet, str, i);
+    }
+
+    private void dispatchPutDiceStickersToCachex(TLRPC.TL_messages_stickerSet tL_messages_stickerSet, String str, int i) {
         try {
             if (tL_messages_stickerSet == null) {
                 SQLitePreparedStatement executeFast = getMessagesStorage().getDatabase().executeFast("UPDATE stickers_dice SET date = ?");
@@ -10777,7 +10584,11 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadStickersByEmojiOrName$84(TLRPC.TL_error tL_error, TLObject tLObject, String str, boolean z) {
+    public static void I(String str, MediaDataController owner, TLObject tLObject, TLRPC.TL_error tL_error, boolean z) {
+        owner.dispatchLoadStickersByEmojiOrNameI(tL_error, tLObject, str, z);
+    }
+
+    private void dispatchLoadStickersByEmojiOrNameI(TLRPC.TL_error tL_error, TLObject tLObject, String str, boolean z) {
         if (tLObject instanceof TLRPC.TL_messages_stickerSet) {
             processLoadedDiceStickers(str, z, (TLRPC.TL_messages_stickerSet) tLObject, false, (int) (System.currentTimeMillis() / 1000));
         } else {
@@ -10802,85 +10613,226 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public void lambda$buildShortcuts$143(boolean r25, java.util.ArrayList r26) {
-        /*
-            Method dump skipped, instructions count: 897
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MediaDataController.lambda$buildShortcuts$143(boolean, java.util.ArrayList):void");
+    public static void p0(MediaDataController owner, boolean recreateShortcuts, ArrayList<TLRPC.TL_topPeer> hintsFinal) {
+        owner.publishHintShortcuts(recreateShortcuts, hintsFinal);
+    }
+
+    private void publishHintShortcuts(boolean recreateShortcuts, ArrayList<TLRPC.TL_topPeer> hintsFinal) {
+        try {
+            if (SharedConfig.directShareHash == null) {
+                SharedConfig.directShareHash = UUID.randomUUID().toString();
+                ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE).edit().putString("directShareHash2", SharedConfig.directShareHash).commit();
+            }
+
+            ArrayList<String> shortcutsToUpdate = new ArrayList<>();
+            ArrayList<String> newShortcutsIds = new ArrayList<>();
+            ArrayList<String> shortcutsToDelete = new ArrayList<>();
+
+            if (recreateShortcuts) {
+                ShortcutManagerCompat.removeAllDynamicShortcuts(ApplicationLoader.applicationContext);
+            } else {
+                List<ShortcutInfoCompat> currentShortcuts = ShortcutManagerCompat.getDynamicShortcuts(ApplicationLoader.applicationContext);
+                if (currentShortcuts != null && !currentShortcuts.isEmpty()) {
+                    newShortcutsIds.add("compose");
+                    for (int a = 0; a < hintsFinal.size(); a++) {
+                        TLRPC.TL_topPeer hint = hintsFinal.get(a);
+                        newShortcutsIds.add("did3_" + MessageObject.getPeerId(hint.peer));
+                    }
+                    for (int a = 0; a < currentShortcuts.size(); a++) {
+                        String id = currentShortcuts.get(a).getId();
+                        if (!newShortcutsIds.remove(id)) {
+                            shortcutsToDelete.add(id);
+                        }
+                        shortcutsToUpdate.add(id);
+                    }
+                    if (newShortcutsIds.isEmpty() && shortcutsToDelete.isEmpty()) {
+                        return;
+                    }
+                }
+
+                if (!shortcutsToDelete.isEmpty()) {
+                    ShortcutManagerCompat.removeDynamicShortcuts(ApplicationLoader.applicationContext, shortcutsToDelete);
+                }
+            }
+
+            Intent intent = new Intent(ApplicationLoader.applicationContext, LaunchActivity.class);
+            intent.setAction("new_dialog");
+            ArrayList<ShortcutInfoCompat> arrayList = new ArrayList<>();
+            ShortcutInfoCompat shortcut = new ShortcutInfoCompat.Builder(ApplicationLoader.applicationContext, "compose")
+                    .setShortLabel(LocaleController.getString(R.string.NewConversationShortcut))
+                    .setLongLabel(LocaleController.getString(R.string.NewConversationShortcut))
+                    .setIcon(IconCompat.createWithResource(ApplicationLoader.applicationContext, R.drawable.shortcut_compose))
+                    .setRank(0)
+                    .setIntent(intent)
+                    .build();
+            if (recreateShortcuts) {
+                ShortcutManagerCompat.pushDynamicShortcut(ApplicationLoader.applicationContext, shortcut);
+            } else {
+                arrayList.add(shortcut);
+                if (shortcutsToUpdate.contains("compose")) {
+                    ShortcutManagerCompat.updateShortcuts(ApplicationLoader.applicationContext, arrayList);
+                } else {
+                    ShortcutManagerCompat.addDynamicShortcuts(ApplicationLoader.applicationContext, arrayList);
+                }
+                arrayList.clear();
+            }
+
+
+            HashSet<String> category = new HashSet<>(1);
+            category.add(SHORTCUT_CATEGORY);
+
+            for (int a = 0; a < hintsFinal.size(); a++) {
+                Intent shortcutIntent = new Intent(ApplicationLoader.applicationContext, OpenChatReceiver.class);
+                TLRPC.TL_topPeer hint = hintsFinal.get(a);
+
+                TLRPC.User user = null;
+                TLRPC.Chat chat = null;
+                long peerId = MessageObject.getPeerId(hint.peer);
+                if (DialogObject.isUserDialog(peerId)) {
+                    shortcutIntent.putExtra("userId", peerId);
+                    user = getMessagesController().getUser(peerId);
+                } else {
+                    chat = getMessagesController().getChat(-peerId);
+                    shortcutIntent.putExtra("chatId", -peerId);
+                }
+                if ((user == null || UserObject.isDeleted(user)) && chat == null) {
+                    continue;
+                }
+
+                String name;
+                TLRPC.FileLocation photo = null;
+
+                if (user != null) {
+                    name = ContactsController.formatName(user.first_name, user.last_name);
+                    if (user.photo != null) {
+                        photo = user.photo.photo_small;
+                    }
+                } else {
+                    name = chat.title;
+                    if (chat.photo != null) {
+                        photo = chat.photo.photo_small;
+                    }
+                }
+
+                shortcutIntent.putExtra("currentAccount", currentAccount);
+                shortcutIntent.setAction("com.tmessages.openchat" + peerId);
+                shortcutIntent.putExtra("dialogId", peerId);
+                shortcutIntent.putExtra("hash", SharedConfig.directShareHash);
+                shortcutIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+
+                Bitmap bitmap = null;
+                if (photo != null) {
+                    try {
+                        File path = getFileLoader().getPathToAttach(photo, true);
+                        bitmap = BitmapFactory.decodeFile(path.toString());
+                        if (bitmap != null) {
+                            int size = AndroidUtilities.dp(48);
+                            Bitmap result = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+                            Canvas canvas = new Canvas(result);
+                            if (roundPaint == null) {
+                                roundPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+                                bitmapRect = new RectF();
+                                erasePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+                                erasePaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+                                roundPath = new Path();
+                                roundPath.addCircle(size / 2, size / 2, size / 2 - AndroidUtilities.dp(2), Path.Direction.CW);
+                                roundPath.toggleInverseFillType();
+                            }
+                            bitmapRect.set(AndroidUtilities.dp(2), AndroidUtilities.dp(2), AndroidUtilities.dp(46), AndroidUtilities.dp(46));
+                            canvas.drawBitmap(bitmap, null, bitmapRect, roundPaint);
+                            canvas.drawPath(roundPath, erasePaint);
+                            try {
+                                canvas.setBitmap(null);
+                            } catch (Exception ignore) {
+
+                            }
+                            bitmap = result;
+                        }
+                    } catch (Throwable e) {
+                        FileLog.e(e);
+                    }
+                }
+
+                String id = "did3_" + peerId;
+                if (TextUtils.isEmpty(name)) {
+                    name = " ";
+                }
+                ShortcutInfoCompat.Builder builder = new ShortcutInfoCompat.Builder(ApplicationLoader.applicationContext, id)
+                        .setShortLabel(name)
+                        .setLongLabel(name)
+                        .setRank(1 + a)
+                        .setIntent(shortcutIntent);
+                if (SharedConfig.directShare) {
+                    builder.setCategories(category);
+                }
+                if (bitmap != null) {
+                    builder.setIcon(IconCompat.createWithBitmap(bitmap));
+                } else {
+                    builder.setIcon(IconCompat.createWithResource(ApplicationLoader.applicationContext, R.drawable.shortcut_user));
+                }
+
+                if (recreateShortcuts) {
+                    ShortcutManagerCompat.pushDynamicShortcut(ApplicationLoader.applicationContext, builder.build());
+                } else {
+                    arrayList.add(builder.build());
+                    if (shortcutsToUpdate.contains(id)) {
+                        ShortcutManagerCompat.updateShortcuts(ApplicationLoader.applicationContext, arrayList);
+                    } else {
+                        ShortcutManagerCompat.addDynamicShortcuts(ApplicationLoader.applicationContext, arrayList);
+                    }
+                    arrayList.clear();
+                }
+            }
+        } catch (Throwable ignore) {
+
+        }
     }
 
 
-        public /* synthetic */ void lambda$loadStickers$93(int r10, org.telegram.messenger.Utilities.Callback r11) {
-        /*
-            r9 = this;
-            java.lang.String r0 = "SELECT data, date, hash FROM stickers_v2 WHERE id = "
-            java.util.ArrayList r3 = new java.util.ArrayList
-            r3.<init>()
-            r1 = 0
-            r4 = 0
-            r2 = 0
-            org.telegram.messenger.MessagesStorage r6 = r9.getMessagesStorage()     // Catch: java.lang.Throwable -> L5a
-            org.telegram.SQLite.SQLiteDatabase r6 = r6.getDatabase()     // Catch: java.lang.Throwable -> L5a
-            java.lang.StringBuilder r7 = new java.lang.StringBuilder     // Catch: java.lang.Throwable -> L5a
-            r7.<init>(r0)     // Catch: java.lang.Throwable -> L5a
-            int r0 = r10 + 1
-            r7.append(r0)     // Catch: java.lang.Throwable -> L5a
-            java.lang.String r0 = r7.toString()     // Catch: java.lang.Throwable -> L5a
-            java.lang.Object[] r7 = new java.lang.Object[r1]     // Catch: java.lang.Throwable -> L5a
-            org.telegram.SQLite.SQLiteCursor r2 = r6.queryFinalized(r0, r7)     // Catch: java.lang.Throwable -> L5a
-            boolean r0 = r2.next()     // Catch: java.lang.Throwable -> L5a
-            if (r0 == 0) goto L54
-            org.telegram.tgnet.NativeByteBuffer r0 = r2.byteBufferValue(r1)     // Catch: java.lang.Throwable -> L5a
-            if (r0 == 0) goto L4b
-            int r6 = r0.readInt32(r1)     // Catch: java.lang.Throwable -> L5a
-            r7 = r1
-        L38:
-            if (r7 >= r6) goto L48
-            int r8 = r0.readInt32(r1)     // Catch: java.lang.Throwable -> L5a
-            org.telegram.tgnet.TLRPC$TL_messages_stickerSet r8 = org.telegram.tgnet.TLRPC.messages_StickerSet.TLdeserialize(r0, r8, r1)     // Catch: java.lang.Throwable -> L5a
-            r3.add(r8)     // Catch: java.lang.Throwable -> L5a
-            int r7 = r7 + 1
-            goto L38
-        L48:
-            r0.reuse()     // Catch: java.lang.Throwable -> L5a
-        L4b:
-            r0 = 1
-            int r1 = r2.intValue(r0)     // Catch: java.lang.Throwable -> L5a
-            long r4 = calcStickersHash(r3)     // Catch: java.lang.Throwable -> L5a
-        L54:
-            r2.dispose()
-        L57:
-            r6 = r4
-            r5 = r1
-            goto L61
-        L5a:
-            r0 = move-exception
-            org.telegram.messenger.FileLog.e(r0)     // Catch: java.lang.Throwable -> L6e
-            if (r2 == 0) goto L57
-            goto L54
-        L61:
-            rz r8 = new rz
-            r0 = 4
-            r8.<init>(r11, r3, r0)
-            r4 = 1
-            r1 = r9
-            r2 = r10
-            r1.processLoadedStickers(r2, r3, r4, r5, r6, r8)
-            return
-        L6e:
-            r0 = move-exception
-            r9 = r0
-            if (r2 == 0) goto L75
-            r2.dispose()
-        L75:
-            throw r9
-        */
-        throw new UnsupportedOperationException("Method not decompiled: org.telegram.messenger.MediaDataController.lambda$loadStickers$93(int, org.telegram.messenger.Utilities$Callback):void");
+    public static void I0(MediaDataController owner, int type, Utilities.Callback<ArrayList<TLRPC.TL_messages_stickerSet>> onFinish) {
+        owner.readCachedStickerSets(type, onFinish);
+    }
+
+    private void readCachedStickerSets(int type, Utilities.Callback<ArrayList<TLRPC.TL_messages_stickerSet>> onFinish) {
+        ArrayList<TLRPC.TL_messages_stickerSet> newStickerArray = new ArrayList<>();
+        int date = 0;
+        long hash = 0;
+        SQLiteCursor cursor = null;
+        try {
+            cursor = getMessagesStorage().getDatabase().queryFinalized("SELECT data, date, hash FROM stickers_v2 WHERE id = " + (type + 1));
+            if (cursor.next()) {
+                NativeByteBuffer data = cursor.byteBufferValue(0);
+                if (data != null) {
+                    int count = data.readInt32(false);
+                    for (int a = 0; a < count; a++) {
+                        TLRPC.TL_messages_stickerSet stickerSet = TLRPC.TL_messages_stickerSet.TLdeserialize(data, data.readInt32(false), false);
+                        newStickerArray.add(stickerSet);
+                    }
+                    data.reuse();
+                }
+                date = cursor.intValue(1);
+                hash = calcStickersHash(newStickerArray);
+            }
+        } catch (Throwable e) {
+            FileLog.e(e);
+        } finally {
+            if (cursor != null) {
+                cursor.dispose();
+            }
+        }
+        processLoadedStickers(type, newStickerArray, true, date, hash, () -> {
+            if (onFinish != null) {
+                onFinish.run(newStickerArray);
+            }
+        });
     }
 
 
-        public /* synthetic */ void lambda$getMediaCounts$131(long j, long j2, int i) {
+    public static void v1(MediaDataController owner, long j, long j2, int i) {
+        owner.dispatchGetMediaCountsv1(j, j2, i);
+    }
+
+    private void dispatchGetMediaCountsv1(long j, long j2, int i) {
         int i2;
         SQLiteCursor queryFinalized;
         long j3 = j2;
@@ -11028,7 +10980,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$loadStickers$98(Utilities.Callback callback) {
+    public static void C(Utilities.Callback callback) {
         if (callback != null) {
             callback.run(null);
         }
@@ -11081,7 +11033,11 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$toggleStickerSetInternal$117(TLRPC.StickerSet stickerSet, int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static void c1(MediaDataController owner, TLRPC.StickerSet stickerSet, int i, TLObject tLObject, TLRPC.TL_error tL_error) {
+        owner.dispatchToggleStickerSetInternalc1(stickerSet, i, tLObject, tL_error);
+    }
+
+    private void dispatchToggleStickerSetInternalc1(TLRPC.StickerSet stickerSet, int i, TLObject tLObject, TLRPC.TL_error tL_error) {
         AndroidUtilities.runOnUIThread(new ua3((Object) this, (Object) stickerSet, i, (byte) 3));
     }
 
@@ -11121,7 +11077,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$markFeaturedStickersByIdAsRead$66(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static void o2(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
@@ -11175,16 +11131,20 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$processLoadedStickers$106(int i, int i2) {
+    public static void o3(MediaDataController owner, int i, int i2) {
+        owner.dispatchProcessLoadedStickerso3(i, i2);
+    }
+
+    private void dispatchProcessLoadedStickerso3(int i, int i2) {
         this.loadDate[i] = i2;
     }
 
 
-        public static /* synthetic */ void lambda$markFeaturedStickersAsRead$65(TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static void h2(TLObject tLObject, TLRPC.TL_error tL_error) {
     }
 
 
-        public static /* synthetic */ void lambda$loadStickers$99(Utilities.Callback callback) {
+    public static void O1(Utilities.Callback callback) {
         if (callback != null) {
             callback.run(null);
         }
@@ -11195,7 +11155,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ TLRPC.MessageEntity lambda$getEntities$184(Void r0) {
+    public static TLRPC.MessageEntity j3(Void r0) {
         return new TLRPC.TL_messageEntitySpoiler();
     }
 
@@ -11239,7 +11199,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$loadStickers$95(Utilities.Callback callback) {
+    public static void x3(Utilities.Callback callback) {
         if (callback != null) {
             callback.run(null);
         }
@@ -11404,7 +11364,11 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadArchivedStickersCount$71(TLRPC.TL_error tL_error, TLObject tLObject, int i) {
+    public static void H2(int i, MediaDataController owner, TLObject tLObject, TLRPC.TL_error tL_error) {
+        owner.dispatchLoadArchivedStickersCountH2(tL_error, tLObject, i);
+    }
+
+    private void dispatchLoadArchivedStickersCountH2(TLRPC.TL_error tL_error, TLObject tLObject, int i) {
         if (tL_error == null) {
             TLRPC.TL_messages_archivedStickers tL_messages_archivedStickers = (TLRPC.TL_messages_archivedStickers) tLObject;
             this.archivedStickersCount[i] = tL_messages_archivedStickers.count;
@@ -11455,7 +11419,11 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadGroupStickerSet$44(TLRPC.StickerSet stickerSet) {
+    public static void Y0(MediaDataController owner, TLRPC.StickerSet stickerSet) {
+        owner.dispatchLoadGroupStickerSetY0(stickerSet);
+    }
+
+    private void dispatchLoadGroupStickerSetY0(TLRPC.StickerSet stickerSet) {
         TLRPC.StickerSet stickerSet2;
         NativeByteBuffer byteBufferValue;
         try {
@@ -11479,7 +11447,11 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$toggleStickerSetInternal$116(TLRPC.StickerSet stickerSet, int i) {
+    public static void r(MediaDataController owner, TLRPC.StickerSet stickerSet, int i) {
+        owner.dispatchToggleStickerSetInternalr(stickerSet, i);
+    }
+
+    private void dispatchToggleStickerSetInternalr(TLRPC.StickerSet stickerSet, int i) {
         this.removingStickerSetsUndos.remove(stickerSet.id);
         loadStickers(i, false, true, false, new lc3(this, stickerSet, (byte) 1));
     }
@@ -11490,7 +11462,11 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$loadStickers$97(int i, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static void Z0(MediaDataController owner, int i, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
+        owner.dispatchLoadStickersZ0(i, callback, tLObject, tL_error);
+    }
+
+    private void dispatchLoadStickersZ0(int i, Utilities.Callback callback, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (!(tLObject instanceof TLRPC.TL_messages_stickerSet)) {
             processLoadedStickers(i, null, false, (int) (System.currentTimeMillis() / 1000), 0L, new dz(callback, (byte) 16));
             return;
@@ -11511,7 +11487,11 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$removeMultipleStickerSets$110(boolean[] zArr, ArrayList arrayList, int i, int[] iArr) {
+    public static void a(MediaDataController owner, boolean[] zArr, ArrayList arrayList, int i, int[] iArr) {
+        owner.dispatchRemoveMultipleStickerSetsa(zArr, arrayList, i, iArr);
+    }
+
+    private void dispatchRemoveMultipleStickerSetsa(boolean[] zArr, ArrayList arrayList, int i, int[] iArr) {
         if (zArr[0]) {
             return;
         }
@@ -11535,7 +11515,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public static /* synthetic */ void lambda$loadStickers$96(Utilities.Callback callback) {
+    public static void N2(Utilities.Callback callback) {
         if (callback != null) {
             callback.run(null);
         }
@@ -11630,14 +11610,22 @@ public class MediaDataController extends BaseController {
     }
 
 
-        public /* synthetic */ void lambda$processLoadedDiceStickers$88(String str, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+    public static void z(MediaDataController owner, String str, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
+        owner.dispatchProcessLoadedDiceStickersz(str, tL_messages_stickerSet);
+    }
+
+    private void dispatchProcessLoadedDiceStickersz(String str, TLRPC.TL_messages_stickerSet tL_messages_stickerSet) {
         this.diceStickerSetsByEmoji.put(str, tL_messages_stickerSet);
         this.diceEmojiStickerSetsById.put(tL_messages_stickerSet.set.id, str);
         getNotificationCenter().lambda$postNotificationNameOnUIThread$1(NotificationCenter.diceStickersDidLoad, str);
     }
 
 
-        public void lambda$verifyAnimatedStickerMessage$68(TLRPC.Message message, String str) {
+    public static void A(MediaDataController owner, TLRPC.Message message, String str) {
+        owner.dispatchVerifyAnimatedStickerMessageA(message, str);
+    }
+
+    private void dispatchVerifyAnimatedStickerMessageA(TLRPC.Message message, String str) {
         ArrayList<TLRPC.Message> arrayList = this.verifyingMessages.get(str);
         if (arrayList == null) {
             arrayList = new ArrayList<>();
@@ -11650,7 +11638,11 @@ public class MediaDataController extends BaseController {
     }
 
 
-    public /* synthetic */ void lambda$addRecentSticker$21(Object obj, TLRPC.TL_messages_faveSticker tL_messages_faveSticker, TLObject tLObject, TLRPC.TL_error tL_error) {
+    public static void l1(MediaDataController owner, Object obj, TLRPC.TL_messages_faveSticker tL_messages_faveSticker, TLObject tLObject, TLRPC.TL_error tL_error) {
+        owner.dispatchAddRecentStickerl1(obj, tL_messages_faveSticker, tLObject, tL_error);
+    }
+
+    private void dispatchAddRecentStickerl1(Object obj, TLRPC.TL_messages_faveSticker tL_messages_faveSticker, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error == null || !FileRefController.isFileRefError(tL_error.text) || obj == null) {
             AndroidUtilities.runOnUIThread(new na3(this, (byte) 7));
         } else {
@@ -11659,7 +11651,7 @@ public class MediaDataController extends BaseController {
     }
 
 
-    public static /* synthetic */ void lambda$loadStickers$92(Utilities.Callback callback, ArrayList arrayList) {
+    public static void v2(Utilities.Callback callback, ArrayList arrayList) {
         if (callback != null) {
             callback.run(arrayList);
         }
@@ -11742,17 +11734,16 @@ public class MediaDataController extends BaseController {
     }
 
 
-public static void D(org.telegram.messenger.MediaDataController p0, int p1, boolean p2, org.telegram.messenger.Utilities.Callback p3) {
-        p0.lambda$loadStickers$91(p1, p2, p3);
+    public static void D(MediaDataController owner, int type, boolean force, Utilities.Callback callback) {
+        owner.loadStickers(type, false, force, false, callback);
     }
 
 
-    public /* synthetic */ void lambda$loadStickers$91(int i, boolean z, Utilities.Callback callback) {
-        loadStickers(i, false, z, false, callback);
+    public static void z1(MediaDataController owner, int[] iArr, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
+        owner.dispatchGetMediaCountsz1(iArr, j, j2, tLObject, tL_error);
     }
 
-
-    public /* synthetic */ void lambda$getMediaCounts$129(int[] iArr, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
+    private void dispatchGetMediaCountsz1(int[] iArr, long j, long j2, TLObject tLObject, TLRPC.TL_error tL_error) {
         int i;
         int i2;
         for (int i3 = 0; i3 < iArr.length; i3++) {

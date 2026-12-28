@@ -90,7 +90,7 @@ public final /* synthetic */ class my implements Runnable {
                 ((FactCheckController) obj4).lambda$applyFactCheck$15((TLObject) obj3, (TLRPC.TL_textWithEntities) obj2, z, (AlertDialog) obj);
                 break;
             case 8:
-                ((MediaDataController) obj4).lambda$loadStickersByEmojiOrName$84((TLRPC.TL_error) obj2, (TLObject) obj, (String) obj3, z);
+                MediaDataController.I((String) obj3, (MediaDataController) obj4, (TLObject) obj, (TLRPC.TL_error) obj2, z);
                 break;
             case 9:
                 ((MessagesController) obj4).lambda$setParticipantBannedRole$102((TLRPC.TL_error) obj3, (BaseFragment) obj2, (TLRPC.TL_channels_editBanned) obj, z);

@@ -61,10 +61,10 @@ public final /* synthetic */ class xz implements RequestDelegate {
                 LaunchActivity.O1((LaunchActivity) obj2, i, (Browser.Progress) obj, tLObject, tL_error);
                 break;
             case 7:
-                ((MediaDataController) obj2).lambda$loadStickers$97(i, (Utilities.Callback) obj, tLObject, tL_error);
+                MediaDataController.Z0((MediaDataController) obj2, i, (Utilities.Callback) obj, tLObject, tL_error);
                 break;
             case 8:
-                ((MediaDataController) obj2).lambda$toggleStickerSetInternal$117((TLRPC.StickerSet) obj, i, tLObject, tL_error);
+                MediaDataController.c1((MediaDataController) obj2, (TLRPC.StickerSet) obj, i, tLObject, tL_error);
                 break;
             case 9:
                 ((MessagesController) obj2).lambda$registerForPush$342(i, (String) obj, tLObject, tL_error);
